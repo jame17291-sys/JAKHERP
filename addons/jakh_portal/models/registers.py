@@ -196,7 +196,7 @@ class PortalItem(models.AbstractModel):
     def action_record_response(self):
         self.ensure_one()
         require_role(self.env, DOCUMENT_CONTROL)
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.response.record', 'view_mode': 'form', 'target': 'new',
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.response.record', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new',
                 'name': _('Record a response received by letter'),
                 'context': {'default_res_model': self._name, 'default_res_id': self.id}}
 
@@ -607,7 +607,7 @@ class AssuranceCase(models.Model):
     def action_record_response(self):
         self.ensure_one()
         require_role(self.env, DOCUMENT_CONTROL)
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.response.record', 'view_mode': 'form', 'target': 'new',
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.response.record', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new',
                 'name': _('Record a response received by letter'),
                 'context': {'default_res_model': self._name, 'default_res_id': self.id}}
 

@@ -15,7 +15,11 @@ M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
 
 class PublicFormUpdate(unittest.TestCase):
     def test_current_composite_versions_match_source_manifests(self):
-        for module, version in {**M.P.guard.VERSIONS, **M.VERSIONS}.items():
+        # R23 is historical; the combined review is the current release candidate.
+        tree = ast.parse((ROOT/'deploy/release/update_public_erp_review.py').read_text())
+        current = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
+                       and any(isinstance(target, ast.Name) and target.id == 'VERSIONS' for target in node.targets))
+        for module, version in {**M.P.guard.VERSIONS, **current}.items():
             manifest = ast.literal_eval((ROOT/'addons'/module/'__manifest__.py').read_text())
             self.assertEqual(manifest['version'], version, module)
 

@@ -1,0 +1,951 @@
+{
+  "date": "2026-11-11",
+  "timezone": "Asia/Dubai",
+  "release_candidate": "jakh-demo-20261111-r24",
+  "live_correction_deployed": false,
+  "parent": {
+    "app": "jakh-demo-r23-live",
+    "image": "sha256:7e30bbb9a47a537d83b628abb234951ca27d2d3b302c161b3c519d0e9d6c9907",
+    "source": "1d912265709ee59a0d929fc47908c7db32bf660e",
+    "receipt": "public-r23-live-350f59b9a7f5",
+    "owner_reported_free_disk": "3.5 GB",
+    "current_backup_age_independently_verified": false
+  },
+  "requirements": [
+    {
+      "requirement": "USD 10 website/OPS/source alignment",
+      "evidence": "Public homepage HTML explicitly advertises $10 USD per user/month with hosting separate; live OPS is 10 USD; source and pricing regression pass.",
+      "status": "Verified within stated scope",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Accepted order and first allocated payment; logged exceptions",
+      "evidence": "CRM activation-policy regressions pass; Admin-only deliberate reason and linked-invoice conditions tested locally. No live test invoice/payment created.",
+      "status": "Local regression + prior deployed source",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Fresh separate customer DB, enrollment, backup and restore",
+      "evidence": "Existing runner and earlier Linux acceptance exist. Current R23 image not freshly provisioned in this audit; Docker absent locally.",
+      "status": "Current-release acceptance pending",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Enquiry through owner access and implementation acceptance",
+      "evidence": "Managed orchestration regressions pass with explicit unit provisioning fixture. Earlier full Docker journey evidence is historical. Live OPS provisioning remains an operator handoff.",
+      "status": "Not automatic production fulfillment",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "One computer plus one mobile/tablet per username",
+      "evidence": "Explicitly unimplemented in managed-service policy; no registry/revocation implementation found.",
+      "status": "Open",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Daily cloud backup and loss of no more than one day",
+      "evidence": "Timers/recovery passed at release; scheduled consistency and independent freshness gap remain; fresh host SSH failed.",
+      "status": "Strict target unproven",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "JAKH-controlled updates for all customers",
+      "evidence": "Per-tenant tooling exists; central inventory/rollout orchestration unaccepted.",
+      "status": "Open",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Studio survives updates without editing core",
+      "evidence": "Architecture separates metadata. Demo release receipt reports preservation; broad per-customer customization coverage remains required.",
+      "status": "Partial",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "WIP draft journals after Finance configuration",
+      "evidence": "Source handover records policy approval and draft-only preparation; not a reason to auto-post journals. Customer Finance acceptance not performed here.",
+      "status": "Source/prior evidence only",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Readable red alerts and simple boxes",
+      "evidence": "Portfolio alerts visible; stale CVR forecast/CPI needs stronger attention signal.",
+      "status": "Partial",
+      "tracked": true,
+      "current_scope": "Systemic source correction included; VM rehearsal and live browser acceptance pending"
+    },
+    {
+      "requirement": "Remove duplicate smart navigation",
+      "evidence": "Workflow moved to a secondary tab; Executive duplicate inner navigation removed.",
+      "status": "Browser verified",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Won opportunity links order, contract and project",
+      "evidence": "Shortcuts visible and contract/project navigation followed. Order target is shown but not reissued or reconfirmed.",
+      "status": "Browser verified within scope",
+      "tracked": true,
+      "current_scope": "Systemic source correction included; VM rehearsal and live browser acceptance pending"
+    },
+    {
+      "requirement": "Contract orange bubble",
+      "evidence": "Replaced by readable ordinary guidance under certificate approvals.",
+      "status": "Browser verified",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Large map not first",
+      "evidence": "Project Description is first, Location is secondary.",
+      "status": "Browser verified",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "People/HR, leave, attendance and expenses grouped",
+      "evidence": "People & HR root and maintained grouping code present; full feature-by-feature user UAT not performed.",
+      "status": "Partial",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Timesheets under Projects",
+      "evidence": "Maintained navigation definition/earlier role tests; new root visible.",
+      "status": "Source/earlier role evidence",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Contacts, collaboration and calendar under Productivity",
+      "evidence": "Productivity root visible; maintained grouping definition.",
+      "status": "Partial browser/source evidence",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Report hub action-873 scrolls fully",
+      "evidence": "78 cards in DOM; scrollable main, final Z09 card reached and captured.",
+      "status": "Browser verified",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Portfolio Health is easy to read",
+      "evidence": "Cards replace the crowded opening table; amounts lack currency codes.",
+      "status": "Partial",
+      "tracked": true,
+      "current_scope": "Systemic source correction included; VM rehearsal and live browser acceptance pending"
+    },
+    {
+      "requirement": "CVR uses space well and readable result",
+      "evidence": "Generated full-number result; some wide layout/dead space and stale forecast warning gap remain.",
+      "status": "Partial",
+      "tracked": true,
+      "current_scope": "Systemic source correction included; VM rehearsal and live browser acceptance pending"
+    },
+    {
+      "requirement": "BOQ/building report readable",
+      "evidence": "Generated results and totals agree with CVR; wide summary/scroll identity issues remain.",
+      "status": "Partial",
+      "tracked": true,
+      "current_scope": "Systemic source correction included; VM rehearsal and live browser acceptance pending"
+    },
+    {
+      "requirement": "Month-end sample reports",
+      "evidence": "Twenty July-October rows visible. Some values still truncate.",
+      "status": "Populated; layout partial",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Earned value sample chart",
+      "evidence": "July-October PV/EV/AC visible; misleading stacked default remains.",
+      "status": "Populated; chart partial",
+      "tracked": true,
+      "current_scope": "Populated data retained; explicit non-stacked comparison default added in source"
+    },
+    {
+      "requirement": "Executive Portfolio error and repeated left menu",
+      "evidence": "Loads with project figures; no second internal navigation.",
+      "status": "Browser verified",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Saved dashboard text, spacing and overdue attention",
+      "evidence": "Current overview component and frontend regressions pass; every saved dashboard was not recaptured.",
+      "status": "Partial",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Forecast dates should not be None",
+      "evidence": "Main scenario dates populated; all-record chart still includes None and default owner view is empty.",
+      "status": "Incomplete",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Activity report should have sample results",
+      "evidence": "18 completed activities displayed; one-month sample needs richer coverage.",
+      "status": "Populated; demo quality partial",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Enable useful capabilities",
+      "evidence": "Release receipt reports six compatible flags: project stages, discounts, proforma, lots, packages and stock warnings; no external services activated. Not every settings panel independently rechecked.",
+      "status": "Guarded profile; broader UAT pending",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Address slow demo performance",
+      "evidence": "Public login three samples 495-1009 ms; native release guard passed. No authenticated capacity or browser-perceived SLA proof.",
+      "status": "Bounded evidence only",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "Remove unused data/code safely",
+      "evidence": "Earlier archive-first cleanup recorded. Native dependency closure must remain. Today\u2019s disk/in-use inventory unavailable due SSH failure; no live cleanup performed.",
+      "status": "Fresh host check blocked",
+      "tracked": true,
+      "current_scope": "Owner confirms 3.5 GB free; no new destructive cleanup; recovery headroom guard retained"
+    },
+    {
+      "requirement": "Private ERP repository and GitHub quota migration",
+      "evidence": "Canonical fetch succeeds at jame17291-sys/JAKHERP. Selected browser returns 404; CLI gh unavailable, so fresh privacy/Actions metadata not independently verified. Public jakh.net is a separate website repository.",
+      "status": "Historical migration; current metadata limited",
+      "tracked": true,
+      "current_scope": "Retained requirement; not silently closed by this UI release"
+    },
+    {
+      "requirement": "All clickable boxes, not only reported Workflow cards",
+      "tracked": true,
+      "status": "Candidate regression passed; live acceptance pending",
+      "current_scope": "53 incomplete action definitions corrected across 31 files; all 70 literal window actions now checked; native action switch-to-form kept consistent"
+    },
+    {
+      "requirement": "Negative cost-type Remaining figures highlighted",
+      "tracked": true,
+      "status": "Candidate regression passed; not live",
+      "current_scope": "Red amount, red row, explicit over-budget label, bilingual warning; posted facts and exposure formula unchanged"
+    }
+  ],
+  "window_action_corrections": [
+    {
+      "path": "addons/jakh_resources/models/meters.py",
+      "line": 169,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_resources/models/labour_costing.py",
+      "line": 168,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_resources/models/assets.py",
+      "line": 186,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_resources/models/assets.py",
+      "line": 314,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_resources/models/assets.py",
+      "line": 363,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_portal/models/parties.py",
+      "line": 182,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_portal/models/parties.py",
+      "line": 379,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_portal/models/registers.py",
+      "line": 199,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_portal/models/registers.py",
+      "line": 610,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_portal/models/portal.py",
+      "line": 235,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_meeting/models/call_history.py",
+      "line": 60,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_core/models/approvals.py",
+      "line": 115,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_core/models/excel_transfer.py",
+      "line": 365,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_core/models/access_setup.py",
+      "line": 220,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_core/models/access_setup.py",
+      "line": 451,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_workflow/onboarding.py",
+      "line": 150,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_workflow/onboarding.py",
+      "line": 219,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_workflow/onboarding.py",
+      "line": 253,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_workflow/journey.py",
+      "line": 51,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_workflow/journey.py",
+      "line": 54,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/wizard/financial_report.py",
+      "line": 105,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/wizard/financial_report.py",
+      "line": 109,
+      "view_mode": "pivot,list",
+      "views": [
+        [
+          false,
+          "pivot"
+        ],
+        [
+          false,
+          "list"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/wizard/financial_report.py",
+      "line": 161,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/subcontract_cash_workflow.py",
+      "line": 192,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/subcontract_cash_workflow.py",
+      "line": 201,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/contract_revision.py",
+      "line": 93,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/change_control.py",
+      "line": 137,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/change_control.py",
+      "line": 148,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/closeout_workflow.py",
+      "line": 74,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/closeout_workflow.py",
+      "line": 79,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/closeout_workflow.py",
+      "line": 84,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/construction_reporting.py",
+      "line": 671,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/construction_reporting.py",
+      "line": 881,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/project_control.py",
+      "line": 879,
+      "view_mode": "pivot,graph,list",
+      "views": [
+        [
+          false,
+          "pivot"
+        ],
+        [
+          false,
+          "graph"
+        ],
+        [
+          false,
+          "list"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/stores.py",
+      "line": 135,
+      "view_mode": "list",
+      "views": [
+        [
+          false,
+          "list"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/stores.py",
+      "line": 298,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/cost_snapshot.py",
+      "line": 303,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/material_workflow.py",
+      "line": 275,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/process_navigation.py",
+      "line": 32,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/boq_location_budget.py",
+      "line": 276,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/schedule_import.py",
+      "line": 512,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/schedule_import.py",
+      "line": 535,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/schedule_import.py",
+      "line": 540,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/report_distribution.py",
+      "line": 115,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_operations/models/subcontract_workflow.py",
+      "line": 577,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_migration/migration.py",
+      "line": 107,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_estimate/models/tender.py",
+      "line": 108,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_estimate/models/estimate.py",
+      "line": 43,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_estimate/models/estimate.py",
+      "line": 557,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_estimate/models/estimate.py",
+      "line": 561,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_estimate/models/crm_lead.py",
+      "line": 51,
+      "view_mode": "form",
+      "views": [
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_estimate/models/crm_lead.py",
+      "line": 55,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    },
+    {
+      "path": "addons/jakh_estimate/models/crm_lead.py",
+      "line": 83,
+      "view_mode": "list,form",
+      "views": [
+        [
+          false,
+          "list"
+        ],
+        [
+          false,
+          "form"
+        ]
+      ]
+    }
+  ],
+  "source_action_contracts_checked": 70,
+  "regression": {
+    "python_tests": 764,
+    "frontend_suites": 17,
+    "native_source_and_rtl": true,
+    "live_database_rehearsal_completed": false,
+    "live_browser_acceptance_completed": false
+  },
+  "release_scope": [
+    "Cross-module window action contract and native journey-button dispatch",
+    "WBS category overrun alerts without changing financial facts",
+    "CVR overrun/loss/stale-forecast severity and BOQ forecast-below-actual warning",
+    "Portfolio currency labels",
+    "Non-stacked earned-value default",
+    "Readable native table typography and wider report selectors",
+    "Hide bid-decision controls on won/closed opportunities"
+  ],
+  "explicitly_open": [
+    "Detailed coherent demo milestones/tasks, date completeness and richer activity trend coverage",
+    "Full signed-in browser journey acceptance after candidate rehearsal",
+    "Current-release fresh customer provisioning and implementation acceptance",
+    "Device slots, independent recovery-point freshness and central customer update orchestration",
+    "Owner commercial agreement/bank/MFA configuration; not invented by the agent"
+  ],
+  "release_gates": [
+    "Exact completed R23 parent/image/source/receipt",
+    "Original data, credentials, Studio, audit and 38-user action scope preservation",
+    "Offline original-role matched-copy rehearsal and bilingual native model forms",
+    "Project Workflow destination views/ACL checks and rollback-only transient report generation",
+    "EN/AR governed PDFs and bounded native response-time guard",
+    "Cloud readback, final matched recovery checkpoint, nightly/daily restore and active timers",
+    "Website and OPS preserved; prior running image retained for rollback"
+  ]
+}

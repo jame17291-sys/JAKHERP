@@ -232,7 +232,7 @@ class SubcontractApplication(models.Model):
                            start=self.period_start, end=self.period_end)})
         self.sudo().write({'state': 'accepted', 'service_entry_ids': [Command.set(entries.ids)]})
         self.env['jakh.audit.event']._append(self.company_id, 'portal.application_accepted', self, {'entries': entries.ids})
-        return {'type': 'ir.actions.act_window', 'res_model': entries._name, 'view_mode': 'list,form',
+        return {'type': 'ir.actions.act_window', 'res_model': entries._name, 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')],
                 'domain': [('id', 'in', entries.ids)], 'name': _('Service entries')}
 
     def action_reject(self):

@@ -72,17 +72,17 @@ class ProjectContractCash(models.Model):
     def action_open_certificates(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': _('Payment certificates'), 'res_model': 'jakh.payment.certificate',
-                'view_mode': 'list,form', 'domain': [('contract_id', '=', self.id)], 'context': {'default_contract_id': self.id}}
+                'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': [('contract_id', '=', self.id)], 'context': {'default_contract_id': self.id}}
 
     def action_open_cash_documents(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': _('Advances and retention releases'), 'res_model': 'jakh.contract.cash.document',
-                'view_mode': 'list,form', 'domain': [('contract_id', '=', self.id)], 'context': {'default_contract_id': self.id}}
+                'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': [('contract_id', '=', self.id)], 'context': {'default_contract_id': self.id}}
 
     def action_open_final_accounts(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': _('Final accounts'), 'res_model': 'jakh.project.final.account',
-                'view_mode': 'list,form', 'domain': [('contract_id', '=', self.id)], 'context': {'default_contract_id': self.id}}
+                'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': [('contract_id', '=', self.id)], 'context': {'default_contract_id': self.id}}
 
 
 class ContractCashDocument(models.Model):

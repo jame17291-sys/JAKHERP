@@ -878,7 +878,7 @@ class ProjectControlReport(models.TransientModel):
         self.ensure_one(); self.check_access('read')
         return {
             'type': 'ir.actions.act_window', 'name': _('Project cost & forecast analysis'),
-            'res_model': 'jakh.project.control.report.line', 'view_mode': 'pivot,graph,list',
+            'res_model': 'jakh.project.control.report.line', 'view_mode': 'pivot,graph,list', 'views': [(False, 'pivot'), (False, 'graph'), (False, 'list')],
             'domain': [('wizard_id', '=', self.id)], 'context': {'create': False},
         }
 

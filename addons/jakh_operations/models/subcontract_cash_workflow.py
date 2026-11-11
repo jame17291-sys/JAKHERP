@@ -190,7 +190,7 @@ class SubcontractFinanceAgreement(models.Model):
         if self.state != 'active' or self._advance_limit() <= 0:
             raise UserError(_('An active agreement with an approved advance ceiling is required.'))
         return {'type': 'ir.actions.act_window', 'name': self.env._('Subcontract advance'),
-                'res_model': 'jakh.subcontract.cash.document', 'view_mode': 'form', 'target': 'current',
+                'res_model': 'jakh.subcontract.cash.document', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current',
                 'context': {'default_agreement_id': self.id, 'default_document_type': 'advance'}}
 
     def action_prepare_retention_release(self):
@@ -199,7 +199,7 @@ class SubcontractFinanceAgreement(models.Model):
         if self.state != 'active' or balance <= 0:
             raise UserError(_('An active agreement with posted retention held is required.'))
         return {'type': 'ir.actions.act_window', 'name': self.env._('Subcontract retention release'),
-                'res_model': 'jakh.subcontract.cash.document', 'view_mode': 'form', 'target': 'current',
+                'res_model': 'jakh.subcontract.cash.document', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current',
                 'context': {'default_agreement_id': self.id, 'default_document_type': 'release', 'default_amount': float(balance)}}
 
     def _closing_obstacles(self):

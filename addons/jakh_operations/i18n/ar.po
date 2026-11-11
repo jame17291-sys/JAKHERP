@@ -25522,3 +25522,9 @@ msgstr "تجاوز ميزانية فئة التكلفة"
 #: code:addons/jakh_operations/models/cost_control.py:0
 msgid "Review the highlighted cost types even when the overall forecast variance is positive."
 msgstr "راجع فئات التكلفة المميزة حتى عندما يكون فرق التوقع الإجمالي موجباً."
+
+#. module: jakh_operations
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_form
+msgid "The approved final-cost forecast is below posted actual cost. Review the forecast before relying on the reported margin."
+msgstr "توقع التكلفة النهائية المعتمد أقل من التكلفة الفعلية المرحلة. راجع التوقع قبل الاعتماد على الهامش المعروض."

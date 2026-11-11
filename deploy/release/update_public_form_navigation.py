@@ -41,6 +41,11 @@ RELEASE='jakh-demo-20261110-r23'
 VERSIONS={'jakh_operations':'20.0.6.22.0','jakh_estimate':'20.0.2.7.0','jakh_workflow':'20.0.2.11.0',
           'jakh_core':'20.0.2.27.0','jakh_resources':'20.0.1.19.0'}
 SHOWCASE='scripts/complete_demo_showcase.py'
+RELEASE_DIR_PREFIX='public-r23-live-'
+ROLLBACK_PARENTS=('jakh-demo-r19-live','jakh-demo-r20-live','jakh-demo-r21-live')
+ENRICH_DEMO=True
+AFTER_UPGRADE_CHECK=''
+CONTROL_ARCHIVE='r23-control.tar.gz'
 FILES=(
  'addons/jakh_operations/views/forecast_reconciliation_views.xml',
  'addons/jakh_operations/views/project_control_views.xml',
@@ -327,6 +332,9 @@ def upgrade_checked(db,user,config,data,socket_dir=None,name=None):
         raise
     R.phase('existing menu actions preserved for %d internal users' % len(visible_before))
     forms=C.marker_json(cli(R.IMAGE,config,data,FORM_CHECK,socket_dir=socket_dir),'FORM_NAV_JSON:')
+    if not ENRICH_DEMO:
+        acceptance=C.marker_json(cli(R.IMAGE,config,data,AFTER_UPGRADE_CHECK,socket_dir=socket_dir),'ERP_REVIEW_JSON:') if AFTER_UPGRADE_CHECK else {}
+        return {**forms,'internal_users_checked':len(visible_before),'existing_user_action_scope_preserved':True,'acceptance':acceptance,'demo_enrichment_applied':False}
     # The authorized demo enrichment is separate from module migrations: the
     # strict original-data/menu check above must pass first. Its own financial,
     # identity, provenance, single-client and zero-email guards remain mandatory.
@@ -370,19 +378,19 @@ def main():
     lock=open('/var/lib/jakh-demo-reset/reset.lock','a');fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     home=Path(pwd.getpwnam('jame17291').pw_dir)/'.jakh-releases'
     if args.rollback:
-        if not re.fullmatch('public-r23-live-[a-f0-9]{12}',args.rollback):raise RuntimeError('Exact interrupted release folder required')
+        if not re.fullmatch(re.escape(RELEASE_DIR_PREFIX)+'[a-f0-9]{12}',args.rollback):raise RuntimeError('Exact interrupted release folder required')
         root=home/args.rollback;R.WORK=root
         state=json.loads((root/'state.private.json').read_text())
         OLD=state['parent_app'];BASE=state['parent_image']
-        if OLD not in ('jakh-demo-r19-live','jakh-demo-r20-live','jakh-demo-r21-live') or R.inspect(OLD)['Image']!=BASE:raise RuntimeError('Recorded rollback parent differs')
+        if OLD not in ROLLBACK_PARENTS or R.inspect(OLD)['Image']!=BASE:raise RuntimeError('Recorded rollback parent differs')
         configure(state['image']);P.rollback(root,state)
         for name,active in state['timers'].items():
             if active:R.run('systemctl','start',name)
         print(json.dumps({'rollback_passed':True,'restored_release':state['parent_release']}));return
-    if P.exists(APP):raise RuntimeError('R22 already exists; inspect its receipt instead of rerunning')
+    if P.exists(APP):raise RuntimeError('Target release already exists; inspect its receipt instead of rerunning')
     OLD,BASE,parent_release,parent_versions=select_parent(home)
     source=Path(__file__).resolve().parents[2]
-    root=home/('public-r23-live-'+uuid.uuid4().hex[:12]);root.mkdir(mode=0o700);R.WORK=root
+    root=home/(RELEASE_DIR_PREFIX+uuid.uuid4().hex[:12]);root.mkdir(mode=0o700);R.WORK=root
     R.phase('form/navigation release journal '+str(root))
     old=R.inspect(OLD);db=R.inspect(R.DB)
     if old['Image']!=BASE or not old['State']['Running'] or db['Image']!=R.PG_IMAGE or not db['State']['Running']:
@@ -482,7 +490,7 @@ def main():
         backup.backup(backup.load_config());backup.verify(backup.load_config())
         reset.private_write(reset.STATE/'golden.json',json.dumps({'stamp':stamp,'bucket':destination,'erp':{'app':APP,'image':image,'release':RELEASE}})+'\n')
         reset.receipt('golden',{'stamp':stamp,'bucket':destination,'erp':{'app':APP,'image':image,'release':RELEASE},'source':'authorized form/navigation update','cloud_readback_verified':True})
-        state['new_controls']=P.control_archive(root,{'serving.conf':config,'facts.json':nf,'launcher.py':root/'public_r19_launcher.py','pdf-token':root/'pdf-token'},bucket,'r23-control.tar.gz')
+        state['new_controls']=P.control_archive(root,{'serving.conf':config,'facts.json':nf,'launcher.py':root/'public_r19_launcher.py','pdf-token':root/'pdf-token'},bucket,CONTROL_ARCHIVE)
         R.run('docker','rm',APP)
         R.run(*P.app_args(root,config,nf,R.VOLUMES['data'],P.DB_NET,P.DB_IP,APP,1))
         R.run('docker','network','connect',P.PDF_NET,APP);P.wait_app(APP)
@@ -497,7 +505,7 @@ def main():
         R.run('docker','update','--restart','unless-stopped',APP)
         state.update(committed=True,nightly_golden=stamp,nightly_restore_verified=True,daily_backup_restore_verified=True,
                      native_performance_guard=performance,preflight=preflight,live_forms=live_forms,restored_forms=restored_forms,
-                     governed_pdfs=pdfs,studio_and_original_financial_facts_preserved=True,explicit_demo_enrichment_applied=True,website_ops_unchanged=True,browser_acceptance_completed=False)
+                     governed_pdfs=pdfs,studio_and_original_financial_facts_preserved=True,explicit_demo_enrichment_applied=ENRICH_DEMO,website_ops_unchanged=True,browser_acceptance_completed=False)
         P.save(root/'state.private.json',state)
     except BaseException:
         R.phase('update stopped; restore the accepted parent when required')
@@ -516,7 +524,7 @@ def main():
     if (root/'preflight-before').exists():shutil.rmtree(root/'preflight-before')  # Already cloud verified; final matched pair retained.
     output={'stage':'public-form-navigation-update','passed':True,'release':RELEASE,'image':image,'source':args.source,
             'demo_completion_tool_sha256':R.digest(Path(__file__).resolve().parents[2]/SHOWCASE),'preflight':preflight,'live_forms':live_forms,'governed_pdfs':pdfs,'native_performance_guard':performance,
-            'studio_and_original_financial_facts_preserved':True,'explicit_demo_enrichment_applied':True,'nightly_golden':stamp,'nightly_restore_verified':True,'daily_backup_restore_verified':True,
+            'studio_and_original_financial_facts_preserved':True,'explicit_demo_enrichment_applied':ENRICH_DEMO,'nightly_golden':stamp,'nightly_restore_verified':True,'daily_backup_restore_verified':True,
             'timers_active':True,'website_ops_unchanged':True,'previous_release_rollback_retained':True,'browser_acceptance_completed':False,'receipt_directory':str(root)}
     P.save(root/'public-result.private.json',output);R.verify_cloud(root/'public-result.private.json',bucket+'public-result.private.json')
     print(json.dumps(output,indent=2),flush=True)

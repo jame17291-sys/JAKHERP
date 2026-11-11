@@ -48,11 +48,11 @@ class CrmLead(models.Model):
         company = self.company_id or self.env.company
         estimate = self.env['jakh.estimate'].create({'title': self.name, 'company_id': company.id, 'partner_id': self.partner_id.id, 'opportunity_id': self.id, 'currency_id': company.currency_id.id})
         # Native expected_revenue and original source currency/amount are never relabelled.
-        return {'type': 'ir.actions.act_window', 'name': _('Construction estimate'), 'res_model': 'jakh.estimate', 'res_id': estimate.id, 'view_mode': 'form', 'target': 'current'}
+        return {'type': 'ir.actions.act_window', 'name': _('Construction estimate'), 'res_model': 'jakh.estimate', 'res_id': estimate.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current'}
 
     def action_jakh_estimates(self):
         self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'name': _('Construction estimates'), 'res_model': 'jakh.estimate', 'view_mode': 'list,form', 'domain': [('opportunity_id', '=', self.id)], 'context': {'default_opportunity_id': self.id, 'default_partner_id': self.partner_id.id, 'default_title': self.name}}
+        return {'type': 'ir.actions.act_window', 'name': _('Construction estimates'), 'res_model': 'jakh.estimate', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': [('opportunity_id', '=', self.id)], 'context': {'default_opportunity_id': self.id, 'default_partner_id': self.partner_id.id, 'default_title': self.name}}
 
     def _jakh_linked_domain(self, model):
         self.ensure_one()
@@ -81,9 +81,9 @@ class CrmLead(models.Model):
         target.check_access('read')
         records = target.search(domain, limit=2)
         action = {'type': 'ir.actions.act_window', 'name': title, 'res_model': model,
-                  'view_mode': 'list,form', 'domain': domain, 'context': {'create': False}, 'target': 'current'}
+                  'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': domain, 'context': {'create': False}, 'target': 'current'}
         if len(records) == 1:
-            action.update(view_mode='form', res_id=records.id)
+            action.update(view_mode='form', views=[(False, 'form')], res_id=records.id)
         return action
 
     def action_jakh_linked_contracts(self):

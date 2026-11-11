@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Client, Consultant and Subcontractor Portals',
-    'version': '20.0.2.0.0',
+    'version': '20.0.2.0.1',
     'summary': 'Owners follow their projects and answer certificates and variations; the Engineer answers RFIs, '
                'codes submittals and verifies NCRs; subcontractors apply for payment online',
     'author': 'JAKH', 'license': 'LGPL-3',

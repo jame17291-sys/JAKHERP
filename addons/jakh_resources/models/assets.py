@@ -184,7 +184,7 @@ class FixedAsset(models.Model):
         self.ensure_one()
         require_role(self.env, FINANCE)
         return {'type': 'ir.actions.act_window', 'name': self.env._('Dispose of an asset'), 'res_model': 'jakh.fixed.asset.disposal',
-                'view_mode': 'form', 'target': 'new', 'context': {'default_asset_id': self.id}}
+                'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new', 'context': {'default_asset_id': self.id}}
 
     def _jakh_check_posting(self, move):
         """A depreciation entry posts only as it was prepared."""
@@ -311,7 +311,7 @@ class FixedAssetDisposal(models.TransientModel):
     def action_prepare(self):
         self.ensure_one()
         move = self.asset_id._jakh_prepare_disposal(self)
-        return {'type': 'ir.actions.act_window', 'res_model': 'account.move', 'res_id': move.id, 'view_mode': 'form'}
+        return {'type': 'ir.actions.act_window', 'res_model': 'account.move', 'res_id': move.id, 'view_mode': 'form', 'views': [(False, 'form')]}
 
 
 class AccountMove(models.Model):
@@ -360,4 +360,4 @@ class MaintenanceEquipment(models.Model):
 
     def action_jakh_asset(self):
         self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.fixed.asset', 'res_id': self.jakh_asset_id.id, 'view_mode': 'form'}
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.fixed.asset', 'res_id': self.jakh_asset_id.id, 'view_mode': 'form', 'views': [(False, 'form')]}

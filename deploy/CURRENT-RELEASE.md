@@ -1,5 +1,14 @@
 ## Current checkpoint — 11 November 2026 audit
 
+**R24 systemic correction candidate:** the owner subsequently confirmed the full
+R23 image `sha256:7e30bbb9a47a537d83b628abb234951ca27d2d3b302c161b3c519d0e9d6c9907`
+and its successful receipt, with 3.5 GB free. Read
+`handover/whole-erp-review-2026-11-11/README.md` for the combined nine-addon
+candidate and all 33 tracked requests. It is not live yet. Use its new
+`run_public_erp_review.sh` entry point; the completed R23 entry point is not a
+corrective deployment. Demo-data/service requirements still marked open must
+not be inferred complete from the R24 source or preflight.
+
 **Workflow navigation defect:** a later owner report and fresh browser check
 confirmed six of eight Project → Workflow cards fail with an incomplete-action
 client error. The shared widget correction is tested in source only; see

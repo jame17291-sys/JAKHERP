@@ -218,7 +218,7 @@ class Users(models.Model):
         self.check_access('read')
         wizard = self.env['jakh.access.setup'].create({'target_user_id': self.id})
         return {'type': 'ir.actions.act_window', 'name': self.env._('Manage Employee Access'),
-                'res_model': wizard._name, 'res_id': wizard.id, 'view_mode': 'form', 'target': 'new'}
+                'res_model': wizard._name, 'res_id': wizard.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
 
 
 class AccessGroups(models.Model):
@@ -449,7 +449,7 @@ class AccessSetup(models.TransientModel):
 
     def _reopen(self):
         return {'type': 'ir.actions.act_window', 'name': self.env._('Manage Employee Access'),
-                'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'new'}
+                'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
 
     def action_apply(self):
         self.ensure_one()

@@ -112,7 +112,7 @@ class ReportDelivery(models.Model):
         self.check_access('read')
         if self.report_type not in CUSTOM_TYPES:
             return super().action_open_report()
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'target': 'current'}
+        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current'}
 
 
 class ReportInbox(models.Model):

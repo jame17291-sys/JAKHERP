@@ -105,7 +105,7 @@ class CrmLead(models.Model):
             return self.action_jakh_estimates()
         if key == 'boq':
             return self.action_jakh_new_estimate()
-        return {'type': 'ir.actions.act_window', 'res_model': 'crm.lead', 'res_id': self.id, 'view_mode': 'form', 'target': 'current'}
+        return {'type': 'ir.actions.act_window', 'res_model': 'crm.lead', 'res_id': self.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current'}
 
 
 def _journey(steps):

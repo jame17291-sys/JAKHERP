@@ -273,7 +273,7 @@ class MaterialRequest(models.Model):
         if not issues:
             raise UserError(_('Complete an original site issue before requesting its material return.'))
         return {'type': 'ir.actions.act_window', 'name': _('Material return'), 'res_model': 'jakh.material.return',
-                'view_mode': 'form', 'context': {'default_issue_move_id': issues[-1].id}}
+                'view_mode': 'form', 'views': [(False, 'form')], 'context': {'default_issue_move_id': issues[-1].id}}
 
     def action_cancel(self):
         require_role(self.env, ['group_manager', 'group_project_manager'])

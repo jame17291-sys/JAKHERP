@@ -2,6 +2,7 @@
 import ast
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 
 from lxml import html
@@ -19,6 +20,8 @@ def renderer():
 
 
 class Currency:
+    env = SimpleNamespace(_=lambda text: text)
+
     def compare_amounts(self, left, right):
         rounded = lambda value: Decimal(str(value)).quantize(Decimal('.01'), rounding=ROUND_HALF_UP)
         return (rounded(left) > rounded(right)) - (rounded(left) < rounded(right))

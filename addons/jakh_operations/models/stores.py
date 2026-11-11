@@ -132,7 +132,7 @@ class Project(models.Model):
         self.ensure_one()
         if not self.jakh_warehouse_id:
             raise UserError(_('Create the site store first.'))
-        return {'type': 'ir.actions.act_window', 'res_model': 'stock.quant', 'view_mode': 'list', 'name': _('Stock in %s', self.jakh_warehouse_id.name),
+        return {'type': 'ir.actions.act_window', 'res_model': 'stock.quant', 'view_mode': 'list', 'views': [(False, 'list')], 'name': _('Stock in %s', self.jakh_warehouse_id.name),
                 'domain': [('location_id', 'child_of', self.jakh_warehouse_id.view_location_id.id), ('location_id.usage', '=', 'internal'),
                            ('location_id.jakh_returnable_project_id', '=', False)]}
 
@@ -295,7 +295,7 @@ class MaterialRequestBatch(models.Model):
 
     def action_open_requests(self):
         self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.material.request', 'view_mode': 'list,form',
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.material.request', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')],
                 'name': _('Material requests of %s', self.name), 'domain': [('batch_id', '=', self.id)]}
 
 

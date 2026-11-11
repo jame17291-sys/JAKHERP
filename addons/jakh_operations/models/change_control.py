@@ -134,7 +134,7 @@ class ChangeEvent(models.Model):
                    'default_basis': self.basis, 'default_reference': self.reference, 'default_description': self.description,
                    'default_time_requested_days': self.time_requested_days if variation_type == 'owner' else 0,
                    'default_adjust_budget': variation_type == 'owner' and self.scope == 'out'}
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.project.variation', 'view_mode': 'form', 'target': 'current',
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.project.variation', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current',
                 'name': _('New variation'), 'context': context}
 
     def action_new_owner_variation(self):
@@ -145,7 +145,7 @@ class ChangeEvent(models.Model):
 
     def action_open_variations(self):
         self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.project.variation', 'view_mode': 'list,form',
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.project.variation', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')],
                 'name': _('Variations of %s', self.name), 'domain': [('change_event_id', '=', self.id)],
                 'context': {'default_change_event_id': self.id, 'default_project_id': self.project_id.id}}
 

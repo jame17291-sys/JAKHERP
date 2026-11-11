@@ -509,7 +509,7 @@ class ScheduleImport(models.Model):
 
     def action_open_activities(self):
         self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.schedule.activity', 'view_mode': 'list,form', 'name': _('Schedule activities'),
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.schedule.activity', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'name': _('Schedule activities'),
                 'domain': [('import_id', '=', self.id)]}
 
 
@@ -532,12 +532,12 @@ class Project(models.Model):
 
     def action_jakh_schedule(self):
         self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.schedule.activity', 'view_mode': 'list,form', 'name': _('Schedule of %s', self.name),
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.schedule.activity', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'name': _('Schedule of %s', self.name),
                 'domain': [('project_id', '=', self.id)], 'context': {'search_default_group_wbs': 1}}
 
     def action_jakh_import_schedule(self):
         self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.schedule.import', 'view_mode': 'form', 'name': _('Import schedule'),
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.schedule.import', 'view_mode': 'form', 'views': [(False, 'form')], 'name': _('Import schedule'),
                 'context': {'default_project_id': self.id}}
 
     def _jakh_msp_xml(self):

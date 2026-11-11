@@ -669,7 +669,7 @@ class ConstructionReport(models.TransientModel):
         self.ensure_one(); self.check_access('read')
         receipts = self.env['jakh.construction.control']._collections(self.project_id, self.as_of_date)
         return {'type': 'ir.actions.act_window', 'name': self.env._('Matched posted payment sources'),
-                'res_model': 'account.move', 'view_mode': 'list,form',
+                'res_model': 'account.move', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')],
                 'domain': [('id', 'in', receipts['payment_move_ids'])],
                 'context': {'search_disable_custom_filters': True}}
 
@@ -879,7 +879,7 @@ class ConstructionReportLine(models.TransientModel):
                   ('contract_line_id', '=', self.contract_line_id.id or False),
                   ('location_id', '=', self.location_id.id or False), ('discipline_id', '=', self.discipline_id.id or False)]
         return {'type': 'ir.actions.act_window', 'name': self.env._('Contributing project facts'),
-                'res_model': 'jakh.project.control.entry', 'view_mode': 'list,form', 'domain': domain,
+                'res_model': 'jakh.project.control.entry', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': domain,
                 'context': {'search_disable_custom_filters': True}}
 
 

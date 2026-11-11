@@ -3,8 +3,8 @@
   <record id="view_crm_lead_tender" model="ir.ui.view"><field name="name">crm.lead.jakh.tender</field><field name="model">crm.lead</field><field name="inherit_id" ref="crm.crm_lead_view_form"/>
     <field name="arch" type="xml">
       <xpath expr="//header" position="inside">
-        <button name="action_jakh_bid" type="object" string="Decide to bid" invisible="type != 'opportunity' or jakh_bid_decision != 'undecided'" groups="jakh_core.group_estimator,jakh_core.group_manager"/>
-        <button name="action_jakh_no_bid" type="object" string="Decide not to bid" invisible="type != 'opportunity' or jakh_bid_decision != 'undecided'" groups="jakh_core.group_estimator,jakh_core.group_manager"/>
+        <button name="action_jakh_bid" type="object" string="Decide to bid" invisible="type != 'opportunity' or jakh_bid_decision != 'undecided' or probability == 100 or jakh_tender_status in ('won', 'lost', 'no_bid')" groups="jakh_core.group_estimator,jakh_core.group_manager"/>
+        <button name="action_jakh_no_bid" type="object" string="Decide not to bid" invisible="type != 'opportunity' or jakh_bid_decision != 'undecided' or probability == 100 or jakh_tender_status in ('won', 'lost', 'no_bid')" groups="jakh_core.group_estimator,jakh_core.group_manager"/>
         <button name="action_jakh_tender_submitted" type="object" string="Tender submitted" invisible="not jakh_is_tender or jakh_tender_status not in ('invitation', 'estimating')"/>
         <button name="action_jakh_tender_won" type="object" string="Tender won" invisible="not jakh_is_tender or jakh_tender_status != 'submitted'"/>
         <button name="action_jakh_tender_lost" type="object" string="Tender lost" invisible="not jakh_is_tender or jakh_tender_status != 'submitted'"/>

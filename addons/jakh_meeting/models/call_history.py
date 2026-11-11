@@ -58,7 +58,7 @@ class DiscussCallHistory(models.Model):
         self.ensure_one()
         self.env['mail.call.artifact']._jakh_check_admin()
         return {
-            'type': 'ir.actions.act_window', 'res_model': 'jakh.meeting.recording.hold', 'view_mode': 'form',
+            'type': 'ir.actions.act_window', 'res_model': 'jakh.meeting.recording.hold', 'view_mode': 'form', 'views': [(False, 'form')],
             'target': 'new', 'name': self.env._('Place recordings on legal hold'),
             'context': {'default_call_history_id': self.id},
         }

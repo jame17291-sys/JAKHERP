@@ -179,7 +179,7 @@ class ProjectParty(models.Model):
     def action_invite(self):
         self.ensure_one()
         require_inviter(self.env, self.project_id)
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.external.access', 'view_mode': 'form', 'target': 'new',
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.external.access', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new',
                 'name': _('Give portal access'),
                 'context': {'default_project_id': self.project_id.id, 'default_party_id': self.id}}
 
@@ -376,7 +376,7 @@ class PartyMember(models.Model):
     def action_revoke(self):
         self.ensure_one()
         require_inviter(self.env, self.project_id)
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.member.revoke', 'view_mode': 'form', 'target': 'new',
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.member.revoke', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new',
                 'name': _('Revoke portal access'), 'context': {'default_member_id': self.id}}
 
     def action_approve_signatory(self):

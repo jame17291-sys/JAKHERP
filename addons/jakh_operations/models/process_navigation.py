@@ -30,7 +30,7 @@ def _action(source, model, title, domain, financial=False):
         raise AccessError(source.env._('Financial navigation requires the JAKH Financial Data role.'))
     source.env[model].check_access('read')
     return {'type': 'ir.actions.act_window', 'name': title, 'res_model': model,
-            'view_mode': 'list,form', 'domain': scoped,
+            'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': scoped,
             'context': {'create': False}, 'target': 'current'}
 
 

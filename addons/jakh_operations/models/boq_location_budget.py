@@ -274,5 +274,5 @@ class ContractLineAllocationNavigation(models.Model):
         self.ensure_one(); self.check_access('read')
         require_role(self.env, _ALLOCATION_ROLES)
         return {'type': 'ir.actions.act_window', 'name': self.env._('BOQ building allocations'),
-                'res_model': 'jakh.boq.location.budget', 'view_mode': 'list,form',
+                'res_model': 'jakh.boq.location.budget', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')],
                 'domain': [('contract_line_id', '=', self.id)], 'context': {'default_contract_line_id': self.id}}

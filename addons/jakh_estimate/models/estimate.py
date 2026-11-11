@@ -40,7 +40,7 @@ def _has_role(env, groups):
 
 
 def _window(model, record_id, title):
-    return {'type': 'ir.actions.act_window', 'name': title, 'res_model': model, 'res_id': record_id, 'view_mode': 'form', 'target': 'current'}
+    return {'type': 'ir.actions.act_window', 'name': title, 'res_model': model, 'res_id': record_id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current'}
 
 
 def _validate_numbers(env, values, limits):
@@ -554,11 +554,11 @@ class JakhEstimate(models.Model):
 
     def action_open_versions(self):
         self.ensure_one()
-        return {'type': 'ir.actions.act_window', 'name': _('Study versions'), 'res_model': 'jakh.estimate.version', 'view_mode': 'list,form', 'domain': [('estimate_id', '=', self.id)], 'context': {'create': False}}
+        return {'type': 'ir.actions.act_window', 'name': _('Study versions'), 'res_model': 'jakh.estimate.version', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': [('estimate_id', '=', self.id)], 'context': {'create': False}}
 
     def action_boq_intake(self):
         self.ensure_one(); self._ensure_mutable()
-        return {'type': 'ir.actions.act_window', 'name': _('Reviewed BOQ intake'), 'res_model': 'jakh.boq.import.batch', 'view_mode': 'form', 'target': 'current', 'context': {'default_estimate_id': self.id}}
+        return {'type': 'ir.actions.act_window', 'name': _('Reviewed BOQ intake'), 'res_model': 'jakh.boq.import.batch', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current', 'context': {'default_estimate_id': self.id}}
 
     def action_open_quotation(self):
         self.ensure_one()

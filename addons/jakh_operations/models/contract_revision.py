@@ -91,7 +91,7 @@ class ContractCurrentBOQ(models.Model):
         if self.state != 'active':
             raise UserError(_('Create post-award BOQ revisions against an active contract.'))
         return {'type': 'ir.actions.act_window', 'name': _('BOQ revision'),
-                'res_model': 'jakh.contract.boq.revision', 'view_mode': 'form',
+                'res_model': 'jakh.contract.boq.revision', 'view_mode': 'form', 'views': [(False, 'form')],
                 'context': {'default_contract_id': self.id}}
 
     def action_current_boq(self):

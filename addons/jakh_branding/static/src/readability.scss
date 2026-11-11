@@ -8,12 +8,12 @@ body.o_web_client.jakh-sidebar-enabled {
     .jakh_sidebar { background: #fff; color: #576f78; border-inline-end-color: #e1e8eb; }
     .jakh_sidebar_brand { color: #1d6258; padding-block: 27px 23px; strong { font-size: 20px; letter-spacing: -.6px; } small { color: #82979d; font-size: 11px; } a, button { color: #567e77; } }
     .jakh_sidebar_section_label { color: #8c9fa5; font-size: 10px; letter-spacing: 1.1px; margin-top: 9px; }
-    .jakh_sidebar_link { color: #5a727a; border-radius: 9px; min-height: 42px; margin-block: 2px; font-size: 13px; font-weight: 500; .oi { color: #90a5ab; font-size: 19px; }
+    .jakh_sidebar_link { color: #5a727a; border-radius: 9px; min-height: 42px; margin-block: 2px; font-size: 14px; font-weight: 500; .oi { color: #90a5ab; font-size: 19px; }
         &:hover { background: #f2f7f5; color: #24695d; }
         &.is-active { color: #1d6b5b; border-inline-start-color: #3b8c78; background: #e8f3ee; font-weight: 650; .oi { color: #3b8c78; } }
         &.is-ancestor { color: #2f6c60; > .oi { color: #5b9c8d; } }
     }
-    .jakh_sidebar_children { border-color: #e3ece8; .jakh_sidebar_link { font-size: 12px; min-height: 37px; } }
+    .jakh_sidebar_children { border-color: #e3ece8; .jakh_sidebar_link { font-size: 14px; min-height: 37px; } }
     .jakh_sidebar_footer { color: #8a9ea5; border-color: #e9eef0; font-size: 10px; a { color: #63877f; } }
     .o_main_navbar { box-shadow: 0 1px 0 #edf1f2; padding-inline: 22px; }
     .o_control_panel { padding: 17px 24px 15px; border-bottom: 1px solid #e2eaed; gap: 12px;
@@ -24,8 +24,8 @@ body.o_web_client.jakh-sidebar-enabled {
     .btn-primary { box-shadow: 0 2px 4px rgba(26, 86, 74, .08); }
     .o_content .o_list_renderer { background: #f4f7f8; padding: 16px 20px;
         .o_list_table { background: white; border: 1px solid #e0e8eb; border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
-        .o_list_table thead th { background: #f6f9fa; font-size: 12px; font-weight: 600; color: #617b84; padding-block: 14px; border-bottom: 1px solid #e5edef; }
-        .o_data_row td { padding-block: 14px; border-bottom: 1px solid #eef3f4; font-size: 13px; vertical-align: middle; }
+        .o_list_table thead th { background: #f6f9fa; font-size: 14px; font-weight: 600; color: #617b84; padding-block: 10px; border-bottom: 1px solid #e5edef; }
+        .o_data_row td { padding-block: 10px; border-bottom: 1px solid #eef3f4; font-size: 15px; vertical-align: middle; }
         .o_data_row:hover td { background: #f4f9f6; }
         .o_data_row .o_field_monetary, .o_data_row .o_list_number { font-variant-numeric: tabular-nums; white-space: nowrap; }
         tfoot td { background: #eef6f2; color: #346e60; padding-block: 13px; font-variant-numeric: tabular-nums; }
@@ -101,5 +101,5 @@ body.o_web_client.jakh-sidebar-enabled {
     .o_form_view .alert-warning { color: #765015; background: #fff8e9; border-color: #e7c986; border-inline-start-color: #aa741e; }
     .o_form_view .alert-info { color: #255765; background: #eef7fa; border-color: #bad9e2; }
     .o_form_view .o_horizontal_separator { font-size: 14px; font-weight: 650; padding-block: 10px; border-bottom: 1px solid #dce7e4; }
-    .o_form_view .o_form_label { color: #49646c; font-size: 13px; }
+    .o_form_view .o_form_label { color: #49646c; font-size: 14px; }
 }

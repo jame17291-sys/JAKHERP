@@ -112,7 +112,7 @@ class ApprovalRule(models.Model):
                 continue
             for values in rules:
                 created |= self.create({**values, 'document_model': name, 'company_id': self.env.company.id})
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'view_mode': 'list,form', 'name': self.env._('Approval rules'),
+        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'name': self.env._('Approval rules'),
                 'domain': [('company_id', '=', self.env.company.id)]}
 
     @api.model

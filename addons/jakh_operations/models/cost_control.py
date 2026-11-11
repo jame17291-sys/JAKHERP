@@ -26,7 +26,7 @@ def _cost_breakdown_row(name, values, currency):
     over_budget = currency.compare_amounts(remaining, 0) < 0 if currency else remaining < 0
     fmt = currency.format if currency else str
     amount = Markup('<strong class="text-danger">%s</strong><br/><span class="text-danger">%s</span>') % (
-        fmt(remaining), _('Over budget')) if over_budget else escape(fmt(remaining))
+        fmt(remaining), currency.env._('Over budget') if currency else _('Over budget')) if over_budget else escape(fmt(remaining))
     return Markup('<tr class="%s"><th scope="row">%s</th>%s<td class="text-end">%s</td></tr>') % (
         'table-danger' if over_budget else '', escape(name),
         Markup('').join(Markup('<td class="text-end">%s</td>') % fmt(value) for value in values), amount), over_budget

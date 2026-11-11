@@ -49,10 +49,10 @@ class Project(models.Model):
         self.ensure_one()
         if key == 'tender' and self.sudo().jakh_estimate_id.opportunity_id:
             return {'type': 'ir.actions.act_window', 'res_model': 'crm.lead', 'res_id': self.sudo().jakh_estimate_id.opportunity_id.id,
-                    'view_mode': 'form', 'target': 'current'}
+                    'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current'}
         if key in ('tender', 'estimate') and self.sudo().jakh_estimate_id:
             return {'type': 'ir.actions.act_window', 'res_model': 'jakh.estimate', 'res_id': self.sudo().jakh_estimate_id.id,
-                    'view_mode': 'form', 'target': 'current'}
+                    'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current'}
         method = {'contract': 'action_jakh_process_contracts', 'budget': 'action_jakh_process_wbs',
                   'procurement': 'action_jakh_process_requests', 'progress': 'action_jakh_process_certificates'}.get(key)
         if method:

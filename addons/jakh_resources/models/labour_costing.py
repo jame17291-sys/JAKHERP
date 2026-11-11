@@ -165,7 +165,7 @@ class LabourCharge(models.TransientModel):
             feeds |= feed
         if not feeds:
             raise UserError('\n'.join(held))
-        action = {'type': 'ir.actions.act_window', 'res_model': Feed._name, 'view_mode': 'list,form', 'name': _('Labour charged'),
+        action = {'type': 'ir.actions.act_window', 'res_model': Feed._name, 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'name': _('Labour charged'),
                   'domain': [('id', 'in', feeds.ids)]}
         if not held:
             return action

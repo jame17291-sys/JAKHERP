@@ -1,0 +1,122 @@
+"""Systemic-review release keeps the existing recovery and identity boundaries."""
+import ast
+import importlib.util
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import re
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'deploy/release'))
+spec = importlib.util.spec_from_file_location('erp_review_candidate', ROOT / 'deploy/release/update_public_erp_review.py')
+M = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(M)
+
+
+class PublicErpReview(unittest.TestCase):
+    def test_only_the_verified_completed_r23_parent_is_accepted(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory).resolve()
+            folder = home / M.PARENT_DIRECTORY
+            folder.mkdir(mode=0o700)
+            state = {'committed': True, 'source': M.PARENT_SOURCE, 'image': M.PARENT_IMAGE}
+            receipt = {'passed': True, 'source': M.PARENT_SOURCE, 'image': M.PARENT_IMAGE, 'release': M.PARENT_RELEASE}
+            (folder / 'state.private.json').write_text(json.dumps(state))
+            (folder / 'public-result.private.json').write_text(json.dumps(receipt))
+            info = {'Image': M.PARENT_IMAGE, 'State': {'Running': True},
+                    'Config': {'Labels': {'jakh.public-release': M.PARENT_DIRECTORY}}}
+            with patch.object(M.U.P, 'exists', return_value=True), patch.object(M.U.R, 'inspect', return_value=info):
+                self.assertEqual(M.select_parent(home)[:3], (M.PARENT_APP, M.PARENT_IMAGE, M.PARENT_RELEASE))
+                for key, value in [('passed', False), ('source', 'a' * 40), ('image', 'sha256:' + 'a' * 64)]:
+                    (folder / 'public-result.private.json').write_text(json.dumps({**receipt, key: value}))
+                    with self.subTest(key=key), self.assertRaises(RuntimeError):
+                        M.select_parent(home)
+                (folder / 'public-result.private.json').write_text(json.dumps(receipt))
+                (folder / 'state.private.json').write_text(json.dumps({**state, 'committed': False}))
+                with self.assertRaises(RuntimeError):
+                    M.select_parent(home)
+            with patch.object(M.U.P, 'exists', return_value=False), self.assertRaises(RuntimeError):
+                M.select_parent(home)
+
+    def test_scoped_guard_matches_parent_recipe_and_preserves_security_pins(self):
+        original = (ROOT / 'deploy/release/public_r19_launcher.py').read_text()
+        self.assertEqual(M.derive_guard(original, M.PARENT_IMAGE, M.PARENT_RELEASE, M.PARENT_VERSIONS),
+                         M.U.derive_guard(original, M.PARENT_IMAGE, M.PARENT_RELEASE, M.PARENT_VERSIONS))
+        derived = M.derive_guard(original, 'sha256:' + 'a' * 64, 'jakh-demo-20261111-r24', M.VERSIONS)
+        scope = {}
+        exec(compile(derived, '<derived>', 'exec'), scope)
+        self.assertEqual(scope['VERSIONS'], {**M.U.P.guard.VERSIONS, **M.VERSIONS})
+        self.assertEqual(scope['ENTRY_SHA256'], M.U.P.guard.ENTRY_SHA256)
+        self.assertIn('Private preview/probe accounts cannot be promoted', derived)
+
+    def test_overlay_includes_cross_module_action_sources_and_both_pending_fixes(self):
+        required = {'addons/jakh_core/static/src/journey.js', 'addons/jakh_operations/models/cost_control.py',
+                    'addons/jakh_operations/models/process_navigation.py', 'addons/jakh_branding/static/src/readability.scss',
+                    'addons/jakh_operations/static/src/project_workspace.scss', 'addons/jakh_operations/views/cost_snapshot_views.xml'}
+        self.assertTrue(required.issubset(M.FILES))
+        self.assertEqual(len(M.FILES), len(set(M.FILES)))
+        self.assertEqual({Path(path).parts[1] for path in M.FILES}, set(M.VERSIONS))
+        for name in M.FILES:
+            self.assertTrue((ROOT / name).is_file(), name)
+            self.assertNotIn('/security/', name)
+            self.assertNotIn('/migrations/', name)
+
+    def test_acceptance_checks_real_owner_forms_actions_alerts_and_rolls_back(self):
+        ast.parse(M.ACCEPTANCE)
+        self.assertIn("('en_US','ar_001')", M.ACCEPTANCE)
+        self.assertIn("project.action_jakh_journey(step['key'])", M.ACCEPTANCE)
+        self.assertIn('target.browse(action[\'res_id\']).check_access(\'read\')', M.ACCEPTANCE)
+        self.assertIn('env.cr.rollback()', M.ACCEPTANCE)
+        self.assertNotIn('.commit(', M.ACCEPTANCE)
+        self.assertNotIn('.sudo(', M.ACCEPTANCE)
+
+    def test_shared_controller_defaults_preserve_historical_r23_and_new_identity_hooks(self):
+        self.assertTrue(M.U.ENRICH_DEMO)
+        self.assertEqual(M.U.RELEASE_DIR_PREFIX, 'public-r23-live-')
+        source = (ROOT / 'deploy/release/update_public_form_navigation.py').read_text()
+        self.assertIn("home/(RELEASE_DIR_PREFIX+uuid.uuid4().hex[:12])", source)
+        self.assertIn('if not ENRICH_DEMO:', source)
+        self.assertIn('studio_and_original_financial_facts_preserved=True', source)
+
+    def test_transport_checks_every_archived_dependency_once_and_launches_new_controller(self):
+        script = (ROOT / 'deploy/release/run_public_erp_review.sh').read_text()
+        archived = re.findall(r'^  ((?:addons|deploy|scripts)/[^\s]+)', script, re.M)
+        pins = re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^\"]+)"', script)
+        self.assertEqual(len(pins), len(set(path for _, path in pins)))
+        self.assertEqual(set(archived), {path for _, path in pins})
+        self.assertTrue(set(M.FILES).issubset(archived))
+        for digest, name in pins:
+            self.assertEqual(digest, hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), name)
+        start = script.index('    printf "%s  %s\\n"')
+        end = script.index('| sha256sum --check -', start) + len('| sha256sum --check -')
+        result = subprocess.run(['bash', '-euo', 'pipefail', '-c', script[start:end]],
+                                env={**os.environ, 'JAKH_FORM_TOOLS': str(ROOT)}, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(len(result.stdout.splitlines()), len(pins))
+        self.assertIn('/usr/bin/python3 -B "$JAKH_FORM_TOOLS/deploy/release/update_public_erp_review.py"', script)
+        self.assertIn('StandardOutput=journal', script)
+        self.assertIn('--after-cursor', script)
+
+    def test_transport_preserves_ref_and_remote_shell_syntax(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            capture = root / 'arguments.json'
+            (root / 'git').write_text('#!/bin/sh\nexit 0\n')
+            (root / 'git').chmod(0o755)
+            (root / 'gcloud').write_text('#!' + sys.executable + '\nimport json,sys,os\nopen(os.environ["JAKH_CAPTURE"],"w").write(json.dumps(sys.argv[1:]))\n')
+            (root / 'gcloud').chmod(0o755)
+            ref = 'b' * 40
+            environment = {**os.environ, 'PATH': str(root) + os.pathsep + os.environ['PATH'],
+                           'JAKH_CAPTURE': str(capture)}
+            subprocess.run(['bash', str(ROOT / 'deploy/release/run_public_erp_review.sh'), ref],
+                           env=environment, check=True)
+            arguments = json.loads(capture.read_text())
+            remote = arguments[arguments.index('--command') + 1]
+            self.assertIn('--source "' + ref + '"', remote)
+            subprocess.run(['bash', '-n'], input=remote, text=True, check=True)

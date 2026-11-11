@@ -576,7 +576,7 @@ class ProjectVariation(models.Model):
             raise UserError(_('Confirm the affected subcontract order before preparing its amendment.'))
         return {
             'type': 'ir.actions.act_window', 'name': self.env._('Subcontract order amendment'),
-            'res_model': 'jakh.subcontract.amendment', 'view_mode': 'form', 'target': 'current',
+            'res_model': 'jakh.subcontract.amendment', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current',
             'context': {'default_variation_id': self.id, 'default_reason': self.description,
                         **({'default_purchase_line_id': lines.id} if len(lines) == 1 else {})},
         }

@@ -147,7 +147,7 @@ class ProjectOnboarding(models.Model):
         contract = self._jakh_contracts()[:1]
         if contract:
             return self._jakh_form(contract)
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.project.contract', 'view_mode': 'form',
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.project.contract', 'view_mode': 'form', 'views': [(False, 'form')],
                 'context': {'default_project_id': project.id, 'default_partner_id': project.partner_id.id}}
 
     def action_step_budget(self):
@@ -216,7 +216,7 @@ class ProjectOnboarding(models.Model):
 
     def _jakh_form(self, record):
         record.check_access('read')
-        return {'type': 'ir.actions.act_window', 'res_model': record._name, 'res_id': record.id, 'view_mode': 'form'}
+        return {'type': 'ir.actions.act_window', 'res_model': record._name, 'res_id': record.id, 'view_mode': 'form', 'views': [(False, 'form')]}
 
 
 class ProjectOnboardingTeam(models.Model):
@@ -250,4 +250,4 @@ class Project(models.Model):
             onboarding = self.env['jakh.project.onboarding'].create({
                 'path': 'tender' if self.jakh_estimate_id else 'direct', 'estimate_id': self.jakh_estimate_id.id,
                 'project_id': self.id, 'company_id': self.company_id.id})
-        return {'type': 'ir.actions.act_window', 'res_model': onboarding._name, 'res_id': onboarding.id, 'view_mode': 'form'}
+        return {'type': 'ir.actions.act_window', 'res_model': onboarding._name, 'res_id': onboarding.id, 'view_mode': 'form', 'views': [(False, 'form')]}

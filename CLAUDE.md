@@ -1,6 +1,14 @@
 # JAKH ERP — continuation instructions
 
-## Latest audit — 11 November 2026
+## Current systemic correction — 11 November 2026
+
+Read `handover/whole-erp-review-2026-11-11/README.md` and its 33-row
+verification register first. Exact R23 parent is confirmed running, with 3.5 GB
+free at the owner check. R24 source includes shared navigation and broader report
+corrections; owner-run rehearsal/deployment and browser acceptance remain pending.
+Use only the new `run_public_erp_review.sh` helper for this candidate.
+
+## Earlier audit — 11 November 2026
 
 Read `deploy/CURRENT-RELEASE.md` and
 `handover/release-audit-2026-11-11/verification.json` first. R23 completed from

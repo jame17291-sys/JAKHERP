@@ -93,7 +93,7 @@
     <field name="state">code</field><field name="code">action = env['jakh.cost.snapshot'].action_take_for_projects(records.ids)</field></record>
 
   <record id="cost_snapshot_type_list" model="ir.ui.view"><field name="name">jakh.cost.snapshot.type.list</field><field name="model">jakh.cost.snapshot.type</field><field name="arch" type="xml">
-    <list create="0" edit="0" delete="0"><field name="period"/><field name="project_id"/><field name="cost_type"/><field name="revised" sum="Revised budget"/><field name="revised_movement" sum="Budget change" optional="show"/>
+    <list create="0" edit="0" delete="0" class="jakh-report-table"><field name="period"/><field name="project_id"/><field name="cost_type"/><field name="revised" sum="Revised budget"/><field name="revised_movement" sum="Budget change" optional="show"/>
       <field name="committed" sum="Committed"/><field name="committed_movement" sum="Committed this period" optional="show"/><field name="actual" sum="Actual cost"/><field name="actual_movement" sum="Cost this period"/>
       <field name="certified" sum="Certified revenue" optional="hide"/><field name="trend_start" optional="hide"/><field name="state" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
   <record id="cost_snapshot_type_pivot" model="ir.ui.view"><field name="name">jakh.cost.snapshot.type.pivot</field><field name="model">jakh.cost.snapshot.type</field><field name="arch" type="xml">
@@ -124,11 +124,11 @@
 
   <!-- Earned value and S-curve (C06): three series per snapshot, drawn over the months. -->
   <record id="earned_value_graph" model="ir.ui.view"><field name="name">jakh.earned.value.graph</field><field name="model">jakh.earned.value</field><field name="arch" type="xml">
-    <graph string="Earned value and S-curve" type="line"><field name="period" interval="month"/><field name="series"/><field name="amount" type="measure"/></graph></field></record>
+    <graph string="Earned value and S-curve" type="line" stacked="0"><field name="period" interval="month"/><field name="series"/><field name="amount" type="measure"/></graph></field></record>
   <record id="earned_value_pivot" model="ir.ui.view"><field name="name">jakh.earned.value.pivot</field><field name="model">jakh.earned.value</field><field name="arch" type="xml">
     <pivot string="Earned value and S-curve"><field name="period" interval="month" type="row"/><field name="series" type="col"/><field name="amount" type="measure"/></pivot></field></record>
   <record id="earned_value_list" model="ir.ui.view"><field name="name">jakh.earned.value.list</field><field name="model">jakh.earned.value</field><field name="arch" type="xml">
-    <list create="0" edit="0" delete="0"><field name="period"/><field name="project_id"/><field name="series"/><field name="amount"/><field name="state" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
+    <list create="0" edit="0" delete="0" class="jakh-report-table"><field name="period"/><field name="project_id"/><field name="series"/><field name="amount"/><field name="state" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
   <record id="earned_value_search" model="ir.ui.view"><field name="name">jakh.earned.value.search</field><field name="model">jakh.earned.value</field><field name="arch" type="xml">
     <search><field name="project_id"/><filter name="approved" string="Approved months" domain="[('state', '=', 'approved')]"/>
       <separator/><filter name="period" string="Period" date="period"/><group><filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/><filter name="group_series" string="Series" context="{'group_by': 'series'}"/></group></search></field></record>

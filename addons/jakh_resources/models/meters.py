@@ -167,7 +167,7 @@ class MaintenanceEquipment(models.Model):
     def action_jakh_record_reading(self):
         self.ensure_one()
         return {'type': 'ir.actions.act_window', 'name': self.env._('Record a meter reading'),
-                'res_model': 'jakh.equipment.meter.reading', 'view_mode': 'form', 'target': 'new',
+                'res_model': 'jakh.equipment.meter.reading', 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new',
                 'context': {'default_equipment_id': self.id, 'default_hours': self.jakh_meter_hours}}
 
 

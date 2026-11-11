@@ -102,12 +102,12 @@ class FinancialReport(models.TransientModel):
         self.env['jakh.financial.report.line']._create_report([{**value, 'wizard_id': self.id} for value in values])
         super().write({'scope_note': note})
         self.env['jakh.audit.event']._append(self.company_id, 'ledger.report_generated', self, {'report_type': self.report_type, 'date_to': str(self.date_to), 'rows': len(values)})
-        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.financial.report', 'res_id': self.id, 'view_mode': 'form', 'target': 'current'}
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.financial.report', 'res_id': self.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current'}
 
     def action_pivot(self):
         self.ensure_one(); self.check_access('read')
         return {'type': 'ir.actions.act_window', 'name': _('Posted ledger analysis'), 'res_model': 'jakh.financial.report.line',
-                'view_mode': 'pivot,list', 'domain': [('wizard_id', '=', self.id)], 'context': {'create': False}}
+                'view_mode': 'pivot,list', 'views': [(False, 'pivot'), (False, 'list')], 'domain': [('wizard_id', '=', self.id)], 'context': {'create': False}}
 
 
 class FinancialReportLine(models.TransientModel):
@@ -158,4 +158,4 @@ class FinancialReportLine(models.TransientModel):
         domain = [('company_id', '=', self.company_id.id), ('parent_state', '=', 'posted'), ('account_id', '=', self.account_id.id), ('date', '<=', self.wizard_id.date_to)]
         if self.wizard_id.report_type == 'profit_loss':
             domain.append(('date', '>=', self.wizard_id.date_from))
-        return {'type': 'ir.actions.act_window', 'name': _('Posted journal items'), 'res_model': 'account.move.line', 'view_mode': 'list,form', 'domain': domain}
+        return {'type': 'ir.actions.act_window', 'name': _('Posted journal items'), 'res_model': 'account.move.line', 'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')], 'domain': domain}
