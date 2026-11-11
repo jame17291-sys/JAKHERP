@@ -105,7 +105,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     tar -C "$JAKH_FORM_TOOLS" -xf -
     printf "%s  %s\n" \
       "ffa8c1a4951b37ea3b8a9234c1532137d1a8be91c01fcc0c3571e09061f11d8b" "$JAKH_FORM_TOOLS/deploy/release/cleanup_failed_r24_rehearsal.py" \
-      "019eaed2aff9ed67ae3a9712e11c9bfb04d2e2c63b14b18043e5c7308593242b" "$JAKH_FORM_TOOLS/addons/jakh_branding/__manifest__.py" \
+      "d4adabfb186a941b9862a23fcb5cabea28b936e784399d698361906e5e5a9391" "$JAKH_FORM_TOOLS/addons/jakh_branding/__manifest__.py" \
       "f95e02a88091983d4002d31d46ced19b2ac719c29069490b3db9d2d6a689681c" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/readability.scss" \
       "b7b57435001342586b62c0054efe20d86e9cce9ea575e2f144444b9e2521986a" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
       "b7198d3d4ac47877210f4ac0b9181949590560d258eb0066f952104b6a42e735" "$JAKH_FORM_TOOLS/addons/jakh_core/data/documentation/handbook.json" \

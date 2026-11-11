@@ -1,0 +1,87 @@
+{
+  "stage": "public-form-navigation-update",
+  "passed": true,
+  "release": "jakh-demo-20261111-r25",
+  "image": "sha256:8378898b332644e81665981cfc16156c08516dd0610697f2847a62fe2fb5d408",
+  "source": "907265e1b1f37f6ab0d7122ccca6fd403b498ffb",
+  "demo_completion_tool_sha256": "17c2ae4e759a6924588c900c1fa1b852a2fc2450af31c52110cf1d77e2727626",
+  "preflight": {
+    "compiled_owner_forms": 8,
+    "journey_secondary": true,
+    "map_not_first": true,
+    "approval_guidance_full_width": true,
+    "direct_link_actions": true,
+    "grouped_navigation": true,
+    "menu_paths_consistent": true,
+    "languages": [
+      "en_US",
+      "ar_001"
+    ],
+    "internal_users_checked": 38,
+    "existing_user_action_scope_preserved": true,
+    "acceptance": {
+      "browser_acceptance_completed": false,
+      "business_writes_tested": false,
+      "client_and_server_actions_inventoried_not_executed": 45,
+      "controls_and_modifiers_retained": true,
+      "interior_forms_compiled": 18,
+      "native_jakh_models_compiled_bilingually": 183,
+      "native_rtl_asset_transform_verified": true,
+      "visible_window_actions_compiled_bilingually": 406
+    },
+    "demo_enrichment_applied": false
+  },
+  "live_forms": {
+    "compiled_owner_forms": 8,
+    "journey_secondary": true,
+    "map_not_first": true,
+    "approval_guidance_full_width": true,
+    "direct_link_actions": true,
+    "grouped_navigation": true,
+    "menu_paths_consistent": true,
+    "languages": [
+      "en_US",
+      "ar_001"
+    ],
+    "internal_users_checked": 38,
+    "existing_user_action_scope_preserved": true,
+    "acceptance": {
+      "browser_acceptance_completed": false,
+      "business_writes_tested": false,
+      "client_and_server_actions_inventoried_not_executed": 45,
+      "controls_and_modifiers_retained": true,
+      "interior_forms_compiled": 18,
+      "native_jakh_models_compiled_bilingually": 183,
+      "native_rtl_asset_transform_verified": true,
+      "visible_window_actions_compiled_bilingually": 406
+    },
+    "demo_enrichment_applied": false
+  },
+  "governed_pdfs": {
+    "en_US": {
+      "pdf": true,
+      "bytes": 70928
+    },
+    "ar_001": {
+      "pdf": true,
+      "bytes": 99588
+    }
+  },
+  "native_performance_guard": {
+    "passed": true,
+    "public_median_ms": 183.59,
+    "candidate_median_ms": 182.93,
+    "limit_ms": 433.59000000000003,
+    "basis": "median of three warm shared-process ORM reads; budget is baseline plus greater of 250ms or 50%; not browser/SLA evidence"
+  },
+  "studio_and_original_financial_facts_preserved": true,
+  "explicit_demo_enrichment_applied": false,
+  "nightly_golden": "2026-11-11T113231Z",
+  "nightly_restore_verified": true,
+  "daily_backup_restore_verified": true,
+  "timers_active": true,
+  "website_ops_unchanged": true,
+  "previous_release_rollback_retained": true,
+  "browser_acceptance_completed": false,
+  "receipt_directory": "/home/jame17291/.jakh-releases/public-r25-live-fa9dde4515a2"
+}

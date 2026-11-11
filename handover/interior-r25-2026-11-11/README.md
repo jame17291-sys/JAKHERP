@@ -1,3 +1,10 @@
+# R25 completed on the host — 11 November 2026
+
+The owner-run successful receipt is in `hosted-r25-receipt.json`. R25 is now the
+confirmed live parent. The receipt validates 406 visible window actions and
+retains explicit browser/business-write acceptance limits. Do not rerun its helper.
+The later R26 shared text correction supersedes the candidate follow-up below.
+
 # R25 interior refinement — verified candidate, not deployed
 
 The owner approved applying the ten-view interior review as a shared usability

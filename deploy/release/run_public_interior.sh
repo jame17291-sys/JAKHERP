@@ -116,8 +116,8 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_FORM_TOOLS=$(mktemp -d "$HOME/.jakh-releases/erp-review-tools-XXXXXX")
     tar -C "$JAKH_FORM_TOOLS" -xf -
     printf "%s  %s\n" \
-      "019eaed2aff9ed67ae3a9712e11c9bfb04d2e2c63b14b18043e5c7308593242b" "$JAKH_FORM_TOOLS/addons/jakh_branding/__manifest__.py" \
-      "ac2f1645792577730bc36a2320b8d7f9a9573ca7fc663635e6dfa6092fcec491" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/interior.scss" \
+      "d4adabfb186a941b9862a23fcb5cabea28b936e784399d698361906e5e5a9391" "$JAKH_FORM_TOOLS/addons/jakh_branding/__manifest__.py" \
+      "0dfa06a23219fc3db5a47052344879535002b099ea0d1fad82a98bf76a6e747e" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/interior.scss" \
       "233eadbad7e7748e3394dc1a95d9eb8f51e03d89e68a8327f0be24806a0e6b2d" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/interior_navigation.js" \
       "f95e02a88091983d4002d31d46ced19b2ac719c29069490b3db9d2d6a689681c" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/readability.scss" \
       "40457cf8ebaef04b5a3e0f3193b22249dbaabed52ab822e9f4f05709c05641a8" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/sidebar.js" \

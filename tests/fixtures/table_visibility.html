@@ -1,0 +1,60 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Table visibility regression</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px Arial;background:#f5f8f9}
+main{max-width:1440px;margin:auto;padding:18px}
+.o_form_view{display:flex;flex-direction:column;height:260px}
+.o_form_statusbar{display:flex;justify-content:space-between;height:48px;background:white}
+.o_statusbar_buttons{display:flex;flex-wrap:wrap;height:30px;gap:4px}
+.o_statusbar_status{display:flex;flex-wrap:wrap-reverse}
+.btn{padding:10px 16px;border:1px solid #cbd8dc;background:#eaf3ef;white-space:nowrap}
+.o_form_sheet{background:white}
+.o_list_renderer{max-width:100%}
+.o_list_table{border-collapse:collapse;table-layout:fixed;width:100%}
+.o_list_table td,.o_list_table th{padding:10px;border:1px solid #dce7e5;overflow:hidden;text-overflow:ellipsis}
+.o_list_renderer .o_list_table .o_data_row:not(.o_selected_row) .o_list_char,.o_list_renderer .o_list_table .o_data_row:not(.o_selected_row) .o_list_many2one,.o_list_renderer .o_list_table .o_data_row:not(.o_selected_row) .o_list_number{white-space:nowrap}
+.o_list_renderer .o_list_table .o_data_row:not(.o_selected_row) .o_list_many2one .o_field_widget span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.report-table .o_field_widget{min-width:max-content;max-width:none;overflow:visible}
+.o_field_widget{display:inline}
+.o_list_table td[name=name]{max-width:420px}
+.o_list_renderer .o_list_table tbody > tr > td:not(.o_list_record_selector):not(.o_handle_cell):not(.o_list_button):not(.o_list_record_remove):not(.o_list_record_open_form_view){white-space:nowrap}
+.text-truncate{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.o_input{width:100%;min-width:0}
+.o_field_text{white-space:pre!important}
+
+</style>
+<link id="production" rel="stylesheet" href="/baseline.css">
+</head>
+<body class="o_web_client jakh-sidebar-enabled">
+<main><h1>Shared table visibility regression</h1>
+<p>Fictional stress data. Native unselected-row selector specificity and report widget sizing are reproduced above.</p>
+<div class="o_form_view">
+<header class="o_form_statusbar"><div class="o_statusbar_buttons">
+<button class="btn">Load the template</button><button class="btn">Submit for approval</button><button class="btn">Cancel</button>
+</div>
+<div class="o_statusbar_status">
+<button class="btn">Draft</button><button class="btn">Waiting for approval</button><button class="btn">Approved</button><button class="btn">Mobilising</button><button class="btn">Mobilised</button><button class="btn">Demobilising</button><button class="btn">Demobilised</button>
+</div></header><div class="o_form_sheet"><h2>The record title must remain below all actions and states</h2></div>
+</div>
+<div id="cases"></div></main><script>
+let q=new URLSearchParams(location.search);
+document.documentElement.dir=q.get('dir')||'ltr';
+document.getElementById('production').href=q.get('mode')==='fixed'?'/corrected.css':'/baseline.css';
+
+let longText='Temporary electricity and water connected (DEWA), or generators and water tanks in place';
+let ar='توصيل الكهرباء والمياه المؤقتة للموقع أو تجهيز المولدات وخزانات المياه قبل بدء تنفيذ الأعمال';
+
+let kinds=[['name','o_list_char',longText],['description','o_list_char',ar],['responsible_group_id','o_list_many2one','<div class="o_field_widget o_field_many2one"><span>JAKH Construction / Plant and equipment coordination</span></div>'],['check_code','',longText],['evidence','o_list_text','<div class="o_field_widget o_field_text">'+ar+'<br>Second line of evidence</div>'],['external_reference','o_list_char','X'.repeat(180)],['state','o_badge_cell','<span class="o_field_widget o_field_badge">Waiting for separate commercial and technical review</span>']];
+
+let target=document.getElementById('cases');
+for(let [field,cls,value] of kinds){for(let report of [false,true]){let section=document.createElement('section');
+section.innerHTML='<h2>'+field+(report?' — report widget sizing':' — native list')+'</h2><div class="o_list_renderer '+(report?'report-table':'')+'"><table class="o_list_table" style="table-layout:fixed"><thead><tr><th>Stage</th><th>Description</th><th>Responsible</th><th><span class="text-truncate">Exact amount / المبلغ بالكامل</span></th></tr></thead><tbody><tr class="o_data_row"><td name="stage" class="o_data_cell">Pre-mobilisation</td><td name="'+field+'" class="o_data_cell '+cls+'">'+value+'</td><td name="group_id" class="o_data_cell o_list_many2one">Construction / Project Manager / Quality / HSE</td><td name="amount" class="o_data_cell o_list_number"><div class="o_field_widget o_field_monetary">-123,456,789.12 AED</div></td></tr><tr class="o_data_row o_selected_row"><td class="o_data_cell">Editing</td><td name="'+field+'" class="o_data_cell '+cls+'"><div class="o_field_widget"><input class="o_input" value="Selected editable row retains its input"></div></td><td class="o_data_cell">11 Nov 2026</td><td class="o_data_cell o_list_number">١٢٣٬٤٥٦٬٧٨٩٫١٢ د.إ.</td></tr></tbody></table></div>';
+target.appendChild(section);
+}}
+</script>
+</body>
+</html>

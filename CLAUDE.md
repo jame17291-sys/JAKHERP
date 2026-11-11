@@ -1,3 +1,21 @@
+## Live R25 confirmed; R26 text visibility correction pending — 11 November 2026
+
+Owner-run R25 passed from `907265e1b1f37f6ab0d7122ccca6fd403b498ffb`,
+image `sha256:8378898b332644e81665981cfc16156c08516dd0610697f2847a62fe2fb5d408`,
+app `jakh-demo-r25-live`, receipt `public-r25-live-fa9dde4515a2`.
+See `handover/interior-r25-2026-11-11/hosted-r25-receipt.json`.
+406 visible window actions compiled in EN/AR, 38-user scope preserved, PDF,
+performance and backup/nightly-restore gates passed. Browser acceptance remains
+partial. **Do not rerun R25.**
+
+The owner subsequently found mobilisation task text painting over the next column.
+R26 corrects the shared descriptive-cell wrapping and action-header sizing; only
+the branding manifest and interior stylesheet change at runtime. Its new guarded
+entry point is `deploy/release/run_public_table_visibility.sh`, exact R25 only.
+Read `handover/table-visibility-r26-2026-11-11/README.md`. It is not deployed until
+its owner-run receipt and fresh browser checks arrive. Direct SSH is owner-run.
+Older candidate/status entries below retain their original dates and are superseded.
+
 # JAKH ERP — continuation instructions
 
 ## R25 interior candidate — 11 November 2026
