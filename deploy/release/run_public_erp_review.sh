@@ -185,7 +185,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "27e9a01e64203bd47f8c23a46b3d0953be159167e410915f7ab7f3c704b8de9d" "$JAKH_FORM_TOOLS/deploy/release/publish_public_r19.py" \
       "fb3bd79ccce57b35be7d610730e3fa81a7e6ee228c0ccb642c5dbea1ebacad05" "$JAKH_FORM_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \
       "4389feca8d4f903f75ed69a3c433ee70648e87fd7175a0caa1eadda874327ca5" "$JAKH_FORM_TOOLS/deploy/release/release.py" \
-      "412f293de400d3b328a9c9eb55c8ee8e5a7f157fd7c42c3ed48055df741603e4" "$JAKH_FORM_TOOLS/deploy/release/update_public_erp_review.py" \
+      "79ed63ce17aaf0c17b4b700787dec0790e707fadec3280f056a97a95b498cbe8" "$JAKH_FORM_TOOLS/deploy/release/update_public_erp_review.py" \
       "499face94e9d73fdefc4d1604cdff2f0e840d6925ad2b4f35a2fc6fb32b525bb" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
       "17c2ae4e759a6924588c900c1fa1b852a2fc2450af31c52110cf1d77e2727626" "$JAKH_FORM_TOOLS/scripts/complete_demo_showcase.py" | sha256sum --check -

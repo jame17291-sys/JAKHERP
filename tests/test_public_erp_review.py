@@ -22,6 +22,48 @@ spec.loader.exec_module(M)
 
 
 class PublicErpReview(unittest.TestCase):
+    @unittest.skipUnless(os.environ.get('JAKH_NATIVE_SOURCE'), 'Requires pinned native source for translation regression')
+    def test_acceptance_translation_uses_addon_catalogue_with_native_framework(self):
+        program = r'''
+import ast, types
+from pathlib import Path
+import odoo
+from odoo.orm.environments import Environment
+from odoo.tools.translate import get_translation
+from odoo.modules.module import initialize_sys_path
+from markupsafe import Markup, escape
+root=Path.cwd()
+odoo.tools.config['addons_path']=str(root/'addons')
+initialize_sys_path()
+assert Environment._(types.SimpleNamespace(lang='ar_001'),'Over budget')=='Over budget'
+expected=get_translation('jakh_operations','ar_001','Over budget',())
+assert expected!='Over budget'
+helper=next(n for n in ast.parse((root/'addons/jakh_operations/models/cost_control.py').read_text()).body if isinstance(n,ast.FunctionDef) and n.name=='_cost_breakdown_row')
+scope={'__name__':'odoo.addons.jakh_operations.models.cost_control','Markup':Markup,'escape':escape}
+exec(compile(ast.Module(body=[helper],type_ignores=[]),'<renderer>','exec'),scope)
+class Currency:
+    def __init__(self,lang):
+        self.env=types.SimpleNamespace(lang=lang)
+        self.env._=types.MethodType(Environment._,self.env)
+    def compare_amounts(self,a,b):return (a>b)-(a<b)
+    def format(self,value):return str(value)
+class User:
+    context={}
+    def __call__(self,context):
+        return types.SimpleNamespace(company=types.SimpleNamespace(currency_id=Currency(context['lang'])))
+tree=ast.parse((root/'deploy/release/update_public_erp_review.py').read_text())
+code=next(ast.literal_eval(n.value) for n in tree.body if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='ACCEPTANCE' for t in n.targets))
+loop=next(n for n in ast.parse(code).body if isinstance(n,ast.For) and isinstance(n.target,ast.Name) and n.target.id=='lang')
+scope.update(user=User(),get_translation=get_translation)
+exec(compile(ast.Module(body=[loop],type_ignores=[]),'<actual-acceptance-loop>','exec'),scope)
+print('Native addon translation and actual bilingual acceptance loop passed')
+'''
+        result = subprocess.run([sys.executable, '-c', program], cwd=ROOT,
+                                env={**os.environ, 'PYTHONPATH': os.environ['JAKH_NATIVE_SOURCE']},
+                                capture_output=True, text=True, timeout=30)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn('actual bilingual acceptance loop passed', result.stdout)
+
     def test_first_parent_inspection_has_a_private_operation_journal(self):
         # Exercise the real command runner from main's startup, without Docker.
         class StopAfterInspection(Exception):

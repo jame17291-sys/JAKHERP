@@ -71,6 +71,7 @@ ACCEPTANCE = r'''
 import json
 from pathlib import Path
 from jakh_erp import api
+from jakh_erp.tools.translate import get_translation
 from jakh_erp.addons.jakh_operations.models.cost_control import _cost_breakdown_row
 owner=env.ref('base.user_admin')
 user=api.Environment(env.cr,owner.id,{'allowed_company_ids':owner.company_ids.ids,'lang':'en_US','tracking_disable':True,'mail_create_nosubscribe':True})
@@ -101,7 +102,11 @@ for lang in ('en_US','ar_001'):
     # Real report renderer, intentionally independent of the retained demo amounts.
     rendered,negative=_cost_breakdown_row('Review fixture',[100,0,0,125],currency)
     assert negative and 'table-danger' in rendered and 'text-danger' in rendered
-    assert scoped._('Over budget') in rendered
+    # This script runs as __main__, so env._ would infer the base catalogue.
+    # The renderer runs inside jakh_operations and must use that addon label.
+    expected=get_translation('jakh_operations',lang,'Over budget',())
+    assert lang=='en_US' or expected!='Over budget', 'Arabic overrun label must be translated'
+    assert expected in rendered, 'Rendered overrun label differs from its addon catalogue'
     normal,negative=_cost_breakdown_row('Review fixture',[100,0,0,50],currency)
     assert not negative and 'table-danger' not in normal
 source=Path('/opt/jakh-runtime/addons/jakh_core/static/src/journey.js').read_text()

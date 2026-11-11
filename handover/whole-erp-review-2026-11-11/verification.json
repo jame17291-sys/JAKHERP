@@ -917,7 +917,7 @@
   ],
   "source_action_contracts_checked": 70,
   "regression": {
-    "python_tests": 765,
+    "python_tests": 769,
     "frontend_suites": 17,
     "native_source_and_rtl": true,
     "live_database_rehearsal_completed": false,
@@ -956,5 +956,16 @@
     "cutover_performed": false,
     "correction": "Create private operation journal before parent inspection; real runner startup regression added",
     "retry_completed": false
+  },
+  "r24_bilingual_attempt": {
+    "source": "1c562c35dc063655db1f8b2c52e2a4667a28e3a4",
+    "folder": "public-r24-live-af350265e826",
+    "internal_user_menu_scope_preserved": 38,
+    "original_parent_running": true,
+    "cutover_performed": false,
+    "failure": "Acceptance script translation used base instead of addon catalogue",
+    "native_reproduction_and_actual_acceptance_loop_passed": true,
+    "retry_completed": false,
+    "capacity_recheck_pending": true
   }
 }

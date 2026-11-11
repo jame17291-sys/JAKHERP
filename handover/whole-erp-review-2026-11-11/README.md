@@ -25,7 +25,7 @@ service capabilities or demo-data acceptance by assertion.
   selectors cover classes placed on either native view root or renderer, allow
   monetary widths, and retain row identity during horizontal scrolling.
 
-Local checks: 765 Python tests, zero failures/errors/skips, with actual pinned
+Local checks: 769 Python tests, zero failures/errors/skips, with actual pinned
 native source and RTL compilation; all 17 frontend suites pass. These do not
 constitute a new native business-database regression or deployed acceptance.
 No claim is made that a new GitHub Actions run has passed.
@@ -78,3 +78,21 @@ local subprocess fixture, verifies private directory/log permissions, and stops
 before any service mutation. The full 765-test suite passes with this correction.
 The accepted parent and every deployment gate remain unchanged. R24 still needs
 owner-run execution and live browser acceptance.
+
+## Isolated bilingual assertion failure and correction
+
+Owner-run source 1c562c35dc063655db1f8b2c52e2a4667a28e3a4 reached isolated
+module upgrade, eight-form checks and unchanged menu access for 38 users. It
+stopped in the broader hook at line 35: the script used env._ from __main__ to
+look up an expected addon label. Native Environment._ inferred the base catalogue,
+returning English while the actual jakh_operations renderer returned Arabic.
+The saved-log diagnostic confirms the original R23 parent is running and no
+promotion occurred. Exact failed folder: public-r24-live-af350265e826.
+
+The assertion now calls native get_translation with the explicit addon and
+language, additionally requires a non-English Arabic term, and still compares
+that term against actual rendered output. A native-source subprocess regression
+reproduces the script-context mismatch and executes the actual bilingual
+acceptance loop against the renderer with real framework translation/catalogue
+loading. Full local suite: 769 tests, no failures/errors/skips. No new deployment
+is accepted yet; check host headroom before another full rehearsal.
