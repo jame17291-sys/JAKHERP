@@ -6530,6 +6530,7 @@ msgid "Project register"
 msgstr "سجل المشاريع"
 
 #. module: jakh_core
+#. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "The menu hierarchy is inconsistent. Review the menu parents before continuing."
 msgstr "تسلسل القوائم غير متسق. راجع القوائم الرئيسية قبل المتابعة."

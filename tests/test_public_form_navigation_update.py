@@ -1,5 +1,6 @@
 """Publication invariants for the small form/navigation overlay."""
 import hashlib
+import ast
 import importlib.util
 import json
 from pathlib import Path
@@ -13,6 +14,11 @@ SPEC=importlib.util.spec_from_file_location('public_form_update',ROOT/'deploy/re
 M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
 
 class PublicFormUpdate(unittest.TestCase):
+    def test_current_composite_versions_match_source_manifests(self):
+        for module, version in {**M.P.guard.VERSIONS, **M.VERSIONS}.items():
+            manifest = ast.literal_eval((ROOT/'addons'/module/'__manifest__.py').read_text())
+            self.assertEqual(manifest['version'], version, module)
+
     def test_child_guard_preserves_engine_and_security_and_changes_only_release_identity(self):
         before=(ROOT/'deploy/release/public_r19_launcher.py').read_text()
         after=M.updated_guard(before,'sha256:'+'a'*64)

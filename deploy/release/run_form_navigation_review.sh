@@ -88,7 +88,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "067ab7234227bb1cbba51dfceb1bac88ad34b6cea52d596757b3347884bc56ec" "$JAKH_FORM_TOOLS/addons/jakh_core/models/workspace.py" \
       "028722faa2248b076b93c79c01ad8b220023ecd35f29fbfeeb819de00a7e6a9a" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/navigation.js" \
       "952464d9d271f95c1af5f47a1cc7d036a9abea4b0b6c21476ad55a4785c3917f" "$JAKH_FORM_TOOLS/addons/jakh_core/views/core_views.xml" \
-      "56013e413bec2f565795bf5313429732237eef504ab627ef8791c5a1acb63848" "$JAKH_FORM_TOOLS/addons/jakh_core/i18n/ar.po" \
+      "ae0749cd061341e850ea83ed34fb31a9838d81f5a918e39358f6ef4999c64dc3" "$JAKH_FORM_TOOLS/addons/jakh_core/i18n/ar.po" \
       "b7198d3d4ac47877210f4ac0b9181949590560d258eb0066f952104b6a42e735" "$JAKH_FORM_TOOLS/addons/jakh_core/data/documentation/handbook.json" \
       "d0f06b5b24df0e2df22f3c93a165de6c235ff93dfeabb503b104b1a44a3dc7f2" "$JAKH_FORM_TOOLS/addons/jakh_resources/__manifest__.py" \
       "f5a4957e1205a559d973e2868201c8b4861af435de1ad13638413e4e7e4302f3" "$JAKH_FORM_TOOLS/addons/jakh_resources/models/menus.py" \

@@ -1,5 +1,15 @@
 # JAKH ERP — continuation instructions
 
+## Latest audit — 11 November 2026
+
+Read `deploy/CURRENT-RELEASE.md` and
+`handover/release-audit-2026-11-11/verification.json` first. R23 completed from
+`1d912265709ee59a0d929fc47908c7db32bf660e`; the entries below saying R19 is the
+latest are historical. Browser acceptance is partial, with material report/demo
+and managed-service gaps. Fresh host inspection failed before producing data.
+Do not rerun the completed R23 update or claim all requirements accepted.
+This audit's catalog/test corrections are source-only, not another deployment.
+
 ## Combined R22 report scrolling follow-up — source core 2.27.0
 
 The live report hub action-873 loaded all 78 report cards but native action CSS

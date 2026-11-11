@@ -1,3 +1,31 @@
+## Current checkpoint — 11 November 2026 audit
+
+The owner returned a successful R23 run from source
+`1d912265709ee59a0d929fc47908c7db32bf660e`, unit
+`jakh-form-navigation-20261110T130704.service`, receipt directory
+`public-r23-live-350f59b9a7f5`. The supplied tail reports success after 17m35s,
+20 snapshots, 18 completed activities, five filled dates, preserved 38-user
+action scope, EN/AR PDFs, nightly/daily restore verification and active timers.
+The complete receipt/image identity was not included in that tail. Do not infer
+the R23 image from the older R19 image below.
+
+Fresh signed-in browser review on 11 November confirms the grouped navigation,
+report-hub scrolling, working Executive Portfolio, direct CRM/contract/project
+links, secondary project map/workflow and populated month-end/activity reports.
+This is **partial acceptance**: remaining demo/report/service gaps are recorded
+in `handover/release-audit-2026-11-11/verification.json`. In particular, device
+slots and central fleet orchestration are not implemented, the 24-hour backup
+target is not proven, and report/demo presentation still has material defects.
+
+The owner-run fresh host inspection failed with SSH exit 255 before returning
+data. Today's disk space, overnight reset, latest recoverable cloud-backup age
+and current container image remain unverified. Yesterday's successful receipt
+does not establish today's host state. No new deployment was performed in this
+audit. Do not rerun the completed R23 helper; any corrective release needs a new
+identity, current parent inspection and the existing recovery/access gates.
+
+The older entries below are historical and are superseded by this checkpoint.
+
 Latest R23 correction: the saved demo-preparation traceback identified an
 access-audit context error: checking other users inherited the owner's selected
 company. The audit now checks each identity using its own allowed companies;

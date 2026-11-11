@@ -17,5 +17,6 @@
   ],
   "hosted_receipt_received": false,
   "signed_in_visual_acceptance": false,
-  "canonical_menu_probe": "native damaged-index reproduction passed; 27 users, exact rollback, zero policy differences; hosted verification pending"
+  "canonical_menu_probe": "native damaged-index reproduction passed; 27 users, exact rollback, zero policy differences; hosted verification pending",
+  "superseded_hosted_status": "R23 succeeded by owner receipt at 1d912265709ee59a0d929fc47908c7db32bf660e; see ../release-audit-2026-11-11/verification.json for fresh partial browser acceptance and open gaps"
 }

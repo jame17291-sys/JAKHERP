@@ -1,5 +1,12 @@
 # Consolidated owner review — 10 November 2026
 
+Update, 11 November: owner-reported R23 deployment/restore checks succeeded at
+`1d912265709ee59a0d929fc47908c7db32bf660e`. A fresh browser audit found remaining
+readability, default-filter, currency, chart and demo-consistency defects. Read
+`../release-audit-2026-11-11/verification.json`; the source checkboxes below are
+implementation tracking, not full browser or managed-service acceptance. Today's
+host inspection failed before returning data. No further deployment occurred.
+
 All source items below are implemented and locally verified as recorded in README.md. Hosted execution, actual speed checks and browser acceptance remain pending. Source completion does not imply hosted deployment.
 
 - [x] Portfolio Health: readable cards, focused table, full project names and amounts.

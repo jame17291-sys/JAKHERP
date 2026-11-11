@@ -1,0 +1,417 @@
+{
+  "audit_date": "2026-11-11",
+  "timezone": "Asia/Dubai",
+  "baseline_source": "1d912265709ee59a0d929fc47908c7db32bf660e",
+  "overall_acceptance": "partial; material open findings",
+  "deployed_source_changed": false,
+  "host_inspection": {
+    "status": "blocked",
+    "ssh_exit": 255,
+    "host_data_returned": false
+  },
+  "previous_owner_deployment_receipt": {
+    "source": "1d912265709ee59a0d929fc47908c7db32bf660e",
+    "release": "jakh-demo-20261110-r23",
+    "unit": "jakh-form-navigation-20261110T130704.service",
+    "reported_success": true,
+    "runtime_seconds": 1055.743,
+    "receipt_directory_name": "public-r23-live-350f59b9a7f5",
+    "exact_image": "not present in supplied tail",
+    "snapshots_added": 20,
+    "completed_activities": 18,
+    "dates_filled": 5,
+    "nightly_and_daily_restore_reported": true,
+    "current_host_verification": false
+  },
+  "regression": {
+    "python_tests": 745,
+    "python_failures": 0,
+    "python_errors": 0,
+    "python_skips": 0,
+    "native_source_enabled": true,
+    "actual_rtl_compiler_enabled": true,
+    "frontend_suites": 16,
+    "frontend_failed": 0,
+    "crm_tests": 119,
+    "crm_failed": 0,
+    "new_full_native_business_database_run": false,
+    "fresh_R23_container_customer_run": false
+  },
+  "findings": [
+    {
+      "id": "SERVICE-01",
+      "priority": "High",
+      "title": "Device-session rule remains unimplemented",
+      "evidence": "The managed-service policy explicitly records the computer plus mobile/tablet session registry as an implementation gap. No matching registry/revocation implementation was found in the maintained addons. Individual accounts are not evidence of this rule.",
+      "next_action": "Implement atomic category replacement after complete authentication; exercise two computers, computer plus mobile, failed login, concurrent workers, downloads and websocket revocation.",
+      "reference": "deploy/MANAGED-SERVICE-POLICY.md"
+    },
+    {
+      "id": "SERVICE-02",
+      "priority": "High",
+      "title": "A strict 24-hour recovery point is not established",
+      "evidence": "The scheduled helper takes an online database dump then archives files. Its restore check uses --no-owner, record counts and archive entry counts; it does not prove every referenced attachment, original ACLs or recovered owner login. The claim that files can never be missing is unsupported under concurrent deletion. The stronger cold release rehearsal is a different process. No independent off-VM freshness monitor is evidenced.",
+      "next_action": "Harden scheduled matching snapshots and attachment verification, prove restored ownership/access, and monitor snapshot age outside the VM. Do not advertise the strict 24-hour target from timer configuration alone.",
+      "reference": "deploy/offsite/jakh_backup.py; deploy/MANAGED-SERVICE-POLICY.md"
+    },
+    {
+      "id": "SERVICE-03",
+      "priority": "High",
+      "title": "Mandatory central customer updates are still a backlog item",
+      "evidence": "Per-customer release tooling exists. The policy still records central fleet scheduling, narrowly scoped deployment identities and desired-versus-installed version reporting as unaccepted.",
+      "next_action": "Rehearse centrally managed rollout on two isolated fictional customers, including a failed upgrade and safe resumption, before promising a fleet-wide service.",
+      "reference": "deploy/MANAGED-SERVICE-POLICY.md"
+    },
+    {
+      "id": "DATA-01",
+      "priority": "High",
+      "title": "A displayed final-cost forecast is below posted actual cost",
+      "evidence": "Live CVR for Al Qudra: Partitions, ceilings and floors shows actual 3,377,838.75 AED versus forecast 3,213,840.25 AED; CPI is 0.8641. The row has no prominent stale-forecast warning. A forecast can become stale after approval as additional actuals arrive.",
+      "next_action": "Flag this condition clearly and have the native forecast review produce an approved revision. Preserve posted costs and the original approved forecast history; do not silently clamp or rewrite them.",
+      "reference": "10-cvr-result.jpg"
+    },
+    {
+      "id": "DATA-02",
+      "priority": "High",
+      "title": "Portfolio cards do not identify their currency",
+      "evidence": "The opening portfolio has six cards across JAKH Contracting LLC and My Company. Amounts appear as bare numbers; the legacy card is a different currency in other views. Removing cross-currency totals does not fix unlabeled card amounts.",
+      "next_action": "Include the currency code on every card and preserve company/currency scope for every aggregate.",
+      "reference": "05-portfolio.jpg"
+    },
+    {
+      "id": "CHART-01",
+      "priority": "Medium",
+      "title": "S-curve defaults to stacked values",
+      "evidence": "The now-populated July-October chart stacks planned value, earned value and actual cost. These are comparison series, and stacking changes the visual baseline. The opening view also spans all projects.",
+      "next_action": "Use non-stacked comparison lines and a clear project/currency selection. Retain the underlying dated source facts.",
+      "reference": "08-earned-value.jpg"
+    },
+    {
+      "id": "DEMO-01",
+      "priority": "Medium",
+      "title": "Demo lifecycle contradicts the record title",
+      "evidence": "Oasis Mall is labeled completed but the project is To Do with 0/2 tasks and zero timesheet hours; its linked contract is Active. A won opportunity still offers bid-decision buttons.",
+      "next_action": "Reconcile the fictional scenario through native lifecycle actions, with separate examples for active, completed and closeout work. Hide irrelevant actions by state. Do not fake posted facts.",
+      "reference": "17-won-opportunity.jpg; 18-contract.jpg; 19-project.jpg"
+    },
+    {
+      "id": "DEMO-02",
+      "priority": "Medium",
+      "title": "Forecast defaults and legacy dates still give a poor demo",
+      "evidence": "The signed-in owner sees an empty forecast under My Opportunities. Removing that filter reveals other salespeople’s opportunities. With all filters removed the chart has dated historical values but still includes a None category.",
+      "next_action": "Provide a permitted demo landing view with useful salesperson/project scope and review missing dates across all retained demo scenarios. Preserve normal personal filters for customer use.",
+      "reference": "14-crm-forecast.jpg; 15-crm-forecast-all.jpg"
+    },
+    {
+      "id": "DEMO-03",
+      "priority": "Medium",
+      "title": "Completed activities are populated but have little variety",
+      "evidence": "Activity analysis shows 18 completions, all in November 2026. The messages explicitly label fictional interactions, which is good. One large bar does not demonstrate useful trend or team analysis.",
+      "next_action": "Add coherent fictional activity types and ownership across a documented timeline without misrepresenting backdated completions or sending notifications.",
+      "reference": "16-crm-activities.jpg"
+    },
+    {
+      "id": "LAYOUT-01",
+      "priority": "Medium",
+      "title": "Readability is only partially resolved",
+      "evidence": "Month-end monetary cells and headings still truncate at 1440 px. CVR has readable full numbers but a distant SPI and horizontal access to the last measure. BOQ and project forms retain large gaps; a horizontally scrolled BOQ table loses its WBS identity column. Contract tables remain wide.",
+      "next_action": "Apply one scoped report layout standard: compact criteria, a small useful default column set, complete amounts, wrapped headings, sticky identity columns and intentional horizontal scroll. Verify real desktop and phone screens.",
+      "reference": "07-month-end-desktop.jpg; 10-cvr-result.jpg; 11-boq-result.jpg; 13-boq-table.jpg"
+    },
+    {
+      "id": "OPS-01",
+      "priority": "High",
+      "title": "Commercial onboarding configuration is incomplete",
+      "evidence": "Live OPS confirms 10 USD and version 3.1.0. Settings show unpublished agreement text, an unresolved courts placeholder and blank bank-transfer fields. Two-step sign-in is Off. These were observed without changing settings or sending documents.",
+      "next_action": "Complete the actual business/payment details and have the owner finish agreement and authentication setup. Do not invent legal or bank details or enable external integrations just for a demo.",
+      "reference": "12-ops-settings.jpg; live Settings DOM"
+    },
+    {
+      "id": "RTL-01",
+      "priority": "Medium",
+      "title": "Arabic acceptance is incomplete",
+      "evidence": "Arabic navigation and form labels work, but the CVR Calculation basis tab and explanation remain English. The viewport meta tag also says user-scalable=no; real zoom and assistive-technology behavior were not accepted.",
+      "next_action": "Complete technical/catalog translation review, measure contrast and keyboard behavior, and verify actual device zoom rather than claiming accessibility compliance from compilation.",
+      "reference": "21-cvr-ar.jpg; current DOM"
+    },
+    {
+      "id": "OPS-02",
+      "priority": "Unverified",
+      "title": "Fresh host state and PDF visual export remain blocked",
+      "evidence": "The owner’s host inspection returned SSH exit 255 before any data. The browser PDF action opened a new tab with ERR_NETWORK_CHANGED and produced no captured download. This does not prove a server PDF defect; yesterday’s successful rendering receipts remain historical evidence.",
+      "next_action": "Recover owner-run read-only host inspection and retry PDF visual review when the connection is stable. Confirm overnight reset, last recoverable cloud snapshot, disk space and exact image. Do not rerun the deployment.",
+      "reference": "Owner reply on 11 November; browser PDF export attempt"
+    },
+    {
+      "id": "PROCESS-01",
+      "priority": "Corrected locally",
+      "title": "Handover and regression coverage had drifted",
+      "evidence": "The current-release handover still called R19 current. Full local regression found an Arabic Python translation entry missing its native marker and a historical-launcher test incorrectly tied to current manifests.",
+      "next_action": "Recorded the R23 success and audit limits, added the Arabic marker, preserved frozen launcher pins, and added a current composite-version regression. These changes are source-only.",
+      "reference": "Current audit source diff"
+    }
+  ],
+  "steps": [
+    {
+      "number": 1,
+      "description": "Navigation, English/Arabic and responsive entry",
+      "health": "Partial",
+      "notes": "Grouped navigation and native language switching work. The hub reaches the final report. Phone project DOM is 390 CSS px with no page overflow; phone capture required direct CDP capture because the preview screenshot scaling was inconsistent. Arabic content and full accessibility acceptance remain incomplete.",
+      "screenshots": [
+        "01-home-ar.jpg",
+        "02-reports-top.jpg",
+        "03-reports-end.jpg",
+        "20-project-mobile.png",
+        "21-cvr-ar.jpg"
+      ]
+    },
+    {
+      "number": 2,
+      "description": "CRM, order, contract and project continuity",
+      "health": "Partial",
+      "notes": "The won opportunity exposes Orders, Contracts and Projects shortcuts; the contract and project shortcuts open the correct fictional records. Workflow is secondary, the map is no longer first, and approval guidance is ordinary text. State consistency and crowded document tables still need work.",
+      "screenshots": [
+        "17-won-opportunity.jpg",
+        "18-contract.jpg",
+        "19-project.jpg"
+      ]
+    },
+    {
+      "number": 3,
+      "description": "Reports, dashboards and sample data",
+      "health": "Partial",
+      "notes": "Executive Portfolio loads without the old crash or second sidebar. CVR and BOQ reports generate from existing facts and agree on the selected project totals. Twenty dated snapshots and eighteen completed activities are visible. Currency, stale forecast, stacked chart, default-filter and layout findings remain.",
+      "screenshots": [
+        "04-executive.jpg",
+        "05-portfolio.jpg",
+        "07-month-end-desktop.jpg",
+        "08-earned-value.jpg",
+        "10-cvr-result.jpg",
+        "11-boq-result.jpg",
+        "13-boq-table.jpg",
+        "14-crm-forecast.jpg",
+        "15-crm-forecast-all.jpg",
+        "16-crm-activities.jpg"
+      ]
+    },
+    {
+      "number": 4,
+      "description": "OPS pricing, activation and customer onboarding",
+      "health": "Partial",
+      "notes": "Live price is 10 USD. All 119 CRM tests pass, including activation/payment/exception and orchestration regressions. Current live OPS has no customers to exercise without adding synthetic production records; none were added. Customer-specific business setup is incomplete.",
+      "screenshots": [
+        "12-ops-settings.jpg"
+      ]
+    },
+    {
+      "number": 5,
+      "description": "Isolation, backups, device sessions, Studio and managed releases",
+      "health": "Not accepted as a complete service",
+      "notes": "Reviewed current source and requirement boundaries. Separate-customer tooling and populated-demo Studio preservation have prior engineering evidence, but fresh R23 customer acceptance was not reproduced here; no local Docker executable is available. Device slots, independent RPO monitoring and central fleet rollout remain gaps. Today’s host inspection failed before producing data.",
+      "screenshots": []
+    },
+    {
+      "number": 6,
+      "description": "Regression, deployment evidence, public speed and repository handover",
+      "health": "Partial",
+      "notes": "745 Python tests pass with verified native source and real RTL compiler, zero skips; 16 frontend suites and 119 CRM tests pass. Anonymous public timing samples are recorded separately. These do not prove authenticated workflow capacity, customer UAT, PDF visual quality or a 24-hour RPO. Corrected the stale handover and two local regressions; no live release in this audit.",
+      "screenshots": []
+    }
+  ],
+  "requirements": [
+    {
+      "requirement": "USD 10 website/OPS/source alignment",
+      "evidence": "Public homepage HTML explicitly advertises $10 USD per user/month with hosting separate; live OPS is 10 USD; source and pricing regression pass.",
+      "status": "Verified within stated scope"
+    },
+    {
+      "requirement": "Accepted order and first allocated payment; logged exceptions",
+      "evidence": "CRM activation-policy regressions pass; Admin-only deliberate reason and linked-invoice conditions tested locally. No live test invoice/payment created.",
+      "status": "Local regression + prior deployed source"
+    },
+    {
+      "requirement": "Fresh separate customer DB, enrollment, backup and restore",
+      "evidence": "Existing runner and earlier Linux acceptance exist. Current R23 image not freshly provisioned in this audit; Docker absent locally.",
+      "status": "Current-release acceptance pending"
+    },
+    {
+      "requirement": "Enquiry through owner access and implementation acceptance",
+      "evidence": "Managed orchestration regressions pass with explicit unit provisioning fixture. Earlier full Docker journey evidence is historical. Live OPS provisioning remains an operator handoff.",
+      "status": "Not automatic production fulfillment"
+    },
+    {
+      "requirement": "One computer plus one mobile/tablet per username",
+      "evidence": "Explicitly unimplemented in managed-service policy; no registry/revocation implementation found.",
+      "status": "Open"
+    },
+    {
+      "requirement": "Daily cloud backup and loss of no more than one day",
+      "evidence": "Timers/recovery passed at release; scheduled consistency and independent freshness gap remain; fresh host SSH failed.",
+      "status": "Strict target unproven"
+    },
+    {
+      "requirement": "JAKH-controlled updates for all customers",
+      "evidence": "Per-tenant tooling exists; central inventory/rollout orchestration unaccepted.",
+      "status": "Open"
+    },
+    {
+      "requirement": "Studio survives updates without editing core",
+      "evidence": "Architecture separates metadata. Demo release receipt reports preservation; broad per-customer customization coverage remains required.",
+      "status": "Partial"
+    },
+    {
+      "requirement": "WIP draft journals after Finance configuration",
+      "evidence": "Source handover records policy approval and draft-only preparation; not a reason to auto-post journals. Customer Finance acceptance not performed here.",
+      "status": "Source/prior evidence only"
+    },
+    {
+      "requirement": "Readable red alerts and simple boxes",
+      "evidence": "Portfolio alerts visible; stale CVR forecast/CPI needs stronger attention signal.",
+      "status": "Partial"
+    },
+    {
+      "requirement": "Remove duplicate smart navigation",
+      "evidence": "Workflow moved to a secondary tab; Executive duplicate inner navigation removed.",
+      "status": "Browser verified"
+    },
+    {
+      "requirement": "Won opportunity links order, contract and project",
+      "evidence": "Shortcuts visible and contract/project navigation followed. Order target is shown but not reissued or reconfirmed.",
+      "status": "Browser verified within scope"
+    },
+    {
+      "requirement": "Contract orange bubble",
+      "evidence": "Replaced by readable ordinary guidance under certificate approvals.",
+      "status": "Browser verified"
+    },
+    {
+      "requirement": "Large map not first",
+      "evidence": "Project Description is first, Location is secondary.",
+      "status": "Browser verified"
+    },
+    {
+      "requirement": "People/HR, leave, attendance and expenses grouped",
+      "evidence": "People & HR root and maintained grouping code present; full feature-by-feature user UAT not performed.",
+      "status": "Partial"
+    },
+    {
+      "requirement": "Timesheets under Projects",
+      "evidence": "Maintained navigation definition/earlier role tests; new root visible.",
+      "status": "Source/earlier role evidence"
+    },
+    {
+      "requirement": "Contacts, collaboration and calendar under Productivity",
+      "evidence": "Productivity root visible; maintained grouping definition.",
+      "status": "Partial browser/source evidence"
+    },
+    {
+      "requirement": "Report hub action-873 scrolls fully",
+      "evidence": "78 cards in DOM; scrollable main, final Z09 card reached and captured.",
+      "status": "Browser verified"
+    },
+    {
+      "requirement": "Portfolio Health is easy to read",
+      "evidence": "Cards replace the crowded opening table; amounts lack currency codes.",
+      "status": "Partial"
+    },
+    {
+      "requirement": "CVR uses space well and readable result",
+      "evidence": "Generated full-number result; some wide layout/dead space and stale forecast warning gap remain.",
+      "status": "Partial"
+    },
+    {
+      "requirement": "BOQ/building report readable",
+      "evidence": "Generated results and totals agree with CVR; wide summary/scroll identity issues remain.",
+      "status": "Partial"
+    },
+    {
+      "requirement": "Month-end sample reports",
+      "evidence": "Twenty July-October rows visible. Some values still truncate.",
+      "status": "Populated; layout partial"
+    },
+    {
+      "requirement": "Earned value sample chart",
+      "evidence": "July-October PV/EV/AC visible; misleading stacked default remains.",
+      "status": "Populated; chart partial"
+    },
+    {
+      "requirement": "Executive Portfolio error and repeated left menu",
+      "evidence": "Loads with project figures; no second internal navigation.",
+      "status": "Browser verified"
+    },
+    {
+      "requirement": "Saved dashboard text, spacing and overdue attention",
+      "evidence": "Current overview component and frontend regressions pass; every saved dashboard was not recaptured.",
+      "status": "Partial"
+    },
+    {
+      "requirement": "Forecast dates should not be None",
+      "evidence": "Main scenario dates populated; all-record chart still includes None and default owner view is empty.",
+      "status": "Incomplete"
+    },
+    {
+      "requirement": "Activity report should have sample results",
+      "evidence": "18 completed activities displayed; one-month sample needs richer coverage.",
+      "status": "Populated; demo quality partial"
+    },
+    {
+      "requirement": "Enable useful capabilities",
+      "evidence": "Release receipt reports six compatible flags: project stages, discounts, proforma, lots, packages and stock warnings; no external services activated. Not every settings panel independently rechecked.",
+      "status": "Guarded profile; broader UAT pending"
+    },
+    {
+      "requirement": "Address slow demo performance",
+      "evidence": "Public login three samples 495-1009 ms; native release guard passed. No authenticated capacity or browser-perceived SLA proof.",
+      "status": "Bounded evidence only"
+    },
+    {
+      "requirement": "Remove unused data/code safely",
+      "evidence": "Earlier archive-first cleanup recorded. Native dependency closure must remain. Today’s disk/in-use inventory unavailable due SSH failure; no live cleanup performed.",
+      "status": "Fresh host check blocked"
+    },
+    {
+      "requirement": "Private ERP repository and GitHub quota migration",
+      "evidence": "Canonical fetch succeeds at jame17291-sys/JAKHERP. Selected browser returns 404; CLI gh unavailable, so fresh privacy/Actions metadata not independently verified. Public jakh.net is a separate website repository.",
+      "status": "Historical migration; current metadata limited"
+    }
+  ],
+  "source_only_corrections": [
+    "Native odoo-python catalog marker for menu hierarchy error",
+    "Freeze historical launcher expected-version test to historical accepted versions",
+    "Compare current composite guard versions with all current addon manifests",
+    "Refresh exact catalog checksum pins in both transport wrappers",
+    "Reconcile current-release handover with owner-reported R23 success and current audit limits"
+  ],
+  "live_mutation_scope": "Native language/filter navigation and generation of two transient display reports only; no posting, payment, invoice issuance, customer provisioning, permission changes, email or deployment.",
+  "pdf_visual_acceptance": "Blocked: no download captured; new report tab reported ERR_NETWORK_CHANGED. Server defect not established.",
+  "accessibility": "Visible/DOM checks only; no WCAG certification, screen-reader or full keyboard acceptance.",
+  "screenshots": {
+    "01-home-ar.jpg": "5f17fd3ff13d7aa775593a6fbbe77fbf91d185a7864a9b99d9fedcf28a1a951a",
+    "02-reports-top.jpg": "260e4969d32b3e0940e337bae1aabc97e7801ce945b019573e2b7e7f24713b2c",
+    "03-reports-end.jpg": "2dc806f076b7a3ea0b2f6d5a5755cadb797c8d42430f552bb3306c383e676734",
+    "04-executive.jpg": "8e635ba87cbef98173c1f1a79768e6f6836fb4d421a435fcd6909668c600c9ad",
+    "05-portfolio.jpg": "4a31912da113bd117d458cc3a38e4409a774a87987dce7993ea7996a9b2bcb0e",
+    "06-month-end.jpg": "bc77e93c146942a1047108f1196f5a5512babc51b2d3ed7d62e725dabdaa7312",
+    "07-month-end-desktop.jpg": "2f9d1c78e6f0a5837169f287fe589b6686b26cebbdb09f78c41ac820d3f9169b",
+    "08-earned-value.jpg": "de8642420928bb103f6257b3ab099169d49c4c233453ae0bd19ddd628fdba9a3",
+    "09-cvr.jpg": "1dd77d3f199c687ec20ab0506645c2c95cf04b94744774d5cf74de5e35582879",
+    "10-cvr-result.jpg": "9c9b3a9f3f20a3425316762ef7cc4658e14b555312c93b89b7d155dca91856c8",
+    "11-boq-result.jpg": "a7551213ebee8164ddaf10e7d3f31624c5a564f3f6e2ff65ccd4162730e0be41",
+    "12-ops-settings.jpg": "65d045fa825245d9967d01ab9049bbe553a3511209bae44a9b0599210b934a55",
+    "13-boq-table.jpg": "0654fd8db890f0075eb5e2b056b2e58d59560b778dc51d7b3fff3a2f9947e363",
+    "14-crm-forecast.jpg": "e630897d03684f09aef7dd4fe8177a1ec8ea42a297698d5205524daafee2be35",
+    "15-crm-forecast-all.jpg": "7e6a340e2527356c3a20fedd8254ef16e1833950223fdef968e4e91bccd8300c",
+    "16-crm-activities.jpg": "899312d4572d8dbc8809cf752b310390e63fe0b0bbde0e27358698569fd28a99",
+    "17-won-opportunity.jpg": "c89bec0ea6cbfee20bd93d3a57acfe1b5498d1b46e59a1ba2c348308f1bb54fb",
+    "18-contract.jpg": "6b644b09355e5c703b6754606580d3c198e70623de5a7992a916ecf4a0b6026f",
+    "19-project.jpg": "259588f8b84c483a32f009f91c4b3fd5bce936ea1aeed411597a200564cc39d6",
+    "20-project-mobile.png": "795856bbd8eb74226e7b0f81ca953646063bfae95d7711be2e4eef7131cd5f10",
+    "21-cvr-ar.jpg": "9262603575da8bf0c218c1f045eabcc1236b26c91e60d3ac6ed8b97e9c3727fb"
+  },
+  "public_website_price_check": {
+    "date": "2026-11-11",
+    "url": "https://jakh.net/",
+    "read_method": "anonymous curl GET, visible text extracted",
+    "text": "$10 USD per user per month; all apps included; hosting separate"
+  }
+}
