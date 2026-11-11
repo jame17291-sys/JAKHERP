@@ -135,6 +135,8 @@ if __name__ == '__main__':
     configure()
     signal.signal(signal.SIGTERM, lambda *_: (_ for _ in ()).throw(KeyboardInterrupt('Maintenance interrupted')))
     try:
+        import cleanup_failed_r24_rehearsal
+        cleanup_failed_r24_rehearsal.run()
         U.main()
     except (Exception, KeyboardInterrupt) as error:
         print(json.dumps(U.R.failure_report(error), indent=2), flush=True)

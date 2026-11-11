@@ -917,7 +917,7 @@
   ],
   "source_action_contracts_checked": 70,
   "regression": {
-    "python_tests": 769,
+    "python_tests": 775,
     "frontend_suites": 17,
     "native_source_and_rtl": true,
     "live_database_rehearsal_completed": false,
@@ -966,6 +966,18 @@
     "failure": "Acceptance script translation used base instead of addon catalogue",
     "native_reproduction_and_actual_acceptance_loop_passed": true,
     "retry_completed": false,
-    "capacity_recheck_pending": true
+    "capacity_recheck_pending": false
+  },
+  "r24_capacity": {
+    "owner_free_report": "2.7 GB",
+    "failed_release_directory_report": "765 MB",
+    "required_headroom_bytes": 3221225472,
+    "cleanup_scope": [
+      "public-r24-live-af350265e826/sandbox",
+      "public-r24-live-af350265e826/preflight-before"
+    ],
+    "archive_and_cloud_readback_before_removal": true,
+    "all_container_references_checked": true,
+    "hosted_cleanup_completed": false
   }
 }

@@ -25,7 +25,7 @@ service capabilities or demo-data acceptance by assertion.
   selectors cover classes placed on either native view root or renderer, allow
   monetary widths, and retain row identity during horizontal scrolling.
 
-Local checks: 769 Python tests, zero failures/errors/skips, with actual pinned
+Local checks: 775 Python tests, zero failures/errors/skips, with actual pinned
 native source and RTL compilation; all 17 frontend suites pass. These do not
 constitute a new native business-database regression or deployed acceptance.
 No claim is made that a new GitHub Actions run has passed.
@@ -96,3 +96,21 @@ reproduces the script-context mismatch and executes the actual bilingual
 acceptance loop against the renderer with real framework translation/catalogue
 loading. Full local suite: 769 tests, no failures/errors/skips. No new deployment
 is accepted yet; check host headroom before another full rehearsal.
+
+## Capacity prerequisite and exact failed-copy cleanup
+
+Owner capacity evidence after the failed rehearsal: 2.7 GB free on a 29 GB root,
+with 765 MB in public-r24-live-af350265e826. R24 keeps its 3 GiB minimum.
+The combined helper now first acquires the maintenance lock and validates that
+this exact failed source is uncommitted, never changed the public database, has
+rolled back, and R23 is running at its pinned image. It checks every stopped and
+running container for mounts or command/configuration references. Only sandbox
+and preflight-before under that exact failed folder are eligible.
+
+Both disposable copies are archived to the existing private backup bucket and
+read back with checksum verification before either is deleted; changed trees,
+symlinks and references stop cleanup. State, logs, release controls, Docker
+images, named volumes and active/rollback releases remain. A cleanup receipt
+records the cloud archives and resulting free bytes. The unchanged rollout
+headroom guard then decides whether the new rehearsal may proceed. Six cleanup
+regressions plus the full 775-test suite pass. Hosted cleanup and R24 are pending.

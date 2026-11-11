@@ -83,6 +83,7 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   addons/jakh_workflow/views/journey_views.xml \
   deploy/offsite/jakh_backup.py \
   deploy/pdf/chromium-seccomp.json \
+  deploy/release/cleanup_failed_r24_rehearsal.py \
   deploy/release/cleanup_public_history.py \
   deploy/release/demo_r19_rehearsal.py \
   deploy/release/demo_reset.py \
@@ -103,6 +104,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_FORM_TOOLS=$(mktemp -d "$HOME/.jakh-releases/erp-review-tools-XXXXXX")
     tar -C "$JAKH_FORM_TOOLS" -xf -
     printf "%s  %s\n" \
+      "ffa8c1a4951b37ea3b8a9234c1532137d1a8be91c01fcc0c3571e09061f11d8b" "$JAKH_FORM_TOOLS/deploy/release/cleanup_failed_r24_rehearsal.py" \
       "367d311e8aead58956e5852ef86742198bedca4788b300b1f0ba439530219849" "$JAKH_FORM_TOOLS/addons/jakh_branding/__manifest__.py" \
       "f95e02a88091983d4002d31d46ced19b2ac719c29069490b3db9d2d6a689681c" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/readability.scss" \
       "b7b57435001342586b62c0054efe20d86e9cce9ea575e2f144444b9e2521986a" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
@@ -185,7 +187,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "27e9a01e64203bd47f8c23a46b3d0953be159167e410915f7ab7f3c704b8de9d" "$JAKH_FORM_TOOLS/deploy/release/publish_public_r19.py" \
       "fb3bd79ccce57b35be7d610730e3fa81a7e6ee228c0ccb642c5dbea1ebacad05" "$JAKH_FORM_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \
       "4389feca8d4f903f75ed69a3c433ee70648e87fd7175a0caa1eadda874327ca5" "$JAKH_FORM_TOOLS/deploy/release/release.py" \
-      "79ed63ce17aaf0c17b4b700787dec0790e707fadec3280f056a97a95b498cbe8" "$JAKH_FORM_TOOLS/deploy/release/update_public_erp_review.py" \
+      "7186d98e388bf4462055faac1ee2c3de9158965923af3acac94ca461d2e6e64e" "$JAKH_FORM_TOOLS/deploy/release/update_public_erp_review.py" \
       "499face94e9d73fdefc4d1604cdff2f0e840d6925ad2b4f35a2fc6fb32b525bb" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
       "17c2ae4e759a6924588c900c1fa1b852a2fc2450af31c52110cf1d77e2727626" "$JAKH_FORM_TOOLS/scripts/complete_demo_showcase.py" | sha256sum --check -
