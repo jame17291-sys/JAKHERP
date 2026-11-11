@@ -18,6 +18,19 @@ from odoo.addons.jakh_core.models.budget_lines import COST_TYPES
 from odoo.addons.jakh_core.workflow import has_server_defaults
 
 COST_FACTS = ('commitment', 'receipt', 'actual_cost')
+
+
+def _cost_breakdown_row(name, values, currency):
+    """Keep the existing exposure basis; make currency-rounded overruns explicit."""
+    remaining = values[0] - max(values[1], values[3])
+    over_budget = currency.compare_amounts(remaining, 0) < 0 if currency else remaining < 0
+    fmt = currency.format if currency else str
+    amount = Markup('<strong class="text-danger">%s</strong><br/><span class="text-danger">%s</span>') % (
+        fmt(remaining), _('Over budget')) if over_budget else escape(fmt(remaining))
+    return Markup('<tr class="%s"><th scope="row">%s</th>%s<td class="text-end">%s</td></tr>') % (
+        'table-danger' if over_budget else '', escape(name),
+        Markup('').join(Markup('<td class="text-end">%s</td>') % fmt(value) for value in values), amount), over_budget
+
 # How site stores and plant follow a product (31 October 2026): consumables are charged when issued;
 # tools counted by quantity and returnables are lent to projects; serialised items are followed one by one.
 TRACKING_CLASSES = [
@@ -368,8 +381,8 @@ class Wbs(models.Model):
             row.control_spent_percent = (actual / budget * 100) if budget else 0.0
             types = [key for key, _label in COST_TYPES if group.budget_line_ids.filtered(lambda line: line.cost_type == key)
                      or any(total(kind, key) for kind in COST_FACTS + ('budget_revision',))]
-            fmt = row.currency_id.format if row.currency_id else str
             rows = []
+            over_budget = False
             for key in types + [False]:
                 planned = (sum(group.budget_line_ids.filtered(lambda line: line.cost_type == key).mapped('amount')) if key
                            else sum(group.mapped('breakdown_difference')))
@@ -378,13 +391,16 @@ class Wbs(models.Model):
                 if key is False and not any(values):
                     continue
                 name = labels.get(key) if key else _('Not by cost type')
-                rows.append(Markup('<tr><th scope="row">%s</th>%s<td class="text-end">%s</td></tr>') % (
-                    escape(name), Markup('').join(Markup('<td class="text-end">%s</td>') % fmt(value) for value in values),
-                    fmt(values[0] - max(values[1], values[3]))))
+                rendered, exceeded = _cost_breakdown_row(name, values, row.currency_id)
+                rows.append(rendered)
+                over_budget = over_budget or exceeded
             header = Markup('<thead><tr><th>%s</th><th class="text-end">%s</th><th class="text-end">%s</th><th class="text-end">%s</th>'
                             '<th class="text-end">%s</th><th class="text-end">%s</th></tr></thead>') % (
                 _('Cost type'), _('Budget'), _('Committed'), _('Received'), _('Actual'), _('Remaining'))
-            row.cost_breakdown_html = (Markup('<table class="table table-sm o_jakh_cost_breakdown">%s<tbody>%s</tbody></table>') % (
+            warning = Markup('<div class="alert alert-danger" role="alert"><strong>%s</strong> %s</div>') % (
+                _('Cost-type budget exceeded'),
+                _('Review the highlighted cost types even when the overall forecast variance is positive.')) if over_budget else Markup('')
+            row.cost_breakdown_html = (warning + Markup('<table class="table table-sm o_jakh_cost_breakdown">%s<tbody>%s</tbody></table>') % (
                 header, Markup('').join(rows))) if rows else False
 
     def action_release_selected(self):

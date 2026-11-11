@@ -25510,3 +25510,15 @@ msgstr "التكلفة والهامش"
 #. module: jakh_operations
 msgid "Progress and billing"
 msgstr "التقدم والفوترة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "Cost-type budget exceeded"
+msgstr "تجاوز ميزانية فئة التكلفة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/cost_control.py:0
+msgid "Review the highlighted cost types even when the overall forecast variance is positive."
+msgstr "راجع فئات التكلفة المميزة حتى عندما يكون فرق التوقع الإجمالي موجباً."

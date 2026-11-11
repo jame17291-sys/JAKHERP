@@ -71,7 +71,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "665a9ff9c8c7d5a5f0b0813c7cd1c9ec0f4a3c143a5d066a85137dd4b8b6fbf6" "$JAKH_FORM_TOOLS/deploy/offsite/jakh_backup.py" \
       "fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76" "$JAKH_FORM_TOOLS/deploy/pdf/chromium-seccomp.json" \
       "09310980007dd8a108670abde74489a587e855f54ca55e2de97ebf418a0ddacc" "$JAKH_FORM_TOOLS/addons/jakh_operations/__manifest__.py" \
-      "bcc1d48a6cd94969aa98fd44046afdd07938e34de1bb4cded46badd3d567278c" "$JAKH_FORM_TOOLS/addons/jakh_operations/i18n/ar.po" \
+      "cc8917b831195224bc4bdfde7c82cc4a7fe7c54cbc99733d16e7619e4f979492" "$JAKH_FORM_TOOLS/addons/jakh_operations/i18n/ar.po" \
       "5899262d091e8c68f395c901a27ec30d35f4b814f1e956ff51bada2af97fbe56" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/operations_views.xml" \
       "a422e442012c3b2551ea0852d089726b0588cbea9cdb9fcd8bfe68c54b5eee53" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/certificate_completion_views.xml" \
       "2c2a418d6f65b4e29e8a52fc29b86b795199117471569ad19dab1da08e69e257" "$JAKH_FORM_TOOLS/addons/jakh_operations/static/src/project_workspace.scss" \
