@@ -37,7 +37,7 @@ was compared with GitHub (`jame17291-sys/JAKHERP`, private, the canonical reposi
 | Business data on the servers (databases, filestores, secrets) | Lives on the VM and in the offsite backups | Follow `deploy/RELOCATION.md` and the offsite/recovery runbooks |
 | Local synthetic databases (`erp/work/*`, Codex `work/*-preview-*` copies) | Test copies, rebuilt on demand | Recreate with `scripts/native_staging.py` |
 | `.venv`, `engine-source/`, `framework/`, `.local-tools/` | Regenerated from pinned, checksummed sources | Follow `CLAUDE.md` "Setting up a new device" and `.github/workflows/quality.yml` |
-| `~/JAKH`: an old clone of the separate **public** `jame17291-sys/jakh.net` repository | 49 uncommitted changes from August to September (admin panel, worker, API). The website now lives in this repository's `website/`. The clone also holds an `api/.env` secrets file. | Owner decision. Nothing from it was pushed, because that repository is public |
+| `~/JAKH`: an old clone of the separate **public** `jame17291-sys/jakh.net` repository | 49 uncommitted changes from August to September (admin panel, worker, API). The website now lives in this repository's `website/`. The clone also holds an `api/.env` secrets file. | Saved privately on 12 November as branch `archive/jakh-net-2026-09` of this repository (202 source files on top of the clone's last commit). Excluded: both `.env` files, `node_modules` and build output. A literal admin password in `backups/v2_temp/site/reset.ts` was replaced by an environment variable; change that password if it is still in use. Nothing was pushed to the public repository |
 
 ## Resume on another device or with another AI tool
 
