@@ -639,3 +639,58 @@ wip_policy_finance,WIP policy Finance,jakh.wip.policy,jakh_core.group_finance,cr
 wip_policy_manager,WIP policy management,jakh.wip.policy,jakh_core.group_manager,crud,
 wip_policy_company,WIP policy company,jakh.wip.policy,,crud,"[('company_id', 'in', company_ids)]"
 managed_link_account_move_wip_project,WIP journal assigned project,account.move,,crud,"['|', ('jakh_wip_project_id', '=', False), ('jakh_wip_project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
+material_plan_manager,material_plan manager,jakh.material.plan,jakh_core.group_manager,cru,
+material_plan_project_manager,material_plan project_manager,jakh.material.plan,jakh_core.group_project_manager,cru,
+material_plan_procurement,material_plan procurement,jakh.material.plan,jakh_core.group_procurement,cru,
+material_plan_quality,material_plan quality,jakh.material.plan,jakh_core.group_quality,cru,
+material_plan_technical,material_plan technical,jakh.material.plan,jakh_core.group_technical,cru,
+material_plan_storekeeper,material_plan storekeeper,jakh.material.plan,jakh_core.group_storekeeper,r,
+material_plan_finance,material_plan finance,jakh.material.plan,jakh_core.group_finance,cru,
+material_plan_auditor,material_plan auditor,jakh.material.plan,jakh_core.group_auditor,r,
+material_plan_company,material_plan company,jakh.material.plan,,crud,"[('company_id', 'in', company_ids)]"
+material_plan_parent,material_plan parent scope,jakh.material.plan,,crud,"[('project_id', 'access', 'read')]"
+material_plan_readonly,material_plan managed readonly,jakh.material.plan,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+material_allocation_manager,material_allocation manager,jakh.material.plan.allocation,jakh_core.group_manager,cru,
+material_allocation_project_manager,material_allocation project_manager,jakh.material.plan.allocation,jakh_core.group_project_manager,cru,
+material_allocation_procurement,material_allocation procurement,jakh.material.plan.allocation,jakh_core.group_procurement,cru,
+material_allocation_quality,material_allocation quality,jakh.material.plan.allocation,jakh_core.group_quality,cru,
+material_allocation_technical,material_allocation technical,jakh.material.plan.allocation,jakh_core.group_technical,cru,
+material_allocation_storekeeper,material_allocation storekeeper,jakh.material.plan.allocation,jakh_core.group_storekeeper,r,
+material_allocation_finance,material_allocation finance,jakh.material.plan.allocation,jakh_core.group_finance,cru,
+material_allocation_auditor,material_allocation auditor,jakh.material.plan.allocation,jakh_core.group_auditor,r,
+material_allocation_company,material_allocation company,jakh.material.plan.allocation,,crud,"[('company_id', 'in', company_ids)]"
+material_allocation_parent,material_allocation parent scope,jakh.material.plan.allocation,,crud,"[('plan_id', 'access', 'read')]"
+material_allocation_readonly,material_allocation managed readonly,jakh.material.plan.allocation,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+material_release_manager,material_release manager,jakh.material.batch.release,jakh_core.group_manager,cru,
+material_release_project_manager,material_release project_manager,jakh.material.batch.release,jakh_core.group_project_manager,cru,
+material_release_procurement,material_release procurement,jakh.material.batch.release,jakh_core.group_procurement,cru,
+material_release_quality,material_release quality,jakh.material.batch.release,jakh_core.group_quality,cru,
+material_release_technical,material_release technical,jakh.material.batch.release,jakh_core.group_technical,cru,
+material_release_storekeeper,material_release storekeeper,jakh.material.batch.release,jakh_core.group_storekeeper,r,
+material_release_finance,material_release finance,jakh.material.batch.release,jakh_core.group_finance,cru,
+material_release_auditor,material_release auditor,jakh.material.batch.release,jakh_core.group_auditor,r,
+material_release_company,material_release company,jakh.material.batch.release,,crud,"[('company_id', 'in', company_ids)]"
+material_release_parent,material_release parent scope,jakh.material.batch.release,,crud,"[('plan_id', 'access', 'read')]"
+material_release_readonly,material_release managed readonly,jakh.material.batch.release,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+material_installation_manager,material_installation manager,jakh.material.installation,jakh_core.group_manager,cru,
+material_installation_project_manager,material_installation project_manager,jakh.material.installation,jakh_core.group_project_manager,cru,
+material_installation_procurement,material_installation procurement,jakh.material.installation,jakh_core.group_procurement,cru,
+material_installation_quality,material_installation quality,jakh.material.installation,jakh_core.group_quality,cru,
+material_installation_technical,material_installation technical,jakh.material.installation,jakh_core.group_technical,cru,
+material_installation_storekeeper,material_installation storekeeper,jakh.material.installation,jakh_core.group_storekeeper,r,
+material_installation_finance,material_installation finance,jakh.material.installation,jakh_core.group_finance,cru,
+material_installation_auditor,material_installation auditor,jakh.material.installation,jakh_core.group_auditor,r,
+material_installation_company,material_installation company,jakh.material.installation,,crud,"[('company_id', 'in', company_ids)]"
+material_installation_parent,material_installation parent scope,jakh.material.installation,,crud,"[('plan_id', 'access', 'read')]"
+material_installation_readonly,material_installation managed readonly,jakh.material.installation,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+material_decision_manager,material_decision manager,jakh.material.installation.decision,jakh_core.group_manager,cru,
+material_decision_project_manager,material_decision project_manager,jakh.material.installation.decision,jakh_core.group_project_manager,r,
+material_decision_procurement,material_decision procurement,jakh.material.installation.decision,jakh_core.group_procurement,r,
+material_decision_quality,material_decision quality,jakh.material.installation.decision,jakh_core.group_quality,cru,
+material_decision_technical,material_decision technical,jakh.material.installation.decision,jakh_core.group_technical,r,
+material_decision_storekeeper,material_decision storekeeper,jakh.material.installation.decision,jakh_core.group_storekeeper,r,
+material_decision_finance,material_decision finance,jakh.material.installation.decision,jakh_core.group_finance,r,
+material_decision_auditor,material_decision auditor,jakh.material.installation.decision,jakh_core.group_auditor,r,
+material_decision_company,material_decision company,jakh.material.installation.decision,,crud,"[('company_id', 'in', company_ids)]"
+material_decision_parent,material_decision parent scope,jakh.material.installation.decision,,crud,"[('installation_id', 'access', 'read')]"
+material_decision_readonly,material_decision managed readonly,jakh.material.installation.decision,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"

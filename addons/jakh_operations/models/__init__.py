@@ -53,3 +53,4 @@ from . import project_workspace
 from . import wip_close
 
 from . import interior
+from . import material_lifecycle

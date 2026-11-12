@@ -1,3 +1,14 @@
+## Material lifecycle source candidate — 12 November 2026
+
+Operations 20.0.6.24.0 adds opt-in budget provenance, approved quantity/location
+plans, receipt quality release, lot/serial installation and immutable inspection /
+replacement history. See `handover/material-lifecycle-2026-11-12/README.md` and
+`requirements/material-lifecycle.json`. It is **not deployed**. Local native,
+portable and scoped bilingual browser evidence is recorded with that handover.
+A new guarded transport and fresh hosted identity/rehearsal are required; the
+historical R24/R25/R26 commands do not deploy these new models and menus.
+The confirmed live R25 and pending R26 facts below remain unchanged.
+
 ## Live R25 confirmed; R26 text visibility correction pending — 11 November 2026
 
 Owner-run R25 passed from `907265e1b1f37f6ab0d7122ccca6fd403b498ffb`,

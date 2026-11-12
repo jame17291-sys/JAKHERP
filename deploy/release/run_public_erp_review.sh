@@ -131,8 +131,8 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "6f31471f59122531000fb43703e68efa10b063499e0ab3d2c3f1c11d2aa4a610" "$JAKH_FORM_TOOLS/addons/jakh_meeting/models/call_history.py" \
       "c0836b7ac3f606b0fd5e5b30e56980019f917fa78303fef400f203b350eed20f" "$JAKH_FORM_TOOLS/addons/jakh_migration/__manifest__.py" \
       "6dfe170ebc4643f4d93867cbb1af19d289fc7f305bef49c73e1e8d78a35f24ff" "$JAKH_FORM_TOOLS/addons/jakh_migration/migration.py" \
-      "7b2de227df83e1e11f4d9bc89ef0c19d36883f41bfa2af07b7f242ec322333e0" "$JAKH_FORM_TOOLS/addons/jakh_operations/__manifest__.py" \
-      "958509febe1e38c6f7654399dc070a00edcd73d17b5cfb11459bc5c90089c856" "$JAKH_FORM_TOOLS/addons/jakh_operations/i18n/ar.po" \
+      "809383c236e364321d52f61e3f17460830ccc997e55015c8bd9df3d0e957a3f3" "$JAKH_FORM_TOOLS/addons/jakh_operations/__manifest__.py" \
+      "95bb020b12d8db47fa300ed1acc3228441881d3df07981badd5d045884eb2c00" "$JAKH_FORM_TOOLS/addons/jakh_operations/i18n/ar.po" \
       "a8d184f03c7fed0771a1f6b0d3e41a4ce7d0238ef5f70a85f4626ec92a04ea2c" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/boq_location_budget.py" \
       "fb93505e7e98c29a4fe31b075d0f4c2aea0f67cdca213bead7b08f1fae7e5bfd" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/change_control.py" \
       "c8a9d986f268f0098680f0141b5cc3f40151e7ff14204b8c37e78335340d485c" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/closeout_workflow.py" \

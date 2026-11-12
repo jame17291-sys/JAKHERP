@@ -1,0 +1,37 @@
+{
+  "date": "2026-11-12",
+  "stage": "material-lifecycle-source-verification",
+  "deployed": false,
+  "portable": {
+    "passed": 782,
+    "failed": 0,
+    "skipped": 0
+  },
+  "frontend": {
+    "suites_passed": 18,
+    "native_source_and_rtlcss_available": true
+  },
+  "native": {
+    "combined_operations_assurance_tests": 356,
+    "failures": 0,
+    "errors": 0,
+    "new_lifecycle_tests": 16,
+    "existing_material_completion_tests": 19,
+    "target": "fresh marked local synthetic acceptance database"
+  },
+  "browser": {
+    "scope": "four plan tabs and two installation tabs in EN/AR; stock references and document labels",
+    "arabic_rtl_observed": true,
+    "error_dialogs_observed": 0,
+    "complete_erp_acceptance": false,
+    "fixed_size_matrix_completed": false
+  },
+  "hosted_services_changed": false,
+  "financial_facts_backfilled": false,
+  "pending": [
+    "Fresh hosted identity",
+    "Exact new-menu allowlist transport",
+    "Matched hosted rehearsal, preservation, rollback, performance, PDF, backup/reset verification",
+    "Complete fixed-size browser matrix"
+  ]
+}

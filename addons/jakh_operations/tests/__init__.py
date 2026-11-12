@@ -49,3 +49,5 @@ from . import test_project_workspace
 from . import test_wip_close
 
 from . import test_interior
+
+from . import test_material_lifecycle

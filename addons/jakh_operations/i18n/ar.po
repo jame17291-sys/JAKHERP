@@ -411,6 +411,12 @@ msgstr "اعتمد حجز الميزانية قبل إنشاء أمر الشرا
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_cost_snapshot__state__approved
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_earned_value__state__approved
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__advance_state__approved
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__approved
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__approved
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__approved
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__approved
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__approved
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__approved
 msgid "Approved"
 msgstr "معتمد"
 
@@ -432,6 +438,12 @@ msgstr "معتمد"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__approved_at
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__approved_at
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wip_policy__approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_at
 msgid "Approved At"
 msgstr "وقت الاعتماد"
 
@@ -459,6 +471,12 @@ msgstr "وقت الاعتماد"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__approved_by
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__approved_by
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wip_policy__approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__approved_by
 msgid "Approved By"
 msgstr "اعتمده"
 
@@ -722,6 +740,36 @@ msgstr "الرمز"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__company_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wip_policy__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__company_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -1094,6 +1142,12 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__currency_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wip_policy__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__currency_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1313,6 +1367,12 @@ msgstr "خصم موثّق"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_landed_cost__state__draft
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_earned_value__state__draft
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_advance_recovery__advance_state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -2217,6 +2277,12 @@ msgstr "الموعد النهائي لنشاطاتي"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_activity__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__name
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wip_policy__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__name
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -2678,6 +2744,18 @@ msgstr "يجب على إدارة المشتريات اختيار مورد وتس
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_material_return
 #: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__product_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__product_id
 msgid "Product"
 msgstr "الصنف"
 
@@ -2778,6 +2856,30 @@ msgstr "الصنف"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_prelims_recovery__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_search
 #: model_terms:ir.ui.view,arch_db:jakh_operations.prelims_recovery_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__project_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -2848,6 +2950,12 @@ msgstr "يجب ألا تكون الكميات وأسعار الوحدات سال
 #: model_terms:ir.ui.view,arch_db:jakh_operations.actual_feed_list
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch_line__quantity
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_cost__hire_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__quantity
 msgid "Quantity"
 msgstr "الكمية"
 
@@ -3176,6 +3284,24 @@ msgstr "الرصيد بإشارته"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__state
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__state
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_wip_policy__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
 msgid "State"
 msgstr "الحالة"
 
@@ -3462,6 +3588,12 @@ msgstr "عدد المنازل العشرية للعملة غير مدعوم."
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__uom_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__uom_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request_line__uom_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__uom_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__uom_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__uom_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__uom_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__uom_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__uom_id
 msgid "Uom"
 msgstr "وحدة القياس"
 
@@ -3515,6 +3647,12 @@ msgstr "استخدم إجراءات سير عمل طلب الشراء."
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__wbs_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__wbs_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
 msgid "Wbs"
 msgstr "هيكل تقسيم العمل"
 
@@ -5626,6 +5764,24 @@ msgstr "أدلة القبول"
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__state__accepted
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_schedule_progress__state__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__accepted
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__accepted
 msgid "Accepted"
 msgstr "مقبول"
 
@@ -8316,6 +8472,18 @@ msgstr "رفض"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_change_event__state__rejected
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__state__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_assurance_case__material_result__rejected
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation_decision__result__rejected
 msgid "Rejected"
 msgstr "مرفوض"
 
@@ -11177,6 +11345,12 @@ msgstr "أقل من"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__location_id
 #: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_location_id
 #: model:ir.model.fields,field_description:jakh_operations.field_stock_move__jakh_location_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__location_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__location_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__location_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__location_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__location_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__location_id
 msgid "Location"
 msgstr "الموقع"
 
@@ -12366,6 +12540,12 @@ msgstr "قدّم المستخلص وفق مسار المراجعة المحدّ�
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate__submitted_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_at
 msgid "Submitted At"
 msgstr "وقت التقديم"
 
@@ -16045,6 +16225,12 @@ msgstr "إيصال المخزون"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__submitted_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submitted_by
 msgid "Submitted By"
 msgstr "أرسله"
 
@@ -16127,6 +16313,18 @@ msgstr "اعتمده"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_subcontract_payment_certificate
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__review
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__review
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__review
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__review
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__review
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__review
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
 msgid "Waiting for approval"
 msgstr "بانتظار الموافقة"
 
@@ -25690,3 +25888,1697 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_interior
 msgid "Project status"
 msgstr "حالة المشروع"
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:26
+msgid "Enter a finite positive quantity or rate; allowances may be zero."
+msgstr "أدخل كمية أو سعراً موجباً ومحدوداً؛ يمكن أن تكون السماحيات صفراً."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:33
+msgid ""
+"Select a current approved document revision of the correct project and type."
+msgstr "اختر إصدار مستند حالياً ومعتمداً من المشروع والنوع الصحيحين."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:218
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__installation_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__installation_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__installation_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__installation_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__installation_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__installation_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Installation history"
+msgstr "سجل التركيب"
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:349
+#: code:addons/jakh_operations/models/material_lifecycle.py:360
+msgid ""
+"Select a closed inspection with the matching result, project, WBS, location "
+"and authorised response."
+msgstr ""
+"اختر فحصاً مغلقاً تتطابق نتيجته ومشروعه وبند أعماله وموقعه وردّه المعتمد."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:562
+#: code:addons/jakh_operations/models/material_lifecycle.py:598
+#: code:addons/jakh_operations/models/material_lifecycle.py:611
+msgid "Inspection decision history is immutable."
+msgstr "لا يمكن تعديل سجل قرارات الفحص."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:565
+#: code:addons/jakh_operations/models/material_lifecycle.py:601
+#: code:addons/jakh_operations/models/material_lifecycle.py:614
+msgid "Retain every inspection decision."
+msgstr "احتفظ بكل قرار فحص."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:641
+#: code:addons/jakh_operations/models/material_lifecycle.py:680
+#: code:addons/jakh_operations/models/material_lifecycle.py:704
+#: code:addons/jakh_operations/models/material_lifecycle.py:717
+msgid "Material plan and budget basis"
+msgstr "خطة المواد وأساس الميزانية"
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:106
+msgid ""
+"Create draft plans; approval identities and dates are assigned by actions."
+msgstr "أنشئ خططاً مسودة؛ تحدد إجراءات الاعتماد هوية المعتمد والتاريخ."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:115
+msgid ""
+"Submitted material plans are locked. Prepare a replacement plan for changes."
+msgstr "خطط المواد المقدمة مقفلة. أعد خطة بديلة لإجراء التغييرات."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:121
+msgid "Retain submitted material plans and their source evidence."
+msgstr "احتفظ بخطط المواد المقدمة وأدلتها المصدرية."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:199
+msgid "Use the current approved material plan."
+msgstr "استخدم خطة المواد المعتمدة الحالية."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:203
+msgid ""
+"The budget quantity changed. Review a replacement material plan before "
+"further procurement or use."
+msgstr ""
+"تغيرت كمية الميزانية. راجع خطة مواد بديلة قبل مواصلة الشراء أو الاستخدام."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:205
+msgid ""
+"The budget amount changed. Review the material plan rate basis before "
+"further procurement or use."
+msgstr ""
+"تغير مبلغ الميزانية. راجع أساس السعر في خطة المواد قبل مواصلة الشراء أو "
+"الاستخدام."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:238
+msgid "Submitted quantity breakdowns are locked with their plan."
+msgstr "توزيعات الكميات المقدمة مقفلة مع خطتها."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:243
+msgid "Allocation company follows its plan."
+msgstr "تتبع شركة توزيع الكميات شركة الخطة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:250
+msgid "Quantity allocations cannot be moved between plans."
+msgstr "لا يمكن نقل توزيعات الكميات بين الخطط."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:308
+#: code:addons/jakh_operations/models/material_lifecycle.py:319
+msgid ""
+"Receipt release identities and status are assigned by the release action."
+msgstr "يحدد إجراء التصريح هوية المصرح وحالة الاستلام."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:316
+#: code:addons/jakh_operations/models/material_lifecycle.py:327
+msgid "Released receipt evidence is immutable."
+msgstr "لا يمكن تعديل أدلة الاستلام المصرح به."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:321
+#: code:addons/jakh_operations/models/material_lifecycle.py:332
+msgid "Retain released receipt inspections."
+msgstr "احتفظ بفحوص الاستلام المصرح بها."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:392
+#: code:addons/jakh_operations/models/material_lifecycle.py:400
+#: code:addons/jakh_operations/models/material_lifecycle.py:413
+msgid ""
+"Create draft installations; installation and decision history is server "
+"assigned."
+msgstr "أنشئ سجلات تركيب مسودة؛ يحدد النظام سجل التركيب والقرارات."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:399
+#: code:addons/jakh_operations/models/material_lifecycle.py:407
+#: code:addons/jakh_operations/models/material_lifecycle.py:420
+msgid "Use installation actions to record progress."
+msgstr "استخدم إجراءات التركيب لتسجيل التقدم."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:402
+#: code:addons/jakh_operations/models/material_lifecycle.py:410
+#: code:addons/jakh_operations/models/material_lifecycle.py:423
+msgid ""
+"Installed material identity and location are locked. Record removal and a "
+"replacement instead."
+msgstr ""
+"هوية المادة المركبة وموقعها مقفلان. سجل الفك والاستبدال بدلاً من تعديلهما."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:404
+#: code:addons/jakh_operations/models/material_lifecycle.py:412
+#: code:addons/jakh_operations/models/material_lifecycle.py:425
+msgid "Retain the removed installation unchanged."
+msgstr "احتفظ بسجل التركيب المفكوك دون تغيير."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:409
+#: code:addons/jakh_operations/models/material_lifecycle.py:417
+#: code:addons/jakh_operations/models/material_lifecycle.py:430
+msgid "Retain installation and replacement history."
+msgstr "احتفظ بسجل التركيب والاستبدال."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:558
+#: code:addons/jakh_operations/models/material_lifecycle.py:594
+#: code:addons/jakh_operations/models/material_lifecycle.py:607
+msgid "Inspection decisions are recorded only through installation actions."
+msgstr "تسجل قرارات الفحص من خلال إجراءات التركيب فقط."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:635
+#: code:addons/jakh_operations/models/material_lifecycle.py:674
+#: code:addons/jakh_operations/models/material_lifecycle.py:698
+#: code:addons/jakh_operations/models/material_lifecycle.py:711
+msgid ""
+"Submitted material plans retain their product, unit and WBS identity. Create"
+" a separate budget line for a different material."
+msgstr ""
+"تحتفظ خطط المواد المقدمة بهوية المنتج والوحدة وبند الأعمال. أنشئ بند ميزانية"
+" منفصلاً لمادة مختلفة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:129
+msgid "Choose a material budget line with a specific product and unit."
+msgstr "اختر بند ميزانية مواد يحدد المنتج ووحدة القياس."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:131
+msgid "Use the stock unit and a lot- or serial-tracked material product."
+msgstr "استخدم وحدة المخزون ومنتج مادة يتتبع بالدفعة أو الرقم التسلسلي."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:139
+msgid ""
+"Allowances must be at most 100%; serialised spares must be whole pieces."
+msgstr ""
+"الحد الأقصى للسماحيات 100%، ويجب أن تكون قطع الغيار ذات الأرقام التسلسلية "
+"قطعاً كاملة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:141
+msgid "A replacement must retain the same material budget line."
+msgstr "يجب أن يحتفظ البديل ببند ميزانية المادة نفسه."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:143
+msgid "A rate source date cannot be in the future."
+msgstr "لا يمكن أن يكون تاريخ مصدر السعر في المستقبل."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:160
+msgid "Submit a draft plan with its quantities broken down by location."
+msgstr "أرسل خطة مسودة توزع كمياتها حسب الموقع."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:163
+msgid "Explain the allowance and maintenance spares before submitting."
+msgstr "وضح مبرر السماحيات وقطع غيار الصيانة قبل الإرسال."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:165
+msgid "Explain why this approved material plan is being replaced."
+msgstr "وضح سبب استبدال خطة المواد المعتمدة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:178
+msgid ""
+"A different authorised person must approve the submitted material plan."
+msgstr "يجب أن يعتمد خطة المواد المقدمة شخص مخول آخر."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:183
+msgid "Link the current approved plan as the replacement source."
+msgstr "اربط الخطة المعتمدة الحالية بوصفها مصدر الاستبدال."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:187
+msgid ""
+"The planned purchase quantity and amount must match the budget line. Use an "
+"approved budget revision for released budgets."
+msgstr ""
+"يجب أن تتطابق كمية الشراء المخططة وقيمتها مع بند الميزانية. استخدم تعديلاً "
+"معتمداً للميزانيات المحررة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:262
+msgid "The floor or zone must belong to the material plan project."
+msgstr "يجب أن ينتمي الطابق أو المنطقة إلى مشروع خطة المواد."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:264
+msgid "Serialised material quantities must be whole pieces."
+msgstr "يجب أن تكون كميات المواد ذات الأرقام التسلسلية قطعاً كاملة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:278
+msgid ""
+"Record the authorised inspection response reference before closing a "
+"material inspection."
+msgstr "سجل مرجع رد الفحص المعتمد قبل إغلاق فحص المادة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:280
+msgid "Bind the inspection to exactly one receipt movement or installed item."
+msgstr "اربط الفحص بحركة استلام واحدة أو عنصر مركب واحد فقط."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:337
+#: code:addons/jakh_operations/models/material_lifecycle.py:348
+msgid ""
+"Release an actual completed supplier receipt for this project, WBS and "
+"material."
+msgstr "صرح باستلام فعلي مكتمل من المورد لهذا المشروع وبند الأعمال والمادة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:417
+#: code:addons/jakh_operations/models/material_lifecycle.py:425
+#: code:addons/jakh_operations/models/material_lifecycle.py:438
+msgid "Give the installation position and a floor or zone of this project."
+msgstr "حدد موضع التركيب وطابقاً أو منطقة من هذا المشروع."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:419
+#: code:addons/jakh_operations/models/material_lifecycle.py:427
+#: code:addons/jakh_operations/models/material_lifecycle.py:440
+msgid "Record each serialised window or assembly as one piece."
+msgstr "سجل كل نافذة أو تجميعة ذات رقم تسلسلي بوصفها قطعة واحدة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:422
+#: code:addons/jakh_operations/models/material_lifecycle.py:430
+#: code:addons/jakh_operations/models/material_lifecycle.py:443
+msgid "A replacement must retain the original project, floor and opening."
+msgstr "يجب أن يحتفظ البديل بالمشروع والطابق والفتحة الأصلية."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:456
+#: code:addons/jakh_operations/models/material_lifecycle.py:464
+#: code:addons/jakh_operations/models/material_lifecycle.py:477
+msgid ""
+"Installation needs a completed issue to this floor and a released receipt of"
+" the same material lot or serial."
+msgstr ""
+"يتطلب التركيب صرفاً مكتملاً لهذا الطابق واستلاماً مصرحاً به لدفعة المادة أو "
+"رقمها التسلسلي نفسه."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:459
+#: code:addons/jakh_operations/models/material_lifecycle.py:467
+#: code:addons/jakh_operations/models/material_lifecycle.py:480
+msgid ""
+"This opening already has an installation. Record removal before replacement."
+msgstr "يوجد تركيب في هذه الفتحة بالفعل. سجل الفك قبل الاستبدال."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:461
+#: code:addons/jakh_operations/models/material_lifecycle.py:469
+#: code:addons/jakh_operations/models/material_lifecycle.py:482
+msgid "This serial number is already installed."
+msgstr "هذا الرقم التسلسلي مركب بالفعل."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:463
+#: code:addons/jakh_operations/models/material_lifecycle.py:471
+#: code:addons/jakh_operations/models/material_lifecycle.py:484
+msgid "Remove the previous installation before recording its replacement."
+msgstr "سجل فك التركيب السابق قبل تسجيل البديل."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:472
+#: code:addons/jakh_operations/models/material_lifecycle.py:480
+#: code:addons/jakh_operations/models/material_lifecycle.py:493
+msgid "Installed quantity exceeds this issue after recorded returns."
+msgstr "تتجاوز الكمية المركبة كمية الصرف بعد خصم المرتجعات المسجلة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:476
+#: code:addons/jakh_operations/models/material_lifecycle.py:484
+#: code:addons/jakh_operations/models/material_lifecycle.py:497
+msgid "Installation exceeds the quantity covered by this receipt inspection."
+msgstr "يتجاوز التركيب الكمية المشمولة بفحص الاستلام هذا."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:480
+#: code:addons/jakh_operations/models/material_lifecycle.py:488
+#: code:addons/jakh_operations/models/material_lifecycle.py:501
+msgid ""
+"Installation exceeds the approved required quantity for this floor or zone."
+msgstr "يتجاوز التركيب الكمية المطلوبة المعتمدة لهذا الطابق أو المنطقة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:491
+#: code:addons/jakh_operations/models/material_lifecycle.py:499
+#: code:addons/jakh_operations/models/material_lifecycle.py:512
+msgid "Inspect an installed item or reinspect rejected work after correction."
+msgstr "افحص عنصراً مركباً أو أعد فحص العمل المرفوض بعد تصحيحه."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:494
+#: code:addons/jakh_operations/models/material_lifecycle.py:502
+#: code:addons/jakh_operations/models/material_lifecycle.py:515
+msgid "The inspection must explicitly accept or reject the installation."
+msgstr "يجب أن يقبل الفحص التركيب أو يرفضه صراحة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:498
+#: code:addons/jakh_operations/models/material_lifecycle.py:506
+#: code:addons/jakh_operations/models/material_lifecycle.py:519
+msgid ""
+"Reinspection needs a newly completed inspection; keep the original rejection"
+" in history."
+msgstr "تتطلب إعادة الفحص فحصاً مكتملاً جديداً؛ احتفظ بالرفض الأصلي في السجل."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:500
+#: code:addons/jakh_operations/models/material_lifecycle.py:508
+#: code:addons/jakh_operations/models/material_lifecycle.py:521
+msgid "Link a defect or non-conformance before recording a rejection."
+msgstr "اربط عيباً أو حالة عدم مطابقة قبل تسجيل الرفض."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:515
+#: code:addons/jakh_operations/models/material_lifecycle.py:523
+#: code:addons/jakh_operations/models/material_lifecycle.py:536
+msgid "Give the removal reason and disposition for an installed item."
+msgstr "حدد سبب فك العنصر المركب وكيفية التصرف فيه."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:611
+#: code:addons/jakh_operations/models/material_lifecycle.py:650
+#: code:addons/jakh_operations/models/material_lifecycle.py:663
+msgid ""
+"Material issues exceed the installation quantity and approved allowance. "
+"Maintenance spares remain reserved."
+msgstr ""
+"يتجاوز صرف المواد كمية التركيب والسماحية المعتمدة. تظل قطع غيار الصيانة "
+"محجوزة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:135
+msgid "All source documents must belong to this project."
+msgstr "يجب أن تنتمي جميع المستندات المصدرية إلى هذا المشروع."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:425
+#: code:addons/jakh_operations/models/material_lifecycle.py:433
+#: code:addons/jakh_operations/models/material_lifecycle.py:446
+msgid ""
+"Inspection and defect evidence must match the project, WBS and installation "
+"location."
+msgstr ""
+"يجب أن تتطابق أدلة الفحص والعيب مع المشروع وبند الأعمال وموقع التركيب."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:522
+#: code:addons/jakh_operations/models/material_lifecycle.py:530
+#: code:addons/jakh_operations/models/material_lifecycle.py:543
+msgid ""
+"Link the completed stock disposition for the same serial or lot and "
+"quantity."
+msgstr ""
+"اربط حركة التصرف المخزنية المكتملة للرقم التسلسلي أو الدفعة والكمية نفسها."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:524
+#: code:addons/jakh_operations/models/material_lifecycle.py:532
+#: code:addons/jakh_operations/models/material_lifecycle.py:545
+msgid "Use the reviewed return of the original material issue."
+msgstr "استخدم الإرجاع المعتمد للصرف الأصلي للمادة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:526
+#: code:addons/jakh_operations/models/material_lifecycle.py:534
+#: code:addons/jakh_operations/models/material_lifecycle.py:547
+msgid ""
+"Link the completed native scrap operation; this action never posts a second "
+"stock or cost entry."
+msgstr ""
+"اربط عملية الإتلاف المخزنية المكتملة؛ لا ينشئ هذا الإجراء قيد مخزون أو تكلفة"
+" ثانياً."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:535
+#: code:addons/jakh_operations/models/material_lifecycle.py:543
+#: code:addons/jakh_operations/models/material_lifecycle.py:556
+msgid "This disposition quantity is already used by another removal."
+msgstr "سبق استخدام كمية التصرف هذه في عملية فك أخرى."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:580
+#: code:addons/jakh_operations/models/material_lifecycle.py:616
+#: code:addons/jakh_operations/models/material_lifecycle.py:629
+msgid "Controlled material procurement must use the approved plan stock unit."
+msgstr ""
+"يجب أن يستخدم شراء المواد الخاضعة للرقابة وحدة المخزون في الخطة المعتمدة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:587
+#: code:addons/jakh_operations/models/material_lifecycle.py:623
+#: code:addons/jakh_operations/models/material_lifecycle.py:636
+msgid ""
+"Procurement exceeds the approved material plan including allowance and "
+"spares. Review the budget and plan revision."
+msgstr ""
+"يتجاوز الشراء خطة المواد المعتمدة بما فيها السماحيات وقطع الغيار. راجع "
+"الميزانية وإصدار الخطة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:616
+#: code:addons/jakh_operations/models/material_lifecycle.py:655
+#: code:addons/jakh_operations/models/material_lifecycle.py:668
+msgid ""
+"This lot or serial is on quality hold. Release its receipt inspection before"
+" issue."
+msgstr ""
+"هذه الدفعة أو الرقم التسلسلي موقوف لأسباب الجودة. صرح بفحص الاستلام قبل "
+"الصرف."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:625
+#: code:addons/jakh_operations/models/material_lifecycle.py:664
+#: code:addons/jakh_operations/models/material_lifecycle.py:677
+msgid ""
+"Issue quantity exceeds the inspected and released quantity of this lot or "
+"serial."
+msgstr ""
+"تتجاوز كمية الصرف الكمية المفحوصة والمصرح بها لهذه الدفعة أو الرقم التسلسلي."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:531
+#: code:addons/jakh_operations/models/material_lifecycle.py:539
+#: code:addons/jakh_operations/models/material_lifecycle.py:552
+msgid ""
+"First reverse the original issue through its reviewed return to quarantine, "
+"then use native scrap there. Do not expense the installed item twice."
+msgstr ""
+"اعكس الصرف الأصلي أولاً بإرجاع معتمد إلى منطقة الحجر، ثم سجل الإتلاف من "
+"هناك. لا تحمل تكلفة العنصر المركب مرتين."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__budget_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__budget_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__budget_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__budget_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__budget_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__budget_line_id
+msgid "Budget Line"
+msgstr "بند الميزانية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_revision_id
+msgid "Quantity study / drawing revision"
+msgstr "إصدار دراسة الكميات أو الرسم"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_by
+msgid "Study approved by"
+msgstr "معتمد الدراسة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__study_approved_at
+msgid "Study approval date"
+msgstr "تاريخ اعتماد الدراسة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__specification_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__specification_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__specification_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__specification_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__specification_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__specification_revision_id
+msgid "Specification revision"
+msgstr "إصدار المواصفات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submittal_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submittal_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submittal_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submittal_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submittal_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__submittal_revision_id
+msgid "Material approval revision"
+msgstr "إصدار اعتماد المادة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__method_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__method_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__method_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__method_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__method_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__method_revision_id
+msgid "Installation method revision"
+msgstr "إصدار طريقة التركيب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__itp_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__itp_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__itp_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__itp_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__itp_revision_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__itp_revision_id
+msgid "Inspection / test plan revision"
+msgstr "إصدار خطة الفحص والاختبار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__manufacturer_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__manufacturer_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__manufacturer_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__manufacturer_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__manufacturer_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__manufacturer_reference
+msgid "Manufacturer / model"
+msgstr "الشركة المصنعة والطراز"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__compliance_note
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__compliance_note
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__compliance_note
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__compliance_note
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__compliance_note
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__compliance_note
+msgid "Specification comparison and conditions"
+msgstr "مقارنة المواصفات والشروط"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_reference
+msgid "Quotation / rate source and revision"
+msgstr "مصدر عرض السعر أو التسعير وإصداره"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_date
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__rate_date
+msgid "Rate date"
+msgstr "تاريخ السعر"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__unit_rate
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__unit_rate
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__unit_rate
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__unit_rate
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__unit_rate
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__unit_rate
+msgid "Material unit rate"
+msgstr "سعر وحدة المادة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allocation_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allocation_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allocation_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allocation_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allocation_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allocation_ids
+msgid "Required by location"
+msgstr "المطلوب حسب الموقع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__net_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__net_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__net_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__net_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__net_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__net_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Required for installation"
+msgstr "المطلوب للتركيب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_percent
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_percent
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_percent
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_percent
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_percent
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_percent
+msgid "Breakage / process allowance (%)"
+msgstr "سماحية الكسر أو التشغيل (%)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__waste_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Allowance quantity"
+msgstr "كمية السماحية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__spare_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__spare_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__spare_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__spare_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__spare_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__spare_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Maintenance spares"
+msgstr "قطع غيار الصيانة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allowance_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allowance_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allowance_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allowance_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allowance_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__allowance_reason
+msgid "Allowance and spare justification"
+msgstr "مبرر السماحيات وقطع الغيار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__gross_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__gross_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__gross_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__gross_quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__gross_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__gross_quantity
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Total planned purchase"
+msgstr "إجمالي الشراء المخطط"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__planned_amount
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__planned_amount
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__planned_amount
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__planned_amount
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__planned_amount
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__planned_amount
+msgid "Planned Amount"
+msgstr "القيمة المخططة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__replaces_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__replaces_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__replaces_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__replaces_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__replaces_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__replaces_id
+msgid "Replaces approved plan"
+msgstr "بديل الخطة المعتمدة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__revision_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__revision_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__revision_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__revision_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__revision_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__revision_reason
+msgid "Revision reason"
+msgstr "سبب التعديل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__superseded
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__superseded
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__superseded
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__superseded
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__superseded
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_plan__state__superseded
+msgid "Replaced"
+msgstr "تم استبداله"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__release_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__release_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__release_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__release_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__release_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__release_ids
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Receipt inspections"
+msgstr "فحوص الاستلام"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__plan_id
+msgid "Plan"
+msgstr "الخطة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__quantity
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__quantity
+msgid "Required quantity"
+msgstr "الكمية المطلوبة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__takeoff_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__takeoff_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__takeoff_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__takeoff_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__takeoff_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan_allocation__takeoff_reference
+msgid "Drawing / schedule / measurement reference"
+msgstr "مرجع الرسم أو الجدول أو القياس"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_result
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_result
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_result
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_result
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_result
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_result
+msgid "Material / installation result"
+msgstr "نتيجة فحص المادة أو التركيب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__consultant_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__consultant_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__consultant_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__consultant_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__consultant_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__consultant_reference
+msgid "Consultant / authorised inspection response"
+msgstr "رد الاستشاري أو جهة الفحص المخولة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,help:jakh_operations.field_jakh_assurance_case__consultant_reference
+#: model:ir.model.fields,help:jakh_operations.field_jakh_assurance_case__consultant_reference
+#: model:ir.model.fields,help:jakh_operations.field_jakh_assurance_case__consultant_reference
+#: model:ir.model.fields,help:jakh_operations.field_jakh_assurance_case__consultant_reference
+#: model:ir.model.fields,help:jakh_operations.field_jakh_assurance_case__consultant_reference
+#: model:ir.model.fields,help:jakh_operations.field_jakh_assurance_case__consultant_reference
+msgid ""
+"Reference to the attached signed response; recording it does not imply an "
+"external consultant signed in."
+msgstr ""
+"مرجع الرد الموقع المرفق؛ لا يعني تسجيله أن استشارياً خارجياً سجل الدخول."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_receipt_line_id
+msgid "Inspected receipt lot / serial"
+msgstr "دفعة الاستلام أو الرقم التسلسلي المفحوص"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_installation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_installation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_installation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_installation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_installation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_assurance_case__material_installation_id
+msgid "Inspected installation"
+msgstr "التركيب المفحوص"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__receipt_line_id
+msgid "Received lot / serial movement"
+msgstr "حركة استلام الدفعة أو الرقم التسلسلي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__lot_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__lot_id
+msgid "Lot"
+msgstr "الدفعة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__inspection_id
+msgid "Inspection"
+msgstr "الفحص"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__manufacturer_batch
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__manufacturer_batch
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__manufacturer_batch
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__manufacturer_batch
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__manufacturer_batch
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__manufacturer_batch
+msgid "Manufacturer batch / certificate reference"
+msgstr "مرجع دفعة التصنيع أو الشهادة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__draft
+msgid "Quarantine / awaiting inspection"
+msgstr "حجر المواد أو انتظار الفحص"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__released
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__released
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__released
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__released
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__released
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_batch_release__state__released
+msgid "Released for use"
+msgstr "مصرح بالاستخدام"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_by
+msgid "Released By"
+msgstr "المصرح بالاستخدام"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__released_at
+msgid "Released At"
+msgstr "تاريخ التصريح"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__location_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__location_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__location_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__location_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__location_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__location_id
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+msgid "Floor / zone"
+msgstr "الطابق أو المنطقة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__opening
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__opening
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__opening
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__opening
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__opening
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__opening
+msgid "Opening / installation position"
+msgstr "الفتحة أو موضع التركيب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__issue_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__issue_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__issue_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__issue_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__issue_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__issue_line_id
+msgid "Actual issue lot / serial"
+msgstr "حركة الصرف الفعلية للدفعة أو الرقم التسلسلي"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__batch_release_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__batch_release_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__batch_release_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__batch_release_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__batch_release_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__batch_release_id
+msgid "Receipt inspection release"
+msgstr "التصريح بعد فحص الاستلام"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__receipt_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__receipt_line_id
+msgid "Receipt Line"
+msgstr "بند الاستلام"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__replaces_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__replaces_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__replaces_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__replaces_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__replaces_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__replaces_id
+msgid "Replaces removed installation"
+msgstr "بديل التركيب المفكوك"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__inspection_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__inspection_id
+msgid "Installation inspection"
+msgstr "فحص التركيب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__ncr_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__ncr_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__ncr_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__ncr_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__ncr_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__ncr_id
+msgid "Defect / non-conformance"
+msgstr "العيب أو عدم المطابقة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removal_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removal_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removal_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removal_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removal_reason
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removal_reason
+msgid "Removal / replacement reason"
+msgstr "سبب الفك أو الاستبدال"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition
+msgid "Removed item disposition"
+msgstr "التصرف في العنصر المفكوك"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__rework
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__rework
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__rework
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__rework
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__rework
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__rework
+msgid "Removed for rework"
+msgstr "مفكوك لتصحيح العمل"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__return
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__return
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__return
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__return
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__return
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__return
+msgid "Supplier / store return"
+msgstr "إرجاع إلى المورد أو المخزن"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__scrap
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__scrap
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__scrap
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__scrap
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__scrap
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__disposition__scrap
+msgid "Scrapped"
+msgstr "تم إتلافه"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition_line_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__disposition_line_id
+msgid "Completed return / scrap movement"
+msgstr "حركة الإرجاع أو الإتلاف المكتملة"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__draft
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__draft
+msgid "Ready to install"
+msgstr "جاهز للتركيب"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__installed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__installed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__installed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__installed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__installed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__installed
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+msgid "Awaiting inspection"
+msgstr "بانتظار الفحص"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__rejected
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__rejected
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__rejected
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__rejected
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__rejected
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__rejected
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_search
+msgid "Rejected / action required"
+msgstr "مرفوض — إجراء مطلوب"
+
+#. module: jakh_operations
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__removed
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__removed
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__removed
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__removed
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__removed
+#: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_material_installation__state__removed
+msgid "Removed"
+msgstr "مفكوك"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_by
+msgid "Installed By"
+msgstr "مسجل التركيب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__installed_at
+msgid "Installed At"
+msgstr "تاريخ التركيب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_by
+msgid "Decided By"
+msgstr "صاحب القرار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decided_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__decided_at
+msgid "Decided At"
+msgstr "تاريخ القرار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_by
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_by
+msgid "Removed By"
+msgstr "مسجل الفك"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_at
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__removed_at
+msgid "Removed At"
+msgstr "تاريخ الفك"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decision_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decision_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decision_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decision_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decision_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__decision_ids
+msgid "Inspection decisions"
+msgstr "قرارات الفحص"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__installation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__installation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__installation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__installation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__installation_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__installation_id
+msgid "Installation"
+msgstr "التركيب"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__result
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__result
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__result
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__result
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__result
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation_decision__result
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Send for approval"
+msgstr "إرسال للاعتماد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Approve budget basis"
+msgstr "اعتماد أساس الميزانية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "For example: Tower A — W01 windows"
+msgstr "مثال: البرج أ — نوافذ W01"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Quantity overview"
+msgstr "ملخص الكميات"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Plan & budget"
+msgstr "الخطة والميزانية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Where the quantity came from"
+msgstr "مصدر الكمية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Rate and revision"
+msgstr "السعر والإصدار"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Approval history"
+msgstr "سجل الاعتماد"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Material approval"
+msgstr "اعتماد المادة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid ""
+"Use the attached authorised responses on controlled document revisions. This"
+" screen does not grant consultant approval or change the released budget."
+msgstr ""
+"استخدم الردود المعتمدة المرفقة بإصدارات المستندات الخاضعة للرقابة. لا تمنح "
+"هذه الشاشة اعتماد الاستشاري ولا تغير الميزانية المحررة."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_form
+msgid "Stock & installation"
+msgstr "المخزون والتركيب"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_plan_search
+msgid "Current approved plans"
+msgstr "الخطط المعتمدة الحالية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+msgid "Release inspected receipt"
+msgstr "التصريح باستخدام الاستلام المفحوص"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_release_form
+msgid ""
+"Quality hold: this receipt cannot be issued under its material plan until "
+"its inspection is accepted and released."
+msgstr ""
+"إيقاف للجودة: لا يمكن صرف هذا الاستلام ضمن خطة المواد قبل قبول فحصه والتصريح"
+" باستخدامه."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+msgid "Record installation"
+msgstr "تسجيل التركيب"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+msgid "Record inspection result"
+msgstr "تسجيل نتيجة الفحص"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+msgid "Record removal"
+msgstr "تسجيل الفك"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+msgid ""
+"Installation rejected. Review the inspection and defect, then rework and "
+"reinspect or record removal and replacement. Rejection does not "
+"automatically scrap the material."
+msgstr ""
+"تم رفض التركيب. راجع الفحص والعيب، ثم صحح العمل وأعد الفحص أو سجل الفك "
+"والاستبدال. لا يعني الرفض إتلاف المادة تلقائياً."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+msgid "For example: F12-East-W023"
+msgstr "مثال: الطابق 12 - شرق - نافذة 023"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+msgid "Stock evidence"
+msgstr "أدلة المخزون"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+msgid "Inspection & exceptions"
+msgstr "الفحص والحالات الاستثنائية"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wbs_material_basis
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wbs_material_basis
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wbs_material_basis
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wbs_material_basis
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wbs_material_basis
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wbs_material_basis
+msgid "Budget basis"
+msgstr "أساس الميزانية"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_material_plans
+#: model:ir.ui.menu,name:jakh_operations.menu_material_plans
+#: model:ir.ui.menu,name:jakh_operations.menu_material_plans
+#: model:ir.ui.menu,name:jakh_operations.menu_material_plans
+#: model:ir.ui.menu,name:jakh_operations.menu_material_plans
+#: model:ir.ui.menu,name:jakh_operations.menu_material_plans
+msgid "Material plans & approvals"
+msgstr "خطط المواد واعتماداتها"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_material_installations
+#: model:ir.ui.menu,name:jakh_operations.menu_material_installations
+#: model:ir.ui.menu,name:jakh_operations.menu_material_installations
+#: model:ir.ui.menu,name:jakh_operations.menu_material_installations
+#: model:ir.ui.menu,name:jakh_operations.menu_material_installations
+#: model:ir.ui.menu,name:jakh_operations.menu_material_installations
+msgid "Installation & exceptions"
+msgstr "التركيب والحالات الاستثنائية"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_material_plans
+#: model:ir.actions.act_window,name:jakh_operations.action_material_plans
+#: model:ir.actions.act_window,name:jakh_operations.action_material_plans
+#: model:ir.actions.act_window,name:jakh_operations.action_material_plans
+#: model:ir.actions.act_window,name:jakh_operations.action_material_plans
+#: model:ir.actions.act_window,name:jakh_operations.action_material_plans
+msgid "Material plans & budget basis"
+msgstr "خطط المواد وأساس الميزانية"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_material_installations
+#: model:ir.actions.act_window,name:jakh_operations.action_material_installations
+#: model:ir.actions.act_window,name:jakh_operations.action_material_installations
+#: model:ir.actions.act_window,name:jakh_operations.action_material_installations
+#: model:ir.actions.act_window,name:jakh_operations.action_material_installations
+#: model:ir.actions.act_window,name:jakh_operations.action_material_installations
+msgid "Material installation & exceptions"
+msgstr "تركيب المواد والحالات الاستثنائية"
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:554
+#: code:addons/jakh_operations/models/material_lifecycle.py:567
+msgid ""
+"Record the completed removal and scrap before reconciling its posted cost."
+msgstr "سجل الفك والإتلاف المكتملين قبل مطابقة التكلفة المرحلة."
+
+#. module: jakh_operations
+#. . odoo-python
+#: code:addons/jakh_operations/models/material_lifecycle.py:563
+#: code:addons/jakh_operations/models/material_lifecycle.py:576
+msgid ""
+"Finance must identify one posted native scrap expense for exactly this "
+"removed quantity."
+msgstr ""
+"يجب أن تحدد المالية مصروف إتلاف مخزنياً مرحلاً واحداً يطابق الكمية المفكوكة "
+"تماماً."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+msgid ""
+"Finance review required: reconcile the posted scrap expense so the project "
+"cost includes the material loss."
+msgstr ""
+"مراجعة مالية مطلوبة: طابق مصروف الإتلاف المرحل لتشمل تكلفة المشروع فاقد "
+"المواد."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__loss_cost_entry_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__loss_cost_entry_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__loss_cost_entry_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__loss_cost_entry_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__loss_cost_entry_id
+msgid "Posted scrap cost source"
+msgstr "مصدر تكلفة الإتلاف المرحلة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+#: model_terms:ir.ui.view,arch_db:jakh_operations.material_installation_form
+msgid "Reconcile posted scrap cost"
+msgstr "مطابقة تكلفة الإتلاف المرحلة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__loss_review_pending
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__loss_review_pending
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__loss_review_pending
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__loss_review_pending
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__loss_review_pending
+msgid "Scrap cost needs Finance review"
+msgstr "تكلفة الإتلاف بحاجة لمراجعة المالية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__active_material_plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__active_material_plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__active_material_plan_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__active_material_plan_id
+msgid "Approved material plan"
+msgstr "خطة المواد المعتمدة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__plan_waste_percent
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__plan_waste_percent
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__plan_waste_percent
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__plan_waste_percent
+msgid "Approved plan allowance (%)"
+msgstr "سماحية الخطة المعتمدة (%)"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__material_plan_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__material_plan_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__material_plan_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wbs_budget_line__material_plan_ids
+msgid "Material plan history"
+msgstr "سجل خطط المواد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__receipt_reference
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__receipt_reference
+msgid "Goods receipt reference"
+msgstr "مرجع استلام البضاعة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__issue_reference
+msgid "Stock issue reference"
+msgstr "مرجع صرف المخزون"
