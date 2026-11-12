@@ -1,0 +1,79 @@
+[
+  {
+    "bodyWidth": 319,
+    "errors": 0,
+    "tab": "Material approval",
+    "tables": 0,
+    "width": 319
+  },
+  {
+    "bodyWidth": 319,
+    "errors": 0,
+    "tab": "Receipt inspections",
+    "tables": 1,
+    "width": 319
+  },
+  {
+    "bodyWidth": 319,
+    "errors": 0,
+    "tab": "Stock & installation",
+    "tables": 1,
+    "width": 319
+  },
+  {
+    "bodyWidth": 319,
+    "errors": 0,
+    "tab": "Plan & budget",
+    "tables": 1,
+    "width": 319
+  },
+  {
+    "bodyWidth": 319,
+    "direction": "rtl",
+    "errors": 0,
+    "tab": "اعتماد المادة",
+    "width": 319
+  },
+  {
+    "bodyWidth": 319,
+    "direction": "rtl",
+    "errors": 0,
+    "tab": "فحوص الاستلام",
+    "width": 319
+  },
+  {
+    "bodyWidth": 319,
+    "direction": "rtl",
+    "errors": 0,
+    "tab": "المخزون والتركيب",
+    "width": 319
+  },
+  {
+    "bodyWidth": 319,
+    "direction": "rtl",
+    "errors": 0,
+    "tab": "الخطة والميزانية",
+    "width": 319
+  },
+  {
+    "bodyWidth": 532,
+    "direction": "rtl",
+    "errors": 0,
+    "tab": "Arabic installation exceptions",
+    "width": 532
+  },
+  {
+    "bodyWidth": 532,
+    "direction": "ltr",
+    "errors": 0,
+    "tab": "Inspection & exceptions",
+    "width": 532
+  },
+  {
+    "bodyWidth": 532,
+    "direction": "ltr",
+    "errors": 0,
+    "tab": "Stock evidence",
+    "width": 532
+  }
+]

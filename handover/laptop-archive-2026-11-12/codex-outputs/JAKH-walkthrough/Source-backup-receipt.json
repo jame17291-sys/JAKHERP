@@ -1,0 +1,12 @@
+{
+  "repository": "https://github.com/JameelKhab/JAKH",
+  "branch": "main",
+  "remote_verified_commit": "b7679cdd046cfad7ce089e9c4ad969950b60e3bd",
+  "publication_tree_scan_passed": true,
+  "unauthenticated_repository_api_status": 404,
+  "worktree_clean": true,
+  "source_and_handoff_backed_up": true,
+  "media_and_private_erp_state_in_git": false,
+  "local_demo_running": true,
+  "production_changed": false
+}

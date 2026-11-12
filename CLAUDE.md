@@ -373,6 +373,9 @@ and optional-app exclusion policy. Keep native test samples and inert initializa
 metadata; neither is an installed business app. Do not edit generated copies as
 the maintained source or treat source publication as a live deployment.
 
+Laptop independence (12 November 2026): everything that existed only on the old laptop is in
+`handover/laptop-archive-2026-11-12/README.md`, which also lists what is deliberately kept out of Git.
+
 Read `handover/continuation-2026-11-03/README.md` and `verification.json` for the resumed S16/S17 source work
 (`5fda543`), tests and upgrade rehearsal. The original design and critique were recovered in full under
 `handover/recovered-design-2026-11-03/`. This work is source-only; use CURRENT-RELEASE for recorded live facts,
@@ -383,8 +386,8 @@ and never treat a main-branch merge as deployment.
 - Start every session with `git pull --ff-only`. Never reset, force-push or
   rewrite pushed history.
 - Before every push, confirm the repo is still private: an unauthenticated
-  `curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/JameelKhab/JAKH`
-  must print `404`. Handover docs contain the origin server IP and host
+  `curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/jame17291-sys/JAKHERP`
+  (the canonical repository; also check the `JameelKhab/JAKH` fallback) must print `404`. Handover docs contain the origin server IP and host
   identities; if it prints `200`, stop and tell the owner.
 - Before committing, stage and run
   `python -B scripts/verify_publish_tree.py --root . --json`; it must be `ok`.

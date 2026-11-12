@@ -1,0 +1,41 @@
+{
+  "date": "2026-11-03",
+  "status": "Implemented, verified and running in the local fictional preview",
+  "source_commit": "1c74ca6e1cd81f73c26fc18f560172337c1ed7e8",
+  "source_url": "https://github.com/JameelKhab/JAKH/commit/1c74ca6e1cd81f73c26fc18f560172337c1ed7e8",
+  "github_remote_verified": true,
+  "production_deployed": false,
+  "tests": {
+    "native": 862,
+    "native_failures": 0,
+    "native_errors": 0,
+    "native_skip_notices": 0,
+    "portable": 522,
+    "frontend_files": 14
+  },
+  "native_inventory": {
+    "installed_modules": 160,
+    "declared_runtime_matches": true
+  },
+  "backup": {
+    "private_pre_upgrade_database_restored_for_comparison": true,
+    "private_current_database_and_filestore": true,
+    "current_attachment_files": 778,
+    "new_posted_entries": 0
+  },
+  "scope": [
+    "Project employee expenses and native credits linked to posted GL and CVR",
+    "Internal courses, learner assessments and reviewed induction evidence linked to mobilisation",
+    "Stores lot/serial, location, package and batch tools with correct tracked returns",
+    "Existing equipment repair issue/return workflow",
+    "Personal dashboards and exact runtime inventory"
+  ],
+  "limits": [
+    "No production or live-service deployment",
+    "Existing real-user grants require normal designation preview/apply",
+    "Internal training is not statutory certification",
+    "Private demo state still needs a separate authorized transfer for another laptop",
+    "The existing fictional View-as toolbar may slightly overflow a 390px viewport; form content was checked",
+    "Earlier walkthrough videos predate these additional capabilities"
+  ]
+}

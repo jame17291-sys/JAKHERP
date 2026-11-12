@@ -1,0 +1,14 @@
+{
+  "actual_parent_vendor_identity_confirmed_by_root": true,
+  "database_entered": false,
+  "local_fork_receipt_sha256": "287df2ffa4a23e7ec1a978c2fff2f2134fb125f963101a8752397e7174a85fa0",
+  "local_runtime_manifest_sha256": "460161e366a66a5083c6b192ad641bcd3cd3ddea25fbc9f7a1be7445b90272ce",
+  "origin": "/Users/jameelkhabaze/Documents/Codex/2026-10-16/jak/work/backend-fork/jakh-runtime-r3",
+  "origin_receipts_differ_because_upstream_overlay_provenance": true,
+  "phase": "canonical-framework-exact-vendor-copy-verified",
+  "physical_files_verified": true,
+  "recorded_host_fork_receipt_sha256": "19e5fcedc12d6a059ce61020f15cb7bc619c71dda2ca484b53920c16b5b63dcb",
+  "schema": 1,
+  "vendor_inventory_sha256": "0aa19015815c435d119e8625da31139850396051312d72f4d33b45110d001983",
+  "vendor_rows": 10393
+}

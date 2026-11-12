@@ -1,0 +1,26 @@
+{
+  "scope": "Project Workflow cards; authenticated Marina Gate browser reproduction",
+  "live_fix_deployed": false,
+  "source_tests": {
+    "python": 747,
+    "frontend_suites": 17,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "native_dispatcher_checked": true,
+    "native_action_cleaning_checked": true
+  },
+  "live_cards": {
+    "Tender": "client error",
+    "Estimate": "client error",
+    "Contract": "client error",
+    "Budget released": "client error",
+    "Procurement": "client error",
+    "Certified progress": "client error",
+    "Mobilisation": "Unsaved form opens; nothing saved",
+    "Cost report": "Populated report opens"
+  },
+  "cause": "Raw ORM call bypasses native call_button/clean_action; action manager receives no views array",
+  "correction": "Use native action.doActionButton; retain ACLs/domains/company/language and validation",
+  "host_verification": "Owner-run current host check requested; no fresh response yet"
+}

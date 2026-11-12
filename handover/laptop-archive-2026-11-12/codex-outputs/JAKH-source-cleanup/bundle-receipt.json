@@ -1,0 +1,9 @@
+{
+  "source_commit": "b6067256415206e2806f59c9ffef09ebbadc3687",
+  "bundle_file": "JAKH-clean-code.zip",
+  "bundle_bytes": 65479328,
+  "bundle_sha256": "9acf7169bcf1018f4f3e43ed3b9841fec5b7034d26fb746ba07dad0f4522a505",
+  "all_source_and_runtime_file_hashes_verified_inside_zip": true,
+  "source_file_count": 1177,
+  "runtime_file_count": 14048
+}

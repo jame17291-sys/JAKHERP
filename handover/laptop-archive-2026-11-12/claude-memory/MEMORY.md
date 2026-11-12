@@ -1,0 +1,5 @@
+- [UAE-only calendar](uae-only-calendar.md) — data follows UAE calendar year; official MoHRE holidays from online; no other countries
+- [Release command handoff](release-command-handoff.md) — label Mac / Cloud Shell / VM commands by prompt; self-verifying VM steps; nohup + waiter for long stages
+- [Publish check and test secrets](publish-check-test-secrets.md) — secret-shaped literals in tests fail verify_publish_tree; build them from parts
+- [Worktrees outside erp/work](worktrees-outside-erp-work.md) — erp/work/** is read-denied; use JAKH-ERP/wt-<name>; verified engine source in JAKH-ERP/engine-source
+- [Hidden browser pane renders JAKH blank](browser-pane-hidden-blank.md) — show the pane before browser checks; restart preview after asset changes

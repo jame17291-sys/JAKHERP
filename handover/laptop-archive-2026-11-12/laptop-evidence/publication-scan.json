@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "mode": "tree",
+  "ok": true,
+  "candidate_files": 352,
+  "checked_files": 352,
+  "checked_bytes": 4630002,
+  "history_checked": false,
+  "issues": [
+    {
+      "path": "deploy/CURRENT-RELEASE.md",
+      "category": "historical-machine-path",
+      "severity": "warning"
+    },
+    {
+      "path": "deploy/rtlcss/vendor/escalade-3.1.1.tgz!package/readme.md",
+      "category": "historical-machine-path",
+      "severity": "warning"
+    }
+  ]
+}

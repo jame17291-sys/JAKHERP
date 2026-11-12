@@ -1,0 +1,64 @@
+{
+  "local_preview_running_clean_runtime": true,
+  "financial_and_business_attachment_rows_unchanged": true,
+  "row_counts": {
+    "jakh_project_control_entry": 1019,
+    "account_move": 393,
+    "account_move_line": 931,
+    "business_attachments": 713
+  },
+  "installed_module_count": 160,
+  "runtime_inventory_matches": true,
+  "extra_user_cache_addons": 0,
+  "explicit_optional_app_code_directories_absent": 20,
+  "omitted_module_implementations": 546,
+  "source_input_bytes": 1348557870,
+  "clean_directory_bytes": 165161464,
+  "runtime_manifest_sha256": "62717265ba19725b815504953f3768e48b8d527172e9315fd66ce289281436ac",
+  "profile_sha256": "f1e3c300d0c1c3bb4bcd5733150f8a2dbae0dff7b42af0b00d7aa5960ac089db",
+  "production_changed": false,
+  "browser": {
+    "english_dashboard": true,
+    "arabic_dashboard": true,
+    "project_filtered_drilldown": true,
+    "console_errors_observed": 0
+  },
+  "business_file_checksums_verified": 712,
+  "runtime_payload_byte_totals_verified": true,
+  "source_commit": "b6067256415206e2806f59c9ffef09ebbadc3687",
+  "private_github_main_verified": true,
+  "tests": {
+    "native": 862,
+    "native_failures": 0,
+    "native_errors": 0,
+    "native_skip_notices": 0,
+    "portable": 529,
+    "frontend_files": 14
+  },
+  "backup": {
+    "private_consistent_database_and_filestore": true,
+    "previous_source_and_configuration_retained": true,
+    "state_uploaded_to_github": false
+  },
+  "performance": {
+    "workspace_dashboard": {
+      "before_median_ms": 54.08,
+      "after_median_ms": 53.92,
+      "stable_responses_identical": true,
+      "samples_per_phase": 7
+    },
+    "reports_catalogue": {
+      "before_median_ms": 41.09,
+      "after_median_ms": 41.83,
+      "stable_responses_identical": true,
+      "samples_per_phase": 7
+    }
+  },
+  "limits": [
+    "Source consolidation and local synthetic preview only; no production deployment",
+    "Small warm-read comparison is not a production load test",
+    "Full pinned vendor reference/archive retained as rebuild and regression-test input",
+    "Fresh Docker build/run and destination acceptance remain separate",
+    "Existing records need a separate authorized private data transfer"
+  ]
+}

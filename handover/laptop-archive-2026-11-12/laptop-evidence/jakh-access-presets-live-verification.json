@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "status": "DEPLOYED_AND_VERIFIED",
+  "verified_at_utc": "2026-10-19T13:45:52.969Z",
+  "release": "JAKH designation access presets R1",
+  "source_archive": {
+    "name": "jakh-access-view-correction-a4.tar.gz",
+    "sha256": "8460667825945960d4ba0242815d496f0f4e1a430f7e103ca535961de783b792",
+    "bytes": 181049
+  },
+  "actual_host_release": {
+    "event_phases": [
+      "prepared",
+      "private-ready-verified",
+      "working-database-restart-intended",
+      "working-database-restart-verified",
+      "public-route-intended",
+      "public-released",
+      "public-released"
+    ],
+    "health": {
+      "credentials_used": false,
+      "invalid_csrf_status": 400,
+      "login_page_status": 200,
+      "no_store_verified": true
+    },
+    "last_event_sha256": "cc718087dda15f53f6719de70cad09da29cae6e518d040d54220566e0ef28447",
+    "live_app_id": "2933afaaa5ef817d5d9bdb366c3cb6465ec4f75f1d8d4f908a6f925b37246d53",
+    "phase": "A4_LIVE_RELEASE_READBACK",
+    "receipt_sha256": {
+      "backup": "bf383b40da4cfef2eeb024228926c4a8a39b829ad24ecacef585dee580c84272",
+      "baseline": "b998396fb960f92f76b9a87f14c45fdbf522eab8f96f9b11b4e0b61bce41ea68",
+      "clone-acceptance": "378110988f76e8a893bde7c517b071a0eb1d53a3941173830a813ff080e0ef37",
+      "http-acceptance": "6df789aa8fa17847e3f35eabc3f6543796b7796e222aba627b2051c3930f1f31",
+      "network-allocation": "299fc04c9753de40a72a4eaf0d0be0d9a516bec0f3079c4d28a3333f6e05da2a",
+      "working": "8e8bfb1812cee3a328288f5012cb2b3cdbcc8bfabb90d1e999d944f2684177ea"
+    },
+    "website_gateway_unchanged": true,
+    "working_db_id": "1bdf082e639caef5d144a6aacdb4c7d41363c70fba55fe12863b5952b5d4abfe"
+  },
+  "role_tests": {
+    "checks": 22,
+    "status": "PASS",
+    "rolled_back": true,
+    "existing_users_unchanged": true,
+    "external_delivery": false
+  },
+  "browser_checks": {
+    "authenticated_existing_admin": true,
+    "manage_users": true,
+    "add_user_opened_and_cancelled": true,
+    "existing_user_manage_access_opened_and_cancelled": true,
+    "english": true,
+    "arabic": true,
+    "arabic_effective_body_direction": "rtl",
+    "administrator_restored_to_english": true,
+    "no_user_access_changes_applied": true
+  },
+  "presets": {
+    "catalog_count": 26,
+    "available": 23,
+    "unavailable": [
+      "HR Manager",
+      "Payroll Officer",
+      "Timekeeper"
+    ],
+    "unavailable_reason": "Required HR/payroll modules are not installed"
+  },
+  "entry_point": "https://jakh.net/web/login",
+  "users_access_url": "https://jakh.net/jakh/action-683",
+  "screenshots": [
+    "jakh-users-access-en.png",
+    "jakh-add-user-en.png",
+    "jakh-add-user-ar.png"
+  ],
+  "scope_note": "Selected-project access restricts JAKH projects and linked records; native accounting, purchasing and inventory rights may remain company-wide. Existing rights change only through explicit reviewed application. Password and invitation setup is separate."
+}

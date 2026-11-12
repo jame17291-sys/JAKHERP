@@ -1,0 +1,62 @@
+JAKH first-customer readiness — 5 November 2026
+
+All four requested items are verified.
+
+1. Pricing: USD 10 per user per month is confirmed in live OPS Settings. The
+source default is 1000 cents. Existing settings and negotiated prices are kept.
+
+2. Activation: OPS 3.1.0 is now live and browser-verified. Normal activation
+requires the linked accepted quotation/order and full allocated payment of the
+first issued invoice. Partial payments, unrelated invoices and credit-only
+settlement do not qualify. Admin may deliberately approve an exception with a
+reason; actor, time, missing conditions and document references stay in automatic
+history and backup/export. Direct status editing and implementation completion
+cannot silently activate a subscription.
+
+The owner completed the corrected update at 09:13 UTC on 5 November. The candidate
+first passed offline health against a copy of the checked pre-update backup.
+The source backup stayed unchanged. Update/gateway checks passed. New off-VM
+SQL/JSON backup and restore passed: integrity OK, matching records/files and
+zero foreign-key problems. Five existing enquiries, one company and one contact
+were preserved; no fake sales records were added to live OPS.
+
+The rollout also applied a previously pending schema upgrade 11 -> 12 (nullable
+subscription AI-state fields). Activation itself added no migration. The retained
+3.0.0 image cannot directly use schema 12: recovery to it needs the matching
+pre-upgrade backup in a reviewed window, preserving any later writes. Current
+repository maintenance helpers now refuse an incompatible/unknown image swap
+before removal; archived older helpers do not contain this safeguard.
+
+3. Fresh provisioning: the real Linux test created an isolated environment with
+empty transaction tables, enrolled its owner, rejected default admin and wrong-DB
+access, verified isolation, then restored the matched database and files into a
+second isolated stack. Rows, sequences, permissions and files reconciled; the
+restored owner signed in successfully and the source remained unchanged.
+
+4. Full managed journey passed: enquiry -> accepted quotation/order -> issued
+invoice -> recorded/allocated synthetic bank transfer -> normal activation ->
+fresh provisioning -> owner access -> matched backup/restore -> implementation
+checklist acceptance. This is explicitly synthetic, not a real customer sign-off
+or bank transfer. Provisioning remains an operator action; activating the
+subscription does not itself create a database or grant ERP owner access.
+
+Verification
+All six automated test groups passed on accepted source e9b54f3:
+https://github.com/JameelKhab/JAKH/actions/runs/41993769501
+They cover source/frontend, native ERP/RTL, website/gateway, sandboxed PDF,
+packaged CRM and the full managed journey. 119 CRM tests pass. The last full
+local Python run passed 584 tests without skips; 35 targeted CRM release tests
+also passed after the schema-safe rollback improvement. Product image inputs
+remain identical to the accepted source. Native recovery separately checked
+243 attachment files.
+
+Next ERP demo release
+The hosted ERP demo remains r14 at the last observation; website R13 is live.
+R17/R18 are superseded. R19 pins accepted source e9b54f3; its checked build/export
+instructions are supplied separately. A successful build is followed by an
+isolated populated-demo upgrade/recovery rehearsal before any VM cutover.
+
+Code and sanitized handover evidence are in private GitHub. Databases,
+credentials, raw logs and backup files remain in private storage. Real customer
+configuration, training, routing and acceptance need their own implementation
+records before customer go-live.

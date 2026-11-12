@@ -1,0 +1,32 @@
+[
+  {
+    "file": "JAKH-ERP-captioned-walkthrough.mp4",
+    "seconds": 187.834,
+    "bytes": 4386072,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "sha256": "5cef2176bc33bd1b3a2685265d00d5ac6ce4ddeba363900b068e2bd7e854ea8d",
+    "full_decode_passed": true
+  },
+  {
+    "file": "JAKH-ERP-clean-screen-master.mp4",
+    "seconds": 187.834,
+    "bytes": 3216581,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "sha256": "4a3f89898b7377859c68adf2380246ce519d115c5a60417a70501d4894f475ae",
+    "full_decode_passed": true
+  },
+  {
+    "file": "JAKH-ERP-promotional-screen-tour.mp4",
+    "seconds": 99.0,
+    "bytes": 1809873,
+    "width": 1920,
+    "height": 1080,
+    "fps": "30/1",
+    "sha256": "6945b53166c07e5132a40d53c048cf62de55d5dfbe94daecc05fe0f91fb5261d",
+    "full_decode_passed": true
+  }
+]

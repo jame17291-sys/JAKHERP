@@ -1,0 +1,22 @@
+{
+  "python": ".venv/bin/python",
+  "native_source": ".local-tools/native-source",
+  "rtlcss": ".local-tools/rtlcss/node_modules/.bin/rtlcss",
+  "rtlcss_version": "4.3.0",
+  "python_tests": 240,
+  "skips": 0,
+  "frontend_suites": 9,
+  "old_working_trees_required": false,
+  "logs": {
+    "evidence/erp/relocated-python-tests.log": "44056df2e7afd179c2f1ee0a2bda4b614699dddef8094af5337ee197ad3bcbda",
+    "evidence/erp/test_admin_identity_frontend.log": "b3cbf2c33eac0879a149a59ce7759ea63c948aab2949c1ae4d9e5a234bf9dbd6",
+    "evidence/erp/test_crm_guidance_frontend.log": "b57d7c424ed627b75aa565ca81d63bff82342e2adbc6d6f6dfe24c88a93aff4b",
+    "evidence/erp/test_dashboard_frontend.log": "23db866ef01cc49be86b7772be1e4cdc06c32e70203272420a92c2bfc2dc2949",
+    "evidence/erp/test_designer_frontend.log": "9c76631fee882bd72d41c26d31fe0bc80619cf7b66c35feb58613360e5ce570a",
+    "evidence/erp/test_editor_spreadsheet_identity_frontend.log": "30f896a366728eed4e75ce3b3c8efcb77164cf0892151ca7f2a536eac7ae5d50",
+    "evidence/erp/test_language_switch_frontend.log": "497082126292b92f525a345d9610fcba881ef4014acaf95903d616399d857908",
+    "evidence/erp/test_navigation_frontend.log": "b15fbb2c81cde4c8d5a6de730c717796e2036dc8edcc01f15b69872387bcc591",
+    "evidence/erp/test_routes_frontend.log": "6f048d4a45e399f6a4f17003d0f72c942f8aac0ead14dce32b6b1066caa737f6",
+    "evidence/erp/test_ui_identity_frontend.log": "8aee067e40354ecbc11031c91371dcbd8a33d9cd84e774423be9de0656bbff1e"
+  }
+}

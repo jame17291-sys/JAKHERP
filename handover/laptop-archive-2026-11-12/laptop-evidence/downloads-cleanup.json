@@ -1,0 +1,85 @@
+{
+  "removed": [
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-login-option1-release-r2.tar.gz",
+      "bytes": 2930526,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-access-discovery-fix-r1.tar.gz",
+      "bytes": 21708,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-login-option1-live.png",
+      "bytes": 173379,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-access-view-correction-a4.tar.gz",
+      "bytes": 181049,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-access-network-correction-a3.tar.gz",
+      "bytes": 162799,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-access-host-release-r1.tar.gz",
+      "bytes": 488583,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-control-fixes-source-review-20261018-r2.tar.gz",
+      "bytes": 228426,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-subscription-website-r6.tar.gz.receipt.json",
+      "bytes": 407,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-access-presets-release-r1.tar.gz",
+      "bytes": 282258,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-access-checker-correction-a2.tar.gz",
+      "bytes": 135011,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-multipage-release-r1.tar.gz",
+      "bytes": 6878412,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-subscription-website-r6.tar.gz",
+      "bytes": 4606726,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-login-option1-release-r1.tar.gz",
+      "bytes": 2930995,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/jakh-platform-copy-r5.tar.gz",
+      "bytes": 97310,
+      "reason": "verified_private_recovery_copy"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Downloads/JAKHERP-review-fixes.bundle",
+      "bytes": 31153,
+      "reason": "unique_source_preserved_in_recovery"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Documents/jakh-erp-workspace.zip",
+      "bytes": 46024,
+      "reason": "unique_source_preserved_in_recovery"
+    }
+  ],
+  "unrelated_crm_files_changed": false
+}

@@ -1,0 +1,31 @@
+JAKH R19 private browser review — 9 November 2026
+
+### Authenticated private review — 9 November 2026
+
+Owner executed the pinned `8e3ef446637a424aa674125e38e48cb168e00e9e` access
+driver successfully: the review account was created with owner permissions,
+password verification passed, existing accounts stayed unchanged, no mail was
+queued and no live service changed. The password was entered privately and is
+not recorded. The owner then signed in. Browser tab 15 independently displayed
+authenticated home and business screens; retain it between turns. Original
+owner password authentication remains untested.
+
+Read-only browser checks passed: home/category navigation; six connected
+construction projects after selecting the sample contracting company; project
+form and linked overview; approval decision opening the correctly project-filtered
+application list; submitted application form. No approval, posting, email or
+business-record edit was performed. The initial My Company session showed a
+separate retained practice project; do not overwrite it.
+
+**Acceptance remains incomplete.** At the observed approximately 888px browser
+width, overview currency figures break across lines. Legacy company/client
+Demo labels remain. The reviewed project has zero actual tasks and displays native
+empty-board example cards. Its submitted application shows zero period gross/net
+values, requiring sample measurement review. The inherited nightly reset banner
+is not evidence of a running reset in this cron-disabled private copy. These
+findings are recorded as R19-BROWSER-01 through 05 in the sanitized build receipt.
+No new product build or public replacement has been performed. Next: scoped
+responsive/sample-data corrections, remaining workflow/RTL/visual PDF review,
+original SQL owner/ACL proof, and a fresh final backup/reset-baseline review.
+
+Private preview remains open; use your privately chosen review password.

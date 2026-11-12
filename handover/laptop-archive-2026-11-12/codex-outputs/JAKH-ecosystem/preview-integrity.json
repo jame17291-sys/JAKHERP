@@ -1,0 +1,32 @@
+{
+  "backup_restore_verified": true,
+  "local_synthetic_only": true,
+  "tables": {
+    "jakh_project_control_entry": {
+      "rows": 1019,
+      "business_values_unchanged": true,
+      "business_sha256": "d8b19086ff99543502f69b45a51e56d109361703d44fbb8929725a82ced77769",
+      "native_upgrade_audit_metadata_changes": {}
+    },
+    "account_move": {
+      "rows": 393,
+      "business_values_unchanged": true,
+      "business_sha256": "4e501376c43dac1d3d637a5e22ff818e0183a64cb095bf60860a81c7022902f0",
+      "native_upgrade_audit_metadata_changes": {
+        "write_uid": 392,
+        "write_date": 393
+      }
+    },
+    "account_move_line": {
+      "rows": 931,
+      "business_values_unchanged": true,
+      "business_sha256": "38419d929e8d1e3ddd2cad47b4d52f7cfca991d9760f98443697efac2972a380",
+      "native_upgrade_audit_metadata_changes": {}
+    }
+  },
+  "financial_content_and_row_counts_unchanged": true,
+  "native_upgrade_metadata_retained": true,
+  "installed_module_count": 160,
+  "runtime_inventory_matches": true,
+  "new_financial_entries": 0
+}

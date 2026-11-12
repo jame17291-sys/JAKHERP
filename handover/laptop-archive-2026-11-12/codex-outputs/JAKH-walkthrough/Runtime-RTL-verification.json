@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-03",
+  "observed_body_direction": "rtl",
+  "sidebar_side": "right",
+  "arabic_font": "JAKH Arabic (bundled Tajawal)",
+  "external_font_service": false,
+  "desktop_and_mobile_observed": true,
+  "native_rtl_compilation_in_portable_suite": true,
+  "screenshot": "Design-evidence/13-arabic-after.jpg",
+  "video_chapter": 19
+}

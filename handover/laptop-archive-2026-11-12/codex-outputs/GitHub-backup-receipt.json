@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-03",
+  "repository": "https://github.com/JameelKhab/JAKH",
+  "verified_local_branches_on_remote": 19,
+  "branch_tips": {
+    "refs/heads/ai-review": "c1f004a9a40e4f7c94ee47d629affa7887d02bcf",
+    "refs/heads/demo-access": "f928a9831271a4b57518f6f8f236f4536a3056ce",
+    "refs/heads/demo-reset": "bcff9b80eee191bc8d32707ba24a22a57192376f",
+    "refs/heads/designer-drafts": "2614a37c4c879bc89f271938853eba40383c5e96",
+    "refs/heads/excel-import": "4d9b31e1a77baa50ceaa53037c097b54846c1357",
+    "refs/heads/main": "ea1d0d12c6f83c3502adb20493fe166cc8801745",
+    "refs/heads/mcp-drafts": "e67e637c31372ece23fb00d296539a92f31c544d",
+    "refs/heads/mcp-readonly": "74fc68934c02fe37f4e713450d7617230704ccea",
+    "refs/heads/meeting-recording": "6c2f17e7046f97cf9732a220a0f2ec1a1f78a532",
+    "refs/heads/plant-reports": "5f277a1a845f67b9a56b97565aae624c48900f97",
+    "refs/heads/portals": "054f2b42c4afc29e89283f9d4698025741807407",
+    "refs/heads/release-r7": "8f5e0e69c406cd818bea54927c0b3581dffae05b",
+    "refs/heads/release-r8": "8604d9ee7ef6abcbc1794e7fff76e36af2be516e",
+    "refs/heads/release-r9": "8d8f9bb63558682db020110951b2d818329fc3b7",
+    "refs/heads/studio-conditions": "34ef76e06afded8f27759c91e2949b2322571b34",
+    "refs/heads/studio-fields": "10b6ec4b2dd980e0b588fcc5748afec9761baa69",
+    "refs/heads/studio-reports": "1cae16f354c7243aabbd5b805878755acb847981",
+    "refs/heads/studio-screens": "23c9cc336c8d08a07813933fb799e4a070135e2d",
+    "refs/heads/wip-s03-catalogue": "7c8f1ef12a5c7bff552c2e86dea0c9a97276d260"
+  },
+  "main_handoff_commit": "ea1d0d12c6f83c3502adb20493fe166cc8801745",
+  "publication_checks": "main and plant-reports ok; 788 unpublished history blobs scanned with no content errors",
+  "scope": "Source and development context only; no production database, attachments or secrets backup verified."
+}

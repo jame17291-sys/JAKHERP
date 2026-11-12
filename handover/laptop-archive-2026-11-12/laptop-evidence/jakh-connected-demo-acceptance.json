@@ -1,0 +1,356 @@
+{
+  "schema": 2,
+  "recorded_at": "2026-10-17T02:18:04.611667+04:00",
+  "scope": "Improved V2 rollback-only native acceptance A, with earlier retained synthetic acceptance B preserved as historical evidence. No hosted ERP mutation or production acceptance.",
+  "candidate": "jakh-connected-demo-v2",
+  "destination_policy": "Existing selected company name, currency, configuration and earlier business records retained.",
+  "checks": {
+    "seed_boundary_unit_tests": {
+      "passed": 21,
+      "failed": 0,
+      "runtime": "Verified native Python 3.12"
+    },
+    "v1_seed_safety_tests": {
+      "passed": 13,
+      "failed": 0,
+      "runtime": "Verified native Python 3.12"
+    },
+    "walkthrough_guide_tests": {
+      "passed": 13,
+      "failed": 0,
+      "runtime": "Verified native Python 3.12"
+    },
+    "improved_fixture_native_rehearsal": {
+      "database": "jakh_staging_a",
+      "result": "rehearsed-rolled-back",
+      "committed": false,
+      "source_records": 132,
+      "posted_moves": 30,
+      "actual_cost_entries": 8,
+      "preserved_existing_configuration": true,
+      "before": {
+        "project.project": 0,
+        "crm.lead": 0,
+        "account.move": 0,
+        "res.users": 4,
+        "ir.attachment": 69,
+        "product.product": 0,
+        "jakh.project.schedule.progress": 0
+      },
+      "after": {
+        "project.project": 0,
+        "crm.lead": 0,
+        "account.move": 0,
+        "res.users": 4,
+        "ir.attachment": 69,
+        "product.product": 0,
+        "jakh.project.schedule.progress": 0
+      },
+      "same_counts": true,
+      "presentation_checks": {
+        "active": {
+          "approved_budget": 25872.0,
+          "native_sales_cost": 25872.0,
+          "native_sales_margin": 8279.04,
+          "native_sales_margin_percent": 24.242424242424242,
+          "positive_budget_wbs_count": 3,
+          "accepted_progress_wbs_count": 3,
+          "verified_unstarted_wbs_count": 2,
+          "physical_progress_percent": 15.238095238095237,
+          "report_physical_progress": "15.24%"
+        },
+        "closed": {
+          "approved_budget": 800.0,
+          "native_sales_cost": 800.0,
+          "native_sales_margin": 200.0,
+          "native_sales_margin_percent": 20.0,
+          "positive_budget_wbs_count": 1,
+          "accepted_progress_wbs_count": 1,
+          "verified_unstarted_wbs_count": 0,
+          "physical_progress_percent": 100.0,
+          "report_physical_progress": "100.00%"
+        }
+      }
+    },
+    "new_navigation_icons": {
+      "button_icon_attributes": 56,
+      "all_in_pinned_backend_glyph_whitelist": true,
+      "native_source_version": "20.0.post20261012",
+      "whitelist": "odoo/addons/web/tooling/icons/icons_wishlist.txt",
+      "whitelist_sha256": "8042719881ada7b2dcb9efd327b0250ed19c1c25ccbd878ff3c41be8b88b952d",
+      "glyph_names": [
+        "account_tree",
+        "calculate",
+        "checklist",
+        "description",
+        "edit_square",
+        "flag",
+        "folder_open",
+        "handshake",
+        "inventory_2",
+        "local_shipping",
+        "payments",
+        "shopping_cart",
+        "swap_horiz",
+        "table_chart",
+        "undo"
+      ],
+      "existing_B_views_upgraded": false
+    },
+    "native_suite_before_final_frontend": {
+      "passed": 208,
+      "failed": 0,
+      "errors": 0,
+      "scope": "Eight maintained addons in stopped synthetic A; this run preceded the final dashboard disclosure and Boolean-input frontend changes.",
+      "includes_final_frontend_fixes": false,
+      "log": "work/JAKHERP/work/a17/tests-a-ad24fa67.log",
+      "log_sha256": "d3bd7f7219aee5b2e7153520e4da74aa1ea77003527367132dcfd19567267ee3"
+    },
+    "final_frontend_review": {
+      "reviewed_at": "2026-10-17T02:18:04.611667+04:00",
+      "dashboard_node_checks_passed": true,
+      "designer_frontend_assertions_passed": 57,
+      "arabic_catalog_tests_passed": 4,
+      "blocking_findings": 0,
+      "review_method": "Independent source review, pinned native Owl hook definition and markup inspection, and portable Node/catalog tests. No database or browser call.",
+      "dashboard_disclosure": {
+        "default_collapsed": true,
+        "native_keyboard_button_and_expanded_state": true,
+        "localized_labels": true,
+        "toggle_and_permission_scoped_navigation_available_during_pending_or_failed_overview": true,
+        "first_render_does_not_await_overview_rpc": true,
+        "wrapping_header_adds_no_direction_specific_positioning": true
+      },
+      "boolean_automation_input": {
+        "true_false_trimmed_case_insensitive": true,
+        "empty_or_invalid_values_blocked_before_save_rpc": true,
+        "activity_action_ignores_unused_custom_field_input": true
+      },
+      "final_frontend_files": [
+        "addons/jakh_core/static/src/dashboard.js",
+        "addons/jakh_core/static/src/dashboard.xml",
+        "addons/jakh_core/static/src/theme.scss",
+        "addons/jakh_core/i18n/ar.po",
+        "tests/test_dashboard_frontend.mjs",
+        "addons/jakh_designer/static/src/builders.js",
+        "addons/jakh_designer/static/src/layout.js",
+        "addons/jakh_designer/i18n/ar.po",
+        "tests/test_designer_frontend.mjs"
+      ],
+      "native_208_run_covers_these_final_frontend_changes": false
+    }
+  },
+  "historical_runs": [
+    {
+      "recorded_at": "2026-10-17T01:45:23.077768+04:00",
+      "scope": "Isolated synthetic native acceptance B. No hosted ERP mutation or production acceptance.",
+      "fixture_revision": "Earlier V2 fixture, before four per-BOQ service products and two explicit unstarted progress sources.",
+      "retained_saved_record_references": 126,
+      "checks": {
+        "seed_boundary_unit_tests": {
+          "passed": 17,
+          "failed": 0
+        },
+        "v1_seed_safety_tests": {
+          "passed": 13,
+          "failed": 0
+        },
+        "native_material_operation_tests": {
+          "passed": 17,
+          "failed": 0,
+          "errors": 0
+        },
+        "full_initial_rehearsal": {
+          "rolled_back": true,
+          "before_after_counts_equal": true
+        },
+        "synthetic_commit": {
+          "saved_record_references": 126,
+          "balanced_posted_moves": 30,
+          "ledger_linked_actual_cost_facts": 8,
+          "projects": 2,
+          "opportunities": 2
+        },
+        "idempotent_retry": {
+          "replayed": false,
+          "committed": false,
+          "counts_unchanged": true,
+          "practice_edit_preserved": true
+        },
+        "populated_company_rehearsal": {
+          "rolled_back": true,
+          "existing_counts_unchanged": true,
+          "existing_configuration_preserved": true
+        },
+        "database_exclusivity": {
+          "sole_client_allowed": true,
+          "second_client_rejected": true
+        },
+        "company_stock_defaults": {
+          "existing_valid_values_preserved": true,
+          "filled_empty_values": false
+        },
+        "transport": {
+          "external_delivery": false,
+          "queued_mail": false
+        }
+      },
+      "source_sha256": {
+        "scripts/seed_connected_demo.py": "229770ce63bbfcea364c5cd3bd860764af46e68346788ff6f8ae6b88609b2479",
+        "scripts/seed_construction_demo.py": "012b8f888dc8330eba2b37a9df18ed1f208c76ea517b70d2a8f32a73aa372a23",
+        "tests/test_connected_demo_seed.py": "bffa332d51c3390fe6740810a7bcbfa71f4d3ca904bd86269a3646acef7d40e8",
+        "addons/jakh_operations/models/material_workflow.py": "ec120c39556049b51899a41071507fe14f5d4ba7debf8e954554d39a6cfb7604",
+        "addons/jakh_operations/views/material_workflow_views.xml": "3c1c2feae8dd7893dc82a32ef1a9170713cb0e9411ce550c1b900df904c06281",
+        "addons/jakh_operations/tests/test_material_completion.py": "1a93f57d60f2c32ab7779546ece3c0ba9ab474eade6407c263716c52ee73585f",
+        "deploy/CONNECTED-DEMO.md": "651126666add59196bc96f084142a0181d31402161c61a0d7cce9f58deb2b3b3"
+      },
+      "retention": "Preserved as earlier-run evidence; no reset, retrofit, replay or second commit was performed on B."
+    },
+    {
+      "recorded_at": "2026-10-16T22:01:38.747321+00:00",
+      "scope": "Offline synthetic A; complete scenario rehearsed and rolled back. B and hosted ERP untouched.",
+      "fixture_revision": "Improved 132-reference V2 fixture rollback rehearsal on A.",
+      "checks": {
+        "database": "jakh_staging_a",
+        "result": "rehearsed-rolled-back",
+        "committed": false,
+        "source_records": 132,
+        "posted_moves": 30,
+        "actual_cost_entries": 8,
+        "preserved_existing_configuration": true,
+        "before": {
+          "project.project": 0,
+          "crm.lead": 0,
+          "account.move": 0,
+          "res.users": 4,
+          "ir.attachment": 69,
+          "product.product": 0,
+          "jakh.project.schedule.progress": 0
+        },
+        "after": {
+          "project.project": 0,
+          "crm.lead": 0,
+          "account.move": 0,
+          "res.users": 4,
+          "ir.attachment": 69,
+          "product.product": 0,
+          "jakh.project.schedule.progress": 0
+        },
+        "same_counts": true,
+        "presentation_checks": {
+          "active": {
+            "approved_budget": 25872.0,
+            "native_sales_cost": 25872.0,
+            "native_sales_margin": 8279.04,
+            "native_sales_margin_percent": 24.242424242424242,
+            "positive_budget_wbs_count": 3,
+            "accepted_progress_wbs_count": 3,
+            "verified_unstarted_wbs_count": 2,
+            "physical_progress_percent": 15.238095238095237,
+            "report_physical_progress": "15.24%"
+          },
+          "closed": {
+            "approved_budget": 800.0,
+            "native_sales_cost": 800.0,
+            "native_sales_margin": 200.0,
+            "native_sales_margin_percent": 20.0,
+            "positive_budget_wbs_count": 1,
+            "accepted_progress_wbs_count": 1,
+            "verified_unstarted_wbs_count": 0,
+            "physical_progress_percent": 100.0,
+            "report_physical_progress": "100.00%"
+          }
+        }
+      },
+      "source_sha256": {
+        "scripts/seed_connected_demo.py": "3fc34807a5edb5f6c829e6c638b1d58bb9f5828090c468cbc8387e533f220f3d",
+        "scripts/seed_construction_demo.py": "c8e44a5ca95cc2c82df54ce2fc9c20c42274117b8ed696f3d7103bc458d0178c",
+        "tests/test_connected_demo_seed.py": "525a782d09bc59220a96363796495437665cb2b5ded774868632a1a18a2d4920",
+        "addons/jakh_operations/models/material_workflow.py": "ec120c39556049b51899a41071507fe14f5d4ba7debf8e954554d39a6cfb7604",
+        "addons/jakh_operations/views/material_workflow_views.xml": "3c1c2feae8dd7893dc82a32ef1a9170713cb0e9411ce550c1b900df904c06281",
+        "addons/jakh_operations/tests/test_material_completion.py": "1a93f57d60f2c32ab7779546ece3c0ba9ab474eade6407c263716c52ee73585f",
+        "deploy/CONNECTED-DEMO.md": "681f93f916ffdf31f93308eba1bca79a25fd7e425fc8cbf4e22cbada9cbde93a",
+        "addons/jakh_operations/models/process_navigation.py": "fccba631cc9a2fbb2f7483d80bc45e4cda2304b8306d6ca5a57a4b070a78ad2e",
+        "addons/jakh_operations/views/process_navigation_views.xml": "01b3685bedc062fe32aabdbbf220071d40f9d6b0b9b9f5610d18ec5d3d6ed3d6",
+        "addons/jakh_operations/tests/test_process_navigation.py": "5315790ae137d4a126eedb7a012ec38ac74eda5f48f02d6302b7b3960b0a87a5",
+        "addons/jakh_operations/tests/test_end_to_end.py": "a417a1a7499920fce606575c3436ecf389041f99713a289ec7003646ac02cfc3",
+        "addons/jakh_operations/__manifest__.py": "f80be684b56e7c7ba2bc39bdd9171524ebb03c4bf4c65ac1828488e4b65113aa",
+        "addons/jakh_operations/models/__init__.py": "35db07e1fb9e993195ae67bc3e675e58c2b4a9ba9fc44d3141081dd9e1e81bbf",
+        "addons/jakh_operations/i18n/ar.po": "9c5d5510fca9a7e4429bb2ee3c092776c585d1a1c7593be30a3ae6d530db498d",
+        "addons/jakh_workflow/process_navigation.py": "a1e448f5132fb86d571aecf0a2500e3b26c7e6377a97223d2c13f46e3e4827db",
+        "addons/jakh_workflow/views/process_navigation_views.xml": "4b41fe3ce06ac3a94038f9c569113ae687e67dd8fae276b3076ca4675234ab8c",
+        "addons/jakh_workflow/__manifest__.py": "c13ef976538d2bd99eebd9ff032ef3e879b2736341854d82bd575a08bd6a763d",
+        "addons/jakh_workflow/__init__.py": "691af277b7ed3b2f67d7e4501870785a3f889df0edbdc2e73eaa10d6233f6f9f",
+        "addons/jakh_workflow/i18n/ar.po": "faff2917dae12b52d09802351650dba3dc35af259514e20d20aedc57596b95a2",
+        "addons/jakh_branding/controllers/demo.py": "41663cfdae115ab247f9d92a666edb4f4d1cba8bc1064e2c1f4e266697f6f854",
+        "tests/test_demo_walkthrough.py": "d97798b1ea1bef038855281be247f79318d721474c0c3cbc636f5a3d0d5813d2",
+        "tests/test_demo_seed.py": "3e8d032bef9baa2c70af60d596ad6beda195c5dc9a512af511ed632fa1138230",
+        "tests/test_process_navigation.py": "0b9818252b4193e252752c757d6ba3be43ff7b36ae7de7677c3d48c939a6071f"
+      },
+      "log": "work/JAKHERP/work/a17/rehearse-v2-presentation-a.log",
+      "log_sha256": "a04f416f3b63b96a921898ac3b1895b41b03e04b10072f9245d4c55db4c3ffef",
+      "includes_final_frontend_fixes": false
+    }
+  ],
+  "improved_rehearsal_evidence": {
+    "log": "work/JAKHERP/work/a17/rehearse-v2-presentation-a.log",
+    "log_sha256": "a04f416f3b63b96a921898ac3b1895b41b03e04b10072f9245d4c55db4c3ffef",
+    "log_modified_at": "2026-10-16T22:01:38.747321+00:00",
+    "runner": "work/JAKHERP/work/a17/rehearse-v2-presentation-a.py",
+    "runner_sha256": "be8e859032f42811a00a8583d52f469d813db21ac164a965ddeebc3a91f2ac27",
+    "commit_performed": false,
+    "target_B_accessed": false
+  },
+  "design": {
+    "metadata": "Company-scoped v2 key; v1 markers untouched.",
+    "stock": "Private demo locations and operation types under existing warehouse; optional validated demand issue operation.",
+    "finance": "Native posted/reconciled manual simulation, with source-linked actual costs.",
+    "new_fixture": "Approved owner variation included in cumulative measured billing.",
+    "product_cost": "Distinct scenario/BOQ service products are created from computed draft direct-plus-allocated-indirect unit budgets before versioning and handover. V1 hook is a no-op.",
+    "physical_progress": "Accepted Structure source remains 40%; separate reviewed native 0% sources cover unstarted Finishes and MEP. Original-budget weighting gives 15.238095% active and 100% completed.",
+    "retry": "Validate and return existing source identities; never upgrade a retained earlier fixture or reset supervised practice work."
+  },
+  "limits": [
+    "Native acceptance does not replace hosted database/filestore backup and rehearsal.",
+    "Live framework cutover remains separately coordinated.",
+    "The Python network guard supplements OS network isolation; it is not a native-code sandbox.",
+    "No production, statutory localization, live payroll/bank/vendor integration or finance UAT claim.",
+    "The improved 132-reference fixture has only rollback rehearsal evidence; the retained B commit remains the earlier 126-reference fixture.",
+    "An existing compatible marker returns existing sources without retrofitting product costs, accepted progress or practice changes.",
+    "Sales margin uses the original award service-product costs; owner-variation billing remains separate."
+  ],
+  "source_sha256": {
+    "scripts/seed_connected_demo.py": "3fc34807a5edb5f6c829e6c638b1d58bb9f5828090c468cbc8387e533f220f3d",
+    "scripts/seed_construction_demo.py": "c8e44a5ca95cc2c82df54ce2fc9c20c42274117b8ed696f3d7103bc458d0178c",
+    "tests/test_connected_demo_seed.py": "525a782d09bc59220a96363796495437665cb2b5ded774868632a1a18a2d4920",
+    "addons/jakh_operations/models/material_workflow.py": "ec120c39556049b51899a41071507fe14f5d4ba7debf8e954554d39a6cfb7604",
+    "addons/jakh_operations/views/material_workflow_views.xml": "3c1c2feae8dd7893dc82a32ef1a9170713cb0e9411ce550c1b900df904c06281",
+    "addons/jakh_operations/tests/test_material_completion.py": "1a93f57d60f2c32ab7779546ece3c0ba9ab474eade6407c263716c52ee73585f",
+    "deploy/CONNECTED-DEMO.md": "681f93f916ffdf31f93308eba1bca79a25fd7e425fc8cbf4e22cbada9cbde93a",
+    "addons/jakh_operations/models/process_navigation.py": "fccba631cc9a2fbb2f7483d80bc45e4cda2304b8306d6ca5a57a4b070a78ad2e",
+    "addons/jakh_operations/views/process_navigation_views.xml": "01b3685bedc062fe32aabdbbf220071d40f9d6b0b9b9f5610d18ec5d3d6ed3d6",
+    "addons/jakh_operations/tests/test_process_navigation.py": "5315790ae137d4a126eedb7a012ec38ac74eda5f48f02d6302b7b3960b0a87a5",
+    "addons/jakh_operations/tests/test_end_to_end.py": "a417a1a7499920fce606575c3436ecf389041f99713a289ec7003646ac02cfc3",
+    "addons/jakh_operations/__manifest__.py": "f80be684b56e7c7ba2bc39bdd9171524ebb03c4bf4c65ac1828488e4b65113aa",
+    "addons/jakh_operations/models/__init__.py": "35db07e1fb9e993195ae67bc3e675e58c2b4a9ba9fc44d3141081dd9e1e81bbf",
+    "addons/jakh_operations/i18n/ar.po": "9c5d5510fca9a7e4429bb2ee3c092776c585d1a1c7593be30a3ae6d530db498d",
+    "addons/jakh_workflow/process_navigation.py": "a1e448f5132fb86d571aecf0a2500e3b26c7e6377a97223d2c13f46e3e4827db",
+    "addons/jakh_workflow/views/process_navigation_views.xml": "4b41fe3ce06ac3a94038f9c569113ae687e67dd8fae276b3076ca4675234ab8c",
+    "addons/jakh_workflow/__manifest__.py": "c13ef976538d2bd99eebd9ff032ef3e879b2736341854d82bd575a08bd6a763d",
+    "addons/jakh_workflow/__init__.py": "691af277b7ed3b2f67d7e4501870785a3f889df0edbdc2e73eaa10d6233f6f9f",
+    "addons/jakh_workflow/i18n/ar.po": "faff2917dae12b52d09802351650dba3dc35af259514e20d20aedc57596b95a2",
+    "addons/jakh_branding/controllers/demo.py": "41663cfdae115ab247f9d92a666edb4f4d1cba8bc1064e2c1f4e266697f6f854",
+    "tests/test_demo_walkthrough.py": "d97798b1ea1bef038855281be247f79318d721474c0c3cbc636f5a3d0d5813d2",
+    "tests/test_demo_seed.py": "3e8d032bef9baa2c70af60d596ad6beda195c5dc9a512af511ed632fa1138230",
+    "tests/test_process_navigation.py": "0b9818252b4193e252752c757d6ba3be43ff7b36ae7de7677c3d48c939a6071f",
+    "addons/jakh_core/static/src/dashboard.js": "cdc94c79b345503af546f48bc6bc80efd3edfe867534e05cb27285e96e575b48",
+    "addons/jakh_core/static/src/dashboard.xml": "a7052d5c2be105294863c696b2fa0248d69877e53bcb77712c6a033deda2acfd",
+    "addons/jakh_core/static/src/theme.scss": "e964301b58fb0770010b961cb026211c0a3ddedd558651321990749a2fa8cb50",
+    "addons/jakh_core/i18n/ar.po": "ab18f2a8e988dad016985541de69b2db9b20cfa84730138d8d49007e980fdf51",
+    "tests/test_dashboard_frontend.mjs": "6bf8f001db159097b4a558b9378d01fa9fced068e7bd8a9e3b83561ecef42734",
+    "addons/jakh_designer/static/src/builders.js": "cc0370d88d730a7a071876e2aaffda35684b2f5a79501939c128cc8b940e46b3",
+    "addons/jakh_designer/static/src/layout.js": "e325b6ebfa90dedfaeee4a3343f7cb3fc2213d4b8d49ba1f07727754f059c85d",
+    "addons/jakh_designer/i18n/ar.po": "aaac887bcfa85643b1963cfbc046e1c9ec460dbaafc26bb67c7749d63d01db03",
+    "tests/test_designer_frontend.mjs": "53127b6dd91cccee638ba1aa03316b5f8d6deb433979fcb16213b329efba5cf2"
+  }
+}

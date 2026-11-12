@@ -1,0 +1,75 @@
+{
+  "method": "curl anonymous GET; laptop network, sequential, not authenticated workload/SLA",
+  "samples": [
+    {
+      "url": "https://demo.jakh.net/web/login",
+      "anonymous_samples": [
+        {
+          "status": 200,
+          "ttfb_ms": 610,
+          "total_ms": 611,
+          "bytes": 8531
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 495,
+          "total_ms": 495,
+          "bytes": 8531
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 1007,
+          "total_ms": 1009,
+          "bytes": 8531
+        }
+      ]
+    },
+    {
+      "url": "https://ops.jakh.net/",
+      "anonymous_samples": [
+        {
+          "status": 200,
+          "ttfb_ms": 956,
+          "total_ms": 956,
+          "bytes": 923
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 902,
+          "total_ms": 903,
+          "bytes": 923
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 1021,
+          "total_ms": 1021,
+          "bytes": 923
+        }
+      ]
+    },
+    {
+      "url": "https://jakh.net/",
+      "anonymous_samples": [
+        {
+          "status": 200,
+          "ttfb_ms": 1923,
+          "total_ms": 1961,
+          "bytes": 37720
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 481,
+          "total_ms": 518,
+          "bytes": 37720
+        },
+        {
+          "status": 200,
+          "ttfb_ms": 1941,
+          "total_ms": 1978,
+          "bytes": 37720
+        }
+      ]
+    }
+  ],
+  "earlier_urllib_probe": "HTTP errors with Python default client; not used as speed evidence"
+}

@@ -1,0 +1,21 @@
+{
+  "unchanged": true,
+  "tables": {
+    "jakh_project_control_entry": {
+      "rows": 1019,
+      "sha256": "61461a4fd4aadef00d1fdc6f931cce8cb91593bd982604117eba4528a7c245f5"
+    },
+    "account_move": {
+      "rows": 393,
+      "sha256": "151ad8192a475a89b1bc6192e69275a2f86e3e60c9b9d907a0d961400fcf18ef"
+    },
+    "account_move_line": {
+      "rows": 931,
+      "sha256": "4f6150bfe7bebe1b8b2f8ee456413dcafe2ba4226c83d007ec944b9d6209be93"
+    }
+  },
+  "scope": "Exact pre/post offline update comparison of every project-control entry, accounting move and accounting line in the retained fictional preview. Preferences and derived asset caches can change.",
+  "private_database_backup_taken_before_update": true,
+  "customer_data_reset": false,
+  "production_changed": false
+}

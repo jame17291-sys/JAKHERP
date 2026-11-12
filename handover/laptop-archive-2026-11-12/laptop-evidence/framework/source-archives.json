@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": ".cache/vendor/odoo_20.0.20261012.official.tar.gz",
+      "bytes": 421913080,
+      "sha256": "53b2b33a58b9e0f743d2076b01b5a955a867c044de232aed109d838e45018961"
+    },
+    {
+      "path": ".cache/vendor/postgresql-16.15.tar.gz",
+      "bytes": 33138496,
+      "sha256": "4f200ca23dfb120ff9838f13ce06014aad1d3c432d16ee9f93ab2000c0eeef7b"
+    }
+  ]
+}

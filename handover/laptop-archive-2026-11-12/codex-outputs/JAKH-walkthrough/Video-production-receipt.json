@@ -1,0 +1,16 @@
+{
+  "revision": "2026-11-03 readability redesign",
+  "all_screens_recaptured": true,
+  "walkthrough_seconds": 187.827,
+  "promo_seconds": 99,
+  "captured_frames_used": 344,
+  "chapters": 25,
+  "output_resolution": [
+    1920,
+    1080
+  ],
+  "fps": 30,
+  "audio": "none",
+  "editing": "All screen footage and promotional stills were recaptured from the redesigned local ERP. Abandoned takes removed; idle time shortened and chapter holds added for reading. Captions describe the displayed workflow. Silent, fictional demonstration data; no live deployment.",
+  "production_changed": false
+}

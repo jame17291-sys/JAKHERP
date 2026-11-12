@@ -1,0 +1,415 @@
+{
+  "scope": "Isolated synthetic local ERP; no live acceptance",
+  "tabVisits": [
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "Overview",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "Description",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "Settings",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "Contract administration",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "Location",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "Workflow",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "Construction setup",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "Contract BOQ",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "Finance policy",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "Cash and closeout",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "BOQ revision history",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "Approval policy",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4",
+      "tab": "Order Lines",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4",
+      "tab": "Other Info",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/account.move/4/account.move/306",
+      "tab": "Invoice Lines",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/account.move/4/account.move/306",
+      "tab": "Journal Items",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/account.move/4/account.move/306",
+      "tab": "Other Info",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10",
+      "tab": "BOQ & assemblies",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10",
+      "tab": "Building quantities",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10",
+      "tab": "Study versions",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10",
+      "tab": "Notes",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10",
+      "tab": "Pricing setup",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16",
+      "tab": "Notes",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16",
+      "tab": "Extra Info",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16",
+      "tab": "Workflow",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16",
+      "tab": "Tender",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16/project.project/7/jakh.purchase.request/70",
+      "tab": "Requested quantities",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16/project.project/7/jakh.purchase.request/70",
+      "tab": "Restricted pricing",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/action-854/1/jakh.construction.report/1",
+      "tab": "Detailed calculation basis",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/action-854/1/jakh.construction.report/1",
+      "tab": "Progress and billing",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/action-854/1/jakh.construction.report/1",
+      "tab": "Forecast review",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/action-854/1/jakh.construction.report/1",
+      "tab": "Data quality",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "Contract BOQ",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "Finance policy",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "Cash and closeout",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "BOQ revision history",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "Approval policy",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "نظرة عامة",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "الوصف",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "الإعدادات",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "إدارة العقود",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "الموقع",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "سير العمل",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "إعداد المشروع الإنشائي",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16/project.project/7/jakh.purchase.request/70",
+      "tab": "الكميات المطلوبة",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16/project.project/7/jakh.purchase.request/70",
+      "tab": "التسعير المقيّد بالصلاحيات",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "جدول كميات العقد",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "السياسة المالية",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "الدفعات والإغلاق",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "سجل مراجعات جدول الكميات",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "سياسة الاعتماد",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "جدول كميات العقد",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "السياسة المالية",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "الدفعات والإغلاق",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "سجل مراجعات جدول الكميات",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4",
+      "tab": "سياسة الاعتماد",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "نظرة عامة",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "الوصف",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "الإعدادات",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "إدارة العقود",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "الموقع",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "سير العمل",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7",
+      "tab": "إعداد المشروع الإنشائي",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16",
+      "tab": "الملاحظات",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16",
+      "tab": "معلومات إضافية",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16",
+      "tab": "سير العمل",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10/crm.lead/16",
+      "tab": "المناقصة",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10",
+      "tab": "جدول الكميات وتحليل الموارد",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10",
+      "tab": "كميات المباني",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10",
+      "tab": "إصدارات الدراسة",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10",
+      "tab": "الملاحظات",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/jakh.estimate/10",
+      "tab": "إعداد التسعير",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4",
+      "tab": "بنود الطلب",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4",
+      "tab": "معلومات أخرى",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/account.move/306",
+      "tab": "بنود الفاتورة",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/account.move/306",
+      "tab": "عناصر اليومية",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/project/7/jakh.project.contract/4/sale.order/4/account.move/306",
+      "tab": "معلومات أخرى",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/action-854/1/jakh.construction.report/1",
+      "tab": "تفاصيل أساس الاحتساب",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/action-854/1/jakh.construction.report/1",
+      "tab": "التقدم والفوترة",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/action-854/1/jakh.construction.report/1",
+      "tab": "مراجعة التوقعات",
+      "passed": true
+    },
+    {
+      "url": "http://127.0.0.1:19876/jakh/action-854/1/jakh.construction.report/1",
+      "tab": "جودة البيانات",
+      "passed": true
+    }
+  ],
+  "tabVisitCount": 81,
+  "privateAndPublicDirectoryCards": 61,
+  "realRTLDirectionVerified": true,
+  "productionBusinessWritesTested": false,
+  "allERPBrowserTabsTested": false
+}

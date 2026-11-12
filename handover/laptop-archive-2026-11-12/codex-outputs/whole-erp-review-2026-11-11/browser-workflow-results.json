@@ -1,0 +1,109 @@
+{
+  "release": "jakh-demo-20261111-r24",
+  "arabic": [
+    {
+      "box": "Tender",
+      "opened": true,
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/crm.lead/12"
+    },
+    {
+      "box": "Estimate",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.estimate/11",
+      "error": false,
+      "main": "\n  - button \"مراجعة جديدة\"\n  - radiogroup \"شريط الحالة\":\n    - button \"chevron_forward تم التسليم\" [disabled]\n  - heading \"EST/2025/00011\" [level=1]:\n    - generic: EST/2025/00011\n  - heading \"Marina Gate Residences G+4\" [level=2]:\n    - generic: Marina Gate Residences G+4\n  - generic: العميل\n  - link \"Marina Gate Holdings\":\n    - /url: /odoo/res.partner/54\n  - text: الفرصة\n  - superscript: \"?\"\n  - link \"Marina Gate Residences G+4\":\n    - /url: /odoo/crm.lead/12\n  - text: مهندس التكاليف والتقدير\n  - superscript: \"?\"\n  - link \"Anil Varghese\":\n    - /url: /odoo/res.users/27\n  - generic: مدير المشروع\n  - link \"Omar Farouk\":\n    - /url: /odoo/res.users/35\n  - generic: الشركة\n  - link \"JAKH Contracting LLC\":\n    - /url: /odoo/res.company/2\n  - generic: العملة\n  - link \"AED\":\n    - /url: /odoo/res.currency/129\n  - text: المباني المتكررة\n  - superscript: \"?\"\n  - generic: \"1\"\n  - text: المدة (بالأشهر)\n  - superscript: \"?\"\n  - generic: \"0.00\"\n  - text: الأعمال التمهيدية\n  - superscript: \"?\"\n  - radiogroup \"الأعمال التمهيدية\":\n    - radio \"إجمالي التكاليف غير المباشرة\" [checked] [disabled]\n    - generic: إجمالي التكاليف غير المباشرة\n    - radio \"أعمال تمهيدية مفصّلة\" [disabled]\n    - generic: أعمال تمهيدية مفصّلة\n  - text: نسبة إضافة الدراسة (٪)\n  - superscript: \"?\"\n  - generic: \"0.000000\""
+    },
+    {
+      "box": "Contract",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.project.contract",
+      "error": false,
+      "main": "\n  - generic: filter_alt\n  - generic: الحالة\n  - text: arrow_drop_down\n  - table:\n    - rowgroup:\n      - row \"الاسم swap_vert المشروع swap_vert المورد swap_vert أمر البيع swap_vert الحالة swap_vert الشركة swap_vert\":\n        - columnheader \"الاسم swap_vert\":\n          - generic: الاسم\n          - generic: swap_vert\n        - columnheader \"المشروع swap_vert\":\n          - generic: المشروع\n          - generic: swap_vert\n        - columnheader \"المورد swap_vert\":\n          - generic: المورد\n          - generic: swap_vert\n        - columnheader \"أمر البيع swap_vert\":\n          - generic: أمر البيع\n          - generic: swap_vert\n        - columnheader \"الحالة swap_vert\":\n          - generic: الحالة\n          - generic: swap_vert\n        - columnheader \"الشركة swap_vert\":\n          - generic: الشركة\n          - generic: swap_vert\n    - rowgroup:\n      - row \"Marina Gate Residences G+4 Marina Gate Residences G+4 Marina Gate Holdings S00006 سارية JAKH Contracting LLC\":\n        - cell \"Marina Gate Residences G+4\"\n        - cell \"Marina Gate Residences G+4\"\n        - cell \"Marina Gate Holdings\"\n        - cell \"S00006\"\n        - cell \"سارية\"\n        - cell \"JAKH Contracting LLC\"\n      - row:\n        - cell\n      - row:\n        - cell\n      - row:\n        - cell\n    - rowgroup:\n      - row:\n"
+    },
+    {
+      "box": "Mobilisation",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.mobilisation.plan/new",
+      "error": false,
+      "main": "\n  - button \"تقديم\"\n  - button \"arrow_drop_down\"\n  - radiogroup \"شريط الحالة\":\n    - button \"chevron_forward مسودة\" [disabled]\n  - heading \"جديد\" [level=1]:\n    - generic: جديد\n  - generic: المشروع\n  - textbox \"المشروع\" [active]:\n    - /placeholder: \"\"\n    - text: Marina Gate Residences G+4\n  - button \"رابط داخلي\":\n    - generic: arrow_forward\n  - generic: عقد العميل\n  - textbox \"عقد العميل\":\n    - /placeholder: \"\"\n    - text: Marina Gate Residences G+4\n  - button \"رابط داخلي\":\n    - generic: arrow_forward\n  - generic: القالب\n  - textbox \"القالب\":\n    - /placeholder: \"\"\n  - text: بند هيكل تجزئة العمل\n  - superscript: \"?\"\n  - textbox \"بند هيكل تجزئة العمل?\":\n    - /placeholder: \"\"\n  - generic: التعبئة في\n  - text: calendar_today\n  - button \"التعبئة في\": ١١ نوفمبر\n  - generic: الأشهر في الموقع\n  - textbox \"الأشهر في الموقع\": \"12\"\n  - text: إخلاء الموقع بحلول\n  - superscript: \"?\"\n  - text: calendar_today\n  - button \"إخلاء الموقع بحلول?\": ١٠ نوفمبر ٢٠٢٧\n  - generic: الشركة\n  - link \"JAKH Contracting LLC\":\n    - /url: /odoo/res.company/2\n  - text: المهام المنجزة (%)\n  - superscript: \"?\"\n  - generic: 0 %\n  - generic: التكلفة الداخلية التقديرية\n  - generic: 0.00 AED\n  - text: القيمة للعميل\n  - superscript: \"?\"\n  - generic: 0.00 AED\n  - list:\n    - tab \"المهام\"\n    - tab \"البنود\"\n    - t"
+    },
+    {
+      "box": "Budget",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.wbs",
+      "error": false,
+      "main": "\n  - generic: folder\n  - generic: المشروع\n  - text: arrow_drop_down\n  - generic: filter_alt\n  - generic: الحالة\n  - text: arrow_drop_down\n  - table:\n    - rowgroup:\n      - row \"الرمز swap_vert الاسم swap_vert المشروع swap_vert رمز التكلفة swap_vert مبلغ الميزانية swap_vert الميزانية المعدلة الملتزم به التكلفة الفعلية الانحراف العملة swap_vert الحالة swap_vert الشركة swap_vert tune\":\n        - columnheader \"الرمز swap_vert\":\n          - generic: الرمز\n          - generic: swap_vert\n        - columnheader \"الاسم swap_vert\":\n          - generic: الاسم\n          - generic: swap_vert\n        - columnheader \"المشروع swap_vert\":\n          - generic: المشروع\n          - generic: swap_vert\n        - columnheader \"رمز التكلفة swap_vert\":\n          - generic: رمز التكلفة\n          - generic: swap_vert\n        - columnheader \"مبلغ الميزانية swap_vert\":\n          - generic: مبلغ الميزانية\n          - generic: swap_vert\n        - columnheader \"الميزانية المعدلة\":\n          - generic: الميزانية المعدلة\n        - columnheader \"الملتزم به\":\n          - generic: الملتزم به\n        - columnheader \"التكلفة الفعلية\":\n          - generic: التكلفة الفعلية\n        - columnheader \"الانحراف\":\n          - generic: الانحراف\n        - columnheader \"العملة swap_vert\":\n          - generic: العملة\n          - "
+    },
+    {
+      "box": "Procurement",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.purchase.request",
+      "error": false,
+      "main": "\n  - generic: folder\n  - generic: المشروع\n  - text: arrow_drop_down\n  - generic: filter_alt\n  - generic: الحالة\n  - text: arrow_drop_down\n  - table:\n    - rowgroup:\n      - row \"الاسم swap_vert المشروع swap_vert هيكل تقسيم العمل swap_vert تاريخ الحاجة swap_vert الحالة swap_vert المبلغ المحجوز swap_vert\":\n        - columnheader \"الاسم swap_vert\":\n          - generic: الاسم\n          - generic: swap_vert\n        - columnheader \"المشروع swap_vert\":\n          - generic: المشروع\n          - generic: swap_vert\n        - columnheader \"هيكل تقسيم العمل swap_vert\":\n          - generic: هيكل تقسيم العمل\n          - generic: swap_vert\n        - columnheader \"تاريخ الحاجة swap_vert\":\n          - generic: تاريخ الحاجة\n          - generic: swap_vert\n        - columnheader \"الحالة swap_vert\":\n          - generic: الحالة\n          - generic: swap_vert\n        - columnheader \"المبلغ المحجوز swap_vert\":\n          - generic: المبلغ المحجوز\n          - generic: swap_vert\n    - rowgroup:\n      - row \"Main subcontract package Marina Gate Residences G+4 Frame, slabs and blockwork ١٤ يناير تم إنشاء أمر الشراء 2,580,000.00 AED\":\n        - cell \"Main subcontract package\"\n        - cell \"Marina Gate Residences G+4\"\n        - cell \"Frame, slabs and blockwork\"\n        - cell \"١٤ يناير\"\n        - cell \"تم إنش"
+    },
+    {
+      "box": "Certified progress",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.payment.certificate",
+      "error": false,
+      "main": "\n  - generic: filter_alt\n  - generic: الحالة\n  - text: arrow_drop_down\n  - table:\n    - rowgroup:\n      - row \"الاسم swap_vert العقد swap_vert التاريخ swap_vert الحالة swap_vert المراجعة التالية swap_vert إجمالي الفترة المعتمد swap_vert الصافي المعتمد قبل الضريبة swap_vert\":\n        - columnheader \"الاسم swap_vert\":\n          - generic: الاسم\n          - generic: swap_vert\n        - columnheader \"العقد swap_vert\":\n          - generic: العقد\n          - generic: swap_vert\n        - columnheader \"التاريخ swap_vert\":\n          - generic: التاريخ\n          - generic: swap_vert\n        - columnheader \"الحالة swap_vert\":\n          - generic: الحالة\n          - generic: swap_vert\n        - columnheader \"المراجعة التالية swap_vert\":\n          - generic: المراجعة التالية\n          - generic: swap_vert\n        - columnheader \"إجمالي الفترة المعتمد swap_vert\":\n          - generic: إجمالي الفترة المعتمد\n          - generic: swap_vert\n        - columnheader \"الصافي المعتمد قبل الضريبة swap_vert\":\n          - generic: الصافي المعتمد قبل الضريبة\n          - generic: swap_vert\n    - rowgroup:\n      - row \"Interim payment certificate — February 2026 Marina Gate Residences G+4 ٢٠ فبراير تم إنشاء مسودة الفاتورة معتمد 409,496.70 AED 327,597.36 AED\":\n        - cell \"Interim payment certificate — Febr"
+    },
+    {
+      "box": "Cost report",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.construction.report/40",
+      "error": false,
+      "main": "\n  - button \"إنشاء التقرير\"\n  - button \"arrow_drop_down\"\n  - heading \"تقرير تكلفة جدول الكميات والمباني · Marina Gate Residences G+4 · 11/11/2026\" [level=1]:\n    - generic: تقرير تكلفة جدول الكميات والمباني · Marina Gate Residences G+4 · 11/11/2026\n  - generic: نوع التقرير\n  - textbox \"نوع التقرير\": تقرير تكلفة جدول الكميات والمباني\n  - generic: المشروع\n  - textbox \"المشروع\":\n    - /placeholder: \"\"\n    - text: Marina Gate Residences G+4\n  - button \"رابط داخلي\":\n    - generic: arrow_forward\n  - generic: الشركة\n  - link \"JAKH Contracting LLC\":\n    - /url: /odoo/res.company/2\n  - generic: العملة\n  - link \"AED\":\n    - /url: /odoo/res.currency/129\n  - generic: حتى تاريخ\n  - text: calendar_today\n  - button \"حتى تاريخ\": ١١ نوفمبر\n  - generic: وقت الإنشاء\n  - generic: ١١ نوفمبر، ١:١١ م\n  - generic: أداء المشروع بالكامل\n  - generic: الميزانية المعدلة\n  - generic: 26,650,000.00 AED\n  - generic: التكلفة الفعلية\n  - generic: 14,055,081.01 AED\n  - generic: التكلفة النهائية المتوقعة\n  - generic: 26,117,000.00 AED\n  - generic: الالتزامات\n  - generic: 7,231,498.00 AED\n  - generic: الهامش المتوقع\n  - generic: 6,702,835.00 AED\n  - generic: المقبوضات المطابقة والمُرحّلة (شاملة الضريبة)\n  - generic: 15,675,795.22 AED\n  - generic: نسبة الإنجاز الفعلي\n  - generic: 64.80%\n  - generic: نسبة الإنجاز الما"
+    }
+  ],
+  "english": [
+    {
+      "name": "Tender Marina Gate Residences G+4 Done",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/crm.lead/12",
+      "dialog": false,
+      "destination": "\n  - button \"New Quotation\"\n  - button \"Prepare BOQ estimate\"\n  - radiogroup \"Statusbar\":\n    - radio \"Won 19d\" [checked] [disabled]:\n      - generic: Won\n      - generic \"19 days, 11 hours\": 19d\n    - radio \"Proposition\":\n      -"
+    },
+    {
+      "name": "Estimate EST/2025/00011 Done",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.estimate/11",
+      "dialog": false,
+      "destination": "\n  - button \"New revision\"\n  - radiogroup \"Statusbar\":\n    - radio \"Handed over\" [checked] [disabled]\n    - radio \"Approved\" [disabled]\n    - radio \"In review\" [disabled]\n    - radio \"Draft\" [disabled]\n    - text: chevron_forward\n"
+    },
+    {
+      "name": "Contract 1 active Done",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.project.contract",
+      "dialog": false,
+      "destination": "\n  - button \"left_panel_close\":\n    - generic: left_panel_close\n  - generic: filter_alt\n  - text: State\n  - list:\n    - checkbox \"Active 1\":\n      - checkbox \"Active 1\"\n      - generic: Active\n      - generic: \"1\"\n  - table:\n    -"
+    },
+    {
+      "name": "Mobilisation Not applicable Done",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.mobilisation.plan/new",
+      "dialog": false,
+      "destination": "\n  - button \"Submit\"\n  - button \"Cancel\"\n  - radiogroup \"Statusbar\":\n    - radio \"Demobilised\" [disabled]\n    - radio \"Demobilising\" [disabled]\n    - radio \"Mobilised\" [disabled]\n    - radio \"Mobilising\" [disabled]\n    - radio \"Ap"
+    },
+    {
+      "name": "Budget released 4 of 4 WBS lines Done",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.wbs",
+      "dialog": false,
+      "destination": "\n  - button \"left_panel_close\":\n    - generic: left_panel_close\n  - generic: folder\n  - text: Project\n  - list:\n    - button\n    - generic: All\n    - button\n    - generic: Marina Gate Residences G+4\n    - generic: \"4\"\n  - generic:"
+    },
+    {
+      "name": "Procurement 11 requisitions approved Done",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.purchase.request",
+      "dialog": false,
+      "destination": "\n  - button \"left_panel_close\":\n    - generic: left_panel_close\n  - generic: folder\n  - text: Project\n  - list:\n    - button\n    - generic: All\n    - button\n    - generic: Marina Gate Residences G+4\n    - generic: \"11\"\n  - generic"
+    },
+    {
+      "name": "Certified progress 9 certificates Done",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.payment.certificate",
+      "dialog": false,
+      "destination": "\n  - button \"left_panel_close\":\n    - generic: left_panel_close\n  - generic: filter_alt\n  - text: State\n  - list:\n    - checkbox \"Approved 1\":\n      - checkbox \"Approved 1\"\n      - generic: Approved\n      - generic: \"1\"\n    - chec"
+    },
+    {
+      "name": "Cost report 53 cost entries Done",
+      "url": "https://demo.jakh.net/jakh/home/project.project/8/jakh.construction.report/41",
+      "dialog": false,
+      "destination": "\n  - button \"Generate report\"\n  - button \"Pivot / chart / detail\"\n  - button \"Download XLSX\"\n  - button \"Company-branded PDF\"\n  - button \"Matched receipt sources\"\n  - heading \"BOQ & building cost report · Marina Gate Residences G+"
+    }
+  ],
+  "budget": {
+    "englishAndArabic": true,
+    "labourRemaining": "-107,455.51 AED",
+    "equipmentRemaining": "-827,714.50 AED",
+    "amountColor": "rgb(210, 63, 58)"
+  },
+  "scope": "Marina Gate eight Workflow boxes in both languages; no submitted business records or postings; mobilisation new forms were left unsaved"
+}

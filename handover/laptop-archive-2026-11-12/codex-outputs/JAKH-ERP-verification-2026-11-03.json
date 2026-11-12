@@ -1,0 +1,67 @@
+{
+  "date": "2026-11-03",
+  "development_base": "5f277a1",
+  "upgrade_baseline": "746df31",
+  "production_changed": false,
+  "full_native": {
+    "tests": 845,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "addons": 13
+  },
+  "closing_targeted_native": {
+    "tests": 39,
+    "failures": 0,
+    "errors": 0,
+    "note": "S16 recovery/guarantees, report distribution/company currency, catalogue, Excel model coverage, preliminaries and demobilisation; rerun after closing fixes."
+  },
+  "portable": {
+    "tests": 522,
+    "passed": true
+  },
+  "frontend": {
+    "suites": 12,
+    "passed": true
+  },
+  "demo_examples": {
+    "examples": 6,
+    "validated_on": [
+      "Al Qudra School Fit-out",
+      "Palm Crest Villas"
+    ],
+    "transaction": "rolled back; existing demo manifests not changed"
+  },
+  "browser": {
+    "scope": "Local upgraded fictional sales demo only",
+    "checked": [
+      "English populated project dashboard",
+      "Arabic translated dashboard and headings",
+      "selected-company AED formatting",
+      "phone-width scorecards",
+      "native dashboard loading and error handling"
+    ]
+  },
+  "upgrade": {
+    "existing_ledger_rows": 1018,
+    "existing_ledger_rows_unchanged": true,
+    "new_tables": 41,
+    "expected_additions": "Equipment/product categories, report/dashboard/security metadata and empty new business tables; existing transactional table counts unchanged."
+  },
+  "source_sha256": {
+    "addons/jakh_operations/models/advance_recovery.py": "92ef43a6398d14f3d6e52a9ad9b873f69fd1705e54486599c92ba35a5f215556",
+    "addons/jakh_operations/models/report_distribution.py": "1c0ce9080e84a6f6dacfa6dd89a01c0bd907e6e82d6fbdeb62b994ae6511937f",
+    "addons/jakh_operations/static/src/construction_dashboards.js": "7e6f016c073363623c4d27b20c1db8fa4844269b684d461e2b43620cb44f8bf7",
+    "addons/jakh_workflow/mobilisation_reports.py": "b451e12efdbf390594a352a249ff5de90a09d4da1c6dc1e2f02ce0a7ed67ddcd",
+    "scripts/seed_sales_demo_plant.py": "a6a7ae4782f225d02dbc31d563a96084d887602ea1d5aac4b5667a1520f95de4"
+  },
+  "limits": [
+    "Synthetic engineering verification, not production/customer acceptance.",
+    "Z07 report usage remains LATER as allowed by the brief.",
+    "A separate identified deployment and matched backup/restore rehearsal are still required for the live system."
+  ],
+  "publication": "Narrow allowlist for six reviewed source-only dashboard JSON definitions; neighboring customer exports and database contents remain blocked; 16 publication-policy tests pass.",
+  "github_main": "d8cb4b8e3f08bccaf8cba7c1cec33e0b681b1d97",
+  "github_plant_reports": "5fda543d354e2b3c1a0eb1b00d1ca9272a5e997a",
+  "remote_commits_verified": true
+}

@@ -1,0 +1,24 @@
+{
+  "completed": "2026-10-20",
+  "scopes": [
+    {
+      "path": "/Users/jameelkhabaze/Documents/Codex/2026-10-16/cha",
+      "status": "old_contents_removed_pointer_retained"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Documents/Codex/2026-10-16/jak",
+      "status": "old_contents_removed_pointer_retained"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Documents/Codex/2026-10-10/bui",
+      "status": "old_contents_removed_pointer_retained"
+    },
+    {
+      "path": "/Users/jameelkhabaze/Documents/Codex/2026-10-18/https-jakh-net-en",
+      "status": "old_contents_removed_pointer_retained"
+    }
+  ],
+  "backup_verified": true,
+  "new_unarchived_files": 0,
+  "cloud_changed": false
+}

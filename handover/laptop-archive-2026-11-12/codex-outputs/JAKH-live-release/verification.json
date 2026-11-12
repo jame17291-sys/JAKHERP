@@ -1,0 +1,10 @@
+{
+  "source_commit": "41e96a257fb95b528823f9cdced06a939fdd2195",
+  "website_release": "jakh-website-20261104-r13",
+  "website_reviewed_plain_files": 136,
+  "status": "prepared; no remote deployment or fresh server backup performed",
+  "private_databases_or_filestore_included": false,
+  "blocker": "Automatic approval review forbids agent SSH remote shells in citizen role; operator/admin deployment session required.",
+  "archive_sha256": "58cbb359ea54d18631712b1ee342f8d65d168876dbe9d7918897e1d2536cdb53",
+  "archive_bytes": 16930916
+}

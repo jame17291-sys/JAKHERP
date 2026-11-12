@@ -1,0 +1,152 @@
+[
+  {
+    "start": 0,
+    "end": 7.5,
+    "title": "01 \u00b7 One connected construction platform",
+    "instruction": "Start from Home. Open an area or search for a document."
+  },
+  {
+    "start": 7.5,
+    "end": 15.0,
+    "title": "02 \u00b7 Track opportunities",
+    "instruction": "CRM & Opportunities \u2192 open the project opportunity."
+  },
+  {
+    "start": 15.0,
+    "end": 22.5,
+    "title": "03 \u00b7 Review the estimate",
+    "instruction": "Open the linked estimate. Review BOQ quantities, cost and markup."
+  },
+  {
+    "start": 22.5,
+    "end": 30.191999999999958,
+    "title": "04 \u00b7 Hand over into project control",
+    "instruction": "Estimate \u2192 Project. Review the project and its released WBS budgets."
+  },
+  {
+    "start": 30.191999999999958,
+    "end": 37.69199999999996,
+    "title": "05 \u00b7 Review work-package budgets",
+    "instruction": "Project \u2192 WBS / Budgets. Compare released budgets, commitments and actual cost."
+  },
+  {
+    "start": 37.69199999999996,
+    "end": 45.19199999999996,
+    "title": "06 \u00b7 Procure against the project budget",
+    "instruction": "Requisition \u2192 Purchase order. Review the confirmed order and its receipt."
+  },
+  {
+    "start": 45.19199999999996,
+    "end": 52.69199999999996,
+    "title": "07 \u00b7 Track receipts and site materials",
+    "instruction": "Purchase order \u2192 Receipt. Review the planned receipt and match its quantities to the order."
+  },
+  {
+    "start": 52.69199999999996,
+    "end": 60.19199999999996,
+    "title": "08 \u00b7 Coordinate plant and equipment",
+    "instruction": "Plant & Equipment \u2192 Requests. Review the site need and available candidates."
+  },
+  {
+    "start": 60.19199999999996,
+    "end": 67.69199999999995,
+    "title": "09 \u00b7 Keep the machine register clear",
+    "instruction": "Plant & Equipment \u2192 Site resources. Review the registered machine and allocation links."
+  },
+  {
+    "start": 67.69199999999995,
+    "end": 75.19199999999995,
+    "title": "10 \u00b7 Plan mobilisation",
+    "instruction": "Projects & Budgets \u2192 Mobilisation plans. Review site establishment tasks."
+  },
+  {
+    "start": 75.19199999999995,
+    "end": 82.69199999999995,
+    "title": "11 \u00b7 Capture site progress and quality",
+    "instruction": "Site, Quality & HSE \u2192 Site diaries. Review approved site evidence."
+  },
+  {
+    "start": 82.69199999999995,
+    "end": 90.19199999999995,
+    "title": "12 \u00b7 Manage certificates and recovery",
+    "instruction": "Commercial \u2192 Payment certificates. Review approved work and recovery details."
+  },
+  {
+    "start": 90.19199999999995,
+    "end": 97.69199999999995,
+    "title": "13 \u00b7 Keep accounting linked to the source",
+    "instruction": "Certificate \u2192 Client invoice. Review posted and paid status."
+  },
+  {
+    "start": 97.69199999999995,
+    "end": 105.19199999999995,
+    "title": "14 \u00b7 Review commercial closeout",
+    "instruction": "Commercial \u2192 Final accounts & closeout. Review agreed values and closure controls."
+  },
+  {
+    "start": 105.19199999999995,
+    "end": 112.69199999999995,
+    "title": "15 \u00b7 Reconcile project performance",
+    "instruction": "Reports \u2192 Project cost & forecast (CVR). Review budget, cost and forecast by WBS."
+  },
+  {
+    "start": 112.69199999999995,
+    "end": 120.19199999999995,
+    "title": "16 \u00b7 Find reports by topic",
+    "instruction": "Reports \u2192 choose a topic, or search for the report you need."
+  },
+  {
+    "start": 120.19199999999995,
+    "end": 127.69199999999995,
+    "title": "17 \u00b7 See the executive picture",
+    "instruction": "Reports \u2192 Executive portfolio. Read company-scoped KPIs and project comparisons."
+  },
+  {
+    "start": 127.69199999999995,
+    "end": 135.19199999999995,
+    "title": "18 \u00b7 Focus on one project",
+    "instruction": "Choose a project. The figures, comparisons and record links follow your selection."
+  },
+  {
+    "start": 135.19199999999995,
+    "end": 142.69199999999995,
+    "title": "19 \u00b7 Work in English or Arabic",
+    "instruction": "Use the language button for Arabic text and a full right-to-left workspace."
+  },
+  {
+    "start": 142.69199999999995,
+    "end": 150.19199999999995,
+    "title": "20 \u00b7 Give each designation a focused workspace",
+    "instruction": "Project Manager \u2192 My Work. Review the project manager\u2019s permitted work and indicators."
+  },
+  {
+    "start": 150.19199999999995,
+    "end": 157.69199999999995,
+    "title": "21 \u00b7 Keep plant work focused",
+    "instruction": "Plant Manager \u2192 Plant & equipment. Hours appear when approved diaries link equipment."
+  },
+  {
+    "start": 157.69199999999995,
+    "end": 165.19199999999995,
+    "title": "22 \u00b7 Compare project control figures",
+    "instruction": "Project control \u2192 compare budget, commitments, actual cost and certified revenue."
+  },
+  {
+    "start": 165.19199999999995,
+    "end": 172.69199999999995,
+    "title": "23 \u00b7 Find stock by product and location",
+    "instruction": "Procurement & stores \u2192 review quantities in their own product units."
+  },
+  {
+    "start": 172.69199999999995,
+    "end": 180.19199999999995,
+    "title": "24 \u00b7 Follow certified work and billing",
+    "instruction": "Commercial & cash \u2192 compare certified work, invoicing and project cost."
+  },
+  {
+    "start": 180.19199999999995,
+    "end": 187.82699999999994,
+    "title": "25 \u00b7 Keep follow-up work visible",
+    "instruction": "Quality & HSE \u2192 review open and overdue actions, then open their source records."
+  }
+]

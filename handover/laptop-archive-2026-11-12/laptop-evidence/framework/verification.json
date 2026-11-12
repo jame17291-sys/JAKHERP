@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "verifiedAtUtc": "2026-10-20T08:39:51.500332+00:00",
+  "frameworkTests": {
+    "returnCode": 0,
+    "tests": 11,
+    "skips": 0,
+    "log": "evidence/framework/framework-tests.log",
+    "logSha256": "e9f3d54e52d59885336f5469165c6296f150a9c3584a3ad802deaf80d9fa886d"
+  },
+  "relocatedToolProbes": {
+    "python-pip": "pip 25.0.1 from /Users/jameelkhabaze/Documents/Codex/JAKH-ERP/.venv/lib/python3.12/site-packages/pip (python 3.12)",
+    "postgres": "postgres (PostgreSQL) 16.15",
+    "pg_config_sharedir": "/Users/jameelkhabaze/Documents/Codex/JAKH-ERP/.local-tools/postgresql/share",
+    "canonical_alias": "/Users/jameelkhabaze/Documents/Codex/JAKH-ERP/framework/jakh_erp/__init__.py\nCANONICAL_LEGACY_SAME_OBJECT"
+  },
+  "sourceDatabasesOpened": false,
+  "originalFilesModified": false,
+  "scope": "framework, dependency archives and local tools only; no deployment"
+}

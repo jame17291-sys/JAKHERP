@@ -1,0 +1,100 @@
+JAKH website R6 — published and publicly verified
+18 October 2026 (Dubai)
+
+The complete English/Arabic website revision is implemented and published. It
+contains 56 canonical pages, including paired Pricing and About pages, with 114
+equivalent redirects. The existing ten practical guides per language remain.
+
+The confirmed offer is $7 USD per user per month, with all apps included.
+Google Cloud hosting is separate: requirements and cost are discussed for each
+project, and hosting is paid directly to Google. No unsupported billing term,
+discount, trial, minimum seat count, or free support/implementation is promised.
+The former annual support percentage has been removed from the revised pages.
+
+JAKH currently has no customers. Product screens and clearly labelled example
+data provide the evidence; no customer stories, pilots, logos or results were
+invented. Phone, business email and address remain omitted until provided.
+The form-based contact path remains. Demo intake is shorter, the checklist is
+ungated, page navigation and next actions are clearer, and the confirmed image/
+heading overlap and mobile readability issues have been addressed.
+
+Verification
+
+- All 49 website tests pass; the production build generates all 56 pages.
+- Browser checks at widths 320, 390, 768, 801, 1024, 1280 and 1440 found no
+  horizontal overflow. English/Arabic pricing calculations show $175 for 25
+  users and expose invalid-input feedback accessibly.
+- Six release boundary tests pass. Independent helper/archive review is CLEAR.
+- The complete local acceptance checker verifies 316 packaged payload files,
+  all 56 pages, 114 redirects, six downloads and 49 retained R5 public assets.
+- Independent public HTTPS acceptance passed 245/245 checks with zero findings
+  at 1:12:37 AM Dubai on 18 October 2026. All 56 canonical HTML documents match
+  the exact packaged bytes; 114 redirects, six downloads, 51 raw assets,
+  compression/HEAD, robots/sitemap, genuine 404s and native login/no-store/CSRF
+  boundaries pass. The three deliberately invalid POSTs sent no enquiry/email.
+
+Release boundaries
+
+The release derives from the exact existing R5 website runtime. It preserves
+the native ERP login URL, CSRF protection, private enquiry API and private SMTP
+configuration. The SMTP handler source is byte-identical; the only runtime
+server change is the canonical page count from 52 to 56. The guarded publishing
+operator changes the website service and matching public-route map, with a
+website-only rollback path. ERP services, databases and filestore are outside
+the release. The exact 56-page Cloudflare cache expression was saved with its
+existing action settings preserved. The two targeted purge batches of 30 and
+26 canonical URLs were submitted successfully. No DNS/security or zone-wide
+purge was performed.
+
+Publication status
+
+R6 is live at https://jakh.net/en/ and https://jakh.net/ar/. The owner explicitly
+authorized Cloud Shell credentials and manually uploaded the prepared archive.
+The existing VM built the image offline; the guarded stopped-stage and
+website-only publication completed with protected ERP unchanged. Public HTTPS
+acceptance passed after the exact Cloudflare rule update and targeted purges.
+No credentials or CSRF token values were recorded by public acceptance, and no
+genuine enquiry or email was sent. Do not repeat completed release phases.
+
+Published immutable website image:
+sha256:6c9a6b79878abb56045e5f34f461156f8f055841880a3ba9b9b9f53f0ca62a2c
+Frozen plan SHA256:
+ea5842b6c85d0a9c92b2502a093703f30eb702a9b549d6afc9903427d75ca16f
+Stopped-stage proof SHA256:
+4fdcc509f737006b8a0cfbda7a3c149530b9228e2cf16aabefb07a42031e2fcd
+Origin publication proof SHA256:
+20c95376d1fe4856a3de294da694ce094791bc9215991d61f0df897039384e9b
+
+Public acceptance receipt: JAKH-website-r6-public-acceptance.json
+200,690 bytes; SHA256:
+22ca79ce1a576f95d287b92d67a71bb383475e4a0d1bfbf6d890ab77a9bb1a5f
+
+Delivered archives
+
+Production release: jakh-subscription-website-r6.tar.gz
+4,606,726 bytes; 330 ordinary members
+SHA256: acef3fd911de5be930bc3f67338eb255398804a808481bab9a7bb2188a4a088a
+
+Editable source: jakh-subscription-editable-source-r6.tar.gz
+3,071,564 bytes; 139 source files plus one source manifest
+SHA256: c7ff7fb30dfdf35234ca0ef6b0f7c9c2a33b865350a5488f39a1602e6161e2d7
+
+The editable archive includes app source, public assets, tests, build/package
+configuration and the source manifest. It excludes dependencies and their
+symlink, generated dist/SSR output, old snapshot metadata, release internals,
+environment files, private cloud/SMTP configuration and credentials. Every
+ordinary archive member was reopened and compared with its exact source bytes.
+The sealed production release packet remains unchanged.
+
+Verified maintenance identities
+
+Live website container:
+cd1fb3e971c1d60f1b81bd33379f946dc0e094c0b9d2dfc34cb9c53d907c3e08
+Unchanged gateway container:
+90ded121aaa00b33522bfc23ad44c3d9a82bec8ee4a580bed2feb1f4e4cacd07
+The origin publication proof confirms map_inode_preserved=true and
+email_sent=false.
+VM website source:
+/home/jame17291/.jakh-releases/website-20261018-subscription-r6-source
+Private runtime backups, frozen plan and publication receipts:
+/home/jame17291/.jakh-releases/website-20261018-subscription-r6-runtime

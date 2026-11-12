@@ -1,0 +1,38 @@
+JAKH publication handoff — 4 November 2026
+
+Prepared source checkpoint: 41e96a257fb95b528823f9cdced06a939fdd2195
+Status: NOT DEPLOYED. The agent's SSH connection was rejected by automatic
+approval review: direct remote shells are forbidden in the citizen role.
+Your GitHub and Cloud Shell logins are confirmed; an authorized operator can
+run the following. No passwords or credentials should be pasted into chat.
+
+FIRST BLOCK — run in Cloud Shell (not the laptop, not the VM):
+
+git clone https://github.com/JameelKhab/JAKH.git JAKH-publish-20261104
+git -C JAKH-publish-20261104 checkout --detach 41e96a257fb95b528823f9cdced06a939fdd2195
+python3 -B JAKH-publish-20261104/deploy/release/website_release_r13.py ship --checkout JAKH-publish-20261104 --work "$HOME/jakh-website-r13-shipment"
+
+If Git requests authentication, complete it privately. If that checkout or work
+folder exists, stop and inspect it; do not reset or delete it to force this step.
+The ship command builds the reviewed site in the pinned Node image, verifies its
+manifest and prints the exact transfer command. The owner/operator runs that
+printed command and handles any SSH passphrase privately.
+
+THEN — in the authorized VM session, follow:
+source/deploy/release/README-20261104.md in the new website-20261104-r13 release.
+Run read-only observed_demo_inventory.py and website R13 facts, then isolated
+build/rehearsal; only after they pass run website cutover. The separate rollback
+command and original Compose folder are preserved.
+
+ERP DEMO — do not run an old R15 cutover or overwrite the hosted database with
+a laptop dump. Fresh server inventory, matching database/filestore backup,
+isolated restored-upgrade rehearsal and a reviewed current-source migration
+plan are required before ERP cutover. The source has the latest ERP and its
+sample/documentation helpers; the archive deliberately contains no private
+runtime configurations, customer databases, credentials or filestores.
+
+Archive: jakh-release-preparation-20261104.tar.gz
+SHA-256: 58cbb359ea54d18631712b1ee342f8d65d168876dbe9d7918897e1d2536cdb53
+
+The archive is a source/build reference package, not a Docker image or a live
+shipment receipt. Use the clean authenticated Git clone and guarded ship workflow.

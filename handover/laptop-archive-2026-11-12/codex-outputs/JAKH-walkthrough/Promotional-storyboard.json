@@ -1,0 +1,107 @@
+[
+  {
+    "start": 4,
+    "end": 10,
+    "source": "01-home.jpg",
+    "title": "One connected construction workspace",
+    "instruction": "Start at Home. Open an area or search for a document."
+  },
+  {
+    "start": 10,
+    "end": 16,
+    "source": "02-opportunity.jpg",
+    "title": "From opportunity to delivery",
+    "instruction": "CRM & Opportunities \u2192 review the project opportunity."
+  },
+  {
+    "start": 16,
+    "end": 22,
+    "source": "03-estimate.jpg",
+    "title": "Estimate with a traceable handover",
+    "instruction": "Open the linked estimate, BOQ and approved study."
+  },
+  {
+    "start": 22,
+    "end": 28,
+    "source": "05-budget.jpg",
+    "title": "Control budgets by work package",
+    "instruction": "Project \u2192 WBS / Budgets \u2192 review budget, commitments and actual cost."
+  },
+  {
+    "start": 28,
+    "end": 34,
+    "source": "06-purchase-order.jpg",
+    "title": "Connect procurement to project control",
+    "instruction": "Follow a requisition into its confirmed purchase order."
+  },
+  {
+    "start": 34,
+    "end": 40,
+    "source": "07-equipment-request.jpg",
+    "title": "Coordinate the machines a site needs",
+    "instruction": "Plant & Equipment \u2192 Equipment and tool requests."
+  },
+  {
+    "start": 40,
+    "end": 46,
+    "source": "08-mobilisation.jpg",
+    "title": "Plan site establishment",
+    "instruction": "Projects & Budgets \u2192 Mobilisation plans."
+  },
+  {
+    "start": 46,
+    "end": 52,
+    "source": "09-site-diary.jpg",
+    "title": "Keep site evidence connected",
+    "instruction": "Site, Quality & HSE \u2192 approved site diaries."
+  },
+  {
+    "start": 52,
+    "end": 58,
+    "source": "10-certificate.jpg",
+    "title": "Review measured work before billing",
+    "instruction": "Commercial \u2192 Payment certificates \u2192 approval and recovery details."
+  },
+  {
+    "start": 58,
+    "end": 64,
+    "source": "11-paid-invoice.jpg",
+    "title": "Follow the source into accounting",
+    "instruction": "Certificate \u2192 Client invoice \u2192 posted and paid status."
+  },
+  {
+    "start": 64,
+    "end": 70,
+    "source": "12-cvr.jpg",
+    "title": "See project cost and forecast together",
+    "instruction": "Reports \u2192 Project cost & forecast (CVR)."
+  },
+  {
+    "start": 70,
+    "end": 76,
+    "source": "17-executive.jpg",
+    "title": "Read construction performance clearly",
+    "instruction": "Reports \u2192 Executive portfolio \u2192 project comparisons and KPIs."
+  },
+  {
+    "start": 76,
+    "end": 82,
+    "source": "25-quality.jpg",
+    "title": "Keep follow-up work visible",
+    "instruction": "Quality & HSE \u2192 open actions, overdue work and source records."
+  },
+  {
+    "start": 82,
+    "end": 88,
+    "source": "15-role-centre.jpg",
+    "title": "Give each designation its own view",
+    "instruction": "My Work \u2192 Project Manager role centre \u2192 project performance."
+  },
+  {
+    "start": 88,
+    "end": 94,
+    "source": "19-arabic.jpg",
+    "title": "Work in English and Arabic",
+    "instruction": "Switch language to use the Arabic right-to-left interface."
+  }
+]
