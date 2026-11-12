@@ -58,3 +58,25 @@ space. Keep a verified matched database/files backup and working rollback image
 until the replacement passes. Preserve owner access and the existing sign-in URLs.
 This scope does not authorize deleting OPS CRM, customer portal or other customer
 data. The general customer-data protections above continue to apply elsewhere.
+
+## One product, clean customers (owner instruction, 12 November 2026)
+
+- Every reusable business feature, screen, workflow, report and correction developed
+  for the public demo belongs to the shared customer product. Do not maintain a
+  reduced customer edition or a demo-only business implementation.
+- Demo and customer installations must use the same accepted application release,
+  full reviewed module inventory and schema/migrations. Feature defaults in demo
+  setup must also be covered by scripts/customer_product.py and its parity tests.
+- New customer databases start without fictitious business records or approvals.
+  Initialize with --without-demo from the accepted verified image; never clone and
+  scrub the public demo database. Retain required native reference/setup records.
+- Demo visitor access, sample banners, sample enrichment, nightly demo reset and
+  demo outbound-mail containment are demonstration infrastructure, not customer
+  operational defaults. Customer roles, company/tax/accounting setup and external
+  service credentials are configured during implementation, not copied from demo.
+- Database-only reusable Designer/custom field/view changes are not automatically
+  shared product code. Package/review them in the common release before claiming
+  customer parity. Preserve customer-specific customizations during upgrades.
+- A source audit or demo deployment does not prove fresh customer acceptance.
+  Require the selected customer image's module/version checks, empty-data gate,
+  owner access, bilingual UI and matched backup/restore evidence before onboarding.

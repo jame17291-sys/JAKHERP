@@ -101,7 +101,7 @@ def main():
             ','.join(initialization_modules()),
             '--without-demo', '--no-http', '--stop-after-init'], check=True)
         subprocess.run([sys.executable, '/opt/jakh/scripts/bootstrap_owner.py', '--config', str(CONFIG),
-            '--database', database, '--login', login, '--password-file', str(owner_file)], check=True)
+            '--database', database, '--login', login, '--password-file', str(owner_file), '--product-defaults'], check=True)
         (DATA / '.owner-enrolled').write_text(database + '\n')
         return
     marker = DATA / '.owner-enrolled'

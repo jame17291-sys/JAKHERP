@@ -1,0 +1,88 @@
+"""A demo feature setting must not silently disappear from clean customers."""
+import ast
+from pathlib import Path
+import sys
+import unittest
+from unittest.mock import MagicMock, patch
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
+import customer_product as product
+
+
+class CustomerProduct(unittest.TestCase):
+    def test_demo_showcase_and_customer_capability_defaults_match(self):
+        tree=ast.parse((ROOT/'scripts/complete_demo_showcase.py').read_text())
+        features=next(ast.literal_eval(n.value) for n in ast.walk(tree) if isinstance(n,ast.Assign)
+            and any(isinstance(t,ast.Name) and t.id=='feature_ids' for t in n.targets))
+        settings=next(ast.literal_eval(n.iter.func.value) for n in ast.walk(tree) if isinstance(n,ast.For)
+            and isinstance(n.iter,ast.Call) and isinstance(n.iter.func,ast.Attribute)
+            and isinstance(n.iter.func.value,ast.Dict) and n.iter.func.attr=='items'
+            and 'quotation_validity_days' in ast.literal_eval(n.iter.func.value))
+        self.assertEqual(product.FEATURE_GROUPS,features)
+        self.assertEqual(product.COMPANY_SETTINGS,settings)
+
+    def test_customer_init_uses_full_image_inventory_without_demo_and_enables_profile(self):
+        entry=(ROOT/'deploy/container_entrypoint.py').read_text()
+        self.assertIn("','.join(initialization_modules())",entry)
+        self.assertIn("'--without-demo'",entry)
+        self.assertIn("'--product-defaults'",entry)
+        self.assertNotIn('seed_sales_demo',entry)
+        self.assertNotIn('complete_demo_showcase',entry)
+        bootstrap=(ROOT/'scripts/bootstrap_owner.py').read_text()
+        self.assertLess(bootstrap.index('Refusing to modify an already-enrolled owner'),bootstrap.index('apply_fresh_product_defaults(env'))
+        self.assertIn("'ERP owner' if args.product_defaults",bootstrap)
+        self.assertIn('COPY scripts ./scripts',(ROOT/'deploy/Dockerfile').read_text())
+
+    def test_enrolled_database_refused_before_any_changes(self):
+        env=MagicMock();env.ref.return_value.login='real.owner@example.test'
+        with self.assertRaisesRegex(ValueError,'fresh-enrollment only'):
+            product.apply_fresh_product_defaults(env,runtime=Path('/selected-image'))
+        env.__getitem__.assert_not_called()
+
+    def test_demo_marker_refused_without_deleting_or_scrubbing_records(self):
+        env=MagicMock();env.ref.return_value.login='admin'
+        env.__getitem__.return_value.sudo.return_value.get_str.return_value='True'
+        with self.assertRaisesRegex(ValueError,'Demo configuration'):
+            product.require_empty_customer(env)
+        env.__getitem__.return_value.sudo.return_value.unlink.assert_not_called()
+
+    def test_empty_contract_includes_operational_history_and_material_approvals(self):
+        for model in ('crm.lead','account.move','project.project','stock.move','hr.employee',
+                      'jakh.document','jakh.assurance.case','jakh.material.installation.decision'):
+            self.assertIn(model,product.EMPTY_BUSINESS_MODELS)
+        self.assertNotIn('res.partner',product.EMPTY_BUSINESS_MODELS)
+        self.assertNotIn('res.currency',product.EMPTY_BUSINESS_MODELS)
+
+    def test_default_application_never_invokes_demo_seed_or_external_integration(self):
+        source=(ROOT/'scripts/customer_product.py').read_text()
+        for forbidden in ('.unlink(','.action_approve(','.action_post(','.send_mail(', 'subprocess.run('):
+            self.assertNotIn(forbidden,source)
+
+    def test_customer_image_inventory_and_addon_versions_must_match(self):
+        import tempfile,json
+        with tempfile.TemporaryDirectory() as directory:
+            runtime=Path(directory)
+            for name in product.REQUIRED_ADDONS:
+                manifest=runtime/'addons'/name/'__manifest__.py'
+                manifest.parent.mkdir(parents=True)
+                manifest.write_text("{'version':'20.0.6.24.0'}")
+            (runtime/'runtime-manifest.json').write_text('{}')
+            env=MagicMock()
+            modules=env.__getitem__.return_value.sudo.return_value.search.return_value
+            modules.mapped.return_value=['base',*product.REQUIRED_ADDONS]
+            modules.installed_version='20.0.6.24.0'
+            with patch('build_framework_fork.verify_runtime',return_value=({'includedModules':['base',*product.REQUIRED_ADDONS]},None)):
+                result=product.verify_release_inventory(env,runtime)
+                self.assertEqual(result['modules'],1+len(product.REQUIRED_ADDONS))
+                self.assertEqual(len(result['runtime_manifest_sha256']),64)
+                modules.mapped.return_value=['base']
+                with self.assertRaisesRegex(ValueError,'installed-module inventory'):
+                    product.verify_release_inventory(env,runtime)
+                modules.mapped.return_value=['base',*product.REQUIRED_ADDONS]
+                modules.installed_version='old-version'
+                with self.assertRaisesRegex(ValueError,'addon version'):
+                    product.verify_release_inventory(env,runtime)
+
+    def test_every_maintained_addon_is_required_for_customer_product(self):
+        self.assertEqual(set(product.REQUIRED_ADDONS),{p.parent.name for p in (ROOT/'addons').glob('*/__manifest__.py')})

@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-12",
+  "stage": "clean-customer-product-contract",
+  "deployed": false,
+  "portable_tests": {
+    "passed": 794,
+    "failed": 0,
+    "skipped": 0
+  },
+  "new_product_contract_tests": 8,
+  "native_policy_probe": {
+    "target": "marked isolated synthetic database",
+    "six_feature_flags": true,
+    "three_company_settings": true,
+    "business_records_created": false,
+    "all_changes_rolled_back": true,
+    "deployable_runtime_integrity_mocked_for_native_source_probe": true
+  },
+  "customer_contract": {
+    "all_maintained_addons_required": 13,
+    "same_accepted_product_release_required": true,
+    "full_verified_image_module_inventory_required": true,
+    "without_demo": true,
+    "demo_seed_invoked": false,
+    "populated_database_reinitialization": false
+  },
+  "not_claimed": [
+    "Fresh customer Docker image built/run in this change",
+    "Exact current hosted database-only customization parity",
+    "Automatic subscription provisioning or upgrade",
+    "100% end-to-end customer acceptance"
+  ]
+}

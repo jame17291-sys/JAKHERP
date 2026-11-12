@@ -11,6 +11,8 @@ def main():
     parser.add_argument('--database', required=True)
     parser.add_argument('--login', required=True)
     parser.add_argument('--password-file', type=Path, required=True)
+    parser.add_argument('--product-defaults', action='store_true', help='Fresh customer product defaults, never sample data')
+    parser.add_argument('--runtime', type=Path, default=Path('/opt/jakh-runtime'))
     args = parser.parse_args()
     identifier(args.database)
     if '@' not in args.login or any(c in args.login for c in '\n\r\x00'):
@@ -27,7 +29,10 @@ def main():
         # Fresh-only guard: never rotate an existing real user's credentials implicitly.
         if owner.login != 'admin':
             raise ValueError('Refusing to modify an already-enrolled owner')
-        owner.write({'login': args.login, 'email': args.login, 'name': 'Synthetic JAKH staging owner', 'password': password})
+        if args.product_defaults:
+            from customer_product import apply_fresh_product_defaults
+            apply_fresh_product_defaults(env, runtime=args.runtime)
+        owner.write({'login': args.login, 'email': args.login, 'name': 'ERP owner' if args.product_defaults else 'Synthetic JAKH staging owner', 'password': password})
         for xmlid in ('base.group_system', 'jakh_core.group_platform_owner'):
             group = env.ref(xmlid, raise_if_not_found=False)
             if group:
@@ -35,7 +40,7 @@ def main():
         env['ir.config_parameter'].sudo().set_str('auth_signup.invitation_scope', 'b2b')
         env['ir.config_parameter'].sudo().set_str('database.uuid', __import__('uuid').uuid4().hex)
         cursor.commit()
-    print('Fresh synthetic owner enrolled offline; no credentials were printed.')
+    print('Fresh owner enrolled offline; no credentials were printed.')
 
 
 if __name__ == '__main__':

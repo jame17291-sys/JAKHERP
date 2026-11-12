@@ -271,3 +271,15 @@ Primary references: [Odoo 20 source](https://nightly.odoo.com/20.0/nightly/src/)
 [Odoo source installation](https://www.odoo.com/documentation/20.0/administration/on_premise/source.html),
 [PostgreSQL 16 installation](https://www.postgresql.org/docs/16/install-requirements.html),
 [Keycloak container guide](https://www.keycloak.org/getting-started/getting-started-docker).
+
+## Customer/demo product parity
+
+The public demo and customer product use the same accepted application release and
+full runtime module inventory. Customers initialize with `--without-demo`; never
+restore a public demo dump and delete rows to make a customer database. Explicit
+fresh enrollment applies `scripts/customer_product.py` feature defaults and refuses
+business samples, demo access markers or mismatched installed modules/versions.
+See [the product parity contract](../handover/customer-product-parity-2026-11-12/README.md).
+Required reference records and native unbooked HR/To-do setup remain; each customer's
+company, accounting, users, integrations and real records are set during implementation.
+Provisioning and upgrade acceptance remain required even after a successful demo update.
