@@ -1,3 +1,11 @@
+## Combined R27 deployment prepared — 12 November 2026
+
+The owner confirms the pending R26 command was not run and authorizes a combined
+R26 visibility + material lifecycle rollout from exact accepted R25. Use only the
+new pinned `deploy/release/run_public_material_lifecycle.sh` command; do not run
+R26 separately first. See `handover/material-release-r27-2026-11-12/README.md`.
+The source/transport are prepared; no hosted R27 execution/receipt exists yet.
+
 ## Material lifecycle source candidate — 12 November 2026
 
 Operations 20.0.6.24.0 adds opt-in budget provenance, approved quantity/location

@@ -1,0 +1,33 @@
+{
+  "date": "2026-11-12",
+  "stage": "combined-r27-local-verification",
+  "hosted_execution": false,
+  "parent": "exact confirmed R25",
+  "includes": [
+    "R26 visibility correction",
+    "439d1b0 material lifecycle"
+  ],
+  "portable_tests": {
+    "passed": 786,
+    "failed": 0,
+    "skipped": 0
+  },
+  "deployment_contract_tests": 4,
+  "combined_native_acceptance": {
+    "interior_forms": 18,
+    "jakh_models_bilingual": 188,
+    "visible_window_actions_bilingual": 402,
+    "new_models": 5,
+    "new_menu_policies": 2,
+    "native_rtl_transform_passed": true,
+    "synthetic_internal_users_in_this_inventory": 1,
+    "business_workflow_actions_executed": false
+  },
+  "prior_application_native_tests": {
+    "operations_and_assurance": 356,
+    "failures": 0,
+    "errors": 0
+  },
+  "browser_acceptance_complete": false,
+  "hosted_receipt_pending": true
+}

@@ -104,3 +104,10 @@ it never automatically approves work or writes off stock.
 - Browser/mobile acceptance and host rehearsal remain separate from compiled view
   and transaction tests. No final deployment command is issued for this source
   candidate until those requirements are met.
+
+## Combined deployment follow-up
+
+The owner confirms R26 was not executed. The combined R27 controller and pinned
+transport are now prepared in the material-release-r27 handover. They retain
+exact R25 identity checks and allow only the two specific additive menu actions.
+Hosted execution/receipt and browser acceptance remain pending.

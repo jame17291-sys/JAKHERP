@@ -1,8 +1,8 @@
 """Material lifecycle source candidate inventory. This is NOT a deploy command.
 
-A new host rehearsal/transport must admit the two new role-scoped menu actions,
-not weaken the previous release's exact menu/action preservation check. Collect
-fresh R25/R26 host identity and use matched backups before any future rollout.
+The R27 controller/transport admits only these two new role-scoped menu actions,
+without weakening the previous release's exact menu/action preservation check. It verifies
+the exact running R25 identity and matched backups before rollout.
 """
 VERSION_CHANGES = {'jakh_operations': '20.0.6.24.0'}
 FILES = (

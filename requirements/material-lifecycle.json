@@ -6,16 +6,63 @@
   "version": "20.0.6.24.0",
   "scope": "Opt-in approved material budget plans and controlled JAKH procurement/issue/installation workflows; native stock and accounting remain authoritative",
   "requirements": [
-    {"id":"MAT-01","need":"Specific product/unit, study revision and genuine approver/date","implementation":"jakh.material.plan with controlled document revision links"},
-    {"id":"MAT-02","need":"Quantity by floor, explicit wastage and separate spares","implementation":"Immutable location allocations, justified zero-default allowances, serial whole-piece rounding"},
-    {"id":"MAT-03","need":"Approved rate source and budget reconciliation","implementation":"Quotation reference/date; independent approval; locked/released budget not rewritten"},
-    {"id":"MAT-04","need":"Specification and material approval cycle","implementation":"Current approved specification/submittal, method and ITP revisions with authorised response evidence"},
-    {"id":"MAT-05","need":"Trace actual batch/serial through receipt and consumption","implementation":"Exact completed native receipt/issue move lines; manufacturer batch/certificate reference; quality release"},
-    {"id":"MAT-06","need":"Window piece to floor/opening and replacements","implementation":"One piece per serial, duplicate checks, approved floor quantity limits, immutable removal/replacement links"},
-    {"id":"MAT-07","need":"Consultant rejection and reinspection","implementation":"Bound closed inspection plus response reference/evidence, NCR/snag, append-only decisions"},
-    {"id":"MAT-08","need":"Return/scrap and transparent project loss","implementation":"Reviewed original issue return then native scrap; Finance reconciles existing posted expense, no duplicate journal; pending review alert"},
-    {"id":"MAT-09","need":"Readable English/Arabic interface","implementation":"Compact quantity cards, native exact numbers without trailing zeros, four plan tabs, red actionable exceptions"}
+    {
+      "id": "MAT-01",
+      "need": "Specific product/unit, study revision and genuine approver/date",
+      "implementation": "jakh.material.plan with controlled document revision links"
+    },
+    {
+      "id": "MAT-02",
+      "need": "Quantity by floor, explicit wastage and separate spares",
+      "implementation": "Immutable location allocations, justified zero-default allowances, serial whole-piece rounding"
+    },
+    {
+      "id": "MAT-03",
+      "need": "Approved rate source and budget reconciliation",
+      "implementation": "Quotation reference/date; independent approval; locked/released budget not rewritten"
+    },
+    {
+      "id": "MAT-04",
+      "need": "Specification and material approval cycle",
+      "implementation": "Current approved specification/submittal, method and ITP revisions with authorised response evidence"
+    },
+    {
+      "id": "MAT-05",
+      "need": "Trace actual batch/serial through receipt and consumption",
+      "implementation": "Exact completed native receipt/issue move lines; manufacturer batch/certificate reference; quality release"
+    },
+    {
+      "id": "MAT-06",
+      "need": "Window piece to floor/opening and replacements",
+      "implementation": "One piece per serial, duplicate checks, approved floor quantity limits, immutable removal/replacement links"
+    },
+    {
+      "id": "MAT-07",
+      "need": "Consultant rejection and reinspection",
+      "implementation": "Bound closed inspection plus response reference/evidence, NCR/snag, append-only decisions"
+    },
+    {
+      "id": "MAT-08",
+      "need": "Return/scrap and transparent project loss",
+      "implementation": "Reviewed original issue return then native scrap; Finance reconciles existing posted expense, no duplicate journal; pending review alert"
+    },
+    {
+      "id": "MAT-09",
+      "need": "Readable English/Arabic interface",
+      "implementation": "Compact quantity cards, native exact numbers without trailing zeros, four plan tabs, red actionable exceptions"
+    }
   ],
-  "acceptance_pending": ["Complete browser/mobile matrix", "Observed current-host identity", "Private hosted rehearsal and upgrade/rollback/backup/reset evidence", "Reviewed transport with exact new-menu allowlist"],
-  "not_claimed": ["Automatic engineering compliance assessment", "Electronic external-consultant signing", "All native administrative stock operations blocked", "Automatic assembly/component genealogy or area conversion", "Live rollout"]
+  "acceptance_pending": [
+    "Complete browser/mobile matrix",
+    "Observed current-host identity",
+    "Private hosted rehearsal and upgrade/rollback/backup/reset evidence"
+  ],
+  "not_claimed": [
+    "Automatic engineering compliance assessment",
+    "Electronic external-consultant signing",
+    "All native administrative stock operations blocked",
+    "Automatic assembly/component genealogy or area conversion",
+    "Live rollout"
+  ],
+  "deployment_transport": "deploy/release/run_public_material_lifecycle.sh"
 }
