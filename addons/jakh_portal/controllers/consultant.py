@@ -70,7 +70,7 @@ class JakhConsultantPortal(http.Controller):
             rows = [row for row in rows if row['project_id'] == int(project)]
         if overdue:
             rows = [row for row in rows if row['days_late']]
-        counts = {'rfi': 0, 'submittal': 0, 'ncr': 0}
+        counts = {'rfi': 0, 'submittal': 0, 'ncr': 0, 'inspection': 0}
         for row in rows:
             counts[row['type']] += 1
         return request.render('jakh_portal.portal_court', {
@@ -131,7 +131,7 @@ class JakhConsultantPortal(http.Controller):
         view = views.submittal_view(request.env, member, submittal)
         if not view['can_review'] or code not in [row['key'] for row in view['codes']]:
             raise request.not_found()
-        if code in ('C', 'D') and not (comment or '').strip():
+        if code in ('B', 'C', 'D') and not (comment or '').strip():
             return request.redirect('/my/jakh/submittals/%s?error=comment' % submittal.id)
         return self._answer(submittal, member, '/my/jakh/submittals/%s' % submittal.id, 'review', 'coded', comment, code)
 

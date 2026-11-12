@@ -53,7 +53,7 @@ certificates → posted invoices and reconciled payments → final account/close
 | `jakh_migration` | Reviewed CRM intake with source identity/currency/provenance; no legacy password or opening-balance import |
 | `jakh_branding` | JAKH navigation/theme/help/demo guide, native English/Arabic switch/RTL, presentation cleanup and disabled external lead-generation guards |
 | `jakh_designer` | Optional fields/sections/tabs on twelve supported forms, owner/company-scoped operational reports and bounded activity/custom-field polling rules; original approvals and accounting controls remain in force |
-| `jakh_portal` | Scoped owner, consultant and subcontractor portal records |
+| `jakh_portal` | Scoped owner, supplier and consultant workspaces; quotation/availability/invoice submissions, payment advice, receipt/installation inspections and subcontract payment applications |
 | `jakh_mcp` | Permission-controlled external tool access and reviewed record imports |
 | `jakh_meeting` | Meeting, recording and transcript workflows with native permission controls |
 | `jakh_ai` | Governed AI review with explicit context, consent and server-side verification |
@@ -177,3 +177,9 @@ of the original data. Code rollback does not roll back a database.
 JAKH addons are LGPL-3; see [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
 Upstream Odoo Community and bundled compiler assets retain their original
 licenses and authorship. No Enterprise subscription/source is included.
+
+
+The [external portal source candidate](handover/external-portals-2026-11-12/README.md)
+adds authenticated supplier and consultant execution workflows and unified project revocation.
+It requires a new guarded rollout and explicit existing external-contact scope review; it is
+not a live deployment or production security sign-off.

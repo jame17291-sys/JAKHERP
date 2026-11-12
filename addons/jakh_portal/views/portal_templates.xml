@@ -279,7 +279,7 @@
           <td t-out="certificate.name"/><td t-out="certificate.date"/>
           <td class="text-end"><span t-field="certificate.gross_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
           <td class="text-end"><span t-field="certificate.retention_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
-          <td><t t-if="certificate.state == 'billed' and certificate.invoice_id.payment_state in ('paid', 'in_payment')">Paid</t>
+          <td><t t-if="certificate.state == 'billed' and certificate.invoice_id.payment_state == 'paid'">Paid</t><t t-elif="certificate.state == 'billed' and certificate.invoice_id.payment_state == 'in_payment'">Payment in progress</t>
             <t t-elif="certificate.state == 'billed'">Billed, awaiting payment</t><span t-else="" t-field="certificate.state"/></td>
         </tr></tbody>
       </table></div>

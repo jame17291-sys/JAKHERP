@@ -297,6 +297,7 @@ msgstr "تم الإقرار"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_needaction
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_needaction
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__message_needaction
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
@@ -310,6 +311,7 @@ msgstr "نشط"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_ids
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
@@ -317,6 +319,7 @@ msgstr "الأنشطة"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
@@ -324,6 +327,7 @@ msgstr "زخرفة استثناء النشاط"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_plans_ids
 msgid "Activity Plans"
 msgstr "خطط النشاط"
 
@@ -331,6 +335,7 @@ msgstr "خطط النشاط"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_state
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_state
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
@@ -338,6 +343,7 @@ msgstr "حالة النشاط"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
@@ -554,6 +560,7 @@ msgstr "اعتماد كمفوَّض بالتوقيع"
 
 #. module: jakh_portal
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__approved
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
 msgid "Approved"
 msgstr "معتمد"
 
@@ -630,6 +637,7 @@ msgstr "أرفق الخطاب الممسوح ضوئياً كملف PDF أو صو
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -923,6 +931,7 @@ msgstr ""
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__comment
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__comment
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__comment
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__kind__comment
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_response_record__kind__comment
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_ncr
@@ -968,6 +977,9 @@ msgstr "الملاحظات (مطلوبة عند عدم القبول)"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__company_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__company_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__company_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__company_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__company_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -1070,6 +1082,9 @@ msgstr "لدى الطرف منذ"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__create_uid
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__create_uid
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__create_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -1084,6 +1099,9 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__create_date
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__create_date
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__create_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -1139,6 +1157,8 @@ msgstr "أيام التأخير"
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__decision
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
 msgid "Decision"
 msgstr "القرار"
 
@@ -1167,7 +1187,10 @@ msgid "Disciplines"
 msgstr "التخصصات"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_account_move__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_ir_actions_report__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_ir_binary__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_ball_in_court__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_change_event__display_name
@@ -1186,8 +1209,13 @@ msgstr "التخصصات"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_mail_thread__display_name
 #: model:ir.model.fields,field_description:jakh_portal.field_project_project__display_name
-#: model:ir.model.fields,field_description:jakh_portal.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_purchase_order__display_name
+#: model:ir.model.fields,field_description:jakh_portal.field_sale_order__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -1234,10 +1262,12 @@ msgstr "تنزيل PDF"
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_party__state__draft
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_rfi__state__draft
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_submittal__state__draft
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_supplier_remittance__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
 #. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court_table
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_item_heading
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_rfis
@@ -1310,6 +1340,8 @@ msgid "Ended"
 msgstr "منتهٍ"
 
 #. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/controllers/views.py:0
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_assurance_case__engineer_court__engineer
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_ball_in_court__court__engineer
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_portal_item__court__engineer
@@ -1445,6 +1477,7 @@ msgstr "فُتح أولاً في البوابة من قِبل"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
 
@@ -1453,6 +1486,7 @@ msgstr "المتابعون"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
@@ -1556,11 +1590,15 @@ msgstr "الضمانات الصادرة لصاحب العمل"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__has_message
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__has_message
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__has_message
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_account_move__id
 #: model:ir.model.fields,field_description:jakh_portal.field_ir_actions_report__id
+#: model:ir.model.fields,field_description:jakh_portal.field_ir_attachment__id
+#: model:ir.model.fields,field_description:jakh_portal.field_ir_binary__id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_ball_in_court__id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_change_event__id
@@ -1579,8 +1617,13 @@ msgstr "يحتوي على رسالة"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__id
+#: model:ir.model.fields,field_description:jakh_portal.field_mail_thread__id
 #: model:ir.model.fields,field_description:jakh_portal.field_project_project__id
-#: model:ir.model.fields,field_description:jakh_portal.field_ir_attachment__id
+#: model:ir.model.fields,field_description:jakh_portal.field_purchase_order__id
+#: model:ir.model.fields,field_description:jakh_portal.field_sale_order__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -1588,6 +1631,7 @@ msgstr "المُعرف"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
@@ -1595,6 +1639,7 @@ msgstr "الأيقونة"
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__activity_exception_icon
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__activity_exception_icon
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__activity_exception_icon
+#: model:ir.model.fields,help:jakh_portal.field_jakh_supplier_submission__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 
@@ -1603,6 +1648,7 @@ msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__message_needaction
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_needaction
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__message_needaction
+#: model:ir.model.fields,help:jakh_portal.field_jakh_supplier_submission__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب انتباهك."
 
@@ -1615,6 +1661,8 @@ msgstr "إذا كان محددًا، فهناك رسائل جديدة تتطلب
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_has_sms_error
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__message_has_error
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__message_has_sms_error
+#: model:ir.model.fields,help:jakh_portal.field_jakh_supplier_submission__message_has_error
+#: model:ir.model.fields,help:jakh_portal.field_jakh_supplier_submission__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فهناك رسائل بها خطأ في التسليم."
 
@@ -1649,12 +1697,14 @@ msgstr "فواتير العملاء"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_is_follower
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_is_follower
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__message_is_follower
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court_table
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
 msgid "Item"
 msgstr "البند"
 
@@ -1686,6 +1736,7 @@ msgstr "المسمى الوظيفي"
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__kind
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_response_record__kind
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__kind
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
 #: model_terms:ir.ui.view,arch_db:jakh_portal.response_search
 msgid "Kind"
@@ -1707,6 +1758,9 @@ msgstr "اللغة"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__write_uid
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__write_uid
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__write_uid
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -1721,6 +1775,9 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__write_date
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application_line__write_date
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__write_date
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -1764,6 +1821,7 @@ msgstr "حدود الصلاحية"
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__line_ids
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__line_ids
 msgid "Line"
 msgstr "السطر"
 
@@ -1782,6 +1840,7 @@ msgstr "قام به مسؤول يعرض شخصية تجريبية، وليس ا�
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__activity_type_icon
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__activity_type_icon
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__activity_type_icon
+#: model:ir.model.fields,help:jakh_portal.field_jakh_supplier_submission__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة من مكتبة الرموز، مثل قائمة التحقق"
 
@@ -1790,6 +1849,7 @@ msgstr "أيقونة من مكتبة الرموز، مثل قائمة التحق
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_has_error
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_has_error
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__message_has_error
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
@@ -1798,6 +1858,7 @@ msgstr "خطأ في تسليم الرسالة"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__message_ids
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -1825,6 +1886,7 @@ msgstr "الشهر"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
 
@@ -1873,6 +1935,7 @@ msgstr "تقارير عدم مطابقة للتحقق"
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -1912,6 +1975,7 @@ msgstr "شركة الطرف الجديد"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "الفعالية التالية في تقويم الأنشطة"
 
@@ -1919,6 +1983,7 @@ msgstr "الفعالية التالية في تقويم الأنشطة"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
@@ -1926,6 +1991,7 @@ msgstr "الموعد النهائي للنشاط التالي"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_summary
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_summary
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_summary
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
@@ -1933,6 +1999,7 @@ msgstr "ملخص النشاط التالي"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_type_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_type_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_type_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
@@ -2089,6 +2156,7 @@ msgstr "الرقم"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
@@ -2097,6 +2165,7 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
@@ -2105,6 +2174,7 @@ msgstr "عدد الأخطاء"
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__message_needaction_counter
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_needaction_counter
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__message_needaction_counter
+#: model:ir.model.fields,help:jakh_portal.field_jakh_supplier_submission__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب إجراءً"
 
@@ -2113,6 +2183,7 @@ msgstr "عدد الرسائل التي تتطلب إجراءً"
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__message_has_error_counter
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__message_has_error_counter
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__message_has_error_counter
+#: model:ir.model.fields,help:jakh_portal.field_jakh_supplier_submission__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل التي بها خطأ في التسليم"
 
@@ -2230,6 +2301,7 @@ msgid "Open record"
 msgstr "فتح السجل"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__order_id
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontracts
 msgid "Order"
 msgstr "أمر الشراء"
@@ -2266,6 +2338,7 @@ msgstr "خصومات أخرى"
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/controllers/views.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
 msgid "Outstanding"
 msgstr "المستحق"
 
@@ -2545,8 +2618,10 @@ msgstr "التقدم"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__project_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__project_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__project_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_search
 #: model_terms:ir.ui.view,arch_db:jakh_portal.ball_in_court_search
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
 #: model_terms:ir.ui.view,arch_db:jakh_portal.party_search
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court_table
@@ -2555,6 +2630,7 @@ msgstr "التقدم"
 #: model_terms:ir.ui.view,arch_db:jakh_portal.response_search
 #: model_terms:ir.ui.view,arch_db:jakh_portal.rfi_search
 #: model_terms:ir.ui.view,arch_db:jakh_portal.submittal_search
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_home
 msgid "Project"
 msgstr "المشروع"
 
@@ -2636,7 +2712,9 @@ msgid "Quality / HSE Action"
 msgstr "إجراء جودة أو صحة وسلامة وبيئة"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__quantity
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_variation
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
 msgid "Quantity"
 msgstr "الكمية"
 
@@ -2711,6 +2789,7 @@ msgstr "إنشاء حدث تغيير"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__rating_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__rating_ids
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__rating_ids
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -2791,6 +2870,8 @@ msgid "Recorded in a View as session"
 msgstr "سُجّل في جلسة عرض كمستخدم آخر"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__reference
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__reference
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_rfi
 msgid "Reference"
 msgstr "الرقم المرجعي"
@@ -2870,6 +2951,7 @@ msgstr "المسؤول"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__activity_user_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__activity_user_id
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__activity_user_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
@@ -2956,6 +3038,7 @@ msgstr "تمت المراجعة"
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__reviewed_at
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__reviewed_at
 msgid "Reviewed At"
 msgstr "وقت المراجعة"
 
@@ -3028,6 +3111,7 @@ msgstr "الدور"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسالة النصية"
 
@@ -3158,11 +3242,14 @@ msgstr "البداية"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__state
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__state
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__state
 msgid "State"
 msgstr "الحالة"
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_search
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_changes
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_ncrs
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_progress
@@ -3171,6 +3258,7 @@ msgstr "الحالة"
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_submittals
 #: model_terms:ir.ui.view,arch_db:jakh_portal.rfi_search
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_home
 msgid "Status"
 msgstr "الحالة"
 
@@ -3178,6 +3266,7 @@ msgstr "الحالة"
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__activity_state
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__activity_state
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__activity_state
+#: model:ir.model.fields,help:jakh_portal.field_jakh_supplier_submission__activity_state
 msgid ""
 "Status based on activities\n"
 "Overdue: Due date is already passed\n"
@@ -3213,6 +3302,8 @@ msgid "Subcontract"
 msgstr "عقد الباطن"
 
 #. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_external_access__new_role__subcontractor
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_party__role__subcontractor
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_search
 msgid "Subcontractor"
 msgstr "مقاول الباطن"
@@ -3699,6 +3790,7 @@ msgstr "للمراجعة"
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_portal.field_jakh_supplier_submission__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط المستثنى في السجل."
 
@@ -3730,6 +3822,7 @@ msgstr "التغييرات"
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__partner_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__partner_id
 msgid "Vendor"
 msgstr "المورد"
 
@@ -3893,6 +3986,7 @@ msgstr "نعم"
 
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_subcontract_application__partner_id
+#: model:ir.model.fields,help:jakh_portal.field_jakh_supplier_submission__partner_id
 msgid "You can find a vendor by its Name, TIN, Email or Internal Reference."
 msgstr ""
 "يمكنك العثور على المورد باسمه أو رقمه الضريبي أو بريده أو مرجعه الداخلي."
@@ -3977,14 +4071,22 @@ msgstr "· <strong>الأمر: </strong>"
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
-msgid ". These are the contractor's figures; they are not a certification by the Engineer or an approval by the Employer. Tax is shown on the invoice issued for this certificate."
-msgstr ". هذه أرقام المقاول، وليست اعتماداً من المهندس ولا موافقة من صاحب العمل. تظهر الضريبة في الفاتورة الصادرة لهذه الشهادة."
+msgid ""
+". These are the contractor's figures; they are not a certification by the "
+"Engineer or an approval by the Employer. Tax is shown on the invoice issued "
+"for this certificate."
+msgstr ""
+". هذه أرقام المقاول، وليست اعتماداً من المهندس ولا موافقة من صاحب العمل. "
+"تظهر الضريبة في الفاتورة الصادرة لهذه الشهادة."
 
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/registers.py:0
-msgid "A later revision of this document is already approved: send the latest revision to the Engineer."
-msgstr "اعتُمدت مراجعة لاحقة لهذه الوثيقة بالفعل: أرسل أحدث مراجعة إلى المهندس."
+msgid ""
+"A later revision of this document is already approved: send the latest "
+"revision to the Engineer."
+msgstr ""
+"اعتُمدت مراجعة لاحقة لهذه الوثيقة بالفعل: أرسل أحدث مراجعة إلى المهندس."
 
 #. module: jakh_portal
 #. odoo-python
@@ -3995,8 +4097,13 @@ msgstr "إعادة التقديم ترسل مراجعة لاحقة للوثيق�
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/registers.py:0
-msgid "An earlier revision of this document is with the Engineer as %(submittal)s. Apply the Engineer's code there first, so the register keeps the latest revision current."
-msgstr "مراجعة سابقة لهذه الوثيقة لدى المهندس بصفتها %(submittal)s. طبّق رمز المهندس عليها أولاً، لتبقى أحدث مراجعة هي السارية في السجل."
+msgid ""
+"An earlier revision of this document is with the Engineer as %(submittal)s. "
+"Apply the Engineer's code there first, so the register keeps the latest "
+"revision current."
+msgstr ""
+"مراجعة سابقة لهذه الوثيقة لدى المهندس بصفتها %(submittal)s. طبّق رمز المهندس"
+" عليها أولاً، لتبقى أحدث مراجعة هي السارية في السجل."
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_portal_item__answered_days_late
@@ -4008,7 +4115,9 @@ msgstr "أيام التأخير في الرد"
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/registers.py:0
-msgid "Apply the Engineer's code to the previous submission's revision before resubmitting."
+msgid ""
+"Apply the Engineer's code to the previous submission's revision before "
+"resubmitting."
 msgstr "طبّق رمز المهندس على مراجعة التقديم السابق قبل إعادة التقديم."
 
 #. module: jakh_portal
@@ -4019,8 +4128,11 @@ msgstr "مرفق"
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/registers.py:0
-msgid "C and D are resubmitted. To close without resubmitting, write the reason in the closing note."
-msgstr "يُعاد تقديم C وD. للإغلاق دون إعادة تقديم، اكتب السبب في ملاحظة الإغلاق."
+msgid ""
+"C and D are resubmitted. To close without resubmitting, write the reason in "
+"the closing note."
+msgstr ""
+"يُعاد تقديم C وD. للإغلاق دون إعادة تقديم، اكتب السبب في ملاحظة الإغلاق."
 
 #. module: jakh_portal
 #. odoo-python
@@ -4030,14 +4142,27 @@ msgstr "أغلق طلب اعتماد تمت مراجعته."
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.submittal_form
-msgid "Codes: A approved; B approved as noted, no resubmission; C revise and resubmit; D rejected; R for record only, which leaves the revision to our own reviewer. While the Engineer holds the revision, only the Engineer's code decides it. The due date is a practice default in calendar days: confirm it against the contract."
-msgstr "الرموز: A معتمد؛ B معتمد مع الملاحظات دون إعادة تقديم؛ C يُعدَّل ويُعاد تقديمه؛ D مرفوض؛ R للعلم والتسجيل فقط، ويترك المراجعة لمراجعنا الداخلي. ما دامت المراجعة لدى المهندس، فلا يبتّ فيها إلا رمز المهندس. تاريخ الاستحقاق قيمة افتراضية متعارف عليها بالأيام التقويمية: تحقق منه مقابل العقد."
+msgid ""
+"Codes: A approved; B approved as noted, no resubmission; C revise and "
+"resubmit; D rejected; R for record only, which leaves the revision to our "
+"own reviewer. While the Engineer holds the revision, only the Engineer's "
+"code decides it. The due date is a practice default in calendar days: "
+"confirm it against the contract."
+msgstr ""
+"الرموز: A معتمد؛ B معتمد مع الملاحظات دون إعادة تقديم؛ C يُعدَّل ويُعاد "
+"تقديمه؛ D مرفوض؛ R للعلم والتسجيل فقط، ويترك المراجعة لمراجعنا الداخلي. ما "
+"دامت المراجعة لدى المهندس، فلا يبتّ فيها إلا رمز المهندس. تاريخ الاستحقاق "
+"قيمة افتراضية متعارف عليها بالأيام التقويمية: تحقق منه مقابل العقد."
 
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/portal.py:0
-msgid "Construction projects are shared with the Employer and the Engineer through Project parties, not through Odoo's project sharing."
-msgstr "تُشارك مشاريع الإنشاء مع صاحب العمل والمهندس من خلال أطراف المشروع، لا من خلال مشاركة المشاريع في Odoo."
+msgid ""
+"Construction projects are shared with the Employer and the Engineer through "
+"Project parties, not through Odoo's project sharing."
+msgstr ""
+"تُشارك مشاريع الإنشاء مع صاحب العمل والمهندس من خلال أطراف المشروع، لا من "
+"خلال مشاركة المشاريع في Odoo."
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
@@ -4053,8 +4178,10 @@ msgstr "الأدلة"
 #: model:ir.model.fields,help:jakh_portal.field_jakh_portal_item__answered_days_late
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__answered_days_late
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__answered_days_late
-msgid "How many days after the due date the Engineer answered (0 when on time)."
-msgstr "عدد الأيام التي ردّ فيها المهندس بعد تاريخ الاستحقاق (0 عند الرد في الموعد)."
+msgid ""
+"How many days after the due date the Engineer answered (0 when on time)."
+msgstr ""
+"عدد الأيام التي ردّ فيها المهندس بعد تاريخ الاستحقاق (0 عند الرد في الموعد)."
 
 #. module: jakh_portal
 #. odoo-python
@@ -4066,14 +4193,22 @@ msgstr "صدرت الفاتورة"
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/registers.py:0
-msgid "Revision %(revision)s is with the Engineer as %(submittal)s. The Engineer's review code decides it: a document controller applies the code from the submittal."
-msgstr "المراجعة %(revision)s لدى المهندس بصفتها %(submittal)s. يبتّ فيها رمز مراجعة المهندس: يطبّق مراقب الوثائق الرمز من طلب الاعتماد."
+msgid ""
+"Revision %(revision)s is with the Engineer as %(submittal)s. The Engineer's "
+"review code decides it: a document controller applies the code from the "
+"submittal."
+msgstr ""
+"المراجعة %(revision)s لدى المهندس بصفتها %(submittal)s. يبتّ فيها رمز مراجعة"
+" المهندس: يطبّق مراقب الوثائق الرمز من طلب الاعتماد."
 
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/registers.py:0
-msgid "The Engineer was asked to verify this NCR: it stays shared until it is closed."
-msgstr "طُلب من المهندس التحقق من تقرير عدم المطابقة هذا: يبقى مشاركاً حتى إغلاقه."
+msgid ""
+"The Engineer was asked to verify this NCR: it stays shared until it is "
+"closed."
+msgstr ""
+"طُلب من المهندس التحقق من تقرير عدم المطابقة هذا: يبقى مشاركاً حتى إغلاقه."
 
 #. module: jakh_portal
 #. odoo-python
@@ -4084,7 +4219,8 @@ msgstr "يجب أن تتبع التخصصات شركة المشروع."
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/wizard/response_record.py:0
-msgid "The letter cannot be received before the item was sent to the Engineer."
+msgid ""
+"The letter cannot be received before the item was sent to the Engineer."
 msgstr "لا يمكن أن يرد الخطاب قبل إرسال البند إلى المهندس."
 
 #. module: jakh_portal
@@ -4096,15 +4232,23 @@ msgstr "لا يمكن أن يكون تاريخ ورود الخطاب في الم
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/wizard/external_access.py:0
-msgid "The portal sign-in had been archived; access is given again project by project."
-msgstr "كان تسجيل الدخول إلى البوابة مؤرشفاً؛ يُمنح الوصول من جديد مشروعاً تلو الآخر."
+msgid ""
+"The portal sign-in had been archived; access is given again project by "
+"project."
+msgstr ""
+"كان تسجيل الدخول إلى البوابة مؤرشفاً؛ يُمنح الوصول من جديد مشروعاً تلو "
+"الآخر."
 
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_portal_item__due_date
 #: model:ir.model.fields,help:jakh_portal.field_jakh_rfi__due_date
 #: model:ir.model.fields,help:jakh_portal.field_jakh_submittal__due_date
-msgid "The project's default period (practice default, confirm against the contract), in calendar days. Kept after the answer as evidence."
-msgstr "المهلة الافتراضية للمشروع (قيمة متعارف عليها، تحقق منها مقابل العقد)، بالأيام التقويمية. يبقى بعد الرد دليلاً."
+msgid ""
+"The project's default period (practice default, confirm against the "
+"contract), in calendar days. Kept after the answer as evidence."
+msgstr ""
+"المهلة الافتراضية للمشروع (قيمة متعارف عليها، تحقق منها مقابل العقد)، "
+"بالأيام التقويمية. يبقى بعد الرد دليلاً."
 
 #. module: jakh_portal
 #. odoo-python
@@ -4114,5 +4258,1062 @@ msgstr "لطلب الاعتماد هذا إعادة تقديم بالفعل."
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.submittal_form
-msgid "Why the submittal is void, or why a C or D submittal is not resubmitted"
+msgid ""
+"Why the submittal is void, or why a C or D submittal is not resubmitted"
 msgstr "سبب إلغاء طلب الاعتماد، أو سبب عدم إعادة تقديم طلب حاصل على C أو D"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "<strong>Reply / required corrections: </strong>"
+msgstr "<strong>الرد / التصحيحات المطلوبة: </strong>"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "A resubmission already exists."
+msgstr "توجد إعادة تقديم بالفعل."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_submission_form
+msgid "Accept review"
+msgstr "قبول المراجعة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.submittal_conditions_form
+msgid "Acknowledge approval comments"
+msgstr "تأكيد معالجة ملاحظات الاعتماد"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Acknowledge conditions with the action."
+msgstr "استخدم الإجراء لتأكيد معالجة الشروط."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__conditions_action
+msgid "Action taken on approval comments"
+msgstr "الإجراء المتخذ بشأن ملاحظات الاعتماد"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Address and acknowledge the approval comments before applying code B."
+msgstr "عالج ملاحظات الاعتماد وأكد معالجتها قبل تطبيق الرمز B."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_remittance_form
+msgid ""
+"Advice is shared only against a posted supplier bill with a reconciled "
+"payment. The invoice's accounting status remains authoritative."
+msgstr ""
+"تتم مشاركة إشعار الدفع لفاتورة مورد مرحّلة ومرتبطة بدفعة تمت تسويتها فقط. "
+"تبقى الحالة المحاسبية للفاتورة هي المرجع."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Apply a reviewed, valid quotation to an open RFQ."
+msgstr "طبّق عرض سعر تمت مراجعته وما زال سارياً على طلب عرض سعر مفتوح."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_portal_form
+msgid "Apply final consultant decision"
+msgstr "تطبيق قرار الاستشاري النهائي"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Apply the final consultant decision before closing this inspection."
+msgstr "طبّق قرار الاستشاري النهائي قبل إغلاق هذا الفحص."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_submission_form
+msgid "Apply to RFQ"
+msgstr "تطبيق على طلب عرض السعر"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.submittal_conditions_form
+msgid "Approval comments follow-up"
+msgstr "متابعة ملاحظات الاعتماد"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__conditional
+msgid "Approved with comments"
+msgstr "معتمد مع ملاحظات"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Approved with comments — follow-up required"
+msgstr "معتمد مع ملاحظات — يتطلب متابعة"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid ""
+"Attach PDF or image evidence to this inspection and select it for sharing."
+msgstr "أرفق مستند PDF أو صورة إثبات بهذا الفحص وحدده للمشاركة."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__available
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Available now"
+msgstr "المتوفر حالياً"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_supplier_submission__state__submitted
+msgid "Awaiting review"
+msgstr "بانتظار المراجعة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Bill"
+msgstr "فاتورة المورد"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Choose a response type and enter its reference."
+msgstr "اختر نوع الرد وأدخل مرجعه."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Comments / required corrective work"
+msgstr "الملاحظات / الأعمال التصحيحية المطلوبة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid ""
+"Conditional approval does not release material or accept the installation. "
+"Final acceptance follows corrective work and a new inspection."
+msgstr ""
+"لا يسمح الاعتماد المشروط بصرف المواد أو قبول التركيب. يتطلب القبول النهائي "
+"تنفيذ التصحيح وإجراء فحص جديد."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__conditions_acknowledged_at
+msgid "Conditions Acknowledged At"
+msgstr "تاريخ تأكيد معالجة الشروط"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__conditions_acknowledged_by
+msgid "Conditions Acknowledged By"
+msgstr "أكد معالجة الشروط"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_portal_form
+msgid "Consultant inspection"
+msgstr "فحص الاستشاري"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.external_home_links
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
+msgid "Consultant inspections"
+msgstr "فحوصات الاستشاري"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Correction of a rejected response"
+msgstr "تصحيح رد مرفوض"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Current appointed inspection reviewer access is required."
+msgstr "يتطلب صلاحية سارية لمراجع الفحص المعين."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Current supplier project access is required."
+msgstr "يتطلب صلاحية سارية للمورد في المشروع."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Delivery"
+msgstr "التسليم"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__delivery_date
+msgid "Delivery Date"
+msgstr "تاريخ التسليم"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Delivery date"
+msgstr "تاريخ التسليم"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__bill_id
+msgid "Draft bill"
+msgstr "مسودة فاتورة المورد"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Enter the quantities and prices for at least one order line."
+msgstr "أدخل الكميات والأسعار لبند واحد على الأقل من أمر الشراء."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Enter your message."
+msgstr "أدخل رسالتك."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Explain the conditions or rejection and required corrective work."
+msgstr "وضح الشروط أو سبب الرفض والأعمال التصحيحية المطلوبة."
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_purchase_order__jakh_portal_project_id
+msgid ""
+"Explicit project for native RFQs without a JAKH requisition. Give the "
+"supplier a dated project party membership too."
+msgstr ""
+"المشروع المحدد لطلبات عروض الأسعار غير المرتبطة بطلب شراء JAKH. يجب منح "
+"المورد عضوية طرف مشروع محددة المدة أيضاً."
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_ir_binary
+msgid "File streaming helper model for controllers"
+msgstr "نموذج مساعد لعرض الملفات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__filename
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Files: PDF or images, up to 10 files of 20 MB"
+msgstr "الملفات: PDF أو صور، بحد أقصى 10 ملفات حجم كل منها 20 ميغابايت"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__portal_inspection_party_id
+msgid "Inspecting consultant"
+msgstr "الاستشاري المكلف بالفحص"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/controllers/views.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
+msgid "Inspection"
+msgstr "الفحص"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__kind__inspection
+msgid "Inspection decision"
+msgstr "قرار الفحص"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Inspection evidence"
+msgstr "أدلة الفحص"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__invoice_id
+msgid "Invoice"
+msgstr "الفاتورة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Issued bills and payment status"
+msgstr "فواتير المورد الصادرة وحالة الدفع"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Item / unit"
+msgstr "البند / الوحدة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_account_bank_statement_line__jakh_external_scope
+#: model:ir.model.fields,field_description:jakh_portal.field_account_move__jakh_external_scope
+#: model:ir.model.fields,field_description:jakh_portal.field_purchase_order__jakh_external_scope
+#: model:ir.model.fields,field_description:jakh_portal.field_sale_order__jakh_external_scope
+msgid "Jakh External Scope"
+msgstr "نطاق الوصول الخارجي"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_account_move
+msgid "Journal Entry"
+msgstr "قيد اليومية"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Keep published payment evidence."
+msgstr "احتفظ بأدلة الدفع المنشورة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Keep the acknowledged conditions action as history."
+msgstr "احتفظ بإجراء معالجة الشروط المؤكد ضمن السجل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Keep the original supplier response."
+msgstr "احتفظ برد المورد الأصلي."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Keep the supplier response history."
+msgstr "احتفظ بسجل ردود المورد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Match a completed receipt of this project and WBS."
+msgstr "اختر استلاماً مكتملاً لهذا المشروع وبند هيكل العمل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Match the installation project, WBS and location."
+msgstr "يجب مطابقة مشروع التركيب وبند هيكل العمل والموقع."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__member_id
+msgid "Member"
+msgstr "عضو جهة المشروع"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_supplier_submission__kind__message
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Message"
+msgstr "رسالة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Message, qualifications or delivery notes"
+msgstr "الرسالة أو التحفظات أو ملاحظات التسليم"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "New response"
+msgstr "رد جديد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
+msgid "No inspections are available under your current access."
+msgstr "لا توجد فحوصات متاحة ضمن صلاحياتك الحالية."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_home
+msgid "No orders are available under your current project access."
+msgstr "لا توجد أوامر شراء متاحة ضمن صلاحيات المشروع الحالية."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid ""
+"No posted bills are available yet. Submitted invoices remain under review "
+"until Finance issues the bill."
+msgstr ""
+"لا توجد فواتير مورد مرحّلة بعد. تظل الفواتير المقدمة قيد المراجعة حتى تصدر "
+"الإدارة المالية الفاتورة."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "No remittance advice has been shared."
+msgstr "لم تتم مشاركة إشعار دفع بعد."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "No responses yet."
+msgstr "لا توجد ردود بعد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Not issued"
+msgstr "لم تصدر"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,help:jakh_portal.field_jakh_member_revoke__archive_user
+msgid ""
+"Only when the contact has no other project. Revocation also ends native "
+"document access for this project; other active project grants remain."
+msgstr ""
+"فقط إذا لم يكن لجهة الاتصال مشروع آخر. يؤدي إلغاء الصلاحية أيضاً إلى إنهاء "
+"الوصول إلى مستندات هذا المشروع، مع بقاء منح المشاريع الأخرى السارية."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Payment evidence"
+msgstr "إثبات الدفع"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Payment evidence must be a PDF, PNG or JPEG file."
+msgstr "يجب أن يكون إثبات الدفع ملف PDF أو PNG أو JPEG."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid "Payment in progress"
+msgstr "الدفع قيد التنفيذ"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Payment status"
+msgstr "حالة الدفع"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Photos and documents"
+msgstr "الصور والمستندات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__portal_inspection_requested_at
+msgid "Portal Inspection Requested At"
+msgstr "تاريخ طلب فحص الاستشاري"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__portal_inspection_response_id
+msgid "Portal Inspection Response"
+msgstr "رد الاستشاري على الفحص"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid ""
+"Prepare a draft bill once from a reviewed supplier invoice on a confirmed "
+"order."
+msgstr ""
+"أنشئ مسودة فاتورة مرة واحدة من فاتورة مورد تمت مراجعتها ومرتبطة بأمر شراء "
+"مؤكد."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_submission_form
+msgid "Prepare draft bill"
+msgstr "إعداد مسودة فاتورة المورد"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__previous_id
+msgid "Previous"
+msgstr "السابق"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__portal_inspection_previous_id
+msgid "Previous inspection"
+msgstr "الفحص السابق"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__price
+msgid "Price"
+msgstr "السعر"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__proof
+msgid "Proof"
+msgstr "الإثبات"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Publish remittance advice with the action."
+msgstr "استخدم الإجراء لنشر إشعار الدفع."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__published_at
+msgid "Published At"
+msgstr "تاريخ النشر"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__published_by
+msgid "Published By"
+msgstr "نشر بواسطة"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Published remittance advice is immutable."
+msgstr "لا يمكن تعديل إشعار الدفع المنشور."
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_supplier_remittance
+msgid "Published supplier remittance advice"
+msgstr "إشعار دفع مورد منشور"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__purchase_line_id
+msgid "Purchase Line"
+msgstr "بند أمر الشراء"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_purchase_order
+msgid "Purchase Order"
+msgstr "أمر الشراء"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_supplier_submission__kind__quote
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Quotation and availability"
+msgstr "عرض السعر والتوفر"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Quote on an open RFQ with a future validity date."
+msgstr "قدم عرضاً على طلب عرض سعر مفتوح مع تاريخ صلاحية سارٍ."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Quote valid until"
+msgstr "عرض السعر صالح حتى"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Quoted / invoiced quantities and availability"
+msgstr "الكميات المعروضة / المفوترة والتوفر"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_home
+msgid "RFQ / order"
+msgstr "طلب عرض السعر / أمر الشراء"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Receipt / opening:"
+msgstr "الاستلام / موضع التركيب:"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/wizard/external_access.py:0
+msgid "Receipt and installation inspections"
+msgstr "فحوصات الاستلام والتركيب"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
+msgid ""
+"Receipt and installation inspections assigned to your appointed project "
+"role."
+msgstr "فحوصات الاستلام والتركيب المسندة إلى دورك المعين في المشروع."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Record decision"
+msgstr "تسجيل القرار"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Record how the Engineer's approval comments were addressed."
+msgstr "سجل كيفية معالجة ملاحظات اعتماد الاستشاري."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Record the conditions or corrections for a B, C or D code."
+msgstr "سجل الشروط أو التصحيحات للرمز B أو C أو D."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Rejected — correction required"
+msgstr "مرفوض — يتطلب تصحيحاً"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__review_note
+msgid "Reply / requested corrections"
+msgstr "الرد / التصحيحات المطلوبة"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid ""
+"Request an active inspection for exactly one receipt or installation from "
+"this project's appointed Engineer."
+msgstr ""
+"اطلب من استشاري المشروع المعين فحصاً سارياً مرتبطاً باستلام واحد أو تركيب "
+"واحد فقط."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_portal_form
+msgid "Request consultant inspection"
+msgstr "طلب فحص الاستشاري"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_submission_form
+msgid "Request corrections"
+msgstr "طلب تصحيحات"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid ""
+"Resolve the inspection and obtain final acceptance or rejection. Conditional"
+" approval requires corrective work and resubmission."
+msgstr ""
+"أكمل الفحص واحصل على قبول نهائي أو رفض. يتطلب الاعتماد المشروط أعمالاً "
+"تصحيحية وإعادة تقديم."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Response"
+msgstr "الرد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Responses and replies"
+msgstr "الطلبات والردود"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Resubmit after a conditional approval or rejection."
+msgstr "أعد التقديم بعد اعتماد مشروط أو رفض."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_portal_form
+msgid "Resubmit inspection"
+msgstr "إعادة تقديم الفحص"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Resubmit only your rejected response for this order."
+msgstr "أعد تقديم ردك المرفوض لهذا الأمر فقط."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid ""
+"Review a pending response and write a reply or correction instructions."
+msgstr "راجع رداً معلقاً واكتب الرد أو تعليمات التصحيح."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_submission_form
+msgid ""
+"Review acceptance does not confirm an order, approve a requisition, post a "
+"bill or pay an invoice."
+msgstr ""
+"قبول المراجعة لا يؤكد أمر شراء ولا يعتمد طلب شراء ولا يرحّل فاتورة ولا ينفذ "
+"دفعة."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_submission_form
+msgid "Review and reply"
+msgstr "المراجعة والرد"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Review consultant inspection decision"
+msgstr "مراجعة قرار فحص الاستشاري"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Review supplier response %s"
+msgstr "مراجعة رد المورد %s"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_home
+msgid ""
+"Review your RFQs and orders, submit quotations and availability, send "
+"invoices and follow payments."
+msgstr ""
+"راجع طلبات عروض الأسعار وأوامر الشراء، وقدم الأسعار والكميات المتاحة، وأرسل "
+"الفواتير وتابع المدفوعات."
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_supplier_submission__state__accepted
+msgid "Reviewed / accepted"
+msgstr "تمت المراجعة / مقبول"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__reviewed_by
+msgid "Reviewed By"
+msgstr "راجعه"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_supplier_submission__state__rejected
+msgid "Revise and resubmit"
+msgstr "تعديل وإعادة تقديم"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.party_form
+msgid ""
+"Revoking or expiring access removes this project and its scoped native "
+"invoices, orders and downloads. Other active project grants remain "
+"available."
+msgstr ""
+"يؤدي إلغاء الصلاحية أو انتهاؤها إلى حجب هذا المشروع وفواتيره وأوامره "
+"وتنزيلاته المشمولة. تظل منح المشاريع الأخرى السارية متاحة."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Send a response"
+msgstr "إرسال رد"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid ""
+"Sent inspections retain their scope and shared evidence; resubmit a new "
+"inspection."
+msgstr ""
+"تحتفظ الفحوصات المرسلة بنطاقها وأدلتها المشتركة. أعد التقديم بفحص جديد."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_remittance_form
+msgid "Share payment evidence"
+msgstr "مشاركة إثبات الدفع"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Share proof only for a posted supplier bill with a reconciled payment."
+msgstr "شارك الإثبات فقط لفاتورة مورد مرحّلة ومرتبطة بدفعة تمت تسويتها."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__portal_inspection_file_ids
+msgid "Shared inspection evidence"
+msgstr "أدلة الفحص المشتركة"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_supplier_remittance__state__published
+msgid "Shared with supplier"
+msgstr "تمت مشاركته مع المورد"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/wizard/external_access.py:0
+msgid "Subcontract payment applications"
+msgstr "طلبات دفعات المقاول من الباطن"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission_line__submission_id
+msgid "Submission"
+msgstr "التقديم"
+
+#. module: jakh_portal
+msgid "Submit an invoice file against a confirmed order."
+msgstr "قدم ملف فاتورة مرتبطاً بأمر شراء مؤكد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Submit a dated invoice file against a confirmed order."
+msgstr "قدم ملف فاتورة مؤرخاً مرتبطاً بأمر شراء مؤكد."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Submit for review"
+msgstr "إرسال للمراجعة"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Submit supplier responses through the portal."
+msgstr "قدم ردود المورد من خلال البوابة."
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_external_access__new_role__supplier
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_party__role__supplier
+msgid "Supplier"
+msgstr "المورد"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__attachment_ids
+msgid "Supplier files"
+msgstr "ملفات المورد"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_supplier_submission__kind__invoice
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Supplier invoice"
+msgstr "فاتورة المورد"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.supplier_remittance_action
+#: model:ir.ui.menu,name:jakh_portal.supplier_remittance_menu
+msgid "Supplier payment evidence"
+msgstr "أدلة دفعات المورد"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_purchase_order__jakh_portal_project_id
+msgid "Supplier portal project"
+msgstr "مشروع بوابة المورد"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_supplier_submission
+msgid "Supplier quotation, invoice or message"
+msgstr "عرض سعر مورد أو فاتورة أو رسالة"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/wizard/external_access.py:0
+msgid "Supplier quotations, availability, invoices and remittance advice"
+msgstr "عروض أسعار المورد والتوفر والفواتير وإشعارات الدفع"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_jakh_supplier_submission_line
+msgid "Supplier response line evidence"
+msgstr "أدلة بنود رد المورد"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Supplier response lines are recorded by the portal."
+msgstr "تسجل البوابة بنود رد المورد."
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.supplier_submission_action
+#: model:ir.ui.menu,name:jakh_portal.supplier_submission_menu
+msgid "Supplier responses"
+msgstr "ردود الموردين"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid ""
+"Supplier submissions are immutable; use the review actions or request a "
+"resubmission."
+msgstr ""
+"لا يمكن تعديل طلبات المورد المقدمة. استخدم إجراءات المراجعة أو اطلب إعادة "
+"التقديم."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.external_home_links
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_home
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Supplier workspace"
+msgstr "مساحة عمل المورد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid ""
+"The decision was not recorded. Explain any conditions or rejection and check"
+" the PDF/image files."
+msgstr ""
+"لم يتم تسجيل القرار. وضح الشروط أو سبب الرفض وتحقق من ملفات PDF والصور."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid ""
+"The response was not submitted. Check the quantities, dates, reference and "
+"PDF/image files. Corrections must link to your rejected response."
+msgstr ""
+"لم يتم إرسال الرد. تحقق من الكميات والتواريخ والمرجع وملفات PDF والصور. يجب "
+"ربط التصحيحات بردك المرفوض."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/external_scope.py:0
+msgid "The supplier portal project must match the approved requisition."
+msgstr "يجب أن يتطابق مشروع بوابة المورد مع طلب الشراء المعتمد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/external_scope.py:0
+msgid "This document requires current project access."
+msgstr "يتطلب هذا المستند صلاحية سارية للمشروع."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "This inspection is not awaiting a decision."
+msgstr "هذا الفحص ليس بانتظار قرار."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "This invoice reference was already submitted."
+msgstr "تم تقديم مرجع الفاتورة هذا بالفعل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid ""
+"This order follows an approved requisition. Revise and reapprove its "
+"quantities/prices using the supplier quotation as evidence."
+msgstr ""
+"يتبع هذا الأمر طلب شراء معتمداً. عدل كمياته وأسعاره وأعد اعتمادها مستخدماً "
+"عرض المورد كدليل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/external_scope.py:0
+msgid "This order requires current supplier project access."
+msgstr "يتطلب هذا الأمر صلاحية مورد سارية للمشروع."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "This response already has a resubmission."
+msgstr "توجد إعادة تقديم لهذا الرد بالفعل."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_home
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Unit price"
+msgstr "سعر الوحدة"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid "Unpaid"
+msgstr "غير مدفوع"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/supplier.py:0
+msgid ""
+"Use each order line once, with positive quantity, non-negative "
+"price/availability and a delivery date."
+msgstr ""
+"استخدم كل بند مرة واحدة بكمية موجبة وسعر وتوفر غير سالبين وتاريخ تسليم."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Use the inspection request or resubmission action."
+msgstr "استخدم إجراء طلب الفحص أو إعادة التقديم."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid ""
+"Use the order's units and currency. Leave quantity empty to omit a line. "
+"Delivery date is required for every included line. For an invoice, enter the"
+" invoiced quantity and rate and attach the invoice."
+msgstr ""
+"استخدم وحدات الأمر وعملته. اترك الكمية فارغة لاستبعاد البند. يلزم تاريخ "
+"تسليم لكل بند مدرج. للفاتورة، أدخل الكمية والسعر المفوترين وأرفق الفاتورة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/external_scope.py:0
+msgid "Use the scoped project portal to download this file."
+msgstr "استخدم بوابة المشروع ضمن صلاحياتك لتنزيل هذا الملف."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__user_id
+msgid "User"
+msgstr "المستخدم"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__valid_until
+msgid "Valid Until"
+msgstr "صالح حتى"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Your reference"
+msgstr "مرجعك"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Your reference / invoice number"
+msgstr "مرجعك / رقم الفاتورة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_order
+msgid "Invoice date"
+msgstr "تاريخ الفاتورة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__invoice_date
+msgid "Invoice Date"
+msgstr "تاريخ الفاتورة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "· Due:"
+msgstr "· الاستحقاق:"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "· Lot / serial:"
+msgstr "· الدفعة / الرقم التسلسلي:"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/controllers/views.py:0
+msgid "Review receipt or installation"
+msgstr "مراجعة الاستلام أو التركيب"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court
+msgid "inspections"
+msgstr "فحوصات"
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_sale_order
+msgid "Sales Order"
+msgstr "أمر البيع"
+
+#. module: jakh_portal
+msgid "The quantity can be invoiced."
+msgstr "يمكن فَوترة الكمية."
+
+#. module: jakh_portal
+#: model:ir.model,name:jakh_portal.model_mail_thread
+msgid "Email Thread"
+msgstr "سلسلة المراسلات"
+
+#. module: jakh_portal
+#: model:ir.module.module,shortdesc:base.module_jakh_portal
+msgid "JAKH Client, Consultant and Supplier Portals"
+msgstr "بوابات JAKH للعملاء والاستشاريين والموردين"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court
+msgid "NCRs to verify ·"
+msgstr "تقارير عدم مطابقة للتحقق ·"
+
+#. module: jakh_portal
+#: model:ir.module.module,summary:base.module_jakh_portal
+msgid ""
+"Owners follow their projects and answer certificates and variations; the "
+"Engineer answers RFIs, codes submittals and inspects receipts/installations;"
+" suppliers quote and invoice; subcontractors apply for payment"
+msgstr ""
+"يتابع الملاك مشاريعهم ويردون على المستخلصات والتغييرات؛ ويجيب الاستشاري عن "
+"الاستفسارات ويراجع التقديمات ويفحص الاستلام والتركيب؛ ويقدم الموردون عروض "
+"الأسعار والفواتير؛ ويطلب المقاولون من الباطن الدفعات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/wizard/external_access.py:0
+msgid ""
+"This contact still has active access to another project. Revoke that access "
+"before removing the sign-in."
+msgstr ""
+"لا تزال لجهة الاتصال صلاحية سارية في مشروع آخر. ألغِ تلك الصلاحية قبل إزالة "
+"حساب الدخول."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Material"
+msgstr "المادة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Quantity / unit"
+msgstr "الكمية / الوحدة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "WBS"
+msgstr "هيكل تجزئة العمل"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/external_scope.py:0
+msgid "Your project role cannot perform this document action."
+msgstr "لا تسمح صلاحيات دورك في المشروع بتنفيذ هذا الإجراء على المستند."

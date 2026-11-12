@@ -10,8 +10,8 @@ once a second internal person approves the appointment letter.
 Portal pages follow live memberships only. The values that grant access (portal user, level,
 amounts, dates, revocation) are written by the external-access wizard under sudo, never by a
 form or a remote call, and every change is audited with its before and after values. Revoking a
-member ends the JAKH portal pages at once; Odoo's own pages (/my/invoices) follow the user's
-company, so the sign-in itself must be archived to end those too.
+member also cuts off scoped native invoices, orders and downloads. Another current project
+grant may remain; archiving the sign-in ends the whole account.
 """
 from dateutil.relativedelta import relativedelta
 
@@ -21,7 +21,7 @@ from odoo.addons.jakh_core.workflow import has_server_defaults
 
 ROLES = [('employer', 'Employer / owner'), ('employer_rep', "Employer's representative"),
          ('pmc', 'Project management consultant'), ('engineer', 'Engineer / supervision consultant'),
-         ('sub_consultant', 'Sub-consultant')]
+         ('sub_consultant', 'Sub-consultant'), ('supplier', 'Supplier'), ('subcontractor', 'Subcontractor')]
 OWNER_ROLES = ('employer', 'employer_rep', 'pmc')
 CONSULTANT_ROLES = ('engineer', 'sub_consultant')
 # Who may acknowledge certificates and answer priced variations, as client contacts could before.
@@ -37,7 +37,9 @@ ROLE_TOOLS = {
     'employer': {'overview', 'money', 'photos', 'rfi', 'submittal', 'ncr', 'changes'},
     'employer_rep': {'overview', 'money', 'photos', 'rfi', 'submittal', 'ncr', 'changes'},
     'pmc': {'overview', 'money', 'photos', 'rfi', 'submittal', 'ncr', 'changes'},
-    'engineer': {'overview', 'photos', 'rfi', 'submittal', 'ncr', 'changes', 'court'},
+    'supplier': {'supplier'},
+    'subcontractor': {'supplier', 'subcontract'},
+    'engineer': {'inspection', 'overview', 'photos', 'rfi', 'submittal', 'ncr', 'changes', 'court'},
     'sub_consultant': {'overview', 'photos', 'rfi', 'submittal', 'court'},
 }
 INVITERS = ('jakh_core.group_manager', 'jakh_core.group_document_controller', 'jakh_core.group_project_manager')
@@ -344,6 +346,8 @@ class PartyMember(models.Model):
     def _jakh_live(self, user=None, project=None):
         """The live memberships of a portal user (sudo records: read them through read models only)."""
         user = user or self.env.user
+        if not user.active or not user.share:
+            return self.sudo().browse()
         today = fields.Date.context_today(user)
         domain = [('user_id', '=', user.id), ('state', '=', 'active'), ('party_id.state', '=', 'active'),
                   ('company_id', 'in', user.company_ids.ids),

@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-12",
+  "module": "jakh_portal",
+  "version": "20.0.3.0.0",
+  "deployed": false,
+  "production_acceptance": false,
+  "requirements": [
+    {"id": "EXT-01", "need": "Truthful payment status and unified revocation", "implementation": "Native payment labels; live-grant document and binary/token/chatter scope; explicit dated project appointments", "tests": ["test_native_invoice_and_token_download_revoked_immediately", "test_supplier_revocation_native_order_and_files"]},
+    {"id": "EXT-02", "need": "Supplier quotation, availability, invoice, remittance and communication", "implementation": "Immutable per-order submissions; reviewed RFQ changes; draft-only bills; Finance-published reconciled payment proof; internal follow-up and reply", "tests": ["test_supplier_quote_availability_review_correction_and_message", "test_invoice_submission_drafts_only_and_unpaid_proof_refused"]},
+    {"id": "EXT-03", "need": "Consultant inspection linked to actual receipts and installations", "implementation": "Explicit shared receipt/installation inspection and authenticated immutable decision; separate quality/stock controls", "tests": ["test_external_receipt_conditional_resubmission_final_release", "test_external_installation_rejection_retains_item_and_history"]},
+    {"id": "EXT-04", "need": "Actionable conditional approvals and resubmissions", "implementation": "Mandatory conditions; B-code action acknowledgement; C/D revision chains; conditional/rejected inspection resubmission with new evidence", "tests": ["test_conditional_submittal_needs_comments_and_recorded_action", "test_external_receipt_conditional_resubmission_final_release"]},
+    {"id": "EXT-05", "need": "Authenticated role isolation and attachments", "implementation": "Native portal-group accounts, CSRF requests, cross-company/project/token/download/expiry probes, English/Arabic rendered pages", "tests": ["test_external_workflows.py", "test_external_inspections.py", "test_portal_scoping.py", "test_portal_leaks.py"]}
+  ],
+  "remaining_acceptance": ["Existing external contact/project mapping review before upgrade", "Exact-parent hosted deployment and restore gates", "Fresh hosted signed-in visual and workflow acceptance", "Independent security and customer finance acceptance"],
+  "automatic_existing_contact_migration": "Not added: automatic approval review rejected cross-customer access mutation scope"
+}

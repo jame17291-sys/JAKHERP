@@ -5,3 +5,7 @@ from . import test_portal_leaks
 from . import test_portal_views
 from . import test_parties
 from . import test_registers
+
+from . import test_external_workflows
+
+from . import test_external_inspections

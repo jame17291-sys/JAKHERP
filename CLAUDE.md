@@ -1,3 +1,13 @@
+## External portals source candidate — 12 November 2026
+
+Portal 20.0.3.0.0 implements supplier responses/availability, reviewed draft bills and payment advice,
+explicit supplier/subcontractor project grants, unified native document/token/file revocation,
+consultant receipt/installation inspections and actionable conditional approvals/resubmissions.
+Read `handover/external-portals-2026-11-12/README.md` and `verification.json`.
+It is NOT deployed. Existing subcontract grant backfill was rejected by automatic approval review
+and was not added. Review/grant each existing external contact explicitly before a new guarded
+rollout; never deploy these files using an older R23–R27 transport. No live identities changed.
+
 ## Combined R27 deployment prepared — 12 November 2026
 
 The owner confirms the pending R26 command was not run and authorizes a combined

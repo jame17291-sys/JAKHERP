@@ -191,10 +191,10 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "2ff53186dcbf755d6ab6b9b13663e527bbcb7334df958dbcad0b07af42e2a786" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/report_dataset_views.xml" \
       "d411fe52aacae775d0aa23c98c2fb4edf52ffac0b03a126874fc02cf97f2e0c8" "$JAKH_FORM_TOOLS/addons/jakh_operations/views/reporting_workflow_views.xml" \
       "87075d7085d37d018fa428059e578315f8e321fa50ce2fef1dc449054d57d8dc" "$JAKH_FORM_TOOLS/addons/jakh_operations/wizard/financial_report.py" \
-      "9e66c2306091adfe2f0d0209b037989dcbd7325066d7e913ad374f4e1fbdb3ec" "$JAKH_FORM_TOOLS/addons/jakh_portal/__manifest__.py" \
-      "c639309034b13cdebd232b1f583be51a629b3c5f9d40b96c4c954c700a766e19" "$JAKH_FORM_TOOLS/addons/jakh_portal/models/parties.py" \
+      "dfa4a99b299881647c80a67de03d13852740e44cb09ab6aefa56172135b2735e" "$JAKH_FORM_TOOLS/addons/jakh_portal/__manifest__.py" \
+      "5244d661364a648537bc9a72e47a4b4094bbdded31c7d9779e42f32325f9b6fa" "$JAKH_FORM_TOOLS/addons/jakh_portal/models/parties.py" \
       "7ff86e72f52e1551b6b3564622aac6e8e64cac07a77e0373c76bbcf37b790c81" "$JAKH_FORM_TOOLS/addons/jakh_portal/models/portal.py" \
-      "f2eb3d3ef787dd933cfefb2d6f4926d2fd98cc3d52d8f9c358ec7b8ce9bea573" "$JAKH_FORM_TOOLS/addons/jakh_portal/models/registers.py" \
+      "4e6457dbef34740096288af58d32a04ddf627641cc52c949996568a840dc75f7" "$JAKH_FORM_TOOLS/addons/jakh_portal/models/registers.py" \
       "7cf0063b1551024a0f9dd94e84779587940518292b763e2a3ca1b79f6bfad26f" "$JAKH_FORM_TOOLS/addons/jakh_resources/__manifest__.py" \
       "82b763dba5d7de7ed6ea8f404cbc9182a5d492de5ec62a4450f1050079511a43" "$JAKH_FORM_TOOLS/addons/jakh_resources/i18n/ar.po" \
       "73e2c9ee45226c9f9f6bfa4ac095e6e68e966552d841f8f423c958b75c1e4371" "$JAKH_FORM_TOOLS/addons/jakh_resources/models/assets.py" \

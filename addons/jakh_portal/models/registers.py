@@ -434,8 +434,8 @@ class Submittal(models.Model):
             if party.role != 'engineer' or decision != 'coded' or self.state != 'submitted' \
                     or review_code not in dict(REVIEW_CODES):
                 raise UserError(_('The Engineer codes a submittal waiting in its court.'))
-            if review_code in ('C', 'D') and not comment:
-                raise UserError(_('Explain what must change for a C or D code.'))
+            if review_code in ('B', 'C', 'D') and not comment:
+                raise UserError(_('Record the conditions or corrections for a B, C or D code.'))
             if self.response_ids.filtered(lambda response: response.kind == 'review'):
                 raise UserError(_('This submittal already has its review code.'))
         elif kind != 'comment' or decision != 'commented' or not comment or self.state not in ('submitted', 'reviewed'):

@@ -45,6 +45,9 @@ class ExternalAccess(models.TransientModel):
             'ncr': _('Non-conformance reports shared with the Engineer'),
             'changes': _('Change events shared with the parties'),
             'court': _('My court: items waiting for the Engineer'),
+            'supplier': _('Supplier quotations, availability, invoices and remittance advice'),
+            'subcontract': _('Subcontract payment applications'),
+            'inspection': _('Receipt and installation inspections'),
         }
 
     @api.depends('party_id', 'new_role', 'level')
@@ -183,8 +186,8 @@ class MemberRevoke(models.TransientModel):
     member_id = fields.Many2one('jakh.project.party.member', string='Portal contact', required=True, readonly=True)
     reason = fields.Text(required=True)
     archive_user = fields.Boolean(string='Also remove the portal sign-in',
-                                  help="Only when the contact has no other project or subcontract. Without it, Odoo's own "
-                                       "portal pages (such as their company's invoices) stay open to them.")
+                                  help="Only when the contact has no other project. Revocation also ends native "
+                                       "document access for this project; other active project grants remain.")
 
     def action_apply(self):
         self.ensure_one()
@@ -200,13 +203,9 @@ class MemberRevoke(models.TransientModel):
         archived = False
         user = member.user_id.sudo()
         if self.archive_user and user:
-            others = self.env['jakh.project.party.member'].sudo().search_count([
-                ('user_id', '=', user.id), ('state', '=', 'active')])
-            agreements = self.env['jakh.subcontract.finance.agreement'].sudo().search_count([
-                ('partner_id', 'child_of', user.partner_id.commercial_partner_id.id)])
-            if others or agreements:
-                raise UserError(_('This contact still uses the portal for another project or a subcontract; '
-                                  'revoke without removing the sign-in.'))
+            others = self.env['jakh.project.party.member']._jakh_live(user=user)
+            if others:
+                raise UserError(_('This contact still has active access to another project. Revoke that access before removing the sign-in.'))
             user.active = False
             archived = True
         self.env['jakh.audit.event']._append(member.company_id, 'external_access.revoked', member, {

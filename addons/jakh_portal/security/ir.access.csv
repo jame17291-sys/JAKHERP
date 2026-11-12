@@ -60,3 +60,29 @@ member_revoke_pm,PM revoke access,jakh.member.revoke,jakh_core.group_project_man
 member_revoke_document_control,Document control revoke access,jakh.member.revoke,jakh_core.group_document_controller,crud,
 response_record_manager,Director responses on behalf,jakh.response.record,jakh_core.group_manager,crud,
 response_record_document_control,Document control responses on behalf,jakh.response.record,jakh_core.group_document_controller,crud,
+jakh_supplier_submission_manager,jakh.supplier.submission manager,jakh.supplier.submission,jakh_core.group_manager,ru,
+jakh_supplier_submission_procurement,jakh.supplier.submission procurement,jakh.supplier.submission,jakh_core.group_procurement,ru,
+jakh_supplier_submission_financial,jakh.supplier.submission financial,jakh.supplier.submission,jakh_core.group_financial,ru,
+jakh_supplier_submission_company,jakh.supplier.submission company,jakh.supplier.submission,,crud,"[('company_id', 'in', company_ids)]"
+jakh_supplier_submission_project,jakh.supplier.submission project,jakh.supplier.submission,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_supplier_submission,managed readonly jakh.supplier.submission,jakh.supplier.submission,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_supplier_submission,auditor read jakh.supplier.submission,jakh.supplier.submission,jakh_core.group_auditor,r,
+jakh_supplier_submission_line_manager,jakh.supplier.submission.line manager,jakh.supplier.submission.line,jakh_core.group_manager,r,
+jakh_supplier_submission_line_procurement,jakh.supplier.submission.line procurement,jakh.supplier.submission.line,jakh_core.group_procurement,r,
+jakh_supplier_submission_line_financial,jakh.supplier.submission.line financial,jakh.supplier.submission.line,jakh_core.group_financial,r,
+jakh_supplier_submission_line_company,jakh.supplier.submission.line company,jakh.supplier.submission.line,,crud,"[('company_id', 'in', company_ids)]"
+jakh_supplier_submission_line_project,jakh.supplier.submission.line project,jakh.supplier.submission.line,,crud,"[('submission_id', 'access', 'read')]"
+managed_readonly_jakh_supplier_submission_line,managed readonly jakh.supplier.submission.line,jakh.supplier.submission.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_supplier_submission_line,auditor read jakh.supplier.submission.line,jakh.supplier.submission.line,jakh_core.group_auditor,r,
+jakh_supplier_remittance_manager,jakh.supplier.remittance manager,jakh.supplier.remittance,jakh_core.group_manager,cru,
+jakh_supplier_remittance_procurement,jakh.supplier.remittance procurement,jakh.supplier.remittance,jakh_core.group_procurement,r,
+jakh_supplier_remittance_financial,jakh.supplier.remittance financial,jakh.supplier.remittance,jakh_core.group_financial,cru,
+jakh_supplier_remittance_company,jakh.supplier.remittance company,jakh.supplier.remittance,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_supplier_remittance,managed readonly jakh.supplier.remittance,jakh.supplier.remittance,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_supplier_remittance,auditor read jakh.supplier.remittance,jakh.supplier.remittance,jakh_core.group_auditor,r,
+native_invoice_membership_scope,Native invoice membership,account.move,,r,"[('jakh_external_scope', '=', True)]"
+native_purchase_membership_scope,Native purchase membership,purchase.order,,r,"[('jakh_external_scope', '=', True)]"
+native_invoice_line_membership_scope,Invoice line membership,account.move.line,,r,"[('move_id', 'access', 'read')] if user.share else []"
+native_purchase_line_membership_scope,Purchase line membership,purchase.order.line,,r,"[('order_id', 'access', 'read')] if user.share else []"
+native_sale_membership_scope,Native sale membership,sale.order,,r,"[('jakh_external_scope', '=', True)]"
+native_sale_line_membership_scope,Sale line membership,sale.order.line,,r,"[('order_id', 'access', 'read')] if user.share else []"

@@ -241,6 +241,10 @@ OTHER_IMPORTERS = {
 
 # Not data entry here: what the reason says.
 EXCLUDED = {
+    'jakh.supplier.submission': 'Authenticated supplier submissions, immutable portal evidence',
+    'jakh.supplier.submission.line': 'Immutable supplier submission lines',
+    'jakh.supplier.remittance': 'Finance-published payment evidence, explicit verified attachment workflow',
+    'jakh.material.installation.decision': 'Immutable inspection decision history',
     'jakh.wip.policy': 'Finance-reviewed account mappings and policy approval; configure through the WIP policy form, not bulk import',
     'jakh.boq.source.document': 'Original PDF evidence, bounded extraction and immutable review provenance; attach through the reviewed BOQ intake',
     'jakh.training.course': 'Controlled course configuration with rich learning material and assessment settings; use the course form',
@@ -327,6 +331,10 @@ EXCLUDED = {
 
 # Data entry that still waits for its sheet: area and the slice it belongs to.
 PLANNED = {
+    'jakh.material.plan': 'Materials: approved quantity and budget provenance plans',
+    'jakh.material.plan.allocation': 'Materials: quantities by floor and zone',
+    'jakh.material.batch.release': 'Materials: draft receipt inspection evidence; approval stays on screen',
+    'jakh.material.installation': 'Materials: draft installations; stock and inspection actions stay controlled',
     'jakh.material.request.batch': 'Stores: multi-item material requests',
     'jakh.material.request.batch.line': 'Stores: materials of a multi-item request',
     'jakh.cost.allocation': 'Finance: overhead allocations',

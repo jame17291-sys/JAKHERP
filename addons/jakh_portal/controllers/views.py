@@ -392,7 +392,7 @@ def consultant_overview(env, member):
     project = member.project_id
     court = court_rows(env, member)
     photos, total, _months = photo_rows(env, project, limit=8)
-    counts = {'rfi': 0, 'submittal': 0, 'ncr': 0}
+    counts = {'rfi': 0, 'submittal': 0, 'ncr': 0, 'inspection': 0}
     for row in court:
         counts[row['type']] += 1
     return {'header': header(env, member), 'tabs': tabs(env, member, 'overview'), 'owner': False,
@@ -528,6 +528,20 @@ def court_rows(env, member):
                          'days_late': max((today - due).days, 0) if due else 0, 'url': '/my/jakh/ncrs/%s' % case.id,
                          'sort': due or date.max, 'state': label(case, 'state'), 'court': label(case, 'engineer_court'),
                          'court_key': 'engineer', 'discipline': '', 'submitted': ''})
+    if member._jakh_can('inspection'):
+        inspections = env['jakh.assurance.case'].sudo().search([
+            ('portal_inspection_party_id', '=', member.party_id.id), ('project_id', '=', member.project_id.id),
+            ('portal_inspection_requested_at', '!=', False), ('state', 'in', ('in_progress', 'resolved'))])
+        for case in inspections.filtered(lambda row: not row.portal_inspection_response_id):
+            due = case.due_date
+            today = fields.Date.context_today(env.user)
+            rows.append({'id': case.id, 'name': case.name, 'subject': env._('Review receipt or installation'),
+                         'type': 'inspection', 'type_label': env._('Inspection'), 'project': member.project_id.name,
+                         'project_id': member.project_id.id, 'due': day(env, due),
+                         'days_late': max((today - due).days, 0) if due else 0,
+                         'url': '/my/jakh/inspections/%s' % case.id, 'sort': due or date.max,
+                         'state': label(case, 'state'), 'court': env._('Engineer'), 'court_key': 'engineer',
+                         'discipline': '', 'submitted': moment(env, case.portal_inspection_requested_at)})
     rows.sort(key=lambda row: (row['sort'], row['name']))
     for row in rows:
         row.pop('sort')

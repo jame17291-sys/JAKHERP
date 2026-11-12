@@ -1,3 +1,12 @@
+## 12 November 2026: external portal source candidate, not a deployment
+
+See `../handover/external-portals-2026-11-12/README.md`. Portal 20.0.3.0.0 adds
+supplier/inspection workflows and intentionally tightens external native document access.
+No hosted cutover or fresh receipt exists for it. Review existing external project grants and
+prepare a new exact-parent transport; do not use an older R23–R27 helper at this source revision.
+Automatic backfill of external grants was not added. Recorded deployed checkpoints below remain
+historical authority until a later owner-run receipt is accepted.
+
 ## Combined R27 deployment prepared — 12 November 2026
 
 The owner confirms the pending R26 command was not run and authorizes a combined

@@ -112,8 +112,8 @@ class TestPortalScoping(PortalCase):
                     self.assertEqual(projects.status_code, 200)
                     self.assertNotIn('Portal tower', projects.text)
                     invoices = self.url_open('/my/invoices').text
-                    self.assertEqual(invoice.name in invoices, name in ('client', 'viewer', 'revoked'),
-                                     'Odoo lists invoices by company: revoking ends the JAKH pages, not these')
+                    self.assertEqual(invoice.name in invoices, name in ('client', 'viewer'),
+                                     'Native invoices now require current project membership too')
                     for url in ('/my/tasks', '/my/orders'):
                         page = self.url_open(url)
                         self.assertEqual(page.status_code, 200)

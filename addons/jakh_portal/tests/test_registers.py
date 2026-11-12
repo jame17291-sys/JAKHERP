@@ -157,6 +157,8 @@ class TestContractRegisters(PortalCase):
         self.assertNotIn('internal-check.pdf', page)
         self.assertEqual(self.url_open('/my/jakh/files/%s' % markup.id).status_code, 404)
         self.post('/my/jakh/submittals/%s/review' % follow.id, {'code': 'B', 'comment': 'Note the access panel.'})
+        follow.with_user(self.controller).write({'conditions_action': 'Access panel included in the installation instruction.'})
+        follow.with_user(self.controller).action_acknowledge_conditions()
         follow.with_user(self.controller).action_apply_code()
         follow.with_user(self.manager).action_close()
         self.assertEqual((revision.state, revision.register_status, follow.state), ('approved', 'current', 'closed'),

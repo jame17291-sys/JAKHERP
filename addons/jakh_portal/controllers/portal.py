@@ -17,12 +17,13 @@ from . import views
 from .access import (CERTIFICATE_STATES, FILE_TYPES, PHOTO_TYPES, VARIATION_STATES, in_view_as, live_members,
                      member_for, member_of)
 
-MAX_APPLICATION_FILES, MAX_APPLICATION_BYTES = 5, 10 * 1024 * 1024
+from ..models.external_scope import supplier_orders
+from .access import read_uploads, UploadRefused
 ERRORS = ('comment', 'files', 'values', 'state')
 
 
 def secure_headers(mimetype):
-    return [('Content-Type', mimetype), ('Cache-Control', 'private, max-age=3600'),
+    return [('Content-Type', mimetype), ('Cache-Control', 'private, no-store'),
             ('X-Content-Type-Options', 'nosniff'), ('Content-Security-Policy', "default-src 'none'")]
 
 
@@ -35,12 +36,12 @@ class JakhPortal(CustomerPortal):
 
     def _subcontract(self, agreement_id):
         agreement = request.env['jakh.subcontract.finance.agreement'].sudo().browse(agreement_id).exists()
-        if not agreement or agreement.partner_id.commercial_partner_id != self._partner():
+        if not agreement or agreement.purchase_order_id not in supplier_orders(request.env, tool='subcontract'):
             raise request.not_found()
         return agreement
 
     def _member_projects(self):
-        return live_members().project_id
+        return live_members().filtered(lambda m: m._jakh_can('overview')).project_id
 
     @staticmethod
     def _error(kw):
@@ -52,7 +53,7 @@ class JakhPortal(CustomerPortal):
         if counter == 'jakh_project_count':
             return 'project.project', [('id', 'in', self._member_projects().ids)], 'sudo'
         if counter == 'jakh_subcontract_count':
-            return 'jakh.subcontract.finance.agreement', [('partner_id', 'child_of', self._partner().id)], 'sudo'
+            return 'jakh.subcontract.finance.agreement', [('purchase_order_id', 'in', supplier_orders(request.env, tool='subcontract').ids)], 'sudo'
         if counter == 'jakh_court_count':
             consultants = live_members().filtered(lambda member: member.role in CONSULTANT_ROLES)
             return 'jakh.project.party.member', [('id', 'in', consultants.ids)], 'sudo'
@@ -63,7 +64,7 @@ class JakhPortal(CustomerPortal):
     @http.route('/my/jakh/projects', type='http', auth='user', website=False)
     def jakh_projects(self, **kw):
         return request.render('jakh_portal.portal_projects', {'page_name': 'jakh_projects',
-                                                              'projects': views.project_rows(request.env, live_members())})
+                                                              'projects': views.project_rows(request.env, live_members().filtered(lambda m: m._jakh_can('overview')))})
 
     @http.route('/my/jakh/projects/<int:project_id>', type='http', auth='user', website=False)
     def jakh_project(self, project_id, **kw):
@@ -176,14 +177,21 @@ class JakhPortal(CustomerPortal):
     def _file_visible(self, attachment):
         """A file is served only when it belongs to something the user's membership shows."""
         env = request.env
+        if attachment.res_model == 'jakh.supplier.submission':
+            response = env['jakh.supplier.submission'].sudo().browse(attachment.res_id).exists()
+            return bool(response and attachment in response.attachment_ids and response.order_id in supplier_orders(env))
+        if attachment.res_model == 'jakh.assurance.case':
+            case = env['jakh.assurance.case'].sudo().browse(attachment.res_id).exists()
+            if case and case.portal_inspection_party_id and attachment in case.portal_inspection_file_ids:
+                return bool(case._portal_inspection_member(env.user))
         if attachment.res_model == 'jakh.client.response':
             response = env['jakh.client.response'].sudo().browse(attachment.res_id).exists()
             target = response and response._target()
             if not target or attachment not in (response.attachment_ids | response.letter_id):
                 return False
-            tool = {'jakh.rfi': 'rfi', 'jakh.submittal': 'submittal', 'jakh.assurance.case': 'ncr'}.get(target._name)
+            tool = {'jakh.rfi': 'rfi', 'jakh.submittal': 'submittal', 'jakh.assurance.case': 'inspection' if response.kind == 'inspection' else 'ncr'}.get(target._name)
             members = live_members(target._jakh_project()).filtered(lambda member: tool and member._jakh_can(tool))
-            return any(target._jakh_visible_to(member) and views.response_rows(env, response, member) for member in members)
+            return any((target._portal_inspection_member(env.user) if response.kind == 'inspection' else target._jakh_visible_to(member)) and views.response_rows(env, response, member) for member in members)
         if attachment.res_model == 'jakh.document.revision':
             revision = env['jakh.document.revision'].sudo().browse(attachment.res_id).exists()
             if not revision or attachment not in views.revision_files(env, revision):
@@ -218,7 +226,7 @@ class JakhPortal(CustomerPortal):
     @http.route('/my/jakh/subcontracts', type='http', auth='user', website=False)
     def jakh_subcontracts(self, **kw):
         agreements = request.env['jakh.subcontract.finance.agreement'].sudo().search(
-            [('partner_id', 'child_of', self._partner().id)], order='id desc')
+            [('purchase_order_id', 'in', supplier_orders(request.env, tool='subcontract').ids)], order='id desc')
         return request.render('jakh_portal.portal_subcontracts', {'page_name': 'jakh_subcontracts', 'agreements': agreements})
 
     @http.route('/my/jakh/subcontracts/<int:agreement_id>', type='http', auth='user', website=False)
@@ -240,6 +248,8 @@ class JakhPortal(CustomerPortal):
     @http.route('/my/jakh/subcontracts/<int:agreement_id>/apply', type='http', auth='user', methods=['POST'], website=False)
     def jakh_subcontract_apply(self, agreement_id, period_start=None, period_end=None, comment=None, **kw):
         agreement = self._subcontract(agreement_id)
+        if agreement.state != 'active':
+            raise request.not_found()
         lines = agreement.purchase_order_id.order_line.filtered(lambda line: not line.display_type)
         claims = []
         try:
@@ -254,17 +264,18 @@ class JakhPortal(CustomerPortal):
             return request.redirect('/my/jakh/subcontracts/%s?error=values' % agreement.id)
         if not (start and end and end >= start and claims):
             return request.redirect('/my/jakh/subcontracts/%s?error=values' % agreement.id)
-        files = request.httprequest.files.getlist('documents')[:MAX_APPLICATION_FILES]
+        try:
+            files = read_uploads('documents')
+        except UploadRefused:
+            return request.redirect('/my/jakh/subcontracts/%s?error=files' % agreement.id)
         application = request.env['jakh.subcontract.application'].sudo().create({
             'agreement_id': agreement.id, 'period_start': start, 'period_end': end, 'submitted_by': request.env.uid,
             'comment': (comment or '').strip()[:4000],
             'line_ids': [(0, 0, {'purchase_line_id': line.id, 'claimed_quantity': quantity}) for line, quantity in claims]})
         attachments = request.env['ir.attachment'].sudo()
-        for upload in files:
-            data = upload.read(MAX_APPLICATION_BYTES + 1)
-            if data and len(data) <= MAX_APPLICATION_BYTES:
-                attachments |= attachments.create({'name': upload.filename or 'document', 'raw': data, 'public': False,
-                                                   'res_model': application._name, 'res_id': application.id})
+        for name, data, mimetype in files:
+            attachments |= attachments.create({'name': name, 'raw': data, 'mimetype': mimetype, 'public': False,
+                                               'res_model': application._name, 'res_id': application.id})
         if attachments:
             application.write({'attachment_ids': [(6, 0, attachments.ids)]})
         return request.redirect('/my/jakh/subcontracts/%s' % agreement.id)

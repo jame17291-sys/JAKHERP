@@ -163,6 +163,8 @@ class PortalCase(HttpCase):
         cls.expired_user = cls.user('portal.expired', portal, cls.engineer_firm)
         cls.revoked_user = cls.user('portal.revoked', portal, cls.client)
         cls.sub_user = cls.user('portal.sub', portal, cls.vendor)
+        cls.subcontractor_party = cls.appoint(cls.project, cls.vendor, 'subcontractor')
+        cls.subcontractor_member = cls.grant(cls.subcontractor_party, cls.sub_user)
         cls.client_member = cls.grant(cls.employer, cls.client_user)
         cls.viewer_member = cls.grant(cls.employer, cls.viewer_user, level='viewer')
         cls.pmc_member = cls.grant(cls.pmc, cls.pmc_user, level='viewer', show_amounts=False)
