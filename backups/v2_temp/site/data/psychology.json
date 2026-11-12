@@ -1,0 +1,1000 @@
+{
+  "slug": "psychology",
+  "title": {
+    "en": "Psychology",
+    "ar": "علم النفس"
+  },
+  "description": {
+    "en": "Psychology cards about behavior, memory, emotion, and human patterns.",
+    "ar": "بطاقات علم نفس عن السلوك والذاكرة والعاطفة والأنماط الإنسانية."
+  },
+  "cluster": {
+    "en": "Culture & Society",
+    "ar": "ثقافة ومجتمع"
+  },
+  "cluster_key": "culture",
+  "emoji": "🫶",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 14,
+    "medium": 8,
+    "hard": 18,
+    "very-advanced": 10
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "psychology-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the selective focus of the mind?",
+        "ar": "ما المصطلح الذي نطلقه على التركيز الانتقائي للعقل؟؟"
+      },
+      "answer": {
+        "en": "Attention.",
+        "ar": "انتباه."
+      },
+      "explanation": {
+        "en": "Attention is the selective focus of the mind.",
+        "ar": "انتباه هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the inner drive that pushes action?",
+        "ar": "ما المصطلح الذي نطلقه على الدافع الداخلي الذي يدفع إلى الفعل؟؟"
+      },
+      "answer": {
+        "en": "Motivation.",
+        "ar": "دافعية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Motivation is the inner drive that pushes action.",
+        "ar": "دافعية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a state of worry and nervous anticipation?",
+        "ar": "ما المصطلح الذي نطلقه على حالة من القلق والترقب العصبي. ما أدق مفهوم أو نظرية نفسية هنا؟؟"
+      },
+      "answer": {
+        "en": "Anxiety.",
+        "ar": "قلق أدق هنا من مرونة نفسية."
+      },
+      "explanation": {
+        "en": "Anxiety is a state of worry and nervous anticipation.",
+        "ar": "قلق أدق هنا من مرونة نفسية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the process of gaining knowledge or skill?",
+        "ar": "ما المصطلح الذي نطلقه على عملية اكتساب المعرفة أو المهارة؟؟"
+      },
+      "answer": {
+        "en": "Learning.",
+        "ar": "تعلّم."
+      },
+      "explanation": {
+        "en": "Learning is the process of gaining knowledge or skill.",
+        "ar": "تعلّم هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the way a person frames challenge and growth?",
+        "ar": "ما المصطلح الذي نطلقه على الطريقة التي ينظر بها الشخص إلى التحدي والنمو؟؟"
+      },
+      "answer": {
+        "en": "Mindset.",
+        "ar": "عقلية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Mindset is the way a person frames challenge and growth.",
+        "ar": "عقلية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the system used to store and recall information?",
+        "ar": "ما المصطلح الذي نطلقه على النظام المستخدم لتخزين المعلومات واسترجاعها. ما أدق مفهوم أو نظرية نفسية هنا؟؟"
+      },
+      "answer": {
+        "en": "Memory.",
+        "ar": "ذاكرة أدق هنا من تكيّف."
+      },
+      "explanation": {
+        "en": "Memory is the system used to store and recall information.",
+        "ar": "ذاكرة أدق هنا من تكيّف هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the way the mind interprets sensory information?",
+        "ar": "ما المصطلح الذي نطلقه على الطريقة التي يفسر بها العقل المعلومات الحسية. ما مفهوم أو نظرية نفسية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Perception.",
+        "ar": "إدراك أدق هنا من عقلية."
+      },
+      "explanation": {
+        "en": "Perception is the way the mind interprets sensory information.",
+        "ar": "إدراك أدق هنا من عقلية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the ability to recover after stress or difficulty?",
+        "ar": "ما المصطلح الذي نطلقه على القدرة على التعافي بعد الضغط أو الصعوبة؟؟"
+      },
+      "answer": {
+        "en": "Resilience.",
+        "ar": "مرونة نفسية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Resilience is the ability to recover after stress or difficulty.",
+        "ar": "مرونة نفسية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the pattern of traits that makes someone distinct?",
+        "ar": "ما المصطلح الذي نطلقه على نمط السمات الذي يجعل الشخص مميزًا؟؟"
+      },
+      "answer": {
+        "en": "Personality.",
+        "ar": "شخصية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Personality is the pattern of traits that makes someone distinct.",
+        "ar": "شخصية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call an emotional bond that shapes closeness and security?",
+        "ar": "ما المصطلح الذي نطلقه على رابطة عاطفية تشكل القرب والأمان. ما مفهوم أو نظرية نفسية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Attachment.",
+        "ar": "تعلّق أدق هنا من انتباه."
+      },
+      "explanation": {
+        "en": "Attachment is an emotional bond that shapes closeness and security.",
+        "ar": "تعلّق أدق هنا من انتباه هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a repeated behavior that becomes easier with time?",
+        "ar": "ما المفهوم في علم النفس الأدق الذي يعبّر عن سلوك متكرر يصبح أسهل مع الوقت؟"
+      },
+      "answer": {
+        "en": "Habit",
+        "ar": "عادة"
+      },
+      "explanation": {
+        "en": "Habit.",
+        "ar": "عادة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the ability to feel and understand another persons state?",
+        "ar": "ما المصطلح الذي نطلقه على القدرة على فهم حالة شخص آخر والشعور بها؟؟"
+      },
+      "answer": {
+        "en": "Empathy.",
+        "ar": "تعاطف."
+      },
+      "explanation": {
+        "en": "Empathy is the ability to feel and understand another persons state.",
+        "ar": "تعاطف هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "psychology-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a felt state like joy, anger, or fear??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: حالة محسوسة مثل الفرح أو الغضب أو الخوف؟"
+      },
+      "answer": {
+        "en": "Emotion",
+        "ar": "عاطفة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Emotion.",
+        "ar": "يشير الدليل بشكل مباشر إلى عاطفة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the strategies used to handle stress??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل دافعية. أي إجابة تظل دقيقة لـ الاستراتيجيات المستخدمة للتعامل مع الضغط؟"
+      },
+      "answer": {
+        "en": "Coping",
+        "ar": "تكيّف"
+      },
+      "explanation": {
+        "en": "Coping.",
+        "ar": "تكيّف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: the selective focus of the mind. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: التركيز الانتقائي للعقل؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Attention.",
+        "ar": "انتباه."
+      },
+      "explanation": {
+        "en": "Attention is the term a careful student should recall from that description.",
+        "ar": "انتباه هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "psychology-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Bias is too broad. Which precise answer remains for the inner drive that pushes action?",
+        "ar": "عند القراءة الأدق يكون تحيز واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: الدافع الداخلي الذي يدفع إلى الفعل؟"
+      },
+      "answer": {
+        "en": "Motivation remains correct after close alternatives such as Bias are rejected.",
+        "ar": "دافعية يبقى صحيحًا بعد رفض البدائل القريبة مثل تحيز."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Motivation remains correct after close alternatives such as Bias are rejected is the correct answer here.",
+        "ar": "دافعية يبقى صحيحًا بعد رفض البدائل القريبة مثل تحيز هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "psychology-017",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Attention: a hidden leaning that shapes judgment?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد انتباه: ميل خفي يؤثر في الحكم؟"
+      },
+      "answer": {
+        "en": "Bias.",
+        "ar": "تحيز."
+      },
+      "hint": {
+        "en": "Rule out Attention first.",
+        "ar": "ابدأ باستبعاد انتباه."
+      },
+      "explanation": {
+        "en": "Bias is the stronger answer once Attention is tested against the clue is the correct answer here.",
+        "ar": "تحيز هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "psychology-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Empathy in this psychology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل انتباه؟"
+      },
+      "answer": {
+        "en": "Empathy",
+        "ar": "بعد إزالة التقديرات الواسعة مثل انتباه تصبح الإجابة تعاطف"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Empathy.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل انتباه تصبح الإجابة تعاطف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Attention in this psychology concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تعلّم؟"
+      },
+      "answer": {
+        "en": "Attention",
+        "ar": "بعد إزالة التقديرات الواسعة مثل تعلّم تصبح الإجابة انتباه"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Attention.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل تعلّم تصبح الإجابة انتباه."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Anxiety, what is the strongest remaining answer for the selective focus of the mind?",
+        "ar": "إذا استبعدت الاحتمال القريب قلق، فما أقوى إجابة تبقى لهذا الوصف: التركيز الانتقائي للعقل؟"
+      },
+      "answer": {
+        "en": "Attention.",
+        "ar": "انتباه هو ما يصمد بعد مقارنته بـ قلق."
+      },
+      "hint": {
+        "en": "Rule out Anxiety first.",
+        "ar": "ابدأ باستبعاد قلق."
+      },
+      "explanation": {
+        "en": "Attention survives the comparison with Anxiety is the correct answer here.",
+        "ar": "انتباه هو ما يصمد بعد مقارنته بـ قلق هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "psychology-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: This clue is meant to separate close concepts. Focus on a hidden leaning that shapes judgment. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: ميل خفي يؤثر في الحكم. ما أدق مفهوم أو نظرية نفسية؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Bias.",
+        "ar": "تحيز أدق هنا من تعاطف."
+      },
+      "explanation": {
+        "en": "Bias is the term a careful student should recall from that description.",
+        "ar": "تحيز أدق هنا من تعاطف هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "psychology-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which psychological concept or theory best fits?",
+        "ar": "ما المصطلح الذي يعني النظام المستخدم لتخزين المعلومات واسترجاعها. ما أدق مفهوم أو نظرية نفسية هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Memory",
+        "ar": "ذاكرة"
+      },
+      "explanation": {
+        "en": "Memory.",
+        "ar": "ذاكرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which psychological concept or theory should you choose?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون ذاكرة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: حالة محسوسة مثل الفرح أو الغضب أو الخوف. ما مفهوم أو نظرية نفسية الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Emotion",
+        "ar": "عاطفة"
+      },
+      "explanation": {
+        "en": "Emotion.",
+        "ar": "عاطفة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Anxiety from Attention?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين قلق وانتباه؟"
+      },
+      "answer": {
+        "en": "Anxiety",
+        "ar": "تُدخل صياغة السؤال قلق وتستبعد انتباه"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Anxiety.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال قلق وتستبعد انتباه."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Habit from Empathy??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين عادة وتعاطف؟"
+      },
+      "answer": {
+        "en": "Habit",
+        "ar": "تُدخل صياغة السؤال عادة وتستبعد تعاطف"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Habit.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال عادة وتستبعد تعاطف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Memory from Mindset??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين ذاكرة وعقلية؟"
+      },
+      "answer": {
+        "en": "Memory",
+        "ar": "تُدخل صياغة السؤال ذاكرة وتستبعد عقلية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Memory.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال ذاكرة وتستبعد عقلية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Emotion from Learning??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين عاطفة وتعلّم؟"
+      },
+      "answer": {
+        "en": "Emotion",
+        "ar": "تُدخل صياغة السؤال عاطفة وتستبعد تعلّم"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Emotion.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال عاطفة وتستبعد تعلّم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-028",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Motivation is too broad. Which precise answer remains for the way a person frames challenge and growth?",
+        "ar": "عند القراءة الأدق يكون دافعية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: الطريقة التي ينظر بها الشخص إلى التحدي والنمو؟"
+      },
+      "answer": {
+        "en": "Mindset remains correct after close alternatives such as Motivation are rejected.",
+        "ar": "عقلية يبقى صحيحًا بعد رفض البدائل القريبة مثل دافعية."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Mindset remains correct after close alternatives such as Motivation are rejected is the correct answer here.",
+        "ar": "عقلية يبقى صحيحًا بعد رفض البدائل القريبة مثل دافعية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "psychology-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Bias in this psychology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: ميل خفي يؤثر في الحكم؟"
+      },
+      "answer": {
+        "en": "Bias",
+        "ar": "تحيز يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Bias.",
+        "ar": "يشير الدليل بشكل مباشر إلى تحيز يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Coping in this psychology concept??",
+        "ar": "ما المصطلح الذي يعني الاستراتيجيات المستخدمة للتعامل مع الضغط؟"
+      },
+      "answer": {
+        "en": "Coping",
+        "ar": "تكيّف يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Coping.",
+        "ar": "يشير الدليل بشكل مباشر إلى تكيّف يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Mindset in this psychology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من ذاكرة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Mindset",
+        "ar": "يترك التمييز الدقيق عقلية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Mindset.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق عقلية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Perception in this psychology concept?",
+        "ar": "ما المصطلح الذي يعني الطريقة التي يفسر بها العقل المعلومات الحسية؟"
+      },
+      "answer": {
+        "en": "Perception",
+        "ar": "إدراك يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Perception.",
+        "ar": "يشير الدليل بشكل مباشر إلى إدراك يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Resilience in this psychology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من انتباه، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Resilience",
+        "ar": "يترك التمييز الدقيق مرونة نفسية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Resilience.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق مرونة نفسية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Coping??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تكيّف. أي إجابة تظل دقيقة لـ رابطة عاطفية تشكل القرب والأمان؟"
+      },
+      "answer": {
+        "en": "Attachment",
+        "ar": "تعلّق"
+      },
+      "explanation": {
+        "en": "Attachment.",
+        "ar": "تعلّق."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Resilience??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مرونة نفسية. أي إجابة تظل دقيقة لـ ما المفهوم في علم النفس الأدق الذي يعبّر عن الدافع الداخلي الذي يدفع إلى الفعل؟"
+      },
+      "answer": {
+        "en": "Motivation",
+        "ar": "دافعية"
+      },
+      "explanation": {
+        "en": "Motivation.",
+        "ar": "دافعية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Personality??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل شخصية. أي إجابة تظل دقيقة لـ ما المفهوم في علم النفس الأدق الذي يعبّر عن القدرة على التعافي بعد الضغط أو الصعوبة؟"
+      },
+      "answer": {
+        "en": "Resilience",
+        "ar": "مرونة نفسية"
+      },
+      "explanation": {
+        "en": "Resilience.",
+        "ar": "مرونة نفسية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Coping from Emotion??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المفهوم في علم النفس لـ الاستراتيجيات المستخدمة للتعامل مع الضغط؟"
+      },
+      "answer": {
+        "en": "Coping.",
+        "ar": "تُدخل صياغة السؤال تكيّف وتستبعد عاطفة"
+      },
+      "explanation": {
+        "en": "The wording rules in Coping and rules out Emotion.",
+        "ar": "تُدخل صياغة السؤال تكيّف وتستبعد عاطفة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Perception from Memory??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المفهوم في علم النفس لـ الطريقة التي يفسر بها العقل المعلومات الحسية؟"
+      },
+      "answer": {
+        "en": "Perception.",
+        "ar": "تُدخل صياغة السؤال إدراك وتستبعد ذاكرة"
+      },
+      "explanation": {
+        "en": "The wording rules in Perception and rules out Memory.",
+        "ar": "تُدخل صياغة السؤال إدراك وتستبعد ذاكرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-039",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise psychology concept for the strategies used to handle stress. Which psychological concept or theory is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون إدراك واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المفهوم في علم النفس الأدق الذي يعبّر عن الاستراتيجيات المستخدمة للتعامل مع الضغط. ما أدق مفهوم أو نظرية نفسية؟"
+      },
+      "answer": {
+        "en": "Coping remains correct after close alternatives such as Perception are rejected.",
+        "ar": "تكيّف يبقى صحيحًا بعد رفض البدائل القريبة مثل إدراك."
+      },
+      "hint": {
+        "en": "Focus on the exact psychological concept or theory; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم أو نظرية نفسية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Coping remains correct after close alternatives such as Perception are rejected.. That is the exact psychological concept or theory that matches the prompt.",
+        "ar": "يشير الدليل إلى تكيّف يبقى صحيحًا بعد رفض البدائل القريبة مثل إدراك.. وهذا هو مفهوم أو نظرية نفسية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "psychology-040",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise psychology concept for a hidden leaning that shapes judgment. Which psychological concept or theory is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون قلق واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المفهوم في علم النفس الأدق الذي يعبّر عن ميل خفي يؤثر في الحكم. ما أدق مفهوم أو نظرية نفسية؟"
+      },
+      "answer": {
+        "en": "Bias remains correct after close alternatives such as Anxiety are rejected.",
+        "ar": "تحيز يبقى صحيحًا بعد رفض البدائل القريبة مثل قلق."
+      },
+      "hint": {
+        "en": "Focus on the exact psychological concept or theory; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم أو نظرية نفسية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Bias remains correct after close alternatives such as Anxiety are rejected.. That is the exact psychological concept or theory that matches the prompt.",
+        "ar": "يشير الدليل إلى تحيز يبقى صحيحًا بعد رفض البدائل القريبة مثل قلق.. وهذا هو مفهوم أو نظرية نفسية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "psychology-041",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise psychology concept for the way the mind interprets sensory information. Which psychological concept or theory survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون عادة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المفهوم في علم النفس الأدق الذي يعبّر عن الطريقة التي يفسر بها العقل المعلومات الحسية. ما مفهوم أو نظرية نفسية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Perception remains correct after close alternatives such as Habit are rejected.",
+        "ar": "إدراك يبقى صحيحًا بعد رفض البدائل القريبة مثل عادة."
+      },
+      "hint": {
+        "en": "Focus on the exact psychological concept or theory; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم أو نظرية نفسية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Perception remains correct after close alternatives such as Habit are rejected.. That is the exact psychological concept or theory that matches the prompt.",
+        "ar": "يشير الدليل إلى إدراك يبقى صحيحًا بعد رفض البدائل القريبة مثل عادة.. وهذا هو مفهوم أو نظرية نفسية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "psychology-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise psychology concept for an emotional bond that shapes closeness and security. Which psychological concept or theory survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون عاطفة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المفهوم في علم النفس الأدق الذي يعبّر عن رابطة عاطفية تشكل القرب والأمان. ما مفهوم أو نظرية نفسية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Attachment remains correct after close alternatives such as Emotion are rejected.",
+        "ar": "تعلّق يبقى صحيحًا بعد رفض البدائل القريبة مثل عاطفة."
+      },
+      "hint": {
+        "en": "Focus on the exact psychological concept or theory; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم أو نظرية نفسية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Attachment remains correct after close alternatives such as Emotion are rejected.. That is the exact psychological concept or theory that matches the prompt.",
+        "ar": "يشير الدليل إلى تعلّق يبقى صحيحًا بعد رفض البدائل القريبة مثل عاطفة.. وهذا هو مفهوم أو نظرية نفسية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "psychology-043",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on a real-world case points to the selective focus of the mind. What is the correct term here. Which psychological concept or theory is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: تشير حالة واقعية إلى التركيز الانتقائي للعقل. ما المصطلح الصحيح هنا. ما أدق مفهوم أو نظرية نفسية؟"
+      },
+      "answer": {
+        "en": "Attention.",
+        "ar": "انتباه."
+      },
+      "hint": {
+        "en": "Focus on the exact psychological concept or theory; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم أو نظرية نفسية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to In a practical setting, Attention remains the right choice.. That is the exact psychological concept or theory that matches the prompt.",
+        "ar": "يشير الدليل إلى انتباه.. وهذا هو مفهوم أو نظرية نفسية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "psychology-044",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Attachment in this psychology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: رابطة عاطفية تشكل القرب والأمان؟"
+      },
+      "answer": {
+        "en": "Attachment",
+        "ar": "تعلّق يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Attachment.",
+        "ar": "يشير الدليل بشكل مباشر إلى تعلّق يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-045",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Motivation in this psychology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من تعاطف، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Motivation",
+        "ar": "يترك التمييز الدقيق دافعية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Motivation.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق دافعية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-046",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Personality in this psychology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من تعلّم، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Personality",
+        "ar": "يترك التمييز الدقيق شخصية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Personality.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق شخصية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Emotion??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل عاطفة. أي إجابة تظل دقيقة لـ ما المفهوم في علم النفس الأدق الذي يعبّر عن حالة من القلق والترقب العصبي؟"
+      },
+      "answer": {
+        "en": "Anxiety",
+        "ar": "قلق"
+      },
+      "explanation": {
+        "en": "Anxiety.",
+        "ar": "قلق."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "psychology-048",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Emotion, what is the strongest remaining answer for the process of gaining knowledge or skill?",
+        "ar": "إذا استبعدت الاحتمال القريب عاطفة، فما أقوى إجابة تبقى لهذا الوصف: عملية اكتساب المعرفة أو المهارة؟"
+      },
+      "answer": {
+        "en": "Learning.",
+        "ar": "تعلّم هو ما يصمد بعد مقارنته بـ عاطفة."
+      },
+      "hint": {
+        "en": "Rule out Emotion first.",
+        "ar": "ابدأ باستبعاد عاطفة."
+      },
+      "explanation": {
+        "en": "Learning survives the comparison with Emotion is the correct answer here.",
+        "ar": "تعلّم هو ما يصمد بعد مقارنته بـ عاطفة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "psychology-049",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Habit: Name the precise psychology concept for the inner drive that pushes action?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد عادة: اذكر أدق المفهوم في علم النفس لـ الدافع الداخلي الذي يدفع إلى الفعل؟"
+      },
+      "answer": {
+        "en": "Motivation.",
+        "ar": "دافعية."
+      },
+      "hint": {
+        "en": "Rule out Habit first.",
+        "ar": "ابدأ باستبعاد عادة."
+      },
+      "explanation": {
+        "en": "Motivation is the stronger answer once Habit is tested against the clue is the correct answer here.",
+        "ar": "دافعية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "psychology-050",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Attachment??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تعلّق. أي إجابة تظل دقيقة لـ ميل خفي يؤثر في الحكم؟"
+      },
+      "answer": {
+        "en": "Bias",
+        "ar": "تحيز"
+      },
+      "explanation": {
+        "en": "Bias.",
+        "ar": "تحيز."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

@@ -58,6 +58,9 @@
           <button class="admin-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="overviewPanel" id="overviewTab" data-tab="overview">
             <span aria-hidden="true">◈</span><span data-i18n="overview">Overview</span>
           </button>
+          <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="analyticsPanel" id="analyticsTab" data-tab="analytics">
+            <span aria-hidden="true">◭</span><span data-i18n="analytics">Analytics</span>
+          </button>
           <button class="admin-tab" type="button" role="tab" aria-selected="false" aria-controls="peoplePanel" id="peopleTab" data-tab="people">
             <span aria-hidden="true">♙</span><span data-i18n="people">People</span>
           </button>
@@ -132,6 +135,49 @@
                 <button class="text-button" type="button" data-open-tab="feedback" data-i18n="reviewFeedback">Review feedback</button>
               </div>
               <div id="recentSuggestions" class="activity-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="analyticsPanel" class="tab-panel" role="tabpanel" aria-labelledby="analyticsTab" data-panel="analytics" hidden>
+          <div class="page-heading">
+            <div>
+              <span class="eyebrow" data-i18n="trafficInsights">Traffic &amp; engagement</span>
+              <h1 data-i18n="analyticsHeading">How JAKH is performing.</h1>
+              <p data-i18n="analyticsLead">Pageviews, visitor trends, and time-on-page from consented analytics data.</p>
+            </div>
+            <div class="analytics-controls">
+              <label class="input-label"><span data-i18n="dateRange">Date range</span><select id="analyticsDays"><option value="7" data-i18n="last7Days">Last 7 days</option><option value="30" selected data-i18n="last30Days">Last 30 days</option><option value="90" data-i18n="last90Days">Last 90 days</option></select></label>
+              <button id="refreshAnalytics" class="secondary-button" type="button" data-i18n="refreshAnalytics">Refresh</button>
+            </div>
+          </div>
+
+          <section id="analyticsMetricGrid" class="metric-grid analytics-metric-grid" aria-label="Traffic metrics"></section>
+
+          <div class="dashboard-grid">
+            <article class="panel analytics-chart-panel" style="grid-column: 1 / -1">
+              <div class="panel-heading">
+                <div>
+                  <span class="eyebrow" data-i18n="dailyTraffic">Daily traffic</span>
+                  <h2 data-i18n="viewsOverTime">Views over time</h2>
+                </div>
+              </div>
+              <div id="dailyChart" class="daily-chart"></div>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel">
+              <div class="panel-heading compact-heading">
+                <div><h2 data-i18n="topPages">Top pages</h2><p data-i18n="topPagesHint">Most visited pages in the selected period</p></div>
+              </div>
+              <div id="topPages" class="activity-list"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading compact-heading">
+                <div><h2 data-i18n="growthSignals">Growth signals</h2><p data-i18n="growthSignalsHint">New registrations and returning visitors</p></div>
+              </div>
+              <div id="growthSignals" class="growth-signals"></div>
             </article>
           </div>
         </section>

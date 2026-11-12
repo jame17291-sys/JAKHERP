@@ -335,3 +335,37 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent); box-sha
   .admin-tab { padding: 0.57rem; font-size: 0.82rem; }
   .admin-tab span:first-child { display: none; }
 }
+
+/* ── Analytics tab ─────────────────────────────────── */
+.analytics-metric-grid { grid-template-columns: repeat(4, minmax(120px, 1fr)); }
+.analytics-controls { display: flex; align-items: flex-end; gap: 0.7rem; flex-shrink: 0; }
+.analytics-controls select { min-width: 155px; }
+
+.daily-chart { display: flex; align-items: flex-end; gap: 2px; height: 180px; padding-top: 0.5rem; }
+.chart-bar-wrap { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 0.3rem; min-width: 0; height: 100%; justify-content: flex-end; }
+.chart-bar { width: 100%; min-height: 2px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--accent), rgba(124, 206, 255, 0.45)); transition: height 400ms ease; }
+.chart-bar:hover { background: linear-gradient(180deg, var(--accent-strong), var(--accent)); }
+.chart-bar-label { color: var(--subtle); font-size: 0.56rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; text-align: center; }
+.chart-bar-wrap[title] { cursor: default; }
+
+.top-page-item { display: flex; align-items: center; justify-content: space-between; gap: 0.7rem; padding: 0.62rem 0; border-bottom: 1px solid var(--line); }
+.top-page-item:first-child { padding-top: 0.12rem; }
+.top-page-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.top-page-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; font-size: 0.88rem; }
+.top-page-stats { display: flex; gap: 0.8rem; flex-shrink: 0; }
+.top-page-stat { display: flex; flex-direction: column; align-items: flex-end; min-width: 58px; }
+.top-page-stat strong { font-size: 0.92rem; letter-spacing: -0.03em; }
+.top-page-stat span { color: var(--subtle); font-size: 0.62rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+
+.growth-signals { display: grid; gap: 0.7rem; }
+.growth-signal-card { padding: 0.85rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: rgba(3, 12, 21, 0.28); }
+.growth-signal-card strong { display: block; font-size: 1.45rem; letter-spacing: -0.04em; line-height: 1.1; }
+.growth-signal-card span { display: block; margin-top: 0.25rem; color: var(--muted); font-size: 0.76rem; font-weight: 720; }
+.growth-signal-card .signal-note { margin-top: 0.4rem; color: var(--subtle); font-size: 0.7rem; }
+
+@media (max-width: 1180px) { .analytics-metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) {
+  .analytics-controls { flex-direction: column; align-items: stretch; width: 100%; }
+  .analytics-controls select { min-width: 0; }
+  .daily-chart { height: 140px; }
+}

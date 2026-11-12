@@ -1,0 +1,1065 @@
+{
+  "slug": "business-and-management",
+  "title": {
+    "en": "Business Management",
+    "ar": "إدارة الأعمال"
+  },
+  "description": {
+    "en": "Business Management for adult learners, with strategy, finance, operations, leadership, and Gulf-region commercial context.",
+    "ar": "إدارة أعمال للمتعلمين الكبار تشمل الاستراتيجية والمالية والعمليات والقيادة وسياق الأعمال في الخليج."
+  },
+  "cluster": {
+    "en": "Culture & Society",
+    "ar": "ثقافة ومجتمع"
+  },
+  "cluster_key": "culture",
+  "emoji": "📊",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 14,
+    "medium": 5,
+    "hard": 23,
+    "very-advanced": 8
+  },
+  "subcategories": [
+    {
+      "en": "Strategy & Metrics",
+      "ar": "الاستراتيجية والمؤشرات"
+    },
+    {
+      "en": "Finance",
+      "ar": "المالية"
+    },
+    {
+      "en": "Operations",
+      "ar": "العمليات"
+    },
+    {
+      "en": "Marketing",
+      "ar": "التسويق"
+    },
+    {
+      "en": "Projects",
+      "ar": "المشروعات"
+    },
+    {
+      "en": "Regional Context",
+      "ar": "السياق الإقليمي"
+    }
+  ],
+  "cards": [
+    {
+      "id": "business-and-management-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call keeping existing customers loyal over time?",
+        "ar": "ما المصطلح الذي نطلقه على الحفاظ على العملاء الحاليين مع مرور الوقت؟؟"
+      },
+      "answer": {
+        "en": "Customer Retention.",
+        "ar": "الاحتفاظ بالعملاء يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Customer Retention is the best match for the clue.",
+        "ar": "الاحتفاظ بالعملاء يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call an estimate of future sales, costs, or demand?",
+        "ar": "ما المصطلح الذي نطلقه على تقدير للمبيعات أو التكاليف أو الطلب في المستقبل. ما أقوى مصطلح أو إطار في الإدارة والأعمال هنا؟؟"
+      },
+      "answer": {
+        "en": "Forecast.",
+        "ar": "توقع أدق هنا من هامش إجمالي."
+      },
+      "explanation": {
+        "en": "Forecast is an estimate of future sales, costs, or demand.",
+        "ar": "توقع أدق هنا من هامش إجمالي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the document that formally authorizes a project?",
+        "ar": "ما المصطلح الذي نطلقه على الوثيقة التي تُجيز المشروع رسميًا؟؟"
+      },
+      "answer": {
+        "en": "Project Charter.",
+        "ar": "ميثاق مشروع."
+      },
+      "explanation": {
+        "en": "Project Charter is the document that formally authorizes a project.",
+        "ar": "ميثاق مشروع هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the movement of money into and out of a business?",
+        "ar": "ما المصطلح الذي نطلقه على حركة الأموال الداخلة إلى الشركة والخارجة منها؟؟"
+      },
+      "answer": {
+        "en": "Cash Flow.",
+        "ar": "تدفق نقدي يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Cash Flow is the movement of money into and out of a business.",
+        "ar": "تدفق نقدي يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the full flow of materials, products, and delivery?",
+        "ar": "ما المصطلح الذي نطلقه على التدفق الكامل للمواد والمنتجات والتسليم. ما أنسب مصطلح أو إطار في الإدارة والأعمال؟؟"
+      },
+      "answer": {
+        "en": "Supply Chain.",
+        "ar": "سلسلة الإمداد أدق هنا من رأس مال عامل."
+      },
+      "explanation": {
+        "en": "Supply Chain is the full flow of materials, products, and delivery.",
+        "ar": "سلسلة الإمداد أدق هنا من رأس مال عامل هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the process of sourcing and buying goods or services?",
+        "ar": "ما المصطلح الذي نطلقه على عملية تأمين السلع أو الخدمات وشرائها؟؟"
+      },
+      "answer": {
+        "en": "Procurement.",
+        "ar": "مشتريات."
+      },
+      "explanation": {
+        "en": "Procurement is the process of sourcing and buying goods or services.",
+        "ar": "مشتريات هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a key metric used to track performance against a target?",
+        "ar": "ما المصطلح الذي نطلقه على مقياس أساسي لتتبع الأداء مقابل هدف. ما أدق مصطلح أو إطار في الإدارة والأعمال هنا؟؟"
+      },
+      "answer": {
+        "en": "KPI.",
+        "ar": "مؤشر أداء رئيسي أدق هنا من شركة عائلية."
+      },
+      "explanation": {
+        "en": "KPI is a key metric used to track performance against a target.",
+        "ar": "مؤشر أداء رئيسي أدق هنا من شركة عائلية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the return earned compared with the cost of an investment?",
+        "ar": "ما المصطلح الذي نطلقه على العائد المتحقق مقارنة بتكلفة الاستثمار. ما مصطلح أو إطار في الإدارة والأعمال الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "ROI.",
+        "ar": "عائد على الاستثمار أدق هنا من منطقة حرة."
+      },
+      "explanation": {
+        "en": "ROI is the return earned compared with the cost of an investment.",
+        "ar": "عائد على الاستثمار أدق هنا من منطقة حرة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call revenue left after subtracting direct cost of goods or services?",
+        "ar": "ما المصطلح الذي نطلقه على الإيراد المتبقي بعد طرح التكلفة المباشرة للسلع أو الخدمات؟؟"
+      },
+      "answer": {
+        "en": "Gross Margin.",
+        "ar": "هامش إجمالي."
+      },
+      "explanation": {
+        "en": "Gross Margin is the best match for the clue.",
+        "ar": "هامش إجمالي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a special business area with tailored customs or ownership rules?",
+        "ar": "ما المصطلح الذي نطلقه على منطقة أعمال خاصة بقواعد مخصصة للجمارك أو الملكية؟؟"
+      },
+      "answer": {
+        "en": "Free Zone.",
+        "ar": "منطقة حرة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Free Zone is a special business area with tailored customs or ownership rules.",
+        "ar": "منطقة حرة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a tracked list of project or business risks and responses??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: قائمة متابَعة لمخاطر المشروع أو العمل واستجاباتها؟"
+      },
+      "answer": {
+        "en": "Risk Register",
+        "ar": "سجل المخاطر"
+      },
+      "explanation": {
+        "en": "Risk Register.",
+        "ar": "سجل المخاطر."
+      },
+      "subcategory": {
+        "en": "Projects",
+        "ar": "المشروعات"
+      }
+    },
+    {
+      "id": "business-and-management-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a financial plan that allocates expected spending and income??",
+        "ar": "ما المصطلح الذي يعني خطة مالية توزع الإنفاق والدخل المتوقعين؟"
+      },
+      "answer": {
+        "en": "Budget",
+        "ar": "ميزانية"
+      },
+      "explanation": {
+        "en": "Budget.",
+        "ar": "ميزانية."
+      },
+      "subcategory": {
+        "en": "Finance",
+        "ar": "المالية"
+      }
+    },
+    {
+      "id": "business-and-management-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call In a more rigorous management strategy, broad umbrella terms are not enough. The key clue is the core reason a customer should choose an offering?",
+        "ar": "ما المصطلح الذي نطلقه على السبب الأساسي الذي يدفع العميل لاختيار العرض. ما مصطلح أو إطار في الإدارة والأعمال الذي يحسم السؤال؟؟"
+      },
+      "answer": {
+        "en": "Value Proposition.",
+        "ar": "قيمة مقترحة أدق هنا من مشتريات."
+      },
+      "explanation": {
+        "en": "Value Proposition is the best match for the clue.",
+        "ar": "قيمة مقترحة أدق هنا من مشتريات هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "business-and-management-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a company substantially owned or led by one family??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: شركة تملكها أو تديرها عائلة بصورة رئيسية؟"
+      },
+      "answer": {
+        "en": "Family Business",
+        "ar": "شركة عائلية يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Family Business.",
+        "ar": "يشير الدليل بشكل مباشر إلى شركة عائلية يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "Regional Context",
+        "ar": "السياق الإقليمي"
+      }
+    },
+    {
+      "id": "business-and-management-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the process of sourcing and buying goods or services??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عملية تأمين السلع أو الخدمات وشرائها؟"
+      },
+      "answer": {
+        "en": "Procurement is the precise analytical fit after excluding Risk Register",
+        "ar": "مشتريات هو المطابقة التحليلية الدقيقة بعد استبعاد سجل المخاطر"
+      },
+      "explanation": {
+        "en": "Procurement is the precise analytical fit after excluding Risk Register.",
+        "ar": "مشتريات هو المطابقة التحليلية الدقيقة بعد استبعاد سجل المخاطر."
+      },
+      "subcategory": {
+        "en": "Operations",
+        "ar": "العمليات"
+      }
+    },
+    {
+      "id": "business-and-management-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Supply Chain is too broad. Which precise answer remains for an estimate of future sales, costs, or demand?",
+        "ar": "عند القراءة الأدق يكون سلسلة الإمداد واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: تقدير للمبيعات أو التكاليف أو الطلب في المستقبل؟"
+      },
+      "answer": {
+        "en": "Forecast remains correct after close alternatives such as Supply Chain are rejected.",
+        "ar": "توقع يبقى صحيحًا بعد رفض البدائل القريبة مثل سلسلة الإمداد."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Forecast remains correct after close alternatives such as Supply Chain are rejected is the correct answer here.",
+        "ar": "توقع يبقى صحيحًا بعد رفض البدائل القريبة مثل سلسلة الإمداد هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Strategy & Metrics",
+        "ar": "الاستراتيجية والمؤشرات"
+      }
+    },
+    {
+      "id": "business-and-management-017",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A real-world case points to short-term funds available for daily operations. What is the correct term here?",
+        "ar": "تشير حالة واقعية إلى الأموال القصيرة الأجل المتاحة للتشغيل اليومي. ما المصطلح الصحيح هنا؟"
+      },
+      "answer": {
+        "en": "Working Capital.",
+        "ar": "رأس مال عامل."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, Working Capital remains the right choice is the correct answer here.",
+        "ar": "رأس مال عامل هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Finance",
+        "ar": "المالية"
+      }
+    },
+    {
+      "id": "business-and-management-018",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which business-management term or framework fits best?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تدفق نقدي. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح إداري أو تجاري لـ شركة تملكها أو تديرها عائلة بصورة رئيسية؟"
+      },
+      "answer": {
+        "en": "Family Business",
+        "ar": "شركة عائلية"
+      },
+      "explanation": {
+        "en": "Family Business.",
+        "ar": "شركة عائلية."
+      },
+      "subcategory": {
+        "en": "Regional Context",
+        "ar": "السياق الإقليمي"
+      }
+    },
+    {
+      "id": "business-and-management-019",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Free Zone from Family Business?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين منطقة حرة وشركة عائلية؟"
+      },
+      "answer": {
+        "en": "Free Zone",
+        "ar": "تُدخل صياغة السؤال منطقة حرة وتستبعد شركة عائلية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Free Zone.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال منطقة حرة وتستبعد شركة عائلية."
+      },
+      "subcategory": {
+        "en": "Regional Context",
+        "ar": "السياق الإقليمي"
+      }
+    },
+    {
+      "id": "business-and-management-020",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Customer Retention from Value Proposition?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين الاحتفاظ بالعملاء وقيمة مقترحة؟"
+      },
+      "answer": {
+        "en": "Customer Retention",
+        "ar": "تُدخل صياغة السؤال الاحتفاظ بالعملاء وتستبعد قيمة مقترحة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Customer Retention.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال الاحتفاظ بالعملاء وتستبعد قيمة مقترحة."
+      },
+      "subcategory": {
+        "en": "Marketing",
+        "ar": "التسويق"
+      }
+    },
+    {
+      "id": "business-and-management-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate KPI from Free Zone??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين مؤشر أداء رئيسي ومنطقة حرة؟"
+      },
+      "answer": {
+        "en": "KPI",
+        "ar": "تُدخل صياغة السؤال مؤشر أداء رئيسي وتستبعد منطقة حرة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to KPI.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال مؤشر أداء رئيسي وتستبعد منطقة حرة."
+      },
+      "subcategory": {
+        "en": "Strategy & Metrics",
+        "ar": "الاستراتيجية والمؤشرات"
+      }
+    },
+    {
+      "id": "business-and-management-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Cash Flow from ROI??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين تدفق نقدي وعائد على الاستثمار؟"
+      },
+      "answer": {
+        "en": "Cash Flow",
+        "ar": "تُدخل صياغة السؤال تدفق نقدي وتستبعد عائد على الاستثمار"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Cash Flow.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال تدفق نقدي وتستبعد عائد على الاستثمار."
+      },
+      "subcategory": {
+        "en": "Finance",
+        "ar": "المالية"
+      }
+    },
+    {
+      "id": "business-and-management-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Supply Chain from Procurement??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين سلسلة الإمداد ومشتريات؟"
+      },
+      "answer": {
+        "en": "Supply Chain",
+        "ar": "تُدخل صياغة السؤال سلسلة الإمداد وتستبعد مشتريات"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Supply Chain.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال سلسلة الإمداد وتستبعد مشتريات."
+      },
+      "subcategory": {
+        "en": "Operations",
+        "ar": "العمليات"
+      }
+    },
+    {
+      "id": "business-and-management-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Procurement from Working Capital??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين مشتريات ورأس؟"
+      },
+      "answer": {
+        "en": "Procurement",
+        "ar": "تُدخل صياغة السؤال مشتريات وتستبعد رأس مال عامل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Procurement.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال مشتريات وتستبعد رأس مال عامل."
+      },
+      "subcategory": {
+        "en": "Operations",
+        "ar": "العمليات"
+      }
+    },
+    {
+      "id": "business-and-management-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Family Business from Risk Register??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين شركة عائلية وسجل المخاطر؟"
+      },
+      "answer": {
+        "en": "Family Business",
+        "ar": "تُدخل صياغة السؤال شركة عائلية وتستبعد سجل المخاطر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Family Business.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال شركة عائلية وتستبعد سجل المخاطر."
+      },
+      "subcategory": {
+        "en": "Regional Context",
+        "ar": "السياق الإقليمي"
+      }
+    },
+    {
+      "id": "business-and-management-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Value Proposition from Supply Chain??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين قيمة مقترحة وسلسلة الإمداد؟"
+      },
+      "answer": {
+        "en": "Value Proposition",
+        "ar": "تُدخل صياغة السؤال قيمة مقترحة وتستبعد سلسلة الإمداد"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Value Proposition.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال قيمة مقترحة وتستبعد سلسلة الإمداد."
+      },
+      "subcategory": {
+        "en": "Marketing",
+        "ar": "التسويق"
+      }
+    },
+    {
+      "id": "business-and-management-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Project Charter from Customer Retention??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين ميثاق مشروع والاحتفاظ بالعملاء؟"
+      },
+      "answer": {
+        "en": "Project Charter",
+        "ar": "تُدخل صياغة السؤال ميثاق مشروع وتستبعد الاحتفاظ بالعملاء"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Project Charter.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال ميثاق مشروع وتستبعد الاحتفاظ بالعملاء."
+      },
+      "subcategory": {
+        "en": "Projects",
+        "ar": "المشروعات"
+      }
+    },
+    {
+      "id": "business-and-management-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which business term matches this description: if the wording is tested at professional depth,??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: قائمة متابَعة لمخاطر المشروع أو العمل واستجاباتها؟"
+      },
+      "answer": {
+        "en": "Risk Register is the precise analytical fit after excluding Cash Flow",
+        "ar": "سجل المخاطر هو المطابقة التحليلية الدقيقة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Risk Register is the precise analytical fit after excluding Cash Flow.",
+        "ar": "يشير الدليل بشكل مباشر إلى سجل المخاطر هو المطابقة التحليلية الدقيقة."
+      },
+      "subcategory": {
+        "en": "Projects",
+        "ar": "المشروعات"
+      }
+    },
+    {
+      "id": "business-and-management-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which precise concept remains after a close comparison with KPI: Give the most precise business or management term for the core reason a customer should choose an offering. Which business-management term or framework best fits?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح إداري أو تجاري لـ السبب الأساسي الذي يدفع العميل لاختيار العرض؟"
+      },
+      "answer": {
+        "en": "Value Proposition",
+        "ar": "قيمة مقترحة"
+      },
+      "explanation": {
+        "en": "Value Proposition.",
+        "ar": "قيمة مقترحة."
+      },
+      "subcategory": {
+        "en": "Marketing",
+        "ar": "التسويق"
+      }
+    },
+    {
+      "id": "business-and-management-030",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which business-management term or framework best resolves it?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح إداري أو تجاري لـ منطقة أعمال خاصة بقواعد مخصصة للجمارك أو الملكية؟"
+      },
+      "answer": {
+        "en": "Free Zone",
+        "ar": "منطقة حرة"
+      },
+      "explanation": {
+        "en": "Free Zone.",
+        "ar": "منطقة حرة."
+      },
+      "subcategory": {
+        "en": "Regional Context",
+        "ar": "السياق الإقليمي"
+      }
+    },
+    {
+      "id": "business-and-management-031",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which business-management term or framework is the strongest answer?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل عائد على الاستثمار. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح إداري أو تجاري لـ قائمة متابَعة لمخاطر المشروع أو العمل واستجاباتها؟"
+      },
+      "answer": {
+        "en": "Risk Register",
+        "ar": "سجل المخاطر"
+      },
+      "explanation": {
+        "en": "Risk Register.",
+        "ar": "سجل المخاطر."
+      },
+      "subcategory": {
+        "en": "Projects",
+        "ar": "المشروعات"
+      }
+    },
+    {
+      "id": "business-and-management-032",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Treat this as a senior-level management strategy identification problem. The decisive clue is an estimate of future sales, costs, or demand. Which business-management term or framework is the strongest answer?",
+        "ar": "تعامل مع هذا كسؤال تعرّف متقدم في إدارة واستراتيجية. الإشارة الحاسمة هي: تقدير للمبيعات أو التكاليف أو الطلب في المستقبل. ما أقوى مصطلح أو إطار في الإدارة والأعمال هنا؟"
+      },
+      "answer": {
+        "en": "Forecast.",
+        "ar": "توقع أدق هنا من هامش إجمالي."
+      },
+      "hint": {
+        "en": "Focus on the exact business-management term or framework; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو إطار في الإدارة والأعمال الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Forecast.. That is the exact business-management term or framework that matches the prompt.",
+        "ar": "يشير الدليل إلى توقع أدق هنا من هامش إجمالي.. وهذا هو مصطلح أو إطار في الإدارة والأعمال الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Strategy & Metrics",
+        "ar": "الاستراتيجية والمؤشرات"
+      }
+    },
+    {
+      "id": "business-and-management-033",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Treat this as a senior-level management strategy identification problem. The decisive clue is the document that formally authorizes a project. Which business-management term or framework is the strongest answer?",
+        "ar": "تعامل مع هذا كسؤال تعرّف متقدم في إدارة واستراتيجية. الإشارة الحاسمة هي: عند القراءة الأدق يكون منطقة حرة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: الوثيقة التي تُجيز المشروع رسميًا. ما أقوى مصطلح أو إطار في الإدارة والأعمال هنا؟"
+      },
+      "answer": {
+        "en": "Project Charter remains correct after close alternatives such as Free Zone are rejected.",
+        "ar": "ميثاق مشروع يبقى صحيحًا بعد رفض البدائل القريبة مثل منطقة حرة."
+      },
+      "hint": {
+        "en": "Focus on the exact business-management term or framework; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو إطار في الإدارة والأعمال الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Project Charter remains correct after close alternatives such as Free Zone are rejected.. That is the exact business-management term or framework that matches the prompt.",
+        "ar": "يشير الدليل إلى ميثاق مشروع يبقى صحيحًا بعد رفض البدائل القريبة مثل منطقة حرة.. وهذا هو مصطلح أو إطار في الإدارة والأعمال الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Projects",
+        "ar": "المشروعات"
+      }
+    },
+    {
+      "id": "business-and-management-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Gross Margin??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل هامش إجمالي. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح إداري أو تجاري لـ منطقة أعمال خاصة بقواعد مخصصة للجمارك أو الملكية؟"
+      },
+      "answer": {
+        "en": "Free Zone",
+        "ar": "منطقة حرة"
+      },
+      "explanation": {
+        "en": "Free Zone.",
+        "ar": "منطقة حرة."
+      },
+      "subcategory": {
+        "en": "Regional Context",
+        "ar": "السياق الإقليمي"
+      }
+    },
+    {
+      "id": "business-and-management-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a sharper analysis rules out ROI??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يستبعد التحليل الأشد عائد على الاستثمار؟"
+      },
+      "answer": {
+        "en": "Value Proposition is the surviving precise answer when ROI is ruled out",
+        "ar": "قيمة مقترحة هو الجواب الدقيق المتبقي عند استبعاد عائد على الاستثمار"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Value Proposition is the surviving precise answer when ROI is ruled out.",
+        "ar": "يشير الدليل بشكل مباشر إلى قيمة مقترحة هو الجواب الدقيق المتبقي عند استبعاد عائد على الاستثمار."
+      },
+      "subcategory": {
+        "en": "Marketing",
+        "ar": "التسويق"
+      }
+    },
+    {
+      "id": "business-and-management-036",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on the core reason a customer should choose an offering. Which business-management term or framework is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون سجل المخاطر واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: السبب الأساسي الذي يدفع العميل لاختيار العرض. ما أدق مصطلح أو إطار في الإدارة والأعمال؟"
+      },
+      "answer": {
+        "en": "Value Proposition remains correct after close alternatives such as Risk Register are rejected.",
+        "ar": "قيمة مقترحة يبقى صحيحًا بعد رفض البدائل القريبة مثل سجل المخاطر."
+      },
+      "hint": {
+        "en": "Focus on the exact business-management term or framework; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو إطار في الإدارة والأعمال الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Value Proposition remains correct after close alternatives such as Risk Register are rejected.. That is the exact business-management term or framework that matches the prompt.",
+        "ar": "يشير الدليل إلى قيمة مقترحة يبقى صحيحًا بعد رفض البدائل القريبة مثل سجل المخاطر.. وهذا هو مصطلح أو إطار في الإدارة والأعمال الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Marketing",
+        "ar": "التسويق"
+      }
+    },
+    {
+      "id": "business-and-management-037",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: a company substantially owned or led by one family. Which business-management term or framework survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون عائد على الاستثمار واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: شركة تملكها أو تديرها عائلة بصورة رئيسية. ما مصطلح أو إطار في الإدارة والأعمال الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Family Business remains correct after close alternatives such as ROI are rejected.",
+        "ar": "شركة عائلية يبقى صحيحًا بعد رفض البدائل القريبة مثل عائد على الاستثمار."
+      },
+      "hint": {
+        "en": "Focus on the exact business-management term or framework; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو إطار في الإدارة والأعمال الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Family Business remains correct after close alternatives such as ROI are rejected.. That is the exact business-management term or framework that matches the prompt.",
+        "ar": "يشير الدليل إلى شركة عائلية يبقى صحيحًا بعد رفض البدائل القريبة مثل عائد على الاستثمار.. وهذا هو مصطلح أو إطار في الإدارة والأعمال الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Regional Context",
+        "ar": "السياق الإقليمي"
+      }
+    },
+    {
+      "id": "business-and-management-038",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Gross Margin in this business concept??",
+        "ar": "ما المصطلح الذي يعني الإيراد المتبقي بعد طرح التكلفة المباشرة للسلع أو الخدمات؟"
+      },
+      "answer": {
+        "en": "Gross Margin",
+        "ar": "هامش إجمالي يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Gross Margin.",
+        "ar": "يشير الدليل بشكل مباشر إلى هامش إجمالي يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "Finance",
+        "ar": "المالية"
+      }
+    },
+    {
+      "id": "business-and-management-039",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Project Charter in this business concept??",
+        "ar": "ما المصطلح الذي يعني الوثيقة التي تُجيز المشروع رسميًا؟"
+      },
+      "answer": {
+        "en": "Project Charter",
+        "ar": "ميثاق مشروع يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Project Charter.",
+        "ar": "يشير الدليل بشكل مباشر إلى ميثاق مشروع يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "Projects",
+        "ar": "المشروعات"
+      }
+    },
+    {
+      "id": "business-and-management-040",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as KPI??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مؤشر أداء رئيسي. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح إداري أو تجاري لـ الوثيقة التي تُجيز المشروع رسميًا؟"
+      },
+      "answer": {
+        "en": "Project Charter",
+        "ar": "ميثاق مشروع"
+      },
+      "explanation": {
+        "en": "Project Charter.",
+        "ar": "ميثاق مشروع."
+      },
+      "subcategory": {
+        "en": "Projects",
+        "ar": "المشروعات"
+      }
+    },
+    {
+      "id": "business-and-management-041",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which business term matches this description: daily operations?",
+        "ar": "ما المصطلح الذي يعني الأموال القصيرة الأجل المتاحة للتشغيل اليومي؟"
+      },
+      "answer": {
+        "en": "Working Capital.",
+        "ar": "رأس مال عامل هو المطابقة التطبيقية الأدق هنا"
+      },
+      "explanation": {
+        "en": "Working Capital is the more precise applied match here.",
+        "ar": "رأس مال عامل هو المطابقة التطبيقية الأدق هنا."
+      },
+      "subcategory": {
+        "en": "Finance",
+        "ar": "المالية"
+      }
+    },
+    {
+      "id": "business-and-management-042",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Risk Register??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل سجل المخاطر. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح إداري أو تجاري لـ التدفق الكامل للمواد والمنتجات والتسليم؟"
+      },
+      "answer": {
+        "en": "Supply Chain",
+        "ar": "سلسلة الإمداد"
+      },
+      "explanation": {
+        "en": "Supply Chain.",
+        "ar": "سلسلة الإمداد."
+      },
+      "subcategory": {
+        "en": "Operations",
+        "ar": "العمليات"
+      }
+    },
+    {
+      "id": "business-and-management-043",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Family Business??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل شركة عائلية. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح إداري أو تجاري لـ السبب الأساسي الذي يدفع العميل لاختيار العرض؟"
+      },
+      "answer": {
+        "en": "Value Proposition",
+        "ar": "قيمة مقترحة"
+      },
+      "explanation": {
+        "en": "Value Proposition.",
+        "ar": "قيمة مقترحة."
+      },
+      "subcategory": {
+        "en": "Marketing",
+        "ar": "التسويق"
+      }
+    },
+    {
+      "id": "business-and-management-044",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Value Proposition??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل قيمة مقترحة. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح إداري أو تجاري لـ تقدير للمبيعات أو التكاليف أو الطلب في المستقبل؟"
+      },
+      "answer": {
+        "en": "Forecast",
+        "ar": "توقع"
+      },
+      "explanation": {
+        "en": "Forecast.",
+        "ar": "توقع."
+      },
+      "subcategory": {
+        "en": "Strategy & Metrics",
+        "ar": "الاستراتيجية والمؤشرات"
+      }
+    },
+    {
+      "id": "business-and-management-045",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a sharper analysis rules out Procurement??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يستبعد التحليل الأشد مشتريات؟"
+      },
+      "answer": {
+        "en": "KPI is the surviving precise answer when Procurement is ruled out",
+        "ar": "مؤشر أداء رئيسي هو الجواب الدقيق المتبقي عند استبعاد مشتريات"
+      },
+      "explanation": {
+        "en": "The clue points most directly to KPI is the surviving precise answer when Procurement is ruled out.",
+        "ar": "يشير الدليل بشكل مباشر إلى مؤشر أداء رئيسي هو الجواب الدقيق المتبقي عند استبعاد مشتريات."
+      },
+      "subcategory": {
+        "en": "Strategy & Metrics",
+        "ar": "الاستراتيجية والمؤشرات"
+      }
+    },
+    {
+      "id": "business-and-management-046",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "A specialist would reject broader labels here. The key clue is keeping existing customers loyal over time.?",
+        "ar": "المختص سيرفض المصطلحات العامة هنا. الدليل الحاسم هو: عند القراءة الأدق يكون شركة عائلية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: الحفاظ على العملاء الحاليين مع مرور الوقت. ما مصطلح أو إطار في الإدارة والأعمال الذي تختاره؟"
+      },
+      "answer": {
+        "en": "Customer Retention remains correct after close alternatives such as Family Business are rejected.",
+        "ar": "الاحتفاظ بالعملاء يبقى صحيحًا بعد رفض البدائل القريبة مثل شركة عائلية."
+      },
+      "hint": {
+        "en": "Focus on the exact business-management term or framework; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو إطار في الإدارة والأعمال الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Customer Retention remains correct after close alternatives such as Family Business are rejected.. That is the exact business-management term or framework that matches the prompt.",
+        "ar": "يشير الدليل إلى الاحتفاظ بالعملاء يبقى صحيحًا بعد رفض البدائل القريبة مثل شركة عائلية.. وهذا هو مصطلح أو إطار في الإدارة والأعمال الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Marketing",
+        "ar": "التسويق"
+      }
+    },
+    {
+      "id": "business-and-management-047",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Use the exact management strategy answer, not a loose everyday word. The key clue is the process of sourcing and buying goods or services. Which business-management term or framework fits best?",
+        "ar": "اختر الإجابة الدقيقة في إدارة واستراتيجية لا الكلمة اليومية الفضفاضة. الدليل هو: يسمع متعلم هذا الوصف ضمن قائمة عمل مهنية: عملية تأمين السلع أو الخدمات وشرائها. ما مصطلح الذي يجب أن يختاره. ما أنسب مصطلح أو إطار في الإدارة والأعمال؟"
+      },
+      "answer": {
+        "en": "Procurement.",
+        "ar": "مشتريات يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "hint": {
+        "en": "Focus on the exact business-management term or framework; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو إطار في الإدارة والأعمال الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Procurement is still the best fit once the clue is applied in practice.. That is the exact business-management term or framework that matches the prompt.",
+        "ar": "يشير الدليل إلى مشتريات يبقى الأنسب عندما يُطبّق الدليل عمليًا.. وهذا هو مصطلح أو إطار في الإدارة والأعمال الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Operations",
+        "ar": "العمليات"
+      }
+    },
+    {
+      "id": "business-and-management-048",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Read this as a precise management strategy prompt, not a quick definition:?",
+        "ar": "اقرأ هذا كسؤال إدارة واستراتيجية دقيق لا كتعريف سريع: أي إجابة تناسب هذا الوصف العملي أكثر من تسمية عامة فضفاضة: العائد المتحقق مقارنة بتكلفة الاستثمار. ما أنسب مصطلح أو إطار في الإدارة والأعمال؟"
+      },
+      "answer": {
+        "en": "ROI.",
+        "ar": "عائد على الاستثمار هو المطابقة التطبيقية الأدق هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact business-management term or framework; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو إطار في الإدارة والأعمال الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to ROI is the more precise applied match here.. That is the exact business-management term or framework that matches the prompt.",
+        "ar": "يشير الدليل إلى عائد على الاستثمار هو المطابقة التطبيقية الأدق هنا.. وهذا هو مصطلح أو إطار في الإدارة والأعمال الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Finance",
+        "ar": "المالية"
+      }
+    },
+    {
+      "id": "business-and-management-049",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which business-management term or framework best fits?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون هامش إجمالي واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: مقياس أساسي لتتبع الأداء مقابل هدف. ما أدق مصطلح أو إطار في الإدارة والأعمال هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "KPI",
+        "ar": "مؤشر أداء رئيسي"
+      },
+      "explanation": {
+        "en": "KPI.",
+        "ar": "مؤشر أداء رئيسي."
+      },
+      "subcategory": {
+        "en": "Strategy & Metrics",
+        "ar": "الاستراتيجية والمؤشرات"
+      }
+    },
+    {
+      "id": "business-and-management-050",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for an estimate of future sales, costs, or demand?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح إداري أو تجاري لـ تقدير للمبيعات أو التكاليف أو الطلب في المستقبل؟"
+      },
+      "answer": {
+        "en": "Forecast",
+        "ar": "توقع"
+      },
+      "explanation": {
+        "en": "Forecast.",
+        "ar": "توقع."
+      },
+      "subcategory": {
+        "en": "Strategy & Metrics",
+        "ar": "الاستراتيجية والمؤشرات"
+      }
+    }
+  ]
+}

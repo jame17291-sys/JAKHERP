@@ -1,0 +1,1002 @@
+{
+  "slug": "geology",
+  "title": {
+    "en": "Geology",
+    "ar": "الجيولوجيا"
+  },
+  "description": {
+    "en": "Rocks, layers, heat, pressure, and the moving Earth turned into approachable cards.",
+    "ar": "صخور وطبقات وحرارة وضغط وأرض متحركة في بطاقات سهلة الفهم."
+  },
+  "cluster": {
+    "en": "Academic",
+    "ar": "أكاديمي"
+  },
+  "cluster_key": "academics",
+  "emoji": "🪨",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 15,
+    "medium": 5,
+    "hard": 18,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "geology-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the central region of the planet?",
+        "ar": "ما المصطلح الذي نطلقه على المنطقة المركزية من الكوكب؟؟"
+      },
+      "answer": {
+        "en": "Core.",
+        "ar": "لب الأرض يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Core is the central region of the planet.",
+        "ar": "لب الأرض يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call molten rock beneath the Earth surface?",
+        "ar": "ما المصطلح الذي نطلقه على صخر منصهر تحت سطح الأرض. ما أدق مصطلح أو عملية جيولوجية هنا؟؟"
+      },
+      "answer": {
+        "en": "Magma.",
+        "ar": "صهارة أدق هنا من صخر متحول."
+      },
+      "explanation": {
+        "en": "Magma is the best match for the clue.",
+        "ar": "صهارة أدق هنا من صخر متحول هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the thick layer between crust and core?",
+        "ar": "ما المصطلح الذي نطلقه على الطبقة السميكة بين القشرة واللب؟؟"
+      },
+      "answer": {
+        "en": "Mantle.",
+        "ar": "وشاح الأرض."
+      },
+      "explanation": {
+        "en": "Mantle is the thick layer between crust and core.",
+        "ar": "وشاح الأرض هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a dark volcanic rock formed from cooled lava?",
+        "ar": "ما المصطلح الذي نطلقه على صخر بركاني داكن يتكوّن من تبرد الحمم؟؟"
+      },
+      "answer": {
+        "en": "Basalt.",
+        "ar": "بازلت يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Basalt is a dark volcanic rock formed from cooled lava.",
+        "ar": "بازلت يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a giant moving slab of the Earth outer shell?",
+        "ar": "ما المصطلح الذي نطلقه على لوح ضخم متحرك من الغلاف الخارجي للأرض. ما أدق مصطلح أو عملية جيولوجية هنا؟؟"
+      },
+      "answer": {
+        "en": "Tectonic Plate.",
+        "ar": "صفيحة تكتونية أدق هنا من طبقة أحافير."
+      },
+      "explanation": {
+        "en": "Tectonic Plate is a giant moving slab of the Earth outer shell.",
+        "ar": "صفيحة تكتونية أدق هنا من طبقة أحافير هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a fine-grained rock formed from mud and clay?",
+        "ar": "ما المصطلح الذي نطلقه على صخر دقيق الحبيبات يتكون من الطين والغضار؟؟"
+      },
+      "answer": {
+        "en": "Shale.",
+        "ar": "طفل صفحي."
+      },
+      "explanation": {
+        "en": "Shale is a fine-grained rock formed from mud and clay.",
+        "ar": "طفل صفحي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call sudden shaking caused by movement in the Earth?",
+        "ar": "ما المصطلح الذي نطلقه على اهتزاز مفاجئ بسبب حركة في الأرض. ما مصطلح أو عملية جيولوجية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Earthquake.",
+        "ar": "زلزال أدق هنا من وشاح الأرض."
+      },
+      "explanation": {
+        "en": "Earthquake is the best match for the clue.",
+        "ar": "زلزال أدق هنا من وشاح الأرض هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call small particles deposited by water, wind, or ice?",
+        "ar": "ما المصطلح الذي نطلقه على جزيئات صغيرة ترسبها المياه أو الرياح أو الجليد. ما مصطلح أو عملية جيولوجية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Sediment.",
+        "ar": "رواسب أدق هنا من لب الأرض."
+      },
+      "explanation": {
+        "en": "Sediment is the best match for the clue.",
+        "ar": "رواسب أدق هنا من لب الأرض هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a layer of rock rich in preserved ancient remains?",
+        "ar": "ما المصطلح الذي نطلقه على طبقة صخرية غنية ببقايا محفوظة قديمة؟؟"
+      },
+      "answer": {
+        "en": "Fossil Bed.",
+        "ar": "طبقة أحافير يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Fossil Bed is a layer of rock rich in preserved ancient remains.",
+        "ar": "طبقة أحافير يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a naturally formed solid with a defined composition?",
+        "ar": "ما المصطلح الذي نطلقه على مادة صلبة طبيعية ذات تركيب محدد؟؟"
+      },
+      "answer": {
+        "en": "Mineral.",
+        "ar": "معدن يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Mineral is a naturally formed solid with a defined composition.",
+        "ar": "معدن يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a common mineral known for hardness and crystal form?",
+        "ar": "ما المصطلح الذي نطلقه على معدن شائع معروف بصلابته وشكله البلوري؟؟"
+      },
+      "answer": {
+        "en": "Quartz.",
+        "ar": "كوارتز."
+      },
+      "explanation": {
+        "en": "Quartz is a common mineral known for hardness and crystal form.",
+        "ar": "كوارتز هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the wearing away of land by natural forces??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الجيولوجي لـ تآكل الأرض بفعل القوى الطبيعية؟"
+      },
+      "answer": {
+        "en": "Erosion.",
+        "ar": "يترك التمييز الدقيق تعرية لا طبقة أحافير"
+      },
+      "explanation": {
+        "en": "Erosion, not Fossil Bed.",
+        "ar": "يترك التمييز الدقيق تعرية لا طبقة أحافير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call A specialist would reject broader labels here. The key clue is a fracture in the Earth where blocks move?",
+        "ar": "ما المصطلح الذي نطلقه على كسر في الأرض تتحرك عنده الكتل. ما مصطلح أو عملية جيولوجية الذي تختاره؟؟"
+      },
+      "answer": {
+        "en": "Fault Line.",
+        "ar": "صدع أدق هنا من بازلت."
+      },
+      "explanation": {
+        "en": "Fault Line is A specialist would reject broader labels here. The key clue is a fracture in the Earth where blocks move.",
+        "ar": "صدع أدق هنا من بازلت هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geology-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a coarse-grained igneous rock often used in buildings??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تشير حالة واقعية إلى صخر ناري خشن الحبيبات يستخدم كثيرًا في البناء؟"
+      },
+      "answer": {
+        "en": "Granite",
+        "ar": "جرانيت"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Granite.",
+        "ar": "يشير الدليل بشكل مباشر إلى جرانيت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which geology term matches this description: rock changed by heat and pressure??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل بازلت. أي إجابة تظل دقيقة لـ صخر تغيّر بفعل الحرارة والضغط؟"
+      },
+      "answer": {
+        "en": "Metamorphic Rock",
+        "ar": "صخر متحول"
+      },
+      "explanation": {
+        "en": "Metamorphic Rock.",
+        "ar": "صخر متحول."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Basalt is too broad. Which precise answer remains for the central region of the planet?",
+        "ar": "عند القراءة الأدق يكون بازلت واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: المنطقة المركزية من الكوكب؟"
+      },
+      "answer": {
+        "en": "Core remains correct after close alternatives such as Basalt are rejected.",
+        "ar": "لب الأرض يبقى صحيحًا بعد رفض البدائل القريبة مثل بازلت."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Core remains correct after close alternatives such as Basalt are rejected is the correct answer here.",
+        "ar": "لب الأرض يبقى صحيحًا بعد رفض البدائل القريبة مثل بازلت هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geology-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Quartz in this geology concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل وشاح الأرض؟"
+      },
+      "answer": {
+        "en": "Quartz",
+        "ar": "بعد إزالة التقديرات الواسعة مثل وشاح الأرض تصبح الإجابة كوارتز"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Quartz.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل وشاح الأرض تصبح الإجابة كوارتز."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Mantle in this geology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل طفل صفحي؟"
+      },
+      "answer": {
+        "en": "Mantle",
+        "ar": "بعد إزالة التقديرات الواسعة مثل طفل صفحي تصبح الإجابة وشاح الأرض"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Mantle.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل طفل صفحي تصبح الإجابة وشاح الأرض."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-019",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which geological term or process best fits?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لوح ضخم متحرك من الغلاف الخارجي للأرض. ما أدق مصطلح أو عملية جيولوجية هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Tectonic Plate",
+        "ar": "صفيحة تكتونية"
+      },
+      "explanation": {
+        "en": "Tectonic Plate.",
+        "ar": "صفيحة تكتونية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-020",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which geological term or process should you choose?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون صهارة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: صخر ناري خشن الحبيبات يستخدم كثيرًا في البناء. ما مصطلح أو عملية جيولوجية الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Granite",
+        "ar": "جرانيت"
+      },
+      "explanation": {
+        "en": "Granite.",
+        "ar": "جرانيت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-021",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Erosion is too broad. Which precise answer remains for a dark volcanic rock formed from cooled lava?",
+        "ar": "عند القراءة الأدق يكون تعرية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: صخر بركاني داكن يتكوّن من تبرد الحمم؟"
+      },
+      "answer": {
+        "en": "Basalt remains correct after close alternatives such as Erosion are rejected.",
+        "ar": "بازلت يبقى صحيحًا بعد رفض البدائل القريبة مثل تعرية."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Basalt remains correct after close alternatives such as Erosion are rejected is the correct answer here.",
+        "ar": "بازلت يبقى صحيحًا بعد رفض البدائل القريبة مثل تعرية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geology-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Core in this geology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من صهارة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Core",
+        "ar": "يترك التمييز الدقيق لب الأرض"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Core.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق لب الأرض."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Basalt in this geology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من كوارتز، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Basalt",
+        "ar": "يترك التمييز الدقيق بازلت"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Basalt.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق بازلت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Erosion in this geology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تآكل الأرض بفعل القوى الطبيعية؟"
+      },
+      "answer": {
+        "en": "Erosion",
+        "ar": "تعرية يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Erosion.",
+        "ar": "يشير الدليل بشكل مباشر إلى تعرية يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Sediment in this geology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: جزيئات صغيرة ترسبها المياه أو الرياح أو الجليد؟"
+      },
+      "answer": {
+        "en": "Sediment",
+        "ar": "رواسب يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Sediment.",
+        "ar": "يشير الدليل بشكل مباشر إلى رواسب يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Fossil Bed in this geology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من وشاح الأرض، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Fossil Bed",
+        "ar": "يترك التمييز الدقيق طبقة أحافير"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Fossil Bed.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق طبقة أحافير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Earthquake in this geology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اهتزاز مفاجئ بسبب حركة في الأرض؟"
+      },
+      "answer": {
+        "en": "Earthquake",
+        "ar": "زلزال يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Earthquake.",
+        "ar": "يشير الدليل بشكل مباشر إلى زلزال يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Metamorphic Rock in this geology concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: صخر تغيّر بفعل الحرارة والضغط؟"
+      },
+      "answer": {
+        "en": "Metamorphic Rock",
+        "ar": "صخر متحول يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Metamorphic Rock.",
+        "ar": "يشير الدليل بشكل مباشر إلى صخر متحول يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Magma??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل صهارة. أي إجابة تظل دقيقة لـ صخر دقيق الحبيبات يتكون من الطين والغضار؟"
+      },
+      "answer": {
+        "en": "Shale",
+        "ar": "طفل صفحي"
+      },
+      "explanation": {
+        "en": "Shale.",
+        "ar": "طفل صفحي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Quartz??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل كوارتز. أي إجابة تظل دقيقة لـ ما المصطلح الجيولوجي الأدق الذي يعبّر عن المنطقة المركزية من الكوكب؟"
+      },
+      "answer": {
+        "en": "Core",
+        "ar": "لب الأرض"
+      },
+      "explanation": {
+        "en": "Core.",
+        "ar": "لب الأرض."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-031",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Mineral in this geology concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يسمع متعلم هذا الوصف أثناء مراجعة عملية:؟"
+      },
+      "answer": {
+        "en": "Mineral",
+        "ar": "معدن يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Mineral.",
+        "ar": "يشير الدليل بشكل مباشر إلى معدن يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-032",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which geology term matches this description: this clue sounds close to Tectonic Plate, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من صفيحة تكتونية، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Mantle.",
+        "ar": "يترك التمييز الدقيق وشاح الأرض لا صفيحة تكتونية"
+      },
+      "explanation": {
+        "en": "Mantle, not Tectonic Plate.",
+        "ar": "يترك التمييز الدقيق وشاح الأرض لا صفيحة تكتونية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-033",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Mineral??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل معدن. أي إجابة تظل دقيقة لـ ما المصطلح الجيولوجي الأدق الذي يعبّر عن طبقة صخرية غنية ببقايا محفوظة قديمة؟"
+      },
+      "answer": {
+        "en": "Fossil Bed",
+        "ar": "طبقة أحافير"
+      },
+      "explanation": {
+        "en": "Fossil Bed.",
+        "ar": "طبقة أحافير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Sediment??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل رواسب. أي إجابة تظل دقيقة لـ ما المصطلح الجيولوجي الأدق الذي يعبّر عن صخر ناري خشن الحبيبات يستخدم كثيرًا في البناء؟"
+      },
+      "answer": {
+        "en": "Granite",
+        "ar": "جرانيت"
+      },
+      "explanation": {
+        "en": "Granite.",
+        "ar": "جرانيت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Fossil Bed??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل طبقة أحافير. أي إجابة تظل دقيقة لـ ما المصطلح الجيولوجي الأدق الذي يعبّر عن صخر بركاني داكن يتكوّن من تبرد الحمم؟"
+      },
+      "answer": {
+        "en": "Basalt",
+        "ar": "بازلت"
+      },
+      "explanation": {
+        "en": "Basalt.",
+        "ar": "بازلت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Metamorphic Rock??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل صخر متحول. أي إجابة تظل دقيقة لـ اهتزاز مفاجئ بسبب حركة في الأرض؟"
+      },
+      "answer": {
+        "en": "Earthquake",
+        "ar": "زلزال"
+      },
+      "explanation": {
+        "en": "Earthquake.",
+        "ar": "زلزال."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Metamorphic Rock from Granite??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الجيولوجي لـ صخر تغيّر بفعل الحرارة والضغط؟"
+      },
+      "answer": {
+        "en": "Metamorphic Rock.",
+        "ar": "تُدخل صياغة السؤال صخر متحول وتستبعد جرانيت"
+      },
+      "explanation": {
+        "en": "The wording rules in Metamorphic Rock and rules out Granite.",
+        "ar": "تُدخل صياغة السؤال صخر متحول وتستبعد جرانيت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Earthquake from Tectonic Plate??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الجيولوجي لـ اهتزاز مفاجئ بسبب حركة في الأرض؟"
+      },
+      "answer": {
+        "en": "Earthquake.",
+        "ar": "تُدخل صياغة السؤال زلزال وتستبعد صفيحة تكتونية"
+      },
+      "explanation": {
+        "en": "The wording rules in Earthquake and rules out Tectonic Plate.",
+        "ar": "تُدخل صياغة السؤال زلزال وتستبعد صفيحة تكتونية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-039",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise geology term for rock changed by heat and pressure. Which geological term or process is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون رواسب واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الجيولوجي الأدق الذي يعبّر عن صخر تغيّر بفعل الحرارة والضغط. ما أدق مصطلح أو عملية جيولوجية؟"
+      },
+      "answer": {
+        "en": "Metamorphic Rock remains correct after close alternatives such as Sediment are rejected.",
+        "ar": "صخر متحول يبقى صحيحًا بعد رفض البدائل القريبة مثل رواسب."
+      },
+      "hint": {
+        "en": "Focus on the exact geological term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية جيولوجية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Metamorphic Rock remains correct after close alternatives such as Sediment are rejected.. That is the exact geological term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى صخر متحول يبقى صحيحًا بعد رفض البدائل القريبة مثل رواسب.. وهذا هو مصطلح أو عملية جيولوجية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "geology-040",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise geology term for the wearing away of land by natural forces. Which geological term or process is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون صفيحة تكتونية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الجيولوجي الأدق الذي يعبّر عن تآكل الأرض بفعل القوى الطبيعية. ما أدق مصطلح أو عملية جيولوجية؟"
+      },
+      "answer": {
+        "en": "Erosion remains correct after close alternatives such as Tectonic Plate are rejected.",
+        "ar": "تعرية يبقى صحيحًا بعد رفض البدائل القريبة مثل صفيحة تكتونية."
+      },
+      "hint": {
+        "en": "Focus on the exact geological term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية جيولوجية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Erosion remains correct after close alternatives such as Tectonic Plate are rejected.. That is the exact geological term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى تعرية يبقى صحيحًا بعد رفض البدائل القريبة مثل صفيحة تكتونية.. وهذا هو مصطلح أو عملية جيولوجية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "geology-041",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise geology term for sudden shaking caused by movement in the Earth. Which geological term or process survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون جرانيت واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الجيولوجي الأدق الذي يعبّر عن اهتزاز مفاجئ بسبب حركة في الأرض. ما مصطلح أو عملية جيولوجية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Earthquake remains correct after close alternatives such as Granite are rejected.",
+        "ar": "زلزال يبقى صحيحًا بعد رفض البدائل القريبة مثل جرانيت."
+      },
+      "hint": {
+        "en": "Focus on the exact geological term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية جيولوجية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Earthquake remains correct after close alternatives such as Granite are rejected.. That is the exact geological term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى زلزال يبقى صحيحًا بعد رفض البدائل القريبة مثل جرانيت.. وهذا هو مصطلح أو عملية جيولوجية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "geology-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise geology term for small particles deposited by water, wind, or ice. Which geological term or process survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون صدع واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الجيولوجي الأدق الذي يعبّر عن جزيئات صغيرة ترسبها المياه أو الرياح أو الجليد. ما مصطلح أو عملية جيولوجية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Sediment remains correct after close alternatives such as Fault Line are rejected.",
+        "ar": "رواسب يبقى صحيحًا بعد رفض البدائل القريبة مثل صدع."
+      },
+      "hint": {
+        "en": "Focus on the exact geological term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية جيولوجية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Sediment remains correct after close alternatives such as Fault Line are rejected.. That is the exact geological term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى رواسب يبقى صحيحًا بعد رفض البدائل القريبة مثل صدع.. وهذا هو مصطلح أو عملية جيولوجية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "geology-043",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Granite??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل جرانيت. أي إجابة تظل دقيقة لـ ما المصطلح الجيولوجي الأدق الذي يعبّر عن لوح ضخم متحرك من الغلاف الخارجي للأرض؟"
+      },
+      "answer": {
+        "en": "Tectonic Plate",
+        "ar": "صفيحة تكتونية"
+      },
+      "explanation": {
+        "en": "Tectonic Plate.",
+        "ar": "صفيحة تكتونية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-044",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Erosion??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تعرية. أي إجابة تظل دقيقة لـ جزيئات صغيرة ترسبها المياه أو الرياح أو الجليد؟"
+      },
+      "answer": {
+        "en": "Sediment",
+        "ar": "رواسب"
+      },
+      "explanation": {
+        "en": "Sediment.",
+        "ar": "رواسب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-045",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Tectonic Plate, what is the strongest remaining answer for the thick layer between crust and core?",
+        "ar": "إذا استبعدت الاحتمال القريب صفيحة تكتونية، فما أقوى إجابة تبقى لهذا الوصف: الطبقة السميكة بين القشرة واللب؟"
+      },
+      "answer": {
+        "en": "Mantle.",
+        "ar": "وشاح الأرض هو ما يصمد بعد مقارنته بـ صفيحة تكتونية."
+      },
+      "hint": {
+        "en": "Rule out Tectonic Plate first.",
+        "ar": "ابدأ باستبعاد صفيحة تكتونية."
+      },
+      "explanation": {
+        "en": "Mantle survives the comparison with Tectonic Plate is the correct answer here.",
+        "ar": "وشاح الأرض هو ما يصمد بعد مقارنته بـ صفيحة تكتونية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geology-046",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Sediment: Name the precise geology term for the central region of the planet?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد رواسب: اذكر أدق المصطلح الجيولوجي لـ المنطقة المركزية من الكوكب؟"
+      },
+      "answer": {
+        "en": "Core.",
+        "ar": "لب الأرض."
+      },
+      "hint": {
+        "en": "Rule out Sediment first.",
+        "ar": "ابدأ باستبعاد رواسب."
+      },
+      "explanation": {
+        "en": "Core is the stronger answer once Sediment is tested against the clue is the correct answer here.",
+        "ar": "لب الأرض هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geology-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Earthquake??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل زلزال. أي إجابة تظل دقيقة لـ تآكل الأرض بفعل القوى الطبيعية؟"
+      },
+      "answer": {
+        "en": "Erosion",
+        "ar": "تعرية"
+      },
+      "explanation": {
+        "en": "Erosion.",
+        "ar": "تعرية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-048",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Tectonic Plate from Mantle??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لوح ضخم متحرك من الغلاف الخارجي للأرض؟"
+      },
+      "answer": {
+        "en": "Tectonic Plate.",
+        "ar": "تُدخل صياغة السؤال صفيحة تكتونية وتستبعد وشاح الأرض"
+      },
+      "explanation": {
+        "en": "The wording rules in Tectonic Plate and rules out Mantle.",
+        "ar": "تُدخل صياغة السؤال صفيحة تكتونية وتستبعد وشاح الأرض."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geology-049",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "A professional must separate Core from Metamorphic Rock. Which answer survives this wording: the central region of the planet?",
+        "ar": "على المختص أن يميّز بين لب الأرض وصخر متحول. أي إجابة تصمد أمام هذه الصياغة: المنطقة المركزية من الكوكب؟"
+      },
+      "answer": {
+        "en": "Core.",
+        "ar": "تُدخل صياغة السؤال لب الأرض وتستبعد صخر متحول."
+      },
+      "hint": {
+        "en": "Rule out Metamorphic Rock first.",
+        "ar": "ابدأ باستبعاد صخر متحول."
+      },
+      "explanation": {
+        "en": "The wording rules in Core and rules out Metamorphic Rock is the correct answer here.",
+        "ar": "تُدخل صياغة السؤال لب الأرض وتستبعد صخر متحول هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geology-050",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "A learner hears this in class while comparing similar ideas: a fracture in the Earth where blocks move. Which term should they choose?",
+        "ar": "يسمع متعلم هذا الوصف أثناء المقارنة بين أفكار متشابهة: كسر في الأرض تتحرك عنده الكتل. ما مصطلح الذي يجب أن يختاره؟"
+      },
+      "answer": {
+        "en": "Fault Line.",
+        "ar": "صدع يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "Fault Line is still the best fit once the clue is applied in practice is the correct answer here.",
+        "ar": "صدع يبقى الأنسب عندما يُطبّق الدليل عمليًا هي الإجابة الصحيحة هنا."
+      }
+    }
+  ]
+}

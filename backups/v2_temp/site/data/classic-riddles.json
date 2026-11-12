@@ -1,0 +1,992 @@
+{
+  "slug": "classic-riddles",
+  "title": {
+    "en": "Classic Riddles",
+    "ar": "الألغاز الكلاسيكية"
+  },
+  "description": {
+    "en": "Classic flip-card riddles with everyday objects, clever clues, and a balanced path from easy to very advanced.",
+    "ar": "ألغاز كلاسيكية ببطاقات قابلة للقلب مع أشياء يومية وأدلة ذكية ومسار متوازن من السهل إلى المتقدم جدًا."
+  },
+  "cluster": {
+    "en": "Fun & Family",
+    "ar": "مرح وعائلة"
+  },
+  "cluster_key": "fun",
+  "emoji": "❓",
+  "mode": "riddle",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 13,
+    "hard": 12,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "classic-riddles-001",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "What is it that is strongest before it is tested?",
+        "ar": "يكون أقوى قبل أن يُختبر؟؟"
+      },
+      "answer": {
+        "en": "Promise.",
+        "ar": "وعد."
+      },
+      "explanation": {
+        "en": "Promise works because it satisfies every part of the clue.",
+        "ar": "وعد ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-002",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "What is it that talks all day without using words?",
+        "ar": "تتحدث طوال اليوم من دون كلمات؟ ما الإجابة التي تظهر بعد فك الصورة؟؟"
+      },
+      "answer": {
+        "en": "Clock.",
+        "ar": "ساعة."
+      },
+      "explanation": {
+        "en": "Clock works because it satisfies every part of the clue.",
+        "ar": "ساعة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-003",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "What is it that shows the road without walking it?",
+        "ar": "تُظهر الطريق من دون أن تسلكه؟؟"
+      },
+      "answer": {
+        "en": "Map.",
+        "ar": "خريطة."
+      },
+      "explanation": {
+        "en": "Map works because it satisfies every part of the clue.",
+        "ar": "خريطة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-004",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "What is it that keeps power waiting in a small box?",
+        "ar": "تُبقي الطاقة منتظرة داخل صندوق صغير؟ ما الإجابة التي تظهر بعد فك الصورة؟؟"
+      },
+      "answer": {
+        "en": "Battery.",
+        "ar": "بطارية."
+      },
+      "explanation": {
+        "en": "Battery works because it satisfies every part of the clue.",
+        "ar": "بطارية ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-005",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "What is it that holds a river in a very small prison?",
+        "ar": "تحتجز نهرًا داخل سجن صغير جدًا؟ ما الإجابة التي تظهر بعد فك الصورة؟؟"
+      },
+      "answer": {
+        "en": "Bottle.",
+        "ar": "زجاجة."
+      },
+      "explanation": {
+        "en": "Bottle works because it satisfies every part of the clue.",
+        "ar": "زجاجة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-006",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "What is it that grows shorter while giving away light?",
+        "ar": "تقصر كلما منحت الضوء؟ ما الإجابة التي تظهر بعد فك الصورة؟؟"
+      },
+      "answer": {
+        "en": "Candle.",
+        "ar": "شمعة."
+      },
+      "explanation": {
+        "en": "Candle works because it satisfies every part of the clue.",
+        "ar": "شمعة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-007",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "What is it that opens what you cannot push apart with hands?",
+        "ar": "يفتح ما لا تستطيع يداك تفريقه؟؟"
+      },
+      "answer": {
+        "en": "Key.",
+        "ar": "مفتاح."
+      },
+      "explanation": {
+        "en": "Key works because it satisfies every part of the clue.",
+        "ar": "مفتاح ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-008",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "If Snow is the trap answer, what is the real one: What is it that can fill a room faster than noise?",
+        "ar": "إذا كان ثلج هو الفخ، فما الإجابة الحقيقية: ما الشيء المقصود بهذا الوصف: يمكنه أن يملأ الغرفة أسرع من الضجيج؟"
+      },
+      "answer": {
+        "en": "Silence.",
+        "ar": "صمت هو ما يصمد بعد مقارنته بـ ثلج."
+      },
+      "hint": {
+        "en": "Rule out Snow first.",
+        "ar": "ابدأ باستبعاد ثلج."
+      },
+      "explanation": {
+        "en": "Silence survives the comparison with Snow is the correct answer here.",
+        "ar": "صمت هو ما يصمد بعد مقارنته بـ ثلج هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "classic-riddles-009",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "If Footsteps is the trap answer, what is the real one: What is it that helps you cross by staying still?",
+        "ar": "إذا كان خطوات هو الفخ، فما الإجابة الحقيقية: ما الشيء المقصود بهذا الوصف: يساعدك على العبور لأنه يبقى ثابتًا؟"
+      },
+      "answer": {
+        "en": "Bridge.",
+        "ar": "جسر هو ما يصمد بعد مقارنته بـ خطوات."
+      },
+      "hint": {
+        "en": "Rule out Footsteps first.",
+        "ar": "ابدأ باستبعاد خطوات."
+      },
+      "explanation": {
+        "en": "Bridge survives the comparison with Footsteps is the correct answer here.",
+        "ar": "جسر هو ما يصمد بعد مقارنته بـ خطوات هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "classic-riddles-010",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "They appear behind you as proof that you moved? What fits once the clue is unpacked carefully?",
+        "ar": "تظهر خلفك كدليل على أنك تحركت؟ ما المناسب بعد تفكيك الدليل بعناية؟؟"
+      },
+      "answer": {
+        "en": "Footsteps.",
+        "ar": "خطوات."
+      },
+      "explanation": {
+        "en": "In a practical setting, Footsteps remains the right choice works because it satisfies every part of the clue.",
+        "ar": "خطوات ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-011",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "A sound that answers you without owning a voice? What fits once the clue is unpacked carefully?",
+        "ar": "صوت يجيبك من دون أن يملك صوتًا خاصًا به؟ ما المناسب بعد تفكيك الدليل بعناية؟؟"
+      },
+      "answer": {
+        "en": "Echo.",
+        "ar": "صدى."
+      },
+      "explanation": {
+        "en": "In a practical setting, Echo remains the right choice works because it satisfies every part of the clue.",
+        "ar": "صدى ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-012",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "The more people keep it, the less safe it becomes? What fits once the clue is unpacked carefully?",
+        "ar": "كلما حفظه أشخاص أكثر صار أقل أمانًا؟ ما المناسب بعد تفكيك الدليل بعناية؟؟"
+      },
+      "answer": {
+        "en": "Secret.",
+        "ar": "سر."
+      },
+      "explanation": {
+        "en": "In a practical setting, Secret remains the right choice works because it satisfies every part of the clue.",
+        "ar": "سر ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-013",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "What is it that falls as lace and leaves as water? What fits once the clue is unpacked carefully?",
+        "ar": "ينزل كالدانتيل ويرحل كماء؟ ما المناسب بعد تفكيك الدليل بعناية؟؟"
+      },
+      "answer": {
+        "en": "Snow.",
+        "ar": "ثلج."
+      },
+      "explanation": {
+        "en": "In a practical setting, Snow remains the right choice works because it satisfies every part of the clue.",
+        "ar": "ثلج ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-014",
+      "difficulty": "medium",
+      "mode": "riddle",
+      "question": {
+        "en": "Treat this as a logic riddle, not a guessing game: What is it that falls as lace and leaves as water?",
+        "ar": "تعامل معه كلغز منطقي لا كلعبة تخمين: ما الشيء المقصود بهذا الوصف: ينزل كالدانتيل ويرحل كماء؟"
+      },
+      "answer": {
+        "en": "Snow.",
+        "ar": "ثلج هو المطابقة التطبيقية الأدق هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "Snow is the more precise applied match here is the correct answer here.",
+        "ar": "ثلج هو المطابقة التطبيقية الأدق هنا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "classic-riddles-015",
+      "difficulty": "medium",
+      "mode": "riddle",
+      "question": {
+        "en": "A sharper reading rules out Map. What is it that repeats your face without borrowing your mind? What remains?",
+        "ar": "تستبعد القراءة الأدق خريطة. ما الشيء المقصود بهذا الوصف: يعيد وجهك من دون أن يستعير عقلك؟ ما الذي يبقى؟"
+      },
+      "answer": {
+        "en": "Mirror.",
+        "ar": "مرآة."
+      },
+      "hint": {
+        "en": "Rule out Map first.",
+        "ar": "ابدأ باستبعاد خريطة."
+      },
+      "explanation": {
+        "en": "Mirror is the stronger answer once Map is tested against the clue is the correct answer here.",
+        "ar": "مرآة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "classic-riddles-016",
+      "difficulty": "medium",
+      "mode": "riddle",
+      "question": {
+        "en": "This clue points to what: What is it that follows you in light but disappears in darkness? What fits once the clue is unpacked carefully?",
+        "ar": "إلى ماذا يشير هذا الدليل: يتبعك في الضوء ويختفي في الظلام؟ ما المناسب بعد تفكيك الدليل بعناية؟؟"
+      },
+      "answer": {
+        "en": "Shadow.",
+        "ar": "ظل."
+      },
+      "explanation": {
+        "en": "In a practical setting, Shadow remains the right choice works because it satisfies every part of the clue.",
+        "ar": "ظل ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What can you hear but never touch?",
+        "ar": "What can you hear but never touch?"
+      },
+      "answer": {
+        "en": "A sound",
+        "ar": "A sound"
+      },
+      "explanation": {
+        "en": "The answer is A sound.",
+        "ar": "The answer is A sound."
+      },
+      "subcategory": {
+        "en": "Wordplay",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What can be caught but never thrown?",
+        "ar": "What can be caught but never thrown?"
+      },
+      "answer": {
+        "en": "A cold",
+        "ar": "A cold"
+      },
+      "explanation": {
+        "en": "The answer is A cold.",
+        "ar": "The answer is A cold."
+      },
+      "subcategory": {
+        "en": "Wordplay",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "What gets sharper the more you use it?",
+        "ar": "What gets sharper the more you use it?"
+      },
+      "answer": {
+        "en": "Your mind",
+        "ar": "Your mind"
+      },
+      "explanation": {
+        "en": "The answer is Your mind.",
+        "ar": "The answer is Your mind."
+      },
+      "subcategory": {
+        "en": "Wordplay",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-020",
+      "difficulty": "medium",
+      "question": {
+        "en": "What grows shorter while giving light?",
+        "ar": "What grows shorter while giving light?"
+      },
+      "answer": {
+        "en": "A candle",
+        "ar": "A candle"
+      },
+      "explanation": {
+        "en": "The answer is A candle.",
+        "ar": "The answer is A candle."
+      },
+      "subcategory": {
+        "en": "Wordplay",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-021",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is easy to lift but hard to throw?",
+        "ar": "What is easy to lift but hard to throw?"
+      },
+      "answer": {
+        "en": "A feather",
+        "ar": "A feather"
+      },
+      "explanation": {
+        "en": "The answer is A feather.",
+        "ar": "The answer is A feather."
+      },
+      "subcategory": {
+        "en": "Wordplay",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-022",
+      "difficulty": "medium",
+      "question": {
+        "en": "What can open a lock but cannot turn a key?",
+        "ar": "What can open a lock but cannot turn a key?"
+      },
+      "answer": {
+        "en": "The correct code",
+        "ar": "The correct code"
+      },
+      "explanation": {
+        "en": "The answer is The correct code.",
+        "ar": "The answer is The correct code."
+      },
+      "subcategory": {
+        "en": "Wordplay",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-023",
+      "difficulty": "medium",
+      "question": {
+        "en": "What has a face and two hands but no arms or legs?",
+        "ar": "What has a face and two hands but no arms or legs?"
+      },
+      "answer": {
+        "en": "A clock",
+        "ar": "A clock"
+      },
+      "explanation": {
+        "en": "The answer is A clock.",
+        "ar": "The answer is A clock."
+      },
+      "subcategory": {
+        "en": "Wordplay",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-024",
+      "difficulty": "medium",
+      "question": {
+        "en": "What can hold water even though it is full of holes?",
+        "ar": "What can hold water even though it is full of holes?"
+      },
+      "answer": {
+        "en": "A sponge",
+        "ar": "A sponge"
+      },
+      "explanation": {
+        "en": "The answer is A sponge.",
+        "ar": "The answer is A sponge."
+      },
+      "subcategory": {
+        "en": "Wordplay",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-025",
+      "difficulty": "medium",
+      "question": {
+        "en": "What can you keep only after giving it to someone else?",
+        "ar": "What can you keep only after giving it to someone else?"
+      },
+      "answer": {
+        "en": "Your word",
+        "ar": "Your word"
+      },
+      "explanation": {
+        "en": "The answer is Your word.",
+        "ar": "The answer is Your word."
+      },
+      "subcategory": {
+        "en": "Wordplay",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-026",
+      "difficulty": "medium",
+      "question": {
+        "en": "I speak without a mouth and answer without ears. What am I?",
+        "ar": "I speak without a mouth and answer without ears. What am I?"
+      },
+      "answer": {
+        "en": "An echo",
+        "ar": "An echo"
+      },
+      "explanation": {
+        "en": "The answer is An echo.",
+        "ar": "The answer is An echo."
+      },
+      "subcategory": {
+        "en": "Wordplay",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-027",
+      "difficulty": "hard",
+      "mode": "riddle",
+      "question": {
+        "en": "Which single answer makes this clue work: What is it that helps you cross by staying still? What fits once the clue is unpacked carefully?",
+        "ar": "أي جواب واحد يجعل هذا الدليل منطقيًا: يساعدك على العبور لأنه يبقى ثابتًا؟ ما المناسب بعد تفكيك الدليل بعناية؟؟"
+      },
+      "answer": {
+        "en": "Bridge.",
+        "ar": "جسر."
+      },
+      "explanation": {
+        "en": "In a practical setting, Bridge remains the right choice works because it satisfies every part of the clue.",
+        "ar": "جسر ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-028",
+      "difficulty": "hard",
+      "mode": "riddle",
+      "question": {
+        "en": "Which single answer makes this clue work: What is it that can fill a room faster than noise? What fits once the clue is unpacked carefully?",
+        "ar": "أي جواب واحد يجعل هذا الدليل منطقيًا: يمكنه أن يملأ الغرفة أسرع من الضجيج؟ ما المناسب بعد تفكيك الدليل بعناية؟؟"
+      },
+      "answer": {
+        "en": "Silence.",
+        "ar": "صمت."
+      },
+      "explanation": {
+        "en": "In a practical setting, Silence remains the right choice works because it satisfies every part of the clue.",
+        "ar": "صمت ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "classic-riddles-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What holds a river in a small prison?",
+        "ar": "What holds a river in a small prison?"
+      },
+      "answer": {
+        "en": "A bottle",
+        "ar": "A bottle"
+      },
+      "explanation": {
+        "en": "The answer is A bottle.",
+        "ar": "The answer is A bottle."
+      },
+      "subcategory": {
+        "en": "Lateral thinking",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What can be opened without being touched?",
+        "ar": "What can be opened without being touched?"
+      },
+      "answer": {
+        "en": "An opportunity",
+        "ar": "An opportunity"
+      },
+      "explanation": {
+        "en": "The answer is An opportunity.",
+        "ar": "The answer is An opportunity."
+      },
+      "subcategory": {
+        "en": "Lateral thinking",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What disappears as soon as you say its name?",
+        "ar": "What disappears as soon as you say its name?"
+      },
+      "answer": {
+        "en": "Silence",
+        "ar": "Silence"
+      },
+      "explanation": {
+        "en": "The answer is Silence.",
+        "ar": "The answer is Silence."
+      },
+      "subcategory": {
+        "en": "Lateral thinking",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What can stand still and still help you cross?",
+        "ar": "What can stand still and still help you cross?"
+      },
+      "answer": {
+        "en": "A bridge",
+        "ar": "A bridge"
+      },
+      "explanation": {
+        "en": "The answer is A bridge.",
+        "ar": "The answer is A bridge."
+      },
+      "subcategory": {
+        "en": "Lateral thinking",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "What can arrive every day but never stay for long?",
+        "ar": "What can arrive every day but never stay for long?"
+      },
+      "answer": {
+        "en": "Tomorrow",
+        "ar": "Tomorrow"
+      },
+      "explanation": {
+        "en": "The answer is Tomorrow.",
+        "ar": "The answer is Tomorrow."
+      },
+      "subcategory": {
+        "en": "Lateral thinking",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "I can be cracked, made, told, and played. What am I?",
+        "ar": "I can be cracked, made, told, and played. What am I?"
+      },
+      "answer": {
+        "en": "A joke",
+        "ar": "A joke"
+      },
+      "explanation": {
+        "en": "The answer is A joke.",
+        "ar": "The answer is A joke."
+      },
+      "subcategory": {
+        "en": "Lateral thinking",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-035",
+      "difficulty": "hard",
+      "question": {
+        "en": "What can show you where to go without moving itself?",
+        "ar": "What can show you where to go without moving itself?"
+      },
+      "answer": {
+        "en": "A sign",
+        "ar": "A sign"
+      },
+      "explanation": {
+        "en": "The answer is A sign.",
+        "ar": "The answer is A sign."
+      },
+      "subcategory": {
+        "en": "Lateral thinking",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-036",
+      "difficulty": "hard",
+      "question": {
+        "en": "What can be shared endlessly without getting smaller?",
+        "ar": "What can be shared endlessly without getting smaller?"
+      },
+      "answer": {
+        "en": "An idea",
+        "ar": "An idea"
+      },
+      "explanation": {
+        "en": "The answer is An idea.",
+        "ar": "The answer is An idea."
+      },
+      "subcategory": {
+        "en": "Lateral thinking",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-037",
+      "difficulty": "hard",
+      "question": {
+        "en": "The more people know me, the less safe I am. What am I?",
+        "ar": "The more people know me, the less safe I am. What am I?"
+      },
+      "answer": {
+        "en": "A secret",
+        "ar": "A secret"
+      },
+      "explanation": {
+        "en": "The answer is A secret.",
+        "ar": "The answer is A secret."
+      },
+      "subcategory": {
+        "en": "Lateral thinking",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-038",
+      "difficulty": "hard",
+      "question": {
+        "en": "I am bought by the yard and worn by the foot. What am I?",
+        "ar": "I am bought by the yard and worn by the foot. What am I?"
+      },
+      "answer": {
+        "en": "A carpet",
+        "ar": "A carpet"
+      },
+      "explanation": {
+        "en": "The answer is A carpet.",
+        "ar": "The answer is A carpet."
+      },
+      "subcategory": {
+        "en": "Lateral thinking",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-039",
+      "difficulty": "very-advanced",
+      "mode": "riddle",
+      "question": {
+        "en": "Think laterally: Treat this as a logic riddle, not a guessing game: What is it that helps you cross by staying still?",
+        "ar": "فكّر بصورة جانبية: تعامل معه كلغز منطقي لا كلعبة تخمين: ما الشيء المقصود بهذا الوصف: يساعدك على العبور لأنه يبقى ثابتًا؟"
+      },
+      "answer": {
+        "en": "Bridge.",
+        "ar": "جسر هو المطابقة التطبيقية الأدق هنا."
+      },
+      "hint": {
+        "en": "The obvious first answer is designed to trap you.",
+        "ar": "الإجابة الأولى التي تبدو واضحة صُممت لتوقعك في الفخ."
+      },
+      "explanation": {
+        "en": "Bridge is the more precise applied match here is the correct answer here.",
+        "ar": "جسر هو المطابقة التطبيقية الأدق هنا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "classic-riddles-040",
+      "difficulty": "very-advanced",
+      "mode": "riddle",
+      "question": {
+        "en": "Think laterally: Treat this as a logic riddle, not a guessing game: What is it that can fill a room faster than noise?",
+        "ar": "فكّر بصورة جانبية: تعامل معه كلغز منطقي لا كلعبة تخمين: ما الشيء المقصود بهذا الوصف: يمكنه أن يملأ الغرفة أسرع من الضجيج؟"
+      },
+      "answer": {
+        "en": "Silence.",
+        "ar": "صمت هو المطابقة التطبيقية الأدق هنا."
+      },
+      "hint": {
+        "en": "The obvious first answer is designed to trap you.",
+        "ar": "الإجابة الأولى التي تبدو واضحة صُممت لتوقعك في الفخ."
+      },
+      "explanation": {
+        "en": "Silence is the more precise applied match here is the correct answer here.",
+        "ar": "صمت هو المطابقة التطبيقية الأدق هنا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "classic-riddles-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What can guide a life even though it has no map?",
+        "ar": "What can guide a life even though it has no map?"
+      },
+      "answer": {
+        "en": "A principle",
+        "ar": "A principle"
+      },
+      "explanation": {
+        "en": "The answer is A principle.",
+        "ar": "The answer is A principle."
+      },
+      "subcategory": {
+        "en": "Abstract riddles",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What can be perfectly clear and still hide the truth?",
+        "ar": "What can be perfectly clear and still hide the truth?"
+      },
+      "answer": {
+        "en": "A misleading answer",
+        "ar": "A misleading answer"
+      },
+      "explanation": {
+        "en": "The answer is A misleading answer.",
+        "ar": "The answer is A misleading answer."
+      },
+      "subcategory": {
+        "en": "Abstract riddles",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What can outlast stone when people choose to remember it?",
+        "ar": "What can outlast stone when people choose to remember it?"
+      },
+      "answer": {
+        "en": "A legacy",
+        "ar": "A legacy"
+      },
+      "explanation": {
+        "en": "The answer is A legacy.",
+        "ar": "The answer is A legacy."
+      },
+      "subcategory": {
+        "en": "Abstract riddles",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-044",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What can trap you without walls and free you without a key?",
+        "ar": "What can trap you without walls and free you without a key?"
+      },
+      "answer": {
+        "en": "A belief",
+        "ar": "A belief"
+      },
+      "explanation": {
+        "en": "The answer is A belief.",
+        "ar": "The answer is A belief."
+      },
+      "subcategory": {
+        "en": "Abstract riddles",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-045",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What can be carried in silence yet heard across generations?",
+        "ar": "What can be carried in silence yet heard across generations?"
+      },
+      "answer": {
+        "en": "A story",
+        "ar": "A story"
+      },
+      "explanation": {
+        "en": "The answer is A story.",
+        "ar": "The answer is A story."
+      },
+      "subcategory": {
+        "en": "Abstract riddles",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-046",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What becomes more valuable the more carefully it is limited?",
+        "ar": "What becomes more valuable the more carefully it is limited?"
+      },
+      "answer": {
+        "en": "Attention",
+        "ar": "Attention"
+      },
+      "explanation": {
+        "en": "The answer is Attention.",
+        "ar": "The answer is Attention."
+      },
+      "subcategory": {
+        "en": "Abstract riddles",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-047",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What can make a crowd move without touching a single person?",
+        "ar": "What can make a crowd move without touching a single person?"
+      },
+      "answer": {
+        "en": "A rumor",
+        "ar": "A rumor"
+      },
+      "explanation": {
+        "en": "The answer is A rumor.",
+        "ar": "The answer is A rumor."
+      },
+      "subcategory": {
+        "en": "Abstract riddles",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-048",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What can connect two people instantly even when they never meet?",
+        "ar": "What can connect two people instantly even when they never meet?"
+      },
+      "answer": {
+        "en": "A shared idea",
+        "ar": "A shared idea"
+      },
+      "explanation": {
+        "en": "The answer is A shared idea.",
+        "ar": "The answer is A shared idea."
+      },
+      "subcategory": {
+        "en": "Abstract riddles",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-049",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "I am not alive, yet I can grow. I do not breathe, yet I need air. What am I?",
+        "ar": "I am not alive, yet I can grow. I do not breathe, yet I need air. What am I?"
+      },
+      "answer": {
+        "en": "Fire",
+        "ar": "Fire"
+      },
+      "explanation": {
+        "en": "The answer is Fire.",
+        "ar": "The answer is Fire."
+      },
+      "subcategory": {
+        "en": "Abstract riddles",
+        "ar": ""
+      }
+    },
+    {
+      "id": "classic-riddles-050",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What can be measured but not seen, spent but not saved, and missed only after it is gone?",
+        "ar": "What can be measured but not seen, spent but not saved, and missed only after it is gone?"
+      },
+      "answer": {
+        "en": "Time",
+        "ar": "Time"
+      },
+      "explanation": {
+        "en": "The answer is Time.",
+        "ar": "The answer is Time."
+      },
+      "subcategory": {
+        "en": "Abstract riddles",
+        "ar": ""
+      }
+    }
+  ]
+}

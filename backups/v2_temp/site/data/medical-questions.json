@@ -1,0 +1,1084 @@
+{
+  "slug": "medical-questions",
+  "title": {
+    "en": "Medical",
+    "ar": "الطب"
+  },
+  "description": {
+    "en": "Adult-level medical knowledge focused on general practice, core clinical reasoning, and topics any well-trained doctor should recognize.",
+    "ar": "معرفة طبية بمستوى الكبار تركّز على الطب العام والاستدلال السريري الأساسي والموضوعات التي يفترض بأي طبيب متمكن أن يعرفها."
+  },
+  "cluster": {
+    "en": "Academic",
+    "ar": "أكاديمي"
+  },
+  "cluster_key": "academics",
+  "emoji": "🩺",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 14,
+    "medium": 13,
+    "hard": 15,
+    "very-advanced": 8
+  },
+  "subcategories": [
+    {
+      "en": "Life Science Basics",
+      "ar": "أساسيات علوم الحياة"
+    },
+    {
+      "en": "Clinical Medicines",
+      "ar": "الأدوية السريرية"
+    },
+    {
+      "en": "Clinical Specialties",
+      "ar": "التخصصات السريرية"
+    },
+    {
+      "en": "Emergency Basics",
+      "ar": "أساسيات الطوارئ"
+    },
+    {
+      "en": "Clinical Reasoning",
+      "ar": "الاستدلال السريري"
+    },
+    {
+      "en": "Clinical Safety",
+      "ar": "السلامة السريرية"
+    },
+    {
+      "en": "Population Health",
+      "ar": "صحة المجتمع"
+    }
+  ],
+  "cards": [
+    {
+      "id": "medical-questions-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a unit of inherited information?",
+        "ar": "ما المصطلح الذي نطلقه على وحدة من المعلومات الوراثية؟؟"
+      },
+      "answer": {
+        "en": "Gene.",
+        "ar": "جين."
+      },
+      "explanation": {
+        "en": "Gene is a unit of inherited information.",
+        "ar": "جين هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "medical-questions-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call two or more atoms joined together?",
+        "ar": "ما المصطلح الذي نطلقه على ذرتان أو أكثر مرتبطتان معًا؟؟"
+      },
+      "answer": {
+        "en": "Molecule.",
+        "ar": "جزيء."
+      },
+      "explanation": {
+        "en": "Molecule is the best match for the clue.",
+        "ar": "جزيء هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "medical-questions-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the amount of medicine to take at one time?",
+        "ar": "ما المصطلح الذي نطلقه على كمية الدواء التي تؤخذ في مرة واحدة؟؟"
+      },
+      "answer": {
+        "en": "Dosage.",
+        "ar": "جرعة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Dosage is the amount of medicine to take at one time.",
+        "ar": "جرعة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "medical-questions-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the specialty focused on the heart and blood vessels?",
+        "ar": "ما المصطلح الذي نطلقه على التخصص الذي يركز على القلب والأوعية الدموية. ما أدق مصطلح طبي أو مفهوم سريري هنا؟؟"
+      },
+      "answer": {
+        "en": "Cardiology.",
+        "ar": "طب القلب أدق هنا من خلية."
+      },
+      "explanation": {
+        "en": "Cardiology is the specialty focused on the heart and blood vessels.",
+        "ar": "طب القلب أدق هنا من خلية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "medical-questions-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a medicine used against certain bacterial infections?",
+        "ar": "ما المصطلح الذي نطلقه على دواء يستخدم ضد بعض العدوى البكتيرية؟؟"
+      },
+      "answer": {
+        "en": "Antibiotic.",
+        "ar": "مضاد حيوي يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Antibiotic is a medicine used against certain bacterial infections.",
+        "ar": "مضاد حيوي يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "medical-questions-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the process of prioritizing patients by urgency of care?",
+        "ar": "ما المصطلح الذي نطلقه على عملية ترتيب المرضى حسب أولوية الرعاية. ما أدق مصطلح طبي أو مفهوم سريري هنا؟؟"
+      },
+      "answer": {
+        "en": "Triage.",
+        "ar": "فرز الحالات."
+      },
+      "explanation": {
+        "en": "Triage is the process of prioritizing patients by urgency of care.",
+        "ar": "فرز الحالات هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "medical-questions-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a reason a treatment should not be used in a given patient?",
+        "ar": "ما المصطلح الذي نطلقه على سبب يمنع استخدام علاج معين لمريض محدد؟؟"
+      },
+      "answer": {
+        "en": "Contraindication.",
+        "ar": "مانع استعمال."
+      },
+      "explanation": {
+        "en": "Contraindication is a reason a treatment should not be used in a given patient.",
+        "ar": "مانع استعمال هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "medical-questions-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the identification of a disease based on signs, symptoms, and tests?",
+        "ar": "ما المصطلح الذي نطلقه على تحديد المرض بالاعتماد على العلامات والأعراض والفحوصات؟؟"
+      },
+      "answer": {
+        "en": "Diagnosis.",
+        "ar": "تشخيص يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Diagnosis is the identification of a disease based on signs, symptoms, and tests.",
+        "ar": "تشخيص يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "medical-questions-009",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a preparation that trains the immune system??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مستحضر يدرّب جهاز المناعة؟"
+      },
+      "answer": {
+        "en": "Vaccine",
+        "ar": "تُدخل صياغة السؤال لقاح وتستبعد جين"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Vaccine.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال لقاح وتستبعد جين."
+      },
+      "subcategory": {
+        "en": "Clinical Medicines",
+        "ar": "الأدوية السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-010",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for an additional effect beyond the main intended effect??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تأثير إضافي يتجاوز الأثر المقصود الأساسي؟"
+      },
+      "answer": {
+        "en": "Side Effect",
+        "ar": "أثر جانبي"
+      },
+      "explanation": {
+        "en": "Side Effect.",
+        "ar": "أثر جانبي."
+      },
+      "subcategory": {
+        "en": "Clinical Medicines",
+        "ar": "الأدوية السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the field focused on protecting health at the population level??",
+        "ar": "ما المصطلح الذي يعني المجال الذي يركز على حماية الصحة على مستوى السكان؟"
+      },
+      "answer": {
+        "en": "Public Health",
+        "ar": "الصحة العامة"
+      },
+      "explanation": {
+        "en": "Public Health.",
+        "ar": "الصحة العامة."
+      },
+      "subcategory": {
+        "en": "Population Health",
+        "ar": "صحة المجتمع"
+      }
+    },
+    {
+      "id": "medical-questions-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the process of prioritizing patients by urgency of care??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عملية ترتيب المرضى حسب أولوية الرعاية؟"
+      },
+      "answer": {
+        "en": "Triage is the precise analytical fit after excluding Dosage",
+        "ar": "فرز الحالات هو المطابقة التحليلية الدقيقة بعد استبعاد جرعة"
+      },
+      "explanation": {
+        "en": "Triage is the precise analytical fit after excluding Dosage.",
+        "ar": "فرز الحالات هو المطابقة التحليلية الدقيقة بعد استبعاد جرعة."
+      },
+      "subcategory": {
+        "en": "Emergency Basics",
+        "ar": "أساسيات الطوارئ"
+      }
+    },
+    {
+      "id": "medical-questions-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call In a more rigorous clinical reasoning, broad umbrella terms are not enough. The key clue is a tool used to see what is too small for the eye?",
+        "ar": "ما المصطلح الذي نطلقه على أداة لرؤية ما هو أصغر من أن تراه العين. ما مصطلح طبي أو مفهوم سريري الذي يحسم السؤال؟؟"
+      },
+      "answer": {
+        "en": "Microscope.",
+        "ar": "مجهر أدق هنا من جزيء."
+      },
+      "explanation": {
+        "en": "Microscope is the best match for the clue.",
+        "ar": "مجهر أدق هنا من جزيء هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "medical-questions-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تعليمات طبية رسمية لدواء ما؟"
+      },
+      "answer": {
+        "en": "Prescription",
+        "ar": "وصفة طبية"
+      },
+      "explanation": {
+        "en": "Prescription.",
+        "ar": "وصفة طبية."
+      },
+      "subcategory": {
+        "en": "Clinical Medicines",
+        "ar": "الأدوية السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which medical term matches this description: carrying signals in the nervous system?",
+        "ar": "ما المصطلح الذي يعني خلية متخصصة في نقل الإشارات في الجهاز العصبي؟"
+      },
+      "answer": {
+        "en": "Neuron",
+        "ar": "عصبون"
+      },
+      "explanation": {
+        "en": "Neuron.",
+        "ar": "عصبون."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Gene is too broad. Which precise answer remains for a formal medical instruction for a medicine?",
+        "ar": "عند القراءة الأدق يكون جين واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: تعليمات طبية رسمية لدواء ما؟"
+      },
+      "answer": {
+        "en": "Prescription remains correct after close alternatives such as Gene are rejected.",
+        "ar": "وصفة طبية يبقى صحيحًا بعد رفض البدائل القريبة مثل جين."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Prescription remains correct after close alternatives such as Gene are rejected is the correct answer here.",
+        "ar": "وصفة طبية يبقى صحيحًا بعد رفض البدائل القريبة مثل جين هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Clinical Medicines",
+        "ar": "الأدوية السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-017",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Cardiology: the basic unit of life?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد طب القلب: الوحدة الأساسية للحياة؟"
+      },
+      "answer": {
+        "en": "Cell.",
+        "ar": "خلية."
+      },
+      "hint": {
+        "en": "Rule out Cardiology first.",
+        "ar": "ابدأ باستبعاد طب القلب."
+      },
+      "explanation": {
+        "en": "Cell is the stronger answer once Cardiology is tested against the clue is the correct answer here.",
+        "ar": "خلية هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-018",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Side Effect, what is the strongest remaining answer for the basic unit of life?",
+        "ar": "إذا استبعدت الاحتمال القريب أثر جانبي، فما أقوى إجابة تبقى لهذا الوصف: الوحدة الأساسية للحياة؟"
+      },
+      "answer": {
+        "en": "Cell.",
+        "ar": "خلية هو ما يصمد بعد مقارنته بـ أثر جانبي."
+      },
+      "hint": {
+        "en": "Rule out Side Effect first.",
+        "ar": "ابدأ باستبعاد أثر جانبي."
+      },
+      "explanation": {
+        "en": "Cell survives the comparison with Side Effect is the correct answer here.",
+        "ar": "خلية هو ما يصمد بعد مقارنته بـ أثر جانبي هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is a formal medical instruction for a medicine. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: تعليمات طبية رسمية لدواء ما. ما مصطلح طبي أو مفهوم سريري الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Prescription.",
+        "ar": "وصفة طبية أدق هنا من جرعة."
+      },
+      "explanation": {
+        "en": "Prescription is the term a careful student should recall from that description.",
+        "ar": "وصفة طبية أدق هنا من جرعة هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "medical-questions-020",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the correct term here. What is the term?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: طالب يصف الفكرة التالية: تشير حالة واقعية إلى التخصص الذي يركز على القلب والأوعية الدموية. ما المصطلح الصحيح هنا. ما أنسب مصطلح طبي أو مفهوم سريري؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Cardiology.",
+        "ar": "طب القلب"
+      },
+      "explanation": {
+        "en": "In a practical setting, Cardiology remains the right choice is the term a careful student should recall from that description.",
+        "ar": "طب القلب هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "medical-questions-021",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which medical term matches this description: If you eliminate the near-miss Antibiotic, what is the strongest remaining answer for Name the precise scientific term for a tool used to see what is too small for the eye??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أداة لرؤية ما هو أصغر من أن تراه العين؟"
+      },
+      "answer": {
+        "en": "Microscope.",
+        "ar": "مجهر هو ما يصمد بعد مقارنته بـ مضاد حيوي"
+      },
+      "explanation": {
+        "en": "Microscope survives the comparison with Antibiotic.",
+        "ar": "مجهر هو ما يصمد بعد مقارنته بـ مضاد حيوي."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-022",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: Use the exact clinical reasoning answer, not a loose everyday word. The key clue is a real-world case points to the specialty focused on the heart and blood vessels. What is the correct term here. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: تشير حالة واقعية إلى التخصص الذي يركز على القلب والأوعية الدموية. ما المصطلح الصحيح هنا. ما أنسب مصطلح طبي أو مفهوم سريري؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Cardiology.",
+        "ar": "طب القلب."
+      },
+      "explanation": {
+        "en": "In a practical setting, Cardiology remains the right choice is the term a careful student should recall from that description.",
+        "ar": "طب القلب هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "medical-questions-023",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A real-world case points to a unit of inherited information. What is the correct term here?",
+        "ar": "تشير حالة واقعية إلى وحدة من المعلومات الوراثية. ما المصطلح الصحيح هنا؟"
+      },
+      "answer": {
+        "en": "In a practical setting, Gene remains the right choice (Medical).",
+        "ar": "جين (Medical)."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, Gene remains the right choice is the correct answer here.",
+        "ar": "جين هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-024",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A real-world case points to two or more atoms joined together. What is the correct term here?",
+        "ar": "تشير حالة واقعية إلى ذرتان أو أكثر مرتبطتان معًا. ما المصطلح الصحيح هنا؟"
+      },
+      "answer": {
+        "en": "In a practical setting, Molecule remains the right choice (Medical).",
+        "ar": "جزيء (Medical)."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, Molecule remains the right choice is the correct answer here.",
+        "ar": "جزيء هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-025",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which answer fits this practical description better than a vague everyday label: the basic unit of life?",
+        "ar": "أي إجابة تناسب هذا الوصف العملي أكثر من تسمية عامة فضفاضة: الوحدة الأساسية للحياة؟"
+      },
+      "answer": {
+        "en": "Cell is the more precise applied match here (Medical).",
+        "ar": "خلية هو المطابقة التطبيقية الأدق هنا (Medical)."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "Cell is the more precise applied match here is the correct answer here.",
+        "ar": "خلية هو المطابقة التطبيقية الأدق هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-026",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A learner hears this in class inside a training workshop: the basic unit of life. Which term should they choose?",
+        "ar": "يسمع متعلم هذا الوصف داخل ورشة تدريبية: الوحدة الأساسية للحياة. ما مصطلح الذي يجب أن يختاره؟"
+      },
+      "answer": {
+        "en": "Cell.",
+        "ar": "خلية يبقى الأنسب عندما يُطبّق الدليل عمليًا (Medical)."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "Cell is still the best fit once the clue is applied in practice is the correct answer here.",
+        "ar": "خلية يبقى الأنسب عندما يُطبّق الدليل عمليًا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which medical term or clinical concept best fits?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون مانع استعمال واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: التخصص الذي يركز على القلب والأوعية الدموية. ما أدق مصطلح طبي أو مفهوم سريري هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Cardiology",
+        "ar": "طب القلب"
+      },
+      "explanation": {
+        "en": "Cardiology.",
+        "ar": "طب القلب."
+      },
+      "subcategory": {
+        "en": "Clinical Specialties",
+        "ar": "التخصصات السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which medical term or clinical concept should you choose?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح طبي لـ المجال الذي يركز على حماية الصحة على مستوى السكان؟"
+      },
+      "answer": {
+        "en": "Public Health",
+        "ar": "الصحة العامة"
+      },
+      "explanation": {
+        "en": "Public Health.",
+        "ar": "الصحة العامة."
+      },
+      "subcategory": {
+        "en": "Population Health",
+        "ar": "صحة المجتمع"
+      }
+    },
+    {
+      "id": "medical-questions-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Neuron from Public Health??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين عصبون والصحة العامة؟"
+      },
+      "answer": {
+        "en": "Neuron",
+        "ar": "تُدخل صياغة السؤال عصبون وتستبعد الصحة العامة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Neuron.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال عصبون وتستبعد الصحة العامة."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Cardiology from Side Effect??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين طب القلب وأثر جانبي؟"
+      },
+      "answer": {
+        "en": "Cardiology",
+        "ar": "تُدخل صياغة السؤال طب القلب وتستبعد أثر جانبي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Cardiology.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال طب القلب وتستبعد أثر جانبي."
+      },
+      "subcategory": {
+        "en": "Clinical Specialties",
+        "ar": "التخصصات السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Contraindication from Diagnosis??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين؟"
+      },
+      "answer": {
+        "en": "Contraindication",
+        "ar": "تُدخل صياغة السؤال مانع استعمال وتستبعد تشخيص"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Contraindication.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال مانع استعمال وتستبعد تشخيص."
+      },
+      "subcategory": {
+        "en": "Clinical Safety",
+        "ar": "السلامة السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Public Health from Contraindication??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين الصحة العامة ومانع استعمال؟"
+      },
+      "answer": {
+        "en": "Public Health",
+        "ar": "تُدخل صياغة السؤال الصحة العامة وتستبعد مانع استعمال"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Public Health.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال الصحة العامة وتستبعد مانع استعمال."
+      },
+      "subcategory": {
+        "en": "Population Health",
+        "ar": "صحة المجتمع"
+      }
+    },
+    {
+      "id": "medical-questions-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Neuron in this medical term??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من جرعة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Neuron",
+        "ar": "يترك التمييز الدقيق عصبون"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Neuron.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق عصبون."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Microscope in this medical term??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من مضاد حيوي، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Microscope",
+        "ar": "يترك التمييز الدقيق مجهر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Microscope.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق مجهر."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-035",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue sounds close to Microscope, but it is narrower than that. Which answer is correct: a formal medical instruction for a medicine?",
+        "ar": "يبدو هذا الدليل قريبًا من مجهر، لكنه أضيق منه. ما الإجابة الصحيحة: تعليمات طبية رسمية لدواء ما؟"
+      },
+      "answer": {
+        "en": "Prescription.",
+        "ar": "يترك التمييز الدقيق وصفة طبية لا مجهر."
+      },
+      "hint": {
+        "en": "Rule out Microscope first.",
+        "ar": "ابدأ باستبعاد مجهر."
+      },
+      "explanation": {
+        "en": "Prescription, not Microscope is the correct answer here.",
+        "ar": "يترك التمييز الدقيق وصفة طبية لا مجهر هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Clinical Medicines",
+        "ar": "الأدوية السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-036",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Contraindication in this medical term??",
+        "ar": "ما المصطلح الذي يعني سبب يمنع استخدام علاج معين لمريض محدد؟"
+      },
+      "answer": {
+        "en": "Contraindication",
+        "ar": "مانع استعمال يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Contraindication.",
+        "ar": "يشير الدليل بشكل مباشر إلى مانع استعمال يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "Clinical Safety",
+        "ar": "السلامة السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-037",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Molecule??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح طبي لـ سبب يمنع استخدام علاج معين لمريض محدد؟"
+      },
+      "answer": {
+        "en": "Contraindication",
+        "ar": "مانع استعمال"
+      },
+      "explanation": {
+        "en": "Contraindication.",
+        "ar": "مانع استعمال."
+      },
+      "subcategory": {
+        "en": "Clinical Safety",
+        "ar": "السلامة السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-038",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a sharper analysis rules out Molecule?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يستبعد التحليل الأشد جزيء؟"
+      },
+      "answer": {
+        "en": "Cardiology is the surviving precise answer when Molecule is ruled out",
+        "ar": "طب القلب هو الجواب الدقيق المتبقي عند استبعاد جزيء"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Cardiology is the surviving precise answer when Molecule is ruled out.",
+        "ar": "يشير الدليل بشكل مباشر إلى طب القلب هو الجواب الدقيق المتبقي عند استبعاد جزيء."
+      },
+      "subcategory": {
+        "en": "Clinical Specialties",
+        "ar": "التخصصات السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which medical term or clinical concept is the strongest answer?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عملية ترتيب المرضى حسب أولوية الرعاية؟"
+      },
+      "answer": {
+        "en": "Triage",
+        "ar": "فرز الحالات"
+      },
+      "explanation": {
+        "en": "Triage is the surviving precise answer when Prescription is ruled out.",
+        "ar": "فرز الحالات هو الجواب الدقيق المتبقي عند استبعاد وصفة طبية."
+      },
+      "subcategory": {
+        "en": "Emergency Basics",
+        "ar": "أساسيات الطوارئ"
+      }
+    },
+    {
+      "id": "medical-questions-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the basic unit of life. Which medical term or clinical concept is the strongest answer?",
+        "ar": "ما المصطلح الذي يعني الوحدة الأساسية للحياة؟"
+      },
+      "answer": {
+        "en": "Cell (Medical)",
+        "ar": "خلية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Cell (Medical).",
+        "ar": "يشير الدليل بشكل مباشر إلى خلية."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which medical term matches this description: if the wording is tested at professional depth,??",
+        "ar": "ما المصطلح الذي يعني سبب يمنع استخدام علاج معين لمريض محدد؟"
+      },
+      "answer": {
+        "en": "Contraindication is the precise analytical fit after excluding Prescription",
+        "ar": "مانع استعمال هو المطابقة التحليلية الدقيقة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Contraindication is the precise analytical fit after excluding Prescription.",
+        "ar": "يشير الدليل بشكل مباشر إلى مانع استعمال هو المطابقة التحليلية الدقيقة."
+      },
+      "subcategory": {
+        "en": "Clinical Safety",
+        "ar": "السلامة السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which medical term matches this description: carrying signals in the nervous system. Which medical term or clinical concept is most precise?",
+        "ar": "ما المصطلح الذي يعني خلية متخصصة في نقل الإشارات في الجهاز العصبي؟"
+      },
+      "answer": {
+        "en": "Neuron (Medical)",
+        "ar": "عصبون"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Neuron (Medical).",
+        "ar": "يشير الدليل بشكل مباشر إلى عصبون."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Prescription??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح طبي لـ المجال الذي يركز على حماية الصحة على مستوى السكان؟"
+      },
+      "answer": {
+        "en": "Public Health",
+        "ar": "الصحة العامة"
+      },
+      "explanation": {
+        "en": "Public Health.",
+        "ar": "الصحة العامة."
+      },
+      "subcategory": {
+        "en": "Population Health",
+        "ar": "صحة المجتمع"
+      }
+    },
+    {
+      "id": "medical-questions-044",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Public Health??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح طبي لـ التخصص الذي يركز على القلب والأوعية الدموية؟"
+      },
+      "answer": {
+        "en": "Cardiology",
+        "ar": "طب القلب"
+      },
+      "explanation": {
+        "en": "Cardiology.",
+        "ar": "طب القلب."
+      },
+      "subcategory": {
+        "en": "Clinical Specialties",
+        "ar": "التخصصات السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-045",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise scientific term for two or more atoms joined together. Which medical term or clinical concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون مضاد حيوي واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح العلمي الأدق الذي يعبّر عن ذرتان أو أكثر مرتبطتان معًا. ما أدق مصطلح طبي أو مفهوم سريري؟"
+      },
+      "answer": {
+        "en": "Molecule remains correct after close alternatives such as Antibiotic are rejected.",
+        "ar": "جزيء يبقى صحيحًا بعد رفض البدائل القريبة مثل مضاد حيوي."
+      },
+      "hint": {
+        "en": "Focus on the exact medical term or clinical concept; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح طبي أو مفهوم سريري الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Molecule remains correct after close alternatives such as Antibiotic are rejected.. That is the exact medical term or clinical concept that matches the prompt.",
+        "ar": "يشير الدليل إلى جزيء يبقى صحيحًا بعد رفض البدائل القريبة مثل مضاد حيوي.. وهذا هو مصطلح طبي أو مفهوم سريري الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-046",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "In a more rigorous clinical reasoning, broad umbrella terms are not enough. The key clue is a tool used to see what is too small for the eye. Which medical term or clinical concept best resolves it?",
+        "ar": "في استدلال سريري أكثر صرامة، لا تكفي المصطلحات المظلّة العامة. الدليل الحاسم هو: أداة لرؤية ما هو أصغر من أن تراه العين. ما مصطلح طبي أو مفهوم سريري الذي يحسم السؤال؟"
+      },
+      "answer": {
+        "en": "Microscope (Medical).",
+        "ar": "مجهر أدق هنا من جزيء (Medical)."
+      },
+      "hint": {
+        "en": "Focus on the exact medical term or clinical concept; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح طبي أو مفهوم سريري الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Microscope.. That is the exact medical term or clinical concept that matches the prompt.",
+        "ar": "يشير الدليل إلى مجهر أدق هنا من جزيء.. وهذا هو مصطلح طبي أو مفهوم سريري الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Diagnosis from Triage??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تحديد المرض بالاعتماد على العلامات والأعراض والفحوصات؟"
+      },
+      "answer": {
+        "en": "Diagnosis.",
+        "ar": "تُدخل صياغة السؤال تشخيص وتستبعد فرز الحالات"
+      },
+      "explanation": {
+        "en": "The wording rules in Diagnosis and rules out Triage.",
+        "ar": "تُدخل صياغة السؤال تشخيص وتستبعد فرز الحالات."
+      },
+      "subcategory": {
+        "en": "Clinical Reasoning",
+        "ar": "الاستدلال السريري"
+      }
+    },
+    {
+      "id": "medical-questions-048",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "In an upper-level clinical reasoning, the key clue is a tool used to see what is too small for the eye.?",
+        "ar": "في استدلال سريري بمستوى أعلى، الدليل الحاسم هو: عند القراءة الأدق يكون لقاح واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: أداة لرؤية ما هو أصغر من أن تراه العين. ما أدق مصطلح طبي أو مفهوم سريري هنا؟"
+      },
+      "answer": {
+        "en": "Microscope remains correct after close alternatives such as Vaccine are rejected.",
+        "ar": "مجهر يبقى صحيحًا بعد رفض البدائل القريبة مثل لقاح."
+      },
+      "hint": {
+        "en": "Focus on the exact medical term or clinical concept; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح طبي أو مفهوم سريري الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Microscope remains correct after close alternatives such as Vaccine are rejected.. That is the exact medical term or clinical concept that matches the prompt.",
+        "ar": "يشير الدليل إلى مجهر يبقى صحيحًا بعد رفض البدائل القريبة مثل لقاح.. وهذا هو مصطلح طبي أو مفهوم سريري الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "medical-questions-049",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "A professional must separate Prescription from Molecule. Which answer survives this wording: a formal medical instruction for a medicine?",
+        "ar": "على المختص أن يميّز بين وصفة طبية وجزيء. أي إجابة تصمد أمام هذه الصياغة: تعليمات طبية رسمية لدواء ما؟"
+      },
+      "answer": {
+        "en": "Prescription.",
+        "ar": "تُدخل صياغة السؤال وصفة طبية وتستبعد جزيء."
+      },
+      "hint": {
+        "en": "Rule out Molecule first.",
+        "ar": "ابدأ باستبعاد جزيء."
+      },
+      "explanation": {
+        "en": "The wording rules in Prescription and rules out Molecule is the correct answer here.",
+        "ar": "تُدخل صياغة السؤال وصفة طبية وتستبعد جزيء هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Clinical Medicines",
+        "ar": "الأدوية السريرية"
+      }
+    },
+    {
+      "id": "medical-questions-050",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which medical term matches this description: two or more atoms joined together??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: ذرتان أو أكثر مرتبطتان معًا؟"
+      },
+      "answer": {
+        "en": "Molecule (Medical)",
+        "ar": "جزيء (Medical)"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Molecule (Medical).",
+        "ar": "يشير الدليل بشكل مباشر إلى جزيء (Medical)."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1031 @@
+{
+  "slug": "football",
+  "title": {
+    "en": "Football",
+    "ar": "كرة القدم"
+  },
+  "description": {
+    "en": "Structured football questions covering rules, positions, match terms, tactics, and competition basics.",
+    "ar": "أسئلة منظمة في كرة القدم تغطي القوانين والمراكز ومصطلحات المباراة والخطط وأساسيات البطولات."
+  },
+  "cluster": {
+    "en": "Media & Stories",
+    "ar": "إعلام وقصص"
+  },
+  "cluster_key": "media",
+  "emoji": "⚽",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 21,
+    "medium": 10,
+    "hard": 13,
+    "very-advanced": 6
+  },
+  "subcategories": [
+    {
+      "en": "Positions",
+      "ar": "المراكز"
+    },
+    {
+      "en": "Rules",
+      "ar": "القوانين"
+    },
+    {
+      "en": "Match Terms",
+      "ar": "مصطلحات المباراة"
+    },
+    {
+      "en": "Tactics",
+      "ar": "الخطط"
+    },
+    {
+      "en": "Competitions & Technology",
+      "ar": "البطولات والتقنية"
+    }
+  ],
+  "cards": [
+    {
+      "id": "football-001",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for an official caution shown by the referee??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إنذار رسمي يشهره الحكم؟"
+      },
+      "answer": {
+        "en": "Yellow Card",
+        "ar": "بطاقة صفراء"
+      },
+      "explanation": {
+        "en": "Yellow Card.",
+        "ar": "بطاقة صفراء."
+      },
+      "subcategory": {
+        "en": "Rules",
+        "ar": "القوانين"
+      }
+    },
+    {
+      "id": "football-002",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a wide attacking player who operates near the touchline??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لاعب هجومي طرفي يعمل قرب خط التماس؟"
+      },
+      "answer": {
+        "en": "Winger",
+        "ar": "جناح"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Winger.",
+        "ar": "يشير الدليل بشكل مباشر إلى جناح."
+      },
+      "subcategory": {
+        "en": "Positions",
+        "ar": "المراكز"
+      }
+    },
+    {
+      "id": "football-003",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the player whose main role is to finish attacks and score??",
+        "ar": "ما المصطلح الذي يعني اللاعب الذي يتمثل دوره الأساسي في إنهاء الهجمات والتسجيل؟"
+      },
+      "answer": {
+        "en": "Striker",
+        "ar": "مهاجم"
+      },
+      "explanation": {
+        "en": "Striker.",
+        "ar": "مهاجم."
+      },
+      "subcategory": {
+        "en": "Positions",
+        "ar": "المراكز"
+      }
+    },
+    {
+      "id": "football-004",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the final pass that directly leads to a goal?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يشير الدليل إلى ما هو أبعد من تقنية الفيديو. اذكر مصطلح كروي الدقيق لـ التمرير الأخير الذي يؤدي مباشرة إلى هدف؟ ما الأنسب؟"
+      },
+      "answer": {
+        "en": "Assist.",
+        "ar": "تمريرة حاسمة"
+      },
+      "explanation": {
+        "en": "Assist is the stronger answer once VAR is tested against the clue.",
+        "ar": "تمريرة حاسمة."
+      },
+      "subcategory": {
+        "en": "Match Terms",
+        "ar": "مصطلحات المباراة"
+      }
+    },
+    {
+      "id": "football-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: a match in which a team concedes no goals?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: مباراة لا يستقبل فيها الفريق أي هدف؟؟"
+      },
+      "answer": {
+        "en": "Clean Sheet.",
+        "ar": "شباك نظيفة."
+      },
+      "explanation": {
+        "en": "Clean Sheet is the football answer that fits the clue most directly.",
+        "ar": "شباك نظيفة هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-006",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a direct shot from the penalty mark after a foul in the box?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يشير الدليل إلى ما هو أبعد من وقت إضافي. اذكر مصطلح كروي الدقيق لـ تسديدة مباشرة من علامة الجزاء بعد مخالفة داخل المنطقة؟ ما الأنسب؟"
+      },
+      "answer": {
+        "en": "Penalty Kick.",
+        "ar": "ركلة جزاء"
+      },
+      "explanation": {
+        "en": "Penalty Kick is the stronger answer once Extra Time is tested against the clue.",
+        "ar": "ركلة جزاء."
+      },
+      "subcategory": {
+        "en": "Rules",
+        "ar": "القوانين"
+      }
+    },
+    {
+      "id": "football-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: a restart awarded when defenders last touch the ball over their goal line?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: استئناف يُمنح عندما يلمس المدافعون الكرة آخر مرة قبل خروجها من خط مرماهم؟؟"
+      },
+      "answer": {
+        "en": "Corner Kick.",
+        "ar": "ركلة ركنية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Corner Kick is the football answer that fits the clue most directly.",
+        "ar": "ركلة ركنية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: an attacking position that becomes illegal at the moment the ball is played?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: وضع هجومي يصبح غير قانوني لحظة تمرير الكرة. ما مصطلح أو مركز أو بطولة كروية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Offside.",
+        "ar": "تسلل أدق هنا من جناح."
+      },
+      "explanation": {
+        "en": "Offside is the football answer that fits the clue most directly.",
+        "ar": "تسلل أدق هنا من جناح هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: three goals scored by one player in a single match?. What is the correct answer?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: ثلاثة أهداف يسجلها لاعب واحد في مباراة واحدة؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Hat-trick.",
+        "ar": "هاتريك."
+      },
+      "explanation": {
+        "en": "Hat-trick is the football answer that fits the clue most directly.",
+        "ar": "هاتريك هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: video review used to help referees on key decisions?. What is the correct answer?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: مراجعة الفيديو المستخدمة لمساعدة الحكام في القرارات الحاسمة؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "VAR.",
+        "ar": "تقنية الفيديو."
+      },
+      "explanation": {
+        "en": "VAR is the football answer that fits the clue most directly.",
+        "ar": "تقنية الفيديو هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: the player linking defense and attack through the middle?. What is the correct answer?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: اللاعب الذي يربط الدفاع بالهجوم في وسط الملعب؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Midfielder.",
+        "ar": "لاعب وسط."
+      },
+      "explanation": {
+        "en": "Midfielder is the football answer that fits the clue most directly.",
+        "ar": "لاعب وسط هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which football term matches this description: two added periods played when a knockout match is still level?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يشير الدليل إلى ما هو أبعد من شباك نظيفة. اذكر مصطلح كروي الدقيق لـ شوطان إضافيان يُلعبان عندما تبقى مباراة خروج المغلوب متعادلة؟ ما الأنسب؟"
+      },
+      "answer": {
+        "en": "Extra Time.",
+        "ar": "وقت إضافي"
+      },
+      "explanation": {
+        "en": "Extra Time is the stronger answer once Clean Sheet is tested against the clue.",
+        "ar": "وقت إضافي."
+      },
+      "subcategory": {
+        "en": "Rules",
+        "ar": "القوانين"
+      }
+    },
+    {
+      "id": "football-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: In a more rigorous football analysis, broad umbrella terms are not enough. The key clue is a fast attack launched immediately after winning the ball?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: هجوم سريع يبدأ مباشرة بعد استعادة الكرة. ما مصطلح أو مركز أو بطولة كروية الذي يحسم السؤال؟؟"
+      },
+      "answer": {
+        "en": "Counterattack.",
+        "ar": "هجمة مرتدة أدق هنا من شباك نظيفة."
+      },
+      "explanation": {
+        "en": "Counterattack is the football answer that fits the clue most directly.",
+        "ar": "هجمة مرتدة أدق هنا من شباك نظيفة هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the answer?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يعطي مشجع هذا الوصف: وضع هجومي يصبح غير قانوني لحظة تمرير الكرة. ما مصطلح أو مركز أو بطولة كروية الذي يبقى بوصفه الإجابة الأدق؟. ما الجواب؟"
+      },
+      "answer": {
+        "en": "Offside",
+        "ar": "تسلل أدق هنا من جناح"
+      },
+      "explanation": {
+        "en": "Offside is the football answer that fits the clue most directly.",
+        "ar": "تسلل أدق هنا من جناح هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "football-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a central defender who protects the area in front of goal??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مدافع مركزي يحمي المساحة أمام المرمى؟"
+      },
+      "answer": {
+        "en": "Center-back",
+        "ar": "قلب دفاع يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Center-back.",
+        "ar": "يشير الدليل بشكل مباشر إلى قلب دفاع يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "Positions",
+        "ar": "المراكز"
+      }
+    },
+    {
+      "id": "football-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the player allowed to use hands inside the penalty area??",
+        "ar": "ما المصطلح الذي يعني اللاعب المسموح له باستخدام اليدين داخل منطقة الجزاء؟"
+      },
+      "answer": {
+        "en": "Goalkeeper is the precise analytical fit after excluding Offside",
+        "ar": "حارس مرمى هو المطابقة التحليلية الدقيقة بعد استبعاد تسلل"
+      },
+      "explanation": {
+        "en": "Goalkeeper is the precise analytical fit after excluding Offside.",
+        "ar": "حارس مرمى هو المطابقة التحليلية الدقيقة بعد استبعاد تسلل."
+      },
+      "subcategory": {
+        "en": "Positions",
+        "ar": "المراكز"
+      }
+    },
+    {
+      "id": "football-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What do we call a pass that directly sets up a teammate to score?",
+        "ar": "What do we call a pass that directly sets up a teammate to score?"
+      },
+      "answer": {
+        "en": "Assist",
+        "ar": "Assist"
+      },
+      "explanation": {
+        "en": "The answer is Assist.",
+        "ar": "The answer is Assist."
+      },
+      "subcategory": {
+        "en": "Core football",
+        "ar": ""
+      }
+    },
+    {
+      "id": "football-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What term describes a team finishing a match without conceding a goal?",
+        "ar": "What term describes a team finishing a match without conceding a goal?"
+      },
+      "answer": {
+        "en": "Clean sheet",
+        "ar": "Clean sheet"
+      },
+      "explanation": {
+        "en": "The answer is Clean sheet.",
+        "ar": "The answer is Clean sheet."
+      },
+      "subcategory": {
+        "en": "Core football",
+        "ar": ""
+      }
+    },
+    {
+      "id": "football-019",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a deeper read removes Striker from contention?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تُخرج القراءة الأعمق مهاجم من المنافسة؟"
+      },
+      "answer": {
+        "en": "Assist is the surviving precise answer when Striker is ruled out",
+        "ar": "تمريرة حاسمة هو الجواب الدقيق المتبقي عند استبعاد مهاجم"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Assist is the surviving precise answer when Striker is ruled out.",
+        "ar": "يشير الدليل بشكل مباشر إلى تمريرة حاسمة هو الجواب الدقيق المتبقي عند استبعاد مهاجم."
+      },
+      "subcategory": {
+        "en": "Match Terms",
+        "ar": "مصطلحات المباراة"
+      }
+    },
+    {
+      "id": "football-020",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a deeper read removes Midfielder from contention??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تُخرج القراءة الأعمق لاعب وسط من المنافسة؟"
+      },
+      "answer": {
+        "en": "Hat-trick is the surviving precise answer when Midfielder is ruled out",
+        "ar": "هاتريك هو الجواب الدقيق المتبقي عند استبعاد لاعب وسط"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Hat-trick is the surviving precise answer when Midfielder is ruled out.",
+        "ar": "يشير الدليل بشكل مباشر إلى هاتريك هو الجواب الدقيق المتبقي عند استبعاد لاعب وسط."
+      },
+      "subcategory": {
+        "en": "Match Terms",
+        "ar": "مصطلحات المباراة"
+      }
+    },
+    {
+      "id": "football-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to VAR in this football clue??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "VAR",
+        "ar": "تقنية الفيديو"
+      },
+      "explanation": {
+        "en": "The clue points most directly to VAR.",
+        "ar": "يشير الدليل بشكل مباشر إلى تقنية الفيديو."
+      },
+      "subcategory": {
+        "en": "Competitions & Technology",
+        "ar": "البطولات والتقنية"
+      }
+    },
+    {
+      "id": "football-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Assist in this football clue??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Assist",
+        "ar": "تمريرة حاسمة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Assist.",
+        "ar": "يشير الدليل بشكل مباشر إلى تمريرة حاسمة."
+      },
+      "subcategory": {
+        "en": "Match Terms",
+        "ar": "مصطلحات المباراة"
+      }
+    },
+    {
+      "id": "football-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Hat-trick in this football clue??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Hat-trick",
+        "ar": "هاتريك"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Hat-trick.",
+        "ar": "يشير الدليل بشكل مباشر إلى هاتريك."
+      },
+      "subcategory": {
+        "en": "Match Terms",
+        "ar": "مصطلحات المباراة"
+      }
+    },
+    {
+      "id": "football-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Goalkeeper in this football clue??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Goalkeeper",
+        "ar": "حارس مرمى"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Goalkeeper.",
+        "ar": "يشير الدليل بشكل مباشر إلى حارس مرمى."
+      },
+      "subcategory": {
+        "en": "Positions",
+        "ar": "المراكز"
+      }
+    },
+    {
+      "id": "football-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which football term matches this description: ??",
+        "ar": "ما المصطلح الذي يعني الوصف الذي يقود مباشرة إلى هجمة مرتدة في هذا سؤال كروي؟"
+      },
+      "answer": {
+        "en": "Counterattack.",
+        "ar": "هجمة مرتدة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Counterattack is the more precise applied match here.",
+        "ar": "يشير الدليل بشكل مباشر إلى هجمة مرتدة."
+      },
+      "subcategory": {
+        "en": "Tactics",
+        "ar": "الخطط"
+      }
+    },
+    {
+      "id": "football-026",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Use the exact football analysis answer, not a loose everyday word. The key clue is an expert comparison rejects Midfielder. Which answer still fits exactly: Give the most precise football term for a fast attack launched immediately after winning the ball. Which football term, role, or competition fits best?",
+        "ar": "اختر الإجابة الدقيقة في تحليل كروي لا الكلمة اليومية الفضفاضة. الدليل هو: ترفض مقارنة خبيرة لاعب وسط. أي إجابة تبقى مطابقة تمامًا: أعطِ أدق مصطلح كروي لـ هجوم سريع يبدأ مباشرة بعد استعادة الكرة. ما أنسب مصطلح أو مركز أو بطولة كروية؟"
+      },
+      "answer": {
+        "en": "the answer is Counterattack.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل لاعب وسط تصبح الإجابة هجمة مرتدة."
+      },
+      "hint": {
+        "en": "Focus on the exact football term, role, or competition; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو مركز أو بطولة كروية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to the answer is Counterattack.. That is the exact football term, role, or competition that matches the prompt.",
+        "ar": "يشير الدليل إلى بعد إزالة التقديرات الواسعة مثل لاعب وسط تصبح الإجابة هجمة مرتدة.. وهذا هو مصطلح أو مركز أو بطولة كروية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Tactics",
+        "ar": "الخطط"
+      }
+    },
+    {
+      "id": "football-027",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Read this as a precise football analysis prompt, not a quick definition: this clue only looks easy. After excluding Winger, what is the precise answer: What is the exact football term described here: the player allowed to use hands inside the penalty area.?",
+        "ar": "اقرأ هذا كسؤال تحليل كروي دقيق لا كتعريف سريع: يبدو هذا الدليل سهلًا فقط. بعد استبعاد جناح، ما الإجابة الدقيقة: ما مصطلح كروي الدقيق الموصوف هنا: اللاعب المسموح له باستخدام اليدين داخل منطقة الجزاء. ما أنسب مصطلح أو مركز أو بطولة كروية؟"
+      },
+      "answer": {
+        "en": "Goalkeeper remains correct after close alternatives such as Winger are rejected.",
+        "ar": "حارس مرمى يبقى صحيحًا بعد رفض البدائل القريبة مثل جناح."
+      },
+      "hint": {
+        "en": "Focus on the exact football term, role, or competition; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو مركز أو بطولة كروية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Goalkeeper remains correct after close alternatives such as Winger are rejected.. That is the exact football term, role, or competition that matches the prompt.",
+        "ar": "يشير الدليل إلى حارس مرمى يبقى صحيحًا بعد رفض البدائل القريبة مثل جناح.. وهذا هو مصطلح أو مركز أو بطولة كروية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Positions",
+        "ar": "المراكز"
+      }
+    },
+    {
+      "id": "football-028",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Read this as a precise football analysis prompt, not a quick definition: what is the better answer when the clue is tested beyond first impressions:?",
+        "ar": "اقرأ هذا كسؤال تحليل كروي دقيق لا كتعريف سريع: ما الإجابة الأفضل عندما يُختبر الدليل بعد الانطباع الأول: أي مصطلح كروي يناسب هذا التعريف: مدافع مركزي يحمي المساحة أمام المرمى. ما أنسب مصطلح أو مركز أو بطولة كروية؟"
+      },
+      "answer": {
+        "en": "Center-back.",
+        "ar": "قلب دفاع هو المطابقة التطبيقية الأدق هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact football term, role, or competition; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو مركز أو بطولة كروية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Center-back is the more precise applied match here.. That is the exact football term, role, or competition that matches the prompt.",
+        "ar": "يشير الدليل إلى قلب دفاع هو المطابقة التطبيقية الأدق هنا.. وهذا هو مصطلح أو مركز أو بطولة كروية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Positions",
+        "ar": "المراكز"
+      }
+    },
+    {
+      "id": "football-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an attacker being ahead of both the ball and the second-last defender when the pass is played?",
+        "ar": "What is the term for an attacker being ahead of both the ball and the second-last defender when the pass is played?"
+      },
+      "answer": {
+        "en": "Offside",
+        "ar": "Offside"
+      },
+      "explanation": {
+        "en": "The answer is Offside.",
+        "ar": "The answer is Offside."
+      },
+      "subcategory": {
+        "en": "Core football",
+        "ar": ""
+      }
+    },
+    {
+      "id": "football-030",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a deeper read removes Corner Kick from contention??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مراجعة الفيديو المستخدمة لمساعدة الحكام في القرارات الحاسمة؟"
+      },
+      "answer": {
+        "en": "VAR",
+        "ar": "تقنية الفيديو"
+      },
+      "explanation": {
+        "en": "VAR is the surviving precise answer when Corner Kick is ruled out.",
+        "ar": "تقنية الفيديو هو الجواب الدقيق المتبقي عند استبعاد ركلة ركنية."
+      },
+      "subcategory": {
+        "en": "Competitions & Technology",
+        "ar": "البطولات والتقنية"
+      }
+    },
+    {
+      "id": "football-031",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a match in??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند التدقيق الأصعب يفشل قلب دفاع؟"
+      },
+      "answer": {
+        "en": "Clean Sheet is the precise analytical fit after excluding Center-back",
+        "ar": "شباك نظيفة هو المطابقة التحليلية الدقيقة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Clean Sheet is the precise analytical fit after excluding Center-back.",
+        "ar": "يشير الدليل بشكل مباشر إلى شباك نظيفة هو المطابقة التحليلية الدقيقة."
+      },
+      "subcategory": {
+        "en": "Match Terms",
+        "ar": "مصطلحات المباراة"
+      }
+    },
+    {
+      "id": "football-032",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Center-back??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح كروي لـ التمرير الأخير الذي يؤدي مباشرة إلى هدف؟"
+      },
+      "answer": {
+        "en": "Assist",
+        "ar": "تمريرة حاسمة"
+      },
+      "explanation": {
+        "en": "Assist.",
+        "ar": "تمريرة حاسمة."
+      },
+      "subcategory": {
+        "en": "Match Terms",
+        "ar": "مصطلحات المباراة"
+      }
+    },
+    {
+      "id": "football-033",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the name of the system that helps referees review key match incidents with video?",
+        "ar": "What is the name of the system that helps referees review key match incidents with video?"
+      },
+      "answer": {
+        "en": "VAR",
+        "ar": "VAR"
+      },
+      "explanation": {
+        "en": "The answer is VAR.",
+        "ar": "The answer is VAR."
+      },
+      "subcategory": {
+        "en": "Core football",
+        "ar": ""
+      }
+    },
+    {
+      "id": "football-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What do we call the extra 30 minutes used when a knockout match is still level after normal time?",
+        "ar": "What do we call the extra 30 minutes used when a knockout match is still level after normal time?"
+      },
+      "answer": {
+        "en": "Extra time",
+        "ar": "Extra time"
+      },
+      "explanation": {
+        "en": "The answer is Extra time.",
+        "ar": "The answer is Extra time."
+      },
+      "subcategory": {
+        "en": "Core football",
+        "ar": ""
+      }
+    },
+    {
+      "id": "football-035",
+      "difficulty": "easy",
+      "question": {
+        "en": "What term best matches this clue:?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: استئناف يُمنح عندما يلمس المدافعون الكرة آخر مرة قبل خروجها من خط مرماهم؟"
+      },
+      "answer": {
+        "en": "Corner Kick.",
+        "ar": "ركلة ركنية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Corner Kick is the more precise applied match here.",
+        "ar": "يشير الدليل بشكل مباشر إلى ركلة ركنية."
+      },
+      "subcategory": {
+        "en": "Rules",
+        "ar": "القوانين"
+      }
+    },
+    {
+      "id": "football-036",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "The clue points past Midfielder. Name the precise football term for the player allowed to use hands inside the penalty area? What is the better fit?",
+        "ar": "يشير الدليل إلى ما هو أبعد من لاعب وسط. اذكر مصطلح كروي الدقيق لـ اللاعب المسموح له باستخدام اليدين داخل منطقة الجزاء؟ ما الأنسب؟"
+      },
+      "answer": {
+        "en": "Goalkeeper.",
+        "ar": "حارس مرمى."
+      },
+      "hint": {
+        "en": "Rule out Midfielder first.",
+        "ar": "ابدأ باستبعاد لاعب وسط."
+      },
+      "explanation": {
+        "en": "Goalkeeper is the stronger answer once Midfielder is tested against the clue is the correct answer here.",
+        "ar": "حارس مرمى هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Positions",
+        "ar": "المراكز"
+      }
+    },
+    {
+      "id": "football-037",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a match in which a team concedes no goals??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مباراة لا يستقبل فيها الفريق أي هدف؟ أي إجابة تبقى بعد استبعاد الاحتمال المغري القريب تمريرة حاسمة؟"
+      },
+      "answer": {
+        "en": "Clean Sheet.",
+        "ar": "يترك التمييز الدقيق شباك نظيفة لا تمريرة حاسمة"
+      },
+      "explanation": {
+        "en": "Clean Sheet, not Assist.",
+        "ar": "يترك التمييز الدقيق شباك نظيفة لا تمريرة حاسمة."
+      },
+      "subcategory": {
+        "en": "Match Terms",
+        "ar": "مصطلحات المباراة"
+      }
+    },
+    {
+      "id": "football-038",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a fast attack launched immediately after winning the ball??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: هجوم سريع يبدأ مباشرة بعد استعادة الكرة؟ أي إجابة تبقى بعد استبعاد الاحتمال المغري القريب تقنية الفيديو؟"
+      },
+      "answer": {
+        "en": "Counterattack.",
+        "ar": "يترك التمييز الدقيق هجمة مرتدة لا تقنية الفيديو"
+      },
+      "explanation": {
+        "en": "Counterattack, not VAR.",
+        "ar": "يترك التمييز الدقيق هجمة مرتدة لا تقنية الفيديو."
+      },
+      "subcategory": {
+        "en": "Tactics",
+        "ar": "الخطط"
+      }
+    },
+    {
+      "id": "football-039",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: the final pass that directly leads to a goal?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: التمرير الأخير الذي يؤدي مباشرة إلى هدف. ما أنسب مصطلح أو مركز أو بطولة كروية؟؟"
+      },
+      "answer": {
+        "en": "Assist.",
+        "ar": "تمريرة حاسمة أدق هنا من هاتريك."
+      },
+      "explanation": {
+        "en": "Assist is the football answer that fits the clue most directly.",
+        "ar": "تمريرة حاسمة أدق هنا من هاتريك هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-040",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What football term matches this description: a match in which a team concedes no goals?",
+        "ar": "ما مصطلح كروي الذي يطابق هذا الوصف: مباراة لا يستقبل فيها الفريق أي هدف؟"
+      },
+      "answer": {
+        "en": "Clean Sheet.",
+        "ar": "شباك نظيفة."
+      },
+      "hint": {
+        "en": "Starts with C.",
+        "ar": "يبدأ بـ ش."
+      },
+      "explanation": {
+        "en": "Clean Sheet is the correct answer here.",
+        "ar": "شباك نظيفة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Match Terms",
+        "ar": "مصطلحات المباراة"
+      }
+    },
+    {
+      "id": "football-041",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A fan gives this description: a match in which a team concedes no goals. What is the answer?",
+        "ar": "يعطي مشجع هذا الوصف: مباراة لا يستقبل فيها الفريق أي هدف؟. ما الجواب؟"
+      },
+      "answer": {
+        "en": "Clean Sheet.",
+        "ar": "شباك نظيفة."
+      },
+      "explanation": {
+        "en": "Clean Sheet is the football answer that fits the clue most directly.",
+        "ar": "شباك نظيفة هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-042",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: a wide attacking player who operates near the touchline?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: لاعب هجومي طرفي يعمل قرب خط التماس؟؟"
+      },
+      "answer": {
+        "en": "Winger.",
+        "ar": "جناح."
+      },
+      "explanation": {
+        "en": "Winger is the football answer that fits the clue most directly.",
+        "ar": "جناح هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-043",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A fan gives this description: the final pass that directly leads to a goal. What is the answer?",
+        "ar": "يعطي مشجع هذا الوصف: التمرير الأخير الذي يؤدي مباشرة إلى هدف. ما أنسب مصطلح أو مركز أو بطولة كروية؟. ما الجواب؟"
+      },
+      "answer": {
+        "en": "Assist.",
+        "ar": "تمريرة حاسمة أدق هنا من هاتريك."
+      },
+      "explanation": {
+        "en": "Assist is the football answer that fits the clue most directly.",
+        "ar": "تمريرة حاسمة أدق هنا من هاتريك هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-044",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for an attacking position that becomes illegal at the moment the ball is played??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: وضع هجومي يصبح غير قانوني لحظة تمرير الكرة؟"
+      },
+      "answer": {
+        "en": "Offside",
+        "ar": "تسلل"
+      },
+      "explanation": {
+        "en": "Offside.",
+        "ar": "تسلل."
+      },
+      "subcategory": {
+        "en": "Rules",
+        "ar": "القوانين"
+      }
+    },
+    {
+      "id": "football-045",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: the player whose main role is to finish attacks and score?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: اللاعب الذي يتمثل دوره الأساسي في إنهاء الهجمات والتسجيل. ما أنسب مصطلح أو مركز أو بطولة كروية؟؟"
+      },
+      "answer": {
+        "en": "Striker.",
+        "ar": "مهاجم أدق هنا من لاعب وسط."
+      },
+      "explanation": {
+        "en": "Striker is the football answer that fits the clue most directly.",
+        "ar": "مهاجم أدق هنا من لاعب وسط هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-046",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer fits this clue: a direct shot from the penalty mark after a foul in the box?",
+        "ar": "أي إجابة كروية تطابق هذا الوصف: تسديدة مباشرة من علامة الجزاء بعد مخالفة داخل المنطقة؟؟"
+      },
+      "answer": {
+        "en": "Penalty Kick.",
+        "ar": "ركلة جزاء."
+      },
+      "explanation": {
+        "en": "Penalty Kick is the football answer that fits the clue most directly.",
+        "ar": "ركلة جزاء هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-047",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football term, player, or club best fits this clue: a match in which a team concedes no goals?",
+        "ar": "أي مصطلح أو لاعب أو نادٍ يطابق هذا الدليل بشكل أفضل: مباراة لا يستقبل فيها الفريق أي هدف؟؟"
+      },
+      "answer": {
+        "en": "Clean Sheet.",
+        "ar": "شباك نظيفة."
+      },
+      "explanation": {
+        "en": "Clean Sheet is the football answer that fits the clue most directly.",
+        "ar": "شباك نظيفة هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-048",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football answer remains most precise for this clue: a match in which a team concedes no goals?",
+        "ar": "عند قراءة هذا الدليل بدقة، أي إجابة كروية تبقى الأدق: مباراة لا يستقبل فيها الفريق أي هدف؟؟"
+      },
+      "answer": {
+        "en": "Clean Sheet.",
+        "ar": "شباك نظيفة."
+      },
+      "explanation": {
+        "en": "Clean Sheet is the football answer that fits the clue most directly.",
+        "ar": "شباك نظيفة هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    },
+    {
+      "id": "football-049",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What football term matches this description: a wide attacking player who operates near the touchline?",
+        "ar": "ما مصطلح كروي الذي يطابق هذا الوصف: لاعب هجومي طرفي يعمل قرب خط التماس؟"
+      },
+      "answer": {
+        "en": "Winger.",
+        "ar": "جناح."
+      },
+      "hint": {
+        "en": "Starts with W.",
+        "ar": "يبدأ بـ ج."
+      },
+      "explanation": {
+        "en": "Winger is the correct answer here.",
+        "ar": "جناح هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Positions",
+        "ar": "المراكز"
+      }
+    },
+    {
+      "id": "football-050",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which football term, player, or club best fits this clue: the final pass that directly leads to a goal?",
+        "ar": "أي مصطلح أو لاعب أو نادٍ يطابق هذا الدليل بشكل أفضل: التمرير الأخير الذي يؤدي مباشرة إلى هدف. ما أنسب مصطلح أو مركز أو بطولة كروية؟؟"
+      },
+      "answer": {
+        "en": "Assist.",
+        "ar": "تمريرة حاسمة أدق هنا من هاتريك."
+      },
+      "explanation": {
+        "en": "Assist is the football answer that fits the clue most directly.",
+        "ar": "تمريرة حاسمة أدق هنا من هاتريك هو الجواب الكروي الذي يطابق الدليل مباشرة."
+      }
+    }
+  ]
+}

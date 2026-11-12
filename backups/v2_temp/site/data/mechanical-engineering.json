@@ -1,0 +1,1000 @@
+{
+  "slug": "mechanical-engineering",
+  "title": {
+    "en": "Mechanical Engineering",
+    "ar": "الهندسة الميكانيكية"
+  },
+  "description": {
+    "en": "Motion, machines, and power transfer in card form.",
+    "ar": "الحركة والآلات ونقل القدرة في بطاقات سهلة التصفح."
+  },
+  "cluster": {
+    "en": "Engineering",
+    "ar": "هندسة"
+  },
+  "cluster_key": "engineering",
+  "emoji": "⚙️",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 15,
+    "medium": 7,
+    "hard": 19,
+    "very-advanced": 9
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "mechanical-engineering-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a system that slows motion safely?",
+        "ar": "ما المصطلح الذي نطلقه على نظام يبطئ الحركة بأمان؟؟"
+      },
+      "answer": {
+        "en": "Brake System.",
+        "ar": "نظام فرامل."
+      },
+      "explanation": {
+        "en": "Brake System is a system that slows motion safely.",
+        "ar": "نظام فرامل هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-002",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the turning effect of a force?",
+        "ar": "ما المصطلح في الهندسة الميكانيكية الأدق الذي يعبّر عن الأثر الدوراني للقوة؟"
+      },
+      "answer": {
+        "en": "Torque",
+        "ar": "عزم"
+      },
+      "explanation": {
+        "en": "Torque.",
+        "ar": "عزم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a rotating machine driven by fluid flow?",
+        "ar": "ما المصطلح الذي نطلقه على آلة دوارة تحركها حركة مائع. ما مصطلح أو آلية ميكانيكية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Turbine.",
+        "ar": "توربين أدق هنا من ناقل."
+      },
+      "explanation": {
+        "en": "Turbine is a rotating machine driven by fluid flow.",
+        "ar": "توربين أدق هنا من ناقل هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a wheel used with rope to redirect force?",
+        "ar": "ما المصطلح الذي نطلقه على عجلة تستخدم مع حبل لتغيير اتجاه القوة؟؟"
+      },
+      "answer": {
+        "en": "Pulley.",
+        "ar": "بكرة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Pulley is a wheel used with rope to redirect force.",
+        "ar": "بكرة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a system that moves materials along a path?",
+        "ar": "ما المصطلح الذي نطلقه على نظام ينقل المواد على طول مسار؟؟"
+      },
+      "answer": {
+        "en": "Conveyor.",
+        "ar": "ناقل يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Conveyor is a system that moves materials along a path.",
+        "ar": "ناقل يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a moving part that travels inside a cylinder?",
+        "ar": "ما المصطلح الذي نطلقه على جزء متحرك يسير داخل أسطوانة؟؟"
+      },
+      "answer": {
+        "en": "Piston.",
+        "ar": "مكبس."
+      },
+      "explanation": {
+        "en": "Piston is a moving part that travels inside a cylinder.",
+        "ar": "مكبس هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call equipment that transfers heat between fluids?",
+        "ar": "ما المصطلح الذي نطلقه على معدات تنقل الحرارة بين الموائع؟؟"
+      },
+      "answer": {
+        "en": "Heat Exchanger.",
+        "ar": "مبادل حراري يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Heat Exchanger is the best match for the clue.",
+        "ar": "مبادل حراري يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a heavy wheel used to store rotational energy?",
+        "ar": "ما المصطلح الذي نطلقه على عجلة ثقيلة تخزن الطاقة الدورانية؟؟"
+      },
+      "answer": {
+        "en": "Flywheel.",
+        "ar": "دولاب موازنة."
+      },
+      "explanation": {
+        "en": "Flywheel is a heavy wheel used to store rotational energy.",
+        "ar": "دولاب موازنة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a shaft whose shaped cams control timed motion?",
+        "ar": "ما المصطلح الذي نطلقه على عمود تتحكم كاماتُه في حركة موقوتة. ما أدق مصطلح أو آلية ميكانيكية هنا؟؟"
+      },
+      "answer": {
+        "en": "Camshaft.",
+        "ar": "عمود كامات أدق هنا من بكرة."
+      },
+      "explanation": {
+        "en": "Camshaft is a shaft whose shaped cams control timed motion.",
+        "ar": "عمود كامات أدق هنا من بكرة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a machine that moves fluids from one place to another?",
+        "ar": "ما المصطلح الذي نطلقه على آلة تنقل الموائع من مكان إلى آخر. ما مصطلح أو آلية ميكانيكية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Pump.",
+        "ar": "مضخة أدق هنا من دولاب موازنة."
+      },
+      "explanation": {
+        "en": "Pump is a machine that moves fluids from one place to another.",
+        "ar": "مضخة أدق هنا من دولاب موازنة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a mechanism that changes speed and torque through gears?",
+        "ar": "ما المصطلح الذي نطلقه على آلية تغيّر السرعة والعزم عبر التروس. ما أدق مصطلح أو آلية ميكانيكية هنا؟؟"
+      },
+      "answer": {
+        "en": "Gearbox.",
+        "ar": "علبة تروس أدق هنا من صمام."
+      },
+      "explanation": {
+        "en": "Gearbox is a mechanism that changes speed and torque through gears.",
+        "ar": "علبة تروس أدق هنا من صمام هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call A specialist would reject broader labels here. The key clue is an element that stores energy by elastic deformation?",
+        "ar": "ما المصطلح الذي نطلقه على عنصر يخزن الطاقة بالتشوه المرن. ما مصطلح أو آلية ميكانيكية الذي تختاره؟؟"
+      },
+      "answer": {
+        "en": "Spring.",
+        "ar": "نابض أدق هنا من مبادل حراري."
+      },
+      "explanation": {
+        "en": "Spring is A specialist would reject broader labels here. The key clue is an element that stores energy by elastic deformation.",
+        "ar": "نابض أدق هنا من مبادل حراري هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "mechanical-engineering-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which mechanical engineering term matches this description: Name the precise mechanical engineering term for an element that stores energy by elastic deformation?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الهندسة الميكانيكية لـ عنصر يخزن الطاقة بالتشوه المرن؟"
+      },
+      "answer": {
+        "en": "Spring.",
+        "ar": "نابض هو ما يصمد بعد مقارنته بـ صمام"
+      },
+      "explanation": {
+        "en": "Spring survives the comparison with Valve.",
+        "ar": "نابض هو ما يصمد بعد مقارنته بـ صمام."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a device that controls fluid flow??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل محمل. أي إجابة تظل دقيقة لـ جهاز يتحكم في تدفق المائع؟"
+      },
+      "answer": {
+        "en": "Valve",
+        "ar": "صمام"
+      },
+      "explanation": {
+        "en": "Valve.",
+        "ar": "صمام."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a component that supports motion and reduces friction??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مكوّن يدعم الحركة ويقلل الاحتكاك؟"
+      },
+      "answer": {
+        "en": "Bearing",
+        "ar": "محمل"
+      },
+      "explanation": {
+        "en": "Bearing.",
+        "ar": "محمل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Flywheel: a simple machine that pivots around a point?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد دولاب موازنة: آلة بسيطة تدور حول نقطة ارتكاز؟"
+      },
+      "answer": {
+        "en": "Lever.",
+        "ar": "رافعة."
+      },
+      "hint": {
+        "en": "Rule out Flywheel first.",
+        "ar": "ابدأ باستبعاد دولاب موازنة."
+      },
+      "explanation": {
+        "en": "Lever is the stronger answer once Flywheel is tested against the clue is the correct answer here.",
+        "ar": "رافعة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "mechanical-engineering-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Piston in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل دولاب موازنة؟"
+      },
+      "answer": {
+        "en": "Piston",
+        "ar": "بعد إزالة التقديرات الواسعة مثل دولاب موازنة تصبح الإجابة مكبس"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Piston.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل دولاب موازنة تصبح الإجابة مكبس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Flywheel in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل نظام فرامل؟"
+      },
+      "answer": {
+        "en": "Flywheel",
+        "ar": "بعد إزالة التقديرات الواسعة مثل نظام فرامل تصبح الإجابة دولاب موازنة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Flywheel.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل نظام فرامل تصبح الإجابة دولاب موازنة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Spring, what is the strongest remaining answer for a system that slows motion safely?",
+        "ar": "إذا استبعدت الاحتمال القريب نابض، فما أقوى إجابة تبقى لهذا الوصف: نظام يبطئ الحركة بأمان؟"
+      },
+      "answer": {
+        "en": "Brake System.",
+        "ar": "نظام فرامل هو ما يصمد بعد مقارنته بـ نابض."
+      },
+      "hint": {
+        "en": "Rule out Spring first.",
+        "ar": "ابدأ باستبعاد نابض."
+      },
+      "explanation": {
+        "en": "Brake System survives the comparison with Spring is the correct answer here.",
+        "ar": "نظام فرامل هو ما يصمد بعد مقارنته بـ نابض هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "mechanical-engineering-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: This clue is meant to separate close concepts. Focus on a simple machine that pivots around a point. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: آلة بسيطة تدور حول نقطة ارتكاز. ما أدق مصطلح أو آلية ميكانيكية؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Lever.",
+        "ar": "رافعة أدق هنا من مكبس."
+      },
+      "explanation": {
+        "en": "Lever is the term a careful student should recall from that description.",
+        "ar": "رافعة أدق هنا من مكبس هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "mechanical-engineering-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Torque from Piston?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين عزم ومكبس؟"
+      },
+      "answer": {
+        "en": "Torque",
+        "ar": "تُدخل صياغة السؤال عزم وتستبعد مكبس"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Torque.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال عزم وتستبعد مكبس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Spring from Brake System??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين نابض ونظام فرامل؟"
+      },
+      "answer": {
+        "en": "Spring",
+        "ar": "تُدخل صياغة السؤال نابض وتستبعد نظام فرامل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Spring.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال نابض وتستبعد نظام فرامل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-023",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Pump is too broad. Which precise answer remains for a wheel used with rope to redirect force?",
+        "ar": "عند القراءة الأدق يكون مضخة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: عجلة تستخدم مع حبل لتغيير اتجاه القوة؟"
+      },
+      "answer": {
+        "en": "Pulley remains correct after close alternatives such as Pump are rejected.",
+        "ar": "بكرة يبقى صحيحًا بعد رفض البدائل القريبة مثل مضخة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Pulley remains correct after close alternatives such as Pump are rejected is the correct answer here.",
+        "ar": "بكرة يبقى صحيحًا بعد رفض البدائل القريبة مثل مضخة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "mechanical-engineering-024",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Valve is too broad. Which precise answer remains for equipment that transfers heat between fluids?",
+        "ar": "عند القراءة الأدق يكون صمام واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: معدات تنقل الحرارة بين الموائع؟"
+      },
+      "answer": {
+        "en": "Heat Exchanger remains correct after close alternatives such as Valve are rejected.",
+        "ar": "مبادل حراري يبقى صحيحًا بعد رفض البدائل القريبة مثل صمام."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Heat Exchanger remains correct after close alternatives such as Valve are rejected is the correct answer here.",
+        "ar": "مبادل حراري يبقى صحيحًا بعد رفض البدائل القريبة مثل صمام هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "mechanical-engineering-025",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Bearing is too broad. Which precise answer remains for a system that moves materials along a path?",
+        "ar": "عند القراءة الأدق يكون محمل واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: نظام ينقل المواد على طول مسار؟"
+      },
+      "answer": {
+        "en": "Conveyor remains correct after close alternatives such as Bearing are rejected.",
+        "ar": "ناقل يبقى صحيحًا بعد رفض البدائل القريبة مثل محمل."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Conveyor remains correct after close alternatives such as Bearing are rejected is the correct answer here.",
+        "ar": "ناقل يبقى صحيحًا بعد رفض البدائل القريبة مثل محمل هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "mechanical-engineering-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Turbine in this engineering concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: آلة دوارة تحركها حركة؟"
+      },
+      "answer": {
+        "en": "Turbine",
+        "ar": "توربين يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Turbine.",
+        "ar": "يشير الدليل بشكل مباشر إلى توربين يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Bearing in this engineering concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من مكبس، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Bearing",
+        "ar": "يترك التمييز الدقيق محمل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Bearing.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق محمل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which mechanical engineering term matches this description: this clue sounds close to Brake System, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من نظام فرامل، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Heat Exchanger.",
+        "ar": "يترك التمييز الدقيق مبادل حراري لا نظام فرامل"
+      },
+      "explanation": {
+        "en": "Heat Exchanger, not Brake System.",
+        "ar": "يترك التمييز الدقيق مبادل حراري لا نظام فرامل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Pump in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: آلة تنقل الموائع من مكان إلى آخر؟"
+      },
+      "answer": {
+        "en": "Pump",
+        "ar": "مضخة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Pump.",
+        "ar": "يشير الدليل بشكل مباشر إلى مضخة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Lever in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: آلة بسيطة تدور حول نقطة ارتكاز؟"
+      },
+      "answer": {
+        "en": "Lever",
+        "ar": "رافعة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Lever.",
+        "ar": "يشير الدليل بشكل مباشر إلى رافعة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Valve in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: جهاز يتحكم في تدفق المائع؟"
+      },
+      "answer": {
+        "en": "Valve",
+        "ar": "صمام يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Valve.",
+        "ar": "يشير الدليل بشكل مباشر إلى صمام يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Pulley in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من دولاب موازنة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Pulley",
+        "ar": "يترك التمييز الدقيق بكرة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Pulley.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق بكرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-033",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which mechanical engineering term matches this description: this clue sounds close to Camshaft, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من عمود كامات، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Flywheel.",
+        "ar": "يترك التمييز الدقيق دولاب موازنة لا عمود كامات"
+      },
+      "explanation": {
+        "en": "Flywheel, not Camshaft.",
+        "ar": "يترك التمييز الدقيق دولاب موازنة لا عمود كامات."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Heat Exchanger in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: معدات تنقل الحرارة بين الموائع؟"
+      },
+      "answer": {
+        "en": "Heat Exchanger",
+        "ar": "مبادل حراري يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Heat Exchanger.",
+        "ar": "يشير الدليل بشكل مباشر إلى مبادل حراري يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Valve??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل صمام. أي إجابة تظل دقيقة لـ آلة تنقل الموائع من مكان إلى آخر؟"
+      },
+      "answer": {
+        "en": "Pump",
+        "ar": "مضخة"
+      },
+      "explanation": {
+        "en": "Pump.",
+        "ar": "مضخة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Pulley??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل بكرة. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة الميكانيكية الأدق الذي يعبّر عن مكوّن يدعم الحركة ويقلل الاحتكاك؟"
+      },
+      "answer": {
+        "en": "Bearing",
+        "ar": "محمل"
+      },
+      "explanation": {
+        "en": "Bearing.",
+        "ar": "محمل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Turbine??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل توربين. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة الميكانيكية الأدق الذي يعبّر عن عنصر يخزن الطاقة بالتشوه المرن؟"
+      },
+      "answer": {
+        "en": "Spring",
+        "ar": "نابض"
+      },
+      "explanation": {
+        "en": "Spring.",
+        "ar": "نابض."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Heat Exchanger??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مبادل حراري. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة الميكانيكية الأدق الذي يعبّر عن عجلة تستخدم مع حبل لتغيير اتجاه القوة؟"
+      },
+      "answer": {
+        "en": "Pulley",
+        "ar": "بكرة"
+      },
+      "explanation": {
+        "en": "Pulley.",
+        "ar": "بكرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-039",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise mechanical engineering term for a device that controls fluid flow. Which mechanical-engineering term or mechanism is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون توربين واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الهندسة الميكانيكية الأدق الذي يعبّر عن جهاز يتحكم في تدفق المائع. ما أدق مصطلح أو آلية ميكانيكية؟"
+      },
+      "answer": {
+        "en": "Valve remains correct after close alternatives such as Turbine are rejected.",
+        "ar": "صمام يبقى صحيحًا بعد رفض البدائل القريبة مثل توربين."
+      },
+      "hint": {
+        "en": "Focus on the exact mechanical-engineering term or mechanism; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو آلية ميكانيكية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Valve remains correct after close alternatives such as Turbine are rejected.. That is the exact mechanical-engineering term or mechanism that matches the prompt.",
+        "ar": "يشير الدليل إلى صمام يبقى صحيحًا بعد رفض البدائل القريبة مثل توربين.. وهذا هو مصطلح أو آلية ميكانيكية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "mechanical-engineering-040",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise mechanical engineering term for a simple machine that pivots around a point. Which mechanical-engineering term or mechanism is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون عمود كامات واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الهندسة الميكانيكية الأدق الذي يعبّر عن آلة بسيطة تدور حول نقطة ارتكاز. ما أدق مصطلح أو آلية ميكانيكية؟"
+      },
+      "answer": {
+        "en": "Lever remains correct after close alternatives such as Camshaft are rejected.",
+        "ar": "رافعة يبقى صحيحًا بعد رفض البدائل القريبة مثل عمود كامات."
+      },
+      "hint": {
+        "en": "Focus on the exact mechanical-engineering term or mechanism; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو آلية ميكانيكية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Lever remains correct after close alternatives such as Camshaft are rejected.. That is the exact mechanical-engineering term or mechanism that matches the prompt.",
+        "ar": "يشير الدليل إلى رافعة يبقى صحيحًا بعد رفض البدائل القريبة مثل عمود كامات.. وهذا هو مصطلح أو آلية ميكانيكية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "mechanical-engineering-041",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise mechanical engineering term for a rotating machine driven by fluid flow. Which mechanical-engineering term or mechanism survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون عزم واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الهندسة الميكانيكية الأدق الذي يعبّر عن آلة دوارة تحركها حركة مائع. ما مصطلح أو آلية ميكانيكية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Turbine remains correct after close alternatives such as Torque are rejected.",
+        "ar": "توربين يبقى صحيحًا بعد رفض البدائل القريبة مثل عزم."
+      },
+      "hint": {
+        "en": "Focus on the exact mechanical-engineering term or mechanism; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو آلية ميكانيكية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Turbine remains correct after close alternatives such as Torque are rejected.. That is the exact mechanical-engineering term or mechanism that matches the prompt.",
+        "ar": "يشير الدليل إلى توربين يبقى صحيحًا بعد رفض البدائل القريبة مثل عزم.. وهذا هو مصطلح أو آلية ميكانيكية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "mechanical-engineering-042",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Conveyor in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من علبة تروس، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Conveyor",
+        "ar": "يترك التمييز الدقيق ناقل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Conveyor.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق ناقل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-043",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Pump??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مضخة. أي إجابة تظل دقيقة لـ آلة بسيطة تدور حول نقطة ارتكاز؟"
+      },
+      "answer": {
+        "en": "Lever",
+        "ar": "رافعة"
+      },
+      "explanation": {
+        "en": "Lever.",
+        "ar": "رافعة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-044",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Lever??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل رافعة. أي إجابة تظل دقيقة لـ آلة دوارة تحركها حركة مائع؟"
+      },
+      "answer": {
+        "en": "Turbine",
+        "ar": "توربين"
+      },
+      "explanation": {
+        "en": "Turbine.",
+        "ar": "توربين."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-045",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Spring??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل نابض. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة الميكانيكية الأدق الذي يعبّر عن عمود تتحكم كاماتُه في حركة موقوتة؟"
+      },
+      "answer": {
+        "en": "Camshaft",
+        "ar": "عمود كامات"
+      },
+      "explanation": {
+        "en": "Camshaft.",
+        "ar": "عمود كامات."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-046",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Piston??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مكبس. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة الميكانيكية الأدق الذي يعبّر عن نظام ينقل المواد على طول مسار؟"
+      },
+      "answer": {
+        "en": "Conveyor",
+        "ar": "ناقل"
+      },
+      "explanation": {
+        "en": "Conveyor.",
+        "ar": "ناقل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Gearbox??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل علبة تروس. أي إجابة تظل دقيقة لـ نظام يبطئ الحركة بأمان؟"
+      },
+      "answer": {
+        "en": "Brake System",
+        "ar": "نظام فرامل"
+      },
+      "explanation": {
+        "en": "Brake System.",
+        "ar": "نظام فرامل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-048",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Camshaft from Flywheel??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عمود تتحكم كاماتُه في حركة موقوتة؟"
+      },
+      "answer": {
+        "en": "Camshaft.",
+        "ar": "تُدخل صياغة السؤال عمود كامات وتستبعد دولاب موازنة"
+      },
+      "explanation": {
+        "en": "The wording rules in Camshaft and rules out Flywheel.",
+        "ar": "تُدخل صياغة السؤال عمود كامات وتستبعد دولاب موازنة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-049",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which mechanical engineering term matches this description: If you eliminate the near-miss Turbine, what is the strongest remaining answer for Name the precise mechanical engineering term for a mechanism that changes speed and torque through gears??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الهندسة الميكانيكية لـ آلية تغيّر السرعة والعزم عبر التروس؟"
+      },
+      "answer": {
+        "en": "Gearbox.",
+        "ar": "علبة تروس هو ما يصمد بعد مقارنته بـ توربين"
+      },
+      "explanation": {
+        "en": "Gearbox survives the comparison with Turbine.",
+        "ar": "علبة تروس هو ما يصمد بعد مقارنته بـ توربين."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "mechanical-engineering-050",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a system that slows motion safely?",
+        "ar": "ما المصطلح في الهندسة الميكانيكية الأدق الذي يعبّر عن نظام يبطئ الحركة بأمان؟"
+      },
+      "answer": {
+        "en": "Brake System",
+        "ar": "نظام فرامل"
+      },
+      "explanation": {
+        "en": "Brake System.",
+        "ar": "نظام فرامل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

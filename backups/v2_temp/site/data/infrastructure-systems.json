@@ -1,0 +1,1000 @@
+{
+  "slug": "infrastructure-systems",
+  "title": {
+    "en": "Infrastructure Systems",
+    "ar": "أنظمة البنية التحتية"
+  },
+  "description": {
+    "en": "Utilities, transport, networks, and city-scale systems in a quiz-driven page.",
+    "ar": "مرافق ونقل وشبكات وأنظمة على مستوى المدن في صفحة أسئلة سريعة."
+  },
+  "cluster": {
+    "en": "Engineering",
+    "ar": "هندسة"
+  },
+  "cluster_key": "engineering",
+  "emoji": "🚦",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 6,
+    "hard": 20,
+    "very-advanced": 11
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "infrastructure-systems-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a place where several transport modes connect?",
+        "ar": "ما المصطلح الذي نطلقه على مكان تلتقي فيه عدة وسائل نقل؟؟"
+      },
+      "answer": {
+        "en": "Transit Hub.",
+        "ar": "مركز نقل."
+      },
+      "explanation": {
+        "en": "Transit Hub is a place where several transport modes connect.",
+        "ar": "مركز نقل هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a long enclosed route for transporting fluids?",
+        "ar": "ما المصطلح الذي نطلقه على مسار مغلق طويل لنقل الموائع؟؟"
+      },
+      "answer": {
+        "en": "Pipeline.",
+        "ar": "خط أنابيب."
+      },
+      "explanation": {
+        "en": "Pipeline is a long enclosed route for transporting fluids.",
+        "ar": "خط أنابيب هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a network providing visibility and safety after dark?",
+        "ar": "ما المصطلح الذي نطلقه على شبكة توفر الرؤية والأمان بعد الظلام. ما أدق مفهوم في البنية التحتية أو الأنظمة هنا؟؟"
+      },
+      "answer": {
+        "en": "Street Lighting.",
+        "ar": "إنارة شوارع أدق هنا من تبريد مركزي."
+      },
+      "explanation": {
+        "en": "Street Lighting is a network providing visibility and safety after dark.",
+        "ar": "إنارة شوارع أدق هنا من تبريد مركزي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a place where goods are sorted, stored, or redirected?",
+        "ar": "ما المصطلح الذي نطلقه على مكان تُفرز فيه البضائع أو تُخزن أو يعاد توجيهها؟؟"
+      },
+      "answer": {
+        "en": "Logistics Node.",
+        "ar": "عقدة لوجستية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Logistics Node is a place where goods are sorted, stored, or redirected.",
+        "ar": "عقدة لوجستية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call pipes and facilities that deliver clean water to users?",
+        "ar": "ما المصطلح الذي نطلقه على أنابيب ومنشآت توصل المياه النظيفة إلى المستخدمين. ما أدق مفهوم في البنية التحتية أو الأنظمة هنا؟؟"
+      },
+      "answer": {
+        "en": "Water Network.",
+        "ar": "شبكة مياه أدق هنا من محطة ضخ."
+      },
+      "explanation": {
+        "en": "Water Network is the best match for the clue.",
+        "ar": "شبكة مياه أدق هنا من محطة ضخ هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a route reserved for rail movement and support systems?",
+        "ar": "ما المصطلح الذي نطلقه على مسار مخصص لحركة القطارات وأنظمة دعمها؟؟"
+      },
+      "answer": {
+        "en": "Rail Corridor.",
+        "ar": "ممر سككي يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Rail Corridor is a route reserved for rail movement and support systems.",
+        "ar": "ممر سككي يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-007",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a feature that temporarily stores runoff after rain?",
+        "ar": "ما مصطلح البنية التحتية الأدق الذي يعبّر عن منشأ يخزن جريان المطر مؤقتًا بعد الهطول؟"
+      },
+      "answer": {
+        "en": "Stormwater Basin",
+        "ar": "حوض أمطار"
+      },
+      "explanation": {
+        "en": "Stormwater Basin.",
+        "ar": "حوض أمطار."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a facility that treats used water before release or reuse?",
+        "ar": "ما المصطلح الذي نطلقه على منشأة تعالج المياه المستعملة قبل إطلاقها أو إعادة استخدامها؟؟"
+      },
+      "answer": {
+        "en": "Wastewater Plant.",
+        "ar": "محطة معالجة."
+      },
+      "explanation": {
+        "en": "Wastewater Plant is a facility that treats used water before release or reuse.",
+        "ar": "محطة معالجة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call infrastructure that carries wastewater away from buildings?",
+        "ar": "ما المصطلح الذي نطلقه على بنية تحتية تنقل مياه الصرف بعيدًا عن المباني. ما مفهوم في البنية التحتية أو الأنظمة الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Sewer Line.",
+        "ar": "خط صرف صحي أدق هنا من عقدة لوجستية."
+      },
+      "explanation": {
+        "en": "Sewer Line is the best match for the clue.",
+        "ar": "خط صرف صحي أدق هنا من عقدة لوجستية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call an electrical network using data to operate more efficiently?",
+        "ar": "ما المصطلح الذي نطلقه على شبكة كهربائية تستخدم البيانات للعمل بكفاءة أعلى؟؟"
+      },
+      "answer": {
+        "en": "Smart Grid.",
+        "ar": "شبكة ذكية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Smart Grid is an electrical network using data to operate more efficiently.",
+        "ar": "شبكة ذكية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a controlled system guiding vehicle movement at intersections?",
+        "ar": "ما المصطلح الذي نطلقه على نظام منظم يوجّه حركة المركبات عند التقاطعات. ما مفهوم في البنية التحتية أو الأنظمة الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Traffic Signal.",
+        "ar": "إشارة مرور أدق هنا من محطة معالجة."
+      },
+      "explanation": {
+        "en": "Traffic Signal is a controlled system guiding vehicle movement at intersections.",
+        "ar": "إشارة مرور أدق هنا من محطة معالجة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a system that supplies cooling to many buildings from one plant?",
+        "ar": "ما المصطلح الذي نطلقه على نظام يزوّد عدة مبانٍ بالتبريد من محطة واحدة؟؟"
+      },
+      "answer": {
+        "en": "District Cooling.",
+        "ar": "تبريد مركزي يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "District Cooling is a system that supplies cooling to many buildings from one plant.",
+        "ar": "تبريد مركزي يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "infrastructure-systems-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which infrastructure term matches this description: transporting fluids?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مسار مغلق طويل لنقل الموائع؟"
+      },
+      "answer": {
+        "en": "Pipeline",
+        "ar": "خط أنابيب"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Pipeline.",
+        "ar": "يشير الدليل بشكل مباشر إلى خط أنابيب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a facility that pushes water or wastewater onward??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل شبكة ذكية. أي إجابة تظل دقيقة لـ منشأة تدفع الماء أو الصرف إلى الأمام؟"
+      },
+      "answer": {
+        "en": "Pumping Station",
+        "ar": "محطة ضخ"
+      },
+      "explanation": {
+        "en": "Pumping Station.",
+        "ar": "محطة ضخ."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Wastewater Plant: infrastructure carrying data through optical fibers?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد محطة معالجة: بنية تنقل البيانات عبر الألياف الضوئية؟"
+      },
+      "answer": {
+        "en": "Fiber Network.",
+        "ar": "شبكة ألياف."
+      },
+      "hint": {
+        "en": "Rule out Wastewater Plant first.",
+        "ar": "ابدأ باستبعاد محطة معالجة."
+      },
+      "explanation": {
+        "en": "Fiber Network is the stronger answer once Wastewater Plant is tested against the clue is the correct answer here.",
+        "ar": "شبكة ألياف هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "infrastructure-systems-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Transit Hub in this infrastructure concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل محطة معالجة؟"
+      },
+      "answer": {
+        "en": "Transit Hub",
+        "ar": "بعد إزالة التقديرات الواسعة مثل محطة معالجة تصبح الإجابة مركز نقل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Transit Hub.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل محطة معالجة تصبح الإجابة مركز نقل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Pumping Station in this infrastructure concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل شبكة ذكية؟"
+      },
+      "answer": {
+        "en": "Pumping Station",
+        "ar": "بعد إزالة التقديرات الواسعة مثل شبكة ذكية تصبح الإجابة محطة ضخ"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Pumping Station.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل شبكة ذكية تصبح الإجابة محطة ضخ."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Wastewater Plant in this infrastructure concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل خط أنابيب؟"
+      },
+      "answer": {
+        "en": "Wastewater Plant",
+        "ar": "بعد إزالة التقديرات الواسعة مثل خط أنابيب تصبح الإجابة محطة معالجة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Wastewater Plant.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل خط أنابيب تصبح الإجابة محطة معالجة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is a managed section of a landfill built for waste placement. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: جزء مُدار من المطمر مخصص لوضع النفايات. ما مفهوم في البنية التحتية أو الأنظمة الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Landfill Cell.",
+        "ar": "خلية مطمر أدق هنا من ممر سككي."
+      },
+      "explanation": {
+        "en": "Landfill Cell is the term a careful student should recall from that description.",
+        "ar": "خلية مطمر أدق هنا من ممر سككي هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "infrastructure-systems-020",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which infrastructure or systems concept best fits?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون مركز نقل واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: أنابيب ومنشآت توصل المياه النظيفة إلى المستخدمين. ما أدق مفهوم في البنية التحتية أو الأنظمة هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Water Network",
+        "ar": "شبكة مياه"
+      },
+      "explanation": {
+        "en": "Water Network.",
+        "ar": "شبكة مياه."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which infrastructure or systems concept should you choose?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون محطة معالجة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: منشأ يخزن جريان المطر مؤقتًا بعد الهطول. ما مفهوم في البنية التحتية أو الأنظمة الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Stormwater Basin",
+        "ar": "حوض أمطار"
+      },
+      "explanation": {
+        "en": "Stormwater Basin.",
+        "ar": "حوض أمطار."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Stormwater Basin from Transit Hub??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين حوض أمطار ومركز نقل؟"
+      },
+      "answer": {
+        "en": "Stormwater Basin",
+        "ar": "تُدخل صياغة السؤال حوض أمطار وتستبعد مركز نقل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Stormwater Basin.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال حوض أمطار وتستبعد مركز نقل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which infrastructure term matches this description: waste placement?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: جزء مُدار من المطمر مخصص لوضع النفايات؟"
+      },
+      "answer": {
+        "en": "Landfill Cell",
+        "ar": "خلية مطمر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Landfill Cell.",
+        "ar": "يشير الدليل بشكل مباشر إلى خلية مطمر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Sewer Line in this infrastructure concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: بنية تحتية تنقل مياه الصرف بعيدًا عن المباني؟"
+      },
+      "answer": {
+        "en": "Sewer Line",
+        "ar": "خط صرف صحي يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Sewer Line.",
+        "ar": "يشير الدليل بشكل مباشر إلى خط صرف صحي يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Smart Grid in this infrastructure concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من مركز نقل، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Smart Grid",
+        "ar": "يترك التمييز الدقيق شبكة ذكية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Smart Grid.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق شبكة ذكية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-026",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Smart Grid is too broad. Which precise answer remains for a place where goods are sorted, stored, or redirected?",
+        "ar": "عند القراءة الأدق يكون شبكة ذكية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: مكان تُفرز فيه البضائع أو تُخزن أو يعاد توجيهها؟"
+      },
+      "answer": {
+        "en": "Logistics Node remains correct after close alternatives such as Smart Grid are rejected.",
+        "ar": "عقدة لوجستية يبقى صحيحًا بعد رفض البدائل القريبة مثل شبكة ذكية."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Logistics Node remains correct after close alternatives such as Smart Grid are rejected is the correct answer here.",
+        "ar": "عقدة لوجستية يبقى صحيحًا بعد رفض البدائل القريبة مثل شبكة ذكية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "infrastructure-systems-027",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Pumping Station is too broad. Which precise answer remains for a route reserved for rail movement and support systems?",
+        "ar": "عند القراءة الأدق يكون محطة ضخ واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: مسار مخصص لحركة القطارات وأنظمة دعمها؟"
+      },
+      "answer": {
+        "en": "Rail Corridor remains correct after close alternatives such as Pumping Station are rejected.",
+        "ar": "ممر سككي يبقى صحيحًا بعد رفض البدائل القريبة مثل محطة ضخ."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Rail Corridor remains correct after close alternatives such as Pumping Station are rejected is the correct answer here.",
+        "ar": "ممر سككي يبقى صحيحًا بعد رفض البدائل القريبة مثل محطة ضخ هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "infrastructure-systems-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Fiber Network in this infrastructure concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: بنية تنقل البيانات عبر الألياف الضوئية؟"
+      },
+      "answer": {
+        "en": "Fiber Network",
+        "ar": "شبكة ألياف يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Fiber Network.",
+        "ar": "يشير الدليل بشكل مباشر إلى شبكة ألياف يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Traffic Signal in this infrastructure concept??",
+        "ar": "ما المصطلح الذي يعني نظام منظم يوجّه حركة المركبات عند التقاطعات؟"
+      },
+      "answer": {
+        "en": "Traffic Signal",
+        "ar": "إشارة مرور يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Traffic Signal.",
+        "ar": "يشير الدليل بشكل مباشر إلى إشارة مرور يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Logistics Node in this infrastructure concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من شبكة مياه، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Logistics Node",
+        "ar": "يترك التمييز الدقيق عقدة لوجستية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Logistics Node.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق عقدة لوجستية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to District Cooling in this infrastructure concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من محطة معالجة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "District Cooling",
+        "ar": "يترك التمييز الدقيق تبريد مركزي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to District Cooling.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق تبريد مركزي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-032",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which infrastructure term matches this description: this clue sounds close to Street Lighting, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من إنارة شوارع، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Wastewater Plant.",
+        "ar": "يترك التمييز الدقيق محطة معالجة لا إنارة شوارع"
+      },
+      "explanation": {
+        "en": "Wastewater Plant, not Street Lighting.",
+        "ar": "يترك التمييز الدقيق محطة معالجة لا إنارة شوارع."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-033",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Rail Corridor in this infrastructure concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مسار مخصص لحركة القطارات وأنظمة دعمها؟"
+      },
+      "answer": {
+        "en": "Rail Corridor",
+        "ar": "ممر سككي يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Rail Corridor.",
+        "ar": "يشير الدليل بشكل مباشر إلى ممر سككي يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Sewer Line??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل خط صرف صحي. أي إجابة تظل دقيقة لـ ما مصطلح البنية التحتية الأدق الذي يعبّر عن جزء مُدار من المطمر مخصص لوضع النفايات؟"
+      },
+      "answer": {
+        "en": "Landfill Cell",
+        "ar": "خلية مطمر"
+      },
+      "explanation": {
+        "en": "Landfill Cell.",
+        "ar": "خلية مطمر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Rail Corridor??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل ممر سككي. أي إجابة تظل دقيقة لـ ما مصطلح البنية التحتية الأدق الذي يعبّر عن نظام يزوّد عدة مبانٍ بالتبريد من محطة واحدة؟"
+      },
+      "answer": {
+        "en": "District Cooling",
+        "ar": "تبريد مركزي"
+      },
+      "explanation": {
+        "en": "District Cooling.",
+        "ar": "تبريد مركزي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Pumping Station??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل محطة ضخ. أي إجابة تظل دقيقة لـ نظام منظم يوجّه حركة المركبات عند التقاطعات؟"
+      },
+      "answer": {
+        "en": "Traffic Signal",
+        "ar": "إشارة مرور"
+      },
+      "explanation": {
+        "en": "Traffic Signal.",
+        "ar": "إشارة مرور."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as District Cooling??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تبريد مركزي. أي إجابة تظل دقيقة لـ ما مصطلح البنية التحتية الأدق الذي يعبّر عن شبكة كهربائية تستخدم البيانات للعمل بكفاءة أعلى؟"
+      },
+      "answer": {
+        "en": "Smart Grid",
+        "ar": "شبكة ذكية"
+      },
+      "explanation": {
+        "en": "Smart Grid.",
+        "ar": "شبكة ذكية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Fiber Network from Stormwater Basin??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق مصطلح البنية التحتية لـ بنية تنقل البيانات عبر الألياف الضوئية؟"
+      },
+      "answer": {
+        "en": "Fiber Network.",
+        "ar": "تُدخل صياغة السؤال شبكة ألياف وتستبعد حوض أمطار"
+      },
+      "explanation": {
+        "en": "The wording rules in Fiber Network and rules out Stormwater Basin.",
+        "ar": "تُدخل صياغة السؤال شبكة ألياف وتستبعد حوض أمطار."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-039",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise infrastructure term for a facility that pushes water or wastewater onward. Which infrastructure or systems concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون خط صرف صحي واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما مصطلح البنية التحتية الأدق الذي يعبّر عن منشأة تدفع الماء أو الصرف إلى الأمام. ما أدق مفهوم في البنية التحتية أو الأنظمة؟"
+      },
+      "answer": {
+        "en": "Pumping Station remains correct after close alternatives such as Sewer Line are rejected.",
+        "ar": "محطة ضخ يبقى صحيحًا بعد رفض البدائل القريبة مثل خط صرف صحي."
+      },
+      "hint": {
+        "en": "Focus on the exact infrastructure or systems concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البنية التحتية أو الأنظمة الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Pumping Station remains correct after close alternatives such as Sewer Line are rejected.. That is the exact infrastructure or systems concept that matches the prompt.",
+        "ar": "يشير الدليل إلى محطة ضخ يبقى صحيحًا بعد رفض البدائل القريبة مثل خط صرف صحي.. وهذا هو مفهوم في البنية التحتية أو الأنظمة الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "infrastructure-systems-040",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise infrastructure term for infrastructure carrying data through optical fibers. Which infrastructure or systems concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون إنارة شوارع واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما مصطلح البنية التحتية الأدق الذي يعبّر عن بنية تنقل البيانات عبر الألياف الضوئية. ما أدق مفهوم في البنية التحتية أو الأنظمة؟"
+      },
+      "answer": {
+        "en": "Fiber Network remains correct after close alternatives such as Street Lighting are rejected.",
+        "ar": "شبكة ألياف يبقى صحيحًا بعد رفض البدائل القريبة مثل إنارة شوارع."
+      },
+      "hint": {
+        "en": "Focus on the exact infrastructure or systems concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البنية التحتية أو الأنظمة الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Fiber Network remains correct after close alternatives such as Street Lighting are rejected.. That is the exact infrastructure or systems concept that matches the prompt.",
+        "ar": "يشير الدليل إلى شبكة ألياف يبقى صحيحًا بعد رفض البدائل القريبة مثل إنارة شوارع.. وهذا هو مفهوم في البنية التحتية أو الأنظمة الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "infrastructure-systems-041",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise infrastructure term for infrastructure that carries wastewater away from buildings. Which infrastructure or systems concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون حوض أمطار واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما مصطلح البنية التحتية الأدق الذي يعبّر عن بنية تحتية تنقل مياه الصرف بعيدًا عن المباني. ما مفهوم في البنية التحتية أو الأنظمة الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Sewer Line remains correct after close alternatives such as Stormwater Basin are rejected.",
+        "ar": "خط صرف صحي يبقى صحيحًا بعد رفض البدائل القريبة مثل حوض أمطار."
+      },
+      "hint": {
+        "en": "Focus on the exact infrastructure or systems concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البنية التحتية أو الأنظمة الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Sewer Line remains correct after close alternatives such as Stormwater Basin are rejected.. That is the exact infrastructure or systems concept that matches the prompt.",
+        "ar": "يشير الدليل إلى خط صرف صحي يبقى صحيحًا بعد رفض البدائل القريبة مثل حوض أمطار.. وهذا هو مفهوم في البنية التحتية أو الأنظمة الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "infrastructure-systems-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise infrastructure term for a controlled system guiding vehicle movement at intersections. Which infrastructure or systems concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون خلية مطمر واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما مصطلح البنية التحتية الأدق الذي يعبّر عن نظام منظم يوجّه حركة المركبات عند التقاطعات. ما مفهوم في البنية التحتية أو الأنظمة الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Traffic Signal remains correct after close alternatives such as Landfill Cell are rejected.",
+        "ar": "إشارة مرور يبقى صحيحًا بعد رفض البدائل القريبة مثل خلية مطمر."
+      },
+      "hint": {
+        "en": "Focus on the exact infrastructure or systems concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البنية التحتية أو الأنظمة الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Traffic Signal remains correct after close alternatives such as Landfill Cell are rejected.. That is the exact infrastructure or systems concept that matches the prompt.",
+        "ar": "يشير الدليل إلى إشارة مرور يبقى صحيحًا بعد رفض البدائل القريبة مثل خلية مطمر.. وهذا هو مفهوم في البنية التحتية أو الأنظمة الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "infrastructure-systems-043",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Transit Hub??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مركز نقل. أي إجابة تظل دقيقة لـ ما مصطلح البنية التحتية الأدق الذي يعبّر عن مكان تُفرز فيه البضائع أو تُخزن أو يعاد توجيهها؟"
+      },
+      "answer": {
+        "en": "Logistics Node",
+        "ar": "عقدة لوجستية"
+      },
+      "explanation": {
+        "en": "Logistics Node.",
+        "ar": "عقدة لوجستية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-044",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Landfill Cell??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل خلية مطمر. أي إجابة تظل دقيقة لـ ما مصطلح البنية التحتية الأدق الذي يعبّر عن شبكة توفر الرؤية والأمان بعد الظلام؟"
+      },
+      "answer": {
+        "en": "Street Lighting",
+        "ar": "إنارة شوارع"
+      },
+      "explanation": {
+        "en": "Street Lighting.",
+        "ar": "إنارة شوارع."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-045",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Fiber Network??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل شبكة ألياف. أي إجابة تظل دقيقة لـ بنية تحتية تنقل مياه الصرف بعيدًا عن المباني؟"
+      },
+      "answer": {
+        "en": "Sewer Line",
+        "ar": "خط صرف صحي"
+      },
+      "explanation": {
+        "en": "Sewer Line.",
+        "ar": "خط صرف صحي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-046",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Water Network??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل شبكة مياه. أي إجابة تظل دقيقة لـ مسار مغلق طويل لنقل الموائع؟"
+      },
+      "answer": {
+        "en": "Pipeline",
+        "ar": "خط أنابيب"
+      },
+      "explanation": {
+        "en": "Pipeline.",
+        "ar": "خط أنابيب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Traffic Signal??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل إشارة مرور. أي إجابة تظل دقيقة لـ بنية تنقل البيانات عبر الألياف الضوئية؟"
+      },
+      "answer": {
+        "en": "Fiber Network",
+        "ar": "شبكة ألياف"
+      },
+      "explanation": {
+        "en": "Fiber Network.",
+        "ar": "شبكة ألياف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-048",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Water Network from Logistics Node??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أنابيب ومنشآت توصل المياه النظيفة إلى المستخدمين؟"
+      },
+      "answer": {
+        "en": "Water Network.",
+        "ar": "تُدخل صياغة السؤال شبكة مياه وتستبعد عقدة لوجستية"
+      },
+      "explanation": {
+        "en": "The wording rules in Water Network and rules out Logistics Node.",
+        "ar": "تُدخل صياغة السؤال شبكة مياه وتستبعد عقدة لوجستية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-049",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Street Lighting from Wastewater Plant??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: شبكة توفر الرؤية والأمان بعد الظلام؟"
+      },
+      "answer": {
+        "en": "Street Lighting.",
+        "ar": "تُدخل صياغة السؤال إنارة شوارع وتستبعد محطة معالجة"
+      },
+      "explanation": {
+        "en": "The wording rules in Street Lighting and rules out Wastewater Plant.",
+        "ar": "تُدخل صياغة السؤال إنارة شوارع وتستبعد محطة معالجة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "infrastructure-systems-050",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Landfill Cell, what is the strongest remaining answer for a long enclosed route for transporting fluids?",
+        "ar": "إذا استبعدت الاحتمال القريب خلية مطمر، فما أقوى إجابة تبقى لهذا الوصف: مسار مغلق طويل لنقل الموائع؟"
+      },
+      "answer": {
+        "en": "Pipeline.",
+        "ar": "خط أنابيب هو ما يصمد بعد مقارنته بـ خلية مطمر."
+      },
+      "hint": {
+        "en": "Rule out Landfill Cell first.",
+        "ar": "ابدأ باستبعاد خلية مطمر."
+      },
+      "explanation": {
+        "en": "Pipeline survives the comparison with Landfill Cell is the correct answer here.",
+        "ar": "خط أنابيب هو ما يصمد بعد مقارنته بـ خلية مطمر هي الإجابة الصحيحة هنا."
+      }
+    }
+  ]
+}

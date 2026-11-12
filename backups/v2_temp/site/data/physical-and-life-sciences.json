@@ -1,0 +1,1070 @@
+{
+  "slug": "physical-and-life-sciences",
+  "title": {
+    "en": "Physical and Life Sciences",
+    "ar": "العلوم الفيزيائية والحياتية"
+  },
+  "description": {
+    "en": "A broad science page covering biology, chemistry, and earth science in one place.",
+    "ar": "صفحة علمية واسعة تغطي الأحياء والكيمياء وعلوم الأرض في مكان واحد."
+  },
+  "cluster": {
+    "en": "Academic",
+    "ar": "أكاديمي"
+  },
+  "cluster_key": "academics",
+  "emoji": "🔬",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 13,
+    "hard": 12,
+    "very-advanced": 12
+  },
+  "subcategories": [
+    {
+      "en": "Life Science Basics",
+      "ar": "أساسيات علوم الحياة"
+    },
+    {
+      "en": "Chemistry",
+      "ar": "الكيمياء"
+    },
+    {
+      "en": "Earth Science",
+      "ar": "علوم الأرض"
+    }
+  ],
+  "cards": [
+    {
+      "id": "physical-and-life-sciences-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a unit of inherited information?",
+        "ar": "ما المصطلح الذي نطلقه على وحدة من المعلومات الوراثية. ما مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Gene.",
+        "ar": "جين أدق هنا من محفز."
+      },
+      "explanation": {
+        "en": "Gene is a unit of inherited information.",
+        "ar": "جين أدق هنا من محفز هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call molten rock beneath the Earth surface?",
+        "ar": "ما المصطلح الذي نطلقه على صخر منصهر تحت سطح الأرض؟؟"
+      },
+      "answer": {
+        "en": "Magma.",
+        "ar": "صهارة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Magma is the best match for the clue.",
+        "ar": "صهارة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a giant moving slab of the Earth outer shell?",
+        "ar": "ما المصطلح الذي نطلقه على لوح ضخم متحرك من الغلاف الخارجي للأرض. ما أدق مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية هنا؟؟"
+      },
+      "answer": {
+        "en": "Tectonic Plate.",
+        "ar": "صفيحة تكتونية أدق هنا من عصبون."
+      },
+      "explanation": {
+        "en": "Tectonic Plate is a giant moving slab of the Earth outer shell.",
+        "ar": "صفيحة تكتونية أدق هنا من عصبون هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the force that pulls masses toward one another?",
+        "ar": "ما المصطلح الذي نطلقه على القوة التي تجذب الكتل إلى بعضها. ما أدق مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية هنا؟؟"
+      },
+      "answer": {
+        "en": "Gravity.",
+        "ar": "الجاذبية أدق هنا من مقياس الأس الهيدروجيني."
+      },
+      "explanation": {
+        "en": "Gravity is the force that pulls masses toward one another.",
+        "ar": "الجاذبية أدق هنا من مقياس الأس الهيدروجيني هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the process plants use to make food from light?",
+        "ar": "ما المصطلح الذي نطلقه على عملية تصنع بها النباتات غذاءها من الضوء؟؟"
+      },
+      "answer": {
+        "en": "Photosynthesis.",
+        "ar": "البناء الضوئي."
+      },
+      "explanation": {
+        "en": "Photosynthesis is the process plants use to make food from light.",
+        "ar": "البناء الضوئي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call sudden shaking caused by movement in the Earth?",
+        "ar": "ما المصطلح الذي نطلقه على اهتزاز مفاجئ بسبب حركة في الأرض؟؟"
+      },
+      "answer": {
+        "en": "Earthquake.",
+        "ar": "زلزال."
+      },
+      "explanation": {
+        "en": "Earthquake is the best match for the clue.",
+        "ar": "زلزال هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a naturally formed solid with a defined composition?",
+        "ar": "ما المصطلح الذي نطلقه على مادة صلبة طبيعية ذات تركيب محدد؟؟"
+      },
+      "answer": {
+        "en": "Mineral.",
+        "ar": "معدن يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Mineral is a naturally formed solid with a defined composition.",
+        "ar": "معدن يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a process where substances change into new substances?",
+        "ar": "ما المصطلح الذي نطلقه على عملية تتحول فيها مواد إلى مواد جديدة. ما مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Reaction.",
+        "ar": "تفاعل أدق هنا من معدن."
+      },
+      "explanation": {
+        "en": "Reaction is a process where substances change into new substances.",
+        "ar": "تفاعل أدق هنا من معدن هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a helper that speeds chemistry without being consumed?",
+        "ar": "ما المصطلح الذي نطلقه على مساعد يسرّع الكيمياء دون أن يستهلك؟؟"
+      },
+      "answer": {
+        "en": "Catalyst.",
+        "ar": "محفز."
+      },
+      "explanation": {
+        "en": "Catalyst is a helper that speeds chemistry without being consumed.",
+        "ar": "محفز هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a cell specialized for carrying signals in the nervous system?",
+        "ar": "ما المصطلح الذي نطلقه على خلية متخصصة في نقل الإشارات في الجهاز العصبي؟؟"
+      },
+      "answer": {
+        "en": "Neuron.",
+        "ar": "عصبون يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Neuron is a cell specialized for carrying signals in the nervous system.",
+        "ar": "عصبون يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a substance known for donating hydrogen ions in solution?",
+        "ar": "ما المصطلح في الكيمياء الأدق الذي يعبّر عن مادة تُعرف بمنح أيونات الهيدروجين في المحلول؟"
+      },
+      "answer": {
+        "en": "Acid (Physical and Life Sciences)",
+        "ar": "حمض"
+      },
+      "explanation": {
+        "en": "Acid (Physical and Life Sciences).",
+        "ar": "حمض."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a fracture in the Earth where blocks move??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: كسر في الأرض تتحرك عنده الكتل؟"
+      },
+      "answer": {
+        "en": "Fault Line",
+        "ar": "يترك التمييز الدقيق صدع"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Fault Line.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق صدع."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Ion is too broad. Which precise answer remains for a helper that speeds chemistry without being consumed?",
+        "ar": "عند القراءة الأدق يكون أيون واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: مساعد يسرّع الكيمياء دون أن يستهلك؟"
+      },
+      "answer": {
+        "en": "Catalyst remains correct after close alternatives such as Ion are rejected.",
+        "ar": "محفز يبقى صحيحًا بعد رفض البدائل القريبة مثل أيون."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Catalyst remains correct after close alternatives such as Ion are rejected is the correct answer here.",
+        "ar": "محفز يبقى صحيحًا بعد رفض البدائل القريبة مثل أيون هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for an atom or molecule carrying electric charge?",
+        "ar": "ما المصطلح في الكيمياء الأدق الذي يعبّر عن ذرة أو جزيء يحمل شحنة كهربائية؟"
+      },
+      "answer": {
+        "en": "Ion (Physical and Life Sciences)",
+        "ar": "أيون"
+      },
+      "explanation": {
+        "en": "Ion (Physical and Life Sciences).",
+        "ar": "أيون."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a helper that speeds chemistry without being consumed?",
+        "ar": "ما المصطلح في الكيمياء الأدق الذي يعبّر عن مساعد يسرّع الكيمياء دون أن يستهلك؟"
+      },
+      "answer": {
+        "en": "Catalyst (Physical and Life Sciences)",
+        "ar": "محفز"
+      },
+      "explanation": {
+        "en": "Catalyst (Physical and Life Sciences).",
+        "ar": "محفز."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a scale used to describe acidity and basicity??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل صهارة. أي إجابة تظل دقيقة لـ مقياس يصف الحموضة والقاعدية؟"
+      },
+      "answer": {
+        "en": "pH Scale (Physical and Life Sciences)",
+        "ar": "مقياس الأس الهيدروجيني"
+      },
+      "explanation": {
+        "en": "pH Scale (Physical and Life Sciences).",
+        "ar": "مقياس الأس الهيدروجيني."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which scientific term matches this description: donating hydrogen ions in solution. What is the term?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: طالب يصف الفكرة التالية: مادة تُعرف بمنح أيونات الهيدروجين في المحلول. ما مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Acid",
+        "ar": "حمض أدق هنا من صهارة"
+      },
+      "explanation": {
+        "en": "Acid is the term a careful student should recall from that description.",
+        "ar": "حمض أدق هنا من صهارة هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-018",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Fault Line is too broad. Which precise answer remains for molten rock beneath the Earth surface?",
+        "ar": "عند القراءة الأدق يكون صدع واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: صخر منصهر تحت سطح الأرض؟"
+      },
+      "answer": {
+        "en": "Magma remains correct after close alternatives such as Fault Line are rejected.",
+        "ar": "صهارة يبقى صحيحًا بعد رفض البدائل القريبة مثل صدع."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Magma remains correct after close alternatives such as Fault Line are rejected is the correct answer here.",
+        "ar": "صهارة يبقى صحيحًا بعد رفض البدائل القريبة مثل صدع هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, pH Scale is too broad. Which precise answer remains for an atom or molecule carrying electric charge?",
+        "ar": "عند القراءة الأدق يكون مقياس الأس الهيدروجيني واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ذرة أو جزيء يحمل شحنة كهربائية؟"
+      },
+      "answer": {
+        "en": "Ion remains correct after close alternatives such as pH Scale are rejected.",
+        "ar": "أيون يبقى صحيحًا بعد رفض البدائل القريبة مثل مقياس الأس الهيدروجيني."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Ion remains correct after close alternatives such as pH Scale are rejected is the correct answer here.",
+        "ar": "أيون يبقى صحيحًا بعد رفض البدائل القريبة مثل مقياس الأس الهيدروجيني هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-020",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which scientific term matches this description: molten rock beneath the Earth surface??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: صخر منصهر تحت سطح الأرض؟"
+      },
+      "answer": {
+        "en": "Magma (Physical and Life Sciences)",
+        "ar": "صهارة يناسب هذه الحالة أكثر من تسمية يومية عامة"
+      },
+      "explanation": {
+        "en": "Magma (Physical and Life Sciences).",
+        "ar": "صهارة يناسب هذه الحالة أكثر من تسمية يومية عامة"
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Earthquake: a unit of inherited information?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد زلزال: وحدة من المعلومات الوراثية؟"
+      },
+      "answer": {
+        "en": "Gene.",
+        "ar": "جين."
+      },
+      "hint": {
+        "en": "Rule out Earthquake first.",
+        "ar": "ابدأ باستبعاد زلزال."
+      },
+      "explanation": {
+        "en": "Gene is the stronger answer once Earthquake is tested against the clue is the correct answer here.",
+        "ar": "جين هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-022",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Gravity: a scale used to describe acidity and basicity?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد الجاذبية: مقياس يصف الحموضة والقاعدية؟"
+      },
+      "answer": {
+        "en": "pH Scale.",
+        "ar": "مقياس الأس الهيدروجيني."
+      },
+      "hint": {
+        "en": "Rule out Gravity first.",
+        "ar": "ابدأ باستبعاد الجاذبية."
+      },
+      "explanation": {
+        "en": "pH Scale is the stronger answer once Gravity is tested against the clue is the correct answer here.",
+        "ar": "مقياس الأس الهيدروجيني هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-023",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Cell, what is the strongest remaining answer for sudden shaking caused by movement in the Earth?",
+        "ar": "إذا استبعدت الاحتمال القريب خلية، فما أقوى إجابة تبقى لهذا الوصف: اهتزاز مفاجئ بسبب حركة في الأرض؟"
+      },
+      "answer": {
+        "en": "Earthquake.",
+        "ar": "زلزال هو ما يصمد بعد مقارنته بـ خلية."
+      },
+      "hint": {
+        "en": "Rule out Cell first.",
+        "ar": "ابدأ باستبعاد خلية."
+      },
+      "explanation": {
+        "en": "Earthquake survives the comparison with Cell is the correct answer here.",
+        "ar": "زلزال هو ما يصمد بعد مقارنته بـ خلية هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-024",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is the basic unit of life. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: الوحدة الأساسية للحياة. ما مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Cell.",
+        "ar": "خلية أدق هنا من أيون."
+      },
+      "explanation": {
+        "en": "Cell is the term a careful student should recall from that description.",
+        "ar": "خلية أدق هنا من أيون هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-025",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is a substance known for donating hydrogen ions in solution. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: مادة تُعرف بمنح أيونات الهيدروجين في المحلول. ما مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Acid.",
+        "ar": "حمض أدق هنا من صهارة."
+      },
+      "explanation": {
+        "en": "Acid is the term a careful student should recall from that description.",
+        "ar": "حمض أدق هنا من صهارة هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-026",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A professional must separate Ion from Gene. Which answer survives this wording: an atom or molecule carrying electric charge?",
+        "ar": "على المختص أن يميّز بين أيون وجين. أي إجابة تصمد أمام هذه الصياغة: ذرة أو جزيء يحمل شحنة كهربائية؟"
+      },
+      "answer": {
+        "en": "Ion.",
+        "ar": "تُدخل صياغة السؤال أيون وتستبعد جين."
+      },
+      "hint": {
+        "en": "Rule out Gene first.",
+        "ar": "ابدأ باستبعاد جين."
+      },
+      "explanation": {
+        "en": "The wording rules in Ion and rules out Gene is the correct answer here.",
+        "ar": "تُدخل صياغة السؤال أيون وتستبعد جين هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which concept best fits?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون البناء الضوئي واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: القوة التي تجذب الكتل إلى بعضها. ما أدق مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Gravity",
+        "ar": "الجاذبية"
+      },
+      "explanation": {
+        "en": "Gravity.",
+        "ar": "الجاذبية."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Tectonic Plate from Catalyst??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين صفيحة تكتونية ومحفز؟"
+      },
+      "answer": {
+        "en": "Tectonic Plate",
+        "ar": "تُدخل صياغة السؤال صفيحة تكتونية وتستبعد محفز"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Tectonic Plate.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال صفيحة تكتونية وتستبعد محفز."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Magma in this science concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من البناء الضوئي، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Magma",
+        "ar": "يترك التمييز الدقيق صهارة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Magma.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق صهارة."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Neuron in this science concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من محفز، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Neuron",
+        "ar": "يترك التمييز الدقيق عصبون"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Neuron.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق عصبون."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Mineral in this science concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من الجاذبية، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Mineral",
+        "ar": "يترك التمييز الدقيق معدن"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Mineral.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق معدن."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-032",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Magma is too broad. Which precise answer remains for a naturally formed solid with a defined composition?",
+        "ar": "عند القراءة الأدق يكون صهارة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: مادة صلبة طبيعية ذات تركيب محدد؟"
+      },
+      "answer": {
+        "en": "Mineral remains correct after close alternatives such as Magma are rejected.",
+        "ar": "معدن يبقى صحيحًا بعد رفض البدائل القريبة مثل صهارة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Mineral remains correct after close alternatives such as Magma are rejected is the correct answer here.",
+        "ar": "معدن يبقى صحيحًا بعد رفض البدائل القريبة مثل صهارة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-033",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Gene is too broad. Which precise answer remains for a cell specialized for carrying signals in the nervous system?",
+        "ar": "عند القراءة الأدق يكون جين واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: خلية متخصصة في نقل الإشارات في الجهاز العصبي؟"
+      },
+      "answer": {
+        "en": "Neuron remains correct after close alternatives such as Gene are rejected.",
+        "ar": "عصبون يبقى صحيحًا بعد رفض البدائل القريبة مثل جين."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Neuron remains correct after close alternatives such as Gene are rejected is the correct answer here.",
+        "ar": "عصبون يبقى صحيحًا بعد رفض البدائل القريبة مثل جين هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Gene??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل جين. أي إجابة تظل دقيقة لـ ما المصطلح الجيولوجي الأدق الذي يعبّر عن كسر في الأرض تتحرك عنده الكتل؟"
+      },
+      "answer": {
+        "en": "Fault Line (Physical and Life Sciences)",
+        "ar": "صدع"
+      },
+      "explanation": {
+        "en": "Fault Line (Physical and Life Sciences).",
+        "ar": "صدع."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-035",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Acid from Photosynthesis??",
+        "ar": "ما المصطلح الذي يعني مادة تُعرف بمنح أيونات الهيدروجين في المحلول؟"
+      },
+      "answer": {
+        "en": "Acid.",
+        "ar": "تُدخل صياغة السؤال حمض وتستبعد البناء الضوئي"
+      },
+      "explanation": {
+        "en": "The wording rules in Acid and rules out Photosynthesis.",
+        "ar": "تُدخل صياغة السؤال حمض وتستبعد البناء الضوئي."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-036",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Fault Line??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل صدع. أي إجابة تظل دقيقة لـ عملية تتحول فيها مواد إلى مواد جديدة؟"
+      },
+      "answer": {
+        "en": "Reaction (Physical and Life Sciences)",
+        "ar": "تفاعل"
+      },
+      "explanation": {
+        "en": "Reaction (Physical and Life Sciences).",
+        "ar": "تفاعل."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-037",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Gene in this science concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: وحدة من المعلومات الوراثية؟"
+      },
+      "answer": {
+        "en": "Gene",
+        "ar": "جين يبقى الأنسب عندما يُطبّق الدليل عمليًا (Physical and Life Sciences)"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Gene.",
+        "ar": "يشير الدليل بشكل مباشر إلى جين يبقى الأنسب عندما يُطبّق الدليل عمليًا (Physical and Life Sciences)."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-038",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to pH Scale in this science concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مقياس يصف الحموضة والقاعدية؟"
+      },
+      "answer": {
+        "en": "pH Scale",
+        "ar": "مقياس الأس الهيدروجيني يبقى الأنسب عندما يُطبّق الدليل عمليًا (Physical and Life Sciences)"
+      },
+      "explanation": {
+        "en": "The clue points most directly to pH Scale.",
+        "ar": "يشير الدليل بشكل مباشر إلى مقياس الأس الهيدروجيني يبقى الأنسب عندما يُطبّق الدليل عمليًا (Physical and Life Sciences)."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which scientific principle or life/physical-science concept is most precise?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: كسر في الأرض تتحرك عنده الكتل؟"
+      },
+      "answer": {
+        "en": "Fault Line (Physical and Life Sciences)",
+        "ar": "صدع"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Fault Line (Physical and Life Sciences).",
+        "ar": "يشير الدليل بشكل مباشر إلى صدع."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Fault Line from Acid??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين صدع وحمض؟"
+      },
+      "answer": {
+        "en": "Fault Line",
+        "ar": "تُدخل صياغة السؤال صدع وتستبعد حمض"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Fault Line.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال صدع وتستبعد حمض."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Catalyst in this science concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من صفيحة تكتونية، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Catalyst",
+        "ar": "يترك التمييز الدقيق محفز"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Catalyst.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق محفز."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Ion??",
+        "ar": "ما المصطلح العلمي الأدق الذي يعبّر عن خلية متخصصة في نقل الإشارات في الجهاز العصبي؟"
+      },
+      "answer": {
+        "en": "Neuron (Physical and Life Sciences)",
+        "ar": "عصبون"
+      },
+      "explanation": {
+        "en": "Neuron (Physical and Life Sciences).",
+        "ar": "عصبون."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Neuron??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل عصبون. أي إجابة تظل دقيقة لـ ما المصطلح الجيولوجي الأدق الذي يعبّر عن صخر منصهر تحت سطح الأرض؟"
+      },
+      "answer": {
+        "en": "Magma (Physical and Life Sciences)",
+        "ar": "صهارة"
+      },
+      "explanation": {
+        "en": "Magma (Physical and Life Sciences).",
+        "ar": "صهارة."
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-044",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as pH Scale??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مقياس الأس الهيدروجيني. أي إجابة تظل دقيقة لـ وحدة من المعلومات الوراثية؟"
+      },
+      "answer": {
+        "en": "Gene (Physical and Life Sciences)",
+        "ar": "جين"
+      },
+      "explanation": {
+        "en": "Gene (Physical and Life Sciences).",
+        "ar": "جين."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-045",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a giant moving slab of the Earth outer shell??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لوح ضخم متحرك من الغلاف الخارجي للأرض؟"
+      },
+      "answer": {
+        "en": "Tectonic Plate is the more precise applied match here (Physical and Life Sciences)",
+        "ar": "صفيحة تكتونية هو المطابقة التطبيقية الأدق هنا"
+      },
+      "explanation": {
+        "en": "Tectonic Plate is the more precise applied match here (Physical and Life Sciences).",
+        "ar": "صفيحة تكتونية هو المطابقة التطبيقية الأدق هنا"
+      },
+      "subcategory": {
+        "en": "Earth Science",
+        "ar": "علوم الأرض"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-046",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate pH Scale from Cell??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الكيمياء لـ مقياس يصف الحموضة والقاعدية؟"
+      },
+      "answer": {
+        "en": "pH Scale.",
+        "ar": "تُدخل صياغة السؤال مقياس الأس الهيدروجيني وتستبعد خلية"
+      },
+      "explanation": {
+        "en": "The wording rules in pH Scale and rules out Cell.",
+        "ar": "تُدخل صياغة السؤال مقياس الأس الهيدروجيني وتستبعد خلية."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-047",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise chemistry term for a scale used to describe acidity and basicity. Which scientific principle or life/physical-science concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون تفاعل واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الكيمياء الأدق الذي يعبّر عن مقياس يصف الحموضة والقاعدية. ما أدق مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية؟"
+      },
+      "answer": {
+        "en": "pH Scale remains correct after close alternatives such as Reaction are rejected.",
+        "ar": "مقياس الأس الهيدروجيني يبقى صحيحًا بعد رفض البدائل القريبة مثل تفاعل."
+      },
+      "hint": {
+        "en": "Focus on the exact scientific principle or life/physical-science concept; the broader topic will be too vague.",
+        "ar": "ركّز على مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to pH Scale remains correct after close alternatives such as Reaction are rejected.. That is the exact scientific principle or life/physical-science concept that matches the prompt.",
+        "ar": "يشير الدليل إلى مقياس الأس الهيدروجيني يبقى صحيحًا بعد رفض البدائل القريبة مثل تفاعل.. وهذا هو مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-048",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on which term would a careful specialist keep after ruling out Mineral: the basic unit of life. Which scientific principle or life/physical-science concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد معدن: الوحدة الأساسية للحياة. ما أدق مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية؟"
+      },
+      "answer": {
+        "en": "Cell.",
+        "ar": "خلية."
+      },
+      "hint": {
+        "en": "Focus on the exact scientific principle or life/physical-science concept; the broader topic will be too vague.",
+        "ar": "ركّز على مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Cell is the stronger answer once Mineral is tested against the clue.. That is the exact scientific principle or life/physical-science concept that matches the prompt.",
+        "ar": "يشير الدليل إلى خلية.. وهذا هو مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-049",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise scientific term for a unit of inherited information. Which scientific principle or life/physical-science concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون خلية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح العلمي الأدق الذي يعبّر عن وحدة من المعلومات الوراثية. ما مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Gene remains correct after close alternatives such as Cell are rejected.",
+        "ar": "جين يبقى صحيحًا بعد رفض البدائل القريبة مثل خلية."
+      },
+      "hint": {
+        "en": "Focus on the exact scientific principle or life/physical-science concept; the broader topic will be too vague.",
+        "ar": "ركّز على مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Gene remains correct after close alternatives such as Cell are rejected.. That is the exact scientific principle or life/physical-science concept that matches the prompt.",
+        "ar": "يشير الدليل إلى جين يبقى صحيحًا بعد رفض البدائل القريبة مثل خلية.. وهذا هو مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Life Science Basics",
+        "ar": "أساسيات علوم الحياة"
+      }
+    },
+    {
+      "id": "physical-and-life-sciences-050",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise chemistry term for a process where substances change into new substances. Which scientific principle or life/physical-science concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون حمض واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الكيمياء الأدق الذي يعبّر عن عملية تتحول فيها مواد إلى مواد جديدة. ما مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Reaction remains correct after close alternatives such as Acid are rejected.",
+        "ar": "تفاعل يبقى صحيحًا بعد رفض البدائل القريبة مثل حمض."
+      },
+      "hint": {
+        "en": "Focus on the exact scientific principle or life/physical-science concept; the broader topic will be too vague.",
+        "ar": "ركّز على مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Reaction remains correct after close alternatives such as Acid are rejected.. That is the exact scientific principle or life/physical-science concept that matches the prompt.",
+        "ar": "يشير الدليل إلى تفاعل يبقى صحيحًا بعد رفض البدائل القريبة مثل حمض.. وهذا هو مبدأ علمي أو مفهوم في العلوم الفيزيائية والحياتية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      }
+    }
+  ]
+}

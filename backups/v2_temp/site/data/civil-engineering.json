@@ -1,0 +1,1004 @@
+{
+  "slug": "civil-engineering",
+  "title": {
+    "en": "Civil Engineering",
+    "ar": "الهندسة المدنية"
+  },
+  "description": {
+    "en": "Structures, materials, loads, and site systems for civil-engineering practice.",
+    "ar": "منشآت ومواد وأحمال وأنظمة مواقع لمجال الهندسة المدنية."
+  },
+  "cluster": {
+    "en": "Engineering",
+    "ar": "هندسة"
+  },
+  "cluster_key": "engineering",
+  "emoji": "🏗️",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 9,
+    "hard": 16,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "civil-engineering-001",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a wall built to hold back soil?",
+        "ar": "ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن جدار بُني لحجز التربة؟"
+      },
+      "answer": {
+        "en": "Retaining Wall",
+        "ar": "جدار استنادي"
+      },
+      "explanation": {
+        "en": "Retaining Wall.",
+        "ar": "جدار استنادي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a paving material widely used on roads?",
+        "ar": "ما المصطلح الذي نطلقه على مادة رصف تستخدم بكثرة في الطرق. ما أدق مصطلح أو عنصر إنشائي مدني هنا؟؟"
+      },
+      "answer": {
+        "en": "Asphalt.",
+        "ar": "أسفلت أدق هنا من تصريف."
+      },
+      "explanation": {
+        "en": "Asphalt is a paving material widely used on roads.",
+        "ar": "أسفلت أدق هنا من تصريف هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "civil-engineering-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call steel bars used to strengthen concrete?",
+        "ar": "ما المصطلح الذي نطلقه على قضبان فولاذية لتقوية الخرسانة؟؟"
+      },
+      "answer": {
+        "en": "Rebar.",
+        "ar": "حديد تسليح يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Rebar is the best match for the clue.",
+        "ar": "حديد تسليح يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "civil-engineering-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the support layer built inside a tunnel?",
+        "ar": "ما المصطلح الذي نطلقه على طبقة الدعم التي تُبنى داخل النفق؟؟"
+      },
+      "answer": {
+        "en": "Tunnel Lining.",
+        "ar": "بطانة نفق."
+      },
+      "explanation": {
+        "en": "Tunnel Lining is the support layer built inside a tunnel.",
+        "ar": "بطانة نفق هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "civil-engineering-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the route forces follow through a structure?",
+        "ar": "ما المصطلح الذي نطلقه على الطريق الذي تسلكه القوى داخل المنشأ. ما مصطلح أو عنصر إنشائي مدني الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Load Path.",
+        "ar": "مسار الأحمال أدق هنا من رفع مساحي."
+      },
+      "explanation": {
+        "en": "Load Path is the route forces follow through a structure.",
+        "ar": "مسار الأحمال أدق هنا من رفع مساحي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "civil-engineering-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the measurement and mapping of land positions?",
+        "ar": "ما المصطلح الذي نطلقه على قياس الأرض وتحديد مواقعها ورسمها؟؟"
+      },
+      "answer": {
+        "en": "Survey.",
+        "ar": "رفع مساحي."
+      },
+      "explanation": {
+        "en": "Survey is the measurement and mapping of land positions.",
+        "ar": "رفع مساحي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "civil-engineering-007",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the part of a bridge that carries traffic?",
+        "ar": "ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن الجزء من الجسر الذي يحمل الحركة؟"
+      },
+      "answer": {
+        "en": "Bridge Deck",
+        "ar": "سطح جسر"
+      },
+      "explanation": {
+        "en": "Bridge Deck.",
+        "ar": "سطح جسر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a structural element that mainly resists bending?",
+        "ar": "ما المصطلح الذي نطلقه على عنصر إنشائي يقاوم الانحناء أساسًا. ما مصطلح أو عنصر إنشائي مدني الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Beam.",
+        "ar": "كمرة أدق هنا من رصف."
+      },
+      "explanation": {
+        "en": "Beam is a structural element that mainly resists bending.",
+        "ar": "كمرة أدق هنا من رصف هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "civil-engineering-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the layered road surface system used by vehicles?",
+        "ar": "ما المصطلح الذي نطلقه على نظام طبقات سطح الطريق المستخدم للمركبات؟؟"
+      },
+      "answer": {
+        "en": "Pavement.",
+        "ar": "رصف يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Pavement is the layered road surface system used by vehicles.",
+        "ar": "رصف يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "civil-engineering-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the planned movement of unwanted water away from a site?",
+        "ar": "ما المصطلح الذي نطلقه على الحركة المخططة للمياه غير المرغوبة بعيدًا عن الموقع؟؟"
+      },
+      "answer": {
+        "en": "Drainage.",
+        "ar": "تصريف يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Drainage is the planned movement of unwanted water away from a site.",
+        "ar": "تصريف يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "civil-engineering-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the part of a structure that transfers load to the ground?",
+        "ar": "ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن جزء المنشأ الذي ينقل الحمل إلى التربة؟"
+      },
+      "answer": {
+        "en": "Foundation",
+        "ar": "أساس"
+      },
+      "explanation": {
+        "en": "Foundation.",
+        "ar": "أساس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Seismic Joint: Name the precise civil engineering term for steel bars used to strengthen concrete?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد فاصل زلزالي: اذكر أدق المصطلح في الهندسة المدنية لـ قضبان فولاذية لتقوية الخرسانة؟"
+      },
+      "answer": {
+        "en": "Rebar.",
+        "ar": "حديد تسليح."
+      },
+      "hint": {
+        "en": "Rule out Seismic Joint first.",
+        "ar": "ابدأ باستبعاد فاصل زلزالي."
+      },
+      "explanation": {
+        "en": "Rebar is the stronger answer once Seismic Joint is tested against the clue is the correct answer here.",
+        "ar": "حديد تسليح هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "civil-engineering-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call A specialist would reject broader labels here. The key clue is a gap or detail helping structures move during earthquakes?",
+        "ar": "ما المصطلح الذي نطلقه على فاصل أو تفصيل يساعد المنشآت على الحركة أثناء الزلازل. ما مصطلح أو عنصر إنشائي مدني الذي تختاره؟؟"
+      },
+      "answer": {
+        "en": "Seismic Joint.",
+        "ar": "فاصل زلزالي أدق هنا من حديد تسليح."
+      },
+      "explanation": {
+        "en": "Seismic Joint is A specialist would reject broader labels here. The key clue is a gap or detail helping structures move during earthquakes.",
+        "ar": "فاصل زلزالي أدق هنا من حديد تسليح هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "civil-engineering-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a vertical member carrying compression loads??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عنصر رأسي يحمل أحمال الضغط؟"
+      },
+      "answer": {
+        "en": "Column",
+        "ar": "عمود"
+      },
+      "explanation": {
+        "en": "Column.",
+        "ar": "عمود."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a structure that lets water pass under a road or embankment??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل عمود. أي إجابة تظل دقيقة لـ منشأ يسمح بمرور الماء تحت طريق أو ردم؟"
+      },
+      "answer": {
+        "en": "Culvert",
+        "ar": "عبّارة"
+      },
+      "explanation": {
+        "en": "Culvert.",
+        "ar": "عبّارة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Culvert is too broad. Which precise answer remains for steel bars used to strengthen concrete?",
+        "ar": "عند القراءة الأدق يكون عبّارة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: قضبان فولاذية لتقوية الخرسانة؟"
+      },
+      "answer": {
+        "en": "Rebar remains correct after close alternatives such as Culvert are rejected.",
+        "ar": "حديد تسليح يبقى صحيحًا بعد رفض البدائل القريبة مثل عبّارة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Rebar remains correct after close alternatives such as Culvert are rejected is the correct answer here.",
+        "ar": "حديد تسليح يبقى صحيحًا بعد رفض البدائل القريبة مثل عبّارة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "civil-engineering-017",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Survey: the chosen proportions of cement, water, and aggregates?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد رفع مساحي: النسب المختارة من الإسمنت والماء والركام؟"
+      },
+      "answer": {
+        "en": "Concrete Mix.",
+        "ar": "خلطة خرسانية."
+      },
+      "hint": {
+        "en": "Rule out Survey first.",
+        "ar": "ابدأ باستبعاد رفع مساحي."
+      },
+      "explanation": {
+        "en": "Concrete Mix is the stronger answer once Survey is tested against the clue is the correct answer here.",
+        "ar": "خلطة خرسانية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "civil-engineering-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Survey in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل بطانة نفق؟"
+      },
+      "answer": {
+        "en": "Survey",
+        "ar": "بعد إزالة التقديرات الواسعة مثل بطانة نفق تصبح الإجابة رفع مساحي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Survey.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل بطانة نفق تصبح الإجابة رفع مساحي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Bridge Deck in this engineering concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل رفع مساحي؟"
+      },
+      "answer": {
+        "en": "Bridge Deck",
+        "ar": "بعد إزالة التقديرات الواسعة مثل رفع مساحي تصبح الإجابة سطح جسر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Bridge Deck.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل رفع مساحي تصبح الإجابة سطح جسر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-020",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Culvert in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل عمود؟"
+      },
+      "answer": {
+        "en": "Culvert",
+        "ar": "بعد إزالة التقديرات الواسعة مثل عمود تصبح الإجابة عبّارة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Culvert.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل عمود تصبح الإجابة عبّارة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: This clue is meant to separate close concepts. Focus on the chosen proportions of cement, water, and aggregates. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: النسب المختارة من الإسمنت والماء والركام. ما أدق مصطلح أو عنصر إنشائي مدني؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Concrete Mix.",
+        "ar": "خلطة خرسانية أدق هنا من سطح جسر."
+      },
+      "explanation": {
+        "en": "Concrete Mix is the term a careful student should recall from that description.",
+        "ar": "خلطة خرسانية أدق هنا من سطح جسر هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "civil-engineering-022",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is a real-world case points to the planned movement of unwanted water away from a site. What is the correct term here. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: تشير حالة واقعية إلى الحركة المخططة للمياه غير المرغوبة بعيدًا عن الموقع. ما المصطلح الصحيح هنا. ما مصطلح أو عنصر إنشائي مدني الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Drainage.",
+        "ar": "تصريف."
+      },
+      "explanation": {
+        "en": "In a practical setting, Drainage remains the right choice is the term a careful student should recall from that description.",
+        "ar": "تصريف هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "civil-engineering-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Asphalt from Survey?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين أسفلت ورفع مساحي؟"
+      },
+      "answer": {
+        "en": "Asphalt",
+        "ar": "تُدخل صياغة السؤال أسفلت وتستبعد رفع مساحي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Asphalt.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال أسفلت وتستبعد رفع مساحي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Foundation from Pavement??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين أساس ورصف؟"
+      },
+      "answer": {
+        "en": "Foundation",
+        "ar": "تُدخل صياغة السؤال أساس وتستبعد رصف"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Foundation.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال أساس وتستبعد رصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-025",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Column is too broad. Which precise answer remains for the layered road surface system used by vehicles?",
+        "ar": "عند القراءة الأدق يكون عمود واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: نظام طبقات سطح الطريق المستخدم للمركبات؟"
+      },
+      "answer": {
+        "en": "Pavement remains correct after close alternatives such as Column are rejected.",
+        "ar": "رصف يبقى صحيحًا بعد رفض البدائل القريبة مثل عمود."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Pavement remains correct after close alternatives such as Column are rejected is the correct answer here.",
+        "ar": "رصف يبقى صحيحًا بعد رفض البدائل القريبة مثل عمود هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "civil-engineering-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Beam in this engineering concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عنصر إنشائي يقاوم الانحناء أساسًا؟"
+      },
+      "answer": {
+        "en": "Beam",
+        "ar": "كمرة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Beam.",
+        "ar": "يشير الدليل بشكل مباشر إلى كمرة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Column in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من سطح جسر، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Column",
+        "ar": "يترك التمييز الدقيق عمود"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Column.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق عمود."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Concrete Mix in this engineering concept?",
+        "ar": "ما المصطلح الذي يعني النسب المختارة من الإسمنت والماء والركام؟"
+      },
+      "answer": {
+        "en": "Concrete Mix",
+        "ar": "خلطة خرسانية يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Concrete Mix.",
+        "ar": "يشير الدليل بشكل مباشر إلى خلطة خرسانية يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Drainage in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من رفع مساحي، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Drainage",
+        "ar": "يترك التمييز الدقيق تصريف"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Drainage.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق تصريف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Pavement in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من أساس، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Pavement",
+        "ar": "يترك التمييز الدقيق رصف"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Pavement.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق رصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Load Path in this engineering concept??",
+        "ar": "ما المصطلح الذي يعني الطريق الذي تسلكه القوى داخل المنشأ؟"
+      },
+      "answer": {
+        "en": "Load Path",
+        "ar": "مسار الأحمال يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Load Path.",
+        "ar": "يشير الدليل بشكل مباشر إلى مسار الأحمال يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-032",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Asphalt, what is the strongest remaining answer for the measurement and mapping of land positions?",
+        "ar": "إذا استبعدت الاحتمال القريب أسفلت، فما أقوى إجابة تبقى لهذا الوصف: قياس الأرض وتحديد مواقعها ورسمها؟"
+      },
+      "answer": {
+        "en": "Survey.",
+        "ar": "رفع مساحي هو ما يصمد بعد مقارنته بـ أسفلت."
+      },
+      "hint": {
+        "en": "Rule out Asphalt first.",
+        "ar": "ابدأ باستبعاد أسفلت."
+      },
+      "explanation": {
+        "en": "Survey survives the comparison with Asphalt is the correct answer here.",
+        "ar": "رفع مساحي هو ما يصمد بعد مقارنته بـ أسفلت هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "civil-engineering-033",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Seismic Joint, what is the strongest remaining answer for the support layer built inside a tunnel?",
+        "ar": "إذا استبعدت الاحتمال القريب فاصل زلزالي، فما أقوى إجابة تبقى لهذا الوصف: طبقة الدعم التي تُبنى داخل النفق؟"
+      },
+      "answer": {
+        "en": "Tunnel Lining.",
+        "ar": "بطانة نفق هو ما يصمد بعد مقارنته بـ فاصل زلزالي."
+      },
+      "hint": {
+        "en": "Rule out Seismic Joint first.",
+        "ar": "ابدأ باستبعاد فاصل زلزالي."
+      },
+      "explanation": {
+        "en": "Tunnel Lining survives the comparison with Seismic Joint is the correct answer here.",
+        "ar": "بطانة نفق هو ما يصمد بعد مقارنته بـ فاصل زلزالي هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "civil-engineering-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Load Path??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مسار الأحمال. أي إجابة تظل دقيقة لـ النسب المختارة من الإسمنت والماء والركام؟"
+      },
+      "answer": {
+        "en": "Concrete Mix",
+        "ar": "خلطة خرسانية"
+      },
+      "explanation": {
+        "en": "Concrete Mix.",
+        "ar": "خلطة خرسانية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Rebar in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: قضبان فولاذية لتقوية الخرسانة؟"
+      },
+      "answer": {
+        "en": "Rebar",
+        "ar": "حديد تسليح يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Rebar.",
+        "ar": "يشير الدليل بشكل مباشر إلى حديد تسليح يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Beam??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل كمرة. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن فاصل أو تفصيل يساعد المنشآت على الحركة أثناء الزلازل؟"
+      },
+      "answer": {
+        "en": "Seismic Joint",
+        "ar": "فاصل زلزالي"
+      },
+      "explanation": {
+        "en": "Seismic Joint.",
+        "ar": "فاصل زلزالي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Rebar??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل حديد تسليح. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن الحركة المخططة للمياه غير المرغوبة بعيدًا عن الموقع؟"
+      },
+      "answer": {
+        "en": "Drainage",
+        "ar": "تصريف"
+      },
+      "explanation": {
+        "en": "Drainage.",
+        "ar": "تصريف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Culvert??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل عبّارة. أي إجابة تظل دقيقة لـ الطريق الذي تسلكه القوى داخل المنشأ؟"
+      },
+      "answer": {
+        "en": "Load Path",
+        "ar": "مسار الأحمال"
+      },
+      "explanation": {
+        "en": "Load Path.",
+        "ar": "مسار الأحمال."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Drainage??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تصريف. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن عنصر رأسي يحمل أحمال الضغط؟"
+      },
+      "answer": {
+        "en": "Column",
+        "ar": "عمود"
+      },
+      "explanation": {
+        "en": "Column.",
+        "ar": "عمود."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Load Path from Asphalt??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الهندسة المدنية لـ الطريق الذي تسلكه القوى داخل المنشأ؟"
+      },
+      "answer": {
+        "en": "Load Path.",
+        "ar": "تُدخل صياغة السؤال مسار الأحمال وتستبعد أسفلت"
+      },
+      "explanation": {
+        "en": "The wording rules in Load Path and rules out Asphalt.",
+        "ar": "تُدخل صياغة السؤال مسار الأحمال وتستبعد أسفلت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Culvert from Seismic Joint??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الهندسة المدنية لـ منشأ يسمح بمرور الماء تحت طريق أو ردم؟"
+      },
+      "answer": {
+        "en": "Culvert.",
+        "ar": "تُدخل صياغة السؤال عبّارة وتستبعد فاصل زلزالي"
+      },
+      "explanation": {
+        "en": "The wording rules in Culvert and rules out Seismic Joint.",
+        "ar": "تُدخل صياغة السؤال عبّارة وتستبعد فاصل زلزالي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Concrete Mix from Retaining Wall??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الهندسة المدنية لـ النسب المختارة من الإسمنت والماء والركام؟"
+      },
+      "answer": {
+        "en": "Concrete Mix.",
+        "ar": "تُدخل صياغة السؤال خلطة خرسانية وتستبعد جدار استنادي"
+      },
+      "explanation": {
+        "en": "The wording rules in Concrete Mix and rules out Retaining Wall.",
+        "ar": "تُدخل صياغة السؤال خلطة خرسانية وتستبعد جدار استنادي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which civil engineering term matches this description: if you eliminate the near-miss Survey, what is the strongest remaining answer for Name the precise civil engineering term for the planned movement of unwanted water away from a site?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الهندسة المدنية لـ الحركة المخططة للمياه غير المرغوبة بعيدًا عن الموقع؟"
+      },
+      "answer": {
+        "en": "Drainage.",
+        "ar": "تصريف هو ما يصمد بعد مقارنته بـ رفع مساحي"
+      },
+      "explanation": {
+        "en": "Drainage survives the comparison with Survey.",
+        "ar": "تصريف هو ما يصمد بعد مقارنته بـ رفع مساحي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-044",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise civil engineering term for the chosen proportions of cement, water, and aggregates. Which civil-engineering term or structure is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون أسفلت واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن النسب المختارة من الإسمنت والماء والركام. ما أدق مصطلح أو عنصر إنشائي مدني؟"
+      },
+      "answer": {
+        "en": "Concrete Mix remains correct after close alternatives such as Asphalt are rejected.",
+        "ar": "خلطة خرسانية يبقى صحيحًا بعد رفض البدائل القريبة مثل أسفلت."
+      },
+      "hint": {
+        "en": "Focus on the exact civil-engineering term or structure; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عنصر إنشائي مدني الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Concrete Mix remains correct after close alternatives such as Asphalt are rejected.. That is the exact civil-engineering term or structure that matches the prompt.",
+        "ar": "يشير الدليل إلى خلطة خرسانية يبقى صحيحًا بعد رفض البدائل القريبة مثل أسفلت.. وهذا هو مصطلح أو عنصر إنشائي مدني الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "civil-engineering-045",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise civil engineering term for the route forces follow through a structure. Which civil-engineering term or structure survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون فاصل زلزالي واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن الطريق الذي تسلكه القوى داخل المنشأ. ما مصطلح أو عنصر إنشائي مدني الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Load Path remains correct after close alternatives such as Seismic Joint are rejected.",
+        "ar": "مسار الأحمال يبقى صحيحًا بعد رفض البدائل القريبة مثل فاصل زلزالي."
+      },
+      "hint": {
+        "en": "Focus on the exact civil-engineering term or structure; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عنصر إنشائي مدني الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Load Path remains correct after close alternatives such as Seismic Joint are rejected.. That is the exact civil-engineering term or structure that matches the prompt.",
+        "ar": "يشير الدليل إلى مسار الأحمال يبقى صحيحًا بعد رفض البدائل القريبة مثل فاصل زلزالي.. وهذا هو مصطلح أو عنصر إنشائي مدني الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "civil-engineering-046",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise civil engineering term for a structural element that mainly resists bending. Which civil-engineering term or structure survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون جدار استنادي واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن عنصر إنشائي يقاوم الانحناء أساسًا. ما مصطلح أو عنصر إنشائي مدني الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Beam remains correct after close alternatives such as Retaining Wall are rejected.",
+        "ar": "كمرة يبقى صحيحًا بعد رفض البدائل القريبة مثل جدار استنادي."
+      },
+      "hint": {
+        "en": "Focus on the exact civil-engineering term or structure; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عنصر إنشائي مدني الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Beam remains correct after close alternatives such as Retaining Wall are rejected.. That is the exact civil-engineering term or structure that matches the prompt.",
+        "ar": "يشير الدليل إلى كمرة يبقى صحيحًا بعد رفض البدائل القريبة مثل جدار استنادي.. وهذا هو مصطلح أو عنصر إنشائي مدني الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "civil-engineering-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Foundation??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل أساس. أي إجابة تظل دقيقة لـ طبقة الدعم التي تُبنى داخل النفق؟"
+      },
+      "answer": {
+        "en": "Tunnel Lining",
+        "ar": "بطانة نفق"
+      },
+      "explanation": {
+        "en": "Tunnel Lining.",
+        "ar": "بطانة نفق."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-048",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Bridge Deck??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل سطح جسر. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن نظام طبقات سطح الطريق المستخدم للمركبات؟"
+      },
+      "answer": {
+        "en": "Pavement",
+        "ar": "رصف"
+      },
+      "explanation": {
+        "en": "Pavement.",
+        "ar": "رصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-049",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Concrete Mix??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل خلطة خرسانية. أي إجابة تظل دقيقة لـ عنصر إنشائي يقاوم الانحناء أساسًا؟"
+      },
+      "answer": {
+        "en": "Beam",
+        "ar": "كمرة"
+      },
+      "explanation": {
+        "en": "Beam.",
+        "ar": "كمرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "civil-engineering-050",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Seismic Joint??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل فاصل زلزالي. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة المدنية الأدق الذي يعبّر عن مادة رصف تستخدم بكثرة في الطرق؟"
+      },
+      "answer": {
+        "en": "Asphalt",
+        "ar": "أسفلت"
+      },
+      "explanation": {
+        "en": "Asphalt.",
+        "ar": "أسفلت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

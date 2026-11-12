@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="viewport-fit=cover, width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#17151c" />
+    <meta name="description" content="Use the JAKH recommendation box for support notes, privacy requests, partnerships, feedback, and website change ideas." />
+    <title>Contact JAKH | Support, Feedback and Privacy Requests</title>
+    <link rel="preload" as="style" href="assets/fonts/fonts.css" onload="this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="assets/fonts/fonts.css" /></noscript>
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://jakh.net/contact.html" />
+    <meta name="robots" content="index,follow" />
+    <meta property="og:title" content="Contact JAKH" />
+    <meta property="og:description" content="Use the JAKH recommendation box for support notes, privacy requests, partnerships, feedback, and website change ideas." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://jakh.net/contact.html" />
+    <meta property="og:image" content="https://jakh.net/assets/og-image.webp" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:site_name" content="JAKH" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Contact JAKH" />
+    <meta name="twitter:description" content="Support, privacy, feedback, and partnership requests for JAKH." />
+    <meta name="twitter:image" content="https://jakh.net/assets/og-image.webp" />
+    <link rel="alternate" hreflang="x-default" href="https://jakh.net/contact.html" />
+    <link rel="alternate" hreflang="en" href="https://jakh.net/contact.html" />
+    <link rel="alternate" hreflang="ar" href="https://jakh.net/contact.html" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "ContactPage",
+      "url": "https://jakh.net/contact.html",
+      "name": "Contact JAKH",
+      "description": "Contact JAKH for support, privacy requests, partnerships, feedback, and website questions.",
+      "inLanguage": ["en", "ar"],
+      "isPartOf": { "@id": "https://jakh.net/#website" },
+      "about": { "@id": "https://jakh.net/#organization" }
+    }
+    </script>
+    <link rel="stylesheet" href="styles.css?v=1778122800" />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <script defer src="analytics.js?v=1778122800"></script>
+  </head>
+  <body data-page="contact">
+    <a href="#top" class="skip-link">Skip to main content</a>
+        <header class="site-header shell">
+      <a href="/" class="brand" aria-label="JAKH home">
+        <picture><source srcset="assets/logo.webp" type="image/webp" /><img src="assets/logo.png" alt="JAKH" class="brand-logo" style="width: 68px; height: 36px; object-fit: contain;" loading="eager" fetchpriority="high" /></picture>
+      </a>
+
+      <nav class="header-actions" aria-label="Quick actions">
+        <a class="ghost-btn" href="/" data-i18n="navHome">Home</a>
+        <a class="ghost-btn" href="mind-lab.html" data-i18n="navCategories">Mind Lab</a>
+        <a class="ghost-btn" href="play.html" data-i18n="navGameHub">Game Hub</a>
+        <a class="ghost-btn" href="contact.html" data-i18n="navContact" aria-label="Contact JAKH">Contact</a>
+        <button class="ghost-btn" id="openAuthBtn" data-i18n="authOpen">Sign in</button>
+      </nav>
+
+      <div class="header-selects" aria-label="Language controls">
+        <label>
+          <span data-i18n="language">Language</span>
+          <select id="langSelect">
+            <option value="en">English</option>
+            <option value="ar">العربية</option>
+          </select>
+        </label>
+      </div>
+    </header>
+    <main id="top">
+      <section class="kv-hero shell" style="min-height:42vh;">
+        <div class="kv-hero-content" style="padding-top:4rem;padding-bottom:3rem;">
+          <p class="kv-eyebrow">Contact</p>
+          <h1 class="kv-hero-title" style="font-size:clamp(3rem,10vw,6rem);">Talk to JAKH</h1>
+          <p class="kv-hero-subtitle">For support, privacy requests, partnerships, feedback, or website questions, use the recommendation box below.</p>
+        </div>
+      </section>
+      <section class="suggestion-box" id="suggestionBox" aria-labelledby="suggestionTitle">
+        <div>
+          <h2 class="suggestion-title" id="suggestionTitle" data-i18n="suggestTitle">Recommend a change</h2>
+          <p class="suggestion-sub" data-i18n="suggestSub">Send page fixes, category ideas, account notes, privacy requests, game suggestions, or partnership notes.</p>
+        </div>
+        <div class="suggestion-form" id="suggestionForm">
+          <textarea class="suggestion-textarea" id="suggestionText" maxlength="500" data-i18n-placeholder="suggestPlaceholder" placeholder="What should we change or add?"></textarea>
+          <input class="suggestion-email" id="suggestionEmail" type="email" maxlength="100" data-i18n-placeholder="suggestEmailPlaceholder" placeholder="Email (optional)" />
+          <button class="primary-btn suggestion-submit" id="suggestionSubmit" data-i18n="suggestSubmit">Submit Idea</button>
+        </div>
+        <p class="suggestion-thanks hidden" id="suggestionThanks" data-i18n="suggestThanks">Thank you! We'll take a look.</p>
+      </section>
+      <section class="legal-page shell" aria-labelledby="contactDetailsTitle">
+        <h2 id="contactDetailsTitle">What to recommend</h2>
+        <div class="legal-grid">
+          <article><h3>Support</h3><p>Tell us the page, browser, and what happened so we can reproduce the issue.</p></article>
+          <article><h3>Privacy</h3><p>Use the box for account data access, correction, export, or deletion requests.</p></article>
+          <article><h3>Feedback</h3><p>Send category ideas, question corrections, game suggestions, and partnership notes.</p></article>
+          <article dir="rtl"><h3>اقترح تغييرًا</h3><p>استخدم الصندوق لإرسال الدعم أو الخصوصية أو الاقتراحات أو الشراكات.</p></article>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer shell">
+      <div class="footer-inner">
+        <p class="footer-copy">All rights reserved to JAKH 2026</p>
+        <div class="footer-legal">
+          <a class="social-link" href="#suggestionBox"><span>Recommend changes</span></a>
+          <a class="social-link" href="privacy.html"><span>Privacy</span></a>
+        </div>
+      </div>
+    </footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+      <div id="authModal" class="modal hidden" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal="auth"></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow" data-i18n="authEyebrow">Profile</p>
+            <h2 id="authModalTitle" data-i18n="authTitle">Create account or sign in</h2>
+          </div>
+          <button class="icon-btn" data-close-modal="auth" aria-label="Close">×</button>
+        </div>
+        <div id="authModalBody"></div>
+      </div>
+    </div>
+
+</body>
+</html>

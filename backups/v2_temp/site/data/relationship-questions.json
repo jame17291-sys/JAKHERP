@@ -1,0 +1,997 @@
+{
+  "slug": "relationship-questions",
+  "title": {
+    "en": "Relationship",
+    "ar": "العلاقات"
+  },
+  "description": {
+    "en": "Relationship scenarios, communication choices, and boundary-setting prompts designed for thoughtful adult play.",
+    "ar": "مواقف في العلاقات وخيارات تواصل وأسئلة عن الحدود بأسلوب ممتع ومفيد للكبار."
+  },
+  "cluster": {
+    "en": "Culture & Society",
+    "ar": "ثقافة ومجتمع"
+  },
+  "cluster_key": "culture",
+  "emoji": "💞",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 14,
+    "medium": 8,
+    "hard": 16,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "relationship-questions-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call owning harm and trying to repair it?",
+        "ar": "ما المصطلح الذي نطلقه على الاعتراف بالأذى ومحاولة إصلاحه؟؟"
+      },
+      "answer": {
+        "en": "Apology.",
+        "ar": "اعتذار يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Apology is the best match for the clue.",
+        "ar": "اعتذار يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a sense of direction built together?",
+        "ar": "ما المصطلح الذي نطلقه على إحساس بالاتجاه يُبنى معًا. ما مفهوم في العلاقات أو نمط تواصل الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Shared Goals.",
+        "ar": "أهداف مشتركة أدق هنا من صبر."
+      },
+      "explanation": {
+        "en": "Shared Goals is a sense of direction built together.",
+        "ar": "أهداف مشتركة أدق هنا من صبر هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call staying steady when growth takes time?",
+        "ar": "ما المصطلح الذي نطلقه على الثبات عندما يحتاج النمو إلى وقت؟؟"
+      },
+      "answer": {
+        "en": "Patience.",
+        "ar": "صبر."
+      },
+      "explanation": {
+        "en": "Patience is the best match for the clue.",
+        "ar": "صبر هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call sharing truth without unnecessary disguise?",
+        "ar": "ما المصطلح الذي نطلقه على مشاركة الحقيقة بلا تمويه غير ضروري؟؟"
+      },
+      "answer": {
+        "en": "Honesty.",
+        "ar": "صدق يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Honesty is the best match for the clue.",
+        "ar": "صدق يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call giving full attention before rushing to answer?",
+        "ar": "ما المصطلح الذي نطلقه على إعطاء الانتباه الكامل قبل التسرع في الرد. ما مفهوم في العلاقات أو نمط تواصل الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Listening.",
+        "ar": "إنصات أدق هنا من ثبات."
+      },
+      "explanation": {
+        "en": "Listening is the best match for the clue.",
+        "ar": "إنصات أدق هنا من ثبات هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the exchange that keeps confusion from growing?",
+        "ar": "ما المصطلح الذي نطلقه على التبادل الذي يمنع سوء الفهم من التوسع؟؟"
+      },
+      "answer": {
+        "en": "Communication.",
+        "ar": "تواصل يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Communication is the exchange that keeps confusion from growing.",
+        "ar": "تواصل يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call doing the good thing again and again, not only once?",
+        "ar": "ما المصطلح الذي نطلقه على فعل الشيء الجيد مرة بعد مرة لا مرة واحدة فقط؟؟"
+      },
+      "answer": {
+        "en": "Consistency.",
+        "ar": "ثبات يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Consistency is the best match for the clue.",
+        "ar": "ثبات يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call noticing and naming what is good in the relationship?",
+        "ar": "ما المصطلح الذي نطلقه على الانتباه إلى ما هو جيد في العلاقة والتعبير عنه؟؟"
+      },
+      "answer": {
+        "en": "Gratitude.",
+        "ar": "امتنان."
+      },
+      "explanation": {
+        "en": "Gratitude is the best match for the clue.",
+        "ar": "امتنان هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the confidence that someone will act honestly and reliably?",
+        "ar": "ما المصطلح الذي نطلقه على الاطمئنان إلى أن شخصًا ما سيتصرف بصدق واعتمادية. ما أدق مفهوم في العلاقات أو نمط تواصل هنا؟؟"
+      },
+      "answer": {
+        "en": "Trust.",
+        "ar": "ثقة أدق هنا من مسامحة."
+      },
+      "explanation": {
+        "en": "Trust is the confidence that someone will act honestly and reliably.",
+        "ar": "ثقة أدق هنا من مسامحة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call meeting in the middle without pretending needs do not matter?",
+        "ar": "ما المصطلح الذي نطلقه على الالتقاء في المنتصف من دون إنكار أهمية الاحتياجات؟؟"
+      },
+      "answer": {
+        "en": "Compromise.",
+        "ar": "تسوية."
+      },
+      "explanation": {
+        "en": "Compromise is the best match for the clue.",
+        "ar": "تسوية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call trying to understand another persons feelings from inside their view?",
+        "ar": "ما المصطلح الذي نطلقه على محاولة فهم مشاعر الآخر من داخل نظرته. ما أدق مفهوم في العلاقات أو نمط تواصل هنا؟؟"
+      },
+      "answer": {
+        "en": "Empathy.",
+        "ar": "تعاطف أدق هنا من صدق."
+      },
+      "explanation": {
+        "en": "Empathy is the best match for the clue.",
+        "ar": "تعاطف أدق هنا من صدق هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which relationship skill or value matches this description: treating another person with dignity and care?",
+        "ar": "ما المهارة أو القيمة في العلاقة الأدق الذي يعبّر عن معاملة الشخص الآخر بكرامة واهتمام؟"
+      },
+      "answer": {
+        "en": "Respect",
+        "ar": "احترام"
+      },
+      "explanation": {
+        "en": "Respect.",
+        "ar": "احترام."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call A specialist would reject broader labels here. The key clue is treating another person with dignity and care?",
+        "ar": "ما المصطلح الذي نطلقه على معاملة الشخص الآخر بكرامة واهتمام. ما مفهوم في العلاقات أو نمط تواصل الذي تختاره؟؟"
+      },
+      "answer": {
+        "en": "Respect.",
+        "ar": "احترام أدق هنا من اعتذار."
+      },
+      "explanation": {
+        "en": "Respect is A specialist would reject broader labels here. The key clue is treating another person with dignity and care.",
+        "ar": "احترام أدق هنا من اعتذار هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "relationship-questions-014",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Boundaries is too broad. Which precise answer remains for owning harm and trying to repair it?",
+        "ar": "عند القراءة الأدق يكون حدود واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: الاعتراف بالأذى ومحاولة إصلاحه؟"
+      },
+      "answer": {
+        "en": "Apology remains correct after close alternatives such as Boundaries are rejected.",
+        "ar": "اعتذار يبقى صحيحًا بعد رفض البدائل القريبة مثل حدود."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Apology remains correct after close alternatives such as Boundaries are rejected is the correct answer here.",
+        "ar": "اعتذار يبقى صحيحًا بعد رفض البدائل القريبة مثل حدود هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "relationship-questions-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which relationship skill or value matches this description: showing up when another person carries weight??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تشير حالة واقعية إلى الحضور حين يحمل الشخص الآخر عبئًا؟"
+      },
+      "answer": {
+        "en": "Support",
+        "ar": "دعم"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Support.",
+        "ar": "يشير الدليل بشكل مباشر إلى دعم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which relationship skill or value matches this description: releasing part of the hold of a mistake after repair??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل اعتذار. أي إجابة تظل دقيقة لـ إرخاء قبضة الخطأ بعد حدوث الإصلاح؟"
+      },
+      "answer": {
+        "en": "Forgiveness",
+        "ar": "مسامحة"
+      },
+      "explanation": {
+        "en": "Forgiveness.",
+        "ar": "مسامحة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-017",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Patience: clear limits that protect comfort and safety?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد صبر: حدود واضحة تحمي الراحة والأمان؟"
+      },
+      "answer": {
+        "en": "Boundaries.",
+        "ar": "حدود."
+      },
+      "hint": {
+        "en": "Rule out Patience first.",
+        "ar": "ابدأ باستبعاد صبر."
+      },
+      "explanation": {
+        "en": "Boundaries is the stronger answer once Patience is tested against the clue is the correct answer here.",
+        "ar": "حدود هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "relationship-questions-018",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Trust: releasing part of the hold of a mistake after repair?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد ثقة: إرخاء قبضة الخطأ بعد حدوث الإصلاح؟"
+      },
+      "answer": {
+        "en": "Forgiveness.",
+        "ar": "مسامحة."
+      },
+      "hint": {
+        "en": "Rule out Trust first.",
+        "ar": "ابدأ باستبعاد ثقة."
+      },
+      "explanation": {
+        "en": "Forgiveness is the stronger answer once Trust is tested against the clue is the correct answer here.",
+        "ar": "مسامحة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "relationship-questions-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Patience in this relationship prompt??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل امتنان؟"
+      },
+      "answer": {
+        "en": "Patience",
+        "ar": "بعد إزالة التقديرات الواسعة مثل امتنان تصبح الإجابة صبر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Patience.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل امتنان تصبح الإجابة صبر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-020",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Compromise in this relationship prompt??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل صبر؟"
+      },
+      "answer": {
+        "en": "Compromise",
+        "ar": "بعد إزالة التقديرات الواسعة مثل صبر تصبح الإجابة تسوية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Compromise.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل صبر تصبح الإجابة تسوية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: This clue is meant to separate close concepts. Focus on clear limits that protect comfort and safety. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: حدود واضحة تحمي الراحة والأمان. ما أدق مفهوم في العلاقات أو نمط تواصل؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Boundaries.",
+        "ar": "حدود أدق هنا من تسوية."
+      },
+      "explanation": {
+        "en": "Boundaries is the term a careful student should recall from that description.",
+        "ar": "حدود أدق هنا من تسوية هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "relationship-questions-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which concept or communication pattern best fits?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون تسوية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: الاطمئنان إلى أن شخصًا ما سيتصرف بصدق واعتمادية. ما أدق مفهوم في العلاقات أو نمط تواصل هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Trust",
+        "ar": "ثقة"
+      },
+      "explanation": {
+        "en": "Trust.",
+        "ar": "ثقة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which concept or communication pattern should you choose?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: معاملة الشخص الآخر بكرامة واهتمام. ما مفهوم في العلاقات أو نمط تواصل الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Respect",
+        "ar": "احترام"
+      },
+      "explanation": {
+        "en": "Respect.",
+        "ar": "احترام."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-024",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Shared Goals is too broad. Which precise answer remains for sharing truth without unnecessary disguise?",
+        "ar": "عند القراءة الأدق يكون أهداف مشتركة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: مشاركة الحقيقة بلا تمويه غير ضروري؟"
+      },
+      "answer": {
+        "en": "Honesty remains correct after close alternatives such as Shared Goals are rejected.",
+        "ar": "صدق يبقى صحيحًا بعد رفض البدائل القريبة مثل أهداف مشتركة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Honesty remains correct after close alternatives such as Shared Goals are rejected is the correct answer here.",
+        "ar": "صدق يبقى صحيحًا بعد رفض البدائل القريبة مثل أهداف مشتركة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "relationship-questions-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Apology in this relationship prompt?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من تسوية، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Apology",
+        "ar": "يترك التمييز الدقيق اعتذار"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Apology.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق اعتذار."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Forgiveness in this relationship prompt?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إرخاء قبضة الخطأ بعد حدوث الإصلاح؟"
+      },
+      "answer": {
+        "en": "Forgiveness",
+        "ar": "مسامحة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Forgiveness.",
+        "ar": "يشير الدليل بشكل مباشر إلى مسامحة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Consistency in this relationship prompt?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من ثقة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Consistency",
+        "ar": "يترك التمييز الدقيق ثبات"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Consistency.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق ثبات."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Shared Goals in this relationship prompt?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إحساس بالاتجاه يُبنى معًا؟"
+      },
+      "answer": {
+        "en": "Shared Goals",
+        "ar": "أهداف مشتركة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Shared Goals.",
+        "ar": "يشير الدليل بشكل مباشر إلى أهداف مشتركة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-029",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Forgiveness is too broad. Which precise answer remains for the exchange that keeps confusion from growing?",
+        "ar": "عند القراءة الأدق يكون مسامحة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: التبادل الذي يمنع سوء الفهم من التوسع؟"
+      },
+      "answer": {
+        "en": "Communication remains correct after close alternatives such as Forgiveness are rejected.",
+        "ar": "تواصل يبقى صحيحًا بعد رفض البدائل القريبة مثل مسامحة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Communication remains correct after close alternatives such as Forgiveness are rejected is the correct answer here.",
+        "ar": "تواصل يبقى صحيحًا بعد رفض البدائل القريبة مثل مسامحة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "relationship-questions-030",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Apology is too broad. Which precise answer remains for doing the good thing again and again, not only once?",
+        "ar": "عند القراءة الأدق يكون اعتذار واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: فعل الشيء الجيد مرة بعد مرة لا مرة واحدة فقط؟"
+      },
+      "answer": {
+        "en": "Consistency remains correct after close alternatives such as Apology are rejected.",
+        "ar": "ثبات يبقى صحيحًا بعد رفض البدائل القريبة مثل اعتذار."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Consistency remains correct after close alternatives such as Apology are rejected is the correct answer here.",
+        "ar": "ثبات يبقى صحيحًا بعد رفض البدائل القريبة مثل اعتذار هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "relationship-questions-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Honesty in this relationship prompt??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من صبر، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Honesty",
+        "ar": "يترك التمييز الدقيق صدق"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Honesty.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق صدق."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Listening in this relationship prompt??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إعطاء الانتباه الكامل قبل التسرع في الرد؟"
+      },
+      "answer": {
+        "en": "Listening",
+        "ar": "إنصات يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Listening.",
+        "ar": "يشير الدليل بشكل مباشر إلى إنصات يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Boundaries in this relationship prompt??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: حدود واضحة تحمي الراحة والأمان؟"
+      },
+      "answer": {
+        "en": "Boundaries",
+        "ar": "حدود يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Boundaries.",
+        "ar": "يشير الدليل بشكل مباشر إلى حدود يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which relationship concept or communication pattern is most precise?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إرخاء قبضة الخطأ بعد حدوث الإصلاح؟"
+      },
+      "answer": {
+        "en": "Forgiveness",
+        "ar": "مسامحة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Forgiveness.",
+        "ar": "يشير الدليل بشكل مباشر إلى مسامحة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which relationship skill or value matches this description: clear limits that protect comfort and safety. Which relationship concept or communication pattern is most precise?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: حدود واضحة تحمي الراحة والأمان؟"
+      },
+      "answer": {
+        "en": "Boundaries",
+        "ar": "حدود"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Boundaries.",
+        "ar": "يشير الدليل بشكل مباشر إلى حدود."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Communication in this relationship prompt??",
+        "ar": "ما المصطلح الذي يعني التبادل الذي يمنع سوء الفهم من التوسع؟"
+      },
+      "answer": {
+        "en": "Communication",
+        "ar": "تواصل يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Communication.",
+        "ar": "يشير الدليل بشكل مباشر إلى تواصل يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Honesty??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل صدق. أي إجابة تظل دقيقة لـ ما المهارة أو القيمة في العلاقة الأدق الذي يعبّر عن الاعتراف بالأذى ومحاولة إصلاحه؟"
+      },
+      "answer": {
+        "en": "Apology",
+        "ar": "اعتذار"
+      },
+      "explanation": {
+        "en": "Apology.",
+        "ar": "اعتذار."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Listening??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل إنصات. أي إجابة تظل دقيقة لـ ما المهارة أو القيمة في العلاقة الأدق الذي يعبّر عن الحضور حين يحمل الشخص الآخر عبئًا؟"
+      },
+      "answer": {
+        "en": "Support",
+        "ar": "دعم"
+      },
+      "explanation": {
+        "en": "Support.",
+        "ar": "دعم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Forgiveness??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مسامحة. أي إجابة تظل دقيقة لـ إحساس بالاتجاه يُبنى معًا؟"
+      },
+      "answer": {
+        "en": "Shared Goals",
+        "ar": "أهداف مشتركة"
+      },
+      "explanation": {
+        "en": "Shared Goals.",
+        "ar": "أهداف مشتركة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Communication??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تواصل. أي إجابة تظل دقيقة لـ ما المهارة أو القيمة في العلاقة الأدق الذي يعبّر عن مشاركة الحقيقة بلا تمويه غير ضروري؟"
+      },
+      "answer": {
+        "en": "Honesty",
+        "ar": "صدق"
+      },
+      "explanation": {
+        "en": "Honesty.",
+        "ar": "صدق."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Boundaries from Respect??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المهارة أو القيمة في العلاقة لـ حدود واضحة تحمي الراحة والأمان؟"
+      },
+      "answer": {
+        "en": "Boundaries.",
+        "ar": "تُدخل صياغة السؤال حدود وتستبعد احترام"
+      },
+      "explanation": {
+        "en": "The wording rules in Boundaries and rules out Respect.",
+        "ar": "تُدخل صياغة السؤال حدود وتستبعد احترام."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Forgiveness from Support??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المهارة أو القيمة في العلاقة لـ إرخاء قبضة الخطأ بعد حدوث الإصلاح؟"
+      },
+      "answer": {
+        "en": "Forgiveness.",
+        "ar": "تُدخل صياغة السؤال مسامحة وتستبعد دعم"
+      },
+      "explanation": {
+        "en": "The wording rules in Forgiveness and rules out Support.",
+        "ar": "تُدخل صياغة السؤال مسامحة وتستبعد دعم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Shared Goals from Empathy??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المهارة أو القيمة في العلاقة لـ إحساس بالاتجاه يُبنى معًا؟"
+      },
+      "answer": {
+        "en": "Shared Goals.",
+        "ar": "تُدخل صياغة السؤال أهداف مشتركة وتستبعد تعاطف"
+      },
+      "explanation": {
+        "en": "The wording rules in Shared Goals and rules out Empathy.",
+        "ar": "تُدخل صياغة السؤال أهداف مشتركة وتستبعد تعاطف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-044",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which relationship skill or value matches this description: if you eliminate the near-miss Trust, what is the strongest remaining answer for Name the precise relationship skill or value for doing the good thing again and again, not only once??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المهارة أو القيمة في العلاقة لـ فعل الشيء الجيد مرة بعد مرة لا مرة واحدة فقط؟"
+      },
+      "answer": {
+        "en": "Consistency.",
+        "ar": "ثبات هو ما يصمد بعد مقارنته بـ ثقة"
+      },
+      "explanation": {
+        "en": "Consistency survives the comparison with Trust.",
+        "ar": "ثبات هو ما يصمد بعد مقارنته بـ ثقة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-045",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise relationship skill or value for releasing part of the hold of a mistake after repair. Which relationship concept or communication pattern is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون إنصات واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المهارة أو القيمة في العلاقة الأدق الذي يعبّر عن إرخاء قبضة الخطأ بعد حدوث الإصلاح. ما أدق مفهوم في العلاقات أو نمط تواصل؟"
+      },
+      "answer": {
+        "en": "Forgiveness remains correct after close alternatives such as Listening are rejected.",
+        "ar": "مسامحة يبقى صحيحًا بعد رفض البدائل القريبة مثل إنصات."
+      },
+      "hint": {
+        "en": "Focus on the exact relationship concept or communication pattern; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في العلاقات أو نمط تواصل الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Forgiveness remains correct after close alternatives such as Listening are rejected.. That is the exact relationship concept or communication pattern that matches the prompt.",
+        "ar": "يشير الدليل إلى مسامحة يبقى صحيحًا بعد رفض البدائل القريبة مثل إنصات.. وهذا هو مفهوم في العلاقات أو نمط تواصل الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "relationship-questions-046",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Trust??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل ثقة. أي إجابة تظل دقيقة لـ الانتباه إلى ما هو جيد في العلاقة والتعبير عنه؟"
+      },
+      "answer": {
+        "en": "Gratitude",
+        "ar": "امتنان"
+      },
+      "explanation": {
+        "en": "Gratitude.",
+        "ar": "امتنان."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-047",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Respect: Name the precise relationship skill or value for owning harm and trying to repair it?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد احترام: اذكر أدق المهارة أو القيمة في العلاقة لـ الاعتراف بالأذى ومحاولة إصلاحه؟"
+      },
+      "answer": {
+        "en": "Apology.",
+        "ar": "اعتذار."
+      },
+      "hint": {
+        "en": "Rule out Respect first.",
+        "ar": "ابدأ باستبعاد احترام."
+      },
+      "explanation": {
+        "en": "Apology is the stronger answer once Respect is tested against the clue is the correct answer here.",
+        "ar": "اعتذار هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "relationship-questions-048",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Support??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل دعم. أي إجابة تظل دقيقة لـ ما المهارة أو القيمة في العلاقة الأدق الذي يعبّر عن محاولة فهم مشاعر الآخر من داخل نظرته؟"
+      },
+      "answer": {
+        "en": "Empathy (Relationship)",
+        "ar": "تعاطف"
+      },
+      "explanation": {
+        "en": "Empathy (Relationship).",
+        "ar": "تعاطف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-049",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Compromise??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تسوية. أي إجابة تظل دقيقة لـ ما المهارة أو القيمة في العلاقة الأدق الذي يعبّر عن فعل الشيء الجيد مرة بعد مرة لا مرة واحدة فقط؟"
+      },
+      "answer": {
+        "en": "Consistency",
+        "ar": "ثبات"
+      },
+      "explanation": {
+        "en": "Consistency.",
+        "ar": "ثبات."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "relationship-questions-050",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Shared Goals??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل أهداف مشتركة. أي إجابة تظل دقيقة لـ حدود واضحة تحمي الراحة والأمان؟"
+      },
+      "answer": {
+        "en": "Boundaries",
+        "ar": "حدود"
+      },
+      "explanation": {
+        "en": "Boundaries.",
+        "ar": "حدود."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

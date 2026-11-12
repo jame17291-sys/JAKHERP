@@ -1,0 +1,997 @@
+{
+  "slug": "software-and-computing",
+  "title": {
+    "en": "Software & Computing",
+    "ar": "البرمجيات والحوسبة"
+  },
+  "description": {
+    "en": "Core computing terms, systems, and development ideas for playful study.",
+    "ar": "مصطلحات حوسبة أساسية وأنظمة وأفكار تطوير للدراسة الممتعة."
+  },
+  "cluster": {
+    "en": "Engineering",
+    "ar": "هندسة"
+  },
+  "cluster_key": "engineering",
+  "emoji": "💻",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 14,
+    "medium": 7,
+    "hard": 17,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "software-and-computing-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a step-by-step method for solving a problem?",
+        "ar": "ما المصطلح الذي نطلقه على طريقة خطوة بخطوة لحل مشكلة. ما أدق مصطلح حوسبة أو مفهوم برمجي هنا؟؟"
+      },
+      "answer": {
+        "en": "Algorithm.",
+        "ar": "خوارزمية أدق هنا من واجهة مستخدم."
+      },
+      "explanation": {
+        "en": "Algorithm is a step-by-step method for solving a problem.",
+        "ar": "خوارزمية أدق هنا من واجهة مستخدم هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call fast temporary storage used to speed access?",
+        "ar": "ما المصطلح الذي نطلقه على تخزين مؤقت سريع يستخدم لتسريع الوصول. ما أدق مصطلح حوسبة أو مفهوم برمجي هنا؟؟"
+      },
+      "answer": {
+        "en": "Cache.",
+        "ar": "ذاكرة مؤقتة أدق هنا من مفتوح المصدر."
+      },
+      "explanation": {
+        "en": "Cache is the best match for the clue.",
+        "ar": "ذاكرة مؤقتة أدق هنا من مفتوح المصدر هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a base-two representation using zeros and ones?",
+        "ar": "ما المصطلح الذي نطلقه على تمثيل ثنائي يستخدم الصفر والواحد؟؟"
+      },
+      "answer": {
+        "en": "Binary.",
+        "ar": "ثنائي يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Binary is a base-two representation using zeros and ones.",
+        "ar": "ثنائي يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call an error causing software to behave incorrectly?",
+        "ar": "ما المصطلح الذي نطلقه على خطأ يجعل البرنامج يتصرف بشكل غير صحيح؟؟"
+      },
+      "answer": {
+        "en": "Bug.",
+        "ar": "خلل برمجي."
+      },
+      "explanation": {
+        "en": "Bug is an error causing software to behave incorrectly.",
+        "ar": "خلل برمجي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a system for tracking changes in code over time?",
+        "ar": "ما المصطلح الذي نطلقه على نظام يتتبع تغييرات الكود عبر الزمن؟؟"
+      },
+      "answer": {
+        "en": "Version Control.",
+        "ar": "إدارة الإصدارات."
+      },
+      "explanation": {
+        "en": "Version Control is a system for tracking changes in code over time.",
+        "ar": "إدارة الإصدارات هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a protective barrier controlling network traffic?",
+        "ar": "ما المصطلح الذي نطلقه على حاجز حماية يتحكم في حركة الشبكة. ما مصطلح حوسبة أو مفهوم برمجي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Firewall.",
+        "ar": "جدار ناري أدق هنا من خلل برمجي."
+      },
+      "explanation": {
+        "en": "Firewall is a protective barrier controlling network traffic.",
+        "ar": "جدار ناري أدق هنا من خلل برمجي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call software whose code can be inspected and modified?",
+        "ar": "ما المصطلح الذي نطلقه على برمجيات يمكن فحص شيفرتها وتعديلها؟؟"
+      },
+      "answer": {
+        "en": "Open Source.",
+        "ar": "مفتوح المصدر يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Open Source is the best match for the clue.",
+        "ar": "مفتوح المصدر يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call methods that let systems learn patterns from data?",
+        "ar": "ما المصطلح الذي نطلقه على أساليب تسمح للأنظمة بتعلم الأنماط من البيانات؟؟"
+      },
+      "answer": {
+        "en": "Machine Learning.",
+        "ar": "تعلم الآلة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Machine Learning is the best match for the clue.",
+        "ar": "تعلم الآلة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a method of protecting information by transforming it?",
+        "ar": "ما المصطلح الذي نطلقه على طريقة لحماية المعلومات عبر تحويلها؟؟"
+      },
+      "answer": {
+        "en": "Encryption.",
+        "ar": "تشفير يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Encryption is a method of protecting information by transforming it.",
+        "ar": "تشفير يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a defined way for software systems to talk to each other?",
+        "ar": "ما المصطلح الذي نطلقه على طريقة محددة لتواصل الأنظمة البرمجية معًا؟؟"
+      },
+      "answer": {
+        "en": "API.",
+        "ar": "واجهة برمجية."
+      },
+      "explanation": {
+        "en": "API is a defined way for software systems to talk to each other.",
+        "ar": "واجهة برمجية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call an organized system for storing and retrieving information?",
+        "ar": "ما المصطلح الذي نطلقه على نظام منظم لتخزين المعلومات واسترجاعها. ما مصطلح حوسبة أو مفهوم برمجي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Database.",
+        "ar": "قاعدة بيانات أدق هنا من ثنائي."
+      },
+      "explanation": {
+        "en": "Database is an organized system for storing and retrieving information.",
+        "ar": "قاعدة بيانات أدق هنا من ثنائي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which software term matches this description: computing resources delivered over the internet??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الحاسوبي لـ موارد حوسبة تُقدم عبر الإنترنت؟"
+      },
+      "answer": {
+        "en": "Cloud Server.",
+        "ar": "يترك التمييز الدقيق خادم سحابي لا مفتوح المصدر"
+      },
+      "explanation": {
+        "en": "Cloud Server, not Open Source.",
+        "ar": "يترك التمييز الدقيق خادم سحابي لا مفتوح المصدر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call A specialist would reject broader labels here. The key clue is a tool that turns source code into executable output?",
+        "ar": "ما المصطلح الذي نطلقه على أداة تحول الكود المصدري إلى ناتج قابل للتنفيذ. ما مصطلح حوسبة أو مفهوم برمجي الذي تختاره؟؟"
+      },
+      "answer": {
+        "en": "Compiler.",
+        "ar": "مترجم أدق هنا من تشفير."
+      },
+      "explanation": {
+        "en": "Compiler is A specialist would reject broader labels here. The key clue is a tool that turns source code into executable output.",
+        "ar": "مترجم أدق هنا من تشفير هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "software-and-computing-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the visible layer people use to interact with software??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تشفير. أي إجابة تظل دقيقة لـ الطبقة المرئية التي يتفاعل الناس بها مع البرنامج؟"
+      },
+      "answer": {
+        "en": "User Interface",
+        "ar": "واجهة مستخدم"
+      },
+      "explanation": {
+        "en": "User Interface.",
+        "ar": "واجهة مستخدم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Bug in this computing concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل إدارة الإصدارات؟"
+      },
+      "answer": {
+        "en": "Bug",
+        "ar": "بعد إزالة التقديرات الواسعة مثل إدارة الإصدارات تصبح الإجابة خلل برمجي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Bug.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل إدارة الإصدارات تصبح الإجابة خلل برمجي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to API in this computing concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل خلل برمجي؟"
+      },
+      "answer": {
+        "en": "API",
+        "ar": "بعد إزالة التقديرات الواسعة مثل خلل برمجي تصبح الإجابة واجهة برمجية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to API.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل خلل برمجي تصبح الإجابة واجهة برمجية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to User Interface in this computing concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تشفير؟"
+      },
+      "answer": {
+        "en": "User Interface",
+        "ar": "بعد إزالة التقديرات الواسعة مثل تشفير تصبح الإجابة واجهة مستخدم"
+      },
+      "explanation": {
+        "en": "The clue points most directly to User Interface.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل تشفير تصبح الإجابة واجهة مستخدم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-018",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Encryption is too broad. Which precise answer remains for a base-two representation using zeros and ones?",
+        "ar": "عند القراءة الأدق يكون تشفير واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: تمثيل ثنائي يستخدم الصفر والواحد؟"
+      },
+      "answer": {
+        "en": "Binary remains correct after close alternatives such as Encryption are rejected.",
+        "ar": "ثنائي يبقى صحيحًا بعد رفض البدائل القريبة مثل تشفير."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Binary remains correct after close alternatives such as Encryption are rejected is the correct answer here.",
+        "ar": "ثنائي يبقى صحيحًا بعد رفض البدائل القريبة مثل تشفير هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "software-and-computing-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Firewall is too broad. Which precise answer remains for software whose code can be inspected and modified?",
+        "ar": "عند القراءة الأدق يكون جدار ناري واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: برمجيات يمكن فحص شيفرتها وتعديلها؟"
+      },
+      "answer": {
+        "en": "Open Source remains correct after close alternatives such as Firewall are rejected.",
+        "ar": "مفتوح المصدر يبقى صحيحًا بعد رفض البدائل القريبة مثل جدار ناري."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Open Source remains correct after close alternatives such as Firewall are rejected is the correct answer here.",
+        "ar": "مفتوح المصدر يبقى صحيحًا بعد رفض البدائل القريبة مثل جدار ناري هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "software-and-computing-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is the core software managing hardware and applications. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: البرنامج الأساسي الذي يدير العتاد والتطبيقات. ما مصطلح حوسبة أو مفهوم برمجي الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Operating System.",
+        "ar": "نظام تشغيل أدق هنا من تعلم الآلة."
+      },
+      "explanation": {
+        "en": "Operating System is the term a careful student should recall from that description.",
+        "ar": "نظام تشغيل أدق هنا من تعلم الآلة هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "software-and-computing-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which computing term best fits?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تخزين مؤقت سريع يستخدم لتسريع الوصول. ما أدق مصطلح حوسبة أو مفهوم برمجي هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Cache",
+        "ar": "ذاكرة مؤقتة"
+      },
+      "explanation": {
+        "en": "Cache.",
+        "ar": "ذاكرة مؤقتة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which computing term should you choose?",
+        "ar": "ما المصطلح الذي يعني البرنامج الأساسي الذي يدير العتاد والتطبيقات. ما المصطلح الحاسوبي أو البرمجي الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Operating System",
+        "ar": "نظام تشغيل"
+      },
+      "explanation": {
+        "en": "Operating System.",
+        "ar": "نظام تشغيل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Operating System from Version Control??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين نظام تشغيل وإدارة الإصدارات؟"
+      },
+      "answer": {
+        "en": "Operating System",
+        "ar": "تُدخل صياغة السؤال نظام تشغيل وتستبعد إدارة الإصدارات"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Operating System.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال نظام تشغيل وتستبعد إدارة الإصدارات."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which software term matches this description: solving a problem?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: طريقة خطوة بخطوة لحل مشكلة؟"
+      },
+      "answer": {
+        "en": "Algorithm",
+        "ar": "خوارزمية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Algorithm.",
+        "ar": "يشير الدليل بشكل مباشر إلى خوارزمية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which software term matches this description: storing and retrieving information. Which computing term best fits?",
+        "ar": "ما المصطلح الذي يعني نظام منظم لتخزين المعلومات واسترجاعها؟"
+      },
+      "answer": {
+        "en": "Database",
+        "ar": "قاعدة بيانات"
+      },
+      "explanation": {
+        "en": "Database.",
+        "ar": "قاعدة بيانات."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Binary in this computing concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من خوارزمية، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Binary",
+        "ar": "يترك التمييز الدقيق ثنائي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Binary.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق ثنائي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Firewall in this computing concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: حاجز حماية يتحكم في حركة الشبكة؟"
+      },
+      "answer": {
+        "en": "Firewall",
+        "ar": "جدار ناري يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Firewall.",
+        "ar": "يشير الدليل بشكل مباشر إلى جدار ناري يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which software term matches this description: in Software & Computing, this clue sounds close to Bug, but it is narrower than that?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في قسم البرمجيات والحوسبة، يبدو هذا الدليل قريبًا من خلل برمجي، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Open Source",
+        "ar": "يترك التمييز الدقيق مفتوح المصدر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Open Source.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق مفتوح المصدر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-029",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, User Interface is too broad. Which precise answer remains for methods that let systems learn patterns from data?",
+        "ar": "عند القراءة الأدق يكون واجهة مستخدم واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: أساليب تسمح للأنظمة بتعلم الأنماط من البيانات؟"
+      },
+      "answer": {
+        "en": "Machine Learning remains correct after close alternatives such as User Interface are rejected.",
+        "ar": "تعلم الآلة يبقى صحيحًا بعد رفض البدائل القريبة مثل واجهة مستخدم."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Machine Learning remains correct after close alternatives such as User Interface are rejected is the correct answer here.",
+        "ar": "تعلم الآلة يبقى صحيحًا بعد رفض البدائل القريبة مثل واجهة مستخدم هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "software-and-computing-030",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue sounds close to User Interface, but it is narrower than that. Which answer is correct: the core software managing hardware and applications?",
+        "ar": "يبدو هذا الدليل قريبًا من واجهة مستخدم، لكنه أضيق منه. ما الإجابة الصحيحة: البرنامج الأساسي الذي يدير العتاد والتطبيقات؟"
+      },
+      "answer": {
+        "en": "Operating System.",
+        "ar": "يترك التمييز الدقيق نظام تشغيل لا واجهة مستخدم."
+      },
+      "hint": {
+        "en": "Rule out User Interface first.",
+        "ar": "ابدأ باستبعاد واجهة مستخدم."
+      },
+      "explanation": {
+        "en": "Operating System, not User Interface is the correct answer here.",
+        "ar": "يترك التمييز الدقيق نظام تشغيل لا واجهة مستخدم هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "software-and-computing-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which software term matches this description: in Software & Computing, this clue sounds close to API, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في قسم البرمجيات والحوسبة، يبدو هذا الدليل قريبًا من واجهة برمجية، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Encryption",
+        "ar": "يترك التمييز الدقيق تشفير"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Encryption.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق تشفير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Firewall??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل جدار ناري. أي إجابة تظل دقيقة لـ موارد حوسبة تُقدم عبر الإنترنت؟"
+      },
+      "answer": {
+        "en": "Cloud Server",
+        "ar": "خادم سحابي"
+      },
+      "explanation": {
+        "en": "Cloud Server.",
+        "ar": "خادم سحابي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-033",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Machine Learning in this computing concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أساليب تسمح للأنظمة بتعلم الأنماط من البيانات؟"
+      },
+      "answer": {
+        "en": "Machine Learning",
+        "ar": "تعلم الآلة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Machine Learning.",
+        "ar": "يشير الدليل بشكل مباشر إلى تعلم الآلة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which software term matches this description: in Software & Computing, this clue sounds close to Cache, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في قسم البرمجيات والحوسبة، يبدو هذا الدليل قريبًا من ذاكرة مؤقتة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Bug.",
+        "ar": "يترك التمييز الدقيق خلل برمجي لا ذاكرة مؤقتة"
+      },
+      "explanation": {
+        "en": "Bug, not Cache.",
+        "ar": "يترك التمييز الدقيق خلل برمجي لا ذاكرة مؤقتة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Database??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل قاعدة بيانات. أي إجابة تظل دقيقة لـ ما المصطلح الحاسوبي الأدق الذي يعبّر عن البرنامج الأساسي الذي يدير العتاد والتطبيقات؟"
+      },
+      "answer": {
+        "en": "Operating System",
+        "ar": "نظام تشغيل"
+      },
+      "explanation": {
+        "en": "Operating System.",
+        "ar": "نظام تشغيل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Open Source??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مفتوح المصدر. أي إجابة تظل دقيقة لـ ما المصطلح الحاسوبي الأدق الذي يعبّر عن طريقة لحماية المعلومات عبر تحويلها؟"
+      },
+      "answer": {
+        "en": "Encryption",
+        "ar": "تشفير"
+      },
+      "explanation": {
+        "en": "Encryption.",
+        "ar": "تشفير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as User Interface??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل واجهة مستخدم. أي إجابة تظل دقيقة لـ حاجز حماية يتحكم في حركة الشبكة؟"
+      },
+      "answer": {
+        "en": "Firewall",
+        "ar": "جدار ناري"
+      },
+      "explanation": {
+        "en": "Firewall.",
+        "ar": "جدار ناري."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Machine Learning??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تعلم الآلة. أي إجابة تظل دقيقة لـ ما المصطلح الحاسوبي الأدق الذي يعبّر عن برمجيات يمكن فحص شيفرتها وتعديلها؟"
+      },
+      "answer": {
+        "en": "Open Source",
+        "ar": "مفتوح المصدر"
+      },
+      "explanation": {
+        "en": "Open Source.",
+        "ar": "مفتوح المصدر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate User Interface from Operating System??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الحاسوبي لـ الطبقة المرئية التي يتفاعل الناس بها مع البرنامج؟"
+      },
+      "answer": {
+        "en": "User Interface.",
+        "ar": "تُدخل صياغة السؤال واجهة مستخدم وتستبعد نظام تشغيل"
+      },
+      "explanation": {
+        "en": "The wording rules in User Interface and rules out Operating System.",
+        "ar": "تُدخل صياغة السؤال واجهة مستخدم وتستبعد نظام تشغيل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which software term matches this description: in Software & Computing, a professional must separate Cloud Server from Compiler??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الحاسوبي لـ موارد حوسبة تُقدم عبر الإنترنت؟"
+      },
+      "answer": {
+        "en": "Cloud Server.",
+        "ar": "تُدخل صياغة السؤال خادم سحابي وتستبعد مترجم"
+      },
+      "explanation": {
+        "en": "The wording rules in Cloud Server and rules out Compiler.",
+        "ar": "تُدخل صياغة السؤال خادم سحابي وتستبعد مترجم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-041",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise computing term for computing resources delivered over the internet. Which computing term or software concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون ذاكرة مؤقتة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الحاسوبي الأدق الذي يعبّر عن موارد حوسبة تُقدم عبر الإنترنت. ما أدق مصطلح حوسبة أو مفهوم برمجي؟"
+      },
+      "answer": {
+        "en": "Cloud Server remains correct after close alternatives such as Cache are rejected.",
+        "ar": "خادم سحابي يبقى صحيحًا بعد رفض البدائل القريبة مثل ذاكرة مؤقتة."
+      },
+      "hint": {
+        "en": "Focus on the exact computing term or software concept; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح حوسبة أو مفهوم برمجي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Cloud Server remains correct after close alternatives such as Cache are rejected.. That is the exact computing term or software concept that matches the prompt.",
+        "ar": "يشير الدليل إلى خادم سحابي يبقى صحيحًا بعد رفض البدائل القريبة مثل ذاكرة مؤقتة.. وهذا هو مصطلح حوسبة أو مفهوم برمجي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "software-and-computing-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise computing term for the visible layer people use to interact with software. Which computing term or software concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون قاعدة بيانات واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الحاسوبي الأدق الذي يعبّر عن الطبقة المرئية التي يتفاعل الناس بها مع البرنامج. ما أدق مصطلح حوسبة أو مفهوم برمجي؟"
+      },
+      "answer": {
+        "en": "User Interface remains correct after close alternatives such as Database are rejected.",
+        "ar": "واجهة مستخدم يبقى صحيحًا بعد رفض البدائل القريبة مثل قاعدة بيانات."
+      },
+      "hint": {
+        "en": "Focus on the exact computing term or software concept; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح حوسبة أو مفهوم برمجي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to User Interface remains correct after close alternatives such as Database are rejected.. That is the exact computing term or software concept that matches the prompt.",
+        "ar": "يشير الدليل إلى واجهة مستخدم يبقى صحيحًا بعد رفض البدائل القريبة مثل قاعدة بيانات.. وهذا هو مصطلح حوسبة أو مفهوم برمجي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "software-and-computing-043",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise computing term for a protective barrier controlling network traffic. Which computing term or software concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون نظام تشغيل واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الحاسوبي الأدق الذي يعبّر عن حاجز حماية يتحكم في حركة الشبكة. ما مصطلح حوسبة أو مفهوم برمجي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Firewall remains correct after close alternatives such as Operating System are rejected.",
+        "ar": "جدار ناري يبقى صحيحًا بعد رفض البدائل القريبة مثل نظام تشغيل."
+      },
+      "hint": {
+        "en": "Focus on the exact computing term or software concept; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح حوسبة أو مفهوم برمجي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Firewall remains correct after close alternatives such as Operating System are rejected.. That is the exact computing term or software concept that matches the prompt.",
+        "ar": "يشير الدليل إلى جدار ناري يبقى صحيحًا بعد رفض البدائل القريبة مثل نظام تشغيل.. وهذا هو مصطلح حوسبة أو مفهوم برمجي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "software-and-computing-044",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Algorithm??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل خوارزمية. أي إجابة تظل دقيقة لـ نظام يتتبع تغييرات الكود عبر الزمن؟"
+      },
+      "answer": {
+        "en": "Version Control",
+        "ar": "إدارة الإصدارات"
+      },
+      "explanation": {
+        "en": "Version Control.",
+        "ar": "إدارة الإصدارات."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-045",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Cloud Server??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل خادم سحابي. أي إجابة تظل دقيقة لـ نظام منظم لتخزين المعلومات واسترجاعها؟"
+      },
+      "answer": {
+        "en": "Database",
+        "ar": "قاعدة بيانات"
+      },
+      "explanation": {
+        "en": "Database.",
+        "ar": "قاعدة بيانات."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-046",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Operating System??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل نظام تشغيل. أي إجابة تظل دقيقة لـ ما المصطلح الحاسوبي الأدق الذي يعبّر عن تخزين مؤقت سريع يستخدم لتسريع الوصول؟"
+      },
+      "answer": {
+        "en": "Cache",
+        "ar": "ذاكرة مؤقتة"
+      },
+      "explanation": {
+        "en": "Cache.",
+        "ar": "ذاكرة مؤقتة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which software term matches this description: in Software & Computing, a professional must separate Cache from Bug??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تخزين مؤقت سريع يستخدم لتسريع الوصول؟"
+      },
+      "answer": {
+        "en": "Cache.",
+        "ar": "تُدخل صياغة السؤال ذاكرة مؤقتة وتستبعد خلل برمجي"
+      },
+      "explanation": {
+        "en": "The wording rules in Cache and rules out Bug.",
+        "ar": "تُدخل صياغة السؤال ذاكرة مؤقتة وتستبعد خلل برمجي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-048",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which software term matches this description: in Software & Computing, a professional must separate Compiler from API??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أداة تحول الكود المصدري إلى ناتج قابل للتنفيذ؟"
+      },
+      "answer": {
+        "en": "Compiler.",
+        "ar": "تُدخل صياغة السؤال مترجم وتستبعد واجهة برمجية"
+      },
+      "explanation": {
+        "en": "The wording rules in Compiler and rules out API.",
+        "ar": "تُدخل صياغة السؤال مترجم وتستبعد واجهة برمجية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "software-and-computing-049",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "A learner hears this in class on a professional checklist: the core software managing hardware and applications. Which term should they choose?",
+        "ar": "يسمع متعلم هذا الوصف ضمن قائمة عمل مهنية: البرنامج الأساسي الذي يدير العتاد والتطبيقات. ما مصطلح الذي يجب أن يختاره؟"
+      },
+      "answer": {
+        "en": "Operating System.",
+        "ar": "نظام تشغيل يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "Operating System is still the best fit once the clue is applied in practice is the correct answer here.",
+        "ar": "نظام تشغيل يبقى الأنسب عندما يُطبّق الدليل عمليًا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "software-and-computing-050",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which computing term or software concept is most precise?",
+        "ar": "ما المصطلح الذي يعني الطبقة المرئية التي يتفاعل الناس بها مع البرنامج؟"
+      },
+      "answer": {
+        "en": "User Interface",
+        "ar": "واجهة مستخدم"
+      },
+      "explanation": {
+        "en": "The clue points most directly to User Interface.",
+        "ar": "يشير الدليل بشكل مباشر إلى واجهة مستخدم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

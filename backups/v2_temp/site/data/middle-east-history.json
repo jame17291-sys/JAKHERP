@@ -1,0 +1,1019 @@
+{
+  "slug": "middle-east-history",
+  "title": {
+    "en": "Middle East History",
+    "ar": "تاريخ الشرق الأوسط"
+  },
+  "description": {
+    "en": "Civilizations, scholars, cities, and turning points from the Middle East.",
+    "ar": "حضارات وعلماء ومدن ونقاط تحول من تاريخ الشرق الأوسط."
+  },
+  "cluster": {
+    "en": "Culture & Society",
+    "ar": "ثقافة ومجتمع"
+  },
+  "cluster_key": "culture",
+  "emoji": "🕌",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 20,
+    "medium": 9,
+    "hard": 15,
+    "very-advanced": 6
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "middle-east-history-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a waterway linking the Mediterranean and Red Sea?",
+        "ar": "ما المصطلح الذي نطلقه على ممر مائي يصل البحر المتوسط بالبحر الأحمر؟؟"
+      },
+      "answer": {
+        "en": "Suez Canal.",
+        "ar": "قناة السويس يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Suez Canal is a waterway linking the Mediterranean and Red Sea.",
+        "ar": "قناة السويس يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "middle-east-history-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call one of the earliest writing systems pressed into clay?",
+        "ar": "ما المصطلح الذي نطلقه على من أقدم أنظمة الكتابة وكانت تضغط على الطين. ما أدق مصطلح أو شخصية أو حدث من تاريخ الشرق الأوسط هنا؟؟"
+      },
+      "answer": {
+        "en": "Cuneiform.",
+        "ar": "الخط المسماري أدق هنا من قناة السويس."
+      },
+      "explanation": {
+        "en": "Cuneiform is the best match for the clue.",
+        "ar": "الخط المسماري أدق هنا من قناة السويس هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "middle-east-history-003",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for an ancient cradle of cities between great rivers?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن مهد قديم للمدن بين نهرين عظيمين؟"
+      },
+      "answer": {
+        "en": "Mesopotamia",
+        "ar": "بلاد الرافدين"
+      },
+      "explanation": {
+        "en": "Mesopotamia.",
+        "ar": "بلاد الرافدين."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-004",
+      "difficulty": "easy",
+      "question": {
+        "en": "What do we call a famous center of translation and learning in Baghdad?",
+        "ar": "ما المصطلح الذي نطلقه على مركز مشهور للترجمة والمعرفة في بغداد؟. ما الإجابة الصحيحة؟"
+      },
+      "answer": {
+        "en": "House of Wisdom",
+        "ar": "بيت الحكمة"
+      },
+      "explanation": {
+        "en": "House of Wisdom is a famous center of translation and learning in Baghdad?. What is the correct answer.",
+        "ar": "بيت الحكمة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-005",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a people famous for desert trade routes and Petra?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن قوم اشتهروا بتجارة الصحراء والبتراء؟"
+      },
+      "answer": {
+        "en": "Nabataeans",
+        "ar": "الأنباط"
+      },
+      "explanation": {
+        "en": "Nabataeans.",
+        "ar": "الأنباط."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-006",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a traveling trade group that crossed deserts together?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن مجموعة تجارية متنقلة تعبر الصحراء معًا؟"
+      },
+      "answer": {
+        "en": "Caravan",
+        "ar": "قافلة"
+      },
+      "explanation": {
+        "en": "Caravan.",
+        "ar": "قافلة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-007",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for an early Islamic caliphate centered first in Damascus?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح التاريخي لـ خلافة إسلامية مبكرة كان مركزها الأول في دمشق؟ أي إجابة تبقى بعد استبعاد الاحتمال المغري القريب قناة السويس؟"
+      },
+      "answer": {
+        "en": "Umayyad Caliphate.",
+        "ar": "يترك التمييز الدقيق الدولة الأموية لا قناة السويس"
+      },
+      "explanation": {
+        "en": "Umayyad Caliphate, not Suez Canal.",
+        "ar": "يترك التمييز الدقيق الدولة الأموية لا قناة السويس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-008",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a seafaring people known for trade and alphabet influence?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن شعب بحري عُرف بالتجارة وتأثيره في الأبجدية؟"
+      },
+      "answer": {
+        "en": "Phoenicians",
+        "ar": "الفينيقيون"
+      },
+      "explanation": {
+        "en": "Phoenicians.",
+        "ar": "الفينيقيون."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-009",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a major empire that ruled parts of the region for centuries?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن إمبراطورية كبيرة حكمت أجزاء من المنطقة لقرون؟"
+      },
+      "answer": {
+        "en": "Ottoman Empire",
+        "ar": "الدولة العثمانية"
+      },
+      "explanation": {
+        "en": "Ottoman Empire.",
+        "ar": "الدولة العثمانية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-010",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a rock-cut city linked to desert trade??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مدينة منحوتة في الصخر مرتبطة بتجارة الصحراء؟"
+      },
+      "answer": {
+        "en": "Petra",
+        "ar": "البتراء"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Petra.",
+        "ar": "يشير الدليل بشكل مباشر إلى البتراء."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which historical term matches this description: medieval campaigns that deeply affected the region??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: حملات في العصور الوسطى أثرت في المنطقة بعمق؟"
+      },
+      "answer": {
+        "en": "Crusades.",
+        "ar": "الحروب الصليبية هو المطابقة التطبيقية الأدق هنا"
+      },
+      "explanation": {
+        "en": "Crusades is the more precise applied match here.",
+        "ar": "الحروب الصليبية هو المطابقة التطبيقية الأدق هنا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Name the precise historical term for a historical region on the eastern Mediterranean? Which answer remains after ruling out the tempting near-match Cairo?",
+        "ar": "اذكر أدق المصطلح التاريخي لـ إقليم تاريخي على شرق البحر المتوسط؟ أي إجابة تبقى بعد استبعاد الاحتمال المغري القريب القاهرة؟"
+      },
+      "answer": {
+        "en": "Levant.",
+        "ar": "يترك التمييز الدقيق بلاد الشام لا القاهرة."
+      },
+      "hint": {
+        "en": "Rule out Cairo first.",
+        "ar": "ابدأ باستبعاد القاهرة."
+      },
+      "explanation": {
+        "en": "Levant, not Cairo is the correct answer here.",
+        "ar": "يترك التمييز الدقيق بلاد الشام لا القاهرة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "middle-east-history-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "The clue points past Petra. Name the precise historical term for a city central to many layers of regional history? What is the better fit?",
+        "ar": "يشير الدليل إلى ما هو أبعد من البتراء. اذكر أدق المصطلح التاريخي لـ مدينة مركزية في طبقات كثيرة من تاريخ المنطقة؟ ما الأنسب؟"
+      },
+      "answer": {
+        "en": "Cairo.",
+        "ar": "القاهرة."
+      },
+      "hint": {
+        "en": "Rule out Petra first.",
+        "ar": "ابدأ باستبعاد البتراء."
+      },
+      "explanation": {
+        "en": "Cairo is the stronger answer once Petra is tested against the clue is the correct answer here.",
+        "ar": "القاهرة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "middle-east-history-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which historical term matches this description: centuries. What is the term?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إمبراطورية كبيرة حكمت أجزاء من المنطقة لقرون؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Ottoman Empire",
+        "ar": "الدولة العثمانية"
+      },
+      "explanation": {
+        "en": "Ottoman Empire is the term a careful student should recall from that description.",
+        "ar": "الدولة العثمانية هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a city that became a major center of learning and rule??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مدينة أصبحت مركزًا كبيرًا للعلم والحكم؟"
+      },
+      "answer": {
+        "en": "Baghdad.",
+        "ar": "بغداد"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Baghdad is the more precise applied match here.",
+        "ar": "يشير الدليل بشكل مباشر إلى بغداد."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "An expert comparison rejects Cairo. Which answer still fits exactly: Give the most precise historical term for medieval campaigns that deeply affected the region?",
+        "ar": "ترفض مقارنة خبيرة القاهرة. أي إجابة تبقى مطابقة تمامًا: ما المصطلح التاريخي الأدق الذي يعبّر عن حملات في العصور الوسطى أثرت في المنطقة بعمق؟"
+      },
+      "answer": {
+        "en": "the answer is Crusades.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل القاهرة تصبح الإجابة الحروب الصليبية."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "the answer is Crusades is the correct answer here.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل القاهرة تصبح الإجابة الحروب الصليبية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "middle-east-history-017",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Mesopotamia in this Middle East history clue?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Mesopotamia",
+        "ar": "بلاد الرافدين"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Mesopotamia.",
+        "ar": "يشير الدليل بشكل مباشر إلى بلاد الرافدين."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-018",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Phoenicians in this Middle East history clue?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Phoenicians",
+        "ar": "الفينيقيون"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Phoenicians.",
+        "ar": "يشير الدليل بشكل مباشر إلى الفينيقيون."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-019",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which historical term matches this description: trade and alphabet influence. Which Middle East term, figure, or event should you choose?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: شعب بحري عُرف بالتجارة وتأثيره في الأبجدية؟"
+      },
+      "answer": {
+        "en": "Phoenicians",
+        "ar": "الفينيقيون"
+      },
+      "explanation": {
+        "en": "Phoenicians.",
+        "ar": "الفينيقيون."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-020",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which Middle East term, figure, or event best fits?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: خلافة إسلامية مبكرة كان مركزها الأول في دمشق؟"
+      },
+      "answer": {
+        "en": "Umayyad Caliphate.",
+        "ar": "الدولة الأموية هو ما يصمد بعد مقارنته بـ قناة السويس"
+      },
+      "explanation": {
+        "en": "Umayyad Caliphate survives the comparison with Suez Canal.",
+        "ar": "الدولة الأموية هو ما يصمد بعد مقارنته بـ قناة السويس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Cuneiform in this Middle East history clue??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Cuneiform",
+        "ar": "الخط المسماري"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Cuneiform.",
+        "ar": "يشير الدليل بشكل مباشر إلى الخط المسماري."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Caliphate in this Middle East history clue??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Caliphate",
+        "ar": "خلافة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Caliphate.",
+        "ar": "يشير الدليل بشكل مباشر إلى خلافة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Baghdad??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: خلافة إسلامية مبكرة كان مركزها الأول في دمشق؟"
+      },
+      "answer": {
+        "en": "Umayyad Caliphate",
+        "ar": "الدولة الأموية"
+      },
+      "explanation": {
+        "en": "Umayyad Caliphate.",
+        "ar": "الدولة الأموية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Caliphate??",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن من أقدم أنظمة الكتابة وكانت تضغط على الطين؟"
+      },
+      "answer": {
+        "en": "Cuneiform",
+        "ar": "الخط المسماري"
+      },
+      "explanation": {
+        "en": "Cuneiform.",
+        "ar": "الخط المسماري."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Mesopotamia??",
+        "ar": "ما المصطلح الذي يعني مجموعة تجارية متنقلة تعبر الصحراء معًا؟"
+      },
+      "answer": {
+        "en": "Caravan",
+        "ar": "قافلة"
+      },
+      "explanation": {
+        "en": "Caravan.",
+        "ar": "قافلة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Ottoman Empire??",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن مدينة مركزية في طبقات كثيرة من تاريخ المنطقة؟"
+      },
+      "answer": {
+        "en": "Cairo",
+        "ar": "القاهرة"
+      },
+      "explanation": {
+        "en": "Cairo.",
+        "ar": "القاهرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Umayyad Caliphate??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مدينة منحوتة في الصخر مرتبطة بتجارة الصحراء؟"
+      },
+      "answer": {
+        "en": "Petra",
+        "ar": "البتراء"
+      },
+      "explanation": {
+        "en": "Petra.",
+        "ar": "البتراء."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-028",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "An expert comparison rejects Phoenicians. Which answer still fits exactly: Give the most precise historical term for an ancient cradle of cities between great rivers?",
+        "ar": "ترفض مقارنة خبيرة الفينيقيون. أي إجابة تبقى مطابقة تمامًا: ما المصطلح التاريخي الأدق الذي يعبّر عن مهد قديم للمدن بين نهرين عظيمين؟"
+      },
+      "answer": {
+        "en": "the answer is Mesopotamia.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الفينيقيون تصبح الإجابة بلاد الرافدين."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "the answer is Mesopotamia is the correct answer here.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الفينيقيون تصبح الإجابة بلاد الرافدين هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "middle-east-history-029",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which historical term matches this description: ??",
+        "ar": "ما المصطلح الذي يعني الوصف الذي يقود مباشرة إلى خلافة في هذا سؤال عن تاريخ الشرق الأوسط؟"
+      },
+      "answer": {
+        "en": "Caliphate.",
+        "ar": "خلافة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Caliphate is the more precise applied match here.",
+        "ar": "يشير الدليل بشكل مباشر إلى خلافة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-030",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Petra??",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن بنية قيادة سياسية ودينية في التاريخ الإسلامي؟"
+      },
+      "answer": {
+        "en": "Caliphate",
+        "ar": "خلافة"
+      },
+      "explanation": {
+        "en": "Caliphate.",
+        "ar": "خلافة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-031",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Levant??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مدينة أصبحت مركزًا كبيرًا للعلم والحكم؟"
+      },
+      "answer": {
+        "en": "Baghdad",
+        "ar": "بغداد"
+      },
+      "explanation": {
+        "en": "Baghdad.",
+        "ar": "بغداد."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-032",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Crusades??",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن ممر مائي يصل البحر المتوسط بالبحر الأحمر؟"
+      },
+      "answer": {
+        "en": "Suez Canal",
+        "ar": "قناة السويس"
+      },
+      "explanation": {
+        "en": "Suez Canal.",
+        "ar": "قناة السويس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-033",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Suez Canal??",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن مركز مشهور للترجمة والمعرفة في بغداد؟"
+      },
+      "answer": {
+        "en": "House of Wisdom",
+        "ar": "بيت الحكمة"
+      },
+      "explanation": {
+        "en": "House of Wisdom.",
+        "ar": "بيت الحكمة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue points past Levant??",
+        "ar": "ما المصطلح الذي يعني مجموعة تجارية متنقلة تعبر الصحراء معًا؟"
+      },
+      "answer": {
+        "en": "Caravan.",
+        "ar": "قافلة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Caravan is the stronger answer once Levant is tested against the clue.",
+        "ar": "يشير الدليل بشكل مباشر إلى قافلة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-035",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue points past Baghdad??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: قوم اشتهروا بتجارة الصحراء والبتراء؟"
+      },
+      "answer": {
+        "en": "Nabataeans.",
+        "ar": "الأنباط"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Nabataeans is the stronger answer once Baghdad is tested against the clue.",
+        "ar": "يشير الدليل بشكل مباشر إلى الأنباط."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-036",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which historical term matches this description: if you compare it against House of Wisdom,??",
+        "ar": "ما المصطلح الذي يعني الإجابة العامة لا تكفي هنا. ما الأنسب لهذا الدليل: إذا قارنت الدليل بـ بيت الحكمة، فأي إجابة تصمد:؟"
+      },
+      "answer": {
+        "en": "Petra",
+        "ar": "البتراء هو ما يصمد بعد مقارنته بـ بيت الحكمة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Petra.",
+        "ar": "يشير الدليل بشكل مباشر إلى البتراء هو ما يصمد بعد مقارنته بـ بيت الحكمة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-037",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "If you compare it against Levant, which answer survives: Name the precise historical term for a political-religious leadership structure in Islamic history?",
+        "ar": "إذا قارنت الدليل بـ بلاد الشام، فأي إجابة تصمد: اذكر أدق المصطلح التاريخي لـ بنية قيادة سياسية ودينية في التاريخ الإسلامي؟"
+      },
+      "answer": {
+        "en": "Caliphate.",
+        "ar": "خلافة هو ما يصمد بعد مقارنته بـ بلاد الشام."
+      },
+      "hint": {
+        "en": "Rule out Levant first.",
+        "ar": "ابدأ باستبعاد بلاد الشام."
+      },
+      "explanation": {
+        "en": "Caliphate survives the comparison with Levant is the correct answer here.",
+        "ar": "خلافة هو ما يصمد بعد مقارنته بـ بلاد الشام هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "middle-east-history-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which Middle East term, figure, or event is most precise?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن خلافة إسلامية مبكرة كان مركزها الأول في دمشق؟"
+      },
+      "answer": {
+        "en": "Umayyad Caliphate",
+        "ar": "الدولة الأموية"
+      },
+      "explanation": {
+        "en": "Umayyad Caliphate.",
+        "ar": "الدولة الأموية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-039",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which historical term is defined as a people famous for desert trade routes and Petra?",
+        "ar": "ما المصطلح التاريخي المقصود بهذا التعريف: قوم اشتهروا بتجارة الصحراء والبتراء؟"
+      },
+      "answer": {
+        "en": "Nabataeans.",
+        "ar": "الأنباط."
+      },
+      "hint": {
+        "en": "Starts with N.",
+        "ar": "يبدأ بـ ا."
+      },
+      "explanation": {
+        "en": "Nabataeans is the correct answer here.",
+        "ar": "الأنباط هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "middle-east-history-040",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which historical term is defined as a traveling trade group that crossed deserts together?",
+        "ar": "ما المصطلح الذي يعني مجموعة تجارية متنقلة تعبر الصحراء معًا؟"
+      },
+      "answer": {
+        "en": "Caravan",
+        "ar": "قافلة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Caravan.",
+        "ar": "يشير الدليل بشكل مباشر إلى قافلة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-041",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a historical region on the eastern Mediterranean??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إقليم تاريخي على شرق البحر المتوسط؟"
+      },
+      "answer": {
+        "en": "Levant",
+        "ar": "بلاد الشام"
+      },
+      "explanation": {
+        "en": "Levant.",
+        "ar": "بلاد الشام."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-042",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a waterway linking the Mediterranean and Red Sea??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: ممر مائي يصل البحر المتوسط بالبحر الأحمر؟"
+      },
+      "answer": {
+        "en": "Suez Canal",
+        "ar": "قناة السويس"
+      },
+      "explanation": {
+        "en": "Suez Canal.",
+        "ar": "قناة السويس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-043",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a city central to many layers of regional history??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مدينة مركزية في طبقات كثيرة من تاريخ المنطقة؟"
+      },
+      "answer": {
+        "en": "Cairo",
+        "ar": "القاهرة"
+      },
+      "explanation": {
+        "en": "Cairo.",
+        "ar": "القاهرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-044",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a famous center of translation and learning in Baghdad??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مركز مشهور للترجمة والمعرفة في بغداد؟"
+      },
+      "answer": {
+        "en": "House of Wisdom",
+        "ar": "بيت الحكمة"
+      },
+      "explanation": {
+        "en": "House of Wisdom.",
+        "ar": "بيت الحكمة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-045",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which historical term is defined as a major empire that ruled parts of the region for centuries?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إمبراطورية كبيرة حكمت أجزاء من المنطقة لقرون؟"
+      },
+      "answer": {
+        "en": "Ottoman Empire",
+        "ar": "الدولة العثمانية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Ottoman Empire.",
+        "ar": "يشير الدليل بشكل مباشر إلى الدولة العثمانية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-046",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which historical term is defined as a people famous for desert trade routes and Petra?",
+        "ar": "ما المصطلح الذي نطلقه على قوم اشتهروا بتجارة الصحراء والبتراء؟؟"
+      },
+      "answer": {
+        "en": "Nabataeans.",
+        "ar": "الأنباط."
+      },
+      "explanation": {
+        "en": "Nabataeans is the best match for the clue.",
+        "ar": "الأنباط هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "middle-east-history-047",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which historical term is defined as a traveling trade group that crossed deserts together?",
+        "ar": "ما المصطلح الذي نطلقه على مجموعة تجارية متنقلة تعبر الصحراء معًا؟؟"
+      },
+      "answer": {
+        "en": "Caravan.",
+        "ar": "قافلة."
+      },
+      "explanation": {
+        "en": "Caravan is the best match for the clue.",
+        "ar": "قافلة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "middle-east-history-048",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which historical term is defined as a major empire that ruled parts of the region for centuries?",
+        "ar": "ما المصطلح الذي نطلقه على إمبراطورية كبيرة حكمت أجزاء من المنطقة لقرون؟؟"
+      },
+      "answer": {
+        "en": "Ottoman Empire.",
+        "ar": "الدولة العثمانية."
+      },
+      "explanation": {
+        "en": "Ottoman Empire is the best match for the clue.",
+        "ar": "الدولة العثمانية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "middle-east-history-049",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which historical term matches this description: trade and alphabet influence?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: شعب بحري عُرف بالتجارة وتأثيره في الأبجدية؟ أي إجابة تبقى بعد استبعاد الاحتمال المغري القريب الدولة الأموية؟"
+      },
+      "answer": {
+        "en": "Phoenicians.",
+        "ar": "يترك التمييز الدقيق الفينيقيون لا الدولة الأموية"
+      },
+      "explanation": {
+        "en": "Phoenicians, not Umayyad Caliphate.",
+        "ar": "يترك التمييز الدقيق الفينيقيون لا الدولة الأموية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "middle-east-history-050",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which historical term matches this description: desert trade routes and Petra?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: قوم اشتهروا بتجارة الصحراء والبتراء؟"
+      },
+      "answer": {
+        "en": "Nabataeans",
+        "ar": "الأنباط"
+      },
+      "explanation": {
+        "en": "Nabataeans.",
+        "ar": "الأنباط."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

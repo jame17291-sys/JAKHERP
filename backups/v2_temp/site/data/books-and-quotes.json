@@ -1,0 +1,954 @@
+{
+  "slug": "books-and-quotes",
+  "title": {
+    "en": "Books & Quotes",
+    "ar": "الكتب والاقتباسات"
+  },
+  "description": {
+    "en": "Authors, novels, famous lines, and literary clues in one category page.",
+    "ar": "كتّاب وروايات واقتباسات مشهورة وأدلة أدبية في صفحة واحدة."
+  },
+  "cluster": {
+    "en": "Media & Stories",
+    "ar": "إعلام وقصص"
+  },
+  "cluster_key": "media",
+  "emoji": "📚",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 15,
+    "medium": 9,
+    "hard": 14,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "books-and-quotes-001",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which writer is linked to Don Quixote?",
+        "ar": "ما المصطلح الذي يعني الكاتب المرتبط بدون كيخوته؟"
+      },
+      "answer": {
+        "en": "Miguel de Cervantes",
+        "ar": "ميغيل دي ثيربانتس"
+      },
+      "explanation": {
+        "en": "Miguel de Cervantes.",
+        "ar": "ميغيل دي ثيربانتس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-002",
+      "difficulty": "easy",
+      "question": {
+        "en": "Who is the author of The Little Prince?",
+        "ar": "من هو مؤلف الأمير الصغير؟"
+      },
+      "answer": {
+        "en": "Antoine de Saint-Exupery",
+        "ar": "أنطوان دو سانت إكزوبيري"
+      },
+      "explanation": {
+        "en": "Antoine de Saint-Exupery.",
+        "ar": "أنطوان دو سانت إكزوبيري."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-003",
+      "difficulty": "easy",
+      "question": {
+        "en": "Who wrote One Hundred Years of Solitude?",
+        "ar": "من هو كاتب ئة عام من العزلة؟ أي إجابة تبقى بعد استبعاد الاحتمال المغري القريب فرنسيس سكوت فيتزجيرالد؟"
+      },
+      "answer": {
+        "en": "Gabriel Garcia Marquez.",
+        "ar": "يترك التمييز الدقيق غابرييل غارسيا ماركيز لا فرنسيس سكوت فيتزجيرالد"
+      },
+      "explanation": {
+        "en": "Gabriel Garcia Marquez, not F.",
+        "ar": "يترك التمييز الدقيق غابرييل غارسيا ماركيز لا فرنسيس سكوت فيتزجيرالد."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-004",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which writer is linked to 1984 and Animal Farm?",
+        "ar": "من هو الكاتب المرتبط بـ1984 ومزرعة الحيوانات؟"
+      },
+      "answer": {
+        "en": "George Orwell",
+        "ar": "بعد إزالة التقديرات الواسعة مثل ج. ك. رولينغ تصبح الإجابة جورج أورويل"
+      },
+      "explanation": {
+        "en": "George Orwell.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل ج. ك. رولينغ تصبح الإجابة جورج أورويل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which book, author, or quote fits this clue: the author of Hamlet?",
+        "ar": "أي مرجع أدبي يطابق هذا الوصف: من هو كاتب هاملت. ما أدق كاتب أو عمل أو شخصية أو مصطلح أدبي هنا؟؟"
+      },
+      "answer": {
+        "en": "William Shakespeare.",
+        "ar": "ويليام شكسبير أدق هنا من هاربر لي."
+      },
+      "explanation": {
+        "en": "William Shakespeare is the literary reference that best fits the clue.",
+        "ar": "ويليام شكسبير أدق هنا من هاربر لي هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which book, author, or quote fits this clue: the writer of The Great Gatsby?",
+        "ar": "أي مرجع أدبي يطابق هذا الوصف: كاتب غاتسبي العظيم؟؟"
+      },
+      "answer": {
+        "en": "F. Scott Fitzgerald.",
+        "ar": "فرنسيس سكوت فيتزجيرالد."
+      },
+      "explanation": {
+        "en": "F. Scott Fitzgerald is the literary reference that best fits the clue.",
+        "ar": "فرنسيس سكوت فيتزجيرالد هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which book, author, or quote fits this clue: the writer known for The Alchemist?",
+        "ar": "أي مرجع أدبي يطابق هذا الوصف: الكاتب المعروف بالخيميائي؟؟"
+      },
+      "answer": {
+        "en": "Paulo Coelho.",
+        "ar": "باولو كويلو يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Paulo Coelho is the literary reference that best fits the clue.",
+        "ar": "باولو كويلو يناسب هذه الحالة أكثر من تسمية يومية عامة هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which book, author, or quote fits this clue: the novelist who wrote Frankenstein?",
+        "ar": "أي مرجع أدبي يطابق هذا الوصف: الروائية التي كتبت فرانكنشتاين. ما أدق كاتب أو عمل أو شخصية أو مصطلح أدبي هنا؟؟"
+      },
+      "answer": {
+        "en": "Mary Shelley.",
+        "ar": "ماري شيلي أدق هنا من باولو كويلو."
+      },
+      "explanation": {
+        "en": "Mary Shelley is the literary reference that best fits the clue.",
+        "ar": "ماري شيلي أدق هنا من باولو كويلو هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-009",
+      "difficulty": "easy",
+      "question": {
+        "en": "Who matches this literary clue: the ancient poet tied to The Odyssey??",
+        "ar": "ما المصطلح الذي يعني الشاعر القديم المرتبط بالأوديسة؟"
+      },
+      "answer": {
+        "en": "Homer",
+        "ar": "هوميروس"
+      },
+      "explanation": {
+        "en": "Homer.",
+        "ar": "هوميروس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which book, author, or quote fits this clue: r. R. Tolkien. Who is the author of The Kite Runner?",
+        "ar": "أي مرجع أدبي يطابق هذا الوصف: ر. ر. تولكين. من هو مؤلف عداء الطائرة الورقية. ما كاتب أو عمل أو شخصية أو مصطلح أدبي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Khaled Hosseini.",
+        "ar": "خالد حسيني أدق هنا من ج. ر. ر. تولكين."
+      },
+      "explanation": {
+        "en": "Khaled Hosseini is the literary reference that best fits the clue.",
+        "ar": "خالد حسيني أدق هنا من ج. ر. ر. تولكين هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which book, author, or quote fits this clue: Who is the author of The Hobbit and Middle-earth adventures?",
+        "ar": "أي مرجع أدبي يطابق هذا الوصف: من هو مؤلف الهوبيت ومغامرات الأرض الوسطى؟؟"
+      },
+      "answer": {
+        "en": "J. R. R. Tolkien.",
+        "ar": "ج. ر. ر. تولكين."
+      },
+      "explanation": {
+        "en": "J. R. R. Tolkien is the literary reference that best fits the clue.",
+        "ar": "ج. ر. ر. تولكين هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which book, author, or quote fits this clue: Who wrote Pride and Prejudice?. What is the correct answer?",
+        "ar": "أي مرجع أدبي يطابق هذا الوصف: من هي مؤلفة كبرياء وتحامل؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Jane Austen.",
+        "ar": "جين أوستن."
+      },
+      "explanation": {
+        "en": "Jane Austen is the literary reference that best fits the clue.",
+        "ar": "جين أوستن هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which book, author, or quote fits this clue: Who wrote Crime and Punishment?. What is the correct answer?",
+        "ar": "أي مرجع أدبي يطابق هذا الوصف: من هو كاتب لجريمة والعقاب؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Fyodor Dostoevsky.",
+        "ar": "فيودور دوستويفسكي."
+      },
+      "explanation": {
+        "en": "Fyodor Dostoevsky is the literary reference that best fits the clue.",
+        "ar": "فيودور دوستويفسكي هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "Who wrote Hamlet?",
+        "ar": "من هو كاتب هاملت؟"
+      },
+      "answer": {
+        "en": "William Shakespeare",
+        "ar": "ويليام شكسبير"
+      },
+      "explanation": {
+        "en": "William Shakespeare.",
+        "ar": "ويليام شكسبير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "Who is the author of To Kill a Mockingbird?",
+        "ar": "ما الكاتب أو العمل الأدبي الصحيح لهذا الوصف: مؤلفة أن تقتل طائرًا بريئًا؟ أي إجابة تبقى بعد استبعاد الاحتمال المغري القريب فيودور دوستويفسكي؟"
+      },
+      "answer": {
+        "en": "Harper Lee.",
+        "ar": "يترك التمييز الدقيق هاربر لي لا فيودور دوستويفسكي"
+      },
+      "explanation": {
+        "en": "Harper Lee, not Fyodor Dostoevsky.",
+        "ar": "يترك التمييز الدقيق هاربر لي لا فيودور دوستويفسكي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which literary answer is being described here: the author of Hamlet?",
+        "ar": "ما مرجع أدبي الذي يشير إليه هذا الوصف: من هو كاتب هاملت. ما أدق كاتب أو عمل أو شخصية أو مصطلح أدبي هنا؟؟"
+      },
+      "answer": {
+        "en": "William Shakespeare.",
+        "ar": "ويليام شكسبير أدق هنا من هاربر لي."
+      },
+      "explanation": {
+        "en": "William Shakespeare is the literary reference that best fits the clue.",
+        "ar": "ويليام شكسبير أدق هنا من هاربر لي هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-017",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which literary answer is being described here: the writer of The Great Gatsby?",
+        "ar": "ما مرجع أدبي الذي يشير إليه هذا الوصف: كاتب غاتسبي العظيم؟؟"
+      },
+      "answer": {
+        "en": "F. Scott Fitzgerald.",
+        "ar": "فرنسيس سكوت فيتزجيرالد."
+      },
+      "explanation": {
+        "en": "F. Scott Fitzgerald is the literary reference that best fits the clue.",
+        "ar": "فرنسيس سكوت فيتزجيرالد هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-018",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which literary answer is being described here: the writer known for The Alchemist?",
+        "ar": "ما مرجع أدبي الذي يشير إليه هذا الوصف: الكاتب المعروف بالخيميائي؟؟"
+      },
+      "answer": {
+        "en": "Paulo Coelho.",
+        "ar": "باولو كويلو يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Paulo Coelho is the literary reference that best fits the clue.",
+        "ar": "باولو كويلو يناسب هذه الحالة أكثر من تسمية يومية عامة هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which literary answer is being described here: the novelist who wrote Frankenstein?",
+        "ar": "ما مرجع أدبي الذي يشير إليه هذا الوصف: الروائية التي كتبت فرانكنشتاين. ما أدق كاتب أو عمل أو شخصية أو مصطلح أدبي هنا؟؟"
+      },
+      "answer": {
+        "en": "Mary Shelley.",
+        "ar": "ماري شيلي أدق هنا من باولو كويلو."
+      },
+      "explanation": {
+        "en": "Mary Shelley is the literary reference that best fits the clue.",
+        "ar": "ماري شيلي أدق هنا من باولو كويلو هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which literary answer is being described here: Who wrote Pride and Prejudice?. What is the correct answer?",
+        "ar": "ما مرجع أدبي الذي يشير إليه هذا الوصف: من هي مؤلفة كبرياء وتحامل؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Jane Austen.",
+        "ar": "جين أوستن."
+      },
+      "explanation": {
+        "en": "Jane Austen is the literary reference that best fits the clue.",
+        "ar": "جين أوستن هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which literary answer is being described here: Who wrote Crime and Punishment?. What is the correct answer?",
+        "ar": "ما مرجع أدبي الذي يشير إليه هذا الوصف: من هو كاتب لجريمة والعقاب؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Fyodor Dostoevsky.",
+        "ar": "فيودور دوستويفسكي."
+      },
+      "explanation": {
+        "en": "Fyodor Dostoevsky is the literary reference that best fits the clue.",
+        "ar": "فيودور دوستويفسكي هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-022",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which literary answer is being described here: This clue is meant to separate close concepts. Focus on the author behind the Harry Potter series?",
+        "ar": "ما مرجع أدبي الذي يشير إليه هذا الوصف: الكاتبة وراء سلسلة هاري بوتر. ما أدق كاتب أو عمل أو شخصية أو مصطلح أدبي؟؟"
+      },
+      "answer": {
+        "en": "J. K. Rowling.",
+        "ar": "ج. ك. رولينغ أدق هنا من أنطوان دو سانت إكزوبيري."
+      },
+      "explanation": {
+        "en": "J. K. Rowling is the literary reference that best fits the clue.",
+        "ar": "ج. ك. رولينغ أدق هنا من أنطوان دو سانت إكزوبيري هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which author, work, character, or literary term should you choose?",
+        "ar": "ما المصطلح الذي يعني الكاتبة وراء سلسلة هاري بوتر؟"
+      },
+      "answer": {
+        "en": "J. K. Rowling",
+        "ar": "ج. ك. رولينغ"
+      },
+      "explanation": {
+        "en": "J. K. Rowling.",
+        "ar": "ج. ك. رولينغ."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-024",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which work or writer best matches this fuller clue: the author of Hamlet?",
+        "ar": "أي مرجع أدبي يطابق هذا الدليل بشكل أفضل: من هو كاتب هاملت. ما أدق كاتب أو عمل أو شخصية أو مصطلح أدبي هنا؟؟"
+      },
+      "answer": {
+        "en": "William Shakespeare.",
+        "ar": "ويليام شكسبير أدق هنا من هاربر لي."
+      },
+      "explanation": {
+        "en": "William Shakespeare is the literary reference that best fits the clue.",
+        "ar": "ويليام شكسبير أدق هنا من هاربر لي هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-025",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which work or writer best matches this fuller clue: the writer of The Great Gatsby?",
+        "ar": "أي مرجع أدبي يطابق هذا الدليل بشكل أفضل: كاتب غاتسبي العظيم؟؟"
+      },
+      "answer": {
+        "en": "F. Scott Fitzgerald.",
+        "ar": "فرنسيس سكوت فيتزجيرالد."
+      },
+      "explanation": {
+        "en": "F. Scott Fitzgerald is the literary reference that best fits the clue.",
+        "ar": "فرنسيس سكوت فيتزجيرالد هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-026",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which work or writer best matches this fuller clue: the writer known for The Alchemist?",
+        "ar": "أي مرجع أدبي يطابق هذا الدليل بشكل أفضل: الكاتب المعروف بالخيميائي؟؟"
+      },
+      "answer": {
+        "en": "Paulo Coelho.",
+        "ar": "باولو كويلو يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Paulo Coelho is the literary reference that best fits the clue.",
+        "ar": "باولو كويلو يناسب هذه الحالة أكثر من تسمية يومية عامة هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-027",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which work or writer best matches this fuller clue: the novelist who wrote Frankenstein?",
+        "ar": "أي مرجع أدبي يطابق هذا الدليل بشكل أفضل: الروائية التي كتبت فرانكنشتاين. ما أدق كاتب أو عمل أو شخصية أو مصطلح أدبي هنا؟؟"
+      },
+      "answer": {
+        "en": "Mary Shelley.",
+        "ar": "ماري شيلي أدق هنا من باولو كويلو."
+      },
+      "explanation": {
+        "en": "Mary Shelley is the literary reference that best fits the clue.",
+        "ar": "ماري شيلي أدق هنا من باولو كويلو هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-028",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which work or writer best matches this fuller clue: Who wrote Pride and Prejudice?. What is the correct answer?",
+        "ar": "أي مرجع أدبي يطابق هذا الدليل بشكل أفضل: من هي مؤلفة كبرياء وتحامل؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Jane Austen.",
+        "ar": "جين أوستن."
+      },
+      "explanation": {
+        "en": "Jane Austen is the literary reference that best fits the clue.",
+        "ar": "جين أوستن هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-029",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which work or writer best matches this fuller clue: Who wrote Crime and Punishment?. What is the correct answer?",
+        "ar": "أي مرجع أدبي يطابق هذا الدليل بشكل أفضل: من هو كاتب لجريمة والعقاب؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Fyodor Dostoevsky.",
+        "ar": "فيودور دوستويفسكي."
+      },
+      "explanation": {
+        "en": "Fyodor Dostoevsky is the literary reference that best fits the clue.",
+        "ar": "فيودور دوستويفسكي هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which author, work, character, or literary term best fits?",
+        "ar": "ما الكاتب أو العمل الأدبي الصحيح لهذا الوصف: كاتب غاتسبي العظيم؟"
+      },
+      "answer": {
+        "en": "F. Scott Fitzgerald.",
+        "ar": "فرنسيس سكوت فيتزجيرالد هو المطابقة التطبيقية الأدق هنا"
+      },
+      "explanation": {
+        "en": "F. Scott Fitzgerald is the more precise applied match here.",
+        "ar": "فرنسيس سكوت فيتزجيرالد هو المطابقة التطبيقية الأدق هنا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to J. K. Rowling in this book or quote clue??",
+        "ar": "ما الكاتب أو العمل الأدبي الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "J. K. Rowling",
+        "ar": "ج. ك. رولينغ"
+      },
+      "explanation": {
+        "en": "The clue points most directly to J. K. Rowling.",
+        "ar": "يشير الدليل بشكل مباشر إلى ج. ك. رولينغ."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to George Orwell in this book or quote clue??",
+        "ar": "ما الكاتب أو العمل الأدبي الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "George Orwell",
+        "ar": "جورج أورويل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to George Orwell.",
+        "ar": "يشير الدليل بشكل مباشر إلى جورج أورويل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-033",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which work or writer best matches this fuller clue: A specialist would reject broader labels here. The key clue is the ancient poet tied to The Odyssey?",
+        "ar": "أي مرجع أدبي يطابق هذا الدليل بشكل أفضل: الشاعر القديم المرتبط بالأوديسة. ما كاتب أو عمل أو شخصية أو مصطلح أدبي الذي تختاره؟؟"
+      },
+      "answer": {
+        "en": "Homer.",
+        "ar": "هوميروس أدق هنا من غابرييل غارسيا ماركيز."
+      },
+      "explanation": {
+        "en": "Homer is the literary reference that best fits the clue.",
+        "ar": "هوميروس أدق هنا من غابرييل غارسيا ماركيز هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects George Orwell??",
+        "ar": "ما المصطلح الذي يعني الشاعر القديم المرتبط بالأوديسة؟"
+      },
+      "answer": {
+        "en": "Homer",
+        "ar": "هوميروس"
+      },
+      "explanation": {
+        "en": "Homer.",
+        "ar": "هوميروس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-035",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Which literary reference remains the strongest fit for this clue: the author of Hamlet?",
+        "ar": "عند قراءة هذا الدليل بدقة، أي مرجع أدبي يبقى الأنسب: من هو كاتب هاملت. ما أدق كاتب أو عمل أو شخصية أو مصطلح أدبي هنا؟؟"
+      },
+      "answer": {
+        "en": "William Shakespeare.",
+        "ar": "ويليام شكسبير أدق هنا من هاربر لي."
+      },
+      "explanation": {
+        "en": "William Shakespeare is the literary reference that best fits the clue.",
+        "ar": "ويليام شكسبير أدق هنا من هاربر لي هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-036",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Which literary reference remains the strongest fit for this clue: the writer known for The Alchemist?",
+        "ar": "عند قراءة هذا الدليل بدقة، أي مرجع أدبي يبقى الأنسب: الكاتب المعروف بالخيميائي؟؟"
+      },
+      "answer": {
+        "en": "Paulo Coelho.",
+        "ar": "باولو كويلو يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Paulo Coelho is the literary reference that best fits the clue.",
+        "ar": "باولو كويلو يناسب هذه الحالة أكثر من تسمية يومية عامة هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "books-and-quotes-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Who matches this literary clue: The Alchemist. Which author, work, character, or literary term is most precise?",
+        "ar": "ما المصطلح الذي يعني الكاتب المعروف بالخيميائي؟"
+      },
+      "answer": {
+        "en": "Paulo Coelho",
+        "ar": "باولو كويلو"
+      },
+      "explanation": {
+        "en": "Paulo Coelho.",
+        "ar": "باولو كويلو."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Jane Austen in this book or quote clue??",
+        "ar": "ما الكاتب أو العمل الأدبي الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Jane Austen",
+        "ar": "جين أوستن"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Jane Austen.",
+        "ar": "يشير الدليل بشكل مباشر إلى جين أوستن."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Paulo Coelho in this book or quote clue??",
+        "ar": "ما الكاتب أو العمل الأدبي الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Paulo Coelho",
+        "ar": "باولو كويلو"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Paulo Coelho.",
+        "ar": "يشير الدليل بشكل مباشر إلى باولو كويلو."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Gabriel Garcia Marquez in this book or quote clue??",
+        "ar": "ما الكاتب أو العمل الأدبي الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Gabriel Garcia Marquez",
+        "ar": "غابرييل غارسيا ماركيز"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Gabriel Garcia Marquez.",
+        "ar": "يشير الدليل بشكل مباشر إلى غابرييل غارسيا ماركيز."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Jane Austen??",
+        "ar": "ما الكاتب أو العمل الأدبي الصحيح لهذا الوصف: مؤلفة أن تقتل طائرًا بريئًا؟"
+      },
+      "answer": {
+        "en": "Harper Lee",
+        "ar": "هاربر لي"
+      },
+      "explanation": {
+        "en": "Harper Lee.",
+        "ar": "هاربر لي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects J. R. R. Tolkien??",
+        "ar": "من هو مؤلف الأمير الصغير؟"
+      },
+      "answer": {
+        "en": "Antoine de Saint-Exupery",
+        "ar": "بعد إزالة التقديرات الواسعة مثل ج. ر. ر. تولكين تصبح الإجابة أنطوان دو سانت إكزوبيري"
+      },
+      "explanation": {
+        "en": "Antoine de Saint-Exupery.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل ج. ر. ر. تولكين تصبح الإجابة أنطوان دو سانت إكزوبيري."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Fyodor Dostoevsky??",
+        "ar": "من هو كاتب ئة عام من العزلة؟"
+      },
+      "answer": {
+        "en": "Gabriel Garcia Marquez",
+        "ar": "غابرييل غارسيا ماركيز"
+      },
+      "explanation": {
+        "en": "Gabriel Garcia Marquez.",
+        "ar": "غابرييل غارسيا ماركيز."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-044",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Gabriel Garcia Marquez??",
+        "ar": "ما المصطلح الذي يعني الكاتب المعروف بالخيميائي؟"
+      },
+      "answer": {
+        "en": "Paulo Coelho",
+        "ar": "باولو كويلو"
+      },
+      "explanation": {
+        "en": "Paulo Coelho.",
+        "ar": "باولو كويلو."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-045",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which author, work, or literary term matches this description: Under a strict reading, which answer best fits this clue: the clue that points most directly to Mary Shelley is the more precise applied match here in this book or quote clue??",
+        "ar": "ما المصطلح الذي يعني الوصف الذي يقود مباشرة إلى ماري شيلي في هذا سؤال عن كتاب أو اقتباس؟"
+      },
+      "answer": {
+        "en": "Mary Shelley.",
+        "ar": "ماري شيلي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Mary Shelley is the more precise applied match here.",
+        "ar": "يشير الدليل بشكل مباشر إلى ماري شيلي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-046",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the surviving answer: Which writer is linked to 1984 and Animal Farm. Which author, work, character, or literary term survives as the most exact answer?",
+        "ar": "ما الكاتب أو العمل الأدبي الصحيح لهذا الوصف: عند التدقيق الأصعب يفشل باولو كويلو؟"
+      },
+      "answer": {
+        "en": "George Orwell is the precise analytical fit after excluding Paulo Coelho",
+        "ar": "جورج أورويل هو المطابقة التحليلية الدقيقة بعد استبعاد باولو كويلو"
+      },
+      "explanation": {
+        "en": "George Orwell is the precise analytical fit after excluding Paulo Coelho.",
+        "ar": "جورج أورويل هو المطابقة التحليلية الدقيقة بعد استبعاد باولو كويلو."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-047",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue only looks easy. After excluding Antoine de Saint-Exupery, what is the precise answer: Who wrote Hamlet?",
+        "ar": "يبدو هذا الدليل سهلًا فقط. بعد استبعاد أنطوان دو سانت إكزوبيري، ما الإجابة الدقيقة: من هو كاتب هاملت؟"
+      },
+      "answer": {
+        "en": "William Shakespeare remains correct after close alternatives such as Antoine de Saint-Exupery are rejected.",
+        "ar": "ويليام شكسبير يبقى صحيحًا بعد رفض البدائل القريبة مثل أنطوان دو سانت إكزوبيري."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "William Shakespeare remains correct after close alternatives such as Antoine de Saint-Exupery are rejected is the correct answer here.",
+        "ar": "ويليام شكسبير يبقى صحيحًا بعد رفض البدائل القريبة مثل أنطوان دو سانت إكزوبيري هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "books-and-quotes-048",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for The Alchemist?",
+        "ar": "ما المصطلح الذي يعني الكاتب المعروف بالخيميائي؟"
+      },
+      "answer": {
+        "en": "Paulo Coelho.",
+        "ar": "باولو كويلو هو المطابقة التطبيقية الأدق هنا"
+      },
+      "explanation": {
+        "en": "Paulo Coelho is the more precise applied match here.",
+        "ar": "باولو كويلو هو المطابقة التطبيقية الأدق هنا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-049",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects F. Scott Fitzgerald??",
+        "ar": "من هو مؤلف الهوبيت ومغامرات الأرض الوسطى؟"
+      },
+      "answer": {
+        "en": "J",
+        "ar": "ج. ر. ر. تولكين"
+      },
+      "explanation": {
+        "en": "J.",
+        "ar": "ج. ر. ر. تولكين."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "books-and-quotes-050",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which work or writer best matches this fuller clue: This clue is meant to separate close concepts. Focus on the author behind the Harry Potter series?",
+        "ar": "أي مرجع أدبي يطابق هذا الدليل بشكل أفضل: الكاتبة وراء سلسلة هاري بوتر. ما أدق كاتب أو عمل أو شخصية أو مصطلح أدبي؟؟"
+      },
+      "answer": {
+        "en": "J. K. Rowling.",
+        "ar": "ج. ك. رولينغ أدق هنا من أنطوان دو سانت إكزوبيري."
+      },
+      "explanation": {
+        "en": "J. K. Rowling is the literary reference that best fits the clue.",
+        "ar": "ج. ك. رولينغ أدق هنا من أنطوان دو سانت إكزوبيري هو المرجع الأدبي الذي يطابق الدليل بأفضل شكل."
+      }
+    }
+  ]
+}

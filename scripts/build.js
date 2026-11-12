@@ -165,7 +165,17 @@ async function runBuild() {
 
   // 5. Generate & Copy Static Meta Files
   generateSitemap();
-  const metaFiles = ['manifest.webmanifest', 'robots.txt', 'sitemap.xml', 'og-image.jpg'];
+  const metaFiles = [
+    'manifest.webmanifest',
+    'robots.txt',
+    'sitemap.xml',
+    'og-image.jpg',
+    'favicon.ico',
+    'admin.css',
+    'admin.js',
+    'privacy-consent.js',
+    'site-i18n.js'
+  ];
   for (const meta of metaFiles) {
     const metaPath = path.join(ROOT_DIR, meta);
     if (fs.existsSync(metaPath)) {

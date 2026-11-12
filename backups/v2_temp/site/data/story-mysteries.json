@@ -1,0 +1,1154 @@
+{
+  "slug": "story-mysteries",
+  "title": {
+    "en": "Story Mysteries",
+    "ar": "ألغاز القصص"
+  },
+  "description": {
+    "en": "Long-form yes/no story mysteries for a game master, with cleaner prompts, clearer solutions, and better reveal flow.",
+    "ar": "ألغاز قصصية طويلة بأسئلة نعم/لا للراوي، مع مقدمات أوضح وحلول أنظف وطريقة كشف أفضل."
+  },
+  "cluster": {
+    "en": "Media & Stories",
+    "ar": "إعلام وقصص"
+  },
+  "cluster_key": "media",
+  "emoji": "🕯️",
+  "mode": "story",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 13,
+    "hard": 12,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "story-mysteries-001",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A traveler tears up a boarding pass and the crowd applauds. What happened?",
+        "ar": "تبدأ جولة استنتاج جيدة من لغز قصة متوسط: مزّق مسافر بطاقة الصعود وصفّق له الجميع. دع المجموعة تسأل فقط بنعم أو لا؟ ما المنطق المستتر؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا."
+      },
+      "answer": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached. fits this case better than a vague everyday label. That.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق. يناسب هذه الحالة أكثر من تسمية يومية عامة. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached. fits this case better than a vague everyday label. That is the correct answer here.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق. يناسب هذه الحالة أكثر من تسمية يومية عامة. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Airport Gate",
+        "ar": "بوابة مطار"
+      }
+    },
+    {
+      "id": "story-mysteries-002",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A doctor runs the wrong way and still saves the day?",
+        "ar": "ركض طبيب في الاتجاه الخطأ ومع ذلك أنقذ الموقف؟؟"
+      },
+      "answer": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed. fits the wording most directly. That.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة."
+      },
+      "explanation": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed. fits the wording most directly. That is the most coherent solution once the details are combined.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-003",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A reader whispers a title and the librarian locks the door. What full explanation resolves it?",
+        "ar": "همس قارئ بعنوان كتاب فأغلقت أمينة المكتبة الباب. دع المجموعة تسأل فقط بنعم أو لا؟ ما القصة الأعمق التي تحله. ما التفسير الكامل الذي يحلّها؟؟"
+      },
+      "answer": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed.. That is the direct match here.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة.. وهي المطابقة المباشرة هنا."
+      },
+      "explanation": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed.. That is the direct match here is the most coherent solution once the details are combined.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة.. وهي المطابقة المباشرة هنا هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-004",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A guest places shoes in the freezer, then sleeps peacefully. What full explanation resolves it?",
+        "ar": "يضع نزيل حذاءه في المجمّد ثم ينام مطمئنًا. معظم الأسئلة المباشرة ستضلل المجموعة. ما التفسير الكامل الذي يحلّها؟؟"
+      },
+      "answer": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed.",
+        "ar": "يترك التمييز الدقيق الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. لا وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية."
+      },
+      "explanation": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed is the most coherent solution once the details are combined.",
+        "ar": "يترك التمييز الدقيق الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. لا وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-005",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A doctor runs the wrong way and still saves the day? Think carefully?",
+        "ar": "ركض طبيب في الاتجاه الخطأ ومع ذلك أنقذ الموقف؟ فكّر جيدًا؟"
+      },
+      "answer": {
+        "en": "The strange object was placed there to test whether someone would notice a hidden safety problem. fits the wording most directly. That.",
+        "ar": "وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية."
+      },
+      "explanation": {
+        "en": "The strange object was placed there to test whether someone would notice a hidden safety problem. fits the wording most directly. That is the most coherent solution once the details are combined.",
+        "ar": "وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-006",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "The family refuses to clean a stain because it proves someone survived? Think carefully. Think carefully. Think carefully.",
+        "ar": "ترفض العائلة تنظيف بقعة لأنها تثبت أن أحدًا نجا؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا."
+      },
+      "answer": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق."
+      },
+      "hint": {
+        "en": "Starts with T.",
+        "ar": "يبدأ بـ ب."
+      },
+      "explanation": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached is the correct answer here.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Old House",
+        "ar": "منزل قديم"
+      }
+    },
+    {
+      "id": "story-mysteries-007",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A doctor runs the wrong way and still saves the day? Think carefully. Think carefully. What full explanation resolves it?",
+        "ar": "ركض طبيب في الاتجاه الخطأ ومع ذلك أنقذ الموقف؟ فكّر جيدًا. فكّر جيدًا. ما التفسير الكامل الذي يحلّها؟؟"
+      },
+      "answer": {
+        "en": "What looked like a mistake was actually the only correct move because everyone else misunderstood the setup. fits the wording most directly. That.",
+        "ar": "ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف."
+      },
+      "explanation": {
+        "en": "What looked like a mistake was actually the only correct move because everyone else misunderstood the setup. fits the wording most directly. That is the most coherent solution once the details are combined.",
+        "ar": "ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-008",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A reader whispers a title and the librarian locks the door? What is the hidden explanation? Think carefully. Think carefully?",
+        "ar": "همس قارئ بعنوان كتاب فأغلقت أمينة المكتبة الباب؟ ما التفسير الخفي؟ فكّر جيدًا. فكّر جيدًا؟"
+      },
+      "answer": {
+        "en": "What looked like a mistake was actually the only correct move because everyone else misunderstood the setup.. That is the direct match here.",
+        "ar": "ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف.. وهي المطابقة المباشرة هنا."
+      },
+      "explanation": {
+        "en": "What looked like a mistake was actually the only correct move because everyone else misunderstood the setup.. That is the direct match here is the most coherent solution once the details are combined.",
+        "ar": "ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف.. وهي المطابقة المباشرة هنا هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-009",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A reader whispers a title and the librarian locks the door. What full explanation resolves it? Answer with the more specific term?",
+        "ar": "همس قارئ بعنوان كتاب فأغلقت أمينة المكتبة الباب. دع المجموعة تسأل فقط بنعم أو لا؟ ما القصة الأعمق التي تحله؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. ما التفسير الكامل الذي يحلّها؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached.. That is the direct match here.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق.. وهي المطابقة المباشرة هنا."
+      },
+      "explanation": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached.. That is the direct match here is the most coherent solution once the details are combined.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق.. وهي المطابقة المباشرة هنا هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-010",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A reader whispers a title and the librarian locks the door. What full explanation resolves it? Resolve it at specialist level?",
+        "ar": "همس قارئ بعنوان كتاب فأغلقت أمينة المكتبة الباب. دع المجموعة تسأل فقط بنعم أو لا؟ ما القصة الأعمق التي تحله؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. ما التفسير الكامل الذي يحلّها؟ احسمه على مستوى المختص؟"
+      },
+      "answer": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan.. That is the direct match here.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة.. وهي المطابقة المباشرة هنا."
+      },
+      "explanation": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan.. That is the direct match here is the most coherent solution once the details are combined.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة.. وهي المطابقة المباشرة هنا هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-011",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A guest places shoes in the freezer, then sleeps peacefully. What full explanation resolves it? Resolve it at specialist level?",
+        "ar": "يضع نزيل حذاءه في المجمّد ثم ينام مطمئنًا. معظم الأسئلة المباشرة ستضلل المجموعة. ما التفسير الكامل الذي يحلّها؟ احسمه على مستوى المختص؟"
+      },
+      "answer": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan.",
+        "ar": "يترك التمييز الدقيق الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. لا الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة."
+      },
+      "explanation": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan is the most coherent solution once the details are combined.",
+        "ar": "يترك التمييز الدقيق الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. لا الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-012",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A guest places shoes in the freezer, then sleeps peacefully. What full explanation resolves it? Answer with the more specific term?",
+        "ar": "يضع نزيل حذاءه في المجمّد ثم ينام مطمئنًا. لا تعطِ معلومات إلا إذا كانت إجابة نعم أو لا تساعد فعلًا. ما التفسير الكامل الذي يحلّها؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "The strange object was placed there to test whether someone would notice a hidden safety problem.",
+        "ar": "تُبقي القراءة الأشد وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية. قائمًا بينما يسقط ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف."
+      },
+      "explanation": {
+        "en": "The strange object was placed there to test whether someone would notice a hidden safety problem is the most coherent solution once the details are combined.",
+        "ar": "تُبقي القراءة الأشد وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية. قائمًا بينما يسقط ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-013",
+      "difficulty": "easy",
+      "mode": "story",
+      "question": {
+        "en": "A reader whispers a title and the librarian locks the door. Let the table ask only yes/no questions? What deeper story resolves it? Think carefully?",
+        "ar": "همس قارئ بعنوان كتاب فأغلقت أمينة المكتبة الباب. دع المجموعة تسأل فقط بنعم أو لا؟ ما القصة الأعمق التي تحله؟ فكّر جيدًا؟"
+      },
+      "answer": {
+        "en": "The strange object was placed there to test whether someone would notice a hidden safety problem.. That is the direct match here.",
+        "ar": "وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.. وهي المطابقة المباشرة هنا."
+      },
+      "explanation": {
+        "en": "The strange object was placed there to test whether someone would notice a hidden safety problem.. That is the direct match here is the most coherent solution once the details are combined.",
+        "ar": "وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.. وهي المطابقة المباشرة هنا هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-014",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "Why would destroying a boarding pass be the exact action that earns public praise?",
+        "ar": "تبدأ جولة استنتاج جيدة من لغز قصة متوسط: مزّق مسافر بطاقة الصعود وصفّق له الجميع. دع المجموعة تسأل فقط بنعم أو لا؟ ما المنطق المستتر؟ فكّر جيدًا. فكّر جيدًا."
+      },
+      "answer": {
+        "en": "What looked like a mistake was actually the only correct move because everyone else misunderstood the setup. fits this case better than a vague everyday label. That.",
+        "ar": "ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف. يناسب هذه الحالة أكثر من تسمية يومية عامة. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "What looked like a mistake was actually the only correct move because everyone else misunderstood the setup. fits this case better than a vague everyday label. That is the correct answer here.",
+        "ar": "ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف. يناسب هذه الحالة أكثر من تسمية يومية عامة. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Airport Gate",
+        "ar": "بوابة مطار"
+      }
+    },
+    {
+      "id": "story-mysteries-015",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "A rescue looks backwards at first, yet it works. What unseen fact explains why the doctor ran the other way?",
+        "ar": "ما الحقيقة الخفية الأرجح خلف هذا المشهد: ركض طبيب في الاتجاه الخطأ ومع ذلك أنقذ الموقف؟"
+      },
+      "answer": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed. fits the wording most directly. That.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. هو الأنسب لعبارة السؤال مباشرة. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Starts with T.",
+        "ar": "يبدأ بـ ا."
+      },
+      "explanation": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed. fits the wording most directly. That is the correct answer here.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. هو الأنسب لعبارة السؤال مباشرة. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Hospital Corridor",
+        "ar": "ممر مستشفى"
+      }
+    },
+    {
+      "id": "story-mysteries-016",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "Why would a person stop using the elevator before reaching home and finish the trip on foot?",
+        "ar": "افترض أن التفسير الواضح خاطئ. لغز قصة متوسط: يصعد شخص كل يوم إلى آخر طابق رغم أنه يسكن في طابق أقل. دع المجموعة تسأل فقط بنعم أو لا؟ ما الذي يشرحه فعليًا؟"
+      },
+      "answer": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed. is the more precise applied match here.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. هو المطابقة التطبيقية الأدق هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed. is the more precise applied match here is the correct answer here.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. هو المطابقة التطبيقية الأدق هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Elevator",
+        "ar": "مصعد"
+      }
+    },
+    {
+      "id": "story-mysteries-017",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "A doctor sprints in the opposite direction while everyone else moves toward danger. What missing fact makes that the right move?",
+        "ar": "افترض أن التفسير الواضح خاطئ. لغز قصة متوسط: ركض طبيب في الاتجاه الخطأ ومع ذلك أنقذ الموقف. دع المجموعة تسأل فقط بنعم أو لا؟ ما الذي يشرحه فعليًا؟"
+      },
+      "answer": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed. is the more precise applied match here. That.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. هو المطابقة التطبيقية الأدق هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed. is the more precise applied match here. That is the correct answer here.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. هو المطابقة التطبيقية الأدق هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Hospital Corridor",
+        "ar": "ممر مستشفى"
+      }
+    },
+    {
+      "id": "story-mysteries-018",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "What is the most likely hidden truth behind this setup: A doctor runs the wrong way and still saves the day? Think carefully. Think carefully. Think carefully. Think carefully.",
+        "ar": "ما الحقيقة الخفية الأرجح خلف هذا المشهد: ركض طبيب في الاتجاه الخطأ ومع ذلك أنقذ الموقف؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. فكّر جيدًا."
+      },
+      "answer": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan. fits the wording most directly. That.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. هو الأنسب لعبارة السؤال مباشرة. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Starts with T.",
+        "ar": "يبدأ بـ ا."
+      },
+      "explanation": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan. fits the wording most directly. That is the correct answer here.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. هو الأنسب لعبارة السؤال مباشرة. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Hospital Corridor",
+        "ar": "ممر مستشفى"
+      }
+    },
+    {
+      "id": "story-mysteries-019",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "This clue points to what: At dawn the team cheers, even though one critical tool has vanished. Let the table ask only yes/no questions? What is the concealed logic? Think carefully. Think carefully?",
+        "ar": "إلى ماذا يشير هذا الدليل: مع الفجر هتف الفريق فرحًا رغم اختفاء أداة مهمة جدًا. دع المجموعة تسأل فقط بنعم أو لا؟ ما المنطق المستتر؟ فكّر جيدًا. فكّر جيدًا؟"
+      },
+      "answer": {
+        "en": "What looked like a mistake was actually the only correct move because everyone else misunderstood the setup.",
+        "ar": "ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف. يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "What looked like a mistake was actually the only correct move because everyone else misunderstood the setup is the most coherent solution once the details are combined.",
+        "ar": "ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف. يناسب هذه الحالة أكثر من تسمية يومية عامة هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-020",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "This scene misleads on purpose: Medium story mystery: A student forgets every line and wins the event. Let the table ask only yes/no questions? What deeper story resolves it? Think carefully. Think carefully. Think carefully.",
+        "ar": "هذا المشهد يضلل عمدًا: لغز قصة متوسط: نسي طالب كل جملة وفاز بالفعالية. دع المجموعة تسأل فقط بنعم أو لا؟ ما القصة الأعمق التي تحله؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا."
+      },
+      "answer": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached.. That is the direct match here. That is the direct match here.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached.. That is the direct match here. That is the direct match here is the correct answer here.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "School Stage",
+        "ar": "مسرح مدرسة"
+      }
+    },
+    {
+      "id": "story-mysteries-021",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "Why would a danger sign reassure one driver instead of scaring them?",
+        "ar": "لغز قصة متوسط: ضحك سائق بعد رؤية إشارة تحذير يخافها الجميع. دع المجموعة تسأل فقط بنعم أو لا؟ ما التفسير الذي يصل بين المشهد الظاهر والتفصيل المفقود؟ فكّر جيدًا."
+      },
+      "answer": {
+        "en": "In a practical setting, The strange object was placed there to test whether someone would notice a hidden safety problem. remains the right choice. That.",
+        "ar": "وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, The strange object was placed there to test whether someone would notice a hidden safety problem. remains the right choice. That is the correct answer here.",
+        "ar": "وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Bridge Crossing",
+        "ar": "عبور جسر"
+      }
+    },
+    {
+      "id": "story-mysteries-022",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "Why might freezing a pair of shoes be the smartest move a tired traveler makes that night?",
+        "ar": "لغز قصة متوسط: يضع نزيل حذاءه في المجمّد ثم ينام مطمئنًا. دع المجموعة تسأل فقط بنعم أو لا؟ ما التفسير الذي يصل بين المشهد الظاهر والتفصيل المفقود؟ فكّر جيدًا."
+      },
+      "answer": {
+        "en": "In a practical setting, The strange object was placed there to test whether someone would notice a hidden safety problem. remains the right choice.",
+        "ar": "وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, The strange object was placed there to test whether someone would notice a hidden safety problem. remains the right choice is the correct answer here.",
+        "ar": "وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Hotel Room",
+        "ar": "غرفة فندق"
+      }
+    },
+    {
+      "id": "story-mysteries-023",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "while the room argues over the missing detail, players hear this setup: Medium story mystery: The family refuses to clean a stain because it proves someone survived. Let the table ask only yes/no questions? What hidden explanation fits best?",
+        "ar": "بينما يتجادل اللاعبون حول التفصيل المفقود، يسمع اللاعبون هذا المشهد: لغز قصة متوسط: ترفض العائلة تنظيف بقعة لأنها تثبت أن أحدًا نجا. دع المجموعة تسأل فقط بنعم أو لا؟ ما التفسير الخفي الأنسب؟"
+      },
+      "answer": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached. is still the best fit once the clue is applied in practice. That.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق. يبقى الأنسب عندما يُطبّق الدليل عمليًا. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached. is still the best fit once the clue is applied in practice. That is the correct answer here.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق. يبقى الأنسب عندما يُطبّق الدليل عمليًا. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Old House",
+        "ar": "منزل قديم"
+      }
+    },
+    {
+      "id": "story-mysteries-024",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "Assume the obvious theory is wrong. Medium story mystery: A doctor runs the wrong way and still saves the day. Let the table ask only yes/no questions? What actually explains it? Think carefully. Think carefully. Think carefully. Think carefully.",
+        "ar": "افترض أن التفسير الواضح خاطئ. لغز قصة متوسط: ركض طبيب في الاتجاه الخطأ ومع ذلك أنقذ الموقف. دع المجموعة تسأل فقط بنعم أو لا؟ ما الذي يشرحه فعليًا؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. فكّر جيدًا."
+      },
+      "answer": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan. is the more precise applied match here. That.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. هو المطابقة التطبيقية الأدق هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan. is the more precise applied match here. That is the correct answer here.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. هو المطابقة التطبيقية الأدق هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Hospital Corridor",
+        "ar": "ممر مستشفى"
+      }
+    },
+    {
+      "id": "story-mysteries-025",
+      "difficulty": "medium",
+      "mode": "story",
+      "question": {
+        "en": "Assume the obvious theory is wrong. Medium story mystery: Someone rides to the top floor every day but lives on a lower one. Let the table ask only yes/no questions? What actually explains it? Think carefully. Think carefully. Think carefully. Think carefully.",
+        "ar": "افترض أن التفسير الواضح خاطئ. لغز قصة متوسط: يصعد شخص كل يوم إلى آخر طابق رغم أنه يسكن في طابق أقل. دع المجموعة تسأل فقط بنعم أو لا؟ ما الذي يشرحه فعليًا؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. فكّر جيدًا."
+      },
+      "answer": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan. is the more precise applied match here.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. هو المطابقة التطبيقية الأدق هنا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan. is the more precise applied match here is the correct answer here.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. هو المطابقة التطبيقية الأدق هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Elevator",
+        "ar": "مصعد"
+      }
+    },
+    {
+      "id": "story-mysteries-026",
+      "difficulty": "medium",
+      "question": {
+        "en": "A researcher deletes a file and gets promoted. Why?",
+        "ar": "A researcher deletes a file and gets promoted. Why?"
+      },
+      "answer": {
+        "en": "Deleting the bad data prevented a false result from going public",
+        "ar": "Deleting the bad data prevented a false result from going public"
+      },
+      "explanation": {
+        "en": "The answer is Deleting the bad data prevented a false result from going public.",
+        "ar": "The answer is Deleting the bad data prevented a false result from going public."
+      },
+      "subcategory": {
+        "en": "Hidden logic",
+        "ar": ""
+      }
+    },
+    {
+      "id": "story-mysteries-027",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Which single answer makes this clue work: A doctor runs the wrong way and still saves the day? Think carefully. Think carefully. Think carefully. What full explanation resolves it?",
+        "ar": "أي جواب واحد يجعل هذا الدليل منطقيًا: ركض طبيب في الاتجاه الخطأ ومع ذلك أنقذ الموقف؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. ما التفسير الكامل الذي يحلّها؟؟"
+      },
+      "answer": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached. fits the wording most directly. That.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق."
+      },
+      "explanation": {
+        "en": "The celebration begins because losing the obvious thing proves the deeper goal was reached. fits the wording most directly. That is the most coherent solution once the details are combined.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق هو الحل الأكثر تماسكًا عند جمع التفاصيل معًا."
+      }
+    },
+    {
+      "id": "story-mysteries-028",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A student forgets every line and wins the event. What full explanation resolves it?",
+        "ar": "ملف قضية: هذا المشهد يضلل عمدًا: لغز قصة متوسط: نسي طالب كل جملة وفاز بالفعالية. دع المجموعة تسأل فقط بنعم أو لا؟ ما القصة الأعمق التي تحله؟ فكّر جيدًا. ما التفسير الكامل الذي يحلّها؟"
+      },
+      "answer": {
+        "en": "The strange object was placed there to test whether someone would notice a hidden safety problem.. That is the direct match here. That is the direct match here.",
+        "ar": "وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "The strange object was placed there to test whether someone would notice a hidden safety problem.. That is the direct match here. That is the direct match here is the correct answer here.",
+        "ar": "وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "School Stage",
+        "ar": "مسرح مدرسة"
+      }
+    },
+    {
+      "id": "story-mysteries-029",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A traveler tears up a boarding pass and everyone applauds. What full explanation resolves it?",
+        "ar": "ملف قضية: تبدأ جولة استنتاج جيدة من لغز قصة متوسط: مزّق مسافر بطاقة الصعود وصفّق له الجميع. دع المجموعة تسأل فقط بنعم أو لا؟ ما المنطق المستتر. ما التفسير الكامل الذي يحلّها؟"
+      },
+      "answer": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed. fits this case better than a vague everyday label. That.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. يناسب هذه الحالة أكثر من تسمية يومية عامة. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "The missing person was never in danger; they stepped out to trigger a signal the group needed. fits this case better than a vague everyday label. That is the correct answer here.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. يناسب هذه الحالة أكثر من تسمية يومية عامة. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Airport Gate",
+        "ar": "بوابة مطار"
+      }
+    },
+    {
+      "id": "story-mysteries-030",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A student forgets every line and wins the event. What full explanation resolves it? Precision matters more than familiarity here.",
+        "ar": "ملف قضية: نسي طالب كل جملة وفاز بالفعالية. لا تعطِ معلومات إلا إذا كانت إجابة نعم أو لا تساعد فعلًا؟ يرفض اللاعبون المتقدمون وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية. مبكرًا. ما القصة الخفية التي تبقى. ما التفسير الكامل الذي يحلّها؟ الدقة أهم هنا من الألفة."
+      },
+      "answer": {
+        "en": "Once broad approximations like The strange object was placed there to test whether someone would notice a hidden safety problem. are removed, the answer is What looked like a mistake was actually the only correct move because everyone else misunderstood the setup.. That.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية. تصبح الإجابة ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "Once broad approximations like The strange object was placed there to test whether someone would notice a hidden safety problem. are removed, the answer is What looked like a mistake was actually the only correct move because everyone else misunderstood the setup.. That is the correct answer here.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية. تصبح الإجابة ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "School Stage",
+        "ar": "مسرح مدرسة"
+      }
+    },
+    {
+      "id": "story-mysteries-031",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A student forgets every line and wins the event. What full explanation resolves it? Keep the exact domain label in view.",
+        "ar": "ملف قضية: نسي طالب كل جملة وفاز بالفعالية. لا تعطِ معلومات إلا إذا كانت إجابة نعم أو لا تساعد فعلًا؟ يرفض اللاعبون المتقدمون الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. مبكرًا. ما القصة الخفية التي تبقى. ما التفسير الكامل الذي يحلّها؟ أبقِ التسمية الدقيقة للمجال في ذهنك."
+      },
+      "answer": {
+        "en": "Once broad approximations like The silence matters more than the action; speaking aloud would have ruined the plan. are removed, the answer is The missing person was never in danger; they stepped out to trigger a signal the group needed.. That.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. تصبح الإجابة الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "Once broad approximations like The silence matters more than the action; speaking aloud would have ruined the plan. are removed, the answer is The missing person was never in danger; they stepped out to trigger a signal the group needed.. That is the correct answer here.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. تصبح الإجابة الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "School Stage",
+        "ar": "مسرح مدرسة"
+      }
+    },
+    {
+      "id": "story-mysteries-032",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A traveler tears up a boarding pass and everyone applauds. What full explanation resolves it? Resolve it at specialist level.",
+        "ar": "ملف قضية: تبدأ جولة استنتاج جيدة من لغز قصة متوسط: مزّق مسافر بطاقة الصعود وصفّق له الجميع. دع المجموعة تسأل فقط بنعم أو لا؟ ما المنطق المستتر؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. ما التفسير الكامل الذي يحلّها؟ احسمه على مستوى المختص."
+      },
+      "answer": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan. fits this case better than a vague everyday label. That.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. يناسب هذه الحالة أكثر من تسمية يومية عامة. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "The silence matters more than the action; speaking aloud would have ruined the plan. fits this case better than a vague everyday label. That is the correct answer here.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. يناسب هذه الحالة أكثر من تسمية يومية عامة. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Airport Gate",
+        "ar": "بوابة مطار"
+      }
+    },
+    {
+      "id": "story-mysteries-033",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A driver laughs after seeing a warning sign everyone else fears. What full explanation resolves it? Keep the exact domain label in view.",
+        "ar": "ملف قضية: ضحك سائق بعد رؤية إشارة تحذير يخافها الجميع. معظم الأسئلة المباشرة ستضلل المجموعة. ما التفسير الكامل الذي يحلّها؟ أبقِ التسمية الدقيقة للمجال في ذهنك."
+      },
+      "answer": {
+        "en": "A careful distinction leaves The celebration begins because losing the obvious thing proves the deeper goal was reached., not The silence matters more than the action; speaking aloud would have ruined the plan.. That.",
+        "ar": "يترك التمييز الدقيق بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق. لا الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة.. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "A careful distinction leaves The celebration begins because losing the obvious thing proves the deeper goal was reached., not The silence matters more than the action; speaking aloud would have ruined the plan.. That is the correct answer here.",
+        "ar": "يترك التمييز الدقيق بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق. لا الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة.. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Bridge Crossing",
+        "ar": "عبور جسر"
+      }
+    },
+    {
+      "id": "story-mysteries-034",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Case file: Assume the obvious theory is wrong. Medium story mystery: A doctor runs the wrong way and still saves the day. What full explanation resolves it?",
+        "ar": "ملف قضية: افترض أن التفسير الواضح خاطئ. لغز قصة متوسط: ركض طبيب في الاتجاه الخطأ ومع ذلك أنقذ الموقف. دع المجموعة تسأل فقط بنعم أو لا؟ ما الذي يشرحه فعليًا؟ فكّر جيدًا. فكّر جيدًا. ما التفسير الكامل الذي يحلّها؟"
+      },
+      "answer": {
+        "en": "What looked like a mistake was actually the only correct move because everyone else misunderstood the setup. is the more precise applied match here. That.",
+        "ar": "ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف. هو المطابقة التطبيقية الأدق هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "What looked like a mistake was actually the only correct move because everyone else misunderstood the setup. is the more precise applied match here. That is the correct answer here.",
+        "ar": "ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف. هو المطابقة التطبيقية الأدق هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Hospital Corridor",
+        "ar": "ممر مستشفى"
+      }
+    },
+    {
+      "id": "story-mysteries-035",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A student forgets every line and wins the event. What full explanation resolves it? Resolve it at specialist level.",
+        "ar": "ملف قضية: نسي طالب كل جملة وفاز بالفعالية. معظم الأسئلة المباشرة ستضلل المجموعة؟ إذا كان تخمين الغرفة الأول هو الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة.، فما القصة الخفية الأقوى. ما التفسير الكامل الذي يحلّها؟ احسمه على مستوى المختص."
+      },
+      "answer": {
+        "en": "The wording rules in The strange object was placed there to test whether someone would notice a hidden safety problem. and rules out The missing person was never in danger; they stepped out to trigger a signal the group needed.. That.",
+        "ar": "تُدخل صياغة السؤال وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية. وتستبعد الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "The wording rules in The strange object was placed there to test whether someone would notice a hidden safety problem. and rules out The missing person was never in danger; they stepped out to trigger a signal the group needed.. That is the correct answer here.",
+        "ar": "تُدخل صياغة السؤال وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية. وتستبعد الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "School Stage",
+        "ar": "مسرح مدرسة"
+      }
+    },
+    {
+      "id": "story-mysteries-036",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A guard hears a sound, turns the lights back on, and smiles instead of panicking. What full explanation resolves it?",
+        "ar": "ملف قضية: سمع الحارس صوتًا ثم أعاد الإضاءة وابتسم بدل أن يفزع. معظم الأسئلة المباشرة ستضلل المجموعة؟ إذا كان تخمين الغرفة الأول هو الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة.، فما القصة الخفية الأقوى. ما التفسير الكامل الذي يحلّها؟"
+      },
+      "answer": {
+        "en": "The wording rules in The strange object was placed there to test whether someone would notice a hidden safety problem. and rules out The missing person was never in danger; they stepped out to trigger a signal the group needed.",
+        "ar": "تُدخل صياغة السؤال وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية. وتستبعد الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "The wording rules in The strange object was placed there to test whether someone would notice a hidden safety problem. and rules out The missing person was never in danger; they stepped out to trigger a signal the group needed is the correct answer here.",
+        "ar": "تُدخل صياغة السؤال وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية. وتستبعد الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Museum Hall",
+        "ar": "قاعة متحف"
+      }
+    },
+    {
+      "id": "story-mysteries-037",
+      "difficulty": "hard",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A guest places shoes in the freezer, then sleeps peacefully. What full explanation resolves it? Keep the exact domain label in view.",
+        "ar": "ملف قضية: يضع نزيل حذاءه في المجمّد ثم ينام مطمئنًا. دع المجموعة تسأل فقط بنعم أو لا؟ ما التفسير الذي يصل بين المشهد الظاهر والتفصيل المفقود؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. ما التفسير الكامل الذي يحلّها؟ أبقِ التسمية الدقيقة للمجال في ذهنك."
+      },
+      "answer": {
+        "en": "In a practical setting, The celebration begins because losing the obvious thing proves the deeper goal was reached. remains the right choice.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "In a practical setting, The celebration begins because losing the obvious thing proves the deeper goal was reached. remains the right choice is the correct answer here.",
+        "ar": "بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Hotel Room",
+        "ar": "غرفة فندق"
+      }
+    },
+    {
+      "id": "story-mysteries-038",
+      "difficulty": "hard",
+      "question": {
+        "en": "A team paints a door shut and calls it safer. Why?",
+        "ar": "A team paints a door shut and calls it safer. Why?"
+      },
+      "answer": {
+        "en": "The door looked useful but actually created a dangerous exit route",
+        "ar": "The door looked useful but actually created a dangerous exit route"
+      },
+      "explanation": {
+        "en": "The answer is The door looked useful but actually created a dangerous exit route.",
+        "ar": "The answer is The door looked useful but actually created a dangerous exit route."
+      },
+      "subcategory": {
+        "en": "Lateral cases",
+        "ar": ""
+      }
+    },
+    {
+      "id": "story-mysteries-039",
+      "difficulty": "very-advanced",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A guard hears a sound, turns the lights back on, and smiles instead of panicking. What full explanation resolves it? Choose the named concept, not the umbrella class.",
+        "ar": "ملف قضية: سمع الحارس صوتًا ثم أعاد الإضاءة وابتسم بدل أن يفزع. لا تعطِ معلومات إلا إذا كانت إجابة نعم أو لا تساعد فعلًا؟ يرفض اللاعبون المتقدمون الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. مبكرًا. ما القصة الخفية التي تبقى. ما التفسير الكامل الذي يحلّها؟ اختر المفهوم المسمّى لا الفئة العامة."
+      },
+      "answer": {
+        "en": "the answer is The strange object was placed there to test whether someone would notice a hidden safety problem.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. تصبح الإجابة وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "the answer is The strange object was placed there to test whether someone would notice a hidden safety problem is the correct answer here.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. تصبح الإجابة وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Museum Hall",
+        "ar": "قاعة متحف"
+      }
+    },
+    {
+      "id": "story-mysteries-040",
+      "difficulty": "very-advanced",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A student forgets every line and wins the event. What full explanation resolves it? The intended answer is the tighter technical label.",
+        "ar": "ملف قضية: نسي طالب كل جملة وفاز بالفعالية. لا تعطِ معلومات إلا إذا كانت إجابة نعم أو لا تساعد فعلًا؟ يرفض اللاعبون المتقدمون الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. مبكرًا. ما القصة الخفية التي تبقى. ما التفسير الكامل الذي يحلّها؟ المطلوب هنا هو الوصف التقني الأضيق."
+      },
+      "answer": {
+        "en": "Once broad approximations like The missing person was never in danger; they stepped out to trigger a signal the group needed. are removed, the answer is The strange object was placed there to test whether someone would notice a hidden safety problem.. That.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. تصبح الإجابة وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "Once broad approximations like The missing person was never in danger; they stepped out to trigger a signal the group needed. are removed, the answer is The strange object was placed there to test whether someone would notice a hidden safety problem.. That is the correct answer here.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. تصبح الإجابة وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "School Stage",
+        "ar": "مسرح مدرسة"
+      }
+    },
+    {
+      "id": "story-mysteries-041",
+      "difficulty": "very-advanced",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A driver laughs after seeing a warning sign everyone else fears. What full explanation resolves it? Choose the named concept, not the umbrella class.",
+        "ar": "ملف قضية: ضحك سائق بعد رؤية إشارة تحذير يخافها الجميع. معظم الأسئلة المباشرة ستضلل المجموعة. ما التفسير الكامل الذي يحلّها؟ اختر المفهوم المسمّى لا الفئة العامة."
+      },
+      "answer": {
+        "en": "A careful distinction leaves The missing person was never in danger; they stepped out to trigger a signal the group needed., not The strange object was placed there to test whether someone would notice a hidden safety problem.. That.",
+        "ar": "يترك التمييز الدقيق الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. لا وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "A careful distinction leaves The missing person was never in danger; they stepped out to trigger a signal the group needed., not The strange object was placed there to test whether someone would notice a hidden safety problem.. That is the correct answer here.",
+        "ar": "يترك التمييز الدقيق الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة. لا وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Bridge Crossing",
+        "ar": "عبور جسر"
+      }
+    },
+    {
+      "id": "story-mysteries-042",
+      "difficulty": "very-advanced",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A driver laughs after seeing a warning sign everyone else fears. What full explanation resolves it? The intended answer is the tighter technical label.",
+        "ar": "ملف قضية: ضحك سائق بعد رؤية إشارة تحذير يخافها الجميع. معظم الأسئلة المباشرة ستضلل المجموعة. ما التفسير الكامل الذي يحلّها؟ المطلوب هنا هو الوصف التقني الأضيق."
+      },
+      "answer": {
+        "en": "A careful distinction leaves The silence matters more than the action; speaking aloud would have ruined the plan., not The missing person was never in danger; they stepped out to trigger a signal the group needed.. That.",
+        "ar": "يترك التمييز الدقيق الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. لا الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة.. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "A careful distinction leaves The silence matters more than the action; speaking aloud would have ruined the plan., not The missing person was never in danger; they stepped out to trigger a signal the group needed.. That is the correct answer here.",
+        "ar": "يترك التمييز الدقيق الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة. لا الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة.. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Bridge Crossing",
+        "ar": "عبور جسر"
+      }
+    },
+    {
+      "id": "story-mysteries-043",
+      "difficulty": "very-advanced",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A guard hears a sound, turns the lights back on, and smiles instead of panicking. What full explanation resolves it? The intended answer is the tighter technical label.",
+        "ar": "ملف قضية: سمع الحارس صوتًا ثم أعاد الإضاءة وابتسم بدل أن يفزع. لا تعطِ معلومات إلا إذا كانت إجابة نعم أو لا تساعد فعلًا؟ يرفض اللاعبون المتقدمون بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق. مبكرًا. ما القصة الخفية التي تبقى. ما التفسير الكامل الذي يحلّها؟ المطلوب هنا هو الوصف التقني الأضيق."
+      },
+      "answer": {
+        "en": "the answer is The silence matters more than the action; speaking aloud would have ruined the plan.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق. تصبح الإجابة الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "the answer is The silence matters more than the action; speaking aloud would have ruined the plan is the correct answer here.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل بدأ الاحتفال لأن فقدان الشيء الظاهر يثبت أن الهدف الأعمق تحقق. تصبح الإجابة الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Museum Hall",
+        "ar": "قاعة متحف"
+      }
+    },
+    {
+      "id": "story-mysteries-044",
+      "difficulty": "very-advanced",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A student forgets every line and wins the event. What full explanation resolves it? Choose the named concept, not the umbrella class.",
+        "ar": "ملف قضية: نسي طالب كل جملة وفاز بالفعالية. معظم الأسئلة المباشرة ستضلل المجموعة؟ إذا كان تخمين الغرفة الأول هو وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.، فما القصة الخفية الأقوى. ما التفسير الكامل الذي يحلّها؟ اختر المفهوم المسمّى لا الفئة العامة."
+      },
+      "answer": {
+        "en": "The wording rules in What looked like a mistake was actually the only correct move because everyone else misunderstood the setup. and rules out The strange object was placed there to test whether someone would notice a hidden safety problem.. That.",
+        "ar": "تُدخل صياغة السؤال ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف. وتستبعد وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "The wording rules in What looked like a mistake was actually the only correct move because everyone else misunderstood the setup. and rules out The strange object was placed there to test whether someone would notice a hidden safety problem.. That is the correct answer here.",
+        "ar": "تُدخل صياغة السؤال ما بدا خطأً كان الحركة الصحيحة الوحيدة لأن الجميع أساء فهم الموقف. وتستبعد وُضع الشيء الغريب هناك لاختبار ما إذا كان أحد سيلاحظ مشكلة أمان خفية.. وهي المطابقة المباشرة هنا. وهي المطابقة المباشرة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "School Stage",
+        "ar": "مسرح مدرسة"
+      }
+    },
+    {
+      "id": "story-mysteries-045",
+      "difficulty": "very-advanced",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A driver laughs after seeing a warning sign everyone else fears. What full explanation resolves it?",
+        "ar": "ملف قضية: ضحك سائق بعد رؤية إشارة تحذير يخافها الجميع. دع المجموعة تسأل فقط بنعم أو لا؟ ما التفسير الذي يصل بين المشهد الظاهر والتفصيل المفقود. ما التفسير الكامل الذي يحلّها؟"
+      },
+      "answer": {
+        "en": "In a practical setting, The missing person was never in danger; they stepped out to trigger a signal the group needed. remains the right choice. That.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "In a practical setting, The missing person was never in danger; they stepped out to trigger a signal the group needed. remains the right choice. That is the correct answer here.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Bridge Crossing",
+        "ar": "عبور جسر"
+      }
+    },
+    {
+      "id": "story-mysteries-046",
+      "difficulty": "very-advanced",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A driver laughs after seeing a warning sign everyone else fears. What full explanation resolves it? Resolve it at specialist level.",
+        "ar": "ملف قضية: ضحك سائق بعد رؤية إشارة تحذير يخافها الجميع. دع المجموعة تسأل فقط بنعم أو لا؟ ما التفسير الذي يصل بين المشهد الظاهر والتفصيل المفقود؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. ما التفسير الكامل الذي يحلّها؟ احسمه على مستوى المختص."
+      },
+      "answer": {
+        "en": "In a practical setting, The silence matters more than the action; speaking aloud would have ruined the plan. remains the right choice. That.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "In a practical setting, The silence matters more than the action; speaking aloud would have ruined the plan. remains the right choice. That is the correct answer here.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Bridge Crossing",
+        "ar": "عبور جسر"
+      }
+    },
+    {
+      "id": "story-mysteries-047",
+      "difficulty": "very-advanced",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A guest places shoes in the freezer, then sleeps peacefully. What full explanation resolves it? Choose the named concept, not the umbrella class.",
+        "ar": "ملف قضية: يضع نزيل حذاءه في المجمّد ثم ينام مطمئنًا. دع المجموعة تسأل فقط بنعم أو لا؟ ما التفسير الذي يصل بين المشهد الظاهر والتفصيل المفقود. ما التفسير الكامل الذي يحلّها؟ اختر المفهوم المسمّى لا الفئة العامة."
+      },
+      "answer": {
+        "en": "In a practical setting, The missing person was never in danger; they stepped out to trigger a signal the group needed. remains the right choice.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "In a practical setting, The missing person was never in danger; they stepped out to trigger a signal the group needed. remains the right choice is the correct answer here.",
+        "ar": "الشخص المفقود لم يكن في خطر؛ لقد خرج ليطلق إشارة احتاجتها المجموعة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Hotel Room",
+        "ar": "غرفة فندق"
+      }
+    },
+    {
+      "id": "story-mysteries-048",
+      "difficulty": "very-advanced",
+      "mode": "story",
+      "question": {
+        "en": "Case file: A guest places shoes in the freezer, then sleeps peacefully. What full explanation resolves it? The intended answer is the tighter technical label.",
+        "ar": "ملف قضية: يضع نزيل حذاءه في المجمّد ثم ينام مطمئنًا. دع المجموعة تسأل فقط بنعم أو لا؟ ما التفسير الذي يصل بين المشهد الظاهر والتفصيل المفقود؟ فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. فكّر جيدًا. ما التفسير الكامل الذي يحلّها؟ المطلوب هنا هو الوصف التقني الأضيق."
+      },
+      "answer": {
+        "en": "In a practical setting, The silence matters more than the action; speaking aloud would have ruined the plan. remains the right choice.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة."
+      },
+      "hint": {
+        "en": "Ask yes/no style questions mentally and look for the hidden assumption.",
+        "ar": "فكّر بأسئلة نعم/لا وابحث عن الافتراض الخفي في القصة."
+      },
+      "explanation": {
+        "en": "In a practical setting, The silence matters more than the action; speaking aloud would have ruined the plan. remains the right choice is the correct answer here.",
+        "ar": "الصمت أهم من الفعل؛ فالكلام بصوت مرتفع كان سيفسد الخطة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Hotel Room",
+        "ar": "غرفة فندق"
+      }
+    },
+    {
+      "id": "story-mysteries-049",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "A city celebrates when a bridge closes for one full day. Why?",
+        "ar": "A city celebrates when a bridge closes for one full day. Why?"
+      },
+      "answer": {
+        "en": "The closure proves a long-delayed safety system finally works and the structure is secure for the future",
+        "ar": "The closure proves a long-delayed safety system finally works and the structure is secure for the future"
+      },
+      "explanation": {
+        "en": "The answer is The closure proves a long-delayed safety system finally works and the structure is secure for the future.",
+        "ar": "The answer is The closure proves a long-delayed safety system finally works and the structure is secure for the future."
+      },
+      "subcategory": {
+        "en": "Deep inference",
+        "ar": ""
+      }
+    },
+    {
+      "id": "story-mysteries-050",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "A banker is happy when the vault opens at the wrong time. Why?",
+        "ar": "A banker is happy when the vault opens at the wrong time. Why?"
+      },
+      "answer": {
+        "en": "The early opening exposed a timing defect before criminals could exploit it",
+        "ar": "The early opening exposed a timing defect before criminals could exploit it"
+      },
+      "explanation": {
+        "en": "The answer is The early opening exposed a timing defect before criminals could exploit it.",
+        "ar": "The answer is The early opening exposed a timing defect before criminals could exploit it."
+      },
+      "subcategory": {
+        "en": "Deep inference",
+        "ar": ""
+      }
+    }
+  ]
+}

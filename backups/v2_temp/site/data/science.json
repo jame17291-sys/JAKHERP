@@ -1,0 +1,999 @@
+{
+  "slug": "science",
+  "title": {
+    "en": "Science",
+    "ar": "العلوم"
+  },
+  "description": {
+    "en": "Core science concepts from living systems to physics and space, all in card form.",
+    "ar": "مفاهيم علمية أساسية من الأنظمة الحية إلى الفيزياء والفضاء في بطاقات سهلة اللعب."
+  },
+  "cluster": {
+    "en": "Academic",
+    "ar": "أكاديمي"
+  },
+  "cluster_key": "academics",
+  "emoji": "🔬",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 11,
+    "hard": 14,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "science-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a tiny building block of matter?",
+        "ar": "ما المصطلح الذي نطلقه على لبنة صغيرة جدًا من المادة. ما مفهوم علمي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Atom.",
+        "ar": "ذرة أدق هنا من مغناطيسية."
+      },
+      "explanation": {
+        "en": "Atom is a tiny building block of matter.",
+        "ar": "ذرة أدق هنا من مغناطيسية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a unit of inherited information?",
+        "ar": "ما المصطلح الذي نطلقه على وحدة من المعلومات الوراثية؟؟"
+      },
+      "answer": {
+        "en": "Gene.",
+        "ar": "جين."
+      },
+      "explanation": {
+        "en": "Gene is a unit of inherited information.",
+        "ar": "جين هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call two or more atoms joined together?",
+        "ar": "ما المصطلح الذي نطلقه على ذرتان أو أكثر مرتبطتان معًا؟؟"
+      },
+      "answer": {
+        "en": "Molecule.",
+        "ar": "جزيء."
+      },
+      "explanation": {
+        "en": "Molecule is the best match for the clue.",
+        "ar": "جزيء هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call preserved remains or traces of ancient life?",
+        "ar": "ما المصطلح الذي نطلقه على بقايا أو آثار محفوظة لحياة قديمة؟؟"
+      },
+      "answer": {
+        "en": "Fossil.",
+        "ar": "أحفورة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Fossil is the best match for the clue.",
+        "ar": "أحفورة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the force that pulls masses toward one another?",
+        "ar": "ما المصطلح الذي نطلقه على القوة التي تجذب الكتل إلى بعضها. ما أدق مفهوم علمي هنا؟؟"
+      },
+      "answer": {
+        "en": "Gravity.",
+        "ar": "الجاذبية أدق هنا من خلية."
+      },
+      "explanation": {
+        "en": "Gravity is the force that pulls masses toward one another.",
+        "ar": "الجاذبية أدق هنا من خلية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the process plants use to make food from light?",
+        "ar": "ما المصطلح الذي نطلقه على عملية تصنع بها النباتات غذاءها من الضوء؟؟"
+      },
+      "answer": {
+        "en": "Photosynthesis.",
+        "ar": "البناء الضوئي."
+      },
+      "explanation": {
+        "en": "Photosynthesis is the process plants use to make food from light.",
+        "ar": "البناء الضوئي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the force linked to magnets and moving charges?",
+        "ar": "ما المصطلح الذي نطلقه على القوة المرتبطة بالمغناطيسات والشحنات المتحركة؟؟"
+      },
+      "answer": {
+        "en": "Magnetism.",
+        "ar": "مغناطيسية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Magnetism is the force linked to magnets and moving charges.",
+        "ar": "مغناطيسية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a tool used to see what is too small for the eye?",
+        "ar": "ما المصطلح الذي نطلقه على أداة لرؤية ما هو أصغر من أن تراه العين؟؟"
+      },
+      "answer": {
+        "en": "Microscope.",
+        "ar": "مجهر يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Microscope is a tool used to see what is too small for the eye.",
+        "ar": "مجهر يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call living things and their environment working together?",
+        "ar": "ما المصطلح الذي نطلقه على الكائنات الحية وبيئتها تعمل معًا؟؟"
+      },
+      "answer": {
+        "en": "Ecosystem.",
+        "ar": "نظام بيئي يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Ecosystem is the best match for the clue.",
+        "ar": "نظام بيئي يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call an icy body that can grow a glowing tail near the Sun?",
+        "ar": "ما المصطلح الذي نطلقه على جسم جليدي قد ينمو له ذيل مضيء قرب الشمس. ما مفهوم علمي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Comet.",
+        "ar": "مذنب أدق هنا من جزيء."
+      },
+      "explanation": {
+        "en": "Comet is an icy body that can grow a glowing tail near the Sun.",
+        "ar": "مذنب أدق هنا من جزيء هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that speeds a reaction without being used up?",
+        "ar": "ما المصطلح الذي نطلقه على شيء يسرّع التفاعل من دون أن يُستهلك. ما أدق مفهوم علمي هنا؟؟"
+      },
+      "answer": {
+        "en": "Catalyst.",
+        "ar": "محفّز أدق هنا من أحفورة."
+      },
+      "explanation": {
+        "en": "Catalyst is the best match for the clue.",
+        "ar": "محفّز أدق هنا من أحفورة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "science-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a closed path through??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح العلمي لـ مسار مغلق يمر فيه التيار؟"
+      },
+      "answer": {
+        "en": "Circuit",
+        "ar": "يترك التمييز الدقيق دائرة كهربائية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Circuit.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق دائرة كهربائية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which science term matches this description: carrying signals in the nervous system?",
+        "ar": "ما المصطلح العلمي الأدق الذي يعبّر عن خلية متخصصة في نقل الإشارات في الجهاز العصبي؟"
+      },
+      "answer": {
+        "en": "Neuron",
+        "ar": "عصبون"
+      },
+      "explanation": {
+        "en": "Neuron.",
+        "ar": "عصبون."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term?",
+        "ar": "ما المصطلح الذي يعني القوة التي تجذب الكتل إلى بعضها. ما أدق مفهوم علمي هنا؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Gravity",
+        "ar": "الجاذبية أدق هنا من خلية"
+      },
+      "explanation": {
+        "en": "Gravity is the term a careful student should recall from that description.",
+        "ar": "الجاذبية أدق هنا من خلية هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the eye?",
+        "ar": "ما المصطلح العلمي الأدق الذي يعبّر عن أداة لرؤية ما هو أصغر من أن تراه العين؟"
+      },
+      "answer": {
+        "en": "Microscope",
+        "ar": "مجهر"
+      },
+      "explanation": {
+        "en": "Microscope.",
+        "ar": "مجهر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the basic unit of life??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل نظام بيئي. أي إجابة تظل دقيقة لـ الوحدة الأساسية للحياة؟"
+      },
+      "answer": {
+        "en": "Cell",
+        "ar": "خلية"
+      },
+      "explanation": {
+        "en": "Cell.",
+        "ar": "خلية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Cell in this science concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل نظام بيئي؟"
+      },
+      "answer": {
+        "en": "Cell",
+        "ar": "بعد إزالة التقديرات الواسعة مثل نظام بيئي تصبح الإجابة خلية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Cell.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل نظام بيئي تصبح الإجابة خلية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Molecule in this science concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل جين؟"
+      },
+      "answer": {
+        "en": "Molecule",
+        "ar": "بعد إزالة التقديرات الواسعة مثل جين تصبح الإجابة جزيء"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Molecule.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل جين تصبح الإجابة جزيء."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Photosynthesis in this science concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل جزيء؟"
+      },
+      "answer": {
+        "en": "Photosynthesis",
+        "ar": "بعد إزالة التقديرات الواسعة مثل جزيء تصبح الإجابة البناء الضوئي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Photosynthesis.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل جزيء تصبح الإجابة البناء الضوئي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Energy, what is the strongest remaining answer for a unit of inherited information?",
+        "ar": "إذا استبعدت الاحتمال القريب طاقة، فما أقوى إجابة تبقى لهذا الوصف: وحدة من المعلومات الوراثية؟"
+      },
+      "answer": {
+        "en": "Gene.",
+        "ar": "جين هو ما يصمد بعد مقارنته بـ طاقة."
+      },
+      "hint": {
+        "en": "Rule out Energy first.",
+        "ar": "ابدأ باستبعاد طاقة."
+      },
+      "explanation": {
+        "en": "Gene survives the comparison with Energy is the correct answer here.",
+        "ar": "جين هو ما يصمد بعد مقارنته بـ طاقة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "science-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is the capacity to do work or cause change. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: القدرة على إنجاز شغل أو إحداث تغيير. ما مفهوم علمي الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Energy.",
+        "ar": "طاقة أدق هنا من مجهر."
+      },
+      "explanation": {
+        "en": "Energy is the term a careful student should recall from that description.",
+        "ar": "طاقة أدق هنا من مجهر هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "science-022",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is a cell specialized for carrying signals in the nervous system. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: خلية متخصصة في نقل الإشارات في الجهاز العصبي. ما مفهوم علمي الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Neuron.",
+        "ar": "عصبون أدق هنا من نظام بيئي."
+      },
+      "explanation": {
+        "en": "Neuron is the term a careful student should recall from that description.",
+        "ar": "عصبون أدق هنا من نظام بيئي هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "science-023",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the correct term here?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في قسم العلوم، تشير حالة واقعية إلى القوة التي تجذب الكتل إلى بعضها. ما المصطلح الصحيح هنا؟"
+      },
+      "answer": {
+        "en": "Gravity.",
+        "ar": "الجاذبية"
+      },
+      "explanation": {
+        "en": "In a practical setting, Gravity remains the right choice.",
+        "ar": "الجاذبية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-024",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A real-world case points to the capacity to do work or cause change. What is the correct term here?",
+        "ar": "تشير حالة واقعية إلى القدرة على إنجاز شغل أو إحداث تغيير. ما المصطلح الصحيح هنا؟"
+      },
+      "answer": {
+        "en": "Energy.",
+        "ar": "طاقة."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, Energy remains the right choice is the correct answer here.",
+        "ar": "طاقة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "science-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which term best fits?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: شيء يسرّع التفاعل من دون أن يُستهلك. ما أدق مفهوم علمي هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Catalyst",
+        "ar": "محفّز"
+      },
+      "explanation": {
+        "en": "Catalyst.",
+        "ar": "محفّز."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which term should you choose?",
+        "ar": "ما المصطلح الذي يعني القدرة على إنجاز شغل أو إحداث تغيير. ما المصطلح العلمي الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Energy",
+        "ar": "طاقة"
+      },
+      "explanation": {
+        "en": "Energy.",
+        "ar": "طاقة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Energy from Gene??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين طاقة وجين؟"
+      },
+      "answer": {
+        "en": "Energy",
+        "ar": "تُدخل صياغة السؤال طاقة وتستبعد جين"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Energy.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال طاقة وتستبعد جين."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-028",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Comet is too broad. Which precise answer remains for preserved remains or traces of ancient life?",
+        "ar": "عند القراءة الأدق يكون مذنب واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: بقايا أو آثار محفوظة لحياة قديمة؟"
+      },
+      "answer": {
+        "en": "Fossil remains correct after close alternatives such as Comet are rejected.",
+        "ar": "أحفورة يبقى صحيحًا بعد رفض البدائل القريبة مثل مذنب."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Fossil remains correct after close alternatives such as Comet are rejected is the correct answer here.",
+        "ar": "أحفورة يبقى صحيحًا بعد رفض البدائل القريبة مثل مذنب هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "science-029",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Cell is too broad. Which precise answer remains for a tool used to see what is too small for the eye?",
+        "ar": "عند القراءة الأدق يكون خلية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: أداة لرؤية ما هو أصغر من أن تراه العين؟"
+      },
+      "answer": {
+        "en": "Microscope remains correct after close alternatives such as Cell are rejected.",
+        "ar": "مجهر يبقى صحيحًا بعد رفض البدائل القريبة مثل خلية."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Microscope remains correct after close alternatives such as Cell are rejected is the correct answer here.",
+        "ar": "مجهر يبقى صحيحًا بعد رفض البدائل القريبة مثل خلية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "science-030",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Ecosystem is too broad. Which precise answer remains for the force linked to magnets and moving charges?",
+        "ar": "عند القراءة الأدق يكون نظام بيئي واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: القوة المرتبطة بالمغناطيسات والشحنات المتحركة؟"
+      },
+      "answer": {
+        "en": "Magnetism remains correct after close alternatives such as Ecosystem are rejected.",
+        "ar": "مغناطيسية يبقى صحيحًا بعد رفض البدائل القريبة مثل نظام بيئي."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Magnetism remains correct after close alternatives such as Ecosystem are rejected is the correct answer here.",
+        "ar": "مغناطيسية يبقى صحيحًا بعد رفض البدائل القريبة مثل نظام بيئي هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "science-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Atom in this science concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لبنة صغيرة جدًا من المادة؟"
+      },
+      "answer": {
+        "en": "Atom",
+        "ar": "ذرة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Atom.",
+        "ar": "يشير الدليل بشكل مباشر إلى ذرة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Fossil in this science concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من جزيء، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Fossil",
+        "ar": "يترك التمييز الدقيق أحفورة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Fossil.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق أحفورة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Magnetism in this science concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من الجاذبية، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Magnetism",
+        "ar": "يترك التمييز الدقيق مغناطيسية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Magnetism.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق مغناطيسية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Comet in this science concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: جسم جليدي قد ينمو له ذيل مضيء قرب الشمس؟"
+      },
+      "answer": {
+        "en": "Comet",
+        "ar": "مذنب يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Comet.",
+        "ar": "يشير الدليل بشكل مباشر إلى مذنب يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-035",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Circuit in this science concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مسار مغلق يمر فيه التيار؟"
+      },
+      "answer": {
+        "en": "Circuit",
+        "ar": "دائرة كهربائية يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Circuit.",
+        "ar": "يشير الدليل بشكل مباشر إلى دائرة كهربائية يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-036",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Ecosystem in this science concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من البناء الضوئي، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Ecosystem",
+        "ar": "يترك التمييز الدقيق نظام بيئي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Ecosystem.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق نظام بيئي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which scientific concept is most precise?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مسار مغلق يمر فيه التيار؟"
+      },
+      "answer": {
+        "en": "Circuit",
+        "ar": "دائرة كهربائية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Circuit.",
+        "ar": "يشير الدليل بشكل مباشر إلى دائرة كهربائية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Microscope in this science concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أداة لرؤية؟"
+      },
+      "answer": {
+        "en": "Microscope",
+        "ar": "مجهر يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Microscope.",
+        "ar": "يشير الدليل بشكل مباشر إلى مجهر يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Cell??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل خلية. أي إجابة تظل دقيقة لـ جسم جليدي قد ينمو له ذيل مضيء قرب الشمس؟"
+      },
+      "answer": {
+        "en": "Comet",
+        "ar": "مذنب"
+      },
+      "explanation": {
+        "en": "Comet.",
+        "ar": "مذنب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Atom??",
+        "ar": "ما المصطلح العلمي الأدق الذي يعبّر عن القدرة على إنجاز شغل أو إحداث تغيير؟"
+      },
+      "answer": {
+        "en": "Energy",
+        "ar": "طاقة"
+      },
+      "explanation": {
+        "en": "Energy.",
+        "ar": "طاقة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Fossil??",
+        "ar": "ما المصطلح العلمي الأدق الذي يعبّر عن الكائنات الحية وبيئتها تعمل معًا؟"
+      },
+      "answer": {
+        "en": "Ecosystem",
+        "ar": "نظام بيئي"
+      },
+      "explanation": {
+        "en": "Ecosystem.",
+        "ar": "نظام بيئي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Microscope??",
+        "ar": "ما المصطلح العلمي الأدق الذي يعبّر عن بقايا أو آثار محفوظة لحياة قديمة؟"
+      },
+      "answer": {
+        "en": "Fossil",
+        "ar": "أحفورة"
+      },
+      "explanation": {
+        "en": "Fossil.",
+        "ar": "أحفورة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Circuit from Neuron??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مسار مغلق يمر فيه التيار؟"
+      },
+      "answer": {
+        "en": "Circuit.",
+        "ar": "تُدخل صياغة السؤال دائرة كهربائية وتستبعد عصبون"
+      },
+      "explanation": {
+        "en": "The wording rules in Circuit and rules out Neuron.",
+        "ar": "تُدخل صياغة السؤال دائرة كهربائية وتستبعد عصبون."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-044",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise scientific term for the basic unit of life. Which scientific concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون ذرة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح العلمي الأدق الذي يعبّر عن الوحدة الأساسية للحياة. ما أدق مفهوم علمي؟"
+      },
+      "answer": {
+        "en": "Cell remains correct after close alternatives such as Atom are rejected.",
+        "ar": "خلية يبقى صحيحًا بعد رفض البدائل القريبة مثل ذرة."
+      },
+      "hint": {
+        "en": "Focus on the exact scientific concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم علمي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Cell remains correct after close alternatives such as Atom are rejected.. That is the exact scientific concept that matches the prompt.",
+        "ar": "يشير الدليل إلى خلية يبقى صحيحًا بعد رفض البدائل القريبة مثل ذرة.. وهذا هو مفهوم علمي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "science-045",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise scientific term for a closed path through which current can flow. Which scientific concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون محفّز واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح العلمي الأدق الذي يعبّر عن مسار مغلق يمر فيه التيار. ما أدق مفهوم علمي؟"
+      },
+      "answer": {
+        "en": "Circuit remains correct after close alternatives such as Catalyst are rejected.",
+        "ar": "دائرة كهربائية يبقى صحيحًا بعد رفض البدائل القريبة مثل محفّز."
+      },
+      "hint": {
+        "en": "Focus on the exact scientific concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم علمي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Circuit remains correct after close alternatives such as Catalyst are rejected.. That is the exact scientific concept that matches the prompt.",
+        "ar": "يشير الدليل إلى دائرة كهربائية يبقى صحيحًا بعد رفض البدائل القريبة مثل محفّز.. وهذا هو مفهوم علمي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "science-046",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise scientific term for a tiny building block of matter. Which scientific concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون عصبون واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح العلمي الأدق الذي يعبّر عن لبنة صغيرة جدًا من المادة. ما مفهوم علمي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Atom remains correct after close alternatives such as Neuron are rejected.",
+        "ar": "ذرة يبقى صحيحًا بعد رفض البدائل القريبة مثل عصبون."
+      },
+      "hint": {
+        "en": "Focus on the exact scientific concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم علمي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Atom remains correct after close alternatives such as Neuron are rejected.. That is the exact scientific concept that matches the prompt.",
+        "ar": "يشير الدليل إلى ذرة يبقى صحيحًا بعد رفض البدائل القريبة مثل عصبون.. وهذا هو مفهوم علمي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "science-047",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise scientific term for an icy body that can grow a glowing tail near the Sun. Which scientific concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون طاقة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح العلمي الأدق الذي يعبّر عن جسم جليدي قد ينمو له ذيل مضيء قرب الشمس. ما مفهوم علمي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Comet remains correct after close alternatives such as Energy are rejected.",
+        "ar": "مذنب يبقى صحيحًا بعد رفض البدائل القريبة مثل طاقة."
+      },
+      "hint": {
+        "en": "Focus on the exact scientific concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم علمي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Comet remains correct after close alternatives such as Energy are rejected.. That is the exact scientific concept that matches the prompt.",
+        "ar": "يشير الدليل إلى مذنب يبقى صحيحًا بعد رفض البدائل القريبة مثل طاقة.. وهذا هو مفهوم علمي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "science-048",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: in Science, a real-world case points to a unit of inherited information. What is the correct term here. Which scientific concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: في قسم العلوم، تشير حالة واقعية إلى وحدة من المعلومات الوراثية. ما المصطلح الصحيح هنا. ما مفهوم علمي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Gene.",
+        "ar": "جين."
+      },
+      "hint": {
+        "en": "Focus on the exact scientific concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم علمي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to In a practical setting, Gene remains the right choice.. That is the exact scientific concept that matches the prompt.",
+        "ar": "يشير الدليل إلى جين.. وهذا هو مفهوم علمي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "science-049",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Comet??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مذنب. أي إجابة تظل دقيقة لـ مسار مغلق يمر فيه التيار؟"
+      },
+      "answer": {
+        "en": "Circuit",
+        "ar": "دائرة كهربائية"
+      },
+      "explanation": {
+        "en": "Circuit.",
+        "ar": "دائرة كهربائية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "science-050",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Energy??",
+        "ar": "ما المصطلح العلمي الأدق الذي يعبّر عن شيء يسرّع التفاعل من دون أن يُستهلك؟"
+      },
+      "answer": {
+        "en": "Catalyst",
+        "ar": "محفّز"
+      },
+      "explanation": {
+        "en": "Catalyst.",
+        "ar": "محفّز."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

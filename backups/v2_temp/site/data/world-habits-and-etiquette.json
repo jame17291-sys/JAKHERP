@@ -1,0 +1,1001 @@
+{
+  "slug": "world-habits-and-etiquette",
+  "title": {
+    "en": "World Habits & Etiquette",
+    "ar": "عادات البلدان والإتيكيت"
+  },
+  "description": {
+    "en": "Customs, greetings, hospitality, and social habits from around the world.",
+    "ar": "عادات وتحيات وضيافة وسلوكيات اجتماعية من أنحاء العالم."
+  },
+  "cluster": {
+    "en": "Culture & Society",
+    "ar": "ثقافة ومجتمع"
+  },
+  "cluster_key": "culture",
+  "emoji": "🌍",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 14,
+    "medium": 8,
+    "hard": 16,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "world-habits-and-etiquette-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call showing respect by arriving on time?",
+        "ar": "ما المصطلح الذي نطلقه على إظهار الاحترام عبر الوصول في الوقت؟؟"
+      },
+      "answer": {
+        "en": "Punctuality.",
+        "ar": "الالتزام بالوقت."
+      },
+      "explanation": {
+        "en": "Punctuality is the best match for the clue.",
+        "ar": "الالتزام بالوقت هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the art of making guests feel welcome?",
+        "ar": "ما المصطلح الذي نطلقه على فن جعل الضيف يشعر بالترحيب؟؟"
+      },
+      "answer": {
+        "en": "Hospitality.",
+        "ar": "ضيافة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Hospitality is the art of making guests feel welcome.",
+        "ar": "ضيافة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call behaviors considered polite during meals?",
+        "ar": "ما المصطلح الذي نطلقه على سلوكيات تُعد مهذبة أثناء الطعام. ما أدق سلوك إتيكيت أو عرف ثقافي هنا؟؟"
+      },
+      "answer": {
+        "en": "Table Manners.",
+        "ar": "آداب المائدة أدق هنا من إتيكيت الهدايا."
+      },
+      "explanation": {
+        "en": "Table Manners is the best match for the clue.",
+        "ar": "آداب المائدة أدق هنا من إتيكيت الهدايا هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a formal or meaningful way of serving tea?",
+        "ar": "ما المصطلح الذي نطلقه على طريقة رسمية أو ذات معنى لتقديم الشاي؟؟"
+      },
+      "answer": {
+        "en": "Tea Ritual.",
+        "ar": "طقس الشاي."
+      },
+      "explanation": {
+        "en": "Tea Ritual is a formal or meaningful way of serving tea.",
+        "ar": "طقس الشاي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-005",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a home custom that begins at the door?",
+        "ar": "ما مفهوم الإتيكيت الأدق الذي يعبّر عن عادة منزلية تبدأ عند الباب؟"
+      },
+      "answer": {
+        "en": "Shoes Off",
+        "ar": "خلع الحذاء"
+      },
+      "explanation": {
+        "en": "Shoes Off.",
+        "ar": "خلع الحذاء."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a familiar hand greeting used in many places?",
+        "ar": "ما المصطلح الذي نطلقه على تحية باليد مستخدمة في أماكن كثيرة. ما سلوك إتيكيت أو عرف ثقافي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Handshake.",
+        "ar": "مصافحة أدق هنا من وجبة مشتركة."
+      },
+      "explanation": {
+        "en": "Handshake is a familiar hand greeting used in many places.",
+        "ar": "مصافحة أدق هنا من وجبة مشتركة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a greeting or sign of respect in several cultures?",
+        "ar": "ما المصطلح الذي نطلقه على تحية أو علامة احترام في عدة ثقافات. ما أدق سلوك إتيكيت أو عرف ثقافي هنا؟؟"
+      },
+      "answer": {
+        "en": "Bow.",
+        "ar": "انحناءة أدق هنا من احترام الضيف."
+      },
+      "explanation": {
+        "en": "Bow is a greeting or sign of respect in several cultures.",
+        "ar": "انحناءة أدق هنا من احترام الضيف هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a custom of special respect shown to older people?",
+        "ar": "ما المصطلح الذي نطلقه على عادة إظهار احترام خاص للأكبر سنًا. ما سلوك إتيكيت أو عرف ثقافي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Greeting Elders.",
+        "ar": "تحية الكبار أدق هنا من الالتزام بالوقت."
+      },
+      "explanation": {
+        "en": "Greeting Elders is a custom of special respect shown to older people.",
+        "ar": "تحية الكبار أدق هنا من الالتزام بالوقت هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call eating together as a sign of community and warmth?",
+        "ar": "ما المصطلح الذي نطلقه على الأكل معًا بوصفه علامة مجتمع وألفة؟؟"
+      },
+      "answer": {
+        "en": "Shared Meal.",
+        "ar": "وجبة مشتركة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Shared Meal is the best match for the clue.",
+        "ar": "وجبة مشتركة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the use of the eyes to show attention or confidence?",
+        "ar": "ما المصطلح الذي نطلقه على استخدام العينين لإظهار الانتباه أو الثقة؟؟"
+      },
+      "answer": {
+        "en": "Eye Contact.",
+        "ar": "تواصل بصري يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Eye Contact is the use of the eyes to show attention or confidence.",
+        "ar": "تواصل بصري يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the rules around giving, wrapping, or opening a gift?",
+        "ar": "ما المصطلح الذي نطلقه على القواعد المرتبطة بتقديم الهدية أو لفها أو فتحها؟؟"
+      },
+      "answer": {
+        "en": "Gift Etiquette.",
+        "ar": "إتيكيت الهدايا يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Gift Etiquette is the rules around giving, wrapping, or opening a gift.",
+        "ar": "إتيكيت الهدايا يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the comfortable distance people prefer around themselves?",
+        "ar": "ما المصطلح الذي نطلقه على المسافة المريحة التي يفضلها الناس حول أنفسهم؟؟"
+      },
+      "answer": {
+        "en": "Personal Space.",
+        "ar": "مساحة شخصية."
+      },
+      "explanation": {
+        "en": "Personal Space is the comfortable distance people prefer around themselves.",
+        "ar": "مساحة شخصية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a behavior repeated during a celebration or holiday??",
+        "ar": "ما المصطلح الذي يعني سلوك يتكرر خلال مناسبة أو عيد؟"
+      },
+      "answer": {
+        "en": "Festival Custom",
+        "ar": "عادة احتفالية يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Festival Custom.",
+        "ar": "يشير الدليل بشكل مباشر إلى عادة احتفالية يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which etiquette practice or cultural norm should you choose. What is the term?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عادة منزلية تبدأ عند الباب. ما سلوك إتيكيت أو عرف ثقافي الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Shoes Off",
+        "ar": "خلع الحذاء أدق هنا من ضيافة"
+      },
+      "explanation": {
+        "en": "Shoes Off is the term a careful student should recall from that description.",
+        "ar": "خلع الحذاء أدق هنا من ضيافة هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which etiquette concept matches this description: special care shown to visitors in many societies??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل ضيافة. أي إجابة تظل دقيقة لـ عناية خاصة تُظهر للزوار في مجتمعات كثيرة؟"
+      },
+      "answer": {
+        "en": "Guest Respect",
+        "ar": "احترام الضيف"
+      },
+      "explanation": {
+        "en": "Guest Respect.",
+        "ar": "احترام الضيف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Punctuality: taking your turn by standing in order?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد الالتزام بالوقت: أخذ الدور بالوقوف في ترتيب؟"
+      },
+      "answer": {
+        "en": "Queueing.",
+        "ar": "الانتظار في صف."
+      },
+      "hint": {
+        "en": "Rule out Punctuality first.",
+        "ar": "ابدأ باستبعاد الالتزام بالوقت."
+      },
+      "explanation": {
+        "en": "Queueing is the stronger answer once Punctuality is tested against the clue is the correct answer here.",
+        "ar": "الانتظار في صف هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Tea Ritual in this etiquette practice?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل الالتزام بالوقت؟"
+      },
+      "answer": {
+        "en": "Tea Ritual",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الالتزام بالوقت تصبح الإجابة طقس الشاي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Tea Ritual.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل الالتزام بالوقت تصبح الإجابة طقس الشاي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Punctuality in this etiquette practice??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مساحة شخصية؟"
+      },
+      "answer": {
+        "en": "Punctuality",
+        "ar": "بعد إزالة التقديرات الواسعة مثل مساحة شخصية تصبح الإجابة الالتزام بالوقت"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Punctuality.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل مساحة شخصية تصبح الإجابة الالتزام بالوقت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Guest Respect in this etiquette practice??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل ضيافة؟"
+      },
+      "answer": {
+        "en": "Guest Respect",
+        "ar": "بعد إزالة التقديرات الواسعة مثل ضيافة تصبح الإجابة احترام الضيف"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Guest Respect.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل ضيافة تصبح الإجابة احترام الضيف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Table Manners, what is the strongest remaining answer for showing respect by arriving on time?",
+        "ar": "إذا استبعدت الاحتمال القريب آداب المائدة، فما أقوى إجابة تبقى لهذا الوصف: إظهار الاحترام عبر الوصول في الوقت؟"
+      },
+      "answer": {
+        "en": "Punctuality.",
+        "ar": "الالتزام بالوقت هو ما يصمد بعد مقارنته بـ آداب المائدة."
+      },
+      "hint": {
+        "en": "Rule out Table Manners first.",
+        "ar": "ابدأ باستبعاد آداب المائدة."
+      },
+      "explanation": {
+        "en": "Punctuality survives the comparison with Table Manners is the correct answer here.",
+        "ar": "الالتزام بالوقت هو ما يصمد بعد مقارنته بـ آداب المائدة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: This clue is meant to separate close concepts. Focus on taking your turn by standing in order. Which etiquette practice or cultural norm is most precise. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: أخذ الدور بالوقوف في ترتيب. ما أدق سلوك إتيكيت أو عرف ثقافي؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Queueing.",
+        "ar": "الانتظار في صف أدق هنا من طقس الشاي."
+      },
+      "explanation": {
+        "en": "Queueing is the term a careful student should recall from that description.",
+        "ar": "الانتظار في صف أدق هنا من طقس الشاي هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which etiquette practice or cultural norm best fits?",
+        "ar": "ما المصطلح الذي يعني سلوكيات تُعد مهذبة أثناء الطعام؟"
+      },
+      "answer": {
+        "en": "Table Manners",
+        "ar": "آداب المائدة"
+      },
+      "explanation": {
+        "en": "Table Manners.",
+        "ar": "آداب المائدة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Festival Custom from Personal Space?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين عادة احتفالية ومساحة شخصية؟"
+      },
+      "answer": {
+        "en": "Festival Custom",
+        "ar": "تُدخل صياغة السؤال عادة احتفالية وتستبعد مساحة شخصية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Festival Custom.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال عادة احتفالية وتستبعد مساحة شخصية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Bow from Shared Meal??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين انحناءة ووجبة مشتركة؟"
+      },
+      "answer": {
+        "en": "Bow",
+        "ar": "تُدخل صياغة السؤال انحناءة وتستبعد وجبة مشتركة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Bow.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال انحناءة وتستبعد وجبة مشتركة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which etiquette concept matches this description: this clue sounds close to Punctuality, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من الالتزام بالوقت، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Gift Etiquette.",
+        "ar": "يترك التمييز الدقيق إتيكيت الهدايا لا الالتزام بالوقت"
+      },
+      "explanation": {
+        "en": "Gift Etiquette, not Punctuality.",
+        "ar": "يترك التمييز الدقيق إتيكيت الهدايا لا الالتزام بالوقت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Hospitality in this etiquette practice?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من طقس الشاي، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Hospitality",
+        "ar": "يترك التمييز الدقيق ضيافة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Hospitality.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق ضيافة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Shared Meal in this etiquette practice?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من انحناءة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Shared Meal",
+        "ar": "يترك التمييز الدقيق وجبة مشتركة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Shared Meal.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق وجبة مشتركة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Gift Etiquette in this etiquette practice?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من الالتزام بالوقت، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Gift Etiquette",
+        "ar": "يترك التمييز الدقيق إتيكيت الهدايا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Gift Etiquette.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق إتيكيت الهدايا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-029",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Hospitality is too broad. Which precise answer remains for eating together as a sign of community and warmth?",
+        "ar": "عند القراءة الأدق يكون ضيافة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: الأكل معًا بوصفه علامة مجتمع وألفة؟"
+      },
+      "answer": {
+        "en": "Shared Meal remains correct after close alternatives such as Hospitality are rejected.",
+        "ar": "وجبة مشتركة يبقى صحيحًا بعد رفض البدائل القريبة مثل ضيافة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Shared Meal remains correct after close alternatives such as Hospitality are rejected is the correct answer here.",
+        "ar": "وجبة مشتركة يبقى صحيحًا بعد رفض البدائل القريبة مثل ضيافة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Handshake in this etiquette practice??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تحية باليد مستخدمة في أماكن كثيرة؟"
+      },
+      "answer": {
+        "en": "Handshake",
+        "ar": "مصافحة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Handshake.",
+        "ar": "يشير الدليل بشكل مباشر إلى مصافحة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Greeting Elders in this etiquette practice??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عادة إظهار احترام خاص للأكبر سنًا؟"
+      },
+      "answer": {
+        "en": "Greeting Elders",
+        "ar": "تحية الكبار يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Greeting Elders.",
+        "ar": "يشير الدليل بشكل مباشر إلى تحية الكبار يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Bow??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل انحناءة. أي إجابة تظل دقيقة لـ المسافة المريحة التي يفضلها الناس حول أنفسهم؟"
+      },
+      "answer": {
+        "en": "Personal Space",
+        "ar": "مساحة شخصية"
+      },
+      "explanation": {
+        "en": "Personal Space.",
+        "ar": "مساحة شخصية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-033",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Shoes Off, what is the strongest remaining answer for a formal or meaningful way of serving tea?",
+        "ar": "إذا استبعدت الاحتمال القريب خلع الحذاء، فما أقوى إجابة تبقى لهذا الوصف: طريقة رسمية أو ذات معنى لتقديم الشاي؟"
+      },
+      "answer": {
+        "en": "Tea Ritual.",
+        "ar": "طقس الشاي هو ما يصمد بعد مقارنته بـ خلع الحذاء."
+      },
+      "hint": {
+        "en": "Rule out Shoes Off first.",
+        "ar": "ابدأ باستبعاد خلع الحذاء."
+      },
+      "explanation": {
+        "en": "Tea Ritual survives the comparison with Shoes Off is the correct answer here.",
+        "ar": "طقس الشاي هو ما يصمد بعد مقارنته بـ خلع الحذاء هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which etiquette concept matches this description: this clue sounds close to Table Manners, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من آداب المائدة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Punctuality.",
+        "ar": "يترك التمييز الدقيق الالتزام بالوقت لا آداب المائدة"
+      },
+      "explanation": {
+        "en": "Punctuality, not Table Manners.",
+        "ar": "يترك التمييز الدقيق الالتزام بالوقت لا آداب المائدة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Eye Contact in this etiquette practice??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: استخدام العينين لإظهار الانتباه أو الثقة؟"
+      },
+      "answer": {
+        "en": "Eye Contact",
+        "ar": "تواصل بصري يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Eye Contact.",
+        "ar": "يشير الدليل بشكل مباشر إلى تواصل بصري يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Handshake??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مصافحة. أي إجابة تظل دقيقة لـ ما مفهوم الإتيكيت الأدق الذي يعبّر عن سلوك يتكرر خلال مناسبة أو عيد؟"
+      },
+      "answer": {
+        "en": "Festival Custom",
+        "ar": "عادة احتفالية"
+      },
+      "explanation": {
+        "en": "Festival Custom.",
+        "ar": "عادة احتفالية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Eye Contact??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تواصل بصري. أي إجابة تظل دقيقة لـ ما مفهوم الإتيكيت الأدق الذي يعبّر عن القواعد المرتبطة بتقديم الهدية أو لفها أو فتحها؟"
+      },
+      "answer": {
+        "en": "Gift Etiquette",
+        "ar": "إتيكيت الهدايا"
+      },
+      "explanation": {
+        "en": "Gift Etiquette.",
+        "ar": "إتيكيت الهدايا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Guest Respect??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل احترام الضيف. أي إجابة تظل دقيقة لـ عادة إظهار احترام خاص للأكبر سنًا؟"
+      },
+      "answer": {
+        "en": "Greeting Elders",
+        "ar": "تحية الكبار"
+      },
+      "explanation": {
+        "en": "Greeting Elders.",
+        "ar": "تحية الكبار."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Gift Etiquette??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل إتيكيت الهدايا. أي إجابة تظل دقيقة لـ ما مفهوم الإتيكيت الأدق الذي يعبّر عن فن جعل الضيف يشعر بالترحيب؟"
+      },
+      "answer": {
+        "en": "Hospitality",
+        "ar": "ضيافة"
+      },
+      "explanation": {
+        "en": "Hospitality.",
+        "ar": "ضيافة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Queueing from Shoes Off??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق مفهوم الإتيكيت لـ أخذ الدور بالوقوف في ترتيب؟"
+      },
+      "answer": {
+        "en": "Queueing.",
+        "ar": "تُدخل صياغة السؤال الانتظار في صف وتستبعد خلع الحذاء"
+      },
+      "explanation": {
+        "en": "The wording rules in Queueing and rules out Shoes Off.",
+        "ar": "تُدخل صياغة السؤال الانتظار في صف وتستبعد خلع الحذاء."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Guest Respect from Festival Custom??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق مفهوم الإتيكيت لـ عناية خاصة تُظهر للزوار في مجتمعات كثيرة؟"
+      },
+      "answer": {
+        "en": "Guest Respect.",
+        "ar": "تُدخل صياغة السؤال احترام الضيف وتستبعد عادة احتفالية"
+      },
+      "explanation": {
+        "en": "The wording rules in Guest Respect and rules out Festival Custom.",
+        "ar": "تُدخل صياغة السؤال احترام الضيف وتستبعد عادة احتفالية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise etiquette concept for taking your turn by standing in order. Which etiquette practice or cultural norm is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون آداب المائدة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما مفهوم الإتيكيت الأدق الذي يعبّر عن أخذ الدور بالوقوف في ترتيب. ما أدق سلوك إتيكيت أو عرف ثقافي؟"
+      },
+      "answer": {
+        "en": "Queueing remains correct after close alternatives such as Table Manners are rejected.",
+        "ar": "الانتظار في صف يبقى صحيحًا بعد رفض البدائل القريبة مثل آداب المائدة."
+      },
+      "hint": {
+        "en": "Focus on the exact etiquette practice or cultural norm; the broader topic will be too vague.",
+        "ar": "ركّز على سلوك إتيكيت أو عرف ثقافي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Queueing remains correct after close alternatives such as Table Manners are rejected.. That is the exact etiquette practice or cultural norm that matches the prompt.",
+        "ar": "يشير الدليل إلى الانتظار في صف يبقى صحيحًا بعد رفض البدائل القريبة مثل آداب المائدة.. وهذا هو سلوك إتيكيت أو عرف ثقافي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-043",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise etiquette concept for special care shown to visitors in many societies. Which etiquette practice or cultural norm is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون مصافحة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما مفهوم الإتيكيت الأدق الذي يعبّر عن عناية خاصة تُظهر للزوار في مجتمعات كثيرة. ما أدق سلوك إتيكيت أو عرف ثقافي؟"
+      },
+      "answer": {
+        "en": "Guest Respect remains correct after close alternatives such as Handshake are rejected.",
+        "ar": "احترام الضيف يبقى صحيحًا بعد رفض البدائل القريبة مثل مصافحة."
+      },
+      "hint": {
+        "en": "Focus on the exact etiquette practice or cultural norm; the broader topic will be too vague.",
+        "ar": "ركّز على سلوك إتيكيت أو عرف ثقافي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Guest Respect remains correct after close alternatives such as Handshake are rejected.. That is the exact etiquette practice or cultural norm that matches the prompt.",
+        "ar": "يشير الدليل إلى احترام الضيف يبقى صحيحًا بعد رفض البدائل القريبة مثل مصافحة.. وهذا هو سلوك إتيكيت أو عرف ثقافي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-044",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise etiquette concept for a familiar hand greeting used in many places. Which etiquette practice or cultural norm survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون خلع الحذاء واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما مفهوم الإتيكيت الأدق الذي يعبّر عن تحية باليد مستخدمة في أماكن كثيرة. ما سلوك إتيكيت أو عرف ثقافي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Handshake remains correct after close alternatives such as Shoes Off are rejected.",
+        "ar": "مصافحة يبقى صحيحًا بعد رفض البدائل القريبة مثل خلع الحذاء."
+      },
+      "hint": {
+        "en": "Focus on the exact etiquette practice or cultural norm; the broader topic will be too vague.",
+        "ar": "ركّز على سلوك إتيكيت أو عرف ثقافي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Handshake remains correct after close alternatives such as Shoes Off are rejected.. That is the exact etiquette practice or cultural norm that matches the prompt.",
+        "ar": "يشير الدليل إلى مصافحة يبقى صحيحًا بعد رفض البدائل القريبة مثل خلع الحذاء.. وهذا هو سلوك إتيكيت أو عرف ثقافي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-045",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise etiquette concept for a custom of special respect shown to older people. Which etiquette practice or cultural norm survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون عادة احتفالية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما مفهوم الإتيكيت الأدق الذي يعبّر عن عادة إظهار احترام خاص للأكبر سنًا. ما سلوك إتيكيت أو عرف ثقافي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Greeting Elders remains correct after close alternatives such as Festival Custom are rejected.",
+        "ar": "تحية الكبار يبقى صحيحًا بعد رفض البدائل القريبة مثل عادة احتفالية."
+      },
+      "hint": {
+        "en": "Focus on the exact etiquette practice or cultural norm; the broader topic will be too vague.",
+        "ar": "ركّز على سلوك إتيكيت أو عرف ثقافي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Greeting Elders remains correct after close alternatives such as Festival Custom are rejected.. That is the exact etiquette practice or cultural norm that matches the prompt.",
+        "ar": "يشير الدليل إلى تحية الكبار يبقى صحيحًا بعد رفض البدائل القريبة مثل عادة احتفالية.. وهذا هو سلوك إتيكيت أو عرف ثقافي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-046",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Shoes Off: Name the precise etiquette concept for the art of making guests feel welcome?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد خلع الحذاء: اذكر أدق مفهوم الإتيكيت لـ فن جعل الضيف يشعر بالترحيب؟"
+      },
+      "answer": {
+        "en": "Hospitality.",
+        "ar": "ضيافة."
+      },
+      "hint": {
+        "en": "Rule out Shoes Off first.",
+        "ar": "ابدأ باستبعاد خلع الحذاء."
+      },
+      "explanation": {
+        "en": "Hospitality is the stronger answer once Shoes Off is tested against the clue is the correct answer here.",
+        "ar": "ضيافة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Tea Ritual??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل طقس الشاي. أي إجابة تظل دقيقة لـ ما مفهوم الإتيكيت الأدق الذي يعبّر عن الأكل معًا بوصفه علامة مجتمع وألفة؟"
+      },
+      "answer": {
+        "en": "Shared Meal",
+        "ar": "وجبة مشتركة"
+      },
+      "explanation": {
+        "en": "Shared Meal.",
+        "ar": "وجبة مشتركة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-048",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Festival Custom??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل عادة احتفالية. أي إجابة تظل دقيقة لـ ما مفهوم الإتيكيت الأدق الذي يعبّر عن سلوكيات تُعد مهذبة أثناء الطعام؟"
+      },
+      "answer": {
+        "en": "Table Manners",
+        "ar": "آداب المائدة"
+      },
+      "explanation": {
+        "en": "Table Manners.",
+        "ar": "آداب المائدة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-049",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Greeting Elders??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تحية الكبار. أي إجابة تظل دقيقة لـ أخذ الدور بالوقوف في ترتيب؟"
+      },
+      "answer": {
+        "en": "Queueing",
+        "ar": "الانتظار في صف"
+      },
+      "explanation": {
+        "en": "Queueing.",
+        "ar": "الانتظار في صف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "world-habits-and-etiquette-050",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Table Manners from Punctuality??",
+        "ar": "ما المصطلح الذي يعني سلوكيات تُعد مهذبة أثناء الطعام؟"
+      },
+      "answer": {
+        "en": "Table Manners.",
+        "ar": "تُدخل صياغة السؤال آداب المائدة وتستبعد الالتزام بالوقت"
+      },
+      "explanation": {
+        "en": "The wording rules in Table Manners and rules out Punctuality.",
+        "ar": "تُدخل صياغة السؤال آداب المائدة وتستبعد الالتزام بالوقت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

@@ -1,0 +1,1003 @@
+{
+  "slug": "art-and-painters",
+  "title": {
+    "en": "Art & Painters",
+    "ar": "الفن والرسامون"
+  },
+  "description": {
+    "en": "Painters, famous works, styles, and art clues designed for friendly play.",
+    "ar": "رسامون وأعمال مشهورة وأساليب فنية وأدلة ممتعة للعب الودي."
+  },
+  "cluster": {
+    "en": "Media & Stories",
+    "ar": "إعلام وقصص"
+  },
+  "cluster_key": "media",
+  "emoji": "🎨",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 8,
+    "hard": 13,
+    "very-advanced": 16
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "art-and-painters-001",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the surrealist known for melting clocks?",
+        "ar": "ما المصطلح الذي يعني السريالي المعروف بالساعات الذائبة؟"
+      },
+      "answer": {
+        "en": "Salvador Dali",
+        "ar": "سلفادور دالي"
+      },
+      "explanation": {
+        "en": "Salvador Dali.",
+        "ar": "سلفادور دالي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-002",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the Mona Lisa and broad Renaissance genius?",
+        "ar": "من هو الفنان المرتبط بالموناليزا وعبقرية النهضة الواسعة؟"
+      },
+      "answer": {
+        "en": "Leonardo da Vinci",
+        "ar": "ليوناردو دا فينشي"
+      },
+      "explanation": {
+        "en": "Leonardo da Vinci.",
+        "ar": "ليوناردو دا فينشي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which artist is known for striking self-portraits and symbolism?",
+        "ar": "من هي الرسامة المعروفة بالصور الذاتية القوية والرمزية؟"
+      },
+      "answer": {
+        "en": "Frida Kahlo.",
+        "ar": "فريدا كاهلو."
+      },
+      "hint": {
+        "en": "Starts with F.",
+        "ar": "يبدأ بـ ف."
+      },
+      "explanation": {
+        "en": "Frida Kahlo is the correct answer here.",
+        "ar": "فريدا كاهلو هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "art-and-painters-004",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for an art movement focused on light, color, and fleeting moments??",
+        "ar": "ما المصطلح الذي يعني حركة فنية ركزت على الضوء واللون واللحظة العابرة؟"
+      },
+      "answer": {
+        "en": "Impressionism",
+        "ar": "الانطباعية"
+      },
+      "explanation": {
+        "en": "Impressionism.",
+        "ar": "الانطباعية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-005",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which artist matches this clue: the painter tied to The Scream?",
+        "ar": "ما المصطلح الذي يعني الرسام المرتبط بلوحة الصرخة؟"
+      },
+      "answer": {
+        "en": "Edvard Munch",
+        "ar": "إدفارد مونك"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Edvard Munch.",
+        "ar": "يشير الدليل بشكل مباشر إلى إدفارد مونك."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which art term matches this description: art made from expressive writing forms?",
+        "ar": "ما المصطلح الفني الذي يطابق هذا الوصف: فن يصنع من أشكال الكتابة التعبيرية؟"
+      },
+      "answer": {
+        "en": "Calligraphy.",
+        "ar": "الخط."
+      },
+      "hint": {
+        "en": "Starts with C.",
+        "ar": "يبدأ بـ ا."
+      },
+      "explanation": {
+        "en": "Calligraphy is the correct answer here.",
+        "ar": "الخط هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "art-and-painters-007",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which artist matches this clue: the painter associated with water lilies and light studies?",
+        "ar": "ما المصطلح الذي يعني الرسام المرتبط بزنابق الماء ودراسة الضوء؟"
+      },
+      "answer": {
+        "en": "Claude Monet",
+        "ar": "كلود مونيه"
+      },
+      "explanation": {
+        "en": "Claude Monet.",
+        "ar": "كلود مونيه."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-008",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which artist, artwork, or art term matches this description: Girl with a Pearl Earring?",
+        "ar": "ما المصطلح الذي يعني الرسام المرتبط بفتاة ذات قرط لؤلؤي؟"
+      },
+      "answer": {
+        "en": "Johannes Vermeer",
+        "ar": "يوهانس فيرمير"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Johannes Vermeer.",
+        "ar": "يشير الدليل بشكل مباشر إلى يوهانس فيرمير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-009",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which artist, artwork, or art term matches this description: Starry Night and bold emotional color?",
+        "ar": "من هو الرسام المرتبط بـليلة النجوم والألوان العاطفية القوية؟ أي إجابة تبقى بعد استبعاد الاحتمال المغري القريب بابلو بيكاسو؟"
+      },
+      "answer": {
+        "en": "Vincent van Gogh.",
+        "ar": "يترك التمييز الدقيق فنسنت فان جوخ لا بابلو بيكاسو"
+      },
+      "explanation": {
+        "en": "Vincent van Gogh, not Pablo Picasso.",
+        "ar": "يترك التمييز الدقيق فنسنت فان جوخ لا بابلو بيكاسو."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which artist, movement, or artwork fits this clue: the artist known for portraits and dramatic light?",
+        "ar": "أي مرجع فني يطابق هذا الوصف: الفنان المعروف بالصور والضوء الدرامي؟؟"
+      },
+      "answer": {
+        "en": "Rembrandt.",
+        "ar": "رامبرانت يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Rembrandt is the art reference that best fits the clue.",
+        "ar": "رامبرانت يناسب هذه الحالة أكثر من تسمية يومية عامة هو المرجع الفني الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "art-and-painters-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which artist, movement, or artwork fits this clue: a large artwork made directly on a wall?. What is the correct answer?",
+        "ar": "أي مرجع فني يطابق هذا الوصف: عمل فني كبير يُنفذ مباشرة على جدار؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Mural.",
+        "ar": "جدارية."
+      },
+      "explanation": {
+        "en": "Mural is the art reference that best fits the clue.",
+        "ar": "جدارية هو المرجع الفني الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "art-and-painters-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which artist, movement, or artwork fits this clue: Which artist is known for Cubism and Guernica?. What is the correct answer?",
+        "ar": "أي مرجع فني يطابق هذا الوصف: من هو الفنان المشهور بالتكعيبية ولوحة غيرنيكا؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Pablo Picasso.",
+        "ar": "بابلو بيكاسو."
+      },
+      "explanation": {
+        "en": "Pablo Picasso is the art reference that best fits the clue.",
+        "ar": "بابلو بيكاسو هو المرجع الفني الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "art-and-painters-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which artist matches this clue: the master linked to sculpture, painting, and the Sistine Chapel??",
+        "ar": "ما المصطلح الذي يعني المبدع المرتبط بالنحت والرسم وسقف كنيسة سيستين؟"
+      },
+      "answer": {
+        "en": "Michelangelo.",
+        "ar": "ميكيلانجيلو هو المطابقة التطبيقية الأدق هنا"
+      },
+      "explanation": {
+        "en": "Michelangelo is the more precise applied match here.",
+        "ar": "ميكيلانجيلو هو المطابقة التطبيقية الأدق هنا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a large artwork made directly on a wall??",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: عمل فني كبير يُنفذ مباشرة على جدار؟"
+      },
+      "answer": {
+        "en": "Mural",
+        "ar": "جدارية"
+      },
+      "explanation": {
+        "en": "Mural.",
+        "ar": "جدارية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which art answer is being described here: a large artwork made directly on a wall?. What is the correct answer?",
+        "ar": "ما مرجع فني الذي يشير إليه هذا الوصف: عمل فني كبير يُنفذ مباشرة على جدار؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Mural.",
+        "ar": "جدارية."
+      },
+      "explanation": {
+        "en": "Mural is the art reference that best fits the clue.",
+        "ar": "جدارية هو المرجع الفني الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "art-and-painters-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which artist, artwork, or art term matches this description: ?",
+        "ar": "من هو الفنان المشهور بالتكعيبية ولوحة غيرنيكا؟"
+      },
+      "answer": {
+        "en": "Pablo Picasso",
+        "ar": "بابلو بيكاسو"
+      },
+      "explanation": {
+        "en": "Pablo Picasso.",
+        "ar": "بابلو بيكاسو."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which artist, artwork, or art term matches this description: art that does not aim to copy visible reality directly?",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: فن لا يهدف إلى نسخ الواقع المرئي مباشرة؟"
+      },
+      "answer": {
+        "en": "Abstract Art",
+        "ar": "فن تجريدي"
+      },
+      "explanation": {
+        "en": "Abstract Art.",
+        "ar": "فن تجريدي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-018",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue only looks easy. After excluding Edvard Munch, what is the precise answer: Which artist is known for Cubism and Guernica?",
+        "ar": "يبدو هذا الدليل سهلًا فقط. بعد استبعاد إدفارد مونك، ما الإجابة الدقيقة: من هو الفنان المشهور بالتكعيبية ولوحة غيرنيكا؟"
+      },
+      "answer": {
+        "en": "Pablo Picasso remains correct after close alternatives such as Edvard Munch are rejected.",
+        "ar": "بابلو بيكاسو يبقى صحيحًا بعد رفض البدائل القريبة مثل إدفارد مونك."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Pablo Picasso remains correct after close alternatives such as Edvard Munch are rejected is the correct answer here.",
+        "ar": "بابلو بيكاسو يبقى صحيحًا بعد رفض البدائل القريبة مثل إدفارد مونك هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "art-and-painters-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which art answer is being described here: A specialist would reject broader labels here. The key clue is art formed in three dimensions?",
+        "ar": "ما مرجع فني الذي يشير إليه هذا الوصف: فن يتشكل في ثلاثة أبعاد. ما فنان أو عمل أو حركة أو مصطلح فني الذي تختاره؟؟"
+      },
+      "answer": {
+        "en": "Sculpture.",
+        "ar": "نحت أدق هنا من رامبرانت."
+      },
+      "explanation": {
+        "en": "Sculpture is the art reference that best fits the clue.",
+        "ar": "نحت أدق هنا من رامبرانت هو المرجع الفني الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "art-and-painters-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which art answer is being described here: This clue is meant to separate close concepts. Focus on the artist associated with the painter tied to The Scream?",
+        "ar": "ما مرجع فني الذي يشير إليه هذا الوصف: الرسام المرتبط بلوحة الصرخة. ما أدق فنان أو عمل أو حركة أو مصطلح فني؟؟"
+      },
+      "answer": {
+        "en": "Edvard Munch.",
+        "ar": "إدفارد مونك أدق هنا من فريدا كاهلو."
+      },
+      "explanation": {
+        "en": "Edvard Munch is the art reference that best fits the clue.",
+        "ar": "إدفارد مونك أدق هنا من فريدا كاهلو هو المرجع الفني الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "art-and-painters-021",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which artist, artwork, or art term matches this description: Identify the term described here:?",
+        "ar": "من هو الفنان المرتبط بالموناليزا وعبقرية النهضة الواسعة؟"
+      },
+      "answer": {
+        "en": "Leonardo da Vinci.",
+        "ar": "ليوناردو دا فينشي"
+      },
+      "explanation": {
+        "en": "In a practical setting, Leonardo da Vinci remains the right choice.",
+        "ar": "ليوناردو دا فينشي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which artist matches this clue: the clue that points most directly to Sculpture in this art clue?",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Sculpture",
+        "ar": "نحت"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Sculpture.",
+        "ar": "يشير الدليل بشكل مباشر إلى نحت."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Claude Monet in this art clue?",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Claude Monet",
+        "ar": "كلود مونيه"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Claude Monet.",
+        "ar": "يشير الدليل بشكل مباشر إلى كلود مونيه."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Impressionism in this art clue??",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Impressionism",
+        "ar": "الانطباعية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Impressionism.",
+        "ar": "يشير الدليل بشكل مباشر إلى الانطباعية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-025",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which work or painter best matches this fuller clue: a large artwork made directly on a wall?. What is the correct answer?",
+        "ar": "أي مرجع فني يطابق هذا الدليل بشكل أفضل: عمل فني كبير يُنفذ مباشرة على جدار؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Mural.",
+        "ar": "جدارية."
+      },
+      "explanation": {
+        "en": "Mural is the art reference that best fits the clue.",
+        "ar": "جدارية هو المرجع الفني الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "art-and-painters-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which artist, artwork, or art term matches this description: this clue only looks easy. After excluding Frida Kahlo, what is the precise answer:?",
+        "ar": "من هو الفنان المرتبط بالموناليزا وعبقرية النهضة الواسعة؟"
+      },
+      "answer": {
+        "en": "Leonardo da Vinci",
+        "ar": "ليوناردو دا فينشي"
+      },
+      "explanation": {
+        "en": "Leonardo da Vinci.",
+        "ar": "ليوناردو دا فينشي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which artist, artwork, or art term matches this description: this clue only looks easy. After excluding Calligraphy, what is the precise answer:?",
+        "ar": "ما المصطلح الذي يعني الرسام المرتبط بزنابق الماء ودراسة الضوء؟"
+      },
+      "answer": {
+        "en": "Claude Monet",
+        "ar": "كلود مونيه"
+      },
+      "explanation": {
+        "en": "Claude Monet.",
+        "ar": "كلود مونيه."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Frida Kahlo??",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: عمل فني كبير يُنفذ مباشرة على جدار؟"
+      },
+      "answer": {
+        "en": "Mural",
+        "ar": "جدارية"
+      },
+      "explanation": {
+        "en": "Mural.",
+        "ar": "جدارية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Edvard Munch??",
+        "ar": "من هو الرسام المرتبط بـليلة النجوم والألوان العاطفية القوية؟"
+      },
+      "answer": {
+        "en": "Vincent van Gogh",
+        "ar": "فنسنت فان جوخ"
+      },
+      "explanation": {
+        "en": "Vincent van Gogh.",
+        "ar": "فنسنت فان جوخ."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Johannes Vermeer??",
+        "ar": "ما المصطلح الذي يعني الرسام المرتبط بلوحة الصرخة؟"
+      },
+      "answer": {
+        "en": "Edvard Munch",
+        "ar": "إدفارد مونك"
+      },
+      "explanation": {
+        "en": "Edvard Munch.",
+        "ar": "إدفارد مونك."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Leonardo da Vinci??",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: فن يصنع من أشكال الكتابة التعبيرية؟"
+      },
+      "answer": {
+        "en": "Calligraphy",
+        "ar": "الخط"
+      },
+      "explanation": {
+        "en": "Calligraphy.",
+        "ar": "الخط."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which artist matches this clue: an expert comparison rejects Sculpture??",
+        "ar": "ما المصطلح الذي يعني الرسام المرتبط بزنابق الماء ودراسة الضوء؟"
+      },
+      "answer": {
+        "en": "Claude Monet",
+        "ar": "كلود مونيه"
+      },
+      "explanation": {
+        "en": "Claude Monet.",
+        "ar": "كلود مونيه."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-033",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "The clue points past Vincent van Gogh. Which art term matches this description: a large artwork made directly on a wall? What is the better fit?",
+        "ar": "يشير الدليل إلى ما هو أبعد من فنسنت فان جوخ. ما المصطلح الفني الذي يطابق هذا الوصف: عمل فني كبير يُنفذ مباشرة على جدار؟ ما الأنسب؟"
+      },
+      "answer": {
+        "en": "Mural.",
+        "ar": "جدارية."
+      },
+      "hint": {
+        "en": "Rule out Vincent van Gogh first.",
+        "ar": "ابدأ باستبعاد فنسنت فان جوخ."
+      },
+      "explanation": {
+        "en": "Mural is the stronger answer once Vincent van Gogh is tested against the clue is the correct answer here.",
+        "ar": "جدارية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "art-and-painters-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Rembrandt in this art clue??",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: إذا قارنت الدليل بـ الخط، فأي إجابة تصمد:؟"
+      },
+      "answer": {
+        "en": "Rembrandt",
+        "ar": "رامبرانت هو ما يصمد بعد مقارنته بـ الخط"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Rembrandt.",
+        "ar": "يشير الدليل بشكل مباشر إلى رامبرانت هو ما يصمد بعد مقارنته بـ الخط."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Edvard Munch in this art clue??",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Edvard Munch",
+        "ar": "إدفارد مونك"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Edvard Munch.",
+        "ar": "يشير الدليل بشكل مباشر إلى إدفارد مونك."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Abstract Art in this art clue??",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Abstract Art",
+        "ar": "فن تجريدي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Abstract Art.",
+        "ar": "يشير الدليل بشكل مباشر إلى فن تجريدي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Pablo Picasso in this art clue??",
+        "ar": "من هو الفنان المشهور بالتكعيبية ولوحة غيرنيكا؟"
+      },
+      "answer": {
+        "en": "Pablo Picasso",
+        "ar": "بابلو بيكاسو هو ما يصمد بعد مقارنته بـ فريدا كاهلو"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Pablo Picasso.",
+        "ar": "يشير الدليل بشكل مباشر إلى بابلو بيكاسو هو ما يصمد بعد مقارنته بـ فريدا كاهلو."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Johannes Vermeer in this art clue??",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Johannes Vermeer",
+        "ar": "يوهانس فيرمير"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Johannes Vermeer.",
+        "ar": "يشير الدليل بشكل مباشر إلى يوهانس فيرمير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which artist, artwork, or art term matches this description: Focus on a large artwork made directly on a wall??",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: في قراءة صارمة، ما الإجابة الأنسب لهذا الدليل: تعيد جولة معلومات أقوى صياغته هكذا:؟"
+      },
+      "answer": {
+        "en": "Mural",
+        "ar": "جدارية يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Mural.",
+        "ar": "يشير الدليل بشكل مباشر إلى جدارية يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-040",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Which art reference remains the strongest fit for this clue: a large artwork made directly on a wall?. What is the correct answer?",
+        "ar": "عند قراءة هذا الدليل بدقة، أي مرجع فني يبقى الأنسب: عمل فني كبير يُنفذ مباشرة على جدار؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Mural.",
+        "ar": "جدارية."
+      },
+      "explanation": {
+        "en": "Mural is the art reference that best fits the clue.",
+        "ar": "جدارية هو المرجع الفني الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "art-and-painters-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which artist, artwork, or art term matches this description: this clue only looks easy. After excluding Vincent van Gogh, what is the precise answer:?",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: فن لا يهدف إلى نسخ الواقع المرئي مباشرة؟"
+      },
+      "answer": {
+        "en": "Abstract Art",
+        "ar": "فن تجريدي"
+      },
+      "explanation": {
+        "en": "Abstract Art.",
+        "ar": "فن تجريدي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Rembrandt??",
+        "ar": "ما المصطلح الذي يعني المبدع المرتبط بالنحت والرسم وسقف كنيسة سيستين؟"
+      },
+      "answer": {
+        "en": "Michelangelo",
+        "ar": "ميكيلانجيلو"
+      },
+      "explanation": {
+        "en": "Michelangelo.",
+        "ar": "ميكيلانجيلو."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Abstract Art??",
+        "ar": "ما المصطلح الذي يعني الرسام المرتبط بفتاة ذات قرط لؤلؤي؟"
+      },
+      "answer": {
+        "en": "Johannes Vermeer",
+        "ar": "يوهانس فيرمير"
+      },
+      "explanation": {
+        "en": "Johannes Vermeer.",
+        "ar": "يوهانس فيرمير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-044",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Michelangelo??",
+        "ar": "من هو الفنان المشهور بالتكعيبية ولوحة غيرنيكا؟"
+      },
+      "answer": {
+        "en": "Pablo Picasso",
+        "ar": "بابلو بيكاسو"
+      },
+      "explanation": {
+        "en": "Pablo Picasso.",
+        "ar": "بابلو بيكاسو."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-045",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Leonardo da Vinci is the more precise applied match here in this art clue??",
+        "ar": "ما المصطلح الذي يعني الوصف الذي يقود مباشرة إلى ليوناردو دا فينشي في هذا دليل فني؟"
+      },
+      "answer": {
+        "en": "Leonardo da Vinci.",
+        "ar": "ليوناردو دا فينشي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Leonardo da Vinci is the more precise applied match here.",
+        "ar": "يشير الدليل بشكل مباشر إلى ليوناردو دا فينشي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-046",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue points past Pablo Picasso??",
+        "ar": "ما الفنان أو المصطلح الفني الصحيح لهذا الوصف: يشير الدليل إلى؟"
+      },
+      "answer": {
+        "en": "Leonardo da Vinci.",
+        "ar": "ليوناردو دا فينشي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Leonardo da Vinci is the stronger answer once Pablo Picasso is tested against the clue.",
+        "ar": "يشير الدليل بشكل مباشر إلى ليوناردو دا فينشي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-047",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which artist, artwork, or art term matches this description: treat this as a deeper recall prompt rather than a surface guess:?",
+        "ar": "من هي الرسامة المعروفة بالصور الذاتية القوية والرمزية؟"
+      },
+      "answer": {
+        "en": "Frida Kahlo",
+        "ar": "فريدا كاهلو"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Frida Kahlo.",
+        "ar": "يشير الدليل بشكل مباشر إلى فريدا كاهلو."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "art-and-painters-048",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which work or painter best matches this fuller clue: This clue is meant to separate close concepts. Focus on the artist associated with the painter tied to The Scream?",
+        "ar": "أي مرجع فني يطابق هذا الدليل بشكل أفضل: الرسام المرتبط بلوحة الصرخة. ما أدق فنان أو عمل أو حركة أو مصطلح فني؟؟"
+      },
+      "answer": {
+        "en": "Edvard Munch.",
+        "ar": "إدفارد مونك أدق هنا من فريدا كاهلو."
+      },
+      "explanation": {
+        "en": "Edvard Munch is the art reference that best fits the clue.",
+        "ar": "إدفارد مونك أدق هنا من فريدا كاهلو هو المرجع الفني الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "art-and-painters-049",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Which art reference remains the strongest fit for this clue: This clue is meant to separate close concepts. Focus on the artist associated with the painter tied to The Scream?",
+        "ar": "عند قراءة هذا الدليل بدقة، أي مرجع فني يبقى الأنسب: الرسام المرتبط بلوحة الصرخة. ما أدق فنان أو عمل أو حركة أو مصطلح فني؟؟"
+      },
+      "answer": {
+        "en": "Edvard Munch.",
+        "ar": "إدفارد مونك أدق هنا من فريدا كاهلو."
+      },
+      "explanation": {
+        "en": "Edvard Munch is the art reference that best fits the clue.",
+        "ar": "إدفارد مونك أدق هنا من فريدا كاهلو هو المرجع الفني الذي يطابق الدليل بأفضل شكل."
+      }
+    },
+    {
+      "id": "art-and-painters-050",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on a large artwork made directly on a wall? Which artist, artwork, movement, or art term is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: تعيد جولة معلومات أقوى صياغته هكذا: ما المصطلح الفني الذي يطابق هذا الوصف: عمل فني كبير يُنفذ مباشرة على جدار؟. أي إجابة لا تزال صحيحة. ما أدق فنان أو عمل أو حركة أو مصطلح فني؟"
+      },
+      "answer": {
+        "en": "Mural.",
+        "ar": "جدارية يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "hint": {
+        "en": "Focus on the exact artist, artwork, movement, or art term; the broader topic will be too vague.",
+        "ar": "ركّز على فنان أو عمل أو حركة أو مصطلح فني الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Mural is still the best fit once the clue is applied in practice.. That is the exact artist, artwork, movement, or art term that matches the prompt.",
+        "ar": "يشير الدليل إلى جدارية يبقى الأنسب عندما يُطبّق الدليل عمليًا.. وهذا هو فنان أو عمل أو حركة أو مصطلح فني الأدق المطابق للسؤال."
+      }
+    }
+  ]
+}

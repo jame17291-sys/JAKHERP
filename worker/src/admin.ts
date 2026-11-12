@@ -464,3 +464,50 @@ export async function revokeNonOwnerSessions(request: Request, env: Env): Promis
   ]);
   return json({ success: true, revokedSessions });
 }
+
+export async function adminAnalytics(request: Request, env: Env): Promise<Response> {
+  const admin = await requireAdmin(request, env);
+  await rateLimitAdmin(request, env, admin, "analytics");
+
+  const url = new URL(request.url);
+  const rawDays = url.searchParams.get("days");
+  let days = 30;
+  if (rawDays !== null) {
+    const parsed = parseInt(rawDays, 10);
+    if (!isNaN(parsed) && parsed >= 1 && parsed <= 90) {
+      days = parsed;
+    }
+  }
+
+  const cutoffDate = new Date();
+  cutoffDate.setDate(cutoffDate.getDate() - days);
+  const cutoffStr = cutoffDate.toISOString().split("T")[0] || "";
+
+  const [
+    pageviewsRes,
+    totalTimeSpentRes,
+    uniqueVisitorsRes,
+    topPagesRes,
+    dailyTrendRes,
+    registrationsRes,
+    activeAccountsRes,
+  ] = await Promise.all([
+    env.DB.prepare("SELECT COUNT(*) AS count FROM analytics_daily WHERE activity_date >= ?").bind(cutoffStr).first<{ count: number }>(),
+    env.DB.prepare("SELECT SUM(time_spent) AS total FROM analytics_daily WHERE activity_date >= ?").bind(cutoffStr).first<{ total: number }>(),
+    env.DB.prepare("SELECT COUNT(DISTINCT user_id) AS count FROM analytics_daily WHERE activity_date >= ?").bind(cutoffStr).first<{ count: number }>(),
+    env.DB.prepare("SELECT page_slug AS page_slug, COUNT(*) AS total_visits, SUM(time_spent) AS total_time_spent FROM analytics_daily WHERE activity_date >= ? GROUP BY page_slug ORDER BY total_visits DESC LIMIT 20").bind(cutoffStr).all<{ page_slug: string, total_visits: number, total_time_spent: number }>(),
+    env.DB.prepare("SELECT activity_date AS date, COUNT(*) AS views, COUNT(DISTINCT user_id) AS visitors FROM analytics_daily WHERE activity_date >= ? GROUP BY activity_date ORDER BY activity_date ASC").bind(cutoffStr).all<{ date: string, views: number, visitors: number }>(),
+    env.DB.prepare("SELECT COUNT(*) AS count FROM users WHERE created_at >= ?").bind(cutoffStr).first<{ count: number }>(),
+    env.DB.prepare("SELECT COUNT(*) AS count FROM users WHERE last_login_at >= ?").bind(cutoffStr).first<{ count: number }>(),
+  ]);
+
+  return json({
+    pageviews: pageviewsRes?.count || 0,
+    totalTimeSpent: totalTimeSpentRes?.total || 0,
+    uniqueVisitors: uniqueVisitorsRes?.count || 0,
+    topPages: topPagesRes.results,
+    dailyTrend: dailyTrendRes.results,
+    registrations: registrationsRes?.count || 0,
+    activeAccounts: activeAccountsRes?.count || 0,
+  });
+}

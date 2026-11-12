@@ -1,0 +1,1008 @@
+{
+  "slug": "chemistry",
+  "title": {
+    "en": "Chemistry",
+    "ar": "الكيمياء"
+  },
+  "description": {
+    "en": "Chemistry vocabulary and lab ideas from easy recognition to very advanced recall.",
+    "ar": "مفردات الكيمياء وأفكار المختبر من التعرف السهل إلى الاستدعاء المتقدم جدًا."
+  },
+  "cluster": {
+    "en": "Academic",
+    "ar": "أكاديمي"
+  },
+  "cluster_key": "academics",
+  "emoji": "⚗️",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 7,
+    "hard": 20,
+    "very-advanced": 10
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "chemistry-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the attraction that holds atoms together?",
+        "ar": "ما المصطلح الذي نطلقه على التجاذب الذي يربط الذرات معًا؟؟"
+      },
+      "answer": {
+        "en": "Bond.",
+        "ar": "رابطة."
+      },
+      "explanation": {
+        "en": "Bond is the attraction that holds atoms together.",
+        "ar": "رابطة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "chemistry-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call an organized chart of the chemical elements?",
+        "ar": "ما المصطلح الذي نطلقه على مخطط منظم للعناصر الكيميائية. ما أدق مصطلح أو عملية كيميائية هنا؟؟"
+      },
+      "answer": {
+        "en": "Periodic Table.",
+        "ar": "الجدول الدوري أدق هنا من بلورة."
+      },
+      "explanation": {
+        "en": "Periodic Table is an organized chart of the chemical elements.",
+        "ar": "الجدول الدوري أدق هنا من بلورة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "chemistry-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a large molecule built from repeating units?",
+        "ar": "ما المصطلح الذي نطلقه على جزيء كبير مكوّن من وحدات متكررة. ما أدق مصطلح أو عملية كيميائية هنا؟؟"
+      },
+      "answer": {
+        "en": "Polymer.",
+        "ar": "بوليمر أدق هنا من أيون."
+      },
+      "explanation": {
+        "en": "Polymer is a large molecule built from repeating units.",
+        "ar": "بوليمر أدق هنا من أيون هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "chemistry-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a process often involving loss of electrons?",
+        "ar": "ما المصطلح الذي نطلقه على عملية تتضمن غالبًا فقدان الإلكترونات؟؟"
+      },
+      "answer": {
+        "en": "Oxidation.",
+        "ar": "أكسدة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Oxidation is a process often involving loss of electrons.",
+        "ar": "أكسدة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "chemistry-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a scale used to describe acidity and basicity?",
+        "ar": "ما المصطلح الذي نطلقه على مقياس يصف الحموضة والقاعدية؟؟"
+      },
+      "answer": {
+        "en": "pH Scale.",
+        "ar": "مقياس الأس الهيدروجيني."
+      },
+      "explanation": {
+        "en": "pH Scale is a scale used to describe acidity and basicity.",
+        "ar": "مقياس الأس الهيدروجيني هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "chemistry-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a solid that forms out of a liquid reaction mixture?",
+        "ar": "ما المصطلح الذي نطلقه على صلب يتكوّن من خليط تفاعل سائل؟؟"
+      },
+      "answer": {
+        "en": "Precipitate.",
+        "ar": "راسب يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Precipitate is a solid that forms out of a liquid reaction mixture.",
+        "ar": "راسب يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "chemistry-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a process where substances change into new substances?",
+        "ar": "ما المصطلح الذي نطلقه على عملية تتحول فيها مواد إلى مواد جديدة. ما مصطلح أو عملية كيميائية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Reaction.",
+        "ar": "تفاعل أدق هنا من راسب."
+      },
+      "explanation": {
+        "en": "Reaction is a process where substances change into new substances.",
+        "ar": "تفاعل أدق هنا من راسب هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "chemistry-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call atoms of the same element with different neutron counts?",
+        "ar": "ما المصطلح الذي نطلقه على ذرات من العنصر نفسه بأعداد مختلفة من النيوترونات. ما مصطلح أو عملية كيميائية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Isotope.",
+        "ar": "نظير أدق هنا من رابطة."
+      },
+      "explanation": {
+        "en": "Isotope is the best match for the clue.",
+        "ar": "نظير أدق هنا من رابطة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "chemistry-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a substance known for donating hydrogen ions in solution?",
+        "ar": "ما المصطلح الذي نطلقه على مادة تُعرف بمنح أيونات الهيدروجين في المحلول؟؟"
+      },
+      "answer": {
+        "en": "Acid.",
+        "ar": "حمض يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Acid is a substance known for donating hydrogen ions in solution.",
+        "ar": "حمض يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "chemistry-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a substance that can accept hydrogen ions or release hydroxide?",
+        "ar": "ما المصطلح الذي نطلقه على مادة يمكنها استقبال أيونات الهيدروجين أو إطلاق الهيدروكسيد؟؟"
+      },
+      "answer": {
+        "en": "Base.",
+        "ar": "قاعدة."
+      },
+      "explanation": {
+        "en": "Base is a substance that can accept hydrogen ions or release hydroxide.",
+        "ar": "قاعدة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "chemistry-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the substance that does the dissolving in a solution??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الكيمياء لـ المادة التي تقوم بعملية الإذابة في المحلول؟"
+      },
+      "answer": {
+        "en": "Solvent",
+        "ar": "يترك التمييز الدقيق مذيب"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Solvent.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق مذيب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Polymer: Name the precise chemistry term for an atom or molecule carrying electric charge?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد بوليمر: اذكر أدق المصطلح في الكيمياء لـ ذرة أو جزيء يحمل شحنة كهربائية؟"
+      },
+      "answer": {
+        "en": "Ion.",
+        "ar": "أيون."
+      },
+      "hint": {
+        "en": "Rule out Polymer first.",
+        "ar": "ابدأ باستبعاد بوليمر."
+      },
+      "explanation": {
+        "en": "Ion is the stronger answer once Polymer is tested against the clue is the correct answer here.",
+        "ar": "أيون هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "chemistry-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which chemistry term matches this description: Name the precise chemistry term for an element group known for low reactivity?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الكيمياء لـ مجموعة عناصر معروفة بقلة تفاعلها؟"
+      },
+      "answer": {
+        "en": "Noble Gas.",
+        "ar": "غاز نبيل هو ما يصمد بعد مقارنته بـ بلورة"
+      },
+      "explanation": {
+        "en": "Noble Gas survives the comparison with Crystal.",
+        "ar": "غاز نبيل هو ما يصمد بعد مقارنته بـ بلورة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a solid with atoms arranged in an ordered pattern??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل حمض. أي إجابة تظل دقيقة لـ صلب ترتب فيه الذرات بنمط منظم؟"
+      },
+      "answer": {
+        "en": "Crystal",
+        "ar": "بلورة"
+      },
+      "explanation": {
+        "en": "Crystal.",
+        "ar": "بلورة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Crystal is too broad. Which precise answer remains for a process often involving loss of electrons?",
+        "ar": "عند القراءة الأدق يكون بلورة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: عملية تتضمن غالبًا فقدان الإلكترونات؟"
+      },
+      "answer": {
+        "en": "Oxidation remains correct after close alternatives such as Crystal are rejected.",
+        "ar": "أكسدة يبقى صحيحًا بعد رفض البدائل القريبة مثل بلورة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Oxidation remains correct after close alternatives such as Crystal are rejected is the correct answer here.",
+        "ar": "أكسدة يبقى صحيحًا بعد رفض البدائل القريبة مثل بلورة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "chemistry-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Bond in this chemistry concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مقياس الأس الهيدروجيني؟"
+      },
+      "answer": {
+        "en": "Bond",
+        "ar": "بعد إزالة التقديرات الواسعة مثل مقياس الأس الهيدروجيني تصبح الإجابة رابطة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Bond.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل مقياس الأس الهيدروجيني تصبح الإجابة رابطة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Base in this chemistry concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل رابطة؟"
+      },
+      "answer": {
+        "en": "Base",
+        "ar": "بعد إزالة التقديرات الواسعة مثل رابطة تصبح الإجابة قاعدة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Base.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل رابطة تصبح الإجابة قاعدة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-018",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Polymer, what is the strongest remaining answer for the attraction that holds atoms together?",
+        "ar": "إذا استبعدت الاحتمال القريب بوليمر، فما أقوى إجابة تبقى لهذا الوصف: التجاذب الذي يربط الذرات معًا؟"
+      },
+      "answer": {
+        "en": "Bond.",
+        "ar": "رابطة هو ما يصمد بعد مقارنته بـ بوليمر."
+      },
+      "hint": {
+        "en": "Rule out Polymer first.",
+        "ar": "ابدأ باستبعاد بوليمر."
+      },
+      "explanation": {
+        "en": "Bond survives the comparison with Polymer is the correct answer here.",
+        "ar": "رابطة هو ما يصمد بعد مقارنته بـ بوليمر هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "chemistry-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is a helper that speeds chemistry without being consumed. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: مساعد يسرّع الكيمياء دون أن يستهلك. ما مصطلح أو عملية كيميائية الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Catalyst.",
+        "ar": "محفز أدق هنا من حمض."
+      },
+      "explanation": {
+        "en": "Catalyst is the term a careful student should recall from that description.",
+        "ar": "محفز أدق هنا من حمض هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "chemistry-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A real-world case points to a helper that speeds chemistry without being consumed. What is the correct term here?",
+        "ar": "تشير حالة واقعية إلى مساعد يسرّع الكيمياء دون أن يستهلك. ما المصطلح الصحيح هنا؟"
+      },
+      "answer": {
+        "en": "In a practical setting, Catalyst remains the right choice (Chemistry).",
+        "ar": "محفز (Chemistry)."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, Catalyst remains the right choice is the correct answer here.",
+        "ar": "محفز هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "chemistry-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which chemical term or process best fits?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: جزيء كبير مكوّن من وحدات متكررة. ما أدق مصطلح أو عملية كيميائية هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Polymer",
+        "ar": "بوليمر"
+      },
+      "explanation": {
+        "en": "Polymer.",
+        "ar": "بوليمر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which chemical term or process should you choose?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مساعد يسرّع الكيمياء دون أن يستهلك. ما مصطلح أو عملية كيميائية الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Catalyst",
+        "ar": "محفز"
+      },
+      "explanation": {
+        "en": "Catalyst.",
+        "ar": "محفز."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Periodic Table from Precipitate??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين الجدول الدوري وراسب؟"
+      },
+      "answer": {
+        "en": "Periodic Table",
+        "ar": "تُدخل صياغة السؤال الجدول الدوري وتستبعد راسب"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Periodic Table.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال الجدول الدوري وتستبعد راسب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which chemistry term matches this description: low reactivity. Which chemical term or process should you choose?",
+        "ar": "ما المصطلح الذي يعني مجموعة عناصر معروفة بقلة تفاعلها. ما مصطلح أو عملية كيميائية الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Noble Gas",
+        "ar": "غاز نبيل"
+      },
+      "explanation": {
+        "en": "Noble Gas.",
+        "ar": "غاز نبيل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-025",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Isotope is too broad. Which precise answer remains for an atom or molecule carrying electric charge?",
+        "ar": "عند القراءة الأدق يكون نظير واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ذرة أو جزيء يحمل شحنة كهربائية؟"
+      },
+      "answer": {
+        "en": "Ion remains correct after close alternatives such as Isotope are rejected.",
+        "ar": "أيون يبقى صحيحًا بعد رفض البدائل القريبة مثل نظير."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Ion remains correct after close alternatives such as Isotope are rejected is the correct answer here.",
+        "ar": "أيون يبقى صحيحًا بعد رفض البدائل القريبة مثل نظير هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "chemistry-026",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Acid is too broad. Which precise answer remains for a solid that forms out of a liquid reaction mixture?",
+        "ar": "عند القراءة الأدق يكون حمض واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: صلب يتكوّن من خليط تفاعل سائل؟"
+      },
+      "answer": {
+        "en": "Precipitate remains correct after close alternatives such as Acid are rejected.",
+        "ar": "راسب يبقى صحيحًا بعد رفض البدائل القريبة مثل حمض."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Precipitate remains correct after close alternatives such as Acid are rejected is the correct answer here.",
+        "ar": "راسب يبقى صحيحًا بعد رفض البدائل القريبة مثل حمض هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "chemistry-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Acid in this chemistry concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من قاعدة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Acid",
+        "ar": "يترك التمييز الدقيق حمض"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Acid.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق حمض."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Isotope in this chemistry concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: ذرات من العنصر نفسه بأعداد مختلفة من النيوترونات؟"
+      },
+      "answer": {
+        "en": "Isotope",
+        "ar": "نظير يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Isotope.",
+        "ar": "يشير الدليل بشكل مباشر إلى نظير يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Reaction in this chemistry concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عملية تتحول فيها مواد إلى مواد جديدة؟"
+      },
+      "answer": {
+        "en": "Reaction",
+        "ar": "تفاعل يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Reaction.",
+        "ar": "يشير الدليل بشكل مباشر إلى تفاعل يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which chemistry term matches this description: this clue sounds close to pH Scale, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من مقياس الأس الهيدروجيني، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Oxidation.",
+        "ar": "يترك التمييز الدقيق أكسدة لا مقياس الأس الهيدروجيني"
+      },
+      "explanation": {
+        "en": "Oxidation, not pH Scale.",
+        "ar": "يترك التمييز الدقيق أكسدة لا مقياس الأس الهيدروجيني."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Ion in this chemistry concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من رابطة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Ion",
+        "ar": "يترك التمييز الدقيق أيون"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Ion.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق أيون."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Solvent in this chemistry concept??",
+        "ar": "ما المصطلح الذي يعني المادة التي تقوم بعملية الإذابة في المحلول؟"
+      },
+      "answer": {
+        "en": "Solvent",
+        "ar": "مذيب يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Solvent.",
+        "ar": "يشير الدليل بشكل مباشر إلى مذيب يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-033",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Crystal??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل بلورة. أي إجابة تظل دقيقة لـ ذرات من العنصر نفسه بأعداد مختلفة من النيوترونات؟"
+      },
+      "answer": {
+        "en": "Isotope",
+        "ar": "نظير"
+      },
+      "explanation": {
+        "en": "Isotope.",
+        "ar": "نظير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Reaction??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تفاعل. أي إجابة تظل دقيقة لـ ما المصطلح في الكيمياء الأدق الذي يعبّر عن مجموعة عناصر معروفة بقلة تفاعلها؟"
+      },
+      "answer": {
+        "en": "Noble Gas",
+        "ar": "غاز نبيل"
+      },
+      "explanation": {
+        "en": "Noble Gas.",
+        "ar": "غاز نبيل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Oxidation??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل أكسدة. أي إجابة تظل دقيقة لـ ما المصطلح في الكيمياء الأدق الذي يعبّر عن ذرة أو جزيء يحمل شحنة كهربائية؟"
+      },
+      "answer": {
+        "en": "Ion",
+        "ar": "أيون"
+      },
+      "explanation": {
+        "en": "Ion.",
+        "ar": "أيون."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Solvent from Catalyst??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الكيمياء لـ المادة التي تقوم بعملية الإذابة في المحلول؟"
+      },
+      "answer": {
+        "en": "Solvent.",
+        "ar": "تُدخل صياغة السؤال مذيب وتستبعد محفز"
+      },
+      "explanation": {
+        "en": "The wording rules in Solvent and rules out Catalyst.",
+        "ar": "تُدخل صياغة السؤال مذيب وتستبعد محفز."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Crystal from Noble Gas??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الكيمياء لـ صلب ترتب فيه الذرات بنمط منظم؟"
+      },
+      "answer": {
+        "en": "Crystal.",
+        "ar": "تُدخل صياغة السؤال بلورة وتستبعد غاز نبيل"
+      },
+      "explanation": {
+        "en": "The wording rules in Crystal and rules out Noble Gas.",
+        "ar": "تُدخل صياغة السؤال بلورة وتستبعد غاز نبيل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-038",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise chemistry term for a solid with atoms arranged in an ordered pattern. Which chemical term or process is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون تفاعل واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الكيمياء الأدق الذي يعبّر عن صلب ترتب فيه الذرات بنمط منظم. ما أدق مصطلح أو عملية كيميائية؟"
+      },
+      "answer": {
+        "en": "Crystal remains correct after close alternatives such as Reaction are rejected.",
+        "ar": "بلورة يبقى صحيحًا بعد رفض البدائل القريبة مثل تفاعل."
+      },
+      "hint": {
+        "en": "Focus on the exact chemical term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية كيميائية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Crystal remains correct after close alternatives such as Reaction are rejected.. That is the exact chemical term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى بلورة يبقى صحيحًا بعد رفض البدائل القريبة مثل تفاعل.. وهذا هو مصطلح أو عملية كيميائية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "chemistry-039",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise chemistry term for the substance that does the dissolving in a solution. Which chemical term or process is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون بوليمر واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الكيمياء الأدق الذي يعبّر عن المادة التي تقوم بعملية الإذابة في المحلول. ما أدق مصطلح أو عملية كيميائية؟"
+      },
+      "answer": {
+        "en": "Solvent remains correct after close alternatives such as Polymer are rejected.",
+        "ar": "مذيب يبقى صحيحًا بعد رفض البدائل القريبة مثل بوليمر."
+      },
+      "hint": {
+        "en": "Focus on the exact chemical term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية كيميائية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Solvent remains correct after close alternatives such as Polymer are rejected.. That is the exact chemical term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى مذيب يبقى صحيحًا بعد رفض البدائل القريبة مثل بوليمر.. وهذا هو مصطلح أو عملية كيميائية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "chemistry-040",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise chemistry term for a process where substances change into new substances. Which chemical term or process survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون محفز واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الكيمياء الأدق الذي يعبّر عن عملية تتحول فيها مواد إلى مواد جديدة. ما مصطلح أو عملية كيميائية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Reaction remains correct after close alternatives such as Catalyst are rejected.",
+        "ar": "تفاعل يبقى صحيحًا بعد رفض البدائل القريبة مثل محفز."
+      },
+      "hint": {
+        "en": "Focus on the exact chemical term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية كيميائية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Reaction remains correct after close alternatives such as Catalyst are rejected.. That is the exact chemical term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى تفاعل يبقى صحيحًا بعد رفض البدائل القريبة مثل محفز.. وهذا هو مصطلح أو عملية كيميائية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "chemistry-041",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise chemistry term for atoms of the same element with different neutron counts. Which chemical term or process survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون غاز نبيل واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الكيمياء الأدق الذي يعبّر عن ذرات من العنصر نفسه بأعداد مختلفة من النيوترونات. ما مصطلح أو عملية كيميائية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Isotope remains correct after close alternatives such as Noble Gas are rejected.",
+        "ar": "نظير يبقى صحيحًا بعد رفض البدائل القريبة مثل غاز نبيل."
+      },
+      "hint": {
+        "en": "Focus on the exact chemical term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية كيميائية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Isotope remains correct after close alternatives such as Noble Gas are rejected.. That is the exact chemical term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى نظير يبقى صحيحًا بعد رفض البدائل القريبة مثل غاز نبيل.. وهذا هو مصطلح أو عملية كيميائية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "chemistry-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on a learner hears this in class in a real case discussion: an atom or molecule carrying electric charge. Which chemical term or process is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: يسمع متعلم هذا الوصف في نقاش حالة واقعية: ذرة أو جزيء يحمل شحنة كهربائية. ما مصطلح الذي يجب أن يختاره. ما أدق مصطلح أو عملية كيميائية؟"
+      },
+      "answer": {
+        "en": "Ion.",
+        "ar": "أيون يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "hint": {
+        "en": "Focus on the exact chemical term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية كيميائية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Ion is still the best fit once the clue is applied in practice.. That is the exact chemical term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى أيون يبقى الأنسب عندما يُطبّق الدليل عمليًا.. وهذا هو مصطلح أو عملية كيميائية الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "chemistry-043",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Crystal in this chemistry concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: صلب ترتب فيه الذرات بنمط منظم؟"
+      },
+      "answer": {
+        "en": "Crystal",
+        "ar": "بلورة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Crystal.",
+        "ar": "يشير الدليل بشكل مباشر إلى بلورة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-044",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Precipitate in this chemistry concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من الجدول الدوري، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Precipitate",
+        "ar": "يترك التمييز الدقيق راسب"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Precipitate.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق راسب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-045",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue sounds close to Crystal, but it is narrower than that. Which answer is correct: an element group known for low reactivity?",
+        "ar": "يبدو هذا الدليل قريبًا من بلورة، لكنه أضيق منه. ما الإجابة الصحيحة: مجموعة عناصر معروفة بقلة تفاعلها؟"
+      },
+      "answer": {
+        "en": "Noble Gas.",
+        "ar": "يترك التمييز الدقيق غاز نبيل لا بلورة."
+      },
+      "hint": {
+        "en": "Rule out Crystal first.",
+        "ar": "ابدأ باستبعاد بلورة."
+      },
+      "explanation": {
+        "en": "Noble Gas, not Crystal is the correct answer here.",
+        "ar": "يترك التمييز الدقيق غاز نبيل لا بلورة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "chemistry-046",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Oxidation in this chemistry concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من مقياس الأس الهيدروجيني، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Oxidation",
+        "ar": "يترك التمييز الدقيق أكسدة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Oxidation.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق أكسدة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Base??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل قاعدة. أي إجابة تظل دقيقة لـ ما المصطلح في الكيمياء الأدق الذي يعبّر عن صلب يتكوّن من خليط تفاعل سائل؟"
+      },
+      "answer": {
+        "en": "Precipitate",
+        "ar": "راسب"
+      },
+      "explanation": {
+        "en": "Precipitate.",
+        "ar": "راسب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-048",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Isotope??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل نظير. أي إجابة تظل دقيقة لـ المادة التي تقوم بعملية الإذابة في المحلول؟"
+      },
+      "answer": {
+        "en": "Solvent",
+        "ar": "مذيب"
+      },
+      "explanation": {
+        "en": "Solvent.",
+        "ar": "مذيب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-049",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Solvent??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مذيب. أي إجابة تظل دقيقة لـ عملية تتحول فيها مواد إلى مواد جديدة؟"
+      },
+      "answer": {
+        "en": "Reaction",
+        "ar": "تفاعل"
+      },
+      "explanation": {
+        "en": "Reaction.",
+        "ar": "تفاعل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "chemistry-050",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "A specialist would reject broader labels here. The key clue is an element group known for low reactivity.?",
+        "ar": "المختص سيرفض المصطلحات العامة هنا. الدليل الحاسم هو: مجموعة عناصر معروفة بقلة تفاعلها. ما مصطلح أو عملية كيميائية الذي تختاره؟"
+      },
+      "answer": {
+        "en": "Noble Gas.",
+        "ar": "غاز نبيل أدق هنا من أكسدة."
+      },
+      "hint": {
+        "en": "Focus on the exact chemical term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية كيميائية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Noble Gas.. That is the exact chemical term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى غاز نبيل أدق هنا من أكسدة.. وهذا هو مصطلح أو عملية كيميائية الأدق المطابق للسؤال."
+      }
+    }
+  ]
+}

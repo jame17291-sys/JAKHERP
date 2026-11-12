@@ -1,0 +1,1068 @@
+{
+  "slug": "law-middle-east",
+  "title": {
+    "en": "Law",
+    "ar": "القانون"
+  },
+  "description": {
+    "en": "Middle East-flavored legal literacy with contracts, evidence, procedure, commercial practice, and professional judgment.",
+    "ar": "معرفة قانونية بطابع الشرق الأوسط تشمل العقود والإثبات والإجراءات والممارسات التجارية والحكم المهني."
+  },
+  "cluster": {
+    "en": "Culture & Society",
+    "ar": "ثقافة ومجتمع"
+  },
+  "cluster_key": "culture",
+  "emoji": "⚖️",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 16,
+    "medium": 3,
+    "hard": 23,
+    "very-advanced": 8
+  },
+  "subcategories": [
+    {
+      "en": "Commercial Basics",
+      "ar": "أساسيات تجارية"
+    },
+    {
+      "en": "Dispute Resolution",
+      "ar": "حل النزاعات"
+    },
+    {
+      "en": "Court Procedure",
+      "ar": "إجراءات قضائية"
+    },
+    {
+      "en": "Documents & Authority",
+      "ar": "الوثائق والصلاحيات"
+    },
+    {
+      "en": "Rights & Compliance",
+      "ar": "الحقوق والامتثال"
+    }
+  ],
+  "cards": [
+    {
+      "id": "law-middle-east-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a clear agreement to the terms of an offer?",
+        "ar": "ما المصطلح الذي نطلقه على موافقة صريحة على شروط العرض؟؟"
+      },
+      "answer": {
+        "en": "Acceptance.",
+        "ar": "قبول يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Acceptance is a clear agreement to the terms of an offer.",
+        "ar": "قبول يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the duty to prove a legal claim or defense?",
+        "ar": "ما المصطلح الذي نطلقه على الالتزام بإثبات الدعوى أو الدفع القانوني؟؟"
+      },
+      "answer": {
+        "en": "Burden of Proof.",
+        "ar": "عبء الإثبات."
+      },
+      "explanation": {
+        "en": "Burden of Proof is the duty to prove a legal claim or defense.",
+        "ar": "عبء الإثبات هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a legally binding agreement between parties?",
+        "ar": "ما المصطلح الذي نطلقه على اتفاق ملزم قانونيًا بين أطراف. ما أدق مصطلح قانوني أو مبدأ هنا؟؟"
+      },
+      "answer": {
+        "en": "Contract.",
+        "ar": "عقد أدق هنا من بند سرية."
+      },
+      "explanation": {
+        "en": "Contract is a legally binding agreement between parties.",
+        "ar": "عقد أدق هنا من بند سرية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the legal authority of a court to hear a case?",
+        "ar": "ما المصطلح الذي نطلقه على السلطة القانونية للمحكمة للنظر في الدعوى. ما مصطلح قانوني أو مبدأ الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Jurisdiction.",
+        "ar": "اختصاص قضائي أدق هنا من تحكيم."
+      },
+      "explanation": {
+        "en": "Jurisdiction is the legal authority of a court to hear a case.",
+        "ar": "اختصاص قضائي أدق هنا من تحكيم هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call legal responsibility for harm, loss, or breach?",
+        "ar": "ما المصطلح الذي نطلقه على المسؤولية القانونية عن ضرر أو خسارة أو إخلال. ما أنسب مصطلح قانوني أو مبدأ؟؟"
+      },
+      "answer": {
+        "en": "Liability.",
+        "ar": "مسؤولية قانونية أدق هنا من أدلة."
+      },
+      "explanation": {
+        "en": "Liability is the best match for the clue.",
+        "ar": "مسؤولية قانونية أدق هنا من أدلة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call material used to prove or disprove a legal claim?",
+        "ar": "ما المصطلح الذي نطلقه على مواد تُستخدم لإثبات دعوى قانونية أو نفيها؟؟"
+      },
+      "answer": {
+        "en": "Evidence.",
+        "ar": "أدلة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Evidence is the best match for the clue.",
+        "ar": "أدلة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call official certification of signatures or documents?",
+        "ar": "ما المصطلح الذي نطلقه على تصديق رسمي على التواقيع أو الوثائق؟؟"
+      },
+      "answer": {
+        "en": "Notarization.",
+        "ar": "توثيق."
+      },
+      "explanation": {
+        "en": "Notarization is the best match for the clue.",
+        "ar": "توثيق هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a contract term requiring information to remain private?",
+        "ar": "ما المصطلح الذي نطلقه على شرط تعاقدي يوجب بقاء المعلومات سرية. ما مصطلح قانوني أو مبدأ الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Confidentiality Clause.",
+        "ar": "بند سرية أدق هنا من توثيق."
+      },
+      "explanation": {
+        "en": "Confidentiality Clause is a contract term requiring information to remain private.",
+        "ar": "بند سرية أدق هنا من توثيق هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a private process used to resolve disputes outside court?",
+        "ar": "ما المصطلح الذي نطلقه على إجراء خاص يُستخدم لحل النزاعات خارج المحكمة؟؟"
+      },
+      "answer": {
+        "en": "Arbitration.",
+        "ar": "تحكيم."
+      },
+      "explanation": {
+        "en": "Arbitration is a private process used to resolve disputes outside court.",
+        "ar": "تحكيم هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call written authority allowing one person to act for another?",
+        "ar": "ما المصطلح الذي نطلقه على تفويض مكتوب يسمح لشخص بالتصرف نيابة عن آخر؟؟"
+      },
+      "answer": {
+        "en": "Power of Attorney.",
+        "ar": "وكالة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Power of Attorney is the best match for the clue.",
+        "ar": "وكالة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call an exceptional event that prevents contractual performance?",
+        "ar": "ما المصطلح الذي نطلقه على حدث استثنائي يمنع تنفيذ الالتزام التعاقدي؟؟"
+      },
+      "answer": {
+        "en": "Force Majeure.",
+        "ar": "قوة قاهرة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Force Majeure is an exceptional event that prevents contractual performance.",
+        "ar": "قوة قاهرة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a negotiated settlement process led by a neutral third party?",
+        "ar": "ما المصطلح الذي نطلقه على عملية تسوية تفاوضية يقودها طرف محايد. ما أدق مصطلح قانوني أو مبدأ هنا؟؟"
+      },
+      "answer": {
+        "en": "Mediation.",
+        "ar": "وساطة أدق هنا من قبول."
+      },
+      "explanation": {
+        "en": "Mediation is a negotiated settlement process led by a neutral third party.",
+        "ar": "وساطة أدق هنا من قبول هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "law-middle-east-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a protected sign or name used to identify goods or services??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اسم أو إشارة محمية لتمييز السلع أو الخدمات؟"
+      },
+      "answer": {
+        "en": "Trademark",
+        "ar": "علامة تجارية"
+      },
+      "explanation": {
+        "en": "Trademark.",
+        "ar": "علامة تجارية."
+      },
+      "subcategory": {
+        "en": "Rights & Compliance",
+        "ar": "الحقوق والامتثال"
+      }
+    },
+    {
+      "id": "law-middle-east-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a clear proposal made for acceptance in a legal deal?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح قانوني لـ عرض واضح يُطرح للقبول في صفقة قانونية؟"
+      },
+      "answer": {
+        "en": "Offer",
+        "ar": "إيجاب"
+      },
+      "explanation": {
+        "en": "Offer.",
+        "ar": "إيجاب."
+      },
+      "subcategory": {
+        "en": "Commercial Basics",
+        "ar": "أساسيات تجارية"
+      }
+    },
+    {
+      "id": "law-middle-east-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which legal term matches this description: legal harm or loss?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مبالغ تُمنح لجبر الضرر أو الخسارة القانونية؟"
+      },
+      "answer": {
+        "en": "Damages",
+        "ar": "تعويضات"
+      },
+      "explanation": {
+        "en": "Damages.",
+        "ar": "تعويضات."
+      },
+      "subcategory": {
+        "en": "Court Procedure",
+        "ar": "إجراءات قضائية"
+      }
+    },
+    {
+      "id": "law-middle-east-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which legal term matches this description: another. What is the term?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تفويض مكتوب يسمح لشخص بالتصرف نيابة عن آخر؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Power of Attorney",
+        "ar": "وكالة يناسب هذه الحالة أكثر من تسمية يومية عامة"
+      },
+      "explanation": {
+        "en": "Power of Attorney is the term a careful student should recall from that description.",
+        "ar": "وكالة يناسب هذه الحالة أكثر من تسمية يومية عامة هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "law-middle-east-017",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which legal term or doctrine best fits?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح قانوني لـ عرض واضح يُطرح للقبول في صفقة قانونية؟"
+      },
+      "answer": {
+        "en": "Offer",
+        "ar": "إيجاب"
+      },
+      "explanation": {
+        "en": "Offer.",
+        "ar": "إيجاب."
+      },
+      "subcategory": {
+        "en": "Commercial Basics",
+        "ar": "أساسيات تجارية"
+      }
+    },
+    {
+      "id": "law-middle-east-018",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Offer from Contract?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين إيجاب وعقد؟"
+      },
+      "answer": {
+        "en": "Offer",
+        "ar": "تُدخل صياغة السؤال إيجاب وتستبعد عقد"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Offer.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال إيجاب وتستبعد عقد."
+      },
+      "subcategory": {
+        "en": "Commercial Basics",
+        "ar": "أساسيات تجارية"
+      }
+    },
+    {
+      "id": "law-middle-east-019",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Evidence from Jurisdiction??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين أدلة واختصاص قضائي؟"
+      },
+      "answer": {
+        "en": "Evidence",
+        "ar": "تُدخل صياغة السؤال أدلة وتستبعد اختصاص قضائي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Evidence.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال أدلة وتستبعد اختصاص قضائي."
+      },
+      "subcategory": {
+        "en": "Court Procedure",
+        "ar": "إجراءات قضائية"
+      }
+    },
+    {
+      "id": "law-middle-east-020",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Burden of Proof from Evidence??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين عبء الإثبات وأدلة؟"
+      },
+      "answer": {
+        "en": "Burden of Proof",
+        "ar": "تُدخل صياغة السؤال عبء الإثبات وتستبعد أدلة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Burden of Proof.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال عبء الإثبات وتستبعد أدلة."
+      },
+      "subcategory": {
+        "en": "Court Procedure",
+        "ar": "إجراءات قضائية"
+      }
+    },
+    {
+      "id": "law-middle-east-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Power of Attorney from Damages??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين وكالة وتعويضات؟"
+      },
+      "answer": {
+        "en": "Power of Attorney",
+        "ar": "تُدخل صياغة السؤال وكالة وتستبعد تعويضات"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Power of Attorney.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال وكالة وتستبعد تعويضات."
+      },
+      "subcategory": {
+        "en": "Documents & Authority",
+        "ar": "الوثائق والصلاحيات"
+      }
+    },
+    {
+      "id": "law-middle-east-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Confidentiality Clause from Trademark??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين بند سرية وعلامة تجارية؟"
+      },
+      "answer": {
+        "en": "Confidentiality Clause",
+        "ar": "تُدخل صياغة السؤال بند سرية وتستبعد علامة تجارية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Confidentiality Clause.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال بند سرية وتستبعد علامة تجارية."
+      },
+      "subcategory": {
+        "en": "Rights & Compliance",
+        "ar": "الحقوق والامتثال"
+      }
+    },
+    {
+      "id": "law-middle-east-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Force Majeure from Confidentiality Clause??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين قوة قاهرة وبند سرية؟"
+      },
+      "answer": {
+        "en": "Force Majeure",
+        "ar": "تُدخل صياغة السؤال قوة قاهرة وتستبعد بند سرية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Force Majeure.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال قوة قاهرة وتستبعد بند سرية."
+      },
+      "subcategory": {
+        "en": "Rights & Compliance",
+        "ar": "الحقوق والامتثال"
+      }
+    },
+    {
+      "id": "law-middle-east-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which legal term matches this description: if the wording is tested at professional depth,??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اسم أو إشارة محمية لتمييز السلع أو الخدمات؟"
+      },
+      "answer": {
+        "en": "Trademark is the precise analytical fit after excluding Acceptance",
+        "ar": "علامة تجارية هو المطابقة التحليلية الدقيقة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Trademark is the precise analytical fit after excluding Acceptance.",
+        "ar": "يشير الدليل بشكل مباشر إلى علامة تجارية هو المطابقة التحليلية الدقيقة."
+      },
+      "subcategory": {
+        "en": "Rights & Compliance",
+        "ar": "الحقوق والامتثال"
+      }
+    },
+    {
+      "id": "law-middle-east-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Arbitration in this legal concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إجراء خاص يُستخدم لحل النزاعات خارج المحكمة؟"
+      },
+      "answer": {
+        "en": "Arbitration",
+        "ar": "تحكيم يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Arbitration.",
+        "ar": "يشير الدليل بشكل مباشر إلى تحكيم يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "Dispute Resolution",
+        "ar": "حل النزاعات"
+      }
+    },
+    {
+      "id": "law-middle-east-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Notarization in this legal concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تصديق رسمي على التواقيع أو الوثائق؟"
+      },
+      "answer": {
+        "en": "Notarization",
+        "ar": "توثيق يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Notarization.",
+        "ar": "يشير الدليل بشكل مباشر إلى توثيق يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "Documents & Authority",
+        "ar": "الوثائق والصلاحيات"
+      }
+    },
+    {
+      "id": "law-middle-east-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Contract??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل عقد. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح قانوني لـ تصديق رسمي على التواقيع أو الوثائق؟"
+      },
+      "answer": {
+        "en": "Notarization",
+        "ar": "توثيق"
+      },
+      "explanation": {
+        "en": "Notarization.",
+        "ar": "توثيق."
+      },
+      "subcategory": {
+        "en": "Documents & Authority",
+        "ar": "الوثائق والصلاحيات"
+      }
+    },
+    {
+      "id": "law-middle-east-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a sharper analysis rules out Acceptance?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يستبعد التحليل الأشد قبول؟"
+      },
+      "answer": {
+        "en": "Power of Attorney is the surviving precise answer when Acceptance is ruled out",
+        "ar": "وكالة هو الجواب الدقيق المتبقي عند استبعاد قبول"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Power of Attorney is the surviving precise answer when Acceptance is ruled out.",
+        "ar": "يشير الدليل بشكل مباشر إلى وكالة هو الجواب الدقيق المتبقي عند استبعاد قبول."
+      },
+      "subcategory": {
+        "en": "Documents & Authority",
+        "ar": "الوثائق والصلاحيات"
+      }
+    },
+    {
+      "id": "law-middle-east-029",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which legal term or doctrine best resolves it?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل قوة قاهرة. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح قانوني لـ تفويض مكتوب يسمح لشخص بالتصرف نيابة عن آخر؟"
+      },
+      "answer": {
+        "en": "Power of Attorney",
+        "ar": "وكالة"
+      },
+      "explanation": {
+        "en": "Power of Attorney.",
+        "ar": "وكالة."
+      },
+      "subcategory": {
+        "en": "Documents & Authority",
+        "ar": "الوثائق والصلاحيات"
+      }
+    },
+    {
+      "id": "law-middle-east-030",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which legal term or doctrine is the strongest answer?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إجراء خاص يُستخدم لحل النزاعات خارج المحكمة؟"
+      },
+      "answer": {
+        "en": "Arbitration is the precise analytical fit after excluding Liability",
+        "ar": "تحكيم هو المطابقة التحليلية الدقيقة بعد استبعاد مسؤولية قانونية"
+      },
+      "explanation": {
+        "en": "Arbitration is the precise analytical fit after excluding Liability.",
+        "ar": "تحكيم هو المطابقة التحليلية الدقيقة بعد استبعاد مسؤولية قانونية."
+      },
+      "subcategory": {
+        "en": "Dispute Resolution",
+        "ar": "حل النزاعات"
+      }
+    },
+    {
+      "id": "law-middle-east-031",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Evidence in this legal concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مواد تُستخدم لإثبات دعوى قانونية أو نفيها؟"
+      },
+      "answer": {
+        "en": "Evidence",
+        "ar": "أدلة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Evidence.",
+        "ar": "يشير الدليل بشكل مباشر إلى أدلة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "Court Procedure",
+        "ar": "إجراءات قضائية"
+      }
+    },
+    {
+      "id": "law-middle-east-032",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Offer??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل إيجاب. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح قانوني لـ اسم أو إشارة محمية لتمييز السلع أو الخدمات؟"
+      },
+      "answer": {
+        "en": "Trademark",
+        "ar": "علامة تجارية"
+      },
+      "explanation": {
+        "en": "Trademark.",
+        "ar": "علامة تجارية."
+      },
+      "subcategory": {
+        "en": "Rights & Compliance",
+        "ar": "الحقوق والامتثال"
+      }
+    },
+    {
+      "id": "law-middle-east-033",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Liability??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مسؤولية قانونية. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح قانوني لـ عملية تسوية تفاوضية يقودها طرف محايد؟"
+      },
+      "answer": {
+        "en": "Mediation",
+        "ar": "وساطة"
+      },
+      "explanation": {
+        "en": "Mediation.",
+        "ar": "وساطة."
+      },
+      "subcategory": {
+        "en": "Dispute Resolution",
+        "ar": "حل النزاعات"
+      }
+    },
+    {
+      "id": "law-middle-east-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Mediation??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل وساطة. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح قانوني لـ اتفاق ملزم قانونيًا بين أطراف؟"
+      },
+      "answer": {
+        "en": "Contract",
+        "ar": "عقد"
+      },
+      "explanation": {
+        "en": "Contract.",
+        "ar": "عقد."
+      },
+      "subcategory": {
+        "en": "Commercial Basics",
+        "ar": "أساسيات تجارية"
+      }
+    },
+    {
+      "id": "law-middle-east-035",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on official certification of signatures or documents. Which legal term or doctrine is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون قوة قاهرة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: تصديق رسمي على التواقيع أو الوثائق. ما أدق مصطلح قانوني أو مبدأ؟"
+      },
+      "answer": {
+        "en": "Notarization remains correct after close alternatives such as Force Majeure are rejected.",
+        "ar": "توثيق يبقى صحيحًا بعد رفض البدائل القريبة مثل قوة قاهرة."
+      },
+      "hint": {
+        "en": "Focus on the exact legal term or doctrine; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح قانوني أو مبدأ الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Notarization remains correct after close alternatives such as Force Majeure are rejected.. That is the exact legal term or doctrine that matches the prompt.",
+        "ar": "يشير الدليل إلى توثيق يبقى صحيحًا بعد رفض البدائل القريبة مثل قوة قاهرة.. وهذا هو مصطلح قانوني أو مبدأ الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Documents & Authority",
+        "ar": "الوثائق والصلاحيات"
+      }
+    },
+    {
+      "id": "law-middle-east-036",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "In a more rigorous legal analysis, broad umbrella terms are not enough. The key clue is a learner hears this in class in a real case discussion: material used to prove or disprove a legal claim. Which legal term or doctrine best resolves it?",
+        "ar": "في تحليل قانوني أكثر صرامة، لا تكفي المصطلحات المظلّة العامة. الدليل الحاسم هو: يسمع متعلم هذا الوصف في نقاش حالة واقعية: مواد تُستخدم لإثبات دعوى قانونية أو نفيها. ما مصطلح الذي يجب أن يختاره. ما مصطلح قانوني أو مبدأ الذي يحسم السؤال؟"
+      },
+      "answer": {
+        "en": "Evidence.",
+        "ar": "أدلة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "hint": {
+        "en": "Focus on the exact legal term or doctrine; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح قانوني أو مبدأ الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Evidence is still the best fit once the clue is applied in practice.. That is the exact legal term or doctrine that matches the prompt.",
+        "ar": "يشير الدليل إلى أدلة يبقى الأنسب عندما يُطبّق الدليل عمليًا.. وهذا هو مصطلح قانوني أو مبدأ الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Court Procedure",
+        "ar": "إجراءات قضائية"
+      }
+    },
+    {
+      "id": "law-middle-east-037",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which legal term matches this description: acceptance in a legal deal?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عرض واضح يُطرح للقبول في صفقة قانونية؟"
+      },
+      "answer": {
+        "en": "Offer is the precise analytical fit after excluding Evidence",
+        "ar": "إيجاب هو المطابقة التحليلية الدقيقة بعد استبعاد أدلة"
+      },
+      "explanation": {
+        "en": "Offer is the precise analytical fit after excluding Evidence.",
+        "ar": "إيجاب هو المطابقة التحليلية الدقيقة بعد استبعاد أدلة."
+      },
+      "subcategory": {
+        "en": "Commercial Basics",
+        "ar": "أساسيات تجارية"
+      }
+    },
+    {
+      "id": "law-middle-east-038",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Evidence is too broad. Which precise answer remains for a private process used to resolve disputes outside court?",
+        "ar": "عند القراءة الأدق يكون أدلة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: إجراء خاص يُستخدم لحل النزاعات خارج المحكمة؟"
+      },
+      "answer": {
+        "en": "Arbitration remains correct after close alternatives such as Evidence are rejected.",
+        "ar": "تحكيم يبقى صحيحًا بعد رفض البدائل القريبة مثل أدلة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Arbitration remains correct after close alternatives such as Evidence are rejected is the correct answer here.",
+        "ar": "تحكيم يبقى صحيحًا بعد رفض البدائل القريبة مثل أدلة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Dispute Resolution",
+        "ar": "حل النزاعات"
+      }
+    },
+    {
+      "id": "law-middle-east-039",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Mediation: Name the precise legal term for a clear agreement to the terms of an offer?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد وساطة: اذكر مصطلح قانوني الدقيق لـ موافقة صريحة على شروط العرض؟"
+      },
+      "answer": {
+        "en": "Acceptance.",
+        "ar": "قبول."
+      },
+      "hint": {
+        "en": "Rule out Mediation first.",
+        "ar": "ابدأ باستبعاد وساطة."
+      },
+      "explanation": {
+        "en": "Acceptance is the stronger answer once Mediation is tested against the clue is the correct answer here.",
+        "ar": "قبول هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Commercial Basics",
+        "ar": "أساسيات تجارية"
+      }
+    },
+    {
+      "id": "law-middle-east-040",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Acceptance??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل قبول. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح قانوني لـ شرط تعاقدي يوجب بقاء المعلومات سرية؟"
+      },
+      "answer": {
+        "en": "Confidentiality Clause",
+        "ar": "بند سرية"
+      },
+      "explanation": {
+        "en": "Confidentiality Clause.",
+        "ar": "بند سرية."
+      },
+      "subcategory": {
+        "en": "Rights & Compliance",
+        "ar": "الحقوق والامتثال"
+      }
+    },
+    {
+      "id": "law-middle-east-041",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Burden of Proof??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل عبء الإثبات. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح قانوني لـ إجراء خاص يُستخدم لحل النزاعات خارج المحكمة؟"
+      },
+      "answer": {
+        "en": "Arbitration",
+        "ar": "تحكيم"
+      },
+      "explanation": {
+        "en": "Arbitration.",
+        "ar": "تحكيم."
+      },
+      "subcategory": {
+        "en": "Dispute Resolution",
+        "ar": "حل النزاعات"
+      }
+    },
+    {
+      "id": "law-middle-east-042",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a sharper analysis rules out Burden of Proof??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يستبعد التحليل الأشد عبء الإثبات؟"
+      },
+      "answer": {
+        "en": "Contract is the surviving precise answer when Burden of Proof is ruled out",
+        "ar": "عقد هو الجواب الدقيق المتبقي عند استبعاد عبء الإثبات"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Contract is the surviving precise answer when Burden of Proof is ruled out.",
+        "ar": "يشير الدليل بشكل مباشر إلى عقد هو الجواب الدقيق المتبقي عند استبعاد عبء الإثبات."
+      },
+      "subcategory": {
+        "en": "Commercial Basics",
+        "ar": "أساسيات تجارية"
+      }
+    },
+    {
+      "id": "law-middle-east-043",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Liability from Burden of Proof??",
+        "ar": "ما المصطلح الذي يعني المسؤولية القانونية عن ضرر أو خسارة أو إخلال؟"
+      },
+      "answer": {
+        "en": "Liability.",
+        "ar": "تُدخل صياغة السؤال مسؤولية قانونية وتستبعد عبء الإثبات"
+      },
+      "explanation": {
+        "en": "The wording rules in Liability and rules out Burden of Proof.",
+        "ar": "تُدخل صياغة السؤال مسؤولية قانونية وتستبعد عبء الإثبات."
+      },
+      "subcategory": {
+        "en": "Court Procedure",
+        "ar": "إجراءات قضائية"
+      }
+    },
+    {
+      "id": "law-middle-east-044",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "A specialist would reject broader labels here. The key clue is written authority allowing one person to act for another.?",
+        "ar": "المختص سيرفض المصطلحات العامة هنا. الدليل الحاسم هو: عند القراءة الأدق يكون بند سرية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: تفويض مكتوب يسمح لشخص بالتصرف نيابة عن آخر. ما مصطلح قانوني أو مبدأ الذي تختاره؟"
+      },
+      "answer": {
+        "en": "Power of Attorney remains correct after close alternatives such as Confidentiality Clause are rejected.",
+        "ar": "وكالة يبقى صحيحًا بعد رفض البدائل القريبة مثل بند سرية."
+      },
+      "hint": {
+        "en": "Focus on the exact legal term or doctrine; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح قانوني أو مبدأ الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Power of Attorney remains correct after close alternatives such as Confidentiality Clause are rejected.. That is the exact legal term or doctrine that matches the prompt.",
+        "ar": "يشير الدليل إلى وكالة يبقى صحيحًا بعد رفض البدائل القريبة مثل بند سرية.. وهذا هو مصطلح قانوني أو مبدأ الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Documents & Authority",
+        "ar": "الوثائق والصلاحيات"
+      }
+    },
+    {
+      "id": "law-middle-east-045",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Use the exact legal analysis answer, not a loose everyday word. The key clue is a real-world case points to legal responsibility for harm, loss, or breach. What is the correct term here. Which legal term or doctrine fits best?",
+        "ar": "اختر الإجابة الدقيقة في تحليل قانوني لا الكلمة اليومية الفضفاضة. الدليل هو: تشير حالة واقعية إلى المسؤولية القانونية عن ضرر أو خسارة أو إخلال. ما المصطلح الصحيح هنا. ما أنسب مصطلح قانوني أو مبدأ؟"
+      },
+      "answer": {
+        "en": "Liability.",
+        "ar": "مسؤولية قانونية."
+      },
+      "hint": {
+        "en": "Focus on the exact legal term or doctrine; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح قانوني أو مبدأ الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to In a practical setting, Liability remains the right choice.. That is the exact legal term or doctrine that matches the prompt.",
+        "ar": "يشير الدليل إلى مسؤولية قانونية.. وهذا هو مصطلح قانوني أو مبدأ الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Court Procedure",
+        "ar": "إجراءات قضائية"
+      }
+    },
+    {
+      "id": "law-middle-east-046",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Read this as a precise legal analysis prompt, not a quick definition: if the wording is tested at professional depth,?",
+        "ar": "اقرأ هذا كسؤال تحليل قانوني دقيق لا كتعريف سريع: إذا اختُبرت الصياغة بعمق مهني، فأي إجابة تصمد بعد استبعاد عقد: تفويض مكتوب يسمح لشخص بالتصرف نيابة عن آخر. ما أنسب مصطلح قانوني أو مبدأ؟"
+      },
+      "answer": {
+        "en": "Power of Attorney is the precise analytical fit after excluding Contract.",
+        "ar": "وكالة هو المطابقة التحليلية الدقيقة بعد استبعاد عقد."
+      },
+      "hint": {
+        "en": "Focus on the exact legal term or doctrine; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح قانوني أو مبدأ الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Power of Attorney is the precise analytical fit after excluding Contract.. That is the exact legal term or doctrine that matches the prompt.",
+        "ar": "يشير الدليل إلى وكالة هو المطابقة التحليلية الدقيقة بعد استبعاد عقد.. وهذا هو مصطلح قانوني أو مبدأ الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Documents & Authority",
+        "ar": "الوثائق والصلاحيات"
+      }
+    },
+    {
+      "id": "law-middle-east-047",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Read this as a precise legal analysis prompt, not a quick definition: a negotiated settlement process led by a neutral third party.?",
+        "ar": "اقرأ هذا كسؤال تحليل قانوني دقيق لا كتعريف سريع: عند القراءة الأدق يكون عبء الإثبات واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: عملية تسوية تفاوضية يقودها طرف محايد. ما أنسب مصطلح قانوني أو مبدأ؟"
+      },
+      "answer": {
+        "en": "Mediation remains correct after close alternatives such as Burden of Proof are rejected.",
+        "ar": "وساطة يبقى صحيحًا بعد رفض البدائل القريبة مثل عبء الإثبات."
+      },
+      "hint": {
+        "en": "Focus on the exact legal term or doctrine; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح قانوني أو مبدأ الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Mediation remains correct after close alternatives such as Burden of Proof are rejected.. That is the exact legal term or doctrine that matches the prompt.",
+        "ar": "يشير الدليل إلى وساطة يبقى صحيحًا بعد رفض البدائل القريبة مثل عبء الإثبات.. وهذا هو مصطلح قانوني أو مبدأ الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Dispute Resolution",
+        "ar": "حل النزاعات"
+      }
+    },
+    {
+      "id": "law-middle-east-048",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Read this as a precise legal analysis prompt, not a quick definition: a professional must separate Jurisdiction from Mediation.?",
+        "ar": "اقرأ هذا كسؤال تحليل قانوني دقيق لا كتعريف سريع: على المختص أن يميّز بين اختصاص قضائي ووساطة. أي إجابة تصمد أمام هذه الصياغة: السلطة القانونية للمحكمة للنظر في الدعوى. ما أنسب مصطلح قانوني أو مبدأ؟"
+      },
+      "answer": {
+        "en": "Jurisdiction.",
+        "ar": "تُدخل صياغة السؤال اختصاص قضائي وتستبعد وساطة."
+      },
+      "hint": {
+        "en": "Focus on the exact legal term or doctrine; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح قانوني أو مبدأ الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to The wording rules in Jurisdiction and rules out Mediation.. That is the exact legal term or doctrine that matches the prompt.",
+        "ar": "يشير الدليل إلى تُدخل صياغة السؤال اختصاص قضائي وتستبعد وساطة.. وهذا هو مصطلح قانوني أو مبدأ الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Court Procedure",
+        "ar": "إجراءات قضائية"
+      }
+    },
+    {
+      "id": "law-middle-east-049",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Read this as a precise legal analysis prompt, not a quick definition: a professional must separate Arbitration from Acceptance.?",
+        "ar": "اقرأ هذا كسؤال تحليل قانوني دقيق لا كتعريف سريع: على المختص أن يميّز بين تحكيم وقبول. أي إجابة تصمد أمام هذه الصياغة: إجراء خاص يُستخدم لحل النزاعات خارج المحكمة. ما أنسب مصطلح قانوني أو مبدأ؟"
+      },
+      "answer": {
+        "en": "Arbitration.",
+        "ar": "تُدخل صياغة السؤال تحكيم وتستبعد قبول."
+      },
+      "hint": {
+        "en": "Focus on the exact legal term or doctrine; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح قانوني أو مبدأ الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to The wording rules in Arbitration and rules out Acceptance.. That is the exact legal term or doctrine that matches the prompt.",
+        "ar": "يشير الدليل إلى تُدخل صياغة السؤال تحكيم وتستبعد قبول.. وهذا هو مصطلح قانوني أو مبدأ الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Dispute Resolution",
+        "ar": "حل النزاعات"
+      }
+    },
+    {
+      "id": "law-middle-east-050",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Read this as a precise legal analysis prompt, not a quick definition: a professional must separate Notarization from Power of Attorney.?",
+        "ar": "اقرأ هذا كسؤال تحليل قانوني دقيق لا كتعريف سريع: على المختص أن يميّز بين توثيق ووكالة. أي إجابة تصمد أمام هذه الصياغة: تصديق رسمي على التواقيع أو الوثائق. ما أنسب مصطلح قانوني أو مبدأ؟"
+      },
+      "answer": {
+        "en": "Notarization.",
+        "ar": "تُدخل صياغة السؤال توثيق وتستبعد وكالة."
+      },
+      "hint": {
+        "en": "Focus on the exact legal term or doctrine; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح قانوني أو مبدأ الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to The wording rules in Notarization and rules out Power of Attorney.. That is the exact legal term or doctrine that matches the prompt.",
+        "ar": "يشير الدليل إلى تُدخل صياغة السؤال توثيق وتستبعد وكالة.. وهذا هو مصطلح قانوني أو مبدأ الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Documents & Authority",
+        "ar": "الوثائق والصلاحيات"
+      }
+    }
+  ]
+}

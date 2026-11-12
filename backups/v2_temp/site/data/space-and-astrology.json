@@ -1,0 +1,1011 @@
+{
+  "slug": "space-and-astrology",
+  "title": {
+    "en": "Space & Astrology",
+    "ar": "الفضاء والأبراج"
+  },
+  "description": {
+    "en": "Planets, constellations, lunar events, and zodiac-themed prompts for curious players.",
+    "ar": "كواكب وكوكبات وأحداث قمرية وأسئلة مرتبطة بالأبراج للاعبين الفضوليين."
+  },
+  "cluster": {
+    "en": "Academic",
+    "ar": "أكاديمي"
+  },
+  "cluster_key": "academics",
+  "emoji": "🌌",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 22,
+    "medium": 7,
+    "hard": 15,
+    "very-advanced": 6
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "space-and-astrology-001",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a cloud of gas and dust in space?",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن سحابة من الغاز والغبار في الفضاء؟"
+      },
+      "answer": {
+        "en": "Nebula",
+        "ar": "سديم"
+      },
+      "explanation": {
+        "en": "Nebula.",
+        "ar": "سديم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a recognized pattern of stars in the sky?",
+        "ar": "ما المصطلح الذي نطلقه على نمط معروف من النجوم في السماء. ما أدق مصطلح فضائي أو مفهوم سماوي هنا؟؟"
+      },
+      "answer": {
+        "en": "Constellation.",
+        "ar": "كوكبة أدق هنا من ثقب أسود."
+      },
+      "explanation": {
+        "en": "Constellation is a recognized pattern of stars in the sky.",
+        "ar": "كوكبة أدق هنا من ثقب أسود هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "space-and-astrology-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a planet famous for its striking ring system?",
+        "ar": "ما المصطلح الذي نطلقه على كوكب مشهور بحلقاته الواضحة. ما أدق مصطلح فضائي أو مفهوم سماوي هنا؟؟"
+      },
+      "answer": {
+        "en": "Saturn.",
+        "ar": "زحل أدق هنا من مذنب."
+      },
+      "explanation": {
+        "en": "Saturn is a planet famous for its striking ring system.",
+        "ar": "زحل أدق هنا من مذنب هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "space-and-astrology-004",
+      "difficulty": "easy",
+      "question": {
+        "en": "What do we call the path one body takes around another in space?",
+        "ar": "ما المصطلح الذي نطلقه على المسار الذي يسلكه جرم حول جرم آخر في الفضاء؟. ما الإجابة الصحيحة؟"
+      },
+      "answer": {
+        "en": "Orbit",
+        "ar": "مدار"
+      },
+      "explanation": {
+        "en": "Orbit is the path one body takes around another in space?. What is the correct answer.",
+        "ar": "مدار هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the red planet that inspires missions and myths?",
+        "ar": "ما المصطلح الذي نطلقه على الكوكب الأحمر الذي يلهم المهمات والأساطير. ما مصطلح فضائي أو مفهوم سماوي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Mars.",
+        "ar": "المريخ أدق هنا من شهاب."
+      },
+      "explanation": {
+        "en": "Mars is the red planet that inspires missions and myths.",
+        "ar": "المريخ أدق هنا من شهاب هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "space-and-astrology-006",
+      "difficulty": "easy",
+      "question": {
+        "en": "What do we call one changing shape of the Moon as seen from Earth?",
+        "ar": "ما المصطلح الذي نطلقه على شكل متغير من أشكال القمر كما يُرى من الأرض؟. ما الإجابة الصحيحة؟"
+      },
+      "answer": {
+        "en": "Lunar Phase",
+        "ar": "طور قمري"
+      },
+      "explanation": {
+        "en": "Lunar Phase is the best match for the clue.",
+        "ar": "طور قمري هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-007",
+      "difficulty": "easy",
+      "question": {
+        "en": "What do we call a stream of charged particles flowing from the Sun?",
+        "ar": "ما المصطلح الذي نطلقه على تيار من الجسيمات المشحونة يتدفق من الشمس؟. ما الإجابة الصحيحة؟"
+      },
+      "answer": {
+        "en": "Solar Wind",
+        "ar": "رياح شمسية"
+      },
+      "explanation": {
+        "en": "Solar Wind is a stream of charged particles flowing from the Sun?. What is the correct answer.",
+        "ar": "رياح شمسية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-008",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a streak of light from space rock burning in air?",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن خط ضوء ناتج عن احتراق صخر فضائي في الجو؟"
+      },
+      "answer": {
+        "en": "Meteor",
+        "ar": "شهاب"
+      },
+      "explanation": {
+        "en": "Meteor.",
+        "ar": "شهاب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-009",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a region with gravity so strong that light cannot escape?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الفضائي لـ منطقة جاذبيتها قوية لدرجة أن الضوء لا يفلت منها؟ أي إجابة تبقى بعد استبعاد الاحتمال المغري القريب رياح شمسية؟"
+      },
+      "answer": {
+        "en": "Black Hole.",
+        "ar": "يترك التمييز الدقيق ثقب أسود لا رياح شمسية"
+      },
+      "explanation": {
+        "en": "Black Hole, not Solar Wind.",
+        "ar": "يترك التمييز الدقيق ثقب أسود لا رياح شمسية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-010",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for an event where one celestial body blocks another from view?",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن حدث يحجب فيه جرم سماوي جرمًا آخر عن الرؤية؟"
+      },
+      "answer": {
+        "en": "Eclipse",
+        "ar": "كسوف أو خسوف"
+      },
+      "explanation": {
+        "en": "Eclipse.",
+        "ar": "كسوف أو خسوف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for an instrument for bringing distant sky objects closer to view?",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن أداة تقرب الأجسام البعيدة في السماء للرؤية؟"
+      },
+      "answer": {
+        "en": "Telescope",
+        "ar": "تلسكوب"
+      },
+      "explanation": {
+        "en": "Telescope.",
+        "ar": "تلسكوب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call This clue is meant to separate close concepts. Focus on a vast system of stars, dust, and dark matter?",
+        "ar": "ما المصطلح الذي نطلقه على نظام هائل من النجوم والغبار والمادة المظلمة. ما أدق مصطلح فضائي أو مفهوم سماوي؟؟"
+      },
+      "answer": {
+        "en": "Galaxy.",
+        "ar": "مجرة أدق هنا من كسوف أو خسوف."
+      },
+      "explanation": {
+        "en": "Galaxy is the best match for the clue.",
+        "ar": "مجرة أدق هنا من كسوف أو خسوف هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "space-and-astrology-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "The clue points past Saturn. Name the precise space term for an icy traveler that may glow with a tail? What is the better fit?",
+        "ar": "يشير الدليل إلى ما هو أبعد من زحل. اذكر أدق المصطلح الفضائي لـ مسافر جليدي قد يلمع بذيل؟ ما الأنسب؟"
+      },
+      "answer": {
+        "en": "Comet.",
+        "ar": "مذنب."
+      },
+      "hint": {
+        "en": "Rule out Saturn first.",
+        "ar": "ابدأ باستبعاد زحل."
+      },
+      "explanation": {
+        "en": "Comet is the stronger answer once Saturn is tested against the clue is the correct answer here.",
+        "ar": "مذنب هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "space-and-astrology-014",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "The clue points past Eclipse. Which space term best matches this description: the belt of sky tied to the twelve familiar signs? What is the better fit?",
+        "ar": "يشير الدليل إلى ما هو أبعد من كسوف أو خسوف. ما المصطلح الفضائي الأنسب لهذا التعريف: حزام في السماء يرتبط بالعلامات الاثنتي عشرة المعروفة؟ ما الأنسب؟"
+      },
+      "answer": {
+        "en": "Zodiac.",
+        "ar": "الزودياك."
+      },
+      "hint": {
+        "en": "Rule out Eclipse first.",
+        "ar": "ابدأ باستبعاد كسوف أو خسوف."
+      },
+      "explanation": {
+        "en": "Zodiac is the stronger answer once Eclipse is tested against the clue is the correct answer here.",
+        "ar": "الزودياك هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "space-and-astrology-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Treat this as a deeper recall prompt rather than a surface guess: Identify the correct space term: a forecast or reading linked to zodiac signs? What fits?",
+        "ar": "اعتبره سؤال تذكر أعمق لا تخمينًا سطحيًا: حدّد المصطلح الفضائي الصحيح: قراءة أو توقع مرتبط بعلامات الأبراج؟. ما المناسب؟"
+      },
+      "answer": {
+        "en": "Horoscope.",
+        "ar": "برج يومي."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, Horoscope remains the right choice is the correct answer here.",
+        "ar": "برج يومي هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "space-and-astrology-016",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Saturn in this space concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Saturn",
+        "ar": "زحل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Saturn.",
+        "ar": "يشير الدليل بشكل مباشر إلى زحل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-017",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Nebula in this space concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Nebula",
+        "ar": "سديم"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Nebula.",
+        "ar": "يشير الدليل بشكل مباشر إلى سديم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-018",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Constellation in this space concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Constellation",
+        "ar": "كوكبة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Constellation.",
+        "ar": "يشير الدليل بشكل مباشر إلى كوكبة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-019",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Horoscope in this space concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Horoscope",
+        "ar": "برج يومي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Horoscope.",
+        "ar": "يشير الدليل بشكل مباشر إلى برج يومي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-020",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Mars??",
+        "ar": "ما المصطلح الذي يعني نظام هائل من النجوم والغبار والمادة المظلمة؟"
+      },
+      "answer": {
+        "en": "Galaxy",
+        "ar": "مجرة"
+      },
+      "explanation": {
+        "en": "Galaxy.",
+        "ar": "مجرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Galaxy??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: حزام في السماء يرتبط بالعلامات الاثنتي عشرة المعروفة؟"
+      },
+      "answer": {
+        "en": "Zodiac",
+        "ar": "الزودياك"
+      },
+      "explanation": {
+        "en": "Zodiac.",
+        "ar": "الزودياك."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Eclipse??",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن تيار من الجسيمات المشحونة يتدفق من الشمس؟"
+      },
+      "answer": {
+        "en": "Solar Wind",
+        "ar": "رياح شمسية"
+      },
+      "explanation": {
+        "en": "Solar Wind.",
+        "ar": "رياح شمسية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Horoscope??",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن كوكب مشهور بحلقاته الواضحة؟"
+      },
+      "answer": {
+        "en": "Saturn",
+        "ar": "زحل"
+      },
+      "explanation": {
+        "en": "Saturn.",
+        "ar": "زحل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Constellation??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أداة تقرب الأجسام البعيدة في السماء للرؤية؟"
+      },
+      "answer": {
+        "en": "Telescope",
+        "ar": "تلسكوب"
+      },
+      "explanation": {
+        "en": "Telescope.",
+        "ar": "تلسكوب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-025",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "An expert comparison rejects Nebula. Which answer still fits exactly: Give the most precise space term for a recognized pattern of stars in the sky?",
+        "ar": "ترفض مقارنة خبيرة سديم. أي إجابة تبقى مطابقة تمامًا: ما المصطلح الفضائي الأدق الذي يعبّر عن نمط معروف من النجوم في السماء؟"
+      },
+      "answer": {
+        "en": "the answer is Constellation.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل سديم تصبح الإجابة كوكبة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "the answer is Constellation is the correct answer here.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل سديم تصبح الإجابة كوكبة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "space-and-astrology-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue points past Mars??",
+        "ar": "ما المصطلح الذي يعني خط ضوء ناتج عن احتراق صخر فضائي في الجو؟"
+      },
+      "answer": {
+        "en": "Meteor.",
+        "ar": "شهاب"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Meteor is the stronger answer once Mars is tested against the clue.",
+        "ar": "يشير الدليل بشكل مباشر إلى شهاب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-027",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "What is the better answer when the clue is tested beyond first impressions: Which space term fits this definition: an icy traveler that may glow with a tail?",
+        "ar": "ما الإجابة الأفضل عندما يُختبر الدليل بعد الانطباع الأول: ما المصطلح الفضائي الذي يناسب هذا الوصف: مسافر جليدي قد يلمع بذيل؟"
+      },
+      "answer": {
+        "en": "Comet is the more precise applied match here (Space & Astrology).",
+        "ar": "مذنب هو المطابقة التطبيقية الأدق هنا (Space & Astrology)."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "Comet is the more precise applied match here is the correct answer here.",
+        "ar": "مذنب هو المطابقة التطبيقية الأدق هنا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "space-and-astrology-028",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which space term matches this description: ??",
+        "ar": "ما المصطلح الذي يعني الوصف الذي يقود مباشرة إلى سديم في هذا مفهوم عن الفضاء؟"
+      },
+      "answer": {
+        "en": "Nebula.",
+        "ar": "سديم"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Nebula is the more precise applied match here.",
+        "ar": "يشير الدليل بشكل مباشر إلى سديم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-029",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Comet??",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن المسار الذي يسلكه جرم حول جرم آخر في الفضاء؟"
+      },
+      "answer": {
+        "en": "Orbit",
+        "ar": "مدار"
+      },
+      "explanation": {
+        "en": "Orbit.",
+        "ar": "مدار."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-030",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Zodiac??",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن قراءة أو توقع مرتبط بعلامات الأبراج؟"
+      },
+      "answer": {
+        "en": "Horoscope",
+        "ar": "برج يومي"
+      },
+      "explanation": {
+        "en": "Horoscope.",
+        "ar": "برج يومي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-031",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Black Hole??",
+        "ar": "ما المصطلح الذي يعني الكوكب الأحمر الذي يلهم المهمات والأساطير؟"
+      },
+      "answer": {
+        "en": "Mars",
+        "ar": "المريخ"
+      },
+      "explanation": {
+        "en": "Mars.",
+        "ar": "المريخ."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-032",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Lunar Phase??",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن مسافر جليدي قد يلمع بذيل؟"
+      },
+      "answer": {
+        "en": "Comet (Space & Astrology)",
+        "ar": "مذنب"
+      },
+      "explanation": {
+        "en": "Comet (Space & Astrology).",
+        "ar": "مذنب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-033",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "An expert comparison rejects Saturn. Which answer still fits exactly: Give the most precise space term for a cloud of gas and dust in space?",
+        "ar": "ترفض مقارنة خبيرة زحل. أي إجابة تبقى مطابقة تمامًا: ما المصطلح الفضائي الأدق الذي يعبّر عن سحابة من الغاز والغبار في الفضاء؟"
+      },
+      "answer": {
+        "en": "the answer is Nebula.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل زحل تصبح الإجابة سديم."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "the answer is Nebula is the correct answer here.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل زحل تصبح الإجابة سديم هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "space-and-astrology-034",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a recognized pattern of stars in the sky?",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن نمط معروف من النجوم في السماء؟"
+      },
+      "answer": {
+        "en": "Constellation",
+        "ar": "كوكبة"
+      },
+      "explanation": {
+        "en": "Constellation.",
+        "ar": "كوكبة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the red planet that inspires missions and myths?",
+        "ar": "ما المصطلح الفضائي الأدق الذي يعبّر عن الكوكب الأحمر الذي يلهم المهمات والأساطير؟"
+      },
+      "answer": {
+        "en": "Mars",
+        "ar": "المريخ"
+      },
+      "explanation": {
+        "en": "Mars.",
+        "ar": "المريخ."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-036",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which space term is defined as a streak of light from space rock burning in air?",
+        "ar": "ما المصطلح الذي يعني خط ضوء ناتج عن احتراق صخر فضائي في الجو؟"
+      },
+      "answer": {
+        "en": "Meteor",
+        "ar": "شهاب"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Meteor.",
+        "ar": "يشير الدليل بشكل مباشر إلى شهاب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-037",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which space term is defined as an event where one celestial body blocks another from view?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: حدث يحجب فيه جرم سماوي جرمًا آخر عن الرؤية؟"
+      },
+      "answer": {
+        "en": "Eclipse",
+        "ar": "كسوف أو خسوف"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Eclipse.",
+        "ar": "يشير الدليل بشكل مباشر إلى كسوف أو خسوف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-038",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which space term is defined as an instrument for bringing distant sky objects closer to view?",
+        "ar": "ما المصطلح الفضائي المقصود بهذا التعريف: أداة تقرب الأجسام البعيدة في السماء للرؤية؟"
+      },
+      "answer": {
+        "en": "Telescope.",
+        "ar": "تلسكوب."
+      },
+      "hint": {
+        "en": "Starts with T.",
+        "ar": "يبدأ بـ ت."
+      },
+      "explanation": {
+        "en": "Telescope is the correct answer here.",
+        "ar": "تلسكوب هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "space-and-astrology-039",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for an icy traveler that may glow with a tail??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مسافر جليدي قد يلمع بذيل؟"
+      },
+      "answer": {
+        "en": "Comet",
+        "ar": "مذنب"
+      },
+      "explanation": {
+        "en": "Comet.",
+        "ar": "مذنب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-040",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a vast system of stars, dust, and dark matter??",
+        "ar": "ما المصطلح الذي يعني نظام هائل من النجوم والغبار والمادة المظلمة؟"
+      },
+      "answer": {
+        "en": "Galaxy",
+        "ar": "مجرة"
+      },
+      "explanation": {
+        "en": "Galaxy.",
+        "ar": "مجرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-041",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the belt of sky tied to the twelve familiar signs??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: حزام في السماء يرتبط بالعلامات الاثنتي عشرة المعروفة؟"
+      },
+      "answer": {
+        "en": "Zodiac",
+        "ar": "الزودياك"
+      },
+      "explanation": {
+        "en": "Zodiac.",
+        "ar": "الزودياك."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-042",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which space term is defined as a streak of light from space rock burning in air?",
+        "ar": "ما المصطلح الذي نطلقه على خط ضوء ناتج عن احتراق صخر فضائي في الجو؟؟"
+      },
+      "answer": {
+        "en": "Meteor.",
+        "ar": "شهاب."
+      },
+      "explanation": {
+        "en": "Meteor is the best match for the clue.",
+        "ar": "شهاب هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "space-and-astrology-043",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which space term is defined as a streak of light from space rock burning in air. What is the term?",
+        "ar": "ما المصطلح الذي يعني خط ضوء ناتج عن احتراق صخر فضائي في الجو؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Meteor",
+        "ar": "شهاب"
+      },
+      "explanation": {
+        "en": "Meteor is the term a careful student should recall from that description.",
+        "ar": "شهاب هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-044",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which space term is defined as an event where one celestial body blocks another from view?",
+        "ar": "ما المصطلح الذي نطلقه على حدث يحجب فيه جرم سماوي جرمًا آخر عن الرؤية؟؟"
+      },
+      "answer": {
+        "en": "Eclipse.",
+        "ar": "كسوف أو خسوف."
+      },
+      "explanation": {
+        "en": "Eclipse is the best match for the clue.",
+        "ar": "كسوف أو خسوف هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "space-and-astrology-045",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which space term is defined as an event where one celestial body blocks another from view. What is the term?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: حدث يحجب فيه جرم سماوي جرمًا آخر عن الرؤية؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Eclipse",
+        "ar": "كسوف أو خسوف"
+      },
+      "explanation": {
+        "en": "Eclipse is the term a careful student should recall from that description.",
+        "ar": "كسوف أو خسوف هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-046",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which space term is defined as an instrument for bringing distant sky objects closer to view?",
+        "ar": "ما المصطلح الذي نطلقه على أداة تقرب الأجسام البعيدة في السماء للرؤية؟؟"
+      },
+      "answer": {
+        "en": "Telescope.",
+        "ar": "تلسكوب."
+      },
+      "explanation": {
+        "en": "Telescope is the best match for the clue.",
+        "ar": "تلسكوب هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "space-and-astrology-047",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which space term matches this description: its striking ring system?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: كوكب مشهور بحلقاته الواضحة؟"
+      },
+      "answer": {
+        "en": "Saturn",
+        "ar": "زحل"
+      },
+      "explanation": {
+        "en": "Saturn.",
+        "ar": "زحل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-048",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which answer best matches this description: a recognized pattern of stars in the sky?",
+        "ar": "أي إجابة تطابق هذا الوصف بشكل أفضل: نمط معروف من النجوم في السماء. ما أدق مصطلح فضائي أو مفهوم سماوي هنا؟؟"
+      },
+      "answer": {
+        "en": "Constellation.",
+        "ar": "كوكبة أدق هنا من ثقب أسود."
+      },
+      "explanation": {
+        "en": "Constellation is the strongest match once the wording is read precisely.",
+        "ar": "كوكبة أدق هنا من ثقب أسود هو المطابقة الأقوى عندما نقرأ الصياغة بدقة."
+      }
+    },
+    {
+      "id": "space-and-astrology-049",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which space term matches this description: its striking ring system. What is the term?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: كوكب مشهور بحلقاته الواضحة. ما أدق مصطلح فضائي أو مفهوم سماوي هنا؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Saturn",
+        "ar": "زحل أدق هنا من مذنب"
+      },
+      "explanation": {
+        "en": "Saturn is the term a careful student should recall from that description.",
+        "ar": "زحل أدق هنا من مذنب هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "space-and-astrology-050",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which space term matches this description: bringing distant sky objects closer to view?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أداة تقرب الأجسام البعيدة في السماء للرؤية؟"
+      },
+      "answer": {
+        "en": "Telescope",
+        "ar": "تلسكوب"
+      },
+      "explanation": {
+        "en": "Telescope.",
+        "ar": "تلسكوب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

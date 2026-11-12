@@ -1,0 +1,1072 @@
+{
+  "slug": "biology",
+  "title": {
+    "en": "Biology",
+    "ar": "الأحياء"
+  },
+  "description": {
+    "en": "Biology for adult learners, spanning cells, genetics, physiology, ecology, evolution, immunity, and modern molecular tools.",
+    "ar": "أحياء للمتعلمين الكبار تشمل الخلايا والوراثة ووظائف الأعضاء والبيئة والتطور والمناعة وأدوات الجزيئات الحديثة."
+  },
+  "cluster": {
+    "en": "Knowledge & STEM",
+    "ar": "معرفة وعلوم"
+  },
+  "cluster_key": "knowledge",
+  "emoji": "🧬",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 13,
+    "hard": 12,
+    "very-advanced": 12
+  },
+  "subcategories": [
+    {
+      "en": "Cells & Life",
+      "ar": "الخلايا والحياة"
+    }
+  ],
+  "cards": [
+    {
+      "id": "biology-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that creates two matching body cells?",
+        "ar": "ما المصطلح الذي نطلقه على شيء ينتج خليتين جسديتين متماثلتين؟؟"
+      },
+      "answer": {
+        "en": "Mitosis.",
+        "ar": "الانقسام المتساوي."
+      },
+      "explanation": {
+        "en": "Mitosis is the best match for the clue.",
+        "ar": "الانقسام المتساوي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "biology-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that builds proteins from amino-acid instructions?",
+        "ar": "ما المصطلح الذي نطلقه على شيء يبني البروتينات من تعليمات الأحماض الأمينية؟؟"
+      },
+      "answer": {
+        "en": "Ribosome.",
+        "ar": "الريبوسوم."
+      },
+      "explanation": {
+        "en": "Ribosome is the best match for the clue.",
+        "ar": "الريبوسوم هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "biology-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a system or process that is an alternative version of a gene?",
+        "ar": "ما المصطلح الذي نطلقه على عند قراءة حيوية أدق يكون الانتشار أوسع من اللازم. ما الإجابة الدقيقة التي تبقى لوصف بنية أو عملية هو نسخة بديلة من الجين. ما مصطلح أو عملية بيولوجية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Allele.",
+        "ar": "أليل يبقى المطابقة التحليلية الدقيقة بعد استبعاد الانتشار."
+      },
+      "explanation": {
+        "en": "Allele is a system or process that is an alternative version of a gene.",
+        "ar": "أليل يبقى المطابقة التحليلية الدقيقة بعد استبعاد الانتشار هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "biology-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that speeds up a chemical reaction in living systems?",
+        "ar": "ما المصطلح الذي نطلقه على شيء يسرّع تفاعلًا كيميائيًا في الكائنات الحية؟؟"
+      },
+      "answer": {
+        "en": "Enzyme.",
+        "ar": "إنزيم."
+      },
+      "explanation": {
+        "en": "Enzyme is the best match for the clue.",
+        "ar": "إنزيم هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "biology-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call which biology answer is more precise for the clue that controls what enters and leaves the cell?",
+        "ar": "ما المصطلح الذي نطلقه على لا تخلط هذا مع السيتوبلازم. أي إجابة في الأحياء أدق لوصف ينظم ما يدخل إلى الخلية وما يخرج منها. ما أدق مصطلح أو عملية بيولوجية هنا؟؟"
+      },
+      "answer": {
+        "en": "Cell Membrane.",
+        "ar": "غشاء الخلية أدق هنا من السيتوبلازم."
+      },
+      "explanation": {
+        "en": "Cell Membrane is the best match for the clue.",
+        "ar": "غشاء الخلية أدق هنا من السيتوبلازم هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "biology-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call which biology answer is more precise for the clue that performs structural and functional work in cells?",
+        "ar": "ما المصطلح الذي نطلقه على لا تخلط هذا مع جسم مضاد. أي إجابة في الأحياء أدق لوصف يقوم بأدوار بنيوية ووظيفية في الخلايا. ما أدق مصطلح أو عملية بيولوجية هنا؟؟"
+      },
+      "answer": {
+        "en": "Protein.",
+        "ar": "بروتين أدق هنا من جسم مضاد."
+      },
+      "explanation": {
+        "en": "Protein is the best match for the clue.",
+        "ar": "بروتين أدق هنا من جسم مضاد هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "biology-007",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which biology term matches this description: gas exchange?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: شيء هي فتحات صغيرة في الورقة لتبادل الغازات؟"
+      },
+      "answer": {
+        "en": "Stomata",
+        "ar": "الثغور هو المطابقة الحيوية المباشرة لهذا الوصف"
+      },
+      "explanation": {
+        "en": "Stomata.",
+        "ar": "الثغور هو المطابقة الحيوية المباشرة لهذا الوصف."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biology term best fits this direct clue: something that filters blood to form urine?",
+        "ar": "ما المصطلح الحيوي الأنسب لهذا الوصف المباشر: شيء ترشح الدم لتكوين البول؟"
+      },
+      "answer": {
+        "en": "Kidney.",
+        "ar": "كلية هو المطابقة الحيوية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Think of the textbook term first.",
+        "ar": "فكر أولًا في المصطلح المدرسي المباشر."
+      },
+      "explanation": {
+        "en": "Kidney is the correct answer here.",
+        "ar": "كلية هو المطابقة الحيوية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biology term best fits this direct clue: something that is the filtering unit of the kidney?",
+        "ar": "ما المصطلح الحيوي الأنسب لهذا الوصف المباشر: شيء هو وحدة الترشيح في الكلية؟"
+      },
+      "answer": {
+        "en": "Nephron.",
+        "ar": "نفرون هو المطابقة الحيوية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Think of the textbook term first.",
+        "ar": "فكر أولًا في المصطلح المدرسي المباشر."
+      },
+      "explanation": {
+        "en": "Nephron is the correct answer here.",
+        "ar": "نفرون هو المطابقة الحيوية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biology term best fits this direct clue: something that gets energy by eating other organisms?",
+        "ar": "ما المصطلح الحيوي الأنسب لهذا الوصف المباشر: شيء يحصل على الطاقة بأكل كائنات أخرى؟"
+      },
+      "answer": {
+        "en": "Consumer.",
+        "ar": "مستهلك هو المطابقة الحيوية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Think of the textbook term first.",
+        "ar": "فكر أولًا في المصطلح المدرسي المباشر."
+      },
+      "explanation": {
+        "en": "Consumer is the correct answer here.",
+        "ar": "مستهلك هو المطابقة الحيوية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biology term best fits this direct clue: something that is a set of populations living together?",
+        "ar": "ما المصطلح الحيوي الأنسب لهذا الوصف المباشر: شيء هو مجموعة جماعات حيوية تعيش معًا؟"
+      },
+      "answer": {
+        "en": "Community.",
+        "ar": "مجتمع حيوي هو المطابقة الحيوية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Think of the textbook term first.",
+        "ar": "فكر أولًا في المصطلح المدرسي المباشر."
+      },
+      "explanation": {
+        "en": "Community is the correct answer here.",
+        "ar": "مجتمع حيوي هو المطابقة الحيوية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biology term best fits this direct clue: something that is a group of similar cells working together?",
+        "ar": "ما المصطلح الحيوي الأنسب لهذا الوصف المباشر: شيء هو مجموعة خلايا متشابهة تعمل معًا؟"
+      },
+      "answer": {
+        "en": "Tissue.",
+        "ar": "نسيج هو المطابقة الحيوية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Think of the textbook term first.",
+        "ar": "فكر أولًا في المصطلح المدرسي المباشر."
+      },
+      "explanation": {
+        "en": "Tissue is the correct answer here.",
+        "ar": "نسيج هو المطابقة الحيوية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biology term best fits this direct clue: something that favors traits that improve survival and reproduction?",
+        "ar": "ما المصطلح الحيوي الأنسب لهذا الوصف المباشر: شيء يفضل الصفات التي تحسن البقاء والتكاثر؟"
+      },
+      "answer": {
+        "en": "Natural Selection.",
+        "ar": "الانتخاب الطبيعي هو المطابقة الحيوية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Think of the textbook term first.",
+        "ar": "فكر أولًا في المصطلح المدرسي المباشر."
+      },
+      "explanation": {
+        "en": "Natural Selection is the correct answer here.",
+        "ar": "الانتخاب الطبيعي هو المطابقة الحيوية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-014",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biological term releases usable energy from food?",
+        "ar": "في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية يطلق الطاقة القابلة للاستخدام من الغذاء؟"
+      },
+      "answer": {
+        "en": "Mitochondrion.",
+        "ar": "الميتوكوندريا هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "hint": {
+        "en": "Move from the clue to the biological function.",
+        "ar": "انتقل من الوصف إلى الوظيفة الحيوية."
+      },
+      "explanation": {
+        "en": "Mitochondrion is the correct answer here.",
+        "ar": "الميتوكوندريا هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biological term refers to a change in genetic sequence?",
+        "ar": "في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية هي تغير في التسلسل الجيني؟"
+      },
+      "answer": {
+        "en": "Mutation.",
+        "ar": "طفرة هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "hint": {
+        "en": "Move from the clue to the biological function.",
+        "ar": "انتقل من الوصف إلى الوظيفة الحيوية."
+      },
+      "explanation": {
+        "en": "Mutation is the correct answer here.",
+        "ar": "طفرة هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a structure or process that releases energy from glucose?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية يطلق الطاقة من الجلوكوز؟"
+      },
+      "answer": {
+        "en": "Cellular Respiration",
+        "ar": "التنفس الخلوي هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Cellular Respiration.",
+        "ar": "التنفس الخلوي هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a structure or process that moves sugars through a plant?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية ينقل السكريات عبر النبات؟"
+      },
+      "answer": {
+        "en": "Phloem",
+        "ar": "اللحاء هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Phloem.",
+        "ar": "اللحاء هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a structure or process that carries oxygen in red blood cells?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية ينقل الأكسجين في خلايا الدم الحمراء؟"
+      },
+      "answer": {
+        "en": "Hemoglobin",
+        "ar": "هيموغلوبين هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Hemoglobin.",
+        "ar": "هيموغلوبين هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a structure or process that carries blood away from the heart?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية ينقل الدم بعيدًا عن القلب؟"
+      },
+      "answer": {
+        "en": "Artery",
+        "ar": "شريان هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Artery.",
+        "ar": "شريان هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biological term moves particles from high concentration to low concentration?",
+        "ar": "في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية ينقل الجزيئات من تركيز مرتفع إلى منخفض؟"
+      },
+      "answer": {
+        "en": "Diffusion.",
+        "ar": "الانتشار هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "hint": {
+        "en": "Move from the clue to the biological function.",
+        "ar": "انتقل من الوصف إلى الوظيفة الحيوية."
+      },
+      "explanation": {
+        "en": "Diffusion is the correct answer here.",
+        "ar": "الانتشار هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-021",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a structure or process that can develop into specialized cell types?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية يمكن أن تتطور إلى أنواع خلايا متخصصة؟"
+      },
+      "answer": {
+        "en": "Stem Cell",
+        "ar": "خلية جذعية هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Stem Cell.",
+        "ar": "خلية جذعية هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-022",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a structure or process that is a group of the same species in one area?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية هي مجموعة من النوع نفسه في منطقة واحدة؟"
+      },
+      "answer": {
+        "en": "Population",
+        "ar": "جماعة حيوية هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Population.",
+        "ar": "جماعة حيوية هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-023",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a structure or process that makes its own food, often by photosynthesis?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية يصنع غذاءه بنفسه غالبًا بالبناء الضوئي؟"
+      },
+      "answer": {
+        "en": "Producer",
+        "ar": "منتج هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Producer.",
+        "ar": "منتج هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-024",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a structure or process that carries nerve impulses?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية ينقل السيالات العصبية؟"
+      },
+      "answer": {
+        "en": "Neuron (Biology)",
+        "ar": "عصبون هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Neuron (Biology).",
+        "ar": "عصبون هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة"
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-025",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a structure or process that processes nutrients and helps detoxify the body?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية يعالج المغذيات ويساعد على إزالة السموم؟"
+      },
+      "answer": {
+        "en": "Liver",
+        "ar": "كبد هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Liver.",
+        "ar": "كبد هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-026",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "In an applied biology lesson, which term would you choose for a structure or process that connects bone to bone?",
+        "ar": "في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية يربط العظم بالعظم؟"
+      },
+      "answer": {
+        "en": "Ligament.",
+        "ar": "رباط هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "hint": {
+        "en": "Move from the clue to the biological function.",
+        "ar": "انتقل من الوصف إلى الوظيفة الحيوية."
+      },
+      "explanation": {
+        "en": "Ligament is the correct answer here.",
+        "ar": "رباط هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-027",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biological term captures light energy in green plants?",
+        "ar": "المختص سيرفض المصطلحات العامة هنا. الدليل الحاسم هو: لا تخلط هذا مع أليل. أي إجابة في الأحياء أدق لوصف يلتقط طاقة الضوء في النباتات الخضراء. ما مصطلح أو عملية بيولوجية الذي تختاره؟"
+      },
+      "answer": {
+        "en": "Chloroplast.",
+        "ar": "البلاستيدة الخضراء أدق هنا من أليل."
+      },
+      "hint": {
+        "en": "Focus on the exact biological term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية بيولوجية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Chloroplast.. That is the exact biological term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى البلاستيدة الخضراء أدق هنا من أليل.. وهذا هو مصطلح أو عملية بيولوجية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-028",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which biological term produces sex cells with half the chromosomes?",
+        "ar": "المختص سيرفض المصطلحات العامة هنا. الدليل الحاسم هو: لا تخلط هذا مع هرمون. أي إجابة في الأحياء أدق لوصف ينتج خلايا جنسية بنصف عدد الكروموسومات. ما مصطلح أو عملية بيولوجية الذي تختاره؟"
+      },
+      "answer": {
+        "en": "Meiosis.",
+        "ar": "الانقسام المنصف أدق هنا من هرمون."
+      },
+      "hint": {
+        "en": "Focus on the exact biological term or process; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو عملية بيولوجية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Meiosis.. That is the exact biological term or process that matches the prompt.",
+        "ar": "يشير الدليل إلى الانقسام المنصف أدق هنا من هرمون.. وهذا هو مصطلح أو عملية بيولوجية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that shows who eats whom in sequence?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع البناء الضوئي. أي إجابة في الأحياء أدق لوصف توضح من يأكل من على التوالي؟"
+      },
+      "answer": {
+        "en": "Food Chain",
+        "ar": "سلسلة غذائية أدق هنا من البناء الضوئي"
+      },
+      "explanation": {
+        "en": "Food Chain.",
+        "ar": "سلسلة غذائية أدق هنا من البناء الضوئي."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that keeps internal conditions stable?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع حيز بيئي. أي إجابة في الأحياء أدق لوصف يحافظ على ثبات الظروف الداخلية؟"
+      },
+      "answer": {
+        "en": "Homeostasis",
+        "ar": "اتزان داخلي أدق هنا من حيز بيئي"
+      },
+      "explanation": {
+        "en": "Homeostasis.",
+        "ar": "اتزان داخلي أدق هنا من حيز بيئي."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that is the variety of life in an area?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع الميتوكوندريا. أي إجابة في الأحياء أدق لوصف هو تنوع أشكال الحياة في منطقة ما؟"
+      },
+      "answer": {
+        "en": "Biodiversity",
+        "ar": "تنوع حيوي أدق هنا من الميتوكوندريا"
+      },
+      "explanation": {
+        "en": "Biodiversity.",
+        "ar": "تنوع حيوي أدق هنا من الميتوكوندريا."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that absorbs water and minerals from soil?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع الإخصاب. أي إجابة في الأحياء أدق لوصف تمتص الماء والأملاح من التربة؟"
+      },
+      "answer": {
+        "en": "Root Hair",
+        "ar": "شعيرة جذرية أدق هنا من الإخصاب"
+      },
+      "explanation": {
+        "en": "Root Hair.",
+        "ar": "شعيرة جذرية أدق هنا من الإخصاب."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that absorbs nutrients from organic material?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع الجهاز الصماء. أي إجابة في الأحياء أدق لوصف يمتص المغذيات من المواد العضوية؟"
+      },
+      "answer": {
+        "en": "Fungus",
+        "ar": "فطر أدق هنا من الجهاز الصماء"
+      },
+      "explanation": {
+        "en": "Fungus.",
+        "ar": "فطر أدق هنا من الجهاز الصماء."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that is a tiny air sac where gas exchange occurs?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع رباط. أي إجابة في الأحياء أدق لوصف هي كيس هوائي صغير يحدث فيه تبادل الغازات؟"
+      },
+      "answer": {
+        "en": "Alveolus",
+        "ar": "حويصلة هوائية أدق هنا من رباط"
+      },
+      "explanation": {
+        "en": "Alveolus.",
+        "ar": "حويصلة هوائية أدق هنا من رباط."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-035",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that is the natural place where an organism lives?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع شبكة غذائية. أي إجابة في الأحياء أدق لوصف هو المكان الطبيعي الذي يعيش فيه الكائن؟"
+      },
+      "answer": {
+        "en": "Habitat",
+        "ar": "موطن أدق هنا من شبكة غذائية"
+      },
+      "explanation": {
+        "en": "Habitat.",
+        "ar": "موطن أدق هنا من شبكة غذائية."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-036",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that moves pollen to the part of a flower that can receive it?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع أحفورة. أي إجابة في الأحياء أدق لوصف ينقل حبوب اللقاح إلى الجزء القابل لاستقبالها في الزهرة؟"
+      },
+      "answer": {
+        "en": "Pollination",
+        "ar": "التلقيح أدق هنا من أحفورة"
+      },
+      "explanation": {
+        "en": "Pollination.",
+        "ar": "التلقيح أدق هنا من أحفورة."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-037",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that helps lower blood glucose?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع شعيرة دموية. أي إجابة في الأحياء أدق لوصف يساعد على خفض سكر الدم؟"
+      },
+      "answer": {
+        "en": "Insulin (Biology)",
+        "ar": "إنسولين أدق هنا من شعيرة دموية"
+      },
+      "explanation": {
+        "en": "Insulin (Biology).",
+        "ar": "إنسولين أدق هنا من شعيرة دموية"
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-038",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Chromosome in this biology concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع التناضح؟"
+      },
+      "answer": {
+        "en": "Chromosome",
+        "ar": "كروموسوم"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Chromosome.",
+        "ar": "يشير الدليل بشكل مباشر إلى كروموسوم."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that needs a host cell to reproduce?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون تنوع حيوي أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Virus",
+        "ar": "فيروس يبقى المطابقة التحليلية الدقيقة بعد استبعاد تنوع حيوي"
+      },
+      "explanation": {
+        "en": "Virus.",
+        "ar": "فيروس يبقى المطابقة التحليلية الدقيقة بعد استبعاد تنوع حيوي."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that connects many food chains together?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون التنفس الخلوي أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Food Web",
+        "ar": "شبكة غذائية يبقى المطابقة التحليلية الدقيقة بعد استبعاد التنفس الخلوي"
+      },
+      "explanation": {
+        "en": "Food Web.",
+        "ar": "شبكة غذائية يبقى المطابقة التحليلية الدقيقة بعد استبعاد التنفس الخلوي."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that protects the body against infection?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون البلاستيدة الخضراء أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Immune System",
+        "ar": "الجهاز المناعي يبقى المطابقة التحليلية الدقيقة بعد استبعاد البلاستيدة الخضراء"
+      },
+      "explanation": {
+        "en": "Immune System.",
+        "ar": "الجهاز المناعي يبقى المطابقة التحليلية الدقيقة بعد استبعاد البلاستيدة الخضراء."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that moves bones under voluntary control?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون فطر أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Skeletal Muscle",
+        "ar": "عضلة هيكلية يبقى المطابقة التحليلية الدقيقة بعد استبعاد فطر"
+      },
+      "explanation": {
+        "en": "Skeletal Muscle.",
+        "ar": "عضلة هيكلية يبقى المطابقة التحليلية الدقيقة بعد استبعاد فطر."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that is the smallest type of blood vessel?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون غضروف أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Capillary",
+        "ar": "شعيرة دموية يبقى المطابقة التحليلية الدقيقة بعد استبعاد غضروف"
+      },
+      "explanation": {
+        "en": "Capillary.",
+        "ar": "شعيرة دموية يبقى المطابقة التحليلية الدقيقة بعد استبعاد غضروف."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-044",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that acts as a chemical messenger in the body?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون مستضد أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Hormone",
+        "ar": "هرمون يبقى المطابقة التحليلية الدقيقة بعد استبعاد مستضد"
+      },
+      "explanation": {
+        "en": "Hormone.",
+        "ar": "هرمون يبقى المطابقة التحليلية الدقيقة بعد استبعاد مستضد."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-045",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that uses glands to release hormones into blood?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون الريبوسوم أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Endocrine System",
+        "ar": "الجهاز الصماء يبقى المطابقة التحليلية الدقيقة بعد استبعاد الريبوسوم"
+      },
+      "explanation": {
+        "en": "Endocrine System.",
+        "ar": "الجهاز الصماء يبقى المطابقة التحليلية الدقيقة بعد استبعاد الريبوسوم."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-046",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that joins reproductive cells to start a new organism?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون خلية جذعية أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Fertilization",
+        "ar": "الإخصاب يبقى المطابقة التحليلية الدقيقة بعد استبعاد خلية جذعية"
+      },
+      "explanation": {
+        "en": "Fertilization.",
+        "ar": "الإخصاب يبقى المطابقة التحليلية الدقيقة بعد استبعاد خلية جذعية."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-047",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that uses light to make sugar in plants?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون اللحاء أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Photosynthesis (Biology)",
+        "ar": "البناء الضوئي يبقى المطابقة التحليلية الدقيقة بعد استبعاد اللحاء"
+      },
+      "explanation": {
+        "en": "Photosynthesis (Biology).",
+        "ar": "البناء الضوئي يبقى المطابقة التحليلية الدقيقة بعد استبعاد اللحاء"
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-048",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that belongs to a diverse group of mostly simple eukaryotes?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون الجهاز المناعي أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Protist",
+        "ar": "طلائعي يبقى المطابقة التحليلية الدقيقة بعد استبعاد الجهاز المناعي"
+      },
+      "explanation": {
+        "en": "Protist.",
+        "ar": "طلائعي يبقى المطابقة التحليلية الدقيقة بعد استبعاد الجهاز المناعي."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-049",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a system or process that is a gene-editing system adapted from bacterial defense?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة حيوية أدق يكون النواة أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Crispr",
+        "ar": "كريسبر يبقى المطابقة التحليلية الدقيقة بعد استبعاد النواة"
+      },
+      "explanation": {
+        "en": "Crispr.",
+        "ar": "كريسبر يبقى المطابقة التحليلية الدقيقة بعد استبعاد النواة."
+      },
+      "subcategory": {
+        "en": "Cells & Life",
+        "ar": "الخلايا والحياة"
+      }
+    },
+    {
+      "id": "biology-050",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Identify the most precise answer for this clue: In an applied biology lesson, which term would you choose for a structure or process that is a change in genetic sequence.",
+        "ar": "حدّد الإجابة الأدق لهذا الدليل: في درس أحياء تطبيقي، ما المصطلح الذي تختاره لبنية أو عملية هي تغير في التسلسل الجيني؟."
+      },
+      "answer": {
+        "en": "Mutation.",
+        "ar": "طفرة هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة."
+      },
+      "explanation": {
+        "en": "Mutation remains the most exact answer after the clue is read closely.",
+        "ar": "طفرة هو الجواب الحيوي التطبيقي الأقوى في هذه الحالة يبقى الجواب الأدق بعد قراءة الدليل بعناية."
+      }
+    }
+  ]
+}

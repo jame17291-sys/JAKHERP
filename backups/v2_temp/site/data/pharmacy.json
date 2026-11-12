@@ -1,0 +1,1046 @@
+{
+  "slug": "pharmacy",
+  "title": {
+    "en": "Pharmacy",
+    "ar": "الصيدلة"
+  },
+  "description": {
+    "en": "Adult pharmacy learning with dosage forms, safety, counseling, kinetics, legal handling, and clinical-use concepts broadened far beyond the old repeated answer pool.",
+    "ar": "تعلم صيدلي للكبار يشمل الأشكال الدوائية والسلامة والإرشاد والحركية الدوائية والتداول القانوني ومفاهيم الاستعمال السريري، مع توسعة واضحة تتجاوز حوض الإجابات المكرر السابق."
+  },
+  "cluster": {
+    "en": "Knowledge & STEM",
+    "ar": "معرفة وعلوم"
+  },
+  "cluster_key": "knowledge",
+  "emoji": "💊",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 13,
+    "hard": 12,
+    "very-advanced": 12
+  },
+  "subcategories": [
+    {
+      "en": "Medicines & Dosage Forms",
+      "ar": "الأدوية والأشكال الدوائية"
+    },
+    {
+      "en": "Safe Use & Practice",
+      "ar": "الاستخدام الآمن والممارسة"
+    }
+  ],
+  "cards": [
+    {
+      "id": "pharmacy-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that produces the main therapeutic effect?",
+        "ar": "ما المصطلح الذي نطلقه على شيء تنتج الأثر العلاجي الأساسي؟؟"
+      },
+      "answer": {
+        "en": "Active Ingredient.",
+        "ar": "مادة فعالة."
+      },
+      "explanation": {
+        "en": "Active Ingredient is the best match for the clue.",
+        "ar": "مادة فعالة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "pharmacy-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that spreads as a greasy semi-solid on the skin?",
+        "ar": "ما المصطلح الذي نطلقه على شيء يُدهن على الجلد كمستحضر شبه صلب دهني؟؟"
+      },
+      "answer": {
+        "en": "Ointment.",
+        "ar": "مرهم."
+      },
+      "explanation": {
+        "en": "Ointment is the best match for the clue.",
+        "ar": "مرهم هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "pharmacy-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that delivers medicine in a compressed solid form?",
+        "ar": "ما المصطلح الذي نطلقه على عند قراءة أشد لسلامة الدواء يكون لصقة دوائية أوسع من اللازم. ما الإجابة الصيدلانية الدقيقة التي تبقى لشيء يقدّم الدواء في صورة صلبة مضغوطة. ما مصطلح صيدلي أو شكل دوائي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Tablet.",
+        "ar": "قرص يبقى المطابقة التحليلية الدقيقة بعد استبعاد لصقة دوائية."
+      },
+      "explanation": {
+        "en": "Tablet is the best match for the clue.",
+        "ar": "قرص يبقى المطابقة التحليلية الدقيقة بعد استبعاد لصقة دوائية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "pharmacy-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that turns liquid medicine into a breathable mist?",
+        "ar": "ما المصطلح الذي نطلقه على شيء يحوّل الدواء السائل إلى رذاذ يمكن استنشاقه؟؟"
+      },
+      "answer": {
+        "en": "Nebulizer.",
+        "ar": "جهاز تبخير."
+      },
+      "explanation": {
+        "en": "Nebulizer is the best match for the clue.",
+        "ar": "جهاز تبخير هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "pharmacy-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that releases medicine through the skin over time?",
+        "ar": "ما المصطلح الذي نطلقه على لا تخلط هذا مع مادة فعالة. أي إجابة صيدلانية أدق لوصف شيء تطلق الدواء عبر الجلد مع مرور الوقت. ما أدق مصطلح صيدلي أو شكل دوائي هنا؟؟"
+      },
+      "answer": {
+        "en": "Patch.",
+        "ar": "لصقة دوائية أدق هنا من مادة فعالة."
+      },
+      "explanation": {
+        "en": "Patch is the best match for the clue.",
+        "ar": "لصقة دوائية أدق هنا من مادة فعالة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "pharmacy-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that contains fine particles dispersed in a liquid?",
+        "ar": "ما المصطلح الذي نطلقه على شيء يحتوي جسيمات دقيقة موزعة في سائل؟؟"
+      },
+      "answer": {
+        "en": "Suspension.",
+        "ar": "معلق."
+      },
+      "explanation": {
+        "en": "Suspension is the best match for the clue.",
+        "ar": "معلق هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "pharmacy-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call something that deliver a small measured liquid dose to eye, ear, or nose?",
+        "ar": "ما المصطلح الذي نطلقه على عند قراءة أشد لسلامة الدواء يكون سواغ أوسع من اللازم. ما الإجابة الصيدلانية الدقيقة التي تبقى لشيء تقدم جرعة سائلة صغيرة محسوبة للعين أو الأذن أو الأنف. ما مصطلح صيدلي أو شكل دوائي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Drops.",
+        "ar": "قطرات يبقى المطابقة التحليلية الدقيقة بعد استبعاد سواغ."
+      },
+      "explanation": {
+        "en": "Drops is the best match for the clue.",
+        "ar": "قطرات يبقى المطابقة التحليلية الدقيقة بعد استبعاد سواغ هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "pharmacy-008",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which pharmacy term matches this description: safe and effective use?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: شيء يقدم للمريض تعليمات للاستعمال الآمن والفعال؟"
+      },
+      "answer": {
+        "en": "Counseling",
+        "ar": "الإرشاد الدوائي هو المطابقة الصيدلانية المباشرة لهذا الوصف"
+      },
+      "explanation": {
+        "en": "Counseling.",
+        "ar": "الإرشاد الدوائي هو المطابقة الصيدلانية المباشرة لهذا الوصف."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which pharmacy term best fits this direct clue: something that helps the bowel move when constipation occurs?",
+        "ar": "ما المصطلح الصيدلاني الأنسب لهذا الوصف المباشر: شيء يساعد الأمعاء على الحركة عند حدوث الإمساك؟"
+      },
+      "answer": {
+        "en": "Laxative.",
+        "ar": "ملين هو المطابقة الصيدلانية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Start with the most textbook answer.",
+        "ar": "ابدأ بالإجابة المدرسية المباشرة."
+      },
+      "explanation": {
+        "en": "Laxative is the correct answer here.",
+        "ar": "ملين هو المطابقة الصيدلانية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which pharmacy term best fits this direct clue: something that marks the last date the product should be used?",
+        "ar": "ما المصطلح الصيدلاني الأنسب لهذا الوصف المباشر: شيء يحدد آخر تاريخ ينبغي استخدام المنتج قبله؟"
+      },
+      "answer": {
+        "en": "Expiry Date.",
+        "ar": "تاريخ الانتهاء هو المطابقة الصيدلانية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Start with the most textbook answer.",
+        "ar": "ابدأ بالإجابة المدرسية المباشرة."
+      },
+      "explanation": {
+        "en": "Expiry Date is the correct answer here.",
+        "ar": "تاريخ الانتهاء هو المطابقة الصيدلانية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which pharmacy term best fits this direct clue: something that changes dosing when kidney function is reduced?",
+        "ar": "ما المصطلح الصيدلاني الأنسب لهذا الوصف المباشر: شيء يعدل الجرعة عندما تنخفض وظيفة الكلى؟"
+      },
+      "answer": {
+        "en": "Renal Dose Adjustment.",
+        "ar": "تعديل الجرعة الكلوي هو المطابقة الصيدلانية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Start with the most textbook answer.",
+        "ar": "ابدأ بالإجابة المدرسية المباشرة."
+      },
+      "explanation": {
+        "en": "Renal Dose Adjustment is the correct answer here.",
+        "ar": "تعديل الجرعة الكلوي هو المطابقة الصيدلانية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which pharmacy term best fits this direct clue: something that packages medicine in a single-use measured amount?",
+        "ar": "ما المصطلح الصيدلاني الأنسب لهذا الوصف المباشر: شيء يعبئ الدواء في كمية مقاسة مخصصة لجرعة واحدة؟"
+      },
+      "answer": {
+        "en": "Unit Dose.",
+        "ar": "جرعة وحيدة هو المطابقة الصيدلانية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Start with the most textbook answer.",
+        "ar": "ابدأ بالإجابة المدرسية المباشرة."
+      },
+      "explanation": {
+        "en": "Unit Dose is the correct answer here.",
+        "ar": "جرعة وحيدة هو المطابقة الصيدلانية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which pharmacy term best fits this direct clue: something that helps lower blood glucose by supporting its uptake?",
+        "ar": "ما المصطلح الصيدلاني الأنسب لهذا الوصف المباشر: شيء يساعد على خفض سكر الدم بدعم دخوله إلى الخلايا؟"
+      },
+      "answer": {
+        "en": "Insulin.",
+        "ar": "إنسولين هو المطابقة الصيدلانية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Start with the most textbook answer.",
+        "ar": "ابدأ بالإجابة المدرسية المباشرة."
+      },
+      "explanation": {
+        "en": "Insulin is the correct answer here.",
+        "ar": "إنسولين هو المطابقة الصيدلانية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that treats certain bacterial infections?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يعالج بعض أنواع العدوى البكتيرية؟"
+      },
+      "answer": {
+        "en": "Antibiotic",
+        "ar": "مضاد حيوي هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Antibiotic.",
+        "ar": "مضاد حيوي هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that widens the airways to ease breathing?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يوسع الممرات الهوائية لتسهيل التنفس؟"
+      },
+      "answer": {
+        "en": "Bronchodilator",
+        "ar": "موسع قصبي هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Bronchodilator.",
+        "ar": "موسع قصبي هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that is sold under a protected commercial name?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يُباع تحت اسم تجاري محمي؟"
+      },
+      "answer": {
+        "en": "Brand Medicine",
+        "ar": "دواء ذو علامة تجارية هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Brand Medicine.",
+        "ar": "دواء ذو علامة تجارية هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that reduces nasal swelling to improve airflow?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يقلل تورم الأنف لتحسين مرور الهواء؟"
+      },
+      "answer": {
+        "en": "Decongestant",
+        "ar": "مزيل احتقان هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Decongestant.",
+        "ar": "مزيل احتقان هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that prepares a dry medicine by adding the correct liquid?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يحضّر الدواء الجاف بإضافة السائل الصحيح؟"
+      },
+      "answer": {
+        "en": "Reconstitution",
+        "ar": "إعادة التحضير هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Reconstitution.",
+        "ar": "إعادة التحضير هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that trains the immune system to recognize a future threat?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يدرّب الجهاز المناعي على التعرف إلى تهديد لاحق؟"
+      },
+      "answer": {
+        "en": "Vaccine",
+        "ar": "لقاح هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Vaccine.",
+        "ar": "لقاح هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-020",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that is subject to stricter legal handling and record rules?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يخضع لقواعد قانونية أشد في التداول والتسجيل؟"
+      },
+      "answer": {
+        "en": "Controlled Drug",
+        "ar": "دواء خاضع للرقابة هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Controlled Drug.",
+        "ar": "دواء خاضع للرقابة هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-021",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that occurs when one medicine changes the effect of another?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يحدث عندما يغيّر دواء أثر دواء آخر؟"
+      },
+      "answer": {
+        "en": "Drug Interaction",
+        "ar": "تداخل دوائي هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Drug Interaction.",
+        "ar": "تداخل دوائي هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-022",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that adjusts the dose gradually to reach the desired response?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية تعدل الجرعة تدريجيًا للوصول إلى الاستجابة المطلوبة؟"
+      },
+      "answer": {
+        "en": "Titration",
+        "ar": "معايرة الجرعة هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Titration.",
+        "ar": "معايرة الجرعة هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-023",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that keeps a medicine from dissolving in the stomach too early?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يمنع الدواء من الذوبان في المعدة مبكرًا؟"
+      },
+      "answer": {
+        "en": "Enteric Coating",
+        "ar": "تغليف معوي هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Enteric Coating.",
+        "ar": "تغليف معوي هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-024",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that describes how ingredients are designed into a final product?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية تصف كيفية تصميم المكونات في منتج نهائي؟"
+      },
+      "answer": {
+        "en": "Formulation",
+        "ar": "التركيبة الدوائية هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Formulation.",
+        "ar": "التركيبة الدوائية هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-025",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that describes the physical form in which a medicine is supplied?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يصف الصورة الفيزيائية التي يُصرف بها الدواء؟"
+      },
+      "answer": {
+        "en": "Dosage Form",
+        "ar": "شكل دوائي هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "Dosage Form.",
+        "ar": "شكل دوائي هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-026",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a medicine or process that describes drug breakdown before it reaches full systemic circulation?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: في الممارسة الصيدلانية المجتمعية، ما المصطلح الذي تختاره لدواء أو عملية يصف تكسير الدواء قبل وصوله الكامل إلى الدوران الجهازي؟"
+      },
+      "answer": {
+        "en": "First-Pass Effect",
+        "ar": "تأثير المرور الأول هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة"
+      },
+      "explanation": {
+        "en": "First-Pass Effect.",
+        "ar": "تأثير المرور الأول هو الجواب الصيدلاني التطبيقي الأقوى في هذه الحالة."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: rapid absorption?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع جدول التطعيم. أي إجابة صيدلانية أدق لوصف شيء يذوب تحت اللسان لامتصاص سريع؟"
+      },
+      "answer": {
+        "en": "Sublingual Tablet",
+        "ar": "قرص تحت اللسان أدق هنا من جدول التطعيم"
+      },
+      "explanation": {
+        "en": "Sublingual Tablet.",
+        "ar": "قرص تحت اللسان أدق هنا من جدول التطعيم."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that treats infections caused by fungi?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع تعديل الجرعة الكلوي. أي إجابة صيدلانية أدق لوصف شيء يعالج العدوى التي تسببها الفطريات؟"
+      },
+      "answer": {
+        "en": "Antifungal",
+        "ar": "مضاد فطري أدق هنا من تعديل الجرعة الكلوي"
+      },
+      "explanation": {
+        "en": "Antifungal.",
+        "ar": "مضاد فطري أدق هنا من تعديل الجرعة الكلوي."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that releases the drug slowly over a longer period?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع مطابقة الأدوية. أي إجابة صيدلانية أدق لوصف شيء يحرر الدواء ببطء على فترة أطول؟"
+      },
+      "answer": {
+        "en": "Extended Release",
+        "ar": "ممتد المفعول أدق هنا من مطابقة الأدوية"
+      },
+      "explanation": {
+        "en": "Extended Release.",
+        "ar": "ممتد المفعول أدق هنا من مطابقة الأدوية."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that helps prevent accidental opening by young children?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع مستحضر معقم. أي إجابة صيدلانية أدق لوصف شيء يساعد على منع الفتح العرضي من قبل الأطفال الصغار؟"
+      },
+      "answer": {
+        "en": "Child-Resistant Cap",
+        "ar": "غطاء مقاوم للأطفال أدق هنا من مستحضر معقم"
+      },
+      "explanation": {
+        "en": "Child-Resistant Cap.",
+        "ar": "غطاء مقاوم للأطفال أدق هنا من مستحضر معقم."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that reduces the tendency of blood to form harmful clots?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع المؤشر العلاجي. أي إجابة صيدلانية أدق لوصف شيء يقلل ميل الدم لتكوين جلطات ضارة؟"
+      },
+      "answer": {
+        "en": "Anticoagulant",
+        "ar": "مضاد تخثر أدق هنا من المؤشر العلاجي"
+      },
+      "explanation": {
+        "en": "Anticoagulant.",
+        "ar": "مضاد تخثر أدق هنا من المؤشر العلاجي."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that describes how much of a drug reaches systemic circulation?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع الإرشاد الدوائي. أي إجابة صيدلانية أدق لوصف شيء يصف مقدار الدواء الذي يصل إلى الدوران الجهازي؟"
+      },
+      "answer": {
+        "en": "Bioavailability",
+        "ar": "التوافر الحيوي أدق هنا من الإرشاد الدوائي"
+      },
+      "explanation": {
+        "en": "Bioavailability.",
+        "ar": "التوافر الحيوي أدق هنا من الإرشاد الدوائي."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that authorizes another supply of the same prescribed medicine?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع تاريخ الانتهاء. أي إجابة صيدلانية أدق لوصف شيء تسمح بصرف كمية إضافية من الدواء الموصوف نفسه؟"
+      },
+      "answer": {
+        "en": "Refill",
+        "ar": "إعادة صرف أدق هنا من تاريخ الانتهاء"
+      },
+      "explanation": {
+        "en": "Refill.",
+        "ar": "إعادة صرف أدق هنا من تاريخ الانتهاء."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that is the professional act of preparing and supplying medicine?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع غطاء مقاوم للأطفال. أي إجابة صيدلانية أدق لوصف شيء هو الفعل المهني المتمثل في تجهيز الدواء وتسليمه؟"
+      },
+      "answer": {
+        "en": "Dispensing",
+        "ar": "صرف الدواء أدق هنا من غطاء مقاوم للأطفال"
+      },
+      "explanation": {
+        "en": "Dispensing.",
+        "ar": "صرف الدواء أدق هنا من غطاء مقاوم للأطفال."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-035",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that defines the temperature range needed to keep a medicine stable?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع إنسولين. أي إجابة صيدلانية أدق لوصف شيء تحدد مجال الحرارة اللازم للحفاظ على ثبات الدواء؟"
+      },
+      "answer": {
+        "en": "Storage Temperature",
+        "ar": "درجة الحفظ أدق هنا من إنسولين"
+      },
+      "explanation": {
+        "en": "Storage Temperature.",
+        "ar": "درجة الحفظ أدق هنا من إنسولين."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-036",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that must remain free from microorganisms during preparation and use?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع قاطعة أقراص. أي إجابة صيدلانية أدق لوصف شيء يجب أن يبقى خاليًا من الكائنات الدقيقة أثناء التحضير والاستخدام؟"
+      },
+      "answer": {
+        "en": "Sterile Product",
+        "ar": "مستحضر معقم أدق هنا من قاطعة أقراص"
+      },
+      "explanation": {
+        "en": "Sterile Product.",
+        "ar": "مستحضر معقم أدق هنا من قاطعة أقراص."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-037",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that supports the dosage form without being the main therapeutic agent?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لا تخلط هذا مع أثر جانبي. أي إجابة صيدلانية أدق لوصف شيء يدعم الشكل الدوائي دون أن يكون المادة العلاجية الأساسية؟"
+      },
+      "answer": {
+        "en": "Excipient",
+        "ar": "سواغ أدق هنا من أثر جانبي"
+      },
+      "explanation": {
+        "en": "Excipient.",
+        "ar": "سواغ أدق هنا من أثر جانبي."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-038",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which pharmacy term best fits this direct clue: something that is the formal authorization from a clinician to supply a medicine?",
+        "ar": "ما المصطلح الصيدلاني الأنسب لهذا الوصف المباشر: شيء هي التصريح الرسمي من الممارس الصحي لصرف دواء؟"
+      },
+      "answer": {
+        "en": "Prescription.",
+        "ar": "وصفة طبية هو المطابقة الصيدلانية المباشرة لهذا الوصف."
+      },
+      "hint": {
+        "en": "Start with the most textbook answer.",
+        "ar": "ابدأ بالإجابة المدرسية المباشرة."
+      },
+      "explanation": {
+        "en": "Prescription is the correct answer here.",
+        "ar": "وصفة طبية هو المطابقة الصيدلانية المباشرة لهذا الوصف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a specific patient need?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون شريط فقاعي أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Compounding",
+        "ar": "التركيب الصيدلاني يبقى المطابقة التحليلية الدقيقة بعد استبعاد شريط فقاعي"
+      },
+      "explanation": {
+        "en": "Compounding.",
+        "ar": "التركيب الصيدلاني يبقى المطابقة التحليلية الدقيقة بعد استبعاد شريط فقاعي."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that targets certain viral infections?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون استقلاب كبدي أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Antiviral",
+        "ar": "مضاد فيروسات يبقى المطابقة التحليلية الدقيقة بعد استبعاد استقلاب كبدي"
+      },
+      "explanation": {
+        "en": "Antiviral.",
+        "ar": "مضاد فيروسات يبقى المطابقة التحليلية الدقيقة بعد استبعاد استقلاب كبدي."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that is a reason a medicine should not be used?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون مضاد حموضة أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Contraindication",
+        "ar": "مانع استعمال يبقى المطابقة التحليلية الدقيقة بعد استبعاد مضاد حموضة"
+      },
+      "explanation": {
+        "en": "Contraindication.",
+        "ar": "مانع استعمال يبقى المطابقة التحليلية الدقيقة بعد استبعاد مضاد حموضة."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that requires formal authorization before supply?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون قرص تحت اللسان أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Prescription-Only Medicine",
+        "ar": "دواء يصرف بوصفة فقط يبقى المطابقة التحليلية الدقيقة بعد استبعاد قرص تحت اللسان"
+      },
+      "explanation": {
+        "en": "Prescription-Only Medicine.",
+        "ar": "دواء يصرف بوصفة فقط يبقى المطابقة التحليلية الدقيقة بعد استبعاد قرص تحت اللسان."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that uses controlled steps to avoid contamination?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون منظم حبوب أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Aseptic Technique",
+        "ar": "تقنية معقمة يبقى المطابقة التحليلية الدقيقة بعد استبعاد منظم حبوب"
+      },
+      "explanation": {
+        "en": "Aseptic Technique.",
+        "ar": "تقنية معقمة يبقى المطابقة التحليلية الدقيقة بعد استبعاد منظم حبوب."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-044",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that helps a patient arrange doses by day and time?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون بخاخ أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Pill Organizer",
+        "ar": "منظم حبوب يبقى المطابقة التحليلية الدقيقة بعد استبعاد بخاخ"
+      },
+      "explanation": {
+        "en": "Pill Organizer.",
+        "ar": "منظم حبوب يبقى المطابقة التحليلية الدقيقة بعد استبعاد بخاخ."
+      },
+      "subcategory": {
+        "en": "Medicines & Dosage Forms",
+        "ar": "الأدوية والأشكال الدوائية"
+      }
+    },
+    {
+      "id": "pharmacy-045",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that blocks beta receptors to slow cardiac workload?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون التوافر الحيوي أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Beta Blocker",
+        "ar": "حاصر بيتا يبقى المطابقة التحليلية الدقيقة بعد استبعاد التوافر الحيوي"
+      },
+      "explanation": {
+        "en": "Beta Blocker.",
+        "ar": "حاصر بيتا يبقى المطابقة التحليلية الدقيقة بعد استبعاد التوافر الحيوي."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-046",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that releases the drug quickly after administration?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون ازدواج علاجي أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Immediate Release",
+        "ar": "سريع التحرر يبقى المطابقة التحليلية الدقيقة بعد استبعاد ازدواج علاجي"
+      },
+      "explanation": {
+        "en": "Immediate Release.",
+        "ar": "سريع التحرر يبقى المطابقة التحليلية الدقيقة بعد استبعاد ازدواج علاجي."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-047",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that means taking a medicine as prescribed over time?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون دواء دون وصفة أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Adherence",
+        "ar": "الالتزام العلاجي يبقى المطابقة التحليلية الدقيقة بعد استبعاد دواء دون وصفة"
+      },
+      "explanation": {
+        "en": "Adherence.",
+        "ar": "الالتزام العلاجي يبقى المطابقة التحليلية الدقيقة بعد استبعاد دواء دون وصفة."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-048",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that reduces allergy symptoms linked to histamine release?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون مضاد فطري أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Antihistamine",
+        "ar": "مضاد هيستامين يبقى المطابقة التحليلية الدقيقة بعد استبعاد مضاد فطري"
+      },
+      "explanation": {
+        "en": "Antihistamine.",
+        "ar": "مضاد هيستامين يبقى المطابقة التحليلية الدقيقة بعد استبعاد مضاد فطري."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-049",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that matches a brand product in active substance and intended effect?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون تفاعل ضار أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Generic Medicine",
+        "ar": "دواء جنيس يبقى المطابقة التحليلية الدقيقة بعد استبعاد تفاعل ضار"
+      },
+      "explanation": {
+        "en": "Generic Medicine.",
+        "ar": "دواء جنيس يبقى المطابقة التحليلية الدقيقة بعد استبعاد تفاعل ضار."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    },
+    {
+      "id": "pharmacy-050",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which pharmacy term matches this description: something that keeps temperature-sensitive medicines within a controlled cool range?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عند قراءة أشد لسلامة الدواء يكون مضاد تخثر أوسع من اللازم؟"
+      },
+      "answer": {
+        "en": "Cold Chain",
+        "ar": "سلسلة التبريد يبقى المطابقة التحليلية الدقيقة بعد استبعاد مضاد تخثر"
+      },
+      "explanation": {
+        "en": "Cold Chain.",
+        "ar": "سلسلة التبريد يبقى المطابقة التحليلية الدقيقة بعد استبعاد مضاد تخثر."
+      },
+      "subcategory": {
+        "en": "Safe Use & Practice",
+        "ar": "الاستخدام الآمن والممارسة"
+      }
+    }
+  ]
+}

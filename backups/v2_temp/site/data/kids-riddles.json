@@ -1,0 +1,1156 @@
+{
+  "slug": "kids-riddles",
+  "title": {
+    "en": "Kids",
+    "ar": "الأطفال"
+  },
+  "description": {
+    "en": "A lighter 300-card kids section with age-spanning games in word play, math, science, reading, nature, and logic.",
+    "ar": "قسم أطفال أخف من 300 بطاقة يغطي ألعابًا متنوعة في الكلمات والرياضيات والعلوم والقراءة والطبيعة والمنطق لمراحل عمرية مختلفة."
+  },
+  "cluster": {
+    "en": "Fun & Family",
+    "ar": "مرح وعائلة"
+  },
+  "cluster_key": "fun",
+  "emoji": "🧩",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 13,
+    "hard": 12,
+    "very-advanced": 12
+  },
+  "subcategories": [
+    {
+      "en": "Word Play",
+      "ar": "ألغاز الكلمات"
+    },
+    {
+      "en": "Kids Math",
+      "ar": "رياضيات الأطفال"
+    },
+    {
+      "en": "Kids Science",
+      "ar": "علوم الأطفال"
+    },
+    {
+      "en": "Alphabet & Reading",
+      "ar": "الحروف والقراءة"
+    },
+    {
+      "en": "Nature & Animals",
+      "ar": "الطبيعة والحيوانات"
+    },
+    {
+      "en": "Shapes & Logic",
+      "ar": "الأشكال والمنطق"
+    }
+  ],
+  "cards": [
+    {
+      "id": "kids-riddles-001",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I helps your mouth before school?",
+        "ar": "ما أنا؟ أنا شيء يساعد فمك قبل المدرسة؟"
+      },
+      "answer": {
+        "en": "Toothbrush.",
+        "ar": "فرشاة أسنان، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Toothbrush works because it satisfies every part of the clue.",
+        "ar": "فرشاة أسنان، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-002",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I rises when you fill it with air?",
+        "ar": "ما أنا؟ أنا شيء يرتفع عندما تملؤه بالهواء؟"
+      },
+      "answer": {
+        "en": "Balloon.",
+        "ar": "بالون، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Balloon works because it satisfies every part of the clue.",
+        "ar": "بالون، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-003",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I opens wide when the rain begins?",
+        "ar": "ما أنا؟ أنا شيء ينفتح واسعًا عندما يبدأ المطر؟"
+      },
+      "answer": {
+        "en": "Umbrella.",
+        "ar": "مظلة، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Umbrella works because it satisfies every part of the clue.",
+        "ar": "مظلة، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-004",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I gets shorter the more you use it?",
+        "ar": "ما أنا؟ أنا شيء يقصر كلما استخدمته أكثر؟"
+      },
+      "answer": {
+        "en": "Pencil.",
+        "ar": "قلم رصاص، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Pencil works because it satisfies every part of the clue.",
+        "ar": "قلم رصاص، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-005",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I gives light while getting shorter?",
+        "ar": "ما أنا؟ أنا شيء يعطي ضوءًا بينما يقصر؟"
+      },
+      "answer": {
+        "en": "Candle.",
+        "ar": "شمعة، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Candle works because it satisfies every part of the clue.",
+        "ar": "شمعة، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-006",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I shrinks while helping you get clean?",
+        "ar": "ما أنا؟ أنا شيء يصغر بينما يساعدك على النظافة؟"
+      },
+      "answer": {
+        "en": "Soap.",
+        "ar": "صابون، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Soap works because it satisfies every part of the clue.",
+        "ar": "صابون، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-007",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I talks without a mouth by showing time?",
+        "ar": "ما أنا؟ أنا شيء يتكلم من دون فم عبر الوقت؟"
+      },
+      "answer": {
+        "en": "Clock.",
+        "ar": "ساعة، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Clock works because it satisfies every part of the clue.",
+        "ar": "ساعة، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-008",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I shows you everything but keeps nothing?",
+        "ar": "ما أنا؟ أنا شيء يريك كل شيء ولا يحتفظ بشيء؟"
+      },
+      "answer": {
+        "en": "Mirror.",
+        "ar": "مرآة، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Mirror works because it satisfies every part of the clue.",
+        "ar": "مرآة، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-009",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I dances in the sky while tied to a string?",
+        "ar": "ما أنا؟ أنا شيء ترقص في السماء وهي مربوطة بخيط؟"
+      },
+      "answer": {
+        "en": "Kite.",
+        "ar": "طائرة ورقية، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Kite works because it satisfies every part of the clue.",
+        "ar": "طائرة ورقية، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-010",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I starts hard and disappears in a warm drink?",
+        "ar": "ما أنا؟ أنا شيء يبدأ صلبًا ثم يختفي في شراب دافئ؟"
+      },
+      "answer": {
+        "en": "Ice Cube.",
+        "ar": "مكعب ثلج، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Ice Cube works because it satisfies every part of the clue.",
+        "ar": "مكعب ثلج، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-011",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I follows you in the sun but vanishes at night?",
+        "ar": "ما أنا؟ أنا شيء يتبعك في الشمس ويختفي ليلًا؟"
+      },
+      "answer": {
+        "en": "Shadow.",
+        "ar": "ظل، لأن هذا الوصف يطابقه بدقة."
+      },
+      "explanation": {
+        "en": "Shadow works because it satisfies every part of the clue.",
+        "ar": "ظل، لأن هذا الوصف يطابقه بدقة ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Sara has 3 stickers and gets 2 more. How many stickers does she have now?",
+        "ar": "لدى سارة 3 ملصقات وحصلت على 2 أخرى. كم ملصقًا أصبح لديها الآن؟؟"
+      },
+      "answer": {
+        "en": "5 stickers, after adding 2 to 3.",
+        "ar": "5 ملصقًا بعد إضافة 2 إلى 3."
+      },
+      "explanation": {
+        "en": "5 stickers, after adding 2 to 3 works because it satisfies every part of the clue.",
+        "ar": "5 ملصقًا بعد إضافة 2 إلى 3 ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which animal says moo?",
+        "ar": "Which animal says moo?"
+      },
+      "answer": {
+        "en": "A cow",
+        "ar": "A cow"
+      },
+      "explanation": {
+        "en": "The answer is A cow.",
+        "ar": "The answer is A cow."
+      },
+      "subcategory": {
+        "en": "Fun basics",
+        "ar": ""
+      }
+    },
+    {
+      "id": "kids-riddles-014",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which shapes-and-logic answer fits the idea of balance?",
+        "ar": "ما الإجابة المناسبة من الأشكال والمنطق لفكرة توازن؟"
+      },
+      "answer": {
+        "en": "Balance is the logic idea used here.",
+        "ar": "توازن هي الفكرة المنطقية المقصودة هنا."
+      },
+      "hint": {
+        "en": "Think about patterns, numbers, or visual rules.",
+        "ar": "فكر في الأنماط أو الأعداد أو القواعد البصرية."
+      },
+      "explanation": {
+        "en": "Balance is the logic idea used here is the correct answer here.",
+        "ar": "توازن هي الفكرة المنطقية المقصودة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which shapes-and-logic answer fits the idea of map key?",
+        "ar": "ما الإجابة المناسبة من الأشكال والمنطق لفكرة مفتاح الخريطة؟"
+      },
+      "answer": {
+        "en": "Map Key is the logic idea used here.",
+        "ar": "مفتاح الخريطة هي الفكرة المنطقية المقصودة هنا."
+      },
+      "hint": {
+        "en": "Think about patterns, numbers, or visual rules.",
+        "ar": "فكر في الأنماط أو الأعداد أو القواعد البصرية."
+      },
+      "explanation": {
+        "en": "Map Key is the logic idea used here is the correct answer here.",
+        "ar": "مفتاح الخريطة هي الفكرة المنطقية المقصودة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which shapes-and-logic answer fits the idea of symmetry?",
+        "ar": "ما الإجابة المناسبة من الأشكال والمنطق لفكرة تماثل؟"
+      },
+      "answer": {
+        "en": "Symmetry is the logic idea used here.",
+        "ar": "تماثل هي الفكرة المنطقية المقصودة هنا."
+      },
+      "hint": {
+        "en": "Think about patterns, numbers, or visual rules.",
+        "ar": "فكر في الأنماط أو الأعداد أو القواعد البصرية."
+      },
+      "explanation": {
+        "en": "Symmetry is the logic idea used here is the correct answer here.",
+        "ar": "تماثل هي الفكرة المنطقية المقصودة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-017",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which shapes-and-logic answer fits the idea of rotation?",
+        "ar": "ما الإجابة المناسبة من الأشكال والمنطق لفكرة دوران؟"
+      },
+      "answer": {
+        "en": "Rotation is the logic idea used here.",
+        "ar": "دوران هي الفكرة المنطقية المقصودة هنا."
+      },
+      "hint": {
+        "en": "Think about patterns, numbers, or visual rules.",
+        "ar": "فكر في الأنماط أو الأعداد أو القواعد البصرية."
+      },
+      "explanation": {
+        "en": "Rotation is the logic idea used here is the correct answer here.",
+        "ar": "دوران هي الفكرة المنطقية المقصودة هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-018",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which nature answer best matches the idea of web?",
+        "ar": "ما الإجابة الأنسب من الطبيعة للفكرة المرتبطة بـ شبكة عنكبوت؟"
+      },
+      "answer": {
+        "en": "Web is the nature concept used in this card.",
+        "ar": "شبكة عنكبوت هو مفهوم الطبيعة المقصود في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Think about animal life and habitats.",
+        "ar": "فكر في حياة الحيوانات وموائلها."
+      },
+      "explanation": {
+        "en": "Web is the nature concept used in this card is the correct answer here.",
+        "ar": "شبكة عنكبوت هو مفهوم الطبيعة المقصود في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Nature & Animals",
+        "ar": "الطبيعة والحيوانات"
+      }
+    },
+    {
+      "id": "kids-riddles-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which nature answer best matches the idea of prey?",
+        "ar": "ما الإجابة الأنسب من الطبيعة للفكرة المرتبطة بـ فريسة؟"
+      },
+      "answer": {
+        "en": "Prey is the nature concept used in this card.",
+        "ar": "فريسة هو مفهوم الطبيعة المقصود في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Think about animal life and habitats.",
+        "ar": "فكر في حياة الحيوانات وموائلها."
+      },
+      "explanation": {
+        "en": "Prey is the nature concept used in this card is the correct answer here.",
+        "ar": "فريسة هو مفهوم الطبيعة المقصود في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Nature & Animals",
+        "ar": "الطبيعة والحيوانات"
+      }
+    },
+    {
+      "id": "kids-riddles-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which nature answer best matches the idea of shell?",
+        "ar": "ما الإجابة الأنسب من الطبيعة للفكرة المرتبطة بـ صدفة؟"
+      },
+      "answer": {
+        "en": "Shell is the nature concept used in this card.",
+        "ar": "صدفة هو مفهوم الطبيعة المقصود في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Think about animal life and habitats.",
+        "ar": "فكر في حياة الحيوانات وموائلها."
+      },
+      "explanation": {
+        "en": "Shell is the nature concept used in this card is the correct answer here.",
+        "ar": "صدفة هو مفهوم الطبيعة المقصود في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Nature & Animals",
+        "ar": "الطبيعة والحيوانات"
+      }
+    },
+    {
+      "id": "kids-riddles-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which nature answer best matches the idea of predator?",
+        "ar": "ما الإجابة الأنسب من الطبيعة للفكرة المرتبطة بـ مفترس؟"
+      },
+      "answer": {
+        "en": "Predator is the nature concept used in this card.",
+        "ar": "مفترس هو مفهوم الطبيعة المقصود في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Think about animal life and habitats.",
+        "ar": "فكر في حياة الحيوانات وموائلها."
+      },
+      "explanation": {
+        "en": "Predator is the nature concept used in this card is the correct answer here.",
+        "ar": "مفترس هو مفهوم الطبيعة المقصود في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Nature & Animals",
+        "ar": "الطبيعة والحيوانات"
+      }
+    },
+    {
+      "id": "kids-riddles-022",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which nature answer best matches the idea of mangrove?",
+        "ar": "ما الإجابة الأنسب من الطبيعة للفكرة المرتبطة بـ مانغروف؟"
+      },
+      "answer": {
+        "en": "Mangrove is the nature concept used in this card.",
+        "ar": "مانغروف هو مفهوم الطبيعة المقصود في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Think about animal life and habitats.",
+        "ar": "فكر في حياة الحيوانات وموائلها."
+      },
+      "explanation": {
+        "en": "Mangrove is the nature concept used in this card is the correct answer here.",
+        "ar": "مانغروف هو مفهوم الطبيعة المقصود في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Nature & Animals",
+        "ar": "الطبيعة والحيوانات"
+      }
+    },
+    {
+      "id": "kids-riddles-023",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which nature answer best matches the idea of migration?",
+        "ar": "ما الإجابة الأنسب من الطبيعة للفكرة المرتبطة بـ هجرة؟"
+      },
+      "answer": {
+        "en": "Migration is the nature concept used in this card.",
+        "ar": "هجرة هو مفهوم الطبيعة المقصود في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Think about animal life and habitats.",
+        "ar": "فكر في حياة الحيوانات وموائلها."
+      },
+      "explanation": {
+        "en": "Migration is the nature concept used in this card is the correct answer here.",
+        "ar": "هجرة هو مفهوم الطبيعة المقصود في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Nature & Animals",
+        "ar": "الطبيعة والحيوانات"
+      }
+    },
+    {
+      "id": "kids-riddles-024",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which nature answer best matches the idea of reef fish?",
+        "ar": "ما الإجابة الأنسب من الطبيعة للفكرة المرتبطة بـ سمكة شعاب؟"
+      },
+      "answer": {
+        "en": "Reef Fish is the nature concept used in this card.",
+        "ar": "سمكة شعاب هو مفهوم الطبيعة المقصود في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Think about animal life and habitats.",
+        "ar": "فكر في حياة الحيوانات وموائلها."
+      },
+      "explanation": {
+        "en": "Reef Fish is the nature concept used in this card is the correct answer here.",
+        "ar": "سمكة شعاب هو مفهوم الطبيعة المقصود في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Nature & Animals",
+        "ar": "الطبيعة والحيوانات"
+      }
+    },
+    {
+      "id": "kids-riddles-025",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which nature answer best matches the idea of rainforest?",
+        "ar": "ما الإجابة الأنسب من الطبيعة للفكرة المرتبطة بـ غابة مطيرة؟"
+      },
+      "answer": {
+        "en": "Rainforest is the nature concept used in this card.",
+        "ar": "غابة مطيرة هو مفهوم الطبيعة المقصود في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Think about animal life and habitats.",
+        "ar": "فكر في حياة الحيوانات وموائلها."
+      },
+      "explanation": {
+        "en": "Rainforest is the nature concept used in this card is the correct answer here.",
+        "ar": "غابة مطيرة هو مفهوم الطبيعة المقصود في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Nature & Animals",
+        "ar": "الطبيعة والحيوانات"
+      }
+    },
+    {
+      "id": "kids-riddles-026",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which nature answer best matches the idea of desert fox?",
+        "ar": "ما الإجابة الأنسب من الطبيعة للفكرة المرتبطة بـ ثعلب الصحراء؟"
+      },
+      "answer": {
+        "en": "Desert Fox is the nature concept used in this card.",
+        "ar": "ثعلب الصحراء هو مفهوم الطبيعة المقصود في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Think about animal life and habitats.",
+        "ar": "فكر في حياة الحيوانات وموائلها."
+      },
+      "explanation": {
+        "en": "Desert Fox is the nature concept used in this card is the correct answer here.",
+        "ar": "ثعلب الصحراء هو مفهوم الطبيعة المقصود في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Nature & Animals",
+        "ar": "الطبيعة والحيوانات"
+      }
+    },
+    {
+      "id": "kids-riddles-027",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which single answer makes this clue work: Sara has 4 stickers and gets 3 more. How many stickers does she have now?",
+        "ar": "أي جواب واحد يجعل هذا الدليل منطقيًا: لدى سارة 4 ملصقات وحصلت على 3 أخرى. كم ملصقًا أصبح لديها الآن؟؟"
+      },
+      "answer": {
+        "en": "7 stickers, after adding 3 to 4.",
+        "ar": "7 ملصقًا بعد إضافة 3 إلى 4."
+      },
+      "explanation": {
+        "en": "7 stickers, after adding 3 to 4 works because it satisfies every part of the clue.",
+        "ar": "7 ملصقًا بعد إضافة 3 إلى 4 ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-028",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around balance?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول توازن. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Balance is the precise puzzle concept in this card.",
+        "ar": "توازن هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Balance is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "توازن هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-029",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around map key?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول مفتاح الخريطة. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Map Key is the precise puzzle concept in this card.",
+        "ar": "مفتاح الخريطة هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Map Key is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "مفتاح الخريطة هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-030",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around symmetry?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول تماثل. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Symmetry is the precise puzzle concept in this card.",
+        "ar": "تماثل هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Symmetry is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "تماثل هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-031",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around rotation?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول دوران. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Rotation is the precise puzzle concept in this card.",
+        "ar": "دوران هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Rotation is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "دوران هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-032",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around estimate?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول تقدير. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Estimate is the precise puzzle concept in this card.",
+        "ar": "تقدير هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Estimate is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "تقدير هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-033",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around odd number?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول عدد فردي. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Odd Number is the precise puzzle concept in this card.",
+        "ar": "عدد فردي هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Odd Number is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "عدد فردي هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-034",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around reflection?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول انعكاس. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Reflection is the precise puzzle concept in this card.",
+        "ar": "انعكاس هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Reflection is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "انعكاس هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-035",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around coordinate?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول إحداثي. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Coordinate is the precise puzzle concept in this card.",
+        "ar": "إحداثي هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Coordinate is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "إحداثي هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-036",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around even number?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول عدد زوجي. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Even Number is the precise puzzle concept in this card.",
+        "ar": "عدد زوجي هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Even Number is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "عدد زوجي هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-037",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around mirror image?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول صورة مرآة. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Mirror Image is the precise puzzle concept in this card.",
+        "ar": "صورة مرآة هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Mirror Image is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "صورة مرآة هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-038",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Harder kids challenge: a puzzle built around fraction half?",
+        "ar": "تحدٍ أصعب للأطفال: ما الإجابة الأدق للغز مبني حول نصف. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "Fraction Half is the precise puzzle concept in this card.",
+        "ar": "نصف هو مفهوم اللغز الدقيق في هذه البطاقة."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "Fraction Half is the precise puzzle concept in this card is the correct answer here.",
+        "ar": "نصف هو مفهوم اللغز الدقيق في هذه البطاقة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Shapes & Logic",
+        "ar": "الأشكال والمنطق"
+      }
+    },
+    {
+      "id": "kids-riddles-039",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Senior kids challenge: A pattern starts at 2 and jumps by 3. What is the 6th term?",
+        "ar": "تحدٍ متقدم للأطفال: يبدأ نمط عند 2 ويقفز بمقدار 3. ما الحد السادس. ما الإجابة الأنسب؟"
+      },
+      "answer": {
+        "en": "17, because the sixth term comes after five jumps of 3.",
+        "ar": "17، لأن الحد السادس يأتي بعد خمس قفزات مقدار كل منها 3."
+      },
+      "hint": {
+        "en": "Use the picture or word clue carefully before guessing.",
+        "ar": "اقرأ دليل الكلمة أو الصورة جيدًا قبل التخمين."
+      },
+      "explanation": {
+        "en": "17, because the sixth term comes after five jumps of 3 is the correct answer here.",
+        "ar": "17، لأن الحد السادس يأتي بعد خمس قفزات مقدار كل منها 3 هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Kids Math",
+        "ar": "رياضيات الأطفال"
+      }
+    },
+    {
+      "id": "kids-riddles-040",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Read every word closely. What answer still fits this clue: Sara has 5 stickers and gets 4 more. How many stickers does she have now?",
+        "ar": "اقرأ كل كلمة بعناية. أي جواب يبقى مناسبًا لهذا الدليل: لدى سارة 5 ملصقات وحصلت على 4 أخرى. كم ملصقًا أصبح لديها الآن؟؟"
+      },
+      "answer": {
+        "en": "9 stickers, after adding 4 to 5.",
+        "ar": "9 ملصقًا بعد إضافة 4 إلى 5."
+      },
+      "explanation": {
+        "en": "9 stickers, after adding 4 to 5 works because it satisfies every part of the clue.",
+        "ar": "9 ملصقًا بعد إضافة 4 إلى 5 ينجح لأنه يفسر كل جزء من الدليل."
+      }
+    },
+    {
+      "id": "kids-riddles-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the smallest prime number?",
+        "ar": "What is the smallest prime number?"
+      },
+      "answer": {
+        "en": "2",
+        "ar": "2"
+      },
+      "explanation": {
+        "en": "The answer is 2.",
+        "ar": "The answer is 2."
+      },
+      "subcategory": {
+        "en": "Curiosity club",
+        "ar": ""
+      }
+    },
+    {
+      "id": "kids-riddles-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Which letter starts the word game?",
+        "ar": "أي حرف starts the word game؟"
+      },
+      "answer": {
+        "en": "The letter is G.",
+        "ar": "الحرف هو ج."
+      },
+      "hint": {
+        "en": "Think about the alphabet order or starting sound.",
+        "ar": "فكر في ترتيب الحروف أو الصوت الأول."
+      },
+      "explanation": {
+        "en": "The letter is G is the correct answer here.",
+        "ar": "الحرف هو ج هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Alphabet & Reading",
+        "ar": "الحروف والقراءة"
+      }
+    },
+    {
+      "id": "kids-riddles-043",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Which letter is the vowel after H?",
+        "ar": "أي حرف is the vowel after H؟"
+      },
+      "answer": {
+        "en": "The letter is I.",
+        "ar": "الحرف هو آي."
+      },
+      "hint": {
+        "en": "Think about the alphabet order or starting sound.",
+        "ar": "فكر في ترتيب الحروف أو الصوت الأول."
+      },
+      "explanation": {
+        "en": "The letter is I is the correct answer here.",
+        "ar": "الحرف هو آي هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Alphabet & Reading",
+        "ar": "الحروف والقراءة"
+      }
+    },
+    {
+      "id": "kids-riddles-044",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Which letter starts the word kite?",
+        "ar": "أي حرف starts the word kite؟"
+      },
+      "answer": {
+        "en": "The letter is K.",
+        "ar": "الحرف هو ك."
+      },
+      "hint": {
+        "en": "Think about the alphabet order or starting sound.",
+        "ar": "فكر في ترتيب الحروف أو الصوت الأول."
+      },
+      "explanation": {
+        "en": "The letter is K is the correct answer here.",
+        "ar": "الحرف هو ك هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Alphabet & Reading",
+        "ar": "الحروف والقراءة"
+      }
+    },
+    {
+      "id": "kids-riddles-045",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Which letter starts the word lion?",
+        "ar": "أي حرف starts the word lion؟"
+      },
+      "answer": {
+        "en": "The letter is L.",
+        "ar": "الحرف هو ل."
+      },
+      "hint": {
+        "en": "Think about the alphabet order or starting sound.",
+        "ar": "فكر في ترتيب الحروف أو الصوت الأول."
+      },
+      "explanation": {
+        "en": "The letter is L is the correct answer here.",
+        "ar": "الحرف هو ل هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Alphabet & Reading",
+        "ar": "الحروف والقراءة"
+      }
+    },
+    {
+      "id": "kids-riddles-046",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which gas do humans breathe in to live?",
+        "ar": "Which gas do humans breathe in to live?"
+      },
+      "answer": {
+        "en": "Oxygen",
+        "ar": "Oxygen"
+      },
+      "explanation": {
+        "en": "The answer is Oxygen.",
+        "ar": "The answer is Oxygen."
+      },
+      "subcategory": {
+        "en": "Curiosity club",
+        "ar": ""
+      }
+    },
+    {
+      "id": "kids-riddles-047",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the main reason a parachute slows a fall?",
+        "ar": "What is the main reason a parachute slows a fall?"
+      },
+      "answer": {
+        "en": "It increases air resistance",
+        "ar": "It increases air resistance"
+      },
+      "explanation": {
+        "en": "The answer is It increases air resistance.",
+        "ar": "The answer is It increases air resistance."
+      },
+      "subcategory": {
+        "en": "Curiosity club",
+        "ar": ""
+      }
+    },
+    {
+      "id": "kids-riddles-048",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "A spider has 8 legs. How many legs do 6 spiders have?",
+        "ar": "A spider has 8 legs. How many legs do 6 spiders have?"
+      },
+      "answer": {
+        "en": "48",
+        "ar": "48"
+      },
+      "explanation": {
+        "en": "The answer is 48.",
+        "ar": "The answer is 48."
+      },
+      "subcategory": {
+        "en": "Curiosity club",
+        "ar": ""
+      }
+    },
+    {
+      "id": "kids-riddles-049",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "A cube has 6 faces. How many faces do 4 cubes have in total?",
+        "ar": "A cube has 6 faces. How many faces do 4 cubes have in total?"
+      },
+      "answer": {
+        "en": "24",
+        "ar": "24"
+      },
+      "explanation": {
+        "en": "The answer is 24.",
+        "ar": "The answer is 24."
+      },
+      "subcategory": {
+        "en": "Curiosity club",
+        "ar": ""
+      }
+    },
+    {
+      "id": "kids-riddles-050",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What do we call an animal that eats both plants and animals?",
+        "ar": "What do we call an animal that eats both plants and animals?"
+      },
+      "answer": {
+        "en": "An omnivore",
+        "ar": "An omnivore"
+      },
+      "explanation": {
+        "en": "The answer is An omnivore.",
+        "ar": "The answer is An omnivore."
+      },
+      "subcategory": {
+        "en": "Curiosity club",
+        "ar": ""
+      }
+    }
+  ]
+}

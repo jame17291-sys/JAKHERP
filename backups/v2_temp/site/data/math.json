@@ -1,0 +1,1275 @@
+{
+  "slug": "math",
+  "title": {
+    "en": "Math",
+    "ar": "الرياضيات"
+  },
+  "description": {
+    "en": "Math for adults with a stronger mix of riddles, patterns, logic, geometry, probability, and only a smaller share of direct equation work.",
+    "ar": "رياضيات للكبار بمزيج أقوى من الألغاز والأنماط والمنطق والهندسة والاحتمالات، مع حصة أصغر من الأسئلة المعتمدة على المعادلات المباشرة."
+  },
+  "cluster": {
+    "en": "Knowledge & STEM",
+    "ar": "معرفة وعلوم"
+  },
+  "cluster_key": "knowledge",
+  "emoji": "∑",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 13,
+    "hard": 12,
+    "very-advanced": 12
+  },
+  "subcategories": [
+    {
+      "en": "Probability & Paradoxes",
+      "ar": "الاحتمالات والمفارقات"
+    },
+    {
+      "en": "Number Theory",
+      "ar": "نظرية الأعداد"
+    },
+    {
+      "en": "Number Riddles",
+      "ar": "ألغاز الأعداد"
+    },
+    {
+      "en": "Calculus & Analysis",
+      "ar": "التفاضل والتحليل"
+    },
+    {
+      "en": "Patterns & Sequences",
+      "ar": "الأنماط والمتتاليات"
+    },
+    {
+      "en": "Topology",
+      "ar": "الطوبولوجيا"
+    },
+    {
+      "en": "Set Theory & Logic",
+      "ar": "نظرية المجموعات والمنطق"
+    },
+    {
+      "en": "Word Problems",
+      "ar": "مسائل لفظية"
+    },
+    {
+      "en": "Algebra",
+      "ar": "الجبر"
+    },
+    {
+      "en": "Geometry & Measure",
+      "ar": "الهندسة والقياس"
+    },
+    {
+      "en": "Statistics & Data",
+      "ar": "الإحصاء والبيانات"
+    },
+    {
+      "en": "Euclidean Geometry",
+      "ar": "الهندسة الإقليدية"
+    },
+    {
+      "en": "Logic Puzzles",
+      "ar": "ألغاز منطقية"
+    },
+    {
+      "en": "Physics-Based Math",
+      "ar": "رياضيات مستندة إلى الفيزياء"
+    },
+    {
+      "en": "Combinatorics",
+      "ar": "التوافقيات"
+    },
+    {
+      "en": "Financial Math",
+      "ar": "الرياضيات المالية"
+    },
+    {
+      "en": "Graph Theory",
+      "ar": "نظرية الرسوم البيانية"
+    },
+    {
+      "en": "Sequences & Series",
+      "ar": "المتتاليات والسلاسل"
+    },
+    {
+      "en": "Discrete Math & Algorithms",
+      "ar": "الرياضيات المتقطعة والخوارزميات"
+    },
+    {
+      "en": "Game Theory",
+      "ar": "نظرية الألعاب"
+    },
+    {
+      "en": "Complex Analysis",
+      "ar": "التحليل العقدي"
+    },
+    {
+      "en": "History & Unsolved",
+      "ar": "التاريخ والمسائل غير المحلولة"
+    },
+    {
+      "en": "Teacher’s Lounge",
+      "ar": "نقاشات المعلّمين"
+    },
+    {
+      "en": "Linear Algebra",
+      "ar": "الجبر الخطي"
+    },
+    {
+      "en": "Geometry & Topology",
+      "ar": "الهندسة والطوبولوجيا"
+    },
+    {
+      "en": "Analysis",
+      "ar": "التحليل"
+    },
+    {
+      "en": "Fractals & Chaos",
+      "ar": "الكسيريات والفوضى"
+    },
+    {
+      "en": "Probability & Processes",
+      "ar": "الاحتمالات والعمليات"
+    },
+    {
+      "en": "Probability & Combinatorics",
+      "ar": "الاحتمالات والتوافقيات"
+    },
+    {
+      "en": "Geometry",
+      "ar": "الهندسة"
+    }
+  ],
+  "cards": [
+    {
+      "id": "math-001",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I am a number. When you add 7, you get 17. What number am I?",
+        "ar": "أنا عدد. عندما تضيف 7 إليّ تحصل على 17. ما العدد؟؟"
+      },
+      "answer": {
+        "en": "10.",
+        "ar": "10، لأن 17 ناقص 7 يساوي 10."
+      },
+      "explanation": {
+        "en": "10 is the best match for the clue.",
+        "ar": "10، لأن 17 ناقص 7 يساوي 10 هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "math-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "There are 5 bags with 10 marbles in each bag. How many marbles are there in total?",
+        "ar": "هناك 5 أكياس وفي كل كيس 10 كرة زجاجية. كم المجموع؟"
+      },
+      "answer": {
+        "en": "50 marbles, from 5 groups of 10.",
+        "ar": "50 كرة زجاجية، لأن لدينا 5 مجموعات من 10."
+      },
+      "hint": {
+        "en": "Repeated equal groups means multiplication.",
+        "ar": "المجموعات المتساوية تعني الضرب."
+      },
+      "explanation": {
+        "en": "50 marbles, from 5 groups of 10 is the correct answer here.",
+        "ar": "50 كرة زجاجية، لأن لدينا 5 مجموعات من 10 هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Word Problems",
+        "ar": "مسائل لفظية"
+      }
+    },
+    {
+      "id": "math-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "A square has side length 5 cm. What is its perimeter?",
+        "ar": "للمربع طول ضلع يساوي 5 سم. ما محيطه؟"
+      },
+      "answer": {
+        "en": "20 cm, because a square has four equal sides of 5 cm.",
+        "ar": "20 سم، لأن للمربع أربعة أضلاع متساوية طول كل منها 5 سم."
+      },
+      "hint": {
+        "en": "Perimeter means add all sides.",
+        "ar": "المحيط يعني جمع جميع الأضلاع."
+      },
+      "explanation": {
+        "en": "20 cm, because a square has four equal sides of 5 cm is the correct answer here.",
+        "ar": "20 سم، لأن للمربع أربعة أضلاع متساوية طول كل منها 5 سم هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Geometry & Measure",
+        "ar": "الهندسة والقياس"
+      }
+    },
+    {
+      "id": "math-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Lina has 7 apples and gives away 3. How many apples does she have left?",
+        "ar": "لدى لينا 7 تفاحات وأعطت 3. كم تفاحة بقيت معها؟"
+      },
+      "answer": {
+        "en": "4 apples remain after giving away 3 from 7.",
+        "ar": "يبقى 4 تفاحة بعد إعطاء 3 من أصل 7."
+      },
+      "hint": {
+        "en": "This is a subtraction story.",
+        "ar": "هذه مسألة طرح."
+      },
+      "explanation": {
+        "en": "4 apples remain after giving away 3 from 7 is the correct answer here.",
+        "ar": "يبقى 4 تفاحة بعد إعطاء 3 من أصل 7 هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Word Problems",
+        "ar": "مسائل لفظية"
+      }
+    },
+    {
+      "id": "math-005",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "I am a number. Double me, subtract 3, and you get 15. What number am I?",
+        "ar": "أنا عدد. إذا ضاعفتني ثم طرحت 3 حصلت على 15. ما العدد؟"
+      },
+      "answer": {
+        "en": "9, because reversing the operations gives the original number.",
+        "ar": "9، لأن عكس العمليات يعيدنا إلى العدد الأصلي."
+      },
+      "hint": {
+        "en": "Undo subtraction, then divide by two.",
+        "ar": "ألغِ الطرح أولًا ثم اقسم على اثنين."
+      },
+      "explanation": {
+        "en": "9, because reversing the operations gives the original number is the correct answer here.",
+        "ar": "9، لأن عكس العمليات يعيدنا إلى العدد الأصلي هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Number Riddles",
+        "ar": "ألغاز الأعداد"
+      }
+    },
+    {
+      "id": "math-006",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "A farm pen has only chickens. Altogether you count 18 legs. How many chickens are there?",
+        "ar": "في حظيرة يوجد دجاج فقط. إذا كان مجموع الأرجل 18، فكم عدد الدجاجات؟"
+      },
+      "answer": {
+        "en": "9 chickens, because each chicken has 2 legs.",
+        "ar": "9 دجاجات، لأن لكل دجاجة رجلين."
+      },
+      "hint": {
+        "en": "Each chicken adds two legs.",
+        "ar": "كل دجاجة تضيف رجلين."
+      },
+      "explanation": {
+        "en": "9 chickens, because each chicken has 2 legs is the correct answer here.",
+        "ar": "9 دجاجات، لأن لكل دجاجة رجلين هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Logic Puzzles",
+        "ar": "ألغاز منطقية"
+      }
+    },
+    {
+      "id": "math-007",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "A number leaves remainder 2 when divided by 4, and it is between 83 and 89. Which number fits?",
+        "ar": "يترك عدد باقيًا قدره 2 عند قسمته على 4، وهو بين 83 و 89. ما العدد المناسب؟"
+      },
+      "answer": {
+        "en": "86, because it is the only number in that range congruent to 2 modulo 4.",
+        "ar": "86، لأنه العدد الوحيد في ذلك المجال الذي يعطي الباقي 2 عند القسمة على 4."
+      },
+      "hint": {
+        "en": "List the nearby multiples first.",
+        "ar": "اكتب المضاعفات القريبة أولًا."
+      },
+      "explanation": {
+        "en": "86, because it is the only number in that range congruent to 2 modulo 4 is the correct answer here.",
+        "ar": "86، لأنه العدد الوحيد في ذلك المجال الذي يعطي الباقي 2 عند القسمة على 4 هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Number Riddles",
+        "ar": "ألغاز الأعداد"
+      }
+    },
+    {
+      "id": "math-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "A rectangle is 8 cm long and 6 cm wide. What is its area?",
+        "ar": "مستطيل طوله 8 سم وعرضه 6 سم. ما مساحته؟"
+      },
+      "answer": {
+        "en": "48 square cm, because area equals length × width.",
+        "ar": "48 سم²، لأن المساحة تساوي الطول × العرض."
+      },
+      "hint": {
+        "en": "Multiply the two dimensions.",
+        "ar": "اضرب البعدين."
+      },
+      "explanation": {
+        "en": "48 square cm, because area equals length × width is the correct answer here.",
+        "ar": "48 سم²، لأن المساحة تساوي الطول × العرض هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Geometry & Measure",
+        "ar": "الهندسة والقياس"
+      }
+    },
+    {
+      "id": "math-009",
+      "difficulty": "easy",
+      "mode": "riddle",
+      "question": {
+        "en": "One sibling is 3 years older than the other. If the older sibling is 12, how old is the younger sibling?",
+        "ar": "أحد الأخوين أكبر من الآخر بـ 3 سنوات. إذا كان الأكبر عمره 12، فكم عمر الأصغر؟"
+      },
+      "answer": {
+        "en": "9, because subtracting the age gap from 12 gives the younger age.",
+        "ar": "9، لأن طرح فرق العمر من 12 يعطينا عمر الأصغر."
+      },
+      "hint": {
+        "en": "Subtract the age difference.",
+        "ar": "اطرح فرق العمر."
+      },
+      "explanation": {
+        "en": "9, because subtracting the age gap from 12 gives the younger age is the correct answer here.",
+        "ar": "9، لأن طرح فرق العمر من 12 يعطينا عمر الأصغر هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Logic Puzzles",
+        "ar": "ألغاز منطقية"
+      }
+    },
+    {
+      "id": "math-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "A square courtyard has side 6 m, but a smaller square pond of side 1 m is removed from one corner. What area remains?",
+        "ar": "ساحة مربعة طول ضلعها 6 م، لكن أزيل منها حوض مربع صغير طول ضلعه 1 م من أحد الأركان. ما المساحة المتبقية؟"
+      },
+      "answer": {
+        "en": "35 square meters remain after subtracting the pond area from the courtyard.",
+        "ar": "تبقى مساحة قدرها 35 مترًا مربعًا بعد طرح مساحة الحوض من مساحة الساحة."
+      },
+      "hint": {
+        "en": "Subtract the small square from the large square.",
+        "ar": "اطرح مساحة المربع الصغير من مساحة الكبير."
+      },
+      "explanation": {
+        "en": "35 square meters remain after subtracting the pond area from the courtyard is the correct answer here.",
+        "ar": "تبقى مساحة قدرها 35 مترًا مربعًا بعد طرح مساحة الحوض من مساحة الساحة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Geometry & Measure",
+        "ar": "الهندسة والقياس"
+      }
+    },
+    {
+      "id": "math-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Find the next term: 3, 6, 11, 18, __.",
+        "ar": "أوجد الحد التالي: 3، 6، 11، 18، __ ."
+      },
+      "answer": {
+        "en": "27, because these are square numbers shifted up by 2.",
+        "ar": "27، لأن هذه مربعات كاملة مزاد عليها 2."
+      },
+      "hint": {
+        "en": "Look at 1², 2², 3², 4².",
+        "ar": "انظر إلى 1² و2² و3² و4²."
+      },
+      "explanation": {
+        "en": "27, because these are square numbers shifted up by 2 is the correct answer here.",
+        "ar": "27، لأن هذه مربعات كاملة مزاد عليها 2 هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Patterns & Sequences",
+        "ar": "الأنماط والمتتاليات"
+      }
+    },
+    {
+      "id": "math-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What number comes next in this pattern: 2, 4, 6, 8, __?",
+        "ar": "ما العدد التالي في هذا النمط: 2، 4، 6، 8، __ ؟"
+      },
+      "answer": {
+        "en": "10, because the pattern increases by 2 each time.",
+        "ar": "10، لأن النمط يزيد بمقدار 2 في كل مرة."
+      },
+      "hint": {
+        "en": "Look at the jump between terms.",
+        "ar": "انظر إلى الفرق بين الحدود."
+      },
+      "explanation": {
+        "en": "10, because the pattern increases by 2 each time is the correct answer here.",
+        "ar": "10، لأن النمط يزيد بمقدار 2 في كل مرة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Patterns & Sequences",
+        "ar": "الأنماط والمتتاليات"
+      }
+    },
+    {
+      "id": "math-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Every person in a group of 5 engineers shakes hands with every person in a different group of 6 designers, but nobody shakes hands inside their own group. How many handshakes occur?",
+        "ar": "كل شخص في مجموعة من 5 مهندسين يصافح كل شخص في مجموعة أخرى من 6 مصممين، ولا توجد مصافحات داخل المجموعة نفسها. كم عدد المصافحات؟"
+      },
+      "answer": {
+        "en": "30 handshakes, because each of the 5 engineers meets each of the 6 designers.",
+        "ar": "30 مصافحة، لأن كل واحد من 5 مهندسين يقابل كل واحد من 6 مصممين."
+      },
+      "hint": {
+        "en": "This is a product of two group sizes.",
+        "ar": "هذه حاصل ضرب حجمي مجموعتين."
+      },
+      "explanation": {
+        "en": "30 handshakes, because each of the 5 engineers meets each of the 6 designers is the correct answer here.",
+        "ar": "30 مصافحة، لأن كل واحد من 5 مهندسين يقابل كل واحد من 6 مصممين هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Word Problems",
+        "ar": "مسائل لفظية"
+      }
+    },
+    {
+      "id": "math-014",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A sequence begins 2, 6, 14, 30. Each term is twice the previous term plus 2. What is the next term?",
+        "ar": "تبدأ متتالية على الصورة 2، 6، 14، 30. كل حد يساوي ضعف الحد السابق زائد 2. ما الحد التالي؟"
+      },
+      "answer": {
+        "en": "62, because the recursive rule keeps doubling and then adding 2.",
+        "ar": "62، لأن القاعدة التكرارية تضاعف الحد ثم تضيف 2."
+      },
+      "hint": {
+        "en": "Use the recursive rule one more time.",
+        "ar": "طبّق القاعدة التكرارية مرة أخرى."
+      },
+      "explanation": {
+        "en": "62, because the recursive rule keeps doubling and then adding 2 is the correct answer here.",
+        "ar": "62، لأن القاعدة التكرارية تضاعف الحد ثم تضيف 2 هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Patterns & Sequences",
+        "ar": "الأنماط والمتتاليات"
+      }
+    },
+    {
+      "id": "math-015",
+      "difficulty": "medium",
+      "mode": "riddle",
+      "question": {
+        "en": "In the classic door puzzle with 8 doors toggled once for every divisor of the door number, how many doors stay open at the end?",
+        "ar": "في لغز الأبواب الكلاسيكي الذي فيه 8 بابًا ويُقلَب كل باب مرة لكل قاسم من رقم بابه، كم بابًا يبقى مفتوحًا في النهاية؟"
+      },
+      "answer": {
+        "en": "2, because only perfect-square door numbers have an odd number of divisors.",
+        "ar": "2، لأن أرقام الأبواب المربعة الكاملة فقط تملك عددًا فرديًا من القواسم."
+      },
+      "hint": {
+        "en": "Count the perfect squares up to the last door.",
+        "ar": "عدّ المربعات الكاملة حتى آخر باب."
+      },
+      "explanation": {
+        "en": "2, because only perfect-square door numbers have an odd number of divisors is the correct answer here.",
+        "ar": "2، لأن أرقام الأبواب المربعة الكاملة فقط تملك عددًا فرديًا من القواسم هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Logic Puzzles",
+        "ar": "ألغاز منطقية"
+      }
+    },
+    {
+      "id": "math-016",
+      "difficulty": "medium",
+      "mode": "riddle",
+      "question": {
+        "en": "A number becomes 40 after being multiplied by 3 and then increased by 4. It is also greater than 10 and less than 14. What is the number?",
+        "ar": "يتحول عدد إلى 40 بعد ضربه في 3 ثم زيادة 4. وهو أيضًا أكبر من 10 وأصغر من 14. ما العدد؟"
+      },
+      "answer": {
+        "en": "12, because reversing the linear steps gives the only value in that interval.",
+        "ar": "12، لأن عكس الخطوات الخطية يعطينا القيمة الوحيدة داخل ذلك المجال."
+      },
+      "hint": {
+        "en": "Undo the increase, then the multiplication.",
+        "ar": "ألغِ الزيادة ثم ألغِ الضرب."
+      },
+      "explanation": {
+        "en": "12, because reversing the linear steps gives the only value in that interval is the correct answer here.",
+        "ar": "12، لأن عكس الخطوات الخطية يعطينا القيمة الوحيدة داخل ذلك المجال هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Number Riddles",
+        "ar": "ألغاز الأعداد"
+      }
+    },
+    {
+      "id": "math-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the next term in 2, 5, 10, 17, 26, __?",
+        "ar": "ما الحد التالي في النمط 2، 5، 10، 17، 26، __؟"
+      },
+      "answer": {
+        "en": "37",
+        "ar": "37"
+      },
+      "explanation": {
+        "en": "The answer is 37.",
+        "ar": "The answer is 37."
+      },
+      "subcategory": {
+        "en": "Applied Math",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-018",
+      "difficulty": "medium",
+      "mode": "riddle",
+      "question": {
+        "en": "How many edges does a tree with n vertices have?",
+        "ar": "How many edges does a tree with n vertices have?"
+      },
+      "answer": {
+        "en": "n - 1.",
+        "ar": "n - 1."
+      },
+      "hint": {
+        "en": "Think theorem, paradox, invariant, or structure; a quick arithmetic move will usually be too shallow.",
+        "ar": "فكّر في نظرية أو مفارقة أو ثابت أو بنية؛ فالحساب السريع وحده غالبًا ليس كافيًا."
+      },
+      "explanation": {
+        "en": "n - 1.",
+        "ar": "n - 1."
+      },
+      "subcategory": {
+        "en": "Graph Theory",
+        "ar": "نظرية الرسوم البيانية"
+      }
+    },
+    {
+      "id": "math-019",
+      "difficulty": "medium",
+      "mode": "riddle",
+      "question": {
+        "en": "What key property does a conformal map preserve?",
+        "ar": "What key property does a conformal map preserve?"
+      },
+      "answer": {
+        "en": "Angles.",
+        "ar": "Angles."
+      },
+      "hint": {
+        "en": "This layer rewards structure and theory recognition: think named results, non-obvious reductions, and rigorous edge cases.",
+        "ar": "هذه الطبقة تكافئ التعرّف على البنية والنظرية: فكّر في نتائج مسمّاة وحالات حدّية واختزالات غير بديهية."
+      },
+      "explanation": {
+        "en": "Angles.",
+        "ar": "Angles."
+      },
+      "subcategory": {
+        "en": "Complex Analysis",
+        "ar": "التحليل العقدي"
+      }
+    },
+    {
+      "id": "math-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Is the Mandelbrot set connected or disconnected?",
+        "ar": "Is the Mandelbrot set connected or disconnected?"
+      },
+      "answer": {
+        "en": "Connected.",
+        "ar": "Connected."
+      },
+      "hint": {
+        "en": "Think theorem, paradox, invariant, or structure; a quick arithmetic move will usually be too shallow.",
+        "ar": "فكّر في نظرية أو مفارقة أو ثابت أو بنية؛ فالحساب السريع وحده غالبًا ليس كافيًا."
+      },
+      "explanation": {
+        "en": "Connected.",
+        "ar": "Connected."
+      },
+      "subcategory": {
+        "en": "Fractals & Chaos",
+        "ar": "الكسيريات والفوضى"
+      }
+    },
+    {
+      "id": "math-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "What route to chaos appears in the logistic map?",
+        "ar": "What route to chaos appears in the logistic map?"
+      },
+      "answer": {
+        "en": "Period-doubling bifurcations.",
+        "ar": "Period-doubling bifurcations."
+      },
+      "hint": {
+        "en": "Think theorem, paradox, invariant, or structure; a quick arithmetic move will usually be too shallow.",
+        "ar": "فكّر في نظرية أو مفارقة أو ثابت أو بنية؛ فالحساب السريع وحده غالبًا ليس كافيًا."
+      },
+      "explanation": {
+        "en": "Period-doubling bifurcations.",
+        "ar": "Period-doubling bifurcations."
+      },
+      "subcategory": {
+        "en": "Fractals & Chaos",
+        "ar": "الكسيريات والفوضى"
+      }
+    },
+    {
+      "id": "math-022",
+      "difficulty": "medium",
+      "question": {
+        "en": "A triangle has angles of 35° and 65°. What is the third angle?",
+        "ar": "A triangle has angles of 35° and 65°. What is the third angle?"
+      },
+      "answer": {
+        "en": "80 degrees",
+        "ar": "80 degrees"
+      },
+      "explanation": {
+        "en": "The answer is 80 degrees.",
+        "ar": "The answer is 80 degrees."
+      },
+      "subcategory": {
+        "en": "Applied Math",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-023",
+      "difficulty": "medium",
+      "question": {
+        "en": "A sequence doubles each step and starts at 5. What is the fourth term?",
+        "ar": "A sequence doubles each step and starts at 5. What is the fourth term?"
+      },
+      "answer": {
+        "en": "40",
+        "ar": "40"
+      },
+      "explanation": {
+        "en": "The answer is 40.",
+        "ar": "The answer is 40."
+      },
+      "subcategory": {
+        "en": "Applied Math",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-024",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the smallest positive integer that is divisible by both 6 and 8?",
+        "ar": "What is the smallest positive integer that is divisible by both 6 and 8?"
+      },
+      "answer": {
+        "en": "24",
+        "ar": "24"
+      },
+      "explanation": {
+        "en": "The answer is 24.",
+        "ar": "The answer is 24."
+      },
+      "subcategory": {
+        "en": "Applied Math",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-025",
+      "difficulty": "medium",
+      "question": {
+        "en": "The circumference of a circle is 31.4 cm. Using π ≈ 3.14, what is its radius?",
+        "ar": "The circumference of a circle is 31.4 cm. Using π ≈ 3.14, what is its radius?"
+      },
+      "answer": {
+        "en": "5 cm",
+        "ar": "5 cm"
+      },
+      "explanation": {
+        "en": "The answer is 5 cm.",
+        "ar": "The answer is 5 cm."
+      },
+      "subcategory": {
+        "en": "Applied Math",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-026",
+      "difficulty": "medium",
+      "question": {
+        "en": "If a shirt is discounted by 20 percent from 50 dollars, what is the sale price?",
+        "ar": "If a shirt is discounted by 20 percent from 50 dollars, what is the sale price?"
+      },
+      "answer": {
+        "en": "40 dollars",
+        "ar": "40 dollars"
+      },
+      "explanation": {
+        "en": "The answer is 40 dollars.",
+        "ar": "The answer is 40 dollars."
+      },
+      "subcategory": {
+        "en": "Applied Math",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-027",
+      "difficulty": "hard",
+      "mode": "riddle",
+      "question": {
+        "en": "Which single answer makes this clue work: I am a number. When you add 8, you get 19. What number am I?",
+        "ar": "أي جواب واحد يجعل هذا الدليل منطقيًا: أنا عدد. عندما تضيف 8 إليّ تحصل على 19. ما العدد؟؟"
+      },
+      "answer": {
+        "en": "11.",
+        "ar": "11، لأن 19 ناقص 8 يساوي 11."
+      },
+      "explanation": {
+        "en": "11 is the strongest match once the wording is read precisely.",
+        "ar": "11، لأن 19 ناقص 8 يساوي 11 هو المطابقة الأقوى عندما نقرأ الصياغة بدقة."
+      }
+    },
+    {
+      "id": "math-028",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "What is the last digit of 7^(7^7)?",
+        "ar": "ما الرقم الأخير في 7^(7^7)؟"
+      },
+      "answer": {
+        "en": "7.",
+        "ar": "3"
+      },
+      "hint": {
+        "en": "Think theorem, paradox, invariant, or structure; a quick arithmetic move will usually be too shallow.",
+        "ar": "فكّر في نظرية أو مفارقة أو ثابت أو بنية؛ فالحساب السريع وحده غالبًا ليس كافيًا."
+      },
+      "explanation": {
+        "en": "7.",
+        "ar": "7."
+      },
+      "subcategory": {
+        "en": "Number Theory",
+        "ar": "نظرية الأعداد"
+      }
+    },
+    {
+      "id": "math-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "If f(x) = 2x² - 3x + 1, what is f(3)?",
+        "ar": "If f(x) = 2x² - 3x + 1, what is f(3)?"
+      },
+      "answer": {
+        "en": "10",
+        "ar": "10"
+      },
+      "explanation": {
+        "en": "The answer is 10.",
+        "ar": "The answer is 10."
+      },
+      "subcategory": {
+        "en": "Reasoning",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "How many diagonals does a hexagon have?",
+        "ar": "كم عدد الأقطار في الشكل السداسي؟"
+      },
+      "answer": {
+        "en": "9",
+        "ar": "9"
+      },
+      "explanation": {
+        "en": "The answer is 9.",
+        "ar": "The answer is 9."
+      },
+      "subcategory": {
+        "en": "Reasoning",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-031",
+      "difficulty": "hard",
+      "mode": "riddle",
+      "question": {
+        "en": "What is the Euler characteristic of a torus?",
+        "ar": "What is the Euler characteristic of a torus?"
+      },
+      "answer": {
+        "en": "0.",
+        "ar": "0."
+      },
+      "hint": {
+        "en": "Think theorem, paradox, invariant, or structure; a quick arithmetic move will usually be too shallow.",
+        "ar": "فكّر في نظرية أو مفارقة أو ثابت أو بنية؛ فالحساب السريع وحده غالبًا ليس كافيًا."
+      },
+      "explanation": {
+        "en": "0.",
+        "ar": "0."
+      },
+      "subcategory": {
+        "en": "Topology",
+        "ar": "الطوبولوجيا"
+      }
+    },
+    {
+      "id": "math-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the least common multiple of 12, 15, and 18?",
+        "ar": "ما المضاعف المشترك الأصغر للأعداد 12 و15 و18؟"
+      },
+      "answer": {
+        "en": "180",
+        "ar": "180"
+      },
+      "explanation": {
+        "en": "The answer is 180.",
+        "ar": "The answer is 180."
+      },
+      "subcategory": {
+        "en": "Reasoning",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "A right triangle has legs of 9 and 12. What is the length of the hypotenuse?",
+        "ar": "A right triangle has legs of 9 and 12. What is the length of the hypotenuse?"
+      },
+      "answer": {
+        "en": "15",
+        "ar": "15"
+      },
+      "explanation": {
+        "en": "The answer is 15.",
+        "ar": "The answer is 15."
+      },
+      "subcategory": {
+        "en": "Reasoning",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "A password uses 3 digits with repetition allowed. How many different passwords are possible?",
+        "ar": "A password uses 3 digits with repetition allowed. How many different passwords are possible?"
+      },
+      "answer": {
+        "en": "1000",
+        "ar": "1000"
+      },
+      "explanation": {
+        "en": "The answer is 1000.",
+        "ar": "The answer is 1000."
+      },
+      "subcategory": {
+        "en": "Reasoning",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-035",
+      "difficulty": "hard",
+      "mode": "riddle",
+      "question": {
+        "en": "What is the value of the Basel sum Σ 1/n²?",
+        "ar": "What is the value of the Basel sum Σ 1/n²?"
+      },
+      "answer": {
+        "en": "pi^2 / 6.",
+        "ar": "pi^2 / 6."
+      },
+      "hint": {
+        "en": "Think theorem, paradox, invariant, or structure; a quick arithmetic move will usually be too shallow.",
+        "ar": "فكّر في نظرية أو مفارقة أو ثابت أو بنية؛ فالحساب السريع وحده غالبًا ليس كافيًا."
+      },
+      "explanation": {
+        "en": "pi^2 / 6.",
+        "ar": "pi^2 / 6."
+      },
+      "subcategory": {
+        "en": "Calculus & Analysis",
+        "ar": "التفاضل والتحليل"
+      }
+    },
+    {
+      "id": "math-036",
+      "difficulty": "hard",
+      "question": {
+        "en": "You roll two fair dice. What is the probability that the sum is 9?",
+        "ar": "You roll two fair dice. What is the probability that the sum is 9?"
+      },
+      "answer": {
+        "en": "1/9",
+        "ar": "1/9"
+      },
+      "explanation": {
+        "en": "The answer is 1/9.",
+        "ar": "The answer is 1/9."
+      },
+      "subcategory": {
+        "en": "Reasoning",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-037",
+      "difficulty": "hard",
+      "question": {
+        "en": "A classroom has 18 boys and 12 girls. What fraction of the class are girls?",
+        "ar": "A classroom has 18 boys and 12 girls. What fraction of the class are girls?"
+      },
+      "answer": {
+        "en": "2/5",
+        "ar": "2/5"
+      },
+      "explanation": {
+        "en": "The answer is 2/5.",
+        "ar": "The answer is 2/5."
+      },
+      "subcategory": {
+        "en": "Reasoning",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-038",
+      "difficulty": "hard",
+      "question": {
+        "en": "A company’s revenue rises from 120,000 to 150,000. What is the percentage increase?",
+        "ar": "A company’s revenue rises from 120,000 to 150,000. What is the percentage increase?"
+      },
+      "answer": {
+        "en": "25%",
+        "ar": "25%"
+      },
+      "explanation": {
+        "en": "The answer is 25%.",
+        "ar": "The answer is 25%."
+      },
+      "subcategory": {
+        "en": "Reasoning",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-039",
+      "difficulty": "very-advanced",
+      "mode": "riddle",
+      "question": {
+        "en": "Read every word closely. What answer still fits this clue: I am a number. When you add 5, you get 20. What number am I?",
+        "ar": "اقرأ كل كلمة بعناية. أي جواب يبقى مناسبًا لهذا الدليل: أنا عدد. عندما تضيف 5 إليّ تحصل على 20. ما العدد؟؟"
+      },
+      "answer": {
+        "en": "15.",
+        "ar": "15، لأن 20 ناقص 5 يساوي 15."
+      },
+      "explanation": {
+        "en": "15 remains the most exact answer after the clue is read closely.",
+        "ar": "15، لأن 20 ناقص 5 يساوي 15 يبقى الجواب الأدق بعد قراءة الدليل بعناية."
+      }
+    },
+    {
+      "id": "math-040",
+      "difficulty": "very-advanced",
+      "mode": "riddle",
+      "question": {
+        "en": "What curve solves the brachistochrone problem?",
+        "ar": "What curve solves the brachistochrone problem?"
+      },
+      "answer": {
+        "en": "A cycloid.",
+        "ar": "A cycloid."
+      },
+      "hint": {
+        "en": "This layer rewards structure and theory recognition: think named results, non-obvious reductions, and rigorous edge cases.",
+        "ar": "هذه الطبقة تكافئ التعرّف على البنية والنظرية: فكّر في نتائج مسمّاة وحالات حدّية واختزالات غير بديهية."
+      },
+      "explanation": {
+        "en": "A cycloid.",
+        "ar": "A cycloid."
+      },
+      "subcategory": {
+        "en": "Physics-Based Math",
+        "ar": "رياضيات مستندة إلى الفيزياء"
+      }
+    },
+    {
+      "id": "math-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What class of integers do 220 and 284 belong to?",
+        "ar": "What class of integers do 220 and 284 belong to?"
+      },
+      "answer": {
+        "en": "Amicable numbers",
+        "ar": "Amicable numbers"
+      },
+      "explanation": {
+        "en": "The answer is Amicable numbers.",
+        "ar": "The answer is Amicable numbers."
+      },
+      "subcategory": {
+        "en": "Advanced Ideas",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Kaprekar’s routine sends almost every 4-digit number to what constant?",
+        "ar": "Kaprekar’s routine sends almost every 4-digit number to what constant?"
+      },
+      "answer": {
+        "en": "6174",
+        "ar": "6174"
+      },
+      "explanation": {
+        "en": "The answer is 6174.",
+        "ar": "The answer is 6174."
+      },
+      "subcategory": {
+        "en": "Advanced Ideas",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Goldbach’s conjecture says every even integer greater than 2 can be written as what?",
+        "ar": "Goldbach’s conjecture says every even integer greater than 2 can be written as what?"
+      },
+      "answer": {
+        "en": "The sum of two primes",
+        "ar": "The sum of two primes"
+      },
+      "explanation": {
+        "en": "The answer is The sum of two primes.",
+        "ar": "The answer is The sum of two primes."
+      },
+      "subcategory": {
+        "en": "Advanced Ideas",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-044",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "What is a principal real value of i^i?",
+        "ar": "What is a principal real value of i^i?"
+      },
+      "answer": {
+        "en": "e^(-π/2).",
+        "ar": "e^(-π/2)."
+      },
+      "hint": {
+        "en": "This layer rewards structure and theory recognition: think named results, non-obvious reductions, and rigorous edge cases.",
+        "ar": "هذه الطبقة تكافئ التعرّف على البنية والنظرية: فكّر في نتائج مسمّاة وحالات حدّية واختزالات غير بديهية."
+      },
+      "explanation": {
+        "en": "e^(-π/2).",
+        "ar": "e^(-π/2)."
+      },
+      "subcategory": {
+        "en": "Complex Analysis",
+        "ar": "التحليل العقدي"
+      }
+    },
+    {
+      "id": "math-045",
+      "difficulty": "very-advanced",
+      "mode": "riddle",
+      "question": {
+        "en": "Does the sum of reciprocal primes converge?",
+        "ar": "Does the sum of reciprocal primes converge?"
+      },
+      "answer": {
+        "en": "No; it diverges.",
+        "ar": "No; it diverges."
+      },
+      "hint": {
+        "en": "This layer rewards structure and theory recognition: think named results, non-obvious reductions, and rigorous edge cases.",
+        "ar": "هذه الطبقة تكافئ التعرّف على البنية والنظرية: فكّر في نتائج مسمّاة وحالات حدّية واختزالات غير بديهية."
+      },
+      "explanation": {
+        "en": "No; it diverges.",
+        "ar": "No; it diverges."
+      },
+      "subcategory": {
+        "en": "Sequences & Series",
+        "ar": "المتتاليات والسلاسل"
+      }
+    },
+    {
+      "id": "math-046",
+      "difficulty": "very-advanced",
+      "mode": "riddle",
+      "question": {
+        "en": "How many labeled trees exist on n vertices?",
+        "ar": "How many labeled trees exist on n vertices?"
+      },
+      "answer": {
+        "en": "n^(n−2), by Cayley’s formula.",
+        "ar": "n^(n−2), by Cayley’s formula."
+      },
+      "hint": {
+        "en": "This layer rewards structure and theory recognition: think named results, non-obvious reductions, and rigorous edge cases.",
+        "ar": "هذه الطبقة تكافئ التعرّف على البنية والنظرية: فكّر في نتائج مسمّاة وحالات حدّية واختزالات غير بديهية."
+      },
+      "explanation": {
+        "en": "n^(n−2), by Cayley’s formula.",
+        "ar": "n^(n−2), by Cayley’s formula."
+      },
+      "subcategory": {
+        "en": "Combinatorics",
+        "ar": "التوافقيات"
+      }
+    },
+    {
+      "id": "math-047",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which major conjecture did Grigori Perelman solve?",
+        "ar": "Which major conjecture did Grigori Perelman solve?"
+      },
+      "answer": {
+        "en": "The Poincaré conjecture",
+        "ar": "The Poincaré conjecture"
+      },
+      "explanation": {
+        "en": "The answer is The Poincaré conjecture.",
+        "ar": "The answer is The Poincaré conjecture."
+      },
+      "subcategory": {
+        "en": "Advanced Ideas",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-048",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Fermat’s Last Theorem says x^n + y^n = z^n has no nonzero integer solutions for what values of n?",
+        "ar": "Fermat’s Last Theorem says x^n + y^n = z^n has no nonzero integer solutions for what values of n?"
+      },
+      "answer": {
+        "en": "For integers n greater than 2",
+        "ar": "For integers n greater than 2"
+      },
+      "explanation": {
+        "en": "The answer is For integers n greater than 2.",
+        "ar": "The answer is For integers n greater than 2."
+      },
+      "subcategory": {
+        "en": "Advanced Ideas",
+        "ar": ""
+      }
+    },
+    {
+      "id": "math-049",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "What is hashing conceptually?",
+        "ar": "What is hashing conceptually?"
+      },
+      "answer": {
+        "en": "A map from data to fixed-size codes for fast lookup.",
+        "ar": "A map from data to fixed-size codes for fast lookup."
+      },
+      "hint": {
+        "en": "This layer rewards structure and theory recognition: think named results, non-obvious reductions, and rigorous edge cases.",
+        "ar": "هذه الطبقة تكافئ التعرّف على البنية والنظرية: فكّر في نتائج مسمّاة وحالات حدّية واختزالات غير بديهية."
+      },
+      "explanation": {
+        "en": "A map from data to fixed-size codes for fast lookup.",
+        "ar": "A map from data to fixed-size codes for fast lookup."
+      },
+      "subcategory": {
+        "en": "Discrete Math & Algorithms",
+        "ar": "الرياضيات المتقطعة والخوارزميات"
+      }
+    },
+    {
+      "id": "math-050",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What does Simpson’s paradox show?",
+        "ar": "What does Simpson’s paradox show?"
+      },
+      "answer": {
+        "en": "A trend in several groups can reverse when the groups are combined",
+        "ar": "A trend in several groups can reverse when the groups are combined"
+      },
+      "explanation": {
+        "en": "The answer is A trend in several groups can reverse when the groups are combined.",
+        "ar": "The answer is A trend in several groups can reverse when the groups are combined."
+      },
+      "subcategory": {
+        "en": "Advanced Ideas",
+        "ar": ""
+      }
+    }
+  ]
+}

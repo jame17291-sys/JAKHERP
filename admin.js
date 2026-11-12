@@ -182,6 +182,35 @@
       switchLanguage: "Switch language",
       refreshComplete: "Console refreshed.",
       privacyShort: "Contact data is restricted to owners.",
+      analytics: "Analytics",
+      trafficInsights: "Traffic & engagement",
+      analyticsHeading: "How JAKH is performing.",
+      analyticsLead: "Pageviews, visitor trends, and time-on-page from consented analytics data.",
+      dateRange: "Date range",
+      last7Days: "Last 7 days",
+      last30Days: "Last 30 days",
+      last90Days: "Last 90 days",
+      refreshAnalytics: "Refresh",
+      dailyTraffic: "Daily traffic",
+      viewsOverTime: "Views over time",
+      topPages: "Top pages",
+      topPagesHint: "Most visited pages in the selected period",
+      growthSignals: "Growth signals",
+      growthSignalsHint: "New registrations and returning visitors",
+      pageviews: "Pageviews",
+      uniqueVisitors: "Unique visitors",
+      totalTimeSpent: "Time on site",
+      avgTimePerView: "Avg. time per view",
+      inPeriod: "in the selected period",
+      consented: "from opted-in accounts",
+      noAnalyticsData: "No analytics data for this period yet.",
+      noTopPages: "No page data for this period.",
+      viewsLabel: "views",
+      timeLabel: "time",
+      registrationsSignal: "new registrations",
+      activeAccountsSignal: "returning visitors",
+      registrationsNote: "Accounts created in this period",
+      activeAccountsNote: "Accounts that signed in during this period",
     },
     ar: {
       skipToMain: "انتقل إلى المحتوى الرئيسي",
@@ -356,6 +385,35 @@
       switchLanguage: "تغيير اللغة",
       refreshComplete: "تم تحديث اللوحة.",
       privacyShort: "بيانات التواصل مقيدة للمالكين.",
+      analytics: "التحليلات",
+      trafficInsights: "حركة المرور والتفاعل",
+      analyticsHeading: "أداء منصة JAKH.",
+      analyticsLead: "المشاهدات، سلوك الزوار، ووقت التصفح المستند إلى البيانات المصرح بها.",
+      dateRange: "النطاق الزمني",
+      last7Days: "آخر 7 أيام",
+      last30Days: "آخر 30 يوماً",
+      last90Days: "آخر 90 يوماً",
+      refreshAnalytics: "تحديث",
+      dailyTraffic: "حركة المرور اليومية",
+      viewsOverTime: "المشاهدات عبر الوقت",
+      topPages: "الصفحات الأكثر زيارة",
+      topPagesHint: "الصفحات الأكثر تصفحاً خلال الفترة المحددة",
+      growthSignals: "مؤشرات النمو",
+      growthSignalsHint: "التسجيلات الجديدة والزوار المتكررون",
+      pageviews: "مشاهدات الصفحات",
+      uniqueVisitors: "الزوار الفريدون",
+      totalTimeSpent: "الوقت الإجمالي",
+      avgTimePerView: "متوسط وقت الزيارة",
+      inPeriod: "خلال الفترة المحددة",
+      consented: "من الحسابات الموافقة",
+      noAnalyticsData: "لا توجد بيانات تحليلات لهذه الفترة بعد.",
+      noTopPages: "لا توجد بيانات صفحات لهذه الفترة.",
+      viewsLabel: "مشاهدة",
+      timeLabel: "الوقت",
+      registrationsSignal: "تسجيلات جديدة",
+      activeAccountsSignal: "زوار متكررون",
+      registrationsNote: "حسابات تم إنشاؤها خلال هذه الفترة",
+      activeAccountsNote: "حسابات سجلت الدخول خلال هذه الفترة",
     },
   };
 
@@ -366,6 +424,7 @@
     health: null,
     security: null,
     audit: null,
+    analytics: null,
     activeTab: "overview",
     gateMode: "checking",
     people: { items: [], nextOffset: null, canViewEmail: false },
@@ -482,6 +541,7 @@
     if (state.feedback.items.length) renderFeedback();
     if (state.audit) renderAudit();
     if (state.security) renderSecurity();
+    if (state.analytics) renderAnalytics(state.analytics);
     if (state.actionReview) renderActionReview();
   }
 
@@ -620,6 +680,80 @@
     els.healthMessage.textContent = isHealthy
       ? t("healthReady", { schema: health.schema || "—" })
       : t("healthUnavailable");
+  }
+
+  function formatSeconds(sec) {
+    const s = Math.round(Number(sec) || 0);
+    if (s < 60) return `${s}s`;
+    const m = Math.floor(s / 60);
+    const remS = s % 60;
+    if (m < 60) return remS > 0 ? `${m}m ${remS}s` : `${m}m`;
+    const h = Math.floor(m / 60);
+    const remM = m % 60;
+    return remM > 0 ? `${h}h ${remM}m` : `${h}h`;
+  }
+
+  function metricDisplay(label, displayValue, note) {
+    return `<article class="metric-card"><span>${escapeHtml(label)}</span><strong>${escapeHtml(displayValue)}</strong><span class="metric-note">${escapeHtml(note)}</span></article>`;
+  }
+
+  function renderAnalytics(data) {
+    const avgTime = data.pageviews > 0 ? formatSeconds(data.totalTimeSpent / data.pageviews) : "0s";
+    els.analyticsMetricGrid.innerHTML = [
+      metricDisplay(t("pageviews"), numberFormat(data.pageviews), t("inPeriod")),
+      metricDisplay(t("uniqueVisitors"), numberFormat(data.uniqueVisitors), t("consented")),
+      metricDisplay(t("totalTimeSpent"), formatSeconds(data.totalTimeSpent), t("inPeriod")),
+      metricDisplay(t("avgTimePerView"), avgTime, t("inPeriod")),
+    ].join("");
+
+    if (!data.dailyTrend || !data.dailyTrend.length) {
+      els.dailyChart.innerHTML = `<div class="empty-state" style="width: 100%;">${escapeHtml(t("noAnalyticsData"))}</div>`;
+    } else {
+      const maxViews = Math.max(...data.dailyTrend.map((d) => d.views), 1);
+      els.dailyChart.innerHTML = data.dailyTrend.map((d) => {
+        const height = Math.max(Math.round((d.views / maxViews) * 100), 4);
+        const label = d.date ? d.date.slice(5) : "";
+        const title = `${escapeHtml(d.date)}: ${numberFormat(d.views)} ${escapeHtml(t("viewsLabel"))}, ${numberFormat(d.visitors)} ${escapeHtml(t("uniqueVisitors"))}`;
+        return `<div class="chart-bar-wrap" title="${title}">
+          <div class="chart-bar" style="height: ${height}%;"></div>
+          <span class="chart-bar-label">${escapeHtml(label)}</span>
+        </div>`;
+      }).join("");
+    }
+
+    if (!data.topPages || !data.topPages.length) {
+      els.topPages.innerHTML = `<div class="empty-state">${escapeHtml(t("noTopPages"))}</div>`;
+    } else {
+      els.topPages.innerHTML = data.topPages.map((page) => {
+        const title = page.page_slug || "home";
+        return `<div class="top-page-item">
+          <span class="top-page-name" title="${escapeHtml(title)}">${escapeHtml(title)}</span>
+          <div class="top-page-stats">
+            <div class="top-page-stat">
+              <strong>${escapeHtml(numberFormat(page.total_visits))}</strong>
+              <span>${escapeHtml(t("viewsLabel"))}</span>
+            </div>
+            <div class="top-page-stat">
+              <strong>${escapeHtml(formatSeconds(page.total_time_spent))}</strong>
+              <span>${escapeHtml(t("timeLabel"))}</span>
+            </div>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    els.growthSignals.innerHTML = `
+      <div class="growth-signal-card">
+        <strong>${escapeHtml(numberFormat(data.registrations))}</strong>
+        <span>${escapeHtml(t("registrationsSignal"))}</span>
+        <div class="signal-note">${escapeHtml(t("registrationsNote"))}</div>
+      </div>
+      <div class="growth-signal-card">
+        <strong>${escapeHtml(numberFormat(data.activeAccounts))}</strong>
+        <span>${escapeHtml(t("activeAccountsSignal"))}</span>
+        <div class="signal-note">${escapeHtml(t("activeAccountsNote"))}</div>
+      </div>
+    `;
   }
 
   function personActionMarkup(user) {
@@ -791,8 +925,18 @@
     return data;
   }
 
+  async function loadAnalyticsData(days) {
+    const d = days || els.analyticsDays?.value || 30;
+    els.dailyChart.innerHTML = `<div class="loading-state">${escapeHtml(t("loading"))}</div>`;
+    const data = await api(`/admin/analytics?days=${encodeURIComponent(d)}`);
+    state.analytics = data;
+    renderAnalytics(data);
+    return data;
+  }
+
   async function refreshVisible(showMessage = false) {
     const tasks = [loadOverview(), loadHealth(), loadSecurity()];
+    if (state.activeTab === "analytics") tasks.push(loadAnalyticsData());
     if (state.activeTab === "people") tasks.push(loadPeople(true));
     if (state.activeTab === "feedback") tasks.push(loadFeedback(true));
     if (state.activeTab === "audit" && state.me?.role === "OWNER") tasks.push(loadAudit());
@@ -849,6 +993,7 @@
       if (active && moveFocus) button.focus();
     });
     $$("[data-panel]").forEach((panel) => { panel.hidden = panel.dataset.panel !== tab; });
+    if (tab === "analytics" && !state.analytics) void loadAnalyticsData().catch(handleActionError);
     if (tab === "people" && !state.people.items.length) void loadPeople(true).catch(handleActionError);
     if (tab === "feedback" && !state.feedback.items.length) void loadFeedback(true).catch(handleActionError);
     if (tab === "audit" && !state.audit) void loadAudit().catch(handleActionError);
@@ -1162,6 +1307,8 @@
     els.feedbackFilterButton.addEventListener("click", () => void loadFeedback(true).catch(handleActionError));
     els.loadMoreFeedback.addEventListener("click", () => void loadFeedback(false).catch(handleActionError));
     els.reloadAudit.addEventListener("click", () => void loadAudit().catch(handleActionError));
+    els.analyticsDays?.addEventListener("change", () => void loadAnalyticsData(els.analyticsDays.value).catch(handleActionError));
+    els.refreshAnalytics?.addEventListener("click", () => void loadAnalyticsData().catch(handleActionError));
     els.reauthenticateButton.addEventListener("click", () => void requestStepUp(true));
     els.revokeSessionsButton.addEventListener("click", () => void revokeSessions(els.revokeSessionsButton));
     els.reauthForm.addEventListener("submit", reauthenticate);
@@ -1185,6 +1332,7 @@
       "actionQueue", "recentUsers", "recentSuggestions", "peopleSearch", "peopleRole", "peopleStatus", "peopleSearchButton",
       "peoplePrivacyNotice", "peopleResults", "loadMorePeople", "feedbackStatus", "feedbackFilterButton", "feedbackResults", "loadMoreFeedback",
       "reloadAudit", "auditResults", "stepUpPill", "stepUpMessage", "reauthenticateButton", "revokeSessionsButton",
+      "analyticsMetricGrid", "analyticsDays", "refreshAnalytics", "dailyChart", "topPages", "growthSignals",
       "reauthDialog", "reauthForm", "reauthPassword", "reauthError", "reauthSubmit", "reauthCancel", "toastRegion",
       "actionReviewDialog", "actionReviewForm", "actionReviewAction", "actionReviewTarget", "actionReviewImpact", "actionReviewReason",
       "actionReviewTypedConfirmationWrap", "actionReviewTypedLead", "actionReviewTypedConfirmation", "actionReviewTypedError",

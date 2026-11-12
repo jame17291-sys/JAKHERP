@@ -4,1213 +4,881 @@
   <url>
     <loc>https://jakh.net/</loc>
     <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/mind-lab</loc>
+    <loc>https://jakh.net/daily.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/daily.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/daily.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/daily.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/mind-lab.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/mind-lab.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/mind-lab.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/mind-lab.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/play.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/play.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/play.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/play.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/backgammon.html</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/backgammon.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/backgammon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/backgammon.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/collections</loc>
+    <loc>https://jakh.net/catan.html</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/catan.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/catan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/catan.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/play</loc>
+    <loc>https://jakh.net/chess.html</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/chess.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/chess.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/chess.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/about</loc>
+    <loc>https://jakh.net/codenames.html</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.60</priority>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/codenames.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/codenames.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/codenames.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/privacy</loc>
+    <loc>https://jakh.net/crossword.html</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.60</priority>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/crossword.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/crossword.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/crossword.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/chess</loc>
+    <loc>https://jakh.net/go.html</loc>
     <lastmod>2026-08-01</lastmod>
     <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/go.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/go.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/go.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/mastermind.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/mastermind.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/mastermind.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/mastermind.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/about.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/about.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/about.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/ancient-civilizations.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/ancient-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ancient-civilizations.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/ancient-civilizations.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/animal-kingdom.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/animal-kingdom.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/animal-kingdom.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/animal-kingdom.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/anime.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/anime.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/anime.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/anime.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/arabic-wordle.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/arabic-wordle.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/arabic-wordle.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/arabic-wordle.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/architecture-and-landmarks.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/architecture-and-landmarks.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/architecture-and-landmarks.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/architecture-and-landmarks.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/art-and-painters.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/art-and-painters.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/art-and-painters.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/art-and-painters.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/automotive.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/automotive.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/automotive.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/automotive.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/ayam-tayebeen.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/ayam-tayebeen.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ayam-tayebeen.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/ayam-tayebeen.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/biology.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/biology.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/biology.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/biology.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/books-and-quotes.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/books-and-quotes.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/books-and-quotes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/books-and-quotes.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/business-and-management.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/business-and-management.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/business-and-management.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/business-and-management.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/chemistry.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/chemistry.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/chemistry.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/chemistry.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/cinema-and-film-history.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/cinema-and-film-history.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/cinema-and-film-history.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/cinema-and-film-history.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/civil-engineering.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/civil-engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/civil-engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/civil-engineering.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/classic-riddles.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/classic-riddles.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/classic-riddles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/classic-riddles.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/coding-and-design.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/coding-and-design.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/coding-and-design.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/coding-and-design.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/collections.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/collections.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/collections.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/collections.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/currencies.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/currencies.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/currencies.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/currencies.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/diplomacy.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/diplomacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/diplomacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/diplomacy.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/economics-and-finance.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/economics-and-finance.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/economics-and-finance.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/economics-and-finance.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/electrical-engineering.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/electrical-engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/electrical-engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/electrical-engineering.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/environment-and-ecology.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/environment-and-ecology.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/environment-and-ecology.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/environment-and-ecology.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/fictional-worlds.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/fictional-worlds.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/fictional-worlds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/fictional-worlds.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/flag-questions.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/flag-questions.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/flag-questions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/flag-questions.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/food-and-cuisines.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/food-and-cuisines.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/food-and-cuisines.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/food-and-cuisines.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/football.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/football.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/football.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/football.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/future-tech-and-energy.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/future-tech-and-energy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/future-tech-and-energy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/future-tech-and-energy.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/game.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/game.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/game.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/game.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/geography.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/geography.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/geography.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/geography.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/geology.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/geology.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/geology.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/geology.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/hanabi.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/hanabi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/hanabi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/hanabi.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/history.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/history.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/history.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/history.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/infrastructure-systems.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/infrastructure-systems.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/infrastructure-systems.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/infrastructure-systems.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/inventions-and-minds.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/inventions-and-minds.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/inventions-and-minds.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/inventions-and-minds.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/iq-test.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/iq-test.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/iq-test.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/iq-test.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/journal.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/journal.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/journal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/journal.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/kids-riddles.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/kids-riddles.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/kids-riddles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/kids-riddles.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/law-middle-east.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/law-middle-east.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/law-middle-east.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/law-middle-east.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/linguistics.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/linguistics.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/linguistics.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/linguistics.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/logic-puzzles.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/logic-puzzles.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/logic-puzzles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/logic-puzzles.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/math.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/math.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/math.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/math.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/mechanical-engineering.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/mechanical-engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/mechanical-engineering.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/mechanical-engineering.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/medical-questions.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/medical-questions.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/medical-questions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/medical-questions.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/middle-east-history.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/middle-east-history.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/middle-east-history.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/middle-east-history.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/music-and-performing-arts.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/music-and-performing-arts.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/music-and-performing-arts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/music-and-performing-arts.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/mythology-legends.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/mythology-legends.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/mythology-legends.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/mythology-legends.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/pharmacy.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/pharmacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/pharmacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/pharmacy.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/philosophy.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/philosophy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/philosophy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/philosophy.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/physical-and-life-sciences.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/physical-and-life-sciences.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/physical-and-life-sciences.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/physical-and-life-sciences.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/pop-culture.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/pop-culture.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/pop-culture.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/pop-culture.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/psychology.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/psychology.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/psychology.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/psychology.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/relationship-questions.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/relationship-questions.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/relationship-questions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/relationship-questions.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/reversi.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/reversi.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/reversi.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/reversi.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/science.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/science.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/science.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/science.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/set.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/set.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/set.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/set.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/site-map.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/site-map.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/site-map.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/site-map.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/social-sciences.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/social-sciences.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/social-sciences.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/social-sciences.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/software-and-computing.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/software-and-computing.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/software-and-computing.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/software-and-computing.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/space-and-astrology.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/space-and-astrology.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/space-and-astrology.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/space-and-astrology.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/story-mysteries.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/story-mysteries.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/story-mysteries.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/story-mysteries.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/superheroes.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/superheroes.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/superheroes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/superheroes.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/survival.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/survival.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/survival.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/survival.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/tech-retro.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/tech-retro.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/tech-retro.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/tech-retro.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/topic.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/topic.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/topic.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/topic.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/true-crime.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/true-crime.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/true-crime.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/true-crime.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/tv-shows-trivia.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/tv-shows-trivia.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/tv-shows-trivia.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/tv-shows-trivia.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/word-games.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/word-games.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/word-games.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/word-games.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/world-habits-and-etiquette.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/world-habits-and-etiquette.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/world-habits-and-etiquette.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/world-habits-and-etiquette.html"/>
+  </url>
+
+  <url>
+    <loc>https://jakh.net/journal/arabic-riddles-for-kids.html</loc>
+    <lastmod>2026-08-01</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/journal/arabic-riddles-for-kids.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/journal/arabic-riddles-for-kids.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/journal/arabic-riddles-for-kids.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/mastermind</loc>
+    <loc>https://jakh.net/journal/family-brain-teasers.html</loc>
     <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/journal/family-brain-teasers.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/journal/family-brain-teasers.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/journal/family-brain-teasers.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/go</loc>
+    <loc>https://jakh.net/journal/free-iq-test-questions.html</loc>
     <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/journal/free-iq-test-questions.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/journal/free-iq-test-questions.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/journal/free-iq-test-questions.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/reversi</loc>
+    <loc>https://jakh.net/journal/hardest-logic-riddles.html</loc>
     <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/journal/hardest-logic-riddles.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/journal/hardest-logic-riddles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/journal/hardest-logic-riddles.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/codenames</loc>
+    <loc>https://jakh.net/journal/lateral-thinking-guide.html</loc>
     <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
+    <changefreq>monthly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/journal/lateral-thinking-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/journal/lateral-thinking-guide.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/journal/lateral-thinking-guide.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/catan</loc>
+    <loc>https://jakh.net/contact.html</loc>
     <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/contact.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/backgammon</loc>
+    <loc>https://jakh.net/privacy.html</loc>
     <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/privacy.html"/>
   </url>
+
   <url>
-    <loc>https://jakh.net/set</loc>
+    <loc>https://jakh.net/terms.html</loc>
     <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/terms.html"/>
   </url>
-  <url>
-    <loc>https://jakh.net/hanabi</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://jakh.net/diplomacy</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.75</priority>
-  </url>
-  <url>
-    <loc>https://jakh.net/currencies</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/currencies"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/currencies/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/currencies"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/currencies/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/currencies"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/currencies/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/currencies"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/linguistics</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/linguistics"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/linguistics/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/linguistics"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/linguistics/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/linguistics"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/linguistics/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/linguistics"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/tech-retro</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/tech-retro"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/tech-retro/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/tech-retro"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/tech-retro/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/tech-retro"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/tech-retro/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/tech-retro"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/automotive</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/automotive"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/automotive/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/automotive"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/automotive/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/automotive"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/automotive/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/automotive"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/survival</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/survival"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/survival/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/survival"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/survival/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/survival"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/survival/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/survival"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/fictional-worlds</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/fictional-worlds"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/fictional-worlds/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/fictional-worlds"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/fictional-worlds/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/fictional-worlds"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/fictional-worlds/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/fictional-worlds"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/superheroes</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/superheroes"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/superheroes/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/superheroes"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/superheroes/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/superheroes"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/superheroes/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/superheroes"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/pop-culture</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/pop-culture"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/pop-culture/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/pop-culture"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/pop-culture/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/pop-culture"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/pop-culture/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/pop-culture"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/true-crime</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/true-crime"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/true-crime/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/true-crime"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/true-crime/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/true-crime"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/true-crime/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/true-crime"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/mythology-legends</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/mythology-legends"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/mythology-legends/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/mythology-legends"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/mythology-legends/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/mythology-legends"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/mythology-legends/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/mythology-legends"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/art-and-painters</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/art-and-painters"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/art-and-painters/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/art-and-painters"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/art-and-painters/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/art-and-painters"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/art-and-painters/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/art-and-painters"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/biology</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/biology"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/biology/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/biology"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/biology/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/biology"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/biology/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/biology"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/books-and-quotes</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/books-and-quotes"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/books-and-quotes/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/books-and-quotes"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/books-and-quotes/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/books-and-quotes"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/books-and-quotes/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/books-and-quotes"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/business-and-management</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/business-and-management"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/business-and-management/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/business-and-management"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/business-and-management/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/business-and-management"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/business-and-management/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/business-and-management"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/chemistry</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/chemistry"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/chemistry/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/chemistry"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/chemistry/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/chemistry"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/chemistry/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/chemistry"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/civil-engineering</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/civil-engineering"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/civil-engineering/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/civil-engineering"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/civil-engineering/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/civil-engineering"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/civil-engineering/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/civil-engineering"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/classic-riddles</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/classic-riddles"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/classic-riddles/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/classic-riddles"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/classic-riddles/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/classic-riddles"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/classic-riddles/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/classic-riddles"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/logic-puzzles</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/logic-puzzles"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/logic-puzzles/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/logic-puzzles"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/logic-puzzles/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/logic-puzzles"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/logic-puzzles/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/logic-puzzles"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/coding-and-design</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/coding-and-design"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/coding-and-design/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/coding-and-design"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/coding-and-design/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/coding-and-design"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/coding-and-design/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/coding-and-design"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/electrical-engineering</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/electrical-engineering"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/electrical-engineering/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/electrical-engineering"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/electrical-engineering/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/electrical-engineering"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/electrical-engineering/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/electrical-engineering"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/flag-questions</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/flag-questions"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/flag-questions/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/flag-questions"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/flag-questions/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/flag-questions"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/flag-questions/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/flag-questions"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/football</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/football"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/football/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/football"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/football/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/football"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/football/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/football"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/geography</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/geography"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/geography/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/geography"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/geography/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/geography"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/geography/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/geography"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/geology</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/geology"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/geology/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/geology"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/geology/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/geology"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/geology/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/geology"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/history</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/history"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/history/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/history"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/history/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/history"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/history/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/history"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/infrastructure-systems</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/infrastructure-systems"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/infrastructure-systems/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/infrastructure-systems"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/infrastructure-systems/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/infrastructure-systems"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/infrastructure-systems/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/infrastructure-systems"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/kids-riddles</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/kids-riddles"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/kids-riddles/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/kids-riddles"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/kids-riddles/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/kids-riddles"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/kids-riddles/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/kids-riddles"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/law-middle-east</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/law-middle-east"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/law-middle-east/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/law-middle-east"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/law-middle-east/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/law-middle-east"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/law-middle-east/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/law-middle-east"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/math</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/math"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/math/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/math"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/math/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/math"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/math/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/math"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/mechanical-engineering</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/mechanical-engineering"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/mechanical-engineering/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/mechanical-engineering"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/mechanical-engineering/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/mechanical-engineering"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/mechanical-engineering/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/mechanical-engineering"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/medical-questions</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/medical-questions"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/medical-questions/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/medical-questions"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/medical-questions/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/medical-questions"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/medical-questions/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/medical-questions"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/middle-east-history</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/middle-east-history"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/middle-east-history/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/middle-east-history"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/middle-east-history/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/middle-east-history"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/middle-east-history/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/middle-east-history"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/pharmacy</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/pharmacy"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/pharmacy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/pharmacy"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/pharmacy/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/pharmacy"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/pharmacy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/pharmacy"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/philosophy</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/philosophy"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/philosophy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/philosophy"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/philosophy/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/philosophy"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/philosophy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/philosophy"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/physical-and-life-sciences</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/physical-and-life-sciences"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/physical-and-life-sciences/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/physical-and-life-sciences"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/physical-and-life-sciences/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/physical-and-life-sciences"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/physical-and-life-sciences/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/physical-and-life-sciences"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/psychology</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/psychology"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/psychology/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/psychology"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/psychology/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/psychology"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/psychology/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/psychology"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/relationship-questions</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/relationship-questions"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/relationship-questions/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/relationship-questions"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/relationship-questions/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/relationship-questions"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/relationship-questions/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/relationship-questions"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/science</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/science"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/science/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/science"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/science/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/science"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/science/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/science"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/social-sciences</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/social-sciences"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/social-sciences/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/social-sciences"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/social-sciences/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/social-sciences"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/social-sciences/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/social-sciences"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/software-and-computing</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/software-and-computing"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/software-and-computing/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/software-and-computing"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/software-and-computing/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/software-and-computing"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/software-and-computing/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/software-and-computing"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/space-and-astrology</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/space-and-astrology"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/space-and-astrology/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/space-and-astrology"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/space-and-astrology/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/space-and-astrology"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/space-and-astrology/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/space-and-astrology"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/story-mysteries</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/story-mysteries"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/story-mysteries/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/story-mysteries"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/story-mysteries/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/story-mysteries"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/story-mysteries/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/story-mysteries"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/tv-shows-trivia</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/tv-shows-trivia"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/tv-shows-trivia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/tv-shows-trivia"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/tv-shows-trivia/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/tv-shows-trivia"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/tv-shows-trivia/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/tv-shows-trivia"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/world-habits-and-etiquette</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/world-habits-and-etiquette"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/world-habits-and-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/world-habits-and-etiquette"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/world-habits-and-etiquette/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/world-habits-and-etiquette"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/world-habits-and-etiquette/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/world-habits-and-etiquette"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/environment-and-ecology</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/environment-and-ecology"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/environment-and-ecology/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/environment-and-ecology"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/environment-and-ecology/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/environment-and-ecology"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/environment-and-ecology/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/environment-and-ecology"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ancient-civilizations</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/ancient-civilizations"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/ancient-civilizations/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/ancient-civilizations"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/ancient-civilizations/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/ancient-civilizations"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/ancient-civilizations/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/ancient-civilizations"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/inventions-and-minds</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/inventions-and-minds"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/inventions-and-minds/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/inventions-and-minds"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/inventions-and-minds/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/inventions-and-minds"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/inventions-and-minds/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/inventions-and-minds"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/animal-kingdom</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/animal-kingdom"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/animal-kingdom/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/animal-kingdom"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/animal-kingdom/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/animal-kingdom"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/animal-kingdom/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/animal-kingdom"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/economics-and-finance</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/economics-and-finance"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/economics-and-finance/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/economics-and-finance"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/economics-and-finance/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/economics-and-finance"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/economics-and-finance/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/economics-and-finance"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/architecture-and-landmarks</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/architecture-and-landmarks"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/architecture-and-landmarks/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/architecture-and-landmarks"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/architecture-and-landmarks/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/architecture-and-landmarks"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/architecture-and-landmarks/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/architecture-and-landmarks"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/music-and-performing-arts</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/music-and-performing-arts"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/music-and-performing-arts/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/music-and-performing-arts"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/music-and-performing-arts/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/music-and-performing-arts"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/music-and-performing-arts/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/music-and-performing-arts"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/food-and-cuisines</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/food-and-cuisines"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/food-and-cuisines/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/food-and-cuisines"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/food-and-cuisines/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/food-and-cuisines"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/food-and-cuisines/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/food-and-cuisines"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/cinema-and-film-history</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/cinema-and-film-history"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/cinema-and-film-history/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/cinema-and-film-history"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/cinema-and-film-history/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/cinema-and-film-history"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/cinema-and-film-history/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/cinema-and-film-history"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/future-tech-and-energy</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/future-tech-and-energy"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/future-tech-and-energy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/future-tech-and-energy"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/future-tech-and-energy/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/future-tech-and-energy"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/future-tech-and-energy/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/future-tech-and-energy"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/anime</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/anime"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/anime/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/anime"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/anime/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/anime"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/anime/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/anime"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ayam-tayebeen</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/ayam-tayebeen"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/ayam-tayebeen/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/ayam-tayebeen"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/topics/ayam-tayebeen/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/ayam-tayebeen"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/topics/ayam-tayebeen/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/ayam-tayebeen"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/en/riddles-with-answers/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/riddles-with-answers/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/alghaz-ma-alhal/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/riddles-with-answers/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/alghaz-ma-alhal/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/riddles-with-answers/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/alghaz-ma-alhal/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/riddles-with-answers/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/en/kids-riddles-with-answers/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/kids-riddles-with-answers/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/alghaz-lil-atfal-ma-alhal/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/kids-riddles-with-answers/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/alghaz-lil-atfal-ma-alhal/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/kids-riddles-with-answers/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/alghaz-lil-atfal-ma-alhal/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/kids-riddles-with-answers/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/en/logic-puzzles-with-answers/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/logic-puzzles-with-answers/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/alghaz-mantiqiyya-ma-alhal/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/logic-puzzles-with-answers/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/alghaz-mantiqiyya-ma-alhal/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/logic-puzzles-with-answers/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/alghaz-mantiqiyya-ma-alhal/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/logic-puzzles-with-answers/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/en/general-knowledge-quiz-questions/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/general-knowledge-quiz-questions/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/asila-amma-wa-ajwiba/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/general-knowledge-quiz-questions/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/asila-amma-wa-ajwiba/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/general-knowledge-quiz-questions/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/asila-amma-wa-ajwiba/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/general-knowledge-quiz-questions/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/en/spacetoon-quiz/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/spacetoon-quiz/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/ikhtibar-spacetoon/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/spacetoon-quiz/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/ikhtibar-spacetoon/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/spacetoon-quiz/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/ikhtibar-spacetoon/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/spacetoon-quiz/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/en/football-rules-quiz/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/football-rules-quiz/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/ikhtibar-qawanin-korat-alqadam/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/football-rules-quiz/"/>
-  </url>
-  <url>
-    <loc>https://jakh.net/ar/ikhtibar-qawanin-korat-alqadam/</loc>
-    <lastmod>2026-08-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.90</priority>
-    <xhtml:link rel="alternate" hreflang="en" href="https://jakh.net/en/football-rules-quiz/"/>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://jakh.net/ar/ikhtibar-qawanin-korat-alqadam/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://jakh.net/en/football-rules-quiz/"/>
-  </url>
+
 </urlset>

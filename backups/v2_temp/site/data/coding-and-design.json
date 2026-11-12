@@ -1,0 +1,1079 @@
+{
+  "slug": "coding-and-design",
+  "title": {
+    "en": "Coding and Design",
+    "ar": "البرمجة والتصميم"
+  },
+  "description": {
+    "en": "A mixed page for programming, software concepts, interface structure, and practical design language.",
+    "ar": "صفحة تجمع بين البرمجة ومفاهيم البرمجيات وبنية الواجهات ولغة التصميم العملية."
+  },
+  "cluster": {
+    "en": "Engineering",
+    "ar": "هندسة"
+  },
+  "cluster_key": "engineering",
+  "emoji": "💻",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 13,
+    "hard": 12,
+    "very-advanced": 12
+  },
+  "subcategories": [
+    {
+      "en": "Coding Fundamentals",
+      "ar": "أساسيات البرمجة"
+    },
+    {
+      "en": "Visual Design",
+      "ar": "التصميم البصري"
+    },
+    {
+      "en": "UX Planning",
+      "ar": "تخطيط تجربة المستخدم"
+    },
+    {
+      "en": "Inclusive Design",
+      "ar": "التصميم الشامل"
+    }
+  ],
+  "cards": [
+    {
+      "id": "coding-and-design-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call computing resources delivered over the internet?",
+        "ar": "ما المصطلح الذي نطلقه على موارد حوسبة تُقدم عبر الإنترنت؟؟"
+      },
+      "answer": {
+        "en": "Cloud Server.",
+        "ar": "خادم سحابي يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Cloud Server is the best match for the clue.",
+        "ar": "خادم سحابي يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "coding-and-design-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a low-detail layout used to plan screen structure?",
+        "ar": "ما المصطلح الذي نطلقه على مخطط منخفض التفاصيل يُستخدم لتخطيط بنية الشاشة. ما مفهوم في البرمجة أو التصميم الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Wireframe.",
+        "ar": "هيكل أولي أدق هنا من إدارة الإصدارات."
+      },
+      "explanation": {
+        "en": "Wireframe is a low-detail layout used to plan screen structure.",
+        "ar": "هيكل أولي أدق هنا من إدارة الإصدارات هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "coding-and-design-003",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a system for tracking changes in code over time?",
+        "ar": "ما المصطلح الذي يعني نظام يتتبع تغييرات الكود عبر الزمن؟"
+      },
+      "answer": {
+        "en": "Version Control",
+        "ar": "إدارة الإصدارات هو ما يصمد بعد مقارنته بـ الطباعة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Version Control.",
+        "ar": "يشير الدليل بشكل مباشر إلى إدارة الإصدارات هو ما يصمد بعد مقارنته بـ الطباعة."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a method of protecting information by transforming it?",
+        "ar": "ما المصطلح الذي نطلقه على طريقة لحماية المعلومات عبر تحويلها؟؟"
+      },
+      "answer": {
+        "en": "Encryption.",
+        "ar": "تشفير."
+      },
+      "explanation": {
+        "en": "Encryption is a method of protecting information by transforming it.",
+        "ar": "تشفير هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "coding-and-design-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call an interactive draft used to test how a design behaves?",
+        "ar": "ما المصطلح الذي نطلقه على مسودة تفاعلية تُستخدم لاختبار كيفية عمل التصميم؟؟"
+      },
+      "answer": {
+        "en": "Prototype.",
+        "ar": "نموذج تفاعلي يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Prototype is an interactive draft used to test how a design behaves.",
+        "ar": "نموذج تفاعلي يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "coding-and-design-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the visual choice and arrangement of letterforms in design?",
+        "ar": "ما المصطلح الذي نطلقه على اختيار الحروف وترتيبها بصريًا في التصميم. ما أدق مفهوم في البرمجة أو التصميم هنا؟؟"
+      },
+      "answer": {
+        "en": "Typography.",
+        "ar": "الطباعة أدق هنا من ذاكرة مؤقتة."
+      },
+      "explanation": {
+        "en": "Typography is the visual choice and arrangement of letterforms in design.",
+        "ar": "الطباعة أدق هنا من ذاكرة مؤقتة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "coding-and-design-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call an organized system for storing and retrieving information?",
+        "ar": "ما المصطلح الذي نطلقه على نظام منظم لتخزين المعلومات واسترجاعها؟؟"
+      },
+      "answer": {
+        "en": "Database.",
+        "ar": "قاعدة بيانات يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Database is an organized system for storing and retrieving information.",
+        "ar": "قاعدة بيانات يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "coding-and-design-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call designing so people with different abilities can use a product?",
+        "ar": "ما المصطلح الذي نطلقه على تصميم المنتج بحيث يتمكن الأشخاص باختلاف قدراتهم من استخدامه؟؟"
+      },
+      "answer": {
+        "en": "Accessibility.",
+        "ar": "إتاحة الوصول."
+      },
+      "explanation": {
+        "en": "Accessibility is the best match for the clue.",
+        "ar": "إتاحة الوصول هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "coding-and-design-009",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which coding or design term matches this description: one interface or brand?",
+        "ar": "ما المصطلح الذي يعني مجموعة ألوان منسقة تُختار لواجهة أو هوية واحدة؟"
+      },
+      "answer": {
+        "en": "Color Palette",
+        "ar": "لوحة ألوان"
+      },
+      "explanation": {
+        "en": "Color Palette.",
+        "ar": "لوحة ألوان."
+      },
+      "subcategory": {
+        "en": "Visual Design",
+        "ar": "التصميم البصري"
+      }
+    },
+    {
+      "id": "coding-and-design-010",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which coding or design term matches this description: storing and retrieving information?",
+        "ar": "ما المصطلح الذي يعني نظام منظم لتخزين المعلومات واسترجاعها؟"
+      },
+      "answer": {
+        "en": "Database",
+        "ar": "قاعدة بيانات"
+      },
+      "explanation": {
+        "en": "Database.",
+        "ar": "قاعدة بيانات."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a method of protecting information by transforming it??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: طريقة لحماية المعلومات عبر تحويلها؟"
+      },
+      "answer": {
+        "en": "Encryption (Coding and Design)",
+        "ar": "تشفير"
+      },
+      "explanation": {
+        "en": "Encryption (Coding and Design).",
+        "ar": "تشفير"
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call In a more rigorous product and interface review, broad umbrella terms are not enough. The key clue is a step-by-step method for solving a problem?",
+        "ar": "ما المصطلح الذي نطلقه على طريقة خطوة بخطوة لحل مشكلة. ما مفهوم في البرمجة أو التصميم الذي يحسم السؤال؟؟"
+      },
+      "answer": {
+        "en": "Algorithm.",
+        "ar": "خوارزمية أدق هنا من إتاحة الوصول."
+      },
+      "explanation": {
+        "en": "Algorithm is the best match for the clue.",
+        "ar": "خوارزمية أدق هنا من إتاحة الوصول هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "coding-and-design-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Use the exact product and interface review answer, not a loose everyday word. The key clue is a defined way for software systems to talk to each other?",
+        "ar": "ما المصطلح الذي نطلقه على طريقة محددة لتواصل الأنظمة البرمجية معًا. ما أنسب مفهوم في البرمجة أو التصميم؟؟"
+      },
+      "answer": {
+        "en": "API.",
+        "ar": "واجهة برمجية أدق هنا من قاعدة بيانات."
+      },
+      "explanation": {
+        "en": "API is the best match for the clue.",
+        "ar": "واجهة برمجية أدق هنا من قاعدة بيانات هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "coding-and-design-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which coding or design term matches this description: solving a problem?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: طريقة خطوة بخطوة لحل مشكلة؟"
+      },
+      "answer": {
+        "en": "Algorithm",
+        "ar": "خوارزمية"
+      },
+      "explanation": {
+        "en": "Algorithm.",
+        "ar": "خوارزمية."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which coding or design term matches this description: computing resources delivered over the internet??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: موارد حوسبة تُقدم عبر الإنترنت؟"
+      },
+      "answer": {
+        "en": "Cloud Server (Coding and Design)",
+        "ar": "خادم سحابي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Cloud Server (Coding and Design).",
+        "ar": "يشير الدليل بشكل مباشر إلى خادم سحابي."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: Use the exact product and interface review answer, not a loose everyday word. The key clue is a coordinated set of colors chosen for one interface or brand. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: مجموعة ألوان منسقة تُختار لواجهة أو هوية واحدة. ما أنسب مفهوم في البرمجة أو التصميم؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Color Palette.",
+        "ar": "لوحة ألوان أدق هنا من نموذج تفاعلي."
+      },
+      "explanation": {
+        "en": "Color Palette is the term a careful student should recall from that description.",
+        "ar": "لوحة ألوان أدق هنا من نموذج تفاعلي هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "coding-and-design-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which coding or design term matches this description: fast temporary storage used to speed access??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تخزين مؤقت سريع يستخدم لتسريع الوصول؟"
+      },
+      "answer": {
+        "en": "Cache is the more precise applied match here (Coding and Design)",
+        "ar": "ذاكرة مؤقتة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Cache is the more precise applied match here (Coding and Design).",
+        "ar": "يشير الدليل بشكل مباشر إلى ذاكرة مؤقتة."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which coding or design term matches this description: Name the precise computing term for fast temporary storage used to speed access?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الحاسوبي لـ تخزين مؤقت سريع يستخدم لتسريع الوصول؟"
+      },
+      "answer": {
+        "en": "Cache.",
+        "ar": "ذاكرة مؤقتة هو ما يصمد بعد مقارنته بـ إدارة الإصدارات"
+      },
+      "explanation": {
+        "en": "Cache survives the comparison with Version Control.",
+        "ar": "ذاكرة مؤقتة هو ما يصمد بعد مقارنته بـ إدارة الإصدارات."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: if you eliminate the near-miss Color Palette, what is the strongest remaining answer for Name the precise design term for designing so people with different abilities can use a product. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: اذكر مصطلح تصميم الدقيق لـ تصميم المنتج بحيث يتمكن الأشخاص باختلاف قدراتهم من استخدامه. ما مفهوم في البرمجة أو التصميم الذي يبقى بوصفه الإجابة الأدق؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Accessibility.",
+        "ar": "إتاحة الوصول هو ما يصمد بعد مقارنته بـ لوحة ألوان."
+      },
+      "explanation": {
+        "en": "Accessibility survives the comparison with Color Palette is the term a careful student should recall from that description.",
+        "ar": "إتاحة الوصول هو ما يصمد بعد مقارنته بـ لوحة ألوان هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "coding-and-design-020",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which coding or design term matches this description: Name the precise computing term for a tool that turns source code into executable output?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الحاسوبي لـ أداة تحول الكود المصدري إلى ناتج قابل للتنفيذ؟"
+      },
+      "answer": {
+        "en": "Compiler.",
+        "ar": "مترجم هو ما يصمد بعد مقارنته بـ خادم سحابي"
+      },
+      "explanation": {
+        "en": "Compiler survives the comparison with Cloud Server (Coding and Design).",
+        "ar": "مترجم هو ما يصمد بعد مقارنته بـ خادم سحابي"
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is a real-world case points to the visual choice and arrangement of letterforms in design. What is the correct term here. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: تشير حالة واقعية إلى اختيار الحروف وترتيبها بصريًا في التصميم. ما المصطلح الصحيح هنا. ما مفهوم في البرمجة أو التصميم الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Typography.",
+        "ar": "الطباعة."
+      },
+      "explanation": {
+        "en": "In a practical setting, Typography remains the right choice is the term a careful student should recall from that description.",
+        "ar": "الطباعة هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "coding-and-design-022",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, API is too broad. Which precise answer remains for a step-by-step method for solving a problem?",
+        "ar": "عند القراءة الأدق يكون واجهة برمجية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: طريقة خطوة بخطوة لحل مشكلة؟"
+      },
+      "answer": {
+        "en": "Algorithm remains correct after close alternatives such as API are rejected (Coding and Design).",
+        "ar": "خوارزمية يبقى صحيحًا بعد رفض البدائل القريبة مثل واجهة برمجية (Coding and Design)."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Algorithm remains correct after close alternatives such as API are rejected is the correct answer here.",
+        "ar": "خوارزمية يبقى صحيحًا بعد رفض البدائل القريبة مثل واجهة برمجية هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-023",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A real-world case points to software whose code can be inspected and modified. What is the correct term here?",
+        "ar": "تشير حالة واقعية إلى برمجيات يمكن فحص شيفرتها وتعديلها. ما المصطلح الصحيح هنا؟"
+      },
+      "answer": {
+        "en": "In a practical setting, Open Source remains the right choice (Coding and Design).",
+        "ar": "مفتوح المصدر (Coding and Design)."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, Open Source remains the right choice is the correct answer here.",
+        "ar": "مفتوح المصدر هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-024",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A real-world case points to a method of protecting information by transforming it. What is the correct term here?",
+        "ar": "تشير حالة واقعية إلى طريقة لحماية المعلومات عبر تحويلها. ما المصطلح الصحيح هنا؟"
+      },
+      "answer": {
+        "en": "In a practical setting, Encryption remains the right choice (Coding and Design).",
+        "ar": "تشفير (Coding and Design)."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, Encryption remains the right choice is the correct answer here.",
+        "ar": "تشفير هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-025",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term still fits once the clue moves from theory to practice: an organized system for storing and retrieving information?",
+        "ar": "أي مصطلح يبقى صحيحًا عندما ينتقل الدليل من النظرية إلى التطبيق: نظام منظم لتخزين المعلومات واسترجاعها؟"
+      },
+      "answer": {
+        "en": "Database (Coding and Design).",
+        "ar": "قاعدة بيانات يناسب هذه الحالة أكثر من تسمية يومية عامة (Coding and Design)."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "Database is the correct answer here.",
+        "ar": "قاعدة بيانات يناسب هذه الحالة أكثر من تسمية يومية عامة هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-026",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which answer fits this practical description better than a vague everyday label: a step-by-step method for solving a problem?",
+        "ar": "أي إجابة تناسب هذا الوصف العملي أكثر من تسمية عامة فضفاضة: طريقة خطوة بخطوة لحل مشكلة؟"
+      },
+      "answer": {
+        "en": "Algorithm is the more precise applied match here (Coding and Design).",
+        "ar": "خوارزمية هو المطابقة التطبيقية الأدق هنا (Coding and Design)."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "Algorithm is the more precise applied match here is the correct answer here.",
+        "ar": "خوارزمية هو المطابقة التطبيقية الأدق هنا هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which coding or design concept fits best?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح تصميم لـ مجموعة ألوان منسقة تُختار لواجهة أو هوية واحدة؟"
+      },
+      "answer": {
+        "en": "Color Palette",
+        "ar": "لوحة ألوان"
+      },
+      "explanation": {
+        "en": "Color Palette.",
+        "ar": "لوحة ألوان."
+      },
+      "subcategory": {
+        "en": "Visual Design",
+        "ar": "التصميم البصري"
+      }
+    },
+    {
+      "id": "coding-and-design-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which coding or design concept should you choose?",
+        "ar": "ما المصطلح الحاسوبي الأدق الذي يعبّر عن نظام منظم لتخزين المعلومات واسترجاعها؟"
+      },
+      "answer": {
+        "en": "Database",
+        "ar": "قاعدة بيانات"
+      },
+      "explanation": {
+        "en": "Database.",
+        "ar": "قاعدة بيانات."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Algorithm from Color Palette??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين خوارزمية ولوحة ألوان؟"
+      },
+      "answer": {
+        "en": "Algorithm",
+        "ar": "تُدخل صياغة السؤال خوارزمية وتستبعد لوحة ألوان"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Algorithm.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال خوارزمية وتستبعد لوحة ألوان."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Color Palette from Accessibility??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين لوحة ألوان وإتاحة الوصول؟"
+      },
+      "answer": {
+        "en": "Color Palette",
+        "ar": "تُدخل صياغة السؤال لوحة ألوان وتستبعد إتاحة الوصول"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Color Palette.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال لوحة ألوان وتستبعد إتاحة الوصول."
+      },
+      "subcategory": {
+        "en": "Visual Design",
+        "ar": "التصميم البصري"
+      }
+    },
+    {
+      "id": "coding-and-design-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Cache in this coding or design concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من إدارة الإصدارات، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Cache",
+        "ar": "يترك التمييز الدقيق ذاكرة مؤقتة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Cache.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق ذاكرة مؤقتة."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Compiler in this coding or design concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من خادم سحابي، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Compiler",
+        "ar": "يترك التمييز الدقيق مترجم"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Compiler.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق مترجم."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-033",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Algorithm is too broad. Which precise answer remains for an interactive draft used to test how a design behaves?",
+        "ar": "عند القراءة الأدق يكون خوارزمية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: مسودة تفاعلية تُستخدم لاختبار كيفية عمل التصميم؟"
+      },
+      "answer": {
+        "en": "Prototype remains correct after close alternatives such as Algorithm are rejected.",
+        "ar": "نموذج تفاعلي يبقى صحيحًا بعد رفض البدائل القريبة مثل خوارزمية."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Prototype remains correct after close alternatives such as Algorithm are rejected is the correct answer here.",
+        "ar": "نموذج تفاعلي يبقى صحيحًا بعد رفض البدائل القريبة مثل خوارزمية هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "UX Planning",
+        "ar": "تخطيط تجربة المستخدم"
+      }
+    },
+    {
+      "id": "coding-and-design-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Algorithm in this coding or design concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من قاعدة بيانات، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Algorithm",
+        "ar": "يترك التمييز الدقيق خوارزمية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Algorithm.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق خوارزمية."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-035",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Accessibility in this coding or design concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تصميم المنتج بحيث يتمكن الأشخاص باختلاف قدراتهم من استخدامه؟"
+      },
+      "answer": {
+        "en": "Accessibility",
+        "ar": "إتاحة الوصول يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Accessibility.",
+        "ar": "يشير الدليل بشكل مباشر إلى إتاحة الوصول يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "Inclusive Design",
+        "ar": "التصميم الشامل"
+      }
+    },
+    {
+      "id": "coding-and-design-036",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Use the exact product and interface review answer, not a loose everyday word. The key clue is this is not a quick-match clue. Which precise concept remains after a close comparison with Encryption: Give the most precise design term for a low-detail layout used to plan screen structure. Which coding or design concept fits best?",
+        "ar": "اختر الإجابة الدقيقة في مراجعة المنتج والواجهة لا الكلمة اليومية الفضفاضة. الدليل هو: هذا ليس دليلًا سريع الالتقاط. أي مفهوم دقيق يبقى بعد المقارنة الوثيقة مع تشفير: أعطِ أدق مصطلح تصميم لـ مخطط منخفض التفاصيل يُستخدم لتخطيط بنية الشاشة. ما أنسب مفهوم في البرمجة أو التصميم؟"
+      },
+      "answer": {
+        "en": "Wireframe standing while Encryption falls away.",
+        "ar": "تُبقي القراءة الأشد هيكل أولي قائمًا بينما يسقط تشفير."
+      },
+      "hint": {
+        "en": "Focus on the exact coding or design concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البرمجة أو التصميم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Wireframe standing while Encryption falls away.. That is the exact coding or design concept that matches the prompt.",
+        "ar": "يشير الدليل إلى تُبقي القراءة الأشد هيكل أولي قائمًا بينما يسقط تشفير.. وهذا هو مفهوم في البرمجة أو التصميم الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "UX Planning",
+        "ar": "تخطيط تجربة المستخدم"
+      }
+    },
+    {
+      "id": "coding-and-design-037",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Use the exact product and interface review answer, not a loose everyday word. The key clue is this is not a quick-match clue. Which precise concept remains after a close comparison with Cloud Server: Give the most precise design term for a coordinated set of colors chosen for one interface or brand. Which coding or design concept fits best?",
+        "ar": "اختر الإجابة الدقيقة في مراجعة المنتج والواجهة لا الكلمة اليومية الفضفاضة. الدليل هو: هذا ليس دليلًا سريع الالتقاط. أي مفهوم دقيق يبقى بعد المقارنة الوثيقة مع خادم سحابي: أعطِ أدق مصطلح تصميم لـ مجموعة ألوان منسقة تُختار لواجهة أو هوية واحدة. ما أنسب مفهوم في البرمجة أو التصميم؟"
+      },
+      "answer": {
+        "en": "Color Palette standing while Cloud Server falls away.",
+        "ar": "تُبقي القراءة الأشد لوحة ألوان قائمًا بينما يسقط خادم سحابي."
+      },
+      "hint": {
+        "en": "Focus on the exact coding or design concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البرمجة أو التصميم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Color Palette standing while Cloud Server falls away.. That is the exact coding or design concept that matches the prompt.",
+        "ar": "يشير الدليل إلى تُبقي القراءة الأشد لوحة ألوان قائمًا بينما يسقط خادم سحابي.. وهذا هو مفهوم في البرمجة أو التصميم الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Visual Design",
+        "ar": "التصميم البصري"
+      }
+    },
+    {
+      "id": "coding-and-design-038",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a sharper analysis rules out Encryption?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يستبعد التحليل الأشد تشفير؟"
+      },
+      "answer": {
+        "en": "Typography is the surviving precise answer when Encryption is ruled out",
+        "ar": "الطباعة هو الجواب الدقيق المتبقي عند استبعاد تشفير"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Typography is the surviving precise answer when Encryption is ruled out.",
+        "ar": "يشير الدليل بشكل مباشر إلى الطباعة هو الجواب الدقيق المتبقي عند استبعاد تشفير."
+      },
+      "subcategory": {
+        "en": "Visual Design",
+        "ar": "التصميم البصري"
+      }
+    },
+    {
+      "id": "coding-and-design-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which coding or design concept best resolves it?",
+        "ar": "ما المصطلح الذي يعني خطأ يجعل البرنامج يتصرف بشكل غير صحيح؟"
+      },
+      "answer": {
+        "en": "Bug",
+        "ar": "خلل برمجي"
+      },
+      "explanation": {
+        "en": "Bug.",
+        "ar": "خلل برمجي."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which coding or design concept is the strongest answer?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أعطِ أدق مصطلح تصميم لـ مسودة تفاعلية تُستخدم لاختبار كيفية عمل التصميم؟"
+      },
+      "answer": {
+        "en": "Prototype",
+        "ar": "نموذج تفاعلي"
+      },
+      "explanation": {
+        "en": "Prototype.",
+        "ar": "نموذج تفاعلي."
+      },
+      "subcategory": {
+        "en": "UX Planning",
+        "ar": "تخطيط تجربة المستخدم"
+      }
+    },
+    {
+      "id": "coding-and-design-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a sharper analysis rules out API??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مخطط منخفض التفاصيل يُستخدم لتخطيط بنية الشاشة؟"
+      },
+      "answer": {
+        "en": "Wireframe",
+        "ar": "هيكل أولي"
+      },
+      "explanation": {
+        "en": "Wireframe is the surviving precise answer when API is ruled out.",
+        "ar": "هيكل أولي هو الجواب الدقيق المتبقي عند استبعاد واجهة برمجية."
+      },
+      "subcategory": {
+        "en": "UX Planning",
+        "ar": "تخطيط تجربة المستخدم"
+      }
+    },
+    {
+      "id": "coding-and-design-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as API??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل واجهة برمجية. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح تصميم لـ مجموعة ألوان منسقة تُختار لواجهة أو هوية واحدة؟"
+      },
+      "answer": {
+        "en": "Color Palette",
+        "ar": "لوحة ألوان"
+      },
+      "explanation": {
+        "en": "Color Palette.",
+        "ar": "لوحة ألوان."
+      },
+      "subcategory": {
+        "en": "Visual Design",
+        "ar": "التصميم البصري"
+      }
+    },
+    {
+      "id": "coding-and-design-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Color Palette??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل لوحة ألوان. أي إجابة تظل دقيقة لـ أعطِ أدق مصطلح تصميم لـ اختيار الحروف وترتيبها بصريًا في التصميم؟"
+      },
+      "answer": {
+        "en": "Typography",
+        "ar": "الطباعة"
+      },
+      "explanation": {
+        "en": "Typography.",
+        "ar": "الطباعة."
+      },
+      "subcategory": {
+        "en": "Visual Design",
+        "ar": "التصميم البصري"
+      }
+    },
+    {
+      "id": "coding-and-design-044",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on a low-detail layout used to plan screen structure. Which coding or design concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون لوحة ألوان واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: مخطط منخفض التفاصيل يُستخدم لتخطيط بنية الشاشة. ما أدق مفهوم في البرمجة أو التصميم؟"
+      },
+      "answer": {
+        "en": "Wireframe remains correct after close alternatives such as Color Palette are rejected.",
+        "ar": "هيكل أولي يبقى صحيحًا بعد رفض البدائل القريبة مثل لوحة ألوان."
+      },
+      "hint": {
+        "en": "Focus on the exact coding or design concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البرمجة أو التصميم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Wireframe remains correct after close alternatives such as Color Palette are rejected.. That is the exact coding or design concept that matches the prompt.",
+        "ar": "يشير الدليل إلى هيكل أولي يبقى صحيحًا بعد رفض البدائل القريبة مثل لوحة ألوان.. وهذا هو مفهوم في البرمجة أو التصميم الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "UX Planning",
+        "ar": "تخطيط تجربة المستخدم"
+      }
+    },
+    {
+      "id": "coding-and-design-045",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: which term would a careful specialist keep after ruling out Version Control: an error causing software to behave incorrectly. Which coding or design concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد إدارة الإصدارات: خطأ يجعل البرنامج يتصرف بشكل غير صحيح. ما مفهوم في البرمجة أو التصميم الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Bug.",
+        "ar": "خلل برمجي."
+      },
+      "hint": {
+        "en": "Focus on the exact coding or design concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البرمجة أو التصميم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Bug is the stronger answer once Version Control is tested against the clue.. That is the exact coding or design concept that matches the prompt.",
+        "ar": "يشير الدليل إلى خلل برمجي.. وهذا هو مفهوم في البرمجة أو التصميم الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-046",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "In a more rigorous product and interface review, broad umbrella terms are not enough. The key clue is a step-by-step method for solving a problem. Which coding or design concept best resolves it?",
+        "ar": "في مراجعة المنتج والواجهة أكثر صرامة، لا تكفي المصطلحات المظلّة العامة. الدليل الحاسم هو: طريقة خطوة بخطوة لحل مشكلة. ما مفهوم في البرمجة أو التصميم الذي يحسم السؤال؟"
+      },
+      "answer": {
+        "en": "Algorithm (Coding and Design).",
+        "ar": "خوارزمية أدق هنا من إتاحة الوصول (Coding and Design)."
+      },
+      "hint": {
+        "en": "Focus on the exact coding or design concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البرمجة أو التصميم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Algorithm.. That is the exact coding or design concept that matches the prompt.",
+        "ar": "يشير الدليل إلى خوارزمية أدق هنا من إتاحة الوصول.. وهذا هو مفهوم في البرمجة أو التصميم الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-047",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to API in this coding or design concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: طريقة محددة لتواصل الأنظمة البرمجية معًا؟"
+      },
+      "answer": {
+        "en": "API",
+        "ar": "واجهة برمجية يبقى الأنسب عندما يُطبّق الدليل عمليًا (Coding and Design)"
+      },
+      "explanation": {
+        "en": "The clue points most directly to API.",
+        "ar": "يشير الدليل بشكل مباشر إلى واجهة برمجية يبقى الأنسب عندما يُطبّق الدليل عمليًا (Coding and Design)."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-048",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on fast temporary storage used to speed access. Which coding or design concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: تخزين مؤقت سريع يستخدم لتسريع الوصول. ما أدق مفهوم في البرمجة أو التصميم؟"
+      },
+      "answer": {
+        "en": "Cache (Coding and Design).",
+        "ar": "ذاكرة مؤقتة أدق هنا من مفتوح المصدر (Coding and Design)."
+      },
+      "hint": {
+        "en": "Focus on the exact coding or design concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البرمجة أو التصميم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Cache.. That is the exact coding or design concept that matches the prompt.",
+        "ar": "يشير الدليل إلى ذاكرة مؤقتة أدق هنا من مفتوح المصدر.. وهذا هو مفهوم في البرمجة أو التصميم الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-049",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on a tool that turns source code into executable output. Which coding or design concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: أداة تحول الكود المصدري إلى ناتج قابل للتنفيذ. ما أدق مفهوم في البرمجة أو التصميم؟"
+      },
+      "answer": {
+        "en": "Compiler (Coding and Design).",
+        "ar": "مترجم أدق هنا من تشفير (Coding and Design)."
+      },
+      "hint": {
+        "en": "Focus on the exact coding or design concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البرمجة أو التصميم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Compiler.. That is the exact coding or design concept that matches the prompt.",
+        "ar": "يشير الدليل إلى مترجم أدق هنا من تشفير.. وهذا هو مفهوم في البرمجة أو التصميم الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    },
+    {
+      "id": "coding-and-design-050",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on a method of protecting information by transforming it. Which coding or design concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون خادم سحابي واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: طريقة لحماية المعلومات عبر تحويلها. ما أدق مفهوم في البرمجة أو التصميم؟"
+      },
+      "answer": {
+        "en": "Encryption remains correct after close alternatives such as Cloud Server are rejected (Coding and Design).",
+        "ar": "تشفير يبقى صحيحًا بعد رفض البدائل القريبة مثل خادم سحابي (Coding and Design)."
+      },
+      "hint": {
+        "en": "Focus on the exact coding or design concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم في البرمجة أو التصميم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Encryption remains correct after close alternatives such as Cloud Server are rejected.. That is the exact coding or design concept that matches the prompt.",
+        "ar": "يشير الدليل إلى تشفير يبقى صحيحًا بعد رفض البدائل القريبة مثل خادم سحابي.. وهذا هو مفهوم في البرمجة أو التصميم الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Coding Fundamentals",
+        "ar": "أساسيات البرمجة"
+      }
+    }
+  ]
+}

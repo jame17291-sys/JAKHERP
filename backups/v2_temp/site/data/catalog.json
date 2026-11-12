@@ -1,0 +1,1326 @@
+{
+  "site": {
+    "title": {
+      "en": "JAKH Riddles",
+      "ar": "JAKH Riddles"
+    },
+    "description": {
+      "en": "A mobile-first bilingual riddle and quiz website with curated categories, clear levels, and premium-ready challenge pages.",
+      "ar": "منصة ألغاز واختبارات ثنائية اللغة مصممة للهاتف أولاً، مع تصنيفات منسقة ومستويات واضحة وصفحات جاهزة للتجربة المميزة."
+    }
+  },
+  "categories": [
+    {
+      "slug": "art-and-painters",
+      "title": {
+        "en": "Art & Painters",
+        "ar": "الفن والرسامون"
+      },
+      "description": {
+        "en": "Painters, famous works, styles, and art clues designed for friendly play.",
+        "ar": "رسامون وأعمال مشهورة وأساليب فنية وأدلة ممتعة للعب الودي."
+      },
+      "cluster": {
+        "en": "Media & Stories",
+        "ar": "إعلام وقصص"
+      },
+      "cluster_key": "media",
+      "emoji": "🎨",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 8,
+        "hard": 13,
+        "very-advanced": 16
+      },
+      "subcategories": [],
+      "href": "art-and-painters.html",
+      "image": "assets/art-and-painters.svg"
+    },
+    {
+      "slug": "biology",
+      "title": {
+        "en": "Biology",
+        "ar": "الأحياء"
+      },
+      "description": {
+        "en": "Biology for adult learners, spanning cells, genetics, physiology, ecology, evolution, immunity, and modern molecular tools.",
+        "ar": "أحياء للمتعلمين الكبار تشمل الخلايا والوراثة ووظائف الأعضاء والبيئة والتطور والمناعة وأدوات الجزيئات الحديثة."
+      },
+      "cluster": {
+        "en": "Knowledge & STEM",
+        "ar": "معرفة وعلوم"
+      },
+      "cluster_key": "knowledge",
+      "emoji": "🧬",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 13,
+        "hard": 12,
+        "very-advanced": 12
+      },
+      "subcategories": [
+        {
+          "en": "Cells & Life",
+          "ar": "الخلايا والحياة"
+        }
+      ],
+      "href": "biology.html",
+      "image": "assets/biology.svg"
+    },
+    {
+      "slug": "books-and-quotes",
+      "title": {
+        "en": "Books & Quotes",
+        "ar": "الكتب والاقتباسات"
+      },
+      "description": {
+        "en": "Authors, novels, famous lines, and literary clues in one category page.",
+        "ar": "كتّاب وروايات واقتباسات مشهورة وأدلة أدبية في صفحة واحدة."
+      },
+      "cluster": {
+        "en": "Media & Stories",
+        "ar": "إعلام وقصص"
+      },
+      "cluster_key": "media",
+      "emoji": "📚",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 15,
+        "medium": 9,
+        "hard": 14,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "books-and-quotes.html",
+      "image": "assets/books-and-quotes.svg"
+    },
+    {
+      "slug": "business-and-management",
+      "title": {
+        "en": "Business Management",
+        "ar": "إدارة الأعمال"
+      },
+      "description": {
+        "en": "Business Management for adult learners, with strategy, finance, operations, leadership, and Gulf-region commercial context.",
+        "ar": "إدارة أعمال للمتعلمين الكبار تشمل الاستراتيجية والمالية والعمليات والقيادة وسياق الأعمال في الخليج."
+      },
+      "cluster": {
+        "en": "Culture & Society",
+        "ar": "ثقافة ومجتمع"
+      },
+      "cluster_key": "culture",
+      "emoji": "📊",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 14,
+        "medium": 5,
+        "hard": 23,
+        "very-advanced": 8
+      },
+      "subcategories": [
+        {
+          "en": "Strategy & Metrics",
+          "ar": "الاستراتيجية والمؤشرات"
+        },
+        {
+          "en": "Finance",
+          "ar": "المالية"
+        },
+        {
+          "en": "Operations",
+          "ar": "العمليات"
+        },
+        {
+          "en": "Marketing",
+          "ar": "التسويق"
+        },
+        {
+          "en": "Projects",
+          "ar": "المشروعات"
+        },
+        {
+          "en": "Regional Context",
+          "ar": "السياق الإقليمي"
+        }
+      ],
+      "href": "business-and-management.html",
+      "image": "assets/business-and-management.svg"
+    },
+    {
+      "slug": "chemistry",
+      "title": {
+        "en": "Chemistry",
+        "ar": "الكيمياء"
+      },
+      "description": {
+        "en": "Chemistry vocabulary and lab ideas from easy recognition to very advanced recall.",
+        "ar": "مفردات الكيمياء وأفكار المختبر من التعرف السهل إلى الاستدعاء المتقدم جدًا."
+      },
+      "cluster": {
+        "en": "Academic",
+        "ar": "أكاديمي"
+      },
+      "cluster_key": "academics",
+      "emoji": "⚗️",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 7,
+        "hard": 20,
+        "very-advanced": 10
+      },
+      "subcategories": [],
+      "href": "chemistry.html",
+      "image": "assets/chemistry.svg"
+    },
+    {
+      "slug": "civil-engineering",
+      "title": {
+        "en": "Civil Engineering",
+        "ar": "الهندسة المدنية"
+      },
+      "description": {
+        "en": "Structures, materials, loads, and site systems for civil-engineering practice.",
+        "ar": "منشآت ومواد وأحمال وأنظمة مواقع لمجال الهندسة المدنية."
+      },
+      "cluster": {
+        "en": "Engineering",
+        "ar": "هندسة"
+      },
+      "cluster_key": "engineering",
+      "emoji": "🏗️",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 9,
+        "hard": 16,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "civil-engineering.html",
+      "image": "assets/civil-engineering.svg"
+    },
+    {
+      "slug": "classic-riddles",
+      "title": {
+        "en": "Classic Riddles",
+        "ar": "الألغاز الكلاسيكية"
+      },
+      "description": {
+        "en": "Classic flip-card riddles with everyday objects, clever clues, and a balanced path from easy to very advanced.",
+        "ar": "ألغاز كلاسيكية ببطاقات قابلة للقلب مع أشياء يومية وأدلة ذكية ومسار متوازن من السهل إلى المتقدم جدًا."
+      },
+      "cluster": {
+        "en": "Fun & Family",
+        "ar": "مرح وعائلة"
+      },
+      "cluster_key": "fun",
+      "emoji": "❓",
+      "mode": "riddle",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 13,
+        "hard": 12,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "classic-riddles.html",
+      "image": "assets/classic-riddles.svg"
+    },
+    {
+      "slug": "coding-and-design",
+      "title": {
+        "en": "Coding and Design",
+        "ar": "البرمجة والتصميم"
+      },
+      "description": {
+        "en": "A mixed page for programming, software concepts, interface structure, and practical design language.",
+        "ar": "صفحة تجمع بين البرمجة ومفاهيم البرمجيات وبنية الواجهات ولغة التصميم العملية."
+      },
+      "cluster": {
+        "en": "Engineering",
+        "ar": "هندسة"
+      },
+      "cluster_key": "engineering",
+      "emoji": "💻",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 13,
+        "hard": 12,
+        "very-advanced": 12
+      },
+      "subcategories": [
+        {
+          "en": "Coding Fundamentals",
+          "ar": "أساسيات البرمجة"
+        },
+        {
+          "en": "Visual Design",
+          "ar": "التصميم البصري"
+        },
+        {
+          "en": "UX Planning",
+          "ar": "تخطيط تجربة المستخدم"
+        },
+        {
+          "en": "Inclusive Design",
+          "ar": "التصميم الشامل"
+        }
+      ],
+      "href": "coding-and-design.html",
+      "image": "assets/coding-and-design.svg"
+    },
+    {
+      "slug": "electrical-engineering",
+      "title": {
+        "en": "Electrical Engineering",
+        "ar": "الهندسة الكهربائية"
+      },
+      "description": {
+        "en": "Circuits, power, components, and protection systems in a friendly layout.",
+        "ar": "دوائر وقدرة ومكونات وأنظمة حماية في تصميم سهل وواضح."
+      },
+      "cluster": {
+        "en": "Engineering",
+        "ar": "هندسة"
+      },
+      "cluster_key": "engineering",
+      "emoji": "🔌",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 14,
+        "medium": 9,
+        "hard": 16,
+        "very-advanced": 11
+      },
+      "subcategories": [],
+      "href": "electrical-engineering.html",
+      "image": "assets/electrical-engineering.svg"
+    },
+    {
+      "slug": "flag-questions",
+      "title": {
+        "en": "Flags",
+        "ar": "الأعلام"
+      },
+      "description": {
+        "en": "Flag and symbol knowledge with geography, design, and recognition prompts.",
+        "ar": "معرفة بالأعلام والرموز مع أسئلة عن الجغرافيا والتصميم والتعرّف عليها."
+      },
+      "cluster": {
+        "en": "Culture & Society",
+        "ar": "ثقافة ومجتمع"
+      },
+      "cluster_key": "culture",
+      "emoji": "🚩",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 20,
+        "medium": 11,
+        "hard": 10,
+        "very-advanced": 9
+      },
+      "subcategories": [],
+      "href": "flag-questions.html",
+      "image": "assets/flag-questions.svg"
+    },
+    {
+      "slug": "football",
+      "title": {
+        "en": "Football",
+        "ar": "كرة القدم"
+      },
+      "description": {
+        "en": "Structured football questions covering rules, positions, match terms, tactics, and competition basics.",
+        "ar": "أسئلة منظمة في كرة القدم تغطي القوانين والمراكز ومصطلحات المباراة والخطط وأساسيات البطولات."
+      },
+      "cluster": {
+        "en": "Media & Stories",
+        "ar": "إعلام وقصص"
+      },
+      "cluster_key": "media",
+      "emoji": "⚽",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 21,
+        "medium": 10,
+        "hard": 13,
+        "very-advanced": 6
+      },
+      "subcategories": [
+        {
+          "en": "Positions",
+          "ar": "المراكز"
+        },
+        {
+          "en": "Rules",
+          "ar": "القوانين"
+        },
+        {
+          "en": "Match Terms",
+          "ar": "مصطلحات المباراة"
+        },
+        {
+          "en": "Tactics",
+          "ar": "الخطط"
+        },
+        {
+          "en": "Competitions & Technology",
+          "ar": "البطولات والتقنية"
+        }
+      ],
+      "href": "football.html",
+      "image": "assets/football.svg"
+    },
+    {
+      "slug": "geography",
+      "title": {
+        "en": "Geography",
+        "ar": "الجغرافيا"
+      },
+      "description": {
+        "en": "Landforms, climates, regions, and map terms built into a fun geography page.",
+        "ar": "تضاريس ومناخات وأقاليم ومصطلحات خرائط في صفحة جغرافيا ممتعة."
+      },
+      "cluster": {
+        "en": "Academic",
+        "ar": "أكاديمي"
+      },
+      "cluster_key": "academics",
+      "emoji": "🧭",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 15,
+        "medium": 9,
+        "hard": 14,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "geography.html",
+      "image": "assets/geography.svg"
+    },
+    {
+      "slug": "geology",
+      "title": {
+        "en": "Geology",
+        "ar": "الجيولوجيا"
+      },
+      "description": {
+        "en": "Rocks, layers, heat, pressure, and the moving Earth turned into approachable cards.",
+        "ar": "صخور وطبقات وحرارة وضغط وأرض متحركة في بطاقات سهلة الفهم."
+      },
+      "cluster": {
+        "en": "Academic",
+        "ar": "أكاديمي"
+      },
+      "cluster_key": "academics",
+      "emoji": "🪨",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 15,
+        "medium": 5,
+        "hard": 18,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "geology.html",
+      "image": "assets/geology.svg"
+    },
+    {
+      "slug": "history",
+      "title": {
+        "en": "History",
+        "ar": "التاريخ"
+      },
+      "description": {
+        "en": "Big moments, old empires, inventions, and turning points turned into balanced quiz cards.",
+        "ar": "لحظات كبيرة وإمبراطوريات قديمة واختراعات ونقاط تحول في بطاقات متوازنة."
+      },
+      "cluster": {
+        "en": "Academic",
+        "ar": "أكاديمي"
+      },
+      "cluster_key": "academics",
+      "emoji": "🏺",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 21,
+        "medium": 8,
+        "hard": 15,
+        "very-advanced": 6
+      },
+      "subcategories": [],
+      "href": "history.html",
+      "image": "assets/history.svg"
+    },
+    {
+      "slug": "infrastructure-systems",
+      "title": {
+        "en": "Infrastructure Systems",
+        "ar": "أنظمة البنية التحتية"
+      },
+      "description": {
+        "en": "Utilities, transport, networks, and city-scale systems in a quiz-driven page.",
+        "ar": "مرافق ونقل وشبكات وأنظمة على مستوى المدن في صفحة أسئلة سريعة."
+      },
+      "cluster": {
+        "en": "Engineering",
+        "ar": "هندسة"
+      },
+      "cluster_key": "engineering",
+      "emoji": "🚦",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 6,
+        "hard": 20,
+        "very-advanced": 11
+      },
+      "subcategories": [],
+      "href": "infrastructure-systems.html",
+      "image": "assets/infrastructure-systems.svg"
+    },
+    {
+      "slug": "kids-riddles",
+      "title": {
+        "en": "Kids",
+        "ar": "الأطفال"
+      },
+      "description": {
+        "en": "A lighter 300-card kids section with age-spanning games in word play, math, science, reading, nature, and logic.",
+        "ar": "قسم أطفال أخف من 300 بطاقة يغطي ألعابًا متنوعة في الكلمات والرياضيات والعلوم والقراءة والطبيعة والمنطق لمراحل عمرية مختلفة."
+      },
+      "cluster": {
+        "en": "Fun & Family",
+        "ar": "مرح وعائلة"
+      },
+      "cluster_key": "fun",
+      "emoji": "🧩",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 13,
+        "hard": 12,
+        "very-advanced": 12
+      },
+      "subcategories": [
+        {
+          "en": "Word Play",
+          "ar": "ألغاز الكلمات"
+        },
+        {
+          "en": "Kids Math",
+          "ar": "رياضيات الأطفال"
+        },
+        {
+          "en": "Kids Science",
+          "ar": "علوم الأطفال"
+        },
+        {
+          "en": "Alphabet & Reading",
+          "ar": "الحروف والقراءة"
+        },
+        {
+          "en": "Nature & Animals",
+          "ar": "الطبيعة والحيوانات"
+        },
+        {
+          "en": "Shapes & Logic",
+          "ar": "الأشكال والمنطق"
+        }
+      ],
+      "href": "kids-riddles.html",
+      "image": "assets/kids-riddles.svg"
+    },
+    {
+      "slug": "law-middle-east",
+      "title": {
+        "en": "Law",
+        "ar": "القانون"
+      },
+      "description": {
+        "en": "Middle East-flavored legal literacy with contracts, evidence, procedure, commercial practice, and professional judgment.",
+        "ar": "معرفة قانونية بطابع الشرق الأوسط تشمل العقود والإثبات والإجراءات والممارسات التجارية والحكم المهني."
+      },
+      "cluster": {
+        "en": "Culture & Society",
+        "ar": "ثقافة ومجتمع"
+      },
+      "cluster_key": "culture",
+      "emoji": "⚖️",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 16,
+        "medium": 3,
+        "hard": 23,
+        "very-advanced": 8
+      },
+      "subcategories": [
+        {
+          "en": "Commercial Basics",
+          "ar": "أساسيات تجارية"
+        },
+        {
+          "en": "Dispute Resolution",
+          "ar": "حل النزاعات"
+        },
+        {
+          "en": "Court Procedure",
+          "ar": "إجراءات قضائية"
+        },
+        {
+          "en": "Documents & Authority",
+          "ar": "الوثائق والصلاحيات"
+        },
+        {
+          "en": "Rights & Compliance",
+          "ar": "الحقوق والامتثال"
+        }
+      ],
+      "href": "law-middle-east.html",
+      "image": "assets/law-middle-east.svg"
+    },
+    {
+      "slug": "math",
+      "title": {
+        "en": "Math",
+        "ar": "الرياضيات"
+      },
+      "description": {
+        "en": "Math for adults with a stronger mix of riddles, patterns, logic, geometry, probability, and only a smaller share of direct equation work.",
+        "ar": "رياضيات للكبار بمزيج أقوى من الألغاز والأنماط والمنطق والهندسة والاحتمالات، مع حصة أصغر من الأسئلة المعتمدة على المعادلات المباشرة."
+      },
+      "cluster": {
+        "en": "Knowledge & STEM",
+        "ar": "معرفة وعلوم"
+      },
+      "cluster_key": "knowledge",
+      "emoji": "∑",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 13,
+        "hard": 12,
+        "very-advanced": 12
+      },
+      "subcategories": [
+        {
+          "en": "Probability & Paradoxes",
+          "ar": "الاحتمالات والمفارقات"
+        },
+        {
+          "en": "Number Theory",
+          "ar": "نظرية الأعداد"
+        },
+        {
+          "en": "Number Riddles",
+          "ar": "ألغاز الأعداد"
+        },
+        {
+          "en": "Calculus & Analysis",
+          "ar": "التفاضل والتحليل"
+        },
+        {
+          "en": "Patterns & Sequences",
+          "ar": "الأنماط والمتتاليات"
+        },
+        {
+          "en": "Topology",
+          "ar": "الطوبولوجيا"
+        },
+        {
+          "en": "Set Theory & Logic",
+          "ar": "نظرية المجموعات والمنطق"
+        },
+        {
+          "en": "Word Problems",
+          "ar": "مسائل لفظية"
+        },
+        {
+          "en": "Algebra",
+          "ar": "الجبر"
+        },
+        {
+          "en": "Geometry & Measure",
+          "ar": "الهندسة والقياس"
+        },
+        {
+          "en": "Statistics & Data",
+          "ar": "الإحصاء والبيانات"
+        },
+        {
+          "en": "Euclidean Geometry",
+          "ar": "الهندسة الإقليدية"
+        },
+        {
+          "en": "Logic Puzzles",
+          "ar": "ألغاز منطقية"
+        },
+        {
+          "en": "Physics-Based Math",
+          "ar": "رياضيات مستندة إلى الفيزياء"
+        },
+        {
+          "en": "Combinatorics",
+          "ar": "التوافقيات"
+        },
+        {
+          "en": "Financial Math",
+          "ar": "الرياضيات المالية"
+        },
+        {
+          "en": "Graph Theory",
+          "ar": "نظرية الرسوم البيانية"
+        },
+        {
+          "en": "Sequences & Series",
+          "ar": "المتتاليات والسلاسل"
+        },
+        {
+          "en": "Discrete Math & Algorithms",
+          "ar": "الرياضيات المتقطعة والخوارزميات"
+        },
+        {
+          "en": "Game Theory",
+          "ar": "نظرية الألعاب"
+        },
+        {
+          "en": "Complex Analysis",
+          "ar": "التحليل العقدي"
+        },
+        {
+          "en": "History & Unsolved",
+          "ar": "التاريخ والمسائل غير المحلولة"
+        },
+        {
+          "en": "Teacher’s Lounge",
+          "ar": "نقاشات المعلّمين"
+        },
+        {
+          "en": "Linear Algebra",
+          "ar": "الجبر الخطي"
+        },
+        {
+          "en": "Geometry & Topology",
+          "ar": "الهندسة والطوبولوجيا"
+        },
+        {
+          "en": "Analysis",
+          "ar": "التحليل"
+        },
+        {
+          "en": "Fractals & Chaos",
+          "ar": "الكسيريات والفوضى"
+        },
+        {
+          "en": "Probability & Processes",
+          "ar": "الاحتمالات والعمليات"
+        },
+        {
+          "en": "Probability & Combinatorics",
+          "ar": "الاحتمالات والتوافقيات"
+        },
+        {
+          "en": "Geometry",
+          "ar": "الهندسة"
+        }
+      ],
+      "href": "math.html",
+      "image": "assets/math.svg"
+    },
+    {
+      "slug": "mechanical-engineering",
+      "title": {
+        "en": "Mechanical Engineering",
+        "ar": "الهندسة الميكانيكية"
+      },
+      "description": {
+        "en": "Motion, machines, and power transfer in card form.",
+        "ar": "الحركة والآلات ونقل القدرة في بطاقات سهلة التصفح."
+      },
+      "cluster": {
+        "en": "Engineering",
+        "ar": "هندسة"
+      },
+      "cluster_key": "engineering",
+      "emoji": "⚙️",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 15,
+        "medium": 7,
+        "hard": 19,
+        "very-advanced": 9
+      },
+      "subcategories": [],
+      "href": "mechanical-engineering.html",
+      "image": "assets/mechanical-engineering.svg"
+    },
+    {
+      "slug": "medical-questions",
+      "title": {
+        "en": "Medical",
+        "ar": "الطب"
+      },
+      "description": {
+        "en": "Adult-level medical knowledge focused on general practice, core clinical reasoning, and topics any well-trained doctor should recognize.",
+        "ar": "معرفة طبية بمستوى الكبار تركّز على الطب العام والاستدلال السريري الأساسي والموضوعات التي يفترض بأي طبيب متمكن أن يعرفها."
+      },
+      "cluster": {
+        "en": "Academic",
+        "ar": "أكاديمي"
+      },
+      "cluster_key": "academics",
+      "emoji": "🩺",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 14,
+        "medium": 13,
+        "hard": 15,
+        "very-advanced": 8
+      },
+      "subcategories": [
+        {
+          "en": "Life Science Basics",
+          "ar": "أساسيات علوم الحياة"
+        },
+        {
+          "en": "Clinical Medicines",
+          "ar": "الأدوية السريرية"
+        },
+        {
+          "en": "Clinical Specialties",
+          "ar": "التخصصات السريرية"
+        },
+        {
+          "en": "Emergency Basics",
+          "ar": "أساسيات الطوارئ"
+        },
+        {
+          "en": "Clinical Reasoning",
+          "ar": "الاستدلال السريري"
+        },
+        {
+          "en": "Clinical Safety",
+          "ar": "السلامة السريرية"
+        },
+        {
+          "en": "Population Health",
+          "ar": "صحة المجتمع"
+        }
+      ],
+      "href": "medical-questions.html",
+      "image": "assets/medical-questions.svg"
+    },
+    {
+      "slug": "middle-east-history",
+      "title": {
+        "en": "Middle East History",
+        "ar": "تاريخ الشرق الأوسط"
+      },
+      "description": {
+        "en": "Civilizations, scholars, cities, and turning points from the Middle East.",
+        "ar": "حضارات وعلماء ومدن ونقاط تحول من تاريخ الشرق الأوسط."
+      },
+      "cluster": {
+        "en": "Culture & Society",
+        "ar": "ثقافة ومجتمع"
+      },
+      "cluster_key": "culture",
+      "emoji": "🕌",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 20,
+        "medium": 9,
+        "hard": 15,
+        "very-advanced": 6
+      },
+      "subcategories": [],
+      "href": "middle-east-history.html",
+      "image": "assets/middle-east-history.svg"
+    },
+    {
+      "slug": "pharmacy",
+      "title": {
+        "en": "Pharmacy",
+        "ar": "الصيدلة"
+      },
+      "description": {
+        "en": "Adult pharmacy learning with dosage forms, safety, counseling, kinetics, legal handling, and clinical-use concepts broadened far beyond the old repeated answer pool.",
+        "ar": "تعلم صيدلي للكبار يشمل الأشكال الدوائية والسلامة والإرشاد والحركية الدوائية والتداول القانوني ومفاهيم الاستعمال السريري، مع توسعة واضحة تتجاوز حوض الإجابات المكرر السابق."
+      },
+      "cluster": {
+        "en": "Knowledge & STEM",
+        "ar": "معرفة وعلوم"
+      },
+      "cluster_key": "knowledge",
+      "emoji": "💊",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 13,
+        "hard": 12,
+        "very-advanced": 12
+      },
+      "subcategories": [
+        {
+          "en": "Medicines & Dosage Forms",
+          "ar": "الأدوية والأشكال الدوائية"
+        },
+        {
+          "en": "Safe Use & Practice",
+          "ar": "الاستخدام الآمن والممارسة"
+        }
+      ],
+      "href": "pharmacy.html",
+      "image": "assets/pharmacy.svg"
+    },
+    {
+      "slug": "philosophy",
+      "title": {
+        "en": "Philosophy",
+        "ar": "الفلسفة"
+      },
+      "description": {
+        "en": "Ideas about ethics, truth, knowledge, and meaning in a quiz-friendly format.",
+        "ar": "أفكار حول الأخلاق والحقيقة والمعرفة والمعنى بصيغة مناسبة للعب والسؤال."
+      },
+      "cluster": {
+        "en": "Culture & Society",
+        "ar": "ثقافة ومجتمع"
+      },
+      "cluster_key": "culture",
+      "emoji": "🧠",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 14,
+        "medium": 7,
+        "hard": 17,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "philosophy.html",
+      "image": "assets/philosophy.svg"
+    },
+    {
+      "slug": "physical-and-life-sciences",
+      "title": {
+        "en": "Physical and Life Sciences",
+        "ar": "العلوم الفيزيائية والحياتية"
+      },
+      "description": {
+        "en": "A broad science page covering biology, chemistry, and earth science in one place.",
+        "ar": "صفحة علمية واسعة تغطي الأحياء والكيمياء وعلوم الأرض في مكان واحد."
+      },
+      "cluster": {
+        "en": "Academic",
+        "ar": "أكاديمي"
+      },
+      "cluster_key": "academics",
+      "emoji": "🔬",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 13,
+        "hard": 12,
+        "very-advanced": 12
+      },
+      "subcategories": [
+        {
+          "en": "Life Science Basics",
+          "ar": "أساسيات علوم الحياة"
+        },
+        {
+          "en": "Chemistry",
+          "ar": "الكيمياء"
+        },
+        {
+          "en": "Earth Science",
+          "ar": "علوم الأرض"
+        }
+      ],
+      "href": "physical-and-life-sciences.html",
+      "image": "assets/physical-and-life-sciences.svg"
+    },
+    {
+      "slug": "psychology",
+      "title": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      },
+      "description": {
+        "en": "Psychology cards about behavior, memory, emotion, and human patterns.",
+        "ar": "بطاقات علم نفس عن السلوك والذاكرة والعاطفة والأنماط الإنسانية."
+      },
+      "cluster": {
+        "en": "Culture & Society",
+        "ar": "ثقافة ومجتمع"
+      },
+      "cluster_key": "culture",
+      "emoji": "🫶",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 14,
+        "medium": 8,
+        "hard": 18,
+        "very-advanced": 10
+      },
+      "subcategories": [],
+      "href": "psychology.html",
+      "image": "assets/psychology.svg"
+    },
+    {
+      "slug": "relationship-questions",
+      "title": {
+        "en": "Relationship",
+        "ar": "العلاقات"
+      },
+      "description": {
+        "en": "Relationship scenarios, communication choices, and boundary-setting prompts designed for thoughtful adult play.",
+        "ar": "مواقف في العلاقات وخيارات تواصل وأسئلة عن الحدود بأسلوب ممتع ومفيد للكبار."
+      },
+      "cluster": {
+        "en": "Culture & Society",
+        "ar": "ثقافة ومجتمع"
+      },
+      "cluster_key": "culture",
+      "emoji": "💞",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 14,
+        "medium": 8,
+        "hard": 16,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "relationship-questions.html",
+      "image": "assets/relationship-questions.svg"
+    },
+    {
+      "slug": "science",
+      "title": {
+        "en": "Science",
+        "ar": "العلوم"
+      },
+      "description": {
+        "en": "Core science concepts from living systems to physics and space, all in card form.",
+        "ar": "مفاهيم علمية أساسية من الأنظمة الحية إلى الفيزياء والفضاء في بطاقات سهلة اللعب."
+      },
+      "cluster": {
+        "en": "Academic",
+        "ar": "أكاديمي"
+      },
+      "cluster_key": "academics",
+      "emoji": "🔬",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 11,
+        "hard": 14,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "science.html",
+      "image": "assets/science.svg"
+    },
+    {
+      "slug": "social-sciences",
+      "title": {
+        "en": "Social Sciences",
+        "ar": "العلوم الاجتماعية"
+      },
+      "description": {
+        "en": "A broader social-science page built from psychology, interpersonal behavior, and cultural etiquette concepts.",
+        "ar": "صفحة أوسع للعلوم الاجتماعية مبنية على مفاهيم علم النفس والسلوك بين الأشخاص والثقافة والإتيكيت."
+      },
+      "cluster": {
+        "en": "Culture & Society",
+        "ar": "ثقافة ومجتمع"
+      },
+      "cluster_key": "culture",
+      "emoji": "👥",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 13,
+        "hard": 12,
+        "very-advanced": 12
+      },
+      "subcategories": [
+        {
+          "en": "Psychology",
+          "ar": "علم النفس"
+        },
+        {
+          "en": "Relationships",
+          "ar": "العلاقات"
+        },
+        {
+          "en": "Culture & Etiquette",
+          "ar": "الثقافة والإتيكيت"
+        }
+      ],
+      "href": "social-sciences.html",
+      "image": "assets/social-sciences.svg"
+    },
+    {
+      "slug": "software-and-computing",
+      "title": {
+        "en": "Software & Computing",
+        "ar": "البرمجيات والحوسبة"
+      },
+      "description": {
+        "en": "Core computing terms, systems, and development ideas for playful study.",
+        "ar": "مصطلحات حوسبة أساسية وأنظمة وأفكار تطوير للدراسة الممتعة."
+      },
+      "cluster": {
+        "en": "Engineering",
+        "ar": "هندسة"
+      },
+      "cluster_key": "engineering",
+      "emoji": "💻",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 14,
+        "medium": 7,
+        "hard": 17,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "software-and-computing.html",
+      "image": "assets/software-and-computing.svg"
+    },
+    {
+      "slug": "space-and-astrology",
+      "title": {
+        "en": "Space & Astrology",
+        "ar": "الفضاء والأبراج"
+      },
+      "description": {
+        "en": "Planets, constellations, lunar events, and zodiac-themed prompts for curious players.",
+        "ar": "كواكب وكوكبات وأحداث قمرية وأسئلة مرتبطة بالأبراج للاعبين الفضوليين."
+      },
+      "cluster": {
+        "en": "Academic",
+        "ar": "أكاديمي"
+      },
+      "cluster_key": "academics",
+      "emoji": "🌌",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 22,
+        "medium": 7,
+        "hard": 15,
+        "very-advanced": 6
+      },
+      "subcategories": [],
+      "href": "space-and-astrology.html",
+      "image": "assets/space-and-astrology.svg"
+    },
+    {
+      "slug": "story-mysteries",
+      "title": {
+        "en": "Story Mysteries",
+        "ar": "ألغاز القصص"
+      },
+      "description": {
+        "en": "Long-form yes/no story mysteries for a game master, with cleaner prompts, clearer solutions, and better reveal flow.",
+        "ar": "ألغاز قصصية طويلة بأسئلة نعم/لا للراوي، مع مقدمات أوضح وحلول أنظف وطريقة كشف أفضل."
+      },
+      "cluster": {
+        "en": "Media & Stories",
+        "ar": "إعلام وقصص"
+      },
+      "cluster_key": "media",
+      "emoji": "🕯️",
+      "mode": "story",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 13,
+        "hard": 12,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "story-mysteries.html",
+      "image": "assets/story-mysteries.svg"
+    },
+    {
+      "slug": "tv-shows-trivia",
+      "title": {
+        "en": "TV Shows Trivia",
+        "ar": "معلومات المسلسلات"
+      },
+      "description": {
+        "en": "TV Shows Trivia with global hits and a much larger Arabic lineup, now giving each show its own 20-card subcategory.",
+        "ar": "قسم معلومات المسلسلات يضم الأعمال العالمية الشهيرة وتشكيلة عربية أكبر بكثير، مع 20 بطاقة لكل مسلسل ضمن فئته الفرعية الخاصة."
+      },
+      "cluster": {
+        "en": "Culture & Entertainment",
+        "ar": "ثقافة وترفيه"
+      },
+      "cluster_key": "culture",
+      "emoji": "📺",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 13,
+        "medium": 13,
+        "hard": 12,
+        "very-advanced": 12
+      },
+      "subcategories": [
+        {
+          "en": "Bab Al Hara",
+          "ar": "باب الحارة"
+        },
+        {
+          "en": "Al Hayba",
+          "ar": "الهيبة"
+        },
+        {
+          "en": "Omar",
+          "ar": "عمر"
+        },
+        {
+          "en": "Grand Hotel",
+          "ar": "جراند أوتيل"
+        },
+        {
+          "en": "Al Assouf",
+          "ar": "العاصوف"
+        },
+        {
+          "en": "Al Rawabi School for Girls",
+          "ar": "مدرسة الروابي للبنات"
+        },
+        {
+          "en": "Rashash",
+          "ar": "رشاش"
+        },
+        {
+          "en": "Finding Ola",
+          "ar": "البحث عن علا"
+        },
+        {
+          "en": "Bride of Beirut",
+          "ar": "عروس بيروت"
+        },
+        {
+          "en": "Ma Fiyi",
+          "ar": "ما فيي"
+        },
+        {
+          "en": "Newton’s Cradle",
+          "ar": "لعبة نيوتن"
+        },
+        {
+          "en": "Under Guardianship",
+          "ar": "تحت الوصاية"
+        },
+        {
+          "en": "The Choice",
+          "ar": "الاختيار"
+        },
+        {
+          "en": "Haret El Qobba",
+          "ar": "حارة القبة"
+        },
+        {
+          "en": "Salon Zahra",
+          "ar": "صالون زهرة"
+        },
+        {
+          "en": "Jinn",
+          "ar": "جن"
+        },
+        {
+          "en": "Paranormal",
+          "ar": "ما وراء الطبيعة"
+        },
+        {
+          "en": "The Exchange",
+          "ar": "الصفقة"
+        },
+        {
+          "en": "Friends",
+          "ar": "فريندز"
+        },
+        {
+          "en": "How I Met Your Mother",
+          "ar": "كيف قابلت أمكما"
+        },
+        {
+          "en": "The Big Bang Theory",
+          "ar": "نظرية الانفجار العظيم"
+        },
+        {
+          "en": "Breaking Bad",
+          "ar": "بريكنغ باد"
+        }
+      ],
+      "href": "tv-shows-trivia.html",
+      "image": "assets/tv-shows-trivia.svg"
+    },
+    {
+      "slug": "world-habits-and-etiquette",
+      "title": {
+        "en": "World Habits & Etiquette",
+        "ar": "عادات البلدان والإتيكيت"
+      },
+      "description": {
+        "en": "Customs, greetings, hospitality, and social habits from around the world.",
+        "ar": "عادات وتحيات وضيافة وسلوكيات اجتماعية من أنحاء العالم."
+      },
+      "cluster": {
+        "en": "Culture & Society",
+        "ar": "ثقافة ومجتمع"
+      },
+      "cluster_key": "culture",
+      "emoji": "🌍",
+      "mode": "quiz",
+      "count": 50,
+      "difficultyCounts": {
+        "easy": 14,
+        "medium": 8,
+        "hard": 16,
+        "very-advanced": 12
+      },
+      "subcategories": [],
+      "href": "world-habits-and-etiquette.html",
+      "image": "assets/world-habits-and-etiquette.svg"
+    }
+  ]
+}

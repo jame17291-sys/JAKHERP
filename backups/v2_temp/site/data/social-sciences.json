@@ -1,0 +1,1046 @@
+{
+  "slug": "social-sciences",
+  "title": {
+    "en": "Social Sciences",
+    "ar": "العلوم الاجتماعية"
+  },
+  "description": {
+    "en": "A broader social-science page built from psychology, interpersonal behavior, and cultural etiquette concepts.",
+    "ar": "صفحة أوسع للعلوم الاجتماعية مبنية على مفاهيم علم النفس والسلوك بين الأشخاص والثقافة والإتيكيت."
+  },
+  "cluster": {
+    "en": "Culture & Society",
+    "ar": "ثقافة ومجتمع"
+  },
+  "cluster_key": "culture",
+  "emoji": "👥",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 13,
+    "hard": 12,
+    "very-advanced": 12
+  },
+  "subcategories": [
+    {
+      "en": "Psychology",
+      "ar": "علم النفس"
+    },
+    {
+      "en": "Relationships",
+      "ar": "العلاقات"
+    },
+    {
+      "en": "Culture & Etiquette",
+      "ar": "الثقافة والإتيكيت"
+    }
+  ],
+  "cards": [
+    {
+      "id": "social-sciences-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the inner drive that pushes action?",
+        "ar": "ما المصطلح الذي نطلقه على الدافع الداخلي الذي يدفع إلى الفعل؟؟"
+      },
+      "answer": {
+        "en": "Motivation.",
+        "ar": "دافعية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Motivation is the inner drive that pushes action.",
+        "ar": "دافعية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call showing respect by arriving on time?",
+        "ar": "ما المصطلح الذي نطلقه على إظهار الاحترام عبر الوصول في الوقت. ما أدق مفهوم من العلوم الاجتماعية هنا؟؟"
+      },
+      "answer": {
+        "en": "Punctuality.",
+        "ar": "الالتزام بالوقت أدق هنا من دافعية."
+      },
+      "explanation": {
+        "en": "Punctuality is the best match for the clue.",
+        "ar": "الالتزام بالوقت أدق هنا من دافعية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the art of making guests feel welcome?",
+        "ar": "ما المصطلح الذي نطلقه على فن جعل الضيف يشعر بالترحيب؟؟"
+      },
+      "answer": {
+        "en": "Hospitality.",
+        "ar": "ضيافة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Hospitality is the art of making guests feel welcome.",
+        "ar": "ضيافة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call behaviors considered polite during meals?",
+        "ar": "ما المصطلح الذي نطلقه على سلوكيات تُعد مهذبة أثناء الطعام؟؟"
+      },
+      "answer": {
+        "en": "Table Manners.",
+        "ar": "آداب المائدة."
+      },
+      "explanation": {
+        "en": "Table Manners is the best match for the clue.",
+        "ar": "آداب المائدة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call treating another person with dignity and care?",
+        "ar": "ما المصطلح الذي نطلقه على معاملة الشخص الآخر بكرامة واهتمام؟؟"
+      },
+      "answer": {
+        "en": "Respect.",
+        "ar": "احترام يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Respect is the best match for the clue.",
+        "ar": "احترام يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the system used to store and recall information?",
+        "ar": "ما المصطلح الذي نطلقه على النظام المستخدم لتخزين المعلومات واسترجاعها. ما أدق مفهوم من العلوم الاجتماعية هنا؟؟"
+      },
+      "answer": {
+        "en": "Memory.",
+        "ar": "ذاكرة أدق هنا من حدود."
+      },
+      "explanation": {
+        "en": "Memory is the system used to store and recall information.",
+        "ar": "ذاكرة أدق هنا من حدود هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the way the mind interprets sensory information?",
+        "ar": "ما المصطلح الذي نطلقه على الطريقة التي يفسر بها العقل المعلومات الحسية؟؟"
+      },
+      "answer": {
+        "en": "Perception.",
+        "ar": "إدراك."
+      },
+      "explanation": {
+        "en": "Perception is the way the mind interprets sensory information.",
+        "ar": "إدراك هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the ability to feel and understand another persons state?",
+        "ar": "ما المصطلح الذي نطلقه على القدرة على فهم حالة شخص آخر والشعور بها. ما مفهوم من العلوم الاجتماعية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Empathy.",
+        "ar": "تعاطف أدق هنا من تسوية."
+      },
+      "explanation": {
+        "en": "Empathy is the ability to feel and understand another persons state.",
+        "ar": "تعاطف أدق هنا من تسوية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the comfortable distance people prefer around themselves?",
+        "ar": "ما المصطلح الذي نطلقه على المسافة المريحة التي يفضلها الناس حول أنفسهم؟؟"
+      },
+      "answer": {
+        "en": "Personal Space.",
+        "ar": "مساحة شخصية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Personal Space is the comfortable distance people prefer around themselves.",
+        "ar": "مساحة شخصية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the confidence that someone will act honestly and reliably?",
+        "ar": "ما المصطلح الذي نطلقه على الاطمئنان إلى أن شخصًا ما سيتصرف بصدق واعتمادية. ما مفهوم من العلوم الاجتماعية الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Trust.",
+        "ar": "ثقة أدق هنا من مساحة شخصية."
+      },
+      "explanation": {
+        "en": "Trust is the confidence that someone will act honestly and reliably.",
+        "ar": "ثقة أدق هنا من مساحة شخصية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call meeting in the middle without pretending needs do not matter?",
+        "ar": "ما المصطلح الذي نطلقه على الالتقاء في المنتصف من دون إنكار أهمية الاحتياجات؟؟"
+      },
+      "answer": {
+        "en": "Compromise.",
+        "ar": "تسوية."
+      },
+      "explanation": {
+        "en": "Compromise is the best match for the clue.",
+        "ar": "تسوية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "social-sciences-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the system used to store and recall information?",
+        "ar": "ما المفهوم في علم النفس الأدق الذي يعبّر عن النظام المستخدم لتخزين المعلومات واسترجاعها؟"
+      },
+      "answer": {
+        "en": "Memory (Social Sciences)",
+        "ar": "ذاكرة"
+      },
+      "explanation": {
+        "en": "Memory (Social Sciences).",
+        "ar": "ذاكرة."
+      },
+      "subcategory": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      }
+    },
+    {
+      "id": "social-sciences-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which social science term matches this description: giving full attention before rushing to answer??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل الالتزام بالوقت. أي إجابة تظل دقيقة لـ إعطاء الانتباه الكامل قبل التسرع في الرد؟"
+      },
+      "answer": {
+        "en": "Listening (Social Sciences)",
+        "ar": "إنصات"
+      },
+      "explanation": {
+        "en": "Listening (Social Sciences).",
+        "ar": "إنصات."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the inner drive that pushes action??",
+        "ar": "ما المصطلح الذي يعني الدافع الداخلي الذي يدفع إلى الفعل؟"
+      },
+      "answer": {
+        "en": "Motivation (Social Sciences)",
+        "ar": "دافعية يناسب هذه الحالة أكثر من تسمية يومية عامة"
+      },
+      "explanation": {
+        "en": "Motivation (Social Sciences).",
+        "ar": "دافعية يناسب هذه الحالة أكثر من تسمية يومية عامة"
+      },
+      "subcategory": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      }
+    },
+    {
+      "id": "social-sciences-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Empathy is too broad. Which precise answer remains for the inner drive that pushes action?",
+        "ar": "عند القراءة الأدق يكون تعاطف واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: الدافع الداخلي الذي يدفع إلى الفعل؟"
+      },
+      "answer": {
+        "en": "Motivation remains correct after close alternatives such as Empathy are rejected.",
+        "ar": "دافعية يبقى صحيحًا بعد رفض البدائل القريبة مثل تعاطف."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Motivation remains correct after close alternatives such as Empathy are rejected is the correct answer here.",
+        "ar": "دافعية يبقى صحيحًا بعد رفض البدائل القريبة مثل تعاطف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      }
+    },
+    {
+      "id": "social-sciences-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which social science term matches this description: treating another person with dignity and care?",
+        "ar": "ما المهارة أو القيمة في العلاقة الأدق الذي يعبّر عن معاملة الشخص الآخر بكرامة واهتمام؟"
+      },
+      "answer": {
+        "en": "Respect (Social Sciences)",
+        "ar": "احترام"
+      },
+      "explanation": {
+        "en": "Respect (Social Sciences).",
+        "ar": "احترام."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-017",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Compromise: taking your turn by standing in order?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد تسوية: أخذ الدور بالوقوف في ترتيب؟"
+      },
+      "answer": {
+        "en": "Queueing.",
+        "ar": "الانتظار في صف."
+      },
+      "hint": {
+        "en": "Rule out Compromise first.",
+        "ar": "ابدأ باستبعاد تسوية."
+      },
+      "explanation": {
+        "en": "Queueing is the stronger answer once Compromise is tested against the clue is the correct answer here.",
+        "ar": "الانتظار في صف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-018",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Memory: clear limits that protect comfort and safety?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد ذاكرة: حدود واضحة تحمي الراحة والأمان؟"
+      },
+      "answer": {
+        "en": "Boundaries.",
+        "ar": "حدود."
+      },
+      "hint": {
+        "en": "Rule out Memory first.",
+        "ar": "ابدأ باستبعاد ذاكرة."
+      },
+      "explanation": {
+        "en": "Boundaries is the stronger answer once Memory is tested against the clue is the correct answer here.",
+        "ar": "حدود هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which social science term matches this description: clear limits that protect comfort and safety??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل ضيافة. أي إجابة تظل دقيقة لـ حدود واضحة تحمي الراحة والأمان؟"
+      },
+      "answer": {
+        "en": "Boundaries (Social Sciences)",
+        "ar": "حدود"
+      },
+      "explanation": {
+        "en": "Boundaries (Social Sciences).",
+        "ar": "حدود."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-020",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which social science term matches this description: meeting in the middle without pretending needs do not matter??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل آداب المائدة. أي إجابة تظل دقيقة لـ الالتقاء في المنتصف من دون إنكار أهمية الاحتياجات؟"
+      },
+      "answer": {
+        "en": "Compromise (Social Sciences)",
+        "ar": "تسوية"
+      },
+      "explanation": {
+        "en": "Compromise (Social Sciences).",
+        "ar": "تسوية."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is a hidden leaning that shapes judgment. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: ميل خفي يؤثر في الحكم. ما مفهوم من العلوم الاجتماعية الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Bias.",
+        "ar": "تحيز أدق هنا من احترام."
+      },
+      "explanation": {
+        "en": "Bias is the term a careful student should recall from that description.",
+        "ar": "تحيز أدق هنا من احترام هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "social-sciences-022",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is giving full attention before rushing to answer. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: إعطاء الانتباه الكامل قبل التسرع في الرد. ما مفهوم من العلوم الاجتماعية الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Listening.",
+        "ar": "إنصات أدق هنا من ضيافة."
+      },
+      "explanation": {
+        "en": "Listening is the term a careful student should recall from that description.",
+        "ar": "إنصات أدق هنا من ضيافة هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "social-sciences-023",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: This clue is meant to separate close concepts. Focus on taking your turn by standing in order. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: أخذ الدور بالوقوف في ترتيب. ما أدق مفهوم من العلوم الاجتماعية؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Queueing.",
+        "ar": "الانتظار في صف أدق هنا من إدراك."
+      },
+      "explanation": {
+        "en": "Queueing is the term a careful student should recall from that description.",
+        "ar": "الانتظار في صف أدق هنا من إدراك هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "social-sciences-024",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: This clue is meant to separate close concepts. Focus on clear limits that protect comfort and safety. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: حدود واضحة تحمي الراحة والأمان. ما أدق مفهوم من العلوم الاجتماعية؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Boundaries.",
+        "ar": "حدود أدق هنا من آداب المائدة."
+      },
+      "explanation": {
+        "en": "Boundaries is the term a careful student should recall from that description.",
+        "ar": "حدود أدق هنا من آداب المائدة هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "social-sciences-025",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Queueing is too broad. Which precise answer remains for the art of making guests feel welcome?",
+        "ar": "عند القراءة الأدق يكون الانتظار في صف واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: فن جعل الضيف يشعر بالترحيب؟"
+      },
+      "answer": {
+        "en": "Hospitality remains correct after close alternatives such as Queueing are rejected (Social Sciences).",
+        "ar": "ضيافة يبقى صحيحًا بعد رفض البدائل القريبة مثل الانتظار في صف (Social Sciences)."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Hospitality remains correct after close alternatives such as Queueing are rejected is the correct answer here.",
+        "ar": "ضيافة يبقى صحيحًا بعد رفض البدائل القريبة مثل الانتظار في صف هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-026",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Compromise (Social Sciences) in this social-science concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل آداب المائدة؟"
+      },
+      "answer": {
+        "en": "Compromise (Social Sciences)",
+        "ar": "بعد إزالة التقديرات الواسعة مثل آداب المائدة تصبح الإجابة تسوية (Social Sciences)"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Compromise (Social Sciences).",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل آداب المائدة تصبح الإجابة تسوية (Social Sciences)."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Memory from Personal Space??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين ذاكرة ومساحة شخصية؟"
+      },
+      "answer": {
+        "en": "Memory",
+        "ar": "تُدخل صياغة السؤال ذاكرة وتستبعد مساحة شخصية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Memory.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال ذاكرة وتستبعد مساحة شخصية."
+      },
+      "subcategory": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      }
+    },
+    {
+      "id": "social-sciences-028",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Boundaries is too broad. Which precise answer remains for treating another person with dignity and care?",
+        "ar": "عند القراءة الأدق يكون حدود واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: معاملة الشخص الآخر بكرامة واهتمام؟"
+      },
+      "answer": {
+        "en": "Respect remains correct after close alternatives such as Boundaries are rejected.",
+        "ar": "احترام يبقى صحيحًا بعد رفض البدائل القريبة مثل حدود."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Respect remains correct after close alternatives such as Boundaries are rejected is the correct answer here.",
+        "ar": "احترام يبقى صحيحًا بعد رفض البدائل القريبة مثل حدود هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Motivation in this social-science concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من تسوية، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Motivation",
+        "ar": "يترك التمييز الدقيق دافعية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Motivation.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق دافعية."
+      },
+      "subcategory": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      }
+    },
+    {
+      "id": "social-sciences-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Hospitality in this social-science concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من إدراك، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Hospitality",
+        "ar": "يترك التمييز الدقيق ضيافة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Hospitality.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق ضيافة."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Bias??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تحيز. أي إجابة تظل دقيقة لـ إظهار الاحترام عبر الوصول في الوقت؟"
+      },
+      "answer": {
+        "en": "Punctuality (Social Sciences)",
+        "ar": "الالتزام بالوقت"
+      },
+      "explanation": {
+        "en": "Punctuality (Social Sciences).",
+        "ar": "الالتزام بالوقت."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Memory??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل ذاكرة. أي إجابة تظل دقيقة لـ ما مفهوم الإتيكيت الأدق الذي يعبّر عن سلوكيات تُعد مهذبة أثناء الطعام؟"
+      },
+      "answer": {
+        "en": "Table Manners (Social Sciences)",
+        "ar": "آداب المائدة"
+      },
+      "explanation": {
+        "en": "Table Manners (Social Sciences).",
+        "ar": "آداب المائدة."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Empathy??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تعاطف. أي إجابة تظل دقيقة لـ أخذ الدور بالوقوف في ترتيب؟"
+      },
+      "answer": {
+        "en": "Queueing (Social Sciences)",
+        "ar": "الانتظار في صف"
+      },
+      "explanation": {
+        "en": "Queueing (Social Sciences).",
+        "ar": "الانتظار في صف."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Queueing??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل الانتظار في صف. أي إجابة تظل دقيقة لـ ما المهارة أو القيمة في العلاقة الأدق الذي يعبّر عن الاطمئنان إلى أن شخصًا ما سيتصرف بصدق واعتمادية؟"
+      },
+      "answer": {
+        "en": "Trust (Social Sciences)",
+        "ar": "ثقة"
+      },
+      "explanation": {
+        "en": "Trust (Social Sciences).",
+        "ar": "ثقة."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-035",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Listening from Perception??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المهارة أو القيمة في العلاقة لـ إعطاء الانتباه الكامل قبل التسرع في الرد؟"
+      },
+      "answer": {
+        "en": "Listening.",
+        "ar": "تُدخل صياغة السؤال إنصات وتستبعد إدراك"
+      },
+      "explanation": {
+        "en": "The wording rules in Listening and rules out Perception.",
+        "ar": "تُدخل صياغة السؤال إنصات وتستبعد إدراك."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-036",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Punctuality from Compromise??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق مفهوم الإتيكيت لـ إظهار الاحترام عبر الوصول في الوقت؟"
+      },
+      "answer": {
+        "en": "Punctuality.",
+        "ar": "تُدخل صياغة السؤال الالتزام بالوقت وتستبعد تسوية"
+      },
+      "explanation": {
+        "en": "The wording rules in Punctuality and rules out Compromise.",
+        "ar": "تُدخل صياغة السؤال الالتزام بالوقت وتستبعد تسوية."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-037",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Perception??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل إدراك. أي إجابة تظل دقيقة لـ المسافة المريحة التي يفضلها الناس حول أنفسهم؟"
+      },
+      "answer": {
+        "en": "Personal Space (Social Sciences)",
+        "ar": "مساحة شخصية"
+      },
+      "explanation": {
+        "en": "Personal Space (Social Sciences).",
+        "ar": "مساحة شخصية."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-038",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Listening, what is the strongest remaining answer for the way the mind interprets sensory information?",
+        "ar": "إذا استبعدت الاحتمال القريب إنصات، فما أقوى إجابة تبقى لهذا الوصف: الطريقة التي يفسر بها العقل المعلومات الحسية؟"
+      },
+      "answer": {
+        "en": "Perception.",
+        "ar": "إدراك هو ما يصمد بعد مقارنته بـ إنصات."
+      },
+      "hint": {
+        "en": "Rule out Listening first.",
+        "ar": "ابدأ باستبعاد إنصات."
+      },
+      "explanation": {
+        "en": "Perception survives the comparison with Listening is the correct answer here.",
+        "ar": "إدراك هو ما يصمد بعد مقارنته بـ إنصات هي الإجابة الصحيحة هنا."
+      },
+      "subcategory": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      }
+    },
+    {
+      "id": "social-sciences-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which social science term matches this description: this clue sounds close to Punctuality, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من الالتزام بالوقت، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Compromise.",
+        "ar": "يترك التمييز الدقيق تسوية لا الالتزام بالوقت"
+      },
+      "explanation": {
+        "en": "Compromise, not Punctuality.",
+        "ar": "يترك التمييز الدقيق تسوية لا الالتزام بالوقت."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Respect??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل احترام. أي إجابة تظل دقيقة لـ ما المفهوم في علم النفس الأدق الذي يعبّر عن الدافع الداخلي الذي يدفع إلى الفعل؟"
+      },
+      "answer": {
+        "en": "Motivation (Social Sciences)",
+        "ar": "دافعية"
+      },
+      "explanation": {
+        "en": "Motivation (Social Sciences).",
+        "ar": "دافعية."
+      },
+      "subcategory": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      }
+    },
+    {
+      "id": "social-sciences-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Boundaries from Bias??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المهارة أو القيمة في العلاقة لـ حدود واضحة تحمي الراحة والأمان؟"
+      },
+      "answer": {
+        "en": "Boundaries.",
+        "ar": "تُدخل صياغة السؤال حدود وتستبعد تحيز"
+      },
+      "explanation": {
+        "en": "The wording rules in Boundaries and rules out Bias.",
+        "ar": "تُدخل صياغة السؤال حدود وتستبعد تحيز."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Queueing from Listening??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق مفهوم الإتيكيت لـ أخذ الدور بالوقوف في ترتيب؟"
+      },
+      "answer": {
+        "en": "Queueing.",
+        "ar": "تُدخل صياغة السؤال الانتظار في صف وتستبعد إنصات"
+      },
+      "explanation": {
+        "en": "The wording rules in Queueing and rules out Listening.",
+        "ar": "تُدخل صياغة السؤال الانتظار في صف وتستبعد إنصات."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Empathy from Punctuality??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المفهوم في علم النفس لـ القدرة على فهم حالة شخص آخر والشعور بها؟"
+      },
+      "answer": {
+        "en": "Empathy.",
+        "ar": "تُدخل صياغة السؤال تعاطف وتستبعد الالتزام بالوقت"
+      },
+      "explanation": {
+        "en": "The wording rules in Empathy and rules out Punctuality.",
+        "ar": "تُدخل صياغة السؤال تعاطف وتستبعد الالتزام بالوقت."
+      },
+      "subcategory": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      }
+    },
+    {
+      "id": "social-sciences-044",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Motivation??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل دافعية. أي إجابة تظل دقيقة لـ ما مفهوم الإتيكيت الأدق الذي يعبّر عن فن جعل الضيف يشعر بالترحيب؟"
+      },
+      "answer": {
+        "en": "Hospitality (Social Sciences)",
+        "ar": "ضيافة"
+      },
+      "explanation": {
+        "en": "Hospitality (Social Sciences).",
+        "ar": "ضيافة."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-045",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Boundaries??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل حدود. أي إجابة تظل دقيقة لـ القدرة على فهم حالة شخص آخر والشعور بها؟"
+      },
+      "answer": {
+        "en": "Empathy (Social Sciences)",
+        "ar": "تعاطف"
+      },
+      "explanation": {
+        "en": "Empathy (Social Sciences).",
+        "ar": "تعاطف."
+      },
+      "subcategory": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      }
+    },
+    {
+      "id": "social-sciences-046",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise etiquette concept for taking your turn by standing in order. Which social-science concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون الالتزام بالوقت واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما مفهوم الإتيكيت الأدق الذي يعبّر عن أخذ الدور بالوقوف في ترتيب. ما أدق مفهوم من العلوم الاجتماعية؟"
+      },
+      "answer": {
+        "en": "Queueing remains correct after close alternatives such as Punctuality are rejected.",
+        "ar": "الانتظار في صف يبقى صحيحًا بعد رفض البدائل القريبة مثل الالتزام بالوقت."
+      },
+      "hint": {
+        "en": "Focus on the exact social-science concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم من العلوم الاجتماعية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Queueing remains correct after close alternatives such as Punctuality are rejected.. That is the exact social-science concept that matches the prompt.",
+        "ar": "يشير الدليل إلى الانتظار في صف يبقى صحيحًا بعد رفض البدائل القريبة مثل الالتزام بالوقت.. وهذا هو مفهوم من العلوم الاجتماعية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-047",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise relationship skill or value for clear limits that protect comfort and safety. Which social-science concept is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون ثقة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المهارة أو القيمة في العلاقة الأدق الذي يعبّر عن حدود واضحة تحمي الراحة والأمان. ما أدق مفهوم من العلوم الاجتماعية؟"
+      },
+      "answer": {
+        "en": "Boundaries remains correct after close alternatives such as Trust are rejected.",
+        "ar": "حدود يبقى صحيحًا بعد رفض البدائل القريبة مثل ثقة."
+      },
+      "hint": {
+        "en": "Focus on the exact social-science concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم من العلوم الاجتماعية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Boundaries remains correct after close alternatives such as Trust are rejected.. That is the exact social-science concept that matches the prompt.",
+        "ar": "يشير الدليل إلى حدود يبقى صحيحًا بعد رفض البدائل القريبة مثل ثقة.. وهذا هو مفهوم من العلوم الاجتماعية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    },
+    {
+      "id": "social-sciences-048",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise psychology concept for the ability to feel and understand another persons state. Which social-science concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون تحيز واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المفهوم في علم النفس الأدق الذي يعبّر عن القدرة على فهم حالة شخص آخر والشعور بها. ما مفهوم من العلوم الاجتماعية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Empathy remains correct after close alternatives such as Bias are rejected.",
+        "ar": "تعاطف يبقى صحيحًا بعد رفض البدائل القريبة مثل تحيز."
+      },
+      "hint": {
+        "en": "Focus on the exact social-science concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم من العلوم الاجتماعية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Empathy remains correct after close alternatives such as Bias are rejected.. That is the exact social-science concept that matches the prompt.",
+        "ar": "يشير الدليل إلى تعاطف يبقى صحيحًا بعد رفض البدائل القريبة مثل تحيز.. وهذا هو مفهوم من العلوم الاجتماعية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Psychology",
+        "ar": "علم النفس"
+      }
+    },
+    {
+      "id": "social-sciences-049",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: which term would a careful specialist keep after ruling out Respect: showing respect by arriving on time. Which social-science concept survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد احترام: إظهار الاحترام عبر الوصول في الوقت. ما مفهوم من العلوم الاجتماعية الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Punctuality.",
+        "ar": "الالتزام بالوقت."
+      },
+      "hint": {
+        "en": "Focus on the exact social-science concept; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم من العلوم الاجتماعية الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Punctuality is the stronger answer once Respect is tested against the clue.. That is the exact social-science concept that matches the prompt.",
+        "ar": "يشير الدليل إلى الالتزام بالوقت.. وهذا هو مفهوم من العلوم الاجتماعية الأدق المطابق للسؤال."
+      },
+      "subcategory": {
+        "en": "Culture & Etiquette",
+        "ar": "الثقافة والإتيكيت"
+      }
+    },
+    {
+      "id": "social-sciences-050",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Respect in this social-science concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: معاملة الشخص الآخر بكرامة واهتمام؟"
+      },
+      "answer": {
+        "en": "Respect",
+        "ar": "احترام يبقى الأنسب عندما يُطبّق الدليل عمليًا (Social Sciences)"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Respect.",
+        "ar": "يشير الدليل بشكل مباشر إلى احترام يبقى الأنسب عندما يُطبّق الدليل عمليًا (Social Sciences)."
+      },
+      "subcategory": {
+        "en": "Relationships",
+        "ar": "العلاقات"
+      }
+    }
+  ]
+}

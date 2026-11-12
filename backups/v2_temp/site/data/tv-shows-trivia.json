@@ -1,0 +1,1099 @@
+{
+  "slug": "tv-shows-trivia",
+  "title": {
+    "en": "TV Shows Trivia",
+    "ar": "معلومات المسلسلات"
+  },
+  "description": {
+    "en": "TV Shows Trivia with global hits and a much larger Arabic lineup, now giving each show its own 20-card subcategory.",
+    "ar": "قسم معلومات المسلسلات يضم الأعمال العالمية الشهيرة وتشكيلة عربية أكبر بكثير، مع 20 بطاقة لكل مسلسل ضمن فئته الفرعية الخاصة."
+  },
+  "cluster": {
+    "en": "Culture & Entertainment",
+    "ar": "ثقافة وترفيه"
+  },
+  "cluster_key": "culture",
+  "emoji": "📺",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 13,
+    "medium": 13,
+    "hard": 12,
+    "very-advanced": 12
+  },
+  "subcategories": [
+    {
+      "en": "Bab Al Hara",
+      "ar": "باب الحارة"
+    },
+    {
+      "en": "Al Hayba",
+      "ar": "الهيبة"
+    },
+    {
+      "en": "Omar",
+      "ar": "عمر"
+    },
+    {
+      "en": "Grand Hotel",
+      "ar": "جراند أوتيل"
+    },
+    {
+      "en": "Al Assouf",
+      "ar": "العاصوف"
+    },
+    {
+      "en": "Al Rawabi School for Girls",
+      "ar": "مدرسة الروابي للبنات"
+    },
+    {
+      "en": "Rashash",
+      "ar": "رشاش"
+    },
+    {
+      "en": "Finding Ola",
+      "ar": "البحث عن علا"
+    },
+    {
+      "en": "Bride of Beirut",
+      "ar": "عروس بيروت"
+    },
+    {
+      "en": "Ma Fiyi",
+      "ar": "ما فيي"
+    },
+    {
+      "en": "Newton’s Cradle",
+      "ar": "لعبة نيوتن"
+    },
+    {
+      "en": "Under Guardianship",
+      "ar": "تحت الوصاية"
+    },
+    {
+      "en": "The Choice",
+      "ar": "الاختيار"
+    },
+    {
+      "en": "Haret El Qobba",
+      "ar": "حارة القبة"
+    },
+    {
+      "en": "Salon Zahra",
+      "ar": "صالون زهرة"
+    },
+    {
+      "en": "Jinn",
+      "ar": "جن"
+    },
+    {
+      "en": "Paranormal",
+      "ar": "ما وراء الطبيعة"
+    },
+    {
+      "en": "The Exchange",
+      "ar": "الصفقة"
+    },
+    {
+      "en": "Friends",
+      "ar": "فريندز"
+    },
+    {
+      "en": "How I Met Your Mother",
+      "ar": "كيف قابلت أمكما"
+    },
+    {
+      "en": "The Big Bang Theory",
+      "ar": "نظرية الانفجار العظيم"
+    },
+    {
+      "en": "Breaking Bad",
+      "ar": "بريكنغ باد"
+    }
+  ],
+  "cards": [
+    {
+      "id": "tv-shows-trivia-001",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which TV show is a teen school drama set around a private girls’ school?",
+        "ar": "أي مسلسل تلفزيوني هو دراما مدرسية للمراهقات تدور أحداثه حول مدرسة خاصة للبنات؟"
+      },
+      "answer": {
+        "en": "Al Rawabi School for Girls",
+        "ar": "مدرسة الروابي للبنات"
+      },
+      "explanation": {
+        "en": "Al Rawabi School for Girls — the show built around a private girls’ school in a teen school drama style.",
+        "ar": "مدرسة الروابي للبنات — المسلسل المبني حول مدرسة خاصة للبنات بأسلوب دراما مدرسية للمراهقات."
+      },
+      "subcategory": {
+        "en": "Al Rawabi School for Girls",
+        "ar": "مدرسة الروابي للبنات"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-002",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which TV show is a crime family drama set around a mountain border town?",
+        "ar": "أي مسلسل تلفزيوني هو دراما عائلية وجريمة تدور أحداثه حول بلدة جبلية حدودية؟"
+      },
+      "answer": {
+        "en": "Al Hayba",
+        "ar": "الهيبة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Al Hayba — the show built around a mountain border town in a crime family drama style.",
+        "ar": "يشير الدليل بشكل مباشر إلى الهيبة — المسلسل المبني حول بلدة جبلية حدودية بأسلوب دراما عائلية وجريمة."
+      },
+      "subcategory": {
+        "en": "Al Hayba",
+        "ar": "الهيبة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-003",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which show comes from Lebanon and Syria and centers on clan loyalty and power?",
+        "ar": "أي مسلسل يأتي من لبنان وسوريا ويركز على ولاء العشيرة والسلطة؟"
+      },
+      "answer": {
+        "en": "Al Hayba",
+        "ar": "الهيبة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Al Hayba — the Lebanon and Syria series centered on clan loyalty and power.",
+        "ar": "يشير الدليل بشكل مباشر إلى الهيبة — المسلسل القادم من لبنان وسوريا والمتمحور حول ولاء العشيرة والسلطة."
+      },
+      "subcategory": {
+        "en": "Al Hayba",
+        "ar": "الهيبة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-004",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which TV show is a period mystery drama set around a luxury hotel on the Nile?",
+        "ar": "أي مسلسل تلفزيوني هو دراما غموض وفترة زمنية تدور أحداثه حول فندق فاخر على النيل؟"
+      },
+      "answer": {
+        "en": "Grand Hotel",
+        "ar": "جراند أوتيل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Grand Hotel — the show built around a luxury hotel on the Nile in a period mystery drama style.",
+        "ar": "يشير الدليل بشكل مباشر إلى جراند أوتيل — المسلسل المبني حول فندق فاخر على النيل بأسلوب دراما غموض وفترة زمنية."
+      },
+      "subcategory": {
+        "en": "Grand Hotel",
+        "ar": "جراند أوتيل"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-005",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which TV show is a nerdy ensemble sitcom set around Pasadena apartments and Caltech?",
+        "ar": "أي مسلسل تلفزيوني هو كوميديا جماعية عن المهووسين تدور أحداثه حول شقق باسادينا ومعهد كالتك؟"
+      },
+      "answer": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      },
+      "explanation": {
+        "en": "The Big Bang Theory — the show built around Pasadena apartments and Caltech in a nerdy ensemble sitcom style.",
+        "ar": "نظرية الانفجار العظيم — المسلسل المبني حول شقق باسادينا ومعهد كالتك بأسلوب كوميديا جماعية عن المهووسين."
+      },
+      "subcategory": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-006",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which TV show is a supernatural mystery drama set around 1960s Egypt with haunted locations?",
+        "ar": "أي مسلسل تلفزيوني هو دراما غموض خارق تدور أحداثه حول مصر الستينيات ومواقع مسكونة؟"
+      },
+      "answer": {
+        "en": "Paranormal",
+        "ar": "ما وراء الطبيعة"
+      },
+      "explanation": {
+        "en": "Paranormal — the show built around 1960s Egypt with haunted locations in a supernatural mystery drama style.",
+        "ar": "ما وراء الطبيعة — المسلسل المبني حول مصر الستينيات ومواقع مسكونة بأسلوب دراما غموض خارق."
+      },
+      "subcategory": {
+        "en": "Paranormal",
+        "ar": "ما وراء الطبيعة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-007",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which TV show is a sitcom with flashback storytelling set around New York bars and apartments?",
+        "ar": "أي مسلسل تلفزيوني هو كوميديا موقف مع سرد رجعي تدور أحداثه حول حانات وشقق نيويورك؟"
+      },
+      "answer": {
+        "en": "How I Met Your Mother",
+        "ar": "كيف قابلت أمكما"
+      },
+      "explanation": {
+        "en": "How I Met Your Mother — the show built around New York bars and apartments in a sitcom with flashback storytelling style.",
+        "ar": "كيف قابلت أمكما — المسلسل المبني حول حانات وشقق نيويورك بأسلوب كوميديا موقف مع سرد رجعي."
+      },
+      "subcategory": {
+        "en": "How I Met Your Mother",
+        "ar": "كيف قابلت أمكما"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-008",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which show comes from the United States and centers on romance, friendship, and one long story?",
+        "ar": "أي مسلسل يأتي من الولايات المتحدة ويركز على الرومانسية والصداقة وقصة طويلة واحدة؟"
+      },
+      "answer": {
+        "en": "How I Met Your Mother",
+        "ar": "كيف قابلت أمكما"
+      },
+      "explanation": {
+        "en": "How I Met Your Mother — the the United States series centered on romance, friendship, and one long story.",
+        "ar": "كيف قابلت أمكما — المسلسل القادم من الولايات المتحدة والمتمحور حول الرومانسية والصداقة وقصة طويلة واحدة."
+      },
+      "subcategory": {
+        "en": "How I Met Your Mother",
+        "ar": "كيف قابلت أمكما"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-009",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which show comes from pan-Arab production and centers on leadership, justice, and state-building?",
+        "ar": "أي مسلسل يأتي من إنتاج عربي مشترك ويركز على القيادة والعدل وبناء الدولة؟"
+      },
+      "answer": {
+        "en": "Omar",
+        "ar": "عمر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Omar — the pan-Arab production series centered on leadership, justice, and state-building.",
+        "ar": "يشير الدليل بشكل مباشر إلى عمر — المسلسل القادم من إنتاج عربي مشترك والمتمحور حول القيادة والعدل وبناء الدولة."
+      },
+      "subcategory": {
+        "en": "Omar",
+        "ar": "عمر"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-010",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which show comes from the United States and centers on science, friendship, and awkward adulthood?",
+        "ar": "أي مسلسل يأتي من الولايات المتحدة ويركز على العلم والصداقة والنضج المحرج؟"
+      },
+      "answer": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      },
+      "explanation": {
+        "en": "The Big Bang Theory — the the United States series centered on science, friendship, and awkward adulthood.",
+        "ar": "نظرية الانفجار العظيم — المسلسل القادم من الولايات المتحدة والمتمحور حول العلم والصداقة والنضج المحرج."
+      },
+      "subcategory": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which show comes from the United States and centers on desperation, chemistry, and moral collapse?",
+        "ar": "أي مسلسل يأتي من الولايات المتحدة ويركز على اليأس والكيمياء والانهيار الأخلاقي؟"
+      },
+      "answer": {
+        "en": "Breaking Bad",
+        "ar": "بريكنغ باد"
+      },
+      "explanation": {
+        "en": "Breaking Bad — the the United States series centered on desperation, chemistry, and moral collapse.",
+        "ar": "بريكنغ باد — المسلسل القادم من الولايات المتحدة والمتمحور حول اليأس والكيمياء والانهيار الأخلاقي."
+      },
+      "subcategory": {
+        "en": "Breaking Bad",
+        "ar": "بريكنغ باد"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which show comes from the United States and centers on friendship, dating, and adult growing pains?",
+        "ar": "أي مسلسل يأتي من الولايات المتحدة ويركز على الصداقة والمواعدة ومتاعب النضج؟"
+      },
+      "answer": {
+        "en": "Friends",
+        "ar": "فريندز"
+      },
+      "explanation": {
+        "en": "Friends — the the United States series centered on friendship, dating, and adult growing pains.",
+        "ar": "فريندز — المسلسل القادم من الولايات المتحدة والمتمحور حول الصداقة والمواعدة ومتاعب النضج."
+      },
+      "subcategory": {
+        "en": "Friends",
+        "ar": "فريندز"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-013",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which TV show matches this description: a dramedy set around Cairo after divorce?",
+        "ar": "أي مسلسل يطابق هذا الوصف: أي مسلسل تلفزيوني هو دراما كوميدية تدور أحداثه حول القاهرة بعد الطلاق؟؟"
+      },
+      "answer": {
+        "en": "Finding Ola.",
+        "ar": "البحث عن علا."
+      },
+      "explanation": {
+        "en": "Finding Ola matches the premise and setting in the clue.",
+        "ar": "البحث عن علا يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which show is easiest to identify if you remember the clan estate and the Sheikh Al Jabal clan together?",
+        "ar": "أي مسلسل يسهل التعرف عليه إذا تذكرت دار العشيرة مع عشيرة شيخ الجبل؟"
+      },
+      "answer": {
+        "en": "Al Hayba",
+        "ar": "الهيبة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Al Hayba — the title that links the clan estate with the Sheikh Al Jabal clan.",
+        "ar": "يشير الدليل بشكل مباشر إلى الهيبة — العنوان الذي يربط بين دار العشيرة وعشيرة شيخ الجبل."
+      },
+      "subcategory": {
+        "en": "Al Hayba",
+        "ar": "الهيبة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which show is easiest to identify if you remember MacLaren’s Pub and Ted and his tight friend group together?",
+        "ar": "أي مسلسل يسهل التعرف عليه إذا تذكرت حانة ماكلارنز مع تيد ودائرة أصدقائه المقربة؟"
+      },
+      "answer": {
+        "en": "How I Met Your Mother",
+        "ar": "كيف قابلت أمكما"
+      },
+      "explanation": {
+        "en": "How I Met Your Mother — the title that links MacLaren’s Pub with Ted and his tight friend group.",
+        "ar": "كيف قابلت أمكما — العنوان الذي يربط بين حانة ماكلارنز وتيد ودائرة أصدقائه المقربة."
+      },
+      "subcategory": {
+        "en": "How I Met Your Mother",
+        "ar": "كيف قابلت أمكما"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which show is easiest to identify if you remember home, work, and city life and Ola and her family circle together?",
+        "ar": "أي مسلسل يسهل التعرف عليه إذا تذكرت البيت والعمل وحياة المدينة مع علا ودائرتها العائلية؟"
+      },
+      "answer": {
+        "en": "Finding Ola",
+        "ar": "البحث عن علا"
+      },
+      "explanation": {
+        "en": "Finding Ola — the title that links home, work, and city life with Ola and her family circle.",
+        "ar": "البحث عن علا — العنوان الذي يربط بين البيت والعمل وحياة المدينة وعلا ودائرتها العائلية."
+      },
+      "subcategory": {
+        "en": "Finding Ola",
+        "ar": "البحث عن علا"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which show is easiest to identify if you remember the hotel corridors and the hotel staff and wealthy guests together?",
+        "ar": "أي مسلسل يسهل التعرف عليه إذا تذكرت ممرات الفندق مع موظفو الفندق والنزلاء الأثرياء؟"
+      },
+      "answer": {
+        "en": "Grand Hotel",
+        "ar": "جراند أوتيل"
+      },
+      "explanation": {
+        "en": "Grand Hotel — the title that links the hotel corridors with the hotel staff and wealthy guests.",
+        "ar": "جراند أوتيل — العنوان الذي يربط بين ممرات الفندق وموظفو الفندق والنزلاء الأثرياء."
+      },
+      "subcategory": {
+        "en": "Grand Hotel",
+        "ar": "جراند أوتيل"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which show is easiest to identify if you remember the alley and the courtyard and families tied by rivalry and memory together?",
+        "ar": "أي مسلسل يسهل التعرف عليه إذا تذكرت الزقاق وساحة الدار مع عائلات تربطها الخصومة والذاكرة؟"
+      },
+      "answer": {
+        "en": "Haret El Qobba",
+        "ar": "حارة القبة"
+      },
+      "explanation": {
+        "en": "Haret El Qobba — the title that links the alley and the courtyard with families tied by rivalry and memory.",
+        "ar": "حارة القبة — العنوان الذي يربط بين الزقاق وساحة الدار وعائلات تربطها الخصومة والذاكرة."
+      },
+      "subcategory": {
+        "en": "Haret El Qobba",
+        "ar": "حارة القبة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which show is easiest to identify if you remember the salon chairs and mirrors and Zahra, her clients, and her friends together?",
+        "ar": "أي مسلسل يسهل التعرف عليه إذا تذكرت كراسي الصالون والمرايا مع زهرة وزبوناتها وصديقاتها؟"
+      },
+      "answer": {
+        "en": "Salon Zahra",
+        "ar": "صالون زهرة"
+      },
+      "explanation": {
+        "en": "Salon Zahra — the title that links the salon chairs and mirrors with Zahra, her clients, and her friends.",
+        "ar": "صالون زهرة — العنوان الذي يربط بين كراسي الصالون والمرايا وزهرة وزبوناتها وصديقاتها."
+      },
+      "subcategory": {
+        "en": "Salon Zahra",
+        "ar": "صالون زهرة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-020",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which show is easiest to identify if you remember old houses and cursed sites and Dr. Refaat Ismail and those around him together?",
+        "ar": "أي مسلسل يسهل التعرف عليه إذا تذكرت البيوت القديمة والأماكن الملعونة مع الدكتور رفعت إسماعيل ومن حوله؟"
+      },
+      "answer": {
+        "en": "Paranormal",
+        "ar": "ما وراء الطبيعة"
+      },
+      "explanation": {
+        "en": "Paranormal — the title that links old houses and cursed sites with Dr. Refaat Ismail and those around him.",
+        "ar": "ما وراء الطبيعة — العنوان الذي يربط بين البيوت القديمة والأماكن الملعونة والدكتور رفعت إسماعيل ومن حوله."
+      },
+      "subcategory": {
+        "en": "Paranormal",
+        "ar": "ما وراء الطبيعة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-021",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which TV show matches this clue: viewers wanting clan loyalty and power?",
+        "ar": "ما اسم المسلسل الذي يطابق هذا الوصف: في قائمة ترشيحات، أي مسلسل تختاره لمن يريد ولاء العشيرة والسلطة؟"
+      },
+      "answer": {
+        "en": "Al Hayba",
+        "ar": "الهيبة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Al Hayba — the stronger recommendation for viewers seeking clan loyalty and power.",
+        "ar": "يشير الدليل بشكل مباشر إلى الهيبة — الترشيح الأقوى لمن يريد ولاء العشيرة والسلطة."
+      },
+      "subcategory": {
+        "en": "Al Hayba",
+        "ar": "الهيبة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-022",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which TV show matches this clue: viewers wanting family honor and alley leadership?",
+        "ar": "ما اسم المسلسل الذي يطابق هذا الوصف: في قائمة ترشيحات، أي مسلسل تختاره لمن يريد شرف العائلة وقيادة الحارة؟"
+      },
+      "answer": {
+        "en": "Bab Al Hara",
+        "ar": "باب الحارة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Bab Al Hara — the stronger recommendation for viewers seeking family honor and alley leadership.",
+        "ar": "يشير الدليل بشكل مباشر إلى باب الحارة — الترشيح الأقوى لمن يريد شرف العائلة وقيادة الحارة."
+      },
+      "subcategory": {
+        "en": "Bab Al Hara",
+        "ar": "باب الحارة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-023",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which TV show matches this clue: a series from pan-Arab production with historical epic energy?",
+        "ar": "أي عنوان يناسب مشاهدًا يطلب مسلسلًا من إنتاج عربي مشترك بطاقة ملحمة تاريخية؟"
+      },
+      "answer": {
+        "en": "Omar",
+        "ar": "عمر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Omar — the title matching that pan-Arab production historical epic request.",
+        "ar": "يشير الدليل بشكل مباشر إلى عمر — العنوان المطابق لهذا الطلب: ملحمة تاريخية من إنتاج عربي مشترك."
+      },
+      "subcategory": {
+        "en": "Omar",
+        "ar": "عمر"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-024",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series turns hard personal choices into the main engine of the plot?",
+        "ar": "أي مسلسل يستخدم الاختيار تحت الضغط كموضوع محوري لا كتفصيل جانبي؟"
+      },
+      "answer": {
+        "en": "Newton’s Cradle — the series where choice under pressure shapes the whole tone.",
+        "ar": "لعبة نيوتن — المسلسل الذي يشكّل فيه الاختيار تحت الضغط النبرة العامة."
+      },
+      "hint": {
+        "en": "Think about Egypt, social drama, and the show's signature world.",
+        "ar": "فكر في مصر ودراما اجتماعية والعالم المميز للمسلسل."
+      },
+      "explanation": {
+        "en": "Newton’s Cradle — the series where choice under pressure shapes the whole tone.",
+        "ar": "لعبة نيوتن — المسلسل الذي يشكّل فيه الاختيار تحت الضغط النبرة العامة."
+      },
+      "subcategory": {
+        "en": "Newton’s Cradle",
+        "ar": "لعبة نيوتن"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-025",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which show uses starting over as a central theme rather than a side detail?",
+        "ar": "أي مسلسل يستخدم البداية من جديد كموضوع محوري لا كتفصيل جانبي؟"
+      },
+      "answer": {
+        "en": "Finding Ola — the series where starting over shapes the whole tone.",
+        "ar": "البحث عن علا — المسلسل الذي يشكّل فيه البداية من جديد النبرة العامة."
+      },
+      "hint": {
+        "en": "Think about Egypt, dramedy, and the show's signature world.",
+        "ar": "فكر في مصر ودراما كوميدية والعالم المميز للمسلسل."
+      },
+      "explanation": {
+        "en": "Finding Ola — the series where starting over shapes the whole tone.",
+        "ar": "البحث عن علا — المسلسل الذي يشكّل فيه البداية من جديد النبرة العامة."
+      },
+      "subcategory": {
+        "en": "Finding Ola",
+        "ar": "البحث عن علا"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-026",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which show uses family versus law as a central theme rather than a side detail?",
+        "ar": "أي مسلسل يستخدم العائلة في مواجهة القانون كموضوع محوري لا كتفصيل جانبي؟"
+      },
+      "answer": {
+        "en": "Al Hayba — the series where family versus law shapes the whole tone.",
+        "ar": "الهيبة — المسلسل الذي يشكّل فيه العائلة في مواجهة القانون النبرة العامة."
+      },
+      "hint": {
+        "en": "Think about Lebanon and Syria, crime family drama, and the show's signature world.",
+        "ar": "فكر في لبنان وسوريا ودراما عائلية وجريمة والعالم المميز للمسلسل."
+      },
+      "explanation": {
+        "en": "Al Hayba — the series where family versus law shapes the whole tone.",
+        "ar": "الهيبة — المسلسل الذي يشكّل فيه العائلة في مواجهة القانون النبرة العامة."
+      },
+      "subcategory": {
+        "en": "Al Hayba",
+        "ar": "الهيبة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which title fits best?",
+        "ar": "ما اسم المسلسل الذي يطابق هذا الوصف: لا تكتفِ بمسلسل آخر من الولايات المتحدة. أي مسلسل أدق إذا كان الدليل هو شقق باسادينا ومعهد كالتك مع العقول تلتقي بالعالم الحقيقي؟"
+      },
+      "answer": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      },
+      "explanation": {
+        "en": "The Big Bang Theory — the more precise match once Pasadena apartments and Caltech and brains meeting the real world are combined.",
+        "ar": "نظرية الانفجار العظيم — المطابقة الأدق عند جمع شقق باسادينا ومعهد كالتك مع العقول تلتقي بالعالم الحقيقي."
+      },
+      "subcategory": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-028",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series best fits this fuller clue: a neighborhood drama set around old Damascus lanes?",
+        "ar": "أي عمل تلفزيوني يطابق هذا الدليل بشكل أفضل: أي مسلسل تلفزيوني هو دراما حارة شعبية تدور أحداثه حول أزقة دمشق القديمة؟؟"
+      },
+      "answer": {
+        "en": "Bab Al Hara.",
+        "ar": "باب الحارة."
+      },
+      "explanation": {
+        "en": "Bab Al Hara matches the premise, setting, and details in the clue.",
+        "ar": "باب الحارة يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-029",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series best fits this fuller clue: a romantic dramedy set around a women’s beauty salon?",
+        "ar": "أي عمل تلفزيوني يطابق هذا الدليل بشكل أفضل: أي مسلسل تلفزيوني هو دراما كوميدية رومانسية تدور أحداثه حول صالون نسائي للتجميل؟؟"
+      },
+      "answer": {
+        "en": "Salon Zahra.",
+        "ar": "صالون زهرة."
+      },
+      "explanation": {
+        "en": "Salon Zahra matches the premise, setting, and details in the clue.",
+        "ar": "صالون زهرة يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-030",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series best fits this fuller clue: a family social drama set around Riyadh neighborhoods?",
+        "ar": "أي عمل تلفزيوني يطابق هذا الدليل بشكل أفضل: أي مسلسل تلفزيوني هو دراما اجتماعية عائلية تدور أحداثه حول أحياء الرياض؟؟"
+      },
+      "answer": {
+        "en": "Al Assouf.",
+        "ar": "العاصوف."
+      },
+      "explanation": {
+        "en": "Al Assouf matches the premise, setting, and details in the clue.",
+        "ar": "العاصوف يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-031",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series best fits this fuller clue: a romantic family drama set around wealthy homes in Beirut?",
+        "ar": "أي عمل تلفزيوني يطابق هذا الدليل بشكل أفضل: أي مسلسل تلفزيوني هو دراما رومانسية عائلية تدور أحداثه حول بيوت ثرية في بيروت؟؟"
+      },
+      "answer": {
+        "en": "Bride of Beirut.",
+        "ar": "عروس بيروت."
+      },
+      "explanation": {
+        "en": "Bride of Beirut matches the premise, setting, and details in the clue.",
+        "ar": "عروس بيروت يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-032",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series best fits this fuller clue: a period neighborhood drama set around old Damascus quarters?",
+        "ar": "أي عمل تلفزيوني يطابق هذا الدليل بشكل أفضل: أي مسلسل تلفزيوني هو دراما حارة وفترة زمنية تدور أحداثه حول أحياء دمشق القديمة؟؟"
+      },
+      "answer": {
+        "en": "Haret El Qobba.",
+        "ar": "حارة القبة."
+      },
+      "explanation": {
+        "en": "Haret El Qobba matches the premise, setting, and details in the clue.",
+        "ar": "حارة القبة يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-033",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series best fits this fuller clue: a crime thriller set around desert highways and police pursuit?",
+        "ar": "أي عمل تلفزيوني يطابق هذا الدليل بشكل أفضل: أي مسلسل تلفزيوني هو إثارة وجريمة تدور أحداثه حول طرق صحراوية وملاحقة أمنية؟؟"
+      },
+      "answer": {
+        "en": "Rashash.",
+        "ar": "رشاش."
+      },
+      "explanation": {
+        "en": "Rashash matches the premise, setting, and details in the clue.",
+        "ar": "رشاش يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-034",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series best fits this fuller clue: a social legal drama set around the fishing coast and the courts?",
+        "ar": "أي عمل تلفزيوني يطابق هذا الدليل بشكل أفضل: أي مسلسل تلفزيوني هو دراما اجتماعية قانونية تدور أحداثه حول ساحل الصيد والمحاكم؟؟"
+      },
+      "answer": {
+        "en": "Under Guardianship.",
+        "ar": "تحت الوصاية."
+      },
+      "explanation": {
+        "en": "Under Guardianship matches the premise, setting, and details in the clue.",
+        "ar": "تحت الوصاية يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-035",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series best fits this fuller clue: a security drama set around military and counterterror operations?",
+        "ar": "أي عمل تلفزيوني يطابق هذا الدليل بشكل أفضل: أي مسلسل تلفزيوني هو دراما أمنية تدور أحداثه حول عمليات عسكرية ومكافحة إرهاب؟؟"
+      },
+      "answer": {
+        "en": "The Choice.",
+        "ar": "الاختيار."
+      },
+      "explanation": {
+        "en": "The Choice matches the premise, setting, and details in the clue.",
+        "ar": "الاختيار يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-036",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series best fits this fuller clue: a romantic melodrama set around a household built around care and secrecy?",
+        "ar": "أي عمل تلفزيوني يطابق هذا الدليل بشكل أفضل: أي مسلسل تلفزيوني هو ميلودراما رومانسية تدور أحداثه حول بيت تحكمه الرعاية والسرية؟؟"
+      },
+      "answer": {
+        "en": "Ma Fiyi.",
+        "ar": "ما فيي."
+      },
+      "explanation": {
+        "en": "Ma Fiyi matches the premise, setting, and details in the clue.",
+        "ar": "ما فيي يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-037",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which series best fits this fuller clue: a social drama set around between Egypt and the United States?",
+        "ar": "أي عمل تلفزيوني يطابق هذا الدليل بشكل أفضل: أي مسلسل تلفزيوني هو دراما اجتماعية تدور أحداثه حول بين مصر والولايات المتحدة؟؟"
+      },
+      "answer": {
+        "en": "Newton’s Cradle.",
+        "ar": "لعبة نيوتن."
+      },
+      "explanation": {
+        "en": "Newton’s Cradle matches the premise, setting, and details in the clue.",
+        "ar": "لعبة نيوتن يطابق الفكرة الأساسية والتفاصيل المذكورة في الدليل."
+      }
+    },
+    {
+      "id": "tv-shows-trivia-038",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which TV show matches this clue: pan-Arab production, Makkah and Madinah, and the life and rule of Umar ibn al-Khattab??",
+        "ar": "أي عنوان يناسب دليلًا أصعب يجمع بين إنتاج عربي مشترك ومكة والمدينة وسيرة وحكم عمر بن الخطاب؟"
+      },
+      "answer": {
+        "en": "Omar",
+        "ar": "عمر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Omar — because that three-part clue converges on it.",
+        "ar": "يشير الدليل بشكل مباشر إلى عمر — لأن هذا الدليل الثلاثي يتقاطع عنده."
+      },
+      "subcategory": {
+        "en": "Omar",
+        "ar": "عمر"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which TV show matches this clue: Jordan, teen school drama, the school hallways, the cost of social pressure?",
+        "ar": "ما اسم المسلسل الذي يطابق هذا الوصف: الأردن ودراما مدرسية للمراهقات وممرات المدرسة وثمن الضغط الاجتماعي؟"
+      },
+      "answer": {
+        "en": "Al Rawabi School for Girls",
+        "ar": "مدرسة الروابي للبنات"
+      },
+      "explanation": {
+        "en": "Al Rawabi School for Girls — the only clean fit once all four identity markers are combined.",
+        "ar": "مدرسة الروابي للبنات — المطابقة الأنظف عندما تُجمع علامات الهوية الأربع."
+      },
+      "subcategory": {
+        "en": "Al Rawabi School for Girls",
+        "ar": "مدرسة الروابي للبنات"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which TV show matches this clue: Egypt, supernatural mystery drama, old houses and cursed sites, reason facing fear?",
+        "ar": "ما اسم المسلسل الذي يطابق هذا الوصف: مصر ودراما غموض خارق والبيوت القديمة والأماكن الملعونة والعقل في مواجهة الخوف؟"
+      },
+      "answer": {
+        "en": "Paranormal",
+        "ar": "ما وراء الطبيعة"
+      },
+      "explanation": {
+        "en": "Paranormal — the only clean fit once all four identity markers are combined.",
+        "ar": "ما وراء الطبيعة — المطابقة الأنظف عندما تُجمع علامات الهوية الأربع."
+      },
+      "subcategory": {
+        "en": "Paranormal",
+        "ar": "ما وراء الطبيعة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which TV show matches this clue: Lebanon, romantic dramedy, the salon chairs and mirrors, warmth, wit, and resilience?",
+        "ar": "ما اسم المسلسل الذي يطابق هذا الوصف: لبنان ودراما كوميدية رومانسية وكراسي الصالون والمرايا والدفء والظرف والصلابة؟"
+      },
+      "answer": {
+        "en": "Salon Zahra",
+        "ar": "صالون زهرة"
+      },
+      "explanation": {
+        "en": "Salon Zahra — the only clean fit once all four identity markers are combined.",
+        "ar": "صالون زهرة — المطابقة الأنظف عندما تُجمع علامات الهوية الأربع."
+      },
+      "subcategory": {
+        "en": "Salon Zahra",
+        "ar": "صالون زهرة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-042",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which TV show matches this clue: the United States, nerdy ensemble sitcom, apartment 4A, brains meeting the real world?",
+        "ar": "ما اسم المسلسل الذي يطابق هذا الوصف: الولايات المتحدة وكوميديا جماعية عن المهووسين والشقة 4A والعقول تلتقي بالعالم الحقيقي؟"
+      },
+      "answer": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      },
+      "explanation": {
+        "en": "The Big Bang Theory — the only clean fit once all four identity markers are combined.",
+        "ar": "نظرية الانفجار العظيم — المطابقة الأنظف عندما تُجمع علامات الهوية الأربع."
+      },
+      "subcategory": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-043",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which TV show matches this clue: the United States, sitcom with flashback storytelling, MacLaren’s Pub, timing matters in love?",
+        "ar": "ما اسم المسلسل الذي يطابق هذا الوصف: الولايات المتحدة وكوميديا موقف مع سرد رجعي وحانة ماكلارنز والتوقيت يصنع الحب؟"
+      },
+      "answer": {
+        "en": "How I Met Your Mother",
+        "ar": "كيف قابلت أمكما"
+      },
+      "explanation": {
+        "en": "How I Met Your Mother — the only clean fit once all four identity markers are combined.",
+        "ar": "كيف قابلت أمكما — المطابقة الأنظف عندما تُجمع علامات الهوية الأربع."
+      },
+      "subcategory": {
+        "en": "How I Met Your Mother",
+        "ar": "كيف قابلت أمكما"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-044",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which series is the analytical fit if a critic describes it as teen school drama built around a revenge plan born from school cruelty and the school hallways?",
+        "ar": "أي مسلسل هو المطابقة التحليلية إذا وصفه ناقد بأنه دراما مدرسية للمراهقات مبني حول خطة انتقام تولد من قسوة المدرسة وممرات المدرسة؟"
+      },
+      "answer": {
+        "en": "Al Rawabi School for Girls",
+        "ar": "مدرسة الروابي للبنات"
+      },
+      "explanation": {
+        "en": "Al Rawabi School for Girls — the critic-style match for that combination of genre, hook, and place.",
+        "ar": "مدرسة الروابي للبنات — المطابقة النقدية لذلك الجمع بين النوع والفكرة والمكان."
+      },
+      "subcategory": {
+        "en": "Al Rawabi School for Girls",
+        "ar": "مدرسة الروابي للبنات"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-045",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which series is the analytical fit if a critic describes it as nerdy ensemble sitcom built around genius minds colliding with everyday social life and apartment 4A?",
+        "ar": "أي مسلسل هو المطابقة التحليلية إذا وصفه ناقد بأنه كوميديا جماعية عن المهووسين مبني حول عقول عبقرية تصطدم بالحياة الاجتماعية اليومية والشقة 4A؟"
+      },
+      "answer": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      },
+      "explanation": {
+        "en": "The Big Bang Theory — the critic-style match for that combination of genre, hook, and place.",
+        "ar": "نظرية الانفجار العظيم — المطابقة النقدية لذلك الجمع بين النوع والفكرة والمكان."
+      },
+      "subcategory": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-046",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which series is the analytical fit if a critic describes it as supernatural mystery drama built around a rational doctor keeps meeting impossible events and old houses and cursed sites?",
+        "ar": "أي مسلسل هو المطابقة التحليلية إذا وصفه ناقد بأنه دراما غموض خارق مبني حول طبيب عقلاني يواجه أحداثًا مستحيلة باستمرار والبيوت القديمة والأماكن الملعونة؟"
+      },
+      "answer": {
+        "en": "Paranormal",
+        "ar": "ما وراء الطبيعة"
+      },
+      "explanation": {
+        "en": "Paranormal — the critic-style match for that combination of genre, hook, and place.",
+        "ar": "ما وراء الطبيعة — المطابقة النقدية لذلك الجمع بين النوع والفكرة والمكان."
+      },
+      "subcategory": {
+        "en": "Paranormal",
+        "ar": "ما وراء الطبيعة"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-047",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which series is the analytical fit if a critic describes it as sitcom with flashback storytelling built around a father telling the winding story of meeting the mother and MacLaren’s Pub?",
+        "ar": "أي مسلسل هو المطابقة التحليلية إذا وصفه ناقد بأنه كوميديا موقف مع سرد رجعي مبني حول أب يروي القصة المتعرجة لكيفية لقائه بالأم وحانة ماكلارنز؟"
+      },
+      "answer": {
+        "en": "How I Met Your Mother",
+        "ar": "كيف قابلت أمكما"
+      },
+      "explanation": {
+        "en": "How I Met Your Mother — the critic-style match for that combination of genre, hook, and place.",
+        "ar": "كيف قابلت أمكما — المطابقة النقدية لذلك الجمع بين النوع والفكرة والمكان."
+      },
+      "subcategory": {
+        "en": "How I Met Your Mother",
+        "ar": "كيف قابلت أمكما"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-048",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which TV show matches this clue: Egypt, social drama, airports, clinics, and legal offices, choice under pressure?",
+        "ar": "ما اسم المسلسل الذي يطابق هذا الوصف: مصر ودراما اجتماعية والمطارات والعيادات والمكاتب القانونية والاختيار تحت الضغط؟"
+      },
+      "answer": {
+        "en": "Newton’s Cradle",
+        "ar": "لعبة نيوتن"
+      },
+      "explanation": {
+        "en": "Newton’s Cradle — the only clean fit once all four identity markers are combined.",
+        "ar": "لعبة نيوتن — المطابقة الأنظف عندما تُجمع علامات الهوية الأربع."
+      },
+      "subcategory": {
+        "en": "Newton’s Cradle",
+        "ar": "لعبة نيوتن"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-049",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which series is the analytical fit if a critic describes it as social drama built around a woman’s life changes through one journey and airports, clinics, and legal offices?",
+        "ar": "أي مسلسل هو المطابقة التحليلية إذا وصفه ناقد بأنه دراما اجتماعية مبني حول حياة امرأة تتغير عبر رحلة واحدة والمطارات والعيادات والمكاتب القانونية؟"
+      },
+      "answer": {
+        "en": "Newton’s Cradle",
+        "ar": "لعبة نيوتن"
+      },
+      "explanation": {
+        "en": "Newton’s Cradle — the critic-style match for that combination of genre, hook, and place.",
+        "ar": "لعبة نيوتن — المطابقة النقدية لذلك الجمع بين النوع والفكرة والمكان."
+      },
+      "subcategory": {
+        "en": "Newton’s Cradle",
+        "ar": "لعبة نيوتن"
+      }
+    },
+    {
+      "id": "tv-shows-trivia-050",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which TV show matches this clue: If the obvious guess is too broad, which show is precise for the world of Pasadena apartments and Caltech and the hook genius minds colliding with everyday social life?",
+        "ar": "ما اسم المسلسل الذي يطابق هذا الوصف: إذا كان التخمين الواضح واسعًا أكثر من اللازم، فأي مسلسل يكون دقيقًا لعالم شقق باسادينا ومعهد كالتك وفكرة عقول عبقرية تصطدم بالحياة الاجتماعية اليومية؟"
+      },
+      "answer": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      },
+      "explanation": {
+        "en": "The Big Bang Theory — the precise answer for that world and hook together.",
+        "ar": "نظرية الانفجار العظيم — الإجابة الدقيقة لذلك العالم وتلك الفكرة معًا."
+      },
+      "subcategory": {
+        "en": "The Big Bang Theory",
+        "ar": "نظرية الانفجار العظيم"
+      }
+    }
+  ]
+}

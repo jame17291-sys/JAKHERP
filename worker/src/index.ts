@@ -20,6 +20,7 @@ import {
   updateSuggestion,
   updateUserBan,
   updateUserRole,
+  adminAnalytics,
 } from "./admin.js";
 import { cleanupExpiredSecurityState } from "./db.js";
 import {
@@ -99,6 +100,7 @@ async function route(request: Request, env: Env): Promise<Response> {
   if (path === "/api/admin/users" && method === "GET") return adminUsers(request, env);
   if (path === "/api/admin/suggestions" && method === "GET") return adminSuggestions(request, env);
   if (path === "/api/admin/audit" && method === "GET") return adminAudit(request, env);
+  if (path === "/api/admin/analytics" && method === "GET") return adminAnalytics(request, env);
   if (path === "/api/admin/security" && method === "GET") return adminSecurity(request, env);
   if (path === "/api/admin/security/reauthenticate" && method === "POST") {
     return reauthenticateAdmin(request, env);

@@ -1,0 +1,1000 @@
+{
+  "slug": "geography",
+  "title": {
+    "en": "Geography",
+    "ar": "الجغرافيا"
+  },
+  "description": {
+    "en": "Landforms, climates, regions, and map terms built into a fun geography page.",
+    "ar": "تضاريس ومناخات وأقاليم ومصطلحات خرائط في صفحة جغرافيا ممتعة."
+  },
+  "cluster": {
+    "en": "Academic",
+    "ar": "أكاديمي"
+  },
+  "cluster_key": "academics",
+  "emoji": "🧭",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 15,
+    "medium": 9,
+    "hard": 14,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "geography-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a chain or group of islands?",
+        "ar": "ما المصطلح الذي نطلقه على سلسلة أو مجموعة جزر؟؟"
+      },
+      "answer": {
+        "en": "Archipelago.",
+        "ar": "أرخبيل."
+      },
+      "explanation": {
+        "en": "Archipelago is a chain or group of islands.",
+        "ar": "أرخبيل هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call land almost surrounded by water?",
+        "ar": "ما المصطلح الذي نطلقه على أرض يحيط بها الماء من معظم الجهات؟؟"
+      },
+      "answer": {
+        "en": "Peninsula.",
+        "ar": "شبه جزيرة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Peninsula is the best match for the clue.",
+        "ar": "شبه جزيرة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-003",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a slow river of moving ice?",
+        "ar": "ما المصطلح الجغرافي الأدق الذي يعبّر عن نهر بطيء من الجليد المتحرك؟"
+      },
+      "answer": {
+        "en": "Glacier",
+        "ar": "نهر جليدي"
+      },
+      "explanation": {
+        "en": "Glacier.",
+        "ar": "نهر جليدي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a deep valley cut by river action?",
+        "ar": "ما المصطلح الذي نطلقه على وادٍ عميق نحتته الأنهار؟؟"
+      },
+      "answer": {
+        "en": "Canyon.",
+        "ar": "وادي سحيق."
+      },
+      "explanation": {
+        "en": "Canyon is a deep valley cut by river action.",
+        "ar": "وادي سحيق هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call water and life found inside a desert?",
+        "ar": "ما المصطلح الذي نطلقه على ماء وحياة داخل الصحراء؟؟"
+      },
+      "answer": {
+        "en": "Oasis.",
+        "ar": "واحة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Oasis is the best match for the clue.",
+        "ar": "واحة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call seasonal winds that strongly affect rainfall?",
+        "ar": "ما المصطلح الذي نطلقه على رياح موسمية تؤثر بقوة في هطول المطر؟؟"
+      },
+      "answer": {
+        "en": "Monsoon.",
+        "ar": "رياح موسمية."
+      },
+      "explanation": {
+        "en": "Monsoon is the best match for the clue.",
+        "ar": "رياح موسمية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call high flat land raised above the area around it?",
+        "ar": "ما المصطلح الذي نطلقه على أرض مرتفعة مسطحة فوق ما حولها. ما مصطلح جغرافي أو شكل تضاريسي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Plateau.",
+        "ar": "هضبة أدق هنا من مصب."
+      },
+      "explanation": {
+        "en": "Plateau is the best match for the clue.",
+        "ar": "هضبة أدق هنا من مصب هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a narrow strip of land connecting larger lands?",
+        "ar": "ما المصطلح الذي نطلقه على شريط ضيق من الأرض يصل بين يابستين أكبر. ما مصطلح جغرافي أو شكل تضاريسي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Isthmus.",
+        "ar": "برزخ أدق هنا من وادي سحيق."
+      },
+      "explanation": {
+        "en": "Isthmus is a narrow strip of land connecting larger lands.",
+        "ar": "برزخ أدق هنا من وادي سحيق هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a cold treeless biome with frozen ground below?",
+        "ar": "ما المصطلح الذي نطلقه على إقليم بارد بلا أشجار وتحت سطحه أرض متجمدة؟؟"
+      },
+      "answer": {
+        "en": "Tundra.",
+        "ar": "تندرا يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Tundra is a cold treeless biome with frozen ground below.",
+        "ar": "تندرا يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the meeting place of river water and sea water?",
+        "ar": "ما المصطلح الذي نطلقه على مكان التقاء ماء النهر بماء البحر؟؟"
+      },
+      "answer": {
+        "en": "Estuary.",
+        "ar": "مصب يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Estuary is the meeting place of river water and sea water.",
+        "ar": "مصب يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a mountain opening that can release lava and ash?",
+        "ar": "ما المصطلح الذي نطلقه على فتحة جبلية قد تطلق الحمم والرماد. ما أدق مصطلح جغرافي أو شكل تضاريسي هنا؟؟"
+      },
+      "answer": {
+        "en": "Volcano.",
+        "ar": "بركان أدق هنا من واحة."
+      },
+      "explanation": {
+        "en": "Volcano is a mountain opening that can release lava and ash.",
+        "ar": "بركان أدق هنا من واحة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call fertile land where a river splits before reaching the sea?",
+        "ar": "ما المصطلح الذي نطلقه على أرض خصبة ينقسم فيها النهر قبل أن يصل إلى البحر. ما أدق مصطلح جغرافي أو شكل تضاريسي هنا؟؟"
+      },
+      "answer": {
+        "en": "Delta.",
+        "ar": "دلتا أدق هنا من نصف الكرة."
+      },
+      "explanation": {
+        "en": "Delta is the best match for the clue.",
+        "ar": "دلتا أدق هنا من نصف الكرة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "geography-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a dense forest with heavy rainfall??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تشير حالة واقعية إلى غابة كثيفة ذات أمطار غزيرة؟"
+      },
+      "answer": {
+        "en": "Rainforest",
+        "ar": "غابة مطيرة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Rainforest.",
+        "ar": "يشير الدليل بشكل مباشر إلى غابة مطيرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-014",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: a chain or group of islands. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: سلسلة أو مجموعة جزر؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Archipelago.",
+        "ar": "أرخبيل."
+      },
+      "explanation": {
+        "en": "Archipelago is the term a careful student should recall from that description.",
+        "ar": "أرخبيل هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "geography-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Rainforest is too broad. Which precise answer remains for land almost surrounded by water?",
+        "ar": "عند القراءة الأدق يكون غابة مطيرة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: أرض يحيط بها الماء من معظم الجهات؟"
+      },
+      "answer": {
+        "en": "Peninsula remains correct after close alternatives such as Rainforest are rejected.",
+        "ar": "شبه جزيرة يبقى صحيحًا بعد رفض البدائل القريبة مثل غابة مطيرة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Peninsula remains correct after close alternatives such as Rainforest are rejected is the correct answer here.",
+        "ar": "شبه جزيرة يبقى صحيحًا بعد رفض البدائل القريبة مثل غابة مطيرة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geography-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Canyon in this geography question?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل رياح موسمية؟"
+      },
+      "answer": {
+        "en": "Canyon",
+        "ar": "بعد إزالة التقديرات الواسعة مثل رياح موسمية تصبح الإجابة وادي سحيق"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Canyon.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل رياح موسمية تصبح الإجابة وادي سحيق."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which geography term matches this description: half of the Earth divided by a major imaginary line??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل شبه جزيرة. أي إجابة تظل دقيقة لـ نصف الأرض المقسوم بخط وهمي كبير؟"
+      },
+      "answer": {
+        "en": "Hemisphere",
+        "ar": "نصف الكرة"
+      },
+      "explanation": {
+        "en": "Hemisphere.",
+        "ar": "نصف الكرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Hemisphere in this geography question?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل شبه جزيرة؟"
+      },
+      "answer": {
+        "en": "Hemisphere",
+        "ar": "بعد إزالة التقديرات الواسعة مثل شبه جزيرة تصبح الإجابة نصف الكرة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Hemisphere.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل شبه جزيرة تصبح الإجابة نصف الكرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Archipelago in this geography question??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل وادي سحيق؟"
+      },
+      "answer": {
+        "en": "Archipelago",
+        "ar": "بعد إزالة التقديرات الواسعة مثل وادي سحيق تصبح الإجابة أرخبيل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Archipelago.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل وادي سحيق تصبح الإجابة أرخبيل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Glacier, what is the strongest remaining answer for a chain or group of islands?",
+        "ar": "إذا استبعدت الاحتمال القريب نهر جليدي، فما أقوى إجابة تبقى لهذا الوصف: سلسلة أو مجموعة جزر؟"
+      },
+      "answer": {
+        "en": "Archipelago.",
+        "ar": "أرخبيل هو ما يصمد بعد مقارنته بـ نهر جليدي."
+      },
+      "hint": {
+        "en": "Rule out Glacier first.",
+        "ar": "ابدأ باستبعاد نهر جليدي."
+      },
+      "explanation": {
+        "en": "Archipelago survives the comparison with Glacier is the correct answer here.",
+        "ar": "أرخبيل هو ما يصمد بعد مقارنته بـ نهر جليدي هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geography-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is an east-west line used to measure position north or south. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: خط يمتد شرقًا وغربًا لقياس الموقع شمالًا أو جنوبًا. ما مصطلح جغرافي أو شكل تضاريسي الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Latitude.",
+        "ar": "خط عرض أدق هنا من تندرا."
+      },
+      "explanation": {
+        "en": "Latitude is the term a careful student should recall from that description.",
+        "ar": "خط عرض أدق هنا من تندرا هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "geography-022",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A learner hears this in class inside a training workshop: a chain or group of islands. Which term should they choose?",
+        "ar": "يسمع متعلم هذا الوصف داخل ورشة تدريبية: سلسلة أو مجموعة جزر. ما مصطلح الذي يجب أن يختاره؟"
+      },
+      "answer": {
+        "en": "Archipelago.",
+        "ar": "أرخبيل يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "Archipelago is still the best fit once the clue is applied in practice is the correct answer here.",
+        "ar": "أرخبيل يبقى الأنسب عندما يُطبّق الدليل عمليًا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geography-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which geographic term or landform best fits?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: فتحة جبلية قد تطلق الحمم والرماد. ما أدق مصطلح جغرافي أو شكل تضاريسي هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Volcano",
+        "ar": "بركان"
+      },
+      "explanation": {
+        "en": "Volcano.",
+        "ar": "بركان."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which geographic term or landform should you choose?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون دلتا واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: خط يمتد شرقًا وغربًا لقياس الموقع شمالًا أو جنوبًا. ما مصطلح جغرافي أو شكل تضاريسي الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Latitude",
+        "ar": "خط عرض"
+      },
+      "explanation": {
+        "en": "Latitude.",
+        "ar": "خط عرض."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Volcano from Canyon?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين بركان ووادي سحيق؟"
+      },
+      "answer": {
+        "en": "Volcano",
+        "ar": "تُدخل صياغة السؤال بركان وتستبعد وادي سحيق"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Volcano.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال بركان وتستبعد وادي سحيق."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-026",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Isthmus is too broad. Which precise answer remains for water and life found inside a desert?",
+        "ar": "عند القراءة الأدق يكون برزخ واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ماء وحياة داخل الصحراء؟"
+      },
+      "answer": {
+        "en": "Oasis remains correct after close alternatives such as Isthmus are rejected.",
+        "ar": "واحة يبقى صحيحًا بعد رفض البدائل القريبة مثل برزخ."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Oasis remains correct after close alternatives such as Isthmus are rejected is the correct answer here.",
+        "ar": "واحة يبقى صحيحًا بعد رفض البدائل القريبة مثل برزخ هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geography-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Oasis in this geography question??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من وادي سحيق، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Oasis",
+        "ar": "يترك التمييز الدقيق واحة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Oasis.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق واحة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Plateau in this geography question??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: أرض مرتفعة مسطحة فوق؟"
+      },
+      "answer": {
+        "en": "Plateau",
+        "ar": "هضبة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Plateau.",
+        "ar": "يشير الدليل بشكل مباشر إلى هضبة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Isthmus in this geography question??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: شريط ضيق من الأرض يصل بين يابستين أكبر؟"
+      },
+      "answer": {
+        "en": "Isthmus",
+        "ar": "برزخ يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Isthmus.",
+        "ar": "يشير الدليل بشكل مباشر إلى برزخ يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Estuary in this geography question??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من دلتا، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Estuary",
+        "ar": "يترك التمييز الدقيق مصب"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Estuary.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق مصب."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Peninsula in this geography question?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من أرخبيل، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Peninsula",
+        "ar": "يترك التمييز الدقيق شبه جزيرة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Peninsula.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق شبه جزيرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Rainforest in this geography question??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: غابة كثيفة ذات أمطار غزيرة؟"
+      },
+      "answer": {
+        "en": "Rainforest",
+        "ar": "غابة مطيرة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Rainforest.",
+        "ar": "يشير الدليل بشكل مباشر إلى غابة مطيرة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Delta??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل دلتا. أي إجابة تظل دقيقة لـ رياح موسمية تؤثر بقوة في هطول المطر؟"
+      },
+      "answer": {
+        "en": "Monsoon",
+        "ar": "رياح موسمية"
+      },
+      "explanation": {
+        "en": "Monsoon.",
+        "ar": "رياح موسمية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Isthmus??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل برزخ. أي إجابة تظل دقيقة لـ غابة كثيفة ذات أمطار غزيرة؟"
+      },
+      "answer": {
+        "en": "Rainforest",
+        "ar": "غابة مطيرة"
+      },
+      "explanation": {
+        "en": "Rainforest.",
+        "ar": "غابة مطيرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Tundra in this geography question??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إقليم بارد بلا أشجار وتحت سطحه أرض متجمدة؟"
+      },
+      "answer": {
+        "en": "Tundra",
+        "ar": "تندرا يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Tundra.",
+        "ar": "يشير الدليل بشكل مباشر إلى تندرا يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Oasis??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل واحة. أي إجابة تظل دقيقة لـ ما المصطلح الجغرافي الأدق الذي يعبّر عن أرض يحيط بها الماء من معظم الجهات؟"
+      },
+      "answer": {
+        "en": "Peninsula",
+        "ar": "شبه جزيرة"
+      },
+      "explanation": {
+        "en": "Peninsula.",
+        "ar": "شبه جزيرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Tundra??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تندرا. أي إجابة تظل دقيقة لـ ما المصطلح الجغرافي الأدق الذي يعبّر عن ماء وحياة داخل الصحراء؟"
+      },
+      "answer": {
+        "en": "Oasis",
+        "ar": "واحة"
+      },
+      "explanation": {
+        "en": "Oasis.",
+        "ar": "واحة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Plateau??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل هضبة. أي إجابة تظل دقيقة لـ ما المصطلح الجغرافي الأدق الذي يعبّر عن خط يمتد شرقًا وغربًا لقياس الموقع شمالًا أو جنوبًا؟"
+      },
+      "answer": {
+        "en": "Latitude",
+        "ar": "خط عرض"
+      },
+      "explanation": {
+        "en": "Latitude.",
+        "ar": "خط عرض."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Hemisphere??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل نصف الكرة. أي إجابة تظل دقيقة لـ شريط ضيق من الأرض يصل بين يابستين أكبر؟"
+      },
+      "answer": {
+        "en": "Isthmus",
+        "ar": "برزخ"
+      },
+      "explanation": {
+        "en": "Isthmus.",
+        "ar": "برزخ."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Rainforest from Glacier??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الجغرافي لـ غابة كثيفة ذات أمطار غزيرة؟"
+      },
+      "answer": {
+        "en": "Rainforest.",
+        "ar": "تُدخل صياغة السؤال غابة مطيرة وتستبعد نهر جليدي"
+      },
+      "explanation": {
+        "en": "The wording rules in Rainforest and rules out Glacier.",
+        "ar": "تُدخل صياغة السؤال غابة مطيرة وتستبعد نهر جليدي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Hemisphere from Latitude??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح الجغرافي لـ نصف الأرض المقسوم بخط وهمي كبير؟"
+      },
+      "answer": {
+        "en": "Hemisphere.",
+        "ar": "تُدخل صياغة السؤال نصف الكرة وتستبعد خط عرض"
+      },
+      "explanation": {
+        "en": "The wording rules in Hemisphere and rules out Latitude.",
+        "ar": "تُدخل صياغة السؤال نصف الكرة وتستبعد خط عرض."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise geographic term for a dense forest with heavy rainfall. Which geographic term or landform is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون بركان واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الجغرافي الأدق الذي يعبّر عن غابة كثيفة ذات أمطار غزيرة. ما أدق مصطلح جغرافي أو شكل تضاريسي؟"
+      },
+      "answer": {
+        "en": "Rainforest remains correct after close alternatives such as Volcano are rejected.",
+        "ar": "غابة مطيرة يبقى صحيحًا بعد رفض البدائل القريبة مثل بركان."
+      },
+      "hint": {
+        "en": "Focus on the exact geographic term or landform; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح جغرافي أو شكل تضاريسي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Rainforest remains correct after close alternatives such as Volcano are rejected.. That is the exact geographic term or landform that matches the prompt.",
+        "ar": "يشير الدليل إلى غابة مطيرة يبقى صحيحًا بعد رفض البدائل القريبة مثل بركان.. وهذا هو مصطلح جغرافي أو شكل تضاريسي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "geography-043",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise geographic term for half of the Earth divided by a major imaginary line. Which geographic term or landform is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون هضبة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الجغرافي الأدق الذي يعبّر عن نصف الأرض المقسوم بخط وهمي كبير. ما أدق مصطلح جغرافي أو شكل تضاريسي؟"
+      },
+      "answer": {
+        "en": "Hemisphere remains correct after close alternatives such as Plateau are rejected.",
+        "ar": "نصف الكرة يبقى صحيحًا بعد رفض البدائل القريبة مثل هضبة."
+      },
+      "hint": {
+        "en": "Focus on the exact geographic term or landform; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح جغرافي أو شكل تضاريسي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Hemisphere remains correct after close alternatives such as Plateau are rejected.. That is the exact geographic term or landform that matches the prompt.",
+        "ar": "يشير الدليل إلى نصف الكرة يبقى صحيحًا بعد رفض البدائل القريبة مثل هضبة.. وهذا هو مصطلح جغرافي أو شكل تضاريسي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "geography-044",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise geographic term for high flat land raised above the area around it. Which geographic term or landform survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون نهر جليدي واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الجغرافي الأدق الذي يعبّر عن أرض مرتفعة مسطحة فوق ما حولها. ما مصطلح جغرافي أو شكل تضاريسي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Plateau remains correct after close alternatives such as Glacier are rejected.",
+        "ar": "هضبة يبقى صحيحًا بعد رفض البدائل القريبة مثل نهر جليدي."
+      },
+      "hint": {
+        "en": "Focus on the exact geographic term or landform; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح جغرافي أو شكل تضاريسي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Plateau remains correct after close alternatives such as Glacier are rejected.. That is the exact geographic term or landform that matches the prompt.",
+        "ar": "يشير الدليل إلى هضبة يبقى صحيحًا بعد رفض البدائل القريبة مثل نهر جليدي.. وهذا هو مصطلح جغرافي أو شكل تضاريسي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "geography-045",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise geographic term for a narrow strip of land connecting larger lands. Which geographic term or landform survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون خط عرض واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح الجغرافي الأدق الذي يعبّر عن شريط ضيق من الأرض يصل بين يابستين أكبر. ما مصطلح جغرافي أو شكل تضاريسي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Isthmus remains correct after close alternatives such as Latitude are rejected.",
+        "ar": "برزخ يبقى صحيحًا بعد رفض البدائل القريبة مثل خط عرض."
+      },
+      "hint": {
+        "en": "Focus on the exact geographic term or landform; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح جغرافي أو شكل تضاريسي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Isthmus remains correct after close alternatives such as Latitude are rejected.. That is the exact geographic term or landform that matches the prompt.",
+        "ar": "يشير الدليل إلى برزخ يبقى صحيحًا بعد رفض البدائل القريبة مثل خط عرض.. وهذا هو مصطلح جغرافي أو شكل تضاريسي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "geography-046",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: a real-world case points to a chain or group of islands. What is the correct term here. Which geographic term or landform survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: تشير حالة واقعية إلى سلسلة أو مجموعة جزر. ما المصطلح الصحيح هنا. ما مصطلح جغرافي أو شكل تضاريسي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Archipelago.",
+        "ar": "أرخبيل."
+      },
+      "hint": {
+        "en": "Focus on the exact geographic term or landform; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح جغرافي أو شكل تضاريسي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to In a practical setting, Archipelago remains the right choice.. That is the exact geographic term or landform that matches the prompt.",
+        "ar": "يشير الدليل إلى أرخبيل.. وهذا هو مصطلح جغرافي أو شكل تضاريسي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "geography-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Latitude??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل خط عرض. أي إجابة تظل دقيقة لـ ما المصطلح الجغرافي الأدق الذي يعبّر عن فتحة جبلية قد تطلق الحمم والرماد؟"
+      },
+      "answer": {
+        "en": "Volcano",
+        "ar": "بركان"
+      },
+      "explanation": {
+        "en": "Volcano.",
+        "ar": "بركان."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "geography-048",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Glacier: Name the precise geographic term for land almost surrounded by water?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد نهر جليدي: اذكر أدق المصطلح الجغرافي لـ أرض يحيط بها الماء من معظم الجهات؟"
+      },
+      "answer": {
+        "en": "Peninsula.",
+        "ar": "شبه جزيرة."
+      },
+      "hint": {
+        "en": "Rule out Glacier first.",
+        "ar": "ابدأ باستبعاد نهر جليدي."
+      },
+      "explanation": {
+        "en": "Peninsula is the stronger answer once Glacier is tested against the clue is the correct answer here.",
+        "ar": "شبه جزيرة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geography-049",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Volcano: Name the precise geographic term for water and life found inside a desert?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد بركان: اذكر أدق المصطلح الجغرافي لـ ماء وحياة داخل الصحراء؟"
+      },
+      "answer": {
+        "en": "Oasis.",
+        "ar": "واحة."
+      },
+      "hint": {
+        "en": "Rule out Volcano first.",
+        "ar": "ابدأ باستبعاد بركان."
+      },
+      "explanation": {
+        "en": "Oasis is the stronger answer once Volcano is tested against the clue is the correct answer here.",
+        "ar": "واحة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "geography-050",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Rainforest??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل غابة مطيرة. أي إجابة تظل دقيقة لـ أرض مرتفعة مسطحة فوق ما حولها؟"
+      },
+      "answer": {
+        "en": "Plateau",
+        "ar": "هضبة"
+      },
+      "explanation": {
+        "en": "Plateau.",
+        "ar": "هضبة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

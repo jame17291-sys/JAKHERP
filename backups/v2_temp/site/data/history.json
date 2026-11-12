@@ -1,0 +1,988 @@
+{
+  "slug": "history",
+  "title": {
+    "en": "History",
+    "ar": "التاريخ"
+  },
+  "description": {
+    "en": "Big moments, old empires, inventions, and turning points turned into balanced quiz cards.",
+    "ar": "لحظات كبيرة وإمبراطوريات قديمة واختراعات ونقاط تحول في بطاقات متوازنة."
+  },
+  "cluster": {
+    "en": "Academic",
+    "ar": "أكاديمي"
+  },
+  "cluster_key": "academics",
+  "emoji": "🏺",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 21,
+    "medium": 8,
+    "hard": 15,
+    "very-advanced": 6
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "history-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a massive arena in ancient Rome?",
+        "ar": "ما المصطلح الذي نطلقه على ساحة ضخمة في روما القديمة. ما أدق مصطلح أو حدث تاريخي هنا؟؟"
+      },
+      "answer": {
+        "en": "Colosseum.",
+        "ar": "الكولوسيوم أدق هنا من جدار برلين."
+      },
+      "explanation": {
+        "en": "Colosseum is a massive arena in ancient Rome.",
+        "ar": "الكولوسيوم أدق هنا من جدار برلين هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "history-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a European rebirth in art and learning?",
+        "ar": "ما المصطلح الذي نطلقه على بعث أوروبي في الفن والتعلّم. ما أدق مصطلح أو حدث تاريخي هنا؟؟"
+      },
+      "answer": {
+        "en": "Renaissance.",
+        "ar": "عصر النهضة أدق هنا من مخطوطة."
+      },
+      "explanation": {
+        "en": "Renaissance is a European rebirth in art and learning.",
+        "ar": "عصر النهضة أدق هنا من مخطوطة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "history-003",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a formal agreement made between states?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن اتفاق رسمي بين دول؟"
+      },
+      "answer": {
+        "en": "Treaty",
+        "ar": "معاهدة"
+      },
+      "explanation": {
+        "en": "Treaty.",
+        "ar": "معاهدة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-004",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a stage of Rome before the emperors ruled?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن مرحلة من روما قبل حكم الأباطرة؟"
+      },
+      "answer": {
+        "en": "Roman Republic",
+        "ar": "الجمهورية الرومانية"
+      },
+      "explanation": {
+        "en": "Roman Republic.",
+        "ar": "الجمهورية الرومانية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a network of trade routes linking East and West?",
+        "ar": "ما المصطلح الذي نطلقه على شبكة طرق تجارة ربطت الشرق بالغرب. ما مصطلح أو حدث تاريخي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Silk Road.",
+        "ar": "طريق الحرير أدق هنا من ثورة."
+      },
+      "explanation": {
+        "en": "Silk Road is a network of trade routes linking East and West.",
+        "ar": "طريق الحرير أدق هنا من ثورة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "history-006",
+      "difficulty": "easy",
+      "question": {
+        "en": "What do we call someone who sails or travels to map the unknown?",
+        "ar": "ما المصطلح الذي نطلقه على شخص يبحر أو يسافر لرسم المجهول؟. ما الإجابة الصحيحة؟"
+      },
+      "answer": {
+        "en": "Explorer",
+        "ar": "مستكشف"
+      },
+      "explanation": {
+        "en": "Explorer is the best match for the clue.",
+        "ar": "مستكشف هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-007",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a royal title used by rulers of ancient Egypt?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن لقب ملكي استخدمه حكام مصر القديمة؟"
+      },
+      "answer": {
+        "en": "Pharaoh",
+        "ar": "فرعون"
+      },
+      "explanation": {
+        "en": "Pharaoh.",
+        "ar": "فرعون."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a charter that limited royal power in medieval England?",
+        "ar": "ما المصطلح الذي نطلقه على وثيقة حدّت من سلطة الملك في إنجلترا الوسطى. ما مصطلح أو حدث تاريخي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Magna Carta.",
+        "ar": "الماجنا كارتا أدق هنا من فرعون."
+      },
+      "explanation": {
+        "en": "Magna Carta is a charter that limited royal power in medieval England.",
+        "ar": "الماجنا كارتا أدق هنا من فرعون هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "history-009",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for an invention that spread books and ideas much faster?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن اختراع نشر الكتب والأفكار بسرعة أكبر؟"
+      },
+      "answer": {
+        "en": "Printing Press",
+        "ar": "المطبعة"
+      },
+      "explanation": {
+        "en": "Printing Press.",
+        "ar": "المطبعة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-010",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the era when machines transformed production and cities?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح التاريخي لـ عصر غيّرت فيه الآلات الإنتاج والمدن؟ أي إجابة تبقى بعد استبعاد الاحتمال المغري القريب جدار برلين؟"
+      },
+      "answer": {
+        "en": "Industrial Revolution.",
+        "ar": "يترك التمييز الدقيق الثورة الصناعية لا جدار برلين"
+      },
+      "explanation": {
+        "en": "Industrial Revolution, not Berlin Wall.",
+        "ar": "يترك التمييز الدقيق الثورة الصناعية لا جدار برلين."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a sudden political or social upheaval?. What is the correct answer?",
+        "ar": "ما المصطلح الذي نطلقه على تغيير سياسي أو اجتماعي حاد؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Revolution.",
+        "ar": "ثورة."
+      },
+      "explanation": {
+        "en": "Revolution is a sudden political or social upheaval?. What is the correct answer.",
+        "ar": "ثورة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "history-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call giant stone tombs built in ancient Egypt?. What is the correct answer?",
+        "ar": "ما المصطلح الذي نطلقه على قبور حجرية ضخمة بُنيت في مصر القديمة؟. ما الإجابة الصحيحة؟؟"
+      },
+      "answer": {
+        "en": "Pyramids.",
+        "ar": "الأهرامات."
+      },
+      "explanation": {
+        "en": "Pyramids is the best match for the clue.",
+        "ar": "الأهرامات هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "history-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a barrier once dividing one city into two political worlds??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: حاجز قسم مدينة واحدة إلى عالمين سياسيين؟"
+      },
+      "answer": {
+        "en": "Berlin Wall.",
+        "ar": "جدار برلين هو المطابقة التطبيقية الأدق هنا"
+      },
+      "explanation": {
+        "en": "Berlin Wall is the more precise applied match here.",
+        "ar": "جدار برلين هو المطابقة التطبيقية الأدق هنا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a handwritten document from before print became common??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: وثيقة مكتوبة باليد قبل شيوع الطباعة؟"
+      },
+      "answer": {
+        "en": "Manuscript",
+        "ar": "مخطوطة"
+      },
+      "explanation": {
+        "en": "Manuscript.",
+        "ar": "مخطوطة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: A specialist would reject broader labels here. The key clue is a state ruling many lands and peoples. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: دولة تحكم أراضي وشعوبًا كثيرة. ما مصطلح أو حدث تاريخي الذي تختاره؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Empire.",
+        "ar": "إمبراطورية أدق هنا من مستكشف."
+      },
+      "explanation": {
+        "en": "Empire is the term a careful student should recall from that description.",
+        "ar": "إمبراطورية أدق هنا من مستكشف هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "history-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Treat this as a deeper recall prompt rather than a surface guess: Identify the correct historical term: a state ruling many lands and peoples? What fits?",
+        "ar": "اعتبره سؤال تذكر أعمق لا تخمينًا سطحيًا: حدّد المصطلح التاريخي الصحيح: دولة تحكم أراضي وشعوبًا كثيرة؟. ما المناسب؟"
+      },
+      "answer": {
+        "en": "Empire.",
+        "ar": "إمبراطورية."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "In a practical setting, Empire remains the right choice is the correct answer here.",
+        "ar": "إمبراطورية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "history-017",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Empire in this history question?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Empire",
+        "ar": "إمبراطورية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Empire.",
+        "ar": "يشير الدليل بشكل مباشر إلى إمبراطورية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-018",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Colosseum in this history question??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Colosseum",
+        "ar": "الكولوسيوم"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Colosseum.",
+        "ar": "يشير الدليل بشكل مباشر إلى الكولوسيوم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-019",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Printing Press in this history question?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Printing Press",
+        "ar": "المطبعة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Printing Press.",
+        "ar": "يشير الدليل بشكل مباشر إلى المطبعة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-020",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Renaissance in this history question??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل سهلًا فقط؟"
+      },
+      "answer": {
+        "en": "Renaissance",
+        "ar": "عصر النهضة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Renaissance.",
+        "ar": "يشير الدليل بشكل مباشر إلى عصر النهضة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Empire??",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن ساحة ضخمة في روما القديمة؟"
+      },
+      "answer": {
+        "en": "Colosseum",
+        "ar": "الكولوسيوم"
+      },
+      "explanation": {
+        "en": "Colosseum.",
+        "ar": "الكولوسيوم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Magna Carta??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: عصر غيّرت فيه الآلات الإنتاج والمدن؟"
+      },
+      "answer": {
+        "en": "Industrial Revolution",
+        "ar": "الثورة الصناعية"
+      },
+      "explanation": {
+        "en": "Industrial Revolution.",
+        "ar": "الثورة الصناعية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Renaissance??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اتفاق رسمي بين دول؟"
+      },
+      "answer": {
+        "en": "Treaty",
+        "ar": "معاهدة"
+      },
+      "explanation": {
+        "en": "Treaty.",
+        "ar": "معاهدة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Roman Republic??",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن تغيير سياسي أو اجتماعي حاد؟"
+      },
+      "answer": {
+        "en": "Revolution",
+        "ar": "ثورة"
+      },
+      "explanation": {
+        "en": "Revolution.",
+        "ar": "ثورة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Industrial Revolution??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: شبكة طرق تجارة ربطت الشرق بالغرب؟"
+      },
+      "answer": {
+        "en": "Silk Road",
+        "ar": "طريق الحرير"
+      },
+      "explanation": {
+        "en": "Silk Road.",
+        "ar": "طريق الحرير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-026",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "An expert comparison rejects Printing Press. Which answer still fits exactly: Give the most precise historical term for a European rebirth in art and learning?",
+        "ar": "ترفض مقارنة خبيرة المطبعة. أي إجابة تبقى مطابقة تمامًا: ما المصطلح التاريخي الأدق الذي يعبّر عن بعث أوروبي في الفن والتعلّم؟"
+      },
+      "answer": {
+        "en": "the answer is Renaissance.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل المطبعة تصبح الإجابة عصر النهضة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "the answer is Renaissance is the correct answer here.",
+        "ar": "بعد إزالة التقديرات الواسعة مثل المطبعة تصبح الإجابة عصر النهضة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "history-027",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue points past Industrial Revolution??",
+        "ar": "ما المصطلح الذي يعني مرحلة من روما قبل حكم الأباطرة؟"
+      },
+      "answer": {
+        "en": "Roman Republic.",
+        "ar": "الجمهورية الرومانية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Roman Republic is the stronger answer once Industrial Revolution is tested against the clue.",
+        "ar": "يشير الدليل بشكل مباشر إلى الجمهورية الرومانية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which historical term matches this description: if you compare it against Berlin Wall,??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: إذا قارنت الدليل بـ جدار برلين، فأي إجابة تصمد:؟"
+      },
+      "answer": {
+        "en": "Industrial Revolution",
+        "ar": "الثورة الصناعية هو ما يصمد بعد مقارنته بـ جدار برلين"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Industrial Revolution.",
+        "ar": "يشير الدليل بشكل مباشر إلى الثورة الصناعية هو ما يصمد بعد مقارنته بـ جدار برلين."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-029",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Explorer??",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن حاجز قسم مدينة واحدة إلى عالمين سياسيين؟"
+      },
+      "answer": {
+        "en": "Berlin Wall",
+        "ar": "جدار برلين"
+      },
+      "explanation": {
+        "en": "Berlin Wall.",
+        "ar": "جدار برلين."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-030",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Silk Road??",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن دولة تحكم أراضي وشعوبًا كثيرة؟"
+      },
+      "answer": {
+        "en": "Empire",
+        "ar": "إمبراطورية"
+      },
+      "explanation": {
+        "en": "Empire.",
+        "ar": "إمبراطورية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-031",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Manuscript??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: وثيقة حدّت من سلطة الملك في إنجلترا الوسطى؟"
+      },
+      "answer": {
+        "en": "Magna Carta",
+        "ar": "الماجنا كارتا"
+      },
+      "explanation": {
+        "en": "Magna Carta.",
+        "ar": "الماجنا كارتا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-032",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert comparison rejects Berlin Wall??",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن قبور حجرية ضخمة بُنيت في مصر القديمة؟"
+      },
+      "answer": {
+        "en": "Pyramids",
+        "ar": "الأهرامات"
+      },
+      "explanation": {
+        "en": "Pyramids.",
+        "ar": "الأهرامات."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-033",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a European rebirth in art and learning?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن بعث أوروبي في الفن والتعلّم؟"
+      },
+      "answer": {
+        "en": "Renaissance",
+        "ar": "عصر النهضة"
+      },
+      "explanation": {
+        "en": "Renaissance.",
+        "ar": "عصر النهضة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a network of trade routes linking East and West?",
+        "ar": "ما المصطلح التاريخي الأدق الذي يعبّر عن شبكة طرق تجارة ربطت الشرق بالغرب؟"
+      },
+      "answer": {
+        "en": "Silk Road",
+        "ar": "طريق الحرير"
+      },
+      "explanation": {
+        "en": "Silk Road.",
+        "ar": "طريق الحرير."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-035",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which historical term is defined as a formal agreement made between states?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اتفاق رسمي بين دول؟"
+      },
+      "answer": {
+        "en": "Treaty",
+        "ar": "معاهدة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Treaty.",
+        "ar": "يشير الدليل بشكل مباشر إلى معاهدة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-036",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which historical term is defined as a stage of Rome before the emperors ruled?",
+        "ar": "ما المصطلح الذي يعني مرحلة من روما قبل حكم الأباطرة؟"
+      },
+      "answer": {
+        "en": "Roman Republic",
+        "ar": "الجمهورية الرومانية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Roman Republic.",
+        "ar": "يشير الدليل بشكل مباشر إلى الجمهورية الرومانية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-037",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which historical term is defined as a royal title used by rulers of ancient Egypt?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لقب ملكي استخدمه حكام مصر القديمة؟"
+      },
+      "answer": {
+        "en": "Pharaoh",
+        "ar": "فرعون"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Pharaoh.",
+        "ar": "يشير الدليل بشكل مباشر إلى فرعون."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-038",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which historical term is defined as a formal agreement made between states?",
+        "ar": "ما المصطلح الذي نطلقه على اتفاق رسمي بين دول؟؟"
+      },
+      "answer": {
+        "en": "Treaty.",
+        "ar": "معاهدة."
+      },
+      "explanation": {
+        "en": "Treaty is the best match for the clue.",
+        "ar": "معاهدة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "history-039",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which historical term is defined as a formal agreement made between states. What is the term?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اتفاق رسمي بين دول؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Treaty",
+        "ar": "معاهدة"
+      },
+      "explanation": {
+        "en": "Treaty is the term a careful student should recall from that description.",
+        "ar": "معاهدة هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-040",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which historical term is defined as a stage of Rome before the emperors ruled?",
+        "ar": "ما المصطلح الذي نطلقه على مرحلة من روما قبل حكم الأباطرة؟؟"
+      },
+      "answer": {
+        "en": "Roman Republic.",
+        "ar": "الجمهورية الرومانية."
+      },
+      "explanation": {
+        "en": "Roman Republic is the best match for the clue.",
+        "ar": "الجمهورية الرومانية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "history-041",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a massive arena in ancient Rome??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: ساحة ضخمة في روما القديمة؟"
+      },
+      "answer": {
+        "en": "Colosseum",
+        "ar": "الكولوسيوم"
+      },
+      "explanation": {
+        "en": "Colosseum.",
+        "ar": "الكولوسيوم."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-042",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a sudden political or social upheaval??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تغيير سياسي أو اجتماعي حاد؟"
+      },
+      "answer": {
+        "en": "Revolution",
+        "ar": "ثورة"
+      },
+      "explanation": {
+        "en": "Revolution.",
+        "ar": "ثورة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-043",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a charter that limited royal power in medieval England??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: وثيقة حدّت من سلطة الملك في إنجلترا الوسطى؟"
+      },
+      "answer": {
+        "en": "Magna Carta",
+        "ar": "الماجنا كارتا"
+      },
+      "explanation": {
+        "en": "Magna Carta.",
+        "ar": "الماجنا كارتا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-044",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which historical term is defined as a stage of Rome before the emperors ruled. What is the term?",
+        "ar": "ما المصطلح الذي يعني مرحلة من روما قبل حكم الأباطرة؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Roman Republic",
+        "ar": "الجمهورية الرومانية"
+      },
+      "explanation": {
+        "en": "Roman Republic is the term a careful student should recall from that description.",
+        "ar": "الجمهورية الرومانية هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-045",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which historical term is defined as a royal title used by rulers of ancient Egypt?",
+        "ar": "ما المصطلح الذي نطلقه على لقب ملكي استخدمه حكام مصر القديمة؟؟"
+      },
+      "answer": {
+        "en": "Pharaoh.",
+        "ar": "فرعون."
+      },
+      "explanation": {
+        "en": "Pharaoh is the best match for the clue.",
+        "ar": "فرعون هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "history-046",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which historical term is defined as a royal title used by rulers of ancient Egypt. What is the term?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: لقب ملكي استخدمه حكام مصر القديمة؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Pharaoh",
+        "ar": "فرعون"
+      },
+      "explanation": {
+        "en": "Pharaoh is the term a careful student should recall from that description.",
+        "ar": "فرعون هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "history-047",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which answer best matches this description: a massive arena in ancient Rome?",
+        "ar": "أي إجابة تطابق هذا الوصف بشكل أفضل: ساحة ضخمة في روما القديمة. ما أدق مصطلح أو حدث تاريخي هنا؟؟"
+      },
+      "answer": {
+        "en": "Colosseum.",
+        "ar": "الكولوسيوم أدق هنا من جدار برلين."
+      },
+      "explanation": {
+        "en": "Colosseum is the strongest match once the wording is read precisely.",
+        "ar": "الكولوسيوم أدق هنا من جدار برلين هو المطابقة الأقوى عندما نقرأ الصياغة بدقة."
+      }
+    },
+    {
+      "id": "history-048",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Identify the most precise answer for this clue: a massive arena in ancient Rome.",
+        "ar": "حدّد الإجابة الأدق لهذا الدليل: ساحة ضخمة في روما القديمة. ما أدق مصطلح أو حدث تاريخي هنا؟."
+      },
+      "answer": {
+        "en": "Colosseum.",
+        "ar": "الكولوسيوم أدق هنا من جدار برلين."
+      },
+      "explanation": {
+        "en": "Colosseum remains the most exact answer after the clue is read closely.",
+        "ar": "الكولوسيوم أدق هنا من جدار برلين يبقى الجواب الأدق بعد قراءة الدليل بعناية."
+      }
+    },
+    {
+      "id": "history-049",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Which answer best matches this description: a European rebirth in art and learning?",
+        "ar": "أي إجابة تطابق هذا الوصف بشكل أفضل: بعث أوروبي في الفن والتعلّم. ما أدق مصطلح أو حدث تاريخي هنا؟؟"
+      },
+      "answer": {
+        "en": "Renaissance.",
+        "ar": "عصر النهضة أدق هنا من مخطوطة."
+      },
+      "explanation": {
+        "en": "Renaissance is the strongest match once the wording is read precisely.",
+        "ar": "عصر النهضة أدق هنا من مخطوطة هو المطابقة الأقوى عندما نقرأ الصياغة بدقة."
+      }
+    },
+    {
+      "id": "history-050",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: a massive arena in ancient Rome. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: ساحة ضخمة في روما القديمة. ما أدق مصطلح أو حدث تاريخي هنا؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Colosseum.",
+        "ar": "الكولوسيوم أدق هنا من جدار برلين."
+      },
+      "explanation": {
+        "en": "Colosseum is the term a careful student should recall from that description.",
+        "ar": "الكولوسيوم أدق هنا من جدار برلين هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    }
+  ]
+}

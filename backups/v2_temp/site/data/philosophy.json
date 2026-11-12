@@ -1,0 +1,1007 @@
+{
+  "slug": "philosophy",
+  "title": {
+    "en": "Philosophy",
+    "ar": "الفلسفة"
+  },
+  "description": {
+    "en": "Ideas about ethics, truth, knowledge, and meaning in a quiz-friendly format.",
+    "ar": "أفكار حول الأخلاق والحقيقة والمعرفة والمعنى بصيغة مناسبة للعب والسؤال."
+  },
+  "cluster": {
+    "en": "Culture & Society",
+    "ar": "ثقافة ومجتمع"
+  },
+  "cluster_key": "culture",
+  "emoji": "🧠",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 14,
+    "medium": 7,
+    "hard": 17,
+    "very-advanced": 12
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "philosophy-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the study of sound reasoning?",
+        "ar": "ما المصطلح الذي نطلقه على دراسة الاستدلال السليم؟؟"
+      },
+      "answer": {
+        "en": "Logic.",
+        "ar": "المنطق يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Logic is the study of sound reasoning.",
+        "ar": "المنطق يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a stable good quality of character?",
+        "ar": "ما المصطلح الذي نطلقه على صفة ثابتة جيدة في الشخصية؟؟"
+      },
+      "answer": {
+        "en": "Virtue.",
+        "ar": "فضيلة."
+      },
+      "explanation": {
+        "en": "Virtue is a stable good quality of character.",
+        "ar": "فضيلة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the power to think, connect, and judge?",
+        "ar": "ما المصطلح الذي نطلقه على قدرة التفكير والربط والحكم؟؟"
+      },
+      "answer": {
+        "en": "Reason.",
+        "ar": "العقل."
+      },
+      "explanation": {
+        "en": "Reason is the power to think, connect, and judge.",
+        "ar": "العقل هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a habit of questioning certainty and claims?",
+        "ar": "ما المصطلح الذي نطلقه على عادة التشكيك في اليقين والادعاءات. ما أدق مفهوم أو مدرسة أو اسم فلسفي هنا؟؟"
+      },
+      "answer": {
+        "en": "Skepticism.",
+        "ar": "الشك أدق هنا من المثالية."
+      },
+      "explanation": {
+        "en": "Skepticism is a habit of questioning certainty and claims.",
+        "ar": "الشك أدق هنا من المثالية هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call good judgment joined with deep understanding?",
+        "ar": "ما المصطلح الذي نطلقه على حسن الحكم مع الفهم العميق؟؟"
+      },
+      "answer": {
+        "en": "Wisdom.",
+        "ar": "حكمة يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Wisdom is the best match for the clue.",
+        "ar": "حكمة يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a philosophy that trains calm and self-control?",
+        "ar": "ما المصطلح الذي نطلقه على فلسفة تدرّب على الهدوء وضبط النفس. ما أدق مفهوم أو مدرسة أو اسم فلسفي هنا؟؟"
+      },
+      "answer": {
+        "en": "Stoicism.",
+        "ar": "الرواقية أدق هنا من الميتافيزيقا."
+      },
+      "explanation": {
+        "en": "Stoicism is a philosophy that trains calm and self-control.",
+        "ar": "الرواقية أدق هنا من الميتافيزيقا هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the idea of fairness in people, law, or society?",
+        "ar": "ما المصطلح الذي نطلقه على فكرة الإنصاف في الناس أو القانون أو المجتمع. ما مفهوم أو مدرسة أو اسم فلسفي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Justice.",
+        "ar": "العدالة أدق هنا من فضيلة."
+      },
+      "explanation": {
+        "en": "Justice is the idea of fairness in people, law, or society.",
+        "ar": "العدالة أدق هنا من فضيلة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the branch concerned with right and wrong action?",
+        "ar": "ما المصطلح الذي نطلقه على الفرع الذي يهتم بالفعل الصحيح والخاطئ. ما مفهوم أو مدرسة أو اسم فلسفي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Ethics.",
+        "ar": "الأخلاق أدق هنا من حكمة."
+      },
+      "explanation": {
+        "en": "Ethics is the branch concerned with right and wrong action.",
+        "ar": "الأخلاق أدق هنا من حكمة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-009",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the idea that people can choose their actions?",
+        "ar": "ما المفهوم الفلسفي الأدق الذي يعبّر عن فكرة أن الناس يمكنهم اختيار أفعالهم؟"
+      },
+      "answer": {
+        "en": "Free Will",
+        "ar": "الإرادة الحرة"
+      },
+      "explanation": {
+        "en": "Free Will.",
+        "ar": "الإرادة الحرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a philosophy giving central weight to mind or ideas?",
+        "ar": "ما المصطلح الذي نطلقه على فلسفة تعطي العقل أو الأفكار وزنًا مركزيًا؟؟"
+      },
+      "answer": {
+        "en": "Idealism.",
+        "ar": "المثالية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Idealism is a philosophy giving central weight to mind or ideas.",
+        "ar": "المثالية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a statement that seems impossible but still challenges thought?",
+        "ar": "ما المصطلح الذي نطلقه على عبارة تبدو مستحيلة لكنها تتحدى التفكير؟؟"
+      },
+      "answer": {
+        "en": "Paradox.",
+        "ar": "مفارقة."
+      },
+      "explanation": {
+        "en": "Paradox is a statement that seems impossible but still challenges thought.",
+        "ar": "مفارقة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-012",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a philosophy stressing choice, meaning, and personal responsibility?",
+        "ar": "ما المصطلح الذي نطلقه على فلسفة تركز على الاختيار والمعنى والمسؤولية الشخصية؟؟"
+      },
+      "answer": {
+        "en": "Existentialism.",
+        "ar": "الوجودية يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Existentialism is a philosophy stressing choice, meaning, and personal responsibility.",
+        "ar": "الوجودية يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "philosophy-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the view that knowledge begins with experience??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المفهوم الفلسفي لـ الرأي القائل إن المعرفة تبدأ بالتجربة؟"
+      },
+      "answer": {
+        "en": "Empiricism.",
+        "ar": "يترك التمييز الدقيق التجريبية لا المثالية"
+      },
+      "explanation": {
+        "en": "Empiricism, not Idealism.",
+        "ar": "يترك التمييز الدقيق التجريبية لا المثالية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the branch asking what reality is at the deepest level??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل المنطق. أي إجابة تظل دقيقة لـ الفرع الذي يسأل عما تكونه الحقيقة في أعمق مستوى؟"
+      },
+      "answer": {
+        "en": "Metaphysics",
+        "ar": "الميتافيزيقا"
+      },
+      "explanation": {
+        "en": "Metaphysics.",
+        "ar": "الميتافيزيقا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a method of reaching insight through exchange of arguments??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تشير حالة واقعية إلى طريقة للوصول إلى الفهم عبر تبادل الحجج؟"
+      },
+      "answer": {
+        "en": "Dialectic",
+        "ar": "جدل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Dialectic.",
+        "ar": "يشير الدليل بشكل مباشر إلى جدل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-016",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Empiricism is too broad. Which precise answer remains for the study of sound reasoning?",
+        "ar": "عند القراءة الأدق يكون التجريبية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: دراسة الاستدلال السليم؟"
+      },
+      "answer": {
+        "en": "Logic remains correct after close alternatives such as Empiricism are rejected.",
+        "ar": "المنطق يبقى صحيحًا بعد رفض البدائل القريبة مثل التجريبية."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Logic remains correct after close alternatives such as Empiricism are rejected is the correct answer here.",
+        "ar": "المنطق يبقى صحيحًا بعد رفض البدائل القريبة مثل التجريبية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "philosophy-017",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Virtue in this philosophical concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل العقل؟"
+      },
+      "answer": {
+        "en": "Virtue",
+        "ar": "بعد إزالة التقديرات الواسعة مثل العقل تصبح الإجابة فضيلة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Virtue.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل العقل تصبح الإجابة فضيلة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Paradox in this philosophical concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل فضيلة؟"
+      },
+      "answer": {
+        "en": "Paradox",
+        "ar": "بعد إزالة التقديرات الواسعة مثل فضيلة تصبح الإجابة مفارقة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Paradox.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل فضيلة تصبح الإجابة مفارقة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Skepticism, what is the strongest remaining answer for a stable good quality of character?",
+        "ar": "إذا استبعدت الاحتمال القريب الشك، فما أقوى إجابة تبقى لهذا الوصف: صفة ثابتة جيدة في الشخصية؟"
+      },
+      "answer": {
+        "en": "Virtue.",
+        "ar": "فضيلة هو ما يصمد بعد مقارنته بـ الشك."
+      },
+      "hint": {
+        "en": "Rule out Skepticism first.",
+        "ar": "ابدأ باستبعاد الشك."
+      },
+      "explanation": {
+        "en": "Virtue survives the comparison with Skepticism is the correct answer here.",
+        "ar": "فضيلة هو ما يصمد بعد مقارنته بـ الشك هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "philosophy-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A professional must separate Logic from Ethics. Which answer survives this wording: the study of sound reasoning?",
+        "ar": "على المختص أن يميّز بين المنطق والأخلاق. أي إجابة تصمد أمام هذه الصياغة: دراسة الاستدلال السليم؟"
+      },
+      "answer": {
+        "en": "Logic.",
+        "ar": "تُدخل صياغة السؤال المنطق وتستبعد الأخلاق."
+      },
+      "hint": {
+        "en": "Rule out Ethics first.",
+        "ar": "ابدأ باستبعاد الأخلاق."
+      },
+      "explanation": {
+        "en": "The wording rules in Logic and rules out Ethics is the correct answer here.",
+        "ar": "تُدخل صياغة السؤال المنطق وتستبعد الأخلاق هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "philosophy-021",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which philosophical concept, school, or thinker best fits?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون مفارقة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: فلسفة تدرّب على الهدوء وضبط النفس. ما أدق مفهوم أو مدرسة أو اسم فلسفي هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Stoicism",
+        "ar": "الرواقية"
+      },
+      "explanation": {
+        "en": "Stoicism.",
+        "ar": "الرواقية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-022",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which philosophical concept, school, or thinker should you choose?",
+        "ar": "ما المصطلح الأدق لهذا الوصف: عند القراءة الأدق يكون فضيلة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: فكرة أن الناس يمكنهم اختيار أفعالهم. ما مفهوم أو مدرسة أو اسم فلسفي الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Free Will",
+        "ar": "الإرادة الحرة"
+      },
+      "explanation": {
+        "en": "Free Will.",
+        "ar": "الإرادة الحرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Free Will from Paradox?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين الإرادة الحرة ومفارقة؟"
+      },
+      "answer": {
+        "en": "Free Will",
+        "ar": "تُدخل صياغة السؤال الإرادة الحرة وتستبعد مفارقة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Free Will.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال الإرادة الحرة وتستبعد مفارقة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Skepticism from Virtue??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين الشك وفضيلة؟"
+      },
+      "answer": {
+        "en": "Skepticism",
+        "ar": "تُدخل صياغة السؤال الشك وتستبعد فضيلة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Skepticism.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال الشك وتستبعد فضيلة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-025",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Logic is too broad. Which precise answer remains for good judgment joined with deep understanding?",
+        "ar": "عند القراءة الأدق يكون المنطق واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: حسن الحكم مع الفهم العميق؟"
+      },
+      "answer": {
+        "en": "Wisdom remains correct after close alternatives such as Logic are rejected.",
+        "ar": "حكمة يبقى صحيحًا بعد رفض البدائل القريبة مثل المنطق."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Wisdom remains correct after close alternatives such as Logic are rejected is the correct answer here.",
+        "ar": "حكمة يبقى صحيحًا بعد رفض البدائل القريبة مثل المنطق هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "philosophy-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Idealism in this philosophical concept?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من فضيلة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Idealism",
+        "ar": "يترك التمييز الدقيق المثالية"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Idealism.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق المثالية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-027",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Justice is too broad. Which precise answer remains for a philosophy giving central weight to mind or ideas?",
+        "ar": "عند القراءة الأدق يكون العدالة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: فلسفة تعطي العقل أو الأفكار وزنًا مركزيًا؟"
+      },
+      "answer": {
+        "en": "Idealism remains correct after close alternatives such as Justice are rejected.",
+        "ar": "المثالية يبقى صحيحًا بعد رفض البدائل القريبة مثل العدالة."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Idealism remains correct after close alternatives such as Justice are rejected is the correct answer here.",
+        "ar": "المثالية يبقى صحيحًا بعد رفض البدائل القريبة مثل العدالة هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "philosophy-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Logic in this philosophical concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من مفارقة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Logic",
+        "ar": "يترك التمييز الدقيق المنطق"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Logic.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق المنطق."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Ethics in this philosophical concept??",
+        "ar": "ما المصطلح الذي يعني الفرع الذي يهتم بالفعل الصحيح والخاطئ؟"
+      },
+      "answer": {
+        "en": "Ethics",
+        "ar": "الأخلاق يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Ethics.",
+        "ar": "يشير الدليل بشكل مباشر إلى الأخلاق يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Wisdom in this philosophical concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من الرواقية، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Wisdom",
+        "ar": "يترك التمييز الدقيق حكمة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Wisdom.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق حكمة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Justice in this philosophical concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: فكرة الإنصاف في الناس أو القانون أو المجتمع؟"
+      },
+      "answer": {
+        "en": "Justice",
+        "ar": "العدالة يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Justice.",
+        "ar": "يشير الدليل بشكل مباشر إلى العدالة يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Empiricism in this philosophical concept??",
+        "ar": "ما المصطلح الذي يعني الرأي القائل إن المعرفة تبدأ بالتجربة؟"
+      },
+      "answer": {
+        "en": "Empiricism",
+        "ar": "التجريبية يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Empiricism.",
+        "ar": "يشير الدليل بشكل مباشر إلى التجريبية يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-033",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Existentialism in this philosophical concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: فلسفة تركز على الاختيار والمعنى والمسؤولية الشخصية؟"
+      },
+      "answer": {
+        "en": "Existentialism",
+        "ar": "الوجودية يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Existentialism.",
+        "ar": "يشير الدليل بشكل مباشر إلى الوجودية يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-034",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Ethics??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل الأخلاق. أي إجابة تظل دقيقة لـ ما المفهوم الفلسفي الأدق الذي يعبّر عن طريقة للوصول إلى الفهم عبر تبادل الحجج؟"
+      },
+      "answer": {
+        "en": "Dialectic",
+        "ar": "جدل"
+      },
+      "explanation": {
+        "en": "Dialectic.",
+        "ar": "جدل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Idealism??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل المثالية. أي إجابة تظل دقيقة لـ ما المفهوم الفلسفي الأدق الذي يعبّر عن دراسة الاستدلال السليم؟"
+      },
+      "answer": {
+        "en": "Logic",
+        "ar": "المنطق"
+      },
+      "explanation": {
+        "en": "Logic.",
+        "ar": "المنطق."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Metaphysics??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل الميتافيزيقا. أي إجابة تظل دقيقة لـ فكرة الإنصاف في الناس أو القانون أو المجتمع؟"
+      },
+      "answer": {
+        "en": "Justice",
+        "ar": "العدالة"
+      },
+      "explanation": {
+        "en": "Justice.",
+        "ar": "العدالة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Existentialism??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل الوجودية. أي إجابة تظل دقيقة لـ ما المفهوم الفلسفي الأدق الذي يعبّر عن فلسفة تعطي العقل أو الأفكار وزنًا مركزيًا؟"
+      },
+      "answer": {
+        "en": "Idealism",
+        "ar": "المثالية"
+      },
+      "explanation": {
+        "en": "Idealism.",
+        "ar": "المثالية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Empiricism from Free Will??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المفهوم الفلسفي لـ الرأي القائل إن المعرفة تبدأ بالتجربة؟"
+      },
+      "answer": {
+        "en": "Empiricism.",
+        "ar": "تُدخل صياغة السؤال التجريبية وتستبعد الإرادة الحرة"
+      },
+      "explanation": {
+        "en": "The wording rules in Empiricism and rules out Free Will.",
+        "ar": "تُدخل صياغة السؤال التجريبية وتستبعد الإرادة الحرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Metaphysics from Dialectic??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المفهوم الفلسفي لـ الفرع الذي يسأل عما تكونه الحقيقة في أعمق مستوى؟"
+      },
+      "answer": {
+        "en": "Metaphysics.",
+        "ar": "تُدخل صياغة السؤال الميتافيزيقا وتستبعد جدل"
+      },
+      "explanation": {
+        "en": "The wording rules in Metaphysics and rules out Dialectic.",
+        "ar": "تُدخل صياغة السؤال الميتافيزيقا وتستبعد جدل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-040",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise philosophical concept for the view that knowledge begins with experience. Which philosophical concept, school, or thinker is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون الشك واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المفهوم الفلسفي الأدق الذي يعبّر عن الرأي القائل إن المعرفة تبدأ بالتجربة. ما أدق مفهوم أو مدرسة أو اسم فلسفي؟"
+      },
+      "answer": {
+        "en": "Empiricism remains correct after close alternatives such as Skepticism are rejected.",
+        "ar": "التجريبية يبقى صحيحًا بعد رفض البدائل القريبة مثل الشك."
+      },
+      "hint": {
+        "en": "Focus on the exact philosophical concept, school, or thinker; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم أو مدرسة أو اسم فلسفي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Empiricism remains correct after close alternatives such as Skepticism are rejected.. That is the exact philosophical concept, school, or thinker that matches the prompt.",
+        "ar": "يشير الدليل إلى التجريبية يبقى صحيحًا بعد رفض البدائل القريبة مثل الشك.. وهذا هو مفهوم أو مدرسة أو اسم فلسفي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "philosophy-041",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise philosophical concept for the branch asking what reality is at the deepest level. Which philosophical concept, school, or thinker is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون الأخلاق واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المفهوم الفلسفي الأدق الذي يعبّر عن الفرع الذي يسأل عما تكونه الحقيقة في أعمق مستوى. ما أدق مفهوم أو مدرسة أو اسم فلسفي؟"
+      },
+      "answer": {
+        "en": "Metaphysics remains correct after close alternatives such as Ethics are rejected.",
+        "ar": "الميتافيزيقا يبقى صحيحًا بعد رفض البدائل القريبة مثل الأخلاق."
+      },
+      "hint": {
+        "en": "Focus on the exact philosophical concept, school, or thinker; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم أو مدرسة أو اسم فلسفي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Metaphysics remains correct after close alternatives such as Ethics are rejected.. That is the exact philosophical concept, school, or thinker that matches the prompt.",
+        "ar": "يشير الدليل إلى الميتافيزيقا يبقى صحيحًا بعد رفض البدائل القريبة مثل الأخلاق.. وهذا هو مفهوم أو مدرسة أو اسم فلسفي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "philosophy-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise philosophical concept for the idea of fairness in people, law, or society. Which philosophical concept, school, or thinker survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون جدل واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المفهوم الفلسفي الأدق الذي يعبّر عن فكرة الإنصاف في الناس أو القانون أو المجتمع. ما مفهوم أو مدرسة أو اسم فلسفي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Justice remains correct after close alternatives such as Dialectic are rejected.",
+        "ar": "العدالة يبقى صحيحًا بعد رفض البدائل القريبة مثل جدل."
+      },
+      "hint": {
+        "en": "Focus on the exact philosophical concept, school, or thinker; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم أو مدرسة أو اسم فلسفي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Justice remains correct after close alternatives such as Dialectic are rejected.. That is the exact philosophical concept, school, or thinker that matches the prompt.",
+        "ar": "يشير الدليل إلى العدالة يبقى صحيحًا بعد رفض البدائل القريبة مثل جدل.. وهذا هو مفهوم أو مدرسة أو اسم فلسفي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "philosophy-043",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise philosophical concept for the branch concerned with right and wrong action. Which philosophical concept, school, or thinker survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون الإرادة الحرة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المفهوم الفلسفي الأدق الذي يعبّر عن الفرع الذي يهتم بالفعل الصحيح والخاطئ. ما مفهوم أو مدرسة أو اسم فلسفي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Ethics remains correct after close alternatives such as Free Will are rejected.",
+        "ar": "الأخلاق يبقى صحيحًا بعد رفض البدائل القريبة مثل الإرادة الحرة."
+      },
+      "hint": {
+        "en": "Focus on the exact philosophical concept, school, or thinker; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم أو مدرسة أو اسم فلسفي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Ethics remains correct after close alternatives such as Free Will are rejected.. That is the exact philosophical concept, school, or thinker that matches the prompt.",
+        "ar": "يشير الدليل إلى الأخلاق يبقى صحيحًا بعد رفض البدائل القريبة مثل الإرادة الحرة.. وهذا هو مفهوم أو مدرسة أو اسم فلسفي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "philosophy-044",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on a real-world case points to a stable good quality of character. What is the correct term here. Which philosophical concept, school, or thinker is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: تشير حالة واقعية إلى صفة ثابتة جيدة في الشخصية. ما المصطلح الصحيح هنا. ما أدق مفهوم أو مدرسة أو اسم فلسفي؟"
+      },
+      "answer": {
+        "en": "Virtue.",
+        "ar": "فضيلة."
+      },
+      "hint": {
+        "en": "Focus on the exact philosophical concept, school, or thinker; the broader topic will be too vague.",
+        "ar": "ركّز على مفهوم أو مدرسة أو اسم فلسفي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to In a practical setting, Virtue remains the right choice.. That is the exact philosophical concept, school, or thinker that matches the prompt.",
+        "ar": "يشير الدليل إلى فضيلة.. وهذا هو مفهوم أو مدرسة أو اسم فلسفي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "philosophy-045",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Metaphysics in this philosophical concept??",
+        "ar": "ما المصطلح الذي يعني الفرع الذي يسأل عما تكونه الحقيقة في أعمق مستوى؟"
+      },
+      "answer": {
+        "en": "Metaphysics",
+        "ar": "الميتافيزيقا يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Metaphysics.",
+        "ar": "يشير الدليل بشكل مباشر إلى الميتافيزيقا يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-046",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Paradox??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مفارقة. أي إجابة تظل دقيقة لـ ما المفهوم الفلسفي الأدق الذي يعبّر عن حسن الحكم مع الفهم العميق؟"
+      },
+      "answer": {
+        "en": "Wisdom",
+        "ar": "حكمة"
+      },
+      "explanation": {
+        "en": "Wisdom.",
+        "ar": "حكمة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Justice??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل العدالة. أي إجابة تظل دقيقة لـ الرأي القائل إن المعرفة تبدأ بالتجربة؟"
+      },
+      "answer": {
+        "en": "Empiricism",
+        "ar": "التجريبية"
+      },
+      "explanation": {
+        "en": "Empiricism.",
+        "ar": "التجريبية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-048",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Stoicism??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل الرواقية. أي إجابة تظل دقيقة لـ قدرة التفكير والربط والحكم؟"
+      },
+      "answer": {
+        "en": "Reason",
+        "ar": "العقل"
+      },
+      "explanation": {
+        "en": "Reason.",
+        "ar": "العقل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "philosophy-049",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Dialectic, what is the strongest remaining answer for the power to think, connect, and judge?",
+        "ar": "إذا استبعدت الاحتمال القريب جدل، فما أقوى إجابة تبقى لهذا الوصف: قدرة التفكير والربط والحكم؟"
+      },
+      "answer": {
+        "en": "Reason.",
+        "ar": "العقل هو ما يصمد بعد مقارنته بـ جدل."
+      },
+      "hint": {
+        "en": "Rule out Dialectic first.",
+        "ar": "ابدأ باستبعاد جدل."
+      },
+      "explanation": {
+        "en": "Reason survives the comparison with Dialectic is the correct answer here.",
+        "ar": "العقل هو ما يصمد بعد مقارنته بـ جدل هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "philosophy-050",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Free Will: Name the precise philosophical concept for the study of sound reasoning?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد الإرادة الحرة: اذكر أدق المفهوم الفلسفي لـ دراسة الاستدلال السليم؟"
+      },
+      "answer": {
+        "en": "Logic.",
+        "ar": "المنطق."
+      },
+      "hint": {
+        "en": "Rule out Free Will first.",
+        "ar": "ابدأ باستبعاد الإرادة الحرة."
+      },
+      "explanation": {
+        "en": "Logic is the stronger answer once Free Will is tested against the clue is the correct answer here.",
+        "ar": "المنطق هي الإجابة الصحيحة هنا."
+      }
+    }
+  ]
+}

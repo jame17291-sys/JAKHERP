@@ -1,0 +1,1017 @@
+{
+  "slug": "flag-questions",
+  "title": {
+    "en": "Flags",
+    "ar": "الأعلام"
+  },
+  "description": {
+    "en": "Flag and symbol knowledge with geography, design, and recognition prompts.",
+    "ar": "معرفة بالأعلام والرموز مع أسئلة عن الجغرافيا والتصميم والتعرّف عليها."
+  },
+  "cluster": {
+    "en": "Culture & Society",
+    "ar": "ثقافة ومجتمع"
+  },
+  "cluster_key": "culture",
+  "emoji": "🚩",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 20,
+    "medium": 11,
+    "hard": 10,
+    "very-advanced": 9
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "flag-questions-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call name the country whose flag features a red sun disk on white?",
+        "ar": "ما المصطلح الذي نطلقه على علم وطني مشهور بقرص شمس أحمر على خلفية بيضاء. ما أدق تحديد دولة أو علم هنا؟؟"
+      },
+      "answer": {
+        "en": "Japan.",
+        "ar": "اليابان أدق هنا من قطر."
+      },
+      "explanation": {
+        "en": "Japan is the best match for the clue.",
+        "ar": "اليابان أدق هنا من قطر هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "flag-questions-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which country uses a flag known for a central red maple leaf?",
+        "ar": "ما المصطلح الذي نطلقه على ما الدولة التي يرتبط علمها بـ علم معروف بورقة قيقب حمراء في الوسط؟؟"
+      },
+      "answer": {
+        "en": "Canada.",
+        "ar": "كندا يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Canada is the best match for the clue.",
+        "ar": "كندا يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "flag-questions-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call name the country whose flag features a central taegeuk and black trigrams?",
+        "ar": "ما المصطلح الذي نطلقه على علم بوسطه التايغوك وحوله رموز سوداء. ما أدق تحديد دولة أو علم هنا؟؟"
+      },
+      "answer": {
+        "en": "South Korea.",
+        "ar": "كوريا الجنوبية أدق هنا من كينيا."
+      },
+      "explanation": {
+        "en": "South Korea is the best match for the clue.",
+        "ar": "كوريا الجنوبية أدق هنا من كينيا هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "flag-questions-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which country uses a flag known for black red green bands and a central shield?",
+        "ar": "ما المصطلح الذي نطلقه على ما الدولة التي يرتبط علمها بـ علم بأشرطة سوداء وحمراء وخضراء ويتوسطه درع؟؟"
+      },
+      "answer": {
+        "en": "Kenya.",
+        "ar": "كينيا يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Kenya is the best match for the clue.",
+        "ar": "كينيا يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "flag-questions-005",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call name the country whose flag features green field, yellow diamond, and blue globe?",
+        "ar": "ما المصطلح الذي نطلقه على وجود خلفية خضراء وماسة صفراء وكرة زرقاء. ما تحديد دولة أو علم الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Brazil.",
+        "ar": "البرازيل أدق هنا من الهند."
+      },
+      "explanation": {
+        "en": "Brazil is the best match for the clue.",
+        "ar": "البرازيل أدق هنا من الهند هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "flag-questions-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call name the country whose flag features a square flag with a bold white cross on red?",
+        "ar": "ما المصطلح الذي نطلقه على علم مربع عليه صليب أبيض واضح فوق الأحمر. ما تحديد دولة أو علم الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Switzerland.",
+        "ar": "سويسرا أدق هنا من تركيا."
+      },
+      "explanation": {
+        "en": "Switzerland is the best match for the clue.",
+        "ar": "سويسرا أدق هنا من تركيا هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "flag-questions-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which country uses a flag known for a saffron white and green flag with a blue wheel?",
+        "ar": "ما المصطلح الذي نطلقه على ما الدولة التي يرتبط علمها بـ علم برتقالي وأبيض وأخضر تتوسطه عجلة زرقاء؟؟"
+      },
+      "answer": {
+        "en": "India.",
+        "ar": "الهند يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "India is the best match for the clue.",
+        "ar": "الهند يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "flag-questions-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which country is identified by a flag with a red flag marked by a white crescent and star?",
+        "ar": "ما المصطلح الذي نطلقه على أي دولة يميّزها علم علم أحمر عليه هلال أبيض ونجمة؟؟"
+      },
+      "answer": {
+        "en": "Turkey.",
+        "ar": "تركيا."
+      },
+      "explanation": {
+        "en": "Turkey is the best match for the clue.",
+        "ar": "تركيا هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "flag-questions-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call Which country is identified by a flag with a blue and white flag with stripes and a cross?",
+        "ar": "ما المصطلح الذي نطلقه على أي دولة يميّزها علم علم أزرق وأبيض فيه أشرطة وصليب؟؟"
+      },
+      "answer": {
+        "en": "Greece.",
+        "ar": "اليونان."
+      },
+      "explanation": {
+        "en": "Greece is the best match for the clue.",
+        "ar": "اليونان هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "flag-questions-010",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which country matches this flag clue: a colorful flag with a strong Y-shaped design?",
+        "ar": "ما الدولة التي يرتبط علمها بـ علم متعدد الألوان بتصميم يشبه حرف Y؟"
+      },
+      "answer": {
+        "en": "South Africa",
+        "ar": "جنوب أفريقيا"
+      },
+      "explanation": {
+        "en": "South Africa.",
+        "ar": "جنوب أفريقيا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-011",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which country matches this flag clue: red vertical band and green white black stripes??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل كوريا الجنوبية. أي إجابة تظل دقيقة لـ علم بشريط أحمر عمودي وأشرطة خضراء وبيضاء وسوداء؟"
+      },
+      "answer": {
+        "en": "United Arab Emirates",
+        "ar": "الإمارات العربية المتحدة"
+      },
+      "explanation": {
+        "en": "United Arab Emirates.",
+        "ar": "الإمارات العربية المتحدة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to France in this flag clue?",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تشير حالة واقعية إلى ما الدولة التي يرتبط علمها بـ علم مشهور بأشرطة عمودية زرقاء وبيضاء وحمراء؟"
+      },
+      "answer": {
+        "en": "France",
+        "ar": "فرنسا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to France.",
+        "ar": "يشير الدليل بشكل مباشر إلى فرنسا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which country matches this flag clue: Name the country whose flag features a maroon and white flag with a serrated border?",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: علم خمري وأبيض بحافة مسننة؟"
+      },
+      "answer": {
+        "en": "Qatar",
+        "ar": "يترك التمييز الدقيق قطر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Qatar.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق قطر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which country matches this flag clue: a tricolor flag carrying an eagle on a cactus??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل الهند. أي إجابة تظل دقيقة لـ علم ثلاثي يحمل نسرًا فوق صبار؟"
+      },
+      "answer": {
+        "en": "Mexico",
+        "ar": "المكسيك"
+      },
+      "explanation": {
+        "en": "Mexico.",
+        "ar": "المكسيك."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-015",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which country matches this flag clue: a tricolor flag carrying the eagle of Saladin??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تركيا. أي إجابة تظل دقيقة لـ علم ثلاثي الألوان يحمل نسر صلاح الدين؟"
+      },
+      "answer": {
+        "en": "Egypt",
+        "ar": "مصر"
+      },
+      "explanation": {
+        "en": "Egypt.",
+        "ar": "مصر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to Mexico in this flag clue?",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل الهند؟"
+      },
+      "answer": {
+        "en": "Mexico",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الهند تصبح الإجابة المكسيك"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Mexico.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل الهند تصبح الإجابة المكسيك."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-017",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, France is too broad. Which precise answer remains for a central red maple leaf?",
+        "ar": "عند القراءة الأدق يكون فرنسا واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم معروف بورقة قيقب حمراء في الوسط؟"
+      },
+      "answer": {
+        "en": "Canada remains correct after close alternatives such as France are rejected.",
+        "ar": "كندا يبقى صحيحًا بعد رفض البدائل القريبة مثل فرنسا."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Canada remains correct after close alternatives such as France are rejected is the correct answer here.",
+        "ar": "كندا يبقى صحيحًا بعد رفض البدائل القريبة مثل فرنسا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "flag-questions-018",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Qatar is too broad. Which precise answer remains for a tricolor flag carrying an eagle on a cactus?",
+        "ar": "عند القراءة الأدق يكون قطر واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم ثلاثي يحمل نسرًا فوق صبار؟"
+      },
+      "answer": {
+        "en": "Mexico remains correct after close alternatives such as Qatar are rejected.",
+        "ar": "المكسيك يبقى صحيحًا بعد رفض البدائل القريبة مثل قطر."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Mexico remains correct after close alternatives such as Qatar are rejected is the correct answer here.",
+        "ar": "المكسيك يبقى صحيحًا بعد رفض البدائل القريبة مثل قطر هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "flag-questions-019",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Switzerland is too broad. Which precise answer remains for black red green bands and a central shield?",
+        "ar": "عند القراءة الأدق يكون سويسرا واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم بأشرطة سوداء وحمراء وخضراء ويتوسطه درع؟"
+      },
+      "answer": {
+        "en": "Kenya remains correct after close alternatives such as Switzerland are rejected.",
+        "ar": "كينيا يبقى صحيحًا بعد رفض البدائل القريبة مثل سويسرا."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Kenya remains correct after close alternatives such as Switzerland are rejected is the correct answer here.",
+        "ar": "كينيا يبقى صحيحًا بعد رفض البدائل القريبة مثل سويسرا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "flag-questions-020",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Canada is too broad. Which precise answer remains for a saffron white and green flag with a blue wheel?",
+        "ar": "عند القراءة الأدق يكون كندا واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم برتقالي وأبيض وأخضر تتوسطه عجلة زرقاء؟"
+      },
+      "answer": {
+        "en": "India remains correct after close alternatives such as Canada are rejected.",
+        "ar": "الهند يبقى صحيحًا بعد رفض البدائل القريبة مثل كندا."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "India remains correct after close alternatives such as Canada are rejected is the correct answer here.",
+        "ar": "الهند يبقى صحيحًا بعد رفض البدائل القريبة مثل كندا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "flag-questions-021",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to Egypt in this flag clue??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تركيا؟"
+      },
+      "answer": {
+        "en": "Egypt",
+        "ar": "بعد إزالة التقديرات الواسعة مثل تركيا تصبح الإجابة مصر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Egypt.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل تركيا تصبح الإجابة مصر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-022",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to Turkey in this flag clue??",
+        "ar": "ما الدولة التي يرتبط علمها بـ علم أحمر عليه هلال أبيض ونجمة؟"
+      },
+      "answer": {
+        "en": "Turkey",
+        "ar": "تركيا يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Turkey.",
+        "ar": "يشير الدليل بشكل مباشر إلى تركيا يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-023",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to Greece in this flag clue??",
+        "ar": "ما الدولة التي يرتبط علمها بـ علم أزرق وأبيض فيه أشرطة وصليب؟"
+      },
+      "answer": {
+        "en": "Greece",
+        "ar": "اليونان يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Greece.",
+        "ar": "يشير الدليل بشكل مباشر إلى اليونان يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-024",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Turkey: Name the country whose flag features a flag famous for blue white and red vertical stripes?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد تركيا: علم مشهور بأشرطة عمودية زرقاء وبيضاء وحمراء؟"
+      },
+      "answer": {
+        "en": "France.",
+        "ar": "فرنسا."
+      },
+      "hint": {
+        "en": "Rule out Turkey first.",
+        "ar": "ابدأ باستبعاد تركيا."
+      },
+      "explanation": {
+        "en": "France is the stronger answer once Turkey is tested against the clue is the correct answer here.",
+        "ar": "فرنسا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "flag-questions-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to Kenya in this flag clue??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: يبدو هذا الدليل قريبًا من تركيا، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Kenya",
+        "ar": "يترك التمييز الدقيق كينيا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Kenya.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق كينيا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-026",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "A specialist would reject broader labels here. The key clue is a colorful flag with a strong Y-shaped design.?",
+        "ar": "المختص سيرفض المصطلحات العامة هنا. الدليل الحاسم هو: عند القراءة الأدق يكون اليابان واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم متعدد الألوان بتصميم يشبه حرف Y. ما تحديد دولة أو علم الذي تختاره؟"
+      },
+      "answer": {
+        "en": "South Africa remains correct after close alternatives such as Japan are rejected.",
+        "ar": "جنوب أفريقيا يبقى صحيحًا بعد رفض البدائل القريبة مثل اليابان."
+      },
+      "hint": {
+        "en": "Focus on the exact country or flag identification; the broader topic will be too vague.",
+        "ar": "ركّز على تحديد دولة أو علم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to South Africa remains correct after close alternatives such as Japan are rejected.. That is the exact country or flag identification that matches the prompt.",
+        "ar": "يشير الدليل إلى جنوب أفريقيا يبقى صحيحًا بعد رفض البدائل القريبة مثل اليابان.. وهذا هو تحديد دولة أو علم الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "flag-questions-027",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss South Korea, what is the strongest remaining answer for Name the country whose flag features a red flag marked by a white crescent and star?",
+        "ar": "إذا استبعدت الاحتمال القريب كوريا الجنوبية، فما أقوى إجابة تبقى لهذا الوصف: علم أحمر عليه هلال أبيض ونجمة؟"
+      },
+      "answer": {
+        "en": "Turkey.",
+        "ar": "تركيا هو ما يصمد بعد مقارنته بـ كوريا الجنوبية."
+      },
+      "hint": {
+        "en": "Rule out South Korea first.",
+        "ar": "ابدأ باستبعاد كوريا الجنوبية."
+      },
+      "explanation": {
+        "en": "Turkey survives the comparison with South Korea is the correct answer here.",
+        "ar": "تركيا هو ما يصمد بعد مقارنته بـ كوريا الجنوبية هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "flag-questions-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which country matches this flag clue: an expert review asks you to reject easy approximations such as Japan??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل اليابان. أي إجابة تظل دقيقة لـ علم أزرق وأبيض فيه أشرطة وصليب؟"
+      },
+      "answer": {
+        "en": "Greece",
+        "ar": "اليونان"
+      },
+      "explanation": {
+        "en": "Greece.",
+        "ar": "اليونان."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-029",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which country matches this flag clue: an expert review asks you to reject easy approximations such as France??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل فرنسا. أي إجابة تظل دقيقة لـ وجود خلفية خضراء وماسة صفراء وكرة زرقاء؟"
+      },
+      "answer": {
+        "en": "Brazil",
+        "ar": "البرازيل"
+      },
+      "explanation": {
+        "en": "Brazil.",
+        "ar": "البرازيل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-030",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which country matches this flag clue: an expert review asks you to reject easy approximations such as Switzerland??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل سويسرا. أي إجابة تظل دقيقة لـ علم مشهور بأشرطة عمودية زرقاء وبيضاء وحمراء؟"
+      },
+      "answer": {
+        "en": "France",
+        "ar": "فرنسا"
+      },
+      "explanation": {
+        "en": "France.",
+        "ar": "فرنسا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which country matches this flag clue: an expert review asks you to reject easy approximations such as South Africa??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل جنوب أفريقيا. أي إجابة تظل دقيقة لـ علم بوسطه التايغوك وحوله رموز سوداء؟"
+      },
+      "answer": {
+        "en": "South Korea",
+        "ar": "كوريا الجنوبية"
+      },
+      "explanation": {
+        "en": "South Korea.",
+        "ar": "كوريا الجنوبية."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which country matches this flag clue: a professional must separate United Arab Emirates from Egypt??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: علم بشريط أحمر عمودي وأشرطة خضراء وبيضاء وسوداء؟"
+      },
+      "answer": {
+        "en": "United Arab Emirates.",
+        "ar": "تُدخل صياغة السؤال الإمارات العربية المتحدة وتستبعد مصر"
+      },
+      "explanation": {
+        "en": "The wording rules in United Arab Emirates and rules out Egypt.",
+        "ar": "تُدخل صياغة السؤال الإمارات العربية المتحدة وتستبعد مصر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-033",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "In an upper-level vexillology, the key clue is?",
+        "ar": "في علم الأعلام بمستوى أعلى، الدليل الحاسم هو: أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد سويسرا: علم أحمر عليه هلال أبيض ونجمة. ما أدق تحديد دولة أو علم هنا؟"
+      },
+      "answer": {
+        "en": "Turkey.",
+        "ar": "تركيا."
+      },
+      "hint": {
+        "en": "Focus on the exact country or flag identification; the broader topic will be too vague.",
+        "ar": "ركّز على تحديد دولة أو علم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Turkey is the stronger answer once Switzerland is tested against the clue.. That is the exact country or flag identification that matches the prompt.",
+        "ar": "يشير الدليل إلى تركيا.. وهذا هو تحديد دولة أو علم الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "flag-questions-034",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "In an upper-level vexillology, the key clue is a red sun disk on white.?",
+        "ar": "في علم الأعلام بمستوى أعلى، الدليل الحاسم هو: عند القراءة الأدق يكون مصر واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم وطني مشهور بقرص شمس أحمر على خلفية بيضاء. ما أدق تحديد دولة أو علم هنا؟"
+      },
+      "answer": {
+        "en": "Japan remains correct after close alternatives such as Egypt are rejected.",
+        "ar": "اليابان يبقى صحيحًا بعد رفض البدائل القريبة مثل مصر."
+      },
+      "hint": {
+        "en": "Focus on the exact country or flag identification; the broader topic will be too vague.",
+        "ar": "ركّز على تحديد دولة أو علم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Japan remains correct after close alternatives such as Egypt are rejected.. That is the exact country or flag identification that matches the prompt.",
+        "ar": "يشير الدليل إلى اليابان يبقى صحيحًا بعد رفض البدائل القريبة مثل مصر.. وهذا هو تحديد دولة أو علم الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "flag-questions-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to Canada in this flag clue??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: يسمع متعلم هذا الوصف ضمن قائمة عمل مهنية:؟"
+      },
+      "answer": {
+        "en": "Canada",
+        "ar": "كندا يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Canada.",
+        "ar": "يشير الدليل بشكل مباشر إلى كندا يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which country matches this flag clue: an expert review asks you to reject easy approximations such as Qatar??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل قطر. أي إجابة تظل دقيقة لـ علم مربع عليه صليب أبيض واضح فوق الأحمر؟"
+      },
+      "answer": {
+        "en": "Switzerland",
+        "ar": "سويسرا"
+      },
+      "explanation": {
+        "en": "Switzerland.",
+        "ar": "سويسرا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which country matches this flag clue: an expert review asks you to reject easy approximations such as Kenya??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل كينيا. أي إجابة تظل دقيقة لـ علم معروف بورقة قيقب حمراء في الوسط؟"
+      },
+      "answer": {
+        "en": "Canada",
+        "ar": "كندا"
+      },
+      "explanation": {
+        "en": "Canada.",
+        "ar": "كندا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which country matches this flag clue: an expert review asks you to reject easy approximations such as Mexico??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل المكسيك. أي إجابة تظل دقيقة لـ علم بأشرطة سوداء وحمراء وخضراء ويتوسطه درع؟"
+      },
+      "answer": {
+        "en": "Kenya",
+        "ar": "كينيا"
+      },
+      "explanation": {
+        "en": "Kenya.",
+        "ar": "كينيا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which country matches this flag clue: an expert review asks you to reject easy approximations such as Brazil??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل البرازيل. أي إجابة تظل دقيقة لـ علم متعدد الألوان بتصميم يشبه حرف Y؟"
+      },
+      "answer": {
+        "en": "South Africa",
+        "ar": "جنوب أفريقيا"
+      },
+      "explanation": {
+        "en": "South Africa.",
+        "ar": "جنوب أفريقيا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-040",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on a maroon and white flag with a serrated border. Which country or flag identification is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون البرازيل واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم خمري وأبيض بحافة مسننة. ما أدق تحديد دولة أو علم؟"
+      },
+      "answer": {
+        "en": "Qatar remains correct after close alternatives such as Brazil are rejected.",
+        "ar": "قطر يبقى صحيحًا بعد رفض البدائل القريبة مثل البرازيل."
+      },
+      "hint": {
+        "en": "Focus on the exact country or flag identification; the broader topic will be too vague.",
+        "ar": "ركّز على تحديد دولة أو علم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Qatar remains correct after close alternatives such as Brazil are rejected.. That is the exact country or flag identification that matches the prompt.",
+        "ar": "يشير الدليل إلى قطر يبقى صحيحًا بعد رفض البدائل القريبة مثل البرازيل.. وهذا هو تحديد دولة أو علم الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "flag-questions-041",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on a flag famous for blue white and red vertical stripes. Which country or flag identification is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون كوريا الجنوبية واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم مشهور بأشرطة عمودية زرقاء وبيضاء وحمراء. ما أدق تحديد دولة أو علم؟"
+      },
+      "answer": {
+        "en": "France remains correct after close alternatives such as South Korea are rejected.",
+        "ar": "فرنسا يبقى صحيحًا بعد رفض البدائل القريبة مثل كوريا الجنوبية."
+      },
+      "hint": {
+        "en": "Focus on the exact country or flag identification; the broader topic will be too vague.",
+        "ar": "ركّز على تحديد دولة أو علم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to France remains correct after close alternatives such as South Korea are rejected.. That is the exact country or flag identification that matches the prompt.",
+        "ar": "يشير الدليل إلى فرنسا يبقى صحيحًا بعد رفض البدائل القريبة مثل كوريا الجنوبية.. وهذا هو تحديد دولة أو علم الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "flag-questions-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: green field, yellow diamond, and blue globe. Which country or flag identification survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون الإمارات العربية المتحدة واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: وجود خلفية خضراء وماسة صفراء وكرة زرقاء. ما تحديد دولة أو علم الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Brazil remains correct after close alternatives such as United Arab Emirates are rejected.",
+        "ar": "البرازيل يبقى صحيحًا بعد رفض البدائل القريبة مثل الإمارات العربية المتحدة."
+      },
+      "hint": {
+        "en": "Focus on the exact country or flag identification; the broader topic will be too vague.",
+        "ar": "ركّز على تحديد دولة أو علم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Brazil remains correct after close alternatives such as United Arab Emirates are rejected.. That is the exact country or flag identification that matches the prompt.",
+        "ar": "يشير الدليل إلى البرازيل يبقى صحيحًا بعد رفض البدائل القريبة مثل الإمارات العربية المتحدة.. وهذا هو تحديد دولة أو علم الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "flag-questions-043",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: a square flag with a bold white cross on red. Which country or flag identification survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون جنوب أفريقيا واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم مربع عليه صليب أبيض واضح فوق الأحمر. ما تحديد دولة أو علم الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Switzerland remains correct after close alternatives such as South Africa are rejected.",
+        "ar": "سويسرا يبقى صحيحًا بعد رفض البدائل القريبة مثل جنوب أفريقيا."
+      },
+      "hint": {
+        "en": "Focus on the exact country or flag identification; the broader topic will be too vague.",
+        "ar": "ركّز على تحديد دولة أو علم الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Switzerland remains correct after close alternatives such as South Africa are rejected.. That is the exact country or flag identification that matches the prompt.",
+        "ar": "يشير الدليل إلى سويسرا يبقى صحيحًا بعد رفض البدائل القريبة مثل جنوب أفريقيا.. وهذا هو تحديد دولة أو علم الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "flag-questions-044",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Kenya is too broad. Which precise answer remains for a tricolor flag carrying the eagle of Saladin?",
+        "ar": "عند القراءة الأدق يكون كينيا واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم ثلاثي الألوان يحمل نسر صلاح الدين؟"
+      },
+      "answer": {
+        "en": "Egypt remains correct after close alternatives such as Kenya are rejected.",
+        "ar": "مصر يبقى صحيحًا بعد رفض البدائل القريبة مثل كينيا."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Egypt remains correct after close alternatives such as Kenya are rejected is the correct answer here.",
+        "ar": "مصر يبقى صحيحًا بعد رفض البدائل القريبة مثل كينيا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "flag-questions-045",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, India is too broad. Which precise answer remains for a blue and white flag with stripes and a cross?",
+        "ar": "عند القراءة الأدق يكون الهند واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم أزرق وأبيض فيه أشرطة وصليب؟"
+      },
+      "answer": {
+        "en": "Greece remains correct after close alternatives such as India are rejected.",
+        "ar": "اليونان يبقى صحيحًا بعد رفض البدائل القريبة مثل الهند."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Greece remains correct after close alternatives such as India are rejected is the correct answer here.",
+        "ar": "اليونان يبقى صحيحًا بعد رفض البدائل القريبة مثل الهند هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "flag-questions-046",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Mexico is too broad. Which precise answer remains for a red flag marked by a white crescent and star?",
+        "ar": "عند القراءة الأدق يكون المكسيك واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: علم أحمر عليه هلال أبيض ونجمة؟"
+      },
+      "answer": {
+        "en": "Turkey remains correct after close alternatives such as Mexico are rejected.",
+        "ar": "تركيا يبقى صحيحًا بعد رفض البدائل القريبة مثل المكسيك."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Turkey remains correct after close alternatives such as Mexico are rejected is the correct answer here.",
+        "ar": "تركيا يبقى صحيحًا بعد رفض البدائل القريبة مثل المكسيك هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "flag-questions-047",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to Qatar in this flag clue??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تشير حالة واقعية إلى ما الدولة التي يرتبط علمها بـ علم خمري وأبيض بحافة مسننة؟"
+      },
+      "answer": {
+        "en": "Qatar",
+        "ar": "قطر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Qatar.",
+        "ar": "يشير الدليل بشكل مباشر إلى قطر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-048",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to Japan in this flag clue??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل الإمارات العربية المتحدة؟"
+      },
+      "answer": {
+        "en": "Japan",
+        "ar": "بعد إزالة التقديرات الواسعة مثل الإمارات العربية المتحدة تصبح الإجابة اليابان"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Japan.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل الإمارات العربية المتحدة تصبح الإجابة اليابان."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-049",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to South Korea in this flag clue??",
+        "ar": "ما الدولة التي يرتبط علمها بـ علم بوسطه التايغوك وحوله رموز سوداء؟"
+      },
+      "answer": {
+        "en": "South Korea",
+        "ar": "كوريا الجنوبية يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to South Korea.",
+        "ar": "يشير الدليل بشكل مباشر إلى كوريا الجنوبية يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "flag-questions-050",
+      "difficulty": "easy",
+      "question": {
+        "en": "Which country matches this flag clue: the clue that points most directly to Switzerland in this flag clue??",
+        "ar": "ما الدولة التي تطابق هذا الوصف للعلم: تشير حالة واقعية إلى ما الدولة التي يرتبط علمها بـ علم مربع عليه صليب أبيض واضح فوق الأحمر؟"
+      },
+      "answer": {
+        "en": "Switzerland",
+        "ar": "سويسرا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Switzerland.",
+        "ar": "يشير الدليل بشكل مباشر إلى سويسرا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    }
+  ]
+}

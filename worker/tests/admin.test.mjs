@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  adminAnalytics,
   adminAudit,
   adminUsers,
   revokeNonOwnerSessions,
@@ -225,3 +226,18 @@ test("audit reasons are optional and bounded", async () => {
     (error) => error?.status === 400 && error?.code === "AUDIT_REASON_INVALID",
   );
 });
+
+test("adminAnalytics returns aggregated metrics for administrators", async () => {
+  const env = adminEnv({ actorRole: "ADMIN" });
+  const response = await adminAnalytics(request("/api/admin/analytics?days=14"), env);
+  assert.equal(response.status, 200);
+  const data = await response.json();
+  assert.equal(typeof data.pageviews, "number");
+  assert.equal(typeof data.totalTimeSpent, "number");
+  assert.equal(typeof data.uniqueVisitors, "number");
+  assert.ok(Array.isArray(data.topPages));
+  assert.ok(Array.isArray(data.dailyTrend));
+  assert.equal(typeof data.registrations, "number");
+  assert.equal(typeof data.activeAccounts, "number");
+});
+

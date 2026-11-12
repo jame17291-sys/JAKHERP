@@ -1,0 +1,1006 @@
+{
+  "slug": "electrical-engineering",
+  "title": {
+    "en": "Electrical Engineering",
+    "ar": "الهندسة الكهربائية"
+  },
+  "description": {
+    "en": "Circuits, power, components, and protection systems in a friendly layout.",
+    "ar": "دوائر وقدرة ومكونات وأنظمة حماية في تصميم سهل وواضح."
+  },
+  "cluster": {
+    "en": "Engineering",
+    "ar": "هندسة"
+  },
+  "cluster_key": "engineering",
+  "emoji": "🔌",
+  "mode": "quiz",
+  "count": 50,
+  "difficultyCounts": {
+    "easy": 14,
+    "medium": 9,
+    "hard": 16,
+    "very-advanced": 11
+  },
+  "subcategories": [],
+  "cards": [
+    {
+      "id": "electrical-engineering-001",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call equipment that converts DC to AC?",
+        "ar": "ما المصطلح الذي نطلقه على معدة تحول التيار المستمر إلى متناوب؟؟"
+      },
+      "answer": {
+        "en": "Inverter.",
+        "ar": "عاكس."
+      },
+      "explanation": {
+        "en": "Inverter is the best match for the clue.",
+        "ar": "عاكس هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "electrical-engineering-002",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a component that stores electric charge?",
+        "ar": "ما المصطلح الذي نطلقه على مكوّن يخزن الشحنة الكهربائية. ما مصطلح أو نظام كهربائي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Capacitor.",
+        "ar": "مكثف أدق هنا من تردد."
+      },
+      "explanation": {
+        "en": "Capacitor is a component that stores electric charge.",
+        "ar": "مكثف أدق هنا من تردد هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "electrical-engineering-003",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a component that limits electric current?",
+        "ar": "ما المصطلح الذي نطلقه على مكوّن يحد من التيار الكهربائي. ما أدق مصطلح أو نظام كهربائي هنا؟؟"
+      },
+      "answer": {
+        "en": "Resistor.",
+        "ar": "مقاومة أدق هنا من معدات فصل."
+      },
+      "explanation": {
+        "en": "Resistor is a component that limits electric current.",
+        "ar": "مقاومة أدق هنا من معدات فصل هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "electrical-engineering-004",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call the number of cycles repeated each second?",
+        "ar": "ما المصطلح الذي نطلقه على عدد الدورات المتكررة كل ثانية؟؟"
+      },
+      "answer": {
+        "en": "Frequency.",
+        "ar": "تردد يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Frequency is the number of cycles repeated each second.",
+        "ar": "تردد يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "electrical-engineering-005",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the electrical push that drives charge?",
+        "ar": "ما المصطلح في الهندسة الكهربائية الأدق الذي يعبّر عن الدفع الكهربائي الذي يحرك الشحنة؟"
+      },
+      "answer": {
+        "en": "Voltage",
+        "ar": "جهد"
+      },
+      "explanation": {
+        "en": "Voltage.",
+        "ar": "جهد."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-006",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a component that prefers current in one direction?",
+        "ar": "ما المصطلح الذي نطلقه على مكوّن يفضل مرور التيار في اتجاه واحد؟؟"
+      },
+      "answer": {
+        "en": "Diode.",
+        "ar": "دايود يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Diode is a component that prefers current in one direction.",
+        "ar": "دايود يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "electrical-engineering-007",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a machine that turns electrical energy into motion?",
+        "ar": "ما المصطلح الذي نطلقه على آلة تحوّل الطاقة الكهربائية إلى حركة؟؟"
+      },
+      "answer": {
+        "en": "Motor.",
+        "ar": "محرك كهربائي."
+      },
+      "explanation": {
+        "en": "Motor is a machine that turns electrical energy into motion.",
+        "ar": "محرك كهربائي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "electrical-engineering-008",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call equipment that changes voltage levels in AC systems?",
+        "ar": "ما المصطلح الذي نطلقه على معدة تغيّر مستويات الجهد في أنظمة التيار المتناوب؟؟"
+      },
+      "answer": {
+        "en": "Transformer.",
+        "ar": "محول يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Transformer is the best match for the clue.",
+        "ar": "محول يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "electrical-engineering-009",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a safety connection directing fault current to earth?",
+        "ar": "ما المصطلح الذي نطلقه على اتصال أمان يوجه تيار العطل إلى الأرض. ما مصطلح أو نظام كهربائي الذي يبقى بوصفه الإجابة الأدق؟؟"
+      },
+      "answer": {
+        "en": "Grounding.",
+        "ar": "تأريض أدق هنا من محرك كهربائي."
+      },
+      "explanation": {
+        "en": "Grounding is a safety connection directing fault current to earth.",
+        "ar": "تأريض أدق هنا من محرك كهربائي هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "electrical-engineering-010",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a protective device that opens a circuit during faults?",
+        "ar": "ما المصطلح الذي نطلقه على جهاز حماية يفصل الدائرة عند الأعطال؟؟"
+      },
+      "answer": {
+        "en": "Circuit Breaker.",
+        "ar": "قاطع دائرة."
+      },
+      "explanation": {
+        "en": "Circuit Breaker is a protective device that opens a circuit during faults.",
+        "ar": "قاطع دائرة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "electrical-engineering-011",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "What do we call a device that detects a condition and responds with a signal?",
+        "ar": "ما المصطلح الذي نطلقه على جهاز يكشف حالة ما ويرد بإشارة؟؟"
+      },
+      "answer": {
+        "en": "Sensor.",
+        "ar": "مستشعر يناسب هذه الحالة أكثر من تسمية يومية عامة."
+      },
+      "explanation": {
+        "en": "Sensor is a device that detects a condition and responds with a signal.",
+        "ar": "مستشعر يناسب هذه الحالة أكثر من تسمية يومية عامة هو الجواب الأنسب لأنه يطابق الوصف مباشرة."
+      }
+    },
+    {
+      "id": "electrical-engineering-012",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for the flow of electric charge??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تشير حالة واقعية إلى تدفق الشحنة الكهربائية؟"
+      },
+      "answer": {
+        "en": "Current",
+        "ar": "تيار"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Current.",
+        "ar": "يشير الدليل بشكل مباشر إلى تيار."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-013",
+      "difficulty": "easy",
+      "question": {
+        "en": "What is the term for a switch controlled by another electrical signal??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مفتاح يتحكم به إشعار كهربائي آخر؟"
+      },
+      "answer": {
+        "en": "Relay",
+        "ar": "مرحل يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Relay.",
+        "ar": "يشير الدليل بشكل مباشر إلى مرحل يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-014",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for a machine that turns motion into electrical energy??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: آلة تحول الحركة إلى طاقة كهربائية؟"
+      },
+      "answer": {
+        "en": "Generator",
+        "ar": "يترك التمييز الدقيق مولد"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Generator.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق مولد."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-015",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A student is describing this idea: equipment that converts DC to AC. What is the term?",
+        "ar": "طالب يصف الفكرة التالية: معدة تحول التيار المستمر إلى متناوب؟. ما المصطلح الصحيح؟"
+      },
+      "answer": {
+        "en": "Inverter.",
+        "ar": "عاكس."
+      },
+      "explanation": {
+        "en": "Inverter is the term a careful student should recall from that description.",
+        "ar": "عاكس هو المصطلح الذي ينبغي تذكره عند قراءة هذا الوصف."
+      }
+    },
+    {
+      "id": "electrical-engineering-016",
+      "difficulty": "medium",
+      "question": {
+        "en": "Which electrical engineering term matches this description: assemblies used to control and protect electrical systems??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل محول. أي إجابة تظل دقيقة لـ مجموعة تجهيزات للتحكم والحماية في الأنظمة الكهربائية؟"
+      },
+      "answer": {
+        "en": "Switchgear",
+        "ar": "معدات فصل"
+      },
+      "explanation": {
+        "en": "Switchgear.",
+        "ar": "معدات فصل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-017",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Circuit Breaker: a component that stores electric charge?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد قاطع دائرة: مكوّن يخزن الشحنة الكهربائية؟"
+      },
+      "answer": {
+        "en": "Capacitor.",
+        "ar": "مكثف."
+      },
+      "hint": {
+        "en": "Rule out Circuit Breaker first.",
+        "ar": "ابدأ باستبعاد قاطع دائرة."
+      },
+      "explanation": {
+        "en": "Capacitor is the stronger answer once Circuit Breaker is tested against the clue is the correct answer here.",
+        "ar": "مكثف هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "electrical-engineering-018",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Motor in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل عاكس؟"
+      },
+      "answer": {
+        "en": "Motor",
+        "ar": "بعد إزالة التقديرات الواسعة مثل عاكس تصبح الإجابة محرك كهربائي"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Motor.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل عاكس تصبح الإجابة محرك كهربائي."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-019",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Switchgear in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل محول؟"
+      },
+      "answer": {
+        "en": "Switchgear",
+        "ar": "بعد إزالة التقديرات الواسعة مثل محول تصبح الإجابة معدات فصل"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Switchgear.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل محول تصبح الإجابة معدات فصل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-020",
+      "difficulty": "medium",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Circuit Breaker in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل محرك كهربائي؟"
+      },
+      "answer": {
+        "en": "Circuit Breaker",
+        "ar": "بعد إزالة التقديرات الواسعة مثل محرك كهربائي تصبح الإجابة قاطع دائرة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Circuit Breaker.",
+        "ar": "يشير الدليل بشكل مباشر إلى بعد إزالة التقديرات الواسعة مثل محرك كهربائي تصبح الإجابة قاطع دائرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-021",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "If you eliminate the near-miss Relay, what is the strongest remaining answer for equipment that converts DC to AC?",
+        "ar": "إذا استبعدت الاحتمال القريب مرحل، فما أقوى إجابة تبقى لهذا الوصف: معدة تحول التيار المستمر إلى متناوب؟"
+      },
+      "answer": {
+        "en": "Inverter.",
+        "ar": "عاكس هو ما يصمد بعد مقارنته بـ مرحل."
+      },
+      "hint": {
+        "en": "Rule out Relay first.",
+        "ar": "ابدأ باستبعاد مرحل."
+      },
+      "explanation": {
+        "en": "Inverter survives the comparison with Relay is the correct answer here.",
+        "ar": "عاكس هو ما يصمد بعد مقارنته بـ مرحل هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "electrical-engineering-022",
+      "difficulty": "medium",
+      "mode": "quiz",
+      "question": {
+        "en": "A learner hears this in class in a real case discussion: equipment that converts DC to AC. Which term should they choose?",
+        "ar": "يسمع متعلم هذا الوصف في نقاش حالة واقعية: معدة تحول التيار المستمر إلى متناوب. ما مصطلح الذي يجب أن يختاره؟"
+      },
+      "answer": {
+        "en": "Inverter.",
+        "ar": "عاكس يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "hint": {
+        "en": "Focus on the exact concept, not the broader everyday wording.",
+        "ar": "ركّز على المفهوم الدقيق لا على التسمية اليومية العامة."
+      },
+      "explanation": {
+        "en": "Inverter is still the best fit once the clue is applied in practice is the correct answer here.",
+        "ar": "عاكس يبقى الأنسب عندما يُطبّق الدليل عمليًا هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "electrical-engineering-023",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which electrical-engineering term or system best fits?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مكوّن يحد من التيار الكهربائي. ما أدق مصطلح أو نظام كهربائي هنا؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Resistor",
+        "ar": "مقاومة"
+      },
+      "explanation": {
+        "en": "Resistor.",
+        "ar": "مقاومة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-024",
+      "difficulty": "hard",
+      "question": {
+        "en": "Which electrical-engineering term or system should you choose?",
+        "ar": "ما المصطلح الذي يعني الدفع الكهربائي الذي يحرك الشحنة. ما مصطلح أو نظام كهربائي الذي تختاره؟ أجب بالمصطلح الأكثر تحديدًا؟"
+      },
+      "answer": {
+        "en": "Voltage",
+        "ar": "جهد"
+      },
+      "explanation": {
+        "en": "Voltage.",
+        "ar": "جهد."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-025",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Resistor from Frequency?",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين مقاومة وتردد؟"
+      },
+      "answer": {
+        "en": "Resistor",
+        "ar": "تُدخل صياغة السؤال مقاومة وتستبعد تردد"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Resistor.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال مقاومة وتستبعد تردد."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-026",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for a professional must separate Voltage from Circuit Breaker??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: على المختص أن يميّز بين جهد وقاطع دائرة؟"
+      },
+      "answer": {
+        "en": "Voltage",
+        "ar": "تُدخل صياغة السؤال جهد وتستبعد قاطع دائرة"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Voltage.",
+        "ar": "يشير الدليل بشكل مباشر إلى تُدخل صياغة السؤال جهد وتستبعد قاطع دائرة."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-027",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Transformer is too broad. Which precise answer remains for the number of cycles repeated each second?",
+        "ar": "عند القراءة الأدق يكون محول واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: عدد الدورات المتكررة كل ثانية؟"
+      },
+      "answer": {
+        "en": "Frequency remains correct after close alternatives such as Transformer are rejected.",
+        "ar": "تردد يبقى صحيحًا بعد رفض البدائل القريبة مثل محول."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Frequency remains correct after close alternatives such as Transformer are rejected is the correct answer here.",
+        "ar": "تردد يبقى صحيحًا بعد رفض البدائل القريبة مثل محول هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "electrical-engineering-028",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Sensor in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من محرك كهربائي، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Sensor",
+        "ar": "يترك التمييز الدقيق مستشعر"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Sensor.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق مستشعر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-029",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Current is too broad. Which precise answer remains for equipment that changes voltage levels in AC systems?",
+        "ar": "عند القراءة الأدق يكون تيار واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: معدة تغيّر مستويات الجهد في أنظمة التيار المتناوب؟"
+      },
+      "answer": {
+        "en": "Transformer remains correct after close alternatives such as Current are rejected.",
+        "ar": "محول يبقى صحيحًا بعد رفض البدائل القريبة مثل تيار."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Transformer remains correct after close alternatives such as Current are rejected is the correct answer here.",
+        "ar": "محول يبقى صحيحًا بعد رفض البدائل القريبة مثل تيار هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "electrical-engineering-030",
+      "difficulty": "hard",
+      "mode": "quiz",
+      "question": {
+        "en": "Under a stricter reading, Switchgear is too broad. Which precise answer remains for a component that prefers current in one direction?",
+        "ar": "عند القراءة الأدق يكون معدات فصل واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: مكوّن يفضل مرور التيار في اتجاه واحد؟"
+      },
+      "answer": {
+        "en": "Diode remains correct after close alternatives such as Switchgear are rejected.",
+        "ar": "دايود يبقى صحيحًا بعد رفض البدائل القريبة مثل معدات فصل."
+      },
+      "hint": {
+        "en": "The trap answer is not the precise one.",
+        "ar": "إجابة الفخ ليست هي الإجابة الدقيقة."
+      },
+      "explanation": {
+        "en": "Diode remains correct after close alternatives such as Switchgear are rejected is the correct answer here.",
+        "ar": "دايود يبقى صحيحًا بعد رفض البدائل القريبة مثل معدات فصل هي الإجابة الصحيحة هنا."
+      }
+    },
+    {
+      "id": "electrical-engineering-031",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Current in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تدفق الشحنة الكهربائية؟"
+      },
+      "answer": {
+        "en": "Current",
+        "ar": "تيار يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Current.",
+        "ar": "يشير الدليل بشكل مباشر إلى تيار يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-032",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Capacitor in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مكوّن يخزن الشحنة الكهربائية؟"
+      },
+      "answer": {
+        "en": "Capacitor",
+        "ar": "مكثف يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Capacitor.",
+        "ar": "يشير الدليل بشكل مباشر إلى مكثف يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-033",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Grounding in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اتصال أمان يوجه تيار العطل إلى الأرض؟"
+      },
+      "answer": {
+        "en": "Grounding",
+        "ar": "تأريض يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Grounding.",
+        "ar": "يشير الدليل بشكل مباشر إلى تأريض يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-034",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Frequency in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من مقاومة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Frequency",
+        "ar": "يترك التمييز الدقيق تردد"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Frequency.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق تردد."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-035",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "Which electrical engineering term matches this description: this clue sounds close to Generator, but it is narrower than that??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من مولد، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Motor.",
+        "ar": "يترك التمييز الدقيق محرك كهربائي لا مولد"
+      },
+      "explanation": {
+        "en": "Motor, not Generator.",
+        "ar": "يترك التمييز الدقيق محرك كهربائي لا مولد."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-036",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Diode in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: مكوّن يفضل مرور التيار في اتجاه واحد؟"
+      },
+      "answer": {
+        "en": "Diode",
+        "ar": "دايود يبقى الأنسب عندما يُطبّق الدليل عمليًا"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Diode.",
+        "ar": "يشير الدليل بشكل مباشر إلى دايود يبقى الأنسب عندما يُطبّق الدليل عمليًا."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-037",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Diode??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل دايود. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة الكهربائية الأدق الذي يعبّر عن جهاز يكشف حالة ما ويرد بإشارة؟"
+      },
+      "answer": {
+        "en": "Sensor",
+        "ar": "مستشعر"
+      },
+      "explanation": {
+        "en": "Sensor.",
+        "ar": "مستشعر."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-038",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Sensor??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مستشعر. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة الكهربائية الأدق الذي يعبّر عن معدة تغيّر مستويات الجهد في أنظمة التيار المتناوب؟"
+      },
+      "answer": {
+        "en": "Transformer",
+        "ar": "محول"
+      },
+      "explanation": {
+        "en": "Transformer.",
+        "ar": "محول."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-039",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Capacitor??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مكثف. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة الكهربائية الأدق الذي يعبّر عن مفتاح يتحكم به إشعار كهربائي آخر؟"
+      },
+      "answer": {
+        "en": "Relay",
+        "ar": "مرحل"
+      },
+      "explanation": {
+        "en": "Relay.",
+        "ar": "مرحل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-040",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Switchgear??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل معدات فصل. أي إجابة تظل دقيقة لـ اتصال أمان يوجه تيار العطل إلى الأرض؟"
+      },
+      "answer": {
+        "en": "Grounding",
+        "ar": "تأريض"
+      },
+      "explanation": {
+        "en": "Grounding.",
+        "ar": "تأريض."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-041",
+      "difficulty": "very-advanced",
+      "question": {
+        "en": "What is the term for a professional must separate Switchgear from Relay??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: اذكر أدق المصطلح في الهندسة الكهربائية لـ مجموعة تجهيزات للتحكم والحماية في الأنظمة الكهربائية؟"
+      },
+      "answer": {
+        "en": "Switchgear.",
+        "ar": "تُدخل صياغة السؤال معدات فصل وتستبعد مرحل"
+      },
+      "explanation": {
+        "en": "The wording rules in Switchgear and rules out Relay.",
+        "ar": "تُدخل صياغة السؤال معدات فصل وتستبعد مرحل."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-042",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "This clue is meant to separate close concepts. Focus on give the most precise electrical engineering term for the flow of electric charge. Which electrical-engineering term or system is most precise?",
+        "ar": "هذا الدليل موضوع للفصل بين مفاهيم متقاربة. ركّز على: عند القراءة الأدق يكون مولد واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الهندسة الكهربائية الأدق الذي يعبّر عن تدفق الشحنة الكهربائية. ما أدق مصطلح أو نظام كهربائي؟"
+      },
+      "answer": {
+        "en": "Current remains correct after close alternatives such as Generator are rejected.",
+        "ar": "تيار يبقى صحيحًا بعد رفض البدائل القريبة مثل مولد."
+      },
+      "hint": {
+        "en": "Focus on the exact electrical-engineering term or system; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو نظام كهربائي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Current remains correct after close alternatives such as Generator are rejected.. That is the exact electrical-engineering term or system that matches the prompt.",
+        "ar": "يشير الدليل إلى تيار يبقى صحيحًا بعد رفض البدائل القريبة مثل مولد.. وهذا هو مصطلح أو نظام كهربائي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "electrical-engineering-043",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise electrical engineering term for a component that stores electric charge. Which electrical-engineering term or system survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون جهد واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الهندسة الكهربائية الأدق الذي يعبّر عن مكوّن يخزن الشحنة الكهربائية. ما مصطلح أو نظام كهربائي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Capacitor remains correct after close alternatives such as Voltage are rejected.",
+        "ar": "مكثف يبقى صحيحًا بعد رفض البدائل القريبة مثل جهد."
+      },
+      "hint": {
+        "en": "Focus on the exact electrical-engineering term or system; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو نظام كهربائي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Capacitor remains correct after close alternatives such as Voltage are rejected.. That is the exact electrical-engineering term or system that matches the prompt.",
+        "ar": "يشير الدليل إلى مكثف يبقى صحيحًا بعد رفض البدائل القريبة مثل جهد.. وهذا هو مصطلح أو نظام كهربائي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "electrical-engineering-044",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: give the most precise electrical engineering term for a safety connection directing fault current to earth. Which electrical-engineering term or system survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: عند القراءة الأدق يكون مرحل واسعًا أكثر من اللازم. أي إجابة دقيقة تبقى لهذا الوصف: ما المصطلح في الهندسة الكهربائية الأدق الذي يعبّر عن اتصال أمان يوجه تيار العطل إلى الأرض. ما مصطلح أو نظام كهربائي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Grounding remains correct after close alternatives such as Relay are rejected.",
+        "ar": "تأريض يبقى صحيحًا بعد رفض البدائل القريبة مثل مرحل."
+      },
+      "hint": {
+        "en": "Focus on the exact electrical-engineering term or system; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو نظام كهربائي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to Grounding remains correct after close alternatives such as Relay are rejected.. That is the exact electrical-engineering term or system that matches the prompt.",
+        "ar": "يشير الدليل إلى تأريض يبقى صحيحًا بعد رفض البدائل القريبة مثل مرحل.. وهذا هو مصطلح أو نظام كهربائي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "electrical-engineering-045",
+      "difficulty": "very-advanced",
+      "mode": "quiz",
+      "question": {
+        "en": "Apply a stricter professional reading: a real-world case points to equipment that converts DC to AC. What is the correct term here. Which electrical-engineering term or system survives as the most exact answer?",
+        "ar": "طبّق قراءة مهنية أكثر صرامة: تشير حالة واقعية إلى معدة تحول التيار المستمر إلى متناوب. ما المصطلح الصحيح هنا. ما مصطلح أو نظام كهربائي الذي يبقى بوصفه الإجابة الأدق؟"
+      },
+      "answer": {
+        "en": "Inverter.",
+        "ar": "عاكس."
+      },
+      "hint": {
+        "en": "Focus on the exact electrical-engineering term or system; the broader topic will be too vague.",
+        "ar": "ركّز على مصطلح أو نظام كهربائي الدقيقة؛ فالموضوع العام سيكون واسعًا أكثر من اللازم."
+      },
+      "explanation": {
+        "en": "The clue points to In a practical setting, Inverter remains the right choice.. That is the exact electrical-engineering term or system that matches the prompt.",
+        "ar": "يشير الدليل إلى عاكس.. وهذا هو مصطلح أو نظام كهربائي الأدق المطابق للسؤال."
+      }
+    },
+    {
+      "id": "electrical-engineering-046",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for the clue that points most directly to Transformer in this engineering concept??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: يبدو هذا الدليل قريبًا من قاطع دائرة، لكنه أضيق منه؟"
+      },
+      "answer": {
+        "en": "Transformer",
+        "ar": "يترك التمييز الدقيق محول"
+      },
+      "explanation": {
+        "en": "The clue points most directly to Transformer.",
+        "ar": "يشير الدليل بشكل مباشر إلى يترك التمييز الدقيق محول."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-047",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Relay??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مرحل. أي إجابة تظل دقيقة لـ ما المصطلح في الهندسة الكهربائية الأدق الذي يعبّر عن آلة تحول الحركة إلى طاقة كهربائية؟"
+      },
+      "answer": {
+        "en": "Generator",
+        "ar": "مولد"
+      },
+      "explanation": {
+        "en": "Generator.",
+        "ar": "مولد."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-048",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Current??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل تيار. أي إجابة تظل دقيقة لـ مكوّن يخزن الشحنة الكهربائية؟"
+      },
+      "answer": {
+        "en": "Capacitor",
+        "ar": "مكثف"
+      },
+      "explanation": {
+        "en": "Capacitor.",
+        "ar": "مكثف."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-049",
+      "difficulty": "hard",
+      "question": {
+        "en": "What is the term for an expert review asks you to reject easy approximations such as Resistor??",
+        "ar": "ما المصطلح المناسب لهذا الوصف: تطلب منك مراجعة خبيرة رفض التقديرات السهلة مثل مقاومة. أي إجابة تظل دقيقة لـ معدة تحول التيار المستمر إلى متناوب؟"
+      },
+      "answer": {
+        "en": "Inverter",
+        "ar": "عاكس"
+      },
+      "explanation": {
+        "en": "Inverter.",
+        "ar": "عاكس."
+      },
+      "subcategory": {
+        "en": "",
+        "ar": ""
+      }
+    },
+    {
+      "id": "electrical-engineering-050",
+      "difficulty": "easy",
+      "mode": "quiz",
+      "question": {
+        "en": "Which term would a careful specialist keep after ruling out Capacitor: Name the precise electrical engineering term for the number of cycles repeated each second?",
+        "ar": "أي مصطلح سيُبقيه المختص الدقيق بعد استبعاد مكثف: اذكر أدق المصطلح في الهندسة الكهربائية لـ عدد الدورات المتكررة كل ثانية؟"
+      },
+      "answer": {
+        "en": "Frequency.",
+        "ar": "تردد."
+      },
+      "hint": {
+        "en": "Rule out Capacitor first.",
+        "ar": "ابدأ باستبعاد مكثف."
+      },
+      "explanation": {
+        "en": "Frequency is the stronger answer once Capacitor is tested against the clue is the correct answer here.",
+        "ar": "تردد هي الإجابة الصحيحة هنا."
+      }
+    }
+  ]
+}
