@@ -406,6 +406,7 @@ class TestMcp(HttpCase):
         self.assertFalse(result['isError'], screens)
         cost = next(screen for screen in screens['screens'] if screen['screen'] == 'cost_codes')
         self.assertEqual([column['column'] for column in cost['sheets'][0]['columns']][:3], ['JAKH ID', 'Code', 'Name'])
+        self.assertEqual(screens['data_centre']['action'], 'jakh_core.action_data_centre')
         rows = {'Cost codes': [{'Code': 'QA-AI-1', 'Name': 'AI concrete'},
                                {'code': 'QA-AI-2', 'name': 'AI steel', 'Parent code': 'QA-AI-1', 'Colour': 'red'}]}
         result, preview = self.tool(token, 'preview_import', screen='cost_codes', rows=rows)
@@ -422,6 +423,9 @@ class TestMcp(HttpCase):
         self.assertEqual(imported.mapped('code'), ['QA-AI-1', 'QA-AI-2'])
         self.assertEqual(imported[1].parent_id, imported[0])
         self.assertEqual(imported.create_uid, self.manager, 'imported with the person\'s own rights')
+        job = self.env['jakh.data.import.job'].with_user(self.manager).search([('source', '=', 'MCP')], limit=1)
+        self.assertEqual(job.state, 'done')
+        self.assertEqual(job.summary['jakh.cost.code']['created'], 2)
         result, text = self.tool(token, 'import_drafts', preview_id=preview['preview_id'])
         self.assertTrue(result['isError'])
         self.assertIn('already imported', text)

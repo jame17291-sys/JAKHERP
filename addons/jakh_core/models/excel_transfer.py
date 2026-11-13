@@ -10,6 +10,7 @@ runs it again and keeps it only when every row is valid. Everything runs with th
 own rights through the normal ORM; columns their role cannot see are not in the workbook.
 """
 from collections import Counter
+import math
 from datetime import date, datetime
 import io
 import re
@@ -38,6 +39,9 @@ RECORD_ID = re.compile(r'#(\d{1,12})')
 
 class RowError(Exception):
     """One row cannot be applied; the message is shown with its sheet and row."""
+    def __init__(self, message, column=''):
+        super().__init__(message)
+        self.column = column
 
 
 def _text(value):
@@ -77,7 +81,7 @@ class ExcelTransfer(models.TransientModel):
     group_key = fields.Selection(selection='_selection_groups', string='Screen', required=True)
     company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company,
                                  domain=lambda self: [('id', 'in', self.env.companies.ids)])
-    include_existing = fields.Boolean(string='Include current records', default=True,
+    include_existing = fields.Boolean(string='Include current records', default=lambda self: self.env.user.has_group('base.group_allow_export'),
                                       help='Fill the workbook with the records you can see, to change them and import them again.')
     record_ids = fields.Json()
     upload = fields.Binary(string='Filled workbook', attachment=False)
@@ -87,11 +91,12 @@ class ExcelTransfer(models.TransientModel):
     reviewed = fields.Boolean(string='I reviewed the preview')
     can_import = fields.Boolean(readonly=True)
     result = fields.Text(readonly=True)
+    issues = fields.Json(readonly=True)
     note = fields.Text(compute='_compute_note')
 
     def write(self, vals):
-        if 'upload' in vals:   # another file needs its own preview
-            vals = dict(vals, state='draft', can_import=False, reviewed=False, result=False)
+        if set(vals) & {'upload', 'group_key', 'company_id', 'record_ids'}:
+            vals = dict(vals, state='draft', can_import=False, reviewed=False, result=False, issues=False)
         return super().write(vals)
 
     @api.onchange('upload')
@@ -101,7 +106,7 @@ class ExcelTransfer(models.TransientModel):
     # ------------------------------------------------------------------ groups
 
     def _arabic(self):
-        return (self.env.user.lang or '').startswith('ar')
+        return (self.env.lang or '').startswith('ar')
 
     def _title(self, pair):
         return pair[1] if self._arabic() else pair[0]
@@ -177,6 +182,8 @@ class ExcelTransfer(models.TransientModel):
 
     def action_download(self):
         transfer = self._scoped()
+        if self.include_existing and not self.env.user.has_group('base.group_allow_export'):
+            raise AccessError(self.env._('Your role cannot export existing records. Download a blank template instead.'))
         data, exported = transfer._workbook()
         title = self._title(GROUPS[self.group_key]['title'])
         attachment = self.env['ir.attachment'].create({
@@ -253,6 +260,7 @@ class ExcelTransfer(models.TransientModel):
             self.env._('Links: type the code or the name exactly as in JAKH ERP; the drop-down lists show the choices. #123 means the record with JAKH ID 123.'),
             self.env._('Upload the workbook, press Preview, check the result, tick "I reviewed the preview" and press Import. Nothing changes before Import, and Import keeps nothing unless every row is valid.'),
             self.env._('You import with your own rights. Columns your role cannot see are not in this workbook. Formulas are refused: paste values only.'),
+            self.env._('Blank optional cells leave existing values unchanged. To clear a value, use its business screen. No is an explicit Boolean value.'),
         ]
         if GROUPS[self.group_key].get('note') == 'boq_intake':
             lines.append(self.env._('BOQ lines of a tender study: open the study and use Import BOQ (the reviewed BOQ intake).'))
@@ -359,6 +367,7 @@ class ExcelTransfer(models.TransientModel):
         self.env['jakh.audit.event']._append(self.company_id, 'import.xlsx', self.env['ir.model']._get(GROUPS[self.group_key]['sheets'][0]), {
             'group': self.group_key, 'file': (self.filename or '')[:200],
             'sheets': {SHEETS[model]['title'][0]: counts for model, counts in summary.items()}})
+        self.env['jakh.data.import.job']._record_engine_result(self, summary, self.result, 'Excel')
         return self._reopen()
 
     def _reopen(self):
@@ -368,7 +377,7 @@ class ExcelTransfer(models.TransientModel):
     def _run(self, commit):
         sheets = self._sheets()
         rows, notes = self._parse(sheets)
-        summary, errors = {}, []
+        summary, errors, issues = {}, [], []
         savepoint = self.env.cr.savepoint(flush=True)
         try:
             for model, spec, columns in sheets:
@@ -382,13 +391,18 @@ class ExcelTransfer(models.TransientModel):
                             self.env.flush_all()
                     except RowError as error:
                         errors.append(self._row_error(spec, number, str(error)))
+                        issues.append({'sheet': self._title(spec['title']), 'row': number,
+                                       'field': getattr(error, 'column', ''), 'message': str(error)})
                         continue
                     except (AccessError, UserError, ValidationError) as error:
                         errors.append(self._row_error(spec, number, error.args[0] if error.args else str(error)))
+                        issues.append({'sheet': self._title(spec['title']), 'row': number, 'field': '', 'message': str(error)})
                         continue
                     except IntegrityError:
                         self.env.invalidate_all()
                         errors.append(self._row_error(spec, number, self.env._('This row conflicts with an existing record (a duplicate code?).')))
+                        issues.append({'sheet': self._title(spec['title']), 'row': number, 'field': '',
+                                       'message': self.env._('This row conflicts with an existing record (a duplicate code?).')})
                         continue
                     counts[outcome] += 1
                 summary[model] = counts
@@ -400,6 +414,7 @@ class ExcelTransfer(models.TransientModel):
             else:
                 savepoint.close(rollback=True)   # a preview never keeps anything
                 self.env.invalidate_all()
+        self.write({'issues': issues})
         return summary, errors, notes
 
     def _row_error(self, spec, number, message):
@@ -442,6 +457,9 @@ class ExcelTransfer(models.TransientModel):
             for worksheet in book.worksheets:
                 match = titles.get(worksheet.title.strip().lower())
                 if not match:
+                    if worksheet.title not in ('Lists', 'Instructions', self.env._('Instructions')) and any(
+                            any(cell.value is not None for cell in row) for row in worksheet.iter_rows(min_row=3)):
+                        raise UserError(self.env._('Sheet %s does not belong to this dataset. Use a separate import job for that module.', worksheet.title))
                     continue
                 model, spec, columns = match
                 labels = {_plain(ID_LABEL[0]): 'id', _plain(ID_LABEL[1]): 'id', 'id': 'id'}
@@ -488,7 +506,11 @@ class ExcelTransfer(models.TransientModel):
         for column in columns:
             if column.name not in values:
                 continue
-            value = self._convert(column, values[column.name], resolved, record)
+            try:
+                value = self._convert(column, values[column.name], resolved, record)
+            except RowError as error:
+                error.column = column.label
+                raise
             resolved[column.name] = value
             if not column.info:
                 vals[column.name] = value
@@ -501,7 +523,11 @@ class ExcelTransfer(models.TransientModel):
                     continue
                 value = vals[column.name]
                 if self._empty(value) and column.required:
-                    raise RowError(self.env._('%s is required.', column.label))
+                    if column.name in Model.default_get([column.name]):
+                        continue  # an omitted defaulted field does not erase an existing value
+                    raise RowError(self.env._('%s is required.', column.label), column=column.label)
+                if self._empty(value):
+                    continue  # blank optional cells retain existing values, including Active
                 if not self._same(column, record[column.name], value):
                     changed[column.name] = value.id if column.kind == 'many2one' else (False if value is None else value)
             if not changed:
@@ -521,8 +547,8 @@ class ExcelTransfer(models.TransientModel):
     def _by_id(self, Model, value):
         text = _text(value)
         if not text.isdigit():
-            raise RowError(self.env._('JAKH ID must be a number; leave it blank for a new record.'))
-        record = Model.search([('id', '=', int(text))] + self._company_domain(Model), limit=1)
+            raise RowError(self.env._('JAKH ID must be a number; leave it blank for a new record.'), column='JAKH ID')
+        record = Model.with_context(active_test=False).search([('id', '=', int(text))] + self._company_domain(Model), limit=1)
         if not record:
             raise RowError(self.env._('No record with JAKH ID %s in this company.', text))
         return record
@@ -535,7 +561,7 @@ class ExcelTransfer(models.TransientModel):
         for column in keys:
             value = resolved[column.name]
             domain.append((column.name, '=', value.id if column.kind == 'many2one' else value))
-        found = Model.search(domain, limit=2)
+        found = Model.with_context(active_test=False).search(domain, limit=2)
         if len(found) > 1:
             raise RowError(self.env._('More than one record has this code; use its JAKH ID.'))
         if not found and any(column.info for column in keys):
@@ -573,6 +599,8 @@ class ExcelTransfer(models.TransientModel):
                 number = float(raw) if isinstance(raw, (int, float)) else float(text.replace(',', ''))
             except ValueError:
                 raise RowError(self.env._('%s must be a number.', column.label)) from None
+            if not math.isfinite(number):
+                raise RowError(self.env._('%s must be a finite number.', column.label))
             if column.kind == 'integer':
                 if not number.is_integer():
                     raise RowError(self.env._('%s must be a whole number.', column.label))

@@ -14,7 +14,7 @@
           <div class="oe_title"><h1><field name="name"/></h1></div>
           <group string="1. Download the template">
             <field name="company_id" groups="base.group_multi_company"/>
-            <field name="include_existing"/>
+            <field name="include_existing" groups="base.group_allow_export"/>
             <div colspan="2"><button name="action_download_template" type="object" string="Download Excel template" icon="fa-download" class="btn-secondary"/></div>
           </group>
           <div class="alert alert-info" role="note">One sheet per dataset: users, partners, cost codes, products, projects, WBS and budgets, contract BOQ, employees, equipment and opening stock. Codes are the keys: importing the same code again updates the record. Opening receivables, payables and ledger balances are not imported.</div>
@@ -37,5 +37,5 @@
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Set up JAKH from one Excel workbook</p>
       <p>Download the template, fill it, upload it and preview: the preview shows exactly what the import will do before anything changes.</p></field>
   </record>
-  <menuitem id="menu_implementation_import" name="Implementation workbook" parent="jakh_core.menu_administration" action="action_implementation_import" sequence="25"/>
+  <menuitem id="menu_implementation_import" name="Implementation workbook" parent="jakh_core.menu_data_centre" action="action_implementation_import" sequence="25"/>
 </odoo>

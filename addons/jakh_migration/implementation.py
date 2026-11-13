@@ -13,6 +13,7 @@ not imported; opening stock arrives as counted quantities that stores apply.
 from datetime import date, datetime
 import io
 import json
+import math
 import zipfile
 
 from openpyxl import load_workbook
@@ -99,7 +100,10 @@ def _number(value, label):
     if value in (None, ''):
         return None
     try:
-        return float(value)
+        result = float(value)
+        if not math.isfinite(result):
+            raise ValueError()
+        return result
     except (TypeError, ValueError):
         raise RowError(_('%s must be a number.', label)) from None
 
@@ -132,6 +136,7 @@ class ImplementationImport(models.Model):
                              required=True, readonly=True)
     reviewed = fields.Boolean(string='I reviewed the preview')
     result = fields.Text(readonly=True)
+    issues = fields.Json(readonly=True)
 
     # ------------------------------------------------------------------ access
 
@@ -141,13 +146,16 @@ class ImplementationImport(models.Model):
 
     def _sheets(self):
         """The datasets this database supports (HR, maintenance and stock sheets need their apps)."""
-        return [sheet for sheet in SHEETS if sheet[4] in self.env]
+        chosen = self.env.context.get('jakh_setup_sheet', 'all')
+        return [sheet for sheet in SHEETS if sheet[4] in self.env and (chosen == 'all' or chosen == sheet[0])]
 
     # ------------------------------------------------------------------ template
 
     def action_download_template(self):
         self.ensure_one()
         self._require_director()
+        if self.include_existing and not self.env.user.has_group('base.group_allow_export'):
+            raise AccessError(_('Your role cannot export existing records. Download a blank template instead.'))
         data = self._template_bytes()
         attachment = self.env['ir.attachment'].create({
             'name': 'JAKH implementation workbook.xlsx', 'raw': data, 'res_model': self._name, 'res_id': self.id,
@@ -159,7 +167,7 @@ class ImplementationImport(models.Model):
     def _template_bytes(self):
         output = io.BytesIO()
         book = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False})
-        rtl = (self.env.user.lang or '').startswith('ar')
+        rtl = (self.env.lang or '').startswith('ar')
         bold = book.add_format({'bold': True, 'bg_color': '#E6F2EF', 'border': 1})
         hint = book.add_format({'italic': True, 'font_color': '#52646A'})
         info = book.add_format({'text_wrap': True, 'valign': 'top'})
@@ -257,11 +265,12 @@ class ImplementationImport(models.Model):
         self.write({'state': 'done', 'result': self._report(summary, errors)})
         self.env['jakh.audit.event']._append(self.company_id, 'implementation.import', self,
                                              {'file': self.filename or '', 'summary': summary})
+        self.env['jakh.data.import.job']._record_setup_result(self, summary, self.result)
         return True
 
     def _run(self, commit):
         rows = self._parse()
-        summary, errors = {}, []
+        summary, errors, issues = {}, [], []
         savepoint = self.env.cr.savepoint(flush=True)
         try:
             for key, title, _ar, _columns, _model in self._sheets():
@@ -275,9 +284,11 @@ class ImplementationImport(models.Model):
                             outcome = handler(values)
                     except RowError as exc:
                         errors.append(_('%(sheet)s row %(row)s: %(error)s', sheet=title, row=number, error=str(exc)))
+                        issues.append({'sheet': title, 'row': number, 'field': '', 'message': str(exc)})
                         continue
                     except (AccessError, UserError, ValidationError) as exc:
                         errors.append(_('%(sheet)s row %(row)s: %(error)s', sheet=title, row=number, error=exc.args[0] if exc.args else str(exc)))
+                        issues.append({'sheet': title, 'row': number, 'field': '', 'message': str(exc)})
                         continue
                     created += outcome == 'created'
                     updated += outcome == 'updated'
@@ -290,6 +301,7 @@ class ImplementationImport(models.Model):
             else:
                 savepoint.close(rollback=True)  # the preview never keeps anything
                 self.env.invalidate_all()
+        self.issues = issues
         return summary, errors
 
     def _report(self, summary, errors):
@@ -325,6 +337,9 @@ class ImplementationImport(models.Model):
             for sheet in book.worksheets:
                 match = titles.get(sheet.title.strip().lower()) or titles.get(sheet.title.strip())
                 if not match:
+                    if sheet.title not in ('Lists', 'Instructions') and any(
+                            any(cell.value is not None for cell in row) for row in sheet.iter_rows(min_row=3)):
+                        raise UserError(_('Sheet %s is not included in the selected setup dataset.', sheet.title))
                     continue
                 key, columns = match
                 labels = {}

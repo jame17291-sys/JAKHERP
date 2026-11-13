@@ -1,0 +1,3 @@
+<odoo>
+  <record id="data_import_job_setup_form" model="ir.ui.view"><field name="name">data.import.job.setup.form</field><field name="model">jakh.data.import.job</field><field name="inherit_id" ref="jakh_core.data_import_job_form"/><field name="arch" type="xml"><xpath expr="//field[@name='group_key']" position="after"><field name="setup_sheet" invisible="engine != 'setup'" required="engine == 'setup'" readonly="state == 'done'"/></xpath></field></record>
+</odoo>

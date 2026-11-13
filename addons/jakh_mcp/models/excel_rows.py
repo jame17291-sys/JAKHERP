@@ -87,4 +87,5 @@ class ExcelTransfer(models.TransientModel):
         self.env['jakh.audit.event']._append(self.company_id, 'import.xlsx', self.env['ir.model']._get(GROUPS[self.group_key]['sheets'][0]), {
             'group': self.group_key, 'source': 'AI connection', 'client': (client or '')[:100],
             'sheets': {SHEETS[model]['title'][0]: counts for model, counts in summary.items()}})
+        self.env['jakh.data.import.job']._record_engine_result(self, summary, self.result, 'MCP')
         return summary, notes

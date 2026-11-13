@@ -364,7 +364,8 @@ class McpTools(models.AbstractModel):
                                         'columns': [{'column': 'JAKH ID', 'field': 'id', 'type': 'integer',
                                                      'note': 'Blank for a new record; the id of a record to change.'}] + described})
             screens.append(entry)
-        return {'screens': screens, 'rules': (
+        return {'screens': screens, 'data_centre': {'action': 'jakh_core.action_data_centre', 'history': 'jakh_core.action_data_import_jobs',
+                'scope': 'Module draft imports use the same engine as Excel. Setup and specialist workflows stay in their reviewed UI.'}, 'rules': (
             'Rows become drafts with the screen\'s defaults; only drafts can be changed; workflow fields are not columns. '
             'Send rows to preview_import first, fix every reported row, then import_drafts with the preview_id.')}
 
@@ -400,7 +401,7 @@ class McpTools(models.AbstractModel):
         title = transfer._title
         return {'preview_id': transfer.id if can_import else None, 'can_import': can_import,
                 'sheets': {title(SHEETS[model]['title']): counts for model, counts in summary.items()},
-                'errors': errors[:200], 'notes': notes,
+                'errors': errors[:200], 'issues': transfer.issues or [], 'notes': notes,
                 'next': ('Nothing was saved. Call import_drafts with this preview_id to keep exactly these rows.' if can_import else
                          'Nothing was saved. Fix the rows listed in errors (row numbers count the rows you sent, from 1) and preview again.'
                          if errors else 'Nothing was saved and nothing would change.')}

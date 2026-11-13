@@ -93,3 +93,5 @@ report_catalogue_reader,Report catalogue readers,jakh.report.catalogue,base.grou
 report_designation_manager,Report recipient designation metadata,jakh.access.preset,jakh_core.group_manager,r,
 report_designation_finance,Finance recipient designation metadata,jakh.access.preset,jakh_core.group_finance,r,
 report_designation_pm,Project report recipient designation metadata,jakh.access.preset,jakh_core.group_project_manager,r,
+data_import_job_internal,Own data import jobs,jakh.data.import.job,base.group_user,cru,
+data_import_job_scope,Own allowed-company data jobs,jakh.data.import.job,,crud,"[('company_id', 'in', company_ids), ('create_uid', '=', user.id)]"

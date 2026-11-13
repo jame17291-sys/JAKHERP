@@ -28,6 +28,7 @@ msgstr ""
 "خاضعة للرقابة."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_needaction
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_needaction
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_needaction
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__message_needaction
@@ -35,6 +36,9 @@ msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__active
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__active
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__active
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__active
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__active
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__active
@@ -94,6 +98,7 @@ msgstr ""
 "دون منح بيانات دخول نظام التشغيل."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__message_attachment_count
@@ -113,16 +118,16 @@ msgid "Audit events cannot be deleted."
 msgstr "لا يمكن حذف أحداث سجل التدقيق."
 
 #. module: jakh_core
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_list
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__amount
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_list
 msgid "Budget"
-msgstr "الميزانية"
+msgstr "الموازنة"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__budget_amount
 msgid "Budget Amount"
-msgstr "مبلغ الميزانية"
+msgstr "مبلغ الموازنة"
 
 #. module: jakh_core
 #: model:ir.model.constraint,message:jakh_core.constraint_jakh_wbs_budget_nonnegative
@@ -161,24 +166,28 @@ msgid "Certificates awaiting approval"
 msgstr "المستخلصات بانتظار الاعتماد"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__code
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__code
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__code
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__code
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__code
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__code
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__code
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__code
 msgid "Code"
-msgstr "الرمز"
+msgstr "رمز"
 
 #. module: jakh_core
 #: model:ir.model,name:jakh_core.model_res_company
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__company_id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__company_id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__company_id
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__company_id
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__company_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__company_id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__company_id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__company_id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__company_id
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__level__company
 msgid "Company"
 msgstr "الشركة"
@@ -189,8 +198,8 @@ msgid "Construction Cost Code"
 msgstr "رمز تكلفة الإنشاءات"
 
 #. module: jakh_core
-#: model:res.groups,name:jakh_core.group_manager
 #: model:jakh.access.preset,name:jakh_core.access_preset_director
+#: model:res.groups,name:jakh_core.group_manager
 msgid "Construction Director"
 msgstr "مدير الإنشاءات"
 
@@ -207,6 +216,7 @@ msgstr "جهات الاتصال والبيانات الأساسية"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__cost_code_id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__cost_code_id
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
 msgid "Cost Code"
 msgstr "رمز التكلفة"
@@ -257,39 +267,60 @@ msgid "Create a draft WBS and release it through its action."
 msgstr "أنشئ مسودة لهيكل تقسيم العمل ثم اعتمدها من خلال الإجراء المخصص."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__create_uid
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__create_uid
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__create_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__create_uid
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__create_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__create_date
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__create_date
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__create_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__create_date
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__create_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__currency_id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__currency_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__currency_id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__currency_id
 msgid "Currency"
 msgstr "العملة"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
-#: model:ir.ui.menu,name:jakh_core.menu_dashboard
 #: code:addons/jakh_core/static/src/home.js:0
+#: model:ir.ui.menu,name:jakh_core.menu_dashboard
 msgid "Dashboard"
 msgstr "لوحة المعلومات"
 
@@ -306,20 +337,39 @@ msgstr "التفاصيل"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_base_language_install__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_ir_embedded_actions__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_ir_ui_menu__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_inbox__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_mixin__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_mixin__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_dashboard__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_centre__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_documentation__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_global_search__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_res_company__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_res_groups__display_name
 #: model:ir.model.fields,field_description:jakh_core.field_res_lang__display_name
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__display_name
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__display_name
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__display_name
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -330,17 +380,18 @@ msgid "Documents awaiting approval"
 msgstr "المستندات بانتظار الاعتماد"
 
 #. module: jakh_core
-#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__state__draft
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_setup__state__draft
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_data_import_job__state__draft
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_excel_transfer__state__draft
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__state__draft
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
 msgid "Draft"
 msgstr "مسودة"
 
 #. module: jakh_core
 #. odoo-python
-#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_cost_code__resource_type__equipment
 #: code:addons/jakh_core/models/global_search.py:0
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_cost_code__resource_type__equipment
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__equipment
 msgid "Equipment"
 msgstr "المعدات"
@@ -352,19 +403,20 @@ msgid "Estimates awaiting approval"
 msgstr "دراسات التكاليف بانتظار الاعتماد"
 
 #. module: jakh_core
-#: model:res.groups,name:jakh_core.group_estimator
 #: model:jakh.access.preset,name:jakh_core.access_preset_estimator
+#: model:res.groups,name:jakh_core.group_estimator
 msgid "Estimator"
 msgstr "مهندس التكاليف والتقدير"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:account.menu_finance
-#: model:res.groups,name:jakh_core.group_finance
 #: model:jakh.report.catalogue,audience:jakh_core.report_f03
+#: model:res.groups,name:jakh_core.group_finance
 msgid "Finance"
 msgstr "المالية"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__message_follower_ids
@@ -372,6 +424,7 @@ msgid "Followers"
 msgstr "المتابعين"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__message_partner_ids
@@ -390,6 +443,7 @@ msgid "Generated"
 msgstr "تم التحديث في"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__has_message
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__has_message
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__has_message
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__has_message
@@ -398,20 +452,39 @@ msgstr "يحتوي على رسالة"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_base_language_install__id
+#: model:ir.model.fields,field_description:jakh_core.field_crm_lead__id
+#: model:ir.model.fields,field_description:jakh_core.field_ir_embedded_actions__id
 #: model:ir.model.fields,field_description:jakh_core.field_ir_ui_menu__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_inbox__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_mixin__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_mixin__id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_dashboard__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_centre__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_documentation__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_global_search__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__id
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__id
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__id
 #: model:ir.model.fields,field_description:jakh_core.field_res_company__id
+#: model:ir.model.fields,field_description:jakh_core.field_res_config_settings__id
+#: model:ir.model.fields,field_description:jakh_core.field_res_groups__id
 #: model:ir.model.fields,field_description:jakh_core.field_res_lang__id
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__id
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__id
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__id
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -426,6 +499,7 @@ msgid "Icon to indicate an exception activity."
 msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_needaction
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_needaction
 #: model:ir.model.fields,help:jakh_core.field_jakh_project_location__message_needaction
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__message_needaction
@@ -433,6 +507,8 @@ msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_has_error
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_has_sms_error
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_has_error
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_has_sms_error
 #: model:ir.model.fields,help:jakh_core.field_jakh_project_location__message_has_error
@@ -448,6 +524,7 @@ msgid "Immutable JAKH Business Event"
 msgstr "حدث أعمال JAKH غير قابل للتعديل"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_is_follower
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_is_follower
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_is_follower
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__message_is_follower
@@ -503,26 +580,44 @@ msgid "Labour"
 msgstr "العمالة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__write_uid
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__write_uid
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__write_uid
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__write_uid
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__write_uid
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_audit_event__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__write_date
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__write_date
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_lock_dates__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__write_date
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__write_date
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__write_date
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -543,6 +638,7 @@ msgid "Menu"
 msgstr "القائمة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_has_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_has_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_has_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__message_has_error
@@ -550,6 +646,7 @@ msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسائل"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__message_ids
@@ -584,13 +681,16 @@ msgid "My Tasks"
 msgstr "مهامي"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_discipline__name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__name
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__name
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__name
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__name
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__name
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -616,8 +716,9 @@ msgstr "نوع النشاط التالي"
 
 #. module: jakh_core
 #. odoo-python
-#: model:res.groups.privilege,placeholder:jakh_core.privilege_construction
 #: code:addons/jakh_core/models/access_setup.py:0
+#: code:addons/jakh_core/models/excel_transfer.py:0
+#: model:res.groups.privilege,placeholder:jakh_core.privilege_construction
 msgid "No"
 msgstr "لا"
 
@@ -634,6 +735,7 @@ msgid "No records match this indicator for your selected companies."
 msgstr "لا توجد سجلات تطابق هذا المؤشر للشركات المحددة."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__message_needaction_counter
@@ -641,6 +743,7 @@ msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__message_has_error_counter
@@ -648,6 +751,7 @@ msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_needaction_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_needaction_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_project_location__message_needaction_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__message_needaction_counter
@@ -655,6 +759,7 @@ msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_has_error_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_has_error_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_project_location__message_has_error_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__message_has_error_counter
@@ -705,7 +810,7 @@ msgstr "غير ذلك"
 #. odoo-python
 #: code:addons/jakh_core/models/dashboard.py:0
 msgid "Overdue customer invoices"
-msgstr "فواتير العملاء المتأخرة"
+msgstr "فواتير عملاء متأخرة السداد"
 
 #. module: jakh_core
 #. odoo-python
@@ -744,31 +849,34 @@ msgid "Platform Owner"
 msgstr "مالك المنصة"
 
 #. module: jakh_core
-#: model:res.groups,name:jakh_core.group_procurement
-#: model:ir.ui.menu,name:jakh_core.menu_area_procurement
 #: model:ir.actions.client,name:jakh_core.action_area_procurement
-#: model:jakh.report.catalogue,audience:jakh_core.report_p02
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__procurement
+#: model:ir.ui.menu,name:jakh_core.menu_area_procurement
+#: model:jakh.report.catalogue,audience:jakh_core.report_p02
+#: model:res.groups,name:jakh_core.group_procurement
 msgid "Procurement"
-msgstr "الشراء"
+msgstr "المشتريات"
 
 #. module: jakh_core
-#. odoo-python
 #. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_core/models/global_search.py:0
+#: code:addons/jakh_core/static/src/approvals.xml:0
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 #: model:ir.model,name:jakh_core.model_project_project
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__project_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__project_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__project_id
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
-#: code:addons/jakh_core/models/global_search.py:0
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__project_id
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__level__project
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
 msgid "Project"
 msgstr "المشروع"
 
 #. module: jakh_core
-#: model:res.groups,name:jakh_core.group_project_manager
 #: model:jakh.access.preset,name:jakh_core.access_preset_project_manager
+#: model:res.groups,name:jakh_core.group_project_manager
 msgid "Project Manager"
 msgstr "مدير المشروع"
 
@@ -779,9 +887,9 @@ msgstr "هيكل تقسيم أعمال المشروع"
 
 #. module: jakh_core
 #: model:ir.actions.act_window,name:jakh_core.action_projects
-#: model:ir.ui.menu,name:jakh_core.menu_projects
-#: model:ir.ui.menu,name:jakh_core.menu_area_projects
 #: model:ir.actions.client,name:jakh_core.action_area_projects
+#: model:ir.ui.menu,name:jakh_core.menu_area_projects
+#: model:ir.ui.menu,name:jakh_core.menu_projects
 msgid "Projects"
 msgstr "المشاريع"
 
@@ -807,6 +915,7 @@ msgid "Quality, HSE & Specifications"
 msgstr "الجودة والصحة والسلامة والبيئة والمواصفات"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__rating_ids
@@ -836,8 +945,9 @@ msgstr ""
 
 #. module: jakh_core
 #. odoo-javascript
-#: code:addons/jakh_core/static/src/dashboard.xml:0
 #: code:addons/jakh_core/static/src/approvals.xml:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+#: code:addons/jakh_core/static/src/data_centre.xml:0
 msgid "Refresh"
 msgstr "تحديث"
 
@@ -850,7 +960,7 @@ msgstr "اعتماد هيكل تقسيم العمل"
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__state__released
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
 msgid "Released"
-msgstr "معتمد للتنفيذ"
+msgstr "مُفرج عنه"
 
 #. module: jakh_core
 #. odoo-python
@@ -860,9 +970,10 @@ msgstr "لا يمكن حذف سجلات هيكل تقسيم العمل المع�
 
 #. module: jakh_core
 #. odoo-javascript
-#: model:ir.ui.menu,name:jakh_core.menu_reports
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 #: model:ir.actions.client,name:jakh_core.action_area_reports
+#: model:ir.ui.menu,name:jakh_core.menu_reports
 msgid "Reports"
 msgstr "التقارير"
 
@@ -893,6 +1004,7 @@ msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__message_has_sms_error
@@ -916,16 +1028,20 @@ msgid "Saved Dashboards"
 msgstr "لوحات المعلومات المحفوظة"
 
 #. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__sequence
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__sequence
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__sequence
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__sequence
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__sequence
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__sequence
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__sequence
 msgid "Sequence"
 msgstr "تسلسل"
 
 #. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__state
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__state
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__state
 msgid "State"
 msgstr "الحالة"
 
@@ -1165,7 +1281,7 @@ msgstr "الرقابة على المشاريع الإنشائية"
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.project_setup_form
 msgid "Construction setup"
-msgstr "إعدادات المشروع الإنشائي"
+msgstr "إعداد المشروع الإنشائي"
 
 #. module: jakh_core
 #: model:ir.model.constraint,message:jakh_core.constraint_jakh_discipline_code_unique
@@ -1201,7 +1317,7 @@ msgstr "التكلفة النهائية المتوقعة"
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Forecast margin"
-msgstr "هامش الربح المتوقع"
+msgstr "الهامش المتوقع"
 
 #. module: jakh_core
 #: model:ir.model,name:jakh_core.model_base_language_install
@@ -1211,7 +1327,7 @@ msgstr "تثبيت اللغة"
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__kind
 msgid "Kind"
-msgstr "النوع"
+msgstr "نوع المصدر"
 
 #. module: jakh_core
 #: model:ir.model,name:jakh_core.model_res_lang
@@ -1300,7 +1416,7 @@ msgstr "جدول أداء المشاريع"
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Revised budget"
-msgstr "الموازنة المعدّلة"
+msgstr "الميزانية المعدلة"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -1379,8 +1495,8 @@ msgid "User identity"
 msgstr "هوية المستخدم"
 
 #. module: jakh_core
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__target_user_id
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 msgid "Existing user"
 msgstr "مستخدم حالي"
 
@@ -1390,6 +1506,7 @@ msgid "Full name"
 msgstr "الاسم الكامل"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__login
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 msgid "Login"
 msgstr "اسم الدخول"
@@ -1416,10 +1533,10 @@ msgid "Interface language"
 msgstr "لغة الواجهة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__preset_id
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__preset_id
 msgid "Access preset"
 msgstr "قالب الصلاحيات"
 
@@ -1429,19 +1546,19 @@ msgid "Preset"
 msgstr "القالب"
 
 #. module: jakh_core
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__company_ids
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_preset__scope_default__company
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_setup__project_scope__company
 #: model:ir.model.fields.selection,name:jakh_core.selection__res_users__jakh_project_scope__company
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
 msgid "Allowed companies"
 msgstr "الشركات المسموح بها"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__company_id
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__company_id
 msgid "Default company"
 msgstr "الشركة الافتراضية"
 
@@ -1482,8 +1599,8 @@ msgid "Additional approved roles"
 msgstr "أدوار إضافية معتمدة"
 
 #. module: jakh_core
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__reason
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 msgid "Reason for access change"
 msgstr "سبب تغيير الصلاحيات"
 
@@ -1493,8 +1610,8 @@ msgid "Explain the user's responsibilities and why this access is needed."
 msgstr "وضّح مسؤوليات المستخدم وسبب حاجته إلى هذه الصلاحيات."
 
 #. module: jakh_core
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__preview
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 msgid "Effective access review"
 msgstr "مراجعة الصلاحيات الفعلية"
 
@@ -1519,6 +1636,8 @@ msgid "Back to Edit"
 msgstr "العودة للتعديل"
 
 #. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_lock_dates_form
 msgid "Cancel"
@@ -1606,11 +1725,11 @@ msgid "Finance document scope"
 msgstr "نطاق المستندات المالية"
 
 #. module: jakh_core
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_list
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__available
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__status__standard
 #: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_list
 msgid "Available"
 msgstr "متاح"
 
@@ -1796,7 +1915,7 @@ msgstr ""
 #: model:jakh.access.preset,name:jakh_core.access_preset_storekeeper
 #: model:res.groups,name:jakh_core.group_storekeeper
 msgid "Storekeeper"
-msgstr "أمين مخزن"
+msgstr "أمين المخزن"
 
 #. module: jakh_core
 #: model:jakh.access.preset,description:jakh_core.access_preset_storekeeper
@@ -2499,6 +2618,7 @@ msgstr "جميع المشاريع المتاحة في الشركات المسم�
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/access_setup.py:0
+#: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "Yes"
 msgstr "نعم"
 
@@ -2649,12 +2769,12 @@ msgstr "رمز المراجعة"
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_setup__state__review
 msgid "Review"
-msgstr "مراجعة"
+msgstr "المراجعة"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_access_setup__state__done
 msgid "Applied"
-msgstr "مطبّق"
+msgstr "مطبَّق"
 
 #. module: jakh_core
 #: model:ir.model.constraint,message:jakh_core.constraint_jakh_access_preset_code_unique
@@ -2708,8 +2828,8 @@ msgstr "إعداد الأعمال التجارية"
 
 #. module: jakh_core
 #. odoo-python
-#: model:res.groups,name:jakh_core.group_commercial_reviewer
 #: code:addons/jakh_core/models/approvals.py:0
+#: model:res.groups,name:jakh_core.group_commercial_reviewer
 msgid "Commercial review"
 msgstr "المراجعة التجارية"
 
@@ -2812,6 +2932,7 @@ msgstr "حتى اليوم"
 
 #. module: jakh_core
 #. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Reminders"
 msgstr "التذكيرات"
@@ -2826,7 +2947,7 @@ msgstr "تخطيط مركز الدور غير معروف."
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
 msgid "Month"
-msgstr "الشهر"
+msgstr "شهر"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -2850,7 +2971,7 @@ msgstr "البيانات غير كافية"
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
 msgid "Key figures"
-msgstr "الأرقام الرئيسية"
+msgstr "المؤشرات الرئيسية"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -2879,78 +3000,91 @@ msgstr "%(label)s: %(value)s، المستهدف %(target)s"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "compared with"
 msgstr "مقارنةً بـ"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Period"
 msgstr "الفترة"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Personalise"
 msgstr "تخصيص"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Save layout"
 msgstr "حفظ التخطيط"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Reset"
 msgstr "إعادة الضبط"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "vs the previous period"
 msgstr "مقارنةً بالفترة السابقة"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Previous period:"
 msgstr "الفترة السابقة:"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "No figures are available for your current access."
 msgstr "لا تتوفر أرقام ضمن صلاحياتك الحالية."
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Target"
-msgstr "المستهدف"
+msgstr "معرّف السجل المرتبط"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "higher is better"
 msgstr "الأعلى أفضل"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "lower is better"
 msgstr "الأقل أفضل"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "No gauges for this role yet."
 msgstr "لا توجد مؤشرات لهذا الدور بعد."
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "No chart for this role yet."
 msgstr "لا يوجد رسم بياني لهذا الدور بعد."
 
@@ -3095,7 +3229,7 @@ msgstr "%(column)s: لم يُعثر على «%(value)s»."
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "%(sheet)s row %(row)s: %(error)s"
-msgstr "%(sheet)s، الصف %(row)s: %(error)s"
+msgstr "%(sheet)s الصف %(row)s: %(error)s"
 
 #. module: jakh_core
 #. odoo-python
@@ -3134,13 +3268,13 @@ msgstr "يجب أن تكون قيمة %s نعم أو لا."
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "%s must be a date (YYYY-MM-DD)."
-msgstr "يجب أن تكون قيمة %s تاريخًا (YYYY-MM-DD)."
+msgstr "يجب أن يكون %s تاريخًا (YYYY-MM-DD)."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "%s must be a number."
-msgstr "يجب أن تكون قيمة %s رقمًا."
+msgstr "يجب أن يكون %s رقمًا."
 
 #. module: jakh_core
 #. odoo-python
@@ -3165,6 +3299,7 @@ msgstr ""
 "الكميات» (الاستيراد المراجَع لجدول الكميات)."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__can_import
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__can_import
 msgid "Can Import"
 msgstr "يمكن الاستيراد"
@@ -3215,6 +3350,7 @@ msgid "Excel template and import for a data-entry screen"
 msgstr "قالب Excel واستيراده لشاشة إدخال بيانات"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__filename
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__filename
 msgid "Filename"
 msgstr "اسم الملف"
@@ -3229,7 +3365,7 @@ msgstr "املأ المصنف بالسجلات التي يمكنك رؤيتها 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__upload
 msgid "Filled workbook"
-msgstr "المصنف المعبأ"
+msgstr "الملف المعبأ"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__reviewed
@@ -3242,11 +3378,13 @@ msgid "Import"
 msgstr "استيراد"
 
 #. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_data_import_job__state__done
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_excel_transfer__state__done
 msgid "Imported"
 msgstr "تم الاستيراد"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__include_existing
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__include_existing
 msgid "Include current records"
 msgstr "تضمين السجلات الحالية"
@@ -3315,9 +3453,11 @@ msgid ""
 msgstr "لا يوجد سجل بهذا المرجع؛ اترك المرجع فارغًا للسجل الجديد."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__note
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__note
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__note
 msgid "Note"
-msgstr "ملاحظة"
+msgstr "الملاحظات"
 
 #. module: jakh_core
 #. odoo-python
@@ -3326,7 +3466,7 @@ msgid ""
 "Nothing was imported. Fix these rows and preview again:\n"
 "%s"
 msgstr ""
-"لم يُستورد شيء. صحّح هذه الصفوف ثم عاين مرة أخرى:\n"
+"لم يُستورد شيء. صحّح هذه الصفوف وعاين مرة أخرى:\n"
 "%s"
 
 #. module: jakh_core
@@ -3361,9 +3501,10 @@ msgstr "تمت المعاينة"
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__record_ids
 msgid "Record"
-msgstr "السجلات"
+msgstr "السجل"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__result
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__result
 msgid "Result"
 msgstr "النتيجة"
@@ -3400,7 +3541,7 @@ msgstr "تنقص الورقة %(sheet)s الأعمدة: %(columns)s"
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "Sheet %(sheet)s row %(row)s contains a formula. Paste values only."
-msgstr "الورقة %(sheet)s، الصف %(row)s تحتوي على صيغة. الصق القيم فقط."
+msgstr "يحتوي الصف %(row)s في الورقة %(sheet)s على معادلة. الصق القيم فقط."
 
 #. module: jakh_core
 #. odoo-python
@@ -3418,19 +3559,19 @@ msgstr "الأوراق: %s"
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "The expanded workbook is too large."
-msgstr "المصنف بعد فك ضغطه كبير جدًا."
+msgstr "الملف بعد فك ضغطه كبير جدًا."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "The file is not a readable XLSX workbook."
-msgstr "الملف ليس مصنف XLSX قابلًا للقراءة."
+msgstr "الملف ليس ملف XLSX قابلًا للقراءة."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "The workbook has no rows to import."
-msgstr "لا يحتوي المصنف على صفوف للاستيراد."
+msgstr "لا يحتوي الملف على صفوف للاستيراد."
 
 #. module: jakh_core
 #. odoo-python
@@ -3448,7 +3589,7 @@ msgstr "يتعارض هذا الصف مع سجل موجود (رمز مكرر؟).
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "Upload the filled workbook first."
-msgstr "ارفع المصنف المعبأ أولًا."
+msgstr "ارفع الملف المعبأ أولًا."
 
 #. module: jakh_core
 #. odoo-python
@@ -3466,7 +3607,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "Use the XLSX workbook, no larger than 20 MiB."
-msgstr "استخدم مصنف XLSX لا يتجاوز 20 ميغابايت."
+msgstr "استخدم ملف XLSX لا يزيد على 20 ميغابايت."
 
 #. module: jakh_core
 #. odoo-python
@@ -3608,14 +3749,14 @@ msgid "Home"
 msgstr "الرئيسية"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_assurance
 #: model:ir.actions.client,name:jakh_core.action_area_assurance
+#: model:ir.ui.menu,name:jakh_core.menu_assurance
 msgid "Site, Quality & HSE"
 msgstr "الموقع والجودة والسلامة"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_administration
 #: model:ir.actions.client,name:jakh_core.action_area_administration
+#: model:ir.ui.menu,name:jakh_core.menu_administration
 msgid "Settings & Administration"
 msgstr "الإعدادات والإدارة"
 
@@ -3625,9 +3766,9 @@ msgid "CRM & Opportunities"
 msgstr "إدارة العملاء والفرص"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:stock.menu_stock_root
-#: model:ir.ui.menu,name:jakh_core.menu_area_stores
 #: model:ir.actions.client,name:jakh_core.action_area_stores
+#: model:ir.ui.menu,name:jakh_core.menu_area_stores
+#: model:ir.ui.menu,name:stock.menu_stock_root
 msgid "Stores & Inventory"
 msgstr "المخازن والمخزون"
 
@@ -3643,8 +3784,8 @@ msgstr "جهات الاتصال"
 
 #. module: jakh_core
 #. odoo-javascript
-#: model:ir.ui.menu,name:calendar.mail_menu_calendar
 #: code:addons/jakh_core/static/src/home.js:0
+#: model:ir.ui.menu,name:calendar.mail_menu_calendar
 msgid "Calendar"
 msgstr "التقويم"
 
@@ -3738,19 +3879,19 @@ msgstr "التطبيقات"
 #. odoo-python
 #: code:addons/jakh_core/models/global_search.py:0
 msgid "Contract"
-msgstr "عقد"
+msgstr "العقد"
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/global_search.py:0
 msgid "Estimate"
-msgstr "تقدير"
+msgstr "دراسة التكاليف"
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/global_search.py:0
 msgid "Opportunity"
-msgstr "فرصة"
+msgstr "الفرصة"
 
 #. module: jakh_core
 #. odoo-python
@@ -3760,30 +3901,30 @@ msgstr "عرض سعر / أمر بيع"
 
 #. module: jakh_core
 #. odoo-python
-#: code:addons/jakh_core/models/global_search.py:0
 #: code:addons/jakh_core/models/approvals.py:0
+#: code:addons/jakh_core/models/global_search.py:0
 msgid "Requisition"
-msgstr "طلب شراء"
+msgstr "طلب الشراء"
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/global_search.py:0
 msgid "Purchase order"
-msgstr "أمر شراء"
+msgstr "أمر الشراء"
 
 #. module: jakh_core
 #. odoo-python
-#: code:addons/jakh_core/models/global_search.py:0
 #: code:addons/jakh_core/models/approvals.py:0
+#: code:addons/jakh_core/models/global_search.py:0
 msgid "Payment certificate"
 msgstr "شهادة دفع"
 
 #. module: jakh_core
 #. odoo-python
-#: code:addons/jakh_core/models/global_search.py:0
 #: code:addons/jakh_core/models/approvals.py:0
+#: code:addons/jakh_core/models/global_search.py:0
 msgid "Variation"
-msgstr "تغيير"
+msgstr "أمر التغيير"
 
 #. module: jakh_core
 #. odoo-python
@@ -3793,15 +3934,15 @@ msgstr "إدخال خدمة مقاول فرعي"
 
 #. module: jakh_core
 #. odoo-python
-#: code:addons/jakh_core/models/global_search.py:0
 #: code:addons/jakh_core/models/approvals.py:0
+#: code:addons/jakh_core/models/global_search.py:0
 msgid "Supplier certificate"
-msgstr "مستخلص مورد"
+msgstr "مستخلص المقاول الباطن"
 
 #. module: jakh_core
 #. odoo-python
-#: code:addons/jakh_core/models/global_search.py:0
 #: code:addons/jakh_core/models/approvals.py:0
+#: code:addons/jakh_core/models/global_search.py:0
 msgid "Material request"
 msgstr "طلب مواد"
 
@@ -3809,7 +3950,7 @@ msgstr "طلب مواد"
 #. odoo-python
 #: code:addons/jakh_core/models/global_search.py:0
 msgid "Site receipt"
-msgstr "إيصال موقع"
+msgstr "إيصال الموقع"
 
 #. module: jakh_core
 #. odoo-python
@@ -3831,8 +3972,8 @@ msgstr "ضمان أو كفالة"
 
 #. module: jakh_core
 #. odoo-python
-#: code:addons/jakh_core/models/global_search.py:0
 #: code:addons/jakh_core/models/approvals.py:0
+#: code:addons/jakh_core/models/global_search.py:0
 msgid "Final account"
 msgstr "حساب ختامي"
 
@@ -3840,7 +3981,7 @@ msgstr "حساب ختامي"
 #. odoo-python
 #: code:addons/jakh_core/models/global_search.py:0
 msgid "Site diary"
-msgstr "يومية موقع"
+msgstr "يومية الموقع"
 
 #. module: jakh_core
 #. odoo-python
@@ -3849,11 +3990,14 @@ msgid "Quality / HSE action"
 msgstr "إجراء جودة / سلامة"
 
 #. module: jakh_core
+#. odoo-javascript
 #. odoo-python
 #: code:addons/jakh_core/models/global_search.py:0
+#: code:addons/jakh_core/static/src/approvals.xml:0
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__document_model
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_search
 msgid "Document"
-msgstr "مستند"
+msgstr "المستند"
 
 #. module: jakh_core
 #. odoo-python
@@ -3879,10 +4023,10 @@ msgid "Cost code"
 msgstr "رمز التكلفة"
 
 #. module: jakh_core
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__status
 #: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -4350,11 +4494,11 @@ msgstr "الرحلات الرئيسية في JAKH خطوة بخطوة. يفتح 
 
 #. module: jakh_core
 #. odoo-javascript
-#: code:addons/jakh_core/static/src/guides.xml:0
 #: code:addons/jakh_core/static/src/approvals.xml:0
+#: code:addons/jakh_core/static/src/guides.xml:0
 #: code:addons/jakh_core/static/src/home.xml:0
 msgid "Open"
-msgstr "فتح"
+msgstr "مفتوح"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4454,7 +4598,7 @@ msgstr "التغييرات"
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
 msgid "Budget revisions"
-msgstr "مراجعات الميزانية"
+msgstr "تعديلات الميزانية"
 
 #. module: jakh_core
 #. odoo-python
@@ -4577,7 +4721,7 @@ msgstr "مراجعة مدير المشروع"
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
 msgid "Finance approval"
-msgstr "اعتماد المالية"
+msgstr "الاعتماد المالي"
 
 #. module: jakh_core
 #. odoo-python
@@ -4656,7 +4800,7 @@ msgstr "الخطوات"
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__approver_kind
 msgid "Approved by"
-msgstr "يعتمدها"
+msgstr "اعتمد بواسطة"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_step__approver_kind__group
@@ -4725,32 +4869,32 @@ msgstr "الخطوة الحالية"
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__pending
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 msgid "Waiting"
-msgstr "بانتظار القرار"
+msgstr "قيد الانتظار"
 
 #. module: jakh_core
-#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__approved
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_decision__decision__approved
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__approved
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 msgid "Approved"
 msgstr "معتمد"
 
 #. module: jakh_core
-#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__rejected
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_decision__decision__rejected
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__rejected
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 msgid "Rejected"
 msgstr "مرفوض"
 
 #. module: jakh_core
-#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__returned
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_decision__decision__returned
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__returned
 msgid "Returned for revision"
 msgstr "أُعيد للتعديل"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__cancelled
 msgid "Cancelled"
-msgstr "ملغى"
+msgstr "تم الإلغاء"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__activity_ids
@@ -4776,20 +4920,20 @@ msgstr "المعتمد الذي يُحتسب له القرار؛ ويختلف ع
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__rule_id
-#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_step__rule_id
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 msgid "Rule"
 msgstr "القاعدة"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__submitted_by_id
 msgid "Submitted By"
-msgstr "قدّمه"
+msgstr "أرسله"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__submitted_at
 msgid "Submitted At"
-msgstr "تاريخ التقديم"
+msgstr "وقت التقديم"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__step_deadline
@@ -4881,12 +5025,12 @@ msgstr "سبب وجود هذه القاعدة، لمن يتولى صيانتها
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_search
 msgid "Archived"
-msgstr "مؤرشف"
+msgstr "مؤرشفة"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 msgid "Submitted"
-msgstr "تاريخ التقديم"
+msgstr "مقدّمة"
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_approval_rules
@@ -4930,11 +5074,11 @@ msgstr "التفويضات"
 #. module: jakh_core
 #: model:ir.actions.act_window,name:jakh_core.action_approval_requests
 #: model:ir.ui.menu,name:jakh_core.menu_approval_requests
+#: model:jakh.report.catalogue,name:jakh_core.report_z05
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_graph
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_pivot
-#: model:jakh.report.catalogue,name:jakh_core.report_z05
 msgid "Approval history"
-msgstr "سجل الاعتمادات"
+msgstr "سجل الاعتماد"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:jakh_core.menu_approvals_setup
@@ -4943,9 +5087,9 @@ msgstr "الاعتمادات"
 
 #. module: jakh_core
 #. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.xml:0
 #: model:ir.actions.client,name:jakh_core.action_approvals
 #: model:ir.ui.menu,name:jakh_core.menu_activities
-#: code:addons/jakh_core/static/src/approvals.xml:0
 msgid "My Approvals"
 msgstr "اعتماداتي"
 
@@ -5039,12 +5183,14 @@ msgstr "النوع"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/approvals.xml:0
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__amount
 msgid "Amount"
 msgstr "المبلغ"
 
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/approvals.xml:0
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__step_id
 msgid "Step"
 msgstr "الخطوة"
 
@@ -5082,7 +5228,7 @@ msgstr "نيابةً عن"
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/approvals.xml:0
 msgid "Overdue"
-msgstr "متأخر"
+msgstr "متأخرة"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5094,7 +5240,7 @@ msgstr "اعتماد"
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/approvals.xml:0
 msgid "Return"
-msgstr "إعادة"
+msgstr "الإقرار"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5192,8 +5338,8 @@ msgid "WBS budget line"
 msgstr "بند ميزانية هيكل تجزئة العمل"
 
 #. module: jakh_core
-#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__preliminaries
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_cost_code__resource_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__preliminaries
 msgid "Preliminaries & site overheads"
 msgstr "الأعمال التمهيدية ومصاريف الموقع"
 
@@ -5201,7 +5347,7 @@ msgstr "الأعمال التمهيدية ومصاريف الموقع"
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/journey.js:0
 msgid "Done"
-msgstr "تم"
+msgstr "منجز"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5238,13 +5384,13 @@ msgstr "توقع نقدي"
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
 msgid "Material return"
-msgstr "إرجاع مواد"
+msgstr "إرجاع المواد"
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/approvals.py:0
 msgid "BOQ revision"
-msgstr "مراجعة جدول كميات"
+msgstr "مراجعة جدول الكميات"
 
 #. module: jakh_core
 #. odoo-python
@@ -5519,7 +5665,7 @@ msgstr ""
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__prelims_charge_type
 msgid "Preliminaries charge"
-msgstr "نوع رسوم الأعمال التمهيدية"
+msgstr "رسوم الأعمال التمهيدية"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__prelims_charge_type
@@ -5577,7 +5723,7 @@ msgstr "التدقيق وجودة البيانات"
 #. module: jakh_core
 #: model:ir.ui.menu,name:jakh_core.menu_reports_commercial
 msgid "Commercial & cash"
-msgstr "الشؤون التجارية والنقد"
+msgstr "العقود والتدفقات النقدية"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:jakh_core.menu_reports_cost
@@ -5656,8 +5802,8 @@ msgstr "كل مسمى وظيفي"
 
 #. module: jakh_core
 #. odoo-javascript
-#: model:jakh.report.catalogue,name:jakh_core.report_z03
 #: code:addons/jakh_core/static/src/home.js:0
+#: model:jakh.report.catalogue,name:jakh_core.report_z03
 msgid "My Dashboard"
 msgstr "لوحة بياناتي"
 
@@ -5758,7 +5904,7 @@ msgstr "الشؤون التجارية"
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__frequency__daily
 msgid "Daily"
-msgstr "يومي"
+msgstr "يوميًا"
 
 #. module: jakh_core
 #: model_terms:ir.actions.act_window,help:jakh_core.action_report_catalogue
@@ -5789,7 +5935,7 @@ msgstr "الملفات المصدّرة"
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/home.js:0
 msgid "Form"
-msgstr "نموذج"
+msgstr "النموذج"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__kpi_notes
@@ -5843,7 +5989,7 @@ msgstr "المستوى"
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__link
 msgid "Link"
-msgstr "ربط"
+msgstr "رابط"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5880,7 +6026,7 @@ msgstr "التجهيز والأعمال التمهيدية"
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__frequency__monthly
 msgid "Monthly"
-msgstr "شهري"
+msgstr "شهرياً"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -5891,7 +6037,7 @@ msgstr "المزيد في التقارير"
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__move
 msgid "Move"
-msgstr "نقل"
+msgstr "حركة"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__native
@@ -5989,7 +6135,7 @@ msgstr "بند فهرس التقارير"
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__status__deprecated
 msgid "Retired"
-msgstr "متوقف"
+msgstr "موقوف"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -6096,7 +6242,7 @@ msgstr "استخدم رموز العرض والتصدير المدرجة لبن�
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__frequency__weekly
 msgid "Weekly"
-msgstr "أسبوعي"
+msgstr "أسبوعيًا"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__purpose
@@ -6184,7 +6330,7 @@ msgstr ""
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_decision__decision__skipped
 msgid "Not needed"
-msgstr "غير لازمة"
+msgstr "غير لازم"
 
 #. module: jakh_core
 #. odoo-python
@@ -6396,42 +6542,49 @@ msgstr ""
 
 #. module: jakh_core
 #. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
 #: code:addons/jakh_core/static/src/home.xml:4
 msgid "Your JAKH workspace"
 msgstr "مساحة عملك في JAKH"
 
 #. module: jakh_core
 #. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
 #: code:addons/jakh_core/static/src/home.xml:4
 msgid "Your work starts here."
 msgstr "عملك يبدأ من هنا."
 
 #. module: jakh_core
 #. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
 #: code:addons/jakh_core/static/src/home.xml:4
 msgid "Choose an area to get started, or find a document below."
 msgstr "اختر مجالاً للبدء، أو ابحث عن مستند أدناه."
 
 #. module: jakh_core
 #. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
 #: code:addons/jakh_core/static/src/home.xml:46
 msgid "Choose what you need to do next."
 msgstr "اختر ما تريد القيام به الآن."
 
 #. module: jakh_core
 #. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
 #: code:addons/jakh_core/static/src/home.xml:74
 msgid "Find the answer you need. Explore by topic or search below."
 msgstr "اعثر على الإجابة التي تحتاجها. تصفّح حسب الموضوع أو ابحث أدناه."
 
 #. module: jakh_core
 #. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
 #: code:addons/jakh_core/static/src/home.xml:82
 msgid "Report topics"
 msgstr "مواضيع التقارير"
 
 #. module: jakh_core
 #. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
 #: code:addons/jakh_core/static/src/home.xml:83
 msgid "All reports"
 msgstr "جميع التقارير"
@@ -6460,28 +6613,32 @@ msgstr "تعذر تحميل الوثائق."
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/guides.js:0
 msgid "Try again"
-msgstr "إعادة المحاولة"
+msgstr "حاول مرة أخرى"
 
 #. module: jakh_core
 #. odoo-python
+#: code:addons/jakh_core/models/documentation.py:0
 #: code:addons/jakh_core/models/documentation.py:64
 msgid "Documentation is available to internal users only."
 msgstr "الوثائق متاحة للمستخدمين الداخليين فقط."
 
 #. module: jakh_core
 #. odoo-python
+#: code:addons/jakh_core/models/documentation.py:0
 #: code:addons/jakh_core/models/documentation.py:202
 msgid "This screen is outside your current workspace."
 msgstr "هذه الشاشة خارج مساحة عملك الحالية."
 
 #. module: jakh_core
 #. odoo-python
+#: code:addons/jakh_core/models/documentation.py:0
 #: code:addons/jakh_core/models/documentation.py:215
 msgid "This screen is not available."
 msgstr "هذه الشاشة غير متاحة."
 
 #. module: jakh_core
 #. odoo-python
+#: code:addons/jakh_core/models/documentation.py:0
 #: code:addons/jakh_core/models/documentation.py:233
 msgid "This view is not available for this screen or your permissions."
 msgstr "هذا العرض غير متاح لهذه الشاشة أو ضمن صلاحياتك."
@@ -6507,20 +6664,20 @@ msgstr ""
 "استيراد جدول الكميات المُراجع"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_area_sales
 #: model:ir.actions.client,name:jakh_core.action_area_sales
+#: model:ir.ui.menu,name:jakh_core.menu_area_sales
 msgid "Sales & tenders"
 msgstr "المبيعات والمناقصات"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_area_people
 #: model:ir.actions.client,name:jakh_core.action_area_people
+#: model:ir.ui.menu,name:jakh_core.menu_area_people
 msgid "People & HR"
 msgstr "الأفراد والموارد البشرية"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_area_productivity
 #: model:ir.actions.client,name:jakh_core.action_area_productivity
+#: model:ir.ui.menu,name:jakh_core.menu_area_productivity
 msgid "Productivity"
 msgstr "الإنتاجية"
 
@@ -6532,5 +6689,708 @@ msgstr "سجل المشاريع"
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
-msgid "The menu hierarchy is inconsistent. Review the menu parents before continuing."
+msgid ""
+"The menu hierarchy is inconsistent. Review the menu parents before "
+"continuing."
 msgstr "تسلسل القوائم غير متسق. راجع القوائم الرئيسية قبل المتابعة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "%s must be a finite number."
+msgstr "يجب أن يكون %s رقماً محدوداً."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "1. Download"
+msgstr "١. تنزيل القالب"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "2. Validate"
+msgstr "٢. التحقق"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "3. Review and import"
+msgstr "٣. المراجعة والاستيراد"
+
+#. module: jakh_core
+#: model:ir.model.constraint,message:jakh_core.constraint_jakh_wbs_budget_line_amount_nonnegative
+msgid "A budget line cannot be negative."
+msgstr "لا يجوز أن يكون بند الموازنة سالباً."
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_res_groups
+msgid "Access Groups"
+msgstr "مجموعات الصلاحيات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "All areas"
+msgstr "جميع المجالات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Area"
+msgstr "المجال"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid ""
+"Blank optional cells leave existing values unchanged. To clear a value, use "
+"its business screen. No is an explicit Boolean value."
+msgstr ""
+"تُبقي الخلايا الاختيارية الفارغة القيم الحالية دون تغيير. لمسح قيمة استخدم "
+"شاشة العمل الخاصة بها. «لا» قيمة منطقية صريحة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Choose an available dataset."
+msgstr "اختر مجموعة بيانات متاحة."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__completed_at
+msgid "Completed At"
+msgstr "وقت إتمام المراجعة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Completed imports and their results are retained as history."
+msgstr "تُحفظ عمليات الاستيراد المكتملة ونتائجها ضمن السجل."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__upload
+msgid "Completed workbook"
+msgstr "الملف المكتمل"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_res_config_settings
+msgid "Config Settings"
+msgstr "تهيئة الإعدادات"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Correction required"
+msgstr "التصحيح المطلوب"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__cost_type
+msgid "Cost Type"
+msgstr "نوع التكلفة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Create a new job for another import."
+msgstr "أنشئ عملية جديدة للاستيراد التالي."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Data entry routes"
+msgstr "مسارات إدخال البيانات"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Data import"
+msgstr "استيراد البيانات"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_data_import_job
+msgid "Data import job"
+msgstr "عملية استيراد البيانات"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__decision
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__decision_ids
+msgid "Decision"
+msgstr "القرار"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_approval_mixin
+msgid "Document approved through JAKH approval rules"
+msgstr "مستند معتمد وفق قواعد اعتماد JAKH"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "Download corrections"
+msgstr "تنزيل التصحيحات"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "Download template"
+msgstr "تنزيل القالب"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Download with my permissions"
+msgstr "تنزيل حسب صلاحياتي"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Download, validate, review and import this module workbook."
+msgstr "نزّل ملف الوحدة وتحقق منه وراجعه ثم استورده."
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_ir_embedded_actions
+msgid "Embedded Action"
+msgstr "إجراء مضمّن"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__engine
+msgid "Engine"
+msgstr "طريقة الاستيراد"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__estimate_line_ref
+msgid "Estimate Line Ref"
+msgstr "مرجع بند التقدير"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Estimating and commercial"
+msgstr "التقدير والشؤون التجارية"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.js:0
+msgid "Excel templates"
+msgstr "قوالب Excel"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Field"
+msgstr "الحقل"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Finance and cost control"
+msgstr "المالية وضبط التكلفة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Find a dataset"
+msgstr "البحث عن مجموعة بيانات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Find a dataset…"
+msgstr "ابحث عن مجموعة بيانات…"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.js:0
+msgid "Generated and controlled records"
+msgstr "السجلات المولّدة والخاضعة للرقابة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.js:0
+msgid "Guided entry"
+msgstr "الإدخال الموجّه"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__reviewed
+msgid "I reviewed this preview"
+msgstr "راجعت هذه المعاينة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+#: model:ir.actions.client,name:jakh_core.action_data_centre
+#: model:ir.ui.menu,name:jakh_core.menu_data_centre
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "Implementation & Data Centre"
+msgstr "مركز التهيئة والبيانات"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_data_centre
+msgid "Implementation and Data Centre"
+msgstr "مركز التهيئة والبيانات"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid ""
+"Import complete. The result is retained in your history. Continue approvals "
+"and processing on the normal business screens."
+msgstr ""
+"اكتمل الاستيراد وحُفظت النتيجة في سجلك. تابع الاعتمادات والمعالجة في شاشات "
+"العمل المعتادة."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid ""
+"Import every valid row using your current permissions? Approval and "
+"accounting controls still apply."
+msgstr ""
+"هل تريد استيراد جميع الصفوف الصحيحة بصلاحياتك الحالية؟ تبقى ضوابط الاعتماد "
+"والمحاسبة سارية."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Import results are recorded by the import actions."
+msgstr "تُسجّل نتائج الاستيراد عبر إجراءات الاستيراد فقط."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "Import reviewed data"
+msgstr "استيراد البيانات المراجَعة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Internal access is required."
+msgstr "يلزم حساب مستخدم داخلي."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__issues
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__issues
+msgid "Issues"
+msgstr "الملاحظات"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_documentation
+msgid "JAKH documentation and screen reference"
+msgstr "وثائق JAKH ومرجع الشاشات"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_global_search
+msgid "JAKH global search"
+msgstr "البحث الشامل في JAKH"
+
+#. module: jakh_core
+#: model:ir.actions.server,name:jakh_core.cron_approval_reminders_ir_actions_server
+msgid "JAKH: approval reminders"
+msgstr "JAKH: تذكيرات الاعتماد"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/journey.xml:0
+msgid "Journey"
+msgstr "مسار العمل"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Keep import jobs as implementation history."
+msgstr "احتفظ بعمليات الاستيراد كسجل للتهيئة."
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_crm_lead
+msgid "Lead"
+msgstr "عميل مهتم"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Loading your data library…"
+msgstr "جارٍ تحميل مكتبة بياناتك…"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_hr_manager
+msgid ""
+"Manages employee records, time off, attendance and all timesheets with "
+"native Employees, Time Off and Attendance administrator rights. Upstream "
+"Odoo also makes HR officers Maintenance equipment managers, for equipment "
+"issued to employees. Payroll, WPS and Settings administration are not "
+"included."
+msgstr ""
+"يدير سجلات الموظفين والإجازات والحضور وجميع الجداول الزمنية بصلاحيات المسؤول"
+" الأصلية في تطبيقات الموظفين والإجازات والحضور. ويمنح Odoo الأصلي مسؤولي "
+"الموارد البشرية أيضاً صلاحيات مدير المعدات في تطبيق الصيانة، للمعدات "
+"المسلّمة للموظفين. لا يشمل الرواتب أو نظام حماية الأجور أو إدارة الإعدادات."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Master data and administration"
+msgstr "البيانات الأساسية والإدارة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__group_key
+msgid "Module / dataset"
+msgstr "الوحدة / مجموعة البيانات"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_data_import_job__engine__module
+msgid "Module workbook"
+msgstr "ملف الوحدة"
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_jakh_approval_inbox
+msgid "My approvals"
+msgstr "اعتماداتي"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_data_import_jobs
+msgid "My data imports"
+msgstr "عمليات استيرادي"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "My imports & progress"
+msgstr "عملياتي والتقدم"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_data_import_job__state__attention
+msgid "Needs correction"
+msgstr "تحتاج إلى تصحيح"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "No datasets match your selection and current permissions."
+msgstr "لا توجد مجموعات بيانات تطابق اختيارك وصلاحياتك الحالية."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Open business screen"
+msgstr "فتح شاشة العمل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Open reviewed importer"
+msgstr "فتح أداة الاستيراد المراجَع"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Open the parent document and follow its normal workflow."
+msgstr "افتح المستند الرئيسي واتبع مسار العمل المعتاد."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Open the parent document to continue its workflow."
+msgstr "افتح المستند الرئيسي لمتابعة مسار العمل."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "People and equipment"
+msgstr "الأفراد والمعدات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Prepare workbook"
+msgstr "إعداد الملف"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "Prepared by"
+msgstr "أعدّها"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__preview_digest
+msgid "Preview Digest"
+msgstr "بصمة المعاينة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Procurement and materials"
+msgstr "المشتريات والمواد"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__product_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Projects and site work"
+msgstr "المشاريع وأعمال الموقع"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Quality and documents"
+msgstr "الجودة والمستندات"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__quantity
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_data_import_job__state__previewed
+msgid "Ready for review"
+msgstr "جاهزة للمراجعة"
+
+#. module: jakh_core
+#: model:jakh.access.preset,description:jakh_core.access_preset_timekeeper
+msgid ""
+"Records and corrects attendance and project timesheets, charged to the "
+"project WBS, for the selected projects. Does not grant employee "
+"administration, time-off approval or payroll."
+msgstr ""
+"يسجل الحضور والجداول الزمنية للمشاريع ويصححها مع تحميلها على هيكل تقسيم "
+"العمل للمشروع، وذلك للمشاريع المحددة. لا يمنح إدارة الموظفين أو اعتماد "
+"الإجازات أو الرواتب."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Referenced records first:"
+msgstr "السجلات المرجعية أولاً:"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_decision__request_id
+msgid "Request"
+msgstr "طلب الشراء"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__res_id
+msgid "Res"
+msgstr "السجل"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__res_model
+msgid "Res Model"
+msgstr "نموذج السجل"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Row"
+msgstr "البند"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Sheet"
+msgstr "الورقة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid ""
+"Sheet %s does not belong to this dataset. Use a separate import job for that"
+" module."
+msgstr ""
+"لا تنتمي الورقة %s إلى مجموعة البيانات هذه. استخدم عملية استيراد مستقلة لتلك"
+" الوحدة."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__source
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__source
+msgid "Source"
+msgstr "المصدر"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.js:0
+msgid "Specialist imports"
+msgstr "الاستيراد المتخصص"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__summary
+msgid "Summary"
+msgstr "الملخص"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.js:0
+msgid "The data library could not be loaded. Please try again."
+msgstr "تعذّر تحميل مكتبة البيانات. حاول مرة أخرى."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "There are no validation errors to download."
+msgstr "لا توجد أخطاء تحقق لتنزيلها."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid ""
+"These areas use their normal business screens. A dedicated module workbook "
+"is not yet available; this is not a completed Excel template."
+msgstr ""
+"تستخدم هذه المجالات شاشات العمل المعتادة. لا يتوفر لها ملف وحدة مخصص بعد، "
+"وليست قوالب Excel مكتملة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid ""
+"These records are generated, approved or captured through a controlled "
+"workflow. Use that workflow rather than importing approvals or accounting "
+"results."
+msgstr ""
+"تُولّد هذه السجلات أو تُعتمد أو تُسجّل عبر مسار عمل خاضع للرقابة. استخدم ذلك"
+" المسار بدلاً من استيراد الاعتمادات أو النتائج المحاسبية."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.js:0
+msgid ""
+"This dataset could not be opened. Your access may have changed; refresh the "
+"library."
+msgstr "تعذّر فتح مجموعة البيانات. ربما تغيرت صلاحياتك؛ حدّث المكتبة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "This dataset is not available to your role."
+msgstr "مجموعة البيانات هذه غير متاحة لدورك."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid ""
+"This workbook needs attention. Nothing was imported. Review the messages and"
+" download the corrections below."
+msgstr ""
+"يحتاج هذا الملف إلى مراجعة. لم يُستورد شيء. راجع الرسائل ونزّل التصحيحات "
+"أدناه."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs_budget_line__unit_rate
+msgid "Unit Rate"
+msgstr "سعر الوحدة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid ""
+"Use JAKH ID for updates, or the documented code keys. Leave them blank only "
+"for new records."
+msgstr ""
+"استخدم معرّف JAKH أو مفاتيح الرموز الموثقة للتحديث. اتركها فارغة للسجلات "
+"الجديدة فقط."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid ""
+"Use a separate job for each module. Fill data from row 3; keep both heading "
+"rows. Load referenced records first. Use existing JAKH IDs or documented "
+"codes for updates. Blank keys can create new records."
+msgstr ""
+"استخدم عملية مستقلة لكل وحدة. أدخل البيانات من الصف ٣ مع إبقاء صفّي "
+"العناوين. حمّل السجلات المرجعية أولاً. استخدم معرّفات JAKH الحالية أو الرموز"
+" الموثقة للتحديث. قد تُنشئ المفاتيح الفارغة سجلات جديدة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Use your own import job in an allowed company."
+msgstr "استخدم عملية استيراد تخصك ضمن شركة مسموح بها."
+
+#. module: jakh_core
+#: model:ir.model,name:jakh_core.model_res_users
+msgid "User"
+msgstr "المستخدم"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Validate this workbook and review its current preview first."
+msgstr "تحقق من الملف وراجع معاينته الحالية أولاً."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "Validate workbook"
+msgstr "التحقق من الملف"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid ""
+"Validation is a preview. Import runs every check again with your current "
+"access. No partial import is retained if a row fails."
+msgstr ""
+"التحقق معاينة فقط. يعيد الاستيراد جميع الفحوص بصلاحياتك الحالية. لا يُحتفظ "
+"باستيراد جزئي عند فشل أي صف."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid ""
+"Work one module at a time. Load referenced master records first. Preview "
+"changes nothing; each import is all rows or none. Approvals, posting and "
+"payments stay on their normal screens."
+msgstr ""
+"اعمل على وحدة واحدة في كل مرة وحمّل السجلات الأساسية المرجعية أولاً. لا "
+"تغيّر المعاينة البيانات؛ يُستورد كل الصفوف أو لا شيء. تبقى الاعتمادات "
+"والترحيل والمدفوعات في شاشاتها المعتادة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid "Your role can download this template but cannot import this dataset."
+msgstr "يسمح دورك بتنزيل هذا القالب ولا يسمح باستيراد مجموعة البيانات هذه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "company_id"
+msgstr "الشركة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid ""
+"Created, reviewed or generated by its own workflow. Importing this record "
+"directly would skip required evidence or controls."
+msgstr ""
+"يُنشأ هذا السجل أو يُراجع أو يُولّد عبر مسار العمل الخاص به. يؤدي استيراده "
+"مباشرة إلى تجاوز الأدلة أو الضوابط المطلوبة."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__engine
+msgid "Import method"
+msgstr "طريقة الاستيراد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/data_centre.py:0
+msgid ""
+"Use the normal business screen and its required approvals. A dedicated "
+"workbook is not yet available."
+msgstr ""
+"استخدم شاشة العمل المعتادة واعتماداتها المطلوبة. لا يتوفر ملف مخصص بعد."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Required:"
+msgstr "الحقول المطلوبة:"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Update keys:"
+msgstr "مفاتيح التحديث:"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/data_centre.xml:0
+msgid "Workbook guide"
+msgstr "دليل الملف"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid ""
+"Your role cannot export existing records. Download a blank template instead."
+msgstr "لا يسمح دورك بتصدير السجلات الحالية. نزّل قالباً فارغاً بدلاً من ذلك."

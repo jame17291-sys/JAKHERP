@@ -114,3 +114,30 @@ class TestImplementationWorkbook(TransactionCase):
             self.importer(self.workbook({'partners': data['partners']}, formula=True)).action_preview()
         with self.assertRaises(AccessError):
             self.importer(self.workbook({'partners': data['partners']}), user=self.engineer).action_preview()
+
+    def test_data_centre_setup_subset_and_history(self):
+        job = self.env['jakh.data.import.job'].with_user(self.director).create({'engine': 'setup', 'setup_sheet': 'partners',
+            'upload': self.workbook({'partners': self.data()['partners']}), 'filename': 'partners.xlsx'})
+        action = job.action_download()
+        file = self.env['ir.attachment'].browse(int(action['url'].split('/')[3].split('?')[0]))
+        book = load_workbook(io.BytesIO(file.raw.content))
+        self.assertIn('Partners', book.sheetnames)
+        self.assertNotIn('Users', book.sheetnames)
+        job.action_preview()
+        self.assertEqual(job.state, 'previewed', job.result)
+        self.assertFalse(self.env['res.partner'].search([('ref', '=', 'IMP-CL1')]))
+        job.reviewed = True
+        job.action_import()
+        self.assertEqual(job.state, 'done')
+        self.assertEqual(job.summary['partners']['created'], 2)
+
+    def test_data_centre_setup_selection_invalidates_and_refuses_other_sheets(self):
+        job = self.env['jakh.data.import.job'].with_user(self.director).create({'engine': 'setup', 'setup_sheet': 'partners',
+            'upload': self.workbook({'partners': self.data()['partners']}), 'filename': 'partners.xlsx'})
+        job.action_preview()
+        job.reviewed = True
+        job.setup_sheet = 'products'
+        self.assertEqual(job.state, 'draft')
+        job.action_preview()
+        self.assertEqual(job.state, 'attention')
+        self.assertIn('not included', job.result)

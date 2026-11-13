@@ -56,22 +56,28 @@ msgstr "إغلاق"
 
 #. module: jakh_migration
 #: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__company_id
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__company_id
 msgid "Company"
 msgstr "الشركة"
 
 #. module: jakh_migration
 #: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__create_uid
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
 #. module: jakh_migration
 #: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__create_date
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
 #. module: jakh_migration
 #: model:ir.model.fields,field_description:jakh_migration.field_crm_lead__display_name
 #: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__display_name
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_centre__display_name
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_import_job__display_name
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -89,6 +95,7 @@ msgstr "يجب أن تكون كل فرصة كائناً بصيغة JSON."
 
 #. module: jakh_migration
 #: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__filename
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__filename
 msgid "Filename"
 msgstr "اسم الملف"
 
@@ -104,6 +111,9 @@ msgstr ""
 #. module: jakh_migration
 #: model:ir.model.fields,field_description:jakh_migration.field_crm_lead__id
 #: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__id
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_centre__id
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_import_job__id
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -119,11 +129,13 @@ msgstr "استيراد بيانات علاقات العملاء في JAKH"
 
 #. module: jakh_migration
 #: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__write_uid
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
 #. module: jakh_migration
 #: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__write_date
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -175,6 +187,7 @@ msgstr "قدّم ما بين 1 و20,000 سجل لفرص علاقات العمل�
 
 #. module: jakh_migration
 #: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__result
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__result
 msgid "Result"
 msgstr "النتيجة"
 
@@ -221,7 +234,7 @@ msgstr "يجب أن تكون سجلات مساحة العمل كائناً بص�
 #. module: jakh_migration
 #: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__upload
 msgid "Upload"
-msgstr "رفع"
+msgstr "رفع الملف"
 
 #. module: jakh_migration
 #: model_terms:ir.ui.view,arch_db:jakh_migration.view_crm_import
@@ -724,3 +737,208 @@ msgid ""
 msgstr ""
 "هيكل تجزئة العمل والموازنات: يحتفظ البند المعتمد بموازنته؛ عدّلها لاحقًا "
 "بمراجعة موازنة. Release = yes يعتمد البند المسودة."
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__all
+msgid "Complete setup workbook"
+msgstr "ملف التأسيس الكامل"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__contract_boq
+msgid "Contract BOQ"
+msgstr "جدول كميات العقد"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__cost_codes
+msgid "Cost codes"
+msgstr "رموز التكلفة"
+
+#. module: jakh_migration
+#: model:ir.model,name:jakh_migration.model_jakh_data_import_job
+msgid "Data import job"
+msgstr "عملية استيراد البيانات"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__employees
+msgid "Employees"
+msgstr "الموظفون"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_import_job__engine
+msgid "Engine"
+msgstr "طريقة الاستيراد"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__equipment
+msgid "Equipment"
+msgstr "المعدات"
+
+#. module: jakh_migration
+#: model:ir.model,name:jakh_migration.model_jakh_data_centre
+msgid "Implementation and Data Centre"
+msgstr "مركز التهيئة والبيانات"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Initial setup"
+msgstr "التأسيس الأولي"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Initial setup requires the construction director role."
+msgstr "يتطلب التأسيس الأولي دور مدير الإنشاءات."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__engine__setup
+msgid "Initial setup workbook"
+msgstr "ملف التأسيس الأولي"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__issues
+msgid "Issues"
+msgstr "الملاحظات"
+
+#. module: jakh_migration
+#: model:ir.module.module,shortdesc:base.module_jakh_migration
+msgid "JAKH Data Import and Implementation Workbook"
+msgstr "JAKH لاستيراد البيانات وملف التأسيس"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Keep the implementation module while setup import history exists."
+msgstr "احتفظ بوحدة التهيئة ما دام سجل استيراد التأسيس موجوداً."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid ""
+"Open the existing reviewed importer. Its mapping, source review and approval"
+" steps remain required."
+msgstr ""
+"افتح أداة الاستيراد الحالية. تبقى مطابقة الحقول ومراجعة المصدر وخطوات "
+"الاعتماد مطلوبة."
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__opening_stock
+msgid "Opening stock"
+msgstr "المخزون الافتتاحي"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "P6 / Jisr source mappings"
+msgstr "ربط مصادر P6 / جسر"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__partners
+msgid "Partners"
+msgstr "الشركاء"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__products
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__projects
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Reviewed BOQ intake"
+msgstr "استيراد جدول الكميات المراجع"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Reviewed CRM migration"
+msgstr "نقل بيانات CRM بعد المراجعة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Schedule import: P6 / MS Project"
+msgstr "استيراد البرنامج: P6 / MS Project"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_import_job__setup_sheet
+msgid "Setup dataset"
+msgstr "بيانات التأسيس"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Sheet %s is not included in the selected setup dataset."
+msgstr "الورقة %s غير مشمولة في مجموعة بيانات التأسيس المختارة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Specialist imports"
+msgstr "الاستيراد المتخصص"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid ""
+"Use stable codes and exact project names. Review matches before importing."
+msgstr ""
+"استخدم رموزاً ثابتة وأسماء مشاريع مطابقة تماماً. راجع المطابقات قبل "
+"الاستيراد."
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__users
+msgid "Users"
+msgstr "المستخدمون"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid ""
+"Users, partners, products, projects, budgets, people, equipment and counted "
+"opening stock. Choose one dataset or the complete setup workbook."
+msgstr ""
+"المستخدمون والشركاء والمنتجات والمشاريع والموازنات والموظفون والمعدات وكميات"
+" جرد المخزون الافتتاحي. اختر مجموعة بيانات واحدة أو ملف التأسيس الكامل."
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__wbs
+msgid "WBS & budgets"
+msgstr "هيكل تجزئة العمل والموازنات"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "boq"
+msgstr "جدول الكميات"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "mapping"
+msgstr "مطابقة المصدر"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "schedule"
+msgstr "البرنامج"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_import_job__engine
+msgid "Import method"
+msgstr "طريقة الاستيراد"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Your role cannot export existing records. Download a blank template instead."
+msgstr "لا يسمح دورك بتصدير السجلات الحالية. نزّل قالباً فارغاً بدلاً من ذلك."

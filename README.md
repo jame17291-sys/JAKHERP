@@ -115,6 +115,7 @@ the native dependencies, reviewed offline RTLCSS installation and pinned source:
 
 ```sh
 python3.12 -m unittest discover -s tests -p 'test_*.py'
+node tests/test_data_centre_frontend.mjs
 node tests/test_navigation_frontend.mjs
 node tests/test_dashboard_frontend.mjs
 node tests/test_language_switch_frontend.mjs

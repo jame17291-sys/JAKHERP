@@ -173,3 +173,11 @@ drafts on them) are on `main`, not live yet.
 - Whether Cloudflare's bot rules let every AI provider's servers through: checked only from
   a Mac, not from the providers' own servers.
 - No request rate limit beyond the answer sizes above; add one at the gateway if needed.
+
+## Shared implementation library (source candidate, 13 November 2026)
+
+`list_import_screens` identifies the Data Centre/history actions and existing UI-only setup/specialist routes.
+Module preview includes structured sheet/row/field corrections; successful authorised draft imports enter
+the same private history as ordinary Excel imports. OAuth consent, company/record permissions, draft
+confirmation and native approval/posting restrictions continue to apply. This does not establish a live
+AI-provider connection or automate setup/specialist review. See the Data Centre handover.

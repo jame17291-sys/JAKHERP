@@ -83,13 +83,13 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "938caaf33365e5b5dc112ce227ac86c259f662ff1169a353e4374b169f0b5fd3" "$JAKH_FORM_TOOLS/addons/jakh_workflow/__manifest__.py" \
       "b519dd660ce40e8a07d209ae493bb9079489981cec19804b4bca0c73fdb5c35e" "$JAKH_FORM_TOOLS/addons/jakh_workflow/i18n/ar.po" \
       "1f25e42b0c83f54bafc1d8a3f0bc3aafc5c55d622eb42c96bee32341bffe4f5a" "$JAKH_FORM_TOOLS/addons/jakh_workflow/views/journey_views.xml" \
-      "b7b57435001342586b62c0054efe20d86e9cce9ea575e2f144444b9e2521986a" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
+      "800e7fbca23e764aa3f20fc9c60db2cb34b00b383db35a16109c40b46019f737" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
       "317f1091465e6232fbaaae484cf25945c9ef10f5bbb3c4c9b754f9c2ba9c3dae" "$JAKH_FORM_TOOLS/addons/jakh_core/models/foundation.py" \
       "067ab7234227bb1cbba51dfceb1bac88ad34b6cea52d596757b3347884bc56ec" "$JAKH_FORM_TOOLS/addons/jakh_core/models/workspace.py" \
       "028722faa2248b076b93c79c01ad8b220023ecd35f29fbfeeb819de00a7e6a9a" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/navigation.js" \
       "952464d9d271f95c1af5f47a1cc7d036a9abea4b0b6c21476ad55a4785c3917f" "$JAKH_FORM_TOOLS/addons/jakh_core/views/core_views.xml" \
-      "ae0749cd061341e850ea83ed34fb31a9838d81f5a918e39358f6ef4999c64dc3" "$JAKH_FORM_TOOLS/addons/jakh_core/i18n/ar.po" \
-      "b7198d3d4ac47877210f4ac0b9181949590560d258eb0066f952104b6a42e735" "$JAKH_FORM_TOOLS/addons/jakh_core/data/documentation/handbook.json" \
+      "31af8763049b64f3a0acae2cb435cd6ec35fadb396f573a2cb7f307429438ac2" "$JAKH_FORM_TOOLS/addons/jakh_core/i18n/ar.po" \
+      "c167e2c0f1f8cdb0782166e4bff63583684b00b3b0856b5839a69277eb81e2b3" "$JAKH_FORM_TOOLS/addons/jakh_core/data/documentation/handbook.json" \
       "7cf0063b1551024a0f9dd94e84779587940518292b763e2a3ca1b79f6bfad26f" "$JAKH_FORM_TOOLS/addons/jakh_resources/__manifest__.py" \
       "f5a4957e1205a559d973e2868201c8b4861af435de1ad13638413e4e7e4302f3" "$JAKH_FORM_TOOLS/addons/jakh_resources/models/menus.py" \
       "82b763dba5d7de7ed6ea8f404cbc9182a5d492de5ec62a4450f1050079511a43" "$JAKH_FORM_TOOLS/addons/jakh_resources/i18n/ar.po" \

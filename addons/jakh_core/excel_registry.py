@@ -241,6 +241,7 @@ OTHER_IMPORTERS = {
 
 # Not data entry here: what the reason says.
 EXCLUDED = {
+    'jakh.data.import.job': 'Implementation: reviewed import execution and immutable result history',
     'jakh.supplier.submission': 'Authenticated supplier submissions, immutable portal evidence',
     'jakh.supplier.submission.line': 'Immutable supplier submission lines',
     'jakh.supplier.remittance': 'Finance-published payment evidence, explicit verified attachment workflow',

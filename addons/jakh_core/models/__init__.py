@@ -13,3 +13,4 @@ from . import budget_lines
 from . import report_catalogue
 
 from . import documentation
+from . import data_centre

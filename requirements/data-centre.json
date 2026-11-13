@@ -1,0 +1,31 @@
+{
+  "date": "2026-11-13",
+  "deployed": false,
+  "requirements": [
+    {
+      "id": "DATA-01",
+      "need": "Unified permission-filtered implementation library",
+      "implementation": "Native client action over existing registries, company and role checks"
+    },
+    {
+      "id": "DATA-02",
+      "need": "Reviewed module import and corrections",
+      "implementation": "Existing engines, atomic previews/imports, digest and owner/company history"
+    },
+    {
+      "id": "DATA-03",
+      "need": "Share MCP/Excel history",
+      "implementation": "Existing successful import hooks, structured row issues; no approval bypass"
+    },
+    {
+      "id": "DATA-04",
+      "need": "Truthful coverage and clean customer parity",
+      "implementation": "Ready/specialist/guided/controlled distinctions; no fake data or promises of complete workbook coverage"
+    }
+  ],
+  "remaining": [
+    "New guarded exact-parent hosted transport",
+    "Capacity recovery",
+    "Hosted browser and clean-customer acceptance"
+  ]
+}

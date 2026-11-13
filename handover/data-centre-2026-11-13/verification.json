@@ -1,0 +1,50 @@
+{
+  "date": "2026-11-13",
+  "scope": "Source-only shared ERP candidate; marked synthetic local target",
+  "deployed": false,
+  "versions": {
+    "jakh_core": "20.0.2.28.0",
+    "jakh_migration": "20.0.1.2.0",
+    "jakh_mcp": "20.0.1.1.0"
+  },
+  "catalogue_full_owner": {
+    "ready": 10,
+    "specialist": 4,
+    "guided": 74,
+    "controlled": 82
+  },
+  "portable_tests": {
+    "passed": 794,
+    "skipped": 0
+  },
+  "frontend_scripts_passed": 19,
+  "native_tests": {
+    "full_suite": {
+      "total": 936,
+      "assertion_failures": 0,
+      "fixture_errors": 1
+    },
+    "explanation": "The new onchange test initially called a form-only method on a persistent record. Corrected to a virtual form; export denial fixture explicitly removes inherited export permission inside the rolled-back test transaction. No runtime change was needed for either fixture correction.",
+    "final_data_centre_rerun": {
+      "total": 10,
+      "failures": 0,
+      "errors": 0
+    },
+    "remaining_full_suite_checks_passed": 926
+  },
+  "browser": {
+    "english_module_import": "Blank download, failed row and correction workbook, corrected preview and import success verified locally",
+    "arabic_mobile": "Final Arabic library, translated required fields/keys, explicit RTL direction and 390px scrolling without horizontal overflow verified. Compact cards and English switch verified. Native bilingual form/template tests pass.",
+    "screenshots": "Private local outputs/data-centre-2026-11-13 (not committed); synthetic owner only."
+  },
+  "host": {
+    "last_owner_confirmed_release": "R25",
+    "free_disk_reported": "2.5 GB",
+    "deployment_capacity_guard_satisfied": false
+  },
+  "remaining": [
+    "Exact-parent rollout including pending portal candidate",
+    "Capacity recovery",
+    "Fresh hosted and clean-customer acceptance"
+  ]
+}

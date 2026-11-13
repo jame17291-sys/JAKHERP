@@ -1,3 +1,9 @@
+## Implementation & Data Centre source candidate — 13 November 2026
+
+Shared core/migration/MCP library and reviewed import history are implemented.
+Read `handover/data-centre-2026-11-13/README.md`. Not deployed; R25 remains the last
+owner-confirmed live release. New exact-parent transport and capacity recovery are required.
+
 ## External portals source candidate — 12 November 2026
 
 Portal 20.0.3.0.0 implements supplier responses/availability, reviewed draft bills and payment advice,

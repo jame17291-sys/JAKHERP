@@ -4,6 +4,15 @@ Step 3 of the AI/Excel/Studio plan in `ROADMAP.md`. Engine: `addons/jakh_core/mo
 which screens and how: `addons/jakh_core/excel_registry.py`. Exporting any list to Excel (step 1)
 stays as it is; this adds a reviewed way to bring data back in.
 
+## Unified library
+
+Open **Productivity → Implementation & Data Centre** for permission-filtered templates,
+setup/specialist routes, required fields, update keys and dependencies. Download, validate, review
+and import one module per job. Download row corrections and follow your results in **My imports & progress**.
+Blank templates need read permission; existing-record exports also need native export permission.
+The library labels datasets with no dedicated workbook as guided entry or controlled workflow.
+Successful module Excel, setup and MCP row imports share private user/company history.
+
 ## For a person
 
 On a covered screen's list, press **Excel**:

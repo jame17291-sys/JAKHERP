@@ -1,0 +1,25 @@
+.o_action_manager > .jakh-data-centre, .jakh-data-centre {
+    min-height: 0; height: 100%; overflow-y: auto; padding: clamp(16px, 2vw, 32px);
+    font-size: 1rem; color: #203e46; background: #f4f7f7;
+    > header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    h1 { font-size: clamp(1.5rem, 2vw, 2rem); margin: 0 0 8px; }
+    nav { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 20px; }
+    .jakh-data-rules { background: #e7f3ef; border-inline-start: 4px solid #17776c; padding: 16px; margin-top: 16px; }
+    .jakh-data-filters { display: flex; gap: 12px; margin-bottom: 20px; input { flex: 2; } select { flex: 1; } }
+    .jakh-data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    article { background: white; border: 1px solid #d7e3e3; border-radius: 12px; padding: 22px; overflow-wrap: anywhere; }
+    h2 { font-size: 1.2rem; line-height: 1.4; margin-block: 8px 12px; }
+    p { line-height: 1.6; }
+    .jakh-data-area { font-weight: 600; color: #25786b; }
+    summary { cursor: pointer; color: #176c61; font-weight: 600; }
+    input::placeholder { color: #63767a; opacity: 1; }
+    button { white-space: normal; min-height: 40px; }
+    @media (max-width: 600px) { .jakh-data-filters { flex-direction: column; } .jakh-data-grid { grid-template-columns: 1fr; } }
+}
+
+.o_rtl .jakh-data-centre {
+    /* rtl:begin:ignore */
+    direction: rtl;
+    /* rtl:end:ignore */
+    text-align: start;
+}

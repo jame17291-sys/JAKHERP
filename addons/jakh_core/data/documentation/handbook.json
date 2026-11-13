@@ -2069,25 +2069,26 @@
       },
       "models": [
         "jakh.implementation.import",
-        "ir.exports"
+        "ir.exports",
+        "jakh.data.import.job"
       ],
       "purpose": {
-        "en": "Implementation imports load supported master/setup data through a reviewed workbook. Per-screen imports/exports use their own field, model and company permissions. A backup/restore is a different administrative operation and must keep database and filestore together.",
-        "ar": "تحمّل ملفات التهيئة البيانات الأساسية والإعدادات المدعومة بعد المراجعة. ويتبع الاستيراد والتصدير صلاحيات الشاشة والحقول والشركة. أما النسخ والاستعادة فعملية إدارية منفصلة تحفظ القاعدة ومخزن الملفات معاً."
+        "en": "Implementation & Data Centre brings module templates, setup datasets, specialist importers and documented guided-entry paths into one permission-filtered library. Excel and MCP module imports share their existing engine and durable personal history. Only ready templates are labelled as Excel templates; guided and generated records remain separate.",
+        "ar": "يجمع مركز التهيئة والبيانات قوالب الوحدات وبيانات التأسيس وأدوات الاستيراد المتخصصة ومسارات الإدخال الموجّه في مكتبة واحدة حسب الصلاحيات. يشترك استيراد الوحدات عبر Excel وMCP في المحرك الحالي وسجل شخصي دائم. تظهر القوالب الجاهزة فقط ضمن قوالب Excel، مع فصل الإدخال الموجّه والسجلات المولدة."
       },
       "steps": {
         "en": [
-          "Choose the correct company and download the implementation template. Include existing records only when you intend to review updates to those identities.",
+          "Open Productivity → Implementation & Data Centre. Choose the company and a ready template, or the existing specialist importer. Initial setup can use one dataset or the full workbook.",
           "Keep sheet names, required headers and supported identifiers; fill values rather than formulas where required.",
-          "Upload and preview. Resolve row errors, duplicates, missing dependencies and cross-company references before marking the review complete.",
+          "Validate, download corrections by sheet/row/field, fix missing references and preview again. Changing the workbook, company or dataset invalidates the review.",
           "Import only after the preview has been checked, then reconcile created/updated records and any native stock/accounting outputs.",
           "For ordinary exports, set filters and columns first and verify the allowed fields. Exported files can contain business or personal data.",
           "For relocation, restore a coordinated private database/filestore checkpoint into an authorized destination using the deployment runbook; Git source alone does not restore business state."
         ],
         "ar": [
-          "اختر الشركة ونزّل القالب. ضمّن الموجود فقط عند قصد مراجعة تحديث هوياته.",
+          "افتح الإنتاجية ثم مركز التهيئة والبيانات. اختر الشركة والقالب الجاهز أو أداة الاستيراد المتخصصة. يمكن تنفيذ التأسيس ببيانات مجموعة واحدة أو بالملف الكامل.",
           "حافظ على الأوراق والعناوين والمعرفات المدعومة وأدخل قيماً لا صيغاً عند اشتراط ذلك.",
-          "ارفع وعاين ثم عالج أخطاء الصفوف والتكرار والتبعيات ومراجع الشركات قبل تأكيد المراجعة.",
+          "تحقق ونزّل التصحيحات حسب الورقة والصف والحقل، ثم أصلح المراجع وأعد المعاينة. يلغى اعتماد المعاينة عند تغيير الملف أو الشركة أو مجموعة البيانات.",
           "نفذ بعد فحص المعاينة وطابق السجلات والمخرجات المحاسبية أو المخزنية.",
           "حدد مرشحات التصدير وأعمدته وتحقق من الحقول؛ فقد يحتوي بيانات أعمال أو أشخاص.",
           "انقل نسخة خاصة متناسقة للقاعدة والملفات إلى وجهة مخولة وفق دليل النشر؛ ولا يستعيد كود Git بيانات الأعمال."
