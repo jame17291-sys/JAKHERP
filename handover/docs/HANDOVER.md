@@ -1,3 +1,6 @@
+> Historical handover: begin with [START-HERE](../../START-HERE.md) for the current
+> repository, live/source distinction and pending combined-release status.
+
 # Current JAKH ERP handover
 
 This folder combines the latest local application source and the current

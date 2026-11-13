@@ -1,3 +1,6 @@
+> Start with [the current cross-device handover](../START-HERE.md).
+> The procedures below remain the technical installation/restore reference.
+
 # Move JAKH ERP to another laptop or account
 
 For the recorded hosted deployment and its active-data authority, first read

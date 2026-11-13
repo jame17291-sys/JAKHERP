@@ -1,0 +1,11 @@
+{
+  "repository": "jame17291-sys/JAKHERP",
+  "private": true,
+  "release_url": "https://github.com/jame17291-sys/JAKHERP/releases/tag/archive-demo-media-2026-11-13",
+  "asset_url": "https://github.com/jame17291-sys/JAKHERP/releases/download/archive-demo-media-2026-11-13/JAKH-ERP-demo-review-pack.zip",
+  "name": "JAKH-ERP-demo-review-pack.zip",
+  "bytes": 18812166,
+  "sha256": "62ecfae013aeefe9a09b27e581014e4d05f1935cfa16f786f05a82363e95358f",
+  "download_readback_verified": true,
+  "covers_all_seven_local_media_files": true
+}

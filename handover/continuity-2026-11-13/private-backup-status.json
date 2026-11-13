@@ -1,0 +1,15 @@
+{
+  "files": 8,
+  "source_bytes": 2185532759,
+  "archive_bytes": 2185535669,
+  "sha256": "bef4412b021d8bc9340c3c1e85d6350ead2cf3bab0d13029b5b3d1177f71ac67",
+  "authenticated_readback_verified": true,
+  "source_unchanged": true,
+  "date": "2026-11-13",
+  "archive_name": "JAKH-private-recovery-2026-11-13.zip.aes",
+  "algorithm": "AES-256-GCM; encrypted ZIP; independently stored 32-byte key",
+  "uploaded_off_laptop_verified": false,
+  "delivery": "Owner requested manual upload; managed iCloud Drive is disabled",
+  "scope": "Historical local recovery directory, not a current live ERP or CRM backup",
+  "key_in_github": false
+}

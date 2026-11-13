@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-13",
+  "repository": "https://github.com/jame17291-sys/JAKHERP",
+  "repository_private_api_verified": true,
+  "source_audited_through": "10a515a98e5e408d74353962cc66a6c82eeb7e51",
+  "local_branch_tips_checked": 19,
+  "remote_branches_observed": 21,
+  "local_branch_tips_match_github": true,
+  "erp_worktrees_checked": 14,
+  "worktrees_clean_at_start": true,
+  "worktree_heads_in_main": true,
+  "local_stashes": 0,
+  "fresh_github_mirror": {
+    "commits_observed": 462,
+    "fsck_full_passed": true
+  },
+  "latest_evidence_files_preserved": 6,
+  "portable_tests": {
+    "passed": 796,
+    "skipped": 0
+  },
+  "recovery_helper": {
+    "roundtrip_verified": true,
+    "tamper_refused": true,
+    "existing_output_preserved": true
+  },
+  "private_recovery_archive_uploaded_off_laptop_verified": false,
+  "source_publication_is_not_deployment": true
+}

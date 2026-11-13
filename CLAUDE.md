@@ -1,3 +1,8 @@
+## Current cross-device handover — 13 November 2026
+
+Read `START-HERE.md` first, then the instructions below. It is the current navigation
+index for any developer or AI; historical handovers retain their original dates.
+
 ## Implementation & Data Centre source candidate — 13 November 2026
 
 Shared core/migration/MCP library and reviewed import history are implemented.

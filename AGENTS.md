@@ -1,3 +1,8 @@
+## Current cross-device handover — 13 November 2026
+
+Read `START-HERE.md` first, then the instructions below. It is the current navigation
+index for any developer or AI; historical handovers retain their original dates.
+
 # JAKH ERP maintenance handover
 
 This is a standalone repository. Read README.md, deploy/RELOCATION.md,

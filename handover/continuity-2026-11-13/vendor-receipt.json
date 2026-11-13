@@ -1,0 +1,22 @@
+{
+  "private": true,
+  "release_url": "https://github.com/jame17291-sys/JAKHERP/releases/tag/vendor-rebuild-inputs-2026-11-13",
+  "assets": [
+    {
+      "component": "odoo",
+      "name": "odoo_20.0.20261012.official.tar.gz",
+      "bytes": 421913080,
+      "sha256": "53b2b33a58b9e0f743d2076b01b5a955a867c044de232aed109d838e45018961",
+      "asset_url": "https://github.com/jame17291-sys/JAKHERP/releases/download/vendor-rebuild-inputs-2026-11-13/odoo_20.0.20261012.official.tar.gz",
+      "download_readback_verified": true
+    },
+    {
+      "component": "postgresql",
+      "name": "postgresql-16.15.tar.gz",
+      "bytes": 33138496,
+      "sha256": "4f200ca23dfb120ff9838f13ce06014aad1d3c432d16ee9f93ab2000c0eeef7b",
+      "asset_url": "https://github.com/jame17291-sys/JAKHERP/releases/download/vendor-rebuild-inputs-2026-11-13/postgresql-16.15.tar.gz",
+      "download_readback_verified": true
+    }
+  ]
+}

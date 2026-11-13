@@ -1,5 +1,9 @@
 # JAKH ERP
 
+**New device or new AI: read [START-HERE.md](START-HERE.md) first.**
+It separates current source, the confirmed live release, pending work, private recovery
+and historical notes. The latest continuity audit is dated 13 November 2026.
+
 English/Arabic contracting ERP for UAE/KSA main contractors, built on the pinned
 Odoo Community foundation. This repository is the maintained source handover;
 it is not a copy of a laptop, a live hosting service or a production-compliance

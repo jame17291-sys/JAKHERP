@@ -1,0 +1,32 @@
+[
+  {
+    "path": "evidence/data-centre-2026-11-12/library-en.png",
+    "bytes": 85332,
+    "sha256": "962eac3202ca7d81a12354764f5a5dd279507aace46078b44040968d3d6c701a"
+  },
+  {
+    "path": "evidence/data-centre-2026-11-12/validation.png",
+    "bytes": 66525,
+    "sha256": "41abe80d771f205093c32021e803a4e9e1df7753af1e97c9f68609341707c59b"
+  },
+  {
+    "path": "evidence/data-centre-2026-11-13/library-ar-mobile.png",
+    "bytes": 39318,
+    "sha256": "c52fa5238592a811bff30240273be447f67b50f280369e90503c48479c50f78c"
+  },
+  {
+    "path": "evidence/data-centre-2026-11-13/library-ar-desktop.png",
+    "bytes": 34414,
+    "sha256": "aef823616b65f3ea43c157bc91343e07cf050580d6d4b81e8ec0559ec77569d5"
+  },
+  {
+    "path": "evidence/JAKH-R19-build-instructions.txt",
+    "bytes": 2789,
+    "sha256": "45d6fe4c2c23cfe3903f3f4caafec26622ff51b316c5561ead2070c0245d2907"
+  },
+  {
+    "path": "evidence/material-lifecycle/implementation-notes.md",
+    "bytes": 7182,
+    "sha256": "6713791386cf80860a64e1720e703c9ae36d99669f9618bf903b86ef9e84e0aa"
+  }
+]
