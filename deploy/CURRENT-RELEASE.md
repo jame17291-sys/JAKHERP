@@ -1,3 +1,20 @@
+## Combined R28 preparation — 13 November 2026, not deployed
+
+The owner reconfirmed exact R25 running, no active deployment, a 30 GB boot disk
+and 2.4 GB free. The new `run_public_combined_product.sh` includes every pending
+visibility/material/portal/Data Centre change (53 operational files; six module
+versions). Its exact-parent controller retains all original rehearsal, recovery,
+preservation, PDF, performance and backup/reset gates. New additive menus have
+five exact exceptions and their role policies are checked individually.
+
+Owner-run inventory proved six unreferenced disposable copies from the exact
+failed R21/R22/R23 attempts. The new cleanup archives and cloud-readback verifies
+all six before removing only those directories. No disk expansion, paid account
+upgrade or image/volume pruning is requested; the unchanged 3 GiB guard must pass.
+No automatic external-contact grants or demo reseeding are included. Read
+`../handover/combined-product-r28-2026-11-13/README.md`. R25 remains live until a
+new owner-run receipt and hosted acceptance are recorded.
+
 ## Implementation & Data Centre source candidate — 13 November 2026
 
 Shared core/migration/MCP library and reviewed import history are implemented.

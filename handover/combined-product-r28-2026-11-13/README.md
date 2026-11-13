@@ -1,0 +1,88 @@
+# Combined R28 from accepted R25
+
+Prepared for the owner's 13 November request to take all pending product work live.
+**Not deployed until an owner-run receipt and hosted acceptance arrive.** Direct
+agent SSH remains blocked by prior automatic approval review; do not bypass it.
+
+## Scope
+
+`deploy/release/combined_product_candidate.py` lists all 53 operational files
+changed since exact accepted R25 (16 new files). Tests remain in GitHub/CI.
+Versions: branding 20.0.1.17.0, core 20.0.2.28.0, operations 20.0.6.24.0,
+portal 20.0.3.0.0, migration 20.0.1.2.0, MCP 20.0.1.1.0.
+This ships the shared table/header wrapping correction, budget/material
+provenance and installation traceability, supplier/consultant workflows and
+revocation, plus Implementation & Data Centre. Earlier R26/R27 commands do not
+ship this combined scope and must not run first.
+
+Shared customer product code is the same. Fresh customers initialise empty of
+fictional business records (`--without-demo`), not by cloning the public demo.
+No demo enrichment or synthetic business approvals are applied during this update.
+The Data Centre still labels ready workbooks versus specialist, guided and
+controlled paths; this release does not claim all-screen workbook coverage.
+
+## Exact parent and capacity
+
+Fresh owner inventory confirms R25 running with no maintenance job active:
+
+- `jakh-demo-r25-live`, source `907265e1b1f37f6ab0d7122ccca6fd403b498ffb`.
+- Image `sha256:8378898b332644e81665981cfc16156c08516dd0610697f2847a62fe2fb5d408`.
+- Accepted directory `public-r25-live-fa9dde4515a2`.
+- One 30 GB boot disk, e2-standard-2; 2,488,983,552 root bytes free.
+
+Read-only helper `8771384f51e7293f0c25485fe7c185ecb41e8376` found six disposable
+`sandbox`/`preflight-before` directories, totaling 2,371,784,704 allocated bytes,
+in the exact failed R21/R22/R23 attempts listed in `cleanup_combined_rehearsals.py`.
+All have matching failed-source identities, rollback true, database_changed false,
+original_stopped false, committed false, and no running or stopped container
+references. The helper returned two active shared/external accounts, one current
+membership and one account without a current membership. This aggregate includes
+the native public account; it is not proof an actual supplier lost access.
+
+Cleanup rechecks those identities, exact R25 and all container references under
+the reset lock. It archives all six copies to the existing private backup bucket,
+requires cloud readback for every archive, rechecks signatures/references/state,
+persists archive evidence, and removes only the six disposable directories.
+It keeps release metadata/logs, current data volumes, images and rollback controls.
+No boot-disk resize, account upgrade or machine-type change is requested. The
+existing 3 GiB guard remains mandatory after cleanup; if it fails, stop and inspect.
+
+## Release and acceptance
+
+`run_public_combined_product.sh FULL_REVIEWED_COMMIT` transports an explicit,
+checksum-pinned file inventory and runs `update_public_combined_product.py` as
+`jakh-combined-product-TIMESTAMP.service`. It survives Cloud Shell disconnects.
+Never launch a second copy after disconnect; read the existing journal instead.
+
+The controller retains the established matched cold checkpoints, private cloud
+readback, isolated original-role rehearsal, fresh final checkpoint, strict original
+business/Designer/financial preservation, bilingual view checks, governed PDFs,
+native timing comparison, database-and-files rollback, daily backup restore and
+nightly reset restore verification. Exact parent/source/receipt must match.
+It additionally fingerprints original project parties and external memberships.
+No automatic grant backfill is allowed.
+
+Existing internal-user menu/action triples must remain identical after permitting
+only five exact new triples: the two material menus, two supplier menus and Data
+Centre. New menu groups/read access and Data Centre catalogues are checked using
+each existing user's real company permissions in EN/AR. External users must be
+denied Data Centre. New operational tables must remain empty during upgrade.
+
+Compiled/read checks do not execute every business button or complete hosted
+browser acceptance. Native synthetic tests cover operational writes and external
+role/cross-company denials. After owner execution, inspect the actual receipt,
+current services/capacity and hosted EN/AR material/portal/Data Centre journeys
+before calling R28 accepted. Preserve R25 rollback until those checks pass.
+
+## Local verification
+
+`verification.json` records 936 native tests with zero failures/errors, 19 passing
+frontend scripts, 809 passing portable tests and the final 10 targeted release/
+cleanup checks. The entire assembled acceptance script also passed on the marked
+synthetic target: 192 native models and 404 visible window actions compiled in
+EN/AR, native RTL assets verified, five material models, four new import/supplier
+models, six versions and all five new menu policies checked. Local path/import
+names were adapted for upstream native staging, and its existing synthetic sample
+records were retained. The hosted script keeps its empty-new-table requirements.
+Linux image build, real R25 upgrade and hosted browser acceptance are still host
+gates, not claimed as completed local evidence. The synthetic PG cluster was stopped.

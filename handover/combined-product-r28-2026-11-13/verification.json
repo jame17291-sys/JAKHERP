@@ -1,0 +1,58 @@
+{
+  "stage": "combined-r28-local-verification",
+  "at_utc": "2026-11-13T11:17:26.651406+00:00",
+  "hosted_deployment_completed": false,
+  "accepted_parent": "jakh-demo-r25-live",
+  "source_scope": {
+    "operational_files": 53,
+    "new_files": 16,
+    "module_versions": 6,
+    "exact_new_menu_triples": 5
+  },
+  "portable_suite": {
+    "passed": 809,
+    "errors": 0,
+    "note": "Full suite plus final 10 targeted release/cleanup checks; final checks include one subsequently added wrong-parent refusal test."
+  },
+  "final_release_cleanup_tests": {
+    "passed": 10,
+    "errors": 0
+  },
+  "frontend": {
+    "scripts": 19,
+    "passed": 19
+  },
+  "native_suite": {
+    "tests": 936,
+    "failures": 0,
+    "errors": 0,
+    "marked_synthetic_target": true
+  },
+  "assembled_acceptance": {
+    "native_models_bilingual": 192,
+    "visible_window_actions_bilingual": 404,
+    "native_rtl_assets_verified": true,
+    "material_new_models": 5,
+    "new_data_supplier_models": 4,
+    "new_menu_role_policies": 5,
+    "versions_verified": 6,
+    "rollback_only": true,
+    "fixture_adaptations": [
+      "Native import namespace and repository paths",
+      "Existing synthetic sample records allowed; hosted upgrade still requires new tables empty"
+    ]
+  },
+  "host_capacity_observed": {
+    "free_bytes": 2488983552,
+    "retired_unreferenced_copy_bytes": 2371784704,
+    "boot_disk_gb": 30,
+    "capacity_change_performed": false,
+    "cleanup_performed": false
+  },
+  "existing_external_grants_automatically_changed": false,
+  "browser_acceptance_completed": false,
+  "limitations": [
+    "Linux image build and matched R25 rehearsal are owner-run host gates, not local Docker evidence.",
+    "Hosted browser acceptance remains required after deployment; no guarantee of zero future errors."
+  ]
+}

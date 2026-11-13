@@ -3,6 +3,18 @@
 Read `START-HERE.md` first, then the instructions below. It is the current navigation
 index for any developer or AI; historical handovers retain their original dates.
 
+## Combined R28 preparation — 13 November 2026
+
+All pending visibility, material, external portal and Data Centre source is covered
+by `run_public_combined_product.sh` and its exact-R25 controller. Read
+`handover/combined-product-r28-2026-11-13/README.md` and `verification.json`.
+936 native tests passed with no failures/errors, 19 frontend scripts passed, and
+the assembled bilingual acceptance ran on the marked synthetic fixture. Hosted
+build/rehearsal/rollout and browser acceptance remain pending. Six exact unused
+failed rehearsal copies can be archived/cloud-readback verified before deletion;
+the 30 GB boot disk stays unchanged. No external grant backfill or demo reseed.
+Older R26/R27 commands do not include all pending product work.
+
 ## Implementation & Data Centre source candidate — 13 November 2026
 
 Shared core/migration/MCP library and reviewed import history are implemented.

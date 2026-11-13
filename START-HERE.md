@@ -86,6 +86,13 @@ fresh hosted browser evidence. A successful source test is not deployment eviden
 Direct agent SSH was rejected by automatic approval review in the prior session;
 owner-run Cloud Shell execution was used. Do not bypass that restriction.
 
+The new combined R28 transport is being verified in
+[`handover/combined-product-r28-2026-11-13/`](handover/combined-product-r28-2026-11-13/).
+It includes all four pending areas above and archives only the six proven unused
+failed rehearsal copies before the unchanged capacity guard. The owner reconfirmed
+R25 and 2.4 GB free on 13 November; no GCP capacity increase has been made.
+This preparation is not a hosted deployment receipt.
+
 ## Permanent product decisions
 
 - Demo and customer subscriptions use the same accepted application code, full
