@@ -96,6 +96,12 @@ The first owner attempt (`5fddb1c`) stopped during configuration before cleanup
 because a verification script was missing from the bundle. Its transport is now
 corrected and tested from an extracted archive. Use the corrected pinned R28
 command; do not rerun the old one. Application code and guards are unchanged.
+The second attempt (`c7da55e`, unit ending `20261113T112751`) completed the
+cloud-verified retired-copy cleanup but stopped during isolated menu comparison,
+before live cutover. A numeric-ID versus XML-ID defect in that check is corrected
+and natively reproduced/tested. Review the saved host additions/removals before
+retrying; neither earlier R28 command is an accepted live release. See the combined
+handover's newest failure/correction section. Do not repeat cleanup manually.
 
 ## Permanent product decisions
 

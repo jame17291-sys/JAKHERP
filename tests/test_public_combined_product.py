@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import contextlib
 import unittest
 from unittest.mock import patch
 
@@ -20,6 +21,33 @@ import cleanup_combined_rehearsals as clean
 
 
 class CombinedProductRelease(unittest.TestCase):
+    def test_numeric_native_menu_snapshot_becomes_exact_named_identity(self):
+        class Rows:
+            def __init__(self, model, ids):
+                self.model, self.ids = model, ids
+            def get_external_id(self):
+                mapping = {'ir.ui.menu': {101: 'jakh_core.menu_data_centre'},
+                    'ir.actions.client': {202: 'jakh_core.action_data_centre'}}
+                return {key: mapping.get(self.model, {}).get(key, '') for key in self.ids}
+        class Model:
+            def __init__(self, name):
+                self.name = name
+            def browse(self, ids):
+                return Rows(self.name, ids)
+        class Environment:
+            def __getitem__(self, name):
+                return Model(name)
+        marker = "print('MENU_SCOPE_JSON:'+json.dumps(result,sort_keys=True))"
+        source = 'result={"7":[[101,"ir.actions.client",202],[303,"ir.actions.server",404]]}\n' + marker
+        namespace = {'env': Environment(), 'json': json}
+        with contextlib.redirect_stdout(io.StringIO()):
+            exec(release.named_menu_snapshot(source), namespace)
+        self.assertEqual(namespace['result'], {'7': [
+            ['jakh_core.menu_data_centre', 'ir.actions.client', 'jakh_core.action_data_centre'],
+            ['native-menu:303', 'ir.actions.server', 'native-action:ir.actions.server:404']]})
+        with self.assertRaises(RuntimeError):
+            release.named_menu_snapshot('different snapshot')
+
     def test_controller_starts_from_actual_extracted_transport_without_checkout(self):
         script = (ROOT / 'deploy/release/run_public_combined_product.sh').read_text()
         paths = re.findall(r'^  ((?:addons|deploy|scripts)/[^\s]+)', script, re.M)
@@ -64,6 +92,8 @@ assert u.APP=='jakh-demo-r28-live' and u.ENRICH_DEMO is False
 assert set(u.FILES)==set(r.C.FILES) and set(u.ADDED_FILES)==set(r.C.NEW_FILES)
 assert all(m.VERSIONS[k]==v for k,v in r.C.VERSION_CHANGES.items())
 assert 'jakh_project_party_member' in u.R.TABLES
+assert 'menu_names' in u.MENU_SNAPSHOT and 'native-menu:' in u.MENU_SNAPSHOT
+compile(u.canonical_menu_snapshot_code(),'<canonical-r28>','exec')
 assert 'material_result' in u.AFTER_UPGRADE_CHECK and 'combined_result' in u.AFTER_UPGRADE_CHECK
 compile(u.AFTER_UPGRADE_CHECK,'<r28>','exec')
 """

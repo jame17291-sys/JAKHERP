@@ -12,6 +12,31 @@ import combined_product_candidate as C
 import cleanup_combined_rehearsals as retired
 
 
+def named_menu_snapshot(source):
+    """Compare source XML identities on both sides, retaining unowned native IDs.
+
+    The shared snapshot records numeric database IDs. Our exact additive policy
+    uses XML IDs. Normalize actual ORM metadata before either snapshot leaves its
+    database, without changing visibility, groups, records or hierarchy.
+    """
+    marker = "print('MENU_SCOPE_JSON:'+json.dumps(result,sort_keys=True))"
+    if source.count(marker) != 1:
+        raise RuntimeError('Exact reviewed menu snapshot output required')
+    normalize = r'''
+menu_ids = sorted({row[0] for rows in result.values() for row in rows})
+menu_names = env['ir.ui.menu'].browse(menu_ids).get_external_id()
+action_names = {}
+for model in sorted({row[1] for rows in result.values() for row in rows}):
+    ids = sorted({row[2] for rows in result.values() for row in rows if row[1] == model})
+    action_names[model] = env[model].browse(ids).get_external_id()
+result = {uid: sorted([
+    menu_names.get(row[0]) or 'native-menu:%s' % row[0], row[1],
+    action_names[row[1]].get(row[2]) or 'native-action:%s:%s' % (row[1], row[2])
+] for row in rows) for uid, rows in result.items()}
+'''
+    return source.replace(marker, normalize + '\n' + marker)
+
+
 def prepare_parent(original, home):
     parent = original(home)
     # The base controller already holds the maintenance lock and created its
@@ -47,6 +72,7 @@ def configure():
         M.ACCEPTANCE += '\n' + (scripts / name).read_text().replace("if __name__ == '__main__':", 'if True:')
     M.ACCEPTANCE += "\nprint('ERP_REVIEW_JSON:'+json.dumps({'interior':result,'material_lifecycle':material_result,'combined_product':combined_result},sort_keys=True))\n"
     M.configure()
+    U.MENU_SNAPSHOT = named_menu_snapshot(U.MENU_SNAPSHOT)
     U.ADDED_FILES = C.NEW_FILES
     U.APP = 'jakh-demo-r28-live'
     U.RELEASE = 'jakh-demo-20261113-r28'

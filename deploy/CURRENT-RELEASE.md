@@ -1,3 +1,16 @@
+## R28 isolated menu comparison correction — 13 November 2026, not deployed
+
+Owner-reported unit `jakh-combined-product-20261113T112751.service` archived and
+cloud-readback verified the six retired copies, leaving 4,841,537,536 free bytes
+at that point, then failed the isolated existing-user menu comparison before
+live cutover. Its five exact addition exceptions used XML IDs but the shared
+snapshot emitted numeric IDs. R28 now normalises actual menu/action metadata
+on both sides to XML IDs, retaining stable native-ID fallbacks for unowned records.
+Existing scope equality, rollback probe and five role-checked additions remain
+mandatory. Native synthetic reproduction passes and the canonical probe rolls
+back exactly; 812 portable tests pass. Saved host additions/removals are requested
+for review before retrying. No application/role/grant changes are part of this fix.
+
 ## R28 transport startup correction — 13 November 2026, not deployed
 
 The owner's `5fddb1c` attempt exited during Python configuration in 500 ms,

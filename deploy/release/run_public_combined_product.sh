@@ -300,7 +300,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "27e9a01e64203bd47f8c23a46b3d0953be159167e410915f7ab7f3c704b8de9d" "$JAKH_FORM_TOOLS/deploy/release/publish_public_r19.py" \
       "fb3bd79ccce57b35be7d610730e3fa81a7e6ee228c0ccb642c5dbea1ebacad05" "$JAKH_FORM_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \
       "4389feca8d4f903f75ed69a3c433ee70648e87fd7175a0caa1eadda874327ca5" "$JAKH_FORM_TOOLS/deploy/release/release.py" \
-      "230da6e00fd51d49bf0c33387a27f4f9d80fa33591047b1c04364a60d6043ea4" "$JAKH_FORM_TOOLS/deploy/release/update_public_combined_product.py" \
+      "0c3301c03889e6d1f828968fd737ffd4b51a56ae3aae5a098b62aceb0ff455ee" "$JAKH_FORM_TOOLS/deploy/release/update_public_combined_product.py" \
       "7186d98e388bf4462055faac1ee2c3de9158965923af3acac94ca461d2e6e64e" "$JAKH_FORM_TOOLS/deploy/release/update_public_erp_review.py" \
       "c450e037592a85291899ed23fca812c153f730a63c198b69e6ee08a291c1795f" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
       "09d3ef366340a134f1cde41476db5780084219b00a7ec59f4710316f52dfe267" "$JAKH_FORM_TOOLS/deploy/release/update_public_interior.py" \

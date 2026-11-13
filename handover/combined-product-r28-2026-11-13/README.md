@@ -4,6 +4,34 @@ Prepared for the owner's 13 November request to take all pending product work li
 **Not deployed until an owner-run receipt and hosted acceptance arrive.** Direct
 agent SSH remains blocked by prior automatic approval review; do not bypass it.
 
+## Second attempt: cleanup completed, preflight identity mismatch
+
+The owner supplied `jakh-combined-product-20261113T112751.service` output:
+all six retired copies were archived, cloud-readback verified and removed. No
+live volumes or images were removed. Free space at cleanup completion was
+4,841,537,536 bytes; subsequent rehearsal files consume some of that headroom.
+The isolated upgrade reached menu comparison and stopped before live cutover.
+No success receipt exists; R28 must not be described as deployed.
+
+Root cause in the additive-menu comparison: the shared `MENU_SNAPSHOT` emits
+numeric database menu/action IDs, whereas the five approved additions are source
+XML IDs. Therefore the additions were never stripped before strict comparison.
+The correction normalises both parent and candidate snapshots from actual ORM
+metadata to source XML IDs. Records without XML IDs retain stable explicit native
+ID identities, so unknown/custom menu changes remain detectable. No menu, role,
+grant or business record is changed by this mapping. Existing-user inventory and
+every original action still must match; the five exact additions remain the only
+exceptions, with separate native group/access-policy checks.
+
+Native verification on marked synthetic data reproduced the old comparison
+failure with all five real additive menus and passed with the named comparison.
+The canonical hierarchy probe still verified its exact rollback. Twelve targeted
+release/cleanup tests and all 812 portable tests pass. Business/application code
+and the earlier 936 native product tests are unchanged. The owner has been asked
+to read the saved mismatch's aggregate additions/removals before another rollout,
+to check for any additional real existing-menu changes; do not assume this mapping
+alone explains every difference until that saved evidence is reviewed.
+
 ## Initial owner attempt and transport correction
 
 Owner execution of `5fddb1c7003713b2f93020607aeaf5f48e634190` failed in 500 ms

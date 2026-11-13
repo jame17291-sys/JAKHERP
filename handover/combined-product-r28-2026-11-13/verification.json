@@ -70,5 +70,24 @@
       "failures": 0,
       "errors": 0
     }
+  },
+  "menu_comparison_correction": {
+    "at_utc": "2026-11-13T12:13:40.209940+00:00",
+    "failed_unit": "jakh-combined-product-20261113T112751.service",
+    "failure_phase": "isolated upgrade menu comparison",
+    "live_cutover_completed": false,
+    "retired_copies_removed": 6,
+    "all_cloud_readbacks_verified": true,
+    "free_bytes_at_cleanup_completion": 4841537536,
+    "cause": "Numeric snapshot identities could not match exact XML ID addition exceptions",
+    "actual_native_numeric_failure_reproduced": true,
+    "actual_native_named_comparison_passed": true,
+    "native_additive_menus_observed": 5,
+    "native_canonical_probe_rollback_verified": true,
+    "portable_tests_passed": 812,
+    "targeted_tests_passed": 12,
+    "existing_access_policy_relaxed": false,
+    "application_or_role_grant_changes": false,
+    "host_saved_menu_difference_review": "requested, pending owner output"
   }
 }
