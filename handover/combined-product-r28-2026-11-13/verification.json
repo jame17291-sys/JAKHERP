@@ -88,6 +88,31 @@
     "targeted_tests_passed": 12,
     "existing_access_policy_relaxed": false,
     "application_or_role_grant_changes": false,
-    "host_saved_menu_difference_review": "requested, pending owner output"
+    "host_saved_menu_difference_review": "completed: 38 users, no removals, five new menus plus exact Contract administration heading"
+  },
+  "conditional_section_review": {
+    "at_utc": "2026-11-13T12:22:56.171256+00:00",
+    "failed_attempt": "public-r28-live-ac386edac69f",
+    "committed": false,
+    "database_changed": false,
+    "original_stopped": false,
+    "rolled_back": true,
+    "users_checked": 38,
+    "affected_users": 14,
+    "removed_existing_shortcuts": 0,
+    "extra_existing_heading_users": 7,
+    "heading_xmlid": "jakh_portal.menu_area_contract_administration",
+    "heading_action_xmlid": "jakh_portal.action_area_contract_administration",
+    "r25_running_owner_confirmed": true,
+    "root_free_human": "3.5G",
+    "boot_disk_gb": 30,
+    "policy": "Admit newly visible exact existing heading only with one exact approved supplier child for that user; retain preexisting heading comparisons",
+    "native_numeric_failure_reproduced": true,
+    "native_named_and_conditional_comparison_passed": true,
+    "assembled_bilingual_acceptance_passed": true,
+    "conditional_section_metadata_verified": true,
+    "portable_tests_passed": 813,
+    "targeted_tests_passed": 13,
+    "hosted_rehearsal_and_deployment_after_correction_completed": false
   }
 }

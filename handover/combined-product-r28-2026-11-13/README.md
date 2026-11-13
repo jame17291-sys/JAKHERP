@@ -4,6 +4,32 @@ Prepared for the owner's 13 November request to take all pending product work li
 **Not deployed until an owner-run receipt and hosted acceptance arrive.** Direct
 agent SSH remains blocked by prior automatic approval review; do not bypass it.
 
+## Saved comparison reviewed: conditional existing section
+
+The owner's saved comparison for `public-r28-live-ac386edac69f` confirms 38
+users checked, 14 affected, no removed triples, committed false, database_changed
+false, original_stopped false and rolled_back true. Five new menu/action triples
+were added, plus menu 638/client action 943 for seven users. A separate read-only
+native metadata lookup identified that extra triple exactly as
+`jakh_portal.menu_area_contract_administration` / `ir.actions.client` /
+`jakh_portal.action_area_contract_administration`. R25 image `8378898b3326` was
+running and root disk had 3.5 GB free (88% used).
+
+The Contract administration heading becomes visible when a role gains its first
+supplier child. The controller now admits that one exact existing heading only
+for a user who lacked it in the canonical baseline and sees one of the two exact
+approved new supplier child actions. Users who already had the heading retain
+its original comparison, so deleting it still fails. A heading without its approved
+child, any different heading/action, any unknown business shortcut and every
+original shortcut removal still fail. Native acceptance verifies the heading is
+the unchanged `jakh_area` section, has the exact section parameter and parents both
+supplier menus. No business access or role grants are changed by this correction.
+
+The native numeric-ID failure was reproduced, named comparison and the exact
+conditional section case passed, and denial/removal cases are portable regression
+tests. This replaces the earlier pending saved-comparison review below. A new
+owner-run guarded rehearsal is still mandatory; no successful R28 receipt exists.
+
 ## Second attempt: cleanup completed, preflight identity mismatch
 
 The owner supplied `jakh-combined-product-20261113T112751.service` output:

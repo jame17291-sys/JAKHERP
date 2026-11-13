@@ -102,6 +102,11 @@ before live cutover. A numeric-ID versus XML-ID defect in that check is correcte
 and natively reproduced/tested. Review the saved host additions/removals before
 retrying; neither earlier R28 command is an accepted live release. See the combined
 handover's newest failure/correction section. Do not repeat cleanup manually.
+The owner subsequently confirmed no removed menus for all 38 users. The extra
+existing shortcut is Contract administration's section heading; R28 now permits
+its appearance only with one of its two approved new supplier children, while
+preserving every original business action. R25 remains running, with 3.5 GB free.
+Use the next corrected pinned command after its validation, not either failed one.
 
 ## Permanent product decisions
 

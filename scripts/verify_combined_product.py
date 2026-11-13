@@ -33,6 +33,13 @@ def verify_combined(env, require_empty=True):
         menu = env.ref(xmlid)
         assert menu.active and menu.action == env.ref(action_id)
         assert set(menu.group_ids.ids) == {env.ref(name).id for name in group_names}
+    landing = env.ref('jakh_portal.menu_area_contract_administration')
+    landing_action = env.ref('jakh_portal.action_area_contract_administration')
+    assert landing.active and not landing.parent_id and landing.action == landing_action
+    assert landing_action.tag == 'jakh_area'
+    assert landing_action.params == {'menu_xmlid': 'jakh_portal.menu_area_contract_administration'}
+    for xmlid in ('jakh_portal.supplier_submission_menu', 'jakh_portal.supplier_remittance_menu'):
+        assert env.ref(xmlid).parent_id == landing
     catalogues = 0
     for person in users:
         scoped = api.Environment(env.cr, person.id, {'allowed_company_ids': person.company_ids.ids,
@@ -70,6 +77,7 @@ def verify_combined(env, require_empty=True):
     return {'versions_verified': len(PRODUCT_VERSIONS), 'existing_user_bilingual_catalogues': catalogues,
         'new_operational_models_compiled': len(NEW_MODELS), 'new_menu_policies_checked': len(MENU_POLICIES),
         'external_implementation_access_denied': True, 'business_records_seeded': False,
+        'conditional_supplier_section_verified': True,
         'automatic_external_grants': False, 'business_writes_tested': False,
         'browser_acceptance_completed': False}
 

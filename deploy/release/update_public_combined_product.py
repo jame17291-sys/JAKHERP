@@ -56,7 +56,15 @@ def compare_combined_scopes(original, observed, canonical, candidate, probe):
     for uid, rows in candidate.items():
         if len(rows) != len({tuple(row) for row in rows}):
             raise RuntimeError('Duplicate candidate menu/action identity')
-        stripped[uid] = [row for row in rows if tuple(row) not in allowed]
+        old = {tuple(row) for row in canonical[uid]}
+        current = {tuple(row) for row in rows}
+        additions = set(allowed)
+        for landing, children in C.CONDITIONAL_LANDINGS.items():
+            if landing in current and landing not in old:
+                if not (set(children) <= allowed and current.intersection(children)):
+                    raise RuntimeError('Newly visible section requires its exact approved child')
+                additions.add(landing)
+        stripped[uid] = [row for row in rows if tuple(row) not in additions]
     return original(observed, canonical, stripped, probe)
 
 

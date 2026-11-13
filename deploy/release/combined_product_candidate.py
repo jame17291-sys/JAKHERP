@@ -86,3 +86,13 @@ NEW_MENU_ACTIONS = (
     ('jakh_portal.supplier_remittance_menu', 'ir.actions.act_window', 'jakh_portal.supplier_remittance_action'),
     ('jakh_core.menu_data_centre', 'ir.actions.client', 'jakh_core.action_data_centre'),
 )
+# Existing section heading becomes visible only with an approved new child.
+# Unlike new menus, it can already exist in another user's baseline and must
+# remain in that user's exact comparison (including removal detection).
+CONDITIONAL_LANDINGS = {
+    ('jakh_portal.menu_area_contract_administration', 'ir.actions.client',
+     'jakh_portal.action_area_contract_administration'): (
+        ('jakh_portal.supplier_submission_menu', 'ir.actions.act_window', 'jakh_portal.supplier_submission_action'),
+        ('jakh_portal.supplier_remittance_menu', 'ir.actions.act_window', 'jakh_portal.supplier_remittance_action'),
+    ),
+}

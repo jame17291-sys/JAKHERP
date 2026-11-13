@@ -1,3 +1,16 @@
+## R28 saved comparison reviewed — 13 November 2026, not deployed
+
+Owner evidence confirms the failed `public-r28-live-ac386edac69f` attempt never
+changed the live database and rolled back; no original menus were removed for
+38 users. Besides the five new actions, Contract administration's existing area
+heading became visible to seven users with a new supplier child. Its exact XML
+identity was independently read from native metadata. R28 now admits that one
+heading only alongside an exact approved supplier child for the same user who
+lacked the heading before. Existing headings/removals and every business shortcut
+remain subject to exact comparison. Native acceptance verifies the section tag,
+parameters and child parentage. R25 is running, 3.5 GB root free; no disk expansion.
+Read the combined R28 handover before retrying with the newly pinned transport.
+
 ## R28 isolated menu comparison correction — 13 November 2026, not deployed
 
 Owner-reported unit `jakh-combined-product-20261113T112751.service` archived and

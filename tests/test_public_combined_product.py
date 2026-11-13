@@ -21,6 +21,29 @@ import cleanup_combined_rehearsals as clean
 
 
 class CombinedProductRelease(unittest.TestCase):
+    def test_conditional_heading_needs_new_child_and_preserves_existing_heading(self):
+        heading, children = next(iter(C.CONDITIONAL_LANDINGS.items()))
+        self.assertEqual(set(C.CONDITIONAL_LANDINGS), {(
+            'jakh_portal.menu_area_contract_administration', 'ir.actions.client',
+            'jakh_portal.action_area_contract_administration')})
+        self.assertEqual(set(children), {
+            ('jakh_portal.supplier_submission_menu', 'ir.actions.act_window', 'jakh_portal.supplier_submission_action'),
+            ('jakh_portal.supplier_remittance_menu', 'ir.actions.act_window', 'jakh_portal.supplier_remittance_action')})
+        old = {'7': [['old.menu', 'ir.actions.client', 'old.action']], '8': [list(heading)]}
+        probe = {'policy_unchanged': True, 'rollback_verified': True, 'invalid_paths_before': 0}
+        def compare(new):
+            return release.compare_combined_scopes(base.compare_menu_scopes, old, old, new, probe)
+        good = {'7': old['7'] + [list(heading), list(children[0])], '8': old['8']}
+        self.assertEqual(compare(good), 0)
+        for bad in (
+            {'7': old['7'] + [list(heading)], '8': old['8']},
+            {**good, '8': []},
+            {**good, '8': [list(children[0])]},
+            {'7': good['7'] + [['another.heading', 'ir.actions.client', 'unknown.action']], '8': old['8']},
+        ):
+            with self.assertRaises(RuntimeError):
+                compare(bad)
+
     def test_numeric_native_menu_snapshot_becomes_exact_named_identity(self):
         class Rows:
             def __init__(self, model, ids):
