@@ -129,7 +129,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "233eadbad7e7748e3394dc1a95d9eb8f51e03d89e68a8327f0be24806a0e6b2d" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/interior_navigation.js" \
       "f95e02a88091983d4002d31d46ced19b2ac719c29069490b3db9d2d6a689681c" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/readability.scss" \
       "40457cf8ebaef04b5a3e0f3193b22249dbaabed52ab822e9f4f05709c05641a8" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/sidebar.js" \
-      "800e7fbca23e764aa3f20fc9c60db2cb34b00b383db35a16109c40b46019f737" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
+      "80b3ad23ba651d62413ba72d80b48a1cb88fb953a190f9f60e1bfeb690346e30" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
       "c167e2c0f1f8cdb0782166e4bff63583684b00b3b0856b5839a69277eb81e2b3" "$JAKH_FORM_TOOLS/addons/jakh_core/data/documentation/handbook.json" \
       "31af8763049b64f3a0acae2cb435cd6ec35fadb396f573a2cb7f307429438ac2" "$JAKH_FORM_TOOLS/addons/jakh_core/i18n/ar.po" \
       "d924d3e431e0930993a8cd1bd44e2fb89a0e586fde5acf2d27db432aea07b8c5" "$JAKH_FORM_TOOLS/addons/jakh_core/models/access_setup.py" \

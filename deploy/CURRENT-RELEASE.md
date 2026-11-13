@@ -1,3 +1,19 @@
+## R28 catalogue permission correction — 13 November 2026, not deployed
+
+The `e5e505b` owner-run attempt passed original data/menu preservation for 38
+users and primary forms, then failed isolated acceptance because an adapter's
+catalogue entry referenced a model outside the actor's native read rights.
+Sanitized diagnostic confirms R25 running, no live cutover, and 2,856,214,528 root
+bytes free. Core 20.0.2.29.0 now filters additional adapter entries with the same
+native model-read checks as ordinary entries; acceptance is not relaxed and
+roles are not expanded. The superseded `ac386edac69f` rehearsal's two disposable
+copies are separately allowlisted for archive/readback-before-delete, preserving
+the newer `09a6c4d3c6d5` evidence. The unchanged 3 GiB guard must pass before any
+new rehearsal. Local validation now passes 937 native tests, 11 final bilingual Data Centre role
+tests, 817 portable tests, 14 final release checks and the full assembled acceptance
+on a fresh empty bilingual customer database with every empty-record guard intact.
+Read the combined R28 handover for evidence and the next command.
+
 ## R28 saved comparison reviewed — 13 November 2026, not deployed
 
 Owner evidence confirms the failed `public-r28-live-ac386edac69f` attempt never

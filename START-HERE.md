@@ -107,6 +107,11 @@ existing shortcut is Contract administration's section heading; R28 now permits
 its appearance only with one of its two approved new supplier children, while
 preserving every original business action. R25 remains running, with 3.5 GB free.
 Use the next corrected pinned command after its validation, not either failed one.
+The subsequent `e5e505b` attempt passed menu preservation but stopped in isolated
+Data Centre acceptance. Core 20.0.2.29.0 now filters adapter entries by actual
+native model-read rights. Root had 2,856,214,528 bytes free; only the older failed
+R28 `ac386edac69f` disposable copies are added to verified archival recovery.
+The newer `09a6c4d3c6d5` evidence and live R25 remain protected. R28 is still pending.
 
 ## Permanent product decisions
 

@@ -1,5 +1,6 @@
 """Data Centre imports use native engines and actual user rights on synthetic data."""
 import io
+from unittest.mock import patch
 from openpyxl import load_workbook
 from odoo import Command
 from odoo.exceptions import AccessError, UserError
@@ -22,6 +23,20 @@ class TestDataCentre(TransactionCase):
     def job(self, user=None):
         return self.env['jakh.data.import.job'].with_user(user or self.manager).create({'group_key': 'cost_codes'})
 
+    def test_extension_workbooks_cannot_advertise_unreadable_models(self):
+        centre = self.env['jakh.data.centre'].with_user(self.reader)
+        self.assertFalse(self.env['ir.mail_server'].with_user(self.reader).has_access('read'))
+        entries = [
+            {'key': 'restricted-extension', 'engine': 'specialist', 'models': ['jakh.cost.code', 'ir.mail_server']},
+            {'key': 'readable-extension', 'engine': 'specialist', 'models': ['jakh.cost.code']},
+        ]
+        with patch.object(type(centre), '_additional_entries', return_value=entries):
+            catalogue = centre.catalogue()['entries']
+        self.assertNotIn('restricted-extension', {row['key'] for row in catalogue})
+        self.assertIn('readable-extension', {row['key'] for row in catalogue})
+        for row in catalogue:
+            self.assertTrue(all(self.env[name].with_user(self.reader).has_access('read') for name in row['models']))
+
     def filled(self, job, code='DC-01'):
         book = download(job)
         book['Cost codes'].append([None, code, 'Data centre concrete', None])
@@ -29,6 +44,11 @@ class TestDataCentre(TransactionCase):
         return book
 
     def test_permission_catalogue_and_no_portal_access(self):
+        for user in (self.manager, self.reader):
+            for lang in ('en_US', 'ar_001'):
+                scoped = self.env['jakh.data.centre'].with_user(user).with_context(lang=lang)
+                for row in scoped.catalogue()['entries']:
+                    self.assertTrue(all(scoped.env[name].has_access('read') for name in row['models']))
         centre = self.env['jakh.data.centre'].with_user(self.reader)
         entry = next(r for r in centre.catalogue()['entries'] if r['key'] == 'cost_codes')
         self.assertFalse(entry['can_import'])

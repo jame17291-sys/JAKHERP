@@ -154,8 +154,10 @@ class RetiredCleanup(unittest.TestCase):
             root = home / name
             root.mkdir(mode=0o700)
             state = {'source': source, 'committed': False, 'database_changed': False,
-                'original_stopped': False, 'rolled_back': True, 'parent_app': 'jakh-demo-r19-live',
-                'parent_image': clean.OLD_IMAGE, 'bucket': clean.BUCKET}
+                'original_stopped': False, 'rolled_back': True,
+                'parent_app': 'jakh-demo-r25-live' if name == 'public-r28-live-ac386edac69f' else 'jakh-demo-r19-live',
+                'parent_image': clean.LIVE_IMAGE if name == 'public-r28-live-ac386edac69f' else clean.OLD_IMAGE,
+                'bucket': clean.BUCKET}
             (root / 'state.private.json').write_text(json.dumps(state))
             (root / 'sandbox').mkdir()
             (root / 'sandbox/synthetic.txt').write_text('Synthetic disposable fixture')
@@ -200,6 +202,9 @@ class RetiredCleanup(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             home = Path(directory).resolve()
             copies = self.fixture(home)
+            latest = home / 'public-r28-live-09a6c4d3c6d5' / 'sandbox'
+            latest.mkdir(parents=True)
+            (latest / 'keep-synthetic-evidence').write_text('Retain the latest diagnostic copy')
             archived = []
             def archive(path, work, bucket):
                 self.assertTrue(all(copy.exists() for copy in copies))
@@ -211,10 +216,16 @@ class RetiredCleanup(unittest.TestCase):
                     patch.object(clean.H, 'archived_tree', side_effect=archive):
                 result = clean.cleanup(home)
             self.assertEqual(archived, copies)
-            self.assertEqual(len(result['removed_copies']), 3)
+            self.assertEqual(len(result['removed_copies']), len(clean.ATTEMPTS))
             self.assertTrue(all(not path.exists() for path in copies))
+            self.assertTrue((latest / 'keep-synthetic-evidence').exists())
             self.assertTrue(all((home / folder / 'state.private.json').exists() for folder in clean.ATTEMPTS))
             self.assertFalse(result['live_volumes_or_images_removed'])
+
+    def test_latest_failure_is_not_eligible_for_retirement(self):
+        self.assertNotIn('public-r28-live-09a6c4d3c6d5', clean.ATTEMPTS)
+        self.assertEqual(clean.ATTEMPTS['public-r28-live-ac386edac69f'],
+            'c7da55e1ea6955965ba98b15cc40cd520a54ca34')
 
     def test_new_reference_after_cloud_verification_retains_all_copies(self):
         with tempfile.TemporaryDirectory() as directory:

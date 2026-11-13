@@ -1,6 +1,6 @@
 {
   "stage": "combined-r28-local-verification",
-  "at_utc": "2026-11-13T11:17:26.651406+00:00",
+  "at_utc": "2026-11-13T17:50:25.253648+00:00",
   "hosted_deployment_completed": false,
   "accepted_parent": "jakh-demo-r25-live",
   "source_scope": {
@@ -10,12 +10,12 @@
     "exact_new_menu_triples": 5
   },
   "portable_suite": {
-    "passed": 809,
+    "passed": 817,
     "errors": 0,
-    "note": "Full suite plus final 10 targeted release/cleanup checks; final checks include one subsequently added wrong-parent refusal test."
+    "note": "Full portable suite after catalogue correction and checksum refresh; final 14 targeted release checks rerun after safe assertion label/hash update."
   },
   "final_release_cleanup_tests": {
-    "passed": 10,
+    "passed": 14,
     "errors": 0
   },
   "frontend": {
@@ -23,10 +23,12 @@
     "passed": 19
   },
   "native_suite": {
-    "tests": 936,
+    "tests": 937,
     "failures": 0,
     "errors": 0,
-    "marked_synthetic_target": true
+    "marked_synthetic_target": true,
+    "additional_final_data_centre_role_tests": 11,
+    "bilingual_actual_director_technical_catalogues": true
   },
   "assembled_acceptance": {
     "native_models_bilingual": 192,
@@ -37,10 +39,45 @@
     "new_menu_role_policies": 5,
     "versions_verified": 6,
     "rollback_only": true,
+    "fresh_empty_customer": true,
+    "all_empty_operational_table_guards_unchanged": true,
     "fixture_adaptations": [
-      "Native import namespace and repository paths",
-      "Existing synthetic sample records allowed; hosted upgrade still requires new tables empty"
-    ]
+      "Native import namespace and repository source paths only"
+    ],
+    "result": {
+      "combined_product": {
+        "automatic_external_grants": false,
+        "browser_acceptance_completed": false,
+        "business_records_seeded": false,
+        "business_writes_tested": false,
+        "conditional_supplier_section_verified": true,
+        "existing_user_bilingual_catalogues": 2,
+        "external_implementation_access_denied": true,
+        "new_menu_policies_checked": 3,
+        "new_operational_models_compiled": 4,
+        "versions_verified": 6
+      },
+      "interior": {
+        "browser_acceptance_completed": false,
+        "business_writes_tested": false,
+        "client_and_server_actions_inventoried_not_executed": 46,
+        "controls_and_modifiers_retained": true,
+        "interior_forms_compiled": 18,
+        "native_jakh_models_compiled_bilingually": 192,
+        "native_rtl_asset_transform_verified": true,
+        "visible_window_actions_compiled_bilingually": 404
+      },
+      "material_lifecycle": {
+        "browser_acceptance_completed": false,
+        "budget_or_stock_writes": false,
+        "internal_users_checked": 1,
+        "material_records_seeded": false,
+        "new_models_compiled_bilingually": 5,
+        "quantity_cards_and_exception_alerts": true,
+        "role_scoped_new_menu_actions": 2,
+        "visibility_fix_included": true
+      }
+    }
   },
   "host_capacity_observed": {
     "free_bytes": 2488983552,
@@ -114,5 +151,22 @@
     "portable_tests_passed": 813,
     "targeted_tests_passed": 13,
     "hosted_rehearsal_and_deployment_after_correction_completed": false
+  },
+  "latest_catalogue_correction": {
+    "failed_source": "e5e505bb742188aeb7b08e61387c6de7c17bc691",
+    "failed_attempt": "public-r28-live-09a6c4d3c6d5",
+    "error": "AssertionError at per-user advertised model-read invariant",
+    "core_version": "20.0.2.29.0",
+    "native_permissions_expanded": false,
+    "acceptance_assertions_weakened": false,
+    "rehearsal_recovery_added": "public-r28-live-ac386edac69f",
+    "latest_failure_retained": true,
+    "archive_readback_required_before_removal": true,
+    "free_space_guard_bytes": 3221225472,
+    "boot_disk_gb": 30,
+    "capacity_resize_performed": false,
+    "latest_owner_free_bytes": 2856214528,
+    "local_test_shortcut_rejected": true,
+    "safe_replacement": "Fresh synthetic customer B, native Arabic reference install, complete assembled acceptance with all empty-state guards intact"
   }
 }

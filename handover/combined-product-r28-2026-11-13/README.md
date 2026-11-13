@@ -4,6 +4,38 @@ Prepared for the owner's 13 November request to take all pending product work li
 **Not deployed until an owner-run receipt and hosted acceptance arrive.** Direct
 agent SSH remains blocked by prior automatic approval review; do not bypass it.
 
+## Catalogue permission correction after broad acceptance failure
+
+Owner attempt `e5e505bb742188aeb7b08e61387c6de7c17bc691`, unit
+`jakh-combined-product-20261113T154418.service`, stopped during isolated broad
+acceptance after original business/menu preservation and primary forms passed.
+Receipt directory: `public-r28-live-09a6c4d3c6d5`. The sanitized saved-log diagnostic
+identified generated script line 270: every advertised catalogue dataset must be
+readable by the actor. R25 was confirmed running; root free bytes were 2,856,214,528.
+No live R28 cutover occurred.
+
+Shared core **20.0.2.29.0** applies native model-read filtering to adapter-provided
+entries before they are advertised or counted as covered. Module/guided entries
+already did this; a director-only adapter (such as the complete setup workbook)
+can reference HR/system datasets outside a particular director's actual rights.
+Roles and model access are not broadened, and the acceptance assertion is retained.
+Readable module/guided paths remain available. Fresh customer installations use
+this same shared correction. Native tests cover both actual director/technical
+catalogues in EN/AR and an extension trying to advertise an unreadable native model.
+
+Capacity recovery additionally admits only the superseded failed
+`public-r28-live-ac386edac69f` sandbox/preflight copies, with exact source
+`c7da55e1ea6955965ba98b15cc40cd520a54ca34`, R25 parent identity and owner-observed
+failed/rolled-back state. As before, every archive must pass cloud readback, all
+running/stopped container references and signatures must be rechecked, and only
+the two disposable subdirectories may be removed. Its logs/controls and the newer
+`09a6c4d3c6d5` failure/evidence remain intact. The 3 GiB guard is unchanged and the
+30 GB boot disk is not resized. No blanket image, volume, release or cache prune.
+
+Transport checksum pins are refreshed for the changed core manifest; historical
+pinned Git commits are immutable. Earlier R23–R27 or failed R28 commands remain
+unsuitable for deploying this full product and must not be rerun.
+
 ## Saved comparison reviewed: conditional existing section
 
 The owner's saved comparison for `public-r28-live-ac386edac69f` confirms 38
@@ -143,13 +175,17 @@ before calling R28 accepted. Preserve R25 rollback until those checks pass.
 
 ## Local verification
 
-`verification.json` records 936 native tests with zero failures/errors, 19 passing
-frontend scripts, 809 passing portable tests and the final 10 targeted release/
-cleanup checks. The entire assembled acceptance script also passed on the marked
-synthetic target: 192 native models and 404 visible window actions compiled in
-EN/AR, native RTL assets verified, five material models, four new import/supplier
-models, six versions and all five new menu policies checked. Local path/import
-names were adapted for upstream native staging, and its existing synthetic sample
-records were retained. The hosted script keeps its empty-new-table requirements.
-Linux image build, real R25 upgrade and hosted browser acceptance are still host
-gates, not claimed as completed local evidence. The synthetic PG cluster was stopped.
+The latest correction passed 937 native tests with zero failures/errors, followed
+by all 11 Data Centre tests including actual director/technical EN/AR catalogue
+checks. The portable suite passed 817 tests and the final release/cleanup suite
+passed 14. Existing frontend evidence covers 19 scripts; the Data Centre frontend
+regression was rerun after this backend-only correction.
+
+Fresh empty-customer assembled acceptance passed: 192 native models and 404
+visible window actions compiled in EN/AR, RTL verified, all nine new operational
+tables empty and six versions verified. Its result is recorded in
+`verification.json`. Earlier assembled runs used a populated synthetic fixture
+with empty-state adaptations; those runs are historical and are not the current
+empty-customer acceptance evidence. No hosted acceptance guard is removed.
+Linux image build, the exact retained R25 upgrade, matched backup/restore and
+hosted browser acceptance remain host gates.

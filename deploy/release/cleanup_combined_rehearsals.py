@@ -1,4 +1,4 @@
-"""Archive exact failed R21/R22/R23 disposable copies before combined R28.
+"""Archive exact superseded failed rehearsal copies before combined R28.
 
 Owner inventory on 13 November proved six ordinary unreferenced copies (~2.21
 GiB). Re-prove all identities/references now, cloud-readback all archives before
@@ -19,6 +19,9 @@ ATTEMPTS = {
     'public-r21-live-0d480002286d': '9b381d5f3f9b9ddf4f07b35f7e23991db195faab',
     'public-r22-live-b2d28c152157': '8fc10b686beb309e5ca7504f0efc4e5e76bf049a',
     'public-r23-live-085b6f24fe7d': 'c141f95c5c5411531154c5d2acc838c8a630b26c',
+    # Owner-reviewed preflight failure: committed/database_changed/original_stopped
+    # false, rolled_back true. Keep the newer 09a6c4d3c6d5 acceptance failure intact.
+    'public-r28-live-ac386edac69f': 'c7da55e1ea6955965ba98b15cc40cd520a54ca34',
 }
 OLD_IMAGE = 'sha256:68a508aaa469b616a831fa574e37774cf968016e736a6dd9a039695a1461440a'
 LIVE_IMAGE = 'sha256:8378898b332644e81665981cfc16156c08516dd0610697f2847a62fe2fb5d408'
@@ -29,9 +32,12 @@ def verify_state(root, source):
     if root.is_symlink() or root.resolve() != root or not root.is_dir() or root.stat().st_mode & 0o077:
         raise RuntimeError('Exact private failed attempt directory required')
     state = json.loads((root / 'state.private.json').read_text())
+    if ATTEMPTS.get(root.name) != source:
+        raise RuntimeError('Only the exact retired attempt allowlist is eligible')
+    parent_app, parent_image = ('jakh-demo-r25-live', LIVE_IMAGE) if root.name == 'public-r28-live-ac386edac69f' else ('jakh-demo-r19-live', OLD_IMAGE)
     expected = {'source': source, 'committed': False, 'database_changed': False,
-        'original_stopped': False, 'rolled_back': True, 'parent_app': 'jakh-demo-r19-live',
-        'parent_image': OLD_IMAGE, 'bucket': BUCKET}
+        'original_stopped': False, 'rolled_back': True, 'parent_app': parent_app,
+        'parent_image': parent_image, 'bucket': BUCKET}
     if any(state.get(key) != value for key, value in expected.items()):
         raise RuntimeError('Failed attempt identity/recovery differs; nothing removed')
 

@@ -42,7 +42,12 @@ class DataCentre(models.AbstractModel):
                 'dependencies': list(dict.fromkeys(self.env['ir.model']._get(column.relation).name for _, _, columns in sheets for column in columns
                                                   if column.relation and not column.info)),
                 'identity': self.env._('Use JAKH ID for updates, or the documented code keys. Leave them blank only for new records.')})
-        extra = self._additional_entries()
+        # Adapters can describe multi-model workbooks (including initial setup).
+        # Apply the same native read boundary as module/guided entries before
+        # advertising them or marking their models as covered. A director's
+        # title alone does not grant HR, system or other model access.
+        extra = [entry for entry in self._additional_entries()
+                 if all(name in self.env and self.env[name].has_access('read') for name in entry['models'])]
         covered = {name for item in ready + extra for name in item['models']}
         paths = []
         for name, reason in {**PLANNED, **OTHER_IMPORTERS, **EXCLUDED}.items():

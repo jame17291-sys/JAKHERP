@@ -7,7 +7,7 @@ catalogue/native view access using their actual company scope.
 from jakh_erp import api
 from jakh_erp.exceptions import AccessError
 
-PRODUCT_VERSIONS = {'jakh_core': '20.0.2.28.0', 'jakh_mcp': '20.0.1.1.0',
+PRODUCT_VERSIONS = {'jakh_core': '20.0.2.29.0', 'jakh_mcp': '20.0.1.1.0',
     'jakh_migration': '20.0.1.2.0', 'jakh_portal': '20.0.3.0.0',
     'jakh_operations': '20.0.6.24.0', 'jakh_branding': '20.0.1.17.0'}
 NEW_MODELS = ('jakh.data.import.job', 'jakh.supplier.submission',
@@ -55,7 +55,7 @@ def verify_combined(env, require_empty=True):
             entries = scoped['jakh.data.centre'].with_context(lang=lang).catalogue()['entries']
             assert len(entries) == len({(row['engine'], row['key']) for row in entries})
             for row in entries:
-                assert all(scoped[name].has_access('read') for name in row['models'])
+                assert all(scoped[name].has_access('read') for name in row['models']), 'Catalogue advertises an unreadable model'
                 if row['can_import'] and row['engine'] == 'module':
                     assert all(scoped[name].has_access('create') for name in row['models'])
             catalogues += 1

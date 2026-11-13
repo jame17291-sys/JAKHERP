@@ -3,7 +3,7 @@
 This inventory is deliberately explicit: additions and menu exceptions must be
 reviewed individually. It does not authorize granting existing external contacts.
 """
-VERSION_CHANGES = {'jakh_branding': '20.0.1.17.0', 'jakh_core': '20.0.2.28.0',
+VERSION_CHANGES = {'jakh_branding': '20.0.1.17.0', 'jakh_core': '20.0.2.29.0',
     'jakh_operations': '20.0.6.24.0', 'jakh_portal': '20.0.3.0.0',
     'jakh_migration': '20.0.1.2.0', 'jakh_mcp': '20.0.1.1.0'}
 FILES = (
