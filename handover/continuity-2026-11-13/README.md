@@ -21,3 +21,9 @@ Begin with [START-HERE](../../START-HERE.md), not an old deployment command.
 readback hashes. These assets are not fetched by a normal clone. Source publication does
 not back up GitHub account recovery methods, cloud identities, server secrets or live data.
 Private backup ciphertext and key remain outside Git; owner is handling upload separately.
+
+After publication, a second clean checkout was cloned directly from GitHub at
+`23dcbdd0d007e5da2506253e86d83c59dd07903b`. All 1,733 tracked files passed
+the publication guard; Git integrity, archived-evidence hashes and both recovery
+helper tests passed. This fresh-source check is independent of the old workspace
+layout; it does not claim a new hosted build or current live-data restore.

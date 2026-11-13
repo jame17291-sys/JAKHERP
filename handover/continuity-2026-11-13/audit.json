@@ -25,5 +25,15 @@
     "existing_output_preserved": true
   },
   "private_recovery_archive_uploaded_off_laptop_verified": false,
-  "source_publication_is_not_deployment": true
+  "source_publication_is_not_deployment": true,
+  "fresh_published_checkout": {
+    "source_commit": "23dcbdd0d007e5da2506253e86d83c59dd07903b",
+    "cloned_directly_from_github": true,
+    "clean": true,
+    "tracked_files": 1733,
+    "publication_guard_passed": true,
+    "git_fsck_passed": true,
+    "evidence_checksums_passed": true,
+    "recovery_helper_tests_passed": 2
+  }
 }
