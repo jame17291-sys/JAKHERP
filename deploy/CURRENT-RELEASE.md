@@ -1,3 +1,13 @@
+## R28 transport startup correction — 13 November 2026, not deployed
+
+The owner's `5fddb1c` attempt exited during Python configuration in 500 ms,
+before cleanup/deployment, because the archive omitted the material verification
+script. The corrected transport includes its checksum-pinned file. A regression
+extracting the actual archive and starting the controller reproduced the error
+before the fix and passes afterward. All 11 targeted release/cleanup tests pass.
+Application files and recovery gates did not change; R25 remains live. Do not
+rerun the old `5fddb1c` command. See the combined R28 handover for details.
+
 ## Combined R28 preparation — 13 November 2026, not deployed
 
 The owner reconfirmed exact R25 running, no active deployment, a 30 GB boot disk

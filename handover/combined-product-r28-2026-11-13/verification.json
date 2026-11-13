@@ -54,5 +54,21 @@
   "limitations": [
     "Linux image build and matched R25 rehearsal are owner-run host gates, not local Docker evidence.",
     "Hosted browser acceptance remains required after deployment; no guarantee of zero future errors."
-  ]
+  ],
+  "transport_correction": {
+    "at_utc": "2026-11-13T11:23:39.115243+00:00",
+    "initial_attempt_source": "5fddb1c7003713b2f93020607aeaf5f48e634190",
+    "initial_unit": "jakh-combined-product-20261113T112043.service",
+    "initial_error": "FileNotFoundError: scripts/verify_material_lifecycle_forms.py",
+    "initial_failure_before_cleanup_or_deployment": true,
+    "exact_extracted_bundle_regression_reproduced_before_fix": true,
+    "exact_extracted_bundle_startup_passed_after_fix": true,
+    "application_or_recovery_gates_changed": false,
+    "targeted_tests_passed": 11,
+    "full_portable_suite": {
+      "passed": 811,
+      "failures": 0,
+      "errors": 0
+    }
+  }
 }

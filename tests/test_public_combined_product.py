@@ -1,10 +1,12 @@
 """Combined transport completeness, additive scope and archive-before-delete gates."""
 import hashlib
+import io
 import json
 from pathlib import Path
 import re
 import subprocess
 import sys
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -18,6 +20,22 @@ import cleanup_combined_rehearsals as clean
 
 
 class CombinedProductRelease(unittest.TestCase):
+    def test_controller_starts_from_actual_extracted_transport_without_checkout(self):
+        script = (ROOT / 'deploy/release/run_public_combined_product.sh').read_text()
+        paths = re.findall(r'^  ((?:addons|deploy|scripts)/[^\s]+)', script, re.M)
+        archive = subprocess.check_output(['git', 'archive', 'HEAD', *paths], cwd=ROOT)
+        with tempfile.TemporaryDirectory() as directory:
+            extracted = Path(directory).resolve()
+            with tarfile.open(fileobj=io.BytesIO(archive)) as source:
+                source.extractall(extracted, filter='data')
+            # --help configures the complete controller before argparse exits;
+            # it must work without files outside the transported directory.
+            run = subprocess.run([sys.executable, '-B', str(extracted /
+                'deploy/release/update_public_combined_product.py'), '--help'],
+                cwd=extracted, capture_output=True, text=True)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn('--source', run.stdout)
+
     def test_failed_parent_never_runs_cleanup(self):
         with patch.object(release.retired, 'cleanup') as cleanup:
             def refused(home):

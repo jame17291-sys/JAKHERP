@@ -4,6 +4,19 @@ Prepared for the owner's 13 November request to take all pending product work li
 **Not deployed until an owner-run receipt and hosted acceptance arrive.** Direct
 agent SSH remains blocked by prior automatic approval review; do not bypass it.
 
+## Initial owner attempt and transport correction
+
+Owner execution of `5fddb1c7003713b2f93020607aeaf5f48e634190` failed in 500 ms
+at `configure()` because the bundle omitted `scripts/verify_material_lifecycle_forms.py`.
+Unit `jakh-combined-product-20261113T112043.service` exited with status 1 before
+`U.main()`, parent preparation, cleanup, image build or service/database changes.
+Do not rerun that original command. The corrected transport includes the script
+and its exact checksum. A new regression extracts the actual `git archive`
+payload into a temporary directory and starts the controller with `--help`,
+without using the original checkout. It reproduced the missing file before the
+fix and passed afterward; all 11 combined release/cleanup tests pass. Application
+code, schema, permissions and all release/recovery gates are unchanged.
+
 ## Scope
 
 `deploy/release/combined_product_candidate.py` lists all 53 operational files

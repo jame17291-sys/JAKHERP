@@ -92,6 +92,10 @@ It includes all four pending areas above and archives only the six proven unused
 failed rehearsal copies before the unchanged capacity guard. The owner reconfirmed
 R25 and 2.4 GB free on 13 November; no GCP capacity increase has been made.
 This preparation is not a hosted deployment receipt.
+The first owner attempt (`5fddb1c`) stopped during configuration before cleanup
+because a verification script was missing from the bundle. Its transport is now
+corrected and tested from an extracted archive. Use the corrected pinned R28
+command; do not rerun the old one. Application code and guards are unchanged.
 
 ## Permanent product decisions
 

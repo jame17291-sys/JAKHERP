@@ -154,7 +154,8 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   deploy/release/verify_public_r19_candidate.py \
   scripts/complete_demo_showcase.py \
   scripts/verify_combined_product.py \
-  scripts/verify_interior_forms.py > "$JAKH_FORM_BUNDLE"
+  scripts/verify_interior_forms.py \
+  scripts/verify_material_lifecycle_forms.py > "$JAKH_FORM_BUNDLE"
 gcloud compute ssh jame17291@instance-20261015-185136 \
   --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 \
   --command '
@@ -309,6 +310,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "17c2ae4e759a6924588c900c1fa1b852a2fc2450af31c52110cf1d77e2727626" "$JAKH_FORM_TOOLS/scripts/complete_demo_showcase.py" \
       "74876093306aaa1249d4bb050d7eedbe0e9ab6ce969d03c8a971aa79e9c069c6" "$JAKH_FORM_TOOLS/scripts/verify_combined_product.py" \
       "4338d038bcf358360feda5bca9ffac5c79755101b3803fa661798a18825a5c7b" "$JAKH_FORM_TOOLS/scripts/verify_interior_forms.py" \
+      "ef7a0c46dcb56b16b48144edf7056072b4e38291b468de7ebfb6f553eb5e9c00" "$JAKH_FORM_TOOLS/scripts/verify_material_lifecycle_forms.py" \
       | sha256sum --check -
     echo "Combined product update tools: $JAKH_FORM_TOOLS"
     JAKH_FORM_UNIT="jakh-combined-product-$(date -u +%Y%m%dT%H%M%S)"
