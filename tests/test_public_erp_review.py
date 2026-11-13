@@ -2,6 +2,7 @@
 import ast
 import importlib.util
 import hashlib
+from historical_transport import source_bytes
 import json
 import os
 from pathlib import Path
@@ -178,11 +179,17 @@ print('Native addon translation and actual bilingual acceptance loop passed')
         self.assertEqual(set(archived), {path for _, path in pins})
         self.assertTrue(set(M.FILES).issubset(archived))
         for digest, name in pins:
-            self.assertEqual(digest, hashlib.sha256((ROOT / name).read_bytes()).hexdigest(), name)
+            self.assertEqual(digest, hashlib.sha256(source_bytes(name)).hexdigest(), name)
         start = script.index('    printf "%s  %s\\n"')
         end = script.index('| sha256sum --check -', start) + len('| sha256sum --check -')
-        result = subprocess.run(['bash', '-euo', 'pipefail', '-c', script[start:end]],
-                                env={**os.environ, 'JAKH_FORM_TOOLS': str(ROOT)}, capture_output=True, text=True)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for _, name in pins:
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source_bytes(name))
+            result = subprocess.run(['bash', '-euo', 'pipefail', '-c', script[start:end]],
+                                    env={**os.environ, 'JAKH_FORM_TOOLS': str(root)}, capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertEqual(len(result.stdout.splitlines()), len(pins))
         self.assertIn('/usr/bin/python3 -B "$JAKH_FORM_TOOLS/deploy/release/update_public_erp_review.py"', script)

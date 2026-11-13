@@ -1,3 +1,33 @@
+## R29 browser audit — 14 November 2026 Dubai / 13 November UTC, source tested; rollout pending
+
+The owner supplied the successful exact R28 receipt (source `36e156ac`, image
+`sha256:a77ef04db8d2d213de18e7a511ec941d0f7265247b1e6f4dcb5ea0ad6583f9e5`,
+receipt `public-r28-live-d58d8dc10816`). R28 is live; earlier “not deployed” entries
+below describe superseded attempts. A broad live sweep recorded 441 checks,
+including 78 report-entry buttons, 33 accounting leaf screens, ten workbook
+preparation routes and Arabic/RTL. Nineteen entries failed from two shared causes:
+missing WBS on the native timesheet SQL analysis model and blank AI selections
+blocking Settings initial loading. Both are corrected in shared addons, with
+19 actual isolated-browser rechecks passing. R29 is **not yet deployed**.
+
+940 native tests pass after a full rerun of one transient HTTP connection reset;
+826 portable tests pass with native source, actual RTL compiler and zero skips.
+Frontend regressions and the assembled R29 acceptance pass on populated and
+empty enrolled synthetic targets. The new guard checks inherited search fields,
+object/action bindings, Settings defaults and a real WBS SQL read. The enrolled
+customer retains its owner and zero sample records across 30 business models;
+this is not a newly built customer-container provisioning certificate.
+
+At 19:42:09 UTC the owner observed the tunnel active, services freshly restarted,
+a 38G filesystem and 13G available. The transient Cloudflare 1033 then cleared and
+accounting testing resumed. No R29 cleanup/resize is included; the 3 GiB guard
+remains. Use the checksum-pinned `run_public_browser_review.sh` from its reviewed
+full commit. It retains exact-parent recovery, no menu scope exceptions or grant
+changes, no enrichment, original data/Designer and added R28 material/portal/import
+history preservation, PDFs, performance and verified backup/reset restore gates.
+Hosted rechecks follow the owner-run cutover. Do not claim all transaction states
+or zero future failures. [Evidence and continuation](../handover/browser-review-r29-2026-11-14/README.md).
+
 ## R28 catalogue permission correction — 13 November 2026, not deployed
 
 The `e5e505b` owner-run attempt passed original data/menu preservation for 38

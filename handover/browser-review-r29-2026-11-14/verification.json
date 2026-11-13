@@ -1,0 +1,60 @@
+{
+  "stage": "r29-browser-review-source-acceptance",
+  "hosted_parent": {
+    "release": "jakh-demo-20261113-r28",
+    "source": "36e156ac9feb4495b92d63942079be89209be8a5",
+    "image": "sha256:a77ef04db8d2d213de18e7a511ec941d0f7265247b1e6f4dcb5ea0ad6583f9e5",
+    "receipt_directory": "public-r28-live-d58d8dc10816",
+    "owner_receipt_passed": true
+  },
+  "live_checks": 441,
+  "live_check_scopes": {
+    "Project notebook": 7,
+    "Project workflow": 8,
+    "Live menu": 378,
+    "Finance menu": 33,
+    "Workbook preparation": 10,
+    "Language": 1,
+    "Data Centre catalogue": 4
+  },
+  "r28_failing_entry_points": 19,
+  "root_causes": 2,
+  "isolated_browser_rechecks_passed": 19,
+  "native_tests": {
+    "passed": 940,
+    "failures": 0,
+    "errors": 0
+  },
+  "portable_tests": {
+    "passed": 826,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "native_binding_inventory": {
+    "compiled_en_ar_views": 2064,
+    "unique_button_bindings": 919,
+    "owner_visible_window_actions": 404
+  },
+  "customer_data_audit": {
+    "models_checked": 30,
+    "sample_business_records": 0,
+    "existing_enrolled_owner_preserved": true,
+    "fresh_image_provisioning_test": false
+  },
+  "host_browser_acceptance_complete": false,
+  "r29_deployed": false,
+  "remaining": [
+    "Owner-run R29 matched-copy rehearsal and cutover",
+    "Hosted recheck of 19 corrected routes after cutover",
+    "Full transactional/state/role matrix is not exhaustive; arbitrary posting/approval/payment actions were not clicked live",
+    "Kiosk and attendance onboarding excluded from live write execution"
+  ],
+  "latest_owner_host_observation": {
+    "at_utc": "2026-11-13T19:42:09Z",
+    "filesystem_total": "38G",
+    "available": "13G",
+    "cloudflared": "active/running",
+    "containers": "R28 and shared services freshly restarted"
+  }
+}

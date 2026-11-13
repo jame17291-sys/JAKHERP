@@ -62,6 +62,31 @@ class ReviewFlowCase(AiCase):
 
 @tagged('post_install', '-at_install', 'jakh')
 class TestAiReviewFlow(ReviewFlowCase):
+    def test_blank_ai_choices_do_not_break_settings_or_enable_ai(self):
+        for key in (A.PROVIDER, A.MODEL, A.GEO):
+            self.parameters.set_str(key, '')
+        settings = self.env['res.config.settings'].with_user(self.admin)
+        names = ['jakh_ai_provider', 'jakh_ai_model', 'jakh_ai_inference_geo']
+        values = settings.default_get(names)
+        self.assertEqual(values['jakh_ai_provider'], 'off')
+        self.assertEqual(values['jakh_ai_model'], A.DEFAULTS[A.MODEL])
+        self.assertEqual(values['jakh_ai_inference_geo'], 'global')
+        record = settings.new({name: values[name] for name in names})
+        self.assertEqual(record.jakh_ai_provider, 'off')
+        for key in (A.PROVIDER, A.MODEL, A.GEO):
+            self.assertEqual(self.parameters.get_str(key), '',
+                             'Opening Settings must not rewrite stored configuration')
+
+    def test_valid_ai_settings_choices_are_retained(self):
+        choices = {A.PROVIDER: 'anthropic', A.MODEL: 'claude-sonnet-5-5', A.GEO: 'us'}
+        for key, value in choices.items():
+            self.parameters.set_str(key, value)
+        settings = self.env['res.config.settings'].with_user(self.admin)
+        values = settings.default_get(['jakh_ai_provider', 'jakh_ai_model', 'jakh_ai_inference_geo'])
+        self.assertEqual(values['jakh_ai_provider'], choices[A.PROVIDER])
+        self.assertEqual(values['jakh_ai_model'], choices[A.MODEL])
+        self.assertEqual(values['jakh_ai_inference_geo'], choices[A.GEO])
+
     # ------------------------------------------------------------ no writes
 
     def test_request_review_writes_no_business_data(self):

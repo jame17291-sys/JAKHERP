@@ -1,0 +1,135 @@
+[
+  {
+    "scope": "Isolated browser correction",
+    "area": "Reports",
+    "name": "Open Timesheets by Project",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Sales & tenders",
+    "name": "Settings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Sales & tenders",
+    "name": "Settings",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Projects",
+    "name": "Settings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Projects",
+    "name": "By Employee",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Projects",
+    "name": "By Project",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Projects",
+    "name": "By Task",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Projects",
+    "name": "By Billing Type",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Projects",
+    "name": "Configuration",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Procurement",
+    "name": "Settings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Stores & Inventory",
+    "name": "Settings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Plant & Equipment",
+    "name": "Settings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Plant & Equipment",
+    "name": "Settings",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "People & HR",
+    "name": "Settings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "People & HR",
+    "name": "Settings",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "People & HR",
+    "name": "Settings",
+    "index": 2,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Productivity",
+    "name": "Settings",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Settings & Administration",
+    "name": "General Settings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Isolated browser correction",
+    "area": "Finance & Accounting",
+    "name": "Settings",
+    "index": 0,
+    "error": false
+  }
+]

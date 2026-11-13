@@ -1,5 +1,6 @@
 """Combined transport completeness, additive scope and archive-before-delete gates."""
 import hashlib
+from historical_transport import source_bytes
 import io
 import json
 from pathlib import Path
@@ -97,7 +98,7 @@ class CombinedProductRelease(unittest.TestCase):
 
     def test_all_operational_differences_from_exact_r25_are_shipped(self):
         output = subprocess.check_output(['git', 'diff', '--name-status',
-            '907265e1b1f37f6ab0d7122ccca6fd403b498ffb', '--', 'addons'], cwd=ROOT, text=True)
+            '907265e1b1f37f6ab0d7122ccca6fd403b498ffb', '36e156ac9feb4495b92d63942079be89209be8a5', '--', 'addons'], cwd=ROOT, text=True)
         rows = [line.split('\t') for line in output.splitlines() if '/tests/' not in line]
         self.assertEqual(set(C.FILES), {r[1] for r in rows})
         self.assertEqual(set(C.NEW_FILES), {r[1] for r in rows if r[0] == 'A'})
@@ -143,7 +144,7 @@ compile(u.AFTER_UPGRADE_CHECK,'<r28>','exec')
         self.assertEqual(set(paths), {path for _, path in pairs})
         self.assertEqual(len(paths), len(pairs))
         for sha, path in pairs:
-            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), sha, path)
+            self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(), sha, path)
         self.assertIn('update_public_combined_product.py"', script)
         self.assertEqual(subprocess.run(['bash', '-n'], input=script, text=True).returncode, 0)
 

@@ -1,5 +1,6 @@
 """Exact additive release contract; unknown action changes must still stop rollout."""
 import hashlib
+from historical_transport import source_bytes
 from pathlib import Path
 import re
 import subprocess
@@ -79,7 +80,7 @@ compile(u.AFTER_UPGRADE_CHECK,'<r27>','exec')
         pairs=re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^\"]+)"',script)
         self.assertEqual(set(archive),{p for _,p in pairs})
         self.assertEqual(len(pairs),len(set(archive)))
-        for sha,path in pairs:self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha,path)
+        for sha,path in pairs:self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(),sha,path)
         self.assertIn('$JAKH_FORM_TOOLS/deploy/release/update_public_material_lifecycle.py"',script)
         self.assertIn('jakh-material-lifecycle-',script)
         self.assertIn('StandardOutput=journal',script)

@@ -48,70 +48,42 @@ transfer. Use a new, explicitly marked synthetic target for native tests.
 
 ## Current source and live state are different
 
-The last owner-observed live public ERP is **R25**, not the latest `main`:
+The owner-confirmed public ERP is **R28**, deployed successfully on 13 November:
 
-- App `jakh-demo-r25-live`, source `907265e1b1f37f6ab0d7122ccca6fd403b498ffb`.
-- Image `sha256:8378898b332644e81665981cfc16156c08516dd0610697f2847a62fe2fb5d408`.
-- Completed receipt: `public-r25-live-fa9dde4515a2`; tracked receipt at
-  `handover/interior-r25-2026-11-11/hosted-r25-receipt.json`.
-- Latest owner storage inventory: **2.5 GB free / 92% used** on a 29 GB disk.
-  The 3 GiB recovery guard is not satisfied. Re-observe before any operation.
+- App `jakh-demo-r28-live`, source `36e156ac9feb4495b92d63942079be89209be8a5`.
+- Image `sha256:a77ef04db8d2d213de18e7a511ec941d0f7265247b1e6f4dcb5ea0ad6583f9e5`.
+- Completed receipt `public-r28-live-d58d8dc10816`; owner reported passed guards,
+  preserved original data/menus for 38 internal users, PDFs, backup/reset restores
+  and retained rollback. Browser acceptance was explicitly incomplete.
+- R28 includes shared table visibility, budget/material lifecycle, supplier and
+  consultant workflows, and Implementation & Data Centre. Older pending-release
+  descriptions below other historical headings are superseded by this observation.
+- At 19:42:09 UTC the owner observed a 38G filesystem with 13G free, active
+  cloudflared and freshly restarted services after a transient Cloudflare 1033.
+  The cause of that restart was not established. No R29 cleanup/resize is planned.
 
-Read `deploy/CURRENT-RELEASE.md` newest dated entries first. Older headings are
-historical, even when they say “current” or “awaiting publication.” Nothing in this
-handover performs a cutover. Website/OPS/DB/PDF dependencies must be preserved.
+**R29 is tested source awaiting owner-run rollout and hosted rechecks.** Its
+[handover and audit](handover/browser-review-r29-2026-11-14/README.md) include 441
+recorded live checks, two shared defects affecting 19 live entry points, and 19
+passing browser rechecks in the corrected isolated customer. The fixes add the
+missing WBS dimension to native timesheet analytics and make blank stored AI
+choices safe to load in Settings without enabling AI or changing configuration.
 
-Pending source already on `main`:
+R29 uses `deploy/release/run_public_browser_review.sh` from its full published
+commit, targeting the exact accepted R28. It overlays only four application files,
+keeps all recovery/preservation/RTL/PDF/performance/backup gates and preserves
+R28's now-existing material, portal and import histories. No demo reseeding or
+external grant backfill. Do not use earlier R23–R28 commands against current main.
+The correction has 940 native tests, 826 portable tests (no skips), frontend
+regressions, assembled acceptance on two synthetic targets and actual browser
+rechecks. None of these is a live R29 deployment receipt or exhaustive all-state
+transaction certification. Kiosk/onboarding and arbitrary consequential live
+posting/payment controls were not executed.
 
-1. Table wrapping/visibility correction: `a1a76219e11dbf47fba43cb00698c4c3f9b772a8`.
-2. Budget evidence, material approval, receipt quality and lot/serial installation:
-   `439d1b0ec1b4b8b989d16e0428aba9c8524b9b4a`; read the material lifecycle and R27 handovers.
-3. External supplier/consultant workflows and unified revocation:
-   `3f99c82a64081d90304908400059f177742ccdd3`; read `handover/external-portals-2026-11-12/`.
-   Existing external project/contact grants require explicit review; no automatic
-   grant backfill was added.
-4. Shared Implementation & Data Centre, Excel/MCP history and row corrections:
-   `10a515a98e5e408d74353962cc66a6c82eeb7e51`; read `handover/data-centre-2026-11-13/`.
-   The full-owner catalogue has 10 ready workbook entries, 4 specialist routes,
-   74 guided datasets and 82 controlled/generated paths. These are not all complete
-   Excel templates. The UI labels the distinction.
-
-**Next release requires a new guarded exact-parent transport including all pending
-files. Old R23–R27 commands cannot deploy the full current product.** Recover space
-only after reference checks, archival and cloud readback; do not blindly prune
-rollback images, PDF images, database volumes or release directories. Rehearse on
-an isolated matched copy, preserve original data/users/customisations, check EN/AR
-and role journeys, PDFs, performance, backup/reset restore and rollback, then obtain
-fresh hosted browser evidence. A successful source test is not deployment evidence.
-Direct agent SSH was rejected by automatic approval review in the prior session;
-owner-run Cloud Shell execution was used. Do not bypass that restriction.
-
-The new combined R28 transport is being verified in
-[`handover/combined-product-r28-2026-11-13/`](handover/combined-product-r28-2026-11-13/).
-It includes all four pending areas above and archives only the six proven unused
-failed rehearsal copies before the unchanged capacity guard. The owner reconfirmed
-R25 and 2.4 GB free on 13 November; no GCP capacity increase has been made.
-This preparation is not a hosted deployment receipt.
-The first owner attempt (`5fddb1c`) stopped during configuration before cleanup
-because a verification script was missing from the bundle. Its transport is now
-corrected and tested from an extracted archive. Use the corrected pinned R28
-command; do not rerun the old one. Application code and guards are unchanged.
-The second attempt (`c7da55e`, unit ending `20261113T112751`) completed the
-cloud-verified retired-copy cleanup but stopped during isolated menu comparison,
-before live cutover. A numeric-ID versus XML-ID defect in that check is corrected
-and natively reproduced/tested. Review the saved host additions/removals before
-retrying; neither earlier R28 command is an accepted live release. See the combined
-handover's newest failure/correction section. Do not repeat cleanup manually.
-The owner subsequently confirmed no removed menus for all 38 users. The extra
-existing shortcut is Contract administration's section heading; R28 now permits
-its appearance only with one of its two approved new supplier children, while
-preserving every original business action. R25 remains running, with 3.5 GB free.
-Use the next corrected pinned command after its validation, not either failed one.
-The subsequent `e5e505b` attempt passed menu preservation but stopped in isolated
-Data Centre acceptance. Core 20.0.2.29.0 now filters adapter entries by actual
-native model-read rights. Root had 2,856,214,528 bytes free; only the older failed
-R28 `ac386edac69f` disposable copies are added to verified archival recovery.
-The newer `09a6c4d3c6d5` evidence and live R25 remain protected. R28 is still pending.
+Read `deploy/CURRENT-RELEASE.md` newest dated entries first. Direct agent SSH was
+blocked by automatic approval review; use owner-run Cloud Shell rather than
+bypassing that restriction. Preserve the 30 GB capacity objective as a separate
+infrastructure task; do not purge live volumes, shared PDF images or rollback.
 
 ## Permanent product decisions
 
@@ -174,8 +146,8 @@ Paste this after opening the new checkout:
 > `deploy/CURRENT-RELEASE.md`, the pending source handovers and requirements registers.
 > First inspect Git status and destination environment. Preserve unrelated work.
 > Distinguish implemented source, tested source, deployed release and customer acceptance.
-> The confirmed hosted parent is R25; current main also contains pending visibility,
-> material lifecycle, external portal and Data Centre work. Do not run an old release
+> The confirmed hosted parent is R28; current main also contains the pending R29
+> Settings/timesheet correction and browser-audit handover. Do not run an old release
 > command against main or reset an existing database. Rebuild tools from pinned sources;
 > do not depend on original laptop paths or previous chat. Use isolated synthetic tests,
 > preserve native permissions/financial facts, and record actual evidence. Keep all

@@ -1,5 +1,6 @@
 """Exact-parent and transport checks for the small R26 presentation correction."""
 import hashlib
+from historical_transport import source_bytes
 from pathlib import Path
 import re
 import subprocess
@@ -43,7 +44,7 @@ compile(u.AFTER_UPGRADE_CHECK,'<r26-acceptance>','exec')
         self.assertEqual(len(pairs), len({p for _, p in pairs}))
         self.assertEqual(set(archive), {p for _, p in pairs})
         for sha, path in pairs:
-            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(), sha, path)
+            self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(), sha, path)
         self.assertIn('update_public_table_visibility.py', script)
         self.assertIn('StandardOutput=journal', script)
         self.assertEqual(subprocess.run(['bash', '-n'], input=script, text=True).returncode, 0)

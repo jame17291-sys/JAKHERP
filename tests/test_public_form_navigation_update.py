@@ -1,5 +1,6 @@
 """Publication invariants for the small form/navigation overlay."""
 import hashlib
+from historical_transport import source_bytes
 import ast
 import importlib.util
 import json
@@ -19,7 +20,7 @@ class PublicFormUpdate(unittest.TestCase):
         tree = ast.parse((ROOT/'deploy/release/update_public_erp_review.py').read_text())
         current = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
                        and any(isinstance(target, ast.Name) and target.id == 'VERSIONS' for target in node.targets))
-        for child_name in ('update_public_interior.py', 'update_public_table_visibility.py', 'material_lifecycle_candidate.py', 'portal_workflow_candidate.py', 'data_centre_candidate.py'):
+        for child_name in ('update_public_interior.py', 'update_public_table_visibility.py', 'material_lifecycle_candidate.py', 'portal_workflow_candidate.py', 'data_centre_candidate.py', 'update_public_browser_review.py'):
             child = ast.parse((ROOT/'deploy/release'/child_name).read_text())
             current.update(next(ast.literal_eval(node.value) for node in child.body if isinstance(node, ast.Assign)
                                 and any(isinstance(target, ast.Name) and target.id == 'VERSION_CHANGES' for target in node.targets)))
@@ -124,7 +125,7 @@ class PublicFormUpdate(unittest.TestCase):
         pins=re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^"]+)"',script)
         self.assertEqual(len(pins),47)
         for sha,path in pins:
-            with self.subTest(path=path):self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha)
+            with self.subTest(path=path):self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(),sha)
         self.assertIn('StandardOutput=journal',script)
         self.assertIn('--after-cursor',script)
         self.assertIn('if wait "$JAKH_FORM_WAIT_PID"; then',script)
@@ -150,9 +151,15 @@ class PublicFormUpdate(unittest.TestCase):
         end=script.index('| sha256sum --check -',begin)+len('| sha256sum --check -')
         block=script[begin:end]
         expected=re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^\"]+)"',block)
-        result=subprocess.run(['bash','-euo','pipefail','-c',block],
-                              env={**os.environ,'JAKH_FORM_TOOLS':str(ROOT)},
-                              text=True,capture_output=True)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            for _, name in expected:
+                target = root / name
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(source_bytes(name))
+            result=subprocess.run(['bash','-euo','pipefail','-c',block],
+                                  env={**os.environ,'JAKH_FORM_TOOLS':str(root)},
+                                  text=True,capture_output=True)
         self.assertEqual(result.returncode,0,result.stderr)
         self.assertEqual(len(result.stdout.splitlines()),len(expected))
         self.assertTrue(all(line.endswith(': OK') for line in result.stdout.splitlines()),result.stdout)

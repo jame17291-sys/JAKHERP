@@ -1,6 +1,7 @@
 """R25 transport integrity and exact-parent/rollback gates are part of the feature."""
 import ast
 import hashlib
+from historical_transport import source_bytes
 from pathlib import Path
 import re
 import subprocess
@@ -40,7 +41,7 @@ print(json.dumps(c.M.VERSION_CHANGES if hasattr(c.M,'VERSION_CHANGES') else c.VE
         self.assertEqual(len(pairs), len({path for _, path in pairs}))
         self.assertEqual(set(archive), {path for _, path in pairs})
         for sha, path in pairs:
-            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(), sha, path)
+            self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(), sha, path)
         self.assertIn('/usr/bin/python3 -B "$JAKH_FORM_TOOLS/deploy/release/update_public_interior.py"', script)
         self.assertIn('StandardOutput=journal', script)
         self.assertEqual(subprocess.run(['bash', '-n'], input=script, text=True).returncode, 0)

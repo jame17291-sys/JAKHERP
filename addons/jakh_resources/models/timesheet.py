@@ -1,5 +1,6 @@
 from odoo import api, fields, models
 from odoo.exceptions import ValidationError
+from odoo.tools import SQL
 
 
 class AnalyticLine(models.Model):
@@ -26,3 +27,17 @@ class AnalyticLine(models.Model):
                 raise ValidationError(self.env._('The WBS must belong to the timesheet project.'))
             if line.jakh_wbs_id.state != 'released':
                 raise ValidationError(self.env._('Charge time only to a released WBS.'))
+
+
+class TimesheetAnalysisReport(models.Model):
+    _inherit = 'timesheets.analysis.report'
+
+    # The native analysis search is a primary inheritance of the timesheet
+    # search. Its WBS filter therefore needs the same dimension on the SQL
+    # report, not just on editable analytic lines.
+    jakh_wbs_id = fields.Many2one('jakh.wbs', string='WBS', readonly=True,
+                                 groups='base.group_user')
+
+    @api.model
+    def _select(self):
+        return SQL('%s, A.jakh_wbs_id AS jakh_wbs_id', super()._select())

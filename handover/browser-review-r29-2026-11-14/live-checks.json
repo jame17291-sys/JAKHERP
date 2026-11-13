@@ -1,0 +1,3019 @@
+[
+  {
+    "scope": "Project notebook",
+    "name": "Description",
+    "error": false
+  },
+  {
+    "scope": "Project notebook",
+    "name": "Settings",
+    "error": false
+  },
+  {
+    "scope": "Project notebook",
+    "name": "Contract administration",
+    "error": false
+  },
+  {
+    "scope": "Project notebook",
+    "name": "Location",
+    "error": false
+  },
+  {
+    "scope": "Project notebook",
+    "name": "Workflow",
+    "error": false
+  },
+  {
+    "scope": "Project notebook",
+    "name": "Construction setup",
+    "error": false
+  },
+  {
+    "scope": "Project notebook",
+    "name": "Overview",
+    "error": false
+  },
+  {
+    "scope": "Project workflow",
+    "name": "Tender",
+    "error": false
+  },
+  {
+    "scope": "Project workflow",
+    "name": "Estimate",
+    "error": false
+  },
+  {
+    "scope": "Project workflow",
+    "name": "Contract",
+    "error": false
+  },
+  {
+    "scope": "Project workflow",
+    "name": "Mobilisation",
+    "error": false
+  },
+  {
+    "scope": "Project workflow",
+    "name": "Budget",
+    "error": false
+  },
+  {
+    "scope": "Project workflow",
+    "name": "Procurement",
+    "error": false
+  },
+  {
+    "scope": "Project workflow",
+    "name": "Certified progress",
+    "error": false
+  },
+  {
+    "scope": "Project workflow",
+    "name": "Cost report",
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Executive portfolio",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Portfolio health",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Project cost & forecast (CVR)",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open BOQ & building cost report",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Month-end cost history",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Earned value and S-curve",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Executive portfolio",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Project exceptions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Budget vs committed vs actual by cost type",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Cost ledger detail",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Internal recharge and transfer log",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Labour & plant actual feeds",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Building & location budgets",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Overhead allocation",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Project-control audit",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Project control",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Commercial & cash",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Variations",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Unbilled certificates",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Payment certificate register",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Advance recovery and guarantee balance",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Guarantees & bonds",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Claims",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Change events",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Final accounts & closeout",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open WIP schedule",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Financial statements",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Project cash flow",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Invoice Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open VAT summary by return box",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Requisition analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Purchase Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Landed costs",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Purchase Agreements",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Procurement & stores",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Material budget against issues",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Moves Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Repair parts to issue",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Plant & equipment",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Equipment register and where-is",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Equipment and tool requests",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Labour & plant allocation",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Hire-ins",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Plant utilisation and idle",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Plant recovery vs ownership cost",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Plant cost by machine",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Transfers between sites",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Tool and returnable custody",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Maintenance Requests Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Meter readings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Fixed assets",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Costs Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Mobilisation status",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Mobilisation assets by source and cost",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Preliminaries recovery",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Demobilisation returns, off-hire and write-offs",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Subcontract service entries",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Supplier certificates",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Quality & HSE",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Schedule progress",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Site diary analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Quality & HSE Actions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Review turnaround",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Snags & defects",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Timesheets by Project",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Labour charged to projects",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Time Off by Type",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Employee expenses",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Tender register",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Estimate analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Pipeline Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Scheduled reports",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Saved Dashboards",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open My Dashboard",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Report Builder",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Approval history",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Business Audit",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Ledger-to-accounts reconciliation",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Reports",
+    "name": "Open Data-quality exceptions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Material plans & approvals",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Installation & exceptions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Site receipts",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Lots / Serial Numbers",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Contract administration",
+    "name": "Supplier responses",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Contract administration",
+    "name": "Supplier payment evidence",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Implementation & Data Centre",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Implementation workbook",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "My Pipeline",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "My Activities",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "My Quotations",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Teams",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Customers",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Forecast",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Pipeline",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Leads",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Activities",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Settings",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Sales Teams",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Activity Types",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Activity Plans",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Stages",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Tags",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Lost Reasons",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Quotations",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Orders",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Customers",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Products",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Pricelists",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Sales",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Salespersons",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Products",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Customers",
+    "index": 2,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Settings",
+    "index": 1,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Teams",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Payments",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Templates",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Headers/Footers",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Tender & Estimating",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Tender register",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Tender clarifications",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "BOQ workbook intake",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "BOQ estimates",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Study versions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Sales & tenders",
+    "name": "Estimate analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Project set-up",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Mobilisation plans",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Mobilisation templates",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Mobilisation status",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Mobilisation assets by source and cost",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Demobilisation returns, off-hire and write-offs",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Projects",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "My Tasks",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "All Tasks",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Tasks Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Customer Ratings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Margins",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Forecast Margins",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Settings",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Projects",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Project Templates",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Project Roles",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Tags",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Activity Types",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Activity Plans",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "WBS & Budgets",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Budget revisions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Budget by cost type",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Cost forecasts",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Project cash forecasts",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Schedule activities",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Schedule imports (P6 / MS Project)",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Schedule progress",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "My Timesheets",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "All Timesheets",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "By Employee",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "By Project",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "By Task",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "By Billing Type",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Timesheets / Attendance Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Configuration",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Building & location budgets",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Charge timesheet labour",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Overhead allocation",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Labour & plant actual feeds",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Cost forecast analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Labour & plant cost analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Projects",
+    "name": "Labour charged to projects",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "Contracts & measured BOQ",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "BOQ revisions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "Change events",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "Variations",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "Claims",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "Payment certificates",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "Advances & retention releases",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "Guarantees & bonds",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "Final accounts & closeout",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "Payment certificate register",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Commercial",
+    "name": "Advance recovery and guarantee balance",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Contract administration",
+    "name": "RFIs",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Contract administration",
+    "name": "Submittals",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Contract administration",
+    "name": "Ball in court",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Contract administration",
+    "name": "Client and consultant responses",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Contract administration",
+    "name": "Project parties",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Project requisitions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Requests for Quotation",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Purchase Orders",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Purchase Agreements",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Vendors",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Products",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Purchase",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Settings",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Vendor Pricelists",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Categories",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Units & Packagings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Landed costs",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Procurement",
+    "name": "Requisition analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Subcontracts",
+    "name": "Subcontractor applications",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Subcontracts",
+    "name": "Subcontract order amendments",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Subcontracts",
+    "name": "Subcontract service entries",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Subcontracts",
+    "name": "Subcontract work corrections",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Subcontracts",
+    "name": "Subcontract finance",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Subcontracts",
+    "name": "Supplier certificates",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Subcontracts",
+    "name": "Supplier advances and retention releases",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Subcontracts",
+    "name": "Service entry analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Material requests (several items)",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Site materials & issues",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Material returns",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Material budget against issues",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Overview",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Receipts",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Deliveries",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Physical Inventory",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Scrap",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Replenishment",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Repair parts to issue",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Fuel issued to plant",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Products",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Packages",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Stock",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Moves History",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Moves Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Returns",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Settings",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Warehouses",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Operations Types",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Categories",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Units & Packagings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Package Types",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Stores & Inventory",
+    "name": "Material request analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Equipment register and where-is",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Site resources",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Returnable items on site",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Lost or damaged items",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Equipment and tool requests",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Transfers between sites",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Hire-ins",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Labour & plant allocation",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Dashboard",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Maintenance Requests",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Equipment",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Meter readings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Maintenance Requests Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Settings",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Maintenance Teams",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Equipment Categories",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Fleet",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Contracts",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Services",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Odometers",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Costs",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Odometers",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Settings",
+    "index": 1,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Manufacturers",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Models",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Categories",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Contract Types",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Service Types",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Status",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Tags",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Activity Types",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Internal hire charges",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Plant hours from site diaries",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Write-down of returnable items",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Internal rate cards",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Allocation analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Plant utilisation and idle",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Plant recovery vs ownership cost",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Plant cost by machine",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Tool and returnable custody",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Plant & Equipment",
+    "name": "Internal recharge and transfer log",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Site, Quality & HSE",
+    "name": "Site diaries",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Site, Quality & HSE",
+    "name": "Snags & defects",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Site, Quality & HSE",
+    "name": "Quality & HSE Actions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Site, Quality & HSE",
+    "name": "Document Control & Specifications",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Site, Quality & HSE",
+    "name": "Document revisions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Site, Quality & HSE",
+    "name": "Quality & HSE analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Site, Quality & HSE",
+    "name": "Review turnaround",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Site, Quality & HSE",
+    "name": "Site diary analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Management",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Directory",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Departments",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Certifications",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Training Attendances",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Skills Inventory",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Settings",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Onboarding / Offboarding",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Employee Types",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Work Locations",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Departure Reasons",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Skill Types",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Working Schedules",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Time Types",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Job Positions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Contract Templates",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Badges",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Challenges",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Goals History",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Days Off",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Requests",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Overview",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Time Off",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Allocations",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "by Employee",
+    "index": 0,
+    "error": false,
+    "note": "Completed after initial loading wait exceeded 15 seconds; slow first load"
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "by Type",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Balance",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Time Types",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Accrual Plans",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Company Holidays",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Mandatory Days",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Automatic Rules",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "My Attendances",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Dashboard",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Employees",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Attendances",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Attendances",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Time Off Ledger",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Time Types",
+    "index": 2,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Settings",
+    "index": 1,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Automatic Rules",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "My Expenses",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Expenses to Process",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Expenses Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Settings",
+    "index": 2,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "Expense Products",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "People & HR",
+    "name": "My training",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "CRM Data Import",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Contacts",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Contact Tags",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Industries",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Countries",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Fed. States",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Cities",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Country Group",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Team Discussions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Discuss",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Channels",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Call History",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Settings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Categories",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Canned Responses",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Roles",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Notifications",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Voice & Video",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Calendar",
+    "index": 0,
+    "error": false,
+    "note": "Completed after initial 15-second wait; slow first load"
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Settings",
+    "index": 1,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Calendars",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Work Locations",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Reminders",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "Tags",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Productivity",
+    "name": "My Tasks",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Studio",
+    "name": "Form Designer",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Studio",
+    "name": "Report Builder",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Studio",
+    "name": "Automation Builder",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Studio",
+    "name": "Screen Builder",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Users & Access",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Add User",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Manage Users",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Access Presets",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Advanced Native User Settings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Approval rules",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Approval history",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Cost Codes",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Buildings, floors & zones",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Construction disciplines",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Business Audit",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Project threshold rules",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "P6 / Jisr source mappings",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Integration inbox",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Production readiness",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Report catalogue",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "AI connections",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "AI reviews",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "General Settings",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Users",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Companies",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Dashboards",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Sections",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Live menu",
+    "area": "Settings & Administration",
+    "name": "Share links",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Dashboard",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Invoices",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Credit Notes",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Payments",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Products",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Customers",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Bills",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Refunds",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Payments",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Products",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Vendors",
+    "index": 1,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Journal Entries",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Fixed assets",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Salvage credits",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Journal Items",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Audit Trail",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Financial statements",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Invoice Analysis",
+    "index": 0,
+    "error": false,
+    "render_confirmed": true
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Cashflow Analysis",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Analytic Report",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Cash-flow accounting policies",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Settings",
+    "index": 0,
+    "error": true
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Lock dates",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Online Payments",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Chart of Accounts",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Taxes",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Journals",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Currencies",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Fiscal Positions",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Multi-Ledger",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Payment Terms",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "Product Categories",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Finance menu",
+    "name": "WIP adjustment policies",
+    "index": 0,
+    "error": false
+  },
+  {
+    "scope": "Workbook preparation",
+    "name": "Cost codes",
+    "error": false,
+    "download_control": true,
+    "import_performed": false
+  },
+  {
+    "scope": "Workbook preparation",
+    "name": "Construction disciplines",
+    "error": false,
+    "download_control": true,
+    "import_performed": false
+  },
+  {
+    "scope": "Workbook preparation",
+    "name": "Buildings, floors and zones",
+    "error": false,
+    "download_control": true,
+    "import_performed": false
+  },
+  {
+    "scope": "Workbook preparation",
+    "name": "Tender studies",
+    "error": false,
+    "download_control": true,
+    "import_performed": false
+  },
+  {
+    "scope": "Workbook preparation",
+    "name": "WBS and budgets",
+    "error": false,
+    "download_control": true,
+    "import_performed": false
+  },
+  {
+    "scope": "Workbook preparation",
+    "name": "Contracts and contract BOQ",
+    "error": false,
+    "download_control": true,
+    "import_performed": false
+  },
+  {
+    "scope": "Workbook preparation",
+    "name": "Purchase requests",
+    "error": false,
+    "download_control": true,
+    "import_performed": false
+  },
+  {
+    "scope": "Workbook preparation",
+    "name": "Change events and claims",
+    "error": false,
+    "download_control": true,
+    "import_performed": false
+  },
+  {
+    "scope": "Workbook preparation",
+    "name": "Tender clarifications",
+    "error": false,
+    "download_control": true,
+    "import_performed": false
+  },
+  {
+    "scope": "Workbook preparation",
+    "name": "Initial setup workbook",
+    "error": false,
+    "download_control": true,
+    "import_performed": false
+  },
+  {
+    "scope": "Language",
+    "name": "Data Centre native Arabic and RTL",
+    "error": false
+  },
+  {
+    "scope": "Data Centre catalogue",
+    "name": "Specialist imports 4",
+    "error": false
+  },
+  {
+    "scope": "Data Centre catalogue",
+    "name": "Guided entry 74",
+    "error": false
+  },
+  {
+    "scope": "Data Centre catalogue",
+    "name": "Generated and controlled records 82",
+    "error": false
+  },
+  {
+    "scope": "Data Centre catalogue",
+    "name": "Excel templates 10",
+    "error": false
+  }
+]

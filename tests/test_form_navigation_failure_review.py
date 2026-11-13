@@ -1,4 +1,5 @@
 import hashlib
+from historical_transport import source_bytes
 import importlib.util
 import json
 from pathlib import Path
@@ -86,6 +87,6 @@ class MenuReview(unittest.TestCase):
         pins=re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^\"]+)"',script)
         self.assertEqual(len(pins),39)
         for sha,path in pins:
-            with self.subTest(path=path):self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha)
+            with self.subTest(path=path):self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(),sha)
         self.assertIn('--token 0d480002286d',script);self.assertNotIn('--source',script)
         self.assertIn('StandardOutput=journal',script)

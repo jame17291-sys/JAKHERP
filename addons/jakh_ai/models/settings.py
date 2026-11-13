@@ -167,7 +167,18 @@ class Settings(models.TransientModel):
     @api.model
     def get_values(self):
         values = super().get_values()
-        codes = params(self.env)['designations']
+        current = params(self.env)
+        # Typed configuration can retain an empty string. Native Settings then
+        # sends that string to selection fields during its initial onchange,
+        # before an administrator can correct it. Use validated display defaults
+        # without rewriting configuration, enabling AI or touching credentials.
+        for name, key, choice in (
+                ('jakh_ai_provider', PROVIDER, current['provider']),
+                ('jakh_ai_model', MODEL, current['model']),
+                ('jakh_ai_inference_geo', GEO, current['geo'])):
+            allowed = dict(self._fields[name]._description_selection(self.env))
+            values[name] = choice if choice in allowed else DEFAULTS[key]
+        codes = current['designations']
         presets = self.env['jakh.access.preset'].sudo().search([('code', 'in', codes)]) if codes else self.env['jakh.access.preset']
         values['jakh_ai_preset_ids'] = [(6, 0, presets.ids)]
         return values

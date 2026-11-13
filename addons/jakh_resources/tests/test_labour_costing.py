@@ -1,6 +1,7 @@
 """Labour cost from timesheets (30 October 2026): charged per WBS line, locked once charged,
 posted to the project cost when finance accepts."""
 from datetime import date, timedelta
+from lxml import etree
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
@@ -43,6 +44,26 @@ class TestLabourCosting(TransactionCase):
             'project_ids': [Command.set(self.project.ids)], 'date_to': date(2026, 9, 30), 'journal_id': self.journal.id,
             'expense_account_id': self.cost.id, 'clearing_account_id': self.clearing.id})
         return wizard, wizard.action_charge()
+
+    def test_timesheet_analysis_search_and_wbs_totals(self):
+        report = self.env['timesheets.analysis.report']
+        for lang in ('en_US', 'ar_001'):
+            action = self.env.ref('hr_timesheet.timesheet_action_report_by_project')
+            arch = report.with_context(lang=lang).get_view(
+                view_id=action.search_view_id.id, view_type='search')['arch']
+            fields_in_search = set(etree.fromstring(arch).xpath('//field/@name'))
+            self.assertFalse(fields_in_search - set(report._fields),
+                             'Every advertised search field must exist on the reporting model')
+            self.assertIn('jakh_wbs_id', fields_in_search)
+        frame = self.time(5, self.wbs[0]) | self.time(3, self.wbs[0])
+        block = self.time(2, self.wbs[1])
+        # SQL analysis reads stored analytic values, including computed cost.
+        (frame | block).flush_recordset(['jakh_wbs_id', 'unit_amount', 'amount'])
+        rows = report._read_group([('id', 'in', (frame | block).ids)],
+                                  ['jakh_wbs_id'], ['unit_amount:sum', 'amount:sum'])
+        totals = {wbs.id: (hours, cost) for wbs, hours, cost in rows}
+        self.assertEqual(totals[self.wbs[0].id], (8, sum(frame.mapped('amount'))))
+        self.assertEqual(totals[self.wbs[1].id], (2, block.amount))
 
     def test_the_charge_defaults_to_the_end_of_last_month(self):
         today = fields.Date.context_today(self.env.user)
