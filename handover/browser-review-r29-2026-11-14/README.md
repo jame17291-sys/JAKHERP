@@ -21,7 +21,10 @@ focused two-test rerun and a complete 940-test rerun pass. 826 portable tests pa
 with actual native source/RTLCSS and no skips; the frontend suites pass. The exact
 assembled controller acceptance passes on populated synthetic A and enrolled
 empty synthetic B, including 2,064 EN/AR views and 919 unique button bindings.
-Native binding validation is not arbitrary business-button execution.
+The final additional rehearsal upgraded all thirteen addons using the exact
+controller list, verified every installed version, then passed the full assembled
+acceptance and enrolled-customer empty-data audit again. Native binding validation
+is not arbitrary business-button execution.
 
 The fresh-provisioning helper correctly refused already-enrolled B because its
 owner is no longer the uninitialised `admin`; its guard was not changed. A separate

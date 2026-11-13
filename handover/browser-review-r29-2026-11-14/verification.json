@@ -56,5 +56,11 @@
     "available": "13G",
     "cloudflared": "active/running",
     "containers": "R28 and shared services freshly restarted"
+  },
+  "exact_controller_upgrade_rehearsal": {
+    "addon_versions_verified": 13,
+    "full_assembled_acceptance": true,
+    "empty_customer_data_audit": true,
+    "business_records_written": false
   }
 }

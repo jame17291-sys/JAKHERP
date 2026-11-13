@@ -1,6 +1,6 @@
 # JAKH: start here on any laptop or with any AI
 
-Current handover: **13 November 2026**. Canonical private repository:
+Current handover: **14 November 2026**. Canonical private repository:
 [**jame17291-sys/JAKHERP**](https://github.com/jame17291-sys/JAKHERP).
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`
 repository is not the place to publish private ERP code.
