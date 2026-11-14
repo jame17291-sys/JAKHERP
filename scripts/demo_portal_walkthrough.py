@@ -11,6 +11,29 @@ from odoo.addons.jakh_portal.models.external_scope import supplier_orders
 from demo_evidence import evidence_pdf
 
 
+def consultant_persona(coverage):
+    """Keep an existing active demo persona, or explicitly prepare a missing one.
+
+    Never repurpose an unmarked account or reactivate previously revoked access.
+    Creation is inside the enclosing offline demo transaction and sends no invite.
+    """
+    env, save = coverage.env, coverage.save
+    users = env['res.users'].with_context(active_test=False)
+    consultant = users.search([('login', '=', 'view-as.portal-consultant')])
+    if consultant:
+        if len(consultant) != 1 or not consultant.active or not consultant.jakh_view_as_demo or not consultant.share:
+            raise UserError('The reserved consultant account requires review; existing access will not be changed.')
+        return save('consultant_persona', consultant)
+    contact = save('consultant_contact', env['res.partner'].create({
+        'name': 'Leila Mansour — fictional resident engineer', 'company_id': env.company.id}))
+    consultant = env['jakh.view.as']._prepare_portal_persona('portal.consultant', contact)
+    if (not consultant.active or not consultant.share or not consultant.jakh_view_as_demo
+            or consultant.partner_id != contact
+            or consultant.group_ids != env.ref('base.group_portal')):
+        raise UserError('The new fictional consultant must have portal-only access.')
+    return save('consultant_persona', consultant)
+
+
 def create(coverage, material_records):
     env, save = coverage.env, coverage.save
     def material(key):
@@ -99,12 +122,9 @@ def create(coverage, material_records):
         'reference': 'CT-REM-01 — fictional demonstration payment', 'note': 'Native reconciled demonstration payment; this attachment is not a real bank confirmation.',
         'proof': BinaryBytes(remittance_pdf), 'filename': 'CT-fictional-payment-evidence.pdf'}))
     advice.action_publish()
-    # Add an explicitly appointed task for the retained fictional consultant,
+    # Add an explicitly appointed task for the explicitly prepared fictional consultant,
     # never for an arbitrary external account or an unrelated existing project.
-    consultant = env['res.users'].search([('login', '=', 'view-as.portal-consultant'),
-        ('jakh_view_as_demo', '=', True), ('share', '=', True)])
-    if len(consultant) != 1:
-        raise UserError('The retained fictional consultant persona is required.')
+    consultant = consultant_persona(coverage)
     engineer = save('glazing_engineer_party', env['jakh.project.party'].create({'project_id': project.id,
         'partner_id': consultant.partner_id.commercial_partner_id.id, 'role': 'engineer',
         'appointment_reference': 'Fictional Crescent Tower resident-engineer appointment'}))

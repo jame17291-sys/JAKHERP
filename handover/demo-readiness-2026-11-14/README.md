@@ -221,3 +221,34 @@ folder `public-r30-live-9da1539df6ce`, saved diagnostic
 `public_stop_started=false`; a new read-only parent check is still required.
 The diagnostic is repinned to this exact attempt. Do not retry deployment or
 assume the old R29 parent changed based on the failed rehearsal.
+
+### Portal prerequisite confirmed and corrected
+
+The owner-run diagnostic confirms exact R29 still running, no public service
+changes, and a `UserError` at `demo_portal_walkthrough.create` line 107. That source
+line requires a preexisting fictional consultant persona; the hosted retained demo
+has no matching active persona. Unlike the local fixture, the release must not
+assume that someone has already prepared the consultant View-as account.
+
+`consultant_persona` now preserves an existing active, marked external persona,
+or creates a missing fictional contact through the native portal-only View-as
+helper. Inactive/revoked, unmarked or internal accounts at that reserved login are
+refused without changes. No passwords, invitations, existing grants or customer
+records are copied or repurposed. The new project's explicit appointment and
+reviewer grant still use the normal external-access workflow inside the enclosing
+mail-contained, preservation-checked demo transaction. Customer initialization
+never calls this helper.
+
+A rollback-only native test checked missing-persona creation, portal-only groups,
+existing-persona preservation, replay, inactive/unmarked refusal and no queued mail.
+The test fixture's temporary rename of the original user's login generated a
+native notification; its assertion was corrected to measure the helper separately
+from fixture setup. All fixture changes were rolled back. Four durable portable
+regressions cover these account states and fail-closed permission validation.
+
+Correction validation: all 849 portable tests passed with actual native RTL and
+no skips. Read-only replay of all seven retained local phases checked 137 saved
+record groups across 68 models, created zero rows and preserved financial hashes.
+No new native addon code changed; the existing 944-test suite remains the prior
+addon baseline. The next selected-host rehearsal must independently pass before
+any live cutover; local success is not a deployment receipt.
