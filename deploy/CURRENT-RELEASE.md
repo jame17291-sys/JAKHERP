@@ -1,4 +1,19 @@
-# 14 November 2026 — R31 live; sixteen report rechecks passed
+# 15 November 2026 — R32 live; R33 module icons and top-bar fit prepared
+
+Owner-confirmed R32 is live from `e3eb49c41696c723445b196ea2a4fc66345f1498` (menu
+search icons): image `sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`,
+receipt `public-r32-live-838deb5877cd`; backup/restore gates passed, timers active,
+R31 rollback retained. [R32 handover](../handover/search-icons-r32-2026-11-14/README.md)
+and [host observation](../handover/server-cleanup-2026-11-14/r32-protected-recovery-observed.json).
+Do not rerun R32. The never-run candidate `bf5b729` is superseded.
+
+R33 is prepared, not deployed: release commit `efc050280f445bc0a6cac204b7aba50c58413d7f`
+overlays 13 new JAKH module icons, jakh_core 20.0.2.30.2 and five stylesheets that keep
+the top bar within the page beside the sidebar and clear of the phone menu button.
+It reuses the deployed R32 recipe and gates on the exact live R32.
+[Owner command and evidence](../handover/module-icons-r33-2026-11-15/README.md).
+
+## 14 November 2026 — R31 live; sixteen report rechecks passed
 
 Owner journal confirms successful `jakh-demo-coverage-20261114T135119.service`
 and running `jakh-demo-r31-live`; receipt `public-r31-live-ac172f816a9a`.
@@ -8,17 +23,6 @@ observed error dialogs. Consultant Arabic pending/responded labels also passed.
 Do not rerun the rollout. Full image ID was not included in the supplied tail.
 Main remains R29 pending deliberate promotion; exhaustive transaction acceptance
 remains incomplete. Earlier release observations below retain their dated context.
-
-## R32 menu search and module icons — prepared 14–15 November 2026, not deployed
-
-Release commit `bf5b729942782d17a463638bf368b049fae1ce03` (supersedes `e3eb49c`)
-overlays jakh_core 20.0.2.30.1 (manifest plus three backend web assets) and 13 new
-JAKH module icons on the exact live R31. It reuses the R31 controller and gates,
-adding compiled LTR/RTL bundle and module-icon checks. The full R31
-image ID is adopted on the VM only from the verified `sha256:6f5921dc204c` prefix
-and must match the R31 state and receipt. Owner-run command and evidence:
-[R32 handover](../handover/search-icons-r32-2026-11-14/README.md). R31 stays live
-until an R32 receipt and live recheck arrive.
 
 ## R30 host rollout passed — 14 November 2026, live browser acceptance pending
 

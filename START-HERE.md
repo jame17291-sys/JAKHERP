@@ -19,6 +19,13 @@ and R31 rollback is retained. Later prepared icon/topbar changes must not be
 assumed deployed. Read the [cleanup recovery observation](handover/server-cleanup-2026-11-14/r32-protected-recovery-observed.json).
 Do not rerun the R32 deployment; exhaustive browser acceptance remains incomplete.
 
+**R33 is prepared, not deployed:** fresh JAKH module icons instead of Odoo's generic
+cube, and a top bar that fits beside the sidebar on narrower windows and phones
+(jakh_core 20.0.2.30.2; icons and stylesheets only) on the exact live R32, reusing
+all R32 gates. Release commit `efc050280f445bc0a6cac204b7aba50c58413d7f`. Read
+[the R33 handover](handover/module-icons-r33-2026-11-15/README.md) for the owner-run
+command; do not overlap it with the failed-export retirement.
+
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
 recovered 4.70 GB; its receipt measured 12.02 GB free. The ten temporary offsite
 archives (1.07 GB) have also been removed from live storage, with bucket settings
