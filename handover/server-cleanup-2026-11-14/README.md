@@ -1,0 +1,57 @@
+# R31 server cleanup — prepared, owner execution pending
+
+The owner supplied a fresh inventory after successful R31 deployment. Root has
+38G usable, 31G used, 6.9G available (82%). Release history occupies 8.6G;
+Docker reports only 82.34 MB of reclaimable images and 46.48 MB of reclaimable
+build cache. Eight containers run; both backup/reset timers are active.
+
+The largest clearly bounded cleanup candidates are local copies inside five exact
+failed rehearsal attempts, named in `deploy/cleanup/retire_r31_rehearsals.py`:
+
+- `public-r28-live-09a6c4d3c6d5`
+- `public-r30-live-75e7f1a2bc31`
+- `public-r30-live-05deb0c32637`
+- `public-r30-live-5caaab3d37a2`
+- `public-r30-live-9da1539df6ce`
+
+Only their `sandbox` and `preflight-before` directories are eligible. Directory
+sizes in the owner output include other files, so recovered bytes are measured
+by the cleanup receipt, not promised from those totals. Missing copies are a
+safe no-op on replay. All metadata, diagnostic logs, controls, local matched
+recovery archives, current release and older rollback releases remain.
+
+## Guarded operation
+
+Use the full published commit's `deploy/cleanup/run_retire_r31_rehearsals.sh`.
+It transports a single standard-library-only tool, verifies its SHA-256 and runs
+it as `jakh-retired-cleanup-*` under systemd so Cloud Shell disconnection does not
+interrupt the job. The exact R31 app, source, full image against its successful
+receipt, observed image prefix, backup/reset acceptance and active timers are
+rechecked. The demo-reset lock must be available. Active deployment, review,
+backup or reset jobs refuse cleanup.
+
+Every eligible attempt must have private ordinary metadata proving that it did
+not commit, change the live database or stop the original app and was rolled
+back, with the correct historical parent image. Successful release folders are
+never eligible. All running and stopped container mounts/configuration and
+systemd/cron/backup/reset configuration references protect their files.
+
+Every copy is archived to the existing private backup bucket and downloaded to
+verify its complete SHA-256 and size. All archives must pass before the first
+local copy is removed. Content signatures, metadata and service/container identity
+are rechecked after archival and immediately before each removal. A private
+atomic receipt records archive recovery paths before deletion and every removed
+copy. It preserves at least 2 GiB free headroom before each archival operation.
+
+No container/image/volume pruning, service restart, log vacuum, disk resize,
+source deployment or application/database writes are performed. Historic cleanup
+recipes with October protection lists must not be used for current R31 cleanup.
+The task is not complete until the owner supplies the successful cleanup receipt
+and resulting free space. No direct agent SSH: earlier automatic approval review
+rejected it; do not bypass through another connection route.
+
+Ten focused tests passed: success and no-op replay, archive/readback failure,
+corrupt downloaded bytes, invalid recovery/source metadata, live image/restore
+mismatch, mounts/configuration references, symlinks, concurrent data/container
+changes and transport checksum/syntax/disconnect behavior. Tests use disposable
+local fixture directories and mocked host/cloud operations, not the real server.

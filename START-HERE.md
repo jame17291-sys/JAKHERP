@@ -12,6 +12,10 @@ previously empty report entries passed targeted live browser rechecks. Do not re
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
+The owner requested server cleanup after R31. The guarded, archive-first cleanup
+is prepared but has not run; read [the cleanup handover](handover/server-cleanup-2026-11-14/README.md).
+Do not use old cleanup commands or claim server space recovered before its receipt.
+
 ## Recover the source first
 
 Sign in to GitHub using an account with access to this private repository, then:
