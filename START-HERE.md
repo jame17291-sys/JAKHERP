@@ -12,6 +12,11 @@ previously empty report entries passed targeted live browser rechecks. Do not re
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
+**R32 is prepared, not deployed:** distinct app icons in the Ctrl+K menu search
+(jakh_core 20.0.2.30.1, web assets only) on the exact live R31, reusing all R31 gates.
+Read [the R32 handover](handover/search-icons-r32-2026-11-14/README.md) for the
+owner-run Cloud Shell command. Do not overlap it with the offsite retirement.
+
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
 recovered 4.70 GB; about 12.02 GB is now free. Ten temporary offsite archives
 (1.07 GB) still need retention review and retirement. Read [the cleanup handover](handover/server-cleanup-2026-11-14/README.md).
