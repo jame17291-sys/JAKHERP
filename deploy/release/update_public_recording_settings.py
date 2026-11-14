@@ -1,19 +1,22 @@
-"""R35: readable recording settings on the exact accepted R33, without enabling capture.
+"""R35: readable recording settings on the exact accepted R34, without enabling capture.
 
 Only jakh_meeting presentation, Arabic strings and module version change. All
 recording readiness, consent, demo and secret-storage gates remain unchanged.
-Reuse the R33 isolated rehearsal/customer/data/PDF/timing/restore safeguards.
+Reuse the deployed R34 recipe (R31 controller) and its isolated rehearsal, customer,
+data, PDF, timing, restore and R32-R34 icon/top-bar checks. Prepared on R33 and
+re-targeted to R34 after the owner ran R34 first (15 November 2026).
 """
 import json
-import re
 import signal
 
-import update_public_module_icons as R33
+import update_public_app_icons as R34
 
-PARENT_APP='jakh-demo-r33-live'
-PARENT_SOURCE='efc050280f445bc0a6cac204b7aba50c58413d7f'
-PARENT_DIRECTORY='public-r33-live-5b913aafe806'
-PARENT_RELEASE='jakh-demo-20261115-r33'
+PARENT_APP='jakh-demo-r34-live'
+# Owner-confirmed R34 receipt (handover/app-icons-r34-2026-11-15/live-result-summary.json).
+PARENT_IMAGE='sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c'
+PARENT_SOURCE='1f44955818ba21a70afeee5123b52171a2691c46'
+PARENT_DIRECTORY='public-r34-live-b2878fd6fc45'
+PARENT_RELEASE='jakh-demo-20261115-r34'
 VERSION_CHANGES={'jakh_meeting':'20.0.1.0.2'}
 FILES=('addons/jakh_meeting/__manifest__.py','addons/jakh_meeting/models/res_config_settings.py',
        'addons/jakh_meeting/views/settings_views.xml','addons/jakh_meeting/i18n/ar.po',
@@ -45,44 +48,35 @@ print('ERP_REVIEW_JSON:'+json.dumps({'interior':result,'browser_bindings':browse
 '''
 
 
-def select_parent(home):
-    M=R33.S.C.D.B.I.M;U=M.U
-    if not U.P.exists(PARENT_APP):
-        raise RuntimeError('Exact accepted R33 required; never downgrade a newer live release')
-    image=U.R.inspect(PARENT_APP)['Image']
-    if not re.fullmatch(r'sha256:[a-f0-9]{64}',image):
-        raise RuntimeError('Full R33 image identity required')
-    # The inherited check matches the adopted full image to running container,
-    # committed private state, exact source, exact release and passed receipt.
-    M.PARENT_IMAGE=image
-    return M.select_parent(home)
-
-
 def configure():
-    R33.configure()
-    M=R33.S.C.D.B.I.M;U=M.U
+    R34.configure()
+    M=R34.T.S.C.D.B.I.M;U=M.U
     parent_versions=dict(U.VERSIONS)
-    M.PARENT_APP,M.PARENT_IMAGE=PARENT_APP,None
+    # The full R34 image is recorded: the inherited exact check compares it with the
+    # running container, committed state and passed receipt.
+    M.PARENT_APP,M.PARENT_IMAGE=PARENT_APP,PARENT_IMAGE
     M.PARENT_SOURCE,M.PARENT_DIRECTORY=PARENT_SOURCE,PARENT_DIRECTORY
     M.PARENT_RELEASE,M.PARENT_VERSIONS=PARENT_RELEASE,parent_versions
     M.VERSIONS={**parent_versions,**VERSION_CHANGES};M.FILES=FILES
     marker="print('ERP_REVIEW_JSON:'"
-    if M.ACCEPTANCE.count(marker)!=1:raise RuntimeError('Exact R33 acceptance required')
-    M.ACCEPTANCE=M.ACCEPTANCE.replace(marker,"print('R33_ACCEPTANCE_JSON:'")+'\n'+CHECK
+    if M.ACCEPTANCE.count(marker)!=1:raise RuntimeError('Exact R34 acceptance required')
+    M.ACCEPTANCE=M.ACCEPTANCE.replace(marker,"print('R34_ACCEPTANCE_JSON:'")+'\n'+CHECK
     M.configure()
-    U.select_parent=select_parent;U.ADDED_FILES=NEW_FILES
+    U.ADDED_FILES=NEW_FILES
     U.APP,U.RELEASE='jakh-demo-r35-live','jakh-demo-20261115-r35'
     U.RELEASE_DIR_PREFIX,U.CONTROL_ARCHIVE='public-r35-live-','r35-control.tar.gz'
-    U.ENRICH_DEMO,U.ENRICHMENT_HOOK=True,R33.S.C.enrich_demo
+    U.ENRICH_DEMO,U.ENRICHMENT_HOOK=True,R34.T.S.C.enrich_demo
+    if U.select_parent is not M.select_parent or U.TOOL_FILES!=R34.T.S.C.TOOL_FILES:
+        raise RuntimeError('Exact inherited R34 parent check and tools required')
     U.__doc__=__doc__
 
 
 if __name__=='__main__':
     configure()
     signal.signal(signal.SIGTERM,lambda *_:(_ for _ in ()).throw(KeyboardInterrupt('Maintenance interrupted')))
-    try:R33.S.C.D.B.I.M.U.main()
+    try:R34.T.S.C.D.B.I.M.U.main()
     except (Exception,KeyboardInterrupt) as error:
-        U=R33.S.C.D.B.I.M.U
+        U=R34.T.S.C.D.B.I.M.U
         print(json.dumps(U.R.failure_report(error),indent=2),flush=True)
         U.R.phase('RECORDING SETTINGS UPDATE STOPPED: '+(str(error) if isinstance(error,RuntimeError) else type(error).__name__))
         raise SystemExit(1)

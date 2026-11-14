@@ -9,11 +9,107 @@ JAKH_FORM_CHECKOUT="${JAKH_SOURCE_CHECKOUT:-$HOME/jakh-publish-dcwaWA/source}"
 JAKH_FORM_BUNDLE=$(mktemp)
 trap 'rm -f "$JAKH_FORM_BUNDLE"' EXIT
 git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
+  addons/jakh_ai/static/description/icon.png \
+  addons/jakh_ai/static/src/ai_panel.scss \
+  addons/jakh_assurance/static/description/icon.png \
+  addons/jakh_branding/__manifest__.py \
+  addons/jakh_branding/app_icons.py \
+  addons/jakh_branding/i18n/ar.po \
+  addons/jakh_branding/models/__init__.py \
+  addons/jakh_branding/models/module_icons.py \
+  addons/jakh_branding/models/view_as.py \
+  addons/jakh_branding/static/description/icon.png \
+  addons/jakh_branding/static/img/app_icons/account_balance.png \
+  addons/jakh_branding/static/img/app_icons/article.png \
+  addons/jakh_branding/static/img/app_icons/assignment.png \
+  addons/jakh_branding/static/img/app_icons/autorenew.png \
+  addons/jakh_branding/static/img/app_icons/badge.png \
+  addons/jakh_branding/static/img/app_icons/balance.png \
+  addons/jakh_branding/static/img/app_icons/bar_chart.png \
+  addons/jakh_branding/static/img/app_icons/barcode.png \
+  addons/jakh_branding/static/img/app_icons/book.png \
+  addons/jakh_branding/static/img/app_icons/build.png \
+  addons/jakh_branding/static/img/app_icons/calendar_today.png \
+  addons/jakh_branding/static/img/app_icons/campaign.png \
+  addons/jakh_branding/static/img/app_icons/card_giftcard.png \
+  addons/jakh_branding/static/img/app_icons/checklist.png \
+  addons/jakh_branding/static/img/app_icons/cloud.png \
+  addons/jakh_branding/static/img/app_icons/code.png \
+  addons/jakh_branding/static/img/app_icons/contact_page.png \
+  addons/jakh_branding/static/img/app_icons/design_services.png \
+  addons/jakh_branding/static/img/app_icons/dns.png \
+  addons/jakh_branding/static/img/app_icons/event_available.png \
+  addons/jakh_branding/static/img/app_icons/event_busy.png \
+  addons/jakh_branding/static/img/app_icons/extension.png \
+  addons/jakh_branding/static/img/app_icons/flag.png \
+  addons/jakh_branding/static/img/app_icons/forum.png \
+  addons/jakh_branding/static/img/app_icons/group.png \
+  addons/jakh_branding/static/img/app_icons/handshake.png \
+  addons/jakh_branding/static/img/app_icons/label.png \
+  addons/jakh_branding/static/img/app_icons/local_shipping.png \
+  addons/jakh_branding/static/img/app_icons/lock.png \
+  addons/jakh_branding/static/img/app_icons/mail.png \
+  addons/jakh_branding/static/img/app_icons/manufacturing.png \
+  addons/jakh_branding/static/img/app_icons/package_2.png \
+  addons/jakh_branding/static/img/app_icons/palette.png \
+  addons/jakh_branding/static/img/app_icons/payments.png \
+  addons/jakh_branding/static/img/app_icons/pie_chart.png \
+  addons/jakh_branding/static/img/app_icons/public.png \
+  addons/jakh_branding/static/img/app_icons/receipt_long.png \
+  addons/jakh_branding/static/img/app_icons/recycling.png \
+  addons/jakh_branding/static/img/app_icons/restaurant.png \
+  addons/jakh_branding/static/img/app_icons/rocket_launch.png \
+  addons/jakh_branding/static/img/app_icons/schedule.png \
+  addons/jakh_branding/static/img/app_icons/school.png \
+  addons/jakh_branding/static/img/app_icons/security.png \
+  addons/jakh_branding/static/img/app_icons/sell.png \
+  addons/jakh_branding/static/img/app_icons/settings.png \
+  addons/jakh_branding/static/img/app_icons/share.png \
+  addons/jakh_branding/static/img/app_icons/shopping_bag.png \
+  addons/jakh_branding/static/img/app_icons/smartphone.png \
+  addons/jakh_branding/static/img/app_icons/star.png \
+  addons/jakh_branding/static/img/app_icons/storefront.png \
+  addons/jakh_branding/static/img/app_icons/task.png \
+  addons/jakh_branding/static/img/app_icons/timer.png \
+  addons/jakh_branding/static/img/app_icons/verified.png \
+  addons/jakh_branding/static/src/app_icons.js \
+  addons/jakh_branding/static/src/module_icons.js \
+  addons/jakh_branding/static/src/readability.scss \
+  addons/jakh_branding/static/src/sidebar.scss \
+  addons/jakh_branding/static/src/view_as.scss \
+  addons/jakh_branding/views/module_icon_views.xml \
+  addons/jakh_core/__manifest__.py \
+  addons/jakh_core/data/documentation/handbook.json \
+  addons/jakh_core/models/__init__.py \
+  addons/jakh_core/models/ui_views.py \
+  addons/jakh_core/static/description/icon.png \
+  addons/jakh_core/static/src/home.js \
+  addons/jakh_core/static/src/home.scss \
+  addons/jakh_core/static/src/navigation.js \
+  addons/jakh_designer/static/description/icon.png \
+  addons/jakh_estimate/static/description/icon.png \
+  addons/jakh_mcp/static/description/icon.png \
   addons/jakh_meeting/__manifest__.py \
   addons/jakh_meeting/i18n/ar.po \
   addons/jakh_meeting/models/res_config_settings.py \
+  addons/jakh_meeting/static/description/icon.png \
   addons/jakh_meeting/static/src/settings.scss \
   addons/jakh_meeting/views/settings_views.xml \
+  addons/jakh_migration/static/description/icon.png \
+  addons/jakh_operations/__manifest__.py \
+  addons/jakh_operations/models/construction_reporting.py \
+  addons/jakh_operations/static/description/icon.png \
+  addons/jakh_portal/__manifest__.py \
+  addons/jakh_portal/controllers/consultant.py \
+  addons/jakh_portal/controllers/portal.py \
+  addons/jakh_portal/controllers/supplier.py \
+  addons/jakh_portal/i18n/ar.po \
+  addons/jakh_portal/static/description/icon.png \
+  addons/jakh_portal/static/src/portal.scss \
+  addons/jakh_portal/static/src/supplier_response.js \
+  addons/jakh_portal/views/supplier_templates.xml \
+  addons/jakh_resources/static/description/icon.png \
+  addons/jakh_workflow/static/description/icon.png \
   deploy/offsite/jakh_backup.py \
   deploy/pdf/chromium-seccomp.json \
   deploy/release/cleanup_combined_rehearsals.py \
@@ -29,6 +125,7 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   deploy/release/publish_public_r19.py \
   deploy/release/rehearse_public_r19_recovery.py \
   deploy/release/release.py \
+  deploy/release/update_public_app_icons.py \
   deploy/release/update_public_browser_review.py \
   deploy/release/update_public_combined_product.py \
   deploy/release/update_public_demo_coverage.py \
@@ -70,8 +167,7 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   scripts/verify_combined_product.py \
   scripts/verify_demo_readiness.py \
   scripts/verify_interior_forms.py \
-  scripts/verify_material_lifecycle_forms.py \
-  > "$JAKH_FORM_BUNDLE"
+  scripts/verify_material_lifecycle_forms.py > "$JAKH_FORM_BUNDLE"
 
 gcloud compute ssh jame17291@instance-20261015-185136 \
   --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 \
@@ -81,11 +177,107 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_FORM_TOOLS=$(mktemp -d "$HOME/.jakh-releases/erp-review-tools-XXXXXX")
     tar -C "$JAKH_FORM_TOOLS" -xf -
     printf "%s  %s\n" \
+      "fd105b1c61ef13ea3fd84eec10c5900a551cc9334561574ca09691c2dda1c2ab" "$JAKH_FORM_TOOLS/addons/jakh_ai/static/description/icon.png" \
+      "8d6d263675d0d8da10b617af3cf15e13307ed2bc7a70112f18abf5508dfc054a" "$JAKH_FORM_TOOLS/addons/jakh_ai/static/src/ai_panel.scss" \
+      "5e0536fbc52dbf0669539fbdb8426eefde1fe8f87c8209ae53560f55515de09b" "$JAKH_FORM_TOOLS/addons/jakh_assurance/static/description/icon.png" \
+      "a1e3a808897877b959c990cdba6bab9bd896a079e9c89c10adc06de40c752098" "$JAKH_FORM_TOOLS/addons/jakh_branding/__manifest__.py" \
+      "62c0a4ad49edf1f40c5417055e150006942364680cadec3dc761033acb84af8b" "$JAKH_FORM_TOOLS/addons/jakh_branding/app_icons.py" \
+      "5d4f6855130790e2f935204a3193258142e5522e703a8e9cc40641d0d5812a09" "$JAKH_FORM_TOOLS/addons/jakh_branding/i18n/ar.po" \
+      "7baf534b48a37b4f4eb88cf80801e743785f785d3381e23af0b1913209363e6a" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/__init__.py" \
+      "f8143568defdc925ccd1511853076b4cba0cc7b47154b308ae975b325f98a8fd" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/module_icons.py" \
+      "1d763eab583df00c9d6d47d8e9c83b25155d24492fcc3c4b3e6eb234718fa7f7" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/view_as.py" \
+      "506466549a5e1407fbb07164611069c543f8790a7b79102501202fa97ee43c4a" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/description/icon.png" \
+      "bcc022509a8fd088ccbe3b79a539db08ee9b86c87958d499106efbf0ce855f4d" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/account_balance.png" \
+      "cb209f67d8e4fe48c3b32418b89698a614842236b378e7813ca8100732371fa5" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/article.png" \
+      "9698a8ec4af74195cf41907bc361c2b290a4acc9f767910caceca78eb144ddf2" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/assignment.png" \
+      "706479eafd5d03227e1975ad6e3783b26f0963b12b885cf7992bc3134141a594" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/autorenew.png" \
+      "0f16a0f249563ed682add53fb3b9a398af77b1483fe0eb6e885e2f6f1d2a721a" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/badge.png" \
+      "746f41799308bfa5b1243a4c5bae30a997aa4e80b34f38725e70cb35e9735b00" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/balance.png" \
+      "3b3633c6847c3b8d7dc351a77d9becfcfe4e3506dada84afbc684f51868c3e4e" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/bar_chart.png" \
+      "60f08205242075728851aabcaea67539ee7bff453377efbba7ba3c656872a761" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/barcode.png" \
+      "3993cfdd5b2738f16e7106b25201a57b304221f472d7ea286632c41873eee376" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/book.png" \
+      "641e11e654c481740749788e9df831297d1e40bccf6cfc6aee7e807704bc24c0" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/build.png" \
+      "35b15bfa4350fe2329d461f7927f23893330f4e8bc791ab592faf2d32c7d4915" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/calendar_today.png" \
+      "cac50e05bc5f288c025d591eb7d542d5720b9fca82b6070ef5e0283713d365ff" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/campaign.png" \
+      "dc5ec85d6ef8fdd255ba62690ada9ca4db5332459a97602349a25fd4b2233c43" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/card_giftcard.png" \
+      "5e0536fbc52dbf0669539fbdb8426eefde1fe8f87c8209ae53560f55515de09b" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/checklist.png" \
+      "aac595f856c0f1abd599139ebe533ecb044dd084cfb72dcf1c5476bfaf81c8db" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/cloud.png" \
+      "09901aa643e9454a13aaf3be09f279ff7576627adbf78c7f8373aee85d16c2e9" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/code.png" \
+      "5d12679fa91ff0302071a0ae563fa7809d1f1563aefe3f2494832aa52123bdd3" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/contact_page.png" \
+      "9d0cc4ded3614bb77742ee88664157284e3db8ef043378c9bc8bc51e312387ba" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/design_services.png" \
+      "97fcc667f13501984441a29fc5cec1df261516530f955c914edb49926aeab4da" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/dns.png" \
+      "8d8d898807ac6799ce068fb0a21c271a6081e18bc11f5390966142f0da9721e8" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/event_available.png" \
+      "c1031bd4e7b2a89a3f81dcfb57974f316c3acfb3aab79720e347615678d8a0fa" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/event_busy.png" \
+      "274b9b30639053dc3b65af30be8f3528742ed876a99f28ca36183329626720db" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/extension.png" \
+      "cbd61777a9f2634817656ef538f0f561dc63ef9b26014e7520ce09da25b733eb" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/flag.png" \
+      "4d44c0d7ea2f3474a8b75d9b889679ce98a6b9a86e1d28c1cf3e4f93223a6b16" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/forum.png" \
+      "a84f73229c56e8d899911a95b3f022fc3980caf10373a16b76452334588b4e2d" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/group.png" \
+      "5133b150b1236740dd4aab20ecfd0b53087368f07849ddb645922f3e0f52abcb" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/handshake.png" \
+      "5cc029fe1a9854b07a68ff648f19c2948ae23098ccc58dd07ecfa77e517409dc" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/label.png" \
+      "6f71e612e2b0adf7584bef0c151e56335af8a1599a939bd1e1402310008ed3b1" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/local_shipping.png" \
+      "3a8ade74221de92bee401a02256f967e7fcea81aae0e8a4dd15b8f5174d73a91" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/lock.png" \
+      "ce06d4764e63fe5b911def34aafa406467539112ac82ede0a0b8f680a2f538d2" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/mail.png" \
+      "c54a2724c82d9f26d1800769cb1857d9ef02d005cc26b585d4398ca88c0ba281" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/manufacturing.png" \
+      "0a82abb1ffa742099d393191cfb2c5b9bf30626971388b926ac20e22e9ae7e78" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/package_2.png" \
+      "506466549a5e1407fbb07164611069c543f8790a7b79102501202fa97ee43c4a" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/palette.png" \
+      "34ba4ff34b37c92c0c8085a58aa6b3e613dbdb7c62672ff5d25db6c54c2911ae" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/payments.png" \
+      "53ce6225d85a20764bd624ebe63acbfb2b0a94c3a32ef5bbc1bb121b1fa0a587" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/pie_chart.png" \
+      "ba2d3fadab8112bc3828c18d6e5733ba48d71f529df1107e4c87a1025dab3767" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/public.png" \
+      "051b4c5d9c2d704dbd730c22d16f1fea23779d943fbd9581f4d55b7bdb7180c6" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/receipt_long.png" \
+      "224c5e56ff3215d3dd2bda290dea33dd6ecfda804d32b893fa978e64ac4906cc" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/recycling.png" \
+      "75e7b5d02706ea94b1e959cec5463f3593b0ce5ed10ff69fadc8d4ecddfc593f" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/restaurant.png" \
+      "8b13732ae84eb1235bd1c9884af7fceccbfc5b223aeb4e4da31f6f53ed84f96f" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/rocket_launch.png" \
+      "1215a31b50ab878a73a211af64e828546b891e8708b4561eef7029792aec8011" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/schedule.png" \
+      "cfd71556a6f05092d5eaa8f770fec2692c7628ff430539d3b4d950afe4d1aeda" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/school.png" \
+      "61beac6a987afbfd2b7d887f5762aafa2ed55e39435a5b3bbb5ca8369b1761e8" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/security.png" \
+      "87606db704e5435442a8fe26c1799f05efe49dada519631d0761e9cfd258a4bd" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/sell.png" \
+      "891a286776e6031cc6333c45299e6f81f6b2fab3bcf7ea90f8127dae546be27e" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/settings.png" \
+      "bd722598e516d780e679470b02b10e176a2f634942c9af23f044725ffe0877b9" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/share.png" \
+      "8867c4c9043838bc0774730c44a91a09736d3bd3233bd1b464559cf729e4d377" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/shopping_bag.png" \
+      "0e6af1c1d6132a0aee2edf1368c7ecb05b38c2f8ca0f7daa642d528cd5fda79c" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/smartphone.png" \
+      "03182b8ed64f135027486b8e98d9c3a8e30ab7128a1ecfa9c9a0ac1997884964" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/star.png" \
+      "27f845b175e774112bbaa3f31fe6578f6f16db2a069c9107882364df9cbfbc05" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/storefront.png" \
+      "230c196d2b8ee29e31d6273f9d47384757e148fbdac90f3e963f46bc9b0f5f6c" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/task.png" \
+      "f609d1d46313d8dc667f81bcc5b9066cc91d0f30e6a06ccb6696f2032b5713ab" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/timer.png" \
+      "909b383c81041a7040d76e8ea6fee9f4ca3590ff2fc3ea469da0cb14e1908d6e" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/img/app_icons/verified.png" \
+      "124341ebf0449d360e32fff313ca064baba4e3252d0ec309f3c37016335db882" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/app_icons.js" \
+      "8b57f310c97bc79717dd9afa1f1d84b71c0490b729445f88d0316d61c6e7ec10" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/module_icons.js" \
+      "2eb62d653ffafa672ba00583122332e7f1b135c287c27aaa4e0bc0e7244018f8" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/readability.scss" \
+      "976408845783d1d7e671af7ed04cc6342683c0ff53b1f5d4ac29eed6e6ee3835" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/sidebar.scss" \
+      "1256a9e7fb7db55cc2b661b668e2223460f466ddf75209f2e6accc229cc938e9" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/view_as.scss" \
+      "4bbac1a7875f7598c153328cbb4f536920aca94a8daf5132a1e0ba15bfe8db5e" "$JAKH_FORM_TOOLS/addons/jakh_branding/views/module_icon_views.xml" \
+      "7ae7254d51f020bb55f53d46a56166390d6edf915ff4fe024692e380d00adbf2" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
+      "fa8b5fca9e02cf852351330b3d8a6d36af59c74806bbc04d981600487b17e32b" "$JAKH_FORM_TOOLS/addons/jakh_core/data/documentation/handbook.json" \
+      "569af8abb5b72ad3b8e31d06f4dc8ba9dd1dc04e55ba9b51fca2e3a68629f046" "$JAKH_FORM_TOOLS/addons/jakh_core/models/__init__.py" \
+      "25fba29c48f2b9beb89cf6b5a1c9907041ace6f31544c84b2d84e91832ae5e1b" "$JAKH_FORM_TOOLS/addons/jakh_core/models/ui_views.py" \
+      "9b2050c85938ec51afc65c55c6f78c94ecbefe7bf0324da7c6af0a431ce7c599" "$JAKH_FORM_TOOLS/addons/jakh_core/static/description/icon.png" \
+      "7109537210f8850300a9e3cb7a8ef1fb468dc0905febcb507a8f528f6de964ce" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/home.js" \
+      "da5d1b88e169c72c98c8fadc781ac94739e9e8e34ffbe7596be4130930d8940c" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/home.scss" \
+      "a380409142e665427df20849f3da9ec3e95358d11106feec43560114bd4f614c" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/navigation.js" \
+      "9d0cc4ded3614bb77742ee88664157284e3db8ef043378c9bc8bc51e312387ba" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/description/icon.png" \
+      "eded0f5368127a10c94cd7783e856637fec98ba32c15c6f5ede846026f2cef85" "$JAKH_FORM_TOOLS/addons/jakh_estimate/static/description/icon.png" \
+      "173a6eb33272e668a17b49262d64e1403bba2f2fbb4bff05eca9e92aa3aff285" "$JAKH_FORM_TOOLS/addons/jakh_mcp/static/description/icon.png" \
       "164966af4dbb9f743a47bf8f5a5dd73547c90bc7cdba4f3820bf70ca0f8438fa" "$JAKH_FORM_TOOLS/addons/jakh_meeting/__manifest__.py" \
-      "926c2fbfa2baf118e3528cb3935b7a070ff71308b05bbccfebe06534dba09091" "$JAKH_FORM_TOOLS/addons/jakh_meeting/i18n/ar.po" \
+      "b454d47bca14433df467caad9590a877e1d39bcccef34bbf6e81ee722fe456b8" "$JAKH_FORM_TOOLS/addons/jakh_meeting/i18n/ar.po" \
       "042799c39f90b6991a9b6789ef5e13912499f7a57fff576fe371921b37a7c681" "$JAKH_FORM_TOOLS/addons/jakh_meeting/models/res_config_settings.py" \
+      "2987dcb46bef7ab32aec9037ae08583018a20f0199bbc6828a0c845a02e12d01" "$JAKH_FORM_TOOLS/addons/jakh_meeting/static/description/icon.png" \
       "7961ba1e7b9a3bf3a677f0036c1a2ed7340af84e87884be32ffe0ac2d2b11a65" "$JAKH_FORM_TOOLS/addons/jakh_meeting/static/src/settings.scss" \
       "e023730f02315e0b209152508c52ea83209d808e3d19b7b0a2ef1334d4e5681a" "$JAKH_FORM_TOOLS/addons/jakh_meeting/views/settings_views.xml" \
+      "936622588f79a40b36f14dc29e3a7237553d4a291515feb0936a53afcfd80eca" "$JAKH_FORM_TOOLS/addons/jakh_migration/static/description/icon.png" \
+      "c6cc50f94be529c2ade7e8318c3cc9a888a87c2aa8b799c3492407aaae7da6df" "$JAKH_FORM_TOOLS/addons/jakh_operations/__manifest__.py" \
+      "abbba4c0d9427f292e7f2aeb28b39d536a12bf8e6a85059e141880c83aa04a8b" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/construction_reporting.py" \
+      "94cd5bb8c2d3ae9726a46f6d28c60e220e2f1508705a6d609ccc4c2e4fe6b894" "$JAKH_FORM_TOOLS/addons/jakh_operations/static/description/icon.png" \
+      "6926a12c8e28328a052313e445336d53ca5dc8a6a933db2a832d37b1197ad2d3" "$JAKH_FORM_TOOLS/addons/jakh_portal/__manifest__.py" \
+      "06a6c9ac90bdfd73b9e6e023357d58672ce64412a5ce685b6ba54108c4b2cf49" "$JAKH_FORM_TOOLS/addons/jakh_portal/controllers/consultant.py" \
+      "a1a16bc7344386fd4f561f63980db8e05050b54b1c90506a999d6a98a24cc50d" "$JAKH_FORM_TOOLS/addons/jakh_portal/controllers/portal.py" \
+      "38c57b80c0e3782ae0d00d82f2ab499f50fff2fc944d309f6040be18af604903" "$JAKH_FORM_TOOLS/addons/jakh_portal/controllers/supplier.py" \
+      "63660f2e5026b135a32be0eea1e5ba5488f2c8c4c92b7b281ddc2c57293ce526" "$JAKH_FORM_TOOLS/addons/jakh_portal/i18n/ar.po" \
+      "4d44c0d7ea2f3474a8b75d9b889679ce98a6b9a86e1d28c1cf3e4f93223a6b16" "$JAKH_FORM_TOOLS/addons/jakh_portal/static/description/icon.png" \
+      "627ccd7eac74a5b3570df9f13989b264dcbff02594e29cd07edebb68c203b95e" "$JAKH_FORM_TOOLS/addons/jakh_portal/static/src/portal.scss" \
+      "d1a6fb64852c6c61b105dd9f94b85a8d28bc57aff68c0e064981b07e7fd1113a" "$JAKH_FORM_TOOLS/addons/jakh_portal/static/src/supplier_response.js" \
+      "09e54455a37dd4783f6fdd30f96cf15dacbf66da35cbe9e944d864b662a9d9ac" "$JAKH_FORM_TOOLS/addons/jakh_portal/views/supplier_templates.xml" \
+      "0f16a0f249563ed682add53fb3b9a398af77b1483fe0eb6e885e2f6f1d2a721a" "$JAKH_FORM_TOOLS/addons/jakh_resources/static/description/icon.png" \
+      "8b13732ae84eb1235bd1c9884af7fceccbfc5b223aeb4e4da31f6f53ed84f96f" "$JAKH_FORM_TOOLS/addons/jakh_workflow/static/description/icon.png" \
       "665a9ff9c8c7d5a5f0b0813c7cd1c9ec0f4a3c143a5d066a85137dd4b8b6fbf6" "$JAKH_FORM_TOOLS/deploy/offsite/jakh_backup.py" \
       "fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76" "$JAKH_FORM_TOOLS/deploy/pdf/chromium-seccomp.json" \
       "c1047ed4bf77fbe3920de91f980883934acfef64f559d93f06e14b61b208b893" "$JAKH_FORM_TOOLS/deploy/release/cleanup_combined_rehearsals.py" \
@@ -101,6 +293,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "27e9a01e64203bd47f8c23a46b3d0953be159167e410915f7ab7f3c704b8de9d" "$JAKH_FORM_TOOLS/deploy/release/publish_public_r19.py" \
       "fb3bd79ccce57b35be7d610730e3fa81a7e6ee228c0ccb642c5dbea1ebacad05" "$JAKH_FORM_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \
       "4389feca8d4f903f75ed69a3c433ee70648e87fd7175a0caa1eadda874327ca5" "$JAKH_FORM_TOOLS/deploy/release/release.py" \
+      "727d0ef06e223c06d461f3f60ee725f0a757ef446d17a8b55767b7c061986f2d" "$JAKH_FORM_TOOLS/deploy/release/update_public_app_icons.py" \
       "6a31e45a6df8aeb76d366fdf0034983e8bb2615df6279e0fcb14e7658fe64750" "$JAKH_FORM_TOOLS/deploy/release/update_public_browser_review.py" \
       "5d99b187ce09b2ee7469cccb139edc7a41b9fe91b25940d8244ceb72024e0d7d" "$JAKH_FORM_TOOLS/deploy/release/update_public_combined_product.py" \
       "0eabac9368bd926be8e1ae8404e2d536069d44c0c9e448e7f10b0dcb700247dd" "$JAKH_FORM_TOOLS/deploy/release/update_public_demo_coverage.py" \
@@ -110,7 +303,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "09d3ef366340a134f1cde41476db5780084219b00a7ec59f4710316f52dfe267" "$JAKH_FORM_TOOLS/deploy/release/update_public_interior.py" \
       "fdf678829a87a922334667ec7ecfd3dedc3fed39ab81c7175681f1106752e01e" "$JAKH_FORM_TOOLS/deploy/release/update_public_material_lifecycle.py" \
       "9e0b3c3a2a32fb2ac266c1c22e3de0b1c60e464defc0aa8a8d983bb2447eeb51" "$JAKH_FORM_TOOLS/deploy/release/update_public_module_icons.py" \
-      "366e11780c507756d3de5e81ece450be0e5c6503301e011d93e888a70c5c1111" "$JAKH_FORM_TOOLS/deploy/release/update_public_recording_settings.py" \
+      "c75dd8d6bad10609b797129e0789d86de1ebe5de767cfa63dcfdad3078a701f0" "$JAKH_FORM_TOOLS/deploy/release/update_public_recording_settings.py" \
       "d4bc5b993d272f863aec26b559fbcb6a4105428034b184ab9e5a5428063684ea" "$JAKH_FORM_TOOLS/deploy/release/update_public_search_icons.py" \
       "9cb6a876d00a3ec91550dcf2f8da815f1729a77ed066e30cc2141a180094f0b3" "$JAKH_FORM_TOOLS/deploy/release/update_public_table_visibility.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
