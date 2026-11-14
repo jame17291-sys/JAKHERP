@@ -37,6 +37,14 @@ or concurrently with cleanup. Local native DB validation was blocked by an
 automatic approval-review service failure; isolated native rollout gates remain
 mandatory. No agent deployment or exhaustive live acceptance is claimed.
 
+**R34 JAKH app icons are prepared, not deployed:** every addon shows a JAKH icon
+instead of Odoo's vendor app artwork in the Apps list, module pages, activity menu and
+Discuss notifications (`jakh_branding 20.0.1.19.0`). Release commit
+`1f44955818ba21a70afeee5123b52171a2691c46`; read [the R34 handover](handover/app-icons-r34-2026-11-15/README.md).
+R33 live rechecks are in [its handover](handover/module-icons-r33-2026-11-15/README.md).
+R34 and R35 both require exact R33: only one can run on R33, and the other must be
+re-targeted to the new parent first. Never run either concurrently with cleanup.
+
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
 recovered 4.70 GB; its receipt measured 12.02 GB free. The ten temporary offsite
 archives (1.07 GB) have also been removed from live storage, with bucket settings

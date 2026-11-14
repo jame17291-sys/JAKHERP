@@ -1,8 +1,21 @@
-# R33 module icons and top-bar fit — prepared 15 November 2026, NOT deployed
+# R33 module icons and top-bar fit — LIVE (owner-run 15 November 2026)
 
-Live is **R32** (menu search icons, source `e3eb49c`). R33 is source-tested only; it
-is not live until its owner-run receipt arrives and the live screens are rechecked.
-Release commit: **`efc050280f445bc0a6cac204b7aba50c58413d7f`**.
+R33 is live from release commit **`efc050280f445bc0a6cac204b7aba50c58413d7f`**:
+unit `jakh-module-icons-20261114T204907.service` finished with success (29 min 41 s),
+receipt `public-r33-live-5b913aafe806`. Backup/reset restores, timers, PDFs, timing,
+preservation and the idempotent demo replay passed; R32 rollback is retained. The
+pasted journal tail did not include the full image ID. **Do not rerun R33.**
+[Sanitized result and live rechecks](live-result-summary.json).
+
+Read-only live rechecks with the owner signed in: all 13 module icon files are served
+byte-identical to the tested ones; the search panel shows 16 distinct single-tile
+icons; JAKH activity groups show JAKH icons; the Apps list shows all 13 JAKH modules
+with their own icons; at 1199/1055/900/768px there is no sideways page overflow and
+no hidden top-bar button. Arabic and phone width were not rechecked live.
+The owner then saw the vendor artwork that non-JAKH addons still showed in the Apps
+list; [R34](../app-icons-r34-2026-11-15/README.md) replaces it everywhere.
+
+![Live Apps list, JAKH modules](live-apps-jakh-modules.jpg) ![Live activity menu](live-activity-menu.jpg)
 
 ## What changes for users
 
@@ -90,7 +103,7 @@ it writes recovery archives under `release-recovery/public-r33-live-*/`. Under t
 standing minimal-storage instruction, superseded recovery material is retired later
 only by a separate reviewed cleanup.
 
-## Owner rollout (Cloud Shell only)
+## Owner rollout as run (Cloud Shell)
 
 Run in **Google Cloud Shell** (`jame17291@cloudshell`), not on the VM and not in the
 Claude app. If a VM session is open in that tab, `exit` it first. Do not run it while
@@ -114,7 +127,7 @@ final journal lines (the JSON ending in `"passed": true` or the stop report). Th
 recheck the activity menu, Apps list and top bar at a narrow window and on a phone,
 in English and Arabic.
 
-## Verification run on 15 November 2026
+## Verification before rollout
 
 See [verification.json](verification.json). Not run: the native Odoo business test
 suite (no Python, data or schema changes), hosted rehearsal/rollout and live browser

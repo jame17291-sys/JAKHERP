@@ -1,0 +1,44 @@
+{
+  "candidate": "R34 JAKH icons instead of vendor app artwork, pending owner rollout",
+  "release_commit": "1f44955818ba21a70afeee5123b52171a2691c46",
+  "parent": {
+    "app": "jakh-demo-r33-live",
+    "source": "efc050280f445bc0a6cac204b7aba50c58413d7f",
+    "receipt_directory": "public-r33-live-5b913aafe806",
+    "release": "jakh-demo-20261115-r33",
+    "image": "adopted on the VM from the running container only for the inherited exact comparison with committed state and passed receipt"
+  },
+  "overlay": {"changed_files": 2, "new_files": 58, "shared_tiles": 53, "version_changes": {"jakh_branding": "20.0.1.19.0"}},
+  "clean_checkout_of_exact_index": {
+    "publish_check_ok": true,
+    "portable": {"tests": 927, "failures": 0, "errors": 0, "skips": 1, "skip": "website build test needs the built website"},
+    "frontend_suites": {"suites": 21, "failures": 0}
+  },
+  "release_tooling": {
+    "transport_files": 153,
+    "transport_self_sufficient_in_isolated_tree": true,
+    "deployed_r33_transport_files_all_retained": true,
+    "glyph_table_tiles_and_browser_copy_agree": true,
+    "tiles_match_fresh_native_font_render": true
+  },
+  "native_local": {
+    "jakh_branding_module_icon_tests": {"tests": 5, "failures": 0},
+    "jakh_branding_full_suite_reused_db": {"tests": 72, "failed_or_errors": 6, "same_failures_on_unchanged_code": true, "cause": "existing test logins in the reused synthetic database (View-as/demo access)"},
+    "fresh_synthetic_target_built": false
+  },
+  "synthetic_local_target": {
+    "upgrade_errors": 0,
+    "r34_acceptance_chain": {"r32_search": true, "r33_module_icons": 13, "r33_top_bar_fit": true, "vendor_app_icons_replaced": 726}
+  },
+  "local_browser": {
+    "apps_list_icons_jakh": 54,
+    "apps_list_vendor_icons": 0,
+    "broken_images": 0,
+    "activity_menu": {"crm.lead": "handshake tile", "sale.order": "sell tile", "jakh.rfi": "jakh_portal icon"},
+    "discuss_notification_avatars": {"crm.lead": "handshake tile", "sale.order": "sell tile", "jakh.rfi": "jakh_portal icon"},
+    "partner_and_channel_avatars_unchanged": true,
+    "temporary_user_activities_and_messages_removed": true
+  },
+  "coordination": "R35 (recording settings) was prepared by another session on the same R33 parent; only one can run on R33.",
+  "not_run": ["Hosted rehearsal, rollout and receipt", "Live browser acceptance", "Native suite on a new synthetic target"]
+}

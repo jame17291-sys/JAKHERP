@@ -1,17 +1,26 @@
-# 15 November 2026 — R32 live; R33 module icons and top-bar fit prepared
+# 15 November 2026 — R33 live; R34 app icons and R35 recording settings prepared
 
-Owner-confirmed R32 is live from `e3eb49c41696c723445b196ea2a4fc66345f1498` (menu
-search icons): image `sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`,
-receipt `public-r32-live-838deb5877cd`; backup/restore gates passed, timers active,
-R31 rollback retained. [R32 handover](../handover/search-icons-r32-2026-11-14/README.md)
-and [host observation](../handover/server-cleanup-2026-11-14/r32-protected-recovery-observed.json).
-Do not rerun R32. The never-run candidate `bf5b729` is superseded.
+Owner-run R33 completed from `efc050280f445bc0a6cac204b7aba50c58413d7f` (module icons
+and top-bar fit): unit `jakh-module-icons-20261114T204907.service` success in 29 min 41 s,
+receipt `public-r33-live-5b913aafe806`; backup/reset restores, timers, PDFs, timing and
+preservation passed; R32 rollback retained. The full image ID was not in the pasted
+tail. Read-only live rechecks passed (icons, search panel, activity menu, Apps list,
+top bar at four widths). [R33 handover](../handover/module-icons-r33-2026-11-15/README.md).
+Do not rerun R33.
 
-R33 is prepared, not deployed: release commit `efc050280f445bc0a6cac204b7aba50c58413d7f`
-overlays 13 new JAKH module icons, jakh_core 20.0.2.30.2 and five stylesheets that keep
-the top bar within the page beside the sidebar and clear of the phone menu button.
-It reuses the deployed R32 recipe and gates on the exact live R32.
-[Owner command and evidence](../handover/module-icons-r33-2026-11-15/README.md).
+R34 is prepared, not deployed: release commit `1f44955818ba21a70afeee5123b52171a2691c46`
+replaces vendor app artwork with JAKH icons for every addon (jakh_branding 20.0.1.19.0).
+[Owner command and evidence](../handover/app-icons-r34-2026-11-15/README.md). R35
+(recording settings) was prepared separately on the same R33 parent; only one of them
+can run on R33.
+
+## 15 November 2026 — R32 live (menu search icons)
+
+Owner-confirmed R32 is live from `e3eb49c41696c723445b196ea2a4fc66345f1498`: image
+`sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`, receipt
+`public-r32-live-838deb5877cd`; backup/restore gates passed, timers active, R31 rollback
+retained. [R32 handover](../handover/search-icons-r32-2026-11-14/README.md). Do not
+rerun R32. The never-run candidate `bf5b729` is superseded.
 
 ## 14 November 2026 — R31 live; sixteen report rechecks passed
 
