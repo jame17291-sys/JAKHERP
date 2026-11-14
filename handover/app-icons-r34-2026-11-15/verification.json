@@ -1,5 +1,6 @@
 {
-  "candidate": "R34 JAKH icons instead of vendor app artwork, pending owner rollout",
+  "candidate": "R34 JAKH icons instead of vendor app artwork (pre-rollout evidence)",
+  "status": "live, owner-run 15 November 2026; see live-result-summary.json",
   "release_commit": "1f44955818ba21a70afeee5123b52171a2691c46",
   "parent": {
     "app": "jakh-demo-r33-live",

@@ -1,8 +1,25 @@
-# R34 JAKH icons instead of vendor app artwork — prepared 15 November 2026, NOT deployed
+# R34 JAKH icons instead of vendor app artwork — LIVE (owner-run 15 November 2026)
 
-Live is **R33**. R34 is source-tested only; it is not live until its owner-run receipt
-arrives and the live screens are rechecked. Release commit:
-**`1f44955818ba21a70afeee5123b52171a2691c46`**.
+R34 is live from release commit **`1f44955818ba21a70afeee5123b52171a2691c46`**:
+unit `jakh-app-icons-20261114T214902.service` deactivated successfully; receipt
+`public-r34-live-b2878fd6fc45` reports `passed: true`, image
+`sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c`, release
+`jakh-demo-20261115-r34`, verified nightly and daily backup restores, active timers and
+retained R33 rollback. **Do not rerun R34.** [Sanitized receipt and live rechecks](live-result-summary.json).
+The owner's Cloud Shell stream froze after the rollback-checkpoint line; read-only status
+showed the VM job continuing, and the public site returned at 22:19 UTC serving R34 tiles.
+
+Read-only live rechecks with the owner signed in: the Apps list shows 38 icons, all
+JAKH, none vendor or broken; the activity menu shows JAKH tiles for Lead (handshake) and
+Sales Order (sell) and JAKH module icons for JAKH records; the live backend bundle carries
+the Discuss avatar swap (the owner had no record notifications to view). Arabic and
+phone width were not rechecked live.
+
+**R35 (recording settings) was prepared on R33 and must not run as is.** It must be
+re-targeted to exact R34 (app `jakh-demo-r34-live`, the image above, source `1f44955…`,
+receipt `public-r34-live-b2878fd6fc45`, release `jakh-demo-20261115-r34`) before it is offered.
+
+![Live Apps list](live-apps-list.jpg) ![Live activity menu](live-activity-menu.png)
 
 ## What changes for users
 
@@ -61,7 +78,7 @@ every listed addon resolves to an existing JAKH icon, the Apps list and module p
 it, activity groups use it, and the compiled bundle carries the Discuss swap. On any
 failure the controller restores R33 itself.
 
-## Owner rollout (Cloud Shell only)
+## Owner rollout as run (Cloud Shell)
 
 Run in **Google Cloud Shell** (`jame17291@cloudshell`), not on the VM and not in the
 Claude app. Do not run it while any other release or the storage cleanup prepared in the
@@ -86,7 +103,7 @@ journal. The job survives a Cloud Shell disconnect: do not start it again; inspe
 unit's journal and the `public-r34-live-*` receipt. Paste the final lines; then recheck
 the Apps list, activity menu and Discuss notifications.
 
-## Verification run on 15 November 2026
+## Verification before rollout
 
 See [verification.json](verification.json). Native jakh_branding tests: the 5 new tests
 pass; 6 View-as/demo-access tests fail on the reused local database with the same

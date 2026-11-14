@@ -1,18 +1,22 @@
-# 15 November 2026 — R33 live; R34 app icons and R35 recording settings prepared
+# 15 November 2026 — R34 live; R35 recording settings awaiting re-target
 
-Owner-run R33 completed from `efc050280f445bc0a6cac204b7aba50c58413d7f` (module icons
-and top-bar fit): unit `jakh-module-icons-20261114T204907.service` success in 29 min 41 s,
-receipt `public-r33-live-5b913aafe806`; backup/reset restores, timers, PDFs, timing and
+Owner-run R34 completed from `1f44955818ba21a70afeee5123b52171a2691c46` (JAKH icons
+replace vendor app artwork for every addon): unit `jakh-app-icons-20261114T214902.service`
+deactivated successfully, receipt `public-r34-live-b2878fd6fc45` reports `passed: true`,
+image `sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c`, release
+`jakh-demo-20261115-r34`; nightly and daily backup restores verified, timers active, R33
+rollback retained. Read-only live rechecks passed (Apps list 38/38 JAKH icons, activity
+menu JAKH tiles, live bundle carries the Discuss swap).
+[R34 handover](../handover/app-icons-r34-2026-11-15/README.md). Do not rerun R34.
+R35 (recording settings) was prepared on R33 and must be re-targeted to exact R34 first.
+
+## 15 November 2026 — R33 live (module icons and top-bar fit)
+
+Owner-run R33 completed from `efc050280f445bc0a6cac204b7aba50c58413d7f`: unit
+`jakh-module-icons-20261114T204907.service` success in 29 min 41 s, receipt
+`public-r33-live-5b913aafe806`; backup/reset restores, timers, PDFs, timing and
 preservation passed; R32 rollback retained. The full image ID was not in the pasted
-tail. Read-only live rechecks passed (icons, search panel, activity menu, Apps list,
-top bar at four widths). [R33 handover](../handover/module-icons-r33-2026-11-15/README.md).
-Do not rerun R33.
-
-R34 is prepared, not deployed: release commit `1f44955818ba21a70afeee5123b52171a2691c46`
-replaces vendor app artwork with JAKH icons for every addon (jakh_branding 20.0.1.19.0).
-[Owner command and evidence](../handover/app-icons-r34-2026-11-15/README.md). R35
-(recording settings) was prepared separately on the same R33 parent. Owner decision:
-R34 runs first; R35 must be re-targeted to exact R34 before it runs.
+tail. [R33 handover](../handover/module-icons-r33-2026-11-15/README.md). Do not rerun R33.
 
 ## 15 November 2026 — R32 live (menu search icons)
 

@@ -5,7 +5,7 @@ Current handover: **14 November 2026**. Canonical private repository:
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`
 repository is not the place to publish private ERP code.
 
-Current accepted deployment is **R33** on branch `work/demo-readiness-2026-11-14`.
+Current accepted deployment is **R34** on branch `work/demo-readiness-2026-11-14`.
 Read [the report coverage handover](handover/demo-report-coverage-2026-11-14/README.md).
 The owner confirmed successful rollout and a running R31 container; all sixteen
 previously empty report entries passed targeted live browser rechecks. Do not rerun
@@ -37,15 +37,17 @@ or concurrently with cleanup. Local native DB validation was blocked by an
 automatic approval-review service failure; isolated native rollout gates remain
 mandatory. No agent deployment or exhaustive live acceptance is claimed.
 
-**R34 JAKH app icons are prepared, not deployed:** every addon shows a JAKH icon
-instead of Odoo's vendor app artwork in the Apps list, module pages, activity menu and
-Discuss notifications (`jakh_branding 20.0.1.19.0`). Release commit
-`1f44955818ba21a70afeee5123b52171a2691c46`; read [the R34 handover](handover/app-icons-r34-2026-11-15/README.md).
+**Owner-run R34 is live (15 November 2026):** every addon shows a JAKH icon instead of
+Odoo's vendor app artwork in the Apps list, module pages, activity menu and Discuss
+notifications (`jakh_branding 20.0.1.19.0`). Source `1f44955818ba21a70afeee5123b52171a2691c46`,
+image `sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c`, receipt
+`public-r34-live-b2878fd6fc45`, release `jakh-demo-20261115-r34`; backup/reset restores
+verified, timers active, R33 rollback retained. Read-only live rechecks passed. Read
+[the R34 handover](handover/app-icons-r34-2026-11-15/README.md). Do not rerun R34.
 R33 live rechecks are in [its handover](handover/module-icons-r33-2026-11-15/README.md).
-**Owner decision (15 November 2026): R34 runs first on R33.** Do not run the R35
-recording-settings command on R33; after R34's receipt and live recheck, R35 must be
-re-targeted to exact R34 (new parent, transport and tests) before it is offered again.
-Never run either concurrently with cleanup.
+**R35 must not run as prepared:** its runner targets R33. Re-target it to exact R34
+(the identity above; new parent, transport and tests) before offering it again. Never
+run a release concurrently with cleanup.
 
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
 recovered 4.70 GB; its receipt measured 12.02 GB free. The ten temporary offsite
