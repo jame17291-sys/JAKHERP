@@ -292,3 +292,30 @@ Use only the newly pinned progress/R33-aware revision. Never overlap cleanup
 with a new deployment. The prior 9.08 GB projection predates R33's new cloud
 archives/backups and must not be presented as current measured storage; the final
 cleanup result will report fresh aggregate live usage. Retirement remains pending.
+
+## Superseded export phase completed — owner result, 15 November
+
+[Exact final result](superseded-export-live-result.json) confirms all 49 planned
+objects / **8,256,817,607 bytes** removed from live storage, no absent targets,
+25 protected R33/R32/R31/PDF recovery objects verified, unchanged bucket policy,
+and no current/immediate rollback sets targeted. This phase is complete; do not
+rerun either its earlier silent command or its revised owner command.
+
+Three offsite cleanup phases now total **18,833,302,273 bytes** removed from live
+storage. Seven-day soft deletion still applies; immediate permanent erasure or
+billing elimination is not established. VM copy cleanup separately recovered
+4,705,271,808 bytes; do not add that to offsite object totals.
+
+Latest measured live bucket: **10,457,349,052 bytes in 361 objects**, excluding
+soft-deleted and noncurrent versions. Groups: release-recovery 5,479,015,601 bytes
+(63 objects), release-history 893,553,556 (8), historical-20261022 1,216,280,087
+(68), daily 1,091,817,296 (105), other operational prefixes 1,776,682,512 (117).
+The result differs from the old projection because R33 created new recovery and
+backup objects. Do not present 9.08 GB as measured usage.
+
+Remaining original/historical recovery and operational retention still require
+proof before any further retirement; global VM/cloud minimization is not claimed
+complete. No cloud bucket policy or server disk allocation was changed here.
+The active owner sequence is **R34 first, then R35 re-targeted to accepted R34**;
+the recording-settings fix has not been deployed by this cleanup. Do not run its
+old R33-based R35 command. Do not overlap future cleanup with deployment.

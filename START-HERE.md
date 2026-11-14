@@ -54,24 +54,19 @@ and essential backups unchanged. Seven-day soft deletion still applies.
 Read [the cleanup handover](handover/server-cleanup-2026-11-14/README.md).
 Do not rerun either completed cleanup or use old cleanup commands.
 
-The owner confirms the next cleanup also completed: **40 failed-attempt exports
-(9.50 GB) removed from live cloud storage**, with all 17 protected R32/R31/PDF
-recovery objects checked and bucket settings unchanged. Do not rerun it.
-Remaining live storage is **17.34 GB in 396 objects**, including **11.61 GB under
-release-recovery**; soft-deleted and noncurrent objects are excluded. Across the
-two offsite phases, 10.58 GB was removed from live storage; seven-day soft delete
-still applies. Older successful recovery/history archives and remaining VM
-artifacts still need review. Overall storage minimization remains incomplete.
-[Verified result](handover/server-cleanup-2026-11-14/failed-export-live-result.json).
+The owner confirms all three scoped offsite cleanup phases completed. The latest
+phase removed **49 superseded files / 8.26 GB**, checking 25 protected recovery
+objects and leaving bucket settings unchanged. Do not rerun any completed cleanup.
+[Exact final result](handover/server-cleanup-2026-11-14/superseded-export-live-result.json).
 
-The owner interrupted the first superseded-export attempt before its deletion
-loop; no files were deleted. A revised tool now prints phases and progress.
-Next scoped cleanup is prepared, **not executed**: 49 superseded recovery and
-receipt-verified obsolete history exports (8.26 GB), preserving R33/R32/R31/PDF,
-original historical datasets and all operational backups. Read the
-[cleanup handover](handover/server-cleanup-2026-11-14/README.md#superseded-export-retirement-prepared--15-november).
-Do not overlap it with R33 deployment.
-
+Live cloud storage is now **10.46 GB in 361 objects**, including **5.48 GB under
+release-recovery**. Across the three phases, 18.83 GB was removed from live object
+storage; seven-day soft deletion still applies. This excludes noncurrent and
+soft-deleted versions. R33 recovery/backup additions explain why the final live
+total exceeds the older 9.08 GB projection. Original/historical recovery,
+operational retention and remaining VM artifacts still need dependency review;
+overall storage minimization is not yet certified complete. The recording-settings
+R35 fix is still pending after R34; do not run its old R33-based command.
 
 Standing owner storage requirement: keep cloud storage minimal even with spare
 capacity. Retired rehearsal archives are temporary safety copies, not permanent
