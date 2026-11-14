@@ -1,9 +1,13 @@
-# 14 November 2026 — R31 prepared, R30 still live
+# 14 November 2026 — R31 live; sixteen report rechecks passed
 
-Live browser review found sixteen empty operational report presentations.
-The additive correction, shared consultant status wording, evidence and exact-parent
-rollout are documented in [the R31 handover](../handover/demo-report-coverage-2026-11-14/README.md).
-R31 is not yet deployed; R30 must not be rerun. Main remains R29 pending acceptance.
+Owner journal confirms successful `jakh-demo-coverage-20261114T135119.service`
+and running `jakh-demo-r31-live`; receipt `public-r31-live-ac172f816a9a`.
+All sixteen corrected report entries now show data in the live browser without
+observed error dialogs. Consultant Arabic pending/responded labels also passed.
+[Host evidence and live rechecks](../handover/demo-report-coverage-2026-11-14/README.md).
+Do not rerun the rollout. Full image ID was not included in the supplied tail.
+Main remains R29 pending deliberate promotion; exhaustive transaction acceptance
+remains incomplete. Earlier release observations below retain their dated context.
 
 ## R30 host rollout passed — 14 November 2026, live browser acceptance pending
 

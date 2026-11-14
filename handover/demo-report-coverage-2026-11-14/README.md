@@ -1,4 +1,17 @@
-# R31 report coverage correction — prepared, not live
+# R31 live — targeted report rechecks passed
+
+
+Owner output confirms `jakh-demo-coverage-20261114T135119.service` completed
+successfully and `jakh-demo-r31-live` was running for two hours. Receipt directory:
+`public-r31-live-ac172f816a9a`. [Sanitized host result](live-host-result-summary.json).
+Do not rerun the deployment. The supplied tail does not include the full image ID.
+
+All sixteen previously empty report entries were then opened in the live main
+company and now contain data, without observed runtime error dialogs. Expenses
+were additionally checked in Pivot (75.00 AED). The new mobilisation plan loads
+its native Tasks table, and the consultant register shows both Arabic pending
+and recorded-response labels. [Live browser rechecks](r31-live-rechecks.json).
+These checks do not certify every ERP button, business state or unknown data gap.
 
 The signed-in R30 audit opened all **78 report catalogue entries** without an
 observed runtime error dialog. It found **16 empty default report presentations**.
@@ -18,7 +31,7 @@ it produced a missing-record notification, not a runtime exception. Never forge
 IDs or reset owner practice to revive a historical bookmark. The new plan below
 provides a current example through normal menus.
 
-## Prepared correction
+## Correction now live
 
 `complete_demo_report_coverage.py` is an explicit offline, additive, demo-only
 operation. It uses normal role/workflow actions to add named plant equipment,
@@ -67,10 +80,10 @@ runs Cloud Shell; do not access the VM by another route to evade that restrictio
 A disconnection does not require rerunning the job: inspect `jakh-demo-coverage-*`
 units/journal and its final receipt. Never overlap deployments.
 
-After a successful receipt, recheck all sixteen presentations in the main demo
-company and consultant pending/responded labels in EN/AR. Verify mobilisation
+The targeted post-rollout rechecks above passed in the main demo company, including
+consultant Arabic pending/responded labels; English wording also has native HTTP regression evidence. Verify mobilisation
 long descriptions, task/item forms and horizontal scrolling visually. Preserve
 truthful limits: technical logs/provider credentials and empty action queues must
 not be forged to satisfy a record count; additional operational gaps need separate
-review. R31 and exhaustive browser acceptance remain pending. Main stays at R29
+review. Targeted R31 browser rechecks passed; exhaustive browser acceptance remains incomplete. Main stays at R29
 until the combined accepted release is promoted deliberately.

@@ -80,7 +80,7 @@ links, AI access grants and production-readiness acceptance are not fabricated.
 Optional policy/configuration screens may remain unconfigured. The coverage
 receipt distinguishes those screens from the operational examples.
 
-## Hosted report coverage correction (14 November 2026, R31 pending)
+## Hosted report coverage correction (14 November 2026, R31 live)
 
 R30's live browser audit found sixteen default operational reports without useful
 examples. The local expanded fixture was broader than the hosted seed; its counts
@@ -99,3 +99,6 @@ Consultant status wording belongs to the shared application; illustrative plant,
 finance and mobilisation records belong only to the demo. Technical credentials,
 provider connections, audit events and pending approval queues must not be forged
 merely to make an administrator's menu nonempty.
+
+The owner-confirmed R31 rollout and all sixteen targeted live browser rechecks
+passed. See the linked handover for exact scope and remaining acceptance limits.

@@ -5,13 +5,12 @@ Current handover: **14 November 2026**. Canonical private repository:
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`
 repository is not the place to publish private ERP code.
 
-Current live R30 source and pending browser acceptance: branch `work/demo-readiness-2026-11-14`;
-read [the demo-readiness handover](handover/demo-readiness-2026-11-14/README.md).
-The live audit found sixteen report-data gaps; the prepared R31 correction and
-remaining acceptance are in [the report coverage handover](handover/demo-report-coverage-2026-11-14/README.md).
-Main remains R29 until the combined release is accepted. The R30 guarded
-rollout passed; do not rerun it. Exact image, receipt and remaining checks are in
-the demo-readiness handover.
+Current live release is **R31** on branch `work/demo-readiness-2026-11-14`.
+Read [the report coverage handover](handover/demo-report-coverage-2026-11-14/README.md).
+The owner confirmed successful rollout and a running R31 container; all sixteen
+previously empty report entries passed targeted live browser rechecks. Do not rerun
+R30 or R31. Main remains R29 pending deliberate combined release promotion;
+exhaustive business-state acceptance remains incomplete.
 
 ## Recover the source first
 
@@ -56,7 +55,7 @@ transfer. Use a new, explicitly marked synthetic target for native tests.
 
 ## Current source and live state are different
 
-The owner-confirmed public ERP is **R30**, completed on 14 November at 12:14:43 UTC:
+The preceding owner-confirmed R30 release completed on 14 November at 12:14:43 UTC:
 
 - Source `47a7c9edef7e3bbf359be5c18308b2a7182ad304`, image
   `sha256:948df81fd23f49178d44c747f6af4bdd5c24fa18007b76142d0569681e5b44fb`.

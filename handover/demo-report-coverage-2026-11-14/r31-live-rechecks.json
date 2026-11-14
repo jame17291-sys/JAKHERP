@@ -1,0 +1,150 @@
+{
+  "release": "R31",
+  "company": "Marked main demonstration company",
+  "checks": [
+    {
+      "check": "Internal recharge and transfer log",
+      "url": "https://demo.jakh.net/jakh/action-1006",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 389
+    },
+    {
+      "check": "Overhead allocation",
+      "url": "https://demo.jakh.net/jakh/action-911",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 204
+    },
+    {
+      "check": "Landed costs",
+      "url": "https://demo.jakh.net/jakh/action-912",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 193
+    },
+    {
+      "check": "Equipment register and where-is",
+      "url": "https://demo.jakh.net/jakh/action-991?view_type=kanban",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 134
+    },
+    {
+      "check": "Equipment and tool requests",
+      "url": "https://demo.jakh.net/jakh/action-999",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 146
+    },
+    {
+      "check": "Hire-ins",
+      "url": "https://demo.jakh.net/jakh/action-1000",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 306
+    },
+    {
+      "check": "Plant utilisation and idle",
+      "url": "https://demo.jakh.net/jakh/action-1002",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 143
+    },
+    {
+      "check": "Plant recovery vs ownership cost",
+      "url": "https://demo.jakh.net/jakh/action-1003",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 206
+    },
+    {
+      "check": "Plant cost by machine",
+      "url": "https://demo.jakh.net/jakh/action-1004",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 122
+    },
+    {
+      "check": "Transfers between sites",
+      "url": "https://demo.jakh.net/jakh/action-994",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 263
+    },
+    {
+      "check": "Tool and returnable custody",
+      "url": "https://demo.jakh.net/jakh/action-1005",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 233
+    },
+    {
+      "check": "Meter readings",
+      "url": "https://demo.jakh.net/jakh/action-860",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 569
+    },
+    {
+      "check": "Fixed assets",
+      "url": "https://demo.jakh.net/jakh/action-863",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 204
+    },
+    {
+      "check": "Mobilisation status",
+      "url": "https://demo.jakh.net/jakh/action-1017",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 111
+    },
+    {
+      "check": "Mobilisation assets by source and cost",
+      "url": "https://demo.jakh.net/jakh/action-1018",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 297
+    },
+    {
+      "check": "Employee expenses",
+      "url": "https://demo.jakh.net/jakh/expenses-analysis",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 14
+    },
+    {
+      "check": "Employee expenses pivot \u2014 amount confirmed",
+      "url": "https://demo.jakh.net/jakh/expenses-analysis?view_type=pivot",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 111
+    },
+    {
+      "check": "Mobilisation status",
+      "url": "https://demo.jakh.net/jakh/action-1017",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 111
+    },
+    {
+      "check": "Mobilisation task descriptions",
+      "url": "https://demo.jakh.net/jakh/action-1017/2",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 2782
+    },
+    {
+      "check": "Consultant Arabic pending and recorded decision labels",
+      "url": "https://demo.jakh.net/ar/my/jakh/inspections",
+      "error_dialog": false,
+      "empty": false,
+      "main_characters": 636
+    }
+  ],
+  "target_report_entries_populated": 16,
+  "expense_graph_values_confirmed_in_pivot": true,
+  "consultant_arabic_decision_statuses_confirmed": true,
+  "scope": "Read-only targeted browser rechecks; no business posting or approvals performed. Not exhaustive all-state ERP certification."
+}
