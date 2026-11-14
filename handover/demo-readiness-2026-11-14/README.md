@@ -178,3 +178,33 @@ Do not rerun the release. Verify the saved diagnostic and exact running R29 pare
 using `inspect_demo_readiness_failure.py`, which is read-only and redacts record
 values. The initializer omits the bootstrap addon path used by the successful
 local/customer entrypoint, a likely cause requiring confirmation from the saved log.
+
+### Follow-up diagnostic and initializer correction
+
+The owner-run saved-log reader confirms the exact R29 parent is running and no
+live services changed. The traceback ends in `registry.setup_signaling` and SQL
+execution, but the first parser omitted PostgreSQL exception classes not ending
+in `Error`. The revised reader recognizes those classes, redacts their messages
+except the fixed technical schema-permission message, and compares application
+and probe-creator roles without printing either identifier or configuration.
+Host root cause remains pending that revised saved-log read; do not retry yet.
+
+The fresh-customer helper now creates both disposable databases owned by the
+configured application role and restores tables under that role, without elevated
+application privileges. It uses the same initialization-only bootstrap addon path
+as the customer entrypoint and validates its metadata first. Ordinary upgrades and
+serving do not receive bootstrap descriptors. Probe names, isolation, empty-data,
+role/menu, preservation and restore gates remain unchanged.
+
+A separate local PostgreSQL test reproduced denial for an administrator-owned
+empty database, then verified application-owned initialization and dump/restore
+ownership with an unprivileged application role. Its three synthetic probe
+databases are separate from the retained demo and customer acceptance databases.
+Eight release-tool tests cover initializer arguments, ownership/restore commands,
+transport hashes and isolation; four diagnostic tests cover redaction and native
+PostgreSQL exception names. These checks do not establish selected-host acceptance.
+
+Follow-up regression: 845 portable tests passed with actual native RTL tooling,
+no skips. The initial restricted-sandbox run could not bind localhost test
+servers; rerunning with authorized localhost access passed. Native addon code has
+not changed since the earlier 944-test database suite.

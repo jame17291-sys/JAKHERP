@@ -5,6 +5,7 @@ inside the network-isolated rehearsal PostgreSQL container before live cutover.
 The inherited original-record/menu, PDF, timing and backup/reset gates remain.
 """
 import hashlib
+import configparser
 import json
 import os
 from pathlib import Path
@@ -30,6 +31,7 @@ TOOL_FILES = (
     'scripts/seed_construction_demo.py', 'scripts/seed_connected_demo.py',
     'scripts/seed_sales_demo_field.py', 'scripts/uae_calendar.py',
     'scripts/native_staging.py', 'scripts/native_recovery_drill.py', 'scripts/runtime_config.py',
+    'scripts/runtime_bootstrap.py',
 )
 PHASES = ('run', 'run_portals', 'run_presentations', 'run_supporting', 'run_finance', 'run_operations', 'run_reviews')
 
@@ -104,18 +106,22 @@ def fresh_customer_probe(db, user, config, data, socket_dir):
             or info['HostConfig']['NetworkMode'] != 'none'
             or not Path(data).resolve().is_relative_to(R.WORK.resolve())):
         raise RuntimeError('Fresh customer probe is restricted to this exact network-isolated rehearsal')
+    parser=configparser.ConfigParser(interpolation=None)
+    if not parser.read(config) or parser['options'].get('db_host')!='/run/postgresql':
+        raise RuntimeError('Exact isolated application database configuration required')
+    app_user=P.valid_name(parser['options']['db_user'])
     names = ('jakh_probe_customer', 'jakh_probe_customer_restored')
     if R.sql(db,user,"SELECT count(*) FROM pg_database WHERE datname IN ('%s','%s')" % names) != '0':
         raise RuntimeError('Probe databases already exist; inspect, never overwrite')
     inventory = U.C.marker_json(U.cli(R.IMAGE,config,data,
-        tool_verification_code()+"\nprint('INVENTORY_JSON:'+json.dumps({'modules':json.loads(Path('/opt/jakh-runtime/runtime-manifest.json').read_text())['includedModules']}))\n",
+        tool_verification_code()+"\nfrom runtime_bootstrap import validate_bootstrap_metadata\nruntime=Path('/opt/jakh-runtime')\nreport=json.loads((runtime/'runtime-manifest.json').read_text())\nassert validate_bootstrap_metadata(runtime,report,required=True)==runtime/'bootstrap_addons'\nprint('INVENTORY_JSON:'+json.dumps({'modules':report['includedModules']}))\n",
         socket_dir=socket_dir), 'INVENTORY_JSON:')['modules']
     if (len(set(inventory)) != len(inventory) or not set(candidate.VERSION_CHANGES) <= set(inventory)
             or any(P.valid_name(name) != name for name in inventory)):
         raise RuntimeError('Exact selected-runtime module inventory required')
     for name in names:
         R.run('docker','exec','-i',db,'psql','-XqAt','-v','ON_ERROR_STOP=1','-U',user,'-d','postgres',
-              input=('CREATE DATABASE '+P.valid_name(name)+' TEMPLATE template0 ENCODING \'UTF8\';\n').encode())
+              input=('CREATE DATABASE '+P.valid_name(name)+' OWNER \"'+app_user+'\" TEMPLATE template0 ENCODING \'UTF8\';\n').encode())
     R.phase('initialize the full shared product without demo data on a separate isolated customer database')
     U.cli(R.IMAGE,config,data,socket_dir=socket_dir,database=names[0],initialize=tuple(sorted(inventory)))
     original = U.C.marker_json(U.cli(R.IMAGE,config,data,probe_code(enroll=True),
@@ -124,7 +130,7 @@ def fresh_customer_probe(db, user, config, data, socket_dir):
     dump_path = R.WORK/'fresh-customer.private.dump'
     with os.fdopen(os.open(dump_path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),'wb') as stream:
         stream.write(dump)
-    R.run('docker','exec','-i',db,'pg_restore','--no-owner','-U',user,'-d',names[1],input=dump,timeout=300)
+    R.run('docker','exec','-i',db,'pg_restore','--no-owner','--role',app_user,'-U',user,'-d',names[1],input=dump,timeout=300)
     source = Path(data)/'filestore'/names[0]
     target = Path(data)/'filestore'/names[1]
     if source.exists():

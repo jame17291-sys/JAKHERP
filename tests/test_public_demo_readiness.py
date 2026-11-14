@@ -65,6 +65,21 @@ print(json.dumps({'parent':r.B.I.M.PARENT_APP,'image':r.B.I.M.PARENT_IMAGE,'sour
                     base.cli('image','config','data',initialize=('base',),**kwargs)
             run.assert_not_called()
 
+    def test_empty_initializer_uses_the_same_metadata_paths_as_the_customer_entrypoint(self):
+        with patch.object(base.R,'run',return_value=b'') as run:
+            base.cli('candidate-image','private.conf','new-data',socket_dir='/isolated-socket',
+                     database='jakh_probe_customer',initialize=('base','web'))
+            args=run.call_args.args
+            paths=args[args.index('--addons-path')+1].split(',')
+            self.assertEqual(paths,['/opt/jakh-runtime/vendor/jakh_erp/addons',
+                                    '/opt/jakh-runtime/addons','/opt/jakh-runtime/bootstrap_addons'])
+            self.assertIn('--without-demo',args)
+            self.assertEqual(args[args.index('-d')+1],'jakh_probe_customer')
+        with patch.object(base.R,'run',return_value=b'') as run:
+            base.cli('candidate-image','private.conf','retained-data',code='pass',socket_dir='/isolated-socket')
+            self.assertNotIn('--addons-path',run.call_args.args)
+            self.assertNotIn('/opt/jakh-runtime/bootstrap_addons',run.call_args.args)
+
     def test_probe_compiles_and_checks_visual_placeholders_and_all_demo_phases(self):
         for enroll in (True,False):
             code=release.probe_code(enroll=enroll)
@@ -73,6 +88,36 @@ print(json.dumps({'parent':r.B.I.M.PARENT_APP,'image':r.B.I.M.PARENT_IMAGE,'sour
             self.assertIn("get_view(view_type=kind)",code)
         self.assertEqual(len(release.PHASES),7)
         self.assertIn('run_operations',release.PHASES)
+
+    def test_probe_initialization_and_restore_keep_the_application_role_as_owner(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder);data=root/'data';data.mkdir();config=root/'clone.conf'
+            config.write_text('[options]\ndb_host=/run/postgresql\ndb_user=application_role\n')
+            info={'Config':{'Labels':{'jakh.form-navigation':root.name}},'HostConfig':{'NetworkMode':'none'}}
+            modules=['base',*release.candidate.VERSION_CHANGES]
+            report={'modules':len(modules),'business_records_seeded':False}
+            def cli(*args,**kwargs):
+                if kwargs.get('initialize'):return b''
+                code=args[3]
+                if 'INVENTORY_JSON:' in code:
+                    self.assertIn('validate_bootstrap_metadata(runtime,report,required=True)',code)
+                    return ('INVENTORY_JSON:'+json.dumps({'modules':modules})+'\n').encode()
+                return ('CUSTOMER_PROBE_JSON:'+json.dumps(report)+'\n').encode()
+            def run(*args,**kwargs):
+                return b'synthetic private dump' if 'pg_dump' in args else b''
+            with patch.object(base.R,'WORK',root),patch.object(base.R,'inspect',return_value=info),\
+                 patch.object(base.R,'sql',return_value='0'),patch.object(base.R,'phase'),\
+                 patch.object(base.R,'run',side_effect=run) as commands,patch.object(base,'cli',side_effect=cli):
+                result=release.fresh_customer_probe('isolated-db','cluster_admin',config,data,root/'socket')
+            creates=[c for c in commands.call_args_list if 'psql' in c.args]
+            self.assertEqual(len(creates),2)
+            for call in creates:
+                self.assertIn(b' OWNER "application_role" TEMPLATE template0',call.kwargs['input'])
+                self.assertNotIn(b'jakh_prod',call.kwargs['input'])
+            restore=next(c for c in commands.call_args_list if 'pg_restore' in c.args)
+            self.assertEqual(restore.args[restore.args.index('--role')+1],'application_role')
+            self.assertEqual(restore.args[restore.args.index('-U')+1],'cluster_admin')
+            self.assertTrue(result['matched_restore_verified'])
 
     def test_customer_probe_refuses_nonisolated_or_wrong_attempt(self):
         with tempfile.TemporaryDirectory() as folder:

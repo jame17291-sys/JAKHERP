@@ -1,5 +1,6 @@
 """Read the exact R30 fresh-customer initialization failure; do not retry maintenance."""
 import json
+import configparser
 import os
 from pathlib import Path
 import pwd
@@ -11,6 +12,7 @@ FOLDER = 'public-r30-live-75e7f1a2bc31'
 LOG = 'operation-4d20f5ad8b4c40388ed10ae8835384b0.private.log'
 SOURCE = 'c11dbface0383117cf5801e8fc2db1db77a98bd6'
 SAFE_MESSAGES = {
+    'permission denied for schema public',
     'Broad native form coverage required',
     'Window action missing browser views',
     'Use the normal platform owner for the selected demo company.',
@@ -36,7 +38,7 @@ def summarize(text):
         frame = re.match(r'^\s*File "([^"]+)", line (\d+), in ([A-Za-z_<>][A-Za-z0-9_<>.]*)$', line)
         if frame:
             frames.append({'file': Path(frame[1]).name, 'line': int(frame[2]), 'function': frame[3]})
-        error = re.match(r'^([A-Za-z_][\w.]*(?:Error|Exception)|AssertionError|StopIteration)(?::\s*(.*))?$', line)
+        error = re.match(r'^([A-Za-z_][\w.]*(?:Error|Exception)|AssertionError|StopIteration|psycopg2\.errors\.[A-Za-z_][A-Za-z0-9_]*)(?::\s*(.*))?$', line)
         if error:
             kind, message = error[1].rsplit('.', 1)[-1], error[2] or ''
             safe = None
@@ -73,6 +75,18 @@ def main():
     if answer.returncode:
         raise RuntimeError('Could not read original parent status')
     parent = json.loads(answer.stdout)[0]
+    # Configuration/role identifiers stay private; only compare their identities.
+    controls=[row['Source'] for row in parent['Mounts'] if row['Destination']=='/run/control/clone.conf' and not row.get('RW')]
+    if len(controls)!=1:
+        raise RuntimeError('One read-only parent application configuration required')
+    parser=configparser.ConfigParser(interpolation=None);parser.read(controls[0])
+    app_role=parser['options']['db_user']
+    answer=subprocess.run(['docker','inspect','jakh-access-presets-r1-a4-working-db'],capture_output=True,text=True,timeout=30,check=True)
+    database=json.loads(answer.stdout)[0]
+    creators=[v.split('=',1)[1] for v in database['Config']['Env'] if v.startswith('POSTGRES_USER=')]
+    if len(creators)!=1:
+        raise RuntimeError('One recorded database creator required')
+    result['application_role_differs_from_probe_creator']=app_role!=creators[0]
     result.update(stage='isolated-demo-readiness-failure', source=SOURCE,
                   original_parent_running=bool(parent['State']['Running'] and parent['Image']==state['parent_image']),
                   public_services_changed=False, operation_retried=False)

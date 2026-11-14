@@ -339,7 +339,12 @@ def cli(image,config,data,code=None,socket_dir=None,name=None,update=False,datab
     if code:args+=['shell']
     args+=['-c','/run/control/clone.conf','--no-http','--max-cron-threads','0']
     if database:args+=['-d',P.valid_name(database)]
-    if initialize:args+=['-i',','.join(initialize),'--without-demo','--stop-after-init']
+    if initialize:
+        # Inert native identities/assets are required for empty initialization,
+        # exactly as in container_entrypoint.application_addons('init').
+        # Never expose bootstrap descriptors during upgrades or serving.
+        args+=['--addons-path','/opt/jakh-runtime/vendor/jakh_erp/addons,/opt/jakh-runtime/addons,/opt/jakh-runtime/bootstrap_addons',
+               '-i',','.join(initialize),'--without-demo','--stop-after-init']
     if update:args+=['-u',','.join(VERSIONS),'--stop-after-init','--i18n-overwrite']
     answer=R.run(*args,input=code.encode() if code else None,timeout=1200)
     if name:R.run('docker','rm',name)

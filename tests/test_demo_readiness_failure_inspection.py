@@ -18,6 +18,13 @@ class ReadinessFailure(unittest.TestCase):
         self.assertEqual(result['exceptions'][1]['type'],'ParseError')
         self.assertNotIn('Confidential',str(result));self.assertNotIn('/private',str(result))
 
+    def test_postgresql_classes_are_reported_without_private_details(self):
+        result=m.summarize('Traceback (most recent call last):\n  File "sql_db.py", line 418, in execute\npsycopg2.errors.InsufficientPrivilege: permission denied for schema public\n')
+        self.assertEqual(result['exceptions'][0],{'type':'InsufficientPrivilege','reason':'permission denied for schema public'})
+        result=m.summarize('Traceback (most recent call last):\npsycopg2.errors.UndefinedTable: private customer table name\n')
+        self.assertEqual(result['exceptions'][0]['type'],'UndefinedTable')
+        self.assertNotIn('private customer',str(result))
+
     def test_other_values_and_command_source_are_never_printed(self):
         result=m.summarize('Traceback (most recent call last):\n  File "<string>", line 1, in run\n    password="secret"\nValueError: Customer financial or credential values\n')
         self.assertEqual(result['exceptions'][0]['reason'],'Message withheld; software frames reported without record values')
