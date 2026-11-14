@@ -16,6 +16,11 @@ The owner requested server cleanup after R31. The guarded, archive-first cleanup
 is prepared but has not run; read [the cleanup handover](handover/server-cleanup-2026-11-14/README.md).
 Do not use old cleanup commands or claim server space recovered before its receipt.
 
+Standing owner storage requirement: keep cloud storage minimal even with spare
+capacity. Retired rehearsal archives are temporary safety copies, not permanent
+assets. Follow the [priority and retention boundaries](handover/server-cleanup-2026-11-14/README.md#owner-storage-priority--standing-instruction);
+verify live bucket rules and cleanup receipts before claiming this is enforced.
+
 ## Recover the source first
 
 Sign in to GitHub using an account with access to this private repository, then:

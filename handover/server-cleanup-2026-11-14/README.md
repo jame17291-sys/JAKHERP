@@ -20,6 +20,40 @@ by the cleanup receipt, not promised from those totals. Missing copies are a
 safe no-op on replay. All metadata, diagnostic logs, controls, local matched
 recovery archives, current release and older rollback releases remain.
 
+## Owner storage priority — standing instruction
+
+The owner explicitly requires minimal cloud storage even when spare capacity is
+available. Disk-pressure thresholds are execution safeguards, not permission to
+retain low-priority data. Apply this to both VM files and offsite objects.
+
+Keep live business/demo data needed for operation, current deployed runtime and
+configuration, the immediately preceding verified rollback with its matched
+recovery material, and the essential backup/restore window. Preserve customer
+retention agreements and original private recovery material until a verified
+alternative exists. Canonical source, compact test results and sanitized recovery
+receipts belong on GitHub, not as duplicate source trees on the VM.
+
+Failed rehearsal databases, stale build outputs, abandoned source overlays and
+redundant runtime exports are temporary, not permanent recovery assets. Their
+offsite archival is an intermediate safety step. After the cleanup receipt and
+current recovery/restore checks are verified, inspect the exact archived objects
+and bucket lifecycle/retention/versioning/soft-delete settings, then retire
+eligible copies with the owner's Cloud Shell identity. Do not extend the VM's
+create/read-only backup identity with deletion permissions to perform cleanup.
+Do not broaden a bucket-wide lifecycle change to unrelated/customer backups.
+
+The currently published cleanup command does **not** delete offsite objects,
+change retention or remove older rollback releases. It also does not establish
+that the live bucket lifecycle matches the source runbook's documented 35-day
+window. Those are explicit follow-up checks after its final receipt. Never label
+cloud minimization complete merely because files moved from the VM to a bucket.
+
+Source defaults currently retain two local daily backups, two golden demo copies
+and three reset runs. These are source observations, not fresh host verification.
+Keep one known-good rollback and verify recovery before reducing redundant older
+release artifacts. Unreferenced technical logs/caches need bounded retention;
+required audit evidence remains protected.
+
 ## Guarded operation
 
 Use the full published commit's `deploy/cleanup/run_retire_r31_rehearsals.sh`.
