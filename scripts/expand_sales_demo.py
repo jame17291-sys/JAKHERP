@@ -331,7 +331,17 @@ class Coverage:
 
     def learning(self):
         trainer = self.actor('quality_hse')
-        course = trainer['jakh.training.course'].search([('company_id', '=', self.company.id)], limit=1)
+        course = trainer['jakh.training.course'].search([('company_id', '=', self.company.id), ('published', '=', True)], limit=1)
+        if not course:
+            course = self.save('site_induction_course', trainer['jakh.training.course'].create({
+                'name': 'Site induction — safety, quality and traceability', 'company_id': self.company.id,
+                'published': True, 'validity_days': 365,
+                'content': '<h2>Before starting site work</h2><p>Review the approved method statement, '
+                    'risk assessment and emergency contacts. Wear the required PPE and attend the toolbox talk.</p>'
+                    '<h2>Material and quality checks</h2><p>Check the approved submittal, receipt inspection, '
+                    'serial or batch and installation location. Quarantine damaged or rejected material; '
+                    'raise an NCR and retain the inspection response before rework or replacement.</p>'
+                    '<p>Fictional demonstration induction. Project-specific certification remains required.</p>'}))
         hr = self.actor('hr_manager')
         for user in self.people.values():
             employee = hr['hr.employee'].search([('company_id', '=', self.company.id), ('user_id', '=', user.id)], limit=1)

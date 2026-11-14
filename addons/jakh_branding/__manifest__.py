@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Platform Branding',
-    'version': '20.0.1.17.0',
+    'version': '20.0.1.18.0',
     'category': 'Construction',
     'summary': 'JAKH identity across sign-in, platform UI, portal and notifications',
     'author': 'JAKH',

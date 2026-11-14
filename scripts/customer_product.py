@@ -17,7 +17,26 @@ FEATURE_GROUPS = (
     'project.group_project_stages', 'sale.group_discount_per_so_line',
     'sale.group_proforma_sales', 'stock.group_production_lot',
     'stock.group_tracking_lot', 'stock.group_warning_stock',
+    'uom.group_uom', 'product.group_product_variant',
+    'product.group_product_pricelist', 'sale.group_warning_sale',
+    'purchase.group_warning_purchase', 'stock.group_stock_multi_locations',
+    'stock.group_adv_location', 'stock.group_lot_on_delivery_slip',
+    'stock.group_stock_sign_delivery',
 )
+# Reviewed native capability flags, not security roles or external integrations.
+# The same profile is used by the explicit offline demo extension. Existing
+# customers are never silently reconfigured by an ordinary upgrade.
+FEATURE_PURPOSES = {
+    'uom.group_uom': 'Purchase, stock and consume quantities in explicit compatible units.',
+    'product.group_product_variant': 'Distinguish window sizes, finishes and other product variants.',
+    'product.group_product_pricelist': 'Show customer-specific price policies on quotations.',
+    'sale.group_warning_sale': 'Display customer/product cautions before sales confirmation.',
+    'purchase.group_warning_purchase': 'Display supplier/product cautions before purchase confirmation.',
+    'stock.group_stock_multi_locations': 'Trace stores, quarantine and site storage locations.',
+    'stock.group_adv_location': 'Support reviewed receipt, quality and delivery routes.',
+    'stock.group_lot_on_delivery_slip': 'Retain lot/serial identification on delivery paperwork.',
+    'stock.group_stock_sign_delivery': 'Capture delivery acknowledgement when used by the operator.',
+}
 COMPANY_SETTINGS = {
     'quotation_validity_days': 30,
     'display_product_images_on_so': True,

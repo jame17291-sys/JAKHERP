@@ -48,7 +48,15 @@ transfer. Use a new, explicitly marked synthetic target for native tests.
 
 ## Current source and live state are different
 
-The owner-confirmed public ERP is **R28**, deployed successfully on 13 November:
+The owner-confirmed public ERP is **R29**, completed on 13 November UTC / 14 November Dubai:
+
+- Owner journal: `jakh-browser-review-20261113T201618.service` deactivated
+  successfully; receipt `public-r29-live-138663fff911`.
+- The receipt reports 2,102 compiled bilingual views, 938 unique button bindings,
+  valid Settings initial choices and timesheet WBS SQL reads. Preservation,
+  PDF, performance and backup/restore guards passed. Browser acceptance and
+  business-button execution remain incomplete; no demo enrichment was applied.
+- The exact preceding accepted R28 remains the baseline recorded below:
 
 - App `jakh-demo-r28-live`, source `36e156ac9feb4495b92d63942079be89209be8a5`.
 - Image `sha256:a77ef04db8d2d213de18e7a511ec941d0f7265247b1e6f4dcb5ea0ad6583f9e5`.
@@ -62,7 +70,7 @@ The owner-confirmed public ERP is **R28**, deployed successfully on 13 November:
   cloudflared and freshly restarted services after a transient Cloudflare 1033.
   The cause of that restart was not established. No R29 cleanup/resize is planned.
 
-**R29 is tested source awaiting owner-run rollout and hosted rechecks.** Its
+**R29 rollout is owner-confirmed; hosted browser rechecks remain pending.** Its
 [handover and audit](handover/browser-review-r29-2026-11-14/README.md) include 441
 recorded live checks, two shared defects affecting 19 live entry points, and 19
 passing browser rechecks in the corrected isolated customer. The fixes add the
@@ -146,8 +154,9 @@ Paste this after opening the new checkout:
 > `deploy/CURRENT-RELEASE.md`, the pending source handovers and requirements registers.
 > First inspect Git status and destination environment. Preserve unrelated work.
 > Distinguish implemented source, tested source, deployed release and customer acceptance.
-> The confirmed hosted parent is R28; current main also contains the pending R29
-> Settings/timesheet correction and browser-audit handover. Do not run an old release
+> The owner-confirmed hosted release is R29, receipt public-r29-live-138663fff911;
+> current work concerns demo population, feature defaults and presentation coverage.
+> Read the R29 Settings/timesheet correction and audit handover. Do not run an old release
 > command against main or reset an existing database. Rebuild tools from pinned sources;
 > do not depend on original laptop paths or previous chat. Use isolated synthetic tests,
 > preserve native permissions/financial facts, and record actual evidence. Keep all

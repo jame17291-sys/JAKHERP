@@ -134,7 +134,16 @@ class ConstructionControl(models.AbstractModel):
         for status in statuses:
             latest[status.project_id.id].setdefault(status.wbs_id.id, status)
         accounting_access = self.env['account.move'].has_access('read')
-        unbilled_by_project = self._unbilled_rows_many(projects, as_of) if accounting_access else {}
+        unbilled_by_project = {}
+        if accounting_access:
+            try:
+                with self.env.cr.savepoint():
+                    unbilled_by_project = self._unbilled_rows_many(projects, as_of)
+            except AccessError:
+                # Expense approvers have model-level journal read access but
+                # cannot read customer invoices. Keep cost/progress usable;
+                # never display a partial/zero unbilled total or bypass rules.
+                accounting_access = False
         receipts_by_project = self._collections_many(projects, as_of)
         # Lines left out of progress (preliminaries spread over time, such as the heading lines an itemised
         # handover makes) carry no schedule activity: physical progress weighs the measured lines only.
@@ -360,8 +369,14 @@ class ConstructionControl(models.AbstractModel):
             project_id = certificate.contract_id.project_id.id
             # A later cancellation/credit does not rewrite an earlier as-of view.
             # Use signed approval and posting facts, not the current invoice badge.
-            original_ids = certificate.invoice_id.ids
-            credit_ids = certificate.invoice_id.reversal_move_ids.ids
+            invoice = certificate.invoice_id
+            # Check records explicitly even when an earlier authorised actor
+            # warmed their fields in the shared transaction cache.
+            invoice.check_access('read')
+            original_ids = invoice.ids
+            credits = invoice.reversal_move_ids
+            credits.check_access('read')
+            credit_ids = credits.ids
             approved = approved_by_certificate[(project_id, certificate.id)] + sum(
                 (approved_by_credit[(project_id, identity)] for identity in credit_ids), Decimal(0))
             billed = sum((billed_by_move[(project_id, identity)] for identity in original_ids + credit_ids), Decimal(0))
@@ -591,7 +606,7 @@ class ConstructionReport(models.TransientModel):
             'generated_at': fields.Datetime.to_string(fields.Datetime.now()), 'basis': Control._basis(),
             'rows': rows, 'totals': {key: float(sum(_number(row[key]) for row in rows)) for key in COST_COLUMNS},
             'summary': summary, 'unbilled': (Control._unbilled_rows(self.project_id, self.as_of_date)
-                                           if self.report_type == 'unbilled' or self.env['account.move'].has_access('read') else []),
+                                           if self.report_type == 'unbilled' or summary['unbilled_amount'] is not None else []),
             'dimension_complete': all(row['dimension_complete'] for row in rows),
             'report_type': self.report_type,
         }

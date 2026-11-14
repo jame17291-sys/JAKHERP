@@ -1,0 +1,123 @@
+"""Fictional supplier evidence and consultant work on the new glazing project.
+
+Normal portal submissions and explicit project invitations are used. No passwords,
+API credentials, invitation messages or real external services are configured.
+"""
+from datetime import timedelta
+from odoo import Command, fields
+from odoo.exceptions import UserError
+from odoo.tools.binary import BinaryBytes
+from odoo.addons.jakh_portal.models.external_scope import supplier_orders
+from seed_sales_demo_field import drawing_sheet
+
+
+def create(coverage, material_records):
+    env, save = coverage.env, coverage.save
+    def material(key):
+        row = material_records[key]
+        return env[row['model']].browse(row['ids']).exists()
+    project = material('glazing_project')
+    product = material('glazing_product')
+    order = material('glazing_purchase_order')
+    vendor = order.partner_id
+    if env['res.users'].with_context(active_test=False).search_count([('login', '=', 'view-as.portal-supplier')]):
+        raise UserError('An existing supplier persona requires review; never take over or repurpose its access.')
+    contact = save('supplier_contact', env['res.partner'].create({'name': 'Maya Karim — supplier demonstration contact',
+        'parent_id': vendor.id, 'type': 'contact', 'company_id': env.company.id}))
+    user = save('supplier_persona', env['jakh.view.as']._prepare_portal_persona('portal.supplier', contact))
+    party = save('supplier_party', env['jakh.project.party'].create({'project_id': project.id,
+        'partner_id': vendor.id, 'role': 'supplier', 'appointment_reference': 'Fictional Crescent Tower supply appointment'}))
+    party.action_activate()
+    env['jakh.external.access'].create({'project_id': project.id, 'party_id': party.id, 'contact_id': contact.id,
+        'level': 'reviewer', 'send_invitation': False, 'date_to': fields.Date.today() + timedelta(days=90)}).action_apply()
+    member = save('supplier_member', env['jakh.project.party.member'].search([
+        ('party_id', '=', party.id), ('user_id', '=', user.id)]))
+    rfq = save('supplier_rfq', env['purchase.order'].create({'partner_id': vendor.id, 'company_id': env.company.id,
+        'jakh_portal_project_id': project.id, 'order_line': [Command.create({'product_id': product.id,
+            'name': 'W01 maintenance spares — availability and delivery proposal', 'product_qty': 10,
+            'price_unit': 1200, 'uom_id': product.uom_id.id, 'date_planned': fields.Datetime.now()})]}))
+    external = env(user=user.id)
+    source = supplier_orders(external).filtered(lambda po: po.id == rfq.id)
+    submissions = external['jakh.supplier.submission']
+    pdf = drawing_sheet('CT-SUP-01', 'Fictional supplier invoice / evidence', 'A', 'Crescent Tower glazing walkthrough', 'glazing')
+    lines = [(source.order_line, 10, 1200, 6, fields.Date.today() + timedelta(days=10))]
+    quote = submissions._submit(source, member.with_env(external), 'quote', 'CT-Q01-A',
+        'Six pieces available now; remaining four in ten days. Fictional demonstration quotation.',
+        lines=lines, uploads=[('CT-quotation-A.pdf', pdf, 'application/pdf')], valid_until=fields.Date.today()+timedelta(days=30))
+    quote = save('supplier_quote_rejected', quote.with_env(env))
+    quote.write({'review_note': 'Please include the frame-finish certificate and reconfirm the balance delivery date.'})
+    quote.action_reject()
+    corrected = submissions._submit(source, member.with_env(external), 'quote', 'CT-Q01-B',
+        'Frame-finish evidence attached; six immediately available and four due in ten days.', lines=lines,
+        uploads=[('CT-quotation-B.pdf', pdf, 'application/pdf')], previous=quote.with_env(external),
+        valid_until=fields.Date.today()+timedelta(days=30))
+    corrected = save('supplier_quote_accepted', corrected.with_env(env))
+    corrected.write({'review_note': 'Price, quantity, available balance and delivery dates checked. Internal buyer retains confirmation authority.'})
+    corrected.action_accept(); corrected.action_apply_quote()
+    save('supplier_message', submissions._submit(source, member.with_env(external), 'message', 'CT-DELIVERY-01',
+        'Please confirm the site delivery slot and access requirements. This is a fictional supplier conversation.').with_env(env))
+    confirmed = supplier_orders(external).filtered(lambda po: po.id == order.id)
+    bill_lines = [(confirmed.order_line, 7, 1200, 7, fields.Date.today())]
+    invoice = submissions._submit(confirmed, member.with_env(external), 'invoice', 'CT-SUP-INV-01',
+        'Seven serial-numbered windows received; supplier invoice submitted for internal matching.',
+        lines=bill_lines, uploads=[('CT-supplier-invoice.pdf', pdf, 'application/pdf')], invoice_date=fields.Date.today())
+    invoice = save('supplier_invoice_submission', invoice.with_env(env))
+    invoice.write({'review_note': 'Seven receipts matched; prepare and review the native supplier bill before posting.'})
+    invoice.action_accept(); invoice.action_prepare_bill()
+    bill = save('supplier_bill', invoice.bill_id)
+    bill.action_post()
+    bank = env['account.journal'].search([('company_id', '=', env.company.id), ('type', '=', 'bank')], limit=1)
+    register = env['account.payment.register'].with_context(active_model='account.move', active_ids=bill.ids).create({
+        'journal_id': bank.id, 'payment_method_line_id': bank.outbound_payment_method_line_ids[:1].id,
+        'payment_date': fields.Date.today(), 'amount': abs(bill.amount_residual)})
+    payments = save('supplier_payment', register._create_payments())
+    advice = save('supplier_remittance', env['jakh.supplier.remittance'].create({'invoice_id': bill.id,
+        'reference': 'CT-REM-01 — fictional demonstration payment', 'note': 'Native reconciled demonstration payment; this attachment is not a real bank confirmation.',
+        'proof': BinaryBytes(pdf), 'filename': 'CT-fictional-payment-evidence.pdf'}))
+    advice.action_publish()
+    # Add an explicitly appointed task for the retained fictional consultant,
+    # never for an arbitrary external account or an unrelated existing project.
+    consultant = env['res.users'].search([('login', '=', 'view-as.portal-consultant'),
+        ('jakh_view_as_demo', '=', True), ('share', '=', True)])
+    if len(consultant) != 1:
+        raise UserError('The retained fictional consultant persona is required.')
+    engineer = save('glazing_engineer_party', env['jakh.project.party'].create({'project_id': project.id,
+        'partner_id': consultant.partner_id.commercial_partner_id.id, 'role': 'engineer',
+        'appointment_reference': 'Fictional Crescent Tower resident-engineer appointment'}))
+    engineer.action_activate()
+    env['jakh.external.access'].create({'project_id': project.id, 'party_id': engineer.id,
+        'contact_id': consultant.partner_id.id, 'level': 'reviewer', 'send_invitation': False,
+        'date_to': fields.Date.today()+timedelta(days=90)}).action_apply()
+    consultant_member = save('glazing_engineer_member', env['jakh.project.party.member'].search([
+        ('party_id', '=', engineer.id), ('user_id', '=', consultant.id)]))
+    installation = material('glazing_installations').filtered(lambda row: row.state == 'installed')[:1]
+    quality = coverage.actor('quality_hse')
+    case = save('consultant_installation_inspection', quality['jakh.assurance.case'].create({
+        'name': 'W01 installation — consultant final test certificate review', 'kind': 'inspection',
+        'project_id': project.id, 'wbs_id': installation.plan_id.wbs_id.id, 'location_id': installation.location_id.id,
+        'material_installation_id': installation.id, 'portal_inspection_party_id': engineer.id,
+        'due_date': fields.Date.today()+timedelta(days=3), 'description': '<p>Review the installed serial, opening, seal and air/water-test evidence.</p>',
+        'resolution': '<p>Site checks complete; awaiting the appointed consultant response.</p>'}))
+    file = quality['ir.attachment'].create({'name': 'CT-inspection-evidence.pdf', 'raw': pdf,
+        'mimetype': 'application/pdf', 'res_model': case._name, 'res_id': case.id})
+    case.portal_inspection_file_ids = [Command.set(file.ids)]
+    case.action_submit(); case.action_start(); case.action_resolve(); case.action_request_portal_inspection()
+    # Mirror the portal route: a server-side target read, followed by the live
+    # member check in _jakh_respond. The submitting identity remains consultant.
+    target = case.with_user(consultant).sudo()
+    if target._portal_inspection_member(consultant) != consultant_member:
+        raise UserError('The consultant has no current grant for this exact inspection.')
+    response = env['jakh.client.response'].with_user(consultant)._jakh_respond(target,
+        'inspection', 'conditional', 'Provide the final air/water-test certificate and resubmit for final acceptance.',
+        member=consultant_member.with_user(consultant), view_as=True,
+        uploads=[('CT-conditional-response.pdf', pdf, 'application/pdf')])
+    save('consultant_conditional_response', response.with_env(env))
+    follow = quality['jakh.assurance.case'].browse(case.action_resubmit_portal_inspection()['res_id'])
+    revised_file = file.copy({'name': 'CT-reinspection-test-certificate.pdf', 'res_id': follow.id})
+    follow.write({'resolution': '<p>Missing test certificate attached; ready for final review.</p>',
+        'portal_inspection_file_ids': [Command.set(revised_file.ids)]})
+    follow.action_submit(); follow.action_start(); follow.action_resolve(); follow.action_request_portal_inspection()
+    save('consultant_resubmission_pending', follow)
+    return {'supplier_submissions': 4, 'published_remittances': 1, 'reconciled_native_payment': bool(payments),
+            'consultant_conditional_responses': 1, 'consultant_pending_resubmissions': 1,
+            'invitation_email_sent': False, 'real_bank_transport_used': False}

@@ -19,7 +19,11 @@ class CustomerProduct(unittest.TestCase):
             and isinstance(n.iter,ast.Call) and isinstance(n.iter.func,ast.Attribute)
             and isinstance(n.iter.func.value,ast.Dict) and n.iter.func.attr=='items'
             and 'quotation_validity_days' in ast.literal_eval(n.iter.func.value))
-        self.assertEqual(product.FEATURE_GROUPS,features)
+        self.assertEqual(product.FEATURE_GROUPS[:len(features)],features)
+        self.assertEqual(set(product.FEATURE_GROUPS) - set(features), set(product.FEATURE_PURPOSES))
+        profile=(ROOT/'scripts/demo_feature_profile.py').read_text()
+        self.assertIn('from customer_product import FEATURE_GROUPS, COMPANY_SETTINGS',profile)
+        self.assertIn('require_exclusive_database(env)',profile)
         self.assertEqual(product.COMPANY_SETTINGS,settings)
 
     def test_customer_init_uses_full_image_inventory_without_demo_and_enables_profile(self):

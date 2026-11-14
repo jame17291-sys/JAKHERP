@@ -18,7 +18,8 @@ LOGIN_PREFIX = 'view-as.'
 # code -> (login, landing page)
 PORTAL_PERSONAS = {'portal.client': ('view-as.portal-client', '/my/jakh/projects'),
                    'portal.consultant': ('view-as.portal-consultant', '/my/jakh/court'),
-                   'portal.subcontractor': ('view-as.portal-subcontractor', '/my/jakh/subcontracts')}
+                   'portal.subcontractor': ('view-as.portal-subcontractor', '/my/jakh/subcontracts'),
+                   'portal.supplier': ('view-as.portal-supplier', '/my/jakh/supply')}
 
 
 class Users(models.Model):
@@ -78,7 +79,8 @@ class ViewAs(models.AbstractModel):
     @api.model
     def _portal_labels(self):
         return {'portal.client': self.env._('Owner (client) portal'), 'portal.consultant': self.env._('Consultant portal'),
-                'portal.subcontractor': self.env._('Subcontractor portal')}
+                'portal.subcontractor': self.env._('Subcontractor portal'),
+                'portal.supplier': self.env._('Supplier portal')}
 
     @api.model
     def _viewing_label(self, viewing):
