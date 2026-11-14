@@ -20,13 +20,15 @@ Read [the R32 handover](handover/search-icons-r32-2026-11-14/README.md) for the
 owner-run Cloud Shell command. Do not overlap it with the offsite retirement.
 
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
-recovered 4.70 GB; about 12.02 GB is now free. Ten temporary offsite archives
-(1.07 GB) still need retention review and retirement. Read [the cleanup handover](handover/server-cleanup-2026-11-14/README.md).
-Do not rerun that cleanup or use old cleanup commands.
+recovered 4.70 GB; its receipt measured 12.02 GB free. The ten temporary offsite
+archives (1.07 GB) have also been removed from live storage, with bucket settings
+and essential backups unchanged. Seven-day soft deletion still applies.
+Read [the cleanup handover](handover/server-cleanup-2026-11-14/README.md).
+Do not rerun either completed cleanup or use old cleanup commands.
 
-The owner has now supplied bucket rules (35-day lifecycle, seven-day soft delete).
-Exact-object offsite retirement is prepared but has not run; the cleanup handover
-contains its scope, tests and temporary soft-delete storage limitation.
+Remaining live cloud objects total **26.84 GB**, including **21.11 GB under
+release-recovery**. Review that inventory and current recovery dependencies before
+further exact-object retirement. Overall cloud minimization remains incomplete.
 
 Standing owner storage requirement: keep cloud storage minimal even with spare
 capacity. Retired rehearsal archives are temporary safety copies, not permanent

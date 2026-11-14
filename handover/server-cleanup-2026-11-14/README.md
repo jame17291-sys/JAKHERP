@@ -1,13 +1,20 @@
-# R31 server cleanup — VM rehearsal removal completed; offsite retirement pending
+# R31 server cleanup — ten VM copies and temporary offsite archives retired
 
 Owner output confirms `jakh-retired-cleanup-20261114T191433.service` completed
 successfully with exit status 0. All ten rehearsal copies were archived, fully
 readback-verified and removed locally. Free space increased from 7,318,450,176 to
 12,023,721,984 bytes: **4,705,271,808 bytes recovered**. No rerun is needed.
 [Sanitized final result and exact temporary archive inventory](live-result.json).
-The ten temporary offsite objects total **1,072,903,132 bytes**; their retirement
-and the live bucket retention/versioning/soft-delete settings remain pending.
-This is not yet confirmation that cloud storage minimization is complete.
+Owner output also confirms all ten temporary offsite objects were removed from
+live storage: **1,072,903,132 bytes**. All hashes/generations passed; essential
+backups and bucket policy were unchanged. [Offsite result](offsite-live-result.json).
+Seven-day soft deletion still applies; permanent erasure is not confirmed.
+
+Remaining live storage is **26,842,893,601 bytes in 435 objects**, including
+**21,110,626,071 bytes in 124 release-recovery objects**. This excludes soft-deleted
+and noncurrent versions. Obtain a detailed read-only release-recovery inventory
+and identify current recovery dependencies before further exact-object retirement.
+Cloud minimization remains incomplete; do not rerun either completed cleanup.
 
 The owner supplied a fresh inventory after successful R31 deployment. Root has
 38G usable, 31G used, 6.9G available (82%). Release history occupies 8.6G;
@@ -89,8 +96,8 @@ copy. It preserves at least 2 GiB free headroom before each archival operation.
 No container/image/volume pruning, service restart, log vacuum, disk resize,
 source deployment or application/database writes are performed. Historic cleanup
 recipes with October protection lists must not be used for current R31 cleanup.
-The VM copy-removal phase is complete with the owner receipt above. Offsite
-retirement remains pending; obtain live bucket settings before altering retention. No direct agent SSH: earlier automatic approval review
+The VM copy-removal and exact ten-object offsite retirement phases are complete
+with owner receipts above. Broader storage review remains pending. No direct agent SSH: earlier automatic approval review
 rejected it; do not bypass through another connection route.
 
 Ten focused tests passed: success and no-op replay, archive/readback failure,
@@ -124,8 +131,8 @@ or billing elimination**. With the unchanged policy, soft-deleted copies remain
 for seven days. The result also aggregates remaining live storage by broad
 category, without printing unrelated customer object names. This is a scoped
 retirement, not proof that all remaining objects are essential. Review that
-inventory before any further cleanup. The operation is still pending owner
-execution; keep the ten URIs/checksums and compact receipt on GitHub afterward.
+inventory before any further cleanup. Owner execution succeeded; the exact retired generations and remaining inventory
+are recorded in `offsite-live-result.json`. No rerun is needed.
 
 Eleven additional tests passed for read-only default, exact receipt inventory,
 generation-conditional deletion, all-hashes-before-delete, policy/generation
