@@ -7,6 +7,7 @@ import json
 import re
 import subprocess
 import sys
+import threading
 
 BUCKET='gs://jakh-erp-backups-312916931539'
 PROJECT='project-ac4b53c4-ae4e-44ca-a52'
@@ -146,8 +147,25 @@ PROTECTED=(('gs://jakh-erp-backups-312916931539/release-recovery/public-r19-live
 def require(condition,message):
     if not condition:raise RuntimeError(message)
 
+_cloud_checks=0
+_progress={'deletion_started':False,'confirmed_removed_objects':0}
+
+
 def command(*args):
-    return subprocess.run(['gcloud','--project',PROJECT,*args],capture_output=True,text=True,timeout=120)
+    global _cloud_checks
+    _cloud_checks+=1
+    if _cloud_checks==1 or _cloud_checks%10==0:
+        print('Progress: cloud operation '+str(_cloud_checks)+'; checking exact archive/recovery metadata',flush=True)
+    done=threading.Event()
+    def heartbeat():
+        while not done.wait(20):
+            print('Progress: cloud operation '+str(_cloud_checks)+' still waiting for gcloud',flush=True)
+    worker=threading.Thread(target=heartbeat,daemon=True);worker.start()
+    try:
+        return subprocess.run(['gcloud','--project',PROJECT,*args],capture_output=True,text=True,timeout=120)
+    finally:
+        done.set();worker.join()
+
 
 def description(uri,*,bucket=False,missing_ok=False):
     args=('storage','buckets','describe',uri,'--format=json') if bucket else (
@@ -273,25 +291,31 @@ def recovery_proof():
 
 
 def retire(apply=False):
+    print('Phase 1/4: verify bucket policy and protected recovery evidence; no deletions yet',flush=True)
     validate_inventory();policy=protection();proof=recovery_proof()
+    print('Phase 2/4: inspect 49 exact candidate generations; no deletions yet',flush=True)
     planned=[(u,s,object_generation(u,s)) for u,s in TARGETS]
+    print('Phase 3/4: recheck protected recovery before deletion; no deletions yet',flush=True)
     require(protection()==policy and recovery_proof()==proof,'Protected recovery/policy changed')
     result={'stage':'superseded-export-retirement-after-r32','apply':apply,'protected_recovery_objects':len(PROTECTED),
         'candidate_bytes':sum(s for _,s,g in planned if g is not None),'already_absent':sum(g is None for _,_,g in planned),
         'removed_live_generations':[],'bucket_policy_changed':False,'superseded_successful_release_sets_targeted':6,'current_and_previous_sets_targeted':False,
         'soft_delete_retention_days':7,'permanent_erasure_confirmed':False,
         'scope':'Six superseded release checkpoints plus 19 receipt-verified obsolete maintenance/website exports; controls and original historical datasets retained.'}
+    print('Phase 4/4: '+('generation-conditional removal' if apply else 'read-only plan')+'; protected recovery rechecked every five targets',flush=True)
     for index,(uri,size,generation) in enumerate(planned):
         if generation is None:continue
         if index%5==0:
             require(protection()==policy and recovery_proof()==proof,'Protected recovery/policy changed; remaining targets retained')
         require(object_generation(uri,size)==generation,'Candidate generation changed; remaining targets retained')
         if apply:
+            _progress['deletion_started']=True
             r=command('storage','rm',uri,'--if-generation-match='+generation,'--quiet')
             require(r.returncode==0,'Conditional deletion failed; remaining targets retained')
             require(description(uri,missing_ok=True) is None,'Live object still present; inspect')
             row={'uri':uri,'generation':generation,'bytes':size}
             result['removed_live_generations'].append(row)
+            _progress['confirmed_removed_objects']+=1
             print('REMOVED_LIVE_GENERATION:'+json.dumps(row,sort_keys=True),flush=True)
         else:print('READ_ONLY_CANDIDATE:'+json.dumps({'uri':uri,'bytes':size,'generation':generation}),flush=True)
     require(protection()==policy and recovery_proof()==proof,'Protected recovery/policy changed; inspect')
@@ -303,6 +327,10 @@ def retire(apply=False):
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--apply',action='store_true')
     try:print(json.dumps(retire(parser.parse_args().apply),indent=2),flush=True)
+    except KeyboardInterrupt:
+        print(json.dumps({'passed':False,'interrupted':True,**_progress,
+            'reason':'Stopped by Ctrl+C; exact absent targets are safe no-ops on replay. Do not launch concurrent copies.'}),flush=True)
+        sys.exit(130)
     except Exception as error:
         print(json.dumps({'passed':False,'error_type':type(error).__name__,
             'reason':str(error) if isinstance(error,RuntimeError) else 'Stopped; inspect before retry'}),flush=True)

@@ -1,9 +1,10 @@
 """Superseded exports retire only with unchanged recovery and archived-history evidence."""
-import importlib.util,json,pathlib,subprocess,unittest
+import importlib.util,io,json,pathlib,subprocess,unittest
 from unittest.mock import patch
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 spec=importlib.util.spec_from_file_location('superseded',ROOT/'deploy/cleanup/retire_superseded_exports_r32.py')
 M=importlib.util.module_from_spec(spec);spec.loader.exec_module(M)
+COMMAND=M.command
 
 class SupersededExports(unittest.TestCase):
     def setUp(self):
@@ -17,6 +18,17 @@ class SupersededExports(unittest.TestCase):
             p.start();self.addCleanup(p.stop)
     def command(self,*args):
         self.calls.append(args);return subprocess.CompletedProcess(args,0,'','')
+    def test_command_reports_progress_without_exposing_receipt_contents(self):
+        M._cloud_checks=0;output=io.StringIO()
+        response=subprocess.CompletedProcess([],0,'private receipt data','')
+        with patch.object(M.subprocess,'run',return_value=response) as run,patch('sys.stdout',output):
+            self.assertIs(COMMAND('storage','objects','describe','gs://example'),response)
+        self.assertIn('cloud operation 1',output.getvalue())
+        self.assertNotIn('private receipt data',output.getvalue())
+        self.assertEqual(run.call_args.kwargs['timeout'],120)
+    def test_interrupt_cleans_up_heartbeat_and_propagates(self):
+        with patch.object(M.subprocess,'run',side_effect=KeyboardInterrupt),self.assertRaises(KeyboardInterrupt):
+            COMMAND('storage','objects','describe','gs://example')
     def test_manifest_only_superseded_and_retired_history(self):
         M.validate_inventory();self.assertEqual(len(M.TARGETS),49)
         self.assertEqual(sum(s for _,s in M.TARGETS),8256817607)

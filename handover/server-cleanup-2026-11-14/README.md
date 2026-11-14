@@ -252,3 +252,19 @@ original/historical or operational backups needs dependency/retention evidence.
 Eight additional focused tests passed (37 retirement tests total), using mocked
 cloud operations. Tests cover dry-run, exact target scope, generation conditions,
 changed recovery proof, safe replay and mandatory history-receipt evidence.
+
+### Interrupted owner attempt; progress reporting added
+
+The owner interrupted source `65ca868541711f13c4de894b7b2006d29ee75c94` with
+Ctrl+C during `retire` line 278, the final `recovery_proof()` check before entering
+the deletion loop. No deletion was reached in this attempt. The 8.26 GB phase is
+still pending; the last measured live storage remains 17.34 GB.
+
+The revised tool retains the exact 49 targets and all safeguards. It prints four
+phase markers, a progress count every ten cloud operations and a heartbeat when
+an individual gcloud call waits over 20 seconds. Ctrl+C now prints an explicit
+interruption result with whether deletion started and confirmed removal count.
+No silent retry or background job is launched; one owner copy at a time. If no
+deployment is running, use the newly pinned command instead of the silent one.
+All 39 retirement tests pass, including subprocess progress privacy and heartbeat
+cleanup on interruption. This is execution visibility, not a broadened scope.

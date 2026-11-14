@@ -43,6 +43,8 @@ still applies. Older successful recovery/history archives and remaining VM
 artifacts still need review. Overall storage minimization remains incomplete.
 [Verified result](handover/server-cleanup-2026-11-14/failed-export-live-result.json).
 
+The owner interrupted the first superseded-export attempt before its deletion
+loop; no files were deleted. A revised tool now prints phases and progress.
 Next scoped cleanup is prepared, **not executed**: 49 superseded recovery and
 receipt-verified obsolete history exports (8.26 GB), preserving R32/R31/PDF,
 original historical datasets and all operational backups. Read the
