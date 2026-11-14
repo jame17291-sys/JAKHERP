@@ -1,4 +1,13 @@
-# R31 server cleanup — prepared, owner execution pending
+# R31 server cleanup — VM rehearsal removal completed; offsite retirement pending
+
+Owner output confirms `jakh-retired-cleanup-20261114T191433.service` completed
+successfully with exit status 0. All ten rehearsal copies were archived, fully
+readback-verified and removed locally. Free space increased from 7,318,450,176 to
+12,023,721,984 bytes: **4,705,271,808 bytes recovered**. No rerun is needed.
+[Sanitized final result and exact temporary archive inventory](live-result.json).
+The ten temporary offsite objects total **1,072,903,132 bytes**; their retirement
+and the live bucket retention/versioning/soft-delete settings remain pending.
+This is not yet confirmation that cloud storage minimization is complete.
 
 The owner supplied a fresh inventory after successful R31 deployment. Root has
 38G usable, 31G used, 6.9G available (82%). Release history occupies 8.6G;
@@ -80,8 +89,8 @@ copy. It preserves at least 2 GiB free headroom before each archival operation.
 No container/image/volume pruning, service restart, log vacuum, disk resize,
 source deployment or application/database writes are performed. Historic cleanup
 recipes with October protection lists must not be used for current R31 cleanup.
-The task is not complete until the owner supplies the successful cleanup receipt
-and resulting free space. No direct agent SSH: earlier automatic approval review
+The VM copy-removal phase is complete with the owner receipt above. Offsite
+retirement remains pending; obtain live bucket settings before altering retention. No direct agent SSH: earlier automatic approval review
 rejected it; do not bypass through another connection route.
 
 Ten focused tests passed: success and no-op replay, archive/readback failure,

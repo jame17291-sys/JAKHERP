@@ -12,9 +12,10 @@ previously empty report entries passed targeted live browser rechecks. Do not re
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
-The owner requested server cleanup after R31. The guarded, archive-first cleanup
-is prepared but has not run; read [the cleanup handover](handover/server-cleanup-2026-11-14/README.md).
-Do not use old cleanup commands or claim server space recovered before its receipt.
+The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
+recovered 4.70 GB; about 12.02 GB is now free. Ten temporary offsite archives
+(1.07 GB) still need retention review and retirement. Read [the cleanup handover](handover/server-cleanup-2026-11-14/README.md).
+Do not rerun that cleanup or use old cleanup commands.
 
 Standing owner storage requirement: keep cloud storage minimal even with spare
 capacity. Retired rehearsal archives are temporary safety copies, not permanent
