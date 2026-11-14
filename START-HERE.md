@@ -5,9 +5,11 @@ Current handover: **14 November 2026**. Canonical private repository:
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`
 repository is not the place to publish private ERP code.
 
-Current unpublished-to-live work: branch `work/demo-readiness-2026-11-14`;
+Current live R30 source and pending browser acceptance: branch `work/demo-readiness-2026-11-14`;
 read [the demo-readiness handover](handover/demo-readiness-2026-11-14/README.md).
-Main remains the accepted R29 release until the next guarded rollout passes.
+Main remains R29 until R30's live browser acceptance is completed. The R30 guarded
+rollout passed; do not rerun it. Exact image, receipt and remaining checks are in
+the demo-readiness handover.
 
 ## Recover the source first
 
@@ -52,7 +54,20 @@ transfer. Use a new, explicitly marked synthetic target for native tests.
 
 ## Current source and live state are different
 
-The owner-confirmed public ERP is **R29**, completed on 13 November UTC / 14 November Dubai:
+The owner-confirmed public ERP is **R30**, completed on 14 November at 12:14:43 UTC:
+
+- Source `47a7c9edef7e3bbf359be5c18308b2a7182ad304`, image
+  `sha256:948df81fd23f49178d44c747f6af4bdd5c24fa18007b76142d0569681e5b44fb`.
+- Exact successful unit `jakh-demo-readiness-20261114T114632.service`, receipt
+  `public-r30-live-0fc79938e308`, release `jakh-demo-20261114-r30`.
+- Seven demo phases applied; replay verifies 141 record groups across 68 models.
+  Fresh full-product customer initialization/restore passed without fictional
+  business data. Preservation, PDFs, timing, backup/reset restores and timers passed.
+- [Sanitized host evidence](handover/demo-readiness-2026-11-14/live-host-acceptance.json).
+  Live browser acceptance remains pending; an expired browser session requires
+  owner sign-in. Do not claim all screens/buttons certified.
+
+The preceding accepted parent was **R29**, completed on 13 November UTC / 14 November Dubai:
 
 - Exact app `jakh-demo-r29-live`, source `9f571e7ec0cbecdcdff913309d14bc224881892e`,
   image `sha256:72220e724abf8d455a3386cf2f814a6d6cdb650256210c3fa6f55b09bc228362`.
@@ -77,7 +92,7 @@ The owner-confirmed public ERP is **R29**, completed on 13 November UTC / 14 Nov
   cloudflared and freshly restarted services after a transient Cloudflare 1033.
   The cause of that restart was not established. No R29 cleanup/resize is planned.
 
-**R29 rollout is owner-confirmed; hosted browser rechecks remain pending.** Its
+**R29 was superseded by the owner-confirmed R30 rollout above.** Its
 [handover and audit](handover/browser-review-r29-2026-11-14/README.md) include 441
 recorded live checks, two shared defects affecting 19 live entry points, and 19
 passing browser rechecks in the corrected isolated customer. The fixes add the

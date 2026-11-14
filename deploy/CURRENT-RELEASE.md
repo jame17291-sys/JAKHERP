@@ -1,3 +1,21 @@
+## R30 host rollout passed — 14 November 2026, live browser acceptance pending
+
+Owner-provided final receipt reports `passed: true` for
+`jakh-demo-20261114-r30`, source `47a7c9edef7e3bbf359be5c18308b2a7182ad304`,
+image `sha256:948df81fd23f49178d44c747f6af4bdd5c24fa18007b76142d0569681e5b44fb`.
+Unit `jakh-demo-readiness-20261114T114632.service` completed at 12:14:43 UTC
+with success/status 0. Receipt: `public-r30-live-0fc79938e308`. Do not redeploy.
+
+Seven enrichment phases and read-only replay passed (141 record groups across
+68 models). Fresh isolated customer initialization/restoration verified the full
+160-module shared product, feature defaults and bilingual owner forms without
+fictional business records or generated sample placeholders. Original financial
+facts/Studio, PDFs, timing, nightly/daily restore, timers, website/OPS and rollback
+guards passed. Browser acceptance and arbitrary business-button execution remain
+explicitly incomplete. Live browser sign-in expired; owner sign-in is requested.
+Main promotion awaits the remaining live checks. See the
+[R30 handover](../handover/demo-readiness-2026-11-14/README.md) and sanitized receipt.
+
 ## R29 browser audit — 14 November 2026 Dubai / 13 November UTC, source tested; rollout pending
 
 The owner supplied the successful exact R28 receipt (source `36e156ac`, image
@@ -2666,4 +2684,3 @@ This supersedes the pending rollout status below. The output explicitly leaves
 browser acceptance and business-button execution incomplete. No demo enrichment
 was applied. The next demo-readiness work uses a separate new synthetic rehearsal
 and must preserve existing owner practice and financial history. Do not rerun R29.
-

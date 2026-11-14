@@ -1,8 +1,29 @@
-# Demo readiness — work in progress, 14 November 2026
+# Demo readiness — R30 live, browser acceptance pending, 14 November 2026
 
-R29 is owner-confirmed live: unit `jakh-browser-review-20261113T201618.service`,
-receipt `public-r29-live-138663fff911`. Do not rerun its command. No live R30
-deployment or further host changes have been performed.
+R30 completed on the host at **2026-11-14 12:14:43 UTC** (16:14:43 Dubai).
+Owner-provided final receipt reports `passed: true`; exact unit
+`jakh-demo-readiness-20261114T114632.service` exited successfully with status 0.
+Read [the sanitized host acceptance](live-host-acceptance.json). Do not rerun the
+deployment. Historical preparation entries below retain their original context.
+
+- Source `47a7c9edef7e3bbf359be5c18308b2a7182ad304`.
+- Image `sha256:948df81fd23f49178d44c747f6af4bdd5c24fa18007b76142d0569681e5b44fb`.
+- Receipt `public-r30-live-0fc79938e308`; release `jakh-demo-20261114-r30`.
+- Seven live enrichment phases and read-only replay: 141 record groups across
+  68 models, zero replay-created rows, original financial facts preserved.
+- Fresh isolated customer probe: 160 modules, 15 feature flags, three company
+  settings, English/Arabic owner forms, no fictional business records, no demo
+  markers/generated placeholder records, matched restore verified.
+- English/Arabic PDFs, native timing guard, nightly and daily backup restores,
+  active timers, preserved website/OPS and retained previous rollback all passed.
+- The receipt explicitly leaves browser acceptance and arbitrary business-button
+  execution incomplete. Native binding validation covers 2,136 compiled views,
+  959 unique bindings and 416 visible menu window actions, not every transaction.
+
+Live browser acceptance is the next step. The browser session expired after
+deployment; owner sign-in is requested, without requesting or recording a password.
+Until the live checks can run, do not describe the browser audit as completed or
+promote this branch as fully accepted main.
 
 The owner requests meaningful samples on every business screen, suitable feature
 defaults, updated implementation guidance, continued UI/transaction testing and
