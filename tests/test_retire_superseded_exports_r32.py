@@ -29,6 +29,22 @@ class SupersededExports(unittest.TestCase):
     def test_interrupt_cleans_up_heartbeat_and_propagates(self):
         with patch.object(M.subprocess,'run',side_effect=KeyboardInterrupt),self.assertRaises(KeyboardInterrupt):
             COMMAND('storage','objects','describe','gs://example')
+    def test_r33_recovery_protects_all_eight_current_objects(self):
+        prefix=M.BUCKET+'/release-recovery/'+M.R33_FOLDER+'/'
+        def metadata(uri):
+            return {'bucket':M.BUCKET[5:],'name':uri[len(M.BUCKET)+1:],'size':'100','generation':'123'}
+        data={'passed':True,'source':M.R33_SOURCE,'image':'sha256:'+'a'*64,'release':'jakh-demo-20261114-r33',
+              'receipt_directory':'/private/'+M.R33_FOLDER,**{g:True for g in ('nightly_restore_verified','daily_backup_restore_verified','previous_release_rollback_retained','timers_active')}}
+        response=subprocess.CompletedProcess([],0,json.dumps(data),'')
+        with patch.object(M,'description',side_effect=metadata),patch.object(M,'command',return_value=response):
+            proof=M.r33_proof();self.assertEqual(len(proof),8)
+            self.assertTrue(all(uri.startswith(prefix) for uri,_,_ in proof))
+        data['daily_backup_restore_verified']=False
+        with patch.object(M,'description',side_effect=metadata),patch.object(M,'command',return_value=subprocess.CompletedProcess([],0,json.dumps(data),'')),self.assertRaises(RuntimeError):M.r33_proof()
+    def test_r33_missing_archive_refuses(self):
+        data={'passed':True,'source':M.R33_SOURCE,'image':'sha256:'+'a'*64,'release':'jakh-demo-20261114-r33',
+              'receipt_directory':'/private/'+M.R33_FOLDER,**{g:True for g in ('nightly_restore_verified','daily_backup_restore_verified','previous_release_rollback_retained','timers_active')}}
+        with patch.object(M,'description',side_effect=[{'size':'100','generation':'123'},{}]),patch.object(M,'command',return_value=subprocess.CompletedProcess([],0,json.dumps(data),'')),self.assertRaises(RuntimeError):M.r33_proof()
     def test_manifest_only_superseded_and_retired_history(self):
         M.validate_inventory();self.assertEqual(len(M.TARGETS),49)
         self.assertEqual(sum(s for _,s in M.TARGETS),8256817607)

@@ -280,6 +280,38 @@ def receipt(release,source,image):
     return generation
 
 
+R33_FOLDER='public-r33-live-5b913aafe806'
+R33_SOURCE='efc050280f445bc0a6cac204b7aba50c58413d7f'
+
+
+def r33_proof():
+    prefix=BUCKET+'/release-recovery/'+R33_FOLDER+'/'
+    meta=description(prefix+'public-result.private.json')
+    require(0<int(meta.get('size',0))<100_000,'R33 receipt size differs')
+    generation=str(meta.get('generation',''));require(generation.isdigit(),'R33 receipt generation missing')
+    response=command('storage','cat',prefix+'public-result.private.json#'+generation)
+    require(response.returncode==0,'R33 recovery receipt unavailable')
+    data=json.loads(response.stdout);image=data.get('image','')
+    require(data.get('passed') is True and data.get('source')==R33_SOURCE
+            and re.fullmatch(r'sha256:[a-f0-9]{64}',image) is not None
+            and str(data.get('release','')).endswith('-r33')
+            and str(data.get('receipt_directory','')).endswith('/'+R33_FOLDER),'Accepted R33 identity required')
+    for gate in ('nightly_restore_verified','daily_backup_restore_verified','previous_release_rollback_retained','timers_active'):
+        require(data.get(gate) is True,'R33 recovery acceptance missing')
+    names=('public-result.private.json','parent-control.tar.gz','r33-control.tar.gz',
+           'runtime-'+image[7:19]+'.tar.gz','before/data.tar','before/pg.tar',
+           'preflight-before/data.tar','preflight-before/pg.tar')
+    protected=[]
+    for name in names:
+        uri=prefix+name;row=description(uri)
+        require(row.get('bucket')==BUCKET[5:] and row.get('name')==uri[len(BUCKET)+1:],'R33 recovery object identity differs')
+        require(0<int(row.get('size',0))<700_000_000 and str(row.get('generation','')).isdigit(),'R33 recovery metadata invalid')
+        require(not row.get('temporaryHold') and not row.get('eventBasedHold') and not row.get('retention'),'R33 recovery policy requires review')
+        protected.append((uri,str(row['generation']),int(row['size'])))
+    require(protected[0][1]==generation,'R33 receipt changed while reading')
+    return protected
+
+
 def recovery_proof():
     receipts=[receipt('public-r32-live-838deb5877cd','e3eb49c41696c723445b196ea2a4fc66345f1498',
         'sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4'),
@@ -287,7 +319,7 @@ def recovery_proof():
         'sha256:6f5921dc204c')]
     generations=[object_generation(u,s) for u,s in PROTECTED]
     require(all(g is not None for g in generations),'Current/rollback/PDF recovery object missing')
-    return receipts,generations,history_proof(),[receipt(folder,*identity) for folder,identity in OLD_RELEASES.items()]
+    return receipts,generations,history_proof(),[receipt(folder,*identity) for folder,identity in OLD_RELEASES.items()],r33_proof()
 
 
 def retire(apply=False):
@@ -297,7 +329,7 @@ def retire(apply=False):
     planned=[(u,s,object_generation(u,s)) for u,s in TARGETS]
     print('Phase 3/4: recheck protected recovery before deletion; no deletions yet',flush=True)
     require(protection()==policy and recovery_proof()==proof,'Protected recovery/policy changed')
-    result={'stage':'superseded-export-retirement-after-r32','apply':apply,'protected_recovery_objects':len(PROTECTED),
+    result={'stage':'superseded-export-retirement-after-r32','apply':apply,'protected_recovery_objects':len(PROTECTED)+8,'current_release':'R33','immediate_rollback':'R32',
         'candidate_bytes':sum(s for _,s,g in planned if g is not None),'already_absent':sum(g is None for _,_,g in planned),
         'removed_live_generations':[],'bucket_policy_changed':False,'superseded_successful_release_sets_targeted':6,'current_and_previous_sets_targeted':False,
         'soft_delete_retention_days':7,'permanent_erasure_confirmed':False,

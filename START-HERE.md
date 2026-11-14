@@ -5,26 +5,27 @@ Current handover: **14 November 2026**. Canonical private repository:
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`
 repository is not the place to publish private ERP code.
 
-Current live release is **R32** on branch `work/demo-readiness-2026-11-14`.
+Current accepted deployment is **R33** on branch `work/demo-readiness-2026-11-14`.
 Read [the report coverage handover](handover/demo-report-coverage-2026-11-14/README.md).
 The owner confirmed successful rollout and a running R31 container; all sixteen
 previously empty report entries passed targeted live browser rechecks. Do not rerun
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
-**Owner-confirmed R32 is live:** image `sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`,
+**Previous R32 deployment:** image `sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`,
 actual deployed source `e3eb49c41696c723445b196ea2a4fc66345f1498`, receipt
 `public-r32-live-838deb5877cd`. Backup/restore gates passed, both timers are active,
 and R31 rollback is retained. Later prepared icon/topbar changes must not be
 assumed deployed. Read the [cleanup recovery observation](handover/server-cleanup-2026-11-14/r32-protected-recovery-observed.json).
 Do not rerun the R32 deployment; exhaustive browser acceptance remains incomplete.
 
-**R33 is prepared, not deployed:** fresh JAKH module icons instead of Odoo's generic
-cube, and a top bar that fits beside the sidebar on narrower windows and phones
-(jakh_core 20.0.2.30.2; icons and stylesheets only) on the exact live R32, reusing
-all R32 gates. Release commit `efc050280f445bc0a6cac204b7aba50c58413d7f`. Read
-[the R33 handover](handover/module-icons-r33-2026-11-15/README.md) for the owner-run
-command; do not overlap it with the failed-export retirement.
+**Owner-confirmed R33 deployment completed successfully:** source
+`efc050280f445bc0a6cac204b7aba50c58413d7f`, receipt folder
+`public-r33-live-5b913aafe806`, service exit 0 at 01:18:49 Dubai on 15 November.
+Backup/restore gates passed and R32 rollback is retained. The journal tail does
+not supply the full image or fresh container inspection; exhaustive browser
+acceptance remains incomplete. Read the [completion observation](handover/server-cleanup-2026-11-14/r33-completion-observed.json).
+Do not rerun R33. The next cleanup must use the revised progress/R33-aware tool.
 
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
 recovered 4.70 GB; its receipt measured 12.02 GB free. The ten temporary offsite
@@ -46,7 +47,7 @@ artifacts still need review. Overall storage minimization remains incomplete.
 The owner interrupted the first superseded-export attempt before its deletion
 loop; no files were deleted. A revised tool now prints phases and progress.
 Next scoped cleanup is prepared, **not executed**: 49 superseded recovery and
-receipt-verified obsolete history exports (8.26 GB), preserving R32/R31/PDF,
+receipt-verified obsolete history exports (8.26 GB), preserving R33/R32/R31/PDF,
 original historical datasets and all operational backups. Read the
 [cleanup handover](handover/server-cleanup-2026-11-14/README.md#superseded-export-retirement-prepared--15-november).
 Do not overlap it with R33 deployment.

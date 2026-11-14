@@ -268,3 +268,27 @@ No silent retry or background job is launched; one owner copy at a time. If no
 deployment is running, use the newly pinned command instead of the silent one.
 All 39 retirement tests pass, including subprocess progress privacy and heartbeat
 cleanup on interruption. This is execution visibility, not a broadened scope.
+
+### R33 completed; resume only with the R33-aware progress tool
+
+[Owner service/journal observation](r33-completion-observed.json) confirms R33
+completed with systemd result success / status 0 at 01:18:49 Dubai on 15 November.
+The journal reports matched restore gates, timers and previous rollback retained;
+it does not include the full current image or an exhaustive browser acceptance.
+The second old cleanup attempt stopped in periodic recovery proof (old line 287)
+with no deletion confirmations. Do not assume any absent objects without metadata;
+the updated tool inspects each exact target before removal and handles absence.
+
+The same `retire_superseded_exports_r32.py` filename is retained for continuity,
+but it now additionally requires the exact R33 source, successful offsite receipt,
+full image-hash format, backup/restore gates and all eight R33 runtime/control/
+checkpoint objects. Their generations and sizes form part of the repeatedly
+checked protection fingerprint. R32 is the immediate rollback; R31/PDF protections
+are additionally retained. No target was added: still 49 objects / 8,256,817,607
+bytes. Phase/progress/heartbeat messages remain enabled. All 41 retirement tests
+pass, including missing R33 restore proof or missing R33 archive refusal.
+
+Use only the newly pinned progress/R33-aware revision. Never overlap cleanup
+with a new deployment. The prior 9.08 GB projection predates R33's new cloud
+archives/backups and must not be presented as current measured storage; the final
+cleanup result will report fresh aggregate live usage. Retirement remains pending.
