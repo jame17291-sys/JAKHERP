@@ -5,6 +5,10 @@ Current handover: **14 November 2026**. Canonical private repository:
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`
 repository is not the place to publish private ERP code.
 
+Current unpublished-to-live work: branch `work/demo-readiness-2026-11-14`;
+read [the demo-readiness handover](handover/demo-readiness-2026-11-14/README.md).
+Main remains the accepted R29 release until the next guarded rollout passes.
+
 ## Recover the source first
 
 Sign in to GitHub using an account with access to this private repository, then:

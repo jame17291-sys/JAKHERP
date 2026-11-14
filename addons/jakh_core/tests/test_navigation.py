@@ -39,6 +39,22 @@ class TestJakhNavigation(TransactionCase):
         menus = self.env['ir.ui.menu'].with_user(user).load_menus(False)
         return {menus[menu_id]['xmlid'] for menu_id in menus['root']['children']}
 
+    def test_empty_business_views_never_generate_fake_sample_records(self):
+        from lxml import etree
+        user = new_test_user(self.env, login='qa.navigation.empty.owner',
+                             groups='base.group_system,jakh_core.group_platform_owner',
+                             context={'no_reset_password': True}, company_id=self.company.id,
+                             company_ids=[Command.set(self.company.ids)])
+        for model, types in (('project.project', ('kanban', 'list')),
+                             ('crm.lead', ('kanban', 'graph', 'pivot')),
+                             ('account.move', ('list',)),
+                             ('project.task', ('kanban', 'list'))):
+            for lang in ('en_US', 'ar_001'):
+                for view_type in types:
+                    with self.subTest(model=model, lang=lang, view_type=view_type):
+                        arch = etree.fromstring(self.env[model].with_user(user).with_context(lang=lang).get_view(view_type=view_type)['arch'])
+                        self.assertFalse(arch.xpath('//*[@sample and @sample != "0" and @sample != "false"]'))
+
     def test_native_apps_follow_functional_groups_with_jakh_documents_inside(self):
         for xmlid, name, _sequence, area in NATIVE_APPS:
             menu = self.ref(xmlid)

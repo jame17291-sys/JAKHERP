@@ -3,7 +3,7 @@ from datetime import timedelta
 from urllib.parse import parse_qs, urlsplit
 from odoo import Command, fields
 from odoo.exceptions import UserError
-from seed_sales_demo_field import drawing_sheet
+from demo_evidence import evidence_pdf
 
 
 def create(coverage, material_records):
@@ -117,7 +117,11 @@ def create(coverage, material_records):
     save('presentation_production_readiness', env['jakh.production.readiness'].create({
         'name': 'Implementation acceptance walkthrough — unapproved example', 'customer_reference': 'Fictional Crescent Tower tenant',
         'company_id': env.company.id, 'country': 'ae'}))
-    pdf = drawing_sheet('CT-QUOTE-01', 'Fictional quotation cover', 'A', 'Crescent Tower')
+    pdf = evidence_pdf('CT-QUOTE-01','Quotation scope - site survey and coordination',project=project.name,
+        day=today,metadata=[('Quotation',quote.name),('Opportunity',lead.name),('Valid until',quote.validity_date)],
+        items=[('Site survey and glazing coordination - reviewed scope',1,product.uom_id.name,15000)],
+        currency=env.company.currency_id.name,notes=['Review dimensions, approved material references, site access and inspection sequence before confirmation.',
+        'This cover is a fictional scope example. The native quotation lines, tax and terms determine the actual order.'])
     save('presentation_quotation_cover', env['quotation.document'].create({'name': 'Crescent Tower quotation cover — fictional',
         'raw': pdf, 'mimetype': 'application/pdf', 'document_type': 'header', 'company_id': env.company.id}))
     return {'presenter_opportunities': 2, 'presenter_draft_quotations': 1, 'presenter_activities': 3,

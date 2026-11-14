@@ -14,3 +14,5 @@ from . import report_catalogue
 
 from . import documentation
 from . import data_centre
+
+from . import ui_views

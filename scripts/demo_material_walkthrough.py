@@ -6,6 +6,7 @@ The caller enforces provenance, exclusivity, preservation, commit and rollback.
 """
 from odoo import Command, fields
 from odoo.exceptions import UserError
+from demo_evidence import evidence_pdf
 
 
 def create(coverage):
@@ -65,8 +66,30 @@ def create(coverage):
         revision = technical['jakh.document.revision'].create({'name': 'C', 'document_id': document.id,
             'summary': 'Fictional walkthrough: 20 floors × 40 W01 windows; specification and inspection evidence.',
             'reviewer_id': coverage.people['director'].id, 'due_date': fields.Date.today()})
-        technical['ir.attachment'].create({'name': 'Crescent-' + kind + '-C.txt',
-            'raw': b'FICTIONAL PRESENTATION EVIDENCE. 800 installed windows; 5% process allowance = 40; 10 maintenance spares. Reviewed revision C.',
+        notes = {
+            'drawing': ['Quantity basis: twenty floors with forty W01 openings per floor: 800 net windows.',
+                        'Allow 5% for fabrication and handling: 40 windows. Add 10 maintenance spares: 850 budgeted.',
+                        'Each floor allocation refers to this schedule revision C. Actual breakage is recorded separately; allowance is not permission to scrap.'],
+            'specification': ['W01 scenario dimensions: 1200 x 1500 mm, double glazing and approved aluminium frame.',
+                              'Compare manufacturer submission, finish, dimensions and project requirements before release.',
+                              'This fictional example sets no certified structural, fire or thermal performance rating.'],
+            'submittal': ['W01 glass and frame submission is linked to the controlled drawing and specification revision C.',
+                         'Check manufacturer identity, finish, dimensions and supporting certificates before purchasing or installation.',
+                         'Consultant conditions and revised submissions remain separate recorded decisions.'],
+            'method': ['Identify the floor and opening, verify released serial, confirm handling and fixing preparation.',
+                       'Install to the approved project method; record opening, installer and serial, then request inspection.',
+                       'Rejected or damaged units require an NCR or removal decision and traceable return, replacement or approved scrap.'],
+            'itp': ['Receipt hold point: inspect the delivered serial and approved material evidence before issue.',
+                    'Installation hold point: verify opening identification, alignment, fixing and seal evidence.',
+                    'Final consultant decision is separate from site completion. Conditional approval requires follow-up evidence and resubmission.'],
+        }[kind]
+        pdf = evidence_pdf('CT-' + kind.upper() + '-C', title, project=project.name, day=fields.Date.today(),
+            metadata=[('Revision','C'),('Document type',kind),('Study author','Technical engineer'),
+                      ('Review authority','Independent director; see native approval history')],
+            items=[('Net W01 openings',800,'piece',1200),('5% handling allowance',40,'piece',1200),
+                   ('Maintenance spares',10,'piece',1200)] if kind == 'drawing' else (), notes=notes)
+        technical['ir.attachment'].create({'name': 'Crescent-' + kind + '-C.pdf',
+            'mimetype': 'application/pdf', 'raw': pdf,
             'res_model': revision._name, 'res_id': revision.id})
         revision.action_submit()
         revision.with_user(coverage.people['director']).action_approve()

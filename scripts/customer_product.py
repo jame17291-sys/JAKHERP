@@ -63,7 +63,7 @@ DEMO_PARAMETERS = (
     'jakh.sales_demo.showcase.v1',
     'jakh.sales_demo.feature_profile.v2', 'jakh.sales_demo.readiness.v2',
     'jakh.sales_demo.portal_walkthrough.v1', 'jakh.sales_demo.presentation_examples.v1',
-    'jakh.sales_demo.supporting_examples.v1',
+    'jakh.sales_demo.supporting_examples.v1', 'jakh.sales_demo.finance_examples.v1', 'jakh.sales_demo.operational_examples.v1',
 )
 
 

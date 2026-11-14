@@ -188,12 +188,16 @@ def compare_menu_scopes(observed,canonical,candidate,probe):
 
 
 ADDED_FILES = ()  # Exact new addon files admitted only by a reviewed child release.
+TOOL_FILES = ()  # Exact reviewed provisioning/acceptance helpers, outside runtime addons.
+ENRICHMENT_HOOK = None  # A child may append explicit demo work after all preservation checks.
 
 
 def build_overlay(source,root,ref):
     context=root/'build';context.mkdir(mode=0o700)
     hashes={}
-    for relative in FILES:
+    for relative in FILES + TOOL_FILES:
+        if relative in TOOL_FILES and (not relative.startswith('scripts/') or '..' in Path(relative).parts):
+            raise RuntimeError('Reviewed tools must be exact source-script paths')
         path=source/relative
         if path.is_symlink() or not path.is_file():raise RuntimeError('Ordinary reviewed patch file required')
         target=context/relative;target.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(path,target)
@@ -232,7 +236,28 @@ else:
     dockerfile=['FROM '+tag,'USER root','COPY overlay.py /opt/jakh/scripts/form_navigation_overlay.py',
                 'RUN python -B /opt/jakh/scripts/form_navigation_overlay.py check']
     dockerfile+=['COPY --chown=101:101 '+name+' /opt/jakh-runtime/'+name for name in FILES]
-    dockerfile+=['RUN python -B /opt/jakh/scripts/form_navigation_overlay.py apply','USER 101:101']
+    dockerfile+=['RUN python -B /opt/jakh/scripts/form_navigation_overlay.py apply']
+    if TOOL_FILES:
+        tool_program=r'''
+import hashlib,json,sys
+from pathlib import Path
+sys.path.insert(0,'/opt/jakh/scripts')
+from build_framework_fork import transform_python,root_module_names
+roots=root_module_names(Path('/opt/jakh-runtime/vendor/jakh_erp'))
+files={}
+for name in REVIEWED_TOOLS:
+    path=Path('/opt/jakh')/name
+    if name.endswith('.py'):
+        path.write_bytes(transform_python(path.read_bytes(),name,roots)[0])
+    raw=path.read_bytes()
+    files[name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+Path('/opt/jakh/scripts/tool-overlay-manifest.json').write_text(json.dumps({'schema':1,'source_commit':SOURCE_REF,'files':files},sort_keys=True)+'\n')
+'''.replace('REVIEWED_TOOLS',repr(TOOL_FILES)).replace('SOURCE_REF',repr(ref))
+        (context/'tools_overlay.py').write_text(tool_program)
+        dockerfile+=['COPY --chown=101:101 '+name+' /opt/jakh/'+name for name in TOOL_FILES]
+        dockerfile+=['COPY tools_overlay.py /opt/jakh/scripts/tools_overlay.py',
+                     'RUN python -B /opt/jakh/scripts/tools_overlay.py']
+    dockerfile+=['USER 101:101']
     (context/'Dockerfile').write_text('\n'.join(dockerfile)+'\n')
     image_tag='jakh-form-navigation:'+ref[:12]
     R.run('docker','build','--network','none','--pull=false','-t',image_tag,context,timeout=600)
@@ -301,7 +326,9 @@ def cold_copy(root,folder,user,bucket,restart):
     return hashes
 
 
-def cli(image,config,data,code=None,socket_dir=None,name=None,update=False):
+def cli(image,config,data,code=None,socket_dir=None,name=None,update=False,database=None,initialize=()):
+    if initialize and (code or update or not database or not socket_dir or not database.startswith('jakh_probe_')):
+        raise RuntimeError('Fresh initialization requires an explicit isolated database and no shell/upgrade')
     args=['docker','run','--rm' if not name else '--name']+([name] if name else [])
     if name:args+=['--label','jakh.public-release='+R.WORK.name]
     args+=['-i','--network','none' if socket_dir else P.DB_NET,*R.legacy.APP_HARDENING,'--memory','3g',
@@ -311,6 +338,8 @@ def cli(image,config,data,code=None,socket_dir=None,name=None,update=False):
     args+=['--entrypoint','python',image,'-B','-m','jakh_erp']
     if code:args+=['shell']
     args+=['-c','/run/control/clone.conf','--no-http','--max-cron-threads','0']
+    if database:args+=['-d',P.valid_name(database)]
+    if initialize:args+=['-i',','.join(initialize),'--without-demo','--stop-after-init']
     if update:args+=['-u',','.join(VERSIONS),'--stop-after-init','--i18n-overwrite']
     answer=R.run(*args,input=code.encode() if code else None,timeout=1200)
     if name:R.run('docker','rm',name)
@@ -342,6 +371,9 @@ def upgrade_checked(db,user,config,data,socket_dir=None,name=None):
         raise
     R.phase('existing menu actions preserved for %d internal users' % len(visible_before))
     forms=C.marker_json(cli(R.IMAGE,config,data,FORM_CHECK,socket_dir=socket_dir),'FORM_NAV_JSON:')
+    if ENRICH_DEMO and ENRICHMENT_HOOK is not None:
+        return ENRICHMENT_HOOK(db,user,config,data,socket_dir=socket_dir,forms=forms,
+                               users_checked=len(visible_before),index_probe=index_probe,recovered=recovered)
     if not ENRICH_DEMO:
         acceptance=C.marker_json(cli(R.IMAGE,config,data,AFTER_UPGRADE_CHECK,socket_dir=socket_dir),'ERP_REVIEW_JSON:') if AFTER_UPGRADE_CHECK else {}
         return {**forms,'internal_users_checked':len(visible_before),'existing_user_action_scope_preserved':True,'acceptance':acceptance,'demo_enrichment_applied':False}

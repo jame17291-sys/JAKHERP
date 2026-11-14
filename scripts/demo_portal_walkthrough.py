@@ -8,7 +8,7 @@ from odoo import Command, fields
 from odoo.exceptions import UserError
 from odoo.tools.binary import BinaryBytes
 from odoo.addons.jakh_portal.models.external_scope import supplier_orders
-from seed_sales_demo_field import drawing_sheet
+from demo_evidence import evidence_pdf
 
 
 def create(coverage, material_records):
@@ -39,17 +39,30 @@ def create(coverage, material_records):
     external = env(user=user.id)
     source = supplier_orders(external).filtered(lambda po: po.id == rfq.id)
     submissions = external['jakh.supplier.submission']
-    pdf = drawing_sheet('CT-SUP-01', 'Fictional supplier invoice / evidence', 'A', 'Crescent Tower glazing walkthrough', 'glazing')
+    def document(reference, title, *, metadata=(), items=(), notes=()):
+        return evidence_pdf(reference,title,project=project.name,day=fields.Date.today(),
+                            metadata=metadata,items=items,currency=order.currency_id.name,notes=notes)
+    quoted_items = [(product.display_name,10,product.uom_id.name,1200)]
+    quote_a = document('CT-Q01-A','Supplier quotation - initial review',
+        metadata=[('RFQ',rfq.name),('Supplier',vendor.name),('Valid until',fields.Date.today()+timedelta(days=30))],
+        items=quoted_items,notes=['Six windows available now; four more available in ten days.',
+        'Initial submission: frame-finish certificate outstanding. Internal buyer must review before acceptance.'])
+    quote_b = document('CT-Q01-B','Supplier quotation - corrected submission',
+        metadata=[('RFQ',rfq.name),('Corrects','CT-Q01-A'),('Supplier',vendor.name),
+                  ('Valid until',fields.Date.today()+timedelta(days=30))],items=quoted_items,
+        notes=['Six windows available now; remaining four due in ten days.',
+               'Fictional frame-finish evidence reference: CT-SUBMITTAL revision C. Confirm site access and delivery slot.',
+               'Scenario prices are before tax; the native order determines the final tax and total.'])
     lines = [(source.order_line, 10, 1200, 6, fields.Date.today() + timedelta(days=10))]
     quote = submissions._submit(source, member.with_env(external), 'quote', 'CT-Q01-A',
         'Six pieces available now; remaining four in ten days. Fictional demonstration quotation.',
-        lines=lines, uploads=[('CT-quotation-A.pdf', pdf, 'application/pdf')], valid_until=fields.Date.today()+timedelta(days=30))
+        lines=lines, uploads=[('CT-quotation-A.pdf', quote_a, 'application/pdf')], valid_until=fields.Date.today()+timedelta(days=30))
     quote = save('supplier_quote_rejected', quote.with_env(env))
     quote.write({'review_note': 'Please include the frame-finish certificate and reconfirm the balance delivery date.'})
     quote.action_reject()
     corrected = submissions._submit(source, member.with_env(external), 'quote', 'CT-Q01-B',
         'Frame-finish evidence attached; six immediately available and four due in ten days.', lines=lines,
-        uploads=[('CT-quotation-B.pdf', pdf, 'application/pdf')], previous=quote.with_env(external),
+        uploads=[('CT-quotation-B.pdf', quote_b, 'application/pdf')], previous=quote.with_env(external),
         valid_until=fields.Date.today()+timedelta(days=30))
     corrected = save('supplier_quote_accepted', corrected.with_env(env))
     corrected.write({'review_note': 'Price, quantity, available balance and delivery dates checked. Internal buyer retains confirmation authority.'})
@@ -58,9 +71,15 @@ def create(coverage, material_records):
         'Please confirm the site delivery slot and access requirements. This is a fictional supplier conversation.').with_env(env))
     confirmed = supplier_orders(external).filtered(lambda po: po.id == order.id)
     bill_lines = [(confirmed.order_line, 7, 1200, 7, fields.Date.today())]
+    invoice_pdf = document('CT-SUP-INV-01','Supplier invoice - received windows',
+        metadata=[('Purchase order',order.name),('Supplier',vendor.name),('Receipt quantity','Seven serial-numbered W01 windows')],
+        items=[(product.display_name,7,product.uom_id.name,1200)],
+        notes=['Serials CT-W01-0001 through CT-W01-0007 received against the purchase order.',
+               'Quality release is a separate event. One received serial remains on inspection hold.',
+               'This is the fictional supplier source for the native reviewed and posted bill, not an additional bill.'])
     invoice = submissions._submit(confirmed, member.with_env(external), 'invoice', 'CT-SUP-INV-01',
         'Seven serial-numbered windows received; supplier invoice submitted for internal matching.',
-        lines=bill_lines, uploads=[('CT-supplier-invoice.pdf', pdf, 'application/pdf')], invoice_date=fields.Date.today())
+        lines=bill_lines, uploads=[('CT-supplier-invoice.pdf', invoice_pdf, 'application/pdf')], invoice_date=fields.Date.today())
     invoice = save('supplier_invoice_submission', invoice.with_env(env))
     invoice.write({'review_note': 'Seven receipts matched; prepare and review the native supplier bill before posting.'})
     invoice.action_accept(); invoice.action_prepare_bill()
@@ -71,9 +90,14 @@ def create(coverage, material_records):
         'journal_id': bank.id, 'payment_method_line_id': bank.outbound_payment_method_line_ids[:1].id,
         'payment_date': fields.Date.today(), 'amount': abs(bill.amount_residual)})
     payments = save('supplier_payment', register._create_payments())
-    advice = save('supplier_remittance', env['jakh.supplier.remittance'].create({'invoice_id': bill.id,
+    remittance_pdf = document('CT-REM-01','Remittance advice - fictional native payment',
+        metadata=[('Supplier bill',bill.name),('Supplier invoice','CT-SUP-INV-01'),
+                  ('Payment journal',bank.name),('Paid amount',f"{sum(payments.mapped('amount')):,.2f} {bill.currency_id.name}")],
+        notes=['The ERP records the native bill, payment and reconciliation. Follow those records to inspect status.',
+               'This is not a bank-issued confirmation. No real transfer or banking connection occurred.'])
+    advice = save('supplier_remittance' , env['jakh.supplier.remittance'].create({'invoice_id': bill.id,
         'reference': 'CT-REM-01 — fictional demonstration payment', 'note': 'Native reconciled demonstration payment; this attachment is not a real bank confirmation.',
-        'proof': BinaryBytes(pdf), 'filename': 'CT-fictional-payment-evidence.pdf'}))
+        'proof': BinaryBytes(remittance_pdf), 'filename': 'CT-fictional-payment-evidence.pdf'}))
     advice.action_publish()
     # Add an explicitly appointed task for the retained fictional consultant,
     # never for an arbitrary external account or an unrelated existing project.
@@ -98,7 +122,21 @@ def create(coverage, material_records):
         'material_installation_id': installation.id, 'portal_inspection_party_id': engineer.id,
         'due_date': fields.Date.today()+timedelta(days=3), 'description': '<p>Review the installed serial, opening, seal and air/water-test evidence.</p>',
         'resolution': '<p>Site checks complete; awaiting the appointed consultant response.</p>'}))
-    file = quality['ir.attachment'].create({'name': 'CT-inspection-evidence.pdf', 'raw': pdf,
+    inspection_metadata = [('Opening',installation.opening),('Lot / serial',installation.lot_id.name),
+                           ('Location',installation.location_id.name),('Quantity','One W01 window')]
+    inspection_pdf = document('CT-WIR-01','Installation inspection - initial submission',metadata=inspection_metadata,
+        notes=['Inspect the identified installed window against CT-METHOD and CT-ITP revision C.',
+               'Site evidence records seal, alignment and opening identification. Final air/water-test evidence is outstanding.',
+               'An appointed consultant decides through the portal. Submission alone is not acceptance.'])
+    conditional_pdf = document('CT-WIR-01-B','Consultant review - conditional response',metadata=inspection_metadata,
+        notes=['Conditional response: provide the final air/water-test certificate and resubmit for final acceptance.',
+               'Material is not released and installation is not finally accepted by this conditional decision.',
+               'The responding identity, actual timestamp, comments and attachments remain in the native response history.'])
+    revised_pdf = document('CT-WIR-01-R1','Installation reinspection - revised evidence',metadata=inspection_metadata,
+        notes=['Fictional test-evidence reference CT-AW-01 has now been added for the consultant to review.',
+               'This sample is not an accredited air/water test result. It illustrates evidence submission and traceability.',
+               'Final decision remains pending on a new inspection; the original conditional response is retained.'])
+    file = quality['ir.attachment'].create({'name': 'CT-inspection-evidence.pdf', 'raw': inspection_pdf,
         'mimetype': 'application/pdf', 'res_model': case._name, 'res_id': case.id})
     case.portal_inspection_file_ids = [Command.set(file.ids)]
     case.action_submit(); case.action_start(); case.action_resolve(); case.action_request_portal_inspection()
@@ -110,10 +148,10 @@ def create(coverage, material_records):
     response = env['jakh.client.response'].with_user(consultant)._jakh_respond(target,
         'inspection', 'conditional', 'Provide the final air/water-test certificate and resubmit for final acceptance.',
         member=consultant_member.with_user(consultant), view_as=True,
-        uploads=[('CT-conditional-response.pdf', pdf, 'application/pdf')])
+        uploads=[('CT-conditional-response.pdf', conditional_pdf, 'application/pdf')])
     save('consultant_conditional_response', response.with_env(env))
     follow = quality['jakh.assurance.case'].browse(case.action_resubmit_portal_inspection()['res_id'])
-    revised_file = file.copy({'name': 'CT-reinspection-test-certificate.pdf', 'res_id': follow.id})
+    revised_file = file.copy({'name': 'CT-reinspection-test-certificate.pdf', 'raw': revised_pdf, 'res_id': follow.id})
     follow.write({'resolution': '<p>Missing test certificate attached; ready for final review.</p>',
         'portal_inspection_file_ids': [Command.set(revised_file.ids)]})
     follow.action_submit(); follow.action_start(); follow.action_resolve(); follow.action_request_portal_inspection()

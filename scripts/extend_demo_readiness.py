@@ -18,6 +18,8 @@ KEY = 'jakh.sales_demo.readiness.v2'
 PORTAL_KEY = 'jakh.sales_demo.portal_walkthrough.v1'
 PRESENTATION_KEY = 'jakh.sales_demo.presentation_examples.v1'
 SUPPORT_KEY = 'jakh.sales_demo.supporting_examples.v1'
+FINANCE_KEY = 'jakh.sales_demo.finance_examples.v1'
+OPERATIONS_KEY = 'jakh.sales_demo.operational_examples.v1'
 
 
 def require_demo(env):
@@ -67,98 +69,63 @@ def run(env, *, commit=False):
     return result
 
 
-def run_portals(env, *, commit=False):
-    """Append one explicit scoped portal walkthrough after the material phase."""
+def _run_followup(env, *, key, prerequisite, stage, create, commit):
+    """One preservation/transaction path for additive, independently replayable phases."""
     params, manifest = require_demo(env)
-    material = json.loads(params.get_str(KEY) or '{}')
-    if not material.get('records'):
-        raise UserError('Complete the retained material walkthrough before its portal examples.')
-    prior = params.get_str(PORTAL_KEY)
+    inputs = json.loads(params.get_str(prerequisite) or '{}')
+    if not inputs.get('records'):
+        raise UserError('Complete the preceding saved demo phase before adding this walkthrough.')
+    prior = params.get_str(key)
     if prior:
         result = json.loads(prior)
         for record in result['records'].values():
             if len(env[record['model']].with_context(active_test=False).browse(record['ids']).exists()) != len(record['ids']):
-                raise UserError('Saved portal evidence is missing; inspect rather than reseed.')
+                raise UserError('Saved demo evidence is missing; inspect rather than reseed.')
         return dict(result, already_present=True)
-    from demo_portal_walkthrough import create
     before = financial_baseline(env)
     queued_before = set(env['mail.mail'].sudo().search([]).ids)
     with offline_only(), env.cr.savepoint(), patch.object(type(env['mail.thread']), '_notify_thread', return_value={}):
         coverage = Coverage(env, manifest)
-        summary = create(coverage, material['records'])
+        summary = create(coverage, inputs['records'])
         integrity = verify_financial_baseline(env, before)
         if set(env['mail.mail'].sudo().search([]).ids) != queued_before:
-            raise UserError('Portal examples queued mail; transaction refused.')
-        result = {'stage': 'demo-portal-walkthrough', 'records': coverage.records,
+            raise UserError('Demo preparation queued mail; transaction refused.')
+        result = {'stage': stage, 'records': coverage.records,
                   'summary': summary, 'integrity': integrity, 'mail_queued': False}
-        params.set_str(PORTAL_KEY, json.dumps(result, sort_keys=True))
+        params.set_str(key, json.dumps(result, sort_keys=True))
     if commit:
         env.cr.commit()
     else:
         env.cr.rollback()
         env.invalidate_all()
     return result
+
+
+def run_portals(env, *, commit=False):
+    from demo_portal_walkthrough import create
+    return _run_followup(env, key=PORTAL_KEY, prerequisite=KEY,
+                         stage='demo-portal-walkthrough', create=create, commit=commit)
 
 
 def run_presentations(env, *, commit=False):
-    params, manifest = require_demo(env)
-    material = json.loads(params.get_str(KEY) or '{}')
-    if not material.get('records'):
-        raise UserError('Complete the retained material walkthrough before its presentation examples.')
-    prior = params.get_str(PRESENTATION_KEY)
-    if prior:
-        result = json.loads(prior)
-        for record in result['records'].values():
-            if len(env[record['model']].with_context(active_test=False).browse(record['ids']).exists()) != len(record['ids']):
-                raise UserError('Saved presentation examples are missing; inspect rather than reseed.')
-        return dict(result, already_present=True)
     from demo_presentation_examples import create
-    before = financial_baseline(env)
-    queued_before = set(env['mail.mail'].sudo().search([]).ids)
-    with offline_only(), env.cr.savepoint(), patch.object(type(env['mail.thread']), '_notify_thread', return_value={}):
-        coverage = Coverage(env, manifest)
-        summary = create(coverage, material['records'])
-        integrity = verify_financial_baseline(env, before)
-        if set(env['mail.mail'].sudo().search([]).ids) != queued_before:
-            raise UserError('Presentation examples queued mail; transaction refused.')
-        result = {'stage': 'demo-presentation-examples', 'records': coverage.records,
-                  'summary': summary, 'integrity': integrity, 'mail_queued': False}
-        params.set_str(PRESENTATION_KEY, json.dumps(result, sort_keys=True))
-    if commit:
-        env.cr.commit()
-    else:
-        env.cr.rollback()
-        env.invalidate_all()
-    return result
+    return _run_followup(env, key=PRESENTATION_KEY, prerequisite=KEY,
+                         stage='demo-presentation-examples', create=create, commit=commit)
 
 
 def run_supporting(env, *, commit=False):
-    params, manifest = require_demo(env)
-    presentation = json.loads(params.get_str(PRESENTATION_KEY) or '{}')
-    if not presentation.get('records'):
-        raise UserError('Complete the retained presentation examples before supporting queues.')
-    prior = params.get_str(SUPPORT_KEY)
-    if prior:
-        result = json.loads(prior)
-        for record in result['records'].values():
-            if len(env[record['model']].with_context(active_test=False).browse(record['ids']).exists()) != len(record['ids']):
-                raise UserError('Saved supporting examples are missing; inspect rather than reseed.')
-        return dict(result, already_present=True)
     from demo_supporting_examples import create
-    before = financial_baseline(env)
-    queued_before = set(env['mail.mail'].sudo().search([]).ids)
-    with offline_only(), env.cr.savepoint(), patch.object(type(env['mail.thread']), '_notify_thread', return_value={}):
-        coverage = Coverage(env, manifest)
-        summary = create(coverage, presentation['records'])
-        integrity = verify_financial_baseline(env, before)
-        if set(env['mail.mail'].sudo().search([]).ids) != queued_before:
-            raise UserError('Supporting examples queued mail; transaction refused.')
-        result = {'stage': 'demo-supporting-examples', 'records': coverage.records,
-                  'summary': summary, 'integrity': integrity, 'mail_queued': False}
-        params.set_str(SUPPORT_KEY, json.dumps(result, sort_keys=True))
-    if commit:
-        env.cr.commit()
-    else:
-        env.cr.rollback()
-        env.invalidate_all()
-    return result
+    return _run_followup(env, key=SUPPORT_KEY, prerequisite=PRESENTATION_KEY,
+                         stage='demo-supporting-examples', create=create, commit=commit)
+
+
+def run_finance(env, *, commit=False):
+    from demo_finance_examples import create
+    return _run_followup(env, key=FINANCE_KEY, prerequisite=KEY,
+                         stage='demo-finance-examples', create=create, commit=commit)
+
+
+def run_operations(env, *, commit=False):
+    from demo_operational_examples import create
+    return _run_followup(env, key=OPERATIONS_KEY, prerequisite=FINANCE_KEY,
+                         stage='demo-operational-examples', create=create, commit=commit)

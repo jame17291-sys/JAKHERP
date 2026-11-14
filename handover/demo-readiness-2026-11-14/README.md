@@ -38,6 +38,11 @@ existing public demo. Native role/approval/evidence/financial controls remain.
   appointed on this new project, with conditional inspection response and a
   separate-evidence pending resubmission. No invitations or real bank transport.
   Original financial rows remain unchanged in both committed local rehearsals.
+- Finance examples add a reviewed manual labour journal, a draft WIP policy and
+  an employment template. A separate sixth phase charges exactly two new-project
+  timesheet hours (AED 200), posts the reviewed source through the normal ledger
+  workflow and completes receipt, delivery and one-item customer return. Existing
+  project timesheets are never swept into this charge.
 - A supplier demo persona uses the existing guarded View-as mechanism and real
   scoped portal membership; customer databases cannot enable it by ordinary use.
 - English/Arabic handbook now explains study approval, quantity/rate provenance,
@@ -48,9 +53,9 @@ existing public demo. Native role/approval/evidence/financial controls remain.
 
 - Presenter-owned opportunities, quotation and follow-up tasks, a dependency-linked
   project template, native credit notes and an assessed training completion passed.
-- All four saved phases replayed in a READ ONLY transaction: 103 record groups,
-  57 models, zero added rows and unchanged financial hashes.
-- Latest read-only menu audit: 367 populated, 43 empty, 25 wizard/configuration,
+- All six saved phases replayed in a READ ONLY transaction: 127 record groups,
+  64 models, zero added rows and unchanged financial hashes.
+- Latest read-only menu audit: 371 populated, 39 empty, 25 wizard/configuration,
   two non-record pages and zero evaluation failures. Personal queues, date filters
   and integration monitoring cannot be certified by raw counts alone.
 - Browser checks covered material plan tabs, receipt hold, installation history,
@@ -82,14 +87,22 @@ existing public demo. Native role/approval/evidence/financial controls remain.
    Never fabricate system logs, provider sessions, production acceptance, real
    payroll feeds, recording consent or live OAuth grants. Some screens are scoped
    personal queues: show the appropriate demo persona instead of inventing work.
-   Remaining business gaps include native returns/salvage, labour charging, WIP
-   policy and employment templates; presenter report inbox is designation-scoped.
-2. Complete English/Arabic consultant/supplier walkthroughs and regression tests
-   for native portal language routing and external attachment/company isolation.
-3. Fresh selected-image empty-customer/profile parity validation remains required.
-4. Prepare the next exact-parent R29 controller/transport. The source candidate
-   is not a runnable deployment controller. Retain strict preservation, PDFs,
-   performance, private rehearsal and backup/reset checks; do not use old commands.
+   Native customer returns, timesheet labour charging, draft WIP policy and employment
+   templates are now present. Assessed salvage and some gamification/feedback
+   examples remain; presenter report inbox and pending HR queues are role-scoped.
+2. English/Arabic consultant/supplier walkthroughs and external isolation checks
+   passed locally; repeat against the deployed image after rollout.
+3. Fresh full-product local parity passed: lean native runtime inventory 160, all
+   thirteen maintained addons, fifteen feature flags and three company settings.
+   All 43 guarded business models empty at enrollment. Native Arabic Data Centre
+   shows 10 Excel, 4 specialist, 74 guided and 82 controlled datasets. This is local
+   acceptance; selected-host-image initialization and restore are still required.
+4. R30 controller/transport is prepared and locally tested, pinned to the exact
+   R29 image above. It carries hashed offline tools, keeps inherited preservation,
+   PDF, timing and backup/reset gates, and adds a full-inventory empty-customer
+   initialization plus matched dump/filestore restore inside the network-isolated
+   rehearsal before demo enrichment. Docker execution remains unaccepted until
+   selected-host rehearsal; do not issue old rollout commands.
 5. Run complete native/portable/frontend checks, review the exact archive, then
    publish the accepted source and owner-run rollout command. Preserve live
    customizations, records, website/OPS, PDF services, rollback and backup/reset.
@@ -100,3 +113,34 @@ the pinned vendor inputs. Local rehearsal state can be recreated on a new marked
 synthetic destination; it must never overwrite retained practice data.
 
 Exact owner-confirmed R29 image: `sha256:72220e724abf8d455a3386cf2f814a6d6cdb650256210c3fa6f55b09bc228362`; source `9f571e7ec0cbecdcdff913309d14bc224881892e`.
+
+## Source documents and continuation
+
+- Scenario documents now carry meaningful quantities, source references, revision,
+  receipt/inspection status and explicit fictional scope. ReportLab's distributed
+  fonts are embedded for portable rendering. Six one-page PDFs were text-checked,
+  rendered with Poppler and visually inspected. Approval identities and dates are
+  native records; PDF text does not grant an approval or certify a real test/bank.
+- The six already-saved local phases remain immutable. New PDF-generation source
+  is for a first run on the accepted R29 parent; older saved local attachments
+  were not overwritten to make screenshots look newer.
+- Local native tests: 942 complete-suite tests, then 58 portal regressions; twenty
+  frontend scripts. Portable run before the sixth-phase packaging refresh: 838
+  tests, actual RTL compiler, no skips. Re-run after the final packaging changes.
+- Source branch: `work/demo-readiness-2026-11-14`. Main remains accepted R29. Clone
+  the repository and switch to this branch to resume this WIP on another device.
+- Files under ignored `work/` contain private local rehearsal state and are not
+  release inputs. `scripts/demo_evidence.py` and the six phase helpers recreate
+  the sample records only on an explicitly marked demo, never a customer database.
+
+## Empty-view browser defect found after database parity checks
+
+The clean customer had zero project rows, but native `sample="1"` views invented
+visible project cards and amounts. This was UI-generated sample data, not seeded
+records. `jakh_core.models.ui_views` now disables sample generation consistently
+in list, kanban, graph, pivot and cohort architectures, including nested views.
+This applies to both demo and customer queries; no records or access rules change.
+A normal-owner English/Arabic regression covers projects, tasks, CRM and invoices.
+The next-host fresh-customer probe checks this behavior explicitly. The first test
+fixture named a nonexistent platform-owner preset; corrected to a normal owner
+created by the native test helper, then passed. Full suite/browser rerun pending.

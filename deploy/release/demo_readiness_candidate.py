@@ -13,6 +13,8 @@ FILES = (
     'addons/jakh_branding/i18n/ar.po',
     'addons/jakh_branding/models/view_as.py',
     'addons/jakh_core/__manifest__.py',
+    'addons/jakh_core/models/__init__.py',
+    'addons/jakh_core/models/ui_views.py',
     'addons/jakh_core/data/documentation/handbook.json',
     'addons/jakh_operations/__manifest__.py',
     'addons/jakh_operations/models/construction_reporting.py',
@@ -24,4 +26,4 @@ FILES = (
     'addons/jakh_portal/static/src/supplier_response.js',
     'addons/jakh_portal/views/supplier_templates.xml',
 )
-NEW_FILES = ('addons/jakh_portal/static/src/supplier_response.js',)
+NEW_FILES = ('addons/jakh_portal/static/src/supplier_response.js', 'addons/jakh_core/models/ui_views.py')
