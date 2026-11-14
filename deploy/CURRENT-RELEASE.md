@@ -1,3 +1,10 @@
+# 14 November 2026 — R31 prepared, R30 still live
+
+Live browser review found sixteen empty operational report presentations.
+The additive correction, shared consultant status wording, evidence and exact-parent
+rollout are documented in [the R31 handover](../handover/demo-report-coverage-2026-11-14/README.md).
+R31 is not yet deployed; R30 must not be rerun. Main remains R29 pending acceptance.
+
 ## R30 host rollout passed — 14 November 2026, live browser acceptance pending
 
 Owner-provided final receipt reports `passed: true` for

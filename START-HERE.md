@@ -7,7 +7,9 @@ repository is not the place to publish private ERP code.
 
 Current live R30 source and pending browser acceptance: branch `work/demo-readiness-2026-11-14`;
 read [the demo-readiness handover](handover/demo-readiness-2026-11-14/README.md).
-Main remains R29 until R30's live browser acceptance is completed. The R30 guarded
+The live audit found sixteen report-data gaps; the prepared R31 correction and
+remaining acceptance are in [the report coverage handover](handover/demo-report-coverage-2026-11-14/README.md).
+Main remains R29 until the combined release is accepted. The R30 guarded
 rollout passed; do not rerun it. Exact image, receipt and remaining checks are in
 the demo-readiness handover.
 
@@ -64,8 +66,8 @@ The owner-confirmed public ERP is **R30**, completed on 14 November at 12:14:43 
   Fresh full-product customer initialization/restore passed without fictional
   business data. Preservation, PDFs, timing, backup/reset restores and timers passed.
 - [Sanitized host evidence](handover/demo-readiness-2026-11-14/live-host-acceptance.json).
-  Live browser acceptance remains pending; an expired browser session requires
-  owner sign-in. Do not claim all screens/buttons certified.
+  The owner signed in and the live audit resumed; sixteen report-data gaps need
+  the prepared R31 correction and live recheck. Do not claim all screens/buttons certified.
 
 The preceding accepted parent was **R29**, completed on 13 November UTC / 14 November Dubai:
 

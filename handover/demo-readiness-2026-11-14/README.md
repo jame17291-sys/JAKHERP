@@ -20,10 +20,11 @@ deployment. Historical preparation entries below retain their original context.
   execution incomplete. Native binding validation covers 2,136 compiled views,
   959 unique bindings and 416 visible menu window actions, not every transaction.
 
-Live browser acceptance is the next step. The browser session expired after
-deployment; owner sign-in is requested, without requesting or recording a password.
-Until the live checks can run, do not describe the browser audit as completed or
-promote this branch as fully accepted main.
+Live browser acceptance resumed after owner sign-in. All 78 report catalogue
+entries opened without an observed runtime error, but sixteen had empty default
+presentations. Read [the R31 correction handover](../demo-report-coverage-2026-11-14/README.md)
+for evidence, the prepared correction and remaining checks. Do not claim exhaustive
+acceptance or promote main yet.
 
 The owner requests meaningful samples on every business screen, suitable feature
 defaults, updated implementation guidance, continued UI/transaction testing and

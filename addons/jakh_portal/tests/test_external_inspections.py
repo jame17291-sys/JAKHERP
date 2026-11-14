@@ -47,6 +47,7 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         demand, incoming, release = self._receipt(plan)
         case, file = self._external_case(receipt=incoming.move_line_ids[:1])
         self.authenticate(self.engineer.login, self.engineer.login)
+        self.assertIn('Awaiting your decision', self.url_open('/my/jakh/inspections').text)
         page = self.url_open('/my/jakh/inspections/%s' % case.id)
         self.assertEqual(page.status_code, 200)
         self.assertIn(incoming.move_line_ids[:1].lot_id.name, page.text)
@@ -56,6 +57,7 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         arabic = self.url_open('/my/jakh/inspections/%s' % case.id)
         self.assertEqual(arabic.status_code, 200)
         self.assertIn('تسجيل القرار', arabic.text)
+        self.assertIn('بانتظار قرارك', self.url_open('/my/jakh/inspections').text)
         self.assertIn('rtl', arabic.text)
         self.engineer.lang = 'en_US'
         self.authenticate(self.engineer.login, self.engineer.login)
@@ -63,6 +65,7 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         self.assertFalse(case.portal_inspection_response_id)
         self._respond(case, 'conditional', 'Provide the missing test certificate and resubmit.')
         self.assertEqual(case.portal_inspection_response_id.decision, 'conditional')
+        self.assertIn('Response recorded', self.url_open('/my/jakh/inspections').text)
         with self.assertRaises(UserError):
             case.action_apply_portal_inspection()
         action = case.action_resubmit_portal_inspection()

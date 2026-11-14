@@ -1,0 +1,45 @@
+{
+  "candidate": "R31 pending owner rollout",
+  "disposable_fixture": "New empty synthetic database seeded with retained legacy scenarios plus seven R30 phases; plant examples deliberately omitted to reproduce host gap. Existing customers/demos were not overwritten.",
+  "completion": {
+    "rollback_test_passed": true,
+    "committed_disposable_fixture_passed": true,
+    "default_target_report_actions_populated": 16,
+    "read_only_replay_zero_new_rows": true,
+    "original_financial_facts_unchanged": true,
+    "mail_queued": false,
+    "superuser_and_wrong_company_rejected": true
+  },
+  "native_portal_http": {
+    "tests": 2,
+    "failures": 0,
+    "errors": 0,
+    "english_and_arabic_pending_label": true,
+    "conditional_resubmission_final_release": true,
+    "rejected_installation_history": true,
+    "unassigned_user_record_and_attachment_denial": true
+  },
+  "portable": {
+    "tests": 866,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0
+  },
+  "all_menu_read_only_audit": {
+    "populated": 356,
+    "empty": 54,
+    "needs_review": 0,
+    "configuration_or_wizard": 25,
+    "nonrecord_page": 2
+  },
+  "limits": [
+    "The full menu audit includes technical services, logs, credentials, configuration and approval queues; empty is not automatically a defect. Some other operational examples remain outside this targeted correction.",
+    "No claim of every button in every business state.",
+    "The sixteen target presentations need live browser recheck after R31; native default-domain checks are not screenshots.",
+    "No R31 live receipt yet."
+  ],
+  "frontend": {
+    "suites": 20,
+    "failed": 0
+  }
+}

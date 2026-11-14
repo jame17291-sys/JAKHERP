@@ -20,7 +20,7 @@ class PublicFormUpdate(unittest.TestCase):
         tree = ast.parse((ROOT/'deploy/release/update_public_erp_review.py').read_text())
         current = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
                        and any(isinstance(target, ast.Name) and target.id == 'VERSIONS' for target in node.targets))
-        for child_name in ('update_public_interior.py', 'update_public_table_visibility.py', 'material_lifecycle_candidate.py', 'portal_workflow_candidate.py', 'data_centre_candidate.py', 'update_public_browser_review.py', 'demo_readiness_candidate.py'):
+        for child_name in ('update_public_interior.py', 'update_public_table_visibility.py', 'material_lifecycle_candidate.py', 'portal_workflow_candidate.py', 'data_centre_candidate.py', 'update_public_browser_review.py', 'demo_readiness_candidate.py', 'update_public_demo_coverage.py'):
             child = ast.parse((ROOT/'deploy/release'/child_name).read_text())
             current.update(next(ast.literal_eval(node.value) for node in child.body if isinstance(node, ast.Assign)
                                 and any(isinstance(target, ast.Name) and target.id == 'VERSION_CHANGES' for target in node.targets)))

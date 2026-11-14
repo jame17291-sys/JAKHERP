@@ -44,14 +44,14 @@ print(json.dumps({'parent':r.B.I.M.PARENT_APP,'image':r.B.I.M.PARENT_IMAGE,'sour
         self.assertEqual(paths,set(hashes))
         self.assertTrue(set(release.TOOL_FILES+release.candidate.FILES)<=paths)
         for path,sha in hashes.items():
-            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha,path)
+            self.assertEqual(hashlib.sha256(subprocess.check_output(['git','show','47a7c9edef7e3bbf359be5c18308b2a7182ad304:'+path],cwd=ROOT)).hexdigest(),sha,path)
         self.assertIn('jakh-demo-readiness-',script)
         self.assertIn('--wait --collect',script)
         self.assertIn('--after-cursor',script)
         with tempfile.TemporaryDirectory() as directory:
             target=Path(directory)
             for name in paths:
-                p=target/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((ROOT/name).read_bytes())
+                p=target/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(subprocess.check_output(['git','show','47a7c9edef7e3bbf359be5c18308b2a7182ad304:'+name],cwd=ROOT))
             result=subprocess.run([sys.executable,'-B',str(target/'deploy/release/update_public_demo_readiness.py'),'--help'],capture_output=True,text=True)
             self.assertEqual(result.returncode,0,result.stderr)
             self.assertIn('R30',result.stdout)

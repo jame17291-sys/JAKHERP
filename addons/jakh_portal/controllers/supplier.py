@@ -123,7 +123,8 @@ class SupplierPortal(JakhPortal):
             ('portal_inspection_party_id', 'in', members.party_id.ids), ('portal_inspection_requested_at', '!=', False)])
         records = records.filtered(lambda r: r._portal_inspection_member(request.env.user))
         return request.render('jakh_portal.inspection_home', {'rows': [{'id': r.id, 'name': r.name,
-            'project': r.project_id.name, 'due': day(request.env, r.due_date), 'state': label(r, 'state'),
+            'project': r.project_id.name, 'due': day(request.env, r.due_date),
+            'state': request.env._('Response recorded') if r.portal_inspection_response_id else request.env._('Awaiting your decision'),
             'decision': label(r.portal_inspection_response_id, 'decision')} for r in records]})
 
     @http.route('/my/jakh/inspections/<int:case_id>', type='http', auth='user', website=True)

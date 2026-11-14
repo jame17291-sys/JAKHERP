@@ -5317,3 +5317,15 @@ msgstr "هيكل تجزئة العمل"
 #: code:addons/jakh_portal/models/external_scope.py:0
 msgid "Your project role cannot perform this document action."
 msgstr "لا تسمح صلاحيات دورك في المشروع بتنفيذ هذا الإجراء على المستند."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/controllers/supplier.py:0
+msgid "Awaiting your decision"
+msgstr "بانتظار قرارك"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/controllers/supplier.py:0
+msgid "Response recorded"
+msgstr "تم تسجيل الرد"
