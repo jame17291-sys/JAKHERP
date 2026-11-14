@@ -1,8 +1,9 @@
-"""R32: menu search app icons and JAKH module icons on the exact accepted R31.
+"""R32: menu search icons, JAKH module icons and top-bar fit on the exact accepted R31.
 
-Overlays the jakh_core manifest, three shared backend web assets and one new
-module icon per JAKH addon, which replaces Odoo's generic cube in the activity
-menu, inbox notifications and Apps list. The R31 controller is reused unchanged:
+Overlays the jakh_core manifest, shared backend web assets and one new module icon
+per JAKH addon, which replaces Odoo's generic cube in the activity menu, inbox
+notifications and Apps list. The top bar compacts beside the sidebar on narrower
+windows instead of making the page scroll sideways, and clears the phone menu button. The R31 controller is reused unchanged:
 its idempotent demo replay, isolated fresh-customer probe, original-data/menu/Studio
 preservation, PDF, timing, backup/reset restore and rollback gates all remain.
 Replays must find every example already present; nothing is reseeded, regranted or
@@ -27,7 +28,9 @@ PARENT_DIRECTORY = 'public-r31-live-ac172f816a9a'
 PARENT_RELEASE = 'jakh-demo-20261114-r31'
 VERSION_CHANGES = {'jakh_core': '20.0.2.30.1'}
 ASSET_FILES = ('addons/jakh_core/__manifest__.py', 'addons/jakh_core/static/src/home.js',
-               'addons/jakh_core/static/src/home.scss', 'addons/jakh_core/static/src/navigation.js')
+               'addons/jakh_core/static/src/home.scss', 'addons/jakh_core/static/src/navigation.js',
+               'addons/jakh_ai/static/src/ai_panel.scss', 'addons/jakh_branding/static/src/readability.scss',
+               'addons/jakh_branding/static/src/sidebar.scss', 'addons/jakh_branding/static/src/view_as.scss')
 # New runtime files, rendered by scripts/build_module_icons.py from the native font.
 MODULE_ICON_FILES = tuple('addons/%s/static/description/icon.png' % name for name in (
     'jakh_ai', 'jakh_assurance', 'jakh_branding', 'jakh_core', 'jakh_designer', 'jakh_estimate',
@@ -43,6 +46,7 @@ search_icons={}
 for rtl in (False,True):
     css=''.join(a.raw.decode() for a in qweb._get_asset_bundle('web.assets_web',js=False,rtl=rtl).css())
     assert '.o_command_palette' in css and '.jakh-command-app' in css, 'Menu search icon styles missing from the compiled bundle'
+    assert 'overflow-x:clip' in css.replace(' ','') and 'padding-inline:60px8px' in css.replace(' ',''), 'Top bar fit styles missing from the compiled bundle'
     search_icons['css_rtl' if rtl else 'css_ltr']=True
 javascript=qweb._get_asset_bundle('web.assets_web',css=False).js().raw.decode()
 assert 'withAppIcons' in javascript and 'jakh-command-app' in javascript, 'Menu search icon script missing from the compiled bundle'

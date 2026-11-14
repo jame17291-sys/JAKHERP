@@ -231,6 +231,13 @@ body.o_web_client > .o_action_manager > .jakh-area.o_action {
     kbd { padding: 1px 6px; border: 1px solid #d5dfdd; border-radius: 4px; background: #fff; color: #5b6d73; font-size: 11px; box-shadow: none; }
     &:hover { border-color: #146e65; }
 }
+// Beside the sidebar on narrower windows the top bar compacts rather than overflow.
+@media (min-width: 768px) and (max-width: 1199.98px) {
+    .jakh-search-button { min-width: 0; kbd { display: none; } }
+}
+@media (min-width: 768px) and (max-width: 899.98px) {
+    .jakh-search-button .jakh-search-label { display: none; }
+}
 @media (max-width: 767px) {
     .jakh-search-button { min-width: 0; .jakh-search-label, kbd { display: none; } }
     .jakh-home-grid { grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 20px 10px; }
