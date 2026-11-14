@@ -27,15 +27,16 @@ not supply the full image or fresh container inspection; exhaustive browser
 acceptance remains incomplete. Read the [completion observation](handover/server-cleanup-2026-11-14/r33-completion-observed.json).
 Do not rerun R33. The next cleanup must use the revised progress/R33-aware tool.
 
-**R35 recording-settings correction is prepared, not deployed:** clear actual
-readiness messages, an explicit public-demo recording restriction, readable full
-width/responsive layout, attached checkbox labels and expandable hosting details,
-in English and Arabic (`jakh_meeting 20.0.1.0.2`). Consent/readiness/demo gates are
-unchanged. Read the [recording settings handover](handover/recording-settings-r35-2026-11-15/README.md).
-Its owner runner accepts only exact R33; do not run it after R34/newer deployment
-or concurrently with cleanup. Local native DB validation was blocked by an
-automatic approval-review service failure; isolated native rollout gates remain
-mandatory. No agent deployment or exhaustive live acceptance is claimed.
+**R35 recording-settings correction is prepared on exact R34, not deployed:** clear
+actual readiness messages, an explicit public-demo recording restriction, readable full
+width/responsive layout, attached checkbox labels and expandable hosting details, in
+English and Arabic (`jakh_meeting 20.0.1.0.2`). Consent/readiness/demo gates are
+unchanged. Release commit `3ec454ba934d1cb8889095a22eba11ec0f92fbf4` (the R33-based
+`9de4148` is superseded and must not run). Read the
+[recording settings handover](handover/recording-settings-r35-2026-11-15/README.md) for
+the owner command and its re-target verification (native jakh_meeting tests and the
+R32-R35 acceptance chain on a synthetic database; Arabic Python strings now load).
+Do not run it concurrently with cleanup. No agent deployment or live acceptance is claimed.
 
 **Owner-run R34 is live (15 November 2026):** every addon shows a JAKH icon instead of
 Odoo's vendor app artwork in the Apps list, module pages, activity menu and Discuss
@@ -45,9 +46,8 @@ image `sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c`,
 verified, timers active, R33 rollback retained. Read-only live rechecks passed. Read
 [the R34 handover](handover/app-icons-r34-2026-11-15/README.md). Do not rerun R34.
 R33 live rechecks are in [its handover](handover/module-icons-r33-2026-11-15/README.md).
-**R35 must not run as prepared:** its runner targets R33. Re-target it to exact R34
-(the identity above; new parent, transport and tests) before offering it again. Never
-run a release concurrently with cleanup.
+R35 is now re-targeted to this exact R34 (see above). Never run a release
+concurrently with cleanup.
 
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
 recovered 4.70 GB; its receipt measured 12.02 GB free. The ten temporary offsite

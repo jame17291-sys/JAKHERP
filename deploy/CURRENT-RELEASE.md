@@ -1,4 +1,4 @@
-# 15 November 2026 — R34 live; R35 recording settings awaiting re-target
+# 15 November 2026 — R34 live; R35 recording settings prepared on exact R34
 
 Owner-run R34 completed from `1f44955818ba21a70afeee5123b52171a2691c46` (JAKH icons
 replace vendor app artwork for every addon): unit `jakh-app-icons-20261114T214902.service`
@@ -8,7 +8,11 @@ image `sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c`,
 rollback retained. Read-only live rechecks passed (Apps list 38/38 JAKH icons, activity
 menu JAKH tiles, live bundle carries the Discuss swap).
 [R34 handover](../handover/app-icons-r34-2026-11-15/README.md). Do not rerun R34.
-R35 (recording settings) was prepared on R33 and must be re-targeted to exact R34 first.
+R35 (recording settings, jakh_meeting 20.0.1.0.2) is re-targeted to this exact R34 and
+prepared, not deployed: release commit `3ec454ba934d1cb8889095a22eba11ec0f92fbf4`
+(the R33-based `9de4148` must not run). It reuses the R34 recipe and gates.
+[Owner command and evidence](../handover/recording-settings-r35-2026-11-15/README.md).
+Do not overlap it with cleanup or another release.
 
 ## 15 November 2026 — R33 live (module icons and top-bar fit)
 

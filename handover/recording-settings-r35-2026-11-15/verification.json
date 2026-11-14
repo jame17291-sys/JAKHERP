@@ -19,5 +19,19 @@
   "live_deployment_performed": false,
   "captures_enabled": false,
   "demo_gate_changed": false,
-  "customer_data_seeded": false
+  "customer_data_seeded": false,
+  "retarget_2026_11_15": {
+    "release_commit": "3ec454ba934d1cb8889095a22eba11ec0f92fbf4",
+    "superseded_never_run_commit": "9de41486e2c23ba423359612db32468008ef6fa3",
+    "parent": {"app": "jakh-demo-r34-live", "image": "sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c",
+               "source": "1f44955818ba21a70afeee5123b52171a2691c46", "receipt_directory": "public-r34-live-b2878fd6fc45",
+               "release": "jakh-demo-20261115-r34"},
+    "transport_files": 159,
+    "arabic_python_terms_marked_odoo_python": 24,
+    "clean_checkout_of_exact_index": {"publish_check_ok": true, "portable_tests": 937, "portable_failures": 0, "skips": 1, "frontend_suites": 21},
+    "synthetic_local_target": {"jakh_meeting_upgrade_errors": 0, "native_jakh_meeting_tests": 41, "native_failures": 0,
+                               "acceptance_chain_r32_to_r35": true, "recording_settings": {"en_US": true, "ar_001": true},
+                               "demo_flag_set_only_in_rolled_back_check_transaction": true},
+    "hosted_rehearsal_rollout_and_live_browser_acceptance": false
+  }
 }

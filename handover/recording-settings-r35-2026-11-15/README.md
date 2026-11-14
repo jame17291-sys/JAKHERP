@@ -1,4 +1,9 @@
-# Recording settings readability — prepared 15 November, NOT live
+# Recording settings readability — R35 prepared on exact R34, NOT live
+
+**Re-targeted 15 November 2026.** The owner ran R34 (JAKH app icons) first, so R35 now
+accepts only the exact live R34. Release commit:
+**`3ec454ba934d1cb8889095a22eba11ec0f92fbf4`** (supersedes the never-run R33-based
+`9de4148`, which must not be used). See "Re-targeted rollout" below for the command.
 
 The owner screenshot shows a narrow Meeting recording setting with red "Missing"
 prefixes followed by affirmative sentences (for example "The recording server
@@ -52,7 +57,68 @@ was used. The prepared owner rollout must pass its isolated native upgrade,
 bilingual Settings compilation/render checks and LTR/RTL bundle compilation
 before live cutover. Native database/browser acceptance is not claimed complete.
 
-## Prepared owner rollout
+## Re-targeted rollout (exact R34)
+
+`deploy/release/update_public_recording_settings.py` now accepts only the owner-confirmed
+live R34: app `jakh-demo-r34-live`, image
+`sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c`, source
+`1f44955818ba21a70afeee5123b52171a2691c46`, receipt `public-r34-live-b2878fd6fc45`,
+release `jakh-demo-20261115-r34` ([R34 receipt](../app-icons-r34-2026-11-15/live-result-summary.json)).
+The full image is recorded, so the inherited exact check compares it with the running
+container, committed state, passed receipt, labels, facts, startup guard, volumes,
+gateway, golden and backup destinations; nothing is adopted. R34 stays the rollback
+parent. It reuses the deployed R34 recipe (R31 controller): matched checkpoints,
+private original-role rehearsal, fresh empty customer probe, access/data/Studio
+preservation, idempotent sample replay, PDF, response time, offsite recovery/restore,
+nightly reset, rollback, and the R32-R34 search-icon, module-icon, top-bar and
+vendor-icon checks, before R35's recording-settings check.
+
+`deploy/release/run_public_recording_settings.sh` transports 159 checksum-verified files
+(everything R34 shipped, the five `jakh_meeting` runtime files and the updater) and runs
+`jakh-recording-settings-*` on the VM; it survives a Cloud Shell disconnect. Only the
+five `jakh_meeting` files change at runtime; `settings.scss` is the only new one.
+
+Also fixed while re-targeting: the 24 new Python readiness messages (including the
+shared "Recording notice" and "Approved" entries) were not marked `odoo-python` in the
+Arabic catalogue, so the engine would have shown them in English to Arabic users.
+
+### Re-target verification (15 November 2026)
+
+- Clean checkout of the exact committed index: publish check OK, 937 portable tests
+  (one website-build skip) and 21 frontend suites pass.
+- Existing synthetic staging database (not live or retained practice data): upgrade
+  of `jakh_meeting` with no errors; 41 native `jakh_meeting` tests, 0 failed.
+- The R32-R35 acceptance chain on that database (public-demo flag set only inside the
+  rolled-back check transaction): search icons LTR/RTL/JS, 13 module icons, top-bar
+  fit, 726 vendor icons replaced, and recording settings rendered in English and
+  Arabic with the demo explanation, six setup rows and LTR/RTL scoped styles.
+- Not run: hosted rehearsal/rollout and live Settings browser acceptance.
+
+### Owner command (Google Cloud Shell only)
+
+Run in **Google Cloud Shell**, not on the VM and not in the Claude app. Do not run it
+while a cleanup or any other release is running; the controller's reset lock also
+refuses overlapping releases.
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && (
+  set -euo pipefail
+  JAKH_FIX_REF=3ec454ba934d1cb8889095a22eba11ec0f92fbf4
+  JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
+  git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14
+  git -C "$JAKH_SOURCE" show "$JAKH_FIX_REF:deploy/release/run_public_recording_settings.sh" | bash -s -- "$JAKH_FIX_REF"
+)
+```
+
+It prints `jakh-recording-settings-<UTC time>` and streams that unit's journal. If the
+Cloud Shell display stops updating, do not start it again: check read-only with
+`systemctl list-units --all "jakh-recording-settings-*"` and
+`sudo journalctl -u "jakh-recording-settings-*" -n 20` over `gcloud compute ssh`.
+Record the final receipt and actual live Settings browser checks (English and Arabic)
+before marking R35 live.
+
+## Original R33-based preparation (superseded)
+
 
 `deploy/release/run_public_recording_settings.sh` transports 62 checksum-verified
 files and runs `update_public_recording_settings.py` as `jakh-recording-settings-*`
