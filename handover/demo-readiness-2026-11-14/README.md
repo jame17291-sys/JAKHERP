@@ -167,3 +167,14 @@ recipes stay immutable when new core initializers change. Both English and Arabi
 selected-host fresh-customer probe now explicitly verifies active languages.
 Source CI includes the
 pinned PDF dependencies used by the readable fictional evidence tests.
+
+## First selected-host R30 attempt stopped — 14 November
+
+Owner-run `jakh-demo-readiness-20261114T083545.service`, source `c11dbface0383117cf5801e8fc2db1db77a98bd6`,
+failed in `public-r30-live-75e7f1a2bc31` during the isolated fresh-customer initial
+module installation. Existing menus were preserved for 38 users. The log reports
+`public_stop_started=false`; no live R30 cutover or demo enrichment occurred.
+Do not rerun the release. Verify the saved diagnostic and exact running R29 parent
+using `inspect_demo_readiness_failure.py`, which is read-only and redacts record
+values. The initializer omits the bootstrap addon path used by the successful
+local/customer entrypoint, a likely cause requiring confirmation from the saved log.
