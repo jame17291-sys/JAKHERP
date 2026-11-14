@@ -1,4 +1,4 @@
-"""Read the exact R30 fresh-customer initialization failure; do not retry maintenance."""
+"""Read the exact R30 portal-example rehearsal failure; do not retry maintenance."""
 import json
 import configparser
 import os
@@ -8,9 +8,9 @@ import re
 import socket
 import subprocess
 
-FOLDER = 'public-r30-live-75e7f1a2bc31'
-LOG = 'operation-4d20f5ad8b4c40388ed10ae8835384b0.private.log'
-SOURCE = 'c11dbface0383117cf5801e8fc2db1db77a98bd6'
+FOLDER = 'public-r30-live-9da1539df6ce'
+LOG = 'operation-762dc484d5d64b60bf11f7a5edd50425.private.log'
+SOURCE = '65ca3d20d92b8194c1f7fac4b8a233128694113d'
 SAFE_MESSAGES = {
     'permission denied for schema public',
     'Broad native form coverage required',

@@ -208,3 +208,16 @@ Follow-up regression: 845 portable tests passed with actual native RTL tooling,
 no skips. The initial restricted-sandbox run could not bind localhost test
 servers; rerunning with authorized localhost access passed. Native addon code has
 not changed since the earlier 944-test database suite.
+
+### Second selected-host attempt — portal rehearsal stopped
+
+The owner confirmed the first error was `InsufficientPrivilege: permission denied
+for schema public`, with different application and database-creator roles. The
+corrected source `65ca3d20d92b8194c1f7fac4b8a233128694113d` progressed past the
+fresh-customer initialization/restore gate and first demo phase, then stopped in
+`run_portals` before live cutover. Unit `jakh-demo-readiness-20261114T090158.service`,
+folder `public-r30-live-9da1539df6ce`, saved diagnostic
+`operation-762dc484d5d64b60bf11f7a5edd50425.private.log`. The wrapper reports
+`public_stop_started=false`; a new read-only parent check is still required.
+The diagnostic is repinned to this exact attempt. Do not retry deployment or
+assume the old R29 parent changed based on the failed rehearsal.
