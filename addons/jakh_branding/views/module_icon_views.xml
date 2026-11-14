@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- The Apps list shows JAKH icons (jakh_branding/app_icons.py), never vendor app artwork. -->
+  <record id="module_view_kanban_jakh_icons" model="ir.ui.view">
+    <field name="name">ir.module.module.kanban.jakh.icons</field>
+    <field name="model">ir.module.module</field>
+    <field name="inherit_id" ref="base.module_view_kanban"/>
+    <field name="arch" type="xml">
+      <field name="icon" position="replace">
+        <field name="jakh_icon_url" widget="image_url" options="{'size': [50, 50]}" alt="Icon"/>
+      </field>
+    </field>
+  </record>
+</odoo>

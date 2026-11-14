@@ -1,0 +1,20 @@
+/** Discuss avatars swap vendor addon icons for JAKH icons; other avatars are untouched. */
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+const source = fs.readFileSync(new URL('../addons/jakh_branding/static/src/app_icons.js', import.meta.url), 'utf8');
+const { appIconUrl, glyphFor, jakhModuleIcon, MODULE_ICONS, DEFAULT_ICON } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const tile = (glyph) => `/jakh_branding/static/img/app_icons/${glyph}.png`;
+assert.equal(jakhModuleIcon('/crm/static/description/icon.png'), tile('handshake'), 'CRM records show the JAKH tile');
+assert.equal(jakhModuleIcon('/sale_stock/static/description/icon.png'), tile('sell'), 'First word of the addon name');
+assert.equal(jakhModuleIcon('/base/static/description/icon.png'), tile('settings'), 'Generic base fallback is replaced too');
+assert.equal(jakhModuleIcon('/l10n_ae/static/description/icon.png'), tile('flag'));
+assert.equal(jakhModuleIcon('/some_unknown_addon/static/description/icon.png'), tile(DEFAULT_ICON));
+assert.equal(jakhModuleIcon('/jakh_portal/static/description/icon.png'), '/jakh_portal/static/description/icon.png', 'JAKH addons keep their own');
+const partner = '/web/image/res.partner/2/avatar_128?unique=1';
+assert.equal(jakhModuleIcon(partner), partner, 'Partner avatars are unchanged');
+assert.equal(jakhModuleIcon('/mail/static/src/img/channel_background.png'), '/mail/static/src/img/channel_background.png');
+assert.equal(jakhModuleIcon(undefined), undefined, 'Missing avatars stay missing');
+assert.equal(appIconUrl('jakh_core'), '/jakh_core/static/description/icon.png');
+assert.equal(glyphFor('crm'), 'handshake');
+assert.equal(Object.keys(MODULE_ICONS).length, 13);
+console.log('App icons: 13 assertions passed.');

@@ -1,6 +1,10 @@
-"""R33 reuses the deployed R32 recipe on the exact live R32 and transports only reviewed bytes."""
+"""R33 is live from its reviewed commit: it reused the deployed R32 recipe on the exact R32.
+
+The recipe is checked against that commit's bytes, never later source (R34 and on).
+"""
 import ast
 import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -13,11 +17,16 @@ import unittest
 from PIL import Image, ImageChops
 
 ROOT=Path(__file__).resolve().parents[1]
+R33_SOURCE='efc050280f445bc0a6cac204b7aba50c58413d7f'
 sys.path.insert(0,str(ROOT/'deploy/release'))
 sys.path.insert(0,str(ROOT/'scripts'))
 import build_module_icons as icons
 import update_public_demo_coverage as r31
 import update_public_module_icons as release
+
+
+def r33_bytes(path):
+    return subprocess.check_output(['git','show',R33_SOURCE+':'+path],cwd=ROOT)
 
 # Owner-confirmed R32 host evidence recorded with the cleanup handover.
 R32_EVIDENCE=ROOT/'handover/server-cleanup-2026-11-14/r32-protected-recovery-observed.json'
@@ -50,11 +59,14 @@ class PublicModuleIcons(unittest.TestCase):
         self.assertEqual({k:v for k,v in r['versions'].items() if r['parent_versions'][k]!=v},{'jakh_core':'20.0.2.30.2'})
         self.assertEqual(r['parent_versions']['jakh_core'],'20.0.2.30.1')
         for name,version in r['versions'].items():
-            self.assertEqual(ast.literal_eval((ROOT/'addons'/name/'__manifest__.py').read_text())['version'],version)
-        # The candidate's runtime delta from live R32 is exactly the overlaid files.
-        paths=subprocess.check_output(['git','diff','--name-only',release.PARENT_SOURCE,'--','addons'],cwd=ROOT,text=True).splitlines()
-        paths+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','addons'],cwd=ROOT,text=True).splitlines()
+            self.assertEqual(ast.literal_eval(r33_bytes('addons/'+name+'/__manifest__.py').decode())['version'],version)
+        # The deployed runtime delta from R32 was exactly the overlaid files.
+        paths=subprocess.check_output(['git','diff','--name-only',release.PARENT_SOURCE,R33_SOURCE,'--','addons'],cwd=ROOT,text=True).splitlines()
         self.assertEqual({p for p in paths if '/tests/' not in p},set(release.FILES))
+
+    def test_tree_recipe_is_the_deployed_r33_recipe(self):
+        for path in ('deploy/release/update_public_module_icons.py','deploy/release/run_public_module_icons.sh'):
+            self.assertEqual((ROOT/path).read_bytes(),r33_bytes(path),path)
 
     def test_deployed_gates_and_new_checks_are_retained(self):
         r=configured()
@@ -76,7 +88,7 @@ class PublicModuleIcons(unittest.TestCase):
         self.assertEqual(sorted(icons.MODULE_ICONS),addons)
         self.assertEqual(release.MODULE_ICON_FILES,tuple('addons/%s/static/description/icon.png' % name for name in addons))
         for path in release.MODULE_ICON_FILES:
-            with self.subTest(path=path),Image.open(ROOT/path) as image:
+            with self.subTest(path=path),Image.open(io.BytesIO(r33_bytes(path))) as image:
                 self.assertEqual((image.format,image.mode,image.size),('PNG','RGBA',(icons.SIZE,icons.SIZE)))
                 self.assertEqual(image.getpixel((0,0))[3],0,'Rounded transparent corner')
                 self.assertEqual(image.getpixel((icons.SIZE//2,12)),icons.TILE,'Home screen tile colour')
@@ -102,7 +114,7 @@ class PublicModuleIcons(unittest.TestCase):
         self.assertTrue(r32_paths<=paths,'Nothing the deployed R32 shipped is dropped')
         self.assertEqual(paths-r32_paths,set(release.FILES[2:])|{'deploy/release/update_public_module_icons.py'})
         for path,sha in hashes.items():
-            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha,path)
+            self.assertEqual(hashlib.sha256(r33_bytes(path)).hexdigest(),sha,path)
         self.assertIn('JAKH_FORM_UNIT="jakh-module-icons-',script)
         self.assertIn('--wait --collect',script)
         self.assertIn('deploy/release/update_public_module_icons.py" \\\n      --source',script)
@@ -110,7 +122,7 @@ class PublicModuleIcons(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             target=Path(directory)
             for name in paths:
-                p=target/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes((ROOT/name).read_bytes())
+                p=target/name;p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(r33_bytes(name))
             r=subprocess.run([sys.executable,'-B',str(target/'deploy/release/update_public_module_icons.py'),'--help'],capture_output=True,text=True)
             self.assertEqual(r.returncode,0,r.stderr)
             self.assertIn('R33',r.stdout)
