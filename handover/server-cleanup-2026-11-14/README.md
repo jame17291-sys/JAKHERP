@@ -159,3 +159,38 @@ If R32 is accepted, preserve its current recovery set and immediate R31 rollback
 retain the R19 PDF runtime dependency unless separately replaced and verified.
 Do not remove old successful recovery sets based on dates or matching sizes alone.
 No additional cloud objects have been deleted by this inventory review.
+
+## Exact failed-export retirement prepared after R32 confirmation
+
+The owner confirms R32 is running with image
+`sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`
+and actual deployed source `e3eb49c41696c723445b196ea2a4fc66345f1498`.
+[Technical acceptance observation](r32-protected-recovery-observed.json) records
+passed matched recovery gates, active timers and R31 rollback retention. This
+receipt does not certify exhaustive browser/business-button acceptance.
+
+`deploy/cleanup/retire_failed_exports_r32.py` is owner Cloud Shell only, read-only
+by default. `--apply` conditionally deletes exactly 40 obsolete export objects,
+**9,503,581,534 bytes**, inside the ten known failed-attempt folders in the
+inventory. Ten small parent-control archives are retained. The current R32 and
+immediate R31 successful recovery sets and R19 PDF runtime export are protected;
+all other successful releases, daily/golden backups, history, permissions, bucket
+policy and VM contents are untouched. This is the next scoped cleanup, not global
+storage minimization or permission to remove all older releases.
+
+Every candidate's expected size, identity, holds and generation is inspected
+before the first deletion. Current/rollback receipts must match the observed
+source and images and report passed backup/restore/rollback gates. All 17
+protected archive generations must exist with the observed sizes. Protection is
+rechecked before execution, every five targets and afterward. Each delete is
+bound to the inspected generation, and live absence is confirmed. This phase
+retires obsolete recovery files; it does not claim fresh full archive readback
+or restore testing. It relies on the previously accepted current/rollback
+recovery checks and preserves those recovery sets.
+
+Removed generation IDs are printed immediately for partial-run evidence. If the
+owner terminal disconnects, inspect output before retry; absent exact targets are
+safe no-ops, changed generations/policies/protected recovery stop execution.
+Seven-day soft deletion still delays permanent erasure. The command has not yet
+run against cloud storage. Eight new operation tests and 21 existing retirement
+tests pass locally with cloud operations mocked (29 total).

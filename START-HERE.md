@@ -5,19 +5,19 @@ Current handover: **14 November 2026**. Canonical private repository:
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`
 repository is not the place to publish private ERP code.
 
-Current live release is **R31** on branch `work/demo-readiness-2026-11-14`.
+Current live release is **R32** on branch `work/demo-readiness-2026-11-14`.
 Read [the report coverage handover](handover/demo-report-coverage-2026-11-14/README.md).
 The owner confirmed successful rollout and a running R31 container; all sixteen
 previously empty report entries passed targeted live browser rechecks. Do not rerun
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
-**R32 is prepared, not deployed:** distinct app icons in the Ctrl+K menu search and
-fresh JAKH module icons instead of Odoo's generic cube (jakh_core 20.0.2.30.1, web
-assets and icons only) on the exact live R31, reusing all R31 gates. Release commit
-`bf5b729942782d17a463638bf368b049fae1ce03`; `e3eb49c` is superseded.
-Read [the R32 handover](handover/search-icons-r32-2026-11-14/README.md) for the
-owner-run Cloud Shell command. Do not overlap it with the offsite retirement.
+**Owner-confirmed R32 is live:** image `sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`,
+actual deployed source `e3eb49c41696c723445b196ea2a4fc66345f1498`, receipt
+`public-r32-live-838deb5877cd`. Backup/restore gates passed, both timers are active,
+and R31 rollback is retained. Later prepared icon/topbar changes must not be
+assumed deployed. Read the [cleanup recovery observation](handover/server-cleanup-2026-11-14/r32-protected-recovery-observed.json).
+Do not rerun the R32 deployment; exhaustive browser acceptance remains incomplete.
 
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
 recovered 4.70 GB; its receipt measured 12.02 GB free. The ten temporary offsite
@@ -28,7 +28,9 @@ Do not rerun either completed cleanup or use old cleanup commands.
 
 Remaining live cloud objects total **26.84 GB**, including **21.11 GB under
 release-recovery**. Review that inventory and current recovery dependencies before
-further exact-object retirement. Overall cloud minimization remains incomplete.
+further exact-object retirement. The next prepared owner command targets 40 failed-attempt
+exports (9.50 GB) while preserving R32/R31 recovery; it has not run. Overall cloud
+minimization remains incomplete.
 
 Standing owner storage requirement: keep cloud storage minimal even with spare
 capacity. Retired rehearsal archives are temporary safety copies, not permanent
