@@ -5,6 +5,7 @@ module installation, enrollment, password, invitation or provider transport.
 """
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,7 @@ SOURCE = '8b845fa888dc5222f65533358b309f7fbff3dd97'
 PARENT = 'jakh-demo-r29-live'
 PARENT_IMAGE = 'sha256:72220e724abf8d455a3386cf2f814a6d6cdb650256210c3fa6f55b09bc228362'
 LABEL = 'jakh.saved-demo-remaining-review'
+OPERATIONS_SHA = 'dc05a8329efe6e0a72aa159ab30df1c6352af0fbb8c83dbbca2e9da2a65f84d8'
 
 CODE = '''
 import sys,json,hashlib,traceback
@@ -33,7 +35,6 @@ from jakh_erp.exceptions import UserError
 from extend_demo_readiness import require_demo,FINANCE_KEY
 from expand_sales_demo import Coverage,financial_baseline,verify_financial_baseline
 from seed_construction_demo import offline_only
-from demo_operational_examples import create as operations
 from demo_review_examples import create as reviews
 runtime=json.loads(Path('/opt/jakh-runtime/runtime-manifest.json').read_text())
 assert runtime['sourceOverlays'][-1]['source_commit']==EXPECTED_SOURCE
@@ -42,6 +43,15 @@ assert tools['source_commit']==EXPECTED_SOURCE
 for name,row in tools['files'].items():
     raw=(Path('/opt/jakh')/name).read_bytes()
     assert len(raw)==row['bytes'] and hashlib.sha256(raw).hexdigest()==row['sha256']
+# Keep the accepted old image intact. Execute only the separately reviewed,
+# checksum-pinned demo helper through the same canonical transform as release.
+from build_framework_fork import transform_python,root_module_names
+patch_path=Path('/run/review/demo_operational_examples.py')
+patch_source=patch_path.read_bytes()
+assert hashlib.sha256(patch_source).hexdigest()==EXPECTED_OPERATIONS_SHA
+namespace={'__name__':'demo_operational_examples_review','__file__':str(patch_path)}
+exec(transform_python(patch_source,'scripts/demo_operational_examples.py',root_module_names(Path('/opt/jakh-runtime/vendor/jakh_erp')))[0],namespace)
+operations=namespace['create']
 m=json.loads(env['ir.config_parameter'].sudo().get_str('jakh.sales_demo.manifest'))
 normal=api.Environment(env.cr,env.ref('base.user_admin').id,{'allowed_company_ids':[m['company_id']],'lang':'en_US'})
 require_demo(normal)
@@ -49,12 +59,25 @@ coverage=Coverage(normal,m)
 inputs=json.loads(normal['ir.config_parameter'].sudo().get_str(FINANCE_KEY))['records']
 before=financial_baseline(normal)
 queued=set(normal['mail.mail'].sudo().search([]).ids)
-result={'operations_completed':False,'reviews_completed':False,'business_values_printed':False}
+users=normal['res.users'].with_context(active_test=False).search([])
+def identities():
+    return {u.id:(u.login,u.active,u.company_id.id,tuple(u.company_ids.ids),tuple(u.group_ids.ids),
+                  u.jakh_project_scope,tuple(u.jakh_allowed_project_ids.ids)) for u in users}
+user_access_before=identities()
+result={'operations_completed':False,'reviews_completed':False,'business_values_printed':False,
+        'reviewed_operations_sha256':EXPECTED_OPERATIONS_SHA}
 try:
     with offline_only(),patch.object(type(normal['mail.thread']),'_notify_thread',return_value={}):
         try:
             operations(coverage,inputs)
             result['operations_completed']=True
+            t=coverage.records['timesheet_example_hours'];line=normal[t['model']].browse(t['ids'])
+            f=coverage.records['timesheet_example_charge'];feed=coverage.actor('cfo')[f['model']].browse(f['ids'])
+            result['verified_timesheet_checks']={
+                'finance_visible_sources_match':set(coverage.actor('cfo')['account.analytic.line'].search([('id','in',line.ids)]).ids)==set(line.ids),
+                'owner_visible_sources_match':set(feed.with_env(normal).timesheet_ids.ids)==set(line.ids),
+                'charge_amount_matches_expected':feed.amount==200,
+            }
             reviews(coverage,dict(coverage.records))
             result['reviews_completed']=True
         except Exception as error:
@@ -85,12 +108,13 @@ try:
                 }
         verify_financial_baseline(normal,before)
         assert set(normal['mail.mail'].sudo().search([]).ids)==queued
-        result.update(original_financial_facts_preserved=True,mail_queued=False)
+        assert identities()==user_access_before
+        result.update(original_financial_facts_preserved=True,mail_queued=False,existing_user_access_preserved=True)
 finally:
     env.cr.rollback();env.invalidate_all()
 result['all_test_writes_rolled_back']=True
 print('REMAINING_REVIEW_JSON:'+json.dumps(result,sort_keys=True))
-'''.replace('EXPECTED_SOURCE', repr(SOURCE))
+'''.replace('EXPECTED_SOURCE', repr(SOURCE)).replace('EXPECTED_OPERATIONS_SHA', repr(OPERATIONS_SHA))
 
 
 def run(*args, **kwargs):
@@ -155,6 +179,9 @@ def main():
     if os.getuid()!=0 or socket.gethostname()!='instance-20261015-185136':raise RuntimeError('Exact owner-operated VM required')
     home=Path(pwd.getpwnam('jame17291').pw_dir)/'.jakh-releases'
     state,source=checked_attempt(home)
+    operations_source=Path(__file__).resolve().parents[2]/'scripts/demo_operational_examples.py'
+    if operations_source.is_symlink() or not operations_source.is_file() or hashlib.sha256(operations_source.read_bytes()).hexdigest()!=OPERATIONS_SHA:
+        raise RuntimeError('Exact reviewed operations helper required')
     lock=open(home/ATTEMPT/'remaining-review.lock','a')
     fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
     allocated=sum(p.stat().st_blocks*512 for p in source.rglob('*') if p.is_file())
@@ -164,6 +191,8 @@ def main():
     token=target.name
     pg_name='jakh-'+token+'-db';app_name='jakh-'+token+'-app'
     clone=target/'sandbox';clone.mkdir(mode=0o700)
+    reviewed_helper=target/'demo_operational_examples.py'
+    reviewed_helper.write_bytes(operations_source.read_bytes());os.chown(reviewed_helper,101,101);reviewed_helper.chmod(0o400)
     result=None
     print('Private remaining-phase review: disposable copy only; live ERP stays running',flush=True)
     try:
@@ -185,6 +214,7 @@ def main():
             '--cap-drop','ALL','--security-opt','no-new-privileges','--log-driver','json-file',
             '-v',str(clone/'clone.conf')+':/run/control/clone.conf:ro',
             '-v',str(clone/'data')+':/var/lib/jakh-odoo',
+            '-v',str(reviewed_helper)+':/run/review/demo_operational_examples.py:ro',
             '-v',str(sockets)+':/run/postgresql','--entrypoint','python',state['image'],
             '-B','-m','jakh_erp','shell','-c','/run/control/clone.conf','-d','jakh_prod','--no-http','--max-cron-threads','0',
             input=CODE.encode(),timeout=600)

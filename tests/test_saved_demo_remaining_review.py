@@ -67,6 +67,9 @@ class SavedRemainingReview(unittest.TestCase):
         self.assertIn('verify_financial_baseline(normal,before)',m.CODE)
         self.assertIn('operations(coverage,inputs)',m.CODE);self.assertIn('reviews(coverage,dict(coverage.records))',m.CODE)
         self.assertNotIn('commit(',m.CODE)
+        self.assertIn('hashlib.sha256(patch_source).hexdigest()',m.CODE)
+        self.assertIn('exec(transform_python(patch_source',m.CODE)
+        self.assertIn('assert identities()==user_access_before',m.CODE)
         self.assertIn("'finance_visible_sources_match'",m.CODE)
         self.assertIn("'charge_amount_matches_expected'",m.CODE)
         source=SCRIPT.read_text()
@@ -81,6 +84,11 @@ class SavedRemainingReview(unittest.TestCase):
     def test_launcher_is_pinned_and_survives_disconnection_with_journal_output(self):
         launcher=ROOT/'deploy/release/run_demo_remaining_review.sh';source=launcher.read_text()
         self.assertIn(hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),source)
+        operations=ROOT/'scripts/demo_operational_examples.py'
+        self.assertEqual(m.OPERATIONS_SHA,hashlib.sha256(operations.read_bytes()).hexdigest())
+        self.assertIn(m.OPERATIONS_SHA,source)
+        self.assertIn('git -C "$JAKH_REVIEW_CHECKOUT" archive',source)
+        self.assertIn('scripts/demo_operational_examples.py',source)
         self.assertIn('systemd-run',source);self.assertIn('journalctl',source)
         self.assertNotIn('--pipe',source)
         self.assertEqual(subprocess.run(['bash','-n',str(launcher)],capture_output=True).returncode,0)

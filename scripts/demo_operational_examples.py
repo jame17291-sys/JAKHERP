@@ -4,6 +4,22 @@ from odoo import Command, fields
 from odoo.exceptions import UserError
 
 
+
+def verify_timesheet_charge(coverage, line, feed):
+    """Check stored source links as the normal owner, not Finance's filtered HR view.
+
+    Finance still creates the charge under its existing role. Reading the exact
+    linkage for offline acceptance does not grant Finance native timesheet access.
+    """
+    env = coverage.env
+    if env.su or not env.user.has_group('jakh_core.group_platform_owner'):
+        raise UserError('The normal platform owner must verify the demonstration timesheet linkage.')
+    source = feed.with_env(env)
+    source.check_access('read')
+    if len(source) != 1 or set(source.timesheet_ids.ids) != set(line.ids) or source.amount != 200:
+        raise UserError('Measured timesheet source/amount did not reconcile.')
+
+
 def create(coverage, finance_records):
     env, save = coverage.env, coverage.save
     def saved(rows,key):
@@ -33,8 +49,7 @@ def create(coverage, finance_records):
         raise UserError('The demo charge may include only the newly created project timesheet.')
     action=wizard.action_charge()
     feed=save('timesheet_example_charge',finance['jakh.project.actual.feed'].browse(action['domain'][0][2]))
-    if len(feed)!=1 or set(feed.timesheet_ids.ids)!=set(time.ids) or feed.amount!=200:
-        raise UserError('Measured timesheet source/amount did not reconcile.')
+    verify_timesheet_charge(coverage, time, feed)
     feed.with_user(coverage.people['director']).action_accept()
     save('timesheet_example_posted_journal',feed.account_move_id)
 

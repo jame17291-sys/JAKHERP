@@ -378,3 +378,50 @@ checks returned Booleans and all changes rolled back. That instrumentation test
 omits container-image verification only in its local source variant; the shipped
 host script retains exact image/tool/source verification. Application container
 hardening and memory limit match the accepted release shell launcher.
+
+### Saved-copy result confirms Finance filtering, not incorrect cost
+
+Owner-run `jakh-r30-remaining-review-20261114T112331.service` completed its private
+diagnostic successfully: all 16 checks were true except
+`finance_visible_sources_match`. The owner-visible source links, one generated
+feed, native hours, employee/rate, all currencies, native cost, feed amount,
+quantity and source type matched. Test writes rolled back, original financial
+facts were preserved, no mail queued, R29 remained running, no public service
+changed and no deployment was retried. The retained sandbox was unchanged.
+
+`demo_operational_examples.verify_timesheet_charge` now reads the exact linkage
+under the already-authorized normal platform owner, explicitly refusing superuser
+and non-owner invocation. It still requires one feed, exactly the newly created
+source lines and the expected 200 company-currency amount. Finance continues to
+create the charge under its original role; no user grants, native HR row policy,
+charge logic or posting controls are changed. Three portable regressions cover
+filtered Finance visibility and refusal of wrong/extra/missing links, wrong
+amounts, multiple feeds and privileged/non-owner verification.
+
+A native rollback-only regression ran both remaining workflows with a newly
+reviewed temporary Finance persona and a synthetic read restriction applying only
+to that new test identity. Finance's direct native timesheet query stayed empty,
+the normal owner verified the stored links, both operations/reviews completed,
+financial facts were preserved and no mail queued. The test policy and all
+records rolled back. Earlier local company-scoped Finance had broader visibility;
+an assigned-project fixture also blocked new-project wizard selection. The final
+fixture isolates the relevant native read boundary rather than changing production
+permissions. Direct native queries are used for visibility proof because warmed
+one-to-many caches across actor environments can differ within one offline request.
+
+The saved-copy checker now ships that exact separately checksum-pinned helper
+alongside its controller. It first validates the unchanged old candidate image
+and all original tool hashes, then loads only the reviewed helper through the
+same canonical transform used by the release build from a read-only mount. It
+verifies original user identities/groups/company/project scopes remain unchanged,
+and reports both remaining phases and explicit source/amount checks. The old image
+and retained sandbox remain intact. This proves the correction against the hosted
+fixture without a full deployment retry; it is not fresh-image/cutover acceptance.
+
+Owner-verification correction checks: 864 portable tests passed with actual native
+RTL and no skips. Read-only replay of seven saved local phases verified 137 record
+groups across 68 models, created zero rows and preserved financial hashes. The
+current private checker additionally pins the reviewed helper's raw SHA-256 in
+both controller and transport. It reports native Finance visibility with a direct
+query so owner-warmed one-to-many caches cannot masquerade as expanded access.
+All selected-host full-release gates remain required after saved-copy acceptance.
