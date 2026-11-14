@@ -27,6 +27,16 @@ not supply the full image or fresh container inspection; exhaustive browser
 acceptance remains incomplete. Read the [completion observation](handover/server-cleanup-2026-11-14/r33-completion-observed.json).
 Do not rerun R33. The next cleanup must use the revised progress/R33-aware tool.
 
+**R35 recording-settings correction is prepared, not deployed:** clear actual
+readiness messages, an explicit public-demo recording restriction, readable full
+width/responsive layout, attached checkbox labels and expandable hosting details,
+in English and Arabic (`jakh_meeting 20.0.1.0.2`). Consent/readiness/demo gates are
+unchanged. Read the [recording settings handover](handover/recording-settings-r35-2026-11-15/README.md).
+Its owner runner accepts only exact R33; do not run it after R34/newer deployment
+or concurrently with cleanup. Local native DB validation was blocked by an
+automatic approval-review service failure; isolated native rollout gates remain
+mandatory. No agent deployment or exhaustive live acceptance is claimed.
+
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
 recovered 4.70 GB; its receipt measured 12.02 GB free. The ten temporary offsite
 archives (1.07 GB) have also been removed from live storage, with bucket settings

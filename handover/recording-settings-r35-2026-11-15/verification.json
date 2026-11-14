@@ -1,0 +1,23 @@
+{
+  "stage": "recording-settings-presentation-prepared",
+  "runtime_module": "jakh_meeting",
+  "version": "20.0.1.0.2",
+  "python_tests_passed": 15,
+  "frontend_recording_checks_passed": true,
+  "catalog_native_source_supplied": true,
+  "scss_compiled": true,
+  "browser_presentation_previews": [
+    "en",
+    "ar"
+  ],
+  "measured_narrow_width_px": 300,
+  "narrow_preview_horizontal_overflow": false,
+  "native_settings_browser_acceptance_completed": false,
+  "local_native_fixture_executed": false,
+  "local_native_fixture_blocker": "Automatic approval review failed (Bad Request); action not executed.",
+  "owner_rollout_native_gates_required": true,
+  "live_deployment_performed": false,
+  "captures_enabled": false,
+  "demo_gate_changed": false,
+  "customer_data_seeded": false
+}
