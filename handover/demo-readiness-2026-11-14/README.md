@@ -425,3 +425,24 @@ current private checker additionally pins the reviewed helper's raw SHA-256 in
 both controller and transport. It reports native Finance visibility with a direct
 query so owner-warmed one-to-many caches cannot masquerade as expanded access.
 All selected-host full-release gates remain required after saved-copy acceptance.
+
+### Hosted saved-copy acceptance passed — ready for full guarded rollout
+
+Owner-provided `jakh-r30-remaining-review-20261114T114143.service` completed
+successfully using review source `6f8eb876d7c1a29493aaa2b4e6cd503fbbef64ae`.
+Both `operations_completed` and `reviews_completed` are true. Expected charge and
+owner-visible links match, while Finance's native source visibility remains false.
+Original user access and financial facts were preserved, all test writes rolled
+back, no mail queued, R29 stayed running, the retained sandbox was unchanged and
+no public service/deployment changed. Sanitized cross-device evidence is saved in
+`remaining-host-acceptance.json`.
+
+The host-tested operations helper SHA-256 is
+`dc05a8329efe6e0a72aa159ab30df1c6352af0fbb8c83dbbca2e9da2a65f84d8`.
+It exactly matches the current working source and checksum in the full R30
+transport. No runtime source changed after this host acceptance. R30 is not live
+yet. The next action is the complete `run_public_demo_readiness.sh` rollout,
+retaining exact R29 parent checks, fresh empty customer initialization/restore,
+all seven phases and replay, 38-user preservation, governed PDFs, timing,
+backup/restore/reset/rollback and disk-headroom guards. Promote main and complete
+live browser acceptance only after that full rollout's final receipt passes.

@@ -1,0 +1,24 @@
+{
+  "evidence_basis": "Owner-provided Cloud Shell result; private saved-copy test, not live cutover",
+  "unit": "jakh-r30-remaining-review-20261114T114143.service",
+  "review_tool_source": "6f8eb876d7c1a29493aaa2b4e6cd503fbbef64ae",
+  "target_source": "8b845fa888dc5222f65533358b309f7fbff3dd97",
+  "reviewed_operations_sha256": "dc05a8329efe6e0a72aa159ab30df1c6352af0fbb8c83dbbca2e9da2a65f84d8",
+  "operations_completed": true,
+  "reviews_completed": true,
+  "verified_timesheet_checks": {
+    "charge_amount_matches_expected": true,
+    "finance_visible_sources_match": false,
+    "owner_visible_sources_match": true
+  },
+  "all_test_writes_rolled_back": true,
+  "existing_user_access_preserved": true,
+  "original_financial_facts_preserved": true,
+  "mail_queued": false,
+  "original_parent_running": true,
+  "public_services_changed": false,
+  "deployment_retried": false,
+  "retained_sandbox_changed": false,
+  "live_r30_deployment_completed": false,
+  "browser_acceptance_completed": false
+}
