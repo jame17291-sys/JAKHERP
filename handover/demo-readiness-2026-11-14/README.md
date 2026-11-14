@@ -252,3 +252,21 @@ record groups across 68 models, created zero rows and preserved financial hashes
 No new native addon code changed; the existing 944-test suite remains the prior
 addon baseline. The next selected-host rehearsal must independently pass before
 any live cutover; local success is not a deployment receipt.
+
+### Third selected-host attempt — presentation rehearsal stopped
+
+Owner-run unit `jakh-demo-readiness-20261114T094200.service`, source
+`d99e50edfa85c91a685358ac3c75e8150fb27d1d`, passed the consultant/portal phase,
+then stopped in `run_presentations`, still before live cutover. Exact folder
+`public-r30-live-5caaab3d37a2`; log
+`operation-479f7bb0c4544ca7a0368100743e78d2.private.log`. No job remains active.
+The current R29 running state still requires the new diagnostic confirmation.
+
+The diagnostic is pinned to that attempt. In addition to redacted frames, it
+checks five remaining setup prerequisites in an explicit read-only SQL transaction:
+active project-manager employee, active presenter employee, installed annual-leave
+type, company store and configured purchase expense account. Only booleans are
+returned, never names, IDs, login identities or financial records. Five diagnostic
+regressions passed; the query also passed against the marked local demo. This
+addresses the fixture difference explicitly rather than assuming local demo
+prerequisites also exist on the host. Do not retry until the saved error is known.

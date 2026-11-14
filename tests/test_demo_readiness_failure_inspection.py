@@ -7,8 +7,8 @@ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 
 class ReadinessFailure(unittest.TestCase):
     def test_exact_attempt_and_parent_are_pinned(self):
-        self.assertEqual(m.FOLDER,'public-r30-live-9da1539df6ce')
-        self.assertEqual(m.SOURCE,'65ca3d20d92b8194c1f7fac4b8a233128694113d')
+        self.assertEqual(m.FOLDER,'public-r30-live-5caaab3d37a2')
+        self.assertEqual(m.SOURCE,'d99e50edfa85c91a685358ac3c75e8150fb27d1d')
         self.assertIn("('jakh-demo-r29-live',)",Path(m.__file__).read_text())
 
     def test_chained_native_metadata_failure_retains_technical_root_cause(self):
@@ -29,3 +29,11 @@ class ReadinessFailure(unittest.TestCase):
         result=m.summarize('Traceback (most recent call last):\n  File "<string>", line 1, in run\n    password="secret"\nValueError: Customer financial or credential values\n')
         self.assertEqual(result['exceptions'][0]['reason'],'Message withheld; software frames reported without record values')
         self.assertNotIn('secret',str(result));self.assertNotIn('financial',str(result))
+
+    def test_remaining_prerequisites_are_read_only_boolean_aggregates(self):
+        source=Path(m.__file__).read_text()
+        self.assertIn('BEGIN READ ONLY;',source)
+        self.assertIn('ROLLBACK;',source)
+        self.assertIn("result['remaining_demo_prerequisites']=json.loads(answer.stdout.strip())",source)
+        result=m.summarize('Traceback (most recent call last):\nUserError: The retained fictional project-manager employee is required.\n')
+        self.assertEqual(result['exceptions'][0]['reason'],'The retained fictional project-manager employee is required.')

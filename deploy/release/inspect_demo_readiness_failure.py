@@ -1,4 +1,4 @@
-"""Read the exact R30 portal-example rehearsal failure; do not retry maintenance."""
+"""Read the exact R30 presentation-example rehearsal failure; do not retry maintenance."""
 import json
 import configparser
 import os
@@ -8,11 +8,16 @@ import re
 import socket
 import subprocess
 
-FOLDER = 'public-r30-live-9da1539df6ce'
-LOG = 'operation-762dc484d5d64b60bf11f7a5edd50425.private.log'
-SOURCE = '65ca3d20d92b8194c1f7fac4b8a233128694113d'
+FOLDER = 'public-r30-live-5caaab3d37a2'
+LOG = 'operation-479f7bb0c4544ca7a0368100743e78d2.private.log'
+SOURCE = 'd99e50edfa85c91a685358ac3c75e8150fb27d1d'
 SAFE_MESSAGES = {
     'permission denied for schema public',
+    'The retained fictional project-manager employee is required.',
+    'The retained fictional presenter employee is required.',
+    'The installed annual-leave type is required.',
+    'A real retained store is required.',
+    'A configured material purchase expense account is required.',
     'Broad native form coverage required',
     'Window action missing browser views',
     'Use the normal platform owner for the selected demo company.',
@@ -87,6 +92,25 @@ def main():
     if len(creators)!=1:
         raise RuntimeError('One recorded database creator required')
     result['application_role_differs_from_probe_creator']=app_role!=creators[0]
+    # Aggregate prerequisites only. Names, IDs and business values never leave SQL.
+    sql = """BEGIN READ ONLY;
+WITH m AS (SELECT value::jsonb AS v FROM ir_config_parameter WHERE key='jakh.sales_demo.manifest'),
+p AS (SELECT (v->>'company_id')::integer AS company,
+ (SELECT id FROM res_users WHERE login=v#>>'{people,project_manager}') AS manager,
+ (SELECT res_id FROM ir_model_data WHERE module='base' AND name='user_admin' AND model='res.users') AS presenter FROM m)
+SELECT json_build_object(
+ 'project_manager_employee_present',EXISTS(SELECT 1 FROM hr_employee e,p WHERE e.company_id=p.company AND e.user_id=p.manager AND e.active),
+ 'presenter_employee_present',EXISTS(SELECT 1 FROM hr_employee e,p WHERE e.company_id=p.company AND e.user_id=p.presenter AND e.active),
+ 'annual_leave_type_present',EXISTS(SELECT 1 FROM hr_work_entry_type WHERE code='016.00'),
+ 'company_store_present',EXISTS(SELECT 1 FROM stock_warehouse w,p WHERE w.company_id=p.company),
+ 'purchase_expense_account_present',EXISTS(SELECT 1 FROM account_journal j,p WHERE j.company_id=p.company AND j.type='purchase' AND j.default_account_id IS NOT NULL));
+ROLLBACK;"""
+    answer=subprocess.run(['docker','exec','-i','jakh-access-presets-r1-a4-working-db','sh','-eu','-c',
+        'exec psql -XqAt -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" -d jakh_prod'],
+        input=sql,capture_output=True,text=True,timeout=30)
+    if answer.returncode:
+        raise RuntimeError('Read-only aggregate prerequisite check failed; no raw SQL output printed')
+    result['remaining_demo_prerequisites']=json.loads(answer.stdout.strip())
     result.update(stage='isolated-demo-readiness-failure', source=SOURCE,
                   original_parent_running=bool(parent['State']['Running'] and parent['Image']==state['parent_image']),
                   public_services_changed=False, operation_retried=False)
