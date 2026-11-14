@@ -1,0 +1,761 @@
+{
+  "stage": "release-recovery-inventory-review",
+  "evidence_basis": "Owner Cloud Shell listing supplied 2026-11-15; filenames and sizes only, not restore/reference proof.",
+  "objects": 125,
+  "bytes": 21110647345,
+  "failed_attempt_candidate_bytes": 9503684740,
+  "changes_performed": false,
+  "deletion_authorized_by_this_inventory": false,
+  "inventory": [
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-live-1ecde7de5a73/completed-state-a8b8c4a2.private.json",
+      "bytes": 3288,
+      "created": "2026-11-10T08:34:07Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-live-1ecde7de5a73/data.tar",
+      "bytes": 102553600,
+      "created": "2026-11-10T08:25:02Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-live-1ecde7de5a73/original-control.tar.gz",
+      "bytes": 26074,
+      "created": "2026-11-10T08:20:29Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-live-1ecde7de5a73/pg.tar",
+      "bytes": 225945600,
+      "created": "2026-11-10T08:24:52Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-live-1ecde7de5a73/public-result-d862d4b9.private.json",
+      "bytes": 1461,
+      "created": "2026-11-10T08:46:04Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-live-1ecde7de5a73/r19-control.tar.gz",
+      "bytes": 9007,
+      "created": "2026-11-10T08:33:15Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-live-1ecde7de5a73/runtime-0ea6700a3b4f.tar.gz",
+      "bytes": 156714977,
+      "created": "2026-11-10T08:22:46Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-live-1ecde7de5a73/runtime-68a508aaa469.tar.gz",
+      "bytes": 467554704,
+      "created": "2026-11-10T08:22:22Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-live-1ecde7de5a73/runtime-c27f8cbb186e.tar.gz",
+      "bytes": 522458113,
+      "created": "2026-11-10T08:21:29Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-recovery-a9bf2208e7cd/data.tar",
+      "bytes": 102553600,
+      "created": "2026-11-10T06:04:53Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r19-recovery-a9bf2208e7cd/pg.tar",
+      "bytes": 242708480,
+      "created": "2026-11-10T06:04:42Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r21-live-0d480002286d/parent-control.tar.gz",
+      "bytes": 10309,
+      "created": "2026-11-10T10:38:59Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r21-live-0d480002286d/runtime-480e55dd2899.tar.gz",
+      "bytes": 468750222,
+      "created": "2026-11-10T10:39:45Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r21-live-0d480002286d/preflight-before/data.tar",
+      "bytes": 132311040,
+      "created": "2026-11-10T10:41:10Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r21-live-0d480002286d/preflight-before/pg.tar",
+      "bytes": 252221440,
+      "created": "2026-11-10T10:40:59Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r21-live-0d480002286d/retired-rehearsal/preflight-before-d30ce366.tar.gz",
+      "bytes": 99248271,
+      "created": "2026-11-13T11:29:36Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r21-live-0d480002286d/retired-rehearsal/sandbox-c763ba1e.tar.gz",
+      "bytes": 99905521,
+      "created": "2026-11-13T11:28:56Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r22-live-b2d28c152157/parent-control.tar.gz",
+      "bytes": 10317,
+      "created": "2026-11-10T11:56:56Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r22-live-b2d28c152157/runtime-5002d1b06325.tar.gz",
+      "bytes": 468755051,
+      "created": "2026-11-10T11:57:41Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r22-live-b2d28c152157/preflight-before/data.tar",
+      "bytes": 145674240,
+      "created": "2026-11-10T11:59:07Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r22-live-b2d28c152157/preflight-before/pg.tar",
+      "bytes": 252282880,
+      "created": "2026-11-10T11:58:56Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r22-live-b2d28c152157/retired-rehearsal/preflight-before-6cbd66fb.tar.gz",
+      "bytes": 103779247,
+      "created": "2026-11-13T11:30:46Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r22-live-b2d28c152157/retired-rehearsal/sandbox-409c45b2.tar.gz",
+      "bytes": 104102973,
+      "created": "2026-11-13T11:30:26Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-085b6f24fe7d/parent-control.tar.gz",
+      "bytes": 10332,
+      "created": "2026-11-10T12:47:24Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-085b6f24fe7d/runtime-dd4cea50ecf0.tar.gz",
+      "bytes": 468783567,
+      "created": "2026-11-10T12:48:10Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-085b6f24fe7d/preflight-before/data.tar",
+      "bytes": 149585920,
+      "created": "2026-11-10T12:49:36Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-085b6f24fe7d/preflight-before/pg.tar",
+      "bytes": 252282880,
+      "created": "2026-11-10T12:49:26Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-085b6f24fe7d/retired-rehearsal/preflight-before-53d2778e.tar.gz",
+      "bytes": 104866186,
+      "created": "2026-11-13T11:31:56Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-085b6f24fe7d/retired-rehearsal/sandbox-310a2f6c.tar.gz",
+      "bytes": 105336626,
+      "created": "2026-11-13T11:31:37Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/parent-control.tar.gz",
+      "bytes": 10318,
+      "created": "2026-11-10T13:09:04Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/public-result.private.json",
+      "bytes": 5340,
+      "created": "2026-11-10T13:24:37Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/r23-control.tar.gz",
+      "bytes": 6798,
+      "created": "2026-11-10T13:23:56Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/runtime-7e30bbb9a47a.tar.gz",
+      "bytes": 468779602,
+      "created": "2026-11-10T13:09:45Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/before/data.tar",
+      "bytes": 149585920,
+      "created": "2026-11-10T13:15:41Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/before/pg.tar",
+      "bytes": 252303360,
+      "created": "2026-11-10T13:15:30Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/preflight-before/data.tar",
+      "bytes": 149585920,
+      "created": "2026-11-10T13:11:10Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/preflight-before/pg.tar",
+      "bytes": 252303360,
+      "created": "2026-11-10T13:10:59Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/parent-control.tar.gz",
+      "bytes": 10317,
+      "created": "2026-11-11T08:34:19Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/public-result.private.json",
+      "bytes": 2674,
+      "created": "2026-11-11T08:49:49Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/r24-control.tar.gz",
+      "bytes": 6797,
+      "created": "2026-11-11T08:49:07Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/runtime-6fc3254a438a.tar.gz",
+      "bytes": 470187477,
+      "created": "2026-11-11T08:35:10Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/before/data.tar",
+      "bytes": 149278720,
+      "created": "2026-11-11T08:40:51Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/before/pg.tar",
+      "bytes": 247552000,
+      "created": "2026-11-11T08:40:41Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/preflight-before/data.tar",
+      "bytes": 149278720,
+      "created": "2026-11-11T08:36:28Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/preflight-before/pg.tar",
+      "bytes": 247552000,
+      "created": "2026-11-11T08:36:18Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-af350265e826/parent-control.tar.gz",
+      "bytes": 10333,
+      "created": "2026-11-11T08:05:24Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-af350265e826/runtime-db5bce00eade.tar.gz",
+      "bytes": 470184833,
+      "created": "2026-11-11T08:06:14Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-af350265e826/preflight-before/data.tar",
+      "bytes": 149278720,
+      "created": "2026-11-11T08:08:01Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-af350265e826/preflight-before/pg.tar",
+      "bytes": 247541760,
+      "created": "2026-11-11T08:07:51Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-af350265e826/retired-rehearsal/preflight-before-c0e5f3e1.tar.gz",
+      "bytes": 103734884,
+      "created": "2026-11-11T08:31:05Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-af350265e826/retired-rehearsal/sandbox-69c87f8a.tar.gz",
+      "bytes": 102600305,
+      "created": "2026-11-11T08:30:44Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/parent-control.tar.gz",
+      "bytes": 10307,
+      "created": "2026-11-11T11:19:15Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/public-result.private.json",
+      "bytes": 2948,
+      "created": "2026-11-11T11:37:04Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/r25-control.tar.gz",
+      "bytes": 6809,
+      "created": "2026-11-11T11:35:32Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/runtime-8378898b3326.tar.gz",
+      "bytes": 471132632,
+      "created": "2026-11-11T11:20:05Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/before/data.tar",
+      "bytes": 106567680,
+      "created": "2026-11-11T11:27:06Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/before/pg.tar",
+      "bytes": 252385280,
+      "created": "2026-11-11T11:26:56Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/preflight-before/data.tar",
+      "bytes": 106567680,
+      "created": "2026-11-11T11:21:47Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/preflight-before/pg.tar",
+      "bytes": 252385280,
+      "created": "2026-11-11T11:21:34Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-09a6c4d3c6d5/parent-control.tar.gz",
+      "bytes": 10335,
+      "created": "2026-11-13T15:47:16Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-09a6c4d3c6d5/runtime-49d47beee956.tar.gz",
+      "bytes": 472472495,
+      "created": "2026-11-13T15:48:26Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-09a6c4d3c6d5/preflight-before/data.tar",
+      "bytes": 92528640,
+      "created": "2026-11-13T15:49:51Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-09a6c4d3c6d5/preflight-before/pg.tar",
+      "bytes": 258846720,
+      "created": "2026-11-13T15:49:41Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-ac386edac69f/parent-control.tar.gz",
+      "bytes": 10345,
+      "created": "2026-11-13T11:35:10Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-ac386edac69f/runtime-b09eb4c2ca80.tar.gz",
+      "bytes": 472469522,
+      "created": "2026-11-13T11:35:59Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-ac386edac69f/preflight-before/data.tar",
+      "bytes": 92528640,
+      "created": "2026-11-13T11:37:42Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-ac386edac69f/preflight-before/pg.tar",
+      "bytes": 275619840,
+      "created": "2026-11-13T11:37:29Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-ac386edac69f/retired-rehearsal/preflight-before-d4b0d46e.tar.gz",
+      "bytes": 91076104,
+      "created": "2026-11-13T17:55:02Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-ac386edac69f/retired-rehearsal/sandbox-10ad6a11.tar.gz",
+      "bytes": 90822330,
+      "created": "2026-11-13T17:54:21Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/parent-control.tar.gz",
+      "bytes": 10332,
+      "created": "2026-11-13T17:57:52Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/public-result.private.json",
+      "bytes": 4778,
+      "created": "2026-11-13T18:14:10Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/r28-control.tar.gz",
+      "bytes": 6806,
+      "created": "2026-11-13T18:13:27Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/runtime-a77ef04db8d2.tar.gz",
+      "bytes": 472467889,
+      "created": "2026-11-13T17:58:41Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/before/data.tar",
+      "bytes": 92528640,
+      "created": "2026-11-13T18:04:31Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/before/pg.tar",
+      "bytes": 258846720,
+      "created": "2026-11-13T18:04:21Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/preflight-before/data.tar",
+      "bytes": 92528640,
+      "created": "2026-11-13T18:00:03Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/preflight-before/pg.tar",
+      "bytes": 258846720,
+      "created": "2026-11-13T17:59:51Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/parent-control.tar.gz",
+      "bytes": 10319,
+      "created": "2026-11-13T20:17:30Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/public-result.private.json",
+      "bytes": 3976,
+      "created": "2026-11-13T20:32:57Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/r29-control.tar.gz",
+      "bytes": 6774,
+      "created": "2026-11-13T20:32:13Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/runtime-72220e724abf.tar.gz",
+      "bytes": 473202063,
+      "created": "2026-11-13T20:18:21Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/before/data.tar",
+      "bytes": 107079680,
+      "created": "2026-11-13T20:24:02Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/before/pg.tar",
+      "bytes": 266946560,
+      "created": "2026-11-13T20:23:51Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/preflight-before/data.tar",
+      "bytes": 107079680,
+      "created": "2026-11-13T20:19:09Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/preflight-before/pg.tar",
+      "bytes": 266946560,
+      "created": "2026-11-13T20:18:56Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-05deb0c32637/parent-control.tar.gz",
+      "bytes": 10295,
+      "created": "2026-11-14T10:41:37Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-05deb0c32637/runtime-dd003b63c55b.tar.gz",
+      "bytes": 474307925,
+      "created": "2026-11-14T10:42:50Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-05deb0c32637/preflight-before/data.tar",
+      "bytes": 93030400,
+      "created": "2026-11-14T10:43:39Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-05deb0c32637/preflight-before/pg.tar",
+      "bytes": 276664320,
+      "created": "2026-11-14T10:43:27Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/parent-control.tar.gz",
+      "bytes": 10314,
+      "created": "2026-11-14T11:47:53Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/public-result.private.json",
+      "bytes": 15601,
+      "created": "2026-11-14T12:14:40Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/r30-control.tar.gz",
+      "bytes": 6801,
+      "created": "2026-11-14T12:13:55Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/runtime-948df81fd23f.tar.gz",
+      "bytes": 474313913,
+      "created": "2026-11-14T11:48:43Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/before/data.tar",
+      "bytes": 93030400,
+      "created": "2026-11-14T12:03:26Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/before/pg.tar",
+      "bytes": 276664320,
+      "created": "2026-11-14T12:03:16Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/preflight-before/data.tar",
+      "bytes": 93030400,
+      "created": "2026-11-14T11:49:37Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/preflight-before/pg.tar",
+      "bytes": 276664320,
+      "created": "2026-11-14T11:49:24Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-5caaab3d37a2/parent-control.tar.gz",
+      "bytes": 10305,
+      "created": "2026-11-14T09:43:20Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-5caaab3d37a2/runtime-64efbded04d8.tar.gz",
+      "bytes": 474306994,
+      "created": "2026-11-14T09:44:07Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-5caaab3d37a2/preflight-before/data.tar",
+      "bytes": 93030400,
+      "created": "2026-11-14T09:44:57Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-5caaab3d37a2/preflight-before/pg.tar",
+      "bytes": 276664320,
+      "created": "2026-11-14T09:44:44Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-75e7f1a2bc31/parent-control.tar.gz",
+      "bytes": 10318,
+      "created": "2026-11-14T08:37:08Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-75e7f1a2bc31/runtime-9711e0a7891c.tar.gz",
+      "bytes": 474299342,
+      "created": "2026-11-14T08:38:11Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-75e7f1a2bc31/preflight-before/data.tar",
+      "bytes": 93030400,
+      "created": "2026-11-14T08:39:02Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-75e7f1a2bc31/preflight-before/pg.tar",
+      "bytes": 276654080,
+      "created": "2026-11-14T08:38:50Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-9da1539df6ce/parent-control.tar.gz",
+      "bytes": 10317,
+      "created": "2026-11-14T09:03:14Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-9da1539df6ce/runtime-1fa4d36f7b9a.tar.gz",
+      "bytes": 474307776,
+      "created": "2026-11-14T09:04:00Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-9da1539df6ce/preflight-before/data.tar",
+      "bytes": 93030400,
+      "created": "2026-11-14T09:04:50Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-9da1539df6ce/preflight-before/pg.tar",
+      "bytes": 276664320,
+      "created": "2026-11-14T09:04:37Z",
+      "review_class": "failed-attempt-candidate"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r31-live-ac172f816a9a/parent-control.tar.gz",
+      "bytes": 10302,
+      "created": "2026-11-14T13:52:44Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r31-live-ac172f816a9a/public-result.private.json",
+      "bytes": 21043,
+      "created": "2026-11-14T14:20:28Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r31-live-ac172f816a9a/r31-control.tar.gz",
+      "bytes": 6796,
+      "created": "2026-11-14T14:19:45Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r31-live-ac172f816a9a/runtime-6f5921dc204c.tar.gz",
+      "bytes": 475301750,
+      "created": "2026-11-14T13:53:56Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r31-live-ac172f816a9a/before/data.tar",
+      "bytes": 96614400,
+      "created": "2026-11-14T14:08:56Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r31-live-ac172f816a9a/before/pg.tar",
+      "bytes": 267960320,
+      "created": "2026-11-14T14:08:46Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r31-live-ac172f816a9a/preflight-before/data.tar",
+      "bytes": 96614400,
+      "created": "2026-11-14T13:54:46Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r31-live-ac172f816a9a/preflight-before/pg.tar",
+      "bytes": 267960320,
+      "created": "2026-11-14T13:54:35Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r32-live-838deb5877cd/parent-control.tar.gz",
+      "bytes": 10300,
+      "created": "2026-11-14T19:55:10Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r32-live-838deb5877cd/public-result.private.json",
+      "bytes": 21274,
+      "created": "2026-11-14T20:23:20Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r32-live-838deb5877cd/r32-control.tar.gz",
+      "bytes": 6806,
+      "created": "2026-11-14T20:22:36Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r32-live-838deb5877cd/runtime-0b2ca326f227.tar.gz",
+      "bytes": 476271925,
+      "created": "2026-11-14T19:55:58Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r32-live-838deb5877cd/before/data.tar",
+      "bytes": 125849600,
+      "created": "2026-11-14T20:11:29Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r32-live-838deb5877cd/before/pg.tar",
+      "bytes": 259092480,
+      "created": "2026-11-14T20:11:19Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r32-live-838deb5877cd/preflight-before/data.tar",
+      "bytes": 125849600,
+      "created": "2026-11-14T19:56:59Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r32-live-838deb5877cd/preflight-before/pg.tar",
+      "bytes": 259082240,
+      "created": "2026-11-14T19:56:46Z",
+      "review_class": "preserve-pending-current-recovery-check"
+    }
+  ]
+}

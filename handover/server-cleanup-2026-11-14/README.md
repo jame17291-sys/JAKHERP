@@ -141,3 +141,21 @@ and privacy-preserving usage summaries. Tests mock cloud commands; no real cloud
 objects were deleted by the agent. Official CLI references:
 https://docs.cloud.google.com/sdk/gcloud/reference/storage/objects/describe and
 https://docs.cloud.google.com/sdk/gcloud/reference/storage/rm .
+
+## Remaining recovery inventory — owner listing received 15 November
+
+[Exact technical inventory](release-recovery-inventory.json) reconciles to 125
+objects and 21,110,647,345 bytes. This is 21,274 bytes more than the preceding
+aggregate listing; treat these as separate observations, not a deletion mismatch.
+Ten known failed attempt folders contain 9,503,684,740 bytes in total, including small
+control archives that may be retained as evidence. Their classification is a
+cleanup candidate list, not proof of absent current configuration references.
+
+The listing includes R32 `public-r32-live-838deb5877cd`, its result receipt,
+runtime image export and matched recovery archives. The previous start index
+still says R31 is live. Verify current running app, the R32 result's source/image,
+restore/backup gates and timer state before preparing any further removals.
+If R32 is accepted, preserve its current recovery set and immediate R31 rollback;
+retain the R19 PDF runtime dependency unless separately replaced and verified.
+Do not remove old successful recovery sets based on dates or matching sizes alone.
+No additional cloud objects have been deleted by this inventory review.
