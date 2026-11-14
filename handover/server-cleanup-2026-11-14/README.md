@@ -98,3 +98,39 @@ corrupt downloaded bytes, invalid recovery/source metadata, live image/restore
 mismatch, mounts/configuration references, symlinks, concurrent data/container
 changes and transport checksum/syntax/disconnect behavior. Tests use disposable
 local fixture directories and mocked host/cloud operations, not the real server.
+
+## Offsite retirement prepared after owner bucket inspection
+
+The owner confirmed bucket metageneration 4, a 35-day object lifecycle and
+604800-second (seven-day) soft delete, with public access prevention enforced
+and uniform bucket-level access enabled. [Observed metadata](bucket-policy-observed.json).
+No bucket settings have been changed. Google documents that deleted objects
+remain recoverable until their soft-delete duration ends:
+https://docs.cloud.google.com/storage/docs/soft-delete .
+
+`deploy/cleanup/retire_r31_offsite.py` runs with the owner's existing Cloud Shell
+identity, without VM SSH or expanded VM permissions. It defaults to read-only;
+`--apply` authorizes only the exact ten objects from `live-result.json`. The full
+current object generation is read back and SHA-256/size checked for every object
+before the first deletion. Bucket policy and object generation are rechecked,
+then each `gcloud storage rm` uses `--if-generation-match`. All remaining live
+objects, backups and bucket rules are untouched. Absent live targets are safe
+replay; unexpected policy, holds, metadata, checksums or generations stop work.
+No wildcard, recursive deletion, all-version deletion, bucket update, backup
+permission change or hard-delete-policy bypass is present.
+
+The result verifies absence from live storage, **not immediate permanent erasure
+or billing elimination**. With the unchanged policy, soft-deleted copies remain
+for seven days. The result also aggregates remaining live storage by broad
+category, without printing unrelated customer object names. This is a scoped
+retirement, not proof that all remaining objects are essential. Review that
+inventory before any further cleanup. The operation is still pending owner
+execution; keep the ten URIs/checksums and compact receipt on GitHub afterward.
+
+Eleven additional tests passed for read-only default, exact receipt inventory,
+generation-conditional deletion, all-hashes-before-delete, policy/generation
+changes, holds, safe absent-object replay, streaming hashing without disk copies,
+and privacy-preserving usage summaries. Tests mock cloud commands; no real cloud
+objects were deleted by the agent. Official CLI references:
+https://docs.cloud.google.com/sdk/gcloud/reference/storage/objects/describe and
+https://docs.cloud.google.com/sdk/gcloud/reference/storage/rm .

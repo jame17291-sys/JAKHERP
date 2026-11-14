@@ -17,6 +17,10 @@ recovered 4.70 GB; about 12.02 GB is now free. Ten temporary offsite archives
 (1.07 GB) still need retention review and retirement. Read [the cleanup handover](handover/server-cleanup-2026-11-14/README.md).
 Do not rerun that cleanup or use old cleanup commands.
 
+The owner has now supplied bucket rules (35-day lifecycle, seven-day soft delete).
+Exact-object offsite retirement is prepared but has not run; the cleanup handover
+contains its scope, tests and temporary soft-delete storage limitation.
+
 Standing owner storage requirement: keep cloud storage minimal even with spare
 capacity. Retired rehearsal archives are temporary safety copies, not permanent
 assets. Follow the [priority and retention boundaries](handover/server-cleanup-2026-11-14/README.md#owner-storage-priority--standing-instruction);
