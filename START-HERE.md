@@ -33,11 +33,15 @@ and essential backups unchanged. Seven-day soft deletion still applies.
 Read [the cleanup handover](handover/server-cleanup-2026-11-14/README.md).
 Do not rerun either completed cleanup or use old cleanup commands.
 
-Remaining live cloud objects total **26.84 GB**, including **21.11 GB under
-release-recovery**. Review that inventory and current recovery dependencies before
-further exact-object retirement. The next prepared owner command targets 40 failed-attempt
-exports (9.50 GB) while preserving R32/R31 recovery; it has not run. Overall cloud
-minimization remains incomplete.
+The owner confirms the next cleanup also completed: **40 failed-attempt exports
+(9.50 GB) removed from live cloud storage**, with all 17 protected R32/R31/PDF
+recovery objects checked and bucket settings unchanged. Do not rerun it.
+Remaining live storage is **17.34 GB in 396 objects**, including **11.61 GB under
+release-recovery**; soft-deleted and noncurrent objects are excluded. Across the
+two offsite phases, 10.58 GB was removed from live storage; seven-day soft delete
+still applies. Older successful recovery/history archives and remaining VM
+artifacts still need review. Overall storage minimization remains incomplete.
+[Verified result](handover/server-cleanup-2026-11-14/failed-export-live-result.json).
 
 Standing owner storage requirement: keep cloud storage minimal even with spare
 capacity. Retired rehearsal archives are temporary safety copies, not permanent

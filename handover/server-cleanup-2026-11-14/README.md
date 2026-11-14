@@ -160,7 +160,7 @@ retain the R19 PDF runtime dependency unless separately replaced and verified.
 Do not remove old successful recovery sets based on dates or matching sizes alone.
 No additional cloud objects have been deleted by this inventory review.
 
-## Exact failed-export retirement prepared after R32 confirmation
+## Exact failed-export retirement completed after R32 confirmation
 
 The owner confirms R32 is running with image
 `sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`
@@ -191,6 +191,28 @@ recovery checks and preserves those recovery sets.
 Removed generation IDs are printed immediately for partial-run evidence. If the
 owner terminal disconnects, inspect output before retry; absent exact targets are
 safe no-ops, changed generations/policies/protected recovery stop execution.
-Seven-day soft deletion still delays permanent erasure. The command has not yet
-run against cloud storage. Eight new operation tests and 21 existing retirement
+Seven-day soft deletion still delays permanent erasure. Owner execution has now completed successfully; do not rerun it. Eight new operation tests and 21 existing retirement
 tests pass locally with cloud operations mocked (29 total).
+
+## Owner result — failed exports retired, 15 November
+
+[Exact removed generations and remaining usage](failed-export-live-result.json)
+reconcile to all 40 planned objects, **9,503,581,534 bytes removed from live
+storage**, no absent targets, 17 protected recovery objects, and unchanged bucket
+policy. Combined with the earlier ten temporary objects, **10,576,484,666 bytes**
+were removed from live cloud storage. These operations did not remove VM files
+or establish immediate permanent erasure; seven-day soft deletion remains.
+
+The latest measured live bucket is **17,339,333,341 bytes in 396 objects**:
+release-recovery 11,607,065,811 bytes (85 objects), release-history 1,814,749,027
+(27), historical-20261022 1,216,280,087 (68), daily 1,050,916,966 (102), other
+1,650,321,450 (114). Noncurrent and soft-deleted versions are excluded.
+
+Next review: older successful release checkpoints may be redundant with accepted
+R32 and immediate R31 recovery, but original/private historical material and any
+PDF/runtime dependencies must be distinguished before retirement. Obtain the
+remaining history/historical inventory and top-level prefixes; no blind recursive
+cleanup, lifecycle shortening or deletion of customer/original recovery material.
+R33 preparation is concurrent work; do not assume it is deployed, and do not
+overlap future destructive cleanup with its rollout. Global minimization is
+still incomplete.
