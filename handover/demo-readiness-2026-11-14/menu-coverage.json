@@ -1,0 +1,52 @@
+{
+  "stage": "demo-presentation-readiness",
+  "counts": {
+    "configuration_or_wizard": 25,
+    "empty": 33,
+    "needs_review": 0,
+    "nonrecord_page": 2,
+    "populated": 377
+  },
+  "business_values_printed": false,
+  "changes_performed": false,
+  "scope": "Isolated marked local demo; menu domains/default filters, not hosted browser/button acceptance",
+  "empty_menu_ids": [
+    "base.menu_mail_servers",
+    "base.menu_action_ui_view_custom",
+    "base.menu_action_asset",
+    "base.ir_logging_all_menu",
+    "base.menu_ir_profile",
+    "iap.iap_account_menu",
+    "mail.menu_discuss_category",
+    "mail.menu_roles",
+    "mail.mail_message_schedule_menu",
+    "mail.mail_blacklist_menu",
+    "mail.mail_guest_menu",
+    "mail.discuss_channel_rtc_session_menu",
+    "mail.ice_servers_menu",
+    "mail.mail_message_reaction_menu",
+    "mail.mail_link_preview_menu",
+    "mail.discuss_gif_favorite_menu",
+    "mail.discuss_call_history_menu",
+    "phone_validation.phone_blacklist_menu",
+    "privacy_lookup.pricacy_log_menu",
+    "sms.sms_sms_menu",
+    "digest.digest_menu",
+    "spreadsheet_dashboard.spreadsheet_dashboard_share_menu_configuration_share_links",
+    "spreadsheet_dashboard.spreadsheet_dashboard_menu_configuration_global_filters",
+    "account_payment.payment_provider_menu",
+    "crm_iap_mine.crm_iap_lead_mining_request_menu_action",
+    "hr_attendance.menu_hr_attendance_management_list",
+    "hr_holidays.hr_holidays_menu_manager_approve_allocations",
+    "sale.payment_provider_menu",
+    "jakh_mcp.menu_grants",
+    "jakh_meeting.menu_recording_consents",
+    "jakh_meeting.menu_recording_events",
+    "jakh_operations.menu_report_inbox",
+    "jakh_ai.menu_reviews"
+  ],
+  "role_scoped_empty_menu_ids": [
+    "hr_attendance.menu_hr_attendance_management_list",
+    "hr_holidays.hr_holidays_menu_manager_approve_allocations"
+  ]
+}

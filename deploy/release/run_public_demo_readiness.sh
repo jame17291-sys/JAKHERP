@@ -57,6 +57,7 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   scripts/demo_material_walkthrough.py \
   scripts/demo_evidence.py \
   scripts/demo_operational_examples.py \
+  scripts/demo_review_examples.py \
   scripts/demo_portal_walkthrough.py \
   scripts/demo_presentation_examples.py \
   scripts/demo_supporting_examples.py \
@@ -116,7 +117,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "4389feca8d4f903f75ed69a3c433ee70648e87fd7175a0caa1eadda874327ca5" "$JAKH_FORM_TOOLS/deploy/release/release.py" \
       "6a31e45a6df8aeb76d366fdf0034983e8bb2615df6279e0fcb14e7658fe64750" "$JAKH_FORM_TOOLS/deploy/release/update_public_browser_review.py" \
       "5d99b187ce09b2ee7469cccb139edc7a41b9fe91b25940d8244ceb72024e0d7d" "$JAKH_FORM_TOOLS/deploy/release/update_public_combined_product.py" \
-      "bdffc4704a97b9ba8d5845970f0c7854864b13523930aaa78dbf725f336636fb" "$JAKH_FORM_TOOLS/deploy/release/update_public_demo_readiness.py" \
+      "6fcb1d4e25d50910928758c767a97e72d3bf8b7063a087146f610300e1516ba8" "$JAKH_FORM_TOOLS/deploy/release/update_public_demo_readiness.py" \
       "7186d98e388bf4462055faac1ee2c3de9158965923af3acac94ca461d2e6e64e" "$JAKH_FORM_TOOLS/deploy/release/update_public_erp_review.py" \
       "e882eab26b694eeb66432a6fcad098882f49512a6250d43022cfe43ea5367632" "$JAKH_FORM_TOOLS/deploy/release/update_public_form_navigation.py" \
       "09d3ef366340a134f1cde41476db5780084219b00a7ec59f4710316f52dfe267" "$JAKH_FORM_TOOLS/deploy/release/update_public_interior.py" \
@@ -125,17 +126,18 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
       "6d691e989cef3adb62a52aee16a65dcbc2c3f3a4da429b3a298fb885be14d9ad" "$JAKH_FORM_TOOLS/scripts/audit_demo_readiness.py" \
       "17c2ae4e759a6924588c900c1fa1b852a2fc2450af31c52110cf1d77e2727626" "$JAKH_FORM_TOOLS/scripts/complete_demo_showcase.py" \
-      "d54395f950693757f9fce0fd8dcf56a8d9e8e883935612adcd6f326062074e69" "$JAKH_FORM_TOOLS/scripts/customer_product.py" \
+      "2aaa72b7993142e2ec8ea8edafcf8463e4b1ed9e15fcbff1887ec6e52c25ad03" "$JAKH_FORM_TOOLS/scripts/customer_product.py" \
       "fcdaf9758129e7aafb454afdf6406b378b00ea284748e7da50341d8b53c0f1be" "$JAKH_FORM_TOOLS/scripts/demo_feature_profile.py" \
       "d8b22c17a8f41ae291fd9fbc3788b4015c94ceb3bc19a6aafd78899aca5ba080" "$JAKH_FORM_TOOLS/scripts/demo_finance_examples.py" \
       "6a606a5bc2e404cf47ccd2a8cf5eda26123ff75879bd54803c205211720dc4ca" "$JAKH_FORM_TOOLS/scripts/demo_material_walkthrough.py" \
       "83fe7895c5f009d4764b542aa15a96ddf8ba324d64decf787d4d848e737f7224" "$JAKH_FORM_TOOLS/scripts/demo_evidence.py" \
       "87afb0983cea4fef6c464fda0ac8ebcebd1b5c946f813404b19063b5709c7688" "$JAKH_FORM_TOOLS/scripts/demo_operational_examples.py" \
+      "8826ba31d94e28ca0c4d8d259f42017a8d23763232a3d809c516b420f9dfb582" "$JAKH_FORM_TOOLS/scripts/demo_review_examples.py" \
       "c554515e5aa368ec157028c749e74e5c174aa8f20768cf4f323f423bafcb9ca5" "$JAKH_FORM_TOOLS/scripts/demo_portal_walkthrough.py" \
       "4d81eb502ab307ce7090a55dcbf66f2c7bc55a8d9c96316c142b26a83fb16b99" "$JAKH_FORM_TOOLS/scripts/demo_presentation_examples.py" \
       "35bb75bb5d0c78f261962c2f21af51aced33dd0dccbdb6332f28829daded486b" "$JAKH_FORM_TOOLS/scripts/demo_supporting_examples.py" \
       "164371480a1f585ae3b2ae360cc7b1e94006d6ac7ed504c0e1ae603ac282ad01" "$JAKH_FORM_TOOLS/scripts/expand_sales_demo.py" \
-      "bf5d740a842747220b1fff1afca141aa273c3b46c9c4d3dfd4849ec3796a0a64" "$JAKH_FORM_TOOLS/scripts/extend_demo_readiness.py" \
+      "6fc04be6e13c7b849101d981a9c783d388ea6955498fd57266ca118e129129cf" "$JAKH_FORM_TOOLS/scripts/extend_demo_readiness.py" \
       "a42ecd59e0ec274c4457bd0ddf11aa4cd4f1e6af2bc1744dc4ce571801d8e513" "$JAKH_FORM_TOOLS/scripts/native_recovery_drill.py" \
       "04342cee329e8afb2c4c46c895df73434681b383036954aa5e69bda190d78aa1" "$JAKH_FORM_TOOLS/scripts/native_staging.py" \
       "d6a77bd19e20a9aef5ff931595e2564e5617f1d26cdbfc9622eb91e3841ee92d" "$JAKH_FORM_TOOLS/scripts/runtime_config.py" \
@@ -145,7 +147,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "6aca4e14ed52a5a33c3862963c2822de5579519defe7a3121adb24a7fe248fce" "$JAKH_FORM_TOOLS/scripts/uae_calendar.py" \
       "6f6493f2b4d605db6e9f73739296555d9a2cdffd8aa9915b983bbc715237c277" "$JAKH_FORM_TOOLS/scripts/verify_browser_bindings.py" \
       "f899441bc6a18514ff5b7b0bfaad93fc3e48d17ab136e22bf34fb2ca20cb7e0e" "$JAKH_FORM_TOOLS/scripts/verify_combined_product.py" \
-      "67dea7ae4558b06d3a4b4ed5044d6eacf8c1ab1663bf43225ec2a86dff30079f" "$JAKH_FORM_TOOLS/scripts/verify_demo_readiness.py" \
+      "22cbe3e2bceb71e25a94dbd757fd24fce5a19eab692d32b570e63d043f26b210" "$JAKH_FORM_TOOLS/scripts/verify_demo_readiness.py" \
       "4338d038bcf358360feda5bca9ffac5c79755101b3803fa661798a18825a5c7b" "$JAKH_FORM_TOOLS/scripts/verify_interior_forms.py" \
       "ef7a0c46dcb56b16b48144edf7056072b4e38291b468de7ebfb6f553eb5e9c00" "$JAKH_FORM_TOOLS/scripts/verify_material_lifecycle_forms.py" \
       | sha256sum --check -

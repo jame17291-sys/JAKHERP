@@ -71,7 +71,7 @@ print(json.dumps({'parent':r.B.I.M.PARENT_APP,'image':r.B.I.M.PARENT_IMAGE,'sour
             compile(code,'<fresh customer acceptance>','exec')
             self.assertIn('generated_placeholder_records_disabled=True',code)
             self.assertIn("get_view(view_type=kind)",code)
-        self.assertEqual(len(release.PHASES),6)
+        self.assertEqual(len(release.PHASES),7)
         self.assertIn('run_operations',release.PHASES)
 
     def test_customer_probe_refuses_nonisolated_or_wrong_attempt(self):

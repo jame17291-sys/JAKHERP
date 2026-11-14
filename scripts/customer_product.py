@@ -45,7 +45,7 @@ COMPANY_SETTINGS = {
 # Infrastructure users/companies, countries, currencies, roles, sequences, workflow
 # and report templates are required reference data, not fictitious business facts.
 EMPTY_BUSINESS_MODELS = (
-    'crm.lead', 'sale.order', 'purchase.order', 'account.move', 'account.payment',
+    'rating.rating', 'gamification.goal', 'crm.lead', 'sale.order', 'purchase.order', 'account.move', 'account.payment',
     'project.project', 'project.task', 'hr.employee', 'hr.leave', 'hr.attendance',
     'hr.expense', 'account.analytic.line', 'stock.quant', 'stock.move', 'stock.lot', 'maintenance.equipment', 'fleet.vehicle',
     'jakh.estimate', 'jakh.project.contract', 'jakh.wbs', 'jakh.payment.certificate',
@@ -63,7 +63,7 @@ DEMO_PARAMETERS = (
     'jakh.sales_demo.showcase.v1',
     'jakh.sales_demo.feature_profile.v2', 'jakh.sales_demo.readiness.v2',
     'jakh.sales_demo.portal_walkthrough.v1', 'jakh.sales_demo.presentation_examples.v1',
-    'jakh.sales_demo.supporting_examples.v1', 'jakh.sales_demo.finance_examples.v1', 'jakh.sales_demo.operational_examples.v1',
+    'jakh.sales_demo.supporting_examples.v1', 'jakh.sales_demo.finance_examples.v1', 'jakh.sales_demo.operational_examples.v1', 'jakh.sales_demo.review_examples.v1',
 )
 
 

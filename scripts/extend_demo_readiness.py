@@ -20,6 +20,7 @@ PRESENTATION_KEY = 'jakh.sales_demo.presentation_examples.v1'
 SUPPORT_KEY = 'jakh.sales_demo.supporting_examples.v1'
 FINANCE_KEY = 'jakh.sales_demo.finance_examples.v1'
 OPERATIONS_KEY = 'jakh.sales_demo.operational_examples.v1'
+REVIEW_KEY = 'jakh.sales_demo.review_examples.v1'
 
 
 def require_demo(env):
@@ -129,3 +130,9 @@ def run_operations(env, *, commit=False):
     from demo_operational_examples import create
     return _run_followup(env, key=OPERATIONS_KEY, prerequisite=FINANCE_KEY,
                          stage='demo-operational-examples', create=create, commit=commit)
+
+
+def run_reviews(env, *, commit=False):
+    from demo_review_examples import create
+    return _run_followup(env, key=REVIEW_KEY, prerequisite=OPERATIONS_KEY,
+                         stage='demo-review-examples', create=create, commit=commit)

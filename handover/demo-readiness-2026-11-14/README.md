@@ -53,9 +53,9 @@ existing public demo. Native role/approval/evidence/financial controls remain.
 
 - Presenter-owned opportunities, quotation and follow-up tasks, a dependency-linked
   project template, native credit notes and an assessed training completion passed.
-- All six saved phases replayed in a READ ONLY transaction: 127 record groups,
-  64 models, zero added rows and unchanged financial hashes.
-- Latest read-only menu audit: 371 populated, 39 empty, 25 wizard/configuration,
+- All seven saved phases replayed in a READ ONLY transaction: 137 record groups,
+  68 models, zero added rows and unchanged financial hashes.
+- Latest read-only menu audit: 377 populated, 33 empty, 25 wizard/configuration,
   two non-record pages and zero evaluation failures. Personal queues, date filters
   and integration monitoring cannot be certified by raw counts alone.
 - Browser checks covered material plan tabs, receipt hold, installation history,
@@ -81,31 +81,45 @@ existing public demo. Native role/approval/evidence/financial controls remain.
   computed body direction `rtl` were verified after rebuilding generated assets
   with the native RTL compiler. Customer records/attachments were not cache data.
 
-## Still required — do not deploy this branch yet
+## Local candidate and remaining host acceptance
 
-1. Fill remaining genuine business gaps and improve fictional source documents.
-   Never fabricate system logs, provider sessions, production acceptance, real
-   payroll feeds, recording consent or live OAuth grants. Some screens are scoped
-   personal queues: show the appropriate demo persona instead of inventing work.
-   Native customer returns, timesheet labour charging, draft WIP policy and employment
-   templates are now present. Assessed salvage and some gamification/feedback
-   examples remain; presenter report inbox and pending HR queues are role-scoped.
-2. English/Arabic consultant/supplier walkthroughs and external isolation checks
-   passed locally; repeat against the deployed image after rollout.
-3. Fresh full-product local parity passed: lean native runtime inventory 160, all
-   thirteen maintained addons, fifteen feature flags and three company settings.
-   All 43 guarded business models empty at enrollment. Native Arabic Data Centre
-   shows 10 Excel, 4 specialist, 74 guided and 82 controlled datasets. This is local
-   acceptance; selected-host-image initialization and restore are still required.
-4. R30 controller/transport is prepared and locally tested, pinned to the exact
-   R29 image above. It carries hashed offline tools, keeps inherited preservation,
-   PDF, timing and backup/reset gates, and adds a full-inventory empty-customer
-   initialization plus matched dump/filestore restore inside the network-isolated
-   rehearsal before demo enrichment. Docker execution remains unaccepted until
-   selected-host rehearsal; do not issue old rollout commands.
-5. Run complete native/portable/frontend checks, review the exact archive, then
-   publish the accepted source and owner-run rollout command. Preserve live
-   customizations, records, website/OPS, PDF services, rollback and backup/reset.
+All seven additive phases are rehearsed locally, with read-only replay and no
+changes to original financial facts. The last phase adds an evidence-backed
+assessed return awaiting independent Finance, a learning challenge based on native
+reviewed completions, and explicitly fictional project feedback. The owner enables
+the salvage policy only on the marked demo; a customer chooses its financial policy
+during implementation. There is no salvage approval, stock receipt or recovery
+credit on this pending example. No existing accounts/scopes are changed.
+
+The challenge explicitly sets `user_domain=False`: the native default otherwise
+selects all internal users, including users of another company. Failed local
+attempts rolled back; the final scenario uses only the named retained participant
+and keeps the normal company rule. No new learning account was retained.
+
+The 33 remaining empty views are administrative/provider configuration or real
+integration/monitoring records, plus role/date-scoped attendance, allocation and
+report-inbox queues. Do not invent SMTP servers, bank/payment providers, blacklist
+entries, profiler/privacy logs, call recordings/consent, OAuth grants, AI output or
+public dashboard shares to inflate coverage. Use the proper persona and native
+filters for personal work queues. See `menu-coverage.json` for the exact inventory.
+
+The current source passed 944 native tests across all thirteen addons, 839 portable
+checks with actual RTL compilation, and twenty frontend scripts. Later changes only
+extend offline fixtures/guards and transport; re-run portable packaging checks on
+the final archive. English/Arabic clean-customer projects now visibly show zero
+records, with no generated preview cards. Both corrected-runtime customer parity
+and a second fresh full-160-module enrollment passed without sample seeds.
+
+The R30 controller/transport is pinned to owner-confirmed R29. It retains original
+record/menu preservation, PDF, timing and backup/reset gates. Before live cutover
+it initializes the complete selected runtime without demo data and verifies a
+matched database/filestore restore inside its network-isolated rehearsal. Local
+Mac source acceptance is not selected-host Docker acceptance; that gate must pass
+on the owner-run host. Do not rerun an older rollout or run overlapping jobs.
+
+After a successful receipt: verify hosted English/Arabic screens, supplier and
+consultant isolation, golden-reset examples and actual UI/browser behavior. A
+compilation/binding count is never evidence that every business button was clicked.
 
 Private logs and database state are under ignored `work/`; never put them in Git.
 No credentials or original-laptop state are needed to recreate source/tools from
@@ -121,7 +135,7 @@ Exact owner-confirmed R29 image: `sha256:72220e724abf8d455a3386cf2f814a6d6cdb650
   fonts are embedded for portable rendering. Six one-page PDFs were text-checked,
   rendered with Poppler and visually inspected. Approval identities and dates are
   native records; PDF text does not grant an approval or certify a real test/bank.
-- The six already-saved local phases remain immutable. New PDF-generation source
+- The seven already-saved local phases remain immutable. New PDF-generation source
   is for a first run on the accepted R29 parent; older saved local attachments
   were not overwritten to make screenshots look newer.
 - Local native tests: 942 complete-suite tests, then 58 portal regressions; twenty
@@ -130,7 +144,7 @@ Exact owner-confirmed R29 image: `sha256:72220e724abf8d455a3386cf2f814a6d6cdb650
 - Source branch: `work/demo-readiness-2026-11-14`. Main remains accepted R29. Clone
   the repository and switch to this branch to resume this WIP on another device.
 - Files under ignored `work/` contain private local rehearsal state and are not
-  release inputs. `scripts/demo_evidence.py` and the six phase helpers recreate
+  release inputs. `scripts/demo_evidence.py` and the seven phase helpers recreate
   the sample records only on an explicitly marked demo, never a customer database.
 
 ## Empty-view browser defect found after database parity checks
@@ -143,4 +157,13 @@ This applies to both demo and customer queries; no records or access rules chang
 A normal-owner English/Arabic regression covers projects, tasks, CRM and invoices.
 The next-host fresh-customer probe checks this behavior explicitly. The first test
 fixture named a nonexistent platform-owner preset; corrected to a normal owner
-created by the native test helper, then passed. Full suite/browser rerun pending.
+created by the native test helper. The full 944-test suite and actual Arabic/English
+browser rechecks passed with the corrected source.
+
+Final clean runtime parity manifest: `14185f7cd5f38720ef63d0bdead73cd7371538bcd12cbd7d35eda92a31fe108b`
+(local source build, not a hosted image digest). Frozen R29 transport inputs are
+byte-checked against commit `9f571e7ec0cbecdcdff913309d14bc224881892e`; old
+recipes stay immutable when new core initializers change. Both English and Arabic are installed in the corrected clean customer; the
+selected-host fresh-customer probe now explicitly verifies active languages.
+Source CI includes the
+pinned PDF dependencies used by the readable fictional evidence tests.

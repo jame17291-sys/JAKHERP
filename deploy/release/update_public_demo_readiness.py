@@ -23,7 +23,7 @@ TOOL_FILES = (
     'scripts/customer_product.py', 'scripts/complete_demo_showcase.py',
     'scripts/expand_sales_demo.py', 'scripts/extend_demo_readiness.py',
     'scripts/demo_feature_profile.py', 'scripts/demo_material_walkthrough.py',
-    'scripts/demo_evidence.py', 'scripts/demo_operational_examples.py',
+    'scripts/demo_evidence.py', 'scripts/demo_operational_examples.py', 'scripts/demo_review_examples.py',
     'scripts/demo_portal_walkthrough.py', 'scripts/demo_presentation_examples.py',
     'scripts/demo_supporting_examples.py', 'scripts/demo_finance_examples.py',
     'scripts/audit_demo_readiness.py', 'scripts/verify_demo_readiness.py',
@@ -31,7 +31,7 @@ TOOL_FILES = (
     'scripts/seed_sales_demo_field.py', 'scripts/uae_calendar.py',
     'scripts/native_staging.py', 'scripts/native_recovery_drill.py', 'scripts/runtime_config.py',
 )
-PHASES = ('run', 'run_portals', 'run_presentations', 'run_supporting', 'run_finance', 'run_operations')
+PHASES = ('run', 'run_portals', 'run_presentations', 'run_supporting', 'run_finance', 'run_operations', 'run_reviews')
 
 
 def tool_verification_code():
@@ -70,6 +70,8 @@ env.cr.commit()
         code += "inventory=verify_release_inventory(env,runtime='/opt/jakh-runtime')\n"
     code += '''
 assert owner.login=='acceptance-probe@example.invalid'
+languages=sorted(code for code,name in env['res.lang'].get_installed())
+assert languages==['ar_001','en_US']
 assert all(env['ir.config_parameter'].sudo().get_str(k) in (None,False,'','False','false','0') for k in DEMO_PARAMETERS)
 groups=env.ref('base.group_user').all_implied_ids
 assert all(env.ref(key) in groups for key in FEATURE_GROUPS)
@@ -86,7 +88,7 @@ for lang in ('en_US','ar_001'):
         for kind in ('kanban','list'):
             arch=etree.fromstring(scoped[model].get_view(view_type=kind)['arch'])
             assert not arch.xpath('//*[@sample and @sample != \"0\" and @sample != \"false\"]')
-inventory.update(generated_placeholder_records_disabled=True,feature_flags=len(FEATURE_GROUPS),company_settings=len(COMPANY_SETTINGS),
+inventory.update(languages=languages,generated_placeholder_records_disabled=True,feature_flags=len(FEATURE_GROUPS),company_settings=len(COMPANY_SETTINGS),
                  demo_markers_absent=True,normal_owner_bilingual_forms=True,business_records_seeded=False)
 print('CUSTOMER_PROBE_JSON:'+json.dumps(inventory,sort_keys=True))
 env.cr.rollback()
