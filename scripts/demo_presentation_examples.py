@@ -6,6 +6,48 @@ from odoo.exceptions import UserError
 from demo_evidence import evidence_pdf
 
 
+def training_reviewer(coverage, project):
+    """Prepare a new, project-scoped demo reviewer; never regrant old personas."""
+    env, save = coverage.env, coverage.save
+    login = 'fictional.glazing.training-reviewer@example.invalid'
+    if env['res.users'].with_context(active_test=False).search_count([('login', '=', login)]):
+        raise UserError('The reserved training reviewer exists without saved preparation; review instead of changing access.')
+    preset = env['jakh.access.preset'].search([('code', '=', 'quality_hse')])
+    if len(preset) != 1 or not preset.available:
+        raise UserError('A reviewed Quality/HSE designation is required for the new demonstration training reviewer.')
+    setup = env['jakh.access.setup'].create({
+        'name': 'Fictional glazing training reviewer', 'login': login, 'email': False,
+        'designation': 'Fictional project induction reviewer', 'preset_id': preset.id,
+        'lang': 'en_US', 'company_id': env.company.id, 'company_ids': [Command.set(env.company.ids)],
+        'project_scope': 'assigned', 'project_ids': [Command.set(project.ids)],
+        'extra_group_ids': [Command.set(env.ref('jakh_resources.group_training_manager').ids)],
+        'reason': 'Explicit fictional project training example; preserve every existing account and access review.'})
+    setup.action_preview(); setup.action_apply()
+    reviewer = save('presentation_training_reviewer', setup.target_user_id)
+    if (not reviewer.active or reviewer.share or reviewer.company_ids != env.company
+            or not reviewer.jakh_access_managed or reviewer.jakh_project_scope != 'assigned'
+            or reviewer.jakh_allowed_project_ids != project
+            or not reviewer.has_group('jakh_resources.group_training_manager')
+            or not reviewer.has_group('survey.group_survey_user')
+            or reviewer.has_group('base.group_system')
+            or reviewer.has_group('jakh_core.group_platform_owner')):
+        raise UserError('The new training reviewer must retain the reviewed project-only business scope.')
+    return env(user=reviewer.id)
+
+
+def presenter_employee(coverage):
+    """Create a missing employee only in the marked demo company; never reset HR."""
+    env, save = coverage.env, coverage.save
+    employees = coverage.actor('hr_manager')['hr.employee'].with_context(active_test=False)
+    employee = employees.search([('company_id', '=', env.company.id), ('user_id', '=', env.uid)])
+    if employee:
+        if len(employee) != 1 or not employee.active:
+            raise UserError('An existing presenter employee requires review; do not reactivate or replace it.')
+        return save('presenter_employee', employee)
+    return save('presenter_employee', employees.create({
+        'name': 'Fictional demonstration presenter', 'company_id': env.company.id, 'user_id': env.uid}))
+
+
 def create(coverage, material_records):
     env, save = coverage.env, coverage.save
     def material(key):
@@ -76,7 +118,7 @@ def create(coverage, material_records):
         credit = save('presentation_credit_' + kind, reversal.new_move_ids)
         credit.action_post()
     # A scored, invitation-only assessment uses the normal learner attempt.
-    quality = coverage.actor('quality_hse')
+    quality = training_reviewer(coverage, project)
     survey = save('presentation_assessment', quality['survey.survey'].create({'title': 'Glazing traceability — fictional induction assessment',
         'jakh_company_id': env.company.id, 'access_mode': 'token', 'users_login_required': True,
         'scoring_type': 'scoring_with_answers', 'scoring_success_min': 80}))
@@ -95,7 +137,7 @@ def create(coverage, material_records):
         raise UserError('The retained fictional project-manager employee is required.')
     assignment = save('presentation_training_completion', quality['jakh.training.assignment'].create({
         'course_id': course.id, 'employee_id': employee.id, 'project_id': project.id, 'due_date': today+timedelta(days=7),
-        'note': 'Fictional assessed induction, reviewed by the separate Quality/HSE manager.'}))
+        'note': 'Fictional assessed induction, reviewed by the separate project-scoped training reviewer.'}))
     learner = coverage.people['project_manager']
     action = assignment.with_user(learner).action_start_assessment()
     answer = save('presentation_assessment_answer', assignment.answer_id)

@@ -135,8 +135,8 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "87afb0983cea4fef6c464fda0ac8ebcebd1b5c946f813404b19063b5709c7688" "$JAKH_FORM_TOOLS/scripts/demo_operational_examples.py" \
       "8826ba31d94e28ca0c4d8d259f42017a8d23763232a3d809c516b420f9dfb582" "$JAKH_FORM_TOOLS/scripts/demo_review_examples.py" \
       "2a2813bee63b405c658c6003716659aee913295f4ea213862d8890a1d1ea1eaa" "$JAKH_FORM_TOOLS/scripts/demo_portal_walkthrough.py" \
-      "4d81eb502ab307ce7090a55dcbf66f2c7bc55a8d9c96316c142b26a83fb16b99" "$JAKH_FORM_TOOLS/scripts/demo_presentation_examples.py" \
-      "35bb75bb5d0c78f261962c2f21af51aced33dd0dccbdb6332f28829daded486b" "$JAKH_FORM_TOOLS/scripts/demo_supporting_examples.py" \
+      "8b5598e352fd40b2a365e74cb9dc9dc533d786f89698389befbd84e725becd2e" "$JAKH_FORM_TOOLS/scripts/demo_presentation_examples.py" \
+      "3214034b96435fa3528d3bc2f517c696cf84d10f81cdea90369c267b0005651b" "$JAKH_FORM_TOOLS/scripts/demo_supporting_examples.py" \
       "164371480a1f585ae3b2ae360cc7b1e94006d6ac7ed504c0e1ae603ac282ad01" "$JAKH_FORM_TOOLS/scripts/expand_sales_demo.py" \
       "6fc04be6e13c7b849101d981a9c783d388ea6955498fd57266ca118e129129cf" "$JAKH_FORM_TOOLS/scripts/extend_demo_readiness.py" \
       "a42ecd59e0ec274c4457bd0ddf11aa4cd4f1e6af2bc1744dc4ce571801d8e513" "$JAKH_FORM_TOOLS/scripts/native_recovery_drill.py" \

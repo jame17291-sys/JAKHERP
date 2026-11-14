@@ -2,15 +2,14 @@
 from datetime import datetime, time, timedelta
 from odoo import Command, fields
 from odoo.exceptions import UserError
+from demo_presentation_examples import presenter_employee
 
 
 def create(coverage, presentation_records):
     env, save = coverage.env, coverage.save
     today = fields.Date.today()
     hr = coverage.actor('hr_manager')
-    employee = hr['hr.employee'].search([('company_id', '=', env.company.id), ('user_id', '=', env.uid)], limit=1)
-    if not employee:
-        raise UserError('The retained fictional presenter employee is required.')
+    employee = presenter_employee(coverage)
     annual = hr['hr.work.entry.type'].search([('code', '=', '016.00')], limit=1)
     if not annual:
         raise UserError('The installed annual-leave type is required.')
@@ -57,7 +56,11 @@ def create(coverage, presentation_records):
     course_type = save('training_resume_type', hr['hr.resume.line.type'].create({
         'name': 'Fictional assessed site training', 'is_course': True}))
     row = presentation_records['presentation_training_completion']
-    assignment = coverage.actor('quality_hse')[row['model']].browse(row['ids'])
+    reviewer_row = presentation_records['presentation_training_reviewer']
+    reviewer = env['res.users'].browse(reviewer_row['ids']).exists()
+    if len(reviewer) != 1 or not reviewer.active:
+        raise UserError('The saved demonstration training reviewer requires review.')
+    assignment = env(user=reviewer.id)[row['model']].browse(row['ids'])
     save('completed_training_resume', hr['hr.resume.line'].create({'name': assignment.course_id.name,
         'employee_id': assignment.employee_id.id, 'line_type_id': course_type.id,
         'date_start': today, 'date_end': today,

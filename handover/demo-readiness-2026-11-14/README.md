@@ -270,3 +270,47 @@ returned, never names, IDs, login identities or financial records. Five diagnost
 regressions passed; the query also passed against the marked local demo. This
 addresses the fixture difference explicitly rather than assuming local demo
 prerequisites also exist on the host. Do not retry until the saved error is known.
+
+### Hosted presentation failure confirmed; legacy grants remain unchanged
+
+The saved host traceback is an `AccessError` creating `survey.survey` as the
+retained Quality/HSE persona. The host's older reviewed grants do not include the
+current training/survey capability; reapplying its designation would change that
+existing account and is deliberately not done. The same diagnostic confirmed
+project-manager employee, annual-leave type, store and purchase account exist,
+but no active employee is linked to the presenter in the demo company. Exact R29
+is still running; no public services changed.
+
+The presentation phase now creates a separate fictional training reviewer using
+Manage Employee Access preview/apply, the reviewed Quality/HSE designation and
+explicit Training Manager addition. Its company and selected-project scope are
+verified; system administration and platform ownership are refused. Existing or
+revoked users at the reserved new login are not reused. The supporting phase uses
+that saved reviewer for the reviewed completion record. No existing person's
+permissions, password, company access or project scope are altered.
+
+The missing presenter employee is created through the normal HR persona only in
+the marked demo company, linked to the presenter user. Existing active records
+are preserved; inactive/ambiguous employee records fail closed. No employment
+contract, payroll data or statutory qualification is invented by this helper.
+Customer initialization does not invoke any of this demo preparation.
+
+Native rollback-only validation executed the complete presentation and supporting
+flows with a newly reviewed project-scoped trainer and missing presenter employee.
+It checked survey/assessment/completion, HR/leave/attendance/supporting examples,
+unchanged existing users/groups/companies, no queued mail, unchanged original
+financial facts and inactive-employee refusal. All test changes were rolled back.
+The already-populated local fixture's unique journal-group name was temporarily
+isolated in the test transaction so it could execute the creation path again;
+production replay still uses saved-phase markers and never overwrites that group.
+Five portable regressions cover reviewed new-user scope, reserved-login refusal,
+privileged-user refusal, missing employee creation and retained/inactive employee
+behavior. The first mock assertion expected a bare relational command instead of
+the native command list; corrected the test expectation, not the implementation.
+
+Final correction checks: all 855 portable tests passed, including actual native
+RTL, with no skips. Read-only replay of all seven saved local phases again created
+zero rows, verified 137 saved record groups across 68 models and preserved original
+financial hashes. These source/native-local checks are not a live R30 receipt.
+The selected-host isolated rehearsal, all subsequent phases, preservation, PDFs,
+timing and backup/restore gates remain mandatory before cutover.
