@@ -1,11 +1,14 @@
-"""R32: menu search app icons on the exact accepted R31.
+"""R32: menu search app icons and JAKH module icons on the exact accepted R31.
 
-Overlays only the jakh_core manifest and three shared backend web assets. The R31
-controller is reused unchanged: its idempotent demo replay, isolated fresh-customer
-probe, original-data/menu/Studio preservation, PDF, timing, backup/reset restore and
-rollback gates all remain. Replays must find every example already present; nothing
-is reseeded, regranted or re-approved. The compiled backend bundle must carry the
-new icon script and styles in both LTR and RTL. R31 stays the rollback parent.
+Overlays the jakh_core manifest, three shared backend web assets and one new
+module icon per JAKH addon, which replaces Odoo's generic cube in the activity
+menu, inbox notifications and Apps list. The R31 controller is reused unchanged:
+its idempotent demo replay, isolated fresh-customer probe, original-data/menu/Studio
+preservation, PDF, timing, backup/reset restore and rollback gates all remain.
+Replays must find every example already present; nothing is reseeded, regranted or
+re-approved. The compiled backend bundle must carry the new icon script and styles
+in both LTR and RTL, and every JAKH module must resolve to its own icon. R31 stays
+the rollback parent.
 """
 import json
 import re
@@ -23,8 +26,14 @@ PARENT_SOURCE = 'e3c4cbba0c82590fe5ca55d1d5be676aa75cc938'
 PARENT_DIRECTORY = 'public-r31-live-ac172f816a9a'
 PARENT_RELEASE = 'jakh-demo-20261114-r31'
 VERSION_CHANGES = {'jakh_core': '20.0.2.30.1'}
-FILES = ('addons/jakh_core/__manifest__.py', 'addons/jakh_core/static/src/home.js',
-         'addons/jakh_core/static/src/home.scss', 'addons/jakh_core/static/src/navigation.js')
+ASSET_FILES = ('addons/jakh_core/__manifest__.py', 'addons/jakh_core/static/src/home.js',
+               'addons/jakh_core/static/src/home.scss', 'addons/jakh_core/static/src/navigation.js')
+# New runtime files, rendered by scripts/build_module_icons.py from the native font.
+MODULE_ICON_FILES = tuple('addons/%s/static/description/icon.png' % name for name in (
+    'jakh_ai', 'jakh_assurance', 'jakh_branding', 'jakh_core', 'jakh_designer', 'jakh_estimate',
+    'jakh_mcp', 'jakh_meeting', 'jakh_migration', 'jakh_operations', 'jakh_portal', 'jakh_resources',
+    'jakh_workflow'))
+FILES = ASSET_FILES + MODULE_ICON_FILES
 FINAL_MARKER = "print('ERP_REVIEW_JSON:'"
 SEARCH_ICON_CHECK = r'''
 # R32: the compiled backend bundle carries the menu search icons in both directions.
@@ -38,6 +47,15 @@ for rtl in (False,True):
 javascript=qweb._get_asset_bundle('web.assets_web',css=False).js().raw.decode()
 assert 'withAppIcons' in javascript and 'jakh-command-app' in javascript, 'Menu search icon script missing from the compiled bundle'
 search_icons['javascript']=True
+# Every installed JAKH addon resolves to its own icon, not the generic base cube,
+# and the upgrade refreshed the module list the Apps page reads.
+from jakh_erp.modules.module import get_module_icon
+installed=env['ir.module.module'].search([('name','=like','jakh\\_%'),('state','=','installed')])
+module_icons={m.name:get_module_icon(m.name) for m in installed}
+assert len(module_icons)>=10, 'Installed JAKH addons expected'
+assert all(icon=='/%s/static/description/icon.png' % name for name,icon in module_icons.items()), 'JAKH module icon missing'
+assert all(m.icon==module_icons[m.name] for m in installed), 'Module list icons were not refreshed'
+search_icons['module_icons']=len(module_icons)
 env.cr.rollback()
 print('ERP_REVIEW_JSON:'+json.dumps({'interior':result,'browser_bindings':browser_binding_result,'search_icons':search_icons},sort_keys=True))
 '''
@@ -67,7 +85,7 @@ def configure():
     M.ACCEPTANCE = M.ACCEPTANCE.replace(FINAL_MARKER, "print('R31_ACCEPTANCE_JSON:'") + SEARCH_ICON_CHECK
     M.configure()
     U.select_parent = select_parent
-    U.ADDED_FILES = ()
+    U.ADDED_FILES = MODULE_ICON_FILES
     U.APP, U.RELEASE = 'jakh-demo-r32-live', 'jakh-demo-20261114-r32'
     U.RELEASE_DIR_PREFIX, U.CONTROL_ARCHIVE = 'public-r32-live-', 'r32-control.tar.gz'
     U.__doc__ = __doc__
