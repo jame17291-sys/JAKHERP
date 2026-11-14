@@ -43,6 +43,13 @@ still applies. Older successful recovery/history archives and remaining VM
 artifacts still need review. Overall storage minimization remains incomplete.
 [Verified result](handover/server-cleanup-2026-11-14/failed-export-live-result.json).
 
+Next scoped cleanup is prepared, **not executed**: 49 superseded recovery and
+receipt-verified obsolete history exports (8.26 GB), preserving R32/R31/PDF,
+original historical datasets and all operational backups. Read the
+[cleanup handover](handover/server-cleanup-2026-11-14/README.md#superseded-export-retirement-prepared--15-november).
+Do not overlap it with R33 deployment.
+
+
 Standing owner storage requirement: keep cloud storage minimal even with spare
 capacity. Retired rehearsal archives are temporary safety copies, not permanent
 assets. Follow the [priority and retention boundaries](handover/server-cleanup-2026-11-14/README.md#owner-storage-priority--standing-instruction);

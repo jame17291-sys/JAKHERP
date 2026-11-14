@@ -216,3 +216,39 @@ cleanup, lifecycle shortening or deletion of customer/original recovery material
 R33 preparation is concurrent work; do not assume it is deployed, and do not
 overlap future destructive cleanup with its rollout. Global minimization is
 still incomplete.
+
+## Superseded export retirement prepared — 15 November
+
+[Owner history inventory](history-inventory.json) reconciles to 27 release-history
+objects (1,814,749,027 bytes) and 68 historical objects (1,216,280,087 bytes).
+Top-level prefixes identify the earlier "other" usage as CRM, OPS and demo-golden;
+those are protected operational recovery categories, not disposable unknown data.
+The October historical database/filestore pairs and original/private R19 recovery
+remain protected pending proof of redundancy; old names alone do not establish it.
+
+`deploy/cleanup/retire_superseded_exports_r32.py` defaults to read-only; `--apply`
+targets **49 exact files / 8,256,817,607 bytes**: 30 runtime and before/preflight
+checkpoint exports from superseded R23, R24, R25, R28, R29 and R30 successful
+releases, plus 19 obsolete maintenance/website exports. It retains all receipt
+and control objects, R32 and immediate R31 recovery, R19 PDF runtime, daily/golden,
+CRM, OPS, historical datasets, and the original R19 recovery exports.
+
+The R19 cleanup source establishes the maintenance/website directories were
+previously unreferenced and retired, rather than live website or ERP folders.
+Before any deletion, the tool must read the exact existing private cleanup receipt
+and find all 19 archive names/sizes, SHA-256 values and cloud-readback verification
+in its `archived_folders`. Missing or differing evidence stops the entire phase.
+The six superseded release receipts must also match their known sources/images
+and successful backup/restore gates. Current/rollback protected objects and bucket
+policies use the same generation checks as the completed failed-export phase.
+Deletion is generation-conditional; absent targets are safe replay. There are no
+bucket changes, VM actions, wildcard deletions, latest/current release removals,
+or claims of immediate permanent erasure. Do not overlap with R33 deployment.
+
+The phase has not run. If no other storage changes occur, its expected remaining
+live bucket is **9,082,515,734 bytes**. This is a projection, not measured usage;
+soft-deleted versions remain for seven days. Further reduction of the retained
+original/historical or operational backups needs dependency/retention evidence.
+Eight additional focused tests passed (37 retirement tests total), using mocked
+cloud operations. Tests cover dry-run, exact target scope, generation conditions,
+changed recovery proof, safe replay and mandatory history-receipt evidence.
