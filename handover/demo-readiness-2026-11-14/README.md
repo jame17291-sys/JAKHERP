@@ -314,3 +314,22 @@ zero rows, verified 137 saved record groups across 68 models and preserved origi
 financial hashes. These source/native-local checks are not a live R30 receipt.
 The selected-host isolated rehearsal, all subsequent phases, preservation, PDFs,
 timing and backup/restore gates remain mandatory before cutover.
+
+### Fourth selected-host attempt — operations rehearsal stopped
+
+Owner-run `jakh-demo-readiness-20261114T104016.service`, source
+`8b845fa888dc5222f65533358b309f7fbff3dd97`, progressed through presentation,
+supporting and finance phases, then failed in `run_operations`, before cutover.
+Exact folder `public-r30-live-05deb0c32637`; saved diagnostic
+`operation-ebb45aee4bba40debe51263105963b2b.private.log`. Wrapper reports
+`public_stop_started=false`; the exact R29 running state must be confirmed by the
+repinned read-only reader. Do not infer the native root cause from wrapper frames.
+
+The reader also reports only directory/image presence and available bytes, in
+addition to the existing redacted traceback, parent status and prerequisite
+booleans. Repeated failed rehearsals retain data for investigation. Before another
+full release, inspect this exact failure and assess using a separate disposable
+copy of its saved sandbox for remaining-phase validation. Never start or mutate
+the retained sandbox in place, mount live volumes, weaken cutover guards or skip
+the final fresh-customer/preservation/backup gates. Five diagnostic regressions
+pass; no runtime change or deployment retry is part of this diagnostic commit.

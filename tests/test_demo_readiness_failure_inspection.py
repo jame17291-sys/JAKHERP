@@ -7,8 +7,8 @@ m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 
 class ReadinessFailure(unittest.TestCase):
     def test_exact_attempt_and_parent_are_pinned(self):
-        self.assertEqual(m.FOLDER,'public-r30-live-5caaab3d37a2')
-        self.assertEqual(m.SOURCE,'d99e50edfa85c91a685358ac3c75e8150fb27d1d')
+        self.assertEqual(m.FOLDER,'public-r30-live-05deb0c32637')
+        self.assertEqual(m.SOURCE,'8b845fa888dc5222f65533358b309f7fbff3dd97')
         self.assertIn("('jakh-demo-r29-live',)",Path(m.__file__).read_text())
 
     def test_chained_native_metadata_failure_retains_technical_root_cause(self):

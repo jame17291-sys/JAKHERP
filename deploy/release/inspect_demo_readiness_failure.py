@@ -1,4 +1,4 @@
-"""Read the exact R30 presentation-example rehearsal failure; do not retry maintenance."""
+"""Read the exact R30 operations-example rehearsal failure; do not retry maintenance."""
 import json
 import configparser
 import os
@@ -6,13 +6,17 @@ from pathlib import Path
 import pwd
 import re
 import socket
+import shutil
 import subprocess
 
-FOLDER = 'public-r30-live-5caaab3d37a2'
-LOG = 'operation-479f7bb0c4544ca7a0368100743e78d2.private.log'
-SOURCE = 'd99e50edfa85c91a685358ac3c75e8150fb27d1d'
+FOLDER = 'public-r30-live-05deb0c32637'
+LOG = 'operation-ebb45aee4bba40debe51263105963b2b.private.log'
+SOURCE = '8b845fa888dc5222f65533358b309f7fbff3dd97'
 SAFE_MESSAGES = {
     'permission denied for schema public',
+    'The demo charge may include only the newly created project timesheet.',
+    'Measured timesheet source/amount did not reconcile.',
+    'Native stock movements require completed source and return evidence.',
     'The retained fictional project-manager employee is required.',
     'The retained fictional presenter employee is required.',
     'The installed annual-leave type is required.',
@@ -76,6 +80,15 @@ def main():
     if path.is_symlink() or path.stat().st_size > 4_000_000:
         raise RuntimeError('Ordinary bounded diagnostic log required')
     result = summarize(path.read_text(errors='replace'))
+    clone=root/'sandbox'
+    image_check=subprocess.run(['docker','image','inspect',state['image']],capture_output=True,text=True,timeout=30)
+    result['retained_rehearsal']={
+        'postgres_directory_present':(clone/'pg').is_dir(),
+        'application_data_directory_present':(clone/'data').is_dir(),
+        'configuration_present':(clone/'clone.conf').is_file(),
+        'candidate_image_present':image_check.returncode==0,
+        'free_bytes':shutil.disk_usage(root).free,
+    }
     answer = subprocess.run(['docker', 'inspect', state['parent_app']], capture_output=True, text=True, timeout=30)
     if answer.returncode:
         raise RuntimeError('Could not read original parent status')
