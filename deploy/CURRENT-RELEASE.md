@@ -9,11 +9,12 @@ Do not rerun the rollout. Full image ID was not included in the supplied tail.
 Main remains R29 pending deliberate promotion; exhaustive transaction acceptance
 remains incomplete. Earlier release observations below retain their dated context.
 
-## R32 menu search icons — prepared 14 November 2026, not deployed
+## R32 menu search and module icons — prepared 14–15 November 2026, not deployed
 
-Release commit `e3eb49c41696c723445b196ea2a4fc66345f1498` overlays jakh_core
-20.0.2.30.1 (manifest plus three backend web assets) on the exact live R31 and reuses
-the R31 controller and gates, adding a compiled LTR/RTL bundle check. The full R31
+Release commit `bf5b729942782d17a463638bf368b049fae1ce03` (supersedes `e3eb49c`)
+overlays jakh_core 20.0.2.30.1 (manifest plus three backend web assets) and 13 new
+JAKH module icons on the exact live R31. It reuses the R31 controller and gates,
+adding compiled LTR/RTL bundle and module-icon checks. The full R31
 image ID is adopted on the VM only from the verified `sha256:6f5921dc204c` prefix
 and must match the R31 state and receipt. Owner-run command and evidence:
 [R32 handover](../handover/search-icons-r32-2026-11-14/README.md). R31 stays live

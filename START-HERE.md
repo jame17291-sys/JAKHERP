@@ -12,8 +12,10 @@ previously empty report entries passed targeted live browser rechecks. Do not re
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
-**R32 is prepared, not deployed:** distinct app icons in the Ctrl+K menu search
-(jakh_core 20.0.2.30.1, web assets only) on the exact live R31, reusing all R31 gates.
+**R32 is prepared, not deployed:** distinct app icons in the Ctrl+K menu search and
+fresh JAKH module icons instead of Odoo's generic cube (jakh_core 20.0.2.30.1, web
+assets and icons only) on the exact live R31, reusing all R31 gates. Release commit
+`bf5b729942782d17a463638bf368b049fae1ce03`; `e3eb49c` is superseded.
 Read [the R32 handover](handover/search-icons-r32-2026-11-14/README.md) for the
 owner-run Cloud Shell command. Do not overlap it with the offsite retirement.
 

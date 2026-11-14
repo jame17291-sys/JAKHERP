@@ -1,6 +1,7 @@
 {
-  "candidate": "R32 menu search icons pending owner rollout",
-  "release_commit": "e3eb49c41696c723445b196ea2a4fc66345f1498",
+  "candidate": "R32 menu search and module icons pending owner rollout",
+  "release_commit": "bf5b729942782d17a463638bf368b049fae1ce03",
+  "superseded_candidate_commit": "e3eb49c41696c723445b196ea2a4fc66345f1498",
   "feature_commit": "8d65d92",
   "parent": {
     "app": "jakh-demo-r31-live",
@@ -9,33 +10,42 @@
     "image_prefix": "sha256:6f5921dc204c",
     "full_image_id_resolved_on_vm_only": true
   },
-  "overlay_files": [
-    "addons/jakh_core/__manifest__.py",
-    "addons/jakh_core/static/src/home.js",
-    "addons/jakh_core/static/src/home.scss",
-    "addons/jakh_core/static/src/navigation.js"
-  ],
-  "version_changes": {"jakh_core": "20.0.2.30.1"},
-  "portable": {"tests": 891, "failures": 0, "errors": 0, "skips": 0},
+  "overlay": {
+    "changed_files": [
+      "addons/jakh_core/__manifest__.py",
+      "addons/jakh_core/static/src/home.js",
+      "addons/jakh_core/static/src/home.scss",
+      "addons/jakh_core/static/src/navigation.js"
+    ],
+    "new_module_icon_files": 13,
+    "version_changes": {"jakh_core": "20.0.2.30.1"}
+  },
+  "portable": {"tests": 893, "failures": 0, "errors": 0, "skips": 0},
   "frontend_suites": {"suites": 20, "failures": 0},
   "release_tooling": {
     "configure_resolves_r31_parent_and_rollback": true,
     "startup_guard_derived_for_parent_and_r32": true,
-    "transport_files": 75,
+    "transport_files": 88,
     "transport_self_sufficient_in_isolated_tree": true,
-    "r31_transport_files_all_retained": true
+    "r31_transport_files_all_retained": true,
+    "module_icons_match_fresh_native_font_render": true
   },
   "synthetic_local_target": {
     "note": "Existing synthetic staging cluster, not live or retained practice data",
-    "upgrade_to_jakh_core_20_0_2_30_1_errors": 0,
-    "r32_bundle_check": {"css_ltr": true, "css_rtl": true, "javascript": true}
+    "upgrade_all_jakh_modules_errors": 0,
+    "r32_acceptance": {"css_ltr": true, "css_rtl": true, "javascript": true, "module_icons": 13}
   },
-  "local_browser": {
-    "english_app_rows_with_distinct_icons": 16,
-    "arabic_rtl_rows_render": true,
-    "filtered_search_app_row_icon": "manufacturing | Plant & Equipment",
-    "app_row_opens_its_area": true,
-    "temporary_test_user_removed": true
+  "local_browser_audit": {
+    "search_palette_rows": 16,
+    "rows_with_exactly_one_tile_and_glyph": 16,
+    "images_or_background_images_in_palette": 0,
+    "placeholder_url_in_page": false,
+    "mobile_search_menu_and_home_fresh_icons_only": true,
+    "activity_menu_jakh_record_icon": "/jakh_portal/static/description/icon.png",
+    "apps_list_jakh_modules_with_new_icon": 13,
+    "apps_list_generic_icons_for_jakh": 0,
+    "arabic_rtl_search_rows_render": true,
+    "temporary_test_user_and_activity_removed": true
   },
   "not_run": [
     "Native Odoo business test suite (no Python, data or schema change)",
