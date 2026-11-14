@@ -333,3 +333,48 @@ copy of its saved sandbox for remaining-phase validation. Never start or mutate
 the retained sandbox in place, mount live volumes, weaken cutover guards or skip
 the final fresh-customer/preservation/backup gates. Five diagnostic regressions
 pass; no runtime change or deployment retry is part of this diagnostic commit.
+
+### Operations mismatch confirmed; use a saved-copy diagnostic, not another rollout
+
+Owner-run saved-log check confirms `Measured timesheet source/amount did not
+reconcile.` at `demo_operational_examples.py:37`, exact R29 still running and no
+public service changes. Candidate image and sandbox PostgreSQL/data/config are
+retained; available bytes were 8,476,938,240. The reconciliation checks remain
+unchanged. A new rollback-only local execution of both operations and reviews
+passed, preserving original financial facts and queuing no mail; the enriched
+local fixture still does not reproduce the hosted mismatch.
+
+`rehearse_saved_demo_remaining.py` is therefore an explicit private diagnostic,
+not a deployment correction. It validates the exact failed source, image and
+pre-cutover rollback state, running R29 image, ordinary saved paths, absence of
+container references and copy capacity plus 3 GiB headroom. It copies only that
+inactive sandbox's PostgreSQL/data/config into a new private directory, preserves
+numeric file ownership, and uses network-isolated, uniquely labeled temporary
+containers. It verifies the candidate's tool hashes/source before executing the
+two remaining example functions, checks original financial facts and queued mail,
+and rolls back all test writes. On the mismatch it emits only Boolean checks for
+feed count, native hours/rate/currency/amount, selected employee and source links
+visible to Finance versus the owner. No business values, credentials or raw logs
+are printed. It does not create a customer, install modules, cut over, restart
+public services or modify the retained sandbox. Only its own copied sandbox is
+removed after labeled containers are gone and mount references are rechecked;
+the sanitized result remains private in its new directory.
+
+`run_demo_remaining_review.sh` ships the checksum-pinned standalone reader from
+the reviewed commit and launches `jakh-r30-remaining-review-*` as a persistent VM
+systemd job with journal output. If Cloud Shell disconnects, read that job's
+journal; do not launch a duplicate. Selected-host execution is still required;
+Mac has no Docker, and mocked controller checks are not container acceptance.
+The first temporary-directory test used macOS's symlink spelling of /var; its
+fixture now resolves that path, retaining the production symlink refusal.
+
+Saved-review verification: 861 portable tests passed with actual native RTL and
+no skips. Six focused controller tests cover exact-state refusal, live references,
+symlinks, labeled cleanup, process-output redaction, rollback, isolation/hardening
+and launcher checksum/journal behavior. The probe's 16 reconciliation checks were
+also executed against newly created local synthetic timesheet records by injecting
+the known UserError only after the complete operations function succeeded; all
+checks returned Booleans and all changes rolled back. That instrumentation test
+omits container-image verification only in its local source variant; the shipped
+host script retains exact image/tool/source verification. Application container
+hardening and memory limit match the accepted release shell launcher.
