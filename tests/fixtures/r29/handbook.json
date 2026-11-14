@@ -1,0 +1,2609 @@
+{
+  "schema": 1,
+  "reviewed_on": "2026-11-10",
+  "articles": [
+    {
+      "key": "workspace",
+      "title": {
+        "en": "Workspace, navigation and personal work",
+        "ar": "مساحة العمل والتنقل والعمل الشخصي"
+      },
+      "models": [
+        "board.board",
+        "mail.activity",
+        "project.task"
+      ],
+      "purpose": {
+        "en": "Home lists the areas your designation can use. An area opens its sections; a record opens its own form. Documentation describes the available interface, while business records continue to follow company and project access.",
+        "ar": "تعرض الرئيسية المجالات المتاحة لوظيفتك. يفتح كل مجال أقسامه، ويفتح كل سجل نموذجَه. تشرح الوثائق الواجهة المتاحة، بينما تبقى سجلات الأعمال خاضعة لصلاحيات الشركة والمشروع."
+      },
+      "steps": {
+        "en": [
+          "Choose the active company in your profile before entering transactions. Company selection also changes which records appear.",
+          "Open an area, then choose its section. Use the breadcrumb or Back to return without opening duplicate records.",
+          "Search a menu or document from the top search button. Ctrl+K then / starts menu search; po:, inv: and prj: narrow document search.",
+          "Filter a list before exporting it. Combine project, status and date; clear saved favourites when investigating missing records.",
+          "My Work contains approvals, activities and the report inbox. Employee learning and requests are in People & HR. A personal page can be empty while colleagues have records.",
+          "Use Sales & tenders for opportunities, quotations and estimating; Projects for delivery and timesheets; People & HR for employee services; Productivity for contacts, team discussions, calendar and personal tasks. A menu location never changes its access or approval rules."
+        ],
+        "ar": [
+          "اختر الشركة النشطة من ملفك قبل إدخال المعاملات؛ فهذا يغيّر السجلات المعروضة أيضاً.",
+          "افتح المجال ثم القسم. استخدم مسار التنقل أو الرجوع دون إنشاء سجلات مكررة.",
+          "ابحث من زر البحث العلوي. يبدأ Ctrl+K ثم / البحث في القوائم؛ وتضيّق البادئات po: وinv: وprj: نطاق البحث.",
+          "رشّح القائمة قبل تصديرها حسب المشروع والحالة والتاريخ، وأزل المفضلات المحفوظة عند البحث عن سجل مفقود.",
+          "يضم عملي الاعتمادات والأنشطة وصندوق التقارير. يوجد التعلم وطلبات الموظفين في الأفراد والموارد البشرية. قد تكون صفحتك الشخصية فارغة بينما توجد سجلات لزملائك.",
+          "استخدم المبيعات والمناقصات للفرص وعروض الأسعار والتقدير، والمشاريع للتنفيذ وسجلات الوقت، والأفراد والموارد البشرية لخدمات الموظفين، والإنتاجية لجهات الاتصال ومناقشات الفريق والتقويم والمهام الشخصية. موقع القائمة لا يغير الصلاحيات أو قواعد الاعتماد."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A missing menu may be outside the designation workspace even when a related model is readable. Ask the access administrator to review the designation, not to share another person’s login.",
+          "A blank list is not proof of missing data: check company, project scope, dates, archived records, saved searches and personal ownership.",
+          "In a marked demonstration database, the eye control opens an existing designation persona. Return to admin when finished; this control is not production user provisioning."
+        ],
+        "ar": [
+          "قد تكون القائمة خارج مساحة الوظيفة رغم إمكانية قراءة نموذج مرتبط. اطلب مراجعة الوظيفة من مسؤول الصلاحيات، ولا تستخدم حساب شخص آخر.",
+          "لا تعني القائمة الفارغة فقدان البيانات: راجع الشركة ونطاق المشروع والتواريخ والأرشيف والمفضلات وملكية السجل.",
+          "في قاعدة العرض المعلّمة، يفتح زر العين شخصية وظيفية موجودة. ارجع إلى المسؤول عند الانتهاء؛ وليس هذا الإجراء إنشاء مستخدم إنتاجي."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Activity: a dated follow-up assigned to a person; completing it records feedback.",
+          "Favourite: a saved search, not a copy of the records.",
+          "Archived: removed from ordinary active lists, not deleted.",
+          "Personal dashboard: a saved arrangement of allowed views; it does not grant new data access."
+        ],
+        "ar": [
+          "النشاط: متابعة مؤرخة ومسندة إلى شخص؛ ويُحفظ تعليق عند إكمالها.",
+          "المفضلة: بحث محفوظ وليست نسخة من السجلات.",
+          "المؤرشف: لا يظهر في القوائم النشطة المعتادة، لكنه غير محذوف.",
+          "لوحة المعلومات الشخصية: ترتيب محفوظ للعروض المسموح بها، ولا تمنح صلاحيات إضافية."
+        ]
+      }
+    },
+    {
+      "key": "crm",
+      "title": {
+        "en": "Opportunities, tenders and clarifications",
+        "ar": "الفرص والمناقصات والاستيضاحات"
+      },
+      "models": [
+        "crm.lead",
+        "crm.team",
+        "crm.team.member",
+        "crm.tag",
+        "crm.activity.report",
+        "jakh.tender.clarification"
+      ],
+      "purpose": {
+        "en": "Use the opportunity and tender registers to preserve the invitation, client, bid decision and commercial history before an awarded project exists. Clarifications are questions and answers linked to the tender, not approved scope changes on an existing contract.",
+        "ar": "احفظ الدعوة والعميل وقرار المشاركة والتاريخ التجاري في سجلات الفرص والمناقصات قبل وجود مشروع مُرسى. ترتبط الاستيضاحات بالمناقصة، ولا تُعد تغييرات معتمدة في عقد قائم."
+      },
+      "steps": {
+        "en": [
+          "Record the client, responsible salesperson or tender owner, expected value and tender deadline.",
+          "Record the bid/no-bid decision with its reason and supporting invitation or tender documents.",
+          "Add each clarification with its number, direction, specification reference and question. Record the response, response date and addendum when received.",
+          "Create or link the tender study. Keep the estimate, bid submission, negotiation and award stages distinct.",
+          "Assign the next activity to a named owner and date. Close it with the actual outcome; move lost opportunities to the appropriate lost stage and reason."
+        ],
+        "ar": [
+          "سجّل العميل والمسؤول والقيمة المتوقعة وموعد الإغلاق.",
+          "وثّق قرار المشاركة أو عدمها مع السبب ومستندات الدعوة.",
+          "أضف رقم الاستيضاح واتجاهه ومرجعه والسؤال، ثم الإجابة وتاريخها والملحق عند استلامها.",
+          "أنشئ دراسة المناقصة أو اربطها، وافصل بين التقدير والتقديم والتفاوض والترسية.",
+          "أسند المتابعة إلى مسؤول وتاريخ. أغلقها بالنتيجة الفعلية، وسجّل سبب خسارة الفرصة عند الحاجة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A clarification changing quantities or specifications must be reflected in the reviewed estimate revision; an answered question does not automatically alter the BOQ.",
+          "Sales teams, members and tags organise responsibility and reporting. They do not replace company/project access rules.",
+          "Lead enrichment and mining need separately configured services and permissions; the presence of a menu is not evidence of a live service."
+        ],
+        "ar": [
+          "يجب تضمين الاستيضاح المؤثر في الكميات أو المواصفات في مراجعة التقدير؛ فالإجابة وحدها لا تعدّل جدول الكميات.",
+          "تنظّم فرق المبيعات والأعضاء والوسوم المسؤوليات والتقارير، ولا تستبدل قواعد الصلاحيات.",
+          "تحتاج خدمات إثراء العملاء والبحث عن الفرص إلى إعداد وصلاحيات منفصلة؛ وظهور القائمة لا يعني اتصال الخدمة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Expected revenue is a sales forecast, not posted income.",
+          "Deadline is the tender cut-off, separate from the date of the next activity.",
+          "Addendum identifies the client’s tender revision.",
+          "Won/lost describes the opportunity; a project and contract still require the handover workflow."
+        ],
+        "ar": [
+          "الإيراد المتوقع توقع بيعي وليس إيراداً محاسبياً مرحّلاً.",
+          "الموعد النهائي لإقفال المناقصة مستقل عن موعد المتابعة.",
+          "الملحق يحدد مراجعة العميل لوثائق المناقصة.",
+          "الربح أو الخسارة يصفان الفرصة؛ أما المشروع والعقد فيتطلبان مسار التسليم."
+        ]
+      }
+    },
+    {
+      "key": "estimate",
+      "title": {
+        "en": "BOQ intake, estimating and award handover",
+        "ar": "استيراد جدول الكميات والتسعير وتسليم الترسية"
+      },
+      "models": [
+        "jakh.estimate",
+        "jakh.estimate.line",
+        "jakh.estimate.building",
+        "jakh.boq.import.batch",
+        "jakh.boq.import.file",
+        "jakh.boq.import.row"
+      ],
+      "purpose": {
+        "en": "A tender study builds a cost and selling baseline from quantities, resource costs, indirect allocations, overhead and profit. Approval freezes its business basis. Award handover creates linked sales, project, WBS and contract records rather than a second independent budget.",
+        "ar": "تبني دراسة المناقصة أساس التكلفة والبيع من الكميات وتكاليف الموارد والتكاليف غير المباشرة والمصاريف العامة والربح. يثبّت الاعتماد أساس الدراسة، ويُنشئ تسليم الترسية سجلات مبيعات ومشروع وهيكل عمل وعقد مترابطة."
+      },
+      "steps": {
+        "en": [
+          "Create a draft study for the correct company, client and currency. Define buildings or zones when quantities vary by location.",
+          "For workbook intake, attach XLSX or CSV sources, select the sheet and header row, map columns and choose permitted product/cost-code defaults.",
+          "Preview the import. Resolve missing units, duplicate codes, ambiguous headers, invalid numbers and reconciliation differences before reviewing it.",
+          "Review and confirm the parsed rows, then commit them to the draft study. Import preview is not approval of the study.",
+          "Build direct unit costs from material, labour, equipment and subcontract resources. Review quantities, indirect allocation and the separate overhead/profit basis.",
+          "Submit for review, approve and freeze through the available approval route. Use the award handover once, then follow the generated links to project, quotation and contract."
+        ],
+        "ar": [
+          "أنشئ دراسة مسودة للشركة والعميل والعملة الصحيحة، وحدد المباني أو المناطق عند اختلاف الكميات.",
+          "أرفق ملفات XLSX أو CSV وحدد الورقة وصف العناوين والأعمدة والمنتج ورمز التكلفة الافتراضيين المسموحين.",
+          "عاين الاستيراد وصحح الوحدات المفقودة والرموز المكررة والعناوين الملتبسة والأرقام وفروق المطابقة.",
+          "راجع الصفوف وأكدها ثم اعتمد إدخالها إلى الدراسة المسودة. معاينة الاستيراد ليست اعتماد الدراسة.",
+          "كوّن التكلفة المباشرة من المواد والعمالة والآليات والمقاولين، وراجع الكميات وتوزيع غير المباشر وأساس المصاريف والربح.",
+          "قدّم الدراسة واعتمدها وثبّتها وفق مسار الموافقة. نفّذ تسليم الترسية مرة واحدة، ثم اتبع روابط المشروع والعرض والعقد."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Correct the source or mapping and preview again when totals disagree; do not type a matching total to conceal an import difference.",
+          "Frozen estimates and awarded source lines are retained. Use the controlled change/revision process for subsequent scope changes.",
+          "Creating a quotation does not by itself post revenue or collect cash. Confirm the generated project setup and release its WBS before charging execution costs."
+        ],
+        "ar": [
+          "صحح الملف أو المطابقة ثم أعد المعاينة عند اختلاف الإجماليات، ولا تغيّر إجمالي المطابقة لإخفاء الفرق.",
+          "تُحفظ التقديرات المثبتة وبنود الترسية. استخدم مسار التغيير أو المراجعة المضبوط للتعديلات اللاحقة.",
+          "إنشاء العرض لا يرحّل إيراداً ولا يحصّل نقداً. أكمل إعداد المشروع وأصدر بنود هيكل العمل قبل تحميل تكاليف التنفيذ."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Quantity × direct unit cost gives direct cost before allocated indirect costs.",
+          "Cost budget and selling value are separate measures.",
+          "Preview, Reviewed and Committed describe workbook intake; Draft, Submitted and Approved describe the study itself.",
+          "A location quantity adjustment must reconcile to the approved total rather than create duplicate scope."
+        ],
+        "ar": [
+          "الكمية × التكلفة المباشرة للوحدة تعطي التكلفة قبل توزيع غير المباشر.",
+          "ميزانية التكلفة وقيمة البيع مقياسان منفصلان.",
+          "المعاينة والمراجعة والإدخال حالات الاستيراد؛ والمسودة والتقديم والاعتماد حالات الدراسة.",
+          "يجب أن تتطابق تعديلات كميات المواقع مع الإجمالي المعتمد دون تكرار النطاق."
+        ]
+      }
+    },
+    {
+      "key": "projects",
+      "title": {
+        "en": "Projects, WBS and budget control",
+        "ar": "المشاريع وهيكل تجزئة العمل وضبط الميزانية"
+      },
+      "models": [
+        "project.project",
+        "jakh.wbs",
+        "jakh.wbs.budget.line",
+        "jakh.cost.code",
+        "jakh.discipline",
+        "jakh.project.location",
+        "jakh.boq.location.budget",
+        "jakh.project.budget.revision"
+      ],
+      "purpose": {
+        "en": "A project is the execution and access boundary. WBS lines identify work packages and carry released cost budgets; typed budget lines distinguish material, labour, equipment, subcontract, preliminaries and overhead. Cost codes classify work without replacing project or contract scope.",
+        "ar": "يمثل المشروع حدّ التنفيذ والصلاحيات. تحدد بنود هيكل العمل حزم العمل وميزانيات التكلفة الصادرة؛ وتفصل بنود الميزانية المواد والعمالة والآليات والمقاولين والتمهيديات والمصاريف العامة. تصنّف رموز التكلفة العمل ولا تستبدل نطاق المشروع أو العقد."
+      },
+      "steps": {
+        "en": [
+          "Complete project setup with its manager, contract, team, analytic cost centre, dates and company.",
+          "Check the WBS hierarchy, codes, leaf work packages and typed budget breakdown. A summary line groups work; it is not a second independent spending allowance.",
+          "Set the BOQ/building/location budget where the project controls consumption or measurement at that level.",
+          "Release eligible WBS lines after review. Procurement, material issues, bookings and actual costs must point to the appropriate released work package.",
+          "For a budget change, create a controlled revision with the proposed budget, cost type, date and reason; submit it through the applicable route.",
+          "Use the CVR and remaining-budget checks to review commitments and actual cost. Keep forecast revisions separate from approved budget changes."
+        ],
+        "ar": [
+          "أكمل إعداد المدير والعقد والفريق ومركز التكلفة التحليلي والتواريخ والشركة.",
+          "راجع التسلسل والرموز وحزم العمل التفصيلية وتوزيع الميزانية. يجمع البند الملخّص العمل ولا يمنح مخصص إنفاق ثانياً.",
+          "حدد ميزانية بنود العقد والمباني والمواقع عند ضبط الاستهلاك أو القياس على هذا المستوى.",
+          "أصدر البنود المؤهلة بعد المراجعة. يجب ربط الشراء والصرف والحجوزات والتكاليف بحزمة العمل الصادرة المناسبة.",
+          "أنشئ مراجعة مضبوطة للميزانية تتضمن المقترح ونوع التكلفة والتاريخ والسبب، ثم قدّمها للموافقة.",
+          "راجع الالتزامات والتكلفة الفعلية وحدود الميزانية بتقرير التكلفة، وافصل تعديل التوقعات عن تعديل الميزانية المعتمدة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A blocked transaction can mean the WBS is draft, the project is closed, the BOQ/location is inconsistent, or the amount exceeds the configured budget policy.",
+          "Change a released budget through its revision action; editing the original award or an immutable ledger fact breaks provenance and is rejected.",
+          "A new work package needs valid progress treatment: excluded preliminaries are different from measured production work."
+        ],
+        "ar": [
+          "قد يُمنع الإجراء لأن بند العمل مسودة أو المشروع مغلق أو النطاق غير متسق أو القيمة تتجاوز سياسة الميزانية.",
+          "عدّل الميزانية الصادرة من خلال مراجعتها؛ فتعديل الترسية الأصلية أو قيد تكاليف ثابت يُفقد التتبع ويُرفض.",
+          "تحتاج حزمة العمل الجديدة إلى معالجة صحيحة للتقدم؛ فالتمهيديات المستبعدة تختلف عن الأعمال الإنتاجية المقاسة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Original budget: the released baseline.",
+          "Revised budget: original budget plus approved budget changes.",
+          "Commitment: an approved obligation, not necessarily an invoice or cash payment.",
+          "Actual cost: accepted/posted source cost, not a manually edited report total.",
+          "Forecast at completion: current expected final cost; it does not replace the budget."
+        ],
+        "ar": [
+          "الميزانية الأصلية: أساس التكلفة الصادر.",
+          "الميزانية المعدلة: الأصلية مضافاً إليها التغييرات المعتمدة.",
+          "الالتزام: تعهّد معتمد لا يعني بالضرورة فاتورة أو دفعة.",
+          "التكلفة الفعلية: تكلفة مصدر مقبولة أو مرحّلة، وليست إجمالياً معدّلاً يدوياً في تقرير.",
+          "توقع تكلفة الإكمال: تقدير التكلفة النهائية الحالي ولا يستبدل الميزانية."
+        ]
+      }
+    },
+    {
+      "key": "schedule",
+      "title": {
+        "en": "Schedules, progress and earned value",
+        "ar": "الجداول الزمنية والتقدم والقيمة المكتسبة"
+      },
+      "models": [
+        "jakh.schedule.import",
+        "jakh.schedule.activity",
+        "jakh.project.schedule.progress",
+        "jakh.earned.value"
+      ],
+      "purpose": {
+        "en": "P6 and MS Project remain scheduling masters. JAKH imports their activity and WBS structure and prepares reviewable progress facts. An imported file, an applied activity update and an accepted progress update are distinct stages.",
+        "ar": "يبقى P6 وMS Project مصدرَي التخطيط. يستورد النظام الأنشطة وهيكل العمل ويُعد حقائق تقدم قابلة للمراجعة. استلام الملف وتطبيق الأنشطة وقبول التقدم مراحل منفصلة."
+      },
+      "steps": {
+        "en": [
+          "Select the project and upload a supported P6 XER/XML or MS Project XML file. Confirm the data date and whether to create missing WBS or draft progress.",
+          "Check the file to review detected format, matching codes and errors. Match full WBS identities rather than assuming a similar last code segment is the same work.",
+          "Apply a checked import. Inspect activity dates, duration, completion, float, criticality and predecessor information.",
+          "Review prepared progress against the released WBS budget and verified source evidence, then submit and accept it with the appropriate reviewer.",
+          "Review planned value, earned value, actual cost and forecast finish at the selected as-of date. Use the newest accepted source at that date."
+        ],
+        "ar": [
+          "اختر المشروع وارفع ملف P6 XER/XML أو MS Project XML المدعوم. أكد تاريخ البيانات وخيارات إنشاء البنود أو التقدم المسودة.",
+          "افحص الصيغة والمطابقة والأخطاء. طابق هوية هيكل العمل كاملة ولا تعتمد على تشابه الجزء الأخير من الرمز.",
+          "طبّق الاستيراد المفحوص وراجع تواريخ الأنشطة والمدد والإنجاز والسماح والمسار الحرج والعلاقات السابقة.",
+          "راجع التقدم المعدّ مقابل الميزانية الصادرة والدليل الموثق، ثم قدّمه واقبله بواسطة المراجع المختص.",
+          "راجع القيمة المخططة والمكتسبة والتكلفة الفعلية والنهاية المتوقعة حسب تاريخ التقرير وأحدث مصدر مقبول حينه."
+        ]
+      },
+      "checks": {
+        "en": [
+          "An activity at zero percent is a recorded schedule fact; absent accepted progress is missing evidence. Do not treat the two as equivalent.",
+          "A schedule update does not post labour, plant or supplier cost. Accept actual-cost feeds through their separate workflow.",
+          "CPI/SPI are unavailable or not meaningful when their required denominators or progress coverage are missing. Check the underlying sources before presenting a performance ratio."
+        ],
+        "ar": [
+          "الإنجاز الصفري المسجل حقيقة تخطيطية؛ أما غياب التقدم المقبول فهو نقص في الدليل، ولا يتساويان.",
+          "تحديث الجدول لا يرحّل تكاليف العمالة أو الآليات أو الموردين؛ فللتكاليف مسار قبول مستقل.",
+          "لا تتاح مؤشرات الأداء أو لا تكون مفيدة عند غياب المقامات أو تغطية التقدم اللازمة. راجع المصادر قبل عرض النسب."
+        ]
+      },
+      "terms": {
+        "en": [
+          "PV: budgeted value of work planned by the data date.",
+          "EV: budgeted value of work actually earned by that date.",
+          "AC: actual source cost to the same date.",
+          "CPI = EV ÷ AC; SPI = EV ÷ PV when the denominators are valid.",
+          "Finish variance compares current/forecast finish with the planned finish, not with an unrecorded promise."
+        ],
+        "ar": [
+          "PV: القيمة المقررة للعمل المخطط حتى تاريخ البيانات.",
+          "EV: القيمة المقررة للعمل المنجز حتى التاريخ نفسه.",
+          "AC: التكلفة الفعلية للمصادر حتى التاريخ ذاته.",
+          "CPI = EV ÷ AC؛ وSPI = EV ÷ PV عند صلاحية المقامات.",
+          "يقارن فرق النهاية النهاية الحالية أو المتوقعة بالنهاية المخططة المسجلة."
+        ]
+      }
+    },
+    {
+      "key": "procurement",
+      "title": {
+        "en": "Requisitions, purchasing and agreements",
+        "ar": "طلبات الشراء وأوامر الشراء والاتفاقيات"
+      },
+      "models": [
+        "jakh.purchase.request",
+        "jakh.purchase.request.line",
+        "jakh.purchase.request.cost",
+        "purchase.order",
+        "purchase.requisition",
+        "product.supplierinfo"
+      ],
+      "purpose": {
+        "en": "A site requisition records demand and budget attribution. Procurement prices it, authorized reviewers approve it, and release creates the purchasing document. Purchase agreements and supplier prices support sourcing; they do not replace the construction approval trail.",
+        "ar": "يثبت طلب الموقع الاحتياج وربطه بالميزانية. تسعّره المشتريات ويعتمده المختصون، ثم يُنشئ الإصدار مستند الشراء. تساعد الاتفاقيات وأسعار الموردين في التوريد ولا تستبدل مسار الموافقة الإنشائي."
+      },
+      "steps": {
+        "en": [
+          "Choose the open project and released WBS, required date, scope references and proposed supplier. Add product, unit and quantity for every requested item.",
+          "Record the procurement price and cost basis using the financial fields available to the buyer. Distinguish purchase, hire and subcontract acquisitions.",
+          "Submit the request; its approval checks company, scope, budget and the configured separation of duties.",
+          "Release the approved request to the linked order. Inspect vendor, delivery operation, quantities, currency, taxes and dates before order confirmation.",
+          "Receive goods through stores, accept subcontract services through service entries, or manage hire through the hire-in workflow.",
+          "Create and review the vendor bill separately. Compare ordered, received/accepted and billed quantities before posting or payment."
+        ],
+        "ar": [
+          "اختر المشروع المفتوح وبند العمل الصادر وتاريخ الاحتياج والمراجع والمورد، وأضف المنتج والوحدة والكمية لكل بند.",
+          "سجّل السعر وأساس التكلفة بالحقول المالية المتاحة للمشتري، وميّز الشراء والاستئجار والتعاقد من الباطن.",
+          "قدّم الطلب؛ فتتحقق الموافقة من الشركة والنطاق والميزانية وفصل المسؤوليات.",
+          "أصدر الطلب المعتمد إلى الأمر المرتبط، وراجع المورد والاستلام والكميات والعملة والضرائب والتواريخ قبل التأكيد.",
+          "استلم المواد عبر المخازن، واقبل خدمات المقاول عبر مستخلصات الخدمات، وأدر الاستئجار عبر مساره.",
+          "أنشئ فاتورة المورد وراجعها مستقلة، وطابق الكميات المطلوبة والمستلمة أو المقبولة والمفوترة قبل الترحيل أو السداد."
+        ]
+      },
+      "checks": {
+        "en": [
+          "An approved requisition is not a completed receipt or posted expense. Each later document has its own review and accounting effect.",
+          "Do not change a governed subcontract order directly after release; use its approved amendment path.",
+          "Blanket agreements set reusable supplier terms. A supplier pricelist provides product, minimum quantity, price and lead time; review the selected price on each actual order."
+        ],
+        "ar": [
+          "طلب الشراء المعتمد ليس استلاماً مكتملاً أو مصروفاً مرحّلاً؛ فلكل مستند لاحق مراجعته وأثره.",
+          "لا تعدّل أمر المقاول المضبوط مباشرة بعد الإصدار؛ استخدم مسار التعديل المعتمد.",
+          "تحدد الاتفاقيات شروط المورد المتكررة، وتحدد قوائم الأسعار المنتج والحد الأدنى والسعر والمهلة. راجع السعر المختار في كل أمر فعلي."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Required date is the site need, not proof of supplier delivery.",
+          "Release links the approved request to the purchasing order.",
+          "Received quantity and billed quantity can differ and require matching.",
+          "Vendor reference identifies the supplier’s document; keep the internal order number unchanged."
+        ],
+        "ar": [
+          "تاريخ الاحتياج موعد طلب الموقع وليس دليلاً على التسليم.",
+          "يربط الإصدار الطلب المعتمد بأمر الشراء.",
+          "قد تختلف الكمية المستلمة عن المفوترة وتحتاج إلى مطابقة.",
+          "مرجع المورد يحدد مستنده، مع إبقاء رقم الأمر الداخلي ثابتاً."
+        ]
+      }
+    },
+    {
+      "key": "stores",
+      "title": {
+        "en": "Stores, receipts, issues and material returns",
+        "ar": "المخازن والاستلام والصرف وإرجاع المواد"
+      },
+      "models": [
+        "stock.picking",
+        "stock.picking.batch",
+        "stock.move",
+        "stock.lot",
+        "stock.package",
+        "stock.package.type",
+        "stock.storage.category",
+        "stock.putaway.rule",
+        "jakh.site.receipt",
+        "jakh.material.request.batch",
+        "jakh.material.request",
+        "jakh.material.return",
+        "jakh.project.material.use"
+      ],
+      "purpose": {
+        "en": "Physical stock movements, site acknowledgements and job-cost movements must remain linked. A site photo documents delivery; stores validation completes the stock movement. Consumable material is issued to work, while returnable tools and equipment follow the custody/loan workflow.",
+        "ar": "يجب ربط حركة المخزون الفعلية وإقرار الموقع وحركة تكلفة العمل. توثق صورة الموقع التسليم، بينما يُكمل اعتماد المخزن الحركة. تُصرف المواد المستهلكة للعمل، وتتبع الأدوات والمعدات القابلة للإرجاع مسار العهدة."
+      },
+      "steps": {
+        "en": [
+          "Open the expected incoming transfer, verify the actual products, quantities, units, lot/serial numbers and destination store, then attach delivery evidence where required.",
+          "Record discrepancies and validate only what arrived. Process the backorder decision for the remaining quantity instead of marking an incomplete delivery as complete.",
+          "Raise a multi-product request for the correct project, WBS and BOQ/location, choosing source stock and the permitted consumption location.",
+          "Review and approve the demand, resolve a shortage through procurement where needed, then prepare and validate its linked stock issue.",
+          "For unused material, create a return against the original completed issue. State quantity, reason and evidence; use the review and return actions to reverse stock and job cost correctly.",
+          "Use material-use analysis to compare budgeted and issued quantities, returned quantities and the configured wastage allowance."
+        ],
+        "ar": [
+          "افتح الاستلام المتوقع وراجع المنتجات والكميات والوحدات والأرقام والمخزن الفعلي، وأرفق دليل التسليم عند طلبه.",
+          "سجّل الفروق واعتمد ما وصل فقط، وعالج المتبقي كطلب مؤجل دون إكمال استلام ناقص شكلياً.",
+          "أنشئ طلباً متعدد المنتجات للمشروع وبند العمل والنطاق الصحيحين، وحدد المخزن وموقع الاستهلاك المسموح.",
+          "راجع الطلب واعتمده وعالج النقص عبر الشراء عند الحاجة، ثم جهّز الصرف المرتبط واعتمده.",
+          "أنشئ الإرجاع من الصرف الأصلي المكتمل، مع الكمية والسبب والدليل، ثم اتبع المراجعة والإرجاع لعكس المخزون والتكلفة.",
+          "قارن الميزانية بالمصروف والمرتجع والسماح بالهدر من تحليل استخدام المواد."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Issuing from the wrong location or project can misstate both stock and cost. Check project attribution before validation, not after posting.",
+          "An assessed-value return needs the permitted salvage policy and independent finance approval; it is not an arbitrary stock adjustment.",
+          "Lot and package masters do not create stock quantities. A batch groups transfers for handling; each transfer still has its own validation and traceability."
+        ],
+        "ar": [
+          "الصرف من موقع أو مشروع خاطئ يؤثر في المخزون والتكلفة، لذا راجع الربط قبل الاعتماد لا بعد الترحيل.",
+          "يتطلب الإرجاع بالقيمة المقيمة سياسة مسموحة واعتماداً مالياً مستقلاً، وليس تسوية مخزون عشوائية.",
+          "إنشاء الدفعات والطرود لا ينشئ كميات. وتجمع الدفعة التشغيلية التحويلات دون إلغاء اعتماد كل تحويل وتتبعّه."
+        ]
+      },
+      "terms": {
+        "en": [
+          "On hand is physical stock; available stock also considers reservations.",
+          "Lot/serial identifies the tracked goods; package groups goods physically.",
+          "Issue cost follows native stock valuation.",
+          "A material return must not exceed the remaining returnable quantity of its source issue."
+        ],
+        "ar": [
+          "الموجود كمية فعلية؛ والمتاح يراعي الحجوزات أيضاً.",
+          "تحدد الدفعة أو الرقم التسلسلي البضاعة المتتبعة، ويجمع الطرد البضاعة فعلياً.",
+          "تتبع تكلفة الصرف تقييم المخزون الأصلي.",
+          "لا يجوز أن تتجاوز كمية الإرجاع المتبقي القابل للإرجاع من الصرف الأصلي."
+        ]
+      }
+    },
+    {
+      "key": "landed",
+      "title": {
+        "en": "Freight, landed cost and overhead allocation",
+        "ar": "الشحن والتكلفة الإضافية وتوزيع المصاريف"
+      },
+      "models": [
+        "jakh.landed.cost",
+        "jakh.cost.allocation"
+      ],
+      "purpose": {
+        "en": "Landed cost allocates eligible posted freight/customs/handling charges to received purchases. Overhead allocation distributes a reviewed period cost to projects. Both generate accounting only through their posting actions, after the allocation basis and accounts have been checked.",
+        "ar": "توزع التكلفة الإضافية مصاريف الشحن والجمارك والمناولة المرحّلة والمؤهلة على المشتريات المستلمة. وتوزع المصاريف العامة تكلفة فترة مُراجعة على المشاريع. لا ينشأ القيد إلا عبر إجراء الترحيل بعد فحص الأساس والحسابات."
+      },
+      "steps": {
+        "en": [
+          "For landed cost, select eligible charge bill lines and received purchase orders in the same company. Choose value, quantity or equal allocation as supported.",
+          "Calculate the distribution and inspect every receiving line, stock-versus-consumed treatment and total reconciliation before posting.",
+          "For overhead, define period, description, total amount and direct-cost, labour-hour, equal or fixed-share basis.",
+          "Choose each project and released WBS to charge, compute its share, then check that the allocated total equals the intended amount.",
+          "Set the appropriate journal, project expense and recovery accounts and post through finance. Reverse a posted allocation through its reversal action instead of editing history."
+        ],
+        "ar": [
+          "حدد للتكلفة الإضافية بنود المصاريف المؤهلة والأوامر المستلمة من الشركة نفسها، واختر أساس القيمة أو الكمية أو التوزيع المتساوي.",
+          "احسب التوزيع وافحص بنود الاستلام ومعالجة المخزون والمستهلك وتطابق الإجمالي قبل الترحيل.",
+          "حدد للمصاريف الفترة والوصف والإجمالي وأساس التكلفة المباشرة أو ساعات العمل أو التساوي أو النسب الثابتة.",
+          "اختر المشروع وبند العمل الصادر واحسب الحصة، ثم طابق الإجمالي الموزع.",
+          "اضبط اليومية وحساب المصروف والاسترداد ثم رحّل عبر المالية. اعكس التوزيع المرحّل بإجراء العكس ولا تعدّل التاريخ."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A draft allocation is a workpaper, not actual cost.",
+          "Do not allocate an ineligible or already-used source charge twice.",
+          "If the basis has no qualifying cost or hours, investigate the source period; do not create fictitious hours merely to enable allocation."
+        ],
+        "ar": [
+          "التوزيع المسودة ورقة عمل وليس تكلفة فعلية.",
+          "لا توزع مصدراً غير مؤهل أو مستخدماً سابقاً مرة أخرى.",
+          "إذا خلا الأساس من التكلفة أو الساعات المؤهلة، راجع فترة المصدر ولا تُنشئ ساعات وهمية."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Basis determines the relative shares; total amount determines the pool.",
+          "Recovery is the credit offset that removes cost from the original pool.",
+          "Posting is distinct from calculation.",
+          "A reversal preserves the original accounting trail."
+        ],
+        "ar": [
+          "يحدد الأساس نسب الحصص، ويحدد الإجمالي مجمع التكلفة.",
+          "يمثل الاسترداد الطرف الدائن الذي يُخرج التكلفة من المجمع الأصلي.",
+          "الحساب منفصل عن الترحيل.",
+          "يحفظ العكس المسار المحاسبي الأصلي."
+        ]
+      }
+    },
+    {
+      "key": "subcontracts",
+      "title": {
+        "en": "Subcontract services, certificates and corrections",
+        "ar": "خدمات المقاولين والمستخلصات والتصحيحات"
+      },
+      "models": [
+        "jakh.subcontract.finance.agreement",
+        "jakh.subcontract.service.entry",
+        "jakh.subcontract.service.reversal",
+        "jakh.subcontract.amendment",
+        "jakh.subcontract.payment.certificate",
+        "jakh.subcontract.cash.document"
+      ],
+      "purpose": {
+        "en": "The subcontract workflow separates ordered work, accepted service, certified value, supplier billing and payment. Finance terms govern advance and retention. Corrections and amendments keep the original accepted quantities and commitments traceable.",
+        "ar": "يفصل مسار المقاول بين العمل المطلوب والخدمة المقبولة والقيمة المعتمدة والفاتورة والدفع. تضبط الشروط المالية الدفعة المقدمة والمحتجز، وتحافظ التصحيحات والتعديلات على تتبع الكميات والالتزامات الأصلية."
+      },
+      "steps": {
+        "en": [
+          "Link the subcontract order to its project, WBS and service scope, then review and approve the agreement’s advance, retention and accounting terms.",
+          "Enter a service entry against the correct service order line, with date, quantity and evidence of completed work.",
+          "Submit and accept the service independently. The accepted entry is the matching source for governed supplier billing.",
+          "Prepare the subcontract certificate from eligible accepted work, check cumulative values and deductions, and obtain approval.",
+          "Create and post the supplier bill separately, then record/reconcile payment through finance.",
+          "Use a service reversal for an over-accepted quantity and a priced/approved subcontract variation plus order amendment for changed scope or rates."
+        ],
+        "ar": [
+          "اربط أمر المقاول بالمشروع وبند العمل ونطاق الخدمة، ثم راجع واعتمد شروط المقدّم والمحتجز والحسابات.",
+          "أدخل الخدمة على بند الأمر الصحيح مع التاريخ والكمية ودليل الإنجاز.",
+          "قدّم الخدمة واقبلها باستقلالية؛ ويصبح القبول مصدر مطابقة الفوترة المضبوطة.",
+          "أعد المستخلص من الأعمال المقبولة المؤهلة وراجع القيم التراكمية والاستقطاعات ثم اعتمده.",
+          "أنشئ فاتورة المورد ورحّلها مستقلة، ثم سجّل الدفع وطابقه عبر المالية.",
+          "استخدم عكس الخدمة لتصحيح زيادة القبول، والتغيير المسعّر والمعتمد ثم تعديل الأمر لتغيّر النطاق أو الأسعار."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A supplier bill must not bypass required service-entry matching.",
+          "An amendment must match the variation’s project, WBS, supplier and unit; draft preparation does not itself change the commitment.",
+          "Advance payment, recovery, retention withholding and release are different source documents and must reconcile to the agreement and certificates."
+        ],
+        "ar": [
+          "لا يجوز تجاوز مطابقة الخدمة المطلوبة عند فوترة المورد.",
+          "يجب أن يطابق تعديل الأمر مشروع التغيير وبند عمله ومورده ووحدته؛ والمسودة لا تغيّر الالتزام.",
+          "تختلف مستندات دفع المقدّم واسترداده وحجز المحتجز وإطلاقه، ويجب مطابقتها مع الاتفاق والمستخلصات."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Accepted quantity is approved work, not automatically paid quantity.",
+          "A cumulative certificate measures to date; the period amount deducts prior certification.",
+          "Retention remains a liability until its governed release.",
+          "Corrections append a traceable adjustment instead of overwriting accepted evidence."
+        ],
+        "ar": [
+          "الكمية المقبولة عمل معتمد وليست كمية مدفوعة تلقائياً.",
+          "يقيس المستخلص التراكمي حتى تاريخه، وتُخصم المعتمدات السابقة لحساب الفترة.",
+          "يبقى المحتجز التزاماً حتى إطلاقه المضبوط.",
+          "تضيف التصحيحات تعديلاً قابلاً للتتبع بدلاً من استبدال الدليل المقبول."
+        ]
+      }
+    },
+    {
+      "key": "contract",
+      "title": {
+        "en": "Client contracts, measurement and cash documents",
+        "ar": "عقود العملاء والقياس والمستندات النقدية"
+      },
+      "models": [
+        "jakh.project.contract",
+        "jakh.project.contract.line",
+        "jakh.payment.certificate",
+        "jakh.contract.cash.document",
+        "jakh.project.final.account"
+      ],
+      "purpose": {
+        "en": "The client contract retains the awarded BOQ and reviewed commercial terms. Measurement, certification, invoice posting and cash collection are separate events. Contract cash documents handle advances and retention through their own approvals and invoices.",
+        "ar": "يحفظ عقد العميل جدول الكميات المُرسى والشروط التجارية المُراجعة. القياس واعتماد المستخلص وترحيل الفاتورة والتحصيل أحداث منفصلة. وتعالج مستندات العقد المقدّم والمحتجز بموافقاتها وفواتيرها."
+      },
+      "steps": {
+        "en": [
+          "Review the contract’s company, client, BOQ, locations, currency, retention, advance recovery and finance accounts before submitting execution documents.",
+          "Prepare a payment certificate using the native prepare-lines action; enter cumulative measured quantities against the eligible original and approved variation lines.",
+          "Review period values, prior certification, retention and advance recovery. Submit through the technical, project/commercial and finance stages available on that document.",
+          "Create the invoice from the approved certificate. Check and post it in accounting; record collection and reconciliation separately.",
+          "Use approved contract cash documents to invoice advances or release retention when conditions are met.",
+          "Before final account closure, resolve remaining scope, supplier/owner settlement, advances, retention, field evidence and actual-cost sources through the closeout checks."
+        ],
+        "ar": [
+          "راجع الشركة والعميل والكميات والمواقع والعملة والمحتجز واسترداد المقدّم والحسابات قبل مستندات التنفيذ.",
+          "استخدم إعداد بنود المستخلص وأدخل القياس التراكمي للبنود الأصلية والتغييرات المعتمدة المؤهلة.",
+          "راجع قيمة الفترة والسابق والمحتجز واسترداد المقدّم، وقدّم عبر مراحل المراجعة المتاحة.",
+          "أنشئ الفاتورة من المستخلص المعتمد، ثم راجعها ورحّلها وسجّل التحصيل والمطابقة بصورة مستقلة.",
+          "استخدم المستندات النقدية المعتمدة لفوترة المقدّم أو إطلاق المحتجز بعد تحقق الشروط.",
+          "عالج النطاق والتسويات والمقدّم والمحتجز والأدلة والتكاليف قبل إغلاق الحساب الختامي."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Certificate approval is not receipt of money and may not yet be a posted invoice.",
+          "Do not reduce historical cumulative measurement to hide an over-certification; use the controlled correction/revision path appropriate to the source.",
+          "Closing a final account can seal the project and archive it. Check unresolved documents before closeout rather than forcing its status."
+        ],
+        "ar": [
+          "اعتماد المستخلص ليس تحصيلاً نقدياً، وقد لا يكون فاتورة مرحّلة بعد.",
+          "لا تخفض القياس التاريخي لإخفاء زيادة الاعتماد؛ استخدم مسار التصحيح أو المراجعة المناسب.",
+          "قد يثبّت إغلاق الحساب الختامي المشروع ويؤرشفه. عالج المستندات المفتوحة ولا تفرض الحالة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Gross measurement, net certificate, invoiced amount and collected amount can differ legitimately.",
+          "Retention is withheld under the reviewed terms.",
+          "Advance recovery reduces the outstanding advance; it is not a second sale.",
+          "Final account is a controlled closeout, not a report formatting action."
+        ],
+        "ar": [
+          "قد تختلف القيمة الإجمالية وصافي المستخلص والمفوتر والمحصّل لأسباب صحيحة.",
+          "يُحجز المحتجز وفق الشروط المُراجعة.",
+          "يخفض استرداد المقدّم الرصيد القائم ولا يُعد بيعاً ثانياً.",
+          "الحساب الختامي إجراء إغلاق مضبوط وليس تنسيق تقرير."
+        ]
+      }
+    },
+    {
+      "key": "changes",
+      "title": {
+        "en": "Changes, claims, revisions and guarantees",
+        "ar": "التغييرات والمطالبات والمراجعات والضمانات"
+      },
+      "models": [
+        "jakh.change.event",
+        "jakh.project.variation",
+        "jakh.claim",
+        "jakh.contract.boq.revision",
+        "jakh.bank.guarantee"
+      ],
+      "purpose": {
+        "en": "Log the event when it happens, then separate the commercial assessment from approval and accounting. A change event can link owner/subcontract variations and claims without duplicating their value. Guarantees record security obligations and expiry/recovery monitoring.",
+        "ar": "سجّل الحدث عند وقوعه وافصل التقييم التجاري عن الاعتماد والمحاسبة. يمكن ربط تغييرات المالك والمقاول والمطالبات بالحدث دون تكرار القيمة. وتوثق الضمانات الالتزامات ومواعيد الانتهاء والاسترداد."
+      },
+      "steps": {
+        "en": [
+          "Record the instruction, drawing, RFI or other origin, date, reference, contract basis, scope description and initial cost/value/time impact.",
+          "Prepare the owner or subcontract variation against the correct project, WBS, party, unit and scope. Price and approve it through its route.",
+          "For a post-award BOQ revision, identify additions/omissions and changed items with reason and location. Submit the reviewed revision rather than editing the frozen award.",
+          "For a claim, record the awareness date, notice date, detailed submission and continuing effect; review the system’s calculated deadlines with the contract administrator.",
+          "Record the agreement/determination and granted value/time only from a reviewed outcome. Keep requested and granted values separate.",
+          "Maintain guarantee issuer, beneficiary, type, amount, validity and release status; review expiries and advance-related balances regularly."
+        ],
+        "ar": [
+          "وثّق التعليمة أو الرسم أو الاستيضاح وتاريخه ومرجعه وأساسه ونطاقه وأثره الأولي في التكلفة والقيمة والوقت.",
+          "أعد تغيير المالك أو المقاول على المشروع والبند والطرف والوحدة والنطاق الصحيح، ثم سعّره واعتمده.",
+          "حدد الإضافات والحذف والبنود والمواقع وأسباب مراجعة جدول الكميات، ولا تعدّل الترسية المثبتة مباشرة.",
+          "سجّل تاريخ العلم والإخطار والتفاصيل والأثر المستمر للمطالبة، وراجع المواعيد المحسوبة مع مسؤول العقد.",
+          "سجّل الاتفاق أو القرار والقيمة والمدة الممنوحتين من نتيجة مُراجعة، وافصل المطلوب عن الممنوح.",
+          "حافظ على المصدر والمستفيد والنوع والقيمة والصلاحية وحالة الإفراج في الضمان وراجع مواعيده."
+        ]
+      },
+      "checks": {
+        "en": [
+          "An approved variation can change contractual value or budget according to its settings; it does not by itself post a sales invoice or collect money.",
+          "Claim deadlines shown by software are tracking calculations. Confirm the applicable contract provisions before relying on a deadline.",
+          "A guarantee reaching its date does not prove the bank or beneficiary released it; record actual release evidence."
+        ],
+        "ar": [
+          "قد يغيّر التغيير المعتمد قيمة العقد أو الميزانية وفق إعداده، لكنه لا يرحّل فاتورة أو يحصّل نقداً تلقائياً.",
+          "مواعيد المطالبة المحسوبة أداة متابعة، ويجب تأكيد نصوص العقد المنطبقة.",
+          "انتهاء تاريخ الضمان لا يثبت إفراج البنك أو المستفيد؛ وثّق الإفراج الفعلي."
+        ]
+      },
+      "terms": {
+        "en": [
+          "ROM is an initial assessment, not an agreed price.",
+          "Addition and omission have opposite effects.",
+          "Claimed, agreed and determined amounts describe different stages.",
+          "Guarantee balance differs from cash paid or received."
+        ],
+        "ar": [
+          "التقدير الأولي ليس سعراً متفقاً عليه.",
+          "للإضافة والحذف أثران متعاكسان.",
+          "المطلوب والمتفق عليه والمقرر حالات مختلفة للقيمة.",
+          "رصيد الضمان يختلف عن النقد المدفوع أو المقبوض."
+        ]
+      }
+    },
+    {
+      "key": "portal",
+      "title": {
+        "en": "Contract administration and external portals",
+        "ar": "إدارة العقود والبوابات الخارجية"
+      },
+      "models": [
+        "jakh.rfi",
+        "jakh.submittal",
+        "jakh.client.response",
+        "jakh.payment.application",
+        "jakh.project.party",
+        "jakh.ball.in.court"
+      ],
+      "purpose": {
+        "en": "RFIs, Engineer submittals, client responses and payment applications share controlled project and party context. The ball-in-court register tracks who must respond and when. Portal access is limited to enrolled parties, projects and permitted documents.",
+        "ar": "تشترك طلبات المعلومات والتقديمات والردود وطلبات الدفع في سياق مشروع وأطراف مضبوط. ويتابع سجل مسؤولية الرد الطرف المطلوب منه الإجراء وموعده. تقتصر البوابة على الأطراف والمشاريع والمستندات المسموحة."
+      },
+      "steps": {
+        "en": [
+          "Assign the project’s client, consultant and subcontract parties through authorized access setup. Select discipline or project restrictions where applicable.",
+          "Raise an RFI with its subject, question, drawing/specification references and responsible person; submit it to the configured Engineer party.",
+          "For a submittal, select the correct controlled document revision and submit that revision in the document register before sending it to the Engineer.",
+          "Record the received response and review code. Apply the Engineer’s code to the controlled revision through its action, then close or resubmit according to that outcome.",
+          "Use the payment application workflow for an external application and keep it linked to, but distinct from, the internal measurement/certificate and invoice.",
+          "Review ball-in-court, due date and overdue days. A resubmission uses a later revision and retains the previous submission’s history."
+        ],
+        "ar": [
+          "حدد أطراف العميل والاستشاري والمقاول بصلاحية معتمدة مع قيود المشروع أو التخصص المطلوبة.",
+          "أنشئ طلب المعلومات بموضوعه وسؤاله ومراجعه ومسؤوله، ثم قدّمه لطرف المهندس المعيّن.",
+          "اختر مراجعة المستند المضبوط وأرسلها في سجل الوثائق قبل تقديمها للمهندس.",
+          "سجّل الرد ورمز المراجعة وطبّقه على مراجعة المستند بإجرائه، ثم أغلق أو أعد التقديم وفق النتيجة.",
+          "اربط طلب الدفع الخارجي بالقياس والمستخلص والفاتورة مع إبقائها مستندات مستقلة.",
+          "راجع مسؤولية الرد والاستحقاق والتأخير. تستخدم إعادة التقديم مراجعة لاحقة وتحفظ تاريخ التقديم السابق."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Sending a draft or wrong revision is blocked to protect the Engineer’s review basis.",
+          "A portal party cannot be given another project’s records simply by copying a URL. Company, project, party and discipline checks still apply.",
+          "Closed, superseded or coded submissions retain their evidence. Raise the next controlled revision instead of changing submitted content."
+        ],
+        "ar": [
+          "يُمنع إرسال مسودة أو مراجعة خاطئة لحماية أساس مراجعة المهندس.",
+          "لا يمنح نسخ الرابط وصولاً إلى مشروع آخر؛ تبقى قيود الشركة والمشروع والطرف والتخصص مطبقة.",
+          "تحتفظ التقديمات المغلقة أو المستبدلة أو المصنفة بأدلتها؛ أنشئ المراجعة التالية بدلاً من تغيير المرسل."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Ball in court identifies the responsible party, not automatic legal liability.",
+          "Response code and document approval are related but separate actions.",
+          "Submitted date and due date preserve the original timeline.",
+          "Resubmission is linked history, not a replacement of the old file."
+        ],
+        "ar": [
+          "مسؤولية الرد تحدد الطرف المطلوب منه الإجراء ولا تقرر المسؤولية القانونية تلقائياً.",
+          "يرتبط رمز الرد باعتماد المستند لكنهما إجراءان منفصلان.",
+          "يحفظ تاريخا الإرسال والاستحقاق التسلسل الأصلي.",
+          "إعادة التقديم تاريخ مترابط وليست استبدالاً للملف القديم."
+        ]
+      }
+    },
+    {
+      "key": "quality",
+      "title": {
+        "en": "Document control, site diaries, quality and HSE",
+        "ar": "ضبط المستندات ويوميات الموقع والجودة والسلامة"
+      },
+      "models": [
+        "jakh.document",
+        "jakh.document.revision",
+        "jakh.assurance.case",
+        "jakh.site.diary",
+        "jakh.snag"
+      ],
+      "purpose": {
+        "en": "Controlled documents preserve revision history and approved files. Site diaries record daily work, labour, machines and observations. Quality/HSE cases and snags track responsibility, corrective action and independent closure evidence.",
+        "ar": "تحفظ الوثائق المضبوطة تاريخ المراجعات والملفات المعتمدة. وتوثق اليوميات العمل والعمالة والآليات والملاحظات اليومية. وتتابع حالات الجودة والسلامة والملاحظات المسؤولية والتصحيح ودليل الإغلاق المستقل."
+      },
+      "steps": {
+        "en": [
+          "Create the document with project, code, kind and discipline. Attach the correct file to a draft revision and complete its review/approval workflow.",
+          "For a change, create a new revision. Keep previously submitted/approved files intact and use the supersession links.",
+          "Enter one site diary for a project/date, describing actual work and manpower. Name registered machines where their hours should feed plant utilisation and meters.",
+          "Submit the diary for project review. Confirm idle causes through the permitted plant/project action rather than changing an approved diary.",
+          "Record a quality/HSE case or snag with location, severity, owner, due date, evidence and corrective action. Submit it to the responsible reviewer.",
+          "Verify the corrective work and attach closure evidence before closing. Use a linked follow-up for later findings instead of rewriting a closed case."
+        ],
+        "ar": [
+          "أنشئ المستند بالمشروع والرمز والنوع والتخصص، وأرفق الملف الصحيح بمراجعة مسودة ثم راجعه واعتمده.",
+          "أنشئ مراجعة جديدة عند التغيير، واحفظ الملفات المرسلة أو المعتمدة وروابط الاستبدال.",
+          "أدخل يومية واحدة للمشروع والتاريخ مع العمل الفعلي والعمالة، وسمّ الآليات المسجلة لتغذية ساعاتها ومقاييسها.",
+          "قدّم اليومية للمراجعة وأكد أسباب التوقف بالإجراء المسموح دون تعديل يومية معتمدة.",
+          "سجّل الحالة أو الملاحظة بالموقع والدرجة والمسؤول والاستحقاق والدليل والإجراء التصحيحي، ثم قدّمها للمراجع.",
+          "تحقق من التصحيح وأرفق دليل الإغلاق. استخدم متابعة مرتبطة للنتائج اللاحقة دون تغيير الحالة المغلقة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A file attachment is not automatically an approved document revision.",
+          "Approved diaries and closed evidence are retained. A correction must follow the designated source workflow.",
+          "Generic equipment descriptions do not identify a registered machine: select the actual machine when utilisation and meter tracking are required."
+        ],
+        "ar": [
+          "المرفق ليس مراجعة وثيقة معتمدة تلقائياً.",
+          "تُحفظ اليوميات المعتمدة وأدلة الإغلاق؛ ويجب اتباع مسار التصحيح المحدد.",
+          "لا تحدد الأوصاف العامة آلة مسجلة؛ اختر الآلة الفعلية عند متابعة الاستخدام والعداد."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Revision is a controlled issue of a document.",
+          "Due date belongs to the action or response being tracked.",
+          "Idle hours need a reason when required by the diary.",
+          "Closed means reviewed closure, not merely an uploaded photo."
+        ],
+        "ar": [
+          "المراجعة إصدار مضبوط للمستند.",
+          "يرتبط الاستحقاق بالإجراء أو الرد الجاري متابعته.",
+          "تحتاج ساعات التوقف إلى سبب وفق متطلبات اليومية.",
+          "الإغلاق نتيجة مراجعة، وليس مجرد رفع صورة."
+        ]
+      }
+    },
+    {
+      "key": "plant",
+      "title": {
+        "en": "Plant register, rate cards and bookings",
+        "ar": "سجل الآليات وبطاقات الأسعار والحجوزات"
+      },
+      "models": [
+        "jakh.site.resource",
+        "maintenance.equipment",
+        "jakh.resource.assignment",
+        "jakh.equipment.rate",
+        "jakh.equipment.request"
+      ],
+      "purpose": {
+        "en": "The plant register identifies the physical machine or crew and its ownership/costing source. Approved rate cards price internal hire. A booking allocates capacity to a project and WBS for a definite period; it is distinct from the machine’s physical transfer.",
+        "ar": "يحدد السجل الآلة أو الطاقم والملكية ومصدر التكلفة. تسعّر البطاقات المعتمدة التأجير الداخلي. ويخصص الحجز السعة لمشروع وبند عمل وفترة محددة، وهو مستقل عن نقل الآلة فعلياً."
+      },
+      "steps": {
+        "en": [
+          "Register the machine’s type, serial identity, ownership, supplier where relevant, capabilities and inspections. Link the site resource and reviewed cost/recovery accounts.",
+          "Finance prepares and independently approves the applicable machine/type/category rate card, basis, effective dates, minimum quantity, standby and fuel terms.",
+          "Raise an equipment/tool request with project, WBS, required dates, category/capability and quantities; let plant/stores source the appropriate units.",
+          "Prepare the booking with resource, project, WBS, start/end, capacity share, site reference and required operator.",
+          "Approve only after capacity, breakdown, inspection, operator/licence, budget and project checks pass.",
+          "Track the actual arrival/transfer separately, approve diary hours and complete or return early through the audited actions; do not cancel a charged booking to erase cost."
+        ],
+        "ar": [
+          "سجّل النوع والرقم والملكية والمورد والقدرات والفحوصات، واربط مورد الموقع وحساباته المُراجعة.",
+          "تعد المالية بطاقة السعر وتُعتمد باستقلالية مع الأساس والتواريخ والحد الأدنى والتوقف والوقود.",
+          "ارفع طلب المعدات أو الأدوات بالمشروع وبند العمل والفترة والفئة والقدرة والكمية ليؤمنه المختصون.",
+          "جهّز الحجز بالمورد والمشروع والبند والبداية والنهاية ونسبة السعة ومرجع الموقع والمشغل.",
+          "لا تعتمد قبل تحقق السعة والأعطال والفحص والمشغل والترخيص والميزانية والمشروع.",
+          "تابع الوصول والنقل بصورة مستقلة واعتمد الساعات، ثم أكمل أو أعد مبكراً بالإجراء الموثق دون إلغاء التكاليف المحمّلة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A machine with a valid booking is not necessarily physically received on site.",
+          "Internal cost rate and client billing rate are separate. Plant users may see quantities while financial amounts remain restricted.",
+          "Do not bypass expired inspections, operator requirements or overlapping capacity by choosing another label for the same machine."
+        ],
+        "ar": [
+          "الحجز الصحيح لا يثبت استلام الآلة فعلياً في الموقع.",
+          "يفترق سعر التكلفة الداخلي عن سعر فوترة العميل، وقد يرى فريق الآليات الكميات دون القيم المالية.",
+          "لا تتجاوز انتهاء الفحص أو متطلبات المشغل أو تضارب السعة باختيار اسم آخر للآلة نفسها."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Capacity share is the portion of the unit allocated.",
+          "Hour/day/week/month basis changes quantity calculation; a month is not always a fixed count of days.",
+          "The approved booking freezes its applicable rate terms.",
+          "Ownership identifies who bears the machine cost and which workflow applies."
+        ],
+        "ar": [
+          "نسبة السعة الجزء المخصص من الوحدة.",
+          "يغيّر أساس الساعة أو اليوم أو الأسبوع أو الشهر حساب الكمية، وليس الشهر عدداً ثابتاً من الأيام دائماً.",
+          "يثبت الحجز المعتمد شروط السعر المنطبقة.",
+          "تحدد الملكية من يتحمل تكلفة الآلة والمسار المناسب."
+        ]
+      }
+    },
+    {
+      "key": "plant-charges",
+      "title": {
+        "en": "Internal hire, idle time, fuel and recovery",
+        "ar": "التأجير الداخلي والتوقف والوقود والاسترداد"
+      },
+      "models": [
+        "jakh.resource.charge",
+        "jakh.equipment.diary.hours",
+        "jakh.equipment.meter.reading",
+        "jakh.plant.fuel.issue",
+        "jakh.plant.utilisation",
+        "jakh.plant.recovery",
+        "jakh.plant.recharge.log"
+      ],
+      "purpose": {
+        "en": "Internal hire is prepared by period from approved bookings, rate terms and eligible diary evidence. Finance accepts its verified actual-cost feed to post project cost and plant recovery. The utilisation, ownership-cost and recharge views answer different operational and financial questions.",
+        "ar": "يُعد التأجير الداخلي دورياً من الحجوزات المعتمدة وشروط الأسعار وأدلة اليوميات المؤهلة. تقبل المالية مصدر التكلفة الموثق لترحيل تكلفة المشروع واسترداد الآليات. وتجيب عروض الاستخدام وتكلفة الملكية وإعادة التحميل عن أسئلة مختلفة."
+      },
+      "steps": {
+        "en": [
+          "Approve machine-specific diary hours and review idle causes. Project/client-caused standby differs from idle time due to no work or breakdown.",
+          "Prepare completed monthly internal hire periods. Review charged quantity, worked/idle/standby hours, rate, minimum and any correction family.",
+          "Finance checks the journal, project expense/recovery accounts and plant analytic cost centre, then accepts or rejects the generated feed.",
+          "Issue fuel from the authorized company store to the machine only under the ownership and fuel-in-rate policy. A draft fuel request is not an issue.",
+          "Record manual meter readings in date order. Bookings/approved diaries add source readings through their workflow; use a reasoned authorized correction if a meter must be corrected.",
+          "Compare utilisation, accepted recovery, ownership cost and the recharge log. Reconcile each amount to its charge, feed, journal or stock source."
+        ],
+        "ar": [
+          "اعتمد ساعات الآلة وراجع سبب التوقف، وميّز انتظار المشروع أو العميل عن عدم العمل أو العطل.",
+          "أعد فترات التأجير الشهرية المكتملة وراجع الكمية والساعات والأسعار والحد الأدنى وعائلة التصحيحات.",
+          "تفحص المالية اليومية والمصروف والاسترداد ومركز الآليات التحليلي ثم تقبل المصدر أو ترفضه.",
+          "اصرف الوقود من مخزن الشركة المسموح وفق الملكية وشمول السعر للوقود؛ فالطلب المسودة ليس صرفاً.",
+          "سجّل قراءات العداد زمنياً؛ وتضيف المسارات المعتمدة قراءاتها آلياً. استخدم تصحيحاً مصرحاً ومسبباً عند الحاجة.",
+          "قارن الاستخدام والاسترداد المقبول وتكلفة الملكية وسجل التحميل، وطابق القيم بمصادرها."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Preparing a charge does not mean Finance accepted or posted it.",
+          "A zero recovery report can reflect no accepted charges, not free plant. Inspect pending feeds and their configuration.",
+          "Late evidence or an early return creates a controlled correction/credit; original accepted charges are not rewritten.",
+          "Do not move a meter backwards without an authorized correction and reason."
+        ],
+        "ar": [
+          "إعداد التحميل لا يعني قبول المالية أو الترحيل.",
+          "قد يعني الاسترداد الصفري عدم قبول التحميلات، لا أن الآلة مجانية. افحص المصادر المعلقة وإعداداتها.",
+          "ينشئ الدليل المتأخر أو الإرجاع المبكر تصحيحاً أو ائتماناً مضبوطاً دون استبدال الأصل.",
+          "لا تُرجع قراءة العداد للخلف دون تصحيح مصرح ومسبب."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Utilisation = worked hours ÷ recorded worked-plus-idle hours where valid.",
+          "Standby is charged only under the applicable confirmed cause and rate basis.",
+          "Recovery reduces plant department cost when configured as an expense recovery; it is not automatically sales revenue.",
+          "Fuel cost inside the rate belongs to the plant cost centre rather than a duplicate project material charge."
+        ],
+        "ar": [
+          "الاستخدام = ساعات العمل ÷ مجموع ساعات العمل والتوقف عند صلاحية البيانات.",
+          "يُحمّل الانتظار وفق السبب المؤكد وأساس السعر المنطبق فقط.",
+          "يخفض الاسترداد تكلفة قسم الآليات عند إعداده كذلك، ولا يُعد إيراد مبيعات تلقائياً.",
+          "يتحمل مركز الآليات الوقود المشمول في السعر دون تحميله مجدداً كمواد على المشروع."
+        ]
+      }
+    },
+    {
+      "key": "custody",
+      "title": {
+        "en": "Transfers, returnable items and write-downs",
+        "ar": "النقل والعهد القابلة للإرجاع والتخفيض الدوري"
+      },
+      "models": [
+        "jakh.equipment.transfer",
+        "jakh.returnable.writeoff",
+        "jakh.returnable.writedown",
+        "jakh.plant.custody"
+      ],
+      "purpose": {
+        "en": "Use governed transfers for machines and items lent between yard and projects. Consumable issue, returnable custody, damage/loss charging and periodic stock write-down are separate workflows. Custody follows completed physical movements, not the existence of a product master.",
+        "ar": "استخدم النقل المضبوط للآليات والعهد بين الساحة والمشاريع. يختلف صرف المستهلكات عن عهدة الإرجاع وتحميل التلف أو الفقد والتخفيض الدوري للقيمة. وتتبع العهدة الحركة الفعلية لا إنشاء المنتج."
+      },
+      "steps": {
+        "en": [
+          "Configure an allowed yard and project returnable location/cost target before transfers. Confirm stock exists in the source location.",
+          "Prepare the source/destination, machine or product, serial/lot, quantity, dates, transport mode and condition.",
+          "Submit; obtain the source/receiving project and independent plant consents required for that transfer.",
+          "Dispatch at the actual departure time, then receive at the actual arrival time. Review custody, quantities in transit and any resulting bookings.",
+          "Record loss or damage against the project that held the item, with reason and evidence. Plant confirms and Finance approves the assessed charge through the workflow.",
+          "Finance prepares the monthly returnable write-down from eligible stock and useful life, reviews its lines and posts only after reconciliation."
+        ],
+        "ar": [
+          "اضبط الساحة وموقع العهدة وبند تكلفتها، وتحقق من توفر المخزون في المصدر.",
+          "حدد المصدر والوجهة والآلة أو المنتج والرقم والكمية والتواريخ والنقل والحالة.",
+          "قدّم واحصل على موافقات مشاريع المصدر والاستلام والآليات المستقلة المطلوبة.",
+          "سجّل المغادرة ثم الوصول الفعليين، وراجع العهدة وقيد النقل والحجوزات الناتجة.",
+          "سجّل الفقد أو التلف على المشروع الحائز مع الدليل، ثم تأكيد الآليات واعتماد المالية للتكلفة.",
+          "تعد المالية التخفيض الشهري من المخزون والعمر المؤهلين وتراجع البنود وتطابقها قبل الترحيل."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A draft transfer does not put items on site. A receipt into the wrong kind of location will not produce correct custody.",
+          "Lost quantity must be held by the project. Damage repair cost differs from writing stock out as lost.",
+          "A write-down is calculated by the system and posted by Finance, not manually typed into a report.",
+          "Charged periods and completed transfers retain their source dates; backdating may be blocked to protect already charged periods."
+        ],
+        "ar": [
+          "لا تضع المسودة العهدة في الموقع، والاستلام بموقع غير مناسب لا ينتج عهدة صحيحة.",
+          "يجب أن تكون الكمية المفقودة في عهدة المشروع؛ وتختلف تكلفة الإصلاح عن إخراج المفقود من المخزون.",
+          "يحسب النظام التخفيض وترحّله المالية، ولا يُكتب يدوياً في التقرير.",
+          "تُحفظ تواريخ النقل والفترات المحمّلة؛ وقد يُمنع التأريخ الرجعي لحمايتها."
+        ]
+      },
+      "terms": {
+        "en": [
+          "On site, received, returned, lost and damaged are separate custody quantities.",
+          "In transit lies between dispatch and receipt.",
+          "Useful life governs periodic value consumption; stock quantity does not decrease just because value is written down.",
+          "Financial approval and physical confirmation are different responsibilities."
+        ],
+        "ar": [
+          "الموجود والمستلم والمرتجع والمفقود والتالف كميات عهدة منفصلة.",
+          "قيد النقل الفترة بين المغادرة والاستلام.",
+          "يضبط العمر استهلاك القيمة، ولا تنقص الكمية بمجرد تخفيض القيمة.",
+          "الاعتماد المالي والتأكيد الفعلي مسؤوليتان مختلفتان."
+        ]
+      }
+    },
+    {
+      "key": "hire",
+      "title": {
+        "en": "Hired-in equipment and off-hire",
+        "ar": "المعدات المستأجرة وإيقاف الاستئجار"
+      },
+      "models": [
+        "jakh.hire.order"
+      ],
+      "purpose": {
+        "en": "Hired-in equipment originates from governed procurement and its hire terms. Receipt, on-hire period, extensions, off-hire request, supplier collection and bill matching have separate dates and evidence. An off-hire request does not prove collection.",
+        "ar": "ينشأ الاستئجار من شراء مضبوط وشروطه. للاستلام وفترة التشغيل والتمديد وطلب الإيقاف واستلام المورد ومطابقة الفواتير تواريخ وأدلة مستقلة. طلب الإيقاف لا يثبت استلام المورد."
+      },
+      "steps": {
+        "en": [
+          "Raise and approve a hire acquisition with supplier, units, start/end, basis and price. Confirm the linked purchase order to create its governed hire-in.",
+          "Record actual receipt and on-hire evidence, then follow the units on the project.",
+          "Review an extension before the current period ends; keep authorized commercial and site dates aligned.",
+          "Request off-hire when the units are ready and retain the request evidence. Record actual collection separately.",
+          "Match supplier bills to accepted units, dates and hire terms before posting. Resolve discrepancies through the controlled review rather than editing historical dates."
+        ],
+        "ar": [
+          "ارفع طلب استئجار بالمورد والوحدات والفترة والأساس والسعر واعتمده، ثم أكد أمره لإنشاء سجل الاستئجار.",
+          "سجّل الاستلام والتشغيل الفعليين وأدلتهما وتابع الوحدات.",
+          "راجع التمديد قبل انتهاء الفترة ونسّق التواريخ التجارية والموقعية.",
+          "اطلب الإيقاف عند جاهزية الوحدات واحتفظ بالدليل، وسجّل التحصيل الفعلي مستقلاً.",
+          "طابق الفواتير بالوحدات والفترة والشروط قبل الترحيل، وعالج الخلاف بالمراجعة المضبوطة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Do not use an owned-machine internal charge as a second cost source for the same hired-in obligation.",
+          "A planned end date, request date and collection date can differ; use the workflow’s approved billing basis.",
+          "Completing mobilisation does not automatically end the supplier’s hire exposure."
+        ],
+        "ar": [
+          "لا تُحمّل تكلفة داخلية لآلة مملوكة كمصدر ثانٍ لالتزام الاستئجار نفسه.",
+          "قد تختلف النهاية المخططة وطلب الإيقاف والتحصيل؛ استخدم أساس الفوترة المعتمد.",
+          "لا يُنهي اكتمال التجهيز التزام الاستئجار تجاه المورد تلقائياً."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Units describe hired quantity.",
+          "On hire and off hire are commercial/operational states with their own evidence.",
+          "Collected means supplier pickup was recorded.",
+          "A bill remains separate from hire status and payment."
+        ],
+        "ar": [
+          "الوحدات كمية المعدات المستأجرة.",
+          "التشغيل والإيقاف حالتان تشغيليتان وتجاريتان بأدلتهما.",
+          "التحصيل يعني تسجيل استلام المورد.",
+          "الفاتورة مستقلة عن حالة الاستئجار والدفع."
+        ]
+      }
+    },
+    {
+      "key": "mobilisation",
+      "title": {
+        "en": "Project setup, mobilisation and demobilisation",
+        "ar": "إعداد المشروع والتجهيز والإخلاء"
+      },
+      "models": [
+        "jakh.project.onboarding",
+        "jakh.mobilisation.plan",
+        "jakh.mobilisation.template",
+        "jakh.mobilisation.item",
+        "jakh.demobilisation.return"
+      ],
+      "purpose": {
+        "en": "Mobilisation translates project setup into required people, facilities, plant, procurement and evidence. Its plan and templates organise work; approved orders, bookings and transfers remain the actual execution sources. Demobilisation closes physical and financial exposure.",
+        "ar": "يحوّل التجهيز إعداد المشروع إلى احتياجات بشرية ومرافق وآليات وشراء وأدلة. تنظم الخطة والقوالب العمل، وتبقى الأوامر والحجوزات والتحويلات مصادر التنفيذ. ويعالج الإخلاء التعرضات الفعلية والمالية."
+      },
+      "steps": {
+        "en": [
+          "Finish the onboarding checklist for contract finance, project team, access and budget release.",
+          "Create a mobilisation plan for the project/contract, target date, duration and appropriate preliminaries WBS. Apply a reviewed template where suitable.",
+          "Review each item’s heading, quantity, source, timing, budget and evidence tasks, including HSE, induction and fire-safety readiness.",
+          "Submit and approve the plan through the required financial/project route. Create the linked procurement, requests and transfers through their actions.",
+          "Record completion of tasks with evidence and use the readiness checks before moving the site into operation.",
+          "Start demobilisation at the actual closeout stage; refresh the outstanding return/off-hire list, return assets, resolve losses/damage and confirm closure conditions."
+        ],
+        "ar": [
+          "أكمل قائمة الإعداد للشروط المالية والفريق والصلاحيات وإصدار الميزانية.",
+          "أنشئ خطة المشروع والعقد والتاريخ والمدة وبند التمهيديات المناسب، وطبّق قالباً مُراجعاً عند ملاءمته.",
+          "راجع احتياجات البنود ومصادرها وتوقيتها وميزانيتها وأدلتها، بما فيها السلامة والتعريف بالموقع والوقاية من الحريق.",
+          "قدّم الخطة واعتمدها بالمسار المطلوب، وأنشئ الشراء والطلبات والتحويلات المرتبطة بإجراءاتها.",
+          "وثّق إنجاز المهام وافحص الجاهزية قبل تشغيل الموقع.",
+          "ابدأ الإخلاء عند الإغلاق الفعلي وحدّث قائمة المتبقي والمرتجع والإيقاف، وعالج التلف والفقد ثم تحقق من شروط الإغلاق."
+        ]
+      },
+      "checks": {
+        "en": [
+          "An item ticked complete is not a stock receipt, accepted hire or statutory safety sign-off.",
+          "Keep fixed, time-related and removal preliminaries distinct and assign each to its intended WBS heading.",
+          "A demobilisation report is derived from source transfers, returns, hire and write-offs; do not add arbitrary rows to its report."
+        ],
+        "ar": [
+          "تأشير اكتمال البند ليس استلاماً مخزنياً أو قبول استئجار أو اعتماد سلامة قانونياً.",
+          "افصل التمهيديات الثابتة والزمنية والإزالة واربطها بعناوينها.",
+          "يستند تقرير الإخلاء إلى النقل والإرجاع والاستئجار والشطب؛ ولا تُدخل صفوفاً وهمية إلى التقرير."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Template is reusable planning content, not approval.",
+          "Plan approval authorizes its governed next steps.",
+          "Readiness tasks require their own evidence.",
+          "Demobilised is a controlled end state after returns and obligations are resolved."
+        ],
+        "ar": [
+          "القالب محتوى تخطيطي متكرر وليس موافقة.",
+          "اعتماد الخطة يجيز خطواتها المضبوطة التالية.",
+          "تحتاج مهام الجاهزية إلى أدلتها.",
+          "الإخلاء حالة نهائية مضبوطة بعد تسوية العهد والالتزامات."
+        ]
+      }
+    },
+    {
+      "key": "maintenance",
+      "title": {
+        "en": "Maintenance, meters, spares and fleet",
+        "ar": "الصيانة والعدادات وقطع الغيار والمركبات"
+      },
+      "models": [
+        "maintenance.request",
+        "maintenance.equipment.category",
+        "fleet.vehicle",
+        "fleet.vehicle.odometer",
+        "fleet.vehicle.log.services",
+        "fleet.vehicle.log.contract",
+        "fleet.vehicle.model",
+        "fleet.vehicle.model.brand",
+        "fleet.vehicle.tag",
+        "fleet.vehicle.model.category"
+      ],
+      "purpose": {
+        "en": "Maintenance preserves the machine’s identity, scheduled service, breakdown history and parts usage. Fleet adds vehicle, driver, odometer, service and contract tracking. A service record documents work; associated stock and accounting still follow their native transactions.",
+        "ar": "تحفظ الصيانة هوية الآلة والخدمات والأعطال واستخدام القطع. ويضيف الأسطول المركبات والسائقين والعداد والخدمات والعقود. يثبت سجل الخدمة العمل، بينما تتبع المخزون والمحاسبة معاملاتهما الأصلية."
+      },
+      "steps": {
+        "en": [
+          "Keep equipment/vehicle identity, category, responsible person, serial/registration and ownership up to date.",
+          "Record the meter/odometer at the actual reading date and plan preventive services using the applicable calendar or hour interval.",
+          "Raise a maintenance request for a fault or scheduled job, assign the team/technician and set the planned date and priority.",
+          "Record diagnosis, actual work and required parts; issue and return spare parts through the linked stores workflow.",
+          "Complete the request with service evidence and review any effect on booking availability.",
+          "For vehicles, maintain driver assignment, service history and contract dates separately from employee attendance or payroll."
+        ],
+        "ar": [
+          "حدّث الهوية والفئة والمسؤول والرقم والتسجيل والملكية.",
+          "سجّل العداد بتاريخ القراءة الفعلي وخطط الصيانة الدورية حسب الزمن أو الساعات.",
+          "ارفع طلب العطل أو الخدمة وأسنده إلى الفريق والفني وحدد الموعد والأولوية.",
+          "سجّل التشخيص والعمل والقطع المطلوبة، واصرفها وأعد المتبقي عبر المخزن.",
+          "أكمل الطلب بالدليل وراجع أثره في توفر الآلة للحجز.",
+          "احتفظ بسائق المركبة وخدماتها وعقودها مستقلة عن حضور الموظف والرواتب."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A breakdown may block allocation even if a calendar booking looks free.",
+          "Do not replace a registered machine with a new record to avoid its service or inspection history.",
+          "Odometer, worked hours and timesheet hours are different units and must not be added together as one utilisation measure."
+        ],
+        "ar": [
+          "قد يمنع العطل الحجز رغم خلو التقويم.",
+          "لا تستبدل سجل الآلة للالتفاف على تاريخ الصيانة أو الفحص.",
+          "عداد المسافة وساعات الآلة وساعات الموظف وحدات مختلفة لا تُجمع كمؤشر واحد."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Preventive service is scheduled; corrective maintenance responds to a fault.",
+          "Meter readings are cumulative; diary hours are period activity.",
+          "Parts cost follows stock valuation.",
+          "Service/contract expiry does not itself prove renewal or payment."
+        ],
+        "ar": [
+          "الصيانة الوقائية مجدولة، والتصحيحية استجابة لعطل.",
+          "العداد تراكمي، وساعات اليومية نشاط فترة.",
+          "تتبع تكلفة القطع تقييم المخزون.",
+          "لا يثبت انتهاء الخدمة أو العقد تجديده أو سداده."
+        ]
+      }
+    },
+    {
+      "key": "people",
+      "title": {
+        "en": "Employees, skills, attendance and time off",
+        "ar": "الموظفون والمهارات والحضور والإجازات"
+      },
+      "models": [
+        "hr.employee",
+        "hr.department",
+        "hr.job",
+        "hr.work.location",
+        "hr.employee.category",
+        "hr.employee.skill",
+        "hr.resume.line",
+        "hr.attendance",
+        "hr.leave",
+        "hr.leave.allocation",
+        "hr.leave.type",
+        "hr.leave.accrual.plan",
+        "hr.leave.mandatory.day",
+        "resource.calendar"
+      ],
+      "purpose": {
+        "en": "Employee records connect people to company, department, job, manager, calendar and optional user account. Skills, attendance, time-off balances and approvals are related but distinct. JAKH does not infer a live payroll/Jisr connection from an employee record.",
+        "ar": "تربط سجلات الموظفين الأشخاص بالشركة والقسم والوظيفة والمدير والتقويم وحساب المستخدم عند وجوده. وتبقى المهارات والحضور وأرصدة الإجازات والموافقات بيانات مستقلة. لا ينشئ سجل الموظف اتصال رواتب أو جسراً مباشراً تلقائياً."
+      },
+      "steps": {
+        "en": [
+          "Open People & HR, then Employees, Time Off, Attendance or Training.",
+          "HR creates the employee in the correct company and links the intended user, manager, department, job, work location and calendar.",
+          "Maintain ordinary skills/levels and experience separately from certifications and their validity evidence.",
+          "Employees record attendance through the enabled attendance interface; authorized managers investigate missing or overlapping entries using actual source evidence.",
+          "Configure time-off types and approved allocations before employees request leave. An accrual plan adds entitlement under its configured rules only when applied.",
+          "Submit the request for the intended dates and type, then obtain the required approval. Review approved leave against the resource calendar and bookings.",
+          "Keep sensitive personal and employment fields within HR access. Review who owns each personal request rather than broadening access to make a page appear full."
+        ],
+        "ar": [
+          "افتح الأفراد والموارد البشرية ثم الموظفين أو الإجازات أو الحضور أو التدريب.",
+          "تنشئ الموارد البشرية الموظف في شركته وتربطه بالمستخدم والمدير والقسم والوظيفة والموقع والتقويم الصحيحين.",
+          "سجّل المهارات والمستويات والخبرة منفصلة عن الشهادات وصلاحيتها وأدلتها.",
+          "يسجل الموظف حضوره بالواجهة المفعّلة، ويتحقق المختص من النقص أو التداخل بأدلة فعلية.",
+          "اضبط الأنواع والمخصصات المعتمدة قبل طلب الإجازة. ولا يضيف الاستحقاق رصيداً إلا عند تطبيق قواعد خطته.",
+          "قدّم النوع والفترة ثم استكمل الموافقات، وراجع الإجازة المعتمدة مقابل التقويم والحجوزات.",
+          "احصر البيانات الحساسة بصلاحيات الموارد البشرية، وراجع ملكية الطلبات الشخصية دون توسيع الوصول لملء الصفحة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "An employee without a linked user will not automatically be the signed-in user’s personal employee record.",
+          "A recorded attendance is not approved payroll or a posted project labour cost.",
+          "Changing a work calendar or leave policy can affect future availability; review it as configuration rather than editing it to bypass a blocked booking."
+        ],
+        "ar": [
+          "لا يصبح الموظف غير المرتبط بمستخدم موظف الحساب الحالي تلقائياً.",
+          "الحضور المسجل ليس راتباً معتمداً أو تكلفة عمالة مشروع مرحّلة.",
+          "قد يؤثر تغيير التقويم أو سياسة الإجازة في التوفر؛ راجعه كإعداد ولا تغيّره لتجاوز منع الحجز."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Allocation grants leave entitlement; request consumes it subject to approval and policy.",
+          "Accrual plan is a rule-based entitlement schedule, not a manually approved absence.",
+          "Skill level differs from a dated certification.",
+          "Calendar defines working time and influences planning and quantity calculations."
+        ],
+        "ar": [
+          "يمنح التخصيص استحقاق الإجازة، ويستهلكه الطلب وفق الموافقة والسياسة.",
+          "خطة الاستحقاق جدول قواعد للرصيد وليست غياباً معتمداً.",
+          "يختلف مستوى المهارة عن الشهادة المؤرخة.",
+          "يحدد التقويم وقت العمل ويؤثر في التخطيط وحساب الكميات."
+        ]
+      }
+    },
+    {
+      "key": "labour",
+      "title": {
+        "en": "Timesheets and labour cost acceptance",
+        "ar": "سجلات الوقت وقبول تكلفة العمالة"
+      },
+      "models": [
+        "account.analytic.line",
+        "jakh.labour.charge",
+        "jakh.project.actual.feed"
+      ],
+      "purpose": {
+        "en": "Timesheets record attributable work hours. Labour charge preparation prices eligible period hours at the permitted employee cost and prepares verified feeds. Finance acceptance, not merely saving hours, records the governed project actual cost.",
+        "ar": "تسجّل سجلات الوقت ساعات العمل المنسوبة للمشروع. وتسعّر عملية تحميل العمالة ساعات الفترة المؤهلة بالتكلفة المسموحة وتُعد مصادر موثقة. ويسجّل قبول المالية التكلفة الفعلية المضبوطة لا مجرد حفظ الساعات."
+      },
+      "steps": {
+        "en": [
+          "Open Projects → Timesheets. Project time remains linked to the employee, project and work package; recording hours does not approve or post labour costs.",
+          "Enter the employee, date, project/task and eligible WBS with actual work description and hours.",
+          "Review company, working calendar, absence and duplicate/source consistency before preparing a period charge.",
+          "Select the period and eligible scope in labour charging; inspect priced hours, employee cost availability and generated source references.",
+          "Finance reviews and accepts the resulting actual feed into the configured journal and project expense/clearing accounts.",
+          "Trace the resulting project cost back to its timesheet period and posted journal line. Use controlled feed corrections when the source needs adjustment."
+        ],
+        "ar": [
+          "افتح المشاريع ← الجداول الزمنية. يبقى الوقت مرتبطاً بالموظف والمشروع وحزمة العمل؛ تسجيل الساعات لا يعتمد تكاليف العمالة ولا يرحّلها.",
+          "أدخل الموظف والتاريخ والمشروع أو المهمة وبند العمل ووصف العمل الفعلي وساعاته.",
+          "راجع الشركة والتقويم والإجازات والتكرار واتساق المصدر قبل التحميل.",
+          "حدد الفترة والنطاق، وافحص الساعات المسعّرة وتوفر التكلفة ومراجع المصادر.",
+          "تراجع المالية المصدر وتقبله إلى اليومية وحسابات المصروف والمقابل المهيأة.",
+          "تتبع التكلفة إلى فترة الوقت وبند القيد، واستخدم تصحيحات المصادر المضبوطة عند التعديل."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Hours alone are not a currency amount and cannot be compared directly with cost.",
+          "Missing employee cost or journal configuration must be resolved by Finance/HR, not replaced by an invented rate.",
+          "Importing the same external source again must not create duplicate cost; inspect source identity and the integration inbox."
+        ],
+        "ar": [
+          "الساعات ليست قيمة نقدية ولا تُقارن بالتكلفة مباشرة.",
+          "يعالج المختص غياب التكلفة أو اليومية، ولا يُعوّض بسعر مختلق.",
+          "يجب ألا يؤدي تكرار المصدر الخارجي إلى تكلفة مزدوجة؛ راجع هويته وصندوق التكامل."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Timesheet is work evidence.",
+          "Prepared charge is a proposal.",
+          "Accepted feed creates its native accounting source.",
+          "Correction appends adjustment history instead of deleting a posted cost."
+        ],
+        "ar": [
+          "سجل الوقت دليل عمل.",
+          "التحميل المعد مقترح.",
+          "ينشئ المصدر المقبول أصله المحاسبي.",
+          "يضيف التصحيح تاريخ تعديل بدلاً من حذف تكلفة مرحّلة."
+        ]
+      }
+    },
+    {
+      "key": "expenses",
+      "title": {
+        "en": "Expenses and reimbursements",
+        "ar": "المصروفات واسترداد النفقات"
+      },
+      "models": [
+        "hr.expense"
+      ],
+      "purpose": {
+        "en": "An expense claim records an employee’s supported cost and whether the employee or company paid it. Construction expenses can identify the released WBS. Submission, independent review, accounting posting and reimbursement remain distinct.",
+        "ar": "يثبت طلب المصروف تكلفة موظف مؤيدة وطرف دفعها، الموظف أو الشركة. ويمكن ربط مصروف المشروع ببند العمل الصادر. ويبقى التقديم والمراجعة المستقلة والترحيل والتعويض مراحل منفصلة."
+      },
+      "steps": {
+        "en": [
+          "Open People & HR → Expenses & reimbursements. Employees submit their expenses; managers review them there. Finance retains accounting and payment controls.",
+          "Open My Expenses as the employee’s linked user. Create the claim with date, expense product/category, currency, amount, taxes and payment mode.",
+          "Select the correct company and construction WBS where the expense belongs to a project.",
+          "Attach the actual receipt and complete the explanation before submitting.",
+          "The authorized independent reviewer approves or refuses it. Review does not mean the project cost is already posted.",
+          "Finance checks/posts the linked accounting document and processes reimbursement or company payment through the native payment/reconciliation workflow.",
+          "For a posted error, use the controlled credit/reversal and source correction rather than changing the approved WBS or amount."
+        ],
+        "ar": [
+          "افتح الأفراد والموارد البشرية ← المصروفات والتعويضات. يقدم الموظفون مصروفاتهم ويراجعها المديرون هناك، وتبقى ضوابط المحاسبة والسداد لدى المالية.",
+          "افتح مصروفاتي بالمستخدم المرتبط بالموظف، وأدخل التاريخ والمنتج أو الفئة والعملة والقيمة والضريبة وطريقة الدفع.",
+          "اختر الشركة وبند العمل الصحيح لمصروف المشروع.",
+          "أرفق الإيصال الفعلي واشرح المصروف قبل التقديم.",
+          "يعتمد المراجع المستقل المخول أو يرفض؛ ولا تعني الموافقة ترحيل التكلفة بعد.",
+          "تراجع المالية المستند المحاسبي وترحّله وتعالج التعويض أو دفع الشركة بمسار الدفع والمطابقة.",
+          "استخدم الائتمان أو العكس المضبوط للخطأ المرحّل دون تغيير قيمته أو بند عمله المعتمد."
+        ]
+      },
+      "checks": {
+        "en": [
+          "An empty My Expenses can mean the current user has no employee/claim in the active company.",
+          "A missing receipt or attempted self-approval can block submission/review.",
+          "Employee-paid and company-paid treatment must not create duplicate project cost."
+        ],
+        "ar": [
+          "قد يعني فراغ مصروفاتي عدم وجود موظف أو مطالبة للحساب في الشركة النشطة.",
+          "قد يمنع غياب الإيصال أو الاعتماد الذاتي التقديم أو المراجعة.",
+          "يجب ألا تكرر معالجتا دفع الموظف والشركة تكلفة المشروع."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Draft is editable preparation.",
+          "Submitted is awaiting review.",
+          "Approved can still have a draft journal.",
+          "Posted accounting and paid/reimbursed state are separate milestones."
+        ],
+        "ar": [
+          "المسودة إعداد قابل للتعديل.",
+          "المقدّم بانتظار المراجعة.",
+          "قد يكون قيد المصروف المعتمد مسودة بعد.",
+          "الترحيل والدفع أو التعويض مرحلتان مستقلتان."
+        ]
+      }
+    },
+    {
+      "key": "training",
+      "title": {
+        "en": "Training, induction and renewals",
+        "ar": "التدريب والتعريف بالموقع والتجديدات"
+      },
+      "models": [
+        "jakh.training.course",
+        "jakh.training.assignment",
+        "survey.survey",
+        "survey.question"
+      ],
+      "purpose": {
+        "en": "Internal learning combines published material, a learner’s assignment, an optional scored assessment and independent completion evidence. Course content and assessment history are retained once assigned. It is not a substitute for external professional certification.",
+        "ar": "يجمع التعلم الداخلي المادة المنشورة والتكليف والتقييم الاختياري ودليل الإكمال المستقل. وتُحفظ المادة والتقييم بعد الإسناد. ولا يحل هذا محل الشهادات المهنية الخارجية."
+      },
+      "steps": {
+        "en": [
+          "A training manager prepares the course content, publication, validity and optional assessment/pass score before assignments are issued.",
+          "Assign the employee, project where relevant and due date. The employee must be linked to the user who will open My training.",
+          "The learner opens the assigned material and starts the assessment from the assignment, using their own account.",
+          "Complete the actual responses. A passing assessment is recorded separately from the manager’s completion decision.",
+          "A different authorized training manager reviews attendance/completion evidence and confirms completion, establishing completion and valid-until dates.",
+          "Review upcoming renewals. For changed learning material, duplicate/revise the course and assessment rather than changing assigned history."
+        ],
+        "ar": [
+          "يجهّز مدير التدريب المادة والنشر والصلاحية والتقييم ودرجة النجاح قبل الإسناد.",
+          "حدد الموظف والمشروع والاستحقاق، واربط الموظف بالمستخدم الذي سيفتح تدريبي.",
+          "يفتح المتعلم المادة والتقييم من تكليفه وبحسابه.",
+          "يجيب فعلياً؛ ويُسجّل النجاح منفصلاً عن قرار إكمال المدير.",
+          "يراجع مدير آخر مخول الحضور ودليل الإكمال ويؤكده لتحديد تاريخي الإكمال والانتهاء.",
+          "تابع التجديد، وأنشئ مراجعة للمقرر والتقييم بدلاً من تغيير التاريخ المسند."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A published course alone does not assign it to everybody.",
+          "A passed assessment alone does not prove approved attendance/completion.",
+          "Learners cannot write completion or validity fields, and managers cannot certify their own assignment.",
+          "If My training is empty, check assignment ownership, linked user and company rather than adding access grants."
+        ],
+        "ar": [
+          "نشر المقرر لا يُسنده للجميع.",
+          "النجاح في التقييم لا يثبت وحده اعتماد الحضور أو الإكمال.",
+          "لا يكتب المتعلم حقول الإكمال أو الصلاحية ولا يعتمد المدير تكليفه الخاص.",
+          "راجع ملكية التكليف وربط المستخدم والشركة عند فراغ تدريبي دون منح صلاحيات إضافية."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Assigned: learning issued to an employee.",
+          "Assessment passed: scored knowledge result.",
+          "Completed: independently reviewed completion with evidence.",
+          "Valid until: the course validity calculated from completion, not an arbitrary typed date."
+        ],
+        "ar": [
+          "المسند: تعلم مكلف به الموظف.",
+          "نجاح التقييم: نتيجة معرفية محسوبة.",
+          "المكتمل: إكمال مُراجع باستقلالية ومؤيد.",
+          "صالح حتى: صلاحية محسوبة من الإكمال وليست تاريخاً اعتباطياً."
+        ]
+      }
+    },
+    {
+      "key": "accounting",
+      "title": {
+        "en": "Invoices, bills, journals, payments and reconciliation",
+        "ar": "الفواتير واليوميات والمدفوعات والمطابقة"
+      },
+      "models": [
+        "account.move",
+        "account.move.line",
+        "account.payment",
+        "account.bank.statement.line",
+        "account.journal",
+        "account.account",
+        "account.journal.group",
+        "account.cash.rounding",
+        "account.analytic.distribution.model"
+      ],
+      "purpose": {
+        "en": "Accounting records posted financial facts. Construction documents supply their governed quantities, accounts and project links. Drafting, approval, posting, paying and reconciling must not be confused; a posted invoice is not automatically paid.",
+        "ar": "تسجّل المحاسبة الحقائق المالية المرحّلة، وتوفر مستندات الإنشاء كمياتها وحساباتها وروابط مشاريعها المضبوطة. ويجب فصل الإعداد والموافقة والترحيل والدفع والمطابقة؛ فالفاتورة المرحّلة ليست مدفوعة تلقائياً."
+      },
+      "steps": {
+        "en": [
+          "Create or open the invoice/bill from its approved construction source where matching is required. Check partner, company, currency, dates and journal.",
+          "Review lines, quantities, taxes, accounts, analytic/project attribution and payment terms. Resolve mismatches with the source workflow before posting.",
+          "Post with the authorized finance role and an open accounting period. Inspect the generated journal items and control-ledger links.",
+          "Record the actual manual payment or enrolled payment flow, then reconcile against the correct invoice and bank/cash statement line.",
+          "Use credit notes/reversals for posted corrections. Preserve original posted references and follow source-specific restrictions.",
+          "Configure journals, accounts, cash rounding and analytic distribution only after finance review; these settings can affect later transactions."
+        ],
+        "ar": [
+          "أنشئ الفاتورة من مصدر الإنشاء المعتمد عند اشتراط المطابقة، وراجع الطرف والشركة والعملة والتواريخ واليومية.",
+          "راجع البنود والكميات والضرائب والحسابات والتحليل والمشروع وشروط الدفع، وعالج اختلاف المصدر قبل الترحيل.",
+          "رحّل بالدور المخول وفترة مفتوحة وافحص بنود القيد وروابط سجل التكاليف.",
+          "سجّل الدفع الفعلي أو المسار المسجّل وطابقه بالفاتورة وبند الكشف الصحيحين.",
+          "استخدم الإشعارات أو العكس لتصحيح المرحّل واحفظ المراجع والقيود الأصلية.",
+          "لا تضبط اليوميات والحسابات والتقريب والتوزيع التحليلي إلا بعد مراجعة المالية لتأثيرها في المعاملات اللاحقة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Bank statement import/reconciliation does not itself establish a live bank connection.",
+          "A manually recorded payment is not proof of bank transport or settlement outside the ERP.",
+          "Locked periods, source matching, balanced entries and immutable project-control sources can block a change; correct it through the authorized workflow.",
+          "Tax configuration is not evidence of statutory localization or e-invoicing acceptance."
+        ],
+        "ar": [
+          "استيراد الكشف أو مطابقته لا ينشئ اتصالاً بنكياً مباشراً.",
+          "تسجيل الدفع يدوياً لا يثبت الإرسال أو التسوية خارج النظام.",
+          "قد تمنع الفترات المقفلة والمطابقة وتوازن القيد وثبات مصدر التكلفة التعديل؛ استخدم مسار التصحيح المخول.",
+          "إعداد الضريبة لا يثبت اعتماد التوطين القانوني أو الفوترة الإلكترونية."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Debit and credit must balance in the company currency.",
+          "Residual is the unreconciled balance, not the original invoice total.",
+          "Payment status follows accounting reconciliation and source state.",
+          "Journal items are the posted accounting detail; a management report is a view or snapshot over those facts."
+        ],
+        "ar": [
+          "يجب توازن المدين والدائن بعملة الشركة.",
+          "المتبقي الرصيد غير المطابق وليس إجمالي الفاتورة الأصلي.",
+          "تتبع حالة الدفع المطابقة المحاسبية وحالة المصدر.",
+          "بنود اليومية تفاصيل المحاسبة، والتقرير الإداري عرض أو لقطة لهذه الحقائق."
+        ]
+      }
+    },
+    {
+      "key": "assets",
+      "title": {
+        "en": "Fixed assets and depreciation",
+        "ar": "الأصول الثابتة والإهلاك"
+      },
+      "models": [
+        "jakh.fixed.asset",
+        "jakh.fixed.asset.line",
+        "jakh.fixed.asset.disposal"
+      ],
+      "purpose": {
+        "en": "The asset register retains acquisition basis, salvage, useful life, accounts and an optional machine/bill source. Confirmation calculates its schedule. Preparing and posting depreciation entries are later actions; a running schedule does not mean every month has been posted.",
+        "ar": "يحفظ سجل الأصل أساس الاقتناء والقيمة التخريدية والعمر والحسابات ومصدر الآلة أو الفاتورة عند وجوده. يحسب التأكيد الجدول، أما إعداد قيود الإهلاك وترحيلها فإجراءات لاحقة."
+      },
+      "steps": {
+        "en": [
+          "Create the asset in the correct company with acquisition date/value, salvage value, useful life and source machine or posted acquisition bill line where applicable.",
+          "Finance selects separate asset, accumulated depreciation and depreciation expense accounts plus a general journal.",
+          "Confirm the draft and review monthly amounts, first depreciation date, final rounding and total depreciable basis.",
+          "Prepare and post eligible period entries through their actions; compare posted depreciation and remaining book value with the source journal.",
+          "Use the controlled disposal or reversal workflow for a sale, loss or correction. Do not alter the confirmed cost basis after entries exist."
+        ],
+        "ar": [
+          "أنشئ الأصل بالشركة وتاريخ وقيمة الاقتناء والتخريد والعمر ومصدر الآلة أو الفاتورة المرحّلة عند انطباقه.",
+          "تحدد المالية حسابات مستقلة للأصل ومجمع الإهلاك ومصروفه ويومية عامة.",
+          "أكد المسودة وراجع الأقساط والبداية والتقريب النهائي والإجمالي القابل للإهلاك.",
+          "أعد ورحّل الفترات المؤهلة وقارن الإهلاك الدفتري بمصدر القيد.",
+          "استخدم مسار الاستبعاد أو العكس المضبوط دون تغيير الأساس المؤكد بعد وجود قيود."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Asset and accumulated-depreciation accounts must be separate and company-compatible.",
+          "A linked bill line must be an eligible posted acquisition source, not an arbitrary expense line.",
+          "Plant ownership-cost analysis needs the correct machine-to-asset linkage and posted depreciation; an unposted schedule contributes no posted depreciation."
+        ],
+        "ar": [
+          "يجب فصل حساب الأصل عن مجمع الإهلاك وتوافقهما مع الشركة.",
+          "يجب أن يكون بند الفاتورة مصدر اقتناء مؤهلاً ومرحّلاً، لا مصروفاً اعتباطياً.",
+          "يحتاج تحليل ملكية الآلة إلى الربط الصحيح وإهلاك مرحّل، ولا يساهم الجدول غير المرحّل بتكلفة مرحّلة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Depreciable basis = acquisition cost minus salvage value.",
+          "Book value reflects posted depreciation and disposal, not merely the planned schedule.",
+          "Useful life is in months.",
+          "Asset confirmation and depreciation posting have different effects."
+        ],
+        "ar": [
+          "أساس الإهلاك = تكلفة الاقتناء ناقص التخريد.",
+          "تعكس القيمة الدفترية الإهلاك المرحّل والاستبعاد لا الجدول المخطط وحده.",
+          "العمر بالأشهر.",
+          "لتأكيد الأصل وترحيل الإهلاك أثران مختلفان."
+        ]
+      }
+    },
+    {
+      "key": "cash",
+      "title": {
+        "en": "Cash forecasts and classification policy",
+        "ar": "التوقعات النقدية وسياسة التصنيف"
+      },
+      "models": [
+        "jakh.project.cash.forecast",
+        "jakh.project.cashflow.report",
+        "jakh.cashflow.policy"
+      ],
+      "purpose": {
+        "en": "Cash forecasting records expected receipts and payments by project and date; approved forecasts remain planning assumptions. Posted cash analysis instead reads accounting under a reviewed cash-account and counterpart classification policy.",
+        "ar": "تسجل التوقعات المقبوضات والمدفوعات المتوقعة حسب المشروع والتاريخ، وتبقى افتراضات تخطيطية بعد الموافقة. أما تحليل النقد المرحّل فيقرأ المحاسبة وفق سياسة مُراجعة للحسابات النقدية وتصنيف المقابل."
+      },
+      "steps": {
+        "en": [
+          "Create the project/WBS forecast with direction, positive amount, expected date, basis and source reference.",
+          "Submit for independent review and approve it. Replace/supersede an outdated approved forecast through its controlled workflow rather than changing history.",
+          "Generate the project cash-flow report for a stated date range, horizon and opening cash assumption.",
+          "For posted cash reporting, Finance defines the eligible cash-equivalent accounts and classification lines with effective dates and a documented policy basis.",
+          "Compare forecast receipts/payments with actual collections, supplier payments and reconciliation sources. Explain differences rather than converting forecasts into actual cash."
+        ],
+        "ar": [
+          "أدخل توقع المشروع وبند العمل والاتجاه والقيمة الموجبة والتاريخ والأساس والمرجع.",
+          "قدّمه للمراجعة المستقلة واعتمده، واستبدل القديم بالمسار المضبوط دون تغيير التاريخ.",
+          "أنشئ التقرير بفترة وأفق وافتراض رصيد افتتاحي واضحين.",
+          "تحدد المالية الحسابات النقدية وتصنيف المقابل وتواريخ السريان والأساس الموثق.",
+          "قارن المتوقع بالتحصيل والمدفوعات والمطابقة الفعلية واشرح الفروق دون اعتبار التوقع نقداً محققاً."
+        ]
+      },
+      "checks": {
+        "en": [
+          "An approved forecast does not create a bank statement line, invoice or payment.",
+          "Opening cash entered for a forecast report is an assumption and must be labelled/reconciled to the intended source.",
+          "A draft classification policy is not the approved effective policy; review unclassified accounts and overlapping dates."
+        ],
+        "ar": [
+          "لا يُنشئ التوقع المعتمد كشفاً بنكياً أو فاتورة أو دفعة.",
+          "الرصيد الافتتاحي المفترض يحتاج إلى تسمية ومطابقة مع المصدر المقصود.",
+          "ليست السياسة المسودة سياسة سارية معتمدة؛ راجع غير المصنف وتداخل التواريخ."
+        ]
+      },
+      "terms": {
+        "en": [
+          "In/out describes forecast direction.",
+          "Expected date is not the invoice due date unless deliberately aligned.",
+          "Forecast closing cash = opening assumption plus forecast inflows minus outflows.",
+          "Cash classification follows the approved account policy, not a free-text report category."
+        ],
+        "ar": [
+          "الوارد والصادر اتجاه التوقع.",
+          "التاريخ المتوقع ليس استحقاق الفاتورة إلا عند مواءمتهما.",
+          "رصيد التوقع الختامي = الافتتاحي مع الوارد ناقص الصادر.",
+          "يتبع التصنيف سياسة الحسابات المعتمدة لا تسمية حرة في التقرير."
+        ]
+      }
+    },
+    {
+      "key": "reports",
+      "title": {
+        "en": "Reports, dashboards, WIP and month-end packs",
+        "ar": "التقارير واللوحات والأعمال تحت التنفيذ وحزم نهاية الشهر"
+      },
+      "models": [
+        "jakh.project.control.report",
+        "jakh.construction.report",
+        "jakh.cost.snapshot",
+        "jakh.project.portfolio.summary",
+        "jakh.financial.report",
+        "jakh.report.schedule",
+        "jakh.report.delivery",
+        "jakh.report.inbox",
+        "spreadsheet.dashboard"
+      ],
+      "purpose": {
+        "en": "Reports answer defined questions over source facts; dashboards and snapshots do not create those facts. The Reports hub groups available reports by purpose, audience and output. Live lists, stored portfolio summaries and approved month-end snapshots have different refresh and locking behaviour.",
+        "ar": "تجيب التقارير عن أسئلة محددة من حقائق المصادر ولا تنشئها. يجمع مركز التقارير العروض حسب الغرض والجمهور والمخرج. وتختلف القوائم الحية وملخصات المحفظة واللقطات المعتمدة في التحديث والقفل."
+      },
+      "steps": {
+        "en": [
+          "Choose the report by business question, not just its chart type. Check company, project, period, as-of date, scope and available export formats.",
+          "For CVR, compare original/revised budget, commitments, actual, forecast final cost, certified/billed values and margin at the same cutoff.",
+          "For month-end history, prepare/refresh the project period snapshot, review its WBS and cost-type detail, then approve it. Approval locks that period’s recorded basis.",
+          "Review WIP/cost-to-cost earned revenue against billing, over/under billing and the forecast basis; these are management calculations, not automatic invoice postings.",
+          "Refresh the portfolio summary when current facts are needed. Open the newest generated report, checking both its generation time and source as-of/refresh dates.",
+          "Create a report schedule with an eligible owner, frequency, next run and recipient designations. Run and inspect its delivery; each recipient’s snapshot is calculated under that person’s rights."
+        ],
+        "ar": [
+          "اختر التقرير حسب السؤال، وافحص الشركة والمشروع والفترة وتاريخ القطع والنطاق والتصدير.",
+          "قارن الميزانية والالتزام والفعلية والتكلفة النهائية والتصديق والفوترة والهامش عند القطع نفسه.",
+          "جهّز أو حدّث لقطة الشهر وراجع تفاصيلها ثم اعتمدها لتثبيت أساسها.",
+          "راجع إيراد الأعمال المحتسب بالتكلفة مقابل الفوترة والفروق وأساس التوقع؛ وليست هذه فواتير آلية.",
+          "حدّث ملخص المحفظة وافتح أحدث تقرير مع مراجعة وقت الإنشاء وتاريخ بياناته.",
+          "حدد مالكاً مؤهلاً وتكراراً وموعداً ووظائف مستلمة، ثم شغّل وافحص التسليم المحتسب بصلاحيات كل مستلم."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A generated report can faithfully preserve older data. Refresh the underlying summary and generate a new snapshot; never rewrite an approved historical pack to make it appear current.",
+          "An empty personal inbox can be correct when the user is not a designated recipient. A broad owner snapshot is not copied to everyone.",
+          "Saved spreadsheet/dashboard changes alter presentation, not the underlying ledger. Public sharing requires explicit configured authorization.",
+          "An export respects its source scope; a chart or PDF does not certify tax, regulatory or financial acceptance."
+        ],
+        "ar": [
+          "قد يحفظ التقرير بيانات أقدم بدقة. حدّث الملخص وأنشئ لقطة جديدة ولا تغيّر حزمة تاريخية معتمدة لتبدو حديثة.",
+          "قد يصح فراغ صندوق المستخدم غير المحدد كمستلم؛ ولا تُنسخ صلاحيات المالك للجميع.",
+          "يغيّر حفظ اللوحات العرض لا سجل التكاليف، ويتطلب النشر العام ترخيصاً صريحاً.",
+          "يتبع التصدير نطاق المصدر ولا يشكل اعتماداً ضريبياً أو تنظيمياً أو مالياً."
+        ]
+      },
+      "terms": {
+        "en": [
+          "As-of date cuts off source facts; generated time says when the snapshot was made.",
+          "Forecast margin = current contractual value minus forecast final cost under that report’s basis.",
+          "Cost-to-cost completion uses eligible actual cost and forecast final cost; inspect the report’s denominator and cap.",
+          "WIP, certified revenue, posted billing and collected cash are different measures.",
+          "Approved month-end packs preserve the approved month, even if later facts are recorded with earlier dates."
+        ],
+        "ar": [
+          "يقطع تاريخ البيانات الحقائق، ويحدد وقت الإنشاء موعد صنع اللقطة.",
+          "هامش التوقع = قيمة العقد الحالية ناقص تكلفة الإكمال وفق أساس التقرير.",
+          "يستخدم الإنجاز بالتكلفة الفعلية والتكلفة النهائية المؤهلتين؛ افحص المقام والحد الأعلى.",
+          "تختلف الأعمال تحت التنفيذ والقيمة المعتمدة والمفوتر والمحصّل.",
+          "تحفظ الحزمة المعتمدة الشهر كما اعتُمد حتى عند تسجيل حقائق مؤرخة سابقاً لاحقاً."
+        ]
+      }
+    },
+    {
+      "key": "approvals",
+      "title": {
+        "en": "Approvals, delegation and locked records",
+        "ar": "الموافقات والتفويض والسجلات المقفلة"
+      },
+      "models": [
+        "jakh.approval.rule",
+        "jakh.approval.request",
+        "jakh.approval.delegation",
+        "jakh.approval.inbox",
+        "jakh.lock.date"
+      ],
+      "purpose": {
+        "en": "Approval rules select a route by document, company, project and amount. Each step has eligible approvers, optional conditions and due dates. Submission and approval identities are preserved; delegation is bounded by its dates and does not grant all of another person’s permissions.",
+        "ar": "تختار القواعد المسار حسب المستند والشركة والمشروع والقيمة. ولكل خطوة معتمدون وشروط ومواعيد. تُحفظ هوية المقدّم والمعتمد، ويُقيد التفويض بتاريخه ولا ينقل كل صلاحيات الشخص."
+      },
+      "steps": {
+        "en": [
+          "The authorized administrator configures a route with its document type, scope, amount band, sequence and eligible final step.",
+          "The originator completes the draft and submits it; My Approvals shows waiting steps the current person may decide.",
+          "Read the source document and evidence, then approve, reject or return using the available decision and a meaningful note.",
+          "Track the current step, deadline, earlier decisions and escalation rather than creating a second approval request manually.",
+          "For planned absence, define the away person, delegate and date range. Review overlapping delegations and the delegate’s actual document rights.",
+          "Respect project closeout, source immutability and accounting lock dates even after a route is approved."
+        ],
+        "ar": [
+          "يضبط المسؤول نوع المستند ونطاقه وحدود القيمة والتسلسل والخطوة النهائية المؤهلة.",
+          "يكمل المنشئ المسودة ويقدمها؛ وتعرض موافقاتي الخطوات المسموح حسمها.",
+          "اقرأ المصدر والدليل ثم اعتمد أو ارفض أو أعد للمراجعة بملاحظة مفيدة.",
+          "تابع الخطوة والموعد والقرارات السابقة والتصعيد دون إنشاء طلب مكرر يدوياً.",
+          "حدد الغائب والمفوّض والفترة وراجع التداخل وصلاحية المفوض الفعلية.",
+          "احترم إغلاق المشروع وثبات المصدر والفترات المحاسبية المقفلة رغم اعتماد المسار."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Self-approval or reusing one decider for separated steps can be rejected even when the user holds a broad group.",
+          "A menu being visible is not proof that every button is allowed in the current state.",
+          "If a step has no eligible independent approver, correct the route or assignments; do not disable separation to force the transaction."
+        ],
+        "ar": [
+          "قد يُرفض الاعتماد الذاتي أو تكرار المعتمد بين خطوات منفصلة رغم اتساع الدور.",
+          "ظهور القائمة لا يجيز كل أزرارها في كل حالة.",
+          "إذا خلا المسار من معتمد مستقل مؤهل، صحح الإعداد أو الإسناد ولا تعطّل الفصل لفرض المعاملة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Pending names the current decision, not a final approved transaction.",
+          "Returned allows controlled revision; rejected records preserve their decision.",
+          "Delegation is date-bounded substitution, not identity sharing.",
+          "Lock date limits financial posting/correction independently of business approval."
+        ],
+        "ar": [
+          "المعلّق قرار جارٍ وليس معاملة معتمدة نهائياً.",
+          "تتيح الإعادة مراجعة مضبوطة ويحفظ الرفض القرار.",
+          "التفويض بديل مؤقت وليس مشاركة هوية.",
+          "يقيد تاريخ القفل الترحيل والتصحيح مستقلاً عن الموافقة التجارية."
+        ]
+      }
+    },
+    {
+      "key": "integrations",
+      "title": {
+        "en": "Integration inbox, P6 and Jisr sources",
+        "ar": "صندوق التكامل ومصادر P6 وجسر"
+      },
+      "models": [
+        "jakh.integration.binding",
+        "jakh.integration.event"
+      ],
+      "purpose": {
+        "en": "Integration mappings bind specialist source references to reviewed JAKH project/WBS scope. Incoming events retain identity and digest for deduplication. Accepted business records are created through normal progress or actual-cost workflows, not by directly editing a report.",
+        "ar": "تربط خرائط التكامل مراجع المصدر المتخصص بمشروع وبند عمل مُراجعين. وتحفظ الأحداث الهوية والبصمة لمنع التكرار. تمر السجلات بقبول التقدم أو التكلفة المعتاد دون تعديل التقرير مباشرة."
+      },
+      "steps": {
+        "en": [
+          "Configure and approve the exact source-system/project/WBS mapping with its controlled revision.",
+          "Receive the supported versioned event through an authorized enrolled integration, or a clearly local synthetic example in a marked demonstration database.",
+          "Inspect payload validation, source identity, digest, mapping, target company and any rejection reason.",
+          "Review the generated business record and accept it through the appropriate progress/finance role.",
+          "For changed source facts, use the revision/correction process and retain the original event. Replaying an identical event must not duplicate cost."
+        ],
+        "ar": [
+          "اضبط واعتمد خريطة النظام والمشروع والبند ومراجعتها المضبوطة.",
+          "استقبل الحدث المدعوم عبر تكامل مسجل مخول أو مثال محلي واضح في قاعدة العرض.",
+          "راجع صحة الحمولة والهوية والبصمة والمطابقة والشركة وسبب الرفض.",
+          "افحص السجل الناتج واقبله بالدور المختص للتقدم أو المالية.",
+          "استخدم المراجعة أو التصحيح للحقائق المعدّلة واحفظ الحدث الأصلي؛ فلا يكرر الإرسال المطابق التكلفة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A mapping in Draft cannot authorize arbitrary source events.",
+          "Do not edit external identities merely to bypass deduplication.",
+          "Local P6/Jisr-shaped data demonstrates the workflow, not successful vendor enrollment, payroll transport or reconciliation acceptance."
+        ],
+        "ar": [
+          "الخريطة المسودة لا تجيز أحداثاً اعتباطية.",
+          "لا تغيّر هويات المصدر لتجاوز منع التكرار.",
+          "توضح البيانات المحلية المسار ولا تثبت تسجيل المزود أو إرسال الرواتب أو قبول المطابقة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Binding is the reviewed scope mapping.",
+          "Revision preserves changed mappings.",
+          "External ID identifies the source fact; digest distinguishes its content.",
+          "Event receipt, business review and accounting acceptance are separate."
+        ],
+        "ar": [
+          "الخريطة ربط نطاق مُراجع.",
+          "تحفظ المراجعة تغير الربط.",
+          "يحدد المعرف حقيقة المصدر وتميّز البصمة محتواها.",
+          "استلام الحدث ومراجعته وقبوله محاسبياً مراحل منفصلة."
+        ]
+      }
+    },
+    {
+      "key": "communication",
+      "title": {
+        "en": "Discuss, calendar, tasks and meeting records",
+        "ar": "المناقشات والتقويم والمهام وسجلات الاجتماعات"
+      },
+      "models": [
+        "discuss.channel",
+        "calendar.event",
+        "mail.activity.type",
+        "project.tags",
+        "project.role"
+      ],
+      "purpose": {
+        "en": "Use discussions for team communication, calendar for scheduled events, tasks for work ownership and activities for document follow-up. Meeting recording is a separately controlled consent and capture workflow; a calendar invitation is not recording consent.",
+        "ar": "استخدم المناقشات للتواصل والتقويم للمواعيد والمهام للمسؤوليات والأنشطة لمتابعة المستندات. للتسجيل مسار مستقل للموافقة والالتقاط، ولا تعني دعوة التقويم الموافقة على التسجيل."
+      },
+      "steps": {
+        "en": [
+          "Choose the correct team/channel or record thread before sharing business context; membership and document permissions are different.",
+          "Create a calendar event with organizer, participants, dates/timezone and purpose; check recurrence before sending invitations.",
+          "Assign tasks and due dates, then record completion and supporting links rather than only sending a message.",
+          "For a document follow-up, schedule an activity for the responsible person and close it with the actual outcome.",
+          "Use recording only when the configured consent flow and approved capture mechanism are available; retain the actual consent records and stop when consent is withdrawn."
+        ],
+        "ar": [
+          "اختر القناة أو سجل المحادثة المناسب؛ فعضوية القناة لا تمنح صلاحية المستند.",
+          "أنشئ الحدث بالمنظم والمشاركين والتوقيت والمنطقة والغرض، وراجع التكرار قبل الدعوة.",
+          "أسند المهام والاستحقاق ووثق الإنجاز والروابط ولا تكتف برسالة.",
+          "أنشئ نشاط متابعة للمسؤول وأغلقه بالنتيجة الفعلية.",
+          "لا تسجل إلا بمسار الموافقة والالتقاط المسموح، واحفظ الموافقة الفعلية وتوقف عند سحبها."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Do not post confidential finance/HR data to a broader channel because a linked document is restricted.",
+          "Call history and recording-consent screens show actual activity; empty histories are not missing master data.",
+          "A failed capture permission request should be resolved by the user/device owner; it is not a reason to bypass browser security."
+        ],
+        "ar": [
+          "لا تنشر بيانات مالية أو بشرية حساسة بقناة أوسع لمجرد تقييد المستند المرتبط.",
+          "تعرض سجلات المكالمات والموافقة نشاطاً فعلياً؛ وفراغها ليس نقصاً في البيانات الأساسية.",
+          "تُعالج أذونات الالتقاط مع مالك الجهاز، ولا تُتجاوز حماية المتصفح."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Participant visibility is not the same as document access.",
+          "Recurring events create a series; inspect its edit scope.",
+          "An activity is linked follow-up, while a task can be standalone work.",
+          "Recording consent must correspond to the actual session and participants."
+        ],
+        "ar": [
+          "رؤية المشارك لا تساوي صلاحية المستند.",
+          "ينشئ التكرار سلسلة؛ افحص نطاق تعديلها.",
+          "النشاط متابعة مرتبطة وقد تكون المهمة عملاً مستقلاً.",
+          "يجب أن تخص الموافقة الجلسة والمشاركين الفعليين."
+        ]
+      }
+    },
+    {
+      "key": "access",
+      "title": {
+        "en": "Users, designations, companies and access",
+        "ar": "المستخدمون والوظائف والشركات والصلاحيات"
+      },
+      "models": [
+        "res.users",
+        "res.company",
+        "res.partner",
+        "jakh.access.setup",
+        "jakh.access.preset",
+        "res.groups"
+      ],
+      "purpose": {
+        "en": "Access combines user identity, designation groups, allowed companies, project scope and record/field rules. The workspace menu is a presentation of those rights, not a substitute for server authorization. Contacts and portal parties must not be confused with internal licensed users.",
+        "ar": "تجمع الصلاحيات هوية المستخدم ومجموعات الوظيفة والشركات ونطاق المشروع وقواعد السجلات والحقول. والقائمة عرض لتلك الحقوق لا بديل عن تحقق الخادم. ويختلف الاتصال وطرف البوابة عن المستخدم الداخلي."
+      },
+      "steps": {
+        "en": [
+          "Use the authorized access setup to choose a new or existing user, designation, company set, primary company, project scope and language.",
+          "Preview the proposed effective access, resolve conflicts and apply with a recorded reason.",
+          "Assign project-specific membership and portal-party restrictions through the corresponding controlled screens.",
+          "Review a complaint using the person’s actual company, designation and project scope. Check both menu visibility and field/record access.",
+          "Change credentials through the approved identity process, and keep passwords, tokens and invitations out of comments, exports and documentation.",
+          "Periodically review active users, external parties, role changes and exceptional grants with the responsible owner."
+        ],
+        "ar": [
+          "استخدم إعداد الصلاحيات المخول لاختيار المستخدم والوظيفة والشركات والشركة الأساسية ونطاق المشاريع واللغة.",
+          "عاين الأثر وحل التعارض ثم طبّق بسبب مسجل.",
+          "اضبط عضوية المشروع وقيود أطراف البوابة بمساراتها.",
+          "افحص شكوى المستخدم حسب شركته ووظيفته ونطاقه، بما في ذلك القوائم والحقول والسجلات.",
+          "غيّر بيانات الدخول عبر إجراء الهوية المعتمد، ولا تضع كلمات السر والرموز والدعوات في التعليقات أو التصدير أو الوثائق.",
+          "راجع المستخدمين والأطراف والتغييرات والمنح الاستثنائية دورياً مع المسؤول."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Adding an employee or contact does not automatically grant internal application access.",
+          "Never assign a broader role merely to fill a demo page or expose a hidden financial field.",
+          "Documentation access does not grant permission to perform the documented action; visible actions can still depend on record state and independent review."
+        ],
+        "ar": [
+          "لا يمنح إنشاء الموظف أو جهة الاتصال وصولاً داخلياً تلقائياً.",
+          "لا تمنح دوراً أوسع لملء صفحة عرض أو كشف حقل مالي.",
+          "لا تمنح الوثائق حق تنفيذ الإجراء؛ فقد يعتمد على الحالة والمراجعة المستقلة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Designation defines the reviewed role bundle.",
+          "Company scope limits the tenant’s companies visible to the user.",
+          "Project scope can narrow documents within a company.",
+          "Workspace customization changes navigation, not underlying data rights."
+        ],
+        "ar": [
+          "الوظيفة حزمة دور مُراجعة.",
+          "يحد نطاق الشركة من شركات العميل المرئية.",
+          "يضيّق نطاق المشروع المستندات داخل الشركة.",
+          "تغيّر مساحة العمل التنقل لا حقوق البيانات الأساسية."
+        ]
+      }
+    },
+    {
+      "key": "studio",
+      "title": {
+        "en": "Studio, screens, reports and bounded automation",
+        "ar": "الاستوديو والشاشات والتقارير والأتمتة المضبوطة"
+      },
+      "models": [
+        "jakh.screen",
+        "jakh.automation",
+        "jakh.custom.report"
+      ],
+      "purpose": {
+        "en": "Studio configures supported custom screens, fields, layouts, report presentation and bounded automations. It extends the user experience within defined permissions; it is not unrestricted server code execution or a way to bypass accounting and evidence locks.",
+        "ar": "يضبط الاستوديو الشاشات والحقول والتخطيطات وعرض التقارير والأتمتة المدعومة ضمن الصلاحيات. وليس منفذاً لتنفيذ كود غير مقيد أو تجاوز أقفال المحاسبة والأدلة."
+      },
+      "steps": {
+        "en": [
+          "Choose the supported target screen/model and review the intended audience before changing layout or adding fields.",
+          "Define field type, label, placement, choices and visibility/required conditions using the editor’s supported controls.",
+          "Preview normal and exceptional states, including restricted roles, Arabic/RTL and phone layout.",
+          "Configure a report with its actual source, scope, columns and outputs; verify the numbers still reconcile to the source.",
+          "For automation, choose a supported trigger, domain and bounded action. Test on isolated sample records and inspect the execution result before enabling it.",
+          "Keep a reviewed change record and revert through the supported revision/configuration process when a customization causes an error."
+        ],
+        "ar": [
+          "اختر الشاشة المدعومة وراجع جمهورها قبل تعديل التخطيط أو إضافة الحقول.",
+          "حدد النوع والتسمية والمكان والخيارات وشروط الظهور والإلزام بأدوات المحرر.",
+          "عاين الحالات العادية والاستثنائية والأدوار المقيدة والعربية والهاتف.",
+          "اضبط مصدر التقرير ونطاقه وأعمدته ومخرجاته وطابق أرقامه.",
+          "اختر للأتمتة محفزاً ونطاقاً وإجراءً مدعوماً، واختبرها على سجلات معزولة قبل التفعيل.",
+          "احفظ سجل التغيير وارجع بإجراء المراجعة المدعوم إذا ظهر خطأ."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A field hidden on a layout is not a secure field unless server field/record rules also protect it.",
+          "A visual report total cannot replace a posted ledger amount.",
+          "Do not run destructive or bulk-changing automations as a demonstration. Review affected records and authority first."
+        ],
+        "ar": [
+          "إخفاء الحقل في التخطيط ليس حماية ما لم تضبطه قواعد الخادم.",
+          "لا يستبدل إجمالي التقرير المرئي قيمة السجل المرحّل.",
+          "لا تشغّل أتمتة هدم أو تغيير جماعي كعرض؛ راجع النطاق والتفويض أولاً."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Layout controls placement; access controls data rights.",
+          "Conditional visibility depends on the current record.",
+          "Automation preview is not proof that a live run has completed.",
+          "Custom screens remain subject to the company and model permissions."
+        ],
+        "ar": [
+          "يضبط التخطيط المكان وتضبط الصلاحيات الحقوق.",
+          "يعتمد الظهور المشروط على السجل الحالي.",
+          "معاينة الأتمتة ليست اكتمال تشغيل حي.",
+          "تخضع الشاشات المخصصة للشركة وصلاحيات النموذج."
+        ]
+      }
+    },
+    {
+      "key": "ai",
+      "title": {
+        "en": "AI reviews, consent and connection grants",
+        "ar": "مراجعات الذكاء الاصطناعي والموافقة والمنح"
+      },
+      "models": [
+        "jakh.ai.review",
+        "jakh.mcp.grant"
+      ],
+      "purpose": {
+        "en": "AI assistance is an optional reviewed service connection. A review uses the allowed current context and requires the configured consent and evidence boundaries. Suggestions do not approve business documents, alter posted facts or certify correctness.",
+        "ar": "مساعدة الذكاء خدمة اختيارية مُراجعة تستخدم السياق المسموح وتتطلب الموافقة وحدود الأدلة المهيأة. لا تعتمد الاقتراحات المستندات ولا تعدّل المرحّل ولا تصدّق الصحة."
+      },
+      "steps": {
+        "en": [
+          "The authorized administrator reviews the connection, service destination and permitted scope before enrolling it.",
+          "The user opens the review from the intended screen and checks exactly what context and attachments are included.",
+          "Give the required consent only for the intended request, then inspect the returned evidence, references and limitations.",
+          "A qualified user decides any business change through the original native workflow and independent approvals.",
+          "Review/expire connection grants and inspect audit history. Keep secrets and tokens outside business comments and exported documents."
+        ],
+        "ar": [
+          "يراجع المسؤول الوجهة والنطاق المسموح قبل تسجيل الاتصال.",
+          "يفتح المستخدم المراجعة من الشاشة المعنية ويتحقق من السياق والمرفقات المشمولة.",
+          "امنح الموافقة للطلب المقصود وافحص الأدلة والمراجع والحدود الناتجة.",
+          "يقرر المختص التغيير عبر المسار الأصلي وموافقاته.",
+          "راجع المنح وانتهاءها والسجل، واحفظ الأسرار خارج التعليقات والتصدير."
+        ]
+      },
+      "checks": {
+        "en": [
+          "An empty AI history or unconfigured connection is normal until a real enrolled review occurs.",
+          "Do not fabricate a model response, consent record or access token to demonstrate the screen.",
+          "A returned suggestion is not permission to send confidential data to another service or to bypass finance/security review."
+        ],
+        "ar": [
+          "يصح فراغ السجل حتى إجراء مراجعة فعلية عبر اتصال مسجل.",
+          "لا تختلق رداً أو موافقة أو رمز وصول لعرض الشاشة.",
+          "ليس الاقتراح إذناً بإرسال بيانات حساسة لخدمة أخرى أو تجاوز المراجعة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Context is the selected source information, not all ERP records.",
+          "Consent applies to the specific permitted operation.",
+          "Grant defines bounded access, not an unrestricted administrator session.",
+          "Evidence must be inspected independently before action."
+        ],
+        "ar": [
+          "السياق معلومات المصدر المحددة وليس كل سجلات النظام.",
+          "تخص الموافقة العملية المسموحة المحددة.",
+          "المنحة وصول محدود وليست جلسة مسؤول مطلقة.",
+          "يجب فحص الدليل باستقلالية قبل التنفيذ."
+        ]
+      }
+    },
+    {
+      "key": "implementation",
+      "title": {
+        "en": "Implementation workbooks, imports and exports",
+        "ar": "ملفات التهيئة والاستيراد والتصدير"
+      },
+      "models": [
+        "jakh.implementation.import",
+        "ir.exports",
+        "jakh.data.import.job"
+      ],
+      "purpose": {
+        "en": "Implementation & Data Centre brings module templates, setup datasets, specialist importers and documented guided-entry paths into one permission-filtered library. Excel and MCP module imports share their existing engine and durable personal history. Only ready templates are labelled as Excel templates; guided and generated records remain separate.",
+        "ar": "يجمع مركز التهيئة والبيانات قوالب الوحدات وبيانات التأسيس وأدوات الاستيراد المتخصصة ومسارات الإدخال الموجّه في مكتبة واحدة حسب الصلاحيات. يشترك استيراد الوحدات عبر Excel وMCP في المحرك الحالي وسجل شخصي دائم. تظهر القوالب الجاهزة فقط ضمن قوالب Excel، مع فصل الإدخال الموجّه والسجلات المولدة."
+      },
+      "steps": {
+        "en": [
+          "Open Productivity → Implementation & Data Centre. Choose the company and a ready template, or the existing specialist importer. Initial setup can use one dataset or the full workbook.",
+          "Keep sheet names, required headers and supported identifiers; fill values rather than formulas where required.",
+          "Validate, download corrections by sheet/row/field, fix missing references and preview again. Changing the workbook, company or dataset invalidates the review.",
+          "Import only after the preview has been checked, then reconcile created/updated records and any native stock/accounting outputs.",
+          "For ordinary exports, set filters and columns first and verify the allowed fields. Exported files can contain business or personal data.",
+          "For relocation, restore a coordinated private database/filestore checkpoint into an authorized destination using the deployment runbook; Git source alone does not restore business state."
+        ],
+        "ar": [
+          "افتح الإنتاجية ثم مركز التهيئة والبيانات. اختر الشركة والقالب الجاهز أو أداة الاستيراد المتخصصة. يمكن تنفيذ التأسيس ببيانات مجموعة واحدة أو بالملف الكامل.",
+          "حافظ على الأوراق والعناوين والمعرفات المدعومة وأدخل قيماً لا صيغاً عند اشتراط ذلك.",
+          "تحقق ونزّل التصحيحات حسب الورقة والصف والحقل، ثم أصلح المراجع وأعد المعاينة. يلغى اعتماد المعاينة عند تغيير الملف أو الشركة أو مجموعة البيانات.",
+          "نفذ بعد فحص المعاينة وطابق السجلات والمخرجات المحاسبية أو المخزنية.",
+          "حدد مرشحات التصدير وأعمدته وتحقق من الحقول؛ فقد يحتوي بيانات أعمال أو أشخاص.",
+          "انقل نسخة خاصة متناسقة للقاعدة والملفات إلى وجهة مخولة وفق دليل النشر؛ ولا يستعيد كود Git بيانات الأعمال."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Preview is validation, not permission to overwrite an unknown populated database.",
+          "Do not change identity columns merely to force a second copy of an existing source.",
+          "Secrets, live connection credentials, customer dumps and filestore contents do not belong in Git or general documentation."
+        ],
+        "ar": [
+          "المعاينة تحقق وليست إذناً لاستبدال قاعدة قائمة مجهولة.",
+          "لا تغيّر أعمدة الهوية لفرض نسخة ثانية من المصدر.",
+          "لا توضع الأسرار وبيانات الاتصال ونسخ العملاء ومخزن الملفات في Git أو الوثائق العامة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Create/update identity must be unambiguous.",
+          "Import result is the actual applied outcome, separate from the preview.",
+          "CSV/XLSX transport data; they do not grant access or certify source correctness.",
+          "A restore requires runtime compatibility and attachment integrity as well as database success."
+        ],
+        "ar": [
+          "يجب أن تكون هوية الإنشاء أو التحديث واضحة.",
+          "نتيجة الاستيراد الأثر المطبق فعلياً وليست المعاينة.",
+          "تنقل CSV وXLSX البيانات دون منح صلاحية أو اعتماد الصحة.",
+          "تحتاج الاستعادة إلى توافق التشغيل وسلامة المرفقات فضلاً عن نجاح القاعدة."
+        ]
+      }
+    },
+    {
+      "key": "settings",
+      "title": {
+        "en": "Configuration, service logs and production readiness",
+        "ar": "الإعدادات وسجلات الخدمات والجاهزية الإنتاجية"
+      },
+      "models": [
+        "res.config.settings",
+        "ir.config_parameter",
+        "ir.cron",
+        "fetchmail.server",
+        "payment.provider",
+        "ir.mail_server",
+        "sms.sms",
+        "privacy.log"
+      ],
+      "purpose": {
+        "en": "Configuration pages change the behaviour of later transactions; technical histories record actual operations. Documentation of a setting does not mean it is enabled, enrolled or accepted for production. Review the screen’s actual fields and available controls under the authorized role.",
+        "ar": "تغيّر صفحات الإعداد سلوك المعاملات اللاحقة، وتوثّق السجلات التقنية العمليات الفعلية. لا يعني توثيق الإعداد تفعيله أو تسجيله أو قبوله إنتاجياً. راجع حقوله وإجراءاته بالدور المخول."
+      },
+      "steps": {
+        "en": [
+          "Identify the setting’s company scope, responsible owner and affected workflows before changing it.",
+          "Review existing values, dependencies and a recoverable configuration/data checkpoint where a change affects transactions.",
+          "Configure only the service that has an authorized destination and operating owner; test it with the intended provider and acceptance evidence.",
+          "Use logs to investigate actual events and failures, following their date, owner, source document and error context.",
+          "For production readiness, attach real restore, identity, security, finance, localization and operational evidence required by the applicable checklist.",
+          "Keep technical logs and optional settings empty when no authorized real service/event exists; do not seed false credentials or acceptance records."
+        ],
+        "ar": [
+          "حدد نطاق الشركة والمسؤول والمسارات المتأثرة قبل التغيير.",
+          "راجع القيم والتبعيات ونقطة الرجوع عند تأثير الإعداد في المعاملات.",
+          "اضبط الخدمة ذات الوجهة والتفويض والمسؤول المحددين واختبرها مع المزود وأدلة القبول.",
+          "حقق في الأحداث والأخطاء الفعلية عبر التاريخ والمالك والمصدر والسياق.",
+          "أرفق أدلة الاستعادة والهوية والأمن والمالية والتوطين والتشغيل المطلوبة للجاهزية.",
+          "اترك السجل أو الإعداد الاختياري فارغاً دون خدمة أو حدث مخول، ولا تختلق بيانات دخول أو قبولاً."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Installed code and a visible button do not prove a live bank, email, payroll or AI connection.",
+          "A scheduler can change data when enabled; review job scope and ownership before activating it.",
+          "A completed internal checklist is not an independent compliance certification.",
+          "Technical fields can contain sensitive information; metadata documentation never displays their stored values."
+        ],
+        "ar": [
+          "لا يثبت الكود المثبت والزر المرئي وجود اتصال بنكي أو بريد أو رواتب أو ذكاء حي.",
+          "قد يغيّر المجدول البيانات عند تفعيله، فراجع نطاقه ومسؤوله.",
+          "ليست القائمة الداخلية المكتملة شهادة امتثال مستقلة.",
+          "قد تحتوي الحقول التقنية معلومات حساسة، ولا تعرض وثائق البيانات الوصفية قيمها."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Configuration is intended behaviour; a log is evidence of an actual event.",
+          "Enabled differs from tested and accepted.",
+          "Company settings and global settings have different scope.",
+          "Production readiness remains tied to reviewed evidence and authorized acceptance."
+        ],
+        "ar": [
+          "الإعداد سلوك مقصود والسجل دليل حدث فعلي.",
+          "يفترق التفعيل عن الاختبار والقبول.",
+          "يختلف نطاق إعداد الشركة عن الإعداد العام.",
+          "ترتبط الجاهزية بدليل مُراجع وقبول مخول."
+        ]
+      }
+    },
+    {
+      "key": "products",
+      "title": {
+        "en": "Products, categories and units",
+        "ar": "المنتجات والفئات والوحدات"
+      },
+      "models": [
+        "product.template",
+        "product.product",
+        "product.category",
+        "uom.uom"
+      ],
+      "purpose": {
+        "en": "Products identify what is ordered, stored, issued, hired or billed. The product type, stock tracking, category, valuation and unit determine which workflow and accounting rules apply.",
+        "ar": "تحدد المنتجات ما يُطلب ويُخزن ويُصرف ويُستأجر ويُفوتر. ويحدد النوع والتتبع والفئة والتقييم والوحدة مسار المعالجة والمحاسبة."
+      },
+      "steps": {
+        "en": [
+          "Choose a product identity and base unit that match the real item. Use variants only for meaningful differences.",
+          "Set service versus storable/consumable treatment before operational use. Review the category’s construction cost type and consumable/returnable/serialised classification.",
+          "Configure purchase and sales units, prices, taxes and accounts with the responsible functions. Unit conversions must remain within compatible categories.",
+          "Set lot/serial tracking when needed and record actual identifiers during stock movements.",
+          "Maintain supplier prices and lead times separately from the product’s sales price and internal valuation cost."
+        ],
+        "ar": [
+          "اختر هوية المنتج ووحدته المطابقتين للصنف، واستخدم المتغيرات للفروق الفعلية.",
+          "حدد الخدمة أو المعالجة المخزنية قبل الاستخدام، وراجع نوع التكلفة والتصنيف كمستهلك أو عهدة أو صنف مسلسل.",
+          "اضبط وحدات الشراء والبيع والأسعار والضرائب والحسابات مع المختصين وضمن فئات تحويل متوافقة.",
+          "حدد التتبع وسجّل الأرقام الفعلية أثناء الحركة.",
+          "افصل أسعار المورد ومهلته عن سعر البيع والتكلفة الداخلية."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A product master does not create stock.",
+          "Changing tracking/valuation after movements can be restricted; use a reviewed migration rather than relabelling historical stock.",
+          "Do not classify a returnable item as consumable merely to issue it through a material request."
+        ],
+        "ar": [
+          "لا ينشئ المنتج كمية مخزون.",
+          "قد يُمنع تغيير التتبع والتقييم بعد الحركة؛ استخدم ترحيلاً مُراجعاً بدلاً من تغيير تاريخ المخزون.",
+          "لا تصنّف العهدة كمستهلك لتجاوز مسارها."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Unit price, standard/valuation cost and internal hire rate are different values.",
+          "Category settings may be inherited; inspect the effective treatment.",
+          "Serial identifies one unit; lot identifies a batch.",
+          "Returnable stock stays in custody until returned, lost or otherwise processed."
+        ],
+        "ar": [
+          "يفترق سعر الوحدة عن تكلفة التقييم وسعر التأجير الداخلي.",
+          "قد تُورث إعدادات الفئة؛ راجع المعالجة الفعلية.",
+          "يحدد التسلسل وحدة وتحدد الدفعة مجموعة.",
+          "تبقى العهدة في الحيازة حتى معالجتها."
+        ]
+      }
+    },
+    {
+      "key": "sales",
+      "title": {
+        "en": "Quotations, sales orders and document templates",
+        "ar": "عروض الأسعار وأوامر البيع وقوالب المستندات"
+      },
+      "models": [
+        "sale.order",
+        "sale.order.template",
+        "quotation.document"
+      ],
+      "purpose": {
+        "en": "Sales quotations record an offer and its terms. Award handover can create the construction quotation/project links from an approved estimate. Quotation PDF headers/footers and templates control presentation and reusable content, not approval of construction scope.",
+        "ar": "تسجّل عروض البيع العرض وشروطه. ويمكن لتسليم الترسية إنشاء العرض وروابط المشروع من الدراسة المعتمدة. تضبط القوالب وترويسات PDF العرض المرئي والمحتوى المتكرر لا اعتماد النطاق."
+      },
+      "steps": {
+        "en": [
+          "Open the quotation generated by award handover, or create an authorized draft for the correct customer/company and currency.",
+          "Review product/BOQ quantities, units, prices, discounts, taxes, payment and validity terms before sending or confirmation.",
+          "Use an eligible quotation template for repeatable content; review copied lines and prices rather than assuming they are current.",
+          "Check the PDF preview, header/footer documents and customer-facing fields before sharing externally.",
+          "Confirm through the native order workflow and use the construction contract/certificate flow for governed measured billing."
+        ],
+        "ar": [
+          "افتح العرض الناتج عن الترسية أو أنشئ مسودة مخولة للعميل والشركة والعملة الصحيحة.",
+          "راجع الكميات والوحدات والأسعار والخصومات والضرائب والدفع والصلاحية قبل الإرسال أو التأكيد.",
+          "استخدم القالب المناسب وراجع البنود المنسوخة وأسعارها.",
+          "افحص PDF والترويسة والتذييل وحقول العميل قبل المشاركة.",
+          "أكد بالمسار الأصلي واستخدم العقد والمستخلص للفوترة الإنشائية المضبوطة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A template or PDF is not an accepted customer contract.",
+          "Native product margin is permission-restricted and is not the project’s complete CVR margin.",
+          "Do not duplicate an award quotation to bypass the one-time estimate handover and its source links."
+        ],
+        "ar": [
+          "القالب أو PDF ليس عقداً مقبولاً تلقائياً.",
+          "يخضع هامش المنتج للصلاحيات ولا يمثل كامل هامش تقرير المشروع.",
+          "لا تكرر عرض الترسية لتجاوز التسليم الوحيد وروابطه."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Quotation is a draft offer; confirmed sales order is a later state.",
+          "Discount and profit markup are different pricing concepts.",
+          "PDF presentation does not change the underlying measured quantities.",
+          "Invoice status and payment status remain separate from order confirmation."
+        ],
+        "ar": [
+          "العرض اقتراح أولي، وأمر البيع المؤكد حالة لاحقة.",
+          "يختلف الخصم عن إضافة هامش الربح.",
+          "لا يغيّر تنسيق PDF القياس الأصلي.",
+          "تستقل الفوترة والدفع عن تأكيد الأمر."
+        ]
+      }
+    },
+    {
+      "key": "forecast",
+      "title": {
+        "en": "Cost forecasts, thresholds and exceptions",
+        "ar": "توقعات التكلفة والحدود والاستثناءات"
+      },
+      "models": [
+        "jakh.project.forecast",
+        "jakh.project.threshold.policy",
+        "jakh.project.threshold.alert"
+      ],
+      "purpose": {
+        "en": "Forecasts revise the expected final cost using actual cost and a reviewed cost-to-complete basis. Threshold policies detect exceptions in source-based metrics and assign review/escalation; they do not automatically repair the underlying transaction.",
+        "ar": "تعدّل التوقعات تكلفة الإكمال المتوقعة وفق الفعلية والتكلفة المتبقية المُراجعة. تكشف سياسات الحدود الاستثناءات وتسند المراجعة والتصعيد دون إصلاح المعاملة تلقائياً."
+      },
+      "steps": {
+        "en": [
+          "Choose the project/WBS and as-of basis. Review actual cost and the remaining scope before preparing a forecast.",
+          "Document cost-to-complete assumptions and any source references; submit and approve through the required independent route.",
+          "Compare the approved forecast with revised budget, commitments and actual cost in the CVR.",
+          "Configure an authorized threshold policy with its metric, comparator, limit, project scope, owner and escalation period.",
+          "Evaluate the policy and investigate the alert’s source metric/date. Record the review and resolve or acknowledge through the available actions."
+        ],
+        "ar": [
+          "اختر المشروع والبند وتاريخ الأساس وراجع الفعلية والنطاق المتبقي.",
+          "وثّق افتراضات تكلفة الإكمال ومراجعها ثم قدم واعتمد بالمسار المستقل.",
+          "قارن التوقع المعتمد بالميزانية والالتزام والفعلية في تقرير التكلفة.",
+          "اضبط المقياس والمقارن والحد والنطاق والمسؤول والتصعيد بصلاحية مخولة.",
+          "قيّم السياسة وافحص مصدر التنبيه وتاريخه ثم وثّق المراجعة وعالجه بإجراءاته."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A forecast does not authorize a budget increase.",
+          "An alert can remain valid until the source changes; deleting the alert is not a cost correction.",
+          "Missing earned-value denominators/progress can make a ratio unavailable. Investigate missing data before setting a zero threshold to conceal it."
+        ],
+        "ar": [
+          "لا يجيز التوقع زيادة الميزانية.",
+          "يبقى التنبيه صحيحاً حتى معالجة المصدر، ولا يعد حذفه تصحيح تكلفة.",
+          "قد يُفقد نقص التقدم أو المقام النسبة؛ عالج البيانات ولا تخفها بتغيير الحد."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Forecast final cost includes the report’s eligible actual and remaining-cost basis.",
+          "Budget variance and forecast variance answer different questions.",
+          "Threshold comparison must use a compatible metric/unit.",
+          "Escalation assigns overdue review, not automatic transaction approval."
+        ],
+        "ar": [
+          "تشمل تكلفة الإكمال الفعلية والأساس المتبقي المؤهلين.",
+          "يجيب فرق الميزانية والتوقع عن سؤالين مختلفين.",
+          "يجب توافق المقياس والوحدة والمقارنة.",
+          "يسند التصعيد المراجعة المتأخرة ولا يعتمد المعاملة تلقائياً."
+        ]
+      }
+    },
+    {
+      "key": "reference",
+      "title": {
+        "en": "Reading any screen, tab, field or report",
+        "ar": "فهم أي شاشة أو تبويب أو حقل أو تقرير"
+      },
+      "models": [],
+      "purpose": {
+        "en": "Use the screen reference beside these articles for every menu available to your current designation. It reads the native interface definitions, including form tabs, sections, visible fields, selection values, buttons, list columns and search filters. It contains no business-record values.",
+        "ar": "استخدم مرجع الشاشات لكل قائمة متاحة لوظيفتك. يقرأ المرجع تعريفات الواجهة الأصلية: التبويبات والأقسام والحقول الظاهرة والخيارات والأزرار والأعمدة والمرشحات، دون قيم سجلات الأعمال."
+      },
+      "steps": {
+        "en": [
+          "Search by screen title, menu path, topic or a documented field label. Choose Articles for explanation or Screens for exact interface reference.",
+          "Open a screen reference and inspect its purpose and linked workflow article first.",
+          "Read each form tab’s fields, including related line-item sections. Required/read-only status can be conditional on the record; the live form remains authoritative.",
+          "Review available buttons and workflow statuses. A listed button can still be hidden or blocked on your specific record until its prerequisites are met.",
+          "Inspect list columns and search filters, then use Open screen to enter the real application without changing its permissions."
+        ],
+        "ar": [
+          "ابحث بعنوان الشاشة أو المسار أو الموضوع أو تسمية الحقل، واختر المقالات للشرح والشاشات للمرجع الدقيق.",
+          "ابدأ بغرض الشاشة ومقال المسار المرتبط.",
+          "اقرأ حقول كل تبويب وأقسام البنود. قد يتغير الإلزام أو القراءة فقط حسب الحالة، وتبقى الشاشة الفعلية المرجع الحاكم.",
+          "راجع الأزرار والحالات؛ فقد يُخفى الزر أو يُمنع في السجل المحدد حتى تحقق المتطلبات.",
+          "افحص الأعمدة والمرشحات ثم افتح الشاشة الأصلية دون تغيير صلاحياتها."
+        ]
+      },
+      "checks": {
+        "en": [
+          "If the interface changes, reopen its reference to load the current definitions; a newly installed screen does not require copying a stale field list into a guide.",
+          "Client dashboards, area pages and wizards can have a different interface from record forms; their workflow article and child-page links explain the available feature.",
+          "If a view cannot be loaded, the reference reports the limitation rather than claiming its tabs were verified. Ask the responsible administrator to investigate."
+        ],
+        "ar": [
+          "أعد فتح المرجع بعد تغير الواجهة لتحميل التعريف الحالي دون نسخ قائمة حقول قديمة.",
+          "تختلف اللوحات وصفحات المجالات والمعالجات عن نماذج السجلات؛ تشرح المقالة وروابط الصفحات وظيفتها.",
+          "إذا تعذر تحميل العرض، يوضح المرجع الحد بدلاً من ادعاء تحقق التبويبات؛ اطلب التحقيق من المسؤول."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Required means a value is needed when the form’s conditions apply.",
+          "Read only means the field is calculated, server-assigned or protected in that state.",
+          "Related field displays information from a linked record rather than a second independent value.",
+          "A filter limits the visible result; it does not change or delete source records."
+        ],
+        "ar": [
+          "الإلزام يعني طلب القيمة عند تحقق شروط النموذج.",
+          "القراءة فقط تعني حساب الحقل أو إسناده آلياً أو حمايته في الحالة.",
+          "يعرض الحقل المرتبط معلومة المصدر ولا ينشئ قيمة مستقلة.",
+          "يقيد المرشح النتيجة دون تغيير المصدر أو حذفه."
+        ]
+      }
+    },
+    {
+      "key": "project-overview",
+      "title": {
+        "en": "Project overview, forecast explanations and billing journey",
+        "ar": "نظرة المشروع وتفسير التوقعات ومسار الفوترة"
+      },
+      "models": [],
+      "purpose": {
+        "en": "A project overview connects the existing CVR calculation, forecast sources, decision queues and billing stages. It reads the selected company and your permitted project records; it does not create transactions when opened.",
+        "ar": "تجمع نظرة المشروع حسابات تقرير التكلفة والقيمة ومصادر التوقعات وقوائم القرارات ومراحل الفوترة. تقرأ الشركة المختارة وسجلات المشروع المسموح بها ولا تنشئ معاملات عند فتحها."
+      },
+      "steps": {
+        "en": [
+          "Open a project and choose Project overview, or use Project overview beside a project in the construction dashboards. Select the correct company first. Financial Data access and a permitted report role are required.",
+          "Read the as-of date and currency. Cards reuse the controlled CVR: approved contract value, forecast final cost, forecast margin, posted actual cost, certification and posted gross billing. No WBS calculation basis is shown as unavailable, not zero.",
+          "Review Your next decisions. Source links open forecasts, pending variations, claim notice dates and applications under your own rights. A missing permission is not evidence of a zero balance.",
+          "Follow the billing stages from verified milestones to application drafts, approval, draft invoices and open posted client invoices. Milestones are one progress method; review measured quantities and other methods in the contract.",
+          "Choose Prepare application for an active contract. JAKH reopens an accessible draft if one exists; otherwise it opens the native application form with that contract selected. Saving, measuring, approving and invoicing still use the original controls.",
+          "Use Understand your figures to explain the difference from revised-budget margin, certification versus gross billing, or changes from the latest approved detailed month-end snapshot. These answers are deterministic calculations, not generated forecasts.",
+          "Review each WBS forecast basis. Revised budget fallback is labelled explicitly; approved forecasts older than 30 days are marked for review. An old forecast is not automatically invalidated or replaced.",
+          "Open WIP and month-end evidence to inspect the approved reporting basis. The latest approved WIP period may differ from the current-day CVR. The existing AI review button reviews the saved project only after the normal consent and provider-readiness checks."
+        ],
+        "ar": [
+          "افتح المشروع واختر نظرة عامة على المشروع، أو استخدم الرابط بجوار المشروع في لوحات الإنشاءات. اختر الشركة الصحيحة أولاً؛ يلزم حق البيانات المالية ودور تقارير مسموح.",
+          "اقرأ تاريخ القطع والعملة. تعيد البطاقات استخدام حسابات التقرير المنضبط لقيمة العقد والتكلفة النهائية والهامش والتكلفة المرحّلة والتصديق وإجمالي الفوترة. يظهر غياب أساس بنود العمل كقيمة غير متاحة وليس صفراً.",
+          "راجع قراراتك القادمة. تفتح الروابط التوقعات والتغييرات المعلّقة ومواعيد الإشعارات والطلبات بصلاحياتك. غياب الصلاحية ليس دليلاً على رصيد صفري.",
+          "اتبع مراحل الفوترة من المراحل المتحقق منها إلى مسودات الطلبات والاعتماد ومسودات الفواتير وفواتير العملاء المرحّلة المفتوحة. المراحل إحدى طرق إثبات التقدم؛ راجع قياس الكميات والطرق الأخرى في العقد.",
+          "اختر إعداد طلب دفعة لعقد نشط. يُفتح طلب مسودة متاح إن وجد، وإلا يُفتح النموذج الأصلي مع تحديد العقد. يبقى الحفظ والقياس والاعتماد والفوترة ضمن الضوابط الأصلية.",
+          "استخدم افهم أرقامك لتفسير الفرق عن هامش الميزانية المعدّلة، أو التصديق مقابل إجمالي الفوترة، أو التغيّر عن أحدث نهاية شهر معتمدة مفصّلة. هذه حسابات محددة وليست توقعات مولّدة.",
+          "راجع أساس توقع كل بند عمل. يُذكر استخدام الميزانية بديلاً بوضوح، وتُعلّم التوقعات المعتمدة الأقدم من 30 يوماً للمراجعة دون إبطالها أو استبدالها تلقائياً.",
+          "افتح أدلة الأعمال تحت التنفيذ ونهاية الشهر لفحص الأساس المعتمد؛ قد تختلف فترته عن تقرير اليوم. يراجع زر الذكاء الاصطناعي الموجود سجل المشروع المحفوظ فقط بعد الموافقة المعتادة والتحقق من جاهزية المزود."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Certified value less gross billing is not cash due. Retention, advances, tax, credits and reconciled payments must be reviewed separately.",
+          "Invoice residuals or a Paid status alone are not a calculation of cash receipts; credits and other settlements may affect them.",
+          "The overview neither approves claims nor treats pending variations as approved revenue. Open the underlying change record before making a commercial decision.",
+          "Unknown history, missing WIP detail and inaccessible sources remain explicit. Check the company, record dates and access before concluding that the project is healthy."
+        ],
+        "ar": [
+          "القيمة المصدّقة ناقص إجمالي الفوترة ليست نقداً مستحقاً. راجع المحتجزات والمقدمات والضرائب والإشعارات الدائنة والمدفوعات المسوّاة بشكل منفصل.",
+          "رصيد الفاتورة أو حالة مدفوع ليسا وحدهما حساباً للمقبوضات النقدية؛ فقد تؤثر التسويات والإشعارات الدائنة.",
+          "لا تعتمد النظرة المطالبات ولا تعتبر التغييرات المعلّقة إيراداً معتمداً. افتح سجل التغيير قبل القرار التجاري.",
+          "تظهر السجلات التاريخية المفقودة وتفاصيل الأعمال تحت التنفيذ غير المتاحة والمصادر المحجوبة بوضوح. راجع الشركة والتواريخ والصلاحيات قبل الحكم على سلامة المشروع."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Budget fallback: revised WBS budget used where there is no approved forecast; it is not a new forecast approval.",
+          "Margin comparison: revenue less forecast cost compared against the stated baseline, with its date shown.",
+          "Billing journey: linked queues and native forms, not an automatic posting pipeline.",
+          "Source date: the cutoff or approved period used for a figure; generation time alone does not make its evidence current."
+        ],
+        "ar": [
+          "بديل الميزانية: استخدام ميزانية البند المعدّلة عند غياب توقع معتمد؛ ولا يمثل اعتماد توقع جديد.",
+          "مقارنة الهامش: الإيراد ناقص التكلفة المتوقعة مقارنة بالأساس المحدد مع بيان تاريخه.",
+          "مسار الفوترة: قوائم مترابطة ونماذج أصلية، وليس سلسلة ترحيل تلقائية.",
+          "تاريخ المصدر: تاريخ القطع أو الفترة المعتمدة المستخدمة للرقم؛ ولا يكفي وقت التوليد وحده لإثبات حداثة الأدلة."
+        ]
+      }
+    },
+    {
+      "key": "wip-adjustments",
+      "title": {
+        "en": "Finance WIP policies and adjustment drafts",
+        "ar": "سياسات المالية للأعمال تحت التنفيذ ومسودات التعديل"
+      },
+      "models": [
+        "jakh.wip.policy"
+      ],
+      "purpose": {
+        "en": "Finance can prepare a balanced adjustment draft from an approved detailed month-end snapshot after explicitly configuring its accounting policy and dedicated accounts. Preparation does not post. Finance remains responsible for the applicable recognition method and approval.",
+        "ar": "تستطيع المالية إعداد مسودة تعديل متوازنة من لقطة نهاية شهر معتمدة ومفصّلة بعد تحديد السياسة المحاسبية والحسابات المخصصة صراحةً. الإعداد لا يرحّل القيد، وتبقى المالية مسؤولة عن طريقة الاعتراف المنطبقة والاعتماد."
+      },
+      "steps": {
+        "en": [
+          "Open Commercial → WIP adjustment policies with a Finance or Construction Director role. AP/AR clerk capabilities cannot configure or post these adjustments.",
+          "Create a configuration draft in the selected company. Document the approved method, assumptions and permitted use of the WIP snapshot. Choose a company-currency general journal.",
+          "Choose three distinct active accounts: an under-billing asset, an over-billing liability and an income adjustment counterpart. The asset and liability accounts must be dedicated, without unattributed posted history. Reconcile legacy balances separately before activation.",
+          "Approve the Finance policy. One policy may be active in a company. Approved mappings and the documented basis are frozen.",
+          "Prepare, review and approve the project month-end snapshot through its existing workflow. WIP detail must be available. Open the approved snapshot and choose Prepare WIP adjustment draft.",
+          "JAKH compares the approved under/over-billing targets against posted project balances attributed to this policy through the snapshot period. It prepares only the difference and a balancing counterpart. An earlier draft for the project must be resolved first.",
+          "Review the draft, period, accounts, source snapshot and amounts. Repeated preparation opens the existing journal. The journal stays Draft with automatic posting disabled; an already matched target needs no adjustment.",
+          "Post using the native journal action after Finance review. Posting rechecks the source, delta, policy, period and project. Native reversals preserve project/policy attribution for subsequent balance calculations. Retire a policy only after drafts are resolved and every project WIP balance is cleared."
+        ],
+        "ar": [
+          "افتح التجاري ← سياسات تعديل الأعمال تحت التنفيذ بدور المالية أو مدير الإنشاءات. لا تسمح صلاحيات كتبة الدائنين أو المدينين بإعداد السياسة أو ترحيل هذه التعديلات.",
+          "أنشئ مسودة إعداد في الشركة المختارة. وثّق الطريقة المعتمدة وافتراضاتها والاستخدام المسموح للقطة، واختر دفتر يومية عاماً بعملة الشركة.",
+          "اختر ثلاثة حسابات نشطة ومنفصلة: أصل للإيراد غير المفوتر، والتزام للفوترة الزائدة، وحساب إيراد مقابل للتعديل. يجب تخصيص حسابي الأصل والالتزام دون تاريخ مرحّل غير مسند؛ وتسوّى الأرصدة القديمة منفصلة قبل التفعيل.",
+          "اعتمد السياسة المالية. يمكن تفعيل سياسة واحدة في الشركة؛ وتُقفل التعيينات والأساس الموثق بعد الاعتماد.",
+          "أعد لقطة نهاية الشهر وراجعها واعتمدها من مسارها المعتاد، مع توفر تفاصيل الأعمال تحت التنفيذ. افتح اللقطة المعتمدة واختر إعداد مسودة تعديل الأعمال تحت التنفيذ.",
+          "يقارن النظام الأرصدة المستهدفة المعتمدة بالأرصدة المرحّلة المسندة للمشروع والسياسة حتى فترة اللقطة. يُعد الفرق فقط مع حساب مقابل متوازن. يجب معالجة مسودة المشروع السابقة أولاً.",
+          "راجع المسودة والفترة والحسابات ولقطة المصدر والمبالغ. يفتح الإعداد المتكرر القيد نفسه. تبقى الحالة مسودة مع تعطيل الترحيل التلقائي، ولا يُنشأ تعديل إذا كانت الأرصدة متطابقة.",
+          "رحّل من إجراء اليومية الأصلي بعد المراجعة المالية. يُعاد التحقق من المصدر والفرق والسياسة والفترة والمشروع. يحافظ العكس الأصلي على الإسناد للمشروع والسياسة للحسابات اللاحقة. لا توقف السياسة قبل معالجة المسودات وتصفية رصيد كل مشروع."
+        ]
+      },
+      "checks": {
+        "en": [
+          "A later posted adjustment blocks preparation for an earlier period. Follow the reviewed close sequence.",
+          "Changing a draft amount, period, journal or source attribution cannot bypass the posting recheck. Regenerate or reconcile the basis rather than forcing a posting.",
+          "A locked snapshot period cannot be silently moved to another date. Resolve the accounting close with Finance.",
+          "Postings to active policy asset/liability accounts require controlled WIP attribution. Do not reuse these accounts for unrelated manual entries.",
+          "This workflow is not a declaration that cost-to-cost revenue recognition is suitable for every contract or jurisdiction. Finance must approve the method before enabling the policy."
+        ],
+        "ar": [
+          "يمنع التعديل المرحّل لفترة لاحقة إعداد فترة أقدم؛ اتبع تسلسل الإقفال المُراجع.",
+          "لا يتجاوز تعديل مبلغ المسودة أو تاريخها أو يوميتها أو إسنادها إعادة التحقق عند الترحيل. أعد إعداد الأساس أو سوِّه بدلاً من فرض الترحيل.",
+          "لا تُنقل فترة لقطة مقفلة بصمت إلى تاريخ آخر. عالج الإقفال المحاسبي مع المالية.",
+          "تتطلب قيود حسابي الأصل والالتزام في السياسة النشطة إسناداً منضبطاً للأعمال تحت التنفيذ؛ فلا تستخدمهما لقيود يدوية غير مرتبطة.",
+          "لا يقرر المسار ملاءمة الاعتراف بالإيراد على أساس التكلفة لكل عقد أو دولة. يجب على المالية اعتماد الطريقة قبل تفعيل السياسة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Target balance: under/over-billing amount frozen in the approved snapshot.",
+          "Adjustment delta: target less the actual attributed posted balance, not another full cumulative target.",
+          "Reversal: a native reversing journal whose copied lines retain the original project and policy.",
+          "Dedicated account: a policy-controlled asset or liability account with no unattributed posted history at activation."
+        ],
+        "ar": [
+          "الرصيد المستهدف: مبلغ الإيراد غير المفوتر أو الفوترة الزائدة المثبت في اللقطة المعتمدة.",
+          "فرق التعديل: المستهدف ناقص الرصيد المسند المرحّل فعلياً، وليس إثبات كامل المستهدف التراكمي مرة أخرى.",
+          "العكس: قيد عكسي أصلي تحتفظ بنوده المنسوخة بالمشروع والسياسة الأصليين.",
+          "الحساب المخصص: حساب أصل أو التزام تضبطه السياسة، دون تاريخ مرحّل غير مسند عند التفعيل."
+        ]
+      }
+    },
+    {
+      "key": "pdf-estimate-evidence",
+      "title": {
+        "en": "PDF evidence and guided estimate intake",
+        "ar": "أدلة PDF والاستيراد الموجّه للتقدير"
+      },
+      "models": [
+        "jakh.boq.source.document"
+      ],
+      "purpose": {
+        "en": "Supporting PDFs preserve scope and mapping evidence beside the reviewed BOQ workbook intake. Page-referenced text helps the estimator inspect terms and resolve questions; it is not automatic OCR, a priced BOQ or an approved contract.",
+        "ar": "تحفظ ملفات PDF الداعمة أدلة النطاق والتعيين بجانب استيراد مصنف جدول الكميات المُراجع. يساعد النص المرفق بمراجع الصفحات على فحص الشروط وحسم الأسئلة، ولا يمثل تعرّفاً بصرياً تلقائياً أو جدولاً مسعّراً أو عقداً معتمداً."
+      },
+      "steps": {
+        "en": [
+          "Create or open a draft Reviewed BOQ intake linked to the intended estimate and company.",
+          "In Read and reference the source documents, attach a PDF and describe the scope or mapping question it supports. Save the source record.",
+          "Choose Read PDF evidence. JAKH accepts an unlocked PDF with a text layer, up to 20 MiB, 60 pages and 50,000 extracted characters. Scans need a separately reviewed transcription.",
+          "Review the extracted page references against the original PDF. The original bytes and SHA-256 remain the evidence; extraction does not resolve contract interpretation.",
+          "Use the existing BOQ workbook template or CSV structure to prepare quantities, units and rates. Use the existing English/Arabic heading detection and column mapping. Resolve product references, cost codes, formulas and expected totals.",
+          "Preview and reconcile all structured files. Supporting document bytes and the mapping question participate in the review fingerprint. Source documents freeze when the intake leaves Draft.",
+          "Confirm the reviewed intake and add its reviewed rows to the draft BOQ through the existing action. Estimate approval and contract/project handover remain separate controlled steps."
+        ],
+        "ar": [
+          "أنشئ أو افتح مسودة استيراد جدول كميات مُراجع مرتبطة بالتقدير والشركة المقصودين.",
+          "أرفق ملف PDF في قسم قراءة مستندات المصدر، وبيّن النطاق أو سؤال التعيين الذي يثبته، ثم احفظ سجل المصدر.",
+          "اختر قراءة أدلة PDF. يُقبل ملف غير مشفّر ذي طبقة نصية حتى 20 ميبيبايت و60 صفحة و50,000 حرف مستخرج. تتطلب الصور الممسوحة تفريغاً نصياً مستقلاً مُراجعاً.",
+          "طابق النص ومراجع الصفحات مع PDF الأصلي. تبقى البيانات الأصلية وبصمة SHA-256 دليل المصدر؛ ولا يحسم الاستخراج تفسير العقد.",
+          "استخدم قالب المصنف أو CSV لإعداد الكميات والوحدات والأسعار. استفد من كشف العناوين العربية والإنجليزية والتعيين الحاليين، واحسم مراجع المنتجات ورموز التكلفة والصيغ والإجماليات المتوقعة.",
+          "عاين جميع الملفات المنظمة وسوِّها. تدخل بيانات المستند الداعم وسؤال التعيين في بصمة المراجعة، وتُقفل المستندات بعد مغادرة حالة المسودة.",
+          "أكد الاستيراد المُراجع وأضف صفوفه إلى مسودة جدول الكميات من الإجراء المعتاد. يظل اعتماد التقدير وتسليم العقد والمشروع خطوات منفصلة ومنضبطة."
+        ]
+      },
+      "checks": {
+        "en": [
+          "Extracting evidence never creates estimate lines, contracts, budgets or approvals.",
+          "Reset the preview before replacing a PDF or changing its purpose. Never change committed source evidence.",
+          "Technical users cannot use the financial source-extraction action without the required intake permissions."
+        ],
+        "ar": [
+          "لا ينشئ استخراج الأدلة بنود تقدير أو عقوداً أو ميزانيات أو اعتمادات.",
+          "أعد ضبط المعاينة قبل استبدال PDF أو تغيير غرضه، ولا تغيّر أدلة مصدر الاستيراد المثبت نهائياً.",
+          "لا يستطيع المستخدم الفني تنفيذ استخراج الأدلة المالية دون صلاحيات الاستيراد اللازمة."
+        ]
+      },
+      "terms": {
+        "en": [
+          "Source fingerprint: hash of reviewed inputs used to detect changes before commit.",
+          "Page reference: location of the supporting text, not proof of interpretation or approval.",
+          "Structured intake: reviewed workbook/CSV rows validated by the original BOQ controls.",
+          "Unresolved mapping question: the scope, unit, quantity or rate issue a person must resolve against the original source before approval."
+        ],
+        "ar": [
+          "بصمة المصدر: تجزئة المدخلات المُراجعة لكشف التغييرات قبل التثبيت.",
+          "مرجع الصفحة: موضع النص الداعم، وليس إثباتاً للتفسير أو الاعتماد.",
+          "الاستيراد المنظم: صفوف مصنف أو CSV مُراجعة تخضع لضوابط جدول الكميات الأصلية.",
+          "سؤال التعيين غير المحسوم: مسألة نطاق أو وحدة أو كمية أو سعر يجب على الشخص حسمها بمراجعة الأصل قبل الاعتماد."
+        ]
+      }
+    }
+  ]
+}

@@ -54,9 +54,15 @@ class TestExternalWorkflows(PortalCase):
             record.with_user(self.supplier_user).action_accept()
         record.with_user(self.manager).write({'review_note': 'Confirm delivery and revise the price.'})
         record.with_user(self.manager).action_reject()
+        from lxml import html
+        page = html.fromstring(self.url_open('/my/jakh/supply/%s' % self.rfq.id).text)
+        self.assertEqual(page.xpath('//select[@name="previous_id"]/option[@value="%s"]/@data-kind' % record.id), ['quote'])
         self.quote('Q-002', previous_id=str(record.id))
         follow = self.env['jakh.supplier.submission'].search([('previous_id', '=', record.id)])
         self.assertEqual(len(follow), 1)
+        page = html.fromstring(self.url_open('/my/jakh/supply/%s' % self.rfq.id).text)
+        self.assertFalse(page.xpath('//select[@name="previous_id"]/option[@value="%s"]' % record.id),
+                         'an already corrected rejection must not invite another resubmission')
         follow.with_user(self.manager).write({'review_note': 'Accepted for RFQ review.'})
         follow.with_user(self.manager).action_accept()
         follow.with_user(self.manager).action_apply_quote()
@@ -180,6 +186,16 @@ class TestExternalWorkflows(PortalCase):
         self.assertEqual(detail.status_code, 200)
         self.assertIn('إرسال للمراجعة', detail.text)
         self.assertIn('rtl', detail.text)
+
+    def test_supplier_footer_language_switch_keeps_scope_and_changes_language(self):
+        self.supplier_user.lang = 'en_US'
+        self.login(self.supplier_user)
+        page = self.url_open('/ar/my/jakh/supply/%s' % self.rfq.id)
+        self.assertEqual(page.status_code, 200)
+        self.assertIn('إرسال للمراجعة', page.text)
+        self.assertIn('rtl', page.text)
+        self.assertNotIn('OTHER-PROJECT-SECRET', page.text)
+        self.assertEqual(self.url_open('/ar/my/jakh/supply/%s' % self.foreign_rfq.id).status_code, 404)
 
     def test_native_binding_actions_require_project_signatory(self):
         from ..models.external_scope import check_document

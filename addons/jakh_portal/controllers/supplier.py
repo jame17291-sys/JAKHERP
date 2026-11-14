@@ -50,11 +50,11 @@ def order_rows(orders):
 
 
 class SupplierPortal(JakhPortal):
-    @http.route('/my/jakh/supply', type='http', auth='user', website=False)
+    @http.route('/my/jakh/supply', type='http', auth='user', website=True)
     def supply(self, **kw):
         return request.render('jakh_portal.supplier_home', {'orders': order_rows(supplier_orders(request.env))})
 
-    @http.route('/my/jakh/supply/<int:order_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/supply/<int:order_id>', type='http', auth='user', website=True)
     def supply_order(self, order_id, **kw):
         env = request.env
         order = env['purchase.order'].sudo().browse(order_id).exists()
@@ -71,7 +71,8 @@ class SupplierPortal(JakhPortal):
             'can_message': member._jakh_can('supplier', 'reviewer'),
             'lines': [{'id': l.id, 'name': l.name, 'quantity': l.product_qty, 'unit': l.uom_id.name} for l in order.order_line if not l.display_type],
             'responses': [{'id': r.id, 'name': r.name, 'reference': r.reference, 'kind': label(r, 'kind'), 'state': label(r, 'state'),
-                           'kind_key': r.kind, 'rejected': r.state == 'rejected', 'reply': r.review_note or '', 'comment': r.comment or '',
+                           'kind_key': r.kind, 'rejected': r.state == 'rejected',
+                           'can_correct': r.state == 'rejected' and r.member_id == member and r.id not in submissions.mapped('previous_id').ids, 'reply': r.review_note or '', 'comment': r.comment or '',
                            'files': file_rows(r.attachment_ids), 'rows': [{'name': l.purchase_line_id.name, 'quantity': l.quantity,
                              'price': money(env, l.price, order.currency_id), 'available': l.available, 'delivery': day(env, l.delivery_date)} for l in r.line_ids]} for r in submissions],
             'bills': [{'id': b.id, 'name': b.name, 'reference': b.ref or '', 'total': money(env, b.amount_total, b.currency_id),
@@ -115,7 +116,7 @@ class SupplierPortal(JakhPortal):
         from odoo.tools.mimetypes import guess_mimetype
         return request.make_response(data, secure_headers(guess_mimetype(data)))
 
-    @http.route('/my/jakh/inspections', type='http', auth='user', website=False)
+    @http.route('/my/jakh/inspections', type='http', auth='user', website=True)
     def inspections(self, **kw):
         members = live_members().filtered(lambda m: m._jakh_can('inspection'))
         records = request.env['jakh.assurance.case'].sudo().search([
@@ -125,7 +126,7 @@ class SupplierPortal(JakhPortal):
             'project': r.project_id.name, 'due': day(request.env, r.due_date), 'state': label(r, 'state'),
             'decision': label(r.portal_inspection_response_id, 'decision')} for r in records]})
 
-    @http.route('/my/jakh/inspections/<int:case_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/inspections/<int:case_id>', type='http', auth='user', website=True)
     def inspection(self, case_id, **kw):
         case, member = self._inspection(case_id)
         response = case.portal_inspection_response_id

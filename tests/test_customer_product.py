@@ -53,7 +53,9 @@ class CustomerProduct(unittest.TestCase):
 
     def test_empty_contract_includes_operational_history_and_material_approvals(self):
         for model in ('crm.lead','account.move','project.project','stock.move','hr.employee',
-                      'jakh.document','jakh.assurance.case','jakh.material.installation.decision'):
+                      'jakh.document','jakh.assurance.case','jakh.material.installation.decision',
+                      'jakh.supplier.remittance','jakh.supplier.submission','jakh.training.assignment',
+                      'jakh.project.party.member','jakh.data.import.job','survey.user_input'):
             self.assertIn(model,product.EMPTY_BUSINESS_MODELS)
         self.assertNotIn('res.partner',product.EMPTY_BUSINESS_MODELS)
         self.assertNotIn('res.currency',product.EMPTY_BUSINESS_MODELS)

@@ -50,6 +50,9 @@ transfer. Use a new, explicitly marked synthetic target for native tests.
 
 The owner-confirmed public ERP is **R29**, completed on 13 November UTC / 14 November Dubai:
 
+- Exact app `jakh-demo-r29-live`, source `9f571e7ec0cbecdcdff913309d14bc224881892e`,
+  image `sha256:72220e724abf8d455a3386cf2f814a6d6cdb650256210c3fa6f55b09bc228362`.
+  Owner confirmed running on 14 November; 12 GB free on the current disk.
 - Owner journal: `jakh-browser-review-20261113T201618.service` deactivated
   successfully; receipt `public-r29-live-138663fff911`.
 - The receipt reports 2,102 compiled bilingual views, 938 unique button bindings,

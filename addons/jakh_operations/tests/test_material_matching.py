@@ -37,8 +37,11 @@ class TestMaterialMatching(TransactionCase):
             'property_account_payable_id': cls.payable.id})
         cls.other_vendor = cls.env['res.partner'].create({'name': 'Synthetic other material supplier',
             'property_account_payable_id': cls.payable.id})
+        tax_group = cls.env['account.tax.group'].create({
+            'name': 'Synthetic material matching tax group', 'company_id': cls.company.id})
         cls.tax = cls.env['account.tax'].create({'name': 'Synthetic material purchase tax', 'amount': 5,
-            'amount_type': 'percent', 'type_tax_use': 'purchase', 'company_id': cls.company.id})
+            'amount_type': 'percent', 'type_tax_use': 'purchase', 'company_id': cls.company.id,
+            'tax_group_id': tax_group.id})
         cls.project = cls.env['project.project'].with_user(cls.manager).create({'name': 'Synthetic material matching site',
             'company_id': cls.company.id, 'user_id': cls.manager.id})
         cls.wbs = cls.env['jakh.wbs'].with_user(cls.manager).create({'name': 'Material matching package',

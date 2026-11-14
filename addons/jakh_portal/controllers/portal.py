@@ -61,12 +61,12 @@ class JakhPortal(CustomerPortal):
 
     # ------------------------------------------------------------------ projects
 
-    @http.route('/my/jakh/projects', type='http', auth='user', website=False)
+    @http.route('/my/jakh/projects', type='http', auth='user', website=True)
     def jakh_projects(self, **kw):
         return request.render('jakh_portal.portal_projects', {'page_name': 'jakh_projects',
                                                               'projects': views.project_rows(request.env, live_members().filtered(lambda m: m._jakh_can('overview')))})
 
-    @http.route('/my/jakh/projects/<int:project_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/projects/<int:project_id>', type='http', auth='user', website=True)
     def jakh_project(self, project_id, **kw):
         project, member = member_for(project_id, 'overview')
         env = request.env
@@ -76,7 +76,7 @@ class JakhPortal(CustomerPortal):
             values = views.owner_overview(env, member)
         return request.render('jakh_portal.portal_project', {'page_name': 'jakh_project', 'view': values})
 
-    @http.route('/my/jakh/projects/<int:project_id>/photos', type='http', auth='user', website=False)
+    @http.route('/my/jakh/projects/<int:project_id>/photos', type='http', auth='user', website=True)
     def jakh_photos(self, project_id, month=None, page=1, **kw):
         project, member = member_for(project_id, 'photos')
         try:
@@ -122,7 +122,7 @@ class JakhPortal(CustomerPortal):
             raise request.not_found()
         return variation, member
 
-    @http.route('/my/jakh/certificates/<int:certificate_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/certificates/<int:certificate_id>', type='http', auth='user', website=True)
     def jakh_certificate(self, certificate_id, **kw):
         certificate, member = self._certificate(certificate_id)
         return request.render('jakh_portal.portal_certificate', {
@@ -153,7 +153,7 @@ class JakhPortal(CustomerPortal):
         return request.make_response(pdf, [('Content-Type', 'application/pdf'), ('Content-Length', len(pdf)),
                                            ('Content-Disposition', 'inline; filename="certificate-%s.pdf"' % certificate.id)])
 
-    @http.route('/my/jakh/variations/<int:variation_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/variations/<int:variation_id>', type='http', auth='user', website=True)
     def jakh_variation(self, variation_id, **kw):
         variation, member = self._variation(variation_id)
         return request.render('jakh_portal.portal_variation', {
@@ -223,13 +223,13 @@ class JakhPortal(CustomerPortal):
 
     # ------------------------------------------------------------------ subcontractor
 
-    @http.route('/my/jakh/subcontracts', type='http', auth='user', website=False)
+    @http.route('/my/jakh/subcontracts', type='http', auth='user', website=True)
     def jakh_subcontracts(self, **kw):
         agreements = request.env['jakh.subcontract.finance.agreement'].sudo().search(
             [('purchase_order_id', 'in', supplier_orders(request.env, tool='subcontract').ids)], order='id desc')
         return request.render('jakh_portal.portal_subcontracts', {'page_name': 'jakh_subcontracts', 'agreements': agreements})
 
-    @http.route('/my/jakh/subcontracts/<int:agreement_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/subcontracts/<int:agreement_id>', type='http', auth='user', website=True)
     def jakh_subcontract(self, agreement_id, **kw):
         agreement = self._subcontract(agreement_id)
         lines = agreement.purchase_order_id.order_line.filtered(lambda line: not line.display_type)

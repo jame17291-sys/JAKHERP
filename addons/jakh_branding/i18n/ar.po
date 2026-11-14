@@ -3298,6 +3298,7 @@ msgstr ""
 "مساحة عمل نموذجية. استخدم معلومات افتراضية فقط. قد تُعاد تهيئة التغييرات وقد"
 " يرى الزوار الآخرون ما تُدخله."
 
+#. module: jakh_branding
 #. odoo-python
 #: code:addons/jakh_branding/models/view_as.py:0
 msgid "Supplier portal"

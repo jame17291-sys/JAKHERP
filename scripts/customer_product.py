@@ -52,11 +52,18 @@ EMPTY_BUSINESS_MODELS = (
     'jakh.assurance.case', 'jakh.document', 'jakh.cost.snapshot', 'jakh.project.control.entry',
     'jakh.material.plan', 'jakh.material.plan.allocation', 'jakh.material.batch.release',
     'jakh.material.installation', 'jakh.material.installation.decision',
+    'jakh.supplier.submission', 'jakh.supplier.submission.line', 'jakh.supplier.remittance',
+    'jakh.project.party', 'jakh.project.party.member', 'jakh.client.response',
+    'jakh.data.import.job', 'jakh.training.course', 'jakh.training.assignment',
+    'survey.survey', 'survey.user_input', 'maintenance.request', 'stock.picking',
 )
 DEMO_PARAMETERS = (
     'jakh_branding.demonstration_database', 'jakh_branding.demo_accounts',
     'jakh.demo_access_key_sha256', 'jakh.sales_demo.manifest',
     'jakh.sales_demo.showcase.v1',
+    'jakh.sales_demo.feature_profile.v2', 'jakh.sales_demo.readiness.v2',
+    'jakh.sales_demo.portal_walkthrough.v1', 'jakh.sales_demo.presentation_examples.v1',
+    'jakh.sales_demo.supporting_examples.v1',
 )
 
 

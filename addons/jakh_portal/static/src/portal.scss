@@ -1,6 +1,13 @@
 // JAKH client and consultant portal pages. Scoped to the page root so the shared frontend
 // bundle (and the preserved login redesign) is untouched; logical properties follow RTL.
 .o_jakh_portal {
+    // Long material descriptions and translated headings must stay in their cells.
+    .table th, .table td {
+        overflow-wrap: anywhere;
+    }
+    .o_jakh_supplier_response [hidden] {
+        display: none !important;
+    }
     .o_jakh_heading h3 a {
         color: inherit;
         text-decoration: none;
