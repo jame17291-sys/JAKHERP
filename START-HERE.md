@@ -42,8 +42,10 @@ instead of Odoo's vendor app artwork in the Apps list, module pages, activity me
 Discuss notifications (`jakh_branding 20.0.1.19.0`). Release commit
 `1f44955818ba21a70afeee5123b52171a2691c46`; read [the R34 handover](handover/app-icons-r34-2026-11-15/README.md).
 R33 live rechecks are in [its handover](handover/module-icons-r33-2026-11-15/README.md).
-R34 and R35 both require exact R33: only one can run on R33, and the other must be
-re-targeted to the new parent first. Never run either concurrently with cleanup.
+**Owner decision (15 November 2026): R34 runs first on R33.** Do not run the R35
+recording-settings command on R33; after R34's receipt and live recheck, R35 must be
+re-targeted to exact R34 (new parent, transport and tests) before it is offered again.
+Never run either concurrently with cleanup.
 
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
 recovered 4.70 GB; its receipt measured 12.02 GB free. The ten temporary offsite

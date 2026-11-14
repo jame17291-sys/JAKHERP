@@ -68,6 +68,8 @@ Claude app. Do not run it while any other release or the storage cleanup prepare
 cleanup handover is running. **Another prepared candidate, R35 (recording settings,
 `update_public_recording_settings.py`), was also built on R33**: only one of R34/R35 can
 run on R33; whichever runs second must first be re-targeted to the new parent.
+**Owner decision (15 November 2026): R34 runs first.** R35 is re-targeted to R34
+afterwards.
 
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (

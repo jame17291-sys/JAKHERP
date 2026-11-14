@@ -11,8 +11,8 @@ Do not rerun R33.
 R34 is prepared, not deployed: release commit `1f44955818ba21a70afeee5123b52171a2691c46`
 replaces vendor app artwork with JAKH icons for every addon (jakh_branding 20.0.1.19.0).
 [Owner command and evidence](../handover/app-icons-r34-2026-11-15/README.md). R35
-(recording settings) was prepared separately on the same R33 parent; only one of them
-can run on R33.
+(recording settings) was prepared separately on the same R33 parent. Owner decision:
+R34 runs first; R35 must be re-targeted to exact R34 before it runs.
 
 ## 15 November 2026 — R32 live (menu search icons)
 
