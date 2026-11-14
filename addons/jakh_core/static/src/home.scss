@@ -255,6 +255,8 @@ body.o_web_client > .o_action_manager > .jakh-area.o_action {
         .jakh-home-card-arrow { margin-inline-start: auto; color: #9db1b7; font-size: 17px; }
     }
 }
+// Menu search (Ctrl+K, "/"): app rows use the home screen's icon tiles.
+.o_command_palette .jakh-command-app .o_app_icon { border-radius: 8px; background: #edf5f1; color: #438a75; .oi { font-size: 18px; } }
 .jakh-area-heading { max-width: 1250px; align-items: center; margin-bottom: 27px; h1 { font-size: 30px; font-weight: 650; letter-spacing: -.7px; } > .jakh-home-icon { background: #e6f1ec; color: #408774; box-shadow: none; } }
 .jakh-area-intro { color: #7b9199; font-size: 13px; margin: 7px 0 0; }
 .jakh-area-grid { max-width: 1250px; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); }

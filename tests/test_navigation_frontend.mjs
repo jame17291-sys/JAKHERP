@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const source = fs.readFileSync(new URL('../addons/jakh_core/static/src/navigation.js', import.meta.url), 'utf8');
-const { filterCatalogue, getModuleEntries, getSectionEntries, getFirstActionMenu, hasUniqueBranchAction, iconForMenu, normalizeSearch, searchMenus } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const { filterCatalogue, getModuleEntries, getSectionEntries, getFirstActionMenu, hasUniqueBranchAction, iconForMenu, normalizeSearch, searchMenus, withAppIcons } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 const leaf = (id, actionID, name = `Menu ${id}`, xmlid = '') => ({ id, actionID, name, xmlid, childrenTree: [] });
 // Since 30 October 2026 every area is an app (root menu) of its own.
 const dashboard = leaf(2, 604, 'Dashboard', 'jakh_core.menu_dashboard');
@@ -33,6 +33,25 @@ assert.equal(iconForMenu(purchasing), 'shopping_cart');
 assert.equal(iconForMenu(work), 'home');
 assert.equal(iconForMenu(ordersGroup), 'folder');
 assert.equal(iconForMenu(orders), 'description');
+// Menu search (Ctrl+K, "/") app rows get the home screen icons instead of one placeholder image.
+const placeholder = { webIconData: '/web/static/img/default_icon_app.png' };
+const commands = [
+    { category: 'menu_items', name: 'Purchasing / Project requisitions', href: '/odoo/action-801' },
+    { category: 'apps', name: 'My Work', className: '', href: '/odoo/action-604', props: placeholder },
+    { category: 'apps', name: 'Purchasing', className: 'o_disabled_offline', href: '/odoo/action-800', props: placeholder },
+    { category: 'apps', name: 'Unknown app', href: '/odoo/action-1', props: placeholder },
+];
+const iconRows = withAppIcons(commands, [work, purchasing, noAction]);
+assert.equal(iconRows[0], commands[0], 'Menu entry rows stay native');
+assert.deepEqual(iconRows[1].props, { webIcon: { icon: 'home', color: 'inherit' } }, 'Same icon as the home screen');
+assert.equal(iconRows[1].className, 'jakh-command-app');
+assert.equal(iconRows[1].href, '/odoo/action-604', 'Navigation is unchanged');
+assert.deepEqual(iconRows[2].props, { webIcon: { icon: 'shopping_cart', color: 'inherit' } });
+assert.equal(iconRows[2].className, 'o_disabled_offline jakh-command-app', 'Native offline state is kept');
+assert.equal(iconRows[3], commands[3], 'An unmatched app keeps its native image');
+assert.equal(commands[1].props, placeholder, 'Native commands are not mutated');
+const twin = { ...purchasing, id: 30, xmlid: 'stock.menu_stock_root' };
+assert.equal(withAppIcons(commands, [purchasing, twin])[2], commands[2], 'A label two apps share keeps its native image');
 assert.equal(normalizeSearch('  أحمد   ٠١٢٣ '), 'احمد 0123', 'Arabic letter variants and digits fold');
 assert.equal(normalizeSearch('مدرسةٌ'), 'مدرسه');
 assert.deepEqual(searchMenus(service, 'purch orders').map(({ path }) => path), ['Purchasing / Orders / Purchase Orders']);
@@ -83,4 +102,4 @@ assert.deepEqual(filterCatalogue(catalogue, 'commercial')[0].entries.map(({ code
 assert.deepEqual(filterCatalogue(catalogue, 'المعتمده').map(({ key }) => key), ['commercial'], 'Arabic letter variants fold');
 assert.deepEqual(filterCatalogue(catalogue, 'finance margin'), [], 'Every word must match the same entry');
 assert.equal(catalogue[0].entries.length, 2, 'Filtering does not change the loaded catalogue');
-console.log('Area navigation: 50 assertions passed.');
+console.log('Area navigation: 59 assertions passed.');

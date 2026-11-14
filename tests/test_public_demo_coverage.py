@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
+R31_SOURCE='e3c4cbba0c82590fe5ca55d1d5be676aa75cc938'
 sys.path.insert(0,str(ROOT/'deploy/release'))
 import update_public_demo_coverage as release
 
@@ -30,7 +31,8 @@ print(json.dumps({'parent':m.PARENT_APP,'image':m.PARENT_IMAGE,'source':m.PARENT
         self.assertEqual(set(r['files']),set(release.FILES))
         self.assertEqual(set(r['tools']),set(release.TOOL_FILES))
         self.assertEqual(len(r['versions']),13)
-        paths=subprocess.check_output(['git','diff','--name-only',release.PARENT_SOURCE,'--','addons'],cwd=ROOT,text=True).splitlines()
+        # R31 is live from its reviewed commit; later source changes are not part of its delta.
+        paths=subprocess.check_output(['git','diff','--name-only',release.PARENT_SOURCE,R31_SOURCE,'--','addons'],cwd=ROOT,text=True).splitlines()
         self.assertEqual({p for p in paths if '/tests/' not in p},set(release.FILES))
         for name,version in r['versions'].items():
             self.assertEqual(ast.literal_eval((ROOT/'addons'/name/'__manifest__.py').read_text())['version'],version)
