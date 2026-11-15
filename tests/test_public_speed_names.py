@@ -229,6 +229,59 @@ class PublicSpeedNames(unittest.TestCase):
         self.assertLess(hook.index('names.run(normal,commit=True)'), hook.index('names.verify(normal)'))
         self.assertIn('env.cr.rollback()', hook.split('names.verify(normal)', 1)[1])
 
+    def test_composed_acceptance_expects_the_versions_r39_installs(self):
+        """Run every module-version statement of the full composed acceptance against R39's versions.
+
+        The first hosted R39 rehearsal stopped on R38's inherited 'jakh_ai 20.0.1.4.1 not installed'.
+        A stand-in for the module registry reports exactly the versions R39 installs; the statements
+        that read installed versions, the version tables they compare with and the assertions on
+        them run as written. The unfixed composition must fail the same way the hosted copy did.
+        """
+        code = r"""import ast,json,update_public_speed_names as r
+r.configure();u=r.U()
+
+class Records(list):
+    @property
+    def latest_version(self):
+        assert len(self)==1,'one module expected';return self[0].latest_version
+class Module:
+    def __init__(self,name,version):self.name,self.latest_version=name,version
+class Registry:
+    def __init__(self,versions):self.versions=versions
+    def sudo(self):return self
+    def search(self,domain,**_):
+        names=set(self.versions)
+        for field,op,value in domain:
+            if field=='name':names&=set([value] if op=='=' else value)
+        return Records(Module(n,self.versions[n]) for n in sorted(names))
+
+def run(acceptance,versions):
+    tree=ast.parse(acceptance);seen=set();body=[];ran=[]
+    for node in tree.body:
+        segment=ast.get_source_segment(acceptance,node) or ''
+        targets={t.id for t in getattr(node,'targets',[]) if isinstance(t,ast.Name)}
+        reads={n.id for n in ast.walk(node) if isinstance(n,ast.Name)}
+        if isinstance(node,ast.Assign) and ('ir.module.module' in segment and 'latest_version' in segment or r.VERSION_LITERAL.search(segment)):
+            body.append(node);seen|=targets
+        elif isinstance(node,ast.Assert) and reads&seen:
+            body.append(node);ran.append(segment)
+    exec(compile(ast.Module(body=body,type_ignores=[]),'composed-acceptance','exec'),{'env':{'ir.module.module':Registry(versions)}})
+    return ran
+
+ran=run(u.AFTER_UPGRADE_CHECK,u.VERSIONS)
+original=u.AFTER_UPGRADE_CHECK.replace("assert ai_version=='20.0.1.4.2', 'jakh_ai 20.0.1.4.2 not installed'",r.R38_AI_PIN)
+try:run(original,u.VERSIONS);unfixed='passed'
+except AssertionError as error:unfixed=str(error)
+try:r.require_current_pins(original,u.VERSIONS);guard='passed'
+except RuntimeError as error:guard=str(error)
+print(json.dumps({'ran':ran,'unfixed':unfixed,'guard':guard,'versions':u.VERSIONS}))"""
+        result = json.loads(subprocess.check_output([sys.executable, '-B', '-c', code], cwd=ROOT / 'deploy/release', text=True))
+        self.assertEqual(result['versions']['jakh_ai'], '20.0.1.4.2')
+        self.assertTrue(any("ai_version=='20.0.1.4.2'" in line for line in result['ran']), result['ran'])
+        self.assertTrue(any('r39_versions==r39_expected' in line for line in result['ran']), result['ran'])
+        self.assertEqual(result['unfixed'], 'jakh_ai 20.0.1.4.1 not installed', 'the hosted failure is reproduced')
+        self.assertIn("'20.0.1.4.1'", result['guard'], 'configure() refuses an inherited older pin')
+
     def test_names_step_requires_both_names_and_verification(self):
         U = release.U()
         good_applied = {'financial_facts_unchanged': True, 'mail_queued': False}
