@@ -12,6 +12,13 @@ previously empty report entries passed targeted live browser rechecks. Do not re
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
+**PDF service zombie leak (15 November 2026), fixed in source, helper prepared, not run:** read
+[the PDF service handover](handover/pdf-service-zombies-2026-11-15/README.md). The live
+`jakh-pdf-r19` (no `--init`) leaked Chromium helpers as zombies until every governed PDF failed;
+the owner's 11:37 UTC restart is a stopgap. Owner-run `run_pdf_service_init.sh` (`478a8a6`)
+recreates it from the live app's image with `--init`, checks EN/AR prints, restores on failure.
+Run it (plan, then apply) before retrying R38; R38 itself is unchanged.
+
 **Speed, load and dead-code review (15 November 2026), source only, not deployed:** read
 [the performance review](handover/performance-review-2026-11-15/README.md). The Reports hub
 dropped from ~160 to 25 SQL queries per load, the home dashboard, cash projection and
