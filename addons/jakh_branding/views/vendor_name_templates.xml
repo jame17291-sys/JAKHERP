@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No vendor name in what people read (owner decision, 15 November 2026: "I do not want Odoo
+     anywhere"). Native records, routes and behaviour are kept; only the visible words, links and
+     marks change. Translated texts in the web client are handled by static/src/vendor_name.js and
+     native data texts by models/vendor_name.py. -->
+<odoo>
+  <!-- Guest pages /chat and /meet (meeting participants without an account): tab title and icon. -->
+  <template id="vendor_name_discuss_public" inherit_id="mail.discuss_public_channel_template" name="JAKH guest page identity">
+    <xpath expr="//head/title" position="attributes">
+      <attribute name="t-out">title or 'JAKH ERP'</attribute>
+    </xpath>
+    <xpath expr="//head/link[@rel='shortcut icon']" position="attributes">
+      <attribute name="t-att-href">x_icon or '/jakh/brand/icon/32.png?v=2'</attribute>
+    </xpath>
+  </template>
+
+  <!-- Sign-in link previews (a shared /odoo link): title, description and image. -->
+  <template id="vendor_name_login_preview" inherit_id="web.login" name="JAKH sign-in link preview">
+    <xpath expr="//meta[@property='og:title']" position="attributes">
+      <attribute name="t-att-content">'JAKH ERP' if og_title == 'Odoo' else og_title</attribute>
+    </xpath>
+    <xpath expr="//meta[@name='twitter:title']" position="attributes">
+      <attribute name="t-att-content">'JAKH ERP' if og_title == 'Odoo' else og_title</attribute>
+    </xpath>
+    <xpath expr="//meta[@property='og:description']" position="attributes">
+      <attribute name="content">JAKH ERP: contracting ERP in English and Arabic.</attribute>
+    </xpath>
+    <xpath expr="//meta[@property='og:image:alt']" position="attributes">
+      <attribute name="content">JAKH ERP</attribute>
+    </xpath>
+    <xpath expr="//meta[@name='twitter:description']" position="attributes">
+      <attribute name="content">JAKH ERP: contracting ERP in English and Arabic.</attribute>
+    </xpath>
+    <xpath expr="//meta[@name='twitter:image:alt']" position="attributes">
+      <attribute name="content">JAKH ERP</attribute>
+    </xpath>
+    <xpath expr="//meta[@property='og:image']" position="attributes">
+      <attribute name="t-att-content">(og_image_url or '').replace('/web/static/img/og_image.png', '/jakh/brand/icon/512.png?v=2')</attribute>
+    </xpath>
+    <xpath expr="//meta[@name='twitter:image']" position="attributes">
+      <attribute name="t-att-content">(og_image_url or '').replace('/web/static/img/og_image.png', '/jakh/brand/icon/512.png?v=2')</attribute>
+    </xpath>
+    <xpath expr="//meta[@property='og:image:width']" position="attributes">
+      <attribute name="content">512</attribute>
+    </xpath>
+    <xpath expr="//meta[@property='og:image:height']" position="attributes">
+      <attribute name="content">512</attribute>
+    </xpath>
+  </template>
+
+  <!-- Security email to every user: the two-factor suggestion links to JAKH Help. -->
+  <template id="vendor_name_security_alert" inherit_id="auth_totp_mail.account_security_alert" name="JAKH security alert help link">
+    <xpath expr="//a[contains(@href, 'odoo.com/documentation')]" position="attributes">
+      <attribute name="href"/>
+      <attribute name="t-attf-href">{{ user.get_base_url() }}/jakh/help</attribute>
+    </xpath>
+  </template>
+
+  <!-- Contacts: merge wizard explanation. -->
+  <record id="vendor_name_partner_merge" model="ir.ui.view">
+    <field name="name">base.partner.merge.automatic.wizard.form.jakh</field>
+    <field name="model">base.partner.merge.automatic.wizard</field>
+    <field name="inherit_id" ref="base.base_partner_merge_automatic_wizard_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//p[hasclass('opacity-50')]" position="replace">
+        <p class="opacity-50" invisible="state != 'option'">
+          Select the list of fields used to search for duplicated records. If you select several fields,
+          only contacts that have all these fields in common are proposed for merging (not just one of them).
+        </p>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Default terms and conditions a company can publish: no vendor in the disclaimer. -->
+  <template id="vendor_name_default_terms" inherit_id="account.account_default_terms_and_conditions" name="JAKH default terms disclaimer">
+    <xpath expr="//p[contains(., 'S.A.')]" position="replace">
+      <p>Below text serves as a suggestion only; have it reviewed before you rely on it.</p>
+    </xpath>
+  </template>
+
+  <!-- Payment providers: no vendor "Upgrade" button or "Enterprise" badge for providers to buy. -->
+  <record id="vendor_name_payment_provider_form" model="ir.ui.view">
+    <field name="name">payment.provider.form.jakh</field>
+    <field name="model">payment.provider</field>
+    <field name="inherit_id" ref="payment.payment_provider_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//a[contains(@href, 'odoo.com/pricing')]" position="replace"/>
+    </field>
+  </record>
+  <record id="vendor_name_payment_provider_kanban" model="ir.ui.view">
+    <field name="name">payment.provider.kanban.jakh</field>
+    <field name="model">payment.provider</field>
+    <field name="inherit_id" ref="payment.payment_provider_kanban"/>
+    <field name="arch" type="xml">
+      <xpath expr="//span[@t-if='to_upgrade']" position="replace"/>
+      <xpath expr="//button[contains(@href, 'odoo.com/pricing')]" position="replace"/>
+    </field>
+  </record>
+
+  <!-- Schedule activity: a neutral link icon instead of the vendor's mark. -->
+  <record id="vendor_name_activity_schedule" model="ir.ui.view">
+    <field name="name">mail.activity.schedule.form.jakh</field>
+    <field name="model">mail.activity.schedule</field>
+    <field name="inherit_id" ref="mail.mail_activity_schedule_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//i[@data-icon='oi_odoo']" position="replace">
+        <i class="fa fa-link" title="Link to"/>
+      </xpath>
+    </field>
+  </record>
+
+</odoo>

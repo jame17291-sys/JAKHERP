@@ -1,12 +1,12 @@
 {
     'name': 'JAKH Platform Branding',
-    'version': '20.0.1.20.0',
+    'version': '20.0.1.20.1',
     'category': 'Construction',
     'summary': 'JAKH identity across sign-in, platform UI, portal and notifications',
     'author': 'JAKH',
     'license': 'LGPL-3',
     'depends': ['jakh_core', 'auth_signup', 'portal', 'base_setup', 'mysubscription', 'digest', 'iap', 'partner_autocomplete', 'sms', 'stock_sms', 'crm_iap_enrich', 'crm_iap_mine', 'mail_bot', 'mail_plugin', 'spreadsheet', 'spreadsheet_dashboard', 'html_editor', 'base_import', 'auth_totp_mail', 'calendar', 'account_edi_ubl_cii'],
-    'data': ['security/ir.access.csv', 'views/branding_templates.xml', 'views/enquiry_templates.xml', 'views/enquiry_views.xml', 'views/brevo_mail_views.xml', 'views/view_as_views.xml',
+    'data': ['security/ir.access.csv', 'views/branding_templates.xml', 'views/vendor_name_templates.xml', 'views/enquiry_templates.xml', 'views/enquiry_views.xml', 'views/brevo_mail_views.xml', 'views/view_as_views.xml',
         'views/module_icon_views.xml', 'views/apps_cleanup_views.xml', 'views/settings_views.xml', 'views/settings_cleanup.xml', 'views/sales_presentation.xml', 'views/crm_presentation.xml', 'views/lead_generation_disabled.xml', 'views/ui_identity_views.xml', 'views/integration_identity.xml', 'views/admin_identity_views.xml', 'views/server_identity_templates.xml', 'views/server_guidance_views.xml', 'views/access_invitation_views.xml', 'data/branding_defaults.xml', 'data/privacy_defaults.xml', 'data/lead_generation_policy.xml', 'data/demo_access.xml', 'data/dashboard_sharing.xml'],
     'assets': {
         'web._assets_primary_variables': [
@@ -55,9 +55,12 @@
             'jakh_branding/static/src/admin_identity.js',
             'jakh_branding/static/src/admin_identity.xml',
         ],
+        # The back office, guest meeting pages, attendance kiosk and API doc include the core; the portal
+        # and sign-in bundle lists the core files itself (below): no vendor name in any translated text (R40).
+        'web._assets_core': ['jakh_branding/static/src/vendor_name.js'],
         'web.assets_frontend': [
             'jakh_branding/static/src/branding.scss',
-            'jakh_branding/static/src/public_identity.js',
+            'jakh_branding/static/src/vendor_name.js', 'jakh_branding/static/src/public_identity.js',
             'jakh_branding/static/src/public_identity.xml',
         ],
     },

@@ -1829,10 +1829,11 @@ msgstr "تسجيل فيديو"
 #. module: jakh_meeting
 #: model:ir.module.module,summary:base.module_jakh_meeting
 msgid ""
-"Video-meeting recording through the Odoo SFU: who may record, consent from "
-"every participant, project and company scope, retention and legal hold"
+"Video-meeting recording through the built-in media server: who may record, "
+"consent from every participant, project and company scope, retention and "
+"legal hold"
 msgstr ""
-"تسجيل اجتماعات الفيديو عبر خادم Odoo SFU: من يحق له التسجيل، وموافقة كل "
+"تسجيل اجتماعات الفيديو عبر خادم الوسائط المدمج: من يحق له التسجيل، وموافقة كل "
 "مشارك، ونطاق المشروع والشركة، ومدة الاحتفاظ، والحجز القانوني"
 
 #. module: jakh_meeting

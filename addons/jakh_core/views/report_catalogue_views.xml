@@ -15,7 +15,7 @@
   <record id="report_catalogue_search" model="ir.ui.view"><field name="name">jakh.report.catalogue.search</field><field name="model">jakh.report.catalogue</field><field name="arch" type="xml">
     <search><field name="name" filter_domain="['|', ('name', 'ilike', self), ('code', 'ilike', self)]"/><field name="purpose"/><field name="audience"/>
       <filter name="available" string="Available" domain="[('status', '=', 'standard')]"/><filter name="later" string="Not built yet" domain="[('status', '=', 'later')]"/>
-      <separator/><filter name="native" string="Odoo reports" domain="[('native', '=', True)]"/>
+      <separator/><filter name="native" string="Built-in reports" domain="[('native', '=', True)]"/>
       <group><filter name="group_section" string="Subject" context="{'group_by': 'section'}"/><filter name="group_status" string="Status" context="{'group_by': 'status'}"/>
         <filter name="group_plan" string="Plan" context="{'group_by': 'plan_status'}"/></group>
       <searchpanel><field name="section" enable_counters="1"/><field name="status" select="multi" enable_counters="1"/></searchpanel></search></field></record>

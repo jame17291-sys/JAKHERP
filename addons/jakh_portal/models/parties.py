@@ -272,7 +272,7 @@ class PartyMember(models.Model):
     function = fields.Char(string='Job title')
     level = fields.Selection(LEVELS, required=True, default='viewer', readonly=True)
     show_amounts = fields.Boolean(string='Sees amounts', readonly=True,
-                                  help="Employer contacts always see their own invoices in Odoo's portal, so amounts stay shown for them.")
+                                  help="Employer contacts always see their own invoices in the standard portal pages, so amounts stay shown for them.")
     discipline_ids = fields.Many2many('jakh.discipline', 'jakh_party_member_discipline_rel', 'member_id', 'discipline_id',
                                       string='Disciplines', help='A sub-consultant sees only the RFIs and submittals of these disciplines.')
     date_from = fields.Date(string='Access from', readonly=True)

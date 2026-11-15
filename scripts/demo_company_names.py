@@ -13,8 +13,15 @@ texts (company details, tagline, report footer, every language) and the sales de
 company label. Warehouse names and codes, sequences, document numbers, accounting and project
 facts stay: a financial or other-company change refuses the whole step.
 
-Idempotent: once both companies carry their new names and the step is recorded, it changes
-nothing. The record is ir.config_parameter jakh.sales_demo.company_names. Default rolls back; the
+R40 (same step, owner decision of 15 November 2026): the companies' warehouses that still carry an
+old company name ("My Company", "JAKH Contracting LLC" or the first sales name "JAKH Demo Contracting
+LLC", exactly or as "<name> - ...") take the new name. Names only: the warehouse, and the old name
+inside its own routes, rules and operation sequence names. Warehouse codes, locations, sequence
+prefixes and padding, and so every document number, stay; Odoo's own rename would also rewrite the
+sequence prefixes and padding, so the names are updated exactly, as expand_sales_demo does for labels.
+
+Idempotent: once both companies and their warehouses carry their new names and the step is
+recorded, it changes nothing. The record is ir.config_parameter jakh.sales_demo.company_names. Default rolls back; the
 release controller commits only on its isolated copy and then on the stopped live database.
 """
 import json
@@ -35,19 +42,24 @@ RENAMES = (
     ('sales_demo', 'JAKH Contracting LLC', 'Sandstone Contracting LLC'),
     ('main_company', 'My Company', 'Sandstone Fit-Out LLC'),
 )
+# Earlier names the sales company had: its warehouse kept the first one ("JAKH Demo Contracting LLC")
+# when expand_sales_demo cleaned the company's own label.
+HISTORICAL = (('sales_demo', 'JAKH Demo Contracting LLC', 'Sandstone Contracting LLC'),)
 HEADER_FIELDS = ('company_details', 'report_header', 'report_footer')
+WAREHOUSE_TABLES = ('stock_warehouse', 'stock_route', 'stock_rule', 'ir_sequence')
 FINANCIAL_TABLES = ('account_move', 'account_move_line', 'jakh_project_control_entry')
 # Recomputed display columns that may follow a company rename; nothing else may change.
 DISPLAY_COLUMNS = {
     'res_company': {'name', 'write_date', 'write_uid', *HEADER_FIELDS},
     'res_partner': {'name', 'complete_name', 'commercial_company_name', 'write_date', 'write_uid'},
     'account_move': {'invoice_partner_display_name', 'write_date', 'write_uid'},
+    **{table: {'name', 'write_date', 'write_uid'} for table in WAREHOUSE_TABLES},
 }
 
 
 def renamed(value):
     """The text with each old company name replaced by its new one."""
-    for _role, old, new in RENAMES:
+    for _role, old, new in HISTORICAL + RENAMES:
         value = value.replace(old, new)
     return value
 
@@ -109,7 +121,7 @@ def table_rows(env, table, where=None):
 
 def snapshot(env):
     env.flush_all()
-    result = {table: table_rows(env, table) for table in (*FINANCIAL_TABLES, 'res_company', 'res_partner')}
+    result = {table: table_rows(env, table) for table in (*FINANCIAL_TABLES, 'res_company', 'res_partner', *WAREHOUSE_TABLES)}
     env.cr.execute('SELECT max(id) FROM mail_mail')
     result['mail_mail'] = env.cr.fetchone()[0] or 0
     return result
@@ -157,16 +169,67 @@ def header_texts(company):
     return texts
 
 
+def stale_warehouses(env, rows):
+    """The two companies' warehouses still named after an old company name: [(warehouse, before, after)]."""
+    if 'stock.warehouse' not in env:
+        return []
+    Warehouse = env['stock.warehouse'].sudo().with_context(active_test=False)
+    found = []
+    for row in rows:
+        olds = [old for role, old, _new in HISTORICAL + RENAMES if role == row['role']]
+        for warehouse in Warehouse.search([('company_id', '=', row['company_id'])], order='id'):
+            for old in olds:
+                if warehouse.name == old or warehouse.name.startswith(old + ' - '):
+                    found.append((warehouse, warehouse.name, row['after'] + warehouse.name[len(old):]))
+                    break
+    return found
+
+
+def rename_names(env, table, ids, before, after):
+    """Replace the warehouse's name (first occurrence) in the name column of these rows, every stored
+    language, exactly. Returns how many rows changed."""
+    changed = 0
+    for ident in ids:
+        env.cr.execute(SQL('SELECT name FROM %s WHERE id = %s', SQL.identifier(table), ident))
+        value = env.cr.fetchone()[0]
+        if isinstance(value, dict):
+            new = {lang: text.replace(before, after, 1) if text else text for lang, text in value.items()}
+            if new != value:
+                env.cr.execute(SQL('UPDATE %s SET name = %s::jsonb WHERE id = %s', SQL.identifier(table), json.dumps(new), ident))
+                changed += 1
+        elif value and before in value:
+            env.cr.execute(SQL('UPDATE %s SET name = %s WHERE id = %s', SQL.identifier(table), value.replace(before, after, 1), ident))
+            changed += 1
+    return changed
+
+
+def rename_warehouse(env, warehouse, before, after):
+    """Names only: the warehouse and its own routes, rules and operation sequences."""
+    Warehouse = env['stock.warehouse'].sudo().with_context(active_test=False)
+    if Warehouse.search_count([('company_id', '=', warehouse.company_id.id), ('name', '=', after), ('id', '!=', warehouse.id)]):
+        raise UserError('Another warehouse of this company is already named %r.' % after)
+    routes = warehouse.route_ids
+    Rule = env['stock.rule'].sudo().with_context(active_test=False)
+    rules = Rule.search(['|', ('warehouse_id', '=', warehouse.id), ('route_id', 'in', routes.ids)]) | warehouse.mto_pull_id
+    sequences = env['stock.picking.type'].sudo().with_context(active_test=False).search(
+        [('warehouse_id', '=', warehouse.id)]).sequence_id
+    env.flush_all()
+    counts = {'warehouse': rename_names(env, 'stock_warehouse', warehouse.ids, before, after),
+              'routes': rename_names(env, 'stock_route', routes.ids, before, after),
+              'rules': rename_names(env, 'stock_rule', rules.ids, before, after),
+              'sequences': rename_names(env, 'ir_sequence', sequences.ids, before, after)}
+    for records in (warehouse, routes, rules, sequences):
+        records.invalidate_recordset(['name'])
+        records.modified(['name'])
+    return {'warehouse_id': warehouse.id, 'code': warehouse.code, 'before': before, 'after': after, **counts}
+
+
 def old_names_left(env, rows):
     """Read-only: what still carries an old name outside the two companies (reported, never changed)."""
-    old = [name for _role, name, _new in RENAMES]
+    old = [name for _role, name, _new in HISTORICAL + RENAMES]
     partners = [row['partner_id'] for row in rows]
     env.cr.execute('SELECT count(*) FROM res_partner WHERE name = ANY(%s) AND NOT id = ANY(%s)', (old, partners))
-    result = {'contacts': env.cr.fetchone()[0]}
-    env.cr.execute("SELECT to_regclass('stock_warehouse')")
-    if env.cr.fetchone()[0]:
-        env.cr.execute('SELECT count(*) FROM stock_warehouse WHERE name = ANY(%s)', (old,))
-        result['warehouses'] = env.cr.fetchone()[0]
+    result = {'contacts': env.cr.fetchone()[0], 'warehouses': len(stale_warehouses(env, rows))}
     return result
 
 
@@ -177,7 +240,8 @@ def run(env, *, commit=False):
     rows, manifest = plan(env)
     prior = params.get_str(KEY)
     label_new = manifest.get('company') == RENAMES[0][2]
-    if prior and not any(row['renamed'] for row in rows) and label_new:
+    stale = stale_warehouses(env, rows)
+    if prior and not any(row['renamed'] for row in rows) and label_new and not stale:
         record = json.loads(prior)
         return dict(record, already_present=True, left_unchanged=old_names_left(env, rows))
     require_exclusive_database(env)
@@ -191,10 +255,10 @@ def run(env, *, commit=False):
             if row['renamed']:
                 company.write({'name': row['after']})
             for field, values in header_texts(company).items():
-                stale = sorted(lang for lang, text in values.items() if text and renamed(text) != text)
-                if not stale:
+                languages = sorted(lang for lang, text in values.items() if text and renamed(text) != text)
+                if not languages:
                     continue
-                if not set(stale) <= set(installed):
+                if not set(languages) <= set(installed):
                     raise UserError('A printed header text names an old company in a language that is not installed.')
                 # Exactly the name inside each stored language. A write in one language context can
                 # also replace another language's text (15 November 2026, synthetic run), so the
@@ -205,14 +269,20 @@ def run(env, *, commit=False):
                                    company.id))
                 company.invalidate_recordset([field])
                 company.modified([field])
-                headers += len(stale)
+                headers += len(languages)
+        warehouses = [rename_warehouse(env, *found) for found in stale]
         if not label_new:
             params.set_str(MANIFEST, json.dumps(dict(manifest, company=RENAMES[0][2])))
         changed = compare(before, snapshot(env), rows)
-        record = {'schema': 1, 'decision': DECISION, 'stage': 'demo-company-names',
-                  'companies': [{key: row[key] for key in ('role', 'company_id', 'before', 'after', 'renamed')} for row in rows],
-                  'header_texts_updated': headers, 'manifest_label_updated': not label_new, 'changed_rows': changed,
-                  'financial_facts_unchanged': True, 'mail_queued': False}
+        earlier = json.loads(prior) if prior else {}
+        companies_record = [{key: row[key] for key in ('role', 'company_id', 'before', 'after', 'renamed')} for row in rows]
+        if earlier.get('companies') and not any(row['renamed'] for row in rows):
+            companies_record = earlier['companies']   # the release that renamed them keeps its record
+        record = {'schema': 2, 'decision': DECISION, 'stage': 'demo-company-names',
+                  'companies': companies_record, 'warehouses': earlier.get('warehouses', []) + warehouses,
+                  'header_texts_updated': headers + earlier.get('header_texts_updated', 0),
+                  'manifest_label_updated': not label_new or bool(earlier.get('manifest_label_updated')),
+                  'changed_rows': changed, 'financial_facts_unchanged': True, 'mail_queued': False}
         params.set_str(KEY, json.dumps(record, sort_keys=True))
         result = dict(record, already_present=False, left_unchanged=old_names_left(env, rows))
     if commit:
@@ -230,17 +300,20 @@ def verify(env):
     if any(row['renamed'] for row in rows) or manifest.get('company') != RENAMES[0][2]:
         raise UserError('The demo companies do not carry their permanent names yet; verification never renames.')
     record = json.loads(env['ir.config_parameter'].sudo().get_str(KEY) or '{}')
-    if record.get('schema') != 1 or [row['company_id'] for row in record.get('companies', [])] != [row['company_id'] for row in rows]:
+    if record.get('schema') not in (1, 2) or [row['company_id'] for row in record.get('companies', [])] != [row['company_id'] for row in rows]:
         raise UserError('The demo company rename is not recorded.')
     found, _manifest = companies(env)
     for company in found.values():
         for values in header_texts(company).values():
             if any(text and renamed(text) != text for text in values.values()):
                 raise UserError('An old demo company name is still in a printed header text.')
+    if stale_warehouses(env, rows):
+        raise UserError('A demo company warehouse still carries an old company name.')
     replay = run(env)
     if replay.get('already_present') is not True:
         raise UserError('The demo company rename replay must change nothing.')
     return {'stage': 'demo-company-names-verification', 'names': {row['role']: row['after'] for row in rows},
             'company_ids': {row['role']: row['company_id'] for row in rows}, 'manifest_label': manifest['company'],
             'recorded': True, 'read_only_transaction': True, 'new_rows_created': 0,
+            'warehouses': [{key: row[key] for key in ('warehouse_id', 'code', 'before', 'after')} for row in record.get('warehouses', [])],
             'left_unchanged': replay['left_unchanged'], 'browser_acceptance_completed': False}
