@@ -33,7 +33,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     tar -C "$JAKH_PDF_TOOLS" -xf -
     printf "%s  %s\n" \
       "fb22d1de5983a1404396fc412f99d007542428c35b05b5b640b0d21c29452e76" "$JAKH_PDF_TOOLS/deploy/pdf/chromium-seccomp.json" \
-      "6d2492c7c8f6ca31b155d634a3c1aa602fca9d8de67a81a80732c00b10090889" "$JAKH_PDF_TOOLS/deploy/release/pdf_service_init.py" \
+      "ee3753ac127084535691377447c1e5d29a13364e818799274af254955566efcb" "$JAKH_PDF_TOOLS/deploy/release/pdf_service_init.py" \
       "73bfe053a83f60afa2b28b8104cc3eb487114a7281110d3424b58bbc9d95519e" "$JAKH_PDF_TOOLS/deploy/release/release.py" \
       | sha256sum --check -
     echo "PDF service init tools: $JAKH_PDF_TOOLS"
