@@ -369,7 +369,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "791a81ae2e5c4bf35cd15dffd078d2f38dc52910787fbcbb060731354b6f4e15" "$JAKH_FORM_TOOLS/deploy/release/update_public_ai_checks.py" \
       "727d0ef06e223c06d461f3f60ee725f0a757ef446d17a8b55767b7c061986f2d" "$JAKH_FORM_TOOLS/deploy/release/update_public_app_icons.py" \
       "f6def761e3ffe6ec8816e487cc223a8e1088e930fc2d58b674146b03285d510c" "$JAKH_FORM_TOOLS/deploy/release/update_public_apps_cleanup.py" \
-      "38000978f88fc2ee1f6b973398e84039f664e034c38c4f6c65cc55f40e9d9e50" "$JAKH_FORM_TOOLS/deploy/release/update_public_brand_grants.py" \
+      "6db22607b1850faabf1693bca5cc0b448aa61c50e3f15240f7d1358fd0730a14" "$JAKH_FORM_TOOLS/deploy/release/update_public_brand_grants.py" \
       "6a31e45a6df8aeb76d366fdf0034983e8bb2615df6279e0fcb14e7658fe64750" "$JAKH_FORM_TOOLS/deploy/release/update_public_browser_review.py" \
       "5d99b187ce09b2ee7469cccb139edc7a41b9fe91b25940d8244ceb72024e0d7d" "$JAKH_FORM_TOOLS/deploy/release/update_public_combined_product.py" \
       "0eabac9368bd926be8e1ae8404e2d536069d44c0c9e448e7f10b0dcb700247dd" "$JAKH_FORM_TOOLS/deploy/release/update_public_demo_coverage.py" \
@@ -382,7 +382,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "7418627753348edc9e88db5cb5cd6ce89b380aeb36e3e6a3133524330516a4d7" "$JAKH_FORM_TOOLS/deploy/release/update_public_portals_review.py" \
       "da1e9b2ebf210d4b43b17c8a2a9d97b68809be036a99edd201db76757f8534cb" "$JAKH_FORM_TOOLS/deploy/release/update_public_recording_settings.py" \
       "d4bc5b993d272f863aec26b559fbcb6a4105428034b184ab9e5a5428063684ea" "$JAKH_FORM_TOOLS/deploy/release/update_public_search_icons.py" \
-      "78617f13f8699b8a092dbdc51e189bb224d350d8535c142bd07273f3ac507784" "$JAKH_FORM_TOOLS/deploy/release/update_public_speed_names.py" \
+      "f7df452a60bf2007d8a1fb3bd1be705772db17a3e4f85cf15b54a51de53539b9" "$JAKH_FORM_TOOLS/deploy/release/update_public_speed_names.py" \
       "9cb6a876d00a3ec91550dcf2f8da815f1729a77ed066e30cc2141a180094f0b3" "$JAKH_FORM_TOOLS/deploy/release/update_public_table_visibility.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
       "6d691e989cef3adb62a52aee16a65dcbc2c3f3a4da429b3a298fb885be14d9ad" "$JAKH_FORM_TOOLS/scripts/audit_demo_readiness.py" \
