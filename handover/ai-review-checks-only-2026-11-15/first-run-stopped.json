@@ -1,0 +1,64 @@
+{
+  "observed": "2026-11-15, owner-run read-only VM checks pasted in chat",
+  "release_commit": "37d2e7b520b16fbd819258d19304c846a02e683b",
+  "first_run": {
+    "unit": "jakh-ai-checks-20261115T085101",
+    "stopped_utc": "2026-11-15T09:18:35+00:00",
+    "systemd": "Failed with result 'exit-code'",
+    "receipt_folder": "public-r38-live-4baba456fd38",
+    "stop": "Native dashboard median exceeds the reviewed regression budget; inspect timing evidence before cutover",
+    "state": {
+      "committed": false,
+      "database_changed": true,
+      "original_stopped": true,
+      "rolled_back": true
+    },
+    "after": "jakh-demo-r37-live up; live jakh_ai 20.0.1.4.0 (R37 database restored); no R38 container left; all five backup/reset timers active again (restarted 09:18:35 UTC)"
+  },
+  "dashboard_ms": {
+    "r38_run": {
+      "public_r37_baseline": [
+        220.41,
+        210.18,
+        212.85
+      ],
+      "candidate_r38": [
+        684.16,
+        769.46,
+        809.88
+      ],
+      "limit_ms": 462.85
+    },
+    "r37_run": [
+      [
+        203.23,
+        202.51,
+        225.66
+      ],
+      [
+        214.2,
+        240.19,
+        206.81
+      ]
+    ],
+    "r36_run": [
+      [
+        210.15,
+        245.16,
+        215.48
+      ],
+      [
+        215.48,
+        204.6,
+        208.54
+      ]
+    ]
+  },
+  "assessment": "R38 changes only jakh_ai (manifest, access.py check order, Arabic strings, panel JS/XML). jakh_ai does not extend jakh.dashboard or anything get_data calls, and the timed read is a separate ORM shell, so the code cannot explain a 3.6x slower get_data. No OOM or other services in the window. Rising timings within one process point to CPU contention right after the candidate started (e.g. browsers hitting the new app and compiling asset bundles). The guard and rollback worked as designed.",
+  "next": "Retry the same commit once with no browser or agent using demo.jakh.net during the run. If the candidate median is again above the limit, stop and profile get_data on a synthetic copy with R37 vs R38 code before any further attempt.",
+  "server_after": {
+    "load_average": "0.09",
+    "memory_available_mb": 6456,
+    "root_free": "7.7G of 38G (80% used)"
+  }
+}
