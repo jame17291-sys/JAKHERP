@@ -1,4 +1,17 @@
-# 15 November 2026 — R36 live (read-only Apps page); R37, R38 prepared
+# 15 November 2026 — R37 live (portal corrections); R38 prepared
+
+Owner-run R37 completed from `4a2cea09d03ac756a34f158ae9caa7200692e77c`: unit
+`jakh-portals-20261115T075243` ran 07:52:43–08:21:07 UTC and deactivated successfully;
+receipt folder `public-r37-live-dd7625a20cf5` reports release `jakh-demo-20261115-r37`,
+committed, `passed: true`, parent `jakh-demo-r36-live` (stopped, retained for rollback).
+Performance guard passed (median 203.23 ms vs 214.2 ms, limit 464.2 ms; not SLA evidence),
+Studio/financial facts preserved, nightly golden `2026-11-15T081815Z` and daily backup
+restores verified, timers active, website/OPS unchanged; browser acceptance not completed.
+Live read-only check: `jakh_portal 20.0.3.0.3`. [R37 live result](../handover/portals-review-2026-11-15/live-result-summary.json).
+**Do not rerun R37.** Next (optional): R38 `37d2e7b` (AI review checks-only, branch
+`work/r38-ai-checks-2026-11-15`). Image layers now about 459 of the 470 budget.
+
+## Earlier the same day — R36 live (read-only Apps page)
 
 Owner-run R36 completed from `283fb20d96e7ca2abe9f812ac0ea535e9bf03b20`: unit
 `jakh-apps-page-20261115T065508` ran 06:55:08–07:23:43 UTC and deactivated successfully;
