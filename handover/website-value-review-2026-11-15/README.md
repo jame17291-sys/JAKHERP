@@ -40,7 +40,11 @@ into an argument, and the site never tells a prospect what they get after the ca
 
 The owner chose all fixes plus new pages, UAE-first positioning and the suggested
 wording (relayed again by the starting session as "Use suggested wording"). **Website R14
-is prepared in source, not live**: see [the R14 release handover](../website-r14-2026-11-15/README.md).
+is live on jakh.net since 15 November 2026, 16:03 UTC** (owner-run, reviewed website commit
+`4db34ff`, shipped with release-tool fix `e108cfc`; recorded in `c9610ee`): see
+[the R14 release handover](../website-r14-2026-11-15/README.md) and its
+`live-result-summary.json`. The English consultant-portal screenshot is deferred to a later
+website update, when the owner asks (owner decision, 15 November 2026).
 
 | # | Item | R14 |
 |---|---|---|
