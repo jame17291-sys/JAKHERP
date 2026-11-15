@@ -17,14 +17,16 @@ Nothing was deployed by the agent; VM access stays owner-run from Google Cloud S
   owner runs the update below.** Live OPS currently holds one marked test customer and
   no real portal customers (CURRENT-RELEASE, 23 Oct and 5 Nov), so nothing indicates
   the defects were exercised.
-- Six further items need an owner/accountant decision rather than a silent change.
+- The owner then asked to follow the review's best practices and suggestions: the
+  open decisions now have **recommended defaults in source** (second commit, below).
+  Only inbound-email sender checks stay a recommendation.
 
 ## What was checked
 
 | Check | Result |
 |---|---|
 | Source read | `crm/` README, server, portal, billing, auth, intake/notify, release tool `deploy/release/crm_release.py` (+ `inspect_crm_update.py`, `update_ops_readiness.sh`), `deploy/CRM-RUNBOOK.md`, `gateway/crm.nginx.conf`, the 5 Nov readiness handover. An independent code-review pass looked for auth/CSRF/role, portal isolation, webhook, billing and escaping defects; every finding below was re-verified by reading and by a failing test before fixing |
-| CRM tests (`cd crm && npm test`) | 119/119 before; **129/129 after** (8 new regressions in `crm/tests/review-fixes.test.mjs`, 2 in `security.test.mjs`) |
+| CRM tests (`cd crm && npm test`) | 119/119 before; **137/137 after** (16 regressions in `crm/tests/review-fixes.test.mjs`, 2 in `security.test.mjs`); also passed in a clean worktree of the commit |
 | Python release/gateway tests | `test_crm_release`, `test_crm_release_stages`, `test_crm_update_preflight`, `test_gateway_config`, `test_crm_presentation`, new `test_ops_update_handoff`: **51 OK**; gateway `build-routes.test.mjs` 15 pass, 1 skipped (no local pinned nginx image) |
 | Not run locally | the CI Docker jobs (packaged-container start under production restrictions, `rehearse-onboarding.mjs`) — no local Docker; they run in `.github/workflows/quality.yml` |
 | Local app (`jakh-crm` launch config, fictional dev data) | signed in with the seed's local-only account; Today, Enquiries, deal from enquiry, stage move (history: "Stage: Qualified → Demo"), Settings/Team/roles text, Arabic portal (`lang="ar" dir="rtl"`), quotation actions after the fix |
@@ -58,24 +60,25 @@ review tests and the new header test were run against the unfixed code and fail 
 No schema change (still 12), so `update-rollback` to the current live image stays
 possible after the update.
 
-## Needs an owner decision (not changed)
+## Recommended defaults applied (owner's go-ahead, 15 November 2026)
 
-1. **Issuing keeps the draft's dates.** An invoice drafted on 28 Dec and issued on
-   3 Jan is numbered `…-2027-0001` but dated 2026, and its due date may already be
-   past (an immediate reminder). Decide with the accountant whether issuing should
-   re-date to the issue day.
-2. **Auto-renewal off without a notice of non-renewal**: the daily round keeps
-   invoicing (and AI connections stay open) after `term_end`; it stops only when a
-   notice is recorded. Decide whether "does not renew automatically" should stop
-   billing at the term end.
-3. **Portal sign-in timing**: the page text is identical for known and unknown
-   addresses, but the response waits for the email only for known ones.
-4. **Inbound email (runbook 4c, optional)** trusts the From address; ticket numbers
-   are sequential. If 4c is enabled, consider requiring Brevo's SPF/DKIM result.
-5. **Concurrent runs** ("Run the daily round now" during the scheduled round, or a
-   double click on announcements) can send a reminder twice; month-end period
-   arithmetic can roll a 31st into the next month.
-6. **Reply due** counts UAE weekends but not public holidays (stated in Settings).
+Commit `8b8e539`. Each was a decision point; the choice follows the agreement, UAE VAT
+practice and common billing practice, and is easy to revisit.
+
+| # | Was | Now |
+|---|---|---|
+| 1 | Issuing kept the draft's dates: a draft from 28 Dec issued on 3 Jan was numbered `…-2027-…` but dated 2026, its due date possibly already past | A draft nobody re-dated is **dated the day it is issued**, its payment term kept (due date moves with it). A date chosen on the draft (for example an invoice issued earlier elsewhere) is kept, and the **number's year is the invoice date's year** |
+| 2 | Nothing renewed a term; billing went on past `term_end` unless a notice was recorded, even with auto-renewal off | The daily round **renews auto-renewing terms** at their end (logged; the agreement renews them unless notice is given). A subscription that does not renew (notice, or auto-renewal off) is **not invoiced past its term**, its AI connections stay open only to the term's last day, and the owner is told every morning until it is renewed or ended |
+| 3 | A monthly period from the 31st ended on the 2nd of the month after next, and the day drifted | Periods and terms **keep the subscription's day of the month** (31 Jan–27 Feb, 28 Feb–30 Mar, 31 Mar…); pro rata upgrades use the running invoice's own period start |
+| 4 | Reply due skipped only weekends | Also skips **UAE private-sector public holidays** from the owner-reviewed list in `scripts/uae_calendar.py` (a test keeps both lists equal). MoHRE confirmed National Day 2026 as **2–3 December** on 13 November 2026, matching the list. After 28 Feb 2027 only weekends count until the next announced dates are added to both lists |
+| 5 | "Run the daily round now" during the scheduled round, or two clicks on an announcement, could email twice | **One daily round at a time** per database (a second gets 409); an announcement is **claimed before** it is emailed |
+| 6 | Portal sign-in waited for the email only for addresses with access | The answer **no longer waits for the email**, so it takes the same time for every address |
+
+Still a recommendation only: **inbound email (runbook 4c, optional)** trusts the From
+address. It cannot read anything (replies go to the real raiser), but a forged From
+could add a message to an open ticket. If 4c is turned on, first confirm what
+authentication result Brevo's inbound payload carries and require a pass for ticket
+replies; it was not changed blind.
 
 Also observed: the staff UI is English with Arabic content shown `dir="auto"`;
 documents and the portal are bilingual. Staff ticket replies still email a removed
@@ -87,13 +90,15 @@ Run in **Google Cloud Shell** (`jame17291@cloudshell`), not on the VM and not in
 Claude app. If you are still connected to the VM from another release, `exit` first.
 Do not run it while another release or cleanup is running.
 
-The command is in this folder's [`DEPLOY.md`](DEPLOY.md), pinned to the reviewed fix commit
-`6a3ba6b67177ec6af1a027d059413385e4dd35b4`; it uses
+The command is in this folder's [`DEPLOY.md`](DEPLOY.md), pinned to
+`8b8e53967448d3a83f1f832015272c56e890b485` (both commits: `6a3ba6b` fixes and
+`8b8e539` defaults); it uses
 `deploy/release/run_ops_update.sh` (same sequence as the 5 Nov update that passed:
 new release folder, `plan`, `update` with checked off-VM backup and offline
 candidate on a copy of it, `status`, `backup`, `restore-test`). The new image tag
-must be **`jakh-crm:c596e3eea912`**.
+must be **`jakh-crm:88e646f6c53e`**. Still no schema change (12).
 
 After it finishes, the agent (or anyone) can check signed out that
 `https://ops.jakh.net/` answers `cache-control: no-store, no-transform` and serves
-`app.js?v=aveWrlD1QO`. Then sign in once and open a quotation and Settings.
+`app.js?v=D770XKxhOr`. Then sign in once and open a quotation and Settings (Automation
+and the reply-due note describe the new behaviour).
