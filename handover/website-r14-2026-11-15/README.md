@@ -61,7 +61,7 @@ These commands run in **Google Cloud Shell** and then **on the VM**, never in th
 Do not run them while an ERP release (R35/R36/R37) or a storage cleanup is running. If you are
 still signed in to the VM from another release, type `exit` first.
 
-### 1. Cloud Shell (`jame17291@cloudshell`): build, compare and pack
+### 1. Cloud Shell (prompt ends `@cloudshell`): build, compare and pack
 
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
@@ -90,7 +90,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --pro
 
 You enter the SSH passphrase yourself. If the folder already exists, stop and ask.
 
-### 3. VM (`jame17291@instance-20261015-185136`): facts and isolated build
+### 3. VM (prompt ends `@instance-20261015-185136`): facts and isolated build
 
 ```bash
 [ "$(hostname)" = instance-20261015-185136 ] && R="$HOME/.jakh-releases/website-20261115-r14/source/deploy/release/website_release_r14.py" && test -f "$R" && git -C "$HOME/.jakh-releases/website-20261115-r14/source" log --oneline -1 && sudo python3 -B "$R" facts && sudo python3 -B "$R" build

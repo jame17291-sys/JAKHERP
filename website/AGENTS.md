@@ -9,7 +9,7 @@ When implementing from a selected generated mock, treat that image as the source
 Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact so the same local prototype can be handed to Sites. Before a Sites handoff, run `npm run build` and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.
 
 ## Selected JAKH ERP target
-- User selected the SECOND displayed Option 2 image: /Users/jameelkhabaze/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-ab051e9b-5334-420a-91b9-164369eebbfa.png.
+- User selected the SECOND displayed Option 2 image: ~/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-ab051e9b-5334-420a-91b9-164369eebbfa.png.
 - Faithful white/teal centered hero, illustrative project dashboard, lifecycle row. English/Arabic with RTL.
 - Keep site lean; no invented pricing, testimonials, customer counts, compliance or installs. Dashboard uses labelled sample data.
 - Since R9, Sign in links to the customer portal https://my.jakh.net/portal/ (see "Sign-in links" below); the former https://jakh.net/web/login?login_version=20261016-csrf2 link is gone. Contact/demo enquiries require private server-side SMTP; do not expose recipient address in public assets and do not claim sent unless SMTP accepts it.
@@ -26,14 +26,14 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Preserve existing source as the starting point until a new visual target and page architecture are selected. The earlier Option 2 mock describes the existing design, not an accepted future redesign.
 
 ## Selected replacement concept (2026-10-17)
-- The user selected the FIRST DISPLAYED new concept, Connected Contractor: /Users/jameelkhabaze/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-bda6ccd6-6598-4a5f-9c3c-9edc8aa68486.png.
+- The user selected the FIRST DISPLAYED new concept, Connected Contractor: ~/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-bda6ccd6-6598-4a5f-9c3c-9edc8aa68486.png.
 - This exact image is the visual source for the replacement: asymmetric white/teal construction-photo hero with a real dashboard on the right, five genuinely linked workflow pages, sales-order evidence, practical guides, dark CTA and restrained footer.
 - Use genuine separate locale-prefixed pages, equivalent-page language links and per-route SSR/hydration; the earlier Option 2 remains historical only.
 - Keep the existing private enquiry API contract and exact native login. Use authentic fictional-data product screenshots, no invented customers, results, pricing or editorial identities. Record actual article publication dates when the articles are launched.
 
 ## New website concepts (2026-10-17)
 - Three fresh concepts were displayed independently. The user selected the first displayed new concept (Connected Contractor), explicitly superseding the earlier historical Option 2.
-- Displayed order: 1 = exec-bda6ccd6-6598-4a5f-9c3c-9edc8aa68486.png; 2 = exec-8be34806-ed22-4195-80f0-3489ac160137.png; 3 = exec-5a6dc5cf-b6c7-4915-a64d-65d367727fef.png, under /Users/jameelkhabaze/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/.
+- Displayed order: 1 = exec-bda6ccd6-6598-4a5f-9c3c-9edc8aa68486.png; 2 = exec-8be34806-ed22-4195-80f0-3489ac160137.png; 3 = exec-5a6dc5cf-b6c7-4915-a64d-65d367727fef.png, under ~/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/.
 - Concepts use actual fictional live ERP dashboard and sales-order evidence. Generated UI is a visual reference; implementation must embed the real screenshots and preserve truthful copy.
 - Article cards need distinct covers relevant to each topic. Choose covers by article identity, preserving the same cover across English/Arabic and related-guide lists; do not rotate two generic photographs by card position.
 - Desktop top navigation opens its dropdown when the mouse enters the label or arrow. Keep the dropdown usable while moving into it; retain touch click controls, keyboard disclosure/Escape and focus handling in English and Arabic.
@@ -110,3 +110,8 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - What's new (`RELEASE_NOTES`) lists only owner-confirmed live releases with their UAE dates. Never add a prepared, rehearsed or pending release (for example R35) before its owner receipt.
 - Demo page describes the post-call demo access from `docs/DEMO-ACCESS.md` (own sign-in for up to two weeks, View as job titles and portal users, nightly reset, no outgoing e-mail). The demo form adds optional Country (added to the message text) and Company size (the server's existing `companySize`).
 - After any ERP release that changes visible screens, review the website screenshots and re-capture any that no longer match. Retain the currently served main JS/CSS (R13: `index-q6Iic1z3.js`, `index-QhAqBmuo.css`, `vendor-DWz1WngH.js`) before the next client change, as done here.
+
+## No personal information about the owner (owner, 15 November 2026)
+- The owner said: "i don't want personal info to be shared about me". Never add the owner's name, photo, e-mail, phone, LinkedIn or other social links, or a personal biography anywhere on the website, including meta/Open Graph tags, structured data, alt text and footers. The About page founder stays anonymous ("JAKH — Founder & CEO"). Do not suggest a named founder again.
+- The private enquiry recipient and SMTP settings stay out of the source and the pages, as before.
+- Website R14 scan (15 November 2026): source, the built EN/AR pages and the live R13 pages had no owner name, handle, personal e-mail, phone, photo or social link. Matches were only code (a "founder-photo-placeholder" class, a `tel` input type) and synthetic test values in `server/enquiries.test.mjs`. Old laptop image paths in this file were shortened to `~/`.

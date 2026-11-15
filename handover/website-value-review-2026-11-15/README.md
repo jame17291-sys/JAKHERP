@@ -56,7 +56,19 @@ is prepared in source, not live**: see [the R14 release handover](../website-r14
 | 10 | Form qualification | Done: optional country and company size |
 | 11 | SEO | `featureList`, schema screenshot and page titles done; new guides and the AI-crawler decision not done |
 | 12 | Arabic parity | Partly: new pages are fully Arabic; workflow screenshots and the Arabic demo login sentence (ERP side) remain |
-| 13 | Founder identity | Not done (owner decision; never guessed) |
+| 13 | Founder identity | **Declined by the owner** (15 November 2026): no personal information about the owner on the website. Do not raise again |
+
+### Owner privacy decision (15 November 2026)
+
+The owner does not want personal information about them shared on the website. A scan of
+the website source, the built R14 EN/AR pages (including meta/Open Graph tags, structured
+data, alt text and footers) and the live R13 pages found no owner name, handle, personal
+e-mail, phone, photo or social link. The only matches were code (a placeholder CSS class and
+an input type) and synthetic test values in a server test that is never served. Old laptop
+file paths containing the owner's username in `website/AGENTS.md` (a private maintenance note,
+never served) were shortened to `~/`. One owner-supplied career detail remains on the About
+page (the founder's years of experience in construction software and AI); it names no one and
+was kept pending the owner's view. The private enquiry recipient stays hidden.
 
 ## Priority list
 
@@ -74,7 +86,7 @@ is prepared in source, not live**: see [the R14 release handover](../website-r14
 | 10 | P2 | Enquiry form: optional "number of users" and "country"; more workflow choices | Better qualification for the 30-minute call; server already accepts similar optional fields | Small |
 | 11 | P2 | SEO/discovery: price `offers` in schema, updated `featureList`, new guides for new capabilities, review AI-crawler blocking | Free discovery gains | Small–medium |
 | 12 | P2 | Arabic parity of images and the demo sign-in page | Arabic is a core selling point; Arabic pages show English screens; the Arabic demo login shows an English sentence | Small–medium |
-| 13 | P3 | About page: consider showing the founder's real name/photo | "JAKH — Founder & CEO" reads as anonymous; a named founder is the main trust signal a new vendor has | Owner decision |
+| 13 | — | ~~About page: show the founder's real name/photo~~ | **Declined by the owner on 15 November 2026** ("i don't want personal info to be shared about me"). The founder stays anonymous as "JAKH — Founder & CEO". Later reviews must not suggest it again | Closed |
 
 Details, evidence and suggested copy follow.
 
@@ -317,7 +329,8 @@ What to improve:
   (link a public sample article or the screen reference), visible English/Arabic toggles.
 - The honest "What we will and will not do" list on About is a genuine differentiator;
   surface a short version on the homepage.
-- Named founder with photo/LinkedIn (owner decision; never guessed).
+- ~~Named founder with photo/LinkedIn~~: declined by the owner (15 November 2026). No owner
+  name, photo, contact details, social links or personal biography on the website.
 - Security & access page describing only evidenced controls: role presets, company and
   project scoping, approval sequences, separate certificate/invoice/posting/payment
   steps, lock dates, audit trail, external users limited to explicit grants, demo
@@ -368,7 +381,7 @@ counts; terminology follows the ERP. Gaps:
 | Pricing | Calculator; hosting separation; honest FAQ | §4 lead and examples |
 | Implementation | Four-step plan; honest scope language | Add the Data Centre (Excel templates, preview, corrections, review, atomic import) and guided set-up — this answers "three months?" with a concrete tool |
 | GCC | Careful scoping, official references | Title/positioning decision (§2); reframe PDF note |
-| About | Founder story; "will and will not do" | §2 wording; founder identity (owner) |
+| About | Founder story; "will and will not do" | §2 wording. The founder stays anonymous (owner decision) |
 | Resources | Ten substantial guides, distinct covers, ungated checklist | New guides (§10); dates |
 | Demo / Contact | Short forms, one-day reply | §8 |
 
