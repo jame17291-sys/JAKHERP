@@ -2080,8 +2080,8 @@ msgstr "لا توجد ردود بعد"
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontracts
-msgid "No subcontracts are shared with your company yet."
-msgstr "لا توجد عقود باطن مشاركة مع شركتك بعد."
+msgid "No subcontracts are available under your current project access."
+msgstr "لا توجد عقود باطن متاحة ضمن صلاحيات المشروع الحالية."
 
 #. module: jakh_portal
 #: model_terms:ir.actions.act_window,help:jakh_portal.action_submittals
@@ -3469,8 +3469,8 @@ msgstr "المستندات الداعمة"
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
-msgid "Supporting documents (up to 5 files)"
-msgstr "المستندات الداعمة (حتى 5 ملفات)"
+msgid "Supporting documents: PDF or images, up to 10 files of 20 MB"
+msgstr "المستندات الداعمة: PDF أو صور، بحد أقصى 10 ملفات حجم كل منها 20 ميغابايت"
 
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_change_event__share_with_parties
@@ -5329,3 +5329,20 @@ msgstr "بانتظار قرارك"
 #: code:addons/jakh_portal/controllers/supplier.py:0
 msgid "Response recorded"
 msgstr "تم تسجيل الرد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid ""
+"Payment applications are submitted by a reviewer-level contact while the "
+"subcontract is active."
+msgstr ""
+"تُقدَّم طلبات الدفع من جهة اتصال بمستوى «مراجِع» ما دام عقد الباطن نشطًا."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
+msgid ""
+"The files were not accepted. Attach PDF or image files only, up to 10 files "
+"of 20 MB each."
+msgstr ""
+"لم تُقبل الملفات. أرفق ملفات PDF أو صورًا فقط، بحد أقصى 10 ملفات حجم كل منها "
+"20 ميغابايت."

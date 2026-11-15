@@ -223,3 +223,18 @@ class TestExternalWorkflows(PortalCase):
         refund.action_post()
         self.assertFalse(self.env['account.move'].with_user(owner_contact).search([('id', '=', refund.id)]))
         self.assertNotEqual(self.url_open('/my/invoices/%s?access_token=%s' % (refund.id, refund._portal_ensure_token()), allow_redirects=False).status_code, 200)
+
+    def test_portal_tables_keep_whole_words_on_a_phone_in_both_directions(self):
+        """At 375 px the supplier line table squeezed each word into one letter per line: cells wrap only
+        between words, the responsive wrapper scrolls, and entry fields keep a typing width (LTR and RTL)."""
+        import re
+        for rtl in (False, True):
+            css = ''.join(attachment.raw.decode() for attachment in
+                          self.env['ir.qweb']._get_asset_bundle('web.assets_frontend', js=False, rtl=rtl).css())
+            with self.subTest(rtl=rtl):
+                self.assertNotIn('A css error occurred', css)
+                cells = re.search(r'\.o_jakh_portal \.table td\s*\{([^}]*)\}', css)
+                self.assertTrue(cells, 'portal table cell rule compiled')
+                self.assertIn('break-word', cells.group(1))
+                self.assertNotIn('anywhere', cells.group(1))
+                self.assertRegex(css, r'\.o_jakh_supplier_response \.table \.form-control\s*\{[^}]*min-width:\s*6\.5rem')
