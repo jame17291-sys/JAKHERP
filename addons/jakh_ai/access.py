@@ -2,9 +2,10 @@
 
 ``ai_state`` returns (mode, reason) with mode ``full``, ``checks_only`` or ``off``, evaluated in
 this order: the switch, entitlement (jakh_mcp.access.entitlement: internal user, valid demo
-access on the demo, an active subscription elsewhere), the company, the designation, consent,
-the provider (switched on, a key, the SDK), the person's daily limit and the company's monthly
-token budget. Nothing here is callable over RPC.
+access on the demo, an active subscription elsewhere), the company, the designation, the
+provider (switched on, a key, the SDK), consent, the person's daily limit and the company's
+monthly token budget. Consent comes after the provider: the notice is asked for only when the
+AI part can run. Nothing here is callable over RPC.
 
 View As (demonstration database): the session user is a shared demonstration user, so the
 entitlement, the consent, the daily cap, the cache and the content rule use the lead who started
@@ -117,10 +118,13 @@ def ai_state(env, user, company, origin=None):
         return 'off', 'company_off'
     if settings['designations'] and (user.sudo().jakh_access_preset_id.code or '') not in settings['designations']:
         return 'off', 'designation'
-    if origin.sudo().jakh_ai_consent_version != DISCLOSURE_VERSION:
-        return 'checks_only', 'consent_required'
+    # The notice says the screen's data goes to Anthropic. While the AI part cannot run (provider off,
+    # no SDK or no key) nothing is sent, so the notice is not shown and no acknowledgement is asked for:
+    # checks-only mode never shows a statement that is not true on this system.
     if settings['provider'] != 'anthropic' or not sdk_available() or not api_key(env):
         return 'checks_only', 'provider_off'
+    if origin.sudo().jakh_ai_consent_version != DISCLOSURE_VERSION:
+        return 'checks_only', 'consent_required'
     if used_today(env, origin) >= settings['daily_limit']:
         return 'checks_only', 'daily_limit'
     if settings['monthly_tokens'] and tokens_this_month(env, company, pending=('queued', 'running')) >= settings['monthly_tokens']:

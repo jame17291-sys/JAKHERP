@@ -288,6 +288,18 @@ msgid "AI-generated from what your role can see. Check before you decide. AI nev
 msgstr "أنشأه الذكاء الاصطناعي مما يراه دورك. تحقق قبل أن تقرر. لا يعتمد الذكاء الاصطناعي أي شيء ولا يرحّله ولا يدفعه ولا يغيّره."
 
 #. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "JAKH's fixed checks, from what your role can see. Check before you decide."
+msgstr "فحوص JAKH الثابتة، مما يراه دورك. تحقق قبل أن تقرر."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "JAKH's fixed checks, from what your role can see. Check before you decide. AI review never approves, posts, pays or changes anything."
+msgstr "فحوص JAKH الثابتة، مما يراه دورك. تحقق قبل أن تقرر. لا تعتمد مراجعة الذكاء الاصطناعي أي شيء ولا ترحّله ولا تدفعه ولا تغيّره."
+
+#. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Accept or reject the progress update."

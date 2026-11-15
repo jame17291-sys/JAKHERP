@@ -318,7 +318,10 @@ export class JakhAiPanel extends Component {
             }
         }
         lines.push(browser.location.href);
-        lines.push(_t("AI-generated from what your role can see. Check before you decide."));
+        // Only an AI answer is called AI-generated: checks-only mode shows JAKH's fixed checks alone.
+        lines.push(this.result
+            ? _t("AI-generated from what your role can see. Check before you decide.")
+            : _t("JAKH's fixed checks, from what your role can see. Check before you decide."));
         return lines.join("\n");
     }
 

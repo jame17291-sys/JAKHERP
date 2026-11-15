@@ -162,7 +162,8 @@
         </section>
       </div>
 
-      <footer class="jakh-ai-foot" dir="auto">AI-generated from what your role can see. Check before you decide. AI never approves, posts, pays or changes anything.</footer>
+      <footer t-if="this.result" class="jakh-ai-foot" dir="auto">AI-generated from what your role can see. Check before you decide. AI never approves, posts, pays or changes anything.</footer>
+      <footer t-else="" class="jakh-ai-foot" dir="auto">JAKH's fixed checks, from what your role can see. Check before you decide. AI review never approves, posts, pays or changes anything.</footer>
     </aside>
   </t>
 </templates>
