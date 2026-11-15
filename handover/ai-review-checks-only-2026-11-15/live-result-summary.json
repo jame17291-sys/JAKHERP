@@ -1,0 +1,54 @@
+{
+  "observed": "2026-11-15, owner-run read-only VM check pasted in chat",
+  "result": "R38 live (third run)",
+  "release_commit": "37d2e7b520b16fbd819258d19304c846a02e683b",
+  "branch": "work/r38-ai-checks-2026-11-15",
+  "run": {
+    "unit": "jakh-ai-checks-20261115T114006",
+    "started_utc": "2026-11-15T11:40:06+00:00",
+    "finished_utc": "2026-11-15T12:09:03+00:00",
+    "systemd": "Deactivated successfully"
+  },
+  "receipt_folder": "public-r38-live-69bfccb5b8a1",
+  "state_private_json": {
+    "committed": true,
+    "passed": true
+  },
+  "dashboard_ms": {
+    "public_r37_baseline": [
+      218.52,
+      219.24,
+      209.83
+    ],
+    "candidate_r38": [
+      211.88,
+      204.89,
+      222.93
+    ]
+  },
+  "receipt_tail": {
+    "studio_and_original_financial_facts_preserved": true,
+    "explicit_demo_enrichment_applied": true,
+    "nightly_golden": "2026-11-15T120539Z",
+    "nightly_restore_verified": true,
+    "daily_backup_restore_verified": true,
+    "timers_active": true,
+    "website_ops_unchanged": true,
+    "previous_release_rollback_retained": true,
+    "browser_acceptance_completed": false
+  },
+  "containers": {
+    "jakh-demo-r38-live": "Up",
+    "jakh-demo-r37-live": "Exited (0), retained as rollback parent"
+  },
+  "earlier_runs": {
+    "public-r38-live-4baba456fd38": "jakh-ai-checks-20261115T085101 stopped by the speed guard (candidate 769 ms median under CPU contention); rolled back to R37",
+    "public-r38-live-1c1f1c183299": "jakh-ai-checks-20261115T105516 stopped in rehearsal: PDF service HTTP 422 because 161 zombie Chromium processes had filled its 256-task limit; rolled back to R37"
+  },
+  "pdf_service_stopgap": "owner restarted jakh-pdf-r19 at 11:37:43 UTC (tasks 164 -> 1); EN/AR governed PDFs printed again (67,388 / 94,654 bytes). Lasting fix 478a8a6 / handover pdf-service-zombies-2026-11-15 not yet run.",
+  "after_r38": "AI review stays off until the owner switches it on in Settings (provider 'Off (checks only)')",
+  "not_observed": [
+    "Image sha256 and layer count",
+    "Signed-in AI panel check in EN/AR"
+  ]
+}

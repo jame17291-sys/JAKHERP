@@ -1,4 +1,20 @@
-# 15 November 2026 — R37 live (portal corrections); R38 prepared
+# 15 November 2026 — R38 live (AI review checks-only mode, switched off)
+
+Owner-run R38 completed from `37d2e7b520b16fbd819258d19304c846a02e683b` on its third run:
+unit `jakh-ai-checks-20261115T114006` ran 11:40:06–12:09:03 UTC and deactivated
+successfully; receipt folder `public-r38-live-69bfccb5b8a1` reports committed and
+`passed: true` (dashboard 211.88/204.89/222.93 ms vs 218.52/219.24/209.83 ms baseline),
+Studio/financial facts preserved, nightly golden `2026-11-15T120539Z` and daily backup
+restores verified, timers active, website/OPS unchanged; R37 retained for rollback.
+Earlier runs rolled back cleanly: the first at the speed guard (CPU contention), the second
+in rehearsal when the shared PDF service refused renders (161 zombie Chromium processes at
+its 256-task limit). The owner restarted `jakh-pdf-r19` at 11:37 UTC as a stopgap; the lasting
+fix (`478a8a6`, [PDF handover](../handover/pdf-service-zombies-2026-11-15/README.md)) is
+prepared, not run. AI review stays off until the owner switches it on in Settings.
+[R38 live result](../handover/ai-review-checks-only-2026-11-15/live-result-summary.json).
+**Do not rerun R38.** Image layers about 461 of the 470 budget.
+
+## Earlier the same day — R37 live (portal corrections)
 
 Owner-run R37 completed from `4a2cea09d03ac756a34f158ae9caa7200692e77c`: unit
 `jakh-portals-20261115T075243` ran 07:52:43–08:21:07 UTC and deactivated successfully;

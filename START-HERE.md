@@ -41,6 +41,13 @@ not supply the full image or fresh container inspection; exhaustive browser
 acceptance remains incomplete. Read the [completion observation](handover/server-cleanup-2026-11-14/r33-completion-observed.json).
 Do not rerun R33. The next cleanup must use the revised progress/R33-aware tool.
 
+**R38 is live (15 November 2026, 12:09 UTC):** owner-run `37d2e7b` passed on its third run
+(receipt folder `public-r38-live-69bfccb5b8a1`, `jakh-demo-r38-live` up, R37 retained for
+rollback). AI review stays off until the owner switches it on in Settings. The PDF service
+leak fix (`478a8a6`) is prepared and should run next; see
+[the R38 live result](handover/ai-review-checks-only-2026-11-15/live-result-summary.json).
+Do not rerun R38.
+
 **R37 is live (15 November 2026, 08:21 UTC):** owner-run `4a2cea0` passed (receipt folder
 `public-r37-live-dd7625a20cf5`, `jakh-demo-r37-live` up, R36 retained for rollback; backups,
 nightly reset and performance gates passed); see
