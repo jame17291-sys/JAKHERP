@@ -5,10 +5,10 @@ Website R14 makes jakh.net follow the live R34 ERP. It applies the owner's decis
 new pages, UAE-first positioning and the suggested wording. **Nothing is deployed.** The live
 site stays website R13 until the owner runs the steps below. The ERP is not touched.
 
-Reviewed release commit: **`f5cb2c8db971454ce58a63f08266eb1dd6839cdb`** (branch
+Reviewed release commit: **`4db34ff7c7cddf5e43b484b0b09662836eaeb393`** (branch
 `work/demo-readiness-2026-11-14`). Identity: `jakh-website-20261115-r14`, folder
 `website-20261115-r14`, manifest `deploy/release/website-r14.json` (152 files, 68 pages,
-138 redirects, route map sha256 `eabd306a…c756`).
+138 redirects, route map sha256 `959816fb…671f`).
 
 ## What changes on jakh.net
 
@@ -41,8 +41,8 @@ Reviewed release commit: **`f5cb2c8db971454ce58a63f08266eb1dd6839cdb`** (branch
   readable white heading; the homepage shows the AI and MCP section and six fact tiles (28 pre-made
   user access rights, 70+ ready-made reports, 4 outside portals, Excel import checked row by row,
   2 languages, AI connections through MCP).
-- **User packs** (owner decisions, 15 November 2026): up to 10 users at $12 per user, Team 25 users
-  $250, Company 50 users $450, Enterprise 100 users $800, Group 250 users $1,500 per month, more than
+- **User packs** (owner decisions, 15 November 2026): four rates, $12, $10, $8, $6: up to 10 users at $12 per
+  user, Team 25 users $250, Company 100 users $800, Group 250 users $1,500 per month, more than
   250 on request; every app in every pack; the cheaper total always applies. Pricing page, calculator,
   price lines, terms (dated 15 November 2026) and the AggregateOffer schema ($6–$12) follow.
 - **Retained**: the live R13 main JS/CSS and vendor chunk (with gzip sidecars) in
@@ -88,7 +88,7 @@ still signed in to the VM from another release, type `exit` first.
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  JAKH_WEB_REF=f5cb2c8db971454ce58a63f08266eb1dd6839cdb
+  JAKH_WEB_REF=4db34ff7c7cddf5e43b484b0b09662836eaeb393
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
   JAKH_WEB="$HOME/jakh-website-r14-checkout"
   git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14
@@ -118,7 +118,7 @@ You enter the SSH passphrase yourself. If the folder already exists, stop and as
 [ "$(hostname)" = instance-20261015-185136 ] && R="$HOME/.jakh-releases/website-20261115-r14/source/deploy/release/website_release_r14.py" && test -f "$R" && git -C "$HOME/.jakh-releases/website-20261115-r14/source" log --oneline -1 && sudo python3 -B "$R" facts && sudo python3 -B "$R" build
 ```
 
-The first line printed must be `f5cb2c8 Website R14: user packs from $12 down to $6 per user`. `build` makes the new image
+The first line printed must be `4db34ff Website R14: four user-pack rates, $12, $10, $8, $6`. `build` makes the new image
 FROM the live website image, runs it without a network and requests every page, the retained
 assets and the headers. Paste the result.
 
