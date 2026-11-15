@@ -1,6 +1,7 @@
 """Arabic: labels in the pack, the request line, the panel texts and digit matching."""
 from odoo.tests import tagged
 
+from ..lib import checks as C
 from ..lib import prompts as P
 from ..lib.verifier import known_tokens, unverified
 from ..models.collect import Rollback
@@ -37,6 +38,51 @@ class TestAiArabic(AiCase):
         self.assertTrue(any('؀' <= character <= 'ۿ' for character in ui['disclosure']['text']),
                         'The disclosure is translated')
         self.assertTrue(any('؀' <= character <= 'ۿ' for character in ui['reason_text']))
+
+    def test_arabic_measured_labels_codes_and_glance(self):
+        """Measured keys and codes read in Arabic ("Index: 0.75 · Red below: 0.9" did not), and "At a glance"
+        leaves out technical fields whose labels the engine never translates (15 November 2026)."""
+        def arabic(text):
+            return any('؀' <= character <= 'ۿ' for character in str(text))
+        Review = self.env['jakh.ai.review'].with_user(self.manager).with_context(lang='ar_001')
+        for message in list(C.MEASURED_LABELS.values()) + list(C.MEASURED_VALUES.values()):
+            self.assertTrue(arabic(Review.env._(message)), message)
+        claim = self.claim()
+        index = {'e1': {'label': 'Status', 'value': '', 'model': claim._name, 'res_id': claim.id, 'field': 'state'}}
+        checks = [
+            C.hit('prj.spi', severity='high', measured={'index': 0.75, 'red_below': 0.9, 'amber_below': 0.95}),
+            C.hit('gen.stale_state', measured={'state': claim.state, 'days': 40}, evidence=['e1']),
+            C.clear('clm.time_bar', measured={'next_step': 'notice_due', 'due': '2026-12-01', 'days_left': 16, 'party': 'contractor'}),
+            C.clear('ipc.dry_run', measured={'net_before_tax': '1,000.00 AED (tax_exclusive)', 'retention_amount': '50.00 AED'}),
+            C.hit('wbs.cost_position', measured={'variance': -10, 'remaining_to_commit': -5, 'forecast_basis': 'budget_fallback'}),
+            C.hit('po.budget', measured={'wbs_lines_over': 1, 'budget_check': 'warn'}),
+            C.hit('gen.approval_overdue', measured={'waiting_since': '2026-11-01', 'days_to_decide': 3, 'step': 'Finance'}),
+        ]
+        rows = Review._jakh_ai_display_checks(checks, index)
+        for row in rows:
+            for key, value in row['measured'].items():
+                self.assertTrue(arabic(key), (row['id'], key))
+        state = dict(claim._fields['state']._description_selection(Review.env))[claim.state]
+        self.assertEqual(list(rows[1]['measured'].values())[0], state, 'A status code reads as the status')
+        texts = [value for row in rows[2:6] for value in row['measured'].values() if isinstance(value, str) and not value[0].isdigit()]
+        self.assertTrue(texts)
+        for value in texts:
+            self.assertTrue(arabic(value), value)
+        Collector = self.env['jakh.ai.pack'].with_user(self.manager).with_context(lang='ar_001')
+        clean = Collector._jakh_ai_screen(self.form_screen(self.project))
+        holder = {}
+        try:
+            with self.env.cr.savepoint():
+                holder.update(Collector.with_context(allowed_company_ids=self.company.ids)._jakh_ai_collect(clean))
+                raise Rollback()
+        except Rollback:
+            pass
+        technical = {field['field'] for field in holder['pack']['main']['fields']
+                     if not self.project._fields[field['field']].export_string_translation}
+        self.assertTrue(technical, 'The project form carries technical fields (Currency, costs)')
+        shown = {holder['index'][line['id']].get('field') for line in holder['glance']['lines']}
+        self.assertFalse(shown & technical, 'No untranslatable technical field at a glance')
+        self.assertTrue(arabic(holder['glance']['lines'][0]['label']))
 
     def test_arabic_indic_digits(self):
         numbers, dates = known_tokens([{'value': '12,500.00 AED', 'raw': 12500.0}])

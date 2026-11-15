@@ -24,6 +24,13 @@ class PublicFormUpdate(unittest.TestCase):
             child = ast.parse((ROOT/'deploy/release'/child_name).read_text())
             current.update(next(ast.literal_eval(node.value) for node in child.body if isinstance(node, ast.Assign)
                                 and any(isinstance(target, ast.Name) and target.id == 'VERSION_CHANGES' for target in node.targets)))
+        # Source-only candidates no release carries yet: the AI panel Arabic labels (15 November 2026), for the
+        # release chained after R38 (and R39). When that release's updater is added above, drop the entry here.
+        pending = {'jakh_ai': '20.0.1.4.2'}
+        for module, version in pending.items():
+            self.assertGreater(tuple(map(int, version.split('.'))), tuple(map(int, current[module].split('.'))),
+                               'A release now carries %s %s: remove it from pending' % (module, version))
+        current.update(pending)
         for module, version in {**M.P.guard.VERSIONS, **current}.items():
             manifest = ast.literal_eval((ROOT/'addons'/module/'__manifest__.py').read_text())
             self.assertEqual(manifest['version'], version, module)
