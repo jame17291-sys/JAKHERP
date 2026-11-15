@@ -11,7 +11,7 @@ import { safeArticleLink } from './enquiry-client.mjs';
 import { AboutContent, PricingContent, SoftwarePrice, SubscriptionSummary } from './commercial-experience.jsx';
 import { RolesContent } from './roles-experience.jsx';
 import { RebuiltHome, ProductPreview, Ecosystem, FormInvitation } from './erp-experience.jsx';
-import { CAPABILITY_PAGES, CapabilityContent, ChangelogContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
+import { AiSection, CAPABILITY_PAGES, CapabilityContent, ChangelogContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
 
 const workflowIds = ['tendering-estimating', 'projects-contracts', 'procurement-site-operations', 'commercial-certificates-variations', 'cost-control-finance-reporting'];
 const workflowIcons = [ClipboardTextIcon, FileTextIcon, ShoppingCartIcon, ClipboardTextIcon, ChartBarIcon];
@@ -123,6 +123,7 @@ function PlatformPage({ page, t }) {
     <section className="container platform-screenshot"><ProductFigure file={locale === 'ar' ? 'product-portfolio-ar-20261104.webp' : 'product-portfolio-20261104.webp'} label={locale === 'ar' ? 'لوحة المشروع التجريبي تعرض الميزانية والتكاليف المرحلة والتكلفة النهائية المتوقعة' : 'Fictional project dashboard showing the budget, posted costs and forecast final cost'} locale={locale} eager/></section>
     <Ecosystem locale={locale}/><ProductPreview locale={locale}/><PlatformModules locale={locale} Figure={ProductFigure}/>
     <section className="tools-section"><div className="container tools-inner"><div><p className="eyebrow">{locale === 'ar' ? 'النماذج والتقارير والمتابعة' : 'FORMS, REPORTS AND FOLLOW-UP'}</p><h2>{t.toolsTitle}</h2><p>{t.toolsText}</p><ul className="tools-examples">{t.toolsItems.map(item => <li key={item}>{item}</li>)}</ul><p className="example-note">{t.toolsNote}</p></div><ProductFigure file="product-designer.webp" label={locale === 'ar' ? 'سحب حقل إضافي إلى مسودة نموذج في مصمم JAKH' : 'Dragging an additional field into a draft form in JAKH Designer'} locale={locale}/></div></section>
+    <AiSection locale={locale}/>
     <section className="container language-section"><GlobeIcon size={38}/><div><h2>{t.languagesTitle}</h2><p>{t.languagesText}</p><TextLink href={alternateFor(page).path}>{locale === 'ar' ? 'Explore this page in English' : 'استكشف هذه الصفحة بالعربية'}</TextLink></div></section>
     <Cta locale={locale} pageKey="platform"/>
   </>;

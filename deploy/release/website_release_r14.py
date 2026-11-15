@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Website R14: the website follows the live R34 ERP, using the existing website-only guards.
 
-R14 (15 November 2026) removes two overstated claims (AI review, a Payroll Officer role), leads
-with UAE contractors, rewords the About page, replaces the October test-data screenshots and
-adds ten EN/AR pages: Portals, Data migration (Implementation & Data Centre), Plant & equipment,
-Quality, HSE & documents, and What's new. 68 canonical pages, 138 declared redirects.
+R14 (15 November 2026) removes two overstated claims (the unqualified AI review phrase, a Payroll
+Officer role), leads with UAE contractors, rewords the About page, describes AI connections (MCP)
+and AI review with their actual status on the Platform page, and adds ten EN/AR pages: Portals,
+Data migration (Implementation & Data Centre), Plant & equipment, Quality, HSE & documents, and
+What's new. 68 canonical pages, 138 declared redirects. The October workflow screenshots remain
+until the owner can sign in for new captures.
 See handover/website-value-review-2026-11-15/README.md.
 
 This assigns a fresh identity; it never reuses the R12 or R13 manifests or receipts. The
@@ -23,6 +25,8 @@ EXPECT_TEXT = {
     '/en/pricing/': '$10 USD per user per month',
     '/ar/pricing/': '10 دولارات',
     '/en/demo/': 'After the call, explore JAKH yourself.',
+    '/en/platform/?r14=ai': 'AI connections (MCP)',
+    '/ar/platform/?r14=ai': 'اتصالات الذكاء الاصطناعي (MCP)',
     '/ar/demo/': 'بعد الاتصال، استكشف JAKH بنفسك.',
     '/en/portals/': 'Bring the consultant, suppliers and clients into the same records.',
     '/ar/portals/': 'أشرك الاستشاري والموردين والعملاء في السجلات نفسها.',

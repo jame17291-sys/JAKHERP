@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CameraIcon, CheckCircleIcon, ClipboardTextIcon, EyeIcon, FileTextIcon, FileXlsIcon, FirstAidKitIcon, HandshakeIcon, HardHatIcon, ListChecksIcon, LockIcon, PackageIcon, SealCheckIcon, ShieldCheckIcon, WarningIcon } from '@phosphor-icons/react';
+import { ArrowRightIcon, CameraIcon, CheckCircleIcon, ClipboardTextIcon, EyeIcon, FileTextIcon, FileXlsIcon, FirstAidKitIcon, HandshakeIcon, HardHatIcon, ListChecksIcon, LockIcon, PackageIcon, SealCheckIcon, ShieldCheckIcon, SparkleIcon, WarningIcon } from '@phosphor-icons/react';
 import { pageById } from '../scripts/site-routes.mjs';
 import { PlantSection } from './plant-experience.jsx';
 
@@ -68,6 +68,7 @@ export const CAPABILITY_PAGES = {
       ['Approvals, posting, opening stock validation and payments keep their normal controls. They are never bulk-loaded.', 'تحتفظ الاعتمادات والترحيل وتأكيد المخزون الافتتاحي والدفعات بضوابطها المعتادة، ولا تُحمّل دفعة واحدة.'],
       ['Blank optional cells keep existing values, and archived codes do not create duplicates.', 'الخلايا الاختيارية الفارغة تحافظ على القيم الحالية، والرموز المؤرشفة لا تُنشئ تكرارات.'],
       ['Uploads and row messages stay private to the person preparing them.', 'تبقى الملفات المرفوعة ورسائل الصفوف خاصة بمن يُعدّها.'],
+      ['An AI app connected through MCP, if the person allows it, can only prepare drafts that go through this same review.', 'لا يستطيع تطبيق الذكاء الاصطناعي المتصل عبر MCP، إذا سمح له الشخص، إلا إعداد مسودات تمر بالمراجعة نفسها.'],
     ],
     note: ['BOQ workbooks and CRM data have their own review screens, opened from the same library. Import Primavera P6 or MS Project schedule progress, and labour cost from Jisr, through approved file mappings; no live connection to these systems is claimed. Where a dataset has no dedicated workbook yet, the library says so and points to guided entry.', 'لجداول الكميات وبيانات إدارة العملاء شاشات مراجعة خاصة بها تُفتح من المكتبة نفسها. استورد تقدم الجدول الزمني من Primavera P6 أو MS Project، وتكلفة العمالة من جسر، عبر مطابقات ملفات معتمدة؛ ولا ندّعي وجود اتصال مباشر بهذه الأنظمة. وإذا لم يتوفر بعد مصنف مخصص لمجموعة بيانات، توضح المكتبة ذلك وتوجّهك إلى الإدخال الموجّه.'],
     related: [['implementation', 'Implementation process', 'إجراءات التنفيذ'], ['workflow.tendering-estimating', 'Tendering & estimating', 'المناقصات والتقدير'], ['pricing', 'Pricing and hosting', 'الأسعار والاستضافة']],
@@ -157,6 +158,7 @@ export const RELEASE_NOTES = [
   ]],
   ['2026-11-11', ['Clearer forms and tables', 'نماذج وجداول أوضح'], [['Forms use the full width with readable labels and exact amounts, and large tables scroll instead of cutting values short, in English and Arabic.', 'تستخدم النماذج العرض الكامل مع تسميات مقروءة ومبالغ دقيقة، وتُمرَّر الجداول الكبيرة بدلاً من اقتطاع القيم، بالعربية والإنجليزية.']]],
   ['2026-10-30', ['Plant servicing and fixed assets', 'صيانة الآليات والأصول الثابتة'], [['Hour-meter servicing, repair parts from stores, a fixed asset register with depreciation, and plant job titles.', 'صيانة حسب عداد الساعات، وقطع إصلاح من المخازن، وسجل أصول ثابتة مع الإهلاك، ومسميات وظيفية للآليات.']]],
+  ['2026-10-26', ['AI connections (MCP)', 'اتصالات الذكاء الاصطناعي (MCP)'], [['AI apps that support MCP connectors can read JAKH as the signed-in person and, if allowed, prepare draft imports for review. Every call is recorded.', 'تستطيع تطبيقات الذكاء الاصطناعي التي تدعم موصلات MCP قراءة JAKH بصفة المستخدم المسجّل، وإعداد مسودات استيراد للمراجعة إذا سُمح لها بذلك، مع تسجيل كل طلب.']]],
   ['2026-10-25', ['Excel templates and imports', 'قوالب Excel والاستيراد'], [['Download Excel templates and import reviewed rows.', 'تنزيل قوالب Excel واستيراد الصفوف بعد مراجعتها.']]],
   ['2026-10-24', ['Excel export for every user', 'التصدير إلى Excel لكل مستخدم'], [['Every user can export the lists they can see to Excel, and each export is recorded.', 'يستطيع كل مستخدم تصدير القوائم التي يراها إلى Excel، ويُسجَّل كل تصدير.']]],
   ['2026-10-22', ['Client and subcontractor portals, site entry and snags', 'بوابتا العملاء ومقاولي الباطن وإدخال الموقع والملاحظات'], [['Client and subcontractor portals, phone-browser site receipts, snag lists, the drawing register, guided project set-up and role workspaces.', 'بوابتا العملاء ومقاولي الباطن، واستلامات الموقع من متصفح الهاتف، وقوائم الملاحظات، وسجل المخططات، والإعداد الموجّه للمشروع، ومساحات العمل حسب الدور.']]],
@@ -197,4 +199,34 @@ const DEMO_OFFER = [
 
 export function DemoOffer({ locale }) {
   return <section className="container demo-offer" aria-labelledby="demo-offer-title"><p className="eyebrow">{locale === 'ar' ? 'بعد العرض' : 'AFTER THE DEMO'}</p><h2 id="demo-offer-title">{locale === 'ar' ? 'بعد الاتصال، استكشف JAKH بنفسك.' : 'After the call, explore JAKH yourself.'}</h2><ul>{DEMO_OFFER.map(([title, body]) => <li key={title[0]}><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p></li>)}</ul></section>;
+}
+
+// Platform page (R14, owner request 15 November 2026: "mention AI and MCP"). Status as evidenced:
+// AI connections (jakh_mcp) live since r8/r11 on the demo for leads, OAuth endpoints checked live,
+// full flow proven on a synthetic copy, a real AI app on the demo not yet recorded
+// (deploy/CURRENT-RELEASE.md, docs/MCP.md). AI review (jakh_ai) is built but off, not released and
+// has never called a model (docs/AI-REVIEW.md). Keep these labels until that evidence changes.
+const AI_CARDS = [
+  { status: ['Available · set up with you', 'متاح · يُعدّ معك'], title: ['AI connections (MCP)', 'اتصالات الذكاء الاصطناعي (MCP)'],
+    body: ['AI apps that support MCP connectors can read JAKH as the person who signs in. They see only what that person’s job title can see, and every question is recorded in the business audit.', 'تستطيع تطبيقات الذكاء الاصطناعي التي تدعم موصلات MCP قراءة JAKH بصفة الشخص الذي يسجّل الدخول. لا ترى إلا ما يسمح به مسماه الوظيفي، ويُسجَّل كل سؤال في سجل تدقيق الأعمال.'],
+    points: [
+      ['Read-only by default. If the person allows it, the app can prepare draft imports that go through the same review as an Excel upload. It never approves, posts, pays or deletes.', 'للقراءة فقط افتراضياً. وإذا سمح الشخص بذلك، يمكن للتطبيق إعداد مسودات استيراد تمر بالمراجعة نفسها التي يمر بها ملف Excel، ولا يعتمد أو يرحّل أو يدفع أو يحذف أبداً.'],
+      ['An administrator can switch AI connections off.', 'يمكن للمسؤول إيقاف اتصالات الذكاء الاصطناعي.'],
+      ['On a customer system they work while the subscription is active. Leads with demo access can try them on the demo.', 'تعمل على نظام العميل ما دام الاشتراك سارياً، ويمكن للعملاء المحتملين الذين لديهم دخول إلى العرض التجريبي تجربتها.'],
+      ['The connection to the AI app you choose is set up and checked with you during implementation.', 'يُعدّ الاتصال بتطبيق الذكاء الاصطناعي الذي تختاره ويُتحقق منه معك أثناء التنفيذ.'],
+    ] },
+  { status: ['In preparation · not yet released', 'قيد الإعداد · لم تُطلق بعد'], title: ['AI review on every screen', 'مراجعة بالذكاء الاصطناعي في كل شاشة'],
+    body: ['A review button that first runs fixed checks on what you can see, then adds a short AI summary of the risks that need attention.', 'زر مراجعة يشغّل أولاً فحوصاً ثابتة على ما تراه، ثم يضيف ملخصاً قصيراً بالذكاء الاصطناعي للمخاطر التي تحتاج إلى انتباه.'],
+    points: [
+      ['Read-only: it never approves, posts, pays or changes a record.', 'للقراءة فقط: لا يعتمد أو يرحّل أو يدفع أو يغيّر أي سجل.'],
+      ['Off until your company chooses to turn it on and each person agrees to what is sent.', 'متوقفة حتى تقرر شركتك تشغيلها ويوافق كل مستخدم على ما يُرسل.'],
+      ['Not yet available in the demo or on customer systems.', 'غير متاحة بعد في العرض التجريبي أو على أنظمة العملاء.'],
+    ] },
+];
+
+export function AiSection({ locale }) {
+  return <section className="container plant-section ai-section" id="ai" aria-labelledby="ai-title">
+    <div className="plant-heading"><p className="eyebrow">{locale === 'ar' ? 'الذكاء الاصطناعي ضمن صلاحياتك' : 'AI, WITHIN YOUR PERMISSIONS'}</p><h2 id="ai-title">{locale === 'ar' ? 'استخدم مساعد الذكاء الاصطناعي مع JAKH دون أن تمنحه المفاتيح.' : 'Use your AI assistant with JAKH, without handing it the keys.'}</h2><p>{locale === 'ar' ? 'يبقى القرار لفريقك: الذكاء الاصطناعي يقرأ ويقترح، والأشخاص يعتمدون ويرحّلون ويدفعون.' : 'Your team stays in charge: AI reads and suggests, while people approve, post and pay.'}</p></div>
+    <div className="plant-grid">{AI_CARDS.map(card => <article key={card.title[0]}><SparkleIcon size={28} aria-hidden="true"/><p className="eyebrow ai-status">{pick(locale, card.status)}</p><h3>{pick(locale, card.title)}</h3><p>{pick(locale, card.body)}</p><ul className="plant-points">{card.points.map(point => <li key={point[0]}>{pick(locale, point)}</li>)}</ul></article>)}</div>
+  </section>;
 }
