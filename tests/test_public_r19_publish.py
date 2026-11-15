@@ -5,6 +5,10 @@ import sys
 import tempfile
 import unittest
 from unittest.mock import patch
+# Superseded transports keep their accepted bytes (tests/fixtures/r29), e.g. release.py before
+# the PDF service gained --init on 15 November 2026.
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from historical_transport import source_bytes  # noqa: E402
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'deploy/release'))
 SPEC=importlib.util.spec_from_file_location('publish_r19',ROOT/'deploy/release/publish_public_r19.py')
 M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
@@ -108,4 +112,4 @@ class PublicPublish(unittest.TestCase):
         pins=re.findall(r'"([a-f0-9]{64})" "\$JAKH_PUBLIC_TOOLS/([^"]+)"',source)
         self.assertEqual(len(pins),11)
         for sha,path in pins:
-            with self.subTest(path=path):self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),sha)
+            with self.subTest(path=path):self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(),sha)

@@ -8,6 +8,10 @@ import sys
 import unittest
 import tempfile
 from unittest.mock import patch
+# Superseded transports keep their accepted bytes (tests/fixtures/r29), e.g. release.py before
+# the PDF service gained --init on 15 November 2026.
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from historical_transport import source_bytes  # noqa: E402
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'deploy/release'))
 SPEC=importlib.util.spec_from_file_location('candidate_check',ROOT/'deploy/release/verify_public_r19_candidate.py')
 M=importlib.util.module_from_spec(SPEC);SPEC.loader.exec_module(M)
@@ -36,7 +40,7 @@ class CandidateReview(unittest.TestCase):
         # Use an ordinary regex for literal shell-dollar paths.
         pins=re.findall(r'"([a-f0-9]{64})" "\$JAKH_REVIEW_TOOLS/([^"\n]+)"',text)
         self.assertEqual(len(pins),7)
-        for expected,path in pins:self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),expected,path)
+        for expected,path in pins:self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(),expected,path)
     def test_native_scripts_compile_and_report_generation_rolls_back(self):
         compile(M.NATIVE_CHECK,'native','exec');compile(M.PDF_CHECK,'pdf','exec')
         self.assertIn('SET TRANSACTION READ ONLY',M.NATIVE_CHECK)

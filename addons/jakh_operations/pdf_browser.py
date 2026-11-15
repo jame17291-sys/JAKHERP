@@ -5,13 +5,24 @@ service (pdf_service.py), so both render exactly the same way: an offline
 browser with its sandbox on, one overall time budget, and the documents
 injected with Page.setDocumentContent. The caller validates and merges the
 returned PDFs.
+
+Every browser is stopped with its whole process group (stop_browser). Chromium
+also starts helpers that leave its group (the crash handler starts its own
+session); they exit on their own once the browser is gone and are reaped by
+whoever is PID 1: docker-init in the PDF container (--init), or the PDF
+service itself when it runs as PID 1 (pdf_service.reap_orphans). On 15 November
+2026 neither happened: the live service held 161 such zombies after 40 hours
+and no new browser could start under the container's --pids-limit.
 """
 import base64
 import json
+import os
 from pathlib import Path
+import signal
 import socket
 import subprocess
 import tempfile
+import threading
 import time
 
 from lxml import etree, html as lxml_html
@@ -25,7 +36,55 @@ MAX_HTML = 16 * 1024 * 1024
 MAX_PDF = 50 * 1024 * 1024
 MAX_DOCUMENTS = 20
 TIMEOUT_SECONDS = 45
+STOP_GRACE_SECONDS = 5
 CLASS = "contains(concat(' ', normalize-space(@class), ' '), ' %s ')"
+# The browsers render_parts has started and not yet reaped. A browser is the leader of its
+# own process group; until it is reaped its PID, and so that group ID, cannot be reused.
+# The PDF service's PID 1 reaper takes this lock and leaves these PIDs to their owner.
+BROWSERS = set()
+BROWSERS_LOCK = threading.Lock()
+
+
+def _exited(process):
+    """Whether the browser has exited, without reaping it where the platform allows (Linux)."""
+    if process.returncode is not None:
+        return True
+    if hasattr(os, 'waitid'):
+        try:
+            return os.waitid(os.P_PID, process.pid, os.WEXITED | os.WNOHANG | os.WNOWAIT) is not None
+        except ChildProcessError:
+            return True
+    return process.poll() is not None
+
+
+def _signal_group(group, signum):
+    try:
+        os.killpg(group, signum)
+    except (ProcessLookupError, PermissionError):
+        pass  # nothing of the group is left (BSD-derived systems answer EPERM for a lone zombie)
+
+
+def stop_browser(process):
+    """Stop the browser and every process of its group, then reap the browser.
+
+    start_new_session made the browser the leader of a new session and process
+    group, so its group ID is its PID; its zygote, renderers and utility
+    processes share it. The group is signalled before the browser is reaped, so
+    the ID still belongs to this browser."""
+    try:
+        if not _exited(process):
+            _signal_group(process.pid, signal.SIGTERM)
+            deadline = time.monotonic() + STOP_GRACE_SECONDS
+            while not _exited(process) and time.monotonic() < deadline:
+                time.sleep(0.05)
+        _signal_group(process.pid, signal.SIGKILL)
+        try:
+            process.wait(timeout=STOP_GRACE_SECONDS)
+        except subprocess.TimeoutExpired:
+            pass  # left to PID 1; never hides the render's own error
+    finally:
+        with BROWSERS_LOCK:
+            BROWSERS.discard(process.pid)
 
 
 def render_parts(documents, binary):
@@ -42,13 +101,15 @@ def render_parts(documents, binary):
         args = browser_arguments(binary, directory / 'profile')
         # No --no-sandbox, credentials, browser session or user profile is reused.
         # BROWSER_PREEXEC lifts Odoo's inherited address-space cap for the browser only.
-        process = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-                                   start_new_session=True, preexec_fn=BROWSER_PREEXEC)
+        with BROWSERS_LOCK:
+            process = subprocess.Popen(args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                                       start_new_session=True, preexec_fn=BROWSER_PREEXEC)
+            BROWSERS.add(process.pid)
         connection = None
         try:
             port_file = directory / 'profile' / 'DevToolsActivePort'
             while not port_file.is_file():
-                if process.poll() is not None or time.monotonic() >= deadline:
+                if _exited(process) or time.monotonic() >= deadline:
                     raise ValueError('chromium-start-failed')
                 time.sleep(0.05)
             port_lines = port_file.read_text().splitlines()
@@ -125,10 +186,5 @@ def render_parts(documents, binary):
         finally:
             if connection:
                 connection.close()
-            if process.poll() is None:
-                process.terminate()
-                try:
-                    process.wait(timeout=5)
-                except subprocess.TimeoutExpired:
-                    process.kill(); process.wait(timeout=5)
+            stop_browser(process)
     return parts

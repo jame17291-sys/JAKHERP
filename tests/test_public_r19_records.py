@@ -5,6 +5,10 @@ from pathlib import Path
 import sys
 import unittest
 from unittest.mock import patch
+# Superseded transports keep their accepted bytes (tests/fixtures/r29), e.g. release.py before
+# the PDF service gained --init on 15 November 2026.
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from historical_transport import source_bytes  # noqa: E402
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'deploy/release'))
 SPEC=importlib.util.spec_from_file_location('record_review',ROOT/'deploy/release/inspect_public_r19_records.py')
@@ -36,4 +40,4 @@ class RecordReview(unittest.TestCase):
         transport=(ROOT/'deploy/release/run_public_r19_record_review.sh').read_text()
         pins=re.findall(r'"([a-f0-9]{64})" "\$JAKH_REVIEW_TOOLS/([^"\n]+)"',transport)
         self.assertEqual(len(pins),4)
-        for expected,path in pins:self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),expected,path)
+        for expected,path in pins:self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(),expected,path)

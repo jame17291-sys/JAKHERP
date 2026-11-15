@@ -116,6 +116,10 @@ class ReleaseController(unittest.TestCase):
         for flag in ('--read-only', '--cap-drop', 'no-new-privileges', 'seccomp=/reviewed/chromium-seccomp.json',
                      '--memory', '--pids-limit', 'jakh-pdf-test-net', 'pdf', release.PDF_SERVICE):
             self.assertIn(flag, command)
+        # docker-init reaps what Chromium leaves behind (15 November 2026: 161 zombies hit --pids-limit).
+        self.assertEqual(command[command.index('--name') + 2], '--init')
+        self.assertEqual(command[command.index('--init') + 1:command.index('--init') + 1 + len(release.PDF_HARDENING)],
+                         release.PDF_HARDENING, 'every hardening flag is kept')
         self.assertNotIn('--no-sandbox', ' '.join(command))
         self.assertIn('%s:%s/pdf-token:ro' % (release.RELEASE_ROOT / 'pdf-token', release.CONTROL), command)
         token = release.RELEASE_ROOT / 'pdf-token'
