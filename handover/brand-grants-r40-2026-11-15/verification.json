@@ -1,0 +1,201 @@
+{
+ "date": "2026-11-15",
+ "status": "prepared, not deployed; nothing changed on the live demo",
+ "release": {
+  "name": "R40",
+  "commit": "af071fa7c3c1ce9efe5b80fb658f437bed8aafc9",
+  "branch": "work/r40-brand-grants-2026-11-15",
+  "merged_into": "work/demo-readiness-2026-11-14",
+  "app": "jakh-demo-r40-live",
+  "release_name": "jakh-demo-20261115-r40",
+  "receipt_prefix": "public-r40-live-",
+  "service_unit": "jakh-brand-grants-<UTC>",
+  "transport_files_pinned": 199,
+  "runtime_files": [
+   "addons/jakh_branding/__manifest__.py",
+   "addons/jakh_branding/data/branding_defaults.xml",
+   "addons/jakh_branding/i18n/ar.po",
+   "addons/jakh_branding/models/__init__.py",
+   "addons/jakh_branding/models/vendor_name.py",
+   "addons/jakh_branding/static/src/vendor_name.js",
+   "addons/jakh_branding/views/vendor_name_templates.xml",
+   "addons/jakh_core/__manifest__.py",
+   "addons/jakh_core/i18n/ar.po",
+   "addons/jakh_core/models/report_catalogue.py",
+   "addons/jakh_core/views/report_catalogue_views.xml",
+   "addons/jakh_meeting/__manifest__.py",
+   "addons/jakh_meeting/i18n/ar.po",
+   "addons/jakh_portal/__manifest__.py",
+   "addons/jakh_portal/i18n/ar.po",
+   "addons/jakh_portal/models/parties.py",
+   "addons/jakh_portal/models/portal.py",
+   "addons/jakh_resources/__manifest__.py",
+   "addons/jakh_resources/data/access_presets.xml",
+   "addons/jakh_resources/i18n/ar.po",
+   "addons/jakh_resources/static/src/kiosk_identity.xml",
+   "addons/jakh_resources/views/vendor_name_views.xml"
+  ],
+  "new_files": [
+   "addons/jakh_branding/models/vendor_name.py",
+   "addons/jakh_branding/static/src/vendor_name.js",
+   "addons/jakh_branding/views/vendor_name_templates.xml",
+   "addons/jakh_resources/static/src/kiosk_identity.xml",
+   "addons/jakh_resources/views/vendor_name_views.xml"
+  ],
+  "version_changes": {
+   "jakh_branding": "20.0.1.20.1",
+   "jakh_core": "20.0.2.30.4",
+   "jakh_meeting": "20.0.1.0.3",
+   "jakh_portal": "20.0.3.0.4",
+   "jakh_resources": "20.0.1.21.1"
+  },
+  "image_layers": {
+   "parent": 463,
+   "expected": 465,
+   "refused_above": 470,
+   "next": "flattened base image"
+  }
+ },
+ "parent": {
+  "release": "R39",
+  "commit": "14d71b0bb8989cf263cb27b2e0ad02b02517c32a",
+  "app": "jakh-demo-r39-live",
+  "release_name": "jakh-demo-20261115-r39",
+  "image_and_receipt": "adopted from the running container, then compared exactly with the committed state and passed receipt (R39 not yet run)"
+ },
+ "owner_decisions": {
+  "A": "I do not want Odoo anywhere",
+  "B": "rename warehouses named after the old companies, names only, codes unchanged",
+  "C": "portal demo grants: recommended choices; extend before 12 Feb 2027"
+ },
+ "sha256_at_release_commit": {
+  "deploy/release/update_public_brand_grants.py": "38000978f88fc2ee1f6b973398e84039f664e034c38c4f6c65cc55f40e9d9e50",
+  "deploy/release/run_public_brand_grants.sh": "b1f4543bfe957da8c7ace893cebabcaab63a63e630405614e024c301f3a90e98",
+  "scripts/demo_company_names.py": "04edb125df16885055d5e96c732c0f095bdbaf3776da0b2494b7a747de4e4162",
+  "scripts/demo_portal_grants.py": "9ec96c100309bb9711724a3b994ebff7ce4683666e5eaf64c14ed377c5a5a81a",
+  "addons/jakh_branding/models/vendor_name.py": "7db41a34d25787123eecb62e2126aa2730b1fa85066b97f9d82be6506b39fe5c",
+  "addons/jakh_branding/static/src/vendor_name.js": "6285c5838f3847f6cdaba82e217e798d85d072ad704c0a8c33d6dabb8f51e53f",
+  "addons/jakh_branding/views/vendor_name_templates.xml": "79c3722e8a815559324aba37fbc6f1c274118143e8a3d07685aa9e9108989181",
+  "addons/jakh_resources/views/vendor_name_views.xml": "ddee62aa397dbb1feb68a472604bbf42bd85be9f2ff88267779ac6bd2657a783",
+  "addons/jakh_resources/static/src/kiosk_identity.xml": "2be22f9d2dec18bc8a1d448a16ce7024b68a0997a7086cc1790625597d7a1335"
+ },
+ "tests": {
+  "native_full": {
+   "database": "jakh_staging_b (new synthetic, R40 worktree cluster port 18771)",
+   "tests": 973,
+   "failures": 0,
+   "errors": 0,
+   "skip_notices": 0,
+   "packages": 13
+  },
+  "seeded_demo_native": {
+   "database": "jakh_staging_a",
+   "steps": [
+    "seed_sales_demo (first name JAKH Demo Contracting LLC)",
+    "expand_sales_demo",
+    "complete_demo_showcase",
+    "extend_demo_readiness x7",
+    "R39 names step (14d71b0)",
+    "R40 names step with warehouses",
+    "R40 portal grants"
+   ],
+   "warehouses": {
+    "renamed": [
+     [
+      "My Company",
+      "Sandstone Fit-Out LLC",
+      "WH"
+     ]
+    ],
+    "routes": 2,
+    "rules": 0,
+    "sequence_names": 8,
+    "prefixes_padding_next_unchanged": true,
+    "operation_display": "Sandstone Fit-Out LLC: Receipts",
+    "location": "WH/Stock"
+   },
+   "grants": {
+    "client_until": "2027-02-12",
+    "subcontractor_until": "2027-02-12",
+    "subcontract_orders_listed": 1,
+    "consultant_court": {
+     "rfi": 2,
+     "submittal": 1,
+     "ncr": 1
+    },
+    "replay_already_present": true,
+    "financial_facts_unchanged": true
+   },
+   "finding": "complete_demo_report_coverage fails on a fresh seed: duplicate equipment serial GN-024 (existing seed-tool issue)"
+  },
+  "brand_acceptance_native": {
+   "native_data_naming_vendor": 0,
+   "presets_checked": 2,
+   "bundles_with_patch": [
+    "web.assets_web",
+    "web.assets_frontend",
+    "mail.assets_public",
+    "hr_attendance.assets_public_attendance",
+    "api_doc.assets"
+   ]
+  },
+  "browser_headless": {
+   "host": "127.0.0.1:8971",
+   "languages": [
+    "en_US",
+    "ar_001"
+   ],
+   "pages": [
+    "/web/login",
+    "/jakh",
+    "/jakh/settings",
+    "Operation Types",
+    "contact merge wizard",
+    "/my"
+   ],
+   "vendor_text": 0,
+   "enterprise_badges": 0,
+   "vendor_links": 0,
+   "console_errors": 0,
+   "failed_modules": 0
+  },
+  "portable": {
+   "ok": 1023,
+   "skipped": 2
+  },
+  "frontend": {
+   "suites": 22,
+   "passed": 22
+  }
+ },
+ "kept_legal": [
+  "licence names",
+  "LICENSE files and source headers",
+  "Settings \"Open-source notices\" link",
+  "Author: Odoo S.A. on /jakh/apps"
+ ],
+ "not_removed": [
+  "passkey rp_name (auth_passkey)",
+  "/my/security 2FA doc icon (auth_totp_portal)",
+  "sale_timesheet invoice policy upsell",
+  "web-push/desktop notification default icon",
+  "/logo.png fallback",
+  "PDF Creator/Producer metadata (engine; next base image)",
+  "database manager and no-database pages (gateway blocks)",
+  "kiosk install manifest icon/colour",
+  "/doc server page title",
+  "Unsplash credential links",
+  "My Subscription dashboard by typed URL",
+  "API-key code sample",
+  "sample Odoo Certification survey text",
+  "lead-mining notice sender noreply@odoo.com",
+  "assistant address odoobot@example.com",
+  "Gmail/Outlook proxy consent screen",
+  "messages, mails and PDFs created before R40"
+ ],
+ "not_claimed": [
+  "no hosted rehearsal or live run",
+  "no live browser check",
+  "disk need is an estimate"
+ ]
+}

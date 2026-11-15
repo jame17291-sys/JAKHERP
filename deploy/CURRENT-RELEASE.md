@@ -1,3 +1,16 @@
+# 15 November 2026 — R40 prepared (not deployed)
+
+Release commit `af071fa7c3c1ce9efe5b80fb658f437bed8aafc9` (branch `work/r40-brand-grants-2026-11-15`, merged
+into `work/demo-readiness-2026-11-14`), chained on R39 `14d71b0` (image and receipt adopted from the
+running `jakh-demo-r39-live`, compared exactly). 22 runtime files: `jakh_branding 20.0.1.20.1`,
+`jakh_resources 20.0.1.21.1`, `jakh_core 20.0.2.30.4`, `jakh_meeting 20.0.1.0.3`, `jakh_portal 20.0.3.0.4`
+(no vendor name in what people see), plus the demo phase: warehouse names in R39's names step and
+`scripts/demo_portal_grants.py`. Owner command `run_public_brand_grants.sh` (unit
+`jakh-brand-grants-<UTC>`, app `jakh-demo-r40-live`). 465 of 470 layers: next is a flattened base image.
+Local synthetic only: native 973 tests 0 failures/errors, portable 1,023 OK (2 skipped), 22 frontend
+suites, headless EN/AR page check. [R40 handover](../handover/brand-grants-r40-2026-11-15/README.md).
+Not live until the owner's receipt.
+
 # 15 November 2026 — R39 prepared (not deployed)
 
 Release commit `14d71b0bb8989cf263cb27b2e0ad02b02517c32a` (branch `work/r39-speed-names-2026-11-15`,
