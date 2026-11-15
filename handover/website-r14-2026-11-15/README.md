@@ -79,6 +79,9 @@ ERP sign-in page (both ERP side). The founder stays anonymous by the owner's dec
 
 ## Owner steps
 
+**Publish R14 only after the OPS update with the same user-pack pricing is live**, so a lead never
+sees packs on jakh.net and a flat $10 in an OPS quote (owner decision, 15 November 2026).
+
 These commands run in **Google Cloud Shell** and then **on the VM**, never in the Claude app.
 Do not run them while an ERP release (R35/R36/R37) or a storage cleanup is running. If you are
 still signed in to the VM from another release, type `exit` first.
