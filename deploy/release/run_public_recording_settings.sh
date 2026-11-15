@@ -116,6 +116,7 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   deploy/release/cleanup_failed_r24_rehearsal.py \
   deploy/release/cleanup_public_history.py \
   deploy/release/combined_product_candidate.py \
+  deploy/release/compact_overlay.py \
   deploy/release/demo_r19_rehearsal.py \
   deploy/release/demo_readiness_candidate.py \
   deploy/release/demo_reset.py \
@@ -284,6 +285,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "ffa8c1a4951b37ea3b8a9234c1532137d1a8be91c01fcc0c3571e09061f11d8b" "$JAKH_FORM_TOOLS/deploy/release/cleanup_failed_r24_rehearsal.py" \
       "137b42b86a065e074d25653d6c4442802fb7fb25e176e4691b8a058155e249e6" "$JAKH_FORM_TOOLS/deploy/release/cleanup_public_history.py" \
       "80be47be656b58075f4771f948b8975f969cb1e0cb89440c1ce489ce30688359" "$JAKH_FORM_TOOLS/deploy/release/combined_product_candidate.py" \
+      "194b9fa23babd20ac7b3c44ea0cf236109a9ae5a8ee0635cf601d25900ea5805" "$JAKH_FORM_TOOLS/deploy/release/compact_overlay.py" \
       "da9b10dfb0478832dd651fc4ac9d5e2c9d999cf8887e3b23f2ece261adb48b18" "$JAKH_FORM_TOOLS/deploy/release/demo_r19_rehearsal.py" \
       "e30f9188d94cabedddff0c04504f3365ac03e6b99809776cbc0ad3a58472f60c" "$JAKH_FORM_TOOLS/deploy/release/demo_readiness_candidate.py" \
       "0cc793758b3895f2f91bcedd670a28845892da9a9290dd4e70bab38840a749bc" "$JAKH_FORM_TOOLS/deploy/release/demo_reset.py" \
@@ -303,7 +305,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "09d3ef366340a134f1cde41476db5780084219b00a7ec59f4710316f52dfe267" "$JAKH_FORM_TOOLS/deploy/release/update_public_interior.py" \
       "fdf678829a87a922334667ec7ecfd3dedc3fed39ab81c7175681f1106752e01e" "$JAKH_FORM_TOOLS/deploy/release/update_public_material_lifecycle.py" \
       "9e0b3c3a2a32fb2ac266c1c22e3de0b1c60e464defc0aa8a8d983bb2447eeb51" "$JAKH_FORM_TOOLS/deploy/release/update_public_module_icons.py" \
-      "c75dd8d6bad10609b797129e0789d86de1ebe5de767cfa63dcfdad3078a701f0" "$JAKH_FORM_TOOLS/deploy/release/update_public_recording_settings.py" \
+      "da1e9b2ebf210d4b43b17c8a2a9d97b68809be036a99edd201db76757f8534cb" "$JAKH_FORM_TOOLS/deploy/release/update_public_recording_settings.py" \
       "d4bc5b993d272f863aec26b559fbcb6a4105428034b184ab9e5a5428063684ea" "$JAKH_FORM_TOOLS/deploy/release/update_public_search_icons.py" \
       "9cb6a876d00a3ec91550dcf2f8da815f1729a77ed066e30cc2141a180094f0b3" "$JAKH_FORM_TOOLS/deploy/release/update_public_table_visibility.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
