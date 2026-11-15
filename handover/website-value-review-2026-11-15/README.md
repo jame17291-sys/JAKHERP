@@ -44,7 +44,7 @@ is prepared in source, not live**: see [the R14 release handover](../website-r14
 
 | # | Item | R14 |
 |---|---|---|
-| 1 | Replace the October test-data screenshots | **Not done.** Needs the owner signed in to the demo with the browser pane visible; the new Portals and Data Centre pages use earlier genuine demo captures |
+| 1 | Replace the October test-data screenshots | Done: 16 English/Arabic captures from the live demo (800 px wide; consultant portal still the earlier capture) |
 | 2 | Remove AI review and Payroll Officer claims | Done (EN/AR); 28 ready-to-use job titles |
 | 3 | About wording | Done: "We are choosing our first contracting teams." |
 | 4 | UAE-first positioning | Done: titles, hero, About and regional page; Saudi requirements scoped per project |

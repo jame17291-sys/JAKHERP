@@ -5,10 +5,10 @@ Website R14 makes jakh.net follow the live R34 ERP. It applies the owner's decis
 new pages, UAE-first positioning and the suggested wording. **Nothing is deployed.** The live
 site stays website R13 until the owner runs the steps below. The ERP is not touched.
 
-Reviewed release commit: **`cfc888ff4b90598fdf31500009f544c347b835a7`** (branch
+Reviewed release commit: **`e8d4c388736736bfac486d7f7b19cb8ce7f8f87c`** (branch
 `work/demo-readiness-2026-11-14`). Identity: `jakh-website-20261115-r14`, folder
 `website-20261115-r14`, manifest `deploy/release/website-r14.json` (152 files, 68 pages,
-138 redirects, route map sha256 `722e1852…763c`).
+138 redirects, route map sha256 `2a081a55…ce9c`).
 
 ## What changes on jakh.net
 
@@ -40,11 +40,19 @@ Reviewed release commit: **`cfc888ff4b90598fdf31500009f544c347b835a7`** (branch
 - **Retained**: the live R13 main JS/CSS and vendor chunk (with gzip sidecars) in
   `website/public/assets` and `website/deploy/retained-assets.json`.
 
-Not in R14: fresh R34 screenshots of the workflows (the October test-data images remain on
-the workflow pages and tour; Portals and Data Centre use earlier genuine demo captures from
-`handover/demo-report-coverage-2026-11-14` and `handover/browser-review-r29-2026-11-14`), a
-video, new guides, the founder's name/photo, the AI-crawler decision and the Arabic sentence on
-the ERP sign-in page (ERP side).
+- **Screenshots**: the October test-data images are replaced by read-only captures from the
+  live demo (owner signed in, 15 November 2026, during R36): estimate, sales order, interim
+  certificate, material installation, project control, portfolio health, quality & HSE actions,
+  Implementation & Data Centre and Report Builder, with Arabic RTL twins for seven
+  (`src/screens.js`). The browser tool returns at most 800 px wide, so the images are 800 px
+  (desktop layout captured at 1000–1150 px). The demo interface was switched to Arabic for the
+  Arabic captures and back to English afterwards; no record was created or changed. No built page
+  references the old images; they stay only as retained assets. The consultant portal image is
+  still the earlier genuine capture from `handover/demo-report-coverage-2026-11-14`.
+
+Not in R14: a video, new guides, an English consultant-portal capture, the AI-crawler decision,
+the English "CONSTRUCTION DASHBOARDS" label on the Arabic dashboard and the Arabic sentence on the
+ERP sign-in page (both ERP side). The founder stays anonymous by the owner's decision.
 
 ## Verification (local, 15 November 2026)
 
@@ -72,7 +80,7 @@ still signed in to the VM from another release, type `exit` first.
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  JAKH_WEB_REF=cfc888ff4b90598fdf31500009f544c347b835a7
+  JAKH_WEB_REF=e8d4c388736736bfac486d7f7b19cb8ce7f8f87c
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
   JAKH_WEB="$HOME/jakh-website-r14-checkout"
   git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14
@@ -102,7 +110,7 @@ You enter the SSH passphrase yourself. If the folder already exists, stop and as
 [ "$(hostname)" = instance-20261015-185136 ] && R="$HOME/.jakh-releases/website-20261115-r14/source/deploy/release/website_release_r14.py" && test -f "$R" && git -C "$HOME/.jakh-releases/website-20261115-r14/source" log --oneline -1 && sudo python3 -B "$R" facts && sudo python3 -B "$R" build
 ```
 
-The first line printed must be `cfc888f Website R14: describe AI connections…`. `build` makes the new image
+The first line printed must be `e8d4c38 Website R14: replace the October test-data screenshots…`. `build` makes the new image
 FROM the live website image, runs it without a network and requests every page, the retained
 assets and the headers. Paste the result.
 
@@ -125,6 +133,5 @@ Sign in / OPS / DEMO links. Then record the live identity in `deploy/CURRENT-REL
 
 ## Next
 
-Fresh EN/AR screenshots from the R34 demo (estimate, certificate, materials, cost report,
-portal, Data Centre, quality) need the owner signed in to demo.jakh.net with the in-app browser
-pane visible and wide; they would ship as a small follow-up website release.
+Publish R14 with the steps above. Later screenshot refreshes need the owner signed in to
+demo.jakh.net with the in-app browser pane visible; a hidden pane renders JAKH blank.
