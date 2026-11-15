@@ -176,6 +176,23 @@ class WebsiteRelease(unittest.TestCase):
                          release.security_headers(release.DOWNLOAD_POLICY))
 
     @unittest.skipUnless(shutil.which('node'), 'Node runs the rehearsal script inside the website image')
+    def test_the_rehearsal_fetches_every_path_the_site_checks_read(self):
+        assets = ['/assets/index-old.css', '/assets/index-old.js']
+        for name in ('website-r13.json', 'website-r14.json'):
+            with self.subTest(manifest=name):
+                manifest = json.loads((ROOT / 'deploy/release' / name).read_text())
+                fetched = release.checked_paths(manifest, assets)
+                self.assertEqual(len(fetched), len(set(fetched)))
+                read = []
+
+                def get(path):
+                    read.append(path)
+                    return 200, ''
+                release.site_checks(get, manifest, assets)
+                self.assertEqual(sorted(set(read) - set(fetched)), [], 'read but never fetched')
+        r14 = json.loads((ROOT / 'deploy/release/website-r14.json').read_text())
+        self.assertIn('/ar/?r14=ai', release.checked_paths(r14, assets))
+
     def test_the_rehearsal_script_returns_pages_and_header_pairs(self):
         import http.server
         import threading
