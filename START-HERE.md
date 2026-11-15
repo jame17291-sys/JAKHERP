@@ -34,7 +34,8 @@ renders, previous container kept stopped. Do not rerun it; a second run only che
 [the R40 handover](handover/brand-grants-r40-2026-11-15/README.md) (owner steps in Google Cloud Shell:
 read-only check, R40, read-only checks). Release commit `af071fa7c3c1ce9efe5b80fb658f437bed8aafc9`,
 branch `work/r40-brand-grants-2026-11-15`; accepts only the R39 `14d71b0` (image and receipt adopted from
-the running app and compared exactly). Owner decisions: **no "Odoo" in what people see** (every
+the running app and compared exactly). **R40 must be re-chained on the R39 retry `a4aac1d` (and R39's
+version pins rewritten for R40's bumps) before it can run; do not run R40 as committed.** Owner decisions: **no "Odoo" in what people see** (every
 translated web-client text in every bundle, field labels/help, error messages, native data, emails,
 guest pages, kiosk, upsells; licence names and notices kept; the remaining few are listed), the
 **warehouses named after the old companies** take the Sandstone names (names only, codes and document
@@ -44,8 +45,10 @@ before 12 February 2027.** 465 of 470 image layers: **the next release must be a
 
 **R39 prepared (15 November 2026), not deployed — the next owner release, after live R38:**
 read [the R39 handover](handover/speed-names-r39-2026-11-15/README.md) (owner steps in Google
-Cloud Shell: read-only check, R39, then the PDF helper rerun, then read-only checks). Release commit
-`14d71b0bb8989cf263cb27b2e0ad02b02517c32a`, branch `work/r39-speed-names-2026-11-15`; accepts only
+Cloud Shell: read-only check, optional archive-first cleanup of stopped runs, R39, then the PDF helper
+rerun, then read-only checks). Release commit **`a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0`** (retry: run 1 of `14d71b0`
+stopped safely in its rehearsal on R38's inherited `jakh_ai` version pin; live R38 unchanged), branch
+`work/r39-speed-names-2026-11-15`; accepts only
 the exact R38 (`37d2e7b`, image `e928ad9f…`, receipt `public-r38-live-69bfccb5b8a1`). It ships the
 speed review below, the AI review panel's Arabic labels (`jakh_ai 20.0.1.4.2`) and the PDF service's
 process-group cleanup, and gives the demo companies their permanent names: "JAKH Contracting LLC" →

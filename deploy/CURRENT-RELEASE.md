@@ -1,3 +1,15 @@
+# 15 November 2026 — R39 run 1 stopped safely; retry `a4aac1d` prepared (not deployed)
+
+Owner run of `14d71b0` (unit `jakh-speed-names-20261115T181902`, folder `public-r39-live-a77275e9ff5b`)
+stopped in the rehearsal on the private copy: R38's inherited acceptance pinned `jakh_ai 20.0.1.4.1`, R39
+installs `20.0.1.4.2`. `rolled_back` true, `database_changed` and `original_stopped` false; live R38
+unchanged; 3.2G free afterwards. Retry commit `a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0` (same branch): the inherited pin follows
+R39's version and `configure()` refuses any stale addon version in the composed acceptance; runtime files
+unchanged. New optional owner step `run_failed_attempt_cleanup.sh` (unit `jakh-attempt-cleanup-<UTC>`):
+archive-first retirement of the copies of the two failed R38 runs and R39 run 1. R40 (`af071fa`) still
+names `14d71b0` and must be re-chained before it runs.
+[R39 handover](../handover/speed-names-r39-2026-11-15/README.md).
+
 # 15 November 2026 — R40 prepared (not deployed)
 
 Release commit `af071fa7c3c1ce9efe5b80fb658f437bed8aafc9` (branch `work/r40-brand-grants-2026-11-15`, merged

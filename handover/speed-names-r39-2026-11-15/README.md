@@ -1,15 +1,85 @@
 # R39 — speed review, Arabic AI labels, PDF service code, permanent demo company names — 15 November 2026
 
-**Prepared, not deployed. Nothing changed on the live demo.** R39 is the next guarded owner-run
-release of demo.jakh.net, chained on the exact live R38. The owner runs it from Google Cloud Shell.
+**Prepared, not deployed. Run 1 stopped safely in its rehearsal; live R38 unchanged.** R39 is the next
+guarded owner-run release of demo.jakh.net, chained on the exact live R38. The owner runs it from
+Google Cloud Shell.
 
-- Release commit `14d71b0bb8989cf263cb27b2e0ad02b02517c32a`, branch `work/r39-speed-names-2026-11-15`,
-  merged into `work/demo-readiness-2026-11-14`.
+- Release commit **`a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0`** (retry; first prepared as `14d71b0`), branch
+  `work/r39-speed-names-2026-11-15`, merged into `work/demo-readiness-2026-11-14`. See "Run 1 stopped"
+  below.
 - Parent (live since 12:09 UTC): R38 `37d2e7b`, app `jakh-demo-r38-live`, release
   `jakh-demo-20261115-r38`, image `sha256:e928ad9f2857c8296ddbf58215a64288055632b61823e4f47b726646675b1591`,
   receipt folder `public-r38-live-69bfccb5b8a1`. R39 refuses anything else. R38 stays the rollback parent.
 - New app `jakh-demo-r39-live`, release `jakh-demo-20261115-r39`, receipt folder `public-r39-live-<id>`,
   service unit `jakh-speed-names-<UTC time>`.
+
+## Run 1 stopped (15 November, 18:19–18:35 UTC): use release commit `a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0` now
+
+The first owner run (unit `jakh-speed-names-20261115T181902`, folder `public-r39-live-a77275e9ff5b`)
+stopped **in the rehearsal on the private copy**: `public_stop_started` false, `rolled_back` true,
+`database_changed` false, `original_stopped` false. Live R38 was never stopped or changed; afterwards
+`jakh-demo-r38-live` was up, no JAKH job active, 3.2G free (4.3G before the run).
+
+- **Cause:** after R31's replay, the inherited R32–R37 acceptance passed, then R38's inherited check
+  stopped with `AssertionError: jakh_ai 20.0.1.4.1 not installed`. R38 pinned the `jakh_ai` version it
+  installed; R39 installs `20.0.1.4.2`. R39's local evidence had run only R39's own check natively, not
+  the chained R38 check against R39's versions. R39's names step and everything after it did not run.
+- **Fix (`a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0`, same branch `work/r39-speed-names-2026-11-15`, parent `14d71b0`):** R39 rewrites
+  the inherited pin to its own `jakh_ai` version, and `configure()` now refuses any addon version written
+  in the composed acceptance that is not one R39 installs. This was the only stale pin: every other
+  version written in the R31–R38 chain was checked. No addon, view, data, migration or other gate changed;
+  the 17 runtime files are byte-identical to `14d71b0`.
+- **New evidence:** a test runs every module-version statement of the full composed acceptance against
+  R39's versions, and reproduces the hosted failure on the unfixed composition. Natively, on a new
+  synthetic database with this tree, **R38's inherited AI check followed by R39's own check ran as
+  composed and passed** (`jakh_ai 20.0.1.4.2`, checks-only mode, Arabic text; Reports hub 78 entries
+  in 25 queries, 88 Arabic AI labels, PDF reaper present).
+- **Disk:** R39 needs 3 GiB free to start (it had 3.2G). New optional **step 1b** retires the copies
+  left by the three stopped runs (the two R38 failures and R39 run 1), archive-first, before step 2.
+  Step 2 below now uses `a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0`; steps 3 and 4 are unchanged.
+
+### Step 1b — retire the copies of the three stopped runs (about 10 minutes, optional)
+
+Run it when step 1 shows less than **3.5G** free. It removes only the large copies inside
+`public-r38-live-4baba456fd38`, `public-r38-live-1c1f1c183299` and `public-r39-live-a77275e9ff5b`
+(the rehearsal copy `sandbox`, the matched pre-rehearsal copy `preflight-before` and, for the R38 run
+that had reached the cutover and was rolled back, its superseded checkpoint `before`). Before removing
+anything it checks:
+
+- each folder's recorded identity: commit, release, parent, not committed, rolled back;
+- live R38 is running on `e928ad9f…`;
+- the stopped R37 rollback container matches R38's recorded parent image;
+- R38's passed folder `public-r38-live-69bfccb5b8a1` still has its R37 rollback checkpoint;
+- no container uses any copy.
+
+Then it archives every copy to the backup bucket (`release-recovery/<folder>/retired-attempt/`) and
+reads each one back. It checks everything again and only then removes the copies.
+
+It never touches:
+
+- the running R38;
+- the R37 rollback, R38's passed folder, golden copies and backups;
+- volumes, images, or any other folder.
+
+State, receipts and logs stay in each folder. It holds the nightly-reset lock, so it cannot run beside
+the reset or a release.
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && (
+  set -euo pipefail
+  JAKH_FIX_REF=a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0
+  JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
+  git -C "$JAKH_SOURCE" fetch origin work/r39-speed-names-2026-11-15
+  git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_FIX_REF" FETCH_HEAD
+  git -C "$JAKH_SOURCE" show "$JAKH_FIX_REF:deploy/release/run_failed_attempt_cleanup.sh" | bash -s -- "$JAKH_FIX_REF"
+)
+```
+
+It prints `Free space before:` (a `df` line), `Failed-attempt cleanup service: jakh-attempt-cleanup-<UTC
+time>` and one `archive and read back <folder>/<copy>` line per copy. A **good result** ends with exit 0, a
+JSON block with `"all_cloud_readbacks_verified": true`, the `removed_copies` list (up to 7) and `free_after`,
+then `Free space after:`. If it stops, it prints `FAILED ATTEMPT CLEANUP STOPPED: <reason>`. When it
+stops before the removal starts (any check or upload), nothing has been removed. Paste the last lines.
 
 ## What R39 changes
 
@@ -102,16 +172,15 @@ Contracting LLC"); no active JAKH job; at least **3.5G** in the "Avail" column.
 - R39 itself requires 3 GiB free when it starts (inherited guard). Recorded per-release sizes (cloud copy
   of R3x releases: image export about 0.47 GB, database about 0.25 GB, files about 0.15 GB) suggest
   about 2–2.5 GB used during the run and about 1 GB kept afterwards; these are estimates, not a VM
-  measurement. 4.4 GB was free at 16:01 UTC. If less than 3.5G is free, ask for the archive-first
-  retirement of the two failed R38 folders (`public-r38-live-4baba456fd38`,
-  `public-r38-live-1c1f1c183299`) first; it is not part of R39.
+  measurement. 4.4 GB was free at 16:01 UTC, 3.2G after run 1. If less than 3.5G is free, run
+  **step 1b** (in "Run 1 stopped" above) first.
 
 ### Step 2 — R39 (about 30 minutes)
 
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  JAKH_FIX_REF=14d71b0bb8989cf263cb27b2e0ad02b02517c32a
+  JAKH_FIX_REF=a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
   git -C "$JAKH_SOURCE" fetch origin work/r39-speed-names-2026-11-15
   git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_FIX_REF" FETCH_HEAD
@@ -231,9 +300,17 @@ Details and hashes: `verification.json`.
   updater.
 - The synthetic cluster and both temporary worktrees were removed afterwards.
 
+- **Retry `a4aac1d`:** portable **1,025 OK, 2 skipped** (adds the composed-acceptance version test and nine
+  cleanup tests); the speed/names and cleanup release tests pass against the committed bytes. Native, on a
+  new synthetic cluster (`JAKH-ERP/wt-r39b`, port 18781, full runtime): R38's inherited AI check and R39's
+  check run in sequence exactly as composed (only the image path `/opt/jakh-runtime/addons` and the
+  canonical package name are mapped to the local engine and tree), with every top-level import of the
+  R31–R37 part: passed. The R31–R37 parts themselves passed on the hosted copy in run 1.
+
 ## Not claimed
 
-No hosted rehearsal, no live run, no browser check of R39. The speed figures are local query counts,
+No passed hosted rehearsal (run 1 stopped at the inherited pin, before R39's names step), no live run, no
+browser check of R39. The cleanup command has not run on the VM; its time estimate is a guess. The speed figures are local query counts,
 not page-load or capacity measurements. The VM disk need is an estimate. The live retained company id
 and name pinned in R38's facts were not observed by this session (the step 1 check and R39's own
 precheck show it).
