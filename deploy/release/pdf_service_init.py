@@ -8,7 +8,8 @@ releases overlay the ERP image but never recreate this container, so it still ru
 
 This recreates it, same name, from the image of the running jakh-demo-r<N>-live app, with
 release.pdf_run_args: exactly the settings release.py start_pdf gives, which now include
---init, so docker-init is PID 1 and reaps them. Runs as root, only through
+--init, so docker-init is PID 1 and reaps them. The running container's json-file rotation
+(--log-opt; publish_public_r19.py added max-size=10m, max-file=3) is kept as it is. Runs as root, only through
 run_pdf_service_init.sh (systemd-run unit jakh-pdf-init-<UTC time>).
 
 Before changing anything it refuses (exit 2) while another jakh-* service unit is active,
@@ -57,6 +58,9 @@ DEMO_HOST = 'demo.jakh.net'
 RESET_WINDOW = (datetime.time(21, 50), datetime.time(22, 40))
 KEPT = PDF + '-before-init-'
 PROBE = 'jakh-pdf-init-probe'
+# publish_public_r19.py started jakh-pdf-r19 with release.PDF_HARDENING plus --log-opt max-size=10m
+# --log-opt max-file=3. Only json-file rotation options are kept; anything else is refused.
+LOG_ROTATION = frozenset({'max-size', 'max-file', 'compress'})
 # Filled in by the daemon, or (Init) the one intended change; every other HostConfig key must match.
 NOT_SETTINGS = frozenset({'Init', 'ConsoleSize', 'MaskedPaths', 'ReadonlyPaths'})
 ROUNDS = 3
@@ -278,8 +282,28 @@ def size(value):
     return int(value[:-1]) * units[value[-1].lower()] if value[-1].lower() in units else int(value)
 
 
-def recipe(token, apparmor, seccomp_digest):
-    """What release.pdf_run_args sets (but --init), in the settings() form."""
+def log_rotation(old_settings):
+    """The running container's json-file rotation options, to be kept (values are sizes and counts)."""
+    log = (old_settings.get('host') or {}).get('LogConfig') or {}
+    options = log.get('Config') or {}
+    unknown = sorted(set(options) - LOG_ROTATION)
+    if unknown:
+        raise Refused('%s has log options this helper does not keep: %s' % (PDF, ', '.join(unknown)))
+    if not all(isinstance(value, str) and re.fullmatch(r'[0-9A-Za-z.]{1,16}', value) for value in options.values()):
+        raise Refused('%s has a log option value this helper does not keep' % PDF)
+    return dict(options)
+
+
+def with_log_options(run_args, options):
+    """release.pdf_run_args plus --log-opt for each kept option, right after --log-driver."""
+    args = list(run_args)
+    at = args.index('--log-driver') + 2
+    args[at:at] = [item for key in sorted(options) for item in ('--log-opt', '%s=%s' % (key, options[key]))]
+    return args
+
+
+def recipe(token, apparmor, seccomp_digest, log_options=None):
+    """What release.pdf_run_args sets (but --init), plus the kept log rotation, in the settings() form."""
     host = {'NetworkMode': PDF_NET, 'Binds': ['%s:%s:ro' % (token, TOKEN_IN_CONTAINER)], 'RestartPolicy': {'Name': 'unless-stopped'},
             'SecurityOpt': ['seccomp=sha256:' + seccomp_digest] + list(apparmor)}
     user, flags = None, iter(R.PDF_HARDENING)
@@ -304,7 +328,7 @@ def recipe(token, apparmor, seccomp_digest):
         elif flag == '--shm-size':
             host['ShmSize'] = size(value)
         elif flag == '--log-driver':
-            host['LogConfig'] = {'Type': value}
+            host['LogConfig'] = {'Type': value, **({'Config': dict(log_options)} if log_options else {})}
         else:
             raise Refused('release.PDF_HARDENING has a flag this helper does not know: ' + flag)
     host['SecurityOpt'] = sorted(host['SecurityOpt'])
@@ -439,7 +463,9 @@ def preflight(args, result):
         raise Refused('The reviewed Chromium seccomp profile is missing or changed')
     security = R.pdf_security(R.user_namespaces())
     apparmor = [value for flag, value in zip(security[::2], security[1::2]) if flag == '--security-opt']
-    gaps = recipe_gaps(old_settings, recipe(token, apparmor, canonical_digest(SECCOMP.read_text())))
+    log_options = log_rotation(old_settings)
+    result['log_options'] = log_options
+    gaps = recipe_gaps(old_settings, recipe(token, apparmor, canonical_digest(SECCOMP.read_text()), log_options))
     if gaps:
         raise Refused('%s is not the reviewed PDF container (release.py start_pdf): %s' % (PDF, ', '.join(gaps)))
     try:
@@ -451,7 +477,7 @@ def preflight(args, result):
     result['service_files_in_app_image'] = exec_json(app_name, SERVICE_FILES)
     if not sign_in_answers():
         raise Refused('The demo sign-in page does not answer through the gateway; fix that first')
-    return app, old, old_image, old_settings, token, security
+    return app, old, old_image, old_settings, token, security, log_options
 
 
 def main(argv=None):
@@ -468,7 +494,7 @@ def main(argv=None):
               'pdf': PDF, 'passed': False, 'changed': False}
     try:
         try:
-            app, old, old_image, old_settings, token, security = preflight(args, result)
+            app, old, old_image, old_settings, token, security, log_options = preflight(args, result)
             if old['HostConfig'].get('Init') is True and old['Image'] == app['Image']:
                 result['already_in_place'] = True
             else:
@@ -476,8 +502,8 @@ def main(argv=None):
                 if inspect(kept) or inspect(PROBE):
                     raise Refused('%s or %s already exists; look at it before running this again' % (kept, PROBE))
                 image = image_config(app['Image'])
-                run_args = R.pdf_run_args(PDF, app['Image'], PDF_NET, token, security, SECCOMP,
-                                          old['HostConfig']['RestartPolicy']['Name'])
+                run_args = with_log_options(R.pdf_run_args(PDF, app['Image'], PDF_NET, token, security, SECCOMP,
+                                                           old['HostConfig']['RestartPolicy']['Name']), log_options)
                 phase('probe: create (never start) a container with the new arguments and compare its settings')
                 try:
                     R.run(*create_args(run_args, PROBE))

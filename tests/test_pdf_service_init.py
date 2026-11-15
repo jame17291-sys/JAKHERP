@@ -31,6 +31,9 @@ APP = 'jakh-demo-r37-live'
 APPARMOR = ['--security-opt', 'apparmor=jakh-pdf']
 MUTATING = ('run', 'create', 'update', 'stop', 'rename', 'start', 'rm', 'network', 'kill')
 NOON = datetime.datetime(2026, 11, 15, 12, 0, tzinfo=datetime.timezone.utc)
+# publish_public_r19.py added these to release.PDF_HARDENING when it started jakh-pdf-r19.
+R19_LOG_OPTS = ['--log-opt', 'max-size=10m', '--log-opt', 'max-file=3']
+R19_ROTATION = {'max-size': '10m', 'max-file': '3'}
 # Once committed, the transport is checked against the commit that last changed the helper.
 SOURCE = subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', HELPER, SCRIPT], cwd=ROOT, text=True).strip()
 if SOURCE and subprocess.run(['git', 'diff', '--quiet', SOURCE, '--', HELPER, SCRIPT, 'deploy/release/release.py'], cwd=ROOT).returncode:
@@ -143,7 +146,10 @@ class FakeHost:
             elif flag == '--shm-size':
                 host['ShmSize'] = size(next(values))
             elif flag == '--log-driver':
-                host['LogConfig'] = {'Type': next(values), 'Config': {}}
+                host['LogConfig'] = {'Type': next(values), 'Config': dict(host['LogConfig']['Config'])}
+            elif flag == '--log-opt':
+                key, value = next(values).split('=', 1)
+                host['LogConfig']['Config'][key] = value
             elif flag == '--restart':
                 host['RestartPolicy'] = {'Name': next(values), 'MaximumRetryCount': 0}
             elif flag == '--network':
@@ -235,7 +241,9 @@ class PdfServiceInit(unittest.TestCase):
             path.chmod(0o400)
         self.results = releases
         old = R.pdf_run_args(helper.PDF, OLD_IMAGE, 'jakh-pdf-net', str(self.pdf_token), APPARMOR, helper.SECCOMP)
-        old.remove('--init')  # as R19's start_pdf made it
+        old.remove('--init')  # as R19's start_pdf made it, with publish_public_r19.py's log rotation
+        at = old.index('--log-driver') + 2
+        old[at:at] = R19_LOG_OPTS
         self.host.add(old)
         self.host.add(['docker', 'run', '-d', '--name', APP, '--network', 'deploy_private', '--network-alias', 'app',
                        '-v', '%s:/run/control/pdf-token:ro' % self.app_token, '--entrypoint', 'python', APP_IMAGE, '-m', 'jakh_erp'],
@@ -269,8 +277,11 @@ class PdfServiceInit(unittest.TestCase):
         self.assertEqual(run[run.index('--name') + 1:run.index('--name') + 3], [helper.PDF, '--init'])
         for flag in R.PDF_HARDENING + APPARMOR + ['%s:/run/control/pdf-token:ro' % self.pdf_token, '--network-alias', 'pdf', APP_IMAGE]:
             self.assertIn(flag, run)
+        self.assertEqual(run[run.index('json-file') + 1:run.index('json-file') + 5], ['--log-opt', 'max-file=3', '--log-opt', 'max-size=10m'])
         new, previous = self.host.containers[helper.PDF], self.host.containers[kept]
         self.assertEqual((new['Image'], new['HostConfig']['Init'], new['State']['Running']), (APP_IMAGE, True, True))
+        self.assertEqual(new['HostConfig']['LogConfig'], {'Type': 'json-file', 'Config': R19_ROTATION}, 'R19 log rotation is kept')
+        self.assertEqual(result['log_options'], R19_ROTATION)
         self.assertEqual((previous['Id'], previous['State']['Running'], previous['HostConfig']['RestartPolicy']['Name']), (self.old_id, False, 'no'))
         self.assertNotIn(helper.PROBE, self.host.containers)
         self.assertEqual(result['previous']['zombies'], 37)
@@ -316,6 +327,9 @@ class PdfServiceInit(unittest.TestCase):
             'two live apps': lambda: self.host.add(['docker', 'run', '-d', '--name', 'jakh-demo-r38-live', '--network', 'deploy_private',
                                                     '--network-alias', 'app', '--entrypoint', 'python', APP_IMAGE]),
             'not the reviewed container': lambda: self.host.containers[helper.PDF]['HostConfig'].update(PidsLimit=None),
+            'another log driver': lambda: self.host.containers[helper.PDF]['HostConfig']['LogConfig'].update(Type='local'),
+            'a log option not kept': lambda: self.host.containers[helper.PDF]['HostConfig']['LogConfig']['Config'].update(tag='{{.Name}}'),
+            'an odd log option value': lambda: self.host.containers[helper.PDF]['HostConfig']['LogConfig']['Config'].update({'max-size': '10m; x'}),
             'another token': lambda: (self.app_token.chmod(0o600), self.app_token.write_text('other-' + 'y' * 40), self.app_token.chmod(0o400)),
             'token readable by others': lambda: self.pdf_token.chmod(0o444),
             'not running': lambda: self.host.containers[helper.PDF]['State'].update(Running=False),
@@ -331,6 +345,27 @@ class PdfServiceInit(unittest.TestCase):
                 self.assertTrue(result['refused'])
                 self.assertEqual(self.host.mutations(), [], 'refused before anything was created or stopped')
                 self.assertEqual(self.host.containers[helper.PDF]['Id'], self.old_id)
+
+    def test_a_container_without_log_rotation_is_recreated_without_it(self):
+        """As release.py start_pdf alone makes it (no publish_public_r19.py --log-opt)."""
+        self.host.containers[helper.PDF]['HostConfig']['LogConfig']['Config'] = {}
+        code, result = self.main()
+        self.assertEqual(code, 0, result)
+        self.assertEqual(result['log_options'], {})
+        self.assertNotIn('--log-opt', self.host.mutations()[-1])
+        self.assertEqual(self.host.containers[helper.PDF]['HostConfig']['LogConfig'], {'Type': 'json-file', 'Config': {}})
+
+    def test_the_15_november_refusal_is_now_accepted(self):
+        """The first owner plan (13:46 UTC) refused jakh-pdf-r19 on HostConfig.LogConfig alone."""
+        old = self.host.containers[helper.PDF]
+        settings = helper.settings(old, self.host.images[OLD_IMAGE])
+        without = helper.recipe(str(self.pdf_token), ['apparmor=jakh-pdf'], helper.canonical_digest(helper.SECCOMP.read_text()))
+        self.assertEqual(helper.recipe_gaps(settings, without), ['HostConfig.LogConfig'])
+        kept = helper.recipe(str(self.pdf_token), ['apparmor=jakh-pdf'], helper.canonical_digest(helper.SECCOMP.read_text()),
+                             helper.log_rotation(settings))
+        self.assertEqual(helper.recipe_gaps(settings, kept), [])
+        code, result = self.main('--plan')
+        self.assertEqual((code, result['passed'], result['probe']), (0, True, 'identical settings except --init'), result)
 
     def test_named_gaps_and_the_probe_refuse_a_change_beyond_init(self):
         self.host.containers[helper.PDF]['HostConfig']['PidsLimit'] = None
