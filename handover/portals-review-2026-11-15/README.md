@@ -7,7 +7,7 @@ subcontractor** portals of `jakh_portal`, in English and Arabic, locally and on 
 **Outcome.** Access isolation, grants, revocation, the supplier and consultant workflows and
 Arabic RTL behave as designed. Six defects were found and fixed in source with native tests
 (portal 20.0.3.0.3) and prepared as the guarded owner-run **R37**, which runs after R35 and R36
-(see "Release"). **Nothing is deployed.** On the live demo, one View-as persona (Subcontractor)
+(see "Release"; **on hold until R36 is re-targeted onto the re-cut R35**). **Nothing is deployed.** On the live demo, one View-as persona (Subcontractor)
 and the consultant registers have nothing to show; both need an owner decision, listed below.
 No live data, grant, message or approval was changed.
 
@@ -146,6 +146,14 @@ These are synthetic engineering checks, not hosted visual acceptance, penetratio
 Finance UAT.
 
 ## Release (R37, prepared, not deployed)
+
+**On hold (15 November 2026, later the same day): do not run this R37 command yet.** The
+owner's R35 run from `3ec454b` stopped at the image build (live R34 has 453 image layers, near
+the mount limit); nothing live changed. R35 was re-cut as `b3e8bd03e3bfa35414591414588dafa4b0d7f56b`
+on branch `work/r35-compact-build-2026-11-15`, not yet merged here. R36 accepts only the old R35
+and R37 pins the old R35/R36 updater bytes, so after that branch is merged, R36 must be
+re-targeted first and then R37 regenerated on the new R36 (same seven portal files, same
+version). Until then the guards refuse: R37 cannot adopt an R36 that does not exist.
 
 R37 changes only `jakh_portal` controllers, templates, stylesheet, Arabic strings and version
 (`jakh_portal 20.0.3.0.3`) — no models, access rules, migrations, grants or data. It follows the

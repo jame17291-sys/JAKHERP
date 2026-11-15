@@ -172,5 +172,6 @@
     "Live Subcontractor persona page",
     "Independent security testing and Finance UAT"
   ],
-  "publish_check_on_clean_checkout_of_exact_index": true
+  "publish_check_on_clean_checkout_of_exact_index": true,
+  "status": "on hold: R35 re-cut as b3e8bd03e3bfa35414591414588dafa4b0d7f56b (branch work/r35-compact-build-2026-11-15, not merged); re-target R36, then regenerate R37 before offering the owner command"
 }

@@ -45,8 +45,9 @@ Info and author attribution stay (`jakh_branding 20.0.1.20.0`). Release commit
 `cdb9e2e5981384c7accadc0d1da4eb9523b168c4`; read [the R36 handover](handover/apps-cleanup-r36-2026-11-15/README.md).
 It accepts only exact R35 (source `3ec454b`) and refuses to run on R34.
 
-**R37 consultant and supplier portal corrections are prepared on R36, not deployed — run
-R35, then R36, then R37:** a viewer-level subcontractor contact can no longer submit payment
+**R37 consultant and supplier portal corrections are prepared on R36, not deployed — ON HOLD:
+R35 was re-cut (`b3e8bd0`, branch `work/r35-compact-build-2026-11-15`); re-target R36, then
+regenerate R37, before running anything after R35:** a viewer-level subcontractor contact can no longer submit payment
 applications, portal tables no longer break words letter by letter on a phone (seen on live in
 Arabic), the subcontract upload states the real file rules with its own error, and inspection
 decisions made in View as are marked (`jakh_portal 20.0.3.0.3`). Release commit
