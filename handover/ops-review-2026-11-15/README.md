@@ -13,7 +13,8 @@ Nothing was deployed by the agent; VM access stays owner-run from Google Cloud S
 - **Nine real defects fixed in source** (below), each with a regression test that
   fails on the old code. One is visible on the live site (a blocked Cloudflare script
   on every page); the most important are access-control and record-integrity issues
-  that would matter once real customers use the portal. **They are not live until the
+  that would matter once real customers use the portal. **(Live since 15 November 2026, 15:09 UTC:
+  `jakh-crm:5796928e1428` from `d870054`; see [live-result-summary.json](live-result-summary.json).)** **They were not live until the
   owner runs the update below.** Live OPS currently holds one marked test customer and
   no real portal customers (CURRENT-RELEASE, 23 Oct and 5 Nov), so nothing indicates
   the defects were exercised.

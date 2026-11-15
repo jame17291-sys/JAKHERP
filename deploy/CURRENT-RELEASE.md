@@ -1,3 +1,15 @@
+# 15 November 2026 — OPS user packs live; PDF service on --init
+
+Owner-run OPS update from `d8700541b06225de03e9e3928daaf9e5f0732f72` passed at 15:09 UTC: plan, update
+(backup `gs://jakh-erp-backups-312916931539/crm/daily/2026-11-15T150849Z/` first, offline candidate on a copy
+of it healthy, then `jakh-crm:5796928e1428` / `sha256:67e23293…` in place of `jakh-crm:7a651a90cca8` on the same
+volume; previous kept stopped as `jakh-crm-previous`), status healthy (schema 12, integrity ok, same records),
+backup `2026-11-15T150925Z` and its restore test (integrity ok, 0 foreign-key problems, JSON same records).
+ops.jakh.net serves `app.js?v=nUOekDNmER` with `no-store, no-transform`; Settings shows the four user packs.
+The 14:38 UTC first attempt stopped before any stage (SSH closed) and changed nothing.
+[OPS live result](../handover/ops-review-2026-11-15/live-result-summary.json). Website R14 is next.
+Earlier at 14:34 UTC `jakh-pdf-r19` moved to `--init` (see the R38 entry below).
+
 # 15 November 2026 — R38 live (AI review checks-only mode, switched off)
 
 Owner-run R38 completed from `37d2e7b520b16fbd819258d19304c846a02e683b` on its third run:

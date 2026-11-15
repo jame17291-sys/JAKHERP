@@ -1,5 +1,9 @@
 # Deploy the OPS review fixes — owner-run
 
+**Done: live since 15 November 2026, 15:09 UTC** (`jakh-crm:5796928e1428`, all five stages passed;
+[live-result-summary.json](live-result-summary.json)). **Do not run it again**; a rerun stops at the existing
+release folder.
+
 Reviewed source: `d8700541b06225de03e9e3928daaf9e5f0732f72` (branch
 `work/demo-readiness-2026-11-14`; it contains the fixes `6a3ba6b`, the recommended
 defaults `8b8e539` and the user-pack pricing `d870054`). Expected image tag: **`jakh-crm:5796928e1428`**. If an earlier

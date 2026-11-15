@@ -1,0 +1,140 @@
+{
+  "observed": "2026-11-15, owner-run Cloud Shell output pasted in chat; signed-out checks and a read-only Settings view from the Mac",
+  "result": "OPS user-pack update live; passed",
+  "source": "d8700541b06225de03e9e3928daaf9e5f0732f72",
+  "branch": "work/demo-readiness-2026-11-14",
+  "release_folder": "~/.jakh-releases/ops-update-d8700541b062",
+  "first_attempt": {
+    "at_utc": "2026-11-15T14:38:08Z",
+    "shipped_files": 2054,
+    "stopped": "second SSH session closed by the VM (port 22) before any crm_release.py stage ran",
+    "changed": false,
+    "evidence": "no new image, no new update/candidate-preflight receipt, live image unchanged",
+    "folder_renamed_to": "~/.jakh-releases/ops-update-d8700541b062-unused-1438 (unused copy; remove with the next cleanup)"
+  },
+  "stages": {
+    "plan": {
+      "crm_container": "running",
+      "gateway_now": "crm",
+      "image_from_this_checkout": "jakh-crm:5796928e1428",
+      "website_settings_present": true,
+      "subnet_used_by_others": []
+    },
+    "update": {
+      "at_utc": "2026-11-15T15:09:24Z",
+      "tag": "jakh-crm:5796928e1428",
+      "image": "sha256:67e23293d0d17b454c1a72493b3e65c6bf66040188cc5b8a48fdb79ac90229d3",
+      "from_image": "sha256:3b95c144cefdc832db1ef112745b6e476658df81b47f864a7daaf1b66eeb3dd7 (jakh-crm:7a651a90cca8)",
+      "backup_first": "gs://jakh-erp-backups-312916931539/crm/daily/2026-11-15T150849Z/",
+      "candidate_preflight": {
+        "scope": "offline candidate on a private copy of that backup; no live volume mounted",
+        "live_schema": 12,
+        "live_version": "3.1.0",
+        "node": "v24.22.0",
+        "changed_environment_keys": [],
+        "candidate_health": true,
+        "source_backup_unchanged": true,
+        "live_health_after": true,
+        "error_codes": []
+      },
+      "pdf_image": "sha256:90d92f9e8ce28d31668d080cfb0f38b3bf84332a0492d51e85c3a4755f1b9f87 (unchanged renderer)",
+      "previous_kept_stopped": "jakh-crm-previous (now the 7a651a90cca8 image; the older 25f1537e749f container it held was replaced)"
+    },
+    "status": {
+      "container": "healthy",
+      "integrity": "ok",
+      "schema": 12,
+      "users": 1,
+      "intake_key": true,
+      "gateway_on_network": true,
+      "pdf_renderer": "running",
+      "previous_container": true,
+      "timers": {
+        "jakh-crm-backup.timer": "active",
+        "jakh-crm-restore-test.timer": "active"
+      },
+      "records": {
+        "activities": 14,
+        "companies": 1,
+        "contacts": 1,
+        "enquiries": 6,
+        "legal_documents": 1,
+        "portal_users": 1,
+        "all_other_tables": 0
+      }
+    },
+    "backup": {
+      "at_utc": "2026-11-15T15:09:35Z",
+      "destination": "gs://jakh-erp-backups-312916931539/crm/daily/2026-11-15T150925Z/",
+      "bytes": {
+        "sqlite": 397312,
+        "json": 20135
+      },
+      "integrity": "ok",
+      "records": {
+        "activities": 14,
+        "companies": 1,
+        "contacts": 1,
+        "enquiries": 6,
+        "legal_documents": 1,
+        "portal_users": 1,
+        "all_other_tables": 0
+      }
+    },
+    "restore_test": {
+      "at_utc": "2026-11-15T15:09:40Z",
+      "bucket_copy": "2026-11-15T150925Z",
+      "integrity": "ok",
+      "foreign_key_problems": 0,
+      "file_contents_match": true,
+      "json": "restored, same records",
+      "schema": 12,
+      "schema_from": 12
+    }
+  },
+  "signed_out_checks": {
+    "at_utc": "2026-11-15 ~15:15 UTC",
+    "https://ops.jakh.net/": "200",
+    "cache_control": "no-store, no-transform",
+    "app_js": "app.js?v=nUOekDNmER",
+    "app_css": "app.css?v=WJSe4XmWtT",
+    "content_security_policy": "present (default-src 'none'; script-src 'self' ...)",
+    "browser_console": "no messages (no CSP error)",
+    "https://my.jakh.net/": "302",
+    "https://jakh.net/": "308",
+    "https://demo.jakh.net/web/login": "200"
+  },
+  "signed_in_view": {
+    "how": "in-app browser already signed in as the owner; Settings opened read-only, nothing saved",
+    "settings_user_packs": [
+      {
+        "pack": "Starter",
+        "users": "up to 10",
+        "per_user_usd": 12
+      },
+      {
+        "pack": "Team",
+        "users": 25,
+        "per_month_usd": 250,
+        "per_user_usd": 10
+      },
+      {
+        "pack": "Company",
+        "users": 100,
+        "per_month_usd": 800,
+        "per_user_usd": 8
+      },
+      {
+        "pack": "Group",
+        "users": 250,
+        "per_month_usd": 1500,
+        "per_user_usd": 6
+      }
+    ]
+  },
+  "not_checked": [
+    "opening or creating a quotation (live OPS has 0 quotations; none created)",
+    "my.jakh.net portal sign-in"
+  ],
+  "next": "website R14 (4db34ff) may now be published: OPS and the website quote the same packs"
+}

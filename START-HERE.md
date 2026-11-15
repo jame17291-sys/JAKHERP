@@ -12,6 +12,12 @@ previously empty report entries passed targeted live browser rechecks. Do not re
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
+**OPS user packs live (15 November 2026, 15:09 UTC):** owner-run OPS update from `d870054` passed all
+five stages (`jakh-crm:5796928e1428`, schema 12, same records, fresh backup restore-tested; previous
+image kept stopped as `jakh-crm-previous`). ops.jakh.net quotes the four user packs. Website R14
+(`4db34ff`, [handover](handover/website-r14-2026-11-15/README.md)) is next; until it is published, jakh.net
+still shows the flat USD 10. [OPS live result](handover/ops-review-2026-11-15/live-result-summary.json).
+
 **PDF service zombie leak (15 November 2026), fixed live at 14:34 UTC:** read
 [the PDF service handover](handover/pdf-service-zombies-2026-11-15/README.md). The live
 `jakh-pdf-r19` (no `--init`) leaked Chromium helpers as zombies until every governed PDF failed;
