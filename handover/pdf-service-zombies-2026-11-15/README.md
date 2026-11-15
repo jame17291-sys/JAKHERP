@@ -1,6 +1,10 @@
 # PDF service zombie leak — 15 November 2026
 
-**Fixed in source and prepared, not run. Nothing changed on the live demo.** The shared PDF
+**Applied live, 15 November 2026, 14:34 UTC: `jakh-pdf-r19` now runs with `--init` and passed
+every check** (owner-run helper `a9fcf59`, unit `jakh-pdf-init-20261115T143404`: PID 1
+`/sbin/docker-init`, zero zombies after three EN/AR check renders, token refusal, sign-in 200;
+the previous container is kept stopped as `jakh-pdf-r19-before-init-742517b423f2`). See
+[live-result-summary.json](live-result-summary.json). The shared PDF
 service leaked Chromium's helper processes as zombies until no browser could start, and every
 governed PDF failed. The source fix makes each render clean up after itself and makes the
 container reap what is left. A guarded owner-run helper moves the live container to `--init`
@@ -183,8 +187,10 @@ Then the change, the same block without `--plan` (last line):
 
 It prints `PDF service init unit: jakh-pdf-init-<UTC time>`, then the `phase:` lines. A
 **good result** ends with exit 0 and
-`PDF_INIT_JSON:{…,"changed":true,"checks":{"after_renders":{"zombies":0,…},"pid1":"/sbin/docker-init","refuses_without_token":true,"renders":{"ar":[~95000,…],"en":[~67000,…],…},"settings_identical_except_init":true,"sign_in_200":true,…},"current":{"image":"<the app's image>","init":true,…},"kept":"jakh-pdf-r19-before-init-<id>",…,"passed":true,…}`.
-The byte counts are about the sizes of the owner's 11:37 prints. Paste the last lines. If
+`PDF_INIT_JSON:{…,"changed":true,"checks":{"after_renders":{"zombies":0,…},"pid1":"/sbin/docker-init","refuses_without_token":true,"renders":{"ar":[~40000,…],"en":[~21000,…],…},"settings_identical_except_init":true,"sign_in_200":true,…},"current":{"image":"<the app's image>","init":true,…},"kept":"jakh-pdf-r19-before-init-<id>",…,"passed":true,…}`.
+The renders are one-page synthetic check pages, not business documents (the 14:34 run gave
+EN 21,504 and AR 40,661 bytes; an earlier version of this note wrongly expected the sizes of
+governed document prints). Paste the last lines. If
 Cloud Shell stops updating, check read-only over `gcloud compute ssh`:
 `systemctl list-units --all "jakh-pdf-init-*"` and `sudo journalctl -u "jakh-pdf-init-*" -n 40 -o cat`.
 

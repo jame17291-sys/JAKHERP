@@ -9,8 +9,9 @@ restores verified, timers active, website/OPS unchanged; R37 retained for rollba
 Earlier runs rolled back cleanly: the first at the speed guard (CPU contention), the second
 in rehearsal when the shared PDF service refused renders (161 zombie Chromium processes at
 its 256-task limit). The owner restarted `jakh-pdf-r19` at 11:37 UTC as a stopgap; the lasting
-fix (helper `a9fcf59`, [PDF handover](../handover/pdf-service-zombies-2026-11-15/README.md)) is
-prepared, not run. AI review stays off until the owner switches it on in Settings.
+fix (helper `a9fcf59`, [PDF handover](../handover/pdf-service-zombies-2026-11-15/README.md))
+passed live at 14:34 UTC: `jakh-pdf-r19` now runs the R38 image with `--init` (container
+`960430233c3a`), the previous one is kept stopped as `jakh-pdf-r19-before-init-742517b423f2`. AI review stays off until the owner switches it on in Settings.
 [R38 live result](../handover/ai-review-checks-only-2026-11-15/live-result-summary.json).
 **Do not rerun R38.** Image layers about 461 of the 470 budget.
 

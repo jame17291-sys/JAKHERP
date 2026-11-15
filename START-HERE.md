@@ -12,12 +12,14 @@ previously empty report entries passed targeted live browser rechecks. Do not re
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
-**PDF service zombie leak (15 November 2026), fixed in source, helper prepared, not run:** read
+**PDF service zombie leak (15 November 2026), fixed live at 14:34 UTC:** read
 [the PDF service handover](handover/pdf-service-zombies-2026-11-15/README.md). The live
 `jakh-pdf-r19` (no `--init`) leaked Chromium helpers as zombies until every governed PDF failed;
-the owner's 11:37 UTC restart is a stopgap. Owner-run `run_pdf_service_init.sh` (helper `a9fcf59`; the first plan from `478a8a6` refused on R19's log rotation, nothing changed)
-recreates it from the live app's image with `--init`, checks EN/AR prints, restores on failure.
-Run it (plan, then apply) before retrying R38; R38 itself is unchanged.
+the owner's 11:37 UTC restart was a stopgap. Owner-run `run_pdf_service_init.sh` (helper `a9fcf59`;
+the first plan from `478a8a6` refused on R19's log rotation, nothing changed) recreated it from
+the R38 image with `--init` at 14:34 UTC: PID 1 docker-init, zero zombies after EN/AR check
+renders, previous container kept stopped. Do not rerun it; a second run only checks. See
+[the live result](handover/pdf-service-zombies-2026-11-15/live-result-summary.json).
 
 **Speed, load and dead-code review (15 November 2026), source only, not deployed:** read
 [the performance review](handover/performance-review-2026-11-15/README.md). The Reports hub
@@ -44,7 +46,7 @@ Do not rerun R33. The next cleanup must use the revised progress/R33-aware tool.
 **R38 is live (15 November 2026, 12:09 UTC):** owner-run `37d2e7b` passed on its third run
 (receipt folder `public-r38-live-69bfccb5b8a1`, `jakh-demo-r38-live` up, R37 retained for
 rollback). AI review stays off until the owner switches it on in Settings. The PDF service
-leak fix (helper `a9fcf59`) is prepared and should run next; see
+leak fix (helper `a9fcf59`) passed live at 14:34 UTC; see
 [the R38 live result](handover/ai-review-checks-only-2026-11-15/live-result-summary.json).
 Do not rerun R38.
 

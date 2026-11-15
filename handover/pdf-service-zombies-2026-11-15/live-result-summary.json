@@ -1,0 +1,110 @@
+{
+  "observed": "2026-11-15, owner-run Cloud Shell output pasted in chat",
+  "result": "PDF service jakh-pdf-r19 recreated with --init; passed",
+  "helper_commit": "a9fcf597e55e4aea500d97e4d56c0eaca4378aaf",
+  "branch": "work/demo-readiness-2026-11-14",
+  "plan": {
+    "unit": "jakh-pdf-init-20261115T143315",
+    "started_utc": "2026-11-15T14:33:15+00:00",
+    "finished_utc": "2026-11-15T14:33:22+00:00",
+    "exit": 0,
+    "passed": true,
+    "changed": false,
+    "probe": "identical settings except --init"
+  },
+  "run": {
+    "unit": "jakh-pdf-init-20261115T143404",
+    "started_utc": "2026-11-15T14:34:04+00:00",
+    "finished_utc": "2026-11-15T14:34:39+00:00",
+    "service_runtime_s": 35.3,
+    "exit": 0,
+    "systemd": "Deactivated successfully",
+    "result_file": "~/.jakh-releases/pdf-init-20261115T143404Z/result.json"
+  },
+  "app": {
+    "name": "jakh-demo-r38-live",
+    "release": 38,
+    "image": "sha256:e928ad9f2857c8296ddbf58215a64288055632b61823e4f47b726646675b1591"
+  },
+  "previous": {
+    "id": "742517b423f2",
+    "image": "sha256:68a508aaa469b616a831fa574e37774cf968016e736a6dd9a039695a1461440a",
+    "started_utc": "2026-11-15T11:37:43Z (owner stopgap restart)",
+    "init": false,
+    "pid1": "/usr/local/bin/python",
+    "healthy": true,
+    "processes": 26,
+    "tasks": 26,
+    "zombies": 24,
+    "zombie_names": [
+      "chrome_crashpad",
+      "chromium"
+    ],
+    "kept_stopped_as": "jakh-pdf-r19-before-init-742517b423f2"
+  },
+  "current": {
+    "name": "jakh-pdf-r19",
+    "id": "960430233c3a",
+    "init": true,
+    "image": "sha256:e928ad9f2857c8296ddbf58215a64288055632b61823e4f47b726646675b1591",
+    "log_options": {
+      "max-file": "3",
+      "max-size": "10m"
+    }
+  },
+  "checks": {
+    "settings_identical_except_init": true,
+    "pid1": "/sbin/docker-init",
+    "pdf_address_in_app": true,
+    "refuses_without_token": true,
+    "sign_in_200": true,
+    "renders": {
+      "what": "synthetic one-page EN/AR check pages (no business data), app -> pdf:8070 with the app's token",
+      "rounds": 3,
+      "en_bytes": [
+        21504,
+        21504,
+        21504
+      ],
+      "ar_bytes": [
+        40661,
+        40661,
+        40661
+      ],
+      "seconds": [
+        2.19,
+        1.58,
+        1.37,
+        1.44,
+        1.35,
+        1.41
+      ]
+    },
+    "after_renders": {
+      "pid1": "/sbin/docker-init",
+      "processes": 3,
+      "tasks": 3,
+      "zombies": 0
+    }
+  },
+  "service_files_in_app_image": {
+    "pdf_browser.py": "bb3826145685116d0628909b7d3e3f539a1ffaca87626a5203c45f09a77569b7",
+    "pdf_service.py": "e5b719113293b2937bb93030c54d8e2759e848e518c1f7856625e2020c505db6",
+    "reaps_as_pid1": false,
+    "note": "R38 image predates the 478a8a6 service code; docker-init does the reaping until a later ERP release overlays it"
+  },
+  "first_plan_refused": {
+    "unit": "jakh-pdf-init-20261115T134649",
+    "source": "478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7",
+    "refused": "HostConfig.LogConfig (R19 log rotation)",
+    "changed": false
+  },
+  "not_checked": [
+    "a governed business-document print through the ERP UI after the swap",
+    "zombie count after a day of normal demo use"
+  ],
+  "follow_up": [
+    "read-only, any day: docker inspect -f '{{.HostConfig.Init}}' jakh-pdf-r19 -> true; zombies -> 0",
+    "after a week without trouble, owner may remove jakh-pdf-r19-before-init-742517b423f2"
+  ]
+}

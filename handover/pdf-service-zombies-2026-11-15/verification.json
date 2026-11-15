@@ -117,6 +117,12 @@
   "passed": true
  },
  "helper_commit": "a9fcf597e55e4aea500d97e4d56c0eaca4378aaf",
+ "live_result": {
+  "at_utc": "2026-11-15T14:34:39Z",
+  "passed": true,
+  "summary": "live-result-summary.json",
+  "unit": "jakh-pdf-init-20261115T143404"
+ },
  "not_part_of": {
   "changed": false,
   "commit": "37d2e7b520b16fbd819258d19304c846a02e683b",
@@ -128,8 +134,7 @@
   "code_fix_reaches_container": "a later ERP release overlays pdf_browser.py and pdf_service.py, then this helper is run again",
   "next_erp_release": "R38 is live (37d2e7b, 12:09 UTC); next is R39, not prepared",
   "recommended_order": [
-   "pdf helper --plan (a9fcf59)",
-   "pdf helper (a9fcf59)",
+   "pdf helper (done 14:34 UTC)",
    "OPS update d870054",
    "website R14"
   ]
