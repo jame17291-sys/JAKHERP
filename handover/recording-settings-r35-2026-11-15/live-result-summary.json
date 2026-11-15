@@ -1,0 +1,42 @@
+{
+  "observed": "2026-11-15, owner-run read-only VM check pasted in chat (Cloud Shell gcloud compute ssh); public login checked by the agent",
+  "result": "R35 live",
+  "release_commit": "b3e8bd03e3bfa35414591414588dafa4b0d7f56b",
+  "branch": "work/r35-compact-build-2026-11-15",
+  "run": {
+    "unit": "jakh-recording-settings-20261115T060539",
+    "started_utc": "2026-11-15T06:05:39+00:00",
+    "finished_utc": "2026-11-15T06:34:09+00:00",
+    "systemd": "Deactivated successfully"
+  },
+  "receipt_folder": "public-r35-live-c9a74c247ba7",
+  "state_private_json": {
+    "release": "jakh-demo-20261115-r35",
+    "source": "b3e8bd03e3bfa35414591414588dafa4b0d7f56b",
+    "committed": true,
+    "database_changed": true,
+    "original_stopped": true,
+    "parent_app": "jakh-demo-r34-live",
+    "passed": true
+  },
+  "journal": [
+    "rehearsal passed; take a fresh cloud-verified final rollback checkpoint",
+    "additive demo phases replayed (7) in rehearsal and live",
+    "passed: true"
+  ],
+  "containers": {
+    "jakh-demo-r35-live": "Up (created 2026-11-15 06:33:27 UTC), label public-r35-live-c9a74c247ba7",
+    "jakh-demo-r34-live": "Exited (0), retained as rollback parent"
+  },
+  "other_runs": {
+    "jakh-recording-settings-20261115T045836": "3ec454b, failed at the image build (453-layer limit), folder public-r35-live-2b3391409743, nothing live changed",
+    "jakh-recording-settings-20261115T064933": "b3e8bd0 started again after R35 had passed; refused at once ('Target release already exists'), phase not started, nothing changed"
+  },
+  "public_login": "https://demo.jakh.net/web/login HTTP 200 (agent, after R35)",
+  "not_observed": [
+    "Image sha256 and layer count (in the private receipt, not pasted)",
+    "Backup/restore and timer lines of the receipt",
+    "Signed-in browser check of Settings > Meeting recording in English and Arabic"
+  ],
+  "next": "R36 (283fb20) accepts exactly this R35; do not rerun R35"
+}

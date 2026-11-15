@@ -1,4 +1,16 @@
-# 15 November 2026 — R34 live; R35, R36, R37, R38 prepared (two-layer builds)
+# 15 November 2026 — R35 live (recording settings); R36, R37, R38 prepared
+
+Owner-run R35 completed from `b3e8bd03e3bfa35414591414588dafa4b0d7f56b` (two-layer build):
+unit `jakh-recording-settings-20261115T060539` started 06:05:39 UTC and deactivated
+successfully at 06:34:09 UTC; receipt folder `public-r35-live-c9a74c247ba7` state reports
+release `jakh-demo-20261115-r35`, committed, `passed: true`, parent `jakh-demo-r34-live`
+(stopped, retained for rollback). `jakh-demo-r35-live` is up; public login answers 200.
+A later repeat run (06:49 UTC) was refused at once by the existing-release guard with
+nothing changed. Image digest, backup/restore lines and a signed-in Settings check were not
+observed. [R35 live result](../handover/recording-settings-r35-2026-11-15/live-result-summary.json).
+**Do not rerun R35.** Next: R36 `283fb20`, then R37 `4a2cea0`, then (optional) R38 `37d2e7b`.
+
+## Earlier the same day — R34 live; R35, R36, R37, R38 prepared (two-layer builds)
 
 Owner-run R34 completed from `1f44955818ba21a70afeee5123b52171a2691c46` (JAKH icons
 replace vendor app artwork for every addon): unit `jakh-app-icons-20261114T214902.service`

@@ -34,6 +34,11 @@ not supply the full image or fresh container inspection; exhaustive browser
 acceptance remains incomplete. Read the [completion observation](handover/server-cleanup-2026-11-14/r33-completion-observed.json).
 Do not rerun R33. The next cleanup must use the revised progress/R33-aware tool.
 
+**R35 is live (15 November 2026, 06:34 UTC):** owner-run `b3e8bd0` passed (receipt folder
+`public-r35-live-c9a74c247ba7`, `jakh-demo-r35-live` up, R34 retained for rollback); see
+[the R35 live result](handover/recording-settings-r35-2026-11-15/live-result-summary.json).
+Do not rerun R35; run R36 next.
+
 **Next owner releases, in this order, one at a time — R35, then R36, then R37
 (re-cut 15 November 2026):** the owner's first R35 run (`3ec454b`) stopped at the image
 build before anything live changed: live R34 has 453 image layers and a file-by-file build
