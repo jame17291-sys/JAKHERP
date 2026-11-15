@@ -225,9 +225,10 @@ const AI_CARDS = [
     ] },
 ];
 
-export function AiSection({ locale }) {
-  return <section className="container plant-section ai-section" id="ai" aria-labelledby="ai-title">
-    <div className="plant-heading"><p className="eyebrow">{locale === 'ar' ? 'الذكاء الاصطناعي ضمن صلاحياتك' : 'AI, WITHIN YOUR PERMISSIONS'}</p><h2 id="ai-title">{locale === 'ar' ? 'استخدم مساعد الذكاء الاصطناعي مع JAKH دون أن تمنحه المفاتيح.' : 'Use your AI assistant with JAKH, without handing it the keys.'}</h2><p>{locale === 'ar' ? 'يبقى القرار لفريقك: الذكاء الاصطناعي يقرأ ويقترح، والأشخاص يعتمدون ويرحّلون ويدفعون.' : 'Your team stays in charge: AI reads and suggests, while people approve, post and pay.'}</p></div>
+export function AiSection({ locale, home = false }) {
+  return <section className={`container plant-section ai-section${home ? ' ai-section-home' : ''}`} id={home ? 'ai-home' : 'ai'} aria-labelledby={home ? 'ai-home-title' : 'ai-title'}>
+    <div className="plant-heading"><p className="eyebrow">{locale === 'ar' ? 'الذكاء الاصطناعي ضمن صلاحياتك' : 'AI, WITHIN YOUR PERMISSIONS'}</p><h2 id={home ? 'ai-home-title' : 'ai-title'}>{locale === 'ar' ? 'استخدم مساعد الذكاء الاصطناعي مع JAKH دون أن تمنحه المفاتيح.' : 'Use your AI assistant with JAKH, without handing it the keys.'}</h2><p>{locale === 'ar' ? 'يبقى القرار لفريقك: الذكاء الاصطناعي يقرأ ويقترح، والأشخاص يعتمدون ويرحّلون ويدفعون.' : 'Your team stays in charge: AI reads and suggests, while people approve, post and pay.'}</p></div>
     <div className="plant-grid">{AI_CARDS.map(card => <article key={card.title[0]}><SparkleIcon size={28} aria-hidden="true"/><p className="eyebrow ai-status">{pick(locale, card.status)}</p><h3>{pick(locale, card.title)}</h3><p>{pick(locale, card.body)}</p><ul className="plant-points">{card.points.map(point => <li key={point[0]}>{pick(locale, point)}</li>)}</ul></article>)}</div>
+    {home && <a className="text-link ai-more" href={`${url(locale, 'platform')}#ai`}>{locale === 'ar' ? 'المزيد عن الذكاء الاصطناعي في JAKH' : 'More about AI in JAKH'}<Arrow/></a>}
   </section>;
 }

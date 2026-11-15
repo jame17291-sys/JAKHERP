@@ -158,3 +158,22 @@ html[dir=rtl] .new-hero-layout{padding-block:60px}
 @media(max-width:1100px){.capability-steps,.material-lifecycle .capability-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-offer ul{grid-template-columns:1fr}}
 @media(max-width:640px){.capability-steps,.material-lifecycle .capability-steps{grid-template-columns:1fr}.capability-teaser{display:block}.capability-teaser .text-link{margin-top:16px}.release-notes>ol>li{grid-template-columns:1fr;gap:8px}}
 .ai-section .ai-status{margin-bottom:8px;color:var(--teal)}
+/* R14 owner feedback: readable CTA heading on the dark band, prominent fact tiles, AI on the homepage */
+.cta-band .cta-inner h2{color:#fff}
+.cta-band .cta-inner .eyebrow{color:#cfe3d6}
+.cta-band .cta-inner>div>p:not(.eyebrow){color:#e3ece6}
+.fact-tiles{padding-block:34px 44px;border-bottom:1px solid var(--line)}
+.fact-tiles>.eyebrow{margin-bottom:18px}
+.fact-tiles ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.fact-tiles a{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 16px;border:1px solid #d9e4dc;border-radius:10px;background:#fff;color:var(--ink);text-decoration:none;box-shadow:0 6px 18px #193b3e0d;transition:border-color .15s,box-shadow .15s,transform .15s}
+.fact-tiles a:hover,.fact-tiles a:focus-visible{border-color:var(--teal);box-shadow:0 10px 24px #193b3e1a;transform:translateY(-2px)}
+.fact-tiles strong{font-size:34px;line-height:1;font-weight:700;letter-spacing:-.03em;color:var(--teal)}
+html[dir=rtl] .fact-tiles strong{text-align:right}
+.fact-tiles .fact-label{font-size:14px;font-weight:650;line-height:1.35}
+.fact-tiles .fact-note{font-size:12.5px;line-height:1.5;color:var(--muted)}
+.ai-section-home{border-top:0;background:#f4f8f5;border-radius:14px;padding:44px 40px;margin-block:10px 50px}
+.ai-section-home .plant-grid article{background:#fff}
+.ai-more{margin-top:26px}
+@media(max-width:1100px){.fact-tiles ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.fact-tiles ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fact-tiles a{padding:14px 12px}.fact-tiles strong{font-size:28px}.ai-section-home{padding:28px 18px;border-radius:10px}}
+
