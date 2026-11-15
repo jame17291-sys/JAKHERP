@@ -58,6 +58,26 @@ NAMES_TOOL = 'scripts/demo_company_names.py'
 RENAMES = (('sales_demo', 'JAKH Contracting LLC', 'Sandstone Contracting LLC'),
            ('main_company', 'My Company', 'Sandstone Fit-Out LLC'))
 FINAL_MARKER = "print('ERP_REVIEW_JSON:'"
+# R38's acceptance pins the jakh_ai version it installed. R39 installs a newer one, so the
+# inherited assertion is rewritten to R39's version (the first hosted R39 rehearsal stopped on it).
+R38_AI_PIN = "assert ai_version=='20.0.1.4.1', 'jakh_ai 20.0.1.4.1 not installed'"
+VERSION_LITERAL = re.compile(r"'(jakh_[a-z_]+)'\s*:\s*'(20\.0(?:\.\d+){3})'|'(20\.0(?:\.\d+){3})'")
+
+
+def require_current_pins(acceptance, versions):
+    """Refuse an inherited acceptance that still expects an older addon version.
+
+    Every addon version written in the composed acceptance must be a version this release
+    installs, and a version named with its addon must be that addon's version.
+    """
+    stale = []
+    for match in VERSION_LITERAL.finditer(acceptance):
+        name, named, plain = match.groups()
+        if (name and versions.get(name) != named) or (plain and plain not in versions.values()):
+            stale.append(match.group(0))
+    if stale:
+        raise RuntimeError('Inherited acceptance expects older addon versions: %s' % ', '.join(sorted(set(stale))))
+    return True
 SPEED_CHECK = r'''
 # R39: speed review, Arabic AI review labels and PDF service code are installed. Read-only on the copy.
 from jakh_erp.addons.jakh_ai.lib import checks as ai_checks
@@ -224,6 +244,11 @@ def configure():
     if M.ACCEPTANCE.count(FINAL_MARKER) != 1:
         raise RuntimeError('Exact inherited R38 acceptance required')
     M.ACCEPTANCE = M.ACCEPTANCE.replace(FINAL_MARKER, "print('R38_ACCEPTANCE_JSON:'") + SPEED_CHECK
+    if M.ACCEPTANCE.count(R38_AI_PIN) != 1:
+        raise RuntimeError('Exact inherited R38 AI check required')
+    ai = VERSION_CHANGES['jakh_ai']
+    M.ACCEPTANCE = M.ACCEPTANCE.replace(R38_AI_PIN, "assert ai_version==%r, 'jakh_ai %s not installed'" % (ai, ai))
+    require_current_pins(M.ACCEPTANCE, M.VERSIONS)
     M.configure()
     Up.select_parent = select_parent
     Up.ADDED_FILES = NEW_FILES
