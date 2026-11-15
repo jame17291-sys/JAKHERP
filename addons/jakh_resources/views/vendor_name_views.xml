@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- No vendor name in what people read (owner decision, 15 November 2026). HR, timesheet, maintenance
+     and expense screens and emails this addon builds on; jakh_branding handles the shared ones. -->
+<odoo>
+  <!-- Paid add-ons offered with an "Enterprise" badge: shown only if already installed, like the
+       other settings jakh_branding hides. -->
+  <record id="vendor_name_expense_settings" model="ir.ui.view">
+    <field name="name">res.config.settings.hr.expense.jakh.vendor</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="hr_expense.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//setting[@id='hr_payroll_accountant']" position="attributes">
+        <attribute name="invisible">not module_hr_payroll_expense</attribute>
+      </xpath>
+      <xpath expr="//setting[@id='expense_extract_settings']" position="attributes">
+        <attribute name="invisible">not module_hr_expense_extract</attribute>
+      </xpath>
+      <xpath expr="//setting[@id='expense_cards_stripe_issuing']" position="attributes">
+        <attribute name="invisible">not module_hr_expense_stripe</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="vendor_name_timesheet_settings" model="ir.ui.view">
+    <field name="name">res.config.settings.hr.timesheet.jakh.vendor</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="hr_timesheet.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//setting[@id='reminder_user_allow']" position="attributes">
+        <attribute name="invisible">not reminder_user_allow</attribute>
+      </xpath>
+      <xpath expr="//setting[@id='reminder_allow']" position="attributes">
+        <attribute name="invisible">not reminder_allow</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="vendor_name_maintenance_settings" model="ir.ui.view">
+    <field name="name">res.config.settings.maintenance.jakh.vendor</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="maintenance.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='module_maintenance_worksheet']/.." position="attributes">
+        <attribute name="invisible">not module_maintenance_worksheet</attribute>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Attendance settings: help text and the kiosk installation manual. -->
+  <record id="vendor_name_attendance_settings" model="ir.ui.view">
+    <field name="name">res.config.settings.hr.attendance.jakh.vendor</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="hr_attendance.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='attendance_from_systray']/.." position="attributes">
+        <attribute name="help">Allow users to check in and out from JAKH ERP.</attribute>
+      </xpath>
+      <xpath expr="//a[contains(@href, 'odoo.com/documentation')]" position="attributes">
+        <attribute name="href">/jakh/help</attribute>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Resume lines: a neutral example. -->
+  <record id="vendor_name_resume_line" model="ir.ui.view">
+    <field name="name">hr.resume.line.form.jakh.vendor</field>
+    <field name="model">hr.resume.line</field>
+    <field name="inherit_id" ref="hr_skills.resume_line_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='name']" position="attributes">
+        <attribute name="placeholder">e.g. Gulf Engineering LLC</attribute>
+      </xpath>
+    </field>
+  </record>
+
+  <!-- Expense emails to approvers and to employees without an account. -->
+  <template id="vendor_name_expense_submitted" inherit_id="hr_expense.hr_expense_template_submitted_expenses" name="JAKH expense approval email">
+    <xpath expr="//p[contains(., 'waiting for your approval in')]" position="replace">
+      <p>A new expense is waiting for your approval in JAKH ERP.</p>
+    </xpath>
+    <xpath expr="//a[contains(@href, 'odoo.com')]/.." position="replace"/>
+  </template>
+  <template id="vendor_name_expense_no_user" inherit_id="hr_expense.hr_expense_template_register_no_user" name="JAKH expense email without account">
+    <xpath expr="//p[contains(., 'Powered by')]" position="replace"/>
+  </template>
+</odoo>

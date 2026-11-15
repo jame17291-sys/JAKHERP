@@ -5864,8 +5864,8 @@ msgstr "الإجراء"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__native
-msgid "An Odoo report the hub links to."
-msgstr "تقرير من Odoo يرتبط به مركز التقارير."
+msgid "A built-in report the hub links to."
+msgstr "تقرير مدمج يرتبط به مركز التقارير."
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__plan_status__build
@@ -6042,7 +6042,7 @@ msgstr "حركة"
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__native
 msgid "Native"
-msgstr "من Odoo"
+msgstr "مدمج"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -6071,8 +6071,8 @@ msgstr "لم يُنشأ بعد"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
-msgid "Odoo reports"
-msgstr "تقارير Odoo"
+msgid "Built-in reports"
+msgstr "التقارير المدمجة"
 
 #. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_report_catalogue__status
@@ -7006,14 +7006,14 @@ msgstr "جارٍ تحميل مكتبة بياناتك…"
 #: model:jakh.access.preset,description:jakh_core.access_preset_hr_manager
 msgid ""
 "Manages employee records, time off, attendance and all timesheets with "
-"native Employees, Time Off and Attendance administrator rights. Upstream "
-"Odoo also makes HR officers Maintenance equipment managers, for equipment "
+"native Employees, Time Off and Attendance administrator rights. These "
+"native rights also make HR officers Maintenance equipment managers, for equipment "
 "issued to employees. Payroll, WPS and Settings administration are not "
 "included."
 msgstr ""
 "يدير سجلات الموظفين والإجازات والحضور وجميع الجداول الزمنية بصلاحيات المسؤول"
-" الأصلية في تطبيقات الموظفين والإجازات والحضور. ويمنح Odoo الأصلي مسؤولي "
-"الموارد البشرية أيضاً صلاحيات مدير المعدات في تطبيق الصيانة، للمعدات "
+" الأصلية في تطبيقات الموظفين والإجازات والحضور. وتمنح هذه الصلاحيات الأصلية "
+"مسؤولي الموارد البشرية أيضاً صلاحيات مدير المعدات في تطبيق الصيانة، للمعدات "
 "المسلّمة للموظفين. لا يشمل الرواتب أو نظام حماية الأجور أو إدارة الإعدادات."
 
 #. module: jakh_core

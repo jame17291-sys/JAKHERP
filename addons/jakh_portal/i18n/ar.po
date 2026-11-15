@@ -1302,11 +1302,11 @@ msgstr "صاحب العمل / المالك"
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_project_party_member__show_amounts
 msgid ""
-"Employer contacts always see their own invoices in Odoo's portal, so amounts"
-" stay shown for them."
+"Employer contacts always see their own invoices in the standard portal pages,"
+" so amounts stay shown for them."
 msgstr ""
-"ترى جهات اتصال صاحب العمل فواتيرها دائماً في بوابة Odoo، لذا تبقى المبالغ "
-"ظاهرة لها."
+"ترى جهات اتصال صاحب العمل فواتيرها دائماً في صفحات البوابة القياسية، لذا تبقى "
+"المبالغ ظاهرة لها."
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.party_search
@@ -4159,10 +4159,10 @@ msgstr ""
 #: code:addons/jakh_portal/models/portal.py:0
 msgid ""
 "Construction projects are shared with the Employer and the Engineer through "
-"Project parties, not through Odoo's project sharing."
+"Project parties, not through standard project sharing."
 msgstr ""
 "تُشارك مشاريع الإنشاء مع صاحب العمل والمهندس من خلال أطراف المشروع، لا من "
-"خلال مشاركة المشاريع في Odoo."
+"خلال مشاركة المشاريع القياسية."
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document

@@ -3303,3 +3303,25 @@ msgstr ""
 #: code:addons/jakh_branding/models/view_as.py:0
 msgid "Supplier portal"
 msgstr "بوابة المورد"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.vendor_name_partner_merge
+msgid ""
+"Select the list of fields used to search for duplicated records. If you "
+"select several fields, only contacts that have all these fields in common "
+"are proposed for merging (not just one of them)."
+msgstr ""
+"اختر الحقول المستخدمة للبحث عن السجلات المكررة. إذا اخترت عدة حقول، تُقترح "
+"للدمج فقط جهات الاتصال التي تشترك في جميع هذه الحقول (وليس في أحدها فقط)."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.vendor_name_default_terms
+msgid ""
+"Below text serves as a suggestion only; have it reviewed before you rely on "
+"it."
+msgstr "النص التالي مجرد اقتراح؛ راجعه قبل الاعتماد عليه."
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.vendor_name_activity_schedule
+msgid "Link to"
+msgstr "رابط إلى"

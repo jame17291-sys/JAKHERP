@@ -61,7 +61,7 @@ class ReportCatalogue(models.Model):
                               default='standard', required=True, index=True,
                               help='Only available entries are shown in the Reports hub.')
     plan_status = fields.Selection(PLAN_STATUSES, string='Plan', help='What the reports plan of 31 October 2026 decided for it.')
-    native = fields.Boolean(help='An Odoo report the hub links to.')
+    native = fields.Boolean(help='A built-in report the hub links to.')
     sequence = fields.Integer(default=10)
 
     _code_unique = models.Constraint('UNIQUE(code)', 'A catalogue code is used once.')

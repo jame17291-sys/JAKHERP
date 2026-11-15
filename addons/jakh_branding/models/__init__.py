@@ -14,3 +14,4 @@ from . import demo_reset
 from . import onboarding
 from . import dashboard_sharing
 from . import module_icons
+from . import vendor_name

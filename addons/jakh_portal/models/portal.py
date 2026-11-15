@@ -361,7 +361,7 @@ class Project(models.Model):
         if values.get('privacy_visibility') in ('portal', 'invited_users') and any(
                 project._jakh_construction() for project in self):
             raise UserError(_('Construction projects are shared with the Employer and the Engineer through Project parties, '
-                              'not through Odoo\'s project sharing.'))
+                              'not through standard project sharing.'))
         return super().write(values)
 
     def _jakh_engineer(self):

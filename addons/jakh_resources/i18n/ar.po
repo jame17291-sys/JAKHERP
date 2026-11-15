@@ -140,14 +140,14 @@ msgstr "طلبات الصيانة"
 #: model:jakh.access.preset,description:jakh_core.access_preset_hr_manager
 msgid ""
 "Manages employee records, time off, attendance and all timesheets with "
-"native Employees, Time Off and Attendance administrator rights. Upstream "
-"Odoo also makes HR officers Maintenance equipment managers, for equipment "
+"native Employees, Time Off and Attendance administrator rights. These "
+"native rights also make HR officers Maintenance equipment managers, for equipment "
 "issued to employees. Payroll, WPS and Settings administration are not "
 "included."
 msgstr ""
 "يدير سجلات الموظفين والإجازات والحضور وجميع الجداول الزمنية بصلاحيات المسؤول"
-" الأصلية في تطبيقات الموظفين والإجازات والحضور. ويمنح Odoo الأصلي مسؤولي "
-"الموارد البشرية أيضاً صلاحيات مدير المعدات في تطبيق الصيانة، للمعدات "
+" الأصلية في تطبيقات الموظفين والإجازات والحضور. وتمنح هذه الصلاحيات الأصلية "
+"مسؤولي الموارد البشرية أيضاً صلاحيات مدير المعدات في تطبيق الصيانة، للمعدات "
 "المسلّمة للموظفين. لا يشمل الرواتب أو نظام حماية الأجور أو إدارة الإعدادات."
 
 #. module: jakh_resources
@@ -416,13 +416,13 @@ msgstr "منسق الأسطول"
 msgid ""
 "Keeps vehicle records, registration, insurance and lease contracts, odometer"
 " readings and driver assignments with native Fleet officer rights, which "
-"upstream Odoo pairs with Maintenance equipment manager rights so vehicles "
+"come with Maintenance equipment manager rights so vehicles "
 "can be serviced as equipment. Fleet service records are read-only; recording"
 " service costs, fleet settings and the cost report remain with the Plant & "
 "Equipment Manager."
 msgstr ""
 "يحتفظ بسجلات المركبات وعقود التسجيل والتأمين والإيجار وقراءات العداد وتعيين "
-"السائقين، بصلاحيات موظف الأسطول الأصلية التي يقرنها Odoo الأصلي بصلاحيات "
+"السائقين، بصلاحيات موظف الأسطول الأصلية المقترنة بصلاحيات "
 "مدير المعدات في تطبيق الصيانة لصيانة المركبات كمعدات. سجلات خدمات الأسطول "
 "للاطلاع فقط، ويبقى تسجيل تكاليف الخدمات وإعدادات الأسطول وتقرير التكاليف لدى"
 " مدير الآليات والمعدات."
@@ -10590,3 +10590,18 @@ msgstr "الموظف (من خلال إيصال شراء)"
 #: model:ir.model.fields.selection,name:hr_expense.selection__hr_expense__payment_mode__company_account
 msgid "None (Paid by Company)"
 msgstr "لا يوجد (دفعته الشركة)"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.vendor_name_attendance_settings
+msgid "Allow users to check in and out from JAKH ERP."
+msgstr "السماح للمستخدمين بتسجيل الحضور والانصراف من JAKH ERP."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.vendor_name_resume_line
+msgid "e.g. Gulf Engineering LLC"
+msgstr "مثال: شركة الخليج للهندسة ذ.م.م"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.vendor_name_expense_submitted
+msgid "A new expense is waiting for your approval in JAKH ERP."
+msgstr "مصروف جديد بانتظار موافقتك في JAKH ERP."
