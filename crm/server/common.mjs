@@ -1,7 +1,8 @@
 // Helpers every business module shares: UAE time, lookups, history lines, settings.
 import { all, insert, settings } from './db.mjs';
 import { DEFAULT_SETTINGS, dubaiDate } from './domain.mjs';
-import { HttpError } from './validate.mjs';
+import { FieldError, HttpError } from './validate.mjs';
+import { LIST_RATE_USD, PACK_CURRENCY, PACK_MAX_USERS, packTerms } from '../public/pricing.js';
 
 export function iso(ctx) {
   return new Date(ctx.now).toISOString();
@@ -49,8 +50,25 @@ export function businessSettings(db) {
 }
 
 export function defaults(ctx) {
-  const values = businessSettings(ctx.db);
-  return { price_cents: Number(values.default_price_cents), currency: values.default_currency };
+  return { currency: businessSettings(ctx.db).default_currency };
+}
+
+const given = value => value !== undefined && value !== null && value !== '';
+
+/**
+ * A new deal or customer without a price takes the website's user pack for its users (USD):
+ * the pack's users and per-user rate, so users × price is the pack total. No users yet: the
+ * list rate. A price that is given (negotiated, imported or saved) is kept as it is.
+ */
+export function withPackPrice(ctx, input) {
+  if (given(input.price_cents)) return input;
+  const currency = given(input.currency) ? input.currency : defaults(ctx).currency;
+  if (currency !== PACK_CURRENCY) throw new FieldError('price_cents', 'User packs are priced in US dollars. Enter the agreed price per user.');
+  if (!given(input.users)) return { ...input, currency, price_cents: LIST_RATE_USD * 100 };
+  const terms = packTerms(Number(input.users));
+  if (terms?.contact) throw new FieldError('price_cents', `More than ${PACK_MAX_USERS} users is priced on request. Enter the agreed price per user.`);
+  if (!terms) return { ...input, currency };   // not a number of users: validation says so
+  return { ...input, currency, users: terms.users, price_cents: terms.price_cents };
 }
 
 /** Numbers like JAKH-INV-2026-0001: per series and calendar year (today's, or the document's), never reused. */

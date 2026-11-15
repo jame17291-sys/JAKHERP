@@ -70,7 +70,7 @@ describe('running a customer: activation, renewal, users, checklists', () => {
     assert.equal(changed.status, 200, JSON.stringify(changed.data));
     const prorata = (await crm.request('GET', `/api/invoices/${changed.data.invoiceId}`)).data;
     assert.equal(prorata.lines[0].quantity, 5);
-    assert.equal(prorata.lines[0].unit_cents, 500, '15 of 30 days of $10');
+    assert.equal(prorata.lines[0].unit_cents, 600, '15 of 30 days of $12 (the Starter pack rate)');
     assert.match(prorata.lines[0].description, /pro rata, 15 of 30 days/);
     c = await sub();
     assert.equal(c.subscription.users, 25);

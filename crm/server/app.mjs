@@ -63,7 +63,7 @@ function loadStatic(directory) {
   // never mixes a cached stylesheet or module with a newer page.
   const versioned = (text, names) => names.reduce((out, name) => out.replaceAll(`/${name}"`, `/${name}?v=${files.get(`/${name}`)?.etag.slice(1, 11)}"`)
     .replaceAll(`'./${name}'`, `'./${name}?v=${files.get(`/${name}`)?.etag.slice(1, 11)}'`), text);
-  for (const [path, names] of [['/app.js', ['ui.js']], ['/index.html', ['app.css', 'app.js']]]) {
+  for (const [path, names] of [['/app.js', ['ui.js', 'pricing.js']], ['/index.html', ['app.css', 'app.js']]]) {
     const file = files.get(path);
     if (!file) continue;
     const body = Buffer.from(versioned(file.body.toString('utf8'), names));

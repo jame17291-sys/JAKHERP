@@ -32,7 +32,7 @@ try{
  const wonDeal=await call('POST',`/api/enquiries/${enquiry.id}/convert`,{version:enquiry.version,company:{name:'First Customer Rehearsal Contracting'},contact:{name:'Customer Owner',email:'buyer@customer.example'},deal:{title:'ERP implementation',stage:'proposal',users:20}});
  const dealId=wonDeal.dealId;const q=(await call('POST','/api/quotes',{deal_id:dealId})).id;
  let quote=(await call('GET',`/api/quotes/${q}`)).quote;
- assert.equal((await call('GET',`/api/quotes/${q}`)).lines[0].unit_cents,1000);
+ assert.equal((await call('GET',`/api/quotes/${q}`)).lines[0].unit_cents,1200);   // 20 users: the Starter pack, $12 per user
  quote=(await call('POST',`/api/quotes/${q}/status`,{version:quote.version,status:'sent'})).quote;
  await call('POST',`/api/quotes/${q}/status`,{version:quote.version,status:'accepted'});proof.stages.push('quotation issued and accepted as order');
  const deal=(await call('GET',`/api/deals/${dealId}`)).deal;

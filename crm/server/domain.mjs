@@ -113,7 +113,6 @@ export const CURRENCIES = { USD: 1, AED: 3.6725 };
 
 export const DEFAULT_SETTINGS = {
   business_name: 'JAKH',
-  default_price_cents: '1000',
   default_currency: 'USD',
   invoice_prefix: 'JAKH',
   // The letterhead on quotations; empty values are left off the document.

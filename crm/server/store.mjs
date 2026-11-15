@@ -9,7 +9,8 @@ import {
   toUsdCents,
 } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
-import { activities, businessSettings, defaults, iso, like, log, need, nextNumber, query, today } from './common.mjs';
+import { activities, businessSettings, defaults, iso, like, log, need, nextNumber, query, today, withPackPrice } from './common.mjs';
+import { PACK_CURRENCY, USER_PACKS, packName, packOf, packTerms } from '../public/pricing.js';
 import { defaultTaxBp, letterhead, receivables } from './billing.mjs';
 import { lifecycle, renewalsAndUsage } from './lifecycle.mjs';
 import { syncMrr } from './mrr.mjs';
@@ -77,7 +78,6 @@ const SUBSCRIPTION = {
 };
 const SETTINGS = {
   business_name: ['Business name', r.line(80, { required: true })],
-  default_price_cents: ['Default price per user per month', r.cents({ required: true, max: 1_000_000_00 })],
   default_currency: ['Default currency', r.choice(CURRENCIES, { required: true })],
   invoice_prefix: ['Invoice number prefix', r.line(12, { required: true })],
   legal_name: ['Legal name', r.line(120, { required: true })],
@@ -233,7 +233,7 @@ export function convertEnquiry(ctx, id, input) {
     const base = defaults(ctx);
     const dealValues = scoped('deal', () => validate(DEAL, {
       title: enquiry.company ? `${enquiry.company} — JAKH ERP` : `${enquiry.name} — JAKH ERP`, stage: enquiry.kind === 'demo' ? 'demo' : 'qualified',
-      source: SOURCE_BY_KIND[enquiry.kind], price_cents: base.price_cents, currency: base.currency, ...input.deal, contact_id: contactId,
+      source: SOURCE_BY_KIND[enquiry.kind], currency: base.currency, ...withPackPrice(ctx, input.deal || {}), contact_id: contactId,
     }));
     const dealId = insert(ctx.db, 'deals', { ...dealValues, company_id: companyId, stage_changed_at: iso(ctx), created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
     log(ctx, 'system', `Deal created from the ${ENQUIRY_KINDS[enquiry.kind].toLowerCase()} received ${READABLE_DATE.format(new Date(enquiry.received_at))}:\n\n${enquiry.message}`,
@@ -395,7 +395,7 @@ export function getDeal(ctx, id) {
 
 export function createDeal(ctx, input) {
   const base = defaults(ctx);
-  const values = validate(DEAL, { price_cents: base.price_cents, currency: base.currency, stage: 'new', owner_id: ctx.user?.id ?? null, ...input });
+  const values = validate(DEAL, { currency: base.currency, stage: 'new', owner_id: ctx.user?.id ?? null, ...withPackPrice(ctx, input) });
   return transaction(ctx.db, () => {
     checkOwner(ctx, values.owner_id);
     const companyId = findOrCreateCompany(ctx, input);
@@ -468,7 +468,8 @@ export function winDeal(ctx, id, input) {
       currency: values.currency, next_step: null, next_step_date: null }, iso(ctx));
     const subscriptionId = insert(ctx.db, 'subscriptions', { ...values, company_id: deal.company_id, deal_id: id, quote_id: quote?.id ?? null, term_months: quote?.term_months ?? 12,
       created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
-    log(ctx, 'system', `Won: ${values.users} users at ${(values.price_cents / 100).toFixed(2)} ${values.currency} per user per month.`, { company_id: deal.company_id, deal_id: id, subscription_id: subscriptionId });
+    const pack = packOf(values.users, values.price_cents, values.currency);
+    log(ctx, 'system', `Won: ${values.users} users at ${(values.price_cents / 100).toFixed(2)} ${values.currency} per user per month${pack ? ` (${packName(pack)})` : ''}.`, { company_id: deal.company_id, deal_id: id, subscription_id: subscriptionId });
     syncMrr(ctx, subscriptionId);
     return { id, subscriptionId };
   });
@@ -525,7 +526,7 @@ export function getSubscription(ctx, id) {
 
 export function createSubscription(ctx, input) {
   const base = defaults(ctx);
-  const values = validate(SUBSCRIPTION, { status: 'onboarding', implementation_stage: 'kickoff', billing_cycle: 'monthly', price_cents: base.price_cents, currency: base.currency, ...input });
+  const values = validate(SUBSCRIPTION, { status: 'onboarding', implementation_stage: 'kickoff', billing_cycle: 'monthly', currency: base.currency, ...withPackPrice(ctx, input) });
   if (values.status === 'active') throw new HttpError(400, 'Create the subscription in onboarding, then use Activate.');
   const companyId = r.id({ required: true })(input.company_id, 'company_id', 'Company');
   return transaction(ctx.db, () => {
@@ -623,6 +624,13 @@ export function getQuote(ctx, id) {
   };
 }
 
+/** A subscription line priced as a user pack names the pack: "Team pack: JAKH ERP subscription, …". */
+function lineText(line, currency, language) {
+  const text = LINE_TEMPLATES[line.template][language];
+  const pack = line.template === 'subscription' ? packOf(line.quantity, line.unit_cents, currency) : null;
+  return pack ? `${packName(pack, language)}: ${text}` : text;
+}
+
 export function createQuote(ctx, input) {
   const values = validate({ deal_id: ['Deal', r.id()], company_id: ['Company', r.id()], language: ['Language', r.choice(LANGUAGES)] }, input);
   return transaction(ctx.db, () => {
@@ -634,16 +642,19 @@ export function createQuote(ctx, input) {
     const language = values.language || contact?.language || 'en';
     const settings = businessSettings(ctx.db);
     const base = defaults(ctx);
+    const currency = deal?.currency || base.currency;
     const id = insert(ctx.db, 'quotes', {
       number: nextQuoteNumber(ctx), company_id: companyId, deal_id: deal?.id ?? null, contact_id: contact?.id ?? null, status: 'draft', language,
-      currency: deal?.currency || base.currency, issue_date: today(ctx), valid_until: addDays(today(ctx), Number(settings.quote_validity_days) || 30),
+      currency, issue_date: today(ctx), valid_until: addDays(today(ctx), Number(settings.quote_validity_days) || 30),
       billing_cycle: 'monthly', term_months: 12, tax_bp: defaultTaxBp(ctx, companyId), tax_label: settings.quote_tax_label || null,
       intro: QUOTE_INTRO[language], terms: settings[`quote_terms_${language}`] || null, created_at: iso(ctx), updated_at: iso(ctx), version: 1,
     });
-    const lines = [{ template: 'subscription', quantity: deal?.users || 1, unit_cents: deal?.price_cents ?? base.price_cents }];
+    // The deal's users and price as they are; without a deal, one user at the website's pack price.
+    const single = currency === PACK_CURRENCY ? packTerms(1) : null;
+    const lines = [{ template: 'subscription', quantity: deal ? deal.users || 1 : 1, unit_cents: deal ? deal.price_cents : single?.price_cents ?? 0 }];
     if (deal?.implementation_cents) lines.push({ template: 'implementation', quantity: 1, unit_cents: deal.implementation_cents });
     lines.forEach((line, index) => insert(ctx.db, 'quote_lines', {
-      quote_id: id, position: index + 1, description: LINE_TEMPLATES[line.template][language], frequency: LINE_TEMPLATES[line.template].frequency,
+      quote_id: id, position: index + 1, description: lineText(line, currency, language), frequency: LINE_TEMPLATES[line.template].frequency,
       quantity: line.quantity, unit_cents: line.unit_cents, discount_bp: 0, created_at: iso(ctx),
     }));
     const quote = get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id);
@@ -668,10 +679,11 @@ export function updateQuote(ctx, id, input) {
     }
     update(ctx.db, 'quotes', id, version, values, iso(ctx));
     if (values.language && values.language !== before.language) {
-      // Standard line wording follows the language; lines you wrote yourself stay as they are.
-      for (const template of Object.values(LINE_TEMPLATES)) {
-        run(ctx.db, 'UPDATE quote_lines SET description = ? WHERE quote_id = ? AND description = ?', template[values.language], id, template[before.language]);
-      }
+      // Standard line wording follows the language (with a user pack's name too); lines you wrote yourself stay as they are.
+      const subscription = LINE_TEMPLATES.subscription;
+      const wording = [...Object.values(LINE_TEMPLATES).map(template => [template[before.language], template[values.language]]),
+        ...USER_PACKS.map(pack => [`${packName(pack, before.language)}: ${subscription[before.language]}`, `${packName(pack, values.language)}: ${subscription[values.language]}`])];
+      for (const [from, to] of wording) run(ctx.db, 'UPDATE quote_lines SET description = ? WHERE quote_id = ? AND description = ?', to, id, from);
     }
     return getQuote(ctx, id);
   });
@@ -921,7 +933,7 @@ export function updateSettings(ctx, input) {
 export function publicSettings(ctx) {
   const values = businessSettings(ctx.db);
   return {
-    business_name: values.business_name, default_price_cents: Number(values.default_price_cents), default_currency: values.default_currency,
+    business_name: values.business_name, default_currency: values.default_currency,
     invoice_prefix: values.invoice_prefix, legal_name: values.legal_name, business_address: values.business_address,
     business_email: values.business_email, business_phone: values.business_phone, business_website: values.business_website,
     tax_number: values.tax_number, quote_validity_days: Number(values.quote_validity_days),

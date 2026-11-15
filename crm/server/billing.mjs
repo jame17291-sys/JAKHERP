@@ -6,6 +6,7 @@ import { all, get, insert, run, touch, transaction, update } from './db.mjs';
 import { activities, businessSettings, iso, log, need, nextNumber, today } from './common.mjs';
 import { CURRENCIES, CYCLE_MONTHS, INVOICE_KINDS, LANGUAGES, PAYMENT_METHODS, addDays, dubaiDate, periodEnd } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
+import { packName, packOf } from '../public/pricing.js';
 
 const SERIES = { invoice: 'INV', proforma: 'PF', credit_note: 'CN' };
 const LETTERHEAD_KEYS = ['legal_name', 'business_address', 'business_email', 'business_phone', 'business_website', 'tax_number',
@@ -224,7 +225,9 @@ export function invoiceFromSubscription(ctx, subscriptionId) {
     const start = sub.billed_until ? addDays(sub.billed_until, 1) : sub.start_date || today(ctx);
     const end = periodEnd(start, months, Number((sub.start_date || start).slice(8, 10)));
     const language = get(ctx.db, 'SELECT language FROM contacts WHERE company_id = ? ORDER BY id LIMIT 1', sub.company_id)?.language || 'en';
-    const description = language === 'ar' ? `اشتراك JAKH ERP، جميع التطبيقات: ${periodText(start, end, 'ar')}` : `JAKH ERP subscription, all apps: ${periodText(start, end, 'en')}`;
+    const pack = packOf(sub.users, sub.price_cents, sub.currency);
+    const named = pack ? `${packName(pack, language)}: ` : '';
+    const description = language === 'ar' ? `${named}اشتراك JAKH ERP، جميع التطبيقات: ${periodText(start, end, 'ar')}` : `${named}JAKH ERP subscription, all apps: ${periodText(start, end, 'en')}`;
     const id = createDraft(ctx, { kind: 'invoice', companyId: sub.company_id, subscriptionId, header: { language, currency: sub.currency, period_start: start, period_end: end },
       items: [{ description, quantity: sub.users, unit_cents: sub.price_cents * months }] });
     log(ctx, 'system', `Invoice drafted for ${periodText(start, end, 'en')}.`, { company_id: sub.company_id, subscription_id: subscriptionId });
