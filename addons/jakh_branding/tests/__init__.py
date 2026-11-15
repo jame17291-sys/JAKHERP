@@ -11,3 +11,4 @@ from . import test_demo_access
 from . import test_demo_reset
 from . import test_dashboard_sharing
 from . import test_module_icons
+from . import test_apps_cleanup
