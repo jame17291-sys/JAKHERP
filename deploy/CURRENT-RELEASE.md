@@ -12,6 +12,9 @@ R35 (recording settings, jakh_meeting 20.0.1.0.2) is re-targeted to this exact R
 prepared, not deployed: release commit `3ec454ba934d1cb8889095a22eba11ec0f92fbf4`
 (the R33-based `9de4148` must not run). It reuses the R34 recipe and gates.
 [Owner command and evidence](../handover/recording-settings-r35-2026-11-15/README.md).
+R36 (read-only Apps page without vendor promotion, jakh_branding 20.0.1.20.0) is prepared
+on R35, not deployed: release commit `cdb9e2e5981384c7accadc0d1da4eb9523b168c4`; run it
+only after R35 completes. [R36 handover](../handover/apps-cleanup-r36-2026-11-15/README.md).
 Do not overlap it with cleanup or another release.
 
 ## 15 November 2026 — R33 live (module icons and top-bar fit)

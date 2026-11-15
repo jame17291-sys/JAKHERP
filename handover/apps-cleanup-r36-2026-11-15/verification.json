@@ -1,0 +1,31 @@
+{
+  "candidate": "R36 read-only Apps page without vendor promotion, pending owner rollout after R35",
+  "release_commit": "cdb9e2e5981384c7accadc0d1da4eb9523b168c4",
+  "parent": {
+    "app": "jakh-demo-r35-live",
+    "source": "3ec454ba934d1cb8889095a22eba11ec0f92fbf4",
+    "release": "jakh-demo-20261115-r35",
+    "image_and_receipt_folder": "read from the running R35 container only for the inherited exact comparison with committed state and passed receipt"
+  },
+  "overlay": {"changed_files": ["addons/jakh_branding/__manifest__.py"], "new_files": ["addons/jakh_branding/views/apps_cleanup_views.xml"], "version_changes": {"jakh_branding": "20.0.1.20.0"}},
+  "clean_checkout_of_exact_index": {
+    "publish_check_ok": true,
+    "portable": {"tests": 942, "failures": 0, "errors": 0, "skips": 1, "skip": "website build test needs the built website"},
+    "frontend_suites": {"suites": 21, "failures": 0}
+  },
+  "native_local": {"jakh_branding_apps_cleanup_and_module_icon_tests": {"tests": 9, "failures": 0}},
+  "synthetic_local_target": {
+    "upgrade_errors": 0,
+    "acceptance_chain": {"r32": true, "r33": true, "r34_vendor_icons_replaced": 726, "r35_recording_settings": {"en_US": true, "ar_001": true}, "r36_listed_applications": 35, "r36_paid_placeholders_hidden": 20, "module_changes_offered": false}
+  },
+  "local_browser": {
+    "apps_cards_before": 54,
+    "apps_cards_after": 35,
+    "activate_upgrade_learn_more_buttons": 0,
+    "module_info_on_every_card": true,
+    "vendor_links": 0,
+    "module_page": {"buttons": 0, "vendor_links": 0, "author_attribution": "By Odoo S.A.", "icon": "JAKH tile"},
+    "note": "A browser that had the old Apps page open may need a reload (session storage)."
+  },
+  "not_run": ["Hosted rehearsal, rollout and receipt", "Live browser acceptance", "Native suite on a new synthetic target"]
+}

@@ -38,6 +38,13 @@ the owner command and its re-target verification (native jakh_meeting tests and 
 R32-R35 acceptance chain on a synthetic database; Arabic Python strings now load).
 Do not run it concurrently with cleanup. No agent deployment or live acceptance is claimed.
 
+**R36 read-only Apps page is prepared on R35, not deployed — run R35 first:** the
+hidden `/jakh/apps` page no longer lists paid vendor placeholders or shows vendor
+pricing/store links, marketing descriptions or Activate/Upgrade/Uninstall buttons; Module
+Info and author attribution stay (`jakh_branding 20.0.1.20.0`). Release commit
+`cdb9e2e5981384c7accadc0d1da4eb9523b168c4`; read [the R36 handover](handover/apps-cleanup-r36-2026-11-15/README.md).
+It accepts only exact R35 (source `3ec454b`) and refuses to run on R34.
+
 **Owner-run R34 is live (15 November 2026):** every addon shows a JAKH icon instead of
 Odoo's vendor app artwork in the Apps list, module pages, activity menu and Discuss
 notifications (`jakh_branding 20.0.1.19.0`). Source `1f44955818ba21a70afeee5123b52171a2691c46`,
