@@ -82,6 +82,38 @@ class TestJakhCore(TransactionCase):
         self.assertEqual(self.env['base.language.install']._fields['lang_ids'].domain,
                          [('code', 'in', ('en_US', 'ar_001'))])
 
+    def test_dashboard_resolves_actions_like_env_ref_with_one_query_per_model(self):
+        """Performance review, 15 November 2026: cards, reminders and report shortcuts looked up
+        each action with env.ref, one existence query each."""
+        gone = self.env['ir.actions.act_window'].create({'name': 'QA removed action', 'res_model': 'jakh.wbs'})
+        gone_id = gone.id
+        gone.unlink()
+        # An external ID left behind by a record removed outside the ORM.
+        self.env['ir.model.data'].create({'module': 'jakh_core', 'name': 'qa_dashboard_removed_action',
+                                          'model': 'ir.actions.act_window', 'res_id': gone_id})
+        windows = ['jakh_core.action_projects', 'jakh_core.action_crm', 'jakh_core.action_projects', 'base.action_res_users']
+        clients = ['jakh_core.action_home', 'jakh_core.action_area_reports']
+        xml_ids = windows + clients + ['jakh_core.qa_dashboard_removed_action', 'qa_not_installed.action']
+        Dashboard = self.env['jakh.dashboard'].with_user(self.manager)
+        found = Dashboard._jakh_refs(xml_ids)
+        self.assertEqual(found, {xml_id: record for xml_id in xml_ids
+                                 for record in [self.env.ref(xml_id, raise_if_not_found=False)] if record})
+        self.assertEqual(set(found), {'jakh_core.action_projects', 'jakh_core.action_crm', 'base.action_res_users', *clients})
+        # External IDs are cached per registry, and so are window action IDs: what is left is
+        # at most one existence query per action model, not one per XML ID.
+        for model_xml_ids in (windows, clients):
+            with self.subTest(xml_ids=model_xml_ids):
+                self.env.invalidate_all()
+                start = self.env.cr.sql_log_count
+                found = Dashboard._jakh_refs(model_xml_ids)
+                self.assertLessEqual(self.env.cr.sql_log_count - start, 1, 'One existence query per action model')
+                start = self.env.cr.sql_log_count
+                # Client actions have no groups field: read their names, also together.
+                values = [record.sudo().group_ids if 'group_ids' in record._fields else record.sudo().name
+                          for record in found.values()]
+                self.assertEqual(len(values), len(set(model_xml_ids)))
+                self.assertLessEqual(self.env.cr.sql_log_count - start, 1, 'Read together, not one query per action')
+
     def test_dashboard_counts_and_drilldown_keep_selected_company_scope(self):
         other = self.env['res.company'].create({'name': 'QA Other Dashboard Company'})
         self.manager.write({'company_ids': [Command.link(other.id)]})

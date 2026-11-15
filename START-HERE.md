@@ -12,6 +12,13 @@ previously empty report entries passed targeted live browser rechecks. Do not re
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
+**Speed, load and dead-code review (15 November 2026), source only, not deployed:** read
+[the performance review](handover/performance-review-2026-11-15/README.md). The Reports hub
+dropped from ~160 to 25 SQL queries per load, the home dashboard, cash projection and
+Designer shortcuts were batched, unused AI helpers and CSS were removed, and the gateway
+cookie/CDN-cache and worker-capacity recommendations are listed. It ships only with a future
+owner-run guarded release.
+
 **Previous R32 deployment:** image `sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`,
 actual deployed source `e3eb49c41696c723445b196ea2a4fc66345f1498`, receipt
 `public-r32-live-838deb5877cd`. Backup/restore gates passed, both timers are active,

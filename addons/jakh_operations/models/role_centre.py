@@ -163,14 +163,23 @@ class Dashboard(models.AbstractModel):
         today = fields.Date.context_today(self)
         receipts, _total = self._jakh_open_moves(CUSTOMER, 1)
         payments, _total = self._jakh_open_moves(SUPPLIER, -1)
+        horizon = fields.Date.to_string(today + relativedelta(days=7 * weeks))
+
+        def by_week(domain):
+            # One grouped read per direction (15 November 2026), not one sum per week: week n
+            # holds documents due from today + 7n to today + 7n + 6. Overdue items count in the
+            # first week; nothing is assumed beyond the documents.
+            totals = [0.0] * weeks
+            for due, amount in self.env['account.move']._read_group(
+                    domain + [('invoice_date_due', '<', horizon)], ['invoice_date_due:day'], ['amount_residual_signed:sum']):
+                totals[max(0, (fields.Date.to_date(due) - today).days // 7)] += amount or 0.0
+            return totals
+
+        incoming, outgoing = by_week(receipts), by_week(payments)
         points = []
         for week in range(weeks):
-            end = fields.Date.to_string(today + relativedelta(days=7 * (week + 1)))
-            # Overdue items count in the first week; nothing is assumed beyond the documents.
-            window = [('invoice_date_due', '<', end)] if week == 0 else [
-                ('invoice_date_due', '>=', fields.Date.to_string(today + relativedelta(days=7 * week))), ('invoice_date_due', '<', end)]
-            balance += (self._jakh_total('account.move', receipts + window, 'amount_residual_signed')
-                        - self._jakh_total('account.move', payments + window, 'amount_residual_signed', -1))
+            # Supplier bills carry negative signed residuals: adding them subtracts what is owed.
+            balance += incoming[week] + outgoing[week]
             points.append({'label': fields.Date.to_string(today + relativedelta(days=7 * week)), 'value': balance or 0.0})
         return {'key': 'cash_projection', 'label': self.env._('13-week cash projection'), 'kind': 'line', 'unit': 'currency',
                 'series': [{'label': self.env._('Projected cash balance'), 'points': points}],

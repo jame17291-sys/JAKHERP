@@ -177,6 +177,21 @@ class TestReportCatalogue(TransactionCase):
         if not self.ref('board.open_board_my_dash_action'):
             self.assertNotIn('Z03', self.hub(director), 'My Dashboard waits for the board module')
 
+    def test_hub_reads_actions_per_model_not_per_entry(self):
+        """Performance review, 15 November 2026: the hub read each entry's action on its own, two
+        queries per entry (about 160 per load). Its actions are now read once per action model."""
+        director = self.person('director', 'qa.catalogue.queries')
+        Catalogue = self.env['jakh.report.catalogue'].with_user(director)
+        first = Catalogue.get_catalogue()  # also fills the per-user menu cache
+        entries = sum(len(section['entries']) for section in first)
+        self.assertGreater(entries, 40)
+        self.env.invalidate_all()
+        start = self.env.cr.sql_log_count
+        again = Catalogue.get_catalogue()
+        queries = self.env.cr.sql_log_count - start
+        self.assertEqual(again, first, 'The hub lists the same reports, in the same order')
+        self.assertLess(queries, entries, '%d queries for %d reports: actions are read one entry at a time again' % (queries, entries))
+
     def test_hub_checks_groups_action_rights_and_model_access(self):
         Catalogue = self.env['jakh.report.catalogue']
         cvr = self.ref('jakh_operations.menu_project_control_report')
