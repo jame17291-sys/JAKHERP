@@ -1,9 +1,11 @@
 # Recording settings readability — R35 prepared on exact R34, NOT live
 
-**Re-targeted 15 November 2026.** The owner ran R34 (JAKH app icons) first, so R35 now
-accepts only the exact live R34. Release commit:
-**`3ec454ba934d1cb8889095a22eba11ec0f92fbf4`** (supersedes the never-run R33-based
-`9de4148`, which must not be used). See "Re-targeted rollout" below for the command.
+**Compact image build, 15 November 2026.** The owner's first R35 run (`3ec454b`) stopped
+while building its image, before anything live was stopped or changed; R34 stayed live.
+R35 now builds its image in two layers. Run only the release commit
+**`b3e8bd03e3bfa35414591414588dafa4b0d7f56b`** from branch `work/r35-compact-build-2026-11-15`; do not run
+`3ec454b` again, nor the never-run R33-based `9de4148`. See "Compact image build"
+below for the cause, verification and owner command.
 
 The owner screenshot shows a narrow Meeting recording setting with red "Missing"
 prefixes followed by affirmative sentences (for example "The recording server
@@ -57,7 +59,89 @@ was used. The prepared owner rollout must pass its isolated native upgrade,
 bilingual Settings compilation/render checks and LTR/RTL bundle compilation
 before live cutover. Native database/browser acceptance is not claimed complete.
 
-## Re-targeted rollout (exact R34)
+## Compact image build (15 November 2026)
+
+### What happened
+
+The owner ran `3ec454b` (unit `jakh-recording-settings-20261115T045836`, private folder
+`public-r35-live-2b3391409743`). Parent checks passed; the job stopped in
+"build verified reviewed form/sidebar overlay" with `public_stop_started: false`, so the
+live R34 app, database and timers were not touched. An owner-run read-only check
+afterwards showed `jakh-demo-r34-live` up, Docker 29.9.1 with the containerd
+`overlayfs` snapshotter, kernel 7.0.0-1017-gcp, 11 GB free of 38 GB, and the build log
+tail.
+
+Cause: every release since R19 is built `FROM` the previous live image, and the shared
+`build_overlay` writes one `COPY` per file. Live R34 has **453 image layers** (R19 4,
+then 26, 37, 54, 19, 56, 7, 44, 33, 34, 49 and 90 per release). R35's per-file build
+needed 35 more. At step 35 of 36 the overlay mount listed 486 lower layers; its mount
+options were 4,096 bytes, one more than the kernel accepts, so the last layer path was
+cut and BuildKit failed with `no such file or directory`. With four-digit snapshot ids
+a build step can mount at most about 485 layers.
+
+### Fix
+
+`deploy/release/compact_overlay.py` keeps everything the reviewed `build_overlay`
+prepares (exact source files and hashes, the generated overlay and tool programs, image
+tag and inspection) and replaces only the Dockerfile handed to `docker build`: one
+`COPY` of the private build context to `/opt/jakh-overlay-stage/` and one `RUN` that
+performs the original copy and run steps in their original order (base runtime check,
+the five `jakh_meeting` files as 101:101, runtime apply and verification, the 25 tool
+files, tool overlay), with the same destinations, owners and file modes, then deletes the
+staged copy. The per-file Dockerfile stays in the private build folder as
+`Dockerfile.per-file`. Before building it refuses a parent whose result would exceed
+470 layers, and afterwards it requires the result to be exactly parent + 2 layers. R35's image will have
+455 layers. R36 and R37, which call R35's configuration, inherit the compact build once
+they are re-targeted: as prepared on `work/demo-readiness-2026-11-14` they accept only R35
+source `3ec454b` and pin its old updater bytes, so they must be moved to `b3e8bd0` (and this
+branch merged) with regenerated transports before either is offered.
+
+A flattened base image will be needed after roughly seven more two-layer releases; that
+is separate, reviewed work and is not part of R35.
+
+The R35 updater changes only by installing the compact build; its parent (exact live
+R34), files, version change, acceptance checks and rollback are unchanged. The release
+is committed on its own branch from the R35 handover commit, so its source contains only
+R34 plus R35, not the later unreleased R36/R37 source on `work/demo-readiness-2026-11-14`.
+
+### Verification
+
+- `tests/test_compact_overlay.py`: runs the real R35 `build_overlay` with Docker stubbed;
+  the Dockerfile has exactly two layer instructions and every per-file instruction is
+  preserved in order. The generated step program then runs the real overlay `check`,
+  `apply` and tool programs on a synthetic runtime built from R34's `jakh_meeting` bytes:
+  owners and modes as before, `runtime-manifest.json` records the R35 overlay and passes
+  `verify_runtime`, the tool manifest lists the 25 tools, the staged copy is removed.
+  Refusal without layer headroom and of unreviewed Dockerfile instructions is tested.
+- Clean branch checkout of the exact committed index: publish check OK, 941 portable
+  tests (one website-build skip) and 21 frontend suites pass; R35's tests anchored to the
+  release commit pass. The transport now carries 160 checksum-verified files (the 159
+  before plus `compact_overlay.py`).
+- Not run: an actual Docker build (no Docker on the laptop), hosted rehearsal/rollout and
+  live Settings browser acceptance. The first real two-layer build is the owner's run.
+
+### Owner command (Google Cloud Shell only)
+
+Run in **Google Cloud Shell** (`jame17291@cloudshell`), not on the VM and not in the
+Claude app, and not while a cleanup or another release is running.
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && (
+  set -euo pipefail
+  JAKH_FIX_REF=b3e8bd03e3bfa35414591414588dafa4b0d7f56b
+  JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
+  git -C "$JAKH_SOURCE" fetch origin work/r35-compact-build-2026-11-15
+  git -C "$JAKH_SOURCE" show "$JAKH_FIX_REF:deploy/release/run_public_recording_settings.sh" | bash -s -- "$JAKH_FIX_REF"
+)
+```
+
+It prints `jakh-recording-settings-<UTC time>` and streams that unit's journal; the
+first visible difference from the failed run is a short build phase. If the Cloud Shell
+display stops updating, do not start it again; check read-only over
+`gcloud compute ssh`. Record the final receipt and live Settings checks (English and
+Arabic) before marking R35 live.
+
+## Re-targeted rollout (exact R34) — first attempt, superseded by the compact build
 
 `deploy/release/update_public_recording_settings.py` now accepts only the owner-confirmed
 live R34: app `jakh-demo-r34-live`, image
@@ -94,7 +178,7 @@ Arabic catalogue, so the engine would have shown them in English to Arabic users
   Arabic with the demo explanation, six setup rows and LTR/RTL scoped styles.
 - Not run: hosted rehearsal/rollout and live Settings browser acceptance.
 
-### Owner command (Google Cloud Shell only)
+### Earlier owner command for `3ec454b` (ran 15 November 2026 and stopped at the image build; do not rerun)
 
 Run in **Google Cloud Shell**, not on the VM and not in the Claude app. Do not run it
 while a cleanup or any other release is running; the controller's reset lock also
