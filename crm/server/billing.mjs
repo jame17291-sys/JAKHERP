@@ -393,6 +393,7 @@ export function recordPayment(ctx, input) {
         if (cents > invoice.balance_cents) throw new FieldError('allocations', `That is more than the balance of ${invoice.number}.`);
         if (cents > left) throw new FieldError('allocations', 'The amounts applied are more than the payment.');
         if (cents) allocations.push({ invoice, cents });
+        invoice.balance_cents -= cents;   // the same invoice listed twice is checked against what is still open
         left -= cents;
       }
     } else {
@@ -496,7 +497,13 @@ export function vatReport(ctx, { from, to }) {
 }
 
 export function vatCsv(report) {
-  const cell = value => { const text = value === null || value === undefined ? '' : String(value); return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text; };
+  const cell = value => {
+    let text = value === null || value === undefined ? '' : String(value);
+    // A customer name like "=HYPERLINK(…)" (website form, CSV import) must not run in a spreadsheet;
+    // amounts such as -12.50 (credit notes) stay numbers.
+    if (/^[=+\-@\t\r]/.test(text) && !/^-\d+(\.\d+)?$/.test(text)) text = `'${text}`;
+    return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
   const header = ['number', 'type', 'issue_date', 'customer', 'customer_trn', 'currency', 'net', 'vat', 'total', 'net_aed', 'vat_aed'];
   const rows = report.rows.map(row => [row.number, row.kind, row.issue_date, row.company, row.customer_trn, row.currency, (row.net_cents / 100).toFixed(2),
     (row.vat_cents / 100).toFixed(2), (row.total_cents / 100).toFixed(2), (row.net_aed_fils / 100).toFixed(2), (row.vat_aed_fils / 100).toFixed(2)]);

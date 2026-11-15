@@ -295,6 +295,12 @@ compatibility is unknown or the data is newer, current data/new container and
 the previous image are preserved for reviewed recovery. Successful updates keep
 the prior image stopped as `jakh-crm-previous`.
 
+From 15 November 2026 the whole sequence is one owner-run Cloud Shell helper,
+`deploy/release/run_ops_update.sh <full reviewed commit>`: it ships that pushed commit
+into a new `~/.jakh-releases/ops-update-<commit>` folder on the VM, then runs `plan`,
+`update`, `status`, `backup` and `restore-test`. The exact command for a reviewed
+update is given in its handover (first use: `handover/ops-review-2026-11-15/README.md`).
+
 ## Restoring a backup
 
 The newest copies are in `/var/backups/jakh/crm/<stamp>/` and in the bucket

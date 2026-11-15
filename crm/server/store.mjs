@@ -319,7 +319,19 @@ export function updateContact(ctx, id, input) {
   const values = validate(CONTACT, input, { partial: true });
   return transaction(ctx.db, () => {
     if (values.company_id) need(get(ctx.db, 'SELECT id FROM companies WHERE id = ?', values.company_id), 'company');
+    const before = need(get(ctx.db, 'SELECT * FROM contacts WHERE id = ?', id), 'contact');
     update(ctx.db, 'contacts', id, version, values, iso(ctx));
+    // Portal access belongs to one company and one address: moving the person or changing the
+    // address ends it (sessions and sign-in links too). Inviting them again gives it back.
+    const moved = values.company_id !== undefined && (values.company_id ?? null) !== (before.company_id ?? null);
+    const readdressed = values.email !== undefined && String(values.email || '').toLowerCase() !== String(before.email || '').toLowerCase();
+    const account = (moved || readdressed) && get(ctx.db, 'SELECT id, active FROM portal_users WHERE contact_id = ?', id);
+    if (account) {
+      run(ctx.db, 'UPDATE portal_users SET active = 0, company_id = COALESCE(?, company_id) WHERE id = ?', moved ? values.company_id ?? null : null, account.id);
+      run(ctx.db, 'DELETE FROM portal_sessions WHERE portal_user_id = ?', account.id);
+      run(ctx.db, 'DELETE FROM portal_tokens WHERE portal_user_id = ?', account.id);
+      if (account.active) log(ctx, 'system', `Portal access for ${before.name} ended: ${moved ? 'moved to another company' : 'email address changed'}. Invite them again if they still need it.`, { company_id: before.company_id, contact_id: id });
+    }
     return { id };
   });
 }
@@ -533,6 +545,12 @@ export function updateSubscription(ctx, id, input) {
     if (values.status === 'active' && before.status !== 'active') throw new HttpError(400, 'Use Activate so order, payment and any exception are verified and logged.');
     update(ctx.db, 'subscriptions', id, version, values, iso(ctx));
     const links = { company_id: before.company_id, subscription_id: id };
+    // The usage key is that one system's secret: a new address never receives it. Connect again.
+    if (values.system_address !== undefined && (values.system_address ?? null) !== (before.system_address ?? null) && before.usage_key) {
+      run(ctx.db, `UPDATE subscriptions SET usage_key = NULL, usage_error = NULL, mcp_status = NULL, mcp_valid_until = NULL, mcp_state = NULL,
+        mcp_checked_at = NULL, mcp_error = NULL WHERE id = ?`, id);
+      log(ctx, 'system', 'System address changed: automatic user counts disconnected. Connect them again for the new address.', links);
+    }
     if (values.status && values.status !== before.status) log(ctx, 'system', `Status: ${SUBSCRIPTION_STATUSES[before.status]} → ${SUBSCRIPTION_STATUSES[values.status]}.`, links);
     if (values.implementation_stage && values.implementation_stage !== before.implementation_stage) {
       log(ctx, 'system', `Implementation: ${IMPLEMENTATION_STAGES[before.implementation_stage]} → ${IMPLEMENTATION_STAGES[values.implementation_stage]}.`, links);
@@ -721,6 +739,8 @@ export function setQuoteStatus(ctx, id, input) {
   return transaction(ctx.db, () => {
     const quote = need(get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id), 'quotation');
     if (!QUOTE_MOVES[quote.status].includes(status)) throw new HttpError(400, `A ${QUOTE_STATUSES[quote.status].toLowerCase()} quotation cannot become ${QUOTE_STATUSES[status].toLowerCase()}.`);
+    // The customer's online acceptance (name, signature, fingerprint) belongs to this exact document.
+    if (quote.status === 'accepted' && quote.accepted_sha256) throw new HttpError(400, 'The customer accepted this quotation online, so it stays as signed. Duplicate it to make a new version.');
     const lines = quoteLines(ctx, id);
     if (status === 'sent' && !lines.length) throw new HttpError(400, 'Add at least one line before sending.');
     const changes = { status };
@@ -745,7 +765,8 @@ export function duplicateQuote(ctx, id) {
     const quote = need(get(ctx.db, 'SELECT * FROM quotes WHERE id = ?', id), 'quotation');
     const settings = businessSettings(ctx.db);
     const { id: _id, number: _number, status: _status, sent_at: _sent, decided_at: _decided, created_at: _created, updated_at: _updated, version: _version,
-      agreement_version: _agreement, accepted_name: _name, accepted_title: _title, accepted_ip: _ip, accepted_sha256: _sha, decline_reason: _reason, ...copy } = quote;
+      agreement_version: _agreement, accepted_name: _name, accepted_title: _title, accepted_ip: _ip, accepted_sha256: _sha, accepted_signature: _signature,
+      accepted_user_agent: _agent, decline_reason: _reason, ...copy } = quote;
     const newId = insert(ctx.db, 'quotes', { ...copy, number: nextQuoteNumber(ctx), status: 'draft', issue_date: today(ctx),
       valid_until: addDays(today(ctx), Number(settings.quote_validity_days) || 30), created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
     for (const line of quoteLines(ctx, id)) {

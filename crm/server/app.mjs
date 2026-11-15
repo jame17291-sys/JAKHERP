@@ -73,7 +73,14 @@ function loadStatic(directory) {
 }
 
 function send(res, status, body, headers = {}) {
-  res.writeHead(status, { ...SECURITY_HEADERS, ...headers });
+  const all = { ...SECURITY_HEADERS, ...headers };
+  // Pages leave the server as written. Cloudflare otherwise adds its analytics script to every
+  // proxied HTML page of the zone (the policy above blocks it, with a console error); no-transform
+  // stops that. Scripts, styles and JSON stay compressible at the edge.
+  if (/^text\/html\b/i.test(all['Content-Type'] || '') && !/\bno-transform\b/.test(all['Cache-Control'] || '')) {
+    all['Cache-Control'] = `${all['Cache-Control'] || 'no-store'}, no-transform`;
+  }
+  res.writeHead(status, all);
   res.end(body);
 }
 

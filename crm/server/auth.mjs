@@ -85,8 +85,9 @@ export function login(db, limiter, { email, password, ip, code = '' }, now) {
   if (typeof email !== 'string' || typeof password !== 'string' || email.length > 254 || password.length > 200) {
     throw new HttpError(400, 'Enter your email and password.');
   }
+  email = email.trim();   // the same address for the lookup and the per-account limit (" owner@…" is not a fresh count)
   if (limiter.blocked(ip, email, now)) throw new HttpError(429, 'Too many attempts. Wait 15 minutes and try again.');
-  const user = get(db, 'SELECT * FROM users WHERE email = ? AND active = 1', email.trim());
+  const user = get(db, 'SELECT * FROM users WHERE email = ? AND active = 1', email);
   const ok = verifyPassword(password, user ? user.password_hash : DUMMY_HASH) && Boolean(user);
   if (!ok) {
     limiter.fail(ip, email, now);

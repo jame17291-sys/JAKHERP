@@ -1291,7 +1291,7 @@ async function viewQuote({ id }) {
         <button class="button button-quiet" data-action="quote-duplicate">Duplicate</button>
         ${draft ? html`<button class="button button-quiet" data-action="quote-status" data-status="sent">Mark sent without email</button>` : ''}
         ${quote.status === 'sent' ? html`<button class="button button-quiet" data-action="quote-status" data-status="draft">Back to draft</button>` : ''}
-        ${['accepted', 'declined'].includes(quote.status) ? html`<button class="button button-quiet" data-action="quote-status" data-status="sent">Undo: back to sent</button>` : ''}
+        ${quote.status === 'declined' || (quote.status === 'accepted' && !quote.accepted_sha256) ? html`<button class="button button-quiet" data-action="quote-status" data-status="sent">Undo: back to sent</button>` : ''}
         ${draft ? html`<button class="button button-quiet" data-action="quote-delete">Delete draft</button>` : ''}
       </div>
       ${unpublished && draft ? html`<p class="notice">The subscription agreement these terms refer to is still a draft. Have it reviewed, then publish it in Settings → Agreement before sending quotations.</p>` : ''}

@@ -86,14 +86,18 @@ const AR_CATEGORIES = { question: 'استفسار', problem: 'مشكلة في ا
 const AR_PRIORITIES = { normal: 'عادية', high: 'عالية', urgent: 'عاجلة: العمل متوقف' };
 const AR_TICKET = { new: 'جديدة', open: 'قيد المعالجة', waiting: 'بانتظار ردكم', resolved: 'تم الحل', closed: 'مغلقة' };
 
-/** The portal account of a company contact (created when first needed; email from the contact). */
-export function ensurePortalUser(db, contactId, at) {
+/** The portal account of a company contact (created when first needed; email from the contact).
+ *  Only a deliberate invitation turns removed access back on: emailing a document passes
+ *  { reactivate: false } and gets null for a removed account. */
+export function ensurePortalUser(db, contactId, at, { reactivate = true } = {}) {
   const contact = get(db, 'SELECT * FROM contacts WHERE id = ?', contactId);
   if (!contact?.company_id || !isEmail(contact.email || '')) return null;
   const existing = get(db, 'SELECT * FROM portal_users WHERE contact_id = ?', contactId);
   if (existing) {
-    if (existing.email.toLowerCase() !== contact.email.toLowerCase() || !existing.active) {
-      run(db, 'UPDATE portal_users SET email = ?, name = ?, active = 1 WHERE id = ?', contact.email, contact.name, existing.id);
+    const moved = existing.company_id !== contact.company_id;
+    if ((!existing.active || moved) && !reactivate) return null;
+    if (existing.email.toLowerCase() !== contact.email.toLowerCase() || !existing.active || moved) {
+      run(db, 'UPDATE portal_users SET email = ?, name = ?, company_id = ?, active = 1 WHERE id = ?', contact.email, contact.name, contact.company_id, existing.id);
     }
     return get(db, 'SELECT * FROM portal_users WHERE id = ?', existing.id);
   }

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { request as httpRequest } from 'node:http';
 import { after, before, describe, test } from 'node:test';
 import { codeAt, fromBase32, base32 } from '../server/totp.mjs';
 import { PASSWORD, startCrm } from './helpers.mjs';
@@ -76,5 +77,38 @@ describe('two-step sign-in', () => {
     const backup = (await crm.request('GET', '/api/export/backup.json')).data;
     const text = JSON.stringify(backup);
     assert.doesNotMatch(text, /totp_secret|recovery_hashes|password_hash/);
+  });
+});
+
+describe('pages reach the browser as the server wrote them', () => {
+  let crm;
+  before(async () => { crm = await startCrm({ env: { PORTAL_ORIGIN: 'http://portal.test' } }); await crm.login(); });
+  after(() => crm.stop());
+  const head = (path, host) => new Promise((resolve, reject) => {
+    const { port } = new URL(crm.base);
+    httpRequest({ host: '127.0.0.1', port, path, headers: { Host: host } }, response => {
+      response.resume();
+      resolve({ status: response.statusCode, type: response.headers['content-type'], cache: response.headers['cache-control'] });
+    }).on('error', reject).end();
+  });
+
+  test('HTML says no-transform, so the CDN adds no analytics script the policy would block', async () => {
+    const staff = new URL(crm.base).host;
+    for (const [path, host] of [['/', staff], ['/portal/', 'portal.test']]) {
+      const page = await head(path, host);
+      assert.equal(page.status, 200, path);
+      assert.match(page.type, /^text\/html/, path);
+      assert.equal(page.cache, 'no-store, no-transform', path);
+    }
+    const { data: { id } } = await crm.request('POST', '/api/companies', { name: 'Statement Preview LLC' });
+    const preview = await crm.request('GET', `/api/documents/statement/${id}`);
+    assert.equal(preview.status, 200);
+    assert.equal(preview.headers.get('cache-control'), 'no-store, no-transform', 'document previews too');
+  });
+
+  test('scripts, styles and API answers stay compressible at the edge', async () => {
+    const staff = new URL(crm.base).host;
+    for (const path of ['/app.js', '/app.css']) assert.doesNotMatch((await head(path, staff)).cache, /no-transform/, path);
+    assert.equal((await crm.request('GET', '/api/session')).headers.get('cache-control'), 'no-store');
   });
 });
