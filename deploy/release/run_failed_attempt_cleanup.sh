@@ -24,7 +24,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
     JAKH_FORM_TOOLS=$(mktemp -d "$HOME/.jakh-releases/attempt-cleanup-tools-XXXXXX")
     tar -C "$JAKH_FORM_TOOLS" -xf -
     printf "%s  %s\n" \
-      "f586d1c526a9f9a53bada5b60a5cc6fa20b47d46e2708ef2be76b469dd13c182" "$JAKH_FORM_TOOLS/deploy/release/cleanup_failed_r38_r39.py" \
+      "d25b8e7a8d2fbf0eb898a9bc5dee96384c15cba0b9eda4c6137667366446122e" "$JAKH_FORM_TOOLS/deploy/release/cleanup_failed_r38_r39.py" \
       "137b42b86a065e074d25653d6c4442802fb7fb25e176e4691b8a058155e249e6" "$JAKH_FORM_TOOLS/deploy/release/cleanup_public_history.py" \
       "da9b10dfb0478832dd651fc4ac9d5e2c9d999cf8887e3b23f2ece261adb48b18" "$JAKH_FORM_TOOLS/deploy/release/demo_r19_rehearsal.py" \
       "fb3bd79ccce57b35be7d610730e3fa81a7e6ee228c0ccb642c5dbea1ebacad05" "$JAKH_FORM_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \

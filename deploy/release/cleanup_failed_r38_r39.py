@@ -3,14 +3,20 @@
 Retires exactly these failed attempts, nothing else:
 - public-r38-live-4baba456fd38: first R38 run, stopped by the speed guard after the cutover had
   started; rolled back to R37 (its database checkpoint was restored). R38 later passed.
-- public-r38-live-1c1f1c183299: second R38 run, stopped in the rehearsal (PDF service). R38 later passed.
+- public-r38-live-1c1f1c183299: second R38 run (PDF service HTTP 422). Its recorded state, observed on the VM
+  at 23:19 UTC on 15 November, shows it also reached the cutover (original stopped, database changed) and
+  was rolled back to R37 with its checkpoint already cloud-verified. R38 later passed.
 - public-r39-live-a77275e9ff5b: first R39 run, stopped in the rehearsal (inherited acceptance pin).
 
 Only the large copies inside each folder are removed: the private rehearsal copy (sandbox), the
-matched pre-rehearsal copy (preflight-before) and, for the R38 run that reached the cutover, its
-superseded rollback checkpoint (before). Each copy is archived to the backup bucket and read back
+matched pre-rehearsal copy (preflight-before) and, for the two R38 runs that reached the cutover, their
+superseded rollback checkpoints (before). Each copy is archived to the backup bucket and read back
 from the cloud before ANY copy is deleted; identities, references and contents are checked again
 just before removal. State, receipts, logs and control archives stay in each folder.
+
+Each copy is packed into a temporary archive on the VM disk before upload (one at a time, deleted after
+readback). The live database shares that disk, so the cleanup refuses unless the copy's full size plus a
+1 GiB reserve is free, before the first upload and again before each copy.
 
 Never touched: the running R38 (jakh-demo-r38-live), the retained R37 rollback container, R38's
 passed folder public-r38-live-69bfccb5b8a1 (with the R37 rollback checkpoint), nightly golden and
@@ -23,6 +29,7 @@ from pathlib import Path
 import pwd
 import shutil
 import socket
+import stat
 import subprocess
 import uuid
 
@@ -42,11 +49,12 @@ ATTEMPTS = {
     'public-r38-live-4baba456fd38': {'source': R38_SOURCE, 'release': LIVE_RELEASE, 'parent_app': ROLLBACK_APP,
                                      'parent_release': ROLLBACK_RELEASE, 'cutover_started': True},
     'public-r38-live-1c1f1c183299': {'source': R38_SOURCE, 'release': LIVE_RELEASE, 'parent_app': ROLLBACK_APP,
-                                     'parent_release': ROLLBACK_RELEASE, 'cutover_started': False},
+                                     'parent_release': ROLLBACK_RELEASE, 'cutover_started': True},
     'public-r39-live-a77275e9ff5b': {'source': R39_SOURCE, 'release': 'jakh-demo-20261115-r39', 'parent_app': LIVE_APP,
                                      'parent_release': LIVE_RELEASE, 'cutover_started': False},
 }
 COPIES = ('sandbox', 'preflight-before', 'before')
+RESERVE_BYTES = 1 << 30  # Left free beside the live database while one archive exists.
 
 
 def private_folder(root):
@@ -91,10 +99,25 @@ def references():
     return H.mounts(infos), json.dumps([{key: item.get(key) for key in ('Name', 'Path', 'Args', 'Config')} for item in infos])
 
 
+def free_bytes(home):
+    return shutil.disk_usage(home).free
+
+
 def disk(home):
-    usage = shutil.disk_usage(home)
     line = subprocess.run(['df', '-h', '/'], capture_output=True, text=True, timeout=60).stdout.strip().splitlines()[-1]
-    return {'free_bytes': usage.free, 'df': line}
+    return {'free_bytes': free_bytes(home), 'df': line}
+
+
+def tree_bytes(signature):
+    """Uncompressed size of a copy. Its temporary archive (compressed) stays within this plus tar headers, which the reserve covers."""
+    return sum(entry[3] for entry in signature if stat.S_ISREG(entry[2]))
+
+
+def require_room(home, need, label):
+    free = free_bytes(home)
+    if free < need + RESERVE_BYTES:
+        raise RuntimeError('Not enough free disk to archive %s safely (%d MB needed with reserve, %d MB free); '
+                           'nothing removed' % (label, (need + RESERVE_BYTES) >> 20, free >> 20))
 
 
 def cleanup(home, bucket):
@@ -114,9 +137,14 @@ def cleanup(home, bucket):
                 raise RuntimeError('Copy is linked or container-referenced; nothing removed: ' + folder + '/' + name)
             candidates.append(path)
     signatures = {path: H.signature(path) for path in candidates}
+    sizes = {path: tree_bytes(signatures[path]) for path in candidates}
+    if candidates:
+        require_room(home, max(sizes.values()), 'the largest copy')
     archives = []
     for path in candidates:
-        R.phase('archive and read back ' + path.parent.name + '/' + path.name)
+        label = path.parent.name + '/' + path.name
+        require_room(home, sizes[path], label)
+        R.phase('archive and read back %s (%d MB)' % (label, sizes[path] >> 20))
         receipt = H.archived_tree(path, R.WORK, bucket + '/release-recovery/' + path.parent.name + '/retired-attempt/')
         if receipt.get('cloud_readback_verified') is not True:
             raise RuntimeError('Every archive requires cloud readback; nothing removed')

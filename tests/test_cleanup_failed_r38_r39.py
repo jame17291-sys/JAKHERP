@@ -16,6 +16,7 @@ import cleanup_failed_r38_r39 as clean  # noqa: E402
 
 R37_IMAGE = 'sha256:' + '3' * 64
 CUTOVER = 'public-r38-live-4baba456fd38'
+SECOND_CUTOVER = 'public-r38-live-1c1f1c183299'  # Observed on the VM: also reached the cutover and rolled back.
 
 
 class FailedAttemptCleanup(unittest.TestCase):
@@ -79,7 +80,7 @@ class FailedAttemptCleanup(unittest.TestCase):
             with self.services():
                 result = self.run_cleanup(home, archive)
             self.assertEqual(archived, copies)
-            self.assertEqual(len(copies), 7, 'sandbox and preflight-before of three runs, and the superseded R38 cutover checkpoint')
+            self.assertEqual(len(copies), 8, 'sandbox and preflight-before of three runs, and both superseded R38 cutover checkpoints')
             self.assertEqual(sorted(result['removed_copies']), sorted(str(c.relative_to(home)) for c in copies))
             self.assertTrue(all(not copy.exists() for copy in copies))
             self.assertTrue((home / clean.LIVE_FOLDER / 'before/pg.tar').exists(), 'the R37 rollback checkpoint stays')
@@ -129,7 +130,9 @@ class FailedAttemptCleanup(unittest.TestCase):
 
     def test_any_identity_difference_refuses_before_archiving(self):
         changes = (
-            ('public-r38-live-1c1f1c183299', {'database_changed': True}),
+            (SECOND_CUTOVER, {'database_changed': False}),
+            (SECOND_CUTOVER, {'original_stopped': False}),
+            (SECOND_CUTOVER, {'checkpoint_cloud_verified': False}),
             ('public-r39-live-a77275e9ff5b', {'source': clean.R38_SOURCE}),
             ('public-r39-live-a77275e9ff5b', {'committed': True}),
             ('public-r39-live-a77275e9ff5b', {'rolled_back': False}),
@@ -179,8 +182,43 @@ class FailedAttemptCleanup(unittest.TestCase):
         self.assertEqual(set(clean.ATTEMPTS), {'public-r38-live-4baba456fd38', 'public-r38-live-1c1f1c183299',
                                                'public-r39-live-a77275e9ff5b'})
         self.assertNotIn(clean.LIVE_FOLDER, clean.ATTEMPTS)
-        self.assertEqual([name for name, item in clean.ATTEMPTS.items() if item['cutover_started']], [CUTOVER])
+        self.assertEqual([name for name, item in clean.ATTEMPTS.items() if item['cutover_started']], [CUTOVER, SECOND_CUTOVER])
         self.assertEqual(clean.COPIES, ('sandbox', 'preflight-before', 'before'))
+
+    def test_too_little_free_disk_refuses_before_any_upload(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory).resolve()
+            copies = self.fixture(home)
+            with self.services(), patch.object(clean, 'free_bytes', return_value=clean.RESERVE_BYTES), \
+                    patch.object(clean.H, 'archived_tree') as archive, self.assertRaisesRegex(RuntimeError, 'Not enough free disk'):
+                self.run_cleanup(home, archive=archive)
+            archive.assert_not_called()
+            self.assertTrue(all(copy.exists() for copy in copies))
+
+    def test_disk_filling_during_uploads_keeps_every_copy(self):
+        with tempfile.TemporaryDirectory() as directory:
+            home = Path(directory).resolve()
+            copies = self.fixture(home)
+            free = iter([10 << 30, 10 << 30, 10 << 30] + [clean.RESERVE_BYTES] * 20)
+            archived = []
+
+            def archive(path, work, bucket):
+                archived.append(path)
+                return {'cloud_readback_verified': True}
+            with self.services(), patch.object(clean, 'free_bytes', side_effect=lambda home: next(free)), \
+                    self.assertRaisesRegex(RuntimeError, 'Not enough free disk'):
+                self.run_cleanup(home, archive)
+            self.assertEqual(len(archived), 1, 'refused before the second copy was packed')
+            self.assertTrue(all(copy.exists() for copy in copies))
+
+    def test_copy_size_counts_regular_files_only(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory).resolve() / 'copy'
+            (root / 'base').mkdir(parents=True)
+            (root / 'base/a').write_bytes(b'x' * 1000)
+            (root / 'b').write_bytes(b'y' * 24)
+            (root / 'link').symlink_to('b')
+            self.assertEqual(clean.tree_bytes(clean.H.signature(root)), 1024)
 
     def test_transport_pins_every_file_and_runs_only_the_cleanup(self):
         script = (ROOT / 'deploy/release/run_failed_attempt_cleanup.sh').read_text()
