@@ -1,8 +1,9 @@
 # JAKH public website
 
 This is the maintained English/Arabic marketing website for JAKH ERP, based on
-published subscription release R6. It contains 58 canonical pages, 118 declared
-redirects, ten practical guides per language, Pricing, About, For every role, a product tour,
+published subscription release R6. Website R14 (prepared 15 November 2026) contains 68 canonical
+pages, 138 declared redirects, ten practical guides per language, Pricing, About, For every role,
+Portals, Data migration, Plant & equipment, Quality, HSE & documents, What's new, a product tour,
 sample cost reports, and separate demo/contact forms. The November 2026 rebuild uses the current ERP product preview, a shared teal/white
 design system, a homepage enquiry form and current workflow coverage. Historical
 concepts are preserved as provenance; see `docs/REDESIGN-2026-11-04.md`.

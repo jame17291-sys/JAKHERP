@@ -47,7 +47,7 @@ function securityHeaders(download) {
 function routeRegistry(root) {
   // Built from scripts/site-routes.mjs; runtime ships no build tooling/content DB.
   const manifest = JSON.parse(readFileSync(resolve(root, 'site-routes.json'), 'utf8'));
-  if (manifest.schema !== 1 || manifest.origin !== 'https://jakh.net' || manifest.pages?.length !== 58
+  if (manifest.schema !== 1 || manifest.origin !== 'https://jakh.net' || manifest.pages?.length !== 68
       || JSON.stringify(manifest.signInHrefs) !== JSON.stringify({ portal: 'https://my.jakh.net/portal/', ops: 'https://ops.jakh.net/', demo: 'https://demo.jakh.net/web/login' })
       || manifest.unknownMarketingStatus !== 404 || !Array.isArray(manifest.redirects)) throw new Error('Build the reviewed public route registry before serving.');
   const pages = new Map(), redirects = new Map(), ids = new Set();

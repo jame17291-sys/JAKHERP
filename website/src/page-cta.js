@@ -101,16 +101,16 @@ export const pageCallsToAction = {
   "regional": {
     "en": {
       "label": "CHECK YOUR COUNTRY REQUIREMENTS",
-      "title": "Scope the UAE or Saudi setup your company needs.",
-      "body": "Review the invoice outputs, Arabic documents, currencies and external connections you need. Discuss Google Cloud requirements, location and cost for your project.",
+      "title": "Scope the UAE setup your company needs.",
+      "body": "Review the invoice outputs, Arabic documents, currencies and external connections you need, including any other GCC country you work in. Discuss Google Cloud requirements, location and cost for your project.",
       "action": "Discuss your regional requirements",
       "target": "contact",
       "query": "?topic=implementation"
     },
     "ar": {
       "label": "راجع متطلبات الدولة",
-      "title": "حدّد إعدادات الإمارات أو السعودية اللازمة لشركتك.",
-      "body": "راجع مخرجات الفواتير والمستندات العربية والعملات والربط الخارجي المطلوب. ناقش متطلبات Google Cloud وموقع الاستضافة وتكلفتها لمشروعك.",
+      "title": "حدّد إعدادات الإمارات اللازمة لشركتك.",
+      "body": "راجع مخرجات الفواتير والمستندات العربية والعملات والربط الخارجي المطلوب، بما في ذلك أي دولة خليجية أخرى تعمل فيها. ناقش متطلبات Google Cloud وموقع الاستضافة وتكلفتها لمشروعك.",
       "action": "ناقش متطلباتك الإقليمية",
       "target": "contact",
       "query": "?topic=implementation"
@@ -161,6 +161,94 @@ export const pageCallsToAction = {
       "title": "تجوّل في JAKH بأدوار فريقك.",
       "body": "أخبرنا بالأدوار التي ستستخدم JAKH أولاً. يتابع العرض التوضيحي لمدة 30 دقيقة شاشاتهم والسجلات التي يتبادلونها.",
       "action": "اطلب عرضاً حسب الأدوار",
+      "target": "demo"
+    }
+  },
+  "portals": {
+    "en": {
+      "label": "SEE THE PORTALS IN THE DEMO",
+      "title": "Watch a consultant inspection or a supplier bill arrive.",
+      "body": "In a 30-minute demo, switch to the consultant or supplier view and follow the response back to your team’s record.",
+      "action": "Request a portals demo",
+      "target": "demo",
+      "query": "?workflow=commercial-certificates-variations"
+    },
+    "ar": {
+      "label": "شاهد البوابات في العرض",
+      "title": "شاهد وصول فحص الاستشاري أو فاتورة المورد.",
+      "body": "في عرض مدته 30 دقيقة، انتقل إلى عرض الاستشاري أو المورد وتابع الرد حتى سجل فريقك.",
+      "action": "اطلب عرضاً للبوابات",
+      "target": "demo",
+      "query": "?workflow=commercial-certificates-variations"
+    }
+  },
+  "data-migration": {
+    "en": {
+      "label": "PLAN YOUR DATA MOVE",
+      "title": "Tell us which spreadsheets you need to bring across.",
+      "body": "BOQs, suppliers, cost codes, open orders or plant lists: we will review the workbooks, checks and order of loading with you.",
+      "action": "Discuss your data migration",
+      "target": "contact",
+      "query": "?topic=implementation"
+    },
+    "ar": {
+      "label": "خطّط لنقل بياناتك",
+      "title": "أخبرنا بالجداول التي تحتاج إلى نقلها.",
+      "body": "جداول كميات أو موردون أو رموز تكلفة أو أوامر مفتوحة أو قوائم آليات: نراجع معك المصنفات والفحوص وترتيب التحميل.",
+      "action": "ناقش نقل بياناتك",
+      "target": "contact",
+      "query": "?topic=implementation"
+    }
+  },
+  "quality-documents": {
+    "en": {
+      "label": "FOLLOW THE EVIDENCE",
+      "title": "Trace an inspection from the delivery to the installed item.",
+      "body": "In a 30-minute demo, follow a conditional inspection, its resubmission and the NCRs on the same project record.",
+      "action": "Request a quality demo",
+      "target": "demo",
+      "query": "?workflow=projects-contracts"
+    },
+    "ar": {
+      "label": "تتبع الأدلة",
+      "title": "تتبع الفحص من التوريد إلى البند المركّب.",
+      "body": "في عرض مدته 30 دقيقة، تابع فحصاً مشروطاً وإعادة تقديمه وتقارير عدم المطابقة على سجل المشروع نفسه.",
+      "action": "اطلب عرضاً للجودة",
+      "target": "demo",
+      "query": "?workflow=projects-contracts"
+    }
+  },
+  "plant-equipment": {
+    "en": {
+      "label": "SEE WHAT A MACHINE COSTS",
+      "title": "Follow a booking, a breakdown and the repair parts behind it.",
+      "body": "In a 30-minute demo, book plant to a WBS item, record hours and see the cost reach the project after review.",
+      "action": "Request a plant demo",
+      "target": "demo",
+      "query": "?workflow=procurement-site-operations"
+    },
+    "ar": {
+      "label": "اعرف تكلفة كل آلية",
+      "title": "تابع حجزاً وعطلاً وقطع الإصلاح المرتبطة به.",
+      "body": "في عرض مدته 30 دقيقة، احجز آلية على بند في هيكل تجزئة العمل وسجّل الساعات وشاهد وصول التكلفة إلى المشروع بعد المراجعة.",
+      "action": "اطلب عرضاً للآليات",
+      "target": "demo",
+      "query": "?workflow=procurement-site-operations"
+    }
+  },
+  "whats-new": {
+    "en": {
+      "label": "SEE THE LATEST RELEASE",
+      "title": "See today’s JAKH, not last month’s screenshots.",
+      "body": "A 30-minute demo runs on the current release of the sample company.",
+      "action": "Request a demo",
+      "target": "demo"
+    },
+    "ar": {
+      "label": "شاهد أحدث إصدار",
+      "title": "شاهد JAKH كما هو اليوم.",
+      "body": "يعمل العرض الذي يستغرق 30 دقيقة على الإصدار الحالي من الشركة التجريبية.",
+      "action": "اطلب عرضاً",
       "target": "demo"
     }
   }

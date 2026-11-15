@@ -5,8 +5,8 @@
     "locale": "en",
     "kind": "home",
     "key": "home",
-    "title": "Construction ERP for UAE & Saudi Contractors | JAKH",
-    "description": "Construction ERP for BOQ estimating, project budgets, procurement, certificates and cost control. $10 USD per user per month, all apps included."
+    "title": "Construction ERP for UAE Contractors | JAKH",
+    "description": "Construction ERP for BOQ estimating, project budgets, procurement, certificates, portals and cost control, in English and Arabic. $10 USD per user per month, all apps included."
   },
   {
     "id": "en.platform",
@@ -184,8 +184,8 @@
     "locale": "ar",
     "kind": "home",
     "key": "home",
-    "title": "برنامج ERP للمقاولات في الإمارات والسعودية | JAKH",
-    "description": "برنامج ERP لجداول الكميات وميزانيات المشاريع والمشتريات والمستخلصات وضبط التكلفة. 10 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة."
+    "title": "برنامج ERP للمقاولات في الإمارات | JAKH",
+    "description": "برنامج ERP لجداول الكميات وميزانيات المشاريع والمشتريات والمستخلصات والبوابات وضبط التكلفة، بالعربية والإنجليزية. 10 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة."
   },
   {
     "id": "ar.platform",
@@ -372,8 +372,8 @@
     "locale": "en",
     "kind": "regional",
     "key": "gcc",
-    "title": "Construction ERP for UAE & Saudi Arabia",
-    "description": "Explore JAKH English and Arabic project controls. Scope country-specific tax, e-invoicing, WPS and hosting requirements before implementation."
+    "title": "Construction ERP for UAE Contractors: Tax, Hosting & Setup",
+    "description": "Explore JAKH English and Arabic project controls for UAE contractors. Scope tax, e-invoicing, labour-cost and hosting requirements, and any other GCC country, before implementation."
   },
   {
     "id": "en.privacy",
@@ -408,8 +408,8 @@
     "locale": "ar",
     "kind": "regional",
     "key": "gcc",
-    "title": "برنامج ERP للمقاولات في الإمارات والسعودية",
-    "description": "استكشف ضوابط مشاريع JAKH بالإنجليزية والعربية، وحدد متطلبات الضرائب والفوترة الإلكترونية وحماية الأجور والاستضافة قبل التنفيذ."
+    "title": "برنامج ERP للمقاولين في الإمارات: الضرائب والاستضافة والإعداد",
+    "description": "استكشف ضوابط مشاريع JAKH بالعربية والإنجليزية للمقاولين في الإمارات، وحدد متطلبات الضرائب والفوترة الإلكترونية وتكلفة العمالة والاستضافة، وأي دولة خليجية أخرى، قبل التنفيذ."
   },
   {
     "id": "ar.privacy",
@@ -570,5 +570,95 @@
     "key": "roles",
     "title": "JAKH ERP لكل أدوار فريق المقاولات",
     "description": "اطّلع على ما يقوم به المقدّرون ومهندسو الكميات ومديرو المشاريع ومهندسو الموقع وأمناء المخازن والمحاسبون في JAKH، مع صلاحيات حسب المسمى الوظيفي."
+  },
+  {
+    "id": "en.portals",
+    "path": "/en/portals/",
+    "locale": "en",
+    "kind": "portals",
+    "key": "portals",
+    "title": "Supplier, Consultant & Client Portals for Contractors",
+    "description": "Give the consultant, suppliers, subcontractors and clients their own JAKH portal for RFIs, submittals, inspections, quotations, bills and payment applications, limited to the projects you grant."
+  },
+  {
+    "id": "ar.portals",
+    "path": "/ar/portals/",
+    "locale": "ar",
+    "kind": "portals",
+    "key": "portals",
+    "title": "بوابات الموردين والاستشاري والعملاء للمقاولين",
+    "description": "امنح الاستشاري والموردين ومقاولي الباطن والعملاء بوابة JAKH خاصة بهم لطلبات الاستيضاح والمستندات المقدَّمة والفحوصات وعروض الأسعار والفواتير وطلبات الدفع، ضمن المشاريع التي تمنحها فقط."
+  },
+  {
+    "id": "en.data-migration",
+    "path": "/en/data-migration/",
+    "locale": "en",
+    "kind": "data-migration",
+    "key": "data-migration",
+    "title": "Move Construction Data from Excel: JAKH Data Centre",
+    "description": "Prepare JAKH Excel workbooks, check every row before import, correct errors, have a reviewer approve and import each batch all at once, with permissions and history."
+  },
+  {
+    "id": "ar.data-migration",
+    "path": "/ar/data-migration/",
+    "locale": "ar",
+    "kind": "data-migration",
+    "key": "data-migration",
+    "title": "انقل بيانات المقاولات من Excel: مركز بيانات JAKH",
+    "description": "جهّز مصنفات Excel الخاصة بـ JAKH، وتحقق من كل صف قبل الاستيراد، وصحح الأخطاء، واعتمد المراجعة، ثم استورد كل دفعة كاملة مرة واحدة، مع الصلاحيات والسجل."
+  },
+  {
+    "id": "en.plant-equipment",
+    "path": "/en/plant-equipment/",
+    "locale": "en",
+    "kind": "plant",
+    "key": "plant-equipment",
+    "title": "Construction Plant, Equipment & Fleet Management",
+    "description": "Book plant to projects and WBS items, follow servicing by hour meter, repairs, vehicles and fixed-asset depreciation, and see what each machine costs, in JAKH."
+  },
+  {
+    "id": "ar.plant-equipment",
+    "path": "/ar/plant-equipment/",
+    "locale": "ar",
+    "kind": "plant",
+    "key": "plant-equipment",
+    "title": "إدارة الآليات والمعدات والأسطول للمقاولات",
+    "description": "احجز الآليات للمشاريع وبنود هيكل تجزئة العمل، وتابع الصيانة حسب عداد الساعات والإصلاحات والمركبات واستهلاك الأصول الثابتة، واعرف تكلفة كل آلية في JAKH."
+  },
+  {
+    "id": "en.quality-documents",
+    "path": "/en/quality-documents/",
+    "locale": "en",
+    "kind": "quality",
+    "key": "quality-documents",
+    "title": "Construction Quality, HSE & Document Control",
+    "description": "Keep drawings, controlled documents, RFIs, submittals, inspections, NCRs, permits to work, site diaries and snags on the same project record in JAKH."
+  },
+  {
+    "id": "ar.quality-documents",
+    "path": "/ar/quality-documents/",
+    "locale": "ar",
+    "kind": "quality",
+    "key": "quality-documents",
+    "title": "الجودة والسلامة وضبط المستندات في المقاولات",
+    "description": "احتفظ بالمخططات والمستندات المضبوطة وطلبات الاستيضاح والمستندات المقدَّمة والفحوصات وتقارير عدم المطابقة وتصاريح العمل ويوميات الموقع وقوائم الملاحظات على سجل المشروع نفسه في JAKH."
+  },
+  {
+    "id": "en.whats-new",
+    "path": "/en/whats-new/",
+    "locale": "en",
+    "kind": "changelog",
+    "key": "whats-new",
+    "title": "What's New in JAKH ERP: Release Notes",
+    "description": "Dated, plain-language notes on what changed in the JAKH ERP demo, release by release, from portals and material tracking to reports, search and icons."
+  },
+  {
+    "id": "ar.whats-new",
+    "path": "/ar/whats-new/",
+    "locale": "ar",
+    "kind": "changelog",
+    "key": "whats-new",
+    "title": "الجديد في JAKH ERP: ملاحظات الإصدارات",
+    "description": "ملاحظات مؤرخة وبلغة واضحة عما تغيّر في العرض التجريبي لنظام JAKH ERP، إصداراً بعد إصدار، من البوابات وتتبع المواد إلى التقارير والبحث والأيقونات."
   }
 ]

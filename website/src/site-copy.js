@@ -392,7 +392,7 @@ export const implementationSteps = {
     ],
     [
       "Prepare and rehearse the migration",
-      "Review BOQs, suppliers, cost codes, project structure and opening records. Trial the agreed migration in a separate environment, reconcile quantities and balances, and record exceptions."
+      "Review BOQs, suppliers, cost codes, project structure and opening records. Load them through the Implementation & Data Centre: bilingual Excel workbooks, row checks, review and all-or-nothing import. Trial the agreed migration in a separate environment, reconcile quantities and balances, and record exceptions."
     ],
     [
       "Train each role and test the whole process",
@@ -410,7 +410,7 @@ export const implementationSteps = {
     ],
     [
       "جهّز ترحيل البيانات وجرّبه",
-      "راجع جداول الكميات والموردين ورموز التكلفة وهيكل المشاريع والسجلات الافتتاحية. جرّب الترحيل المتفق عليه في بيئة منفصلة، وطابق الكميات والأرصدة وسجل الاستثناءات."
+      "راجع جداول الكميات والموردين ورموز التكلفة وهيكل المشاريع والسجلات الافتتاحية. حمّلها عبر مركز التهيئة والبيانات: مصنفات Excel ثنائية اللغة وفحص للصفوف ومراجعة واستيراد كامل أو لا شيء. راجع جداول الكميات والموردين ورموز التكلفة وهيكل المشاريع والسجلات الافتتاحية. جرّب الترحيل المتفق عليه في بيئة منفصلة، وطابق الكميات والأرصدة وسجل الاستثناءات."
     ],
     [
       "درّب كل دور واختبر العملية كاملة",

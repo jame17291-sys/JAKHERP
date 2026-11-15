@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R12 main assets. R12 public bytes reverified 4 November 2026 before the R13 release. These intentionally retained files are not dead source code.",
+  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R13 main assets. R12 public bytes reverified 4 November 2026 before the R13 release; R13 main JS/CSS and vendor chunk fetched from jakh.net on 15 November 2026 before the R14 release. These intentionally retained files are not dead source code.",
   "original_archive_sha256": "43eb3bc1636fb2f60d3d425bd60d1e9b2e4ee690ac48127f81882b95326b1a0a",
   "files": [
     {
@@ -419,6 +419,36 @@
       "path": "assets/index-se5vPspt.css.gz",
       "bytes": 11666,
       "sha256": "523d57a0bbca3edf88c09a51bb5ca540a09892a42a0596c6eb9411fc804a8898"
+    },
+    {
+      "path": "assets/index-q6Iic1z3.js",
+      "bytes": 221829,
+      "sha256": "ceca46c74053f7240bdb8e7947daad886df44d643170b35de6f102714105aeb2"
+    },
+    {
+      "path": "assets/index-q6Iic1z3.js.gz",
+      "bytes": 61817,
+      "sha256": "d7e56423b94d46a94f2f9a25223c8294ab0e8243cadb757cca560c96382ce6c7"
+    },
+    {
+      "path": "assets/index-QhAqBmuo.css",
+      "bytes": 78340,
+      "sha256": "b7379a93ea9c0c4a22e87bb6bbdd5b514097ba0ab658d6ed84b864239223adb6"
+    },
+    {
+      "path": "assets/index-QhAqBmuo.css.gz",
+      "bytes": 14535,
+      "sha256": "b5f7211610ece4dcbca5a14229d53d3a3109fcb99096f3a12f3484f956fe6677"
+    },
+    {
+      "path": "assets/vendor-DWz1WngH.js",
+      "bytes": 281029,
+      "sha256": "19b2a01553ce8d9531d621566b8d8dd7d62560da7f463560d580eafe97a1ab99"
+    },
+    {
+      "path": "assets/vendor-DWz1WngH.js.gz",
+      "bytes": 82095,
+      "sha256": "d29b8d8a456efc29e793e9678ebd2bc689153a858d5a1e8a15d99635867f572c"
     }
   ],
   "additional_source_packet_sha256": "acef3fd911de5be930bc3f67338eb255398804a808481bab9a7bb2188a4a088a"

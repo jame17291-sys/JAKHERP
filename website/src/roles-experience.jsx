@@ -13,8 +13,8 @@ function Soon({ locale }) {
 // Verifiable product facts only: no customers, certifications or service levels.
 export function TrustStrip({ locale }) {
   const items = [
-    [TranslateIcon, word(locale, 'English and Arabic', 'العربية والإنجليزية'), word(locale, 'Every screen in either language, with a right-to-left Arabic layout.', 'كل شاشة متاحة باللغتين، مع واجهة عربية من اليمين إلى اليسار.'), 'gcc'],
-    [IdentificationBadgeIcon, word(locale, 'Access by job title', 'صلاحيات حسب المسمى الوظيفي'), word(locale, `${DESIGNATION_PRESET_COUNT} ready-made presets, from Estimator to CFO.`, `${DESIGNATION_PRESET_COUNT} إعداداً جاهزاً، من المقدّر إلى المدير المالي.`), 'roles'],
+    [TranslateIcon, word(locale, 'English and Arabic', 'العربية والإنجليزية'), word(locale, 'English and Arabic, with right-to-left screens, across the product.', 'العربية والإنجليزية، مع شاشات من اليمين إلى اليسار، في أنحاء المنتج.'), 'gcc'],
+    [IdentificationBadgeIcon, word(locale, 'Access by job title', 'صلاحيات حسب المسمى الوظيفي'), word(locale, `${DESIGNATION_PRESET_COUNT} ready-to-use job titles, from Estimator to CFO.`, `${DESIGNATION_PRESET_COUNT} مسمى وظيفياً جاهزاً للاستخدام، من المقدّر إلى المدير المالي.`), 'roles'],
     [TagIcon, word(locale, 'All apps, one price', 'جميع التطبيقات بسعر واحد'), word(locale, `$${SOFTWARE_PRICE_USD} USD per user per month. No app bundles.`, `${SOFTWARE_PRICE_USD} دولارات أمريكية لكل مستخدم شهرياً، دون باقات تطبيقات.`), 'pricing'],
     [CloudIcon, word(locale, 'Hosted on Google Cloud', 'مستضاف على Google Cloud'), word(locale, 'Sized to your project and paid directly to Google.', 'بحسب متطلبات مشروعك، وتُدفع تكلفته مباشرة إلى Google.'), 'pricing'],
     [EyeIcon, word(locale, 'Inspect before you talk', 'استكشف قبل التواصل'), word(locale, 'Product tour and sample reports with no form to fill in.', 'جولة المنتج وتقارير نموذجية دون تعبئة أي نموذج.'), 'tour'],
@@ -61,15 +61,17 @@ const ROLE_GROUPS = [
     body: ['Post invoices and bills prepared from approved certificates, record payments and reconcile project cost reports to the ledger.', 'رحّل الفواتير المُعدّة من المستخلصات المعتمدة، وسجّل الدفعات، وطابق تقارير تكلفة المشاريع مع الأستاذ العام.'],
     tasks: [['Review draft invoices and supplier bills before posting', 'مراجعة مسودات الفواتير وفواتير الموردين قبل الترحيل'], ['Record payments and retention releases', 'تسجيل الدفعات والإفراج عن المحتجزات'], ['Reconcile cost-to-complete reports', 'مطابقة تقارير التكلفة حتى الإنجاز']] },
   { id: 'people', icon: UserCircleIcon,
-    titles: ['HR Manager', 'Payroll Officer', 'Timekeeper', 'Every employee'], titlesAr: ['مدير الموارد البشرية', 'مسؤول الرواتب', 'مراقب الدوام', 'كل موظف'],
+    titles: ['HR Manager', 'Timekeeper', 'Every employee'], titlesAr: ['مدير الموارد البشرية', 'مراقب الدوام', 'كل موظف'],
     heading: ['People and self-service', 'الموظفون والخدمة الذاتية'],
     body: ['Every user, whatever their role, can request leave, record attendance and follow their own tasks and approvals.', 'يستطيع كل مستخدم، أياً كان دوره، طلب الإجازة وتسجيل الحضور ومتابعة مهامه واعتماداته.'],
-    tasks: [['Leave requests and attendance', 'طلبات الإجازة والحضور'], ['Personal task and approval list', 'قائمة المهام والاعتمادات الشخصية'], ['Payroll country requirements are scoped during implementation', 'تُحدد متطلبات الرواتب الخاصة بكل دولة أثناء التنفيذ']] },
+    tasks: [['Leave requests and attendance', 'طلبات الإجازة والحضور'], ['Personal task and approval list', 'قائمة المهام والاعتمادات الشخصية'], ['Timesheets by project and WBS item, charged to project cost', 'سجلات الوقت حسب المشروع وبند هيكل تجزئة العمل، وتُحمّل على تكلفة المشروع'], ['JAKH does not run payroll; your payroll stays in its current system', 'لا يتولى JAKH معالجة الرواتب؛ تبقى الرواتب في نظامها الحالي']] },
 ];
 
 const OUTSIDE = [
-  [HandshakeIcon, ['Client portal', 'بوابة العميل'], ['Clients review the certificates and variations you send them, respond online and see site photos from their project.', 'يراجع العملاء المستخلصات وأوامر التغيير التي ترسلها إليهم، ويردّون عليها إلكترونياً، ويطّلعون على صور الموقع الخاصة بمشروعهم.']],
+  [EyeIcon, ['Consultant (the Engineer)', 'الاستشاري (المهندس)'], ['The consultant answers RFIs, codes submittals and inspects material deliveries and installations, approving, approving with conditions or asking for resubmission.', 'يرد الاستشاري على طلبات الاستيضاح، ويصنّف المستندات المقدَّمة، ويفحص توريد المواد وتركيبها، فيعتمد أو يعتمد بشروط أو يطلب إعادة التقديم.']],
+  [PackageIcon, ['Supplier portal', 'بوابة الموردين'], ['Suppliers answer requests for quotation, confirm availability and submit draft bills for your team to review before anything is posted.', 'يرد الموردون على طلبات عروض الأسعار، ويؤكدون التوفر، ويقدّمون مسودات الفواتير لمراجعة فريقك قبل أي ترحيل.']],
   [HardHatIcon, ['Subcontractor portal', 'بوابة مقاولي الباطن'], ['Subcontractors apply for payment online against their agreement and follow the status of each application.', 'يتقدم مقاولو الباطن بطلبات الدفع إلكترونياً وفق اتفاقياتهم ويتابعون حالة كل طلب.']],
+  [HandshakeIcon, ['Client portal', 'بوابة العميل'], ['Clients review the certificates and variations you send them, respond online and see site photos from their project.', 'يراجع العملاء المستخلصات وأوامر التغيير التي ترسلها إليهم، ويردّون عليها إلكترونياً، ويطّلعون على صور الموقع الخاصة بمشروعهم.']],
 ];
 
 function RoleGroup({ group, locale }) {
@@ -90,15 +92,15 @@ export function RolesContent({ locale }) {
     <section className="container roles-access">
       <div><p className="eyebrow">{word(locale, 'HOW ACCESS WORKS', 'كيف تعمل الصلاحيات')}</p><h2>{word(locale, 'Give each person a job title, not a list of permissions.', 'امنح كل شخص مسمى وظيفياً، لا قائمة صلاحيات.')}</h2></div>
       <ol>
-        <li><strong>{word(locale, 'Pick a designation.', 'اختر المسمى الوظيفي.')}</strong> {word(locale, `${DESIGNATION_PRESET_COUNT} ready-made presets cover the usual contracting roles.`, `${DESIGNATION_PRESET_COUNT} إعداداً جاهزاً تغطي أدوار المقاولات المعتادة.`)}</li>
+        <li><strong>{word(locale, 'Pick a designation.', 'اختر المسمى الوظيفي.')}</strong> {word(locale, `${DESIGNATION_PRESET_COUNT} ready-to-use job titles cover the usual contracting roles.`, `${DESIGNATION_PRESET_COUNT} مسمى وظيفياً جاهزاً للاستخدام تغطي أدوار المقاولات المعتادة.`)}</li>
         <li><strong>{word(locale, 'Access follows the role.', 'الصلاحيات تتبع الدور.')}</strong> {word(locale, 'Records stay within the user’s company and projects. Your administrator can adjust any preset.', 'تبقى السجلات ضمن شركة المستخدم ومشاريعه، ويمكن للمسؤول تعديل أي إعداد.')}</li>
         <li><strong>{word(locale, 'A workspace for each role.', 'مساحة عمل لكل دور.')}</strong> {word(locale, 'Each role sees the menus it needs. Hiding a menu removes clutter, not access controls.', 'يرى كل دور القوائم التي يحتاجها. إخفاء القائمة يقلل التشتت ولا يغيّر ضوابط الصلاحيات.')} <Soon locale={locale}/></li>
       </ol>
     </section>
-    <nav className="container role-index" aria-label={word(locale, 'Roles on this page', 'الأدوار في هذه الصفحة')}>{ROLE_GROUPS.map(group => <a key={group.id} href={`#${group.id}`}>{group.heading[locale === 'ar' ? 1 : 0]}</a>)}<a href="#outside">{word(locale, 'Clients and subcontractors', 'العملاء ومقاولو الباطن')}</a></nav>
+    <nav className="container role-index" aria-label={word(locale, 'Roles on this page', 'الأدوار في هذه الصفحة')}>{ROLE_GROUPS.map(group => <a key={group.id} href={`#${group.id}`}>{group.heading[locale === 'ar' ? 1 : 0]}</a>)}<a href="#outside">{word(locale, 'Outside your company', 'خارج شركتك')}</a></nav>
     <section className="container role-groups">{ROLE_GROUPS.map(group => <RoleGroup key={group.id} group={group} locale={locale}/>)}</section>
     <section className="container role-outside" id="outside">
-      <div className="section-heading"><div><p className="eyebrow">{word(locale, 'OUTSIDE YOUR COMPANY', 'خارج شركتك')}</p><h2>{word(locale, 'Share the right records with clients and subcontractors.', 'شارك السجلات المناسبة مع العملاء ومقاولي الباطن.')}</h2></div></div>
+      <div className="section-heading"><div><p className="eyebrow">{word(locale, 'OUTSIDE YOUR COMPANY', 'خارج شركتك')}</p><h2>{word(locale, 'Share the right records with the consultant, suppliers, subcontractors and clients.', 'شارك السجلات المناسبة مع الاستشاري والموردين ومقاولي الباطن والعملاء.')}</h2><p>{word(locale, 'Each outside party sees only the projects and records you grant.', 'لا يرى كل طرف خارجي إلا المشاريع والسجلات التي تمنحه إياها.')}</p></div><a className="text-link" href={url(locale, 'portals')}>{word(locale, 'See the portals', 'تعرّف على البوابات')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
       <div className="role-outside-grid">{OUTSIDE.map(([Icon, title, body]) => <article key={title[0]}><Icon size={28} aria-hidden="true"/><h3>{title[locale === 'ar' ? 1 : 0]} <Soon locale={locale}/></h3><p>{body[locale === 'ar' ? 1 : 0]}</p></article>)}</div>
     </section>
   </>;

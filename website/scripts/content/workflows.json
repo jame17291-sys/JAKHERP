@@ -108,13 +108,15 @@
         "Follow budget-controlled requisitions into linked purchase orders",
         "Record partial deliveries, site issues and unused-material returns separately",
         "Compare supplier bills with receipts, previous bills and credits",
-        "Keep project cost context, site resource records and configured document or quality controls linked"
+        "Keep project cost context, site resource records and configured document or quality controls linked",
+        "Plan tracked materials by location, release deliveries after quality checks and record the lot or serial installed"
       ],
       "ar": [
         "تتبع طلبات الشراء الخاضعة للميزانية إلى أوامر الشراء المرتبطة",
         "سجل التوريدات الجزئية والصرف للموقع وإرجاع المواد غير المستخدمة بصورة مستقلة",
         "قارن فواتير المورد بالاستلامات والفواتير السابقة والإشعارات الدائنة",
-        "اربط سياق تكلفة المشروع وسجلات موارد الموقع وضوابط المستندات أو الجودة المعدّة"
+        "اربط سياق تكلفة المشروع وسجلات موارد الموقع وضوابط المستندات أو الجودة المعدّة",
+        "خطط المواد المتتبعة حسب الموقع، وأفرج عن التوريدات بعد فحص الجودة، وسجّل رقم الدفعة أو الرقم التسلسلي المركّب"
       ]
     }
   },
@@ -150,13 +152,15 @@
         "Link accepted subcontract work, service entries, certificates and supplier-bill evidence",
         "Follow owner measurements and approved additions or omissions separately from original scope",
         "Show retention and qualifying paid-advance recovery as distinct certificate components",
-        "Review linked billing, payment, retention and field evidence before final account or closeout"
+        "Review linked billing, payment, retention and field evidence before final account or closeout",
+        "Receive subcontractor payment applications and client responses through their own portals"
       ],
       "ar": [
         "اربط أعمال الباطن المقبولة وإدخالات الخدمات والمستخلصات ومستندات فواتير المورد",
         "تتبع قياسات العميل والإضافات أو الحذوفات المعتمدة بصورة مستقلة عن النطاق الأصلي",
         "أظهر المحتجزات واسترداد الدفعات المقدمة المؤهلة والمدفوعة كمكونات مستقلة في المستخلص",
-        "راجع الفوترة والسداد والمحتجزات والأدلة الميدانية المرتبطة قبل الحساب الختامي أو الإقفال"
+        "راجع الفوترة والسداد والمحتجزات والأدلة الميدانية المرتبطة قبل الحساب الختامي أو الإقفال",
+        "استقبل طلبات الدفع من مقاولي الباطن وردود العملاء عبر بوابات خاصة بهم"
       ]
     }
   },
@@ -190,13 +194,13 @@
         "Review approved budgets, posted actuals, commitments and forecasts within the selected company",
         "Distinguish physical progress from certified and billed progress",
         "Follow posted accounting and reconciled payment evidence behind the project figures",
-        "Export permission-aware reports with field-specific currencies, CSV values and printable HTML"
+        "Open more than 70 reports, including CVR, earned value and S-curve, month-end cost history and WIP, and export them to Excel or PDF"
       ],
       "ar": [
         "راجع الميزانيات المعتمدة والفعلي المرحل والالتزامات والتوقعات ضمن الشركة المحددة",
         "ميّز الإنجاز الفعلي عن الإنجاز المعتمد والمفوتر",
         "تتبع القيود المرحلة ومستندات السداد المسوّاة خلف أرقام المشروع",
-        "صدّر تقارير تراعي الصلاحيات وعملة كل حقل وقيم CSV مع طباعة HTML"
+        "افتح أكثر من 70 تقريراً، منها مطابقة التكلفة والقيمة والقيمة المكتسبة ومنحنى S وسجل التكلفة الشهري والأعمال تحت التنفيذ، وصدّرها إلى Excel أو PDF"
       ]
     }
   }

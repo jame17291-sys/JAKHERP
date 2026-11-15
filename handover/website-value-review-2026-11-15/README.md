@@ -36,6 +36,28 @@ commercial hook — **$10 per user per month, every app** — is present but nev
 into an argument, and the site never tells a prospect what they get after the call
 (their own sign-in to a sample company for up to two weeks). There is no video.
 
+## Status after this review (15 November 2026)
+
+The owner chose all fixes plus new pages, UAE-first positioning and the suggested
+wording (relayed again by the starting session as "Use suggested wording"). **Website R14
+is prepared in source, not live**: see [the R14 release handover](../website-r14-2026-11-15/README.md).
+
+| # | Item | R14 |
+|---|---|---|
+| 1 | Replace the October test-data screenshots | **Not done.** Needs the owner signed in to the demo with the browser pane visible; the new Portals and Data Centre pages use earlier genuine demo captures |
+| 2 | Remove AI review and Payroll Officer claims | Done (EN/AR); 28 ready-to-use job titles |
+| 3 | About wording | Done: "We are choosing our first contracting teams." |
+| 4 | UAE-first positioning | Done: titles, hero, About and regional page; Saudi requirements scoped per project |
+| 5 | R28–R34 capabilities | Done as new pages and sections (portals, material lifecycle, Data Centre, 70+ reports, quality/HSE, plant) |
+| 6 | Price argument | Done: "One price. Every app." with worked examples |
+| 7 | Demo offer and video | Demo offer done; no video yet |
+| 8 | Pages for general cards | Done: five new EN/AR pages (68 pages, 138 redirects) |
+| 9 | Hero and proof strip | Done |
+| 10 | Form qualification | Done: optional country and company size |
+| 11 | SEO | `featureList`, schema screenshot and page titles done; new guides and the AI-crawler decision not done |
+| 12 | Arabic parity | Partly: new pages are fully Arabic; workflow screenshots and the Arabic demo login sentence (ERP side) remain |
+| 13 | Founder identity | Not done (owner decision; never guessed) |
+
 ## Priority list
 
 | # | Priority | Fix | Why it matters | Effort |
@@ -47,7 +69,7 @@ into an argument, and the site never tells a prospect what they get after the ca
 | 5 | P1 | Add the R28–R34 capabilities: supplier and consultant portals, material lifecycle, Data Centre, 78 reports, approvals, home/search, role preview | These are the differentiators a buyer cannot get from a generic ERP; today they are invisible | Medium–large |
 | 6 | P1 | Turn the price into the headline argument (one price, every app, no modules) | $10/user/month for everything is the single most unusual fact about JAKH | Small |
 | 7 | P1 | Describe the demo offer (own sign-in for up to 14 days, View as 28 job titles and portal users) and show the product moving (60–90 s captioned video, richer tour) | Buyers judge ERP by watching it; the site never says what they get after the call | Medium |
-| 8 | P1 | Give the three dead-end Platform cards real pages (People, Access & integrations, Studio & docs) and add Portals, Data Centre, Plant pages | Cards without "Explore" links stop the journey; new pages also add search entry points | Medium |
+| 8 | P1 | Point the three general Platform cards (People, Access & integrations, Studio & docs) at pages that cover them, and add Portals, Data Centre, Plant pages | Those cards link only to the general Roles, Implementation and Platform pages, which do not describe what the card promises; new pages also add search entry points | Medium |
 | 9 | P1 | Rewrite the homepage hero and trust strip with specific, checkable facts | "Connected projects. Clearer decisions." could describe any ERP | Small |
 | 10 | P2 | Enquiry form: optional "number of users" and "country"; more workflow choices | Better qualification for the 30-minute call; server already accepts similar optional fields | Small |
 | 11 | P2 | SEO/discovery: price `offers` in schema, updated `featureList`, new guides for new capabilities, review AI-crawler blocking | Free discovery gains | Small–medium |
@@ -307,9 +329,9 @@ What to improve:
 
 ## 10. P2 — Search and discovery
 
-- `SoftwareApplication` JSON-LD has no `offers`; add `price: 10`, `priceCurrency: USD`
-  with a `UnitPriceSpecification` ("per user per month"). Update `featureList` (portals,
-  material lifecycle, Data Centre, plant, documentation).
+- The pricing page already publishes the $10 `Offer` with a `UnitPriceSpecification`;
+  other pages carry the `SoftwareApplication` without it, which is fine. Update its
+  `featureList` and `screenshot` (portals, material lifecycle, Data Centre, plant).
 - Ten guides per language, all from October. Add guides tied to the new features:
   "Supplier portal: let suppliers confirm availability and submit draft bills",
   "Material installation and consultant inspection", "Moving from Excel: import, preview
@@ -339,7 +361,7 @@ counts; terminology follows the ERP. Gaps:
 | Page | Keep | Change |
 |---|---|---|
 | Home | Lifecycle row; honest captions; form on page | Hero/strip (§5); new screenshots; add portals/Data Centre cards; "What we will and will not do" teaser |
-| Platform | "What your team does / What the system produces / What it connects to" structure — excellent | New screenshots; links for three dead-end cards; add Portals, Material lifecycle, Data Centre, Reports blocks |
+| Platform | "What your team does / What the system produces / What it connects to" structure — excellent | New screenshots; better targets for three general cards; add Portals, Material lifecycle, Data Centre, Reports blocks |
 | Solutions (5) | Worked examples (15% markup ≠ 15% margin; 80 received ≠ 80 consumed) are the best content on the site | Procurement: add quality release, lot/serial installation, consultant inspection, supplier portal. Certificates: subcontractor/consultant portal. Cost: name CVR, earned value/S-curve, preliminaries recovery, month-end history, portfolio health |
 | Product tour | Ungated; sample cost report and CSV | New images; 8 stages; video |
 | Roles | Job-title model; role groups; plant roles | Re-count presets and drop Payroll Officer (§2); add supplier and consultant portal users; add "View as" role preview if the owner wants it shown |

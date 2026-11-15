@@ -1,8 +1,8 @@
 export const buyerContent = {
   "en": {
     "regional": {
-      "title": "For contracting teams in the UAE and Saudi Arabia",
-      "intro": "Estimate, manage projects and review commercial records in English and Arabic. Confirm your country’s tax, invoicing, payroll and hosting requirements during implementation.",
+      "title": "For contracting teams in the UAE",
+      "intro": "Estimate, manage projects and review commercial records in English and Arabic. Built for UAE contractors and Arabic-first teams across the GCC; Saudi requirements are scoped per project. Confirm tax, e-invoicing and hosting requirements for your entity during implementation.",
       "capabilities": [
         {
           "title": "English and Arabic",
@@ -22,7 +22,7 @@ export const buyerContent = {
         {
           "title": "Reports and Arabic printing",
           "status": "Check the required output",
-          "body": "Preview reports, export CSV and print HTML. Review your required Arabic invoice and print layouts. Designer PDF export is not enabled in the current demonstration."
+          "body": "Preview reports, export CSV and Excel, and print English and Arabic PDFs of the main JAKH documents, such as client payment certificates and cost reports. Review your required Arabic invoice and print layouts."
         },
         {
           "title": "Currency requirements",
@@ -32,12 +32,12 @@ export const buyerContent = {
         {
           "title": "VAT and e-invoicing",
           "status": "Country-specific scope",
-          "body": "Review UAE VAT and e-invoicing requirements or Saudi VAT and ZATCA integration for your entity. Required provider or regulator connections need separate validation and acceptance; the demonstration does not establish a live compliant connection."
+          "body": "Review UAE VAT and e-invoicing requirements for your entity, and Saudi VAT and ZATCA requirements if you also work there. Required provider or regulator connections need separate validation and acceptance; the demonstration does not establish a live compliant connection."
         },
         {
           "title": "Payroll, WPS and planning",
           "status": "Agreed integration scope",
-          "body": "Labour-cost intake supports project control. Payroll processing, WPS wage files and salary payments are separate requirements. Scope and validate any live payroll, wage-protection or planning-system connection."
+          "body": "JAKH does not run payroll, produce WPS wage files or pay salaries. Labour cost reaches projects through timesheets. Import Primavera P6 or MS Project schedule progress, and labour cost from Jisr, through approved file mappings. No live connection to these systems is claimed; scope and validate any connection separately."
         },
         {
           "title": "Google Cloud hosting",
@@ -210,8 +210,8 @@ export const buyerContent = {
   },
   "ar": {
     "regional": {
-      "title": "لفرق المقاولات في الإمارات والسعودية",
-      "intro": "أنجز الدراسات وأدر المشاريع وراجع السجلات التجارية بالعربية والإنجليزية. حدد متطلبات الدولة للضرائب والفوترة والرواتب والاستضافة أثناء التنفيذ.",
+      "title": "لفرق المقاولات في الإمارات",
+      "intro": "أنجز الدراسات وأدر المشاريع وراجع السجلات التجارية بالعربية والإنجليزية. مصمم للمقاولين في الإمارات وللفرق العربية في أنحاء الخليج، وتُحدد متطلبات السعودية لكل مشروع. حدد متطلبات الضرائب والفوترة الإلكترونية والاستضافة لمنشأتك أثناء التنفيذ.",
       "capabilities": [
         {
           "title": "العربية والإنجليزية",
@@ -231,7 +231,7 @@ export const buyerContent = {
         {
           "title": "التقارير والطباعة العربية",
           "status": "راجع المخرجات المطلوبة",
-          "body": "عاين التقارير وصدّر CSV واطبع HTML. راجع تنسيقات الفواتير والطباعة العربية المطلوبة. تصدير PDF من المصمم غير مفعّل في العرض التجريبي الحالي."
+          "body": "عاين التقارير وصدّرها بصيغتي CSV وExcel، واطبع مستندات JAKH الرئيسية بصيغة PDF بالعربية والإنجليزية، مثل مستخلصات العميل وتقارير التكلفة. راجع تنسيقات الفواتير والطباعة العربية المطلوبة."
         },
         {
           "title": "متطلبات العملات",
@@ -241,12 +241,12 @@ export const buyerContent = {
         {
           "title": "ضريبة القيمة المضافة والفوترة الإلكترونية",
           "status": "نطاق خاص بكل دولة",
-          "body": "راجع متطلبات ضريبة الإمارات والفوترة الإلكترونية، أو ضريبة السعودية وربط زاتكا، بحسب منشأتك. يحتاج الربط المطلوب مع المزود أو الجهة التنظيمية إلى تحقق وقبول مستقلين؛ ولا يثبت العرض التجريبي اتصالًا فعليًا مستوفيًا للمتطلبات."
+          "body": "راجع متطلبات ضريبة القيمة المضافة والفوترة الإلكترونية في الإمارات لمنشأتك، ومتطلبات ضريبة السعودية وزاتكا إن كنت تعمل هناك أيضًا. يحتاج الربط المطلوب مع المزود أو الجهة التنظيمية إلى تحقق وقبول مستقلين؛ ولا يثبت العرض التجريبي اتصالًا فعليًا مستوفيًا للمتطلبات."
         },
         {
           "title": "الرواتب وحماية الأجور والتخطيط",
           "status": "نطاق ربط متفق عليه",
-          "body": "يدعم إدخال تكلفة العمالة رقابة المشروع. معالجة الرواتب وملفات حماية الأجور WPS وصرف الأجور متطلبات مستقلة. حدد نطاق أي ربط فعلي بالرواتب أو حماية الأجور أو أنظمة التخطيط وتحقق منه."
+          "body": "لا يتولى JAKH معالجة الرواتب أو إعداد ملفات حماية الأجور WPS أو صرف الأجور. تصل تكلفة العمالة إلى المشاريع عبر سجلات الوقت. استورد تقدم الجدول الزمني من Primavera P6 أو MS Project، وتكلفة العمالة من جسر، عبر مطابقات ملفات معتمدة. لا ندّعي وجود اتصال مباشر بهذه الأنظمة؛ حدد نطاق أي ربط وتحقق منه بشكل مستقل."
         },
         {
           "title": "استضافة Google Cloud",

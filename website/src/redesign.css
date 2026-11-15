@@ -131,3 +131,29 @@ html[dir=rtl] .new-hero-layout{padding-block:60px}
  .ecosystem-grid{grid-template-columns:1fr;gap:24px}.ecosystem-grid article{padding-top:24px}.ecosystem-grid h3{font-size:22px}.ecosystem-grid p{font-size:15px}.ecosystem-grid article>svg{margin-bottom:15px}.enquiry-panel{padding:23px}.form-row{grid-template-columns:1fr}.preview-tabs button{font-size:11px;padding-inline:9px}.preview-panel img{border-radius:7px}.site-footer nav a{font-size:12px}.footer-bottom{display:flex;flex-wrap:wrap;gap:12px}.footer-sign-in{width:100%;display:flex;gap:22px}.resource-card h3{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* Website R14: capability pages, material lifecycle, release notes and proof strip */
+.capability-hero-figure{padding-block:10px 50px}
+.capability-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 34px}
+.capability-steps h3{font-size:20px;line-height:1.35;margin-bottom:10px}
+.capability-steps p{font-size:15px;line-height:1.75}
+.material-lifecycle .capability-steps{margin-top:36px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.capability-teaser{display:flex;justify-content:space-between;align-items:center;gap:28px;margin-top:44px;padding:26px 28px;border:1px solid var(--line);border-radius:6px;background:#f7f9f6}
+.capability-teaser h3{font-size:20px;margin-bottom:8px}.capability-teaser p{font-size:15px;line-height:1.7}
+.capability-groups{border-top:0;padding-top:20px}
+.capability-note{display:flex;gap:10px;align-items:flex-start;margin-bottom:50px}.capability-note svg{flex:none;color:var(--teal);margin-top:3px}
+.release-notes{padding-block:10px 70px;max-width:980px}
+.release-notes-intro{font-size:15px;line-height:1.75;margin-bottom:34px}
+.release-notes>ol{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.release-notes>ol>li{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;padding-block:26px;border-top:1px solid var(--line)}
+.release-notes time{font-size:14px;font-weight:600;color:var(--teal);padding-top:4px}
+.release-notes h2{font-size:22px;line-height:1.35;margin-bottom:12px}
+.release-notes ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.release-notes ul li{display:flex;gap:10px;font-size:15px;line-height:1.7;color:var(--muted)}.release-notes ul svg{flex:none;color:#517b65;margin-top:4px}
+.new-proof a{color:inherit;text-decoration:none}.new-proof a:hover{color:var(--teal)}
+.offer-examples{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
+.offer-examples li{display:flex;justify-content:space-between;gap:20px;padding-block:8px;border-bottom:1px solid var(--line)}
+.demo-offer{max-width:1130px;padding-block:10px 20px}
+.demo-offer ul{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.demo-offer li{padding:22px;border:1px solid var(--line);border-radius:6px}.demo-offer li h3{font-size:18px;margin-bottom:8px}.demo-offer li p{font-size:15px;line-height:1.7}
+@media(max-width:1100px){.capability-steps,.material-lifecycle .capability-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.demo-offer ul{grid-template-columns:1fr}}
+@media(max-width:640px){.capability-steps,.material-lifecycle .capability-steps{grid-template-columns:1fr}.capability-teaser{display:block}.capability-teaser .text-link{margin-top:16px}.release-notes>ol>li{grid-template-columns:1fr;gap:8px}}
