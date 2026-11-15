@@ -1,4 +1,17 @@
-# 15 November 2026 — R35 live (recording settings); R36, R37, R38 prepared
+# 15 November 2026 — R36 live (read-only Apps page); R37, R38 prepared
+
+Owner-run R36 completed from `283fb20d96e7ca2abe9f812ac0ea535e9bf03b20`: unit
+`jakh-apps-page-20261115T065508` ran 06:55:08–07:23:43 UTC and deactivated successfully;
+receipt folder `public-r36-live-10b2d5ed7835` reports release `jakh-demo-20261115-r36`,
+committed, `passed: true`, parent `jakh-demo-r35-live` (stopped, retained for rollback).
+Performance guard passed (median 215.48 ms vs 208.54 ms, limit 458.54 ms; not SLA evidence),
+Studio/financial facts preserved, nightly golden `2026-11-15T072046Z` and daily backup
+restores verified, timers active, website/OPS unchanged; browser acceptance not completed.
+Live read-only checks: `jakh_branding 20.0.1.20.0`, 20 paid placeholders hidden, no module
+Upgrade/Uninstall or vendor links. [R36 live result](../handover/apps-cleanup-r36-2026-11-15/live-result-summary.json).
+**Do not rerun R36.** Next: R37 `4a2cea0`, then (optional) R38 `37d2e7b`.
+
+## Earlier the same day — R35 live (recording settings)
 
 Owner-run R35 completed from `b3e8bd03e3bfa35414591414588dafa4b0d7f56b` (two-layer build):
 unit `jakh-recording-settings-20261115T060539` started 06:05:39 UTC and deactivated

@@ -1,0 +1,65 @@
+{
+  "observed": "2026-11-15, owner-run read-only VM checks pasted in chat; live Apps page checked by the agent with read-only queries in the owner's signed-in browser",
+  "result": "R36 live",
+  "release_commit": "283fb20d96e7ca2abe9f812ac0ea535e9bf03b20",
+  "branch": "work/r36-r37-compact-2026-11-15",
+  "run": {
+    "unit": "jakh-apps-page-20261115T065508",
+    "started_utc": "2026-11-15T06:55:08+00:00",
+    "finished_utc": "2026-11-15T07:23:43+00:00",
+    "systemd": "Deactivated successfully"
+  },
+  "receipt_folder": "public-r36-live-10b2d5ed7835",
+  "state_private_json": {
+    "release": "jakh-demo-20261115-r36",
+    "source": "283fb20d96e7ca2abe9f812ac0ea535e9bf03b20",
+    "committed": true,
+    "original_stopped": true,
+    "parent_app": "jakh-demo-r35-live",
+    "passed": true
+  },
+  "receipt_tail": {
+    "native_performance_guard": {
+      "passed": true,
+      "public_median_ms": 208.54,
+      "candidate_median_ms": 215.48,
+      "limit_ms": 458.54,
+      "basis": "median of three warm shared-process ORM reads; not browser/SLA evidence"
+    },
+    "studio_and_original_financial_facts_preserved": true,
+    "explicit_demo_enrichment_applied": true,
+    "nightly_golden": "2026-11-15T072046Z",
+    "nightly_restore_verified": true,
+    "daily_backup_restore_verified": true,
+    "timers_active": true,
+    "website_ops_unchanged": true,
+    "previous_release_rollback_retained": true,
+    "browser_acceptance_completed": false
+  },
+  "journal": [
+    "build phase about one minute (two-layer build)",
+    "existing menu actions preserved for 39 internal users (rehearsal and live)",
+    "rehearsal passed; fresh cloud-verified final rollback checkpoint taken"
+  ],
+  "containers": {
+    "jakh-demo-r36-live": "Up",
+    "jakh-demo-r35-live": "Exited (0), retained as rollback parent"
+  },
+  "live_read_only_checks": {
+    "public_login": "HTTP 200 at 07:39 UTC",
+    "jakh_branding": "20.0.1.20.0 installed",
+    "jakh_meeting": "20.0.1.0.2 installed",
+    "apps_action_domain": "[('to_buy', '=', False)]",
+    "paid_placeholders_hidden": 20,
+    "listed_applications": 19,
+    "module_form_upgrade_or_uninstall": false,
+    "module_form_author_kept": true,
+    "kanban_vendor_links": false,
+    "kanban_note": "the stock kanban still has a hidden Activate/Upgrade pair (button_immediate_install_app) shown only for non-official module types; all 19 listed applications are official, so none is visible"
+  },
+  "not_observed": [
+    "Image sha256 and layer count",
+    "Rendered Apps page screenshot (browser tab was in the background)"
+  ],
+  "next": "R37 (4a2cea0) accepts exactly this R36; do not rerun R36"
+}

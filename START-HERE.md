@@ -34,6 +34,12 @@ not supply the full image or fresh container inspection; exhaustive browser
 acceptance remains incomplete. Read the [completion observation](handover/server-cleanup-2026-11-14/r33-completion-observed.json).
 Do not rerun R33. The next cleanup must use the revised progress/R33-aware tool.
 
+**R36 is live (15 November 2026, 07:23 UTC):** owner-run `283fb20` passed (receipt folder
+`public-r36-live-10b2d5ed7835`, `jakh-demo-r36-live` up, R35 retained for rollback; backups,
+nightly reset and performance gates passed); see
+[the R36 live result](handover/apps-cleanup-r36-2026-11-15/live-result-summary.json).
+Do not rerun R36; run R37 next.
+
 **R35 is live (15 November 2026, 06:34 UTC):** owner-run `b3e8bd0` passed (receipt folder
 `public-r35-live-c9a74c247ba7`, `jakh-demo-r35-live` up, R34 retained for rollback); see
 [the R35 live result](handover/recording-settings-r35-2026-11-15/live-result-summary.json).
