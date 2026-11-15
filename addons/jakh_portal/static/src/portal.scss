@@ -1,9 +1,18 @@
 // JAKH client and consultant portal pages. Scoped to the page root so the shared frontend
 // bundle (and the preserved login redesign) is untouched; logical properties follow RTL.
 .o_jakh_portal {
-    // Long material descriptions and translated headings must stay in their cells.
+    // Long material descriptions and translated headings wrap inside their cells, but never
+    // below a whole word: on a phone the .table-responsive wrapper scrolls sideways instead
+    // of breaking every word, heading or amount into one letter per line (15 November 2026).
     .table th, .table td {
-        overflow-wrap: anywhere;
+        overflow-wrap: break-word;
+    }
+    // The supplier's line entry fields keep a width that can be typed into on a phone.
+    .o_jakh_supplier_response .table .form-control {
+        min-width: 6.5rem;
+    }
+    .o_jakh_supplier_response .table .form-control[type="date"] {
+        min-width: 9.5rem;
     }
     .o_jakh_supplier_response [hidden] {
         display: none !important;

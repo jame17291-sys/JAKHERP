@@ -7,7 +7,7 @@ from odoo.addons.account.controllers.portal import PortalAccount
 from odoo.addons.purchase.controllers.portal import CustomerPortal as PurchasePortal
 from ..models.external_scope import check_document, invoice_ids, order_project, supplier_orders
 from ..models.supplier import payment_label
-from .access import live_members, read_uploads, UploadRefused
+from .access import in_view_as, live_members, read_uploads, UploadRefused
 from .portal import JakhPortal, secure_headers
 from .views import day, money, file_rows, label, moment
 
@@ -62,7 +62,8 @@ class SupplierPortal(JakhPortal):
             raise request.not_found()
         member = supplier_member(order)
         submissions = env['jakh.supplier.submission'].sudo().search([('order_id', '=', order.id)], order='id desc')
-        bills = order.invoice_ids.filtered(lambda bill: bill.id in invoice_ids(env))
+        allowed = set(invoice_ids(env))  # once per page, not once per bill
+        bills = order.invoice_ids.filtered(lambda bill: bill.id in allowed)
         remittances = env['jakh.supplier.remittance'].sudo().search([('invoice_id', 'in', bills.ids), ('state', '=', 'published')])
         return request.render('jakh_portal.supplier_order', {
             'supply_order': order_rows(order)[0], 'today': fields.Date.today(),
@@ -158,7 +159,10 @@ class SupplierPortal(JakhPortal):
         try:
             uploads = read_uploads()
             with request.env.cr.savepoint():
-                request.env['jakh.client.response']._jakh_respond(case, 'inspection', decision, comment, member=member, uploads=uploads)
+                # Like RFI/submittal/NCR answers: a decision made while an administrator views as the
+                # demonstration Engineer is marked as such in the audit, never presented as the party's own.
+                request.env['jakh.client.response']._jakh_respond(case, 'inspection', decision, comment, member=member,
+                                                                  uploads=uploads, view_as=in_view_as())
         except AccessError:
             raise request.not_found()
         except (UserError, ValidationError, UploadRefused):
