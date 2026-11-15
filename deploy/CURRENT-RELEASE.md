@@ -1,4 +1,4 @@
-# 15 November 2026 — R34 live; R35, R36, R37 prepared (two-layer builds)
+# 15 November 2026 — R34 live; R35, R36, R37, R38 prepared (two-layer builds)
 
 Owner-run R34 completed from `1f44955818ba21a70afeee5123b52171a2691c46` (JAKH icons
 replace vendor app artwork for every addon): unit `jakh-app-icons-20261114T214902.service`
@@ -21,6 +21,11 @@ file-by-file build passed the overlay mount limit. All three now build in two la
 - R37 portal corrections (`jakh_portal 20.0.3.0.3`): release commit
   `4a2cea09d03ac756a34f158ae9caa7200692e77c`, same branch, exact R36 `283fb20` only.
   [Portals review](../handover/portals-review-2026-11-15/README.md).
+- R38 AI review checks-only mode (`jakh_ai 20.0.1.4.1`): release commit
+  `37d2e7b520b16fbd819258d19304c846a02e683b`, branch `work/r38-ai-checks-2026-11-15`, exact R37
+  `4a2cea0` only (461 layers); merged as `4f2fa36`. It does not switch AI review on; the owner
+  does that in Settings afterwards. The performance review `3838e10` is not in R38 (needs R39).
+  [Checks-only handover](../handover/ai-review-checks-only-2026-11-15/README.md).
 Superseded, never run: `9de4148`, `3ec454b` (R35), `cdb9e2e` (R36), `7c41fd5` (R37).
 
 ## 15 November 2026 — R33 live (module icons and top-bar fit)

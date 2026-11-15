@@ -1,0 +1,349 @@
+{
+ "acceptance_probe": {
+  "arabic_catalogue": true,
+  "bundle_footer": true,
+  "corrected_access_py": {
+   "result": [
+    "checks_only",
+    "provider_off"
+   ],
+   "settings_unchanged": true
+  },
+  "r37_access_py": {
+   "refused": "Checks-only mode still asks for the AI notice: ('checks_only', 'consent_required')"
+  },
+  "reported_on_synthetic": {
+   "companies": 1,
+   "companies_on": 1,
+   "designations": "",
+   "platform_key": false,
+   "provider": "off",
+   "sdk": false,
+   "switch_on": false
+  },
+  "where": "exact committed AI_CHECK, Odoo shell on the R38-tree database, no writes"
+ },
+ "browser": {
+  "accounts": "one lead granted through jakh.demo.access._grant (real lead role), one temporary administrator; synthetic database only, removed afterwards",
+  "after_fix": {
+   "04-certificate-en-desktop.png": {
+    "ai_summary": false,
+    "checks": 0,
+    "checks_heading": true,
+    "dir": "ltr",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 0,
+    "overflow_x": false,
+    "panel_width": 420,
+    "role": "complementary",
+    "status": "The AI part is not set up on this system: these are JAKH checks only, no data left the system.",
+    "viewport": 1440
+   },
+   "05-requisition-en-desktop.png": {
+    "ai_summary": false,
+    "checks": 0,
+    "checks_heading": true,
+    "dir": "ltr",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 0,
+    "overflow_x": false,
+    "panel_width": 420,
+    "role": "complementary",
+    "status": "The AI part is not set up on this system: these are JAKH checks only, no data left the system.",
+    "viewport": 1440
+   },
+   "06-project-en-desktop.png": {
+    "ai_summary": false,
+    "checks": 4,
+    "checks_heading": true,
+    "dir": "ltr",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 4,
+    "overflow_x": false,
+    "panel_width": 420,
+    "role": "complementary",
+    "status": "The AI part is not set up on this system: these are JAKH checks only, no data left the system.",
+    "viewport": 1440
+   },
+   "07-certificate-en-phone.png": {
+    "ai_summary": false,
+    "checks": 0,
+    "checks_heading": true,
+    "dir": "ltr",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 0,
+    "overflow_x": false,
+    "panel_width": 375,
+    "role": "dialog",
+    "status": "The AI part is not set up on this system: these are JAKH checks only, no data left the system.",
+    "viewport": 375
+   },
+   "08-requisition-en-phone.png": {
+    "ai_summary": false,
+    "checks": 0,
+    "checks_heading": true,
+    "dir": "ltr",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 0,
+    "overflow_x": false,
+    "panel_width": 375,
+    "role": "dialog",
+    "status": "The AI part is not set up on this system: these are JAKH checks only, no data left the system.",
+    "viewport": 375
+   },
+   "09-project-en-phone.png": {
+    "ai_summary": false,
+    "checks": 4,
+    "checks_heading": true,
+    "dir": "ltr",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 4,
+    "overflow_x": false,
+    "panel_width": 375,
+    "role": "dialog",
+    "status": "The AI part is not set up on this system: these are JAKH checks only, no data left the system.",
+    "viewport": 375
+   },
+   "10-certificate-ar-desktop.png": {
+    "ai_summary": false,
+    "checks": 0,
+    "checks_heading": true,
+    "dir": "rtl",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 0,
+    "overflow_x": false,
+    "panel_width": 420,
+    "role": "complementary",
+    "status": "جزء الذكاء الاصطناعي غير مهيأ في هذا النظام: هذه فحوص JAKH فقط، ولم تغادر أي بيانات النظام.",
+    "viewport": 1440
+   },
+   "11-requisition-ar-desktop.png": {
+    "ai_summary": false,
+    "checks": 0,
+    "checks_heading": true,
+    "dir": "rtl",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 0,
+    "overflow_x": false,
+    "panel_width": 420,
+    "role": "complementary",
+    "status": "جزء الذكاء الاصطناعي غير مهيأ في هذا النظام: هذه فحوص JAKH فقط، ولم تغادر أي بيانات النظام.",
+    "viewport": 1440
+   },
+   "12-project-ar-desktop.png": {
+    "ai_summary": false,
+    "checks": 4,
+    "checks_heading": true,
+    "dir": "rtl",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 4,
+    "overflow_x": false,
+    "panel_width": 420,
+    "role": "complementary",
+    "status": "جزء الذكاء الاصطناعي غير مهيأ في هذا النظام: هذه فحوص JAKH فقط، ولم تغادر أي بيانات النظام.",
+    "viewport": 1440
+   },
+   "13-certificate-ar-phone.png": {
+    "ai_summary": false,
+    "checks": 0,
+    "checks_heading": true,
+    "dir": "rtl",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 0,
+    "overflow_x": false,
+    "panel_width": 375,
+    "role": "dialog",
+    "status": "جزء الذكاء الاصطناعي غير مهيأ في هذا النظام: هذه فحوص JAKH فقط، ولم تغادر أي بيانات النظام.",
+    "viewport": 375
+   },
+   "14-requisition-ar-phone.png": {
+    "ai_summary": false,
+    "checks": 0,
+    "checks_heading": true,
+    "dir": "rtl",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 0,
+    "overflow_x": false,
+    "panel_width": 375,
+    "role": "dialog",
+    "status": "جزء الذكاء الاصطناعي غير مهيأ في هذا النظام: هذه فحوص JAKH فقط، ولم تغادر أي بيانات النظام.",
+    "viewport": 375
+   },
+   "15-project-ar-phone.png": {
+    "ai_summary": false,
+    "checks": 4,
+    "checks_heading": true,
+    "dir": "rtl",
+    "disclosure": false,
+    "error": "",
+    "glance": true,
+    "hits": 4,
+    "overflow_x": false,
+    "panel_width": 375,
+    "role": "dialog",
+    "status": "جزء الذكاء الاصطناعي غير مهيأ في هذا النظام: هذه فحوص JAKH فقط، ولم تغادر أي بيانات النظام.",
+    "viewport": 375
+   }
+  },
+  "after_fix_ui_state": {
+   "ar_001": [
+    "checks_only",
+    "provider_off",
+    "consent_required=false"
+   ],
+   "en_US": [
+    "checks_only",
+    "provider_off",
+    "consent_required=false"
+   ]
+  },
+  "before_fix": {
+   "notice_shown": true,
+   "screenshot": "03-before-fix-project-notice-en.png",
+   "ui_state": [
+    "checks_only",
+    "consent_required"
+   ]
+  },
+  "database": "jakh_staging_b, seeded by scripts/seed_construction_demo.py (121 records); demo database and demo accounts on",
+  "engine": "headless Google Chrome 157 over the DevTools protocol, 127.0.0.1:9875 only",
+  "note": "checks = rendered check rows (only checks that need attention are listed until \"show all\"); screenshots show the summary line: certificate 12 checks/0 need attention, requisition 9/0, project 13/4",
+  "screenshots": {
+   "01-settings-ai-review-off-en.png": "dfe2db44582b2edd348ca2d1b44bb629c8b0d1962f79b4d1a3c1070755a3a720",
+   "02-settings-ai-review-on-checks-only-en.png": "9864164824c5e33461a61d08f5c840aee0b0458313fde33e7fc297bf0d2ede64",
+   "03-before-fix-project-notice-en.png": "d6f2f4560dc32a1a8f1b8434c9ac49aded85de047c4bcacc46e947f6f5666494",
+   "04-certificate-en-desktop.png": "ef9bbf62e85c7911de79715d9e34c42bf87ce57848a22845e135732ac7e2a3c8",
+   "05-requisition-en-desktop.png": "3fd4352234ca08c2d486a7c71dd131fac4a6884569d385b013ffdc909624c295",
+   "06-project-en-desktop.png": "78c5eba2141658fec2c4f0937b9107e8e24295b08bb958896cf1a31062d0f698",
+   "07-certificate-en-phone.png": "c8fd6a429cddd12131416daa3958a9237b3ed8780dcb24d4f3f851b24f341dfc",
+   "08-requisition-en-phone.png": "c35a4dac980220bc56dcccf58df4adcb8c74169c49688dda1023c266cb390000",
+   "09-project-en-phone.png": "3a0817d8aae29a5e9444e6bd5c077b06b320241838100a690e2a0cacf5344d32",
+   "10-certificate-ar-desktop.png": "d912643bbdb6dc013bb5f993fd89069e0e3614f93e37e70acc7bb3e6fe69ab46",
+   "11-requisition-ar-desktop.png": "c7acfb9e6fb800eadc703b905e4e6bfa8fc3ff387332b3d4e2973616df5477a8",
+   "12-project-ar-desktop.png": "efa5698fb8ed6f80a1e45f8ac64005afb81e4d962691dac7decd5865182c0974",
+   "13-certificate-ar-phone.png": "e41b489bf8ca0dd492222a20426a6899e6e2fc5b41e3a287b9cc4f40b1d896bb",
+   "14-requisition-ar-phone.png": "2d6bcffb4bc6dcf29ad72ef73eb8d03b37369b9189cc47edaaca19c104592235",
+   "15-project-ar-phone.png": "618a610a2eab087e3c8e711bf9771375e76456a8b552bb88ee87cb9f9c792406"
+  },
+  "settings": {
+   "administrator_state_after": [
+    "off",
+    "demo_access_required"
+   ],
+   "key_line": "No key saved. AI review runs its checks only. The Anthropic SDK is not installed on this server.",
+   "provider": "Off (checks only)",
+   "switch_saved_on": true
+  }
+ },
+ "date": "2026-11-15",
+ "frontend": "21 frontend suites pass on both",
+ "native": {
+  "command": "native_staging.py test --customer a --modules jakh_ai",
+  "database": "jakh_staging_a",
+  "gate_tests_started": 9,
+  "new_test": "TestAiGate.test_checks_only_never_asks_for_the_notice_and_sends_nothing",
+  "runs": [
+   {
+    "after": "gate change",
+    "errors": 0,
+    "failures": 0,
+    "tests": 85,
+    "tree": "branch 3838e10 + changes"
+   },
+   {
+    "after": "final gate + panel + Arabic catalogue",
+    "errors": 0,
+    "failures": 0,
+    "tests": 85,
+    "tree": "branch 3838e10 + changes"
+   },
+   {
+    "errors": 0,
+    "failures": 0,
+    "tests": 85,
+    "tree": "R38 release commit 37d2e7b, second new cluster (port 18743)"
+   }
+  ],
+  "target": "new cluster in temporary worktree JAKH-ERP/wt-aico (PostgreSQL port 18741), full 160-module runtime",
+  "tested_tree": "work/demo-readiness-2026-11-14 3838e10 + these changes; R38 jakh_ai differs only by three unused helpers removed after R34 (lib/checks.py threshold_kwargs, rank_key; lib/provider.py _tokens)"
+ },
+ "not_claimed": [
+  "no hosted rehearsal or live acceptance",
+  "no AI call, key or SDK anywhere",
+  "no accuracy or completeness claim for the fixed checks"
+ ],
+ "portable": "release tree 957 OK (1 skipped); merged tip 4f2fa36 993 OK (2 skipped)",
+ "question": {
+  "company_default": "on for every company (res.company.jakh_ai_enabled default True)",
+  "designations_default": "empty = every internal designation",
+  "is_it_a_setting": true,
+  "kept_across_nightly_reset": true,
+  "release_needed_first": true,
+  "setting": "jakh_ai.enabled (Settings > General Settings > AI review, system administrators), provider left off",
+  "who_sees_it_on_the_demo": "leads with valid demo access only (administrators/support/staff: demo_access_required)",
+  "why": "On jakh_ai 20.0.1.4.0 (live R34) checks-only mode asks every lead to accept the draft Anthropic notice before the checks, although nothing is sent; the footer and copied text call the fixed checks AI-generated."
+ },
+ "release": {
+  "branch": "work/r38-ai-checks-2026-11-15",
+  "commit": "37d2e7b520b16fbd819258d19304c846a02e683b",
+  "deployed": false,
+  "expected_image_layers": {
+   "R37": 459,
+   "R38": 461,
+   "refused_above": 470
+  },
+  "name": "R38",
+  "order": [
+   "R35 b3e8bd0",
+   "R36 283fb20",
+   "R37 4a2cea0",
+   "R38 37d2e7b"
+  ],
+  "parent": {
+   "app": "jakh-demo-r37-live",
+   "release": "jakh-demo-20261115-r37",
+   "source": "4a2cea09d03ac756a34f158ae9caa7200692e77c"
+  },
+  "runtime_files": {
+   "addons/jakh_ai/__manifest__.py": "a093267dd3a93c8e892420bae7b9e97ff41e6df2507d3aba31955d37a605ddce",
+   "addons/jakh_ai/access.py": "f33569e7c7436bce4fa90db4832c36c5d167dc59042103d62b8e553a3bd636ee",
+   "addons/jakh_ai/i18n/ar.po": "74ad89a63758c128c470062bda176b5efe0f246001a496f24ee6aec55d81f726",
+   "addons/jakh_ai/static/src/ai_panel.js": "7ccb53311fe4e6bfba02d2bd4e6e793ce058594a26d9ebb4b9e47894d6939ba3",
+   "addons/jakh_ai/static/src/ai_panel.xml": "caab948ca26215330c4ee6e39f0ad4783fb947fce88dc83caea6a65c4c310663"
+  },
+  "transport": {
+   "pinned_files": 170,
+   "script": "deploy/release/run_public_ai_checks.sh",
+   "sha256": "58ef1450911124cd3179f4a073b718239dc6be9ed366c1168cd08bafdcf05b28"
+  },
+  "turns_switch_on": false,
+  "updater_sha256": "791a81ae2e5c4bf35cd15dffd078d2f38dc52910787fbcbb060731354b6f4e15",
+  "versions": {
+   "jakh_ai": "20.0.1.4.1"
+  }
+ },
+ "schema": 1,
+ "scope": "Local synthetic targets only; nothing deployed and nothing changed on the live demo."
+}

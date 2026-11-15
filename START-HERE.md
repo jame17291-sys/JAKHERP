@@ -58,6 +58,15 @@ Do **not** run `3ec454b`, `9de4148`, `cdb9e2e` or `7c41fd5`.
   `4a2cea09d03ac756a34f158ae9caa7200692e77c`, same branch; accepts only R36 `283fb20`.
   [Portals review](handover/portals-review-2026-11-15/README.md), which also lists owner
   decisions on the View-as Subcontractor grant and empty Consultant registers.
+- **R38 AI review checks-only mode** (`jakh_ai 20.0.1.4.1`), after R37: checks-only mode no
+  longer shows leads the draft "sent to Anthropic" notice and no longer calls JAKH's fixed checks
+  "AI-generated". Release commit `37d2e7b520b16fbd819258d19304c846a02e683b`, branch
+  `work/r38-ai-checks-2026-11-15`; accepts only R37 `4a2cea0` (461 layers). It does **not** turn AI
+  review on: afterwards the owner ticks Settings → General Settings → AI review, provider left at
+  "Off (checks only)"; only leads with demo access see the button.
+  [Checks-only handover](handover/ai-review-checks-only-2026-11-15/README.md), which also lists
+  the owner decisions needed before the AI part itself. The performance review `3838e10` is
+  **not** in R38; it needs its own R39 chained on R38.
 
 Never run them concurrently with each other or with a cleanup. No agent deployment or live
 acceptance is claimed.
