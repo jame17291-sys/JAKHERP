@@ -43,6 +43,6 @@ test('product evidence is versioned, optimized and present in the built site',as
     assert.ok(html.includes('id="preview-tab-portfolio"'));
     assert.ok(html.includes(`product-portfolio${locale==='ar'?'-ar':''}-20261104.webp`));
     assert.ok(html.includes(locale==='en'?'Fill in the form':'عبّئ النموذج'));
-    assert.ok(html.includes(locale==='en'?'$10 USD':'١٠ دولارات'));
+    assert.ok(html.includes(locale==='en'?'$12 USD':'١٢ دولاراً'));
   }
 });

@@ -4,13 +4,14 @@ import test from 'node:test';
 import { LOWEST_PACK_RATE_USD, PACK_MAX_USERS, SOFTWARE_PRICE_USD, USER_PACKS, monthlySoftwareEstimate, packQuote } from '../scripts/commercial-offer.mjs';
 import { ROUTES, pageFile } from '../scripts/site-routes.mjs';
 
-test('user packs (owner, 15 November 2026) bill the cheapest pack and refuse invalid counts', () => {
-  assert.equal(SOFTWARE_PRICE_USD, 10);
+test('user packs (owner, 15 November 2026: $12 down to $6) bill the cheapest pack and refuse invalid counts', () => {
+  assert.equal(SOFTWARE_PRICE_USD, 12);
   assert.equal(LOWEST_PACK_RATE_USD, 6);
   assert.equal(PACK_MAX_USERS, 250);
-  assert.deepEqual(USER_PACKS.map(pack => [pack.users, pack.price, pack.rate]), [[10,null,10],[25,225,9],[50,400,8],[100,700,7],[250,1500,6]]);
-  for (const [users, amount, pack] of [[1,10,'starter'],[10,100,'starter'],[22,220,'starter'],[23,225,'team'],[25,225,'team'],[30,270,'team'],
-    [45,400,'company'],[50,400,'company'],[60,480,'company'],[88,700,'enterprise'],[100,700,'enterprise'],[215,1500,'group'],[250,1500,'group']]) {
+  assert.deepEqual(USER_PACKS.map(pack => [pack.users, pack.price, pack.rate]), [[10,null,12],[25,250,10],[50,450,9],[100,800,8],[250,1500,6]]);
+  for (const [users, amount, pack] of [[1,12,'starter'],[10,120,'starter'],[20,240,'starter'],[21,250,'team'],[25,250,'team'],[30,300,'team'],
+    [45,450,'company'],[50,450,'company'],[60,540,'company'],[88,792,'company'],[89,800,'enterprise'],[100,800,'enterprise'],[150,1200,'enterprise'],
+    [187,1496,'enterprise'],[188,1500,'group'],[250,1500,'group']]) {
     assert.equal(monthlySoftwareEstimate(users), amount);
     assert.equal(packQuote(users).pack.id, pack);
   }

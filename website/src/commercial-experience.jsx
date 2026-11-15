@@ -7,10 +7,12 @@ import { localizedScreen } from './screens.js';
 
 const url = (locale, key) => pageById(`${locale}.${key}`).path;
 const word = (locale, en, ar) => locale === 'ar' ? ar : en;
+// Arabic counted noun: 3-10 دولارات, 11-99 دولاراً, otherwise دولار.
+const arDollars = n => n >= 3 && n <= 10 ? 'دولارات أمريكية' : n >= 11 && n <= 99 ? 'دولاراً أمريكياً' : 'دولار أمريكي';
 const money = (locale, value) => new Intl.NumberFormat(locale === 'ar' ? 'ar-AE' : 'en-US', { maximumFractionDigits: 0 }).format(value);
 
 export function SoftwarePrice({ locale }) {
-  return <span>{word(locale, `$${SOFTWARE_PRICE_USD} USD per user per month`, `${money(locale, SOFTWARE_PRICE_USD)} دولارات أمريكية لكل مستخدم شهرياً`)}</span>;
+  return <span>{word(locale, `$${SOFTWARE_PRICE_USD} USD per user per month`, `${money(locale, SOFTWARE_PRICE_USD)} ${arDollars(SOFTWARE_PRICE_USD)} لكل مستخدم شهرياً`)}</span>;
 }
 
 export function SubscriptionSummary({ locale }) {
@@ -27,14 +29,14 @@ export function PricingContent({ locale }) {
   const count = users.trim() === '' ? NaN : Number(users), quote = packQuote(count);
   const dollars = value => `$${money(locale, value)}`;
   const faq = ar ? [
-    ['ما سعر JAKH؟', `${money(locale, SOFTWARE_PRICE_USD)} دولارات أمريكية لكل مستخدم شهرياً حتى 10 مستخدمين، ويقل سعر المستخدم مع الباقات الأكبر: 25 مستخدماً بـ 225 دولاراً، و50 بـ 400، و100 بـ 700، و250 بـ 1,500 دولار شهرياً.`],
+    ['ما سعر JAKH؟', `${money(locale, SOFTWARE_PRICE_USD)} ${arDollars(SOFTWARE_PRICE_USD)} لكل مستخدم شهرياً حتى 10 مستخدمين، ويقل سعر المستخدم مع الباقات الأكبر: 25 مستخدماً بـ 250 دولاراً، و50 بـ 450، و100 بـ 800، و250 بـ 1,500 دولار شهرياً.`],
     ['ما التطبيقات المشمولة؟', 'كل تطبيقات JAKH مشمولة في كل باقة. تختلف الباقات بعدد المستخدمين فقط، لا بالميزات.'],
     ['ماذا لو زاد عدد مستخدمينا عن الباقة؟', 'يُحتسب كل مستخدم إضافي بسعر المستخدم في باقتك، ونُصدر الفاتورة دائماً بالإجمالي الأقل بين الباقات.'],
     ['أكثر من 250 مستخدماً؟', 'تحدث معنا لنتفق على سعر يناسب حجم مجموعتك.'],
     ['كيف تُحسب الاستضافة؟', 'تكون الاستضافة على Google Cloud. تُناقش المتطلبات والتكلفة بحسب المشروع، وتُدفع رسوم الاستضافة مباشرة إلى Google، وليس إلى JAKH.'],
     ['كيف أخطّط لتنفيذ النظام؟', 'راجع معنا إجراءات العمل وترحيل البيانات والإعداد والتدريب والتكاملات المطلوبة لتحديد نطاق التنفيذ.'],
   ] : [
-    ['How much does JAKH cost?', `$${SOFTWARE_PRICE_USD} USD per user per month for up to 10 users, and less per user in bigger packs: 25 users for $225, 50 for $400, 100 for $700 and 250 for $1,500 a month.`],
+    ['How much does JAKH cost?', `$${SOFTWARE_PRICE_USD} USD per user per month for up to 10 users, and less per user in bigger packs: 25 users for $250, 50 for $450, 100 for $800 and 250 for $1,500 a month.`],
     ['Which apps are included?', 'Every JAKH app is included in every pack. Packs differ only by the number of users, never by features.'],
     ['What if we have more users than our pack?', 'Each extra user costs your pack’s per-user rate, and we always bill whichever pack total is cheaper.'],
     ['More than 250 users?', 'Talk to us and we will agree a price for your group.'],

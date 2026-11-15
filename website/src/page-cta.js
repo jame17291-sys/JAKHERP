@@ -4,14 +4,14 @@ export const pageCallsToAction = {
     "en": {
       "label": "SEE IT ON YOUR OWN PROJECT",
       "title": "Bring one project. We’ll show it in JAKH.",
-      "body": "In 30 minutes we walk through a BOQ, a certificate or a cost overrun you care about. From $10 down to $6 per user per month, every app included.",
+      "body": "In 30 minutes we walk through a BOQ, a certificate or a cost overrun you care about. From $12 down to $6 per user per month, every app included.",
       "action": "Book a 30-minute demo",
       "target": "demo"
     },
     "ar": {
       "label": "شاهده على مشروعك",
       "title": "أحضر مشروعاً واحداً، ونعرضه لك في JAKH.",
-      "body": "خلال 30 دقيقة نستعرض جدول كميات أو مستخلصاً أو تجاوز تكلفة يهمك. من 10 إلى 6 دولارات أمريكية لكل مستخدم شهرياً، وجميع التطبيقات مشمولة.",
+      "body": "خلال 30 دقيقة نستعرض جدول كميات أو مستخلصاً أو تجاوز تكلفة يهمك. من 12 إلى 6 دولارات أمريكية لكل مستخدم شهرياً، وجميع التطبيقات مشمولة.",
       "action": "احجز عرضاً لمدة 30 دقيقة",
       "target": "demo"
     }
@@ -119,14 +119,14 @@ export const pageCallsToAction = {
   "pricing": {
     "en": {
       "label": "ONE PRICE, EVERY APP",
-      "title": "Every app, from $10 down to $6 a user.",
+      "title": "Every app, from $12 down to $6 a user.",
       "body": "Click through real screens in the product tour, then talk to us about hosting and setup.",
       "action": "Open the product tour",
       "target": "tour"
     },
     "ar": {
       "label": "سعر واحد لكل التطبيقات",
-      "title": "كل التطبيقات، من 10 إلى 6 دولارات للمستخدم.",
+      "title": "كل التطبيقات، من 12 إلى 6 دولارات للمستخدم.",
       "body": "تصفّح شاشات حقيقية في جولة المنتج، ثم تحدث معنا عن الاستضافة والإعداد.",
       "action": "افتح جولة المنتج",
       "target": "tour"
