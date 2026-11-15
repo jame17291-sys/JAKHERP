@@ -306,6 +306,9 @@ Details and hashes: `verification.json`.
   check run in sequence exactly as composed (only the image path `/opt/jakh-runtime/addons` and the
   canonical package name are mapped to the local engine and tree), with every top-level import of the
   R31–R37 part: passed. The R31–R37 parts themselves passed on the hosted copy in run 1.
+- **Native suite on the retry tree `a4aac1d`** (new synthetic cluster `JAKH-ERP/wt-r39n`, port 18791, full
+  runtime): `native_staging.py test --modules jakh_core,jakh_designer,jakh_operations,jakh_ai`, all 13 JAKH
+  test packages ran, **962 tests, 0 failures, 0 errors, 0 skip notices** (`check_native_test_log`).
 
 ## Not claimed
 

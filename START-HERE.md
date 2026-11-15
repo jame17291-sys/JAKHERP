@@ -32,10 +32,10 @@ renders, previous container kept stopped. Do not rerun it; a second run only che
 
 **R40 prepared (15 November 2026), not deployed — after R39 has passed:** read
 [the R40 handover](handover/brand-grants-r40-2026-11-15/README.md) (owner steps in Google Cloud Shell:
-read-only check, R40, read-only checks). Release commit `af071fa7c3c1ce9efe5b80fb658f437bed8aafc9`,
-branch `work/r40-brand-grants-2026-11-15`; accepts only the R39 `14d71b0` (image and receipt adopted from
-the running app and compared exactly). **R40 must be re-chained on the R39 retry `a4aac1d` (and R39's
-version pins rewritten for R40's bumps) before it can run; do not run R40 as committed.** Owner decisions: **no "Odoo" in what people see** (every
+read-only check, R40, read-only checks). Release commit **`f777eca5cdcb3076399e9e612b22463ed102044c`** (re-chained on the R39 retry; first
+prepared as `af071fa`), branch `work/r40-brand-grants-2026-11-15`; accepts only the R39 retry `a4aac1d`
+(image and receipt adopted from the running app and compared exactly); R39's version table follows R40's
+versions and stale inherited pins are refused. Owner decisions: **no "Odoo" in what people see** (every
 translated web-client text in every bundle, field labels/help, error messages, native data, emails,
 guest pages, kiosk, upsells; licence names and notices kept; the remaining few are listed), the
 **warehouses named after the old companies** take the Sandstone names (names only, codes and document

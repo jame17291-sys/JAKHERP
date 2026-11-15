@@ -3,16 +3,50 @@
 **Prepared, not deployed. Nothing changed on the live demo.** R40 is the guarded owner-run release
 after R39 on demo.jakh.net. The owner runs it from Google Cloud Shell, **after R39 has passed**.
 
-- Release commit `af071fa7c3c1ce9efe5b80fb658f437bed8aafc9`, branch `work/r40-brand-grants-2026-11-15`, merged into
+- Release commit **`f777eca5cdcb3076399e9e612b22463ed102044c`** (re-chained on the R39 retry; first prepared as `af071fa`), branch
+  `work/r40-brand-grants-2026-11-15`, merged into
   `work/demo-readiness-2026-11-14`.
-- Parent: R39 `14d71b0`, app `jakh-demo-r39-live`, release `jakh-demo-20261115-r39`. R39 has not run
+- Parent: R39 retry `a4aac1d` (see the R39 hand-over, "Run 1 stopped"), app `jakh-demo-r39-live`, release `jakh-demo-20261115-r39`. R39 has not run
   yet, so its image and receipt folder are read from the running `jakh-demo-r39-live` and then compared
-  exactly with R39's committed state and passed receipt (source `14d71b0`, release name, image), the
+  exactly with R39's committed state and passed receipt (source `a4aac1d`, release name, image), the
   same way R38 adopted R37. Anything else is refused. R39 stays the rollback parent.
 - New app `jakh-demo-r40-live`, release `jakh-demo-20261115-r40`, receipt folder `public-r40-live-<id>`,
   service unit `jakh-brand-grants-<UTC time>`.
 - Image layers: R39 463 → R40 **465 of the 470 budget. The next release must be the flattened base
   image** (one more two-layer overlay would leave too little headroom).
+
+## Re-chained on the R39 retry (15 November, evening)
+
+R39's first hosted run stopped on an inherited version pin (R38's `jakh_ai 20.0.1.4.1`; see the R39
+hand-over). R40 inherits the same chain and also bumps `jakh_core`, which R39's own acceptance pins
+(`r39_expected` names `jakh_core 20.0.2.30.3`; R40 installs `20.0.2.30.4`). R40 as first prepared
+(`af071fa`) would have stopped the same way, and it named R39 `14d71b0`, which will never be live.
+
+- R40 now accepts only R39 `a4aac1d` (same adoption and exact comparison as before).
+- R39's version table follows R40's versions for the same four addons. R40 also applies R39's guard:
+  any addon version written in the composed acceptance that R40 does not install stops the release
+  before anything happens. The composed acceptance now holds exactly three version checks: R38's
+  `jakh_ai`, R39's table and R40's table, all R40's versions.
+- A test runs every module-version statement of the full composed acceptance against R40's versions;
+  the unrewritten composition fails with "R39 addon versions not installed".
+- Transport: only the R40 and R39 updaters' hashes changed; runtime files are byte-identical to `af071fa`.
+- Evidence on the re-chained tree `f777eca` (new synthetic cluster `JAKH-ERP/wt-r40c`, port 18801, full
+  runtime): the composed acceptance from R38's inherited check onwards ran natively, as composed (R38's
+  `jakh_ai` check, R39's speed check now expecting `jakh_core 20.0.2.30.4`, R40's brand check): passed,
+  every native data field the cleanup covers names the vendor 0 times. Native suite with all 13 JAKH
+  addons: **973 tests, 0 failures, 0 errors, 0 skip notices**. Portable: **1,034 OK, 2 skipped**. The demo
+  tools (names, warehouses, portal grants) are byte-identical to `af071fa`, so the seeded-history
+  evidence below stands.
+
+## Known issues
+
+- **Seed tool, not a release step:** `scripts/complete_demo_report_coverage.py` (R31's report-coverage
+  phase) fails on a **freshly seeded** synthetic sales demo with a duplicate equipment serial `GN-024`.
+  The live demo received that phase in R31. R39 and R40 replay it, and the tool finds its R31 record
+  (`jakh.sales_demo.report_coverage.v1`) and changes nothing (`already_present`), so the releases are not
+  affected (R38's passed run replayed it). A new synthetic demo built from scratch stops
+  at that step until the seed tool is fixed.
+- **Demo portal grants end on 12 February 2027:** extend them before that date (see "C").
 
 ## A. No "Odoo" in what people see (owner: "I do not want Odoo anywhere")
 
@@ -134,7 +168,7 @@ JAKH job; at least **3.5G** free. If a company shows any other name, do not run 
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  JAKH_FIX_REF=af071fa7c3c1ce9efe5b80fb658f437bed8aafc9
+  JAKH_FIX_REF=f777eca5cdcb3076399e9e612b22463ed102044c
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
   git -C "$JAKH_SOURCE" fetch origin work/r40-brand-grants-2026-11-15
   git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_FIX_REF" FETCH_HEAD
@@ -197,7 +231,7 @@ New synthetic cluster in the temporary worktree `JAKH-ERP/wt-r40` (PostgreSQL po
   `jakh_resources` `test_vendor_name.py` (expense emails, settings, attendance, resume, kiosk bundle).
 - **Seeded demo, natively** (customer A): the sales demo seed (first company name "JAKH Demo Contracting
   LLC" as live), its expansion, showcase and the seven demo phases, then R39's names step from
-  `14d71b0`, then R40's steps: names (dry run, run, verify, replay) and portal grants (dry run, run,
+  `14d71b0` (the names tool is byte-identical in `a4aac1d`), then R40's steps: names (dry run, run, verify, replay) and portal grants (dry run, run,
   verify, replay) as in "B" and "C" above; financial facts unchanged, no mail. The report-coverage step
   (R31's `complete_demo_report_coverage.py`) fails on a fresh seed with a duplicate equipment serial
   `GN-024`: an existing seed-tool issue, not R40's (the live demo got that step in R31).

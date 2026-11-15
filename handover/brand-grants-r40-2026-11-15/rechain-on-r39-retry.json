@@ -1,0 +1,42 @@
+{
+  "observed": "2026-11-15 local synthetic targets only",
+  "release_commit": "f777eca5cdcb3076399e9e612b22463ed102044c",
+  "first_prepared": "af071fa7c3c1ce9efe5b80fb658f437bed8aafc9",
+  "parent": {
+    "release_commit": "a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0",
+    "replaces": "14d71b0bb8989cf263cb27b2e0ad02b02517c32a",
+    "app": "jakh-demo-r39-live",
+    "release": "jakh-demo-20261115-r39"
+  },
+  "pin_audit": {
+    "composed_acceptance_version_checks": {
+      "R38 ai_version": "20.0.1.4.2 (rewritten by R39)",
+      "R39 r39_expected": "jakh_ai 20.0.1.4.2, jakh_core 20.0.2.30.4 (rewritten by R40 from 20.0.2.30.3), jakh_designer 20.0.1.2.1, jakh_operations 20.0.6.25.1",
+      "R40 r40_expected": "R40 VERSION_CHANGES"
+    },
+    "guard": "R39.require_current_pins applied to the composed acceptance in configure()"
+  },
+  "transport_changes": [
+    "deploy/release/update_public_brand_grants.py",
+    "deploy/release/update_public_speed_names.py"
+  ],
+  "runtime_files_changed": [],
+  "evidence": {
+    "portable": "1,034 OK, 2 skipped (wt-r40c at the re-chain)",
+    "release_tests_on_committed_bytes": "test_public_brand_grants 7 OK (adds the composed-acceptance version test), test_public_speed_names OK, test_public_form_navigation_update OK",
+    "native_composed_acceptance": "R38 AI check, R39 speed check and R40 brand check as composed, with every top-level import of the R31-R37 part: passed; native_data_naming_vendor all 0; presets 2; translated-text patch in web.assets_web and web.assets_frontend",
+    "native_suite": "973 tests, 0 failures, 0 errors, 0 skip notices; all 13 JAKH test packages (new synthetic cluster, port 18801)",
+    "local_mappings": [
+      "jakh_erp.addons -> odoo.addons (vendor engine)",
+      "/opt/jakh-runtime/addons -> worktree addons"
+    ]
+  },
+  "known_issues": [
+    "scripts/complete_demo_report_coverage.py fails on a freshly seeded synthetic sales demo (duplicate equipment serial GN-024); live replays find jakh.sales_demo.report_coverage.v1 and change nothing"
+  ],
+  "not_claimed": [
+    "hosted rehearsal",
+    "live run",
+    "browser check of the re-chained release"
+  ]
+}
