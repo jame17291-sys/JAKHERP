@@ -1,4 +1,13 @@
-# Website R14 prepared — 15 November 2026 (not live)
+# Website R14 — 15 November 2026: live since 16:03 UTC
+
+**Live.** Owner-run cut-over of `e108cfc` (content `4db34ff`) passed at 16:03:53 UTC: 68 pages, the three
+R13 assets and three new ones, headers and ERP sign-in (302) through the gateway, 0 failures. Public
+checks from outside (87 paths, headers) and a browser look (EN home, AR pricing at 375 px) passed. Image
+`sha256:271d592d…`; rollback stays available (`website_release_r14.py rollback`). See
+[live-result-summary.json](live-result-summary.json). **Do not run the steps below again.**
+
+Original preparation notes follow.
+
 
 Website R14 makes jakh.net follow the live R34 ERP. It applies the owner's decisions on
 [the website value review](../website-value-review-2026-11-15/README.md): all fixes plus

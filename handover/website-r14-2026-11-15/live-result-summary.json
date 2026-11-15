@@ -1,0 +1,98 @@
+{
+  "observed": "2026-11-15, owner-run Cloud Shell output pasted in chat; public checks and a browser view from the Mac",
+  "result": "Website R14 live on jakh.net; passed",
+  "release": "jakh-website-20261115-r14",
+  "content_commit": "4db34ff7c7cddf5e43b484b0b09662836eaeb393",
+  "shipped_commit": "e108cfcb704cefa946ad31ed10b1a6dbd38750b8",
+  "branch": "work/demo-readiness-2026-11-14",
+  "first_attempt": {
+    "shipped": "4db34ff",
+    "facts_at_utc": "2026-11-15T15:42:46Z",
+    "stopped": "build rehearsal KeyError '/ar/?r14=ai' (expect_absent-only paths not fetched)",
+    "changed": false,
+    "fix": "e108cfc checked_paths",
+    "renamed": [
+      "VM ~/.jakh-releases/website-20261115-r14-stopped-1542",
+      "Cloud Shell ~/jakh-website-r14-checkout-4db34ff",
+      "Cloud Shell ~/jakh-website-r14-shipment-4db34ff"
+    ]
+  },
+  "ship": {
+    "build_matches_manifest": true,
+    "files": 166,
+    "pages": 68,
+    "redirects": 138,
+    "exact_routes": 303,
+    "ship_sha256": "6472e625f274f572fffb8a3994c342ae7994e858f89ec2a46d1ff9628cfeeba0"
+  },
+  "facts": {
+    "at_utc": "2026-11-15T16:01:35Z",
+    "website_image_before": "sha256:d4469b711650fc5dfd5a76b04364b91a18a97f8b6bbe7d70e5f4e34fa443eb35",
+    "compose_dir_before": "~/.jakh-releases/website-20261104-r13/web",
+    "gateway_port": 8810,
+    "live_r13_assets": [
+      "/assets/index-QhAqBmuo.css",
+      "/assets/index-q6Iic1z3.js",
+      "/assets/vendor-DWz1WngH.js"
+    ],
+    "map_sha256_before": "c1a08b4482939064843fecd100cfd12ee63708b5b1e120830797da762cf25dbf",
+    "erp_login": 302,
+    "disk_free_gb": 4.4
+  },
+  "build": {
+    "at_utc": "2026-11-15T16:01:45Z",
+    "image": "sha256:271d592d2a969c1a97e2d208fa556eca5bcc83c1b8c3644f77ebd3dcc2e7e92b",
+    "parent": "sha256:d4469b711650fc5dfd5a76b04364b91a18a97f8b6bbe7d70e5f4e34fa443eb35",
+    "routes_added": 50,
+    "rehearsal": {
+      "pages_ok": 68,
+      "assets_ok": 3,
+      "failures": []
+    }
+  },
+  "cutover": {
+    "at_utc": "2026-11-15T16:03:53Z",
+    "image": "sha256:271d592d2a969c1a97e2d208fa556eca5bcc83c1b8c3644f77ebd3dcc2e7e92b",
+    "pages_ok": 68,
+    "old_assets_ok": 3,
+    "new_assets": [
+      "/assets/index-DHP8PjBN.css",
+      "/assets/index-Xl8FRfep.js",
+      "/assets/vendor-DTvA2nfd.js"
+    ],
+    "erp_login": 302,
+    "failures": []
+  },
+  "public_checks_from_mac": {
+    "via": "https://jakh.net (Cloudflare)",
+    "paths_checked": 87,
+    "pages_ok": 68,
+    "header_checks": "gateway mode, 0 failures",
+    "new_assets_200": true,
+    "failures": [],
+    "pricing_en": [
+      "$12",
+      "$250",
+      "$800",
+      "$1,500"
+    ],
+    "pricing_ar": [
+      "$12",
+      "$250",
+      "$800",
+      "$1,500",
+      "12 دولاراً"
+    ],
+    "ops_and_demo_links_on_en_ar_home": true
+  },
+  "browser": {
+    "en_home": "new hero 'From BOQ to final account. In English and Arabic.', fact tiles, no console errors",
+    "ar_pricing_375px": "dir=rtl, lang=ar, no horizontal scroll (scrollWidth 375), no console errors"
+  },
+  "rollback": "website_release_r14.py rollback (restores the R13 Compose folder and the saved route map); not used",
+  "not_checked": [
+    "demo form submission (no fake enquiry sent)",
+    "every page visually in the browser"
+  ],
+  "pricing_parity": "jakh.net and ops.jakh.net now quote the same user packs"
+}

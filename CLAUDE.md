@@ -483,8 +483,8 @@ The CI workflow (`.github/workflows/quality.yml`) is the exact, tested recipe:
   10 users US$12/user/month; Team 25 users $250, Company 100 users $800, Group 250 users $1,500
   per month; extra users at the pack's rate, the cheaper pack total is billed; more than 250
   users on request. Google Cloud hosting is separate. `website/scripts/commercial-offer.mjs`
-  and OPS `crm/public/pricing.js` must stay identical (parity test). OPS quotes the packs since
-  15 November 2026 (`jakh-crm:5796928e1428`); jakh.net shows the earlier flat USD 10 until R14 is live.
+  and OPS `crm/public/pricing.js` must stay identical (parity test). OPS (`jakh-crm:5796928e1428`)
+  and jakh.net (website R14) both quote the packs since 15 November 2026.
   No invented customers, testimonials, addresses, phone numbers or compliance
   claims. Never display the private enquiry recipient or SMTP credentials.
 - Production (re-observe before any remote change): GCP project

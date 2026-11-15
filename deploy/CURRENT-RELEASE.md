@@ -1,3 +1,14 @@
+# 15 November 2026 — Website R14 live
+
+Owner-run website R14 cut-over (`jakh-website-20261115-r14`, shipped `e108cfcb704cefa946ad31ed10b1a6dbd38750b8`,
+content `4db34ff`) passed at 16:03:53 UTC: website image `sha256:271d592d2a969c1a97e2d208fa556eca5bcc83c1b8c3644f77ebd3dcc2e7e92b`
+built FROM the R13 image `sha256:d4469b71…`, route map with 50 added routes (none removed), 68 pages, three
+retained R13 assets and three new ones, headers and ERP sign-in (302) through the gateway: 0 failures.
+The first build (15:42 UTC, `4db34ff`) stopped in its isolated rehearsal on a release-tool KeyError and
+changed nothing; fixed in `e108cfc`. Public checks (87 paths, headers) and EN/AR browser views passed.
+jakh.net and OPS now quote the same user packs. Rollback: `website_release_r14.py rollback` (R13 Compose
+folder and saved route map). [Website R14 live result](../handover/website-r14-2026-11-15/live-result-summary.json).
+
 # 15 November 2026 — OPS user packs live; PDF service on --init
 
 Owner-run OPS update from `d8700541b06225de03e9e3928daaf9e5f0732f72` passed at 15:09 UTC: plan, update

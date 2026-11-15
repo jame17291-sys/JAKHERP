@@ -102,7 +102,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Make “Fill in the form” / “عبّئ النموذج” prominent. The homepage has the existing enquiry form; dedicated demo/contact pages remain. Preserve the existing same-origin API and private OPS CRM intake, not a new browser redirect to an OPS login.
 - Use versioned optimized images of fictional records from the current product preview. Do not overwrite immutable prior public assets or imply the hosted ERP was upgraded by a website release.
 
-## Website R14: follow the live R34 ERP (owner, 15 November 2026; prepared, not live until the owner-run cutover)
+## Website R14: follow the live R34 ERP (owner, 15 November 2026; live since 16:03 UTC, see handover/website-r14-2026-11-15/live-result-summary.json)
 - Source: `handover/website-value-review-2026-11-15/README.md`. The owner chose all fixes plus new pages, UAE-first positioning, the reworded About line and fresh screenshots from the live demo (the owner signs in; agents never type passwords).
 - Ten new EN/AR routes (68 pages, 138 redirects): `/portals/`, `/data-migration/`, `/plant-equipment/`, `/quality-documents/`, `/whats-new/`. Content lives in `src/capability-pages.jsx`. The plant section moved from the Procurement & site page to `/plant-equipment/`; that page now has a material-lifecycle section instead.
 - Removed claims: "consent-based AI reviews" (AI review is not released on the demo and has never run a model) and the "Payroll Officer" job title (a placeholder preset; JAKH does not run payroll). `DESIGNATION_PRESET_COUNT` is 28 (selectable presets).
