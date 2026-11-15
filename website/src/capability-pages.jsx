@@ -233,7 +233,7 @@ const AI_CARDS = [
 ];
 
 // Multi-company (owner request, 15 November 2026: "mention in the website multi company
-// management"). Evidence: native Odoo multi-company plus JAKH tests in addons/*/tests, e.g.
+// management"). Evidence: the ERP's built-in multi-company support plus JAKH tests in addons/*/tests, e.g.
 // test_dashboard_keeps_each_company_currency_and_drilldown_totals_separate,
 // test_cross_company_selection_refused, test_company_limited_admin_cannot_remove_foreign_existing_memberships,
 // test_cfo_administers_accounting_and_sets_company_lock_dates_on_the_audited_screen; the live demo has two

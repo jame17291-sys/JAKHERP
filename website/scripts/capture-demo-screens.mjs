@@ -48,7 +48,7 @@ async function page() {
   return { send, evaluate, listeners, close: () => socket.close() };
 }
 
-// Wait until the page is loaded and the Odoo client has stopped loading for a moment.
+// Wait until the page is loaded and the ERP's web client has stopped loading for a moment.
 async function settle(tab, extra) {
   const deadline = Date.now() + 30000; let quiet = 0;
   while (Date.now() < deadline && quiet < 4) {
@@ -62,7 +62,7 @@ if (command === 'launch') {
   const profile = option('profile');
   if (!profile) throw new Error('--profile <temporary folder> is required');
   mkdirSync(profile, { recursive: true });
-  // Keep rendering while the window is behind other windows (an occluded Odoo page stays blank).
+  // Keep rendering while the window is behind other windows (an occluded ERP page stays blank).
   const chrome = spawn(CHROME, [`--user-data-dir=${profile}`, `--remote-debugging-port=${PORT}`, '--no-first-run', '--no-default-browser-check',
     '--disable-backgrounding-occluded-windows', '--disable-renderer-backgrounding', '--disable-background-timer-throttling',
     '--window-size=1400,950', `${ORIGIN}/${option('start', 'web/login?lang=en_US')}`], { detached: true, stdio: 'ignore' });
