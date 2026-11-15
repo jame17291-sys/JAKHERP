@@ -1,0 +1,45 @@
+{
+ "date": "2026-11-15",
+ "scope": "jakh_ai 20.0.1.4.2: Arabic labels for measured keys and codes in the AI review panel; At a glance skips untranslatable technical fields. Source and tests only.",
+ "base": "work/demo-readiness-2026-11-14 3fdd055 (includes the performance review 3838e10)",
+ "deployed": false,
+ "release_files_changed": false,
+ "found": {
+  "measured_keys_without_label": ["amber_below", "days_to_decide", "due", "forecast_margin_percent", "index", "party", "red_below", "remaining_without_this", "requested", "step", "waiting_since"],
+  "dry_run_amount_keys_without_label": ["cumulative_gross", "previous_gross", "period_gross", "retention_amount", "recovery_amount", "other_deductions", "net_before_tax"],
+  "already_labelled": ["open", "escalated"],
+  "code_values_in_english": ["approved_forecast", "budget_fallback", "notice_due", "detailed_due", "contractor", "employer", "block", "warn"],
+  "selection_codes_raw": {"state": "gen.stale_state", "stage": "ipc.review_waiting"},
+  "at_a_glance": "JAKH label path, not a missing native load: _jakh_ai_glance_form took the project form's hidden technical fields project.currency_id, sale_project sale_order_amount_total and real_cost, sale_project_margin estimated_cost; the engine declares them export_string_translation=False and no native ar.po has their labels"
+ },
+ "runtime_files_sha256": {
+  "addons/jakh_ai/__manifest__.py": "973b67248cf7d604935dc3459cb329140dd32df9b374df1d9b31b69132ebbec2",
+  "addons/jakh_ai/i18n/ar.po": "d5c105dbc73b573613a4a0c5e427bd2734fabed6433873a5b9fc28aedc6e5845",
+  "addons/jakh_ai/lib/checks.py": "a3edc2a3e9f846d15a41392a55b857d9111dd08aab6851efdb3ccd330e8a80b2",
+  "addons/jakh_ai/models/collect.py": "65ce467b04dcb46a3fbfc268e8e731d07b0954637a01abd2df7fbcc421eedbc5",
+  "addons/jakh_ai/models/review.py": "3efec5aeff9f499cb87889ce6ac3a03c4c09ba4136420f83797098fbb331ccb5"
+ },
+ "catalogue": {"new_entries": 26, "total_msgids": 551, "markers": "module: jakh_ai, odoo-python, code:addons/jakh_ai/lib/checks.py:0"},
+ "portable": {
+  "new_test": "tests/test_ai_review_static.py::test_every_measured_key_and_code_is_written_out_for_the_person (fails on the old checks.py: 18 keys)",
+  "focused": "test_ai_review_static 11 OK, test_arabic_catalogs 6 OK",
+  "full": "994 tests OK, 2 skipped (verified engine source and reviewed RTL compiler)",
+  "first_full_run": "993 OK, 1 failure: test_public_form_navigation_update composite version (jakh_ai 20.0.1.4.2 vs latest release recipe 20.0.1.4.1); fixed by listing 20.0.1.4.2 as a pending source-only candidate",
+  "frontend": "21 suites pass (test_ai_frontend.mjs 93 assertions)"
+ },
+ "native": {
+  "target": "new synthetic cluster in temporary worktree JAKH-ERP/wt-aiar (PostgreSQL port 18751), full runtime from deploy/runtime-modules.json installed in jakh_staging_a; not nm1, no live or retained data",
+  "command": "native_staging.py test --customer a --modules jakh_ai",
+  "addons_path_includes": "JAKH-ERP/wt-aiar/addons",
+  "tests": 86,
+  "failures": 0,
+  "errors": 0,
+  "new_test": "TestAiArabic.test_arabic_measured_labels_codes_and_glance"
+ },
+ "not_claimed": [
+  "no browser recheck of the panel after the fix",
+  "no release, hosted rehearsal or live acceptance",
+  "stored reviews keep their old rows until recomputed"
+ ],
+ "shipping": "own owner-run guarded release chained after R38 37d2e7b, and after R39 if the performance review release exists; must upgrade jakh_ai so the Arabic terms load"
+}

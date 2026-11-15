@@ -952,7 +952,10 @@ class AiCollector(models.AbstractModel):
         lines = [{'label': self.env._('Record'), 'value': record.display_name, 'id': 'f0'}]
         if 'state' in ids:
             lines.append({'label': catalog['state'].get('string'), 'value': pack.index[ids['state']]['value'], 'id': ids['state']})
-        for name in list(ids)[:12]:
+        # Technical fields are left out (the project form's hidden Currency, Real Cost, Estimated Cost and Sale Order
+        # Amount Total): the engine ships no translation of their labels, so they read in English (15 November 2026).
+        shown = [name for name in ids if getattr(record._fields.get(name), 'export_string_translation', True)]
+        for name in shown[:12]:
             if name == 'state' or len(lines) >= 7:
                 continue
             item = pack.index[ids[name]]
