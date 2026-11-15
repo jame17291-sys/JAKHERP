@@ -1,7 +1,12 @@
 // Regressions for the OPS review of 15 November 2026 (handover/ops-review-2026-11-15).
 import assert from 'node:assert/strict';
 import { after, before, describe, test } from 'node:test';
+import { readFileSync } from 'node:fs';
+import { createAnnouncement, emailAnnouncement } from '../server/announcements.mjs';
+import { runDaily } from '../server/automation.mjs';
 import { vatCsv } from '../server/billing.mjs';
+import { UAE_HOLIDAYS, addMonths, periodEnd, replyDueAt } from '../server/domain.mjs';
+import { subscriptionReport } from '../server/usage.mjs';
 import { PASSWORD, startCrm } from './helpers.mjs';
 
 const mail = [];
@@ -146,6 +151,134 @@ describe('document emails', () => {
       const html = sentMail.at(-1).html;
       assert.ok(html.includes('Totals: $&amp; and $&#39; stay as typed.') || html.includes("Totals: $&amp; and $' stay as typed."), html.slice(0, 400));
       assert.equal(html.split('<div class="page">').length, 2, 'the document appears once');
+    } finally {
+      await crm.stop();
+    }
+  });
+});
+
+describe('owner decisions of 15 November 2026: calendar and periods', () => {
+  test('a reply is due one UAE working day later: weekends and announced public holidays are skipped', () => {
+    assert.equal(replyDueAt('2026-11-13T06:00:00Z'), '2026-11-16T06:00:00.000Z', 'Friday 10:00 → Monday 10:00');
+    assert.equal(replyDueAt('2026-12-01T06:00:00Z'), '2026-12-04T06:00:00.000Z', 'Tuesday before National Day (2–3 Dec) → Friday');
+    assert.equal(replyDueAt('2027-03-01T06:00:00Z'), '2027-03-02T06:00:00.000Z', 'beyond the reviewed list only the weekend counts');
+  });
+
+  test('the holiday list is the reviewed one in scripts/uae_calendar.py', () => {
+    const python = readFileSync(new URL('../../scripts/uae_calendar.py', import.meta.url), 'utf8');
+    const pad = value => String(value).padStart(2, '0');
+    const listed = [...python.matchAll(/\(date\((\d{4}), (\d+), (\d+)\), date\((\d{4}), (\d+), (\d+)\),/g)]
+      .map(m => [`${m[1]}-${pad(m[2])}-${pad(m[3])}`, `${m[4]}-${pad(m[5])}-${pad(m[6])}`]);
+    assert.ok(listed.length >= 15);
+    assert.deepEqual(UAE_HOLIDAYS, listed);
+  });
+
+  test('monthly periods keep the day of the month instead of running into the next month', () => {
+    assert.equal(periodEnd('2026-01-15', 1), '2026-02-14', 'ordinary days are unchanged');
+    assert.equal(periodEnd('2026-01-31', 1), '2026-02-27', 'not 2 March');
+    assert.equal(periodEnd('2026-02-28', 1, 31), '2026-03-30', 'back on the 31st after February');
+    assert.equal(periodEnd('2026-08-31', 6), '2027-02-27');
+    assert.equal(periodEnd('2026-01-31', 12), '2027-01-30');
+    assert.equal(addMonths('2028-02-29', 12), '2029-02-28');
+  });
+});
+
+describe('owner decisions of 15 November 2026: invoices and renewals', () => {
+  let crm;
+  let clock = Date.parse('2026-11-02T06:00:00Z');
+  const login = async () => crm.login();
+  before(async () => { crm = await startCrm({ now: () => clock }); await login(); });
+  after(() => crm.stop());
+
+  test('an untouched draft is dated the day it is issued; a date chosen on the draft is kept and numbers in its year', async () => {
+    const company = (await crm.request('POST', '/api/companies', { name: 'Dated Invoices LLC' })).data.id;
+    const late = (await crm.request('POST', '/api/invoices', { company_id: company, description: 'Item', amount_cents: 1000, currency: 'USD' })).data.id;
+    const chosen = (await crm.request('POST', '/api/invoices', { company_id: company, description: 'Issued earlier elsewhere', amount_cents: 1000, currency: 'USD',
+      issue_date: '2025-12-28', due_date: '2026-01-11' })).data.id;
+    let draft = (await crm.request('GET', `/api/invoices/${late}`)).data.invoice;
+    assert.deepEqual([draft.issue_date, draft.due_date], ['2026-11-02', '2026-11-16']);
+    clock = Date.parse('2026-11-12T06:00:00Z');
+    await login();
+    const issued = (await crm.request('POST', `/api/invoices/${late}/issue`, { version: draft.version })).data.invoice;
+    assert.deepEqual([issued.issue_date, issued.due_date], ['2026-11-12', '2026-11-26'], 'dated on issue, the 14-day term kept');
+    assert.match(issued.number, /^JAKH-INV-2026-\d{4}$/);
+    draft = (await crm.request('GET', `/api/invoices/${chosen}`)).data.invoice;
+    const kept = (await crm.request('POST', `/api/invoices/${chosen}/issue`, { version: draft.version })).data.invoice;
+    assert.deepEqual([kept.issue_date, kept.due_date, kept.number], ['2025-12-28', '2026-01-11', 'JAKH-INV-2025-0001']);
+  });
+
+  async function activeSubscription(name, { autoRenew }) {
+    const deal = (await crm.request('POST', '/api/deals', { company: { name }, title: name, stage: 'proposal', source: 'referral', users: 10 })).data.id;
+    const d = (await crm.request('GET', `/api/deals/${deal}`)).data;
+    const id = (await crm.request('POST', `/api/deals/${deal}/won`, { version: d.deal.version, users: 10 })).data.subscriptionId;
+    let sub = (await crm.request('GET', `/api/customers/${id}`)).data.subscription;
+    assert.equal((await crm.request('POST', `/api/customers/${id}/activate`, { version: sub.version, start_date: '2025-12-01', term_months: 12, override: true,
+      override_reason: 'Synthetic renewal fixture for the review regressions.' })).status, 200);
+    sub = (await crm.request('GET', `/api/customers/${id}`)).data.subscription;
+    if (!autoRenew) assert.equal((await crm.request('POST', `/api/customers/${id}/renewal`, { version: sub.version, auto_renew: false })).status, 200);
+    crm.db.prepare("UPDATE subscriptions SET billed_until = '2026-11-30' WHERE id = ?").run(id);
+    return id;
+  }
+  const row = id => crm.db.prepare('SELECT * FROM subscriptions WHERE id = ?').get(id);
+  const drafts = id => crm.db.prepare("SELECT period_start, period_end FROM invoices WHERE subscription_id = ? AND kind = 'invoice'").all(id).map(item => ({ ...item }));
+
+  test('a term that does not renew is not invoiced beyond its end; an auto-renewing one renews and is invoiced', async () => {
+    clock = Date.parse('2026-11-28T06:00:00Z');
+    await login();
+    const ending = await activeSubscription('Ending Term LLC', { autoRenew: false });
+    const renewing = await activeSubscription('Renewing Term LLC', { autoRenew: true });
+    assert.equal(row(ending).term_end, '2026-11-30');
+    const ctx = { db: crm.db, now: clock, user: null };
+    const deps = { mailer: null, renderPdf: null, portal: null, env: {}, fetchImpl: async () => { throw new Error('offline'); } };
+    let result = await runDaily(ctx, deps);
+    assert.deepEqual(drafts(ending), [], 'no invoice for December: the term ends 30 November');
+    assert.deepEqual(drafts(renewing), [{ period_start: '2026-12-01', period_end: '2026-12-31' }]);
+    assert.equal(subscriptionReport(ctx, row(ending)).valid_until <= '2026-11-30', true, 'AI connections stay open only to the last day of the term');
+
+    clock = Date.parse('2026-12-02T06:00:00Z');
+    result = await runDaily({ ...ctx, now: clock }, deps);
+    assert.equal(result.renewed, 1);
+    assert.equal(row(renewing).term_end, '2027-11-30', 'renewed for a further term, as the agreement says');
+    assert.equal(row(ending).term_end, '2026-11-30');
+    assert.ok(result.needs_you.some(line => line.startsWith('Ending Term LLC: the term ended on 2026-11-30')));
+  });
+
+  test('two daily rounds never run at once', async () => {
+    const ctx = { db: crm.db, now: clock, user: null };
+    const deps = { mailer: null, renderPdf: null, portal: null, env: {}, fetchImpl: async () => { throw new Error('offline'); } };
+    const first = runDaily(ctx, deps);
+    await assert.rejects(runDaily(ctx, deps), error => error.status === 409);
+    await first;
+    await runDaily(ctx, deps);   // and the next one runs normally
+  });
+
+  test('an announcement is emailed once even when sent twice at the same moment', async () => {
+    const ctx = { db: crm.db, now: clock, user: null };
+    const { id } = createAnnouncement(ctx, { level: 'info', title_en: 'Planned work', body_en: 'Synthetic announcement for the review regressions.' });
+    let sent = 0;
+    const mailer = async () => { sent += 1; await new Promise(resolve => setTimeout(resolve, 20)); return true; };
+    const company = (await crm.request('POST', '/api/companies', { name: 'Announcement Reader LLC' })).data.id;
+    crm.db.prepare("INSERT INTO portal_users (company_id, email, name, active, created_at) VALUES (?, 'reader@example.com', 'Reader', 1, ?)").run(company, new Date(clock).toISOString());
+    const results = await Promise.allSettled([emailAnnouncement(ctx, id, { mailer }), emailAnnouncement(ctx, id, { mailer })]);
+    assert.deepEqual(results.map(item => item.status).sort(), ['fulfilled', 'rejected']);
+    assert.equal(sent, 1);
+  });
+});
+
+describe('owner decisions of 15 November 2026: portal sign-in', () => {
+  test('the sign-in answer does not wait for the email, so it takes as long for every address', async () => {
+    let hang = false;
+    const crm = await startCrm({ mailer: async () => (hang ? new Promise(() => {}) : true) });
+    try {
+      await crm.login();
+      await crm.request('PATCH', '/api/settings', { business_email: 'hello@example.com' });
+      const company = (await crm.request('POST', '/api/companies', { name: 'Timing LLC' })).data.id;
+      const contact = (await crm.request('POST', '/api/contacts', { company_id: company, name: 'Known Person', email: 'known@example.com' })).data.id;
+      assert.equal((await crm.request('POST', `/api/contacts/${contact}/portal`, { action: 'invite' })).status, 200);
+      hang = true;   // the mail service now never answers
+      const response = await fetch(`${crm.base}/portal/sign-in`, { method: 'POST', redirect: 'manual', signal: AbortSignal.timeout(3000),
+        headers: { Origin: crm.base, 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams({ email: 'known@example.com' }).toString() });
+      assert.equal(response.status, 200);
     } finally {
       await crm.stop();
     }

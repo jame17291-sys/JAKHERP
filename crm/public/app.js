@@ -1657,7 +1657,7 @@ async function viewSettings() {
     <section class="card"><header class="card-head"><h3>Website enquiries</h3></header>
       ${settings.intake_configured ? html`<p class="notice notice-good">Connected. Forms on jakh.net are saved here${settings.last_enquiry_at ? html`; the last one arrived ${ago(settings.last_enquiry_at)}` : ''}.</p>`
         : html`<p class="notice">Not connected yet: the website's intake key has not been set on this server. Until it is, website forms are delivered by email instead.</p>`}
-      <p class="muted small">Replies are due within one working day (UAE weekend: Saturday and Sunday; public holidays are not counted).</p>
+      <p class="muted small">Replies are due within one working day (UAE weekend: Saturday and Sunday; UAE public holidays as announced by MoHRE are skipped).</p>
     </section>
     <form class="card form-grid" data-form="settings">
       <header class="card-head wide"><h3>Business defaults</h3></header>
@@ -1699,12 +1699,12 @@ async function viewSettings() {
     </form>
     <form class="card form-grid" data-form="automation-settings">
       <header class="card-head wide"><h3>Automation</h3><button type="button" class="link-button" data-action="automation-run">Run the daily round now</button></header>
-      <p class="help wide">Every morning after 07:00 UAE time: next-period invoices for active subscriptions, and payment reminders 3 days before the due date, on it, 7 and 14 days late, then the notice before suspension the agreement requires. You get an email with what happened and what needs you.</p>
+      <p class="help wide">Every morning after 07:00 UAE time: auto-renewing terms that ended are renewed, next-period invoices for active subscriptions (not after the term of one that does not renew), and payment reminders 3 days before the due date, on it, 7 and 14 days late, then the notice before suspension the agreement requires. You get an email with what happened and what needs you.</p>
       <div class="field wide"><label for="au-mode">Subscription invoices</label><select id="au-mode" name="auto_invoice">${Object.entries(state.meta.autoInvoice).map(([key, text]) => html`<option value="${key}" ${settings.auto_invoice === key ? raw('selected') : ''}>${text}</option>`)}</select></div>
       <div class="field"><label for="au-days">Days before the period starts</label><input id="au-days" type="number" name="auto_invoice_days" min="0" max="31" value="${settings.auto_invoice_days}" required></div>
       <div class="field"><label for="au-rem">Payment reminders</label><select id="au-rem" name="reminders_enabled"><option value="1" ${settings.reminders_enabled ? raw('selected') : ''}>On</option><option value="0" ${settings.reminders_enabled ? '' : raw('selected')}>Off</option></select></div>
       ${automation.runs.length ? html`<div class="wide items">${automation.runs.slice(0, 5).map(run => html`<div class="item"><span class="item-main"><strong>${fmtDate(run.day)}</strong>
-        <span class="muted">${run.result.invoices_drafted} drafted · ${run.result.invoices_sent} emailed · ${run.result.reminders} reminders · ${run.result.suspension_notices} suspension notices${run.result.needs_you.length ? ` · ${run.result.needs_you.length} need you` : ''}</span></span></div>`)}</div>` : html`<p class="muted small wide">Not run yet.</p>`}
+        <span class="muted">${run.result.renewed ? `${run.result.renewed} renewed · ` : ''}${run.result.invoices_drafted} drafted · ${run.result.invoices_sent} emailed · ${run.result.reminders} reminders · ${run.result.suspension_notices} suspension notices${run.result.needs_you.length ? ` · ${run.result.needs_you.length} need you` : ''}</span></span></div>`)}</div>` : html`<p class="muted small wide">Not run yet.</p>`}
       <div class="wide"><button class="button button-primary" type="submit">Save automation</button></div>
     </form>
     <form class="card form-grid" data-form="inbound-settings">
@@ -2362,7 +2362,7 @@ ${state.settings.legal_name}` });
   }),
   'automation-run': async () => {
     const result = await api('POST', '/api/automation/run', {});
-    toast(`Done: ${result.invoices_drafted} drafted, ${result.invoices_sent} emailed, ${result.reminders} reminders${result.needs_you.length ? `; ${result.needs_you.length} need you` : ''}.`);
+    toast(`Done: ${result.renewed ? `${result.renewed} renewed, ` : ''}${result.invoices_drafted} drafted, ${result.invoices_sent} emailed, ${result.reminders} reminders${result.needs_you.length ? `; ${result.needs_you.length} need you` : ''}.`);
     rerender();
   },
   'quote-scope': () => {

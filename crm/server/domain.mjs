@@ -170,9 +170,46 @@ export const SCOPE_SECTIONS = [
 ];
 
 // Asia/Dubai is UTC+4 all year (no daylight saving). The UAE weekend is
-// Saturday and Sunday. Public holidays are not counted here.
+// Saturday and Sunday.
 export const UAE_OFFSET_MS = 4 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
+
+// UAE private-sector public holidays as announced by MoHRE: the same reviewed list as
+// scripts/uae_calendar.py (a test keeps them equal). Islamic dates follow the moon sighting,
+// so they are copied from the announcements, never calculated; no other country is used.
+// National Day 2026 (2–3 December) was confirmed by MoHRE on 13 November 2026.
+// Outside the covered days only the weekend is counted; add new announcements here and there.
+export const UAE_HOLIDAYS = [
+  ['2025-01-01', '2025-01-01'], ['2025-03-30', '2025-04-01'], ['2025-06-05', '2025-06-05'], ['2025-06-06', '2025-06-08'],
+  ['2025-06-27', '2025-06-27'], ['2025-09-05', '2025-09-05'], ['2025-12-01', '2025-12-02'],
+  ['2026-01-01', '2026-01-01'], ['2026-03-19', '2026-03-22'], ['2026-05-26', '2026-05-26'], ['2026-05-27', '2026-05-29'],
+  ['2026-06-15', '2026-06-15'], ['2026-08-28', '2026-08-28'], ['2026-12-02', '2026-12-03'],
+  ['2027-01-01', '2027-01-01'],
+];
+const HOLIDAY_DATES = new Set(UAE_HOLIDAYS.flatMap(([first, last]) => {
+  const days = [];
+  for (let day = first; day <= last; day = addDays(day, 1)) days.push(day);
+  return days;
+}));
+
+export function isUaeWorkingDay(date) {
+  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+  return weekday !== 0 && weekday !== 6 && !HOLIDAY_DATES.has(date);
+}
+
+/** `months` later on the same day of the month (the anchor), or the month's last day when it is shorter. */
+export function addMonths(date, months, anchorDay = Number(date.slice(8, 10))) {
+  const [year, month] = date.split('-').map(Number);
+  const target = new Date(Date.UTC(year, month - 1 + months, 1));
+  const last = new Date(Date.UTC(target.getUTCFullYear(), target.getUTCMonth() + 1, 0)).getUTCDate();
+  target.setUTCDate(Math.min(anchorDay, last));
+  return target.toISOString().slice(0, 10);
+}
+
+/** The last day of a period of `months` from `start`: 31 Jan + 1 month ends 27 Feb, not 2 Mar. */
+export function periodEnd(start, months, anchorDay = Number(start.slice(8, 10))) {
+  return addDays(addMonths(start, months, anchorDay), -1);
+}
 
 export function dubaiDate(ms) {
   return new Date(ms + UAE_OFFSET_MS).toISOString().slice(0, 10);
@@ -184,12 +221,11 @@ export function addDays(date, days) {
   return value.toISOString().slice(0, 10);
 }
 
-/** The website promises a reply within one working day. */
+/** The website promises a reply within one working day (UAE weekend and public holidays skipped). */
 export function replyDueAt(receivedIso) {
   let due = Date.parse(receivedIso) + DAY_MS;
   for (;;) {
-    const weekday = new Date(due + UAE_OFFSET_MS).getUTCDay();
-    if (weekday !== 0 && weekday !== 6) return new Date(due).toISOString();
+    if (isUaeWorkingDay(dubaiDate(due))) return new Date(due).toISOString();
     due += DAY_MS;
   }
 }

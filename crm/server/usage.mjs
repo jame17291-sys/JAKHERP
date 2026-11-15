@@ -82,7 +82,7 @@ export function subscriptionReport(ctx, sub) {
   const unpaid = get(ctx.db, "SELECT min(due_date) AS due FROM invoices WHERE subscription_id = ? AND kind = 'invoice' AND status = 'sent' AND due_date IS NOT NULL", sub.id).due;
   let until = unpaid ? addDays(unpaid, grace)
     : addDays(sub.billed_until ? addDays(sub.billed_until, 1) : sub.start_date || today(ctx), (Number(settings.payment_terms_days) || 14) + grace);
-  if (sub.non_renewal_at && sub.term_end && sub.term_end < until) until = sub.term_end;
+  if ((sub.non_renewal_at || !sub.auto_renew) && sub.term_end && sub.term_end < until) until = sub.term_end;   // not renewing: open to the term's last day
   const latest = addDays(today(ctx), REPORT_AHEAD_DAYS);
   return { status: 'active', valid_until: until < latest ? until : latest };
 }

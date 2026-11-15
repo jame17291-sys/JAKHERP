@@ -481,12 +481,9 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers, 
     if (user && mailer) {
       const link = issueLink(user.id);
       const words = WORDS[user.language] || WORDS.en;
-      try {
-        await mailer({ to: user.email, subject: words.signInTitle, fromName: businessSettings(db).legal_name, replyTo: businessSettings(db).business_email || undefined,
-          text: `${words.confirmText}\n\n${link}\n\n${words.linkSent}` });
-      } catch {
-        console.warn(JSON.stringify({ event: 'crm_portal_link_failure' }));
-      }
+      // Not awaited: the answer must take as long for an address without access as for one with it.
+      Promise.resolve().then(() => mailer({ to: user.email, subject: words.signInTitle, fromName: businessSettings(db).legal_name, replyTo: businessSettings(db).business_email || undefined,
+        text: `${words.confirmText}\n\n${link}\n\n${words.linkSent}` })).catch(() => console.warn(JSON.stringify({ event: 'crm_portal_link_failure' })));
     }
     return signInPage(res, lang, WORDS[lang].linkSent);   // the same answer whether or not the address has access
   }

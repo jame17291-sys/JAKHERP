@@ -53,9 +53,9 @@ export function defaults(ctx) {
   return { price_cents: Number(values.default_price_cents), currency: values.default_currency };
 }
 
-/** Numbers like JAKH-INV-2026-0001: per series and calendar year, never reused. */
-export function nextNumber(ctx, table, series) {
-  const prefix = `${businessSettings(ctx.db).invoice_prefix}-${series ? `${series}-` : ''}${today(ctx).slice(0, 4)}-`;
+/** Numbers like JAKH-INV-2026-0001: per series and calendar year (today's, or the document's), never reused. */
+export function nextNumber(ctx, table, series, year = today(ctx).slice(0, 4)) {
+  const prefix = `${businessSettings(ctx.db).invoice_prefix}-${series ? `${series}-` : ''}${year}-`;
   const rows = all(ctx.db, `SELECT number FROM ${table} WHERE number LIKE ? ESCAPE '\\'`, like(prefix).slice(1));
   const highest = rows.reduce((max, row) => Math.max(max, Number(row.number.slice(prefix.length)) || 0), 0);
   return `${prefix}${String(highest + 1).padStart(4, '0')}`;

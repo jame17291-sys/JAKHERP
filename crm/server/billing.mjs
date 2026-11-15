@@ -4,7 +4,7 @@
 // supplier and customer details are frozen into it when it is issued.
 import { all, get, insert, run, touch, transaction, update } from './db.mjs';
 import { activities, businessSettings, iso, log, need, nextNumber, today } from './common.mjs';
-import { CURRENCIES, CYCLE_MONTHS, INVOICE_KINDS, LANGUAGES, PAYMENT_METHODS, addDays } from './domain.mjs';
+import { CURRENCIES, CYCLE_MONTHS, INVOICE_KINDS, LANGUAGES, PAYMENT_METHODS, addDays, dubaiDate, periodEnd } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
 
 const SERIES = { invoice: 'INV', proforma: 'PF', credit_note: 'CN' };
@@ -194,13 +194,6 @@ function periodText(start, end, language) {
   return `${format(start)} – ${format(end)}`;
 }
 
-function periodEnd(start, months) {
-  const date = new Date(`${start}T00:00:00Z`);
-  date.setUTCMonth(date.getUTCMonth() + months);
-  date.setUTCDate(date.getUTCDate() - 1);
-  return date.toISOString().slice(0, 10);
-}
-
 /** From a sent or accepted quotation: the first billing period of every monthly line, and the one-off lines. */
 export function invoiceFromQuote(ctx, quoteId, input) {
   const kind = r.choice({ proforma: 1, invoice: 1 }, { required: true })(input.kind, 'kind', 'Type');
@@ -229,7 +222,7 @@ export function invoiceFromSubscription(ctx, subscriptionId) {
     const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', subscriptionId), 'customer subscription');
     const months = CYCLE_MONTHS[sub.billing_cycle] || 1;
     const start = sub.billed_until ? addDays(sub.billed_until, 1) : sub.start_date || today(ctx);
-    const end = periodEnd(start, months);
+    const end = periodEnd(start, months, Number((sub.start_date || start).slice(8, 10)));
     const language = get(ctx.db, 'SELECT language FROM contacts WHERE company_id = ? ORDER BY id LIMIT 1', sub.company_id)?.language || 'en';
     const description = language === 'ar' ? `اشتراك JAKH ERP، جميع التطبيقات: ${periodText(start, end, 'ar')}` : `JAKH ERP subscription, all apps: ${periodText(start, end, 'en')}`;
     const id = createDraft(ctx, { kind: 'invoice', companyId: sub.company_id, subscriptionId, header: { language, currency: sub.currency, period_start: start, period_end: end },
@@ -352,8 +345,15 @@ export function issueInvoice(ctx, id, input) {
       const done = settled(ctx, source.id);
       if (totals.total_cents > source.amount_cents - done.credited_cents) throw new HttpError(400, 'The credit note is more than what is left to credit on the invoice.');
     }
-    const number = nextNumber(ctx, 'invoices', SERIES[invoice.kind]);
-    update(ctx.db, 'invoices', id, version, { number, status: 'sent', issued_at: iso(ctx), amount_cents: totals.total_cents, description: items[0].description,
+    // A draft nobody re-dated is dated the day it is issued (its payment term kept); a date chosen
+    // on the draft, such as an invoice issued earlier elsewhere, is kept. The number's year is the date's.
+    const dates = {};
+    if (invoice.issue_date < today(ctx) && invoice.issue_date === dubaiDate(Date.parse(invoice.created_at))) {
+      dates.issue_date = today(ctx);
+      if (invoice.due_date) dates.due_date = addDays(today(ctx), Math.max(0, Math.round((Date.parse(invoice.due_date) - Date.parse(invoice.issue_date)) / 86400000)));
+    }
+    const number = nextNumber(ctx, 'invoices', SERIES[invoice.kind], (dates.issue_date || invoice.issue_date).slice(0, 4));
+    update(ctx.db, 'invoices', id, version, { ...dates, number, status: 'sent', issued_at: iso(ctx), amount_cents: totals.total_cents, description: items[0].description,
       snapshot: JSON.stringify({ head, company, contact }) }, iso(ctx));
     if (invoice.kind === 'invoice' && invoice.subscription_id && invoice.period_end) {
       const sub = get(ctx.db, 'SELECT billed_until FROM subscriptions WHERE id = ?', invoice.subscription_id);

@@ -60,7 +60,10 @@ export function deleteAnnouncement(ctx, id) {
 export async function emailAnnouncement(ctx, id, { mailer, portalOrigin }) {
   if (!mailer) throw new HttpError(400, 'Email is not set up on this server.');
   const item = need(get(ctx.db, 'SELECT * FROM announcements WHERE id = ?', id), 'announcement');
-  if (item.emailed_at) throw new HttpError(400, 'This announcement was already emailed.');
+  // Claimed before sending, so a second click (or a second admin) cannot email everyone twice.
+  if (item.emailed_at || !run(ctx.db, 'UPDATE announcements SET emailed_at = ? WHERE id = ? AND emailed_at IS NULL', iso(ctx), id).changes) {
+    throw new HttpError(400, 'This announcement was already emailed.');
+  }
   const settings = businessSettings(ctx.db);
   const people = all(ctx.db, 'SELECT portal_users.email, portal_users.name, portal_users.language FROM portal_users JOIN companies ON companies.id = portal_users.company_id WHERE portal_users.active = 1');
   let sent = 0;
@@ -73,6 +76,6 @@ export async function emailAnnouncement(ctx, id, { mailer, portalOrigin }) {
       sent += 1;
     } catch { /* counted below */ }
   }
-  run(ctx.db, 'UPDATE announcements SET emailed_at = ?, emailed_count = ? WHERE id = ?', iso(ctx), sent, id);
+  run(ctx.db, 'UPDATE announcements SET emailed_count = ? WHERE id = ?', sent, id);
   return { sent, of: people.length };
 }

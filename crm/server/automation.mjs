@@ -2,12 +2,13 @@
 // emailed), payment reminders before and after the due date, and the notice
 // before suspension that the agreement requires (section 5.3). Each reminder
 // goes once per invoice; the owner is told what happened and what needs them.
-import { all, get, insert } from './db.mjs';
+import { all, get, insert, touch, transaction } from './db.mjs';
 import { businessSettings, iso, log, today } from './common.mjs';
 import * as billing from './billing.mjs';
 import * as docs from './documents.mjs';
-import { addDays, CYCLE_MONTHS } from './domain.mjs';
+import { addDays, CYCLE_MONTHS, periodEnd } from './domain.mjs';
 import { isEmail } from './mailer.mjs';
+import { HttpError } from './validate.mjs';
 import * as outbox from './outbox.mjs';
 import { checkUsage, reportSubscription, reportedSubscriptions } from './usage.mjs';
 import { retentionCleanUp } from './privacy.mjs';
@@ -66,18 +67,54 @@ export function reminderKind(dueDate, day, suspensionDays) {
   return 'suspension';
 }
 
-export async function runDaily(ctx, { mailer, renderPdf, portal, env = {}, fetchImpl = fetch }) {
+// One round at a time per database: "Run the daily round now" during the scheduled round (or a
+// double click) must not send the same invoice or reminder twice.
+const running = new WeakSet();
+
+export async function runDaily(ctx, deps) {
+  if (running.has(ctx.db)) throw new HttpError(409, 'The daily round is already running. Look again in a minute.');
+  running.add(ctx.db);
+  try {
+    return await dailyRound(ctx, deps);
+  } finally {
+    running.delete(ctx.db);
+  }
+}
+
+/** Auto-renewing terms that have ended move on by one term (the agreement renews them unless notice is given). */
+function renewEndedTerms(ctx, day, result) {
+  for (const sub of all(ctx.db, "SELECT * FROM subscriptions WHERE status = 'active' AND term_end IS NOT NULL AND term_end < ?", day)) {
+    if (sub.auto_renew && !sub.non_renewal_at) {
+      let termEnd = sub.term_end;
+      while (termEnd < day) termEnd = periodEnd(addDays(termEnd, 1), sub.term_months || 12, sub.start_date ? Number(sub.start_date.slice(8, 10)) : undefined);
+      transaction(ctx.db, () => {
+        touch(ctx.db, 'subscriptions', sub.id, { term_end: termEnd }, iso(ctx));
+        log(ctx, 'system', `Renewed automatically: the term now ends ${termEnd}.`, { company_id: sub.company_id, subscription_id: sub.id });
+      });
+      result.renewed += 1;
+    } else {
+      const company = get(ctx.db, 'SELECT name FROM companies WHERE id = ?', sub.company_id)?.name || `Subscription ${sub.id}`;
+      result.needs_you.push(`${company}: the term ended on ${sub.term_end} and it does not renew automatically, so no further invoices are made. Renew it or end the subscription.`);
+    }
+  }
+}
+
+async function dailyRound(ctx, { mailer, renderPdf, portal, env = {}, fetchImpl = fetch }) {
   const settings = businessSettings(ctx.db);
   const day = today(ctx);
-  const result = { day, invoices_drafted: 0, invoices_sent: 0, reminders: 0, suspension_notices: 0, usage_checked: 0, subscriptions_reported: 0, cleaned: {}, needs_you: [] };
+  const result = { day, renewed: 0, invoices_drafted: 0, invoices_sent: 0, reminders: 0, suspension_notices: 0, usage_checked: 0, subscriptions_reported: 0, cleaned: {}, needs_you: [] };
   const canEmail = Boolean(mailer && isEmail(settings.business_email));
+
+  // 0. Terms that ended: auto-renewing ones renew; the others stop being invoiced (below).
+  renewEndedTerms(ctx, day, result);
 
   // 1. Next-period invoices for active subscriptions, a few days before the period starts.
   if (settings.auto_invoice !== 'off') {
     const ahead = addDays(day, Number(settings.auto_invoice_days) || 7);
     for (const sub of all(ctx.db, "SELECT * FROM subscriptions WHERE status = 'active'")) {
       const start = sub.billed_until ? addDays(sub.billed_until, 1) : sub.start_date;
-      if (!start || start > ahead || (sub.term_end && start > sub.term_end && sub.non_renewal_at)) continue;
+      // After the term only a subscription that renews automatically is invoiced.
+      if (!start || start > ahead || (sub.term_end && start > sub.term_end && (sub.non_renewal_at || !sub.auto_renew))) continue;
       if (get(ctx.db, "SELECT id FROM invoices WHERE subscription_id = ? AND kind = 'invoice' AND period_start = ? AND status != 'void'", sub.id, start)) continue;
       const { id } = billing.invoiceFromSubscription(ctx, sub.id);
       result.invoices_drafted += 1;
@@ -169,9 +206,9 @@ export async function runDaily(ctx, { mailer, renderPdf, portal, env = {}, fetch
 
   insert(ctx.db, 'automation_runs', { ran_at: iso(ctx), day, result: JSON.stringify(result) });
   const alertTo = env.CRM_NOTIFY_TO;
-  const happened = result.invoices_drafted + result.invoices_sent + result.reminders + result.suspension_notices;
+  const happened = result.renewed + result.invoices_drafted + result.invoices_sent + result.reminders + result.suspension_notices;
   if (mailer && isEmail(alertTo || '') && (happened || result.needs_you.length)) {
-    const lines = [`Invoices drafted: ${result.invoices_drafted}`, `Invoices issued and emailed: ${result.invoices_sent}`, `Payment reminders: ${result.reminders}`,
+    const lines = [`Terms renewed automatically: ${result.renewed}`, `Invoices drafted: ${result.invoices_drafted}`, `Invoices issued and emailed: ${result.invoices_sent}`, `Payment reminders: ${result.reminders}`,
       `Notices before suspension: ${result.suspension_notices}`, `Customer systems counted: ${result.usage_checked}`, `Subscription reports for AI connections: ${result.subscriptions_reported}`, ...(result.needs_you.length ? ['', 'Needs you:', ...result.needs_you.map(item => `- ${item}`)] : [])];
     await Promise.resolve(mailer({ to: alertTo, subject: `JAKH CRM daily round, ${day}`, text: lines.join('\n'), fromName: 'JAKH CRM' })).catch(() => {});
   }
