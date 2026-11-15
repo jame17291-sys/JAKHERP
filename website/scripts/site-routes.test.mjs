@@ -60,7 +60,7 @@ test('pricing and about have genuine paired routes, aliases and route-specific m
       if (key === 'pricing') {
         assert.match(route.title, /12/);
         assert.match(route.description, /Google/);
-        assert.match(route.description, locale === 'en' ? /all apps included/ : /جميع التطبيقات مشمولة/);
+        assert.match(route.description, locale === 'en' ? /Every app is included/ : /جميع التطبيقات مشمولة/);
       } else {
         assert.match(route.title, /JAKH/);
         assert.notEqual(route.description, resolvePage(`/${locale}/`).description);

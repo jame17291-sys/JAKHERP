@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { pageFile, ROUTES, SIGN_IN_HREFS } from '../scripts/site-routes.mjs';
+import { SCREEN_HEIGHT, SCREEN_NAMES, SCREEN_WIDTH, screenImage } from '../src/screens.js';
 
 const built=async route=>readFile(new URL(`../dist/client/${pageFile(route)}`,import.meta.url),'utf8');
 
@@ -24,7 +25,9 @@ test('conversion paths lead to an actual form in both languages, with all intern
     for(const [,href] of html.matchAll(/href="([^"#?]+)(?:[?#][^"]*)?"/g)){
       if(/^\/(en|ar)\//.test(href))assert.ok(paths.has(href),`${route.id}: ${href}`);
     }
-    if(['home','demo-form','contact-form'].includes(route.kind)){
+    // Website R15: the short homepage sends visitors to the demo form instead of embedding it.
+    if(route.kind==='home')assert.ok(html.includes(`href="/${route.locale}/demo/#enquiry-form"`),route.id);
+    if(['demo-form','contact-form'].includes(route.kind)){
       assert.ok(html.includes('id="enquiry-form"'),route.id);
       assert.equal((html.match(/<form\b/g)||[]).length,1,route.id);
       const honeypot=html.match(/<input\b[^>]*name="website"[^>]*>/)?.[0];
@@ -33,16 +36,75 @@ test('conversion paths lead to an actual form in both languages, with all intern
   }
 });
 
-test('product evidence is versioned, optimized and present in the built site',async()=>{
-  for(const name of ['portfolio','portfolio-ar','plant','documentation']){
-    await access(new URL(`../dist/client/assets/product-${name}-20261104.webp`,import.meta.url));
+// WebP pixel size from its header (VP8, VP8L or VP8X), so the test needs no image library.
+const webpSize=buffer=>{
+  const kind=buffer.toString('ascii',12,16);
+  if(kind==='VP8 ')return [buffer.readUInt16LE(26)&0x3fff,buffer.readUInt16LE(28)&0x3fff];
+  if(kind==='VP8L'){const bits=buffer.readUInt32LE(21);return [(bits&0x3fff)+1,((bits>>14)&0x3fff)+1];}
+  if(kind==='VP8X')return [buffer.readUIntLE(24,3)+1,buffer.readUIntLE(27,3)+1];
+  throw new Error(`not a WebP: ${kind}`);
+};
+
+test('R15 screenshots are sharp: 1x and 2x WebP for every screen in both languages, served with srcset',async()=>{
+  for(const name of SCREEN_NAMES)for(const locale of ['en','ar']){
+    const {srcSet}=screenImage(name,locale);
+    for(const [file,width] of srcSet.split(', ').map(item=>item.split(' ')).map(([file,w])=>[file,Number.parseInt(w)])){
+      const bytes=await readFile(new URL(`../dist/client${file}`,import.meta.url));
+      assert.deepEqual(webpSize(bytes),[width,width*SCREEN_HEIGHT/SCREEN_WIDTH],file);
+      assert.ok(bytes.length<400*1024,`${file}: ${bytes.length} bytes`);
+    }
   }
+  for(const route of ROUTES){
+    const html=await built(route);
+    for(const [tag] of html.matchAll(/<img\b[^>]*\/assets\/product-[^>]*>/g)){
+      assert.match(tag,/\ssrcset="[^"]+-1280\.webp 1280w, [^"]+-2560\.webp 2560w"/i,`${route.id}: ${tag.slice(0,100)}`);
+      assert.match(tag,/\ssizes="[^"]+"/,route.id);
+      assert.match(tag,/\swidth="1280" height="800"/,route.id);
+      if(route.locale==='ar')assert.match(tag,/product-[a-z-]+-ar-20261115-1280\.webp/,`${route.id}: Arabic twin`);
+    }
+    // Only the R15 captures are referenced; the R14 and 4 November files are retained, not used.
+    assert.doesNotMatch(html,/product-[a-z-]+-(?:20261104|20261115)\.webp/,route.id);
+  }
+});
+
+test('product evidence is present in the built site',async()=>{
+  for(const locale of ['en','ar']){
+    // Website R15: the tabbed product preview lives on the Platform page; the homepage keeps one visual.
+    const platform=await built(ROUTES.find(r=>r.id===`${locale}.platform`));
+    assert.ok(platform.includes('role="tablist"'));
+    assert.ok(platform.includes('id="preview-tab-portfolio"'));
+    assert.ok(platform.includes('id="documentation"'));
+    const html=await built(ROUTES.find(r=>r.id===`${locale}.home`));
+    assert.ok(html.includes(`product-portfolio${locale==='ar'?'-ar':''}-20261115-1280.webp`));
+    assert.ok(platform.includes('id="companies"'));
+    assert.ok(html.includes(`href="/${locale}/platform/#companies"`));
+    assert.ok(html.includes('class="pricing-ladder"'));
+    assert.ok(html.includes(locale==='en'?'From $12 down to $6 per user.':'من 12 إلى 6 دولارات للمستخدم.'));
+  }
+});
+
+test('the R15 homepage stays short: five sections, one product visual, one form link, no embedded form',async()=>{
   for(const locale of ['en','ar']){
     const html=await built(ROUTES.find(r=>r.id===`${locale}.home`));
-    assert.ok(html.includes('role="tablist"'));
-    assert.ok(html.includes('id="preview-tab-portfolio"'));
-    assert.ok(html.includes(`product-portfolio${locale==='ar'?'-ar':''}-20261104.webp`));
-    assert.ok(html.includes(locale==='en'?'Fill in the form':'عبّئ النموذج'));
-    assert.ok(html.includes(locale==='en'?'$12 USD':'١٢ دولاراً'));
+    const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
+    assert.equal((main.match(/<section\b/g)||[]).length,5,locale);
+    assert.equal((main.match(/<img\b/g)||[]).length,1,locale);
+    assert.equal((main.match(/<form\b/g)||[]).length,0,locale);
+  }
+});
+
+test('AI review is described as released in checks-only mode, never as in preparation',async()=>{
+  for(const route of ROUTES){
+    const html=await built(route);
+    assert.ok(!/In preparation · not yet released|Not yet available in the demo or on customer systems|قيد الإعداد · لم تُطلق بعد|غير متاحة بعد في العرض التجريبي/.test(html),route.id);
+  }
+  for(const locale of ['en','ar']){
+    const platformHtml=await built(ROUTES.find(r=>r.id===`${locale}.platform`));
+    assert.ok(platformHtml.includes(locale==='en'?'Released · checks only':'متاحة · فحوص فقط'),`${locale}.platform`);
+    // The homepage AI tile (owner wording) links to the Platform page's full AI section.
+    const home=await built(ROUTES.find(r=>r.id===`${locale}.home`));
+    assert.ok(home.includes(`href="/${locale}/platform/#ai"`)&&home.includes('MCP'),`${locale}.home`);
+    const platform=await built(ROUTES.find(r=>r.id===`${locale}.platform`));
+    assert.ok(platform.includes(locale==='en'?'no AI model is called':'لا يُستدعى أي نموذج ذكاء اصطناعي'));
   }
 });

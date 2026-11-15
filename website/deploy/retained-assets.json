@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R13 main assets. R12 public bytes reverified 4 November 2026 before the R13 release; R13 main JS/CSS and vendor chunk fetched from jakh.net on 15 November 2026 before the R14 release. These intentionally retained files are not dead source code.",
+  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R13 main assets. R12 public bytes reverified 4 November 2026 before the R13 release; R13 main JS/CSS and vendor chunk fetched from jakh.net on 15 November 2026 before the R14 release. These intentionally retained files are not dead source code. R14 main JS/CSS fetched from jakh.net on 15 November 2026 before the R15 release with its vendor chunk; the R14 (800 px) and 4 November product screenshots are retained for cached pages after R15 moved to 2x captures.",
   "original_archive_sha256": "43eb3bc1636fb2f60d3d425bd60d1e9b2e4ee690ac48127f81882b95326b1a0a",
   "files": [
     {
@@ -449,6 +449,141 @@
       "path": "assets/vendor-DWz1WngH.js.gz",
       "bytes": 82095,
       "sha256": "d29b8d8a456efc29e793e9678ebd2bc689153a858d5a1e8a15d99635867f572c"
+    },
+    {
+      "path": "assets/index-Xl8FRfep.js",
+      "bytes": 279188,
+      "sha256": "bf99b84250e548be7f1bbe846ed3d17d8051853b980c93bf66856fa013e7ef28"
+    },
+    {
+      "path": "assets/index-Xl8FRfep.js.gz",
+      "bytes": 78701,
+      "sha256": "55ef39f84a7d003901683f92e5e6c8a6057dc024e91e261937c050aaa03aba55"
+    },
+    {
+      "path": "assets/index-DHP8PjBN.css",
+      "bytes": 84179,
+      "sha256": "d385f46d91cbb5f67112a38ebed8c686a23bf4e45679d2214d01c8fc3cb08ebc"
+    },
+    {
+      "path": "assets/index-DHP8PjBN.css.gz",
+      "bytes": 15491,
+      "sha256": "d267dd2fae4e1d80e29a494959d464f7a260e7ee1c435a3bc802d53883239e9a"
+    },
+    {
+      "path": "assets/product-certificate-20261115.webp",
+      "bytes": 40890,
+      "sha256": "9f9739c73cbadf9e843ac43ce55cde6944c44d9505c68434a22c6e5a7e8e8cc2"
+    },
+    {
+      "path": "assets/product-certificate-ar-20261115.webp",
+      "bytes": 35942,
+      "sha256": "c088c0f6139a205fb3055556125ef0ca4c636cb137cb3f30a73b3e90b4067fd6"
+    },
+    {
+      "path": "assets/product-data-centre-20261115.webp",
+      "bytes": 38374,
+      "sha256": "10046ed83207b4f349c9d63275f4101ebe1f017747c55bf89348aa5e671c462c"
+    },
+    {
+      "path": "assets/product-data-centre-ar-20261115.webp",
+      "bytes": 30072,
+      "sha256": "04400a333407787d8fa1471455c2990073e75b5b2a38f44158c4d2ce6e7cd048"
+    },
+    {
+      "path": "assets/product-documentation-20261104.webp",
+      "bytes": 75880,
+      "sha256": "da75f9a9f4e4f53d13398d42ae197098550cc4efda1adaeae188cbe10106588f"
+    },
+    {
+      "path": "assets/product-estimate-20261115.webp",
+      "bytes": 45836,
+      "sha256": "03cde9753dfd8c72983fcaff33f9e3fbfa8832c1c3ebe4083d1f6797fd90fe75"
+    },
+    {
+      "path": "assets/product-estimate-ar-20261115.webp",
+      "bytes": 36172,
+      "sha256": "edeebe0d76d5bd84c285eb8528567245fc23257feb15543ac98feb9584942783"
+    },
+    {
+      "path": "assets/product-materials-20261115.webp",
+      "bytes": 40194,
+      "sha256": "0e67bace805fa66a5a15af1935cb09f431ba33a31de591152c9cad3bb6882cde"
+    },
+    {
+      "path": "assets/product-materials-ar-20261115.webp",
+      "bytes": 32804,
+      "sha256": "9ccd0db616d0771f5a78376e603d2a04fcba940d104322614d4d7a86f79a7bbc"
+    },
+    {
+      "path": "assets/product-plant-20261104.webp",
+      "bytes": 47462,
+      "sha256": "803df60f44c89cb9d4a7592dd9d2a17ae7a5b4a6fee88af03a404decfbd0a3e8"
+    },
+    {
+      "path": "assets/product-portal-consultant-ar-20261115.webp",
+      "bytes": 18402,
+      "sha256": "bdaa56a2dc57103493b2db383ec51241ba4f68a59763262f380c82dec3dc6818"
+    },
+    {
+      "path": "assets/product-portfolio-20261104.webp",
+      "bytes": 57826,
+      "sha256": "7915be3e4b4330f9c4bfab3f46e94613ade61b6a910e91c0af40c2f3307d15cf"
+    },
+    {
+      "path": "assets/product-portfolio-ar-20261104.webp",
+      "bytes": 51210,
+      "sha256": "c0ce060a34a5030475f34e31035a6d0242f5f04e3a84845eb812e7bd2d2732a8"
+    },
+    {
+      "path": "assets/product-portfolio-health-20261115.webp",
+      "bytes": 55320,
+      "sha256": "697b68589bcbb2d2c4c8697a909beba6898fe47018d64719e85291c32f3c3e1a"
+    },
+    {
+      "path": "assets/product-project-control-20261115.webp",
+      "bytes": 41054,
+      "sha256": "6d410f9c34a4b1ece0a2ac7fbe82c23e4daa8fc07e02ed4cd1a7a0ecbb6dafe9"
+    },
+    {
+      "path": "assets/product-project-control-ar-20261115.webp",
+      "bytes": 34682,
+      "sha256": "2ad09ea41987ac5efd1c336d4df890efdaa5f3c9e7da47e558a24628854afe67"
+    },
+    {
+      "path": "assets/product-quality-20261115.webp",
+      "bytes": 49982,
+      "sha256": "96aa8d24e2abb4e4d2cd529bfaf9d00641a42727fc732d3377de18a66336612d"
+    },
+    {
+      "path": "assets/product-quality-ar-20261115.webp",
+      "bytes": 41510,
+      "sha256": "58c5eb3d40301d34ff402ad84078812f2c63c5e2ba5877a45e9176f6c29c3484"
+    },
+    {
+      "path": "assets/product-report-builder-20261115.webp",
+      "bytes": 36096,
+      "sha256": "3c3d2b966611ab769f060bf903e025fb06b8e08d17daa1567c307e71e4efb701"
+    },
+    {
+      "path": "assets/product-sales-order-20261115.webp",
+      "bytes": 36452,
+      "sha256": "38f289bfa51aaa943de853d1142557b13bd5f9ee73249fde6588f900b43d5127"
+    },
+    {
+      "path": "assets/product-sales-order-ar-20261115.webp",
+      "bytes": 33616,
+      "sha256": "4143b113a0149b9338b6a0dc8f1c1522097ec5c44cb4ed90ca4e91f961ba9293"
+    },
+    {
+      "path": "assets/vendor-DTvA2nfd.js",
+      "bytes": 314854,
+      "sha256": "cc8d89a0c10d34da19dcdcd25d5ed83d30d428dfb61f100c751f92f7f923ae9c"
+    },
+    {
+      "path": "assets/vendor-DTvA2nfd.js.gz",
+      "bytes": 90730,
+      "sha256": "ee228e299c46345c15ef5a01b7e792f167d9ca0306e1b19bdfcecb592aaadb70"
     }
   ],
   "additional_source_packet_sha256": "acef3fd911de5be930bc3f67338eb255398804a808481bab9a7bb2188a4a088a"
