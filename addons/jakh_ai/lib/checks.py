@@ -314,11 +314,6 @@ def ev(facts, *names):
     return [facts.get('ev', {}).get(name) for name in names]
 
 
-def threshold_kwargs(ctx, check_id):
-    value, source, policy = ctx.threshold(check_id)
-    return {'threshold': value, 'source': source, 'policy': policy}
-
-
 # ---------------------------------------------------------------------- generic
 
 def gen_overdue_dates(facts, ctx):
@@ -1128,8 +1123,3 @@ def summarize(results):
     for item in results:
         counts[item['result']] += 1
     return counts
-
-
-def rank_key(item):
-    return (SEVERITIES.index(item['severity']), -(item.get('amount') or 0),
-            item['days_left'] if item.get('days_left') is not None else 10 ** 6)

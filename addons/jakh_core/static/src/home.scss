@@ -302,59 +302,8 @@ body.o_web_client > .o_action_manager > .jakh-area.o_action {
     .jakh-hub-topics { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; button { flex-shrink: 0; } }
 }
 
-// Guides: journeys on the left, their steps on the right.
-.jakh-guides-layout {
-    display: grid;
-    grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
-    gap: 24px;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-.jakh-guides-list {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    button {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 12px;
-        border: 1px solid transparent;
-        border-radius: 10px;
-        background: transparent;
-        color: inherit;
-        font-weight: 600;
-        text-align: start;
-        .oi { color: var(--jakh-home-teal); font-size: 20px; }
-        &.is-active, &:hover { background: #fff; border-color: var(--jakh-home-line); }
-    }
-}
-.jakh-guides-steps {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    counter-reset: jakh-step;
-    li {
-        counter-increment: jakh-step;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        padding: 16px 18px;
-        margin-bottom: 12px;
-        border: 1px solid var(--jakh-home-line);
-        border-radius: 12px;
-        background: #fff;
-        > div { flex: 1; }
-        > div::before { content: counter(jakh-step); display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-bottom: 6px; border-radius: 50%; background: var(--jakh-home-tile); color: var(--jakh-home-teal); font-weight: 700; }
-        h2 { font-size: 16px; margin: 0 0 4px; }
-        p { margin: 0; color: #43555b; }
-    }
-}
+// The home link to Documentation (the old Guides journey layout went with the library, 4 Nov 2026).
 .jakh-home-guides { display: block; margin-top: 10px; text-align: center; font-size: 13px; }
-@media (max-width: 767px) {
-    .jakh-guides-layout { grid-template-columns: 1fr; }
-    .jakh-guides-steps li { flex-direction: column; align-items: stretch; }
-}
 
 // My Approvals.
 .jakh-approvals-body { max-width: 1200px; margin: 0 auto; }
@@ -396,7 +345,7 @@ body.o_web_client > .o_action_manager > .jakh-area.o_action {
 
 // Inside .o_action (a column flexbox) centred blocks must stretch to the page, not to their own maximum.
 .jakh-home, .jakh-area { min-width: 0; }
-.jakh-home-search, .jakh-home-grid, .jakh-home-results, .jakh-area-heading, .jakh-area-grid, .jakh-guides-layout, .jakh-approvals-body {
+.jakh-home-search, .jakh-home-grid, .jakh-home-results, .jakh-area-heading, .jakh-area-grid, .jakh-approvals-body {
     width: 100%;
     box-sizing: border-box;
 }

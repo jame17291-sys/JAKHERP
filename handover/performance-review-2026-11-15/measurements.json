@@ -1,0 +1,1495 @@
+{
+  "date": "2026-11-15",
+  "scope": "Live: read-only requests from the owner-signed-in in-app browser and anonymous curl. Local: synthetic nm1 database only.",
+  "live": {
+    "path": "UAE laptop -> Cloudflare (DXB edge) -> us-central1 origin",
+    "release": "R34 (jakh-demo-20261115-r34)",
+    "network_floor_ms": {
+      "web_health_browser_median": 363,
+      "web_health_curl_ttfb": 405
+    },
+    "timed_calls_ms_median_of_3_warm": {
+      "web_health": 363,
+      "home_bootstrap_odoo_redirect_to_jakh": 811,
+      "load_menus": 474,
+      "dashboard_get_data": 1051,
+      "report_catalogue_get_catalogue": 727,
+      "approvals_get_inbox": 541,
+      "global_search": 529,
+      "project_list_80": 396,
+      "purchase_request_list_80": 378,
+      "search_panel_state": 372,
+      "search_panel_project": 373,
+      "project_get_views_form_list_search": 485
+    },
+    "payload_bytes": {
+      "load_menus": 190149,
+      "dashboard_get_data": 9113,
+      "report_catalogue": 31766,
+      "project_get_views": 125461,
+      "home_html": 6925
+    },
+    "assets": {
+      "web.assets_web.min.js": {
+        "raw": 8644029,
+        "compressed": 1948721,
+        "cloudflare": "HIT"
+      },
+      "web.assets_web.min.css": {
+        "raw": 1364963,
+        "compressed": 219224,
+        "cloudflare_anonymous": "BYPASS (Set-Cookie)"
+      },
+      "web.assets_web_print.min.css": {
+        "raw": 1370072,
+        "compressed": 219828,
+        "cloudflare": "HIT",
+        "note": "native, media=print"
+      },
+      "web.assets_frontend.min.css": {
+        "raw": 486063,
+        "compressed_br": 73428,
+        "cloudflare_anonymous": "BYPASS (Set-Cookie)"
+      },
+      "web.assets_frontend_minimal.min.js": {
+        "raw": 39997,
+        "compressed_br": 10803,
+        "cloudflare": "HIT"
+      },
+      "web.assets_frontend_lazy.min.js": {
+        "raw": 1966523,
+        "compressed_br": 481719,
+        "cloudflare": "HIT"
+      },
+      "icon_fonts_woff2": {
+        "each_bytes": [
+          38596,
+          39616
+        ],
+        "cloudflare_anonymous": "BYPASS (Set-Cookie)"
+      },
+      "cache_control": "public, max-age=31536000, immutable",
+      "origin_ttfb_bypass_ms": "400-1000",
+      "edge_hit_ttfb_ms": "40-100"
+    },
+    "bundle_composition": {
+      "js_total_kb": 8441,
+      "js_jakh_kb": 135.4,
+      "js_jakh_percent": 1.6,
+      "js_top_addons_percent": {
+        "web": 51.9,
+        "mail": 15.1,
+        "html_editor": 13.7,
+        "account": 2.9
+      },
+      "js_jakh_kb_by_addon": {
+        "jakh_core": 37,
+        "jakh_branding": 32,
+        "jakh_designer": 28,
+        "jakh_ai": 19,
+        "jakh_meeting": 14,
+        "jakh_operations": 6,
+        "jakh_resources": 1
+      },
+      "css_total_kb": 1333,
+      "css_jakh_kb": 93.7,
+      "css_jakh_percent": 7.0
+    },
+    "web_client_startup_requests_after_page": 11,
+    "jakh_startup_calls": [
+      "jakh.ai.review.ui_state",
+      "jakh.designer.design.studio_models"
+    ],
+    "http_workers": "2 prefork (public_r19_launcher --workers 2) plus the evented port",
+    "not_measured_live": [
+      "rendering / time to interactive (browser pane hidden)",
+      "phone width",
+      "Arabic"
+    ]
+  },
+  "release_performance_guard": {
+    "measures": "jakh.dashboard.get_data() in-process for the retained owner, median of 3 warm reads",
+    "r19_vs_r14_ms": [
+      173.32,
+      172.34
+    ],
+    "r33_candidate_vs_public_ms": [
+      231.72,
+      217.65
+    ],
+    "r33_limit_ms": 467.65
+  },
+  "local": {
+    "database": "nm1 shared synthetic (8 projects, 405 account moves, 1036 control entries, 35 users, 695 menus)",
+    "method": "odoo shell, read-only rolled-back transaction, median of 5 warm calls, record cache cleared per call",
+    "in_process_before": {
+      "admin": {
+        "dashboard_get_data": {
+          "median_ms": 128.7,
+          "min_ms": 118.9,
+          "queries": 89
+        },
+        "report_catalogue": {
+          "median_ms": 306.8,
+          "min_ms": 228.0,
+          "queries": 165
+        },
+        "approvals_inbox": {
+          "median_ms": 143.8,
+          "min_ms": 129.1,
+          "queries": 32
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 135.8,
+          "min_ms": 118.5,
+          "queries": 26
+        }
+      },
+      "accounting": {
+        "dashboard_get_data": {
+          "median_ms": 385.9,
+          "min_ms": 339.9,
+          "queries": 185
+        },
+        "report_catalogue": {
+          "median_ms": 136.0,
+          "min_ms": 101.9,
+          "queries": 160
+        },
+        "approvals_inbox": {
+          "median_ms": 34.1,
+          "min_ms": 32.5,
+          "queries": 39
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 27.2,
+          "min_ms": 26.8,
+          "queries": 33
+        }
+      },
+      "finance_exec": {
+        "dashboard_get_data": {
+          "median_ms": 275.0,
+          "min_ms": 237.1,
+          "queries": 226
+        },
+        "report_catalogue": {
+          "median_ms": 94.0,
+          "min_ms": 87.2,
+          "queries": 162
+        },
+        "approvals_inbox": {
+          "median_ms": 43.8,
+          "min_ms": 41.3,
+          "queries": 39
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 27.4,
+          "min_ms": 24.1,
+          "queries": 33
+        }
+      },
+      "commercial": {
+        "dashboard_get_data": {
+          "error": "AccessError"
+        },
+        "report_catalogue": {
+          "median_ms": 95.7,
+          "min_ms": 90.9,
+          "queries": 161
+        },
+        "approvals_inbox": {
+          "median_ms": 10.7,
+          "min_ms": 10.5,
+          "queries": 9
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 24.4,
+          "min_ms": 23.8,
+          "queries": 28
+        }
+      },
+      "leadership": {
+        "dashboard_get_data": {
+          "median_ms": 291.0,
+          "min_ms": 149.6,
+          "queries": 103
+        },
+        "report_catalogue": {
+          "median_ms": 94.5,
+          "min_ms": 89.0,
+          "queries": 165
+        },
+        "approvals_inbox": {
+          "median_ms": 32.7,
+          "min_ms": 28.5,
+          "queries": 31
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 22.1,
+          "min_ms": 21.7,
+          "queries": 24
+        }
+      },
+      "quality_docs": {
+        "dashboard_get_data": {
+          "median_ms": 38.7,
+          "min_ms": 38.1,
+          "queries": 41
+        },
+        "report_catalogue": {
+          "median_ms": 87.9,
+          "min_ms": 86.6,
+          "queries": 156
+        },
+        "approvals_inbox": {
+          "median_ms": 0.5,
+          "min_ms": 0.5,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 11.6,
+          "min_ms": 11.2,
+          "queries": 13
+        }
+      },
+      "tendering": {
+        "dashboard_get_data": {
+          "median_ms": 29.0,
+          "min_ms": 27.9,
+          "queries": 40
+        },
+        "report_catalogue": {
+          "median_ms": 100.9,
+          "min_ms": 92.9,
+          "queries": 159
+        },
+        "approvals_inbox": {
+          "median_ms": 1.9,
+          "min_ms": 1.7,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 22.4,
+          "min_ms": 22.2,
+          "queries": 21
+        }
+      },
+      "hr": {
+        "dashboard_get_data": {
+          "median_ms": 58.7,
+          "min_ms": 53.7,
+          "queries": 67
+        },
+        "report_catalogue": {
+          "median_ms": 104.2,
+          "min_ms": 85.3,
+          "queries": 156
+        },
+        "approvals_inbox": {
+          "median_ms": 0.5,
+          "min_ms": 0.5,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 10.6,
+          "min_ms": 10.3,
+          "queries": 11
+        }
+      },
+      "stores": {
+        "dashboard_get_data": {
+          "median_ms": 49.5,
+          "min_ms": 47.3,
+          "queries": 59
+        },
+        "report_catalogue": {
+          "median_ms": 82.9,
+          "min_ms": 80.7,
+          "queries": 157
+        },
+        "approvals_inbox": {
+          "median_ms": 2.1,
+          "min_ms": 1.9,
+          "queries": 3
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 16.6,
+          "min_ms": 16.2,
+          "queries": 21
+        }
+      },
+      "projects": {
+        "dashboard_get_data": {
+          "median_ms": 52.8,
+          "min_ms": 52.5,
+          "queries": 64
+        },
+        "report_catalogue": {
+          "median_ms": 90.4,
+          "min_ms": 88.8,
+          "queries": 159
+        },
+        "approvals_inbox": {
+          "median_ms": 0.6,
+          "min_ms": 0.6,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 21.1,
+          "min_ms": 18.4,
+          "queries": 21
+        }
+      },
+      "plant": {
+        "dashboard_get_data": {
+          "median_ms": 74.2,
+          "min_ms": 51.8,
+          "queries": 56
+        },
+        "report_catalogue": {
+          "median_ms": 87.3,
+          "min_ms": 83.6,
+          "queries": 156
+        },
+        "approvals_inbox": {
+          "median_ms": 2.4,
+          "min_ms": 2.3,
+          "queries": 3
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 11.5,
+          "min_ms": 11.3,
+          "queries": 12
+        }
+      },
+      "procurement": {
+        "dashboard_get_data": {
+          "median_ms": 50.1,
+          "min_ms": 49.7,
+          "queries": 66
+        },
+        "report_catalogue": {
+          "median_ms": 89.3,
+          "min_ms": 88.1,
+          "queries": 159
+        },
+        "approvals_inbox": {
+          "median_ms": 0.6,
+          "min_ms": 0.6,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 21.8,
+          "min_ms": 21.5,
+          "queries": 27
+        }
+      },
+      "audit": {
+        "dashboard_get_data": {
+          "median_ms": 41.5,
+          "min_ms": 39.9,
+          "queries": 51
+        },
+        "report_catalogue": {
+          "median_ms": 149.2,
+          "min_ms": 106.6,
+          "queries": 159
+        },
+        "approvals_inbox": {
+          "median_ms": 0.9,
+          "min_ms": 0.9,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 31.7,
+          "min_ms": 27.4,
+          "queries": 38
+        }
+      },
+      "site": {
+        "dashboard_get_data": {
+          "median_ms": 54.0,
+          "min_ms": 52.6,
+          "queries": 66
+        },
+        "report_catalogue": {
+          "median_ms": 100.5,
+          "min_ms": 86.5,
+          "queries": 155
+        },
+        "approvals_inbox": {
+          "median_ms": 7.1,
+          "min_ms": 6.2,
+          "queries": 5
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 37.4,
+          "min_ms": 27.1,
+          "queries": 25
+        }
+      }
+    },
+    "in_process_after": {
+      "admin": {
+        "dashboard_get_data": {
+          "median_ms": 103.6,
+          "min_ms": 102.4,
+          "queries": 77
+        },
+        "report_catalogue": {
+          "median_ms": 16.3,
+          "min_ms": 16.1,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 27.6,
+          "min_ms": 26.4,
+          "queries": 32
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 20.4,
+          "min_ms": 19.6,
+          "queries": 26
+        }
+      },
+      "accounting": {
+        "dashboard_get_data": {
+          "median_ms": 140.7,
+          "min_ms": 139.7,
+          "queries": 150
+        },
+        "report_catalogue": {
+          "median_ms": 14.9,
+          "min_ms": 14.7,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 26.7,
+          "min_ms": 25.8,
+          "queries": 39
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 21.9,
+          "min_ms": 21.5,
+          "queries": 33
+        }
+      },
+      "finance_exec": {
+        "dashboard_get_data": {
+          "median_ms": 181.0,
+          "min_ms": 179.4,
+          "queries": 191
+        },
+        "report_catalogue": {
+          "median_ms": 16.3,
+          "min_ms": 15.9,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 26.3,
+          "min_ms": 25.9,
+          "queries": 39
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 23.6,
+          "min_ms": 22.4,
+          "queries": 33
+        }
+      },
+      "commercial": {
+        "dashboard_get_data": {
+          "error": "AccessError"
+        },
+        "report_catalogue": {
+          "median_ms": 14.9,
+          "min_ms": 14.1,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 12.2,
+          "min_ms": 11.6,
+          "queries": 9
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 18.7,
+          "min_ms": 18.6,
+          "queries": 28
+        }
+      },
+      "leadership": {
+        "dashboard_get_data": {
+          "median_ms": 124.0,
+          "min_ms": 119.4,
+          "queries": 91
+        },
+        "report_catalogue": {
+          "median_ms": 15.6,
+          "min_ms": 15.1,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 29.1,
+          "min_ms": 25.3,
+          "queries": 31
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 17.5,
+          "min_ms": 17.4,
+          "queries": 24
+        }
+      },
+      "quality_docs": {
+        "dashboard_get_data": {
+          "median_ms": 30.5,
+          "min_ms": 29.7,
+          "queries": 39
+        },
+        "report_catalogue": {
+          "median_ms": 13.8,
+          "min_ms": 13.5,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 0.5,
+          "min_ms": 0.5,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 10.0,
+          "min_ms": 9.3,
+          "queries": 13
+        }
+      },
+      "tendering": {
+        "dashboard_get_data": {
+          "median_ms": 20.0,
+          "min_ms": 19.3,
+          "queries": 31
+        },
+        "report_catalogue": {
+          "median_ms": 15.2,
+          "min_ms": 15.0,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 0.5,
+          "min_ms": 0.5,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 16.1,
+          "min_ms": 15.9,
+          "queries": 21
+        }
+      },
+      "hr": {
+        "dashboard_get_data": {
+          "median_ms": 48.9,
+          "min_ms": 47.6,
+          "queries": 65
+        },
+        "report_catalogue": {
+          "median_ms": 14.9,
+          "min_ms": 14.4,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 0.5,
+          "min_ms": 0.5,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 8.5,
+          "min_ms": 8.4,
+          "queries": 11
+        }
+      },
+      "stores": {
+        "dashboard_get_data": {
+          "median_ms": 40.8,
+          "min_ms": 39.7,
+          "queries": 55
+        },
+        "report_catalogue": {
+          "median_ms": 14.8,
+          "min_ms": 14.0,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 1.7,
+          "min_ms": 1.6,
+          "queries": 3
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 14.7,
+          "min_ms": 14.7,
+          "queries": 21
+        }
+      },
+      "projects": {
+        "dashboard_get_data": {
+          "median_ms": 41.7,
+          "min_ms": 41.6,
+          "queries": 58
+        },
+        "report_catalogue": {
+          "median_ms": 14.7,
+          "min_ms": 14.2,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 0.5,
+          "min_ms": 0.5,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 15.1,
+          "min_ms": 14.9,
+          "queries": 21
+        }
+      },
+      "plant": {
+        "dashboard_get_data": {
+          "median_ms": 36.2,
+          "min_ms": 35.4,
+          "queries": 54
+        },
+        "report_catalogue": {
+          "median_ms": 15.2,
+          "min_ms": 14.5,
+          "queries": 24
+        },
+        "approvals_inbox": {
+          "median_ms": 1.7,
+          "min_ms": 1.6,
+          "queries": 3
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 9.8,
+          "min_ms": 9.3,
+          "queries": 12
+        }
+      },
+      "procurement": {
+        "dashboard_get_data": {
+          "median_ms": 40.1,
+          "min_ms": 38.7,
+          "queries": 58
+        },
+        "report_catalogue": {
+          "median_ms": 14.2,
+          "min_ms": 13.7,
+          "queries": 24
+        },
+        "approvals_inbox": {
+          "median_ms": 0.5,
+          "min_ms": 0.5,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 18.4,
+          "min_ms": 18.2,
+          "queries": 27
+        }
+      },
+      "audit": {
+        "dashboard_get_data": {
+          "median_ms": 30.0,
+          "min_ms": 29.5,
+          "queries": 40
+        },
+        "report_catalogue": {
+          "median_ms": 14.9,
+          "min_ms": 14.6,
+          "queries": 25
+        },
+        "approvals_inbox": {
+          "median_ms": 0.6,
+          "min_ms": 0.6,
+          "queries": 1
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 26.9,
+          "min_ms": 26.5,
+          "queries": 38
+        }
+      },
+      "site": {
+        "dashboard_get_data": {
+          "median_ms": 42.5,
+          "min_ms": 41.9,
+          "queries": 60
+        },
+        "report_catalogue": {
+          "median_ms": 13.8,
+          "min_ms": 13.5,
+          "queries": 24
+        },
+        "approvals_inbox": {
+          "median_ms": 6.4,
+          "min_ms": 5.8,
+          "queries": 5
+        },
+        "load_menus": {
+          "median_ms": 0.0,
+          "min_ms": 0.0,
+          "queries": 0
+        },
+        "global_search": {
+          "median_ms": 20.3,
+          "min_ms": 19.2,
+          "queries": 25
+        }
+      }
+    },
+    "designer_studio_models": {
+      "before": {
+        "median_ms": 108.8,
+        "queries": 64
+      },
+      "after": {
+        "median_ms": 72.4,
+        "queries": 37
+      }
+    },
+    "jakh_ai_ui_state": {
+      "median_ms": 3.9,
+      "queries": 2
+    },
+    "equivalence": {
+      "catalogue_users_identical": 26,
+      "dashboard_users_identical_except_timestamp": 23,
+      "refs_identical": 72,
+      "cash_projection_users_identical": 12,
+      "cash_projection_max_abs_diff": 0.0,
+      "studio_models_users_identical": 28
+    },
+    "load_test": {
+      "target": "separate threaded single-process server (--workers 0) on nm1; prefork could not run on macOS",
+      "scenario": "home bootstrap, menus, dashboard, reports hub, project list, purchase request list, search panel, form read",
+      "before": [
+        {
+          "sessions": 1,
+          "seconds": 30.2,
+          "requests": 864,
+          "requests_per_second": 28.6,
+          "scenarios_per_minute": 214.5,
+          "errors": {},
+          "latency_ms": {
+            "home_html": {
+              "n": 108,
+              "p50": 27.4,
+              "p95": 31.9,
+              "max": 41.4
+            },
+            "load_menus": {
+              "n": 108,
+              "p50": 6.0,
+              "p95": 7.0,
+              "max": 10.9
+            },
+            "dashboard_get_data": {
+              "n": 108,
+              "p50": 122.8,
+              "p95": 138.7,
+              "max": 184.3
+            },
+            "report_catalogue": {
+              "n": 108,
+              "p50": 90.4,
+              "p95": 101.1,
+              "max": 113.2
+            },
+            "project_list": {
+              "n": 108,
+              "p50": 9.2,
+              "p95": 10.8,
+              "max": 12.5
+            },
+            "purchase_request_list": {
+              "n": 108,
+              "p50": 7.0,
+              "p95": 8.6,
+              "max": 10.7
+            },
+            "search_panel": {
+              "n": 108,
+              "p50": 6.0,
+              "p95": 7.5,
+              "max": 11.5
+            },
+            "project_form_read": {
+              "n": 108,
+              "p50": 6.3,
+              "p95": 8.0,
+              "max": 10.3
+            }
+          }
+        },
+        {
+          "sessions": 2,
+          "seconds": 30.3,
+          "requests": 928,
+          "requests_per_second": 30.62,
+          "scenarios_per_minute": 229.7,
+          "errors": {},
+          "latency_ms": {
+            "home_html": {
+              "n": 116,
+              "p50": 39.9,
+              "p95": 87.5,
+              "max": 126.1
+            },
+            "load_menus": {
+              "n": 116,
+              "p50": 9.1,
+              "p95": 19.7,
+              "max": 238.8
+            },
+            "dashboard_get_data": {
+              "n": 116,
+              "p50": 193.4,
+              "p95": 359.1,
+              "max": 395.3
+            },
+            "report_catalogue": {
+              "n": 116,
+              "p50": 133.1,
+              "p95": 375.1,
+              "max": 542.6
+            },
+            "project_list": {
+              "n": 116,
+              "p50": 13.5,
+              "p95": 28.6,
+              "max": 53.6
+            },
+            "purchase_request_list": {
+              "n": 116,
+              "p50": 11.0,
+              "p95": 26.9,
+              "max": 35.8
+            },
+            "search_panel": {
+              "n": 116,
+              "p50": 9.3,
+              "p95": 28.2,
+              "max": 67.3
+            },
+            "project_form_read": {
+              "n": 116,
+              "p50": 9.4,
+              "p95": 23.4,
+              "max": 47.6
+            }
+          }
+        },
+        {
+          "sessions": 4,
+          "seconds": 31.5,
+          "requests": 808,
+          "requests_per_second": 25.63,
+          "scenarios_per_minute": 192.2,
+          "errors": {},
+          "latency_ms": {
+            "home_html": {
+              "n": 101,
+              "p50": 117.2,
+              "p95": 227.3,
+              "max": 405.7
+            },
+            "load_menus": {
+              "n": 101,
+              "p50": 23.8,
+              "p95": 48.1,
+              "max": 67.8
+            },
+            "dashboard_get_data": {
+              "n": 101,
+              "p50": 472.0,
+              "p95": 685.6,
+              "max": 793.0
+            },
+            "report_catalogue": {
+              "n": 101,
+              "p50": 427.7,
+              "p95": 710.5,
+              "max": 937.3
+            },
+            "project_list": {
+              "n": 101,
+              "p50": 34.2,
+              "p95": 68.8,
+              "max": 141.7
+            },
+            "purchase_request_list": {
+              "n": 101,
+              "p50": 29.1,
+              "p95": 58.5,
+              "max": 100.6
+            },
+            "search_panel": {
+              "n": 101,
+              "p50": 26.5,
+              "p95": 55.7,
+              "max": 86.9
+            },
+            "project_form_read": {
+              "n": 101,
+              "p50": 27.4,
+              "p95": 69.1,
+              "max": 95.6
+            }
+          }
+        },
+        {
+          "sessions": 8,
+          "seconds": 30.5,
+          "requests": 640,
+          "requests_per_second": 20.96,
+          "scenarios_per_minute": 157.2,
+          "errors": {},
+          "latency_ms": {
+            "home_html": {
+              "n": 80,
+              "p50": 249.4,
+              "p95": 498.3,
+              "max": 816.0
+            },
+            "load_menus": {
+              "n": 80,
+              "p50": 59.9,
+              "p95": 135.4,
+              "max": 213.7
+            },
+            "dashboard_get_data": {
+              "n": 80,
+              "p50": 1092.8,
+              "p95": 1569.0,
+              "max": 1694.4
+            },
+            "report_catalogue": {
+              "n": 80,
+              "p50": 1184.3,
+              "p95": 2112.6,
+              "max": 2440.9
+            },
+            "project_list": {
+              "n": 80,
+              "p50": 86.0,
+              "p95": 194.3,
+              "max": 307.5
+            },
+            "purchase_request_list": {
+              "n": 80,
+              "p50": 71.5,
+              "p95": 181.0,
+              "max": 215.7
+            },
+            "search_panel": {
+              "n": 80,
+              "p50": 65.6,
+              "p95": 141.3,
+              "max": 212.0
+            },
+            "project_form_read": {
+              "n": 80,
+              "p50": 67.5,
+              "p95": 126.3,
+              "max": 181.4
+            }
+          }
+        }
+      ],
+      "after": [
+        {
+          "sessions": 1,
+          "seconds": 30.2,
+          "requests": 1056,
+          "requests_per_second": 34.93,
+          "scenarios_per_minute": 262.0,
+          "errors": {},
+          "latency_ms": {
+            "home_html": {
+              "n": 132,
+              "p50": 27.4,
+              "p95": 43.8,
+              "max": 105.3
+            },
+            "load_menus": {
+              "n": 132,
+              "p50": 6.0,
+              "p95": 10.1,
+              "max": 24.2
+            },
+            "dashboard_get_data": {
+              "n": 132,
+              "p50": 118.5,
+              "p95": 236.0,
+              "max": 325.4
+            },
+            "report_catalogue": {
+              "n": 132,
+              "p50": 25.4,
+              "p95": 46.2,
+              "max": 71.3
+            },
+            "project_list": {
+              "n": 132,
+              "p50": 9.2,
+              "p95": 15.6,
+              "max": 41.8
+            },
+            "purchase_request_list": {
+              "n": 132,
+              "p50": 7.0,
+              "p95": 11.4,
+              "max": 38.0
+            },
+            "search_panel": {
+              "n": 132,
+              "p50": 6.1,
+              "p95": 11.2,
+              "max": 18.6
+            },
+            "project_form_read": {
+              "n": 132,
+              "p50": 6.3,
+              "p95": 10.4,
+              "max": 21.5
+            }
+          }
+        },
+        {
+          "sessions": 2,
+          "seconds": 30.2,
+          "requests": 752,
+          "requests_per_second": 24.92,
+          "scenarios_per_minute": 186.9,
+          "errors": {},
+          "latency_ms": {
+            "home_html": {
+              "n": 94,
+              "p50": 83.2,
+              "p95": 140.6,
+              "max": 262.6
+            },
+            "load_menus": {
+              "n": 94,
+              "p50": 16.4,
+              "p95": 46.1,
+              "max": 67.6
+            },
+            "dashboard_get_data": {
+              "n": 94,
+              "p50": 367.4,
+              "p95": 533.4,
+              "max": 686.3
+            },
+            "report_catalogue": {
+              "n": 94,
+              "p50": 75.5,
+              "p95": 167.1,
+              "max": 217.3
+            },
+            "project_list": {
+              "n": 94,
+              "p50": 26.6,
+              "p95": 49.1,
+              "max": 67.1
+            },
+            "purchase_request_list": {
+              "n": 94,
+              "p50": 20.5,
+              "p95": 39.6,
+              "max": 72.3
+            },
+            "search_panel": {
+              "n": 94,
+              "p50": 17.4,
+              "p95": 31.5,
+              "max": 76.5
+            },
+            "project_form_read": {
+              "n": 94,
+              "p50": 18.2,
+              "p95": 33.2,
+              "max": 52.0
+            }
+          }
+        },
+        {
+          "sessions": 4,
+          "seconds": 31.3,
+          "requests": 1240,
+          "requests_per_second": 39.64,
+          "scenarios_per_minute": 297.3,
+          "errors": {},
+          "latency_ms": {
+            "home_html": {
+              "n": 155,
+              "p50": 120.3,
+              "p95": 243.2,
+              "max": 388.4
+            },
+            "load_menus": {
+              "n": 155,
+              "p50": 23.8,
+              "p95": 53.6,
+              "max": 112.2
+            },
+            "dashboard_get_data": {
+              "n": 155,
+              "p50": 299.7,
+              "p95": 664.3,
+              "max": 1319.9
+            },
+            "report_catalogue": {
+              "n": 155,
+              "p50": 95.4,
+              "p95": 238.2,
+              "max": 306.7
+            },
+            "project_list": {
+              "n": 155,
+              "p50": 35.0,
+              "p95": 85.5,
+              "max": 143.8
+            },
+            "purchase_request_list": {
+              "n": 155,
+              "p50": 29.0,
+              "p95": 85.0,
+              "max": 154.4
+            },
+            "search_panel": {
+              "n": 155,
+              "p50": 29.7,
+              "p95": 64.3,
+              "max": 100.7
+            },
+            "project_form_read": {
+              "n": 155,
+              "p50": 28.2,
+              "p95": 69.5,
+              "max": 154.3
+            }
+          }
+        },
+        {
+          "sessions": 8,
+          "seconds": 31.0,
+          "requests": 1336,
+          "requests_per_second": 43.05,
+          "scenarios_per_minute": 322.9,
+          "errors": {},
+          "latency_ms": {
+            "home_html": {
+              "n": 167,
+              "p50": 190.4,
+              "p95": 432.3,
+              "max": 635.5
+            },
+            "load_menus": {
+              "n": 167,
+              "p50": 51.5,
+              "p95": 105.0,
+              "max": 148.7
+            },
+            "dashboard_get_data": {
+              "n": 167,
+              "p50": 702.4,
+              "p95": 1291.3,
+              "max": 1525.5
+            },
+            "report_catalogue": {
+              "n": 167,
+              "p50": 187.1,
+              "p95": 331.5,
+              "max": 515.5
+            },
+            "project_list": {
+              "n": 167,
+              "p50": 58.7,
+              "p95": 149.3,
+              "max": 170.2
+            },
+            "purchase_request_list": {
+              "n": 167,
+              "p50": 47.6,
+              "p95": 117.2,
+              "max": 192.2
+            },
+            "search_panel": {
+              "n": 167,
+              "p50": 46.2,
+              "p95": 107.9,
+              "max": 159.6
+            },
+            "project_form_read": {
+              "n": 167,
+              "p50": 51.0,
+              "p95": 113.6,
+              "max": 198.4
+            }
+          }
+        }
+      ],
+      "after_repeat": [
+        {
+          "sessions": 2,
+          "seconds": 30.7,
+          "requests": 1200,
+          "requests_per_second": 39.06,
+          "scenarios_per_minute": 292.9,
+          "errors": {},
+          "latency_ms": {
+            "home_html": {
+              "n": 150,
+              "p50": 36.1,
+              "p95": 118.6,
+              "max": 173.7
+            },
+            "load_menus": {
+              "n": 150,
+              "p50": 9.0,
+              "p95": 23.6,
+              "max": 36.0
+            },
+            "dashboard_get_data": {
+              "n": 150,
+              "p50": 176.4,
+              "p95": 486.8,
+              "max": 599.0
+            },
+            "report_catalogue": {
+              "n": 150,
+              "p50": 37.6,
+              "p95": 121.6,
+              "max": 309.7
+            },
+            "project_list": {
+              "n": 150,
+              "p50": 12.6,
+              "p95": 36.0,
+              "max": 159.8
+            },
+            "purchase_request_list": {
+              "n": 150,
+              "p50": 9.7,
+              "p95": 31.1,
+              "max": 36.8
+            },
+            "search_panel": {
+              "n": 150,
+              "p50": 8.3,
+              "p95": 25.3,
+              "max": 39.2
+            },
+            "project_form_read": {
+              "n": 150,
+              "p50": 8.8,
+              "p95": 23.9,
+              "max": 43.3
+            }
+          }
+        },
+        {
+          "sessions": 8,
+          "seconds": 31.2,
+          "requests": 1464,
+          "requests_per_second": 46.87,
+          "scenarios_per_minute": 351.5,
+          "errors": {},
+          "latency_ms": {
+            "home_html": {
+              "n": 183,
+              "p50": 175.2,
+              "p95": 428.1,
+              "max": 592.0
+            },
+            "load_menus": {
+              "n": 183,
+              "p50": 42.2,
+              "p95": 101.0,
+              "max": 150.1
+            },
+            "dashboard_get_data": {
+              "n": 183,
+              "p50": 629.0,
+              "p95": 939.3,
+              "max": 1005.9
+            },
+            "report_catalogue": {
+              "n": 183,
+              "p50": 191.1,
+              "p95": 398.2,
+              "max": 659.0
+            },
+            "project_list": {
+              "n": 183,
+              "p50": 57.8,
+              "p95": 174.4,
+              "max": 446.8
+            },
+            "purchase_request_list": {
+              "n": 183,
+              "p50": 47.1,
+              "p95": 129.2,
+              "max": 232.9
+            },
+            "search_panel": {
+              "n": 183,
+              "p50": 41.6,
+              "p95": 123.0,
+              "max": 349.8
+            },
+            "project_form_read": {
+              "n": 183,
+              "p50": 45.2,
+              "p95": 117.4,
+              "max": 259.0
+            }
+          }
+        }
+      ],
+      "host_note": "shared laptop; load average 11-12 from other sessions during the after runs, not recorded for the before run"
+    }
+  }
+}

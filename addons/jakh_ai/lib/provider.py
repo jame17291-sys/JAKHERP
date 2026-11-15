@@ -105,11 +105,6 @@ def _usage(usage, requested=''):
     return totals, fallback, rows
 
 
-def _tokens(usage):
-    totals, fallback, _rows = _usage(usage)
-    return totals, fallback
-
-
 def read_message(message, started, requested=''):
     """Turn a final message into an Outcome: branch on stop_reason, join the text blocks in order."""
     tokens, fallback, rows = _usage(getattr(message, 'usage', None), requested or getattr(message, 'model', '') or '')

@@ -46,6 +46,15 @@ class TestDesigner(TransactionCase):
         exported = api.export_design(record.id)
         self.assertIn('ir.model.fields', exported['xml'])
 
+    def test_studio_shortcuts_list_exactly_the_catalog_models(self):
+        """Performance review, 15 November 2026: the shortcuts ask on every page load, so they no
+        longer build the whole catalog, but they still list exactly its models."""
+        api = self.env['jakh.designer.design']
+        catalog = sorted({entry['model'] for entry in api.get_catalog()['models']})
+        self.assertTrue(catalog)
+        self.assertEqual(api.studio_models(), {'forms': catalog, 'reports': catalog})
+        self.assertEqual(api.studio_models()['forms'], sorted(set(api.studio_models()['forms'])))
+
     def test_admin_scope_and_metadata_tampering(self):
         user = self.env['res.users'].create({'name': 'Designer restricted user', 'login': 'designer-restricted-test',
             'group_ids': [Command.set([self.env.ref('base.group_user').id])]})
