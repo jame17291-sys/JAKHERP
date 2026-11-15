@@ -55,6 +55,8 @@ class WebsiteR14(unittest.TestCase):
         routes = ROOT / 'website/dist/client/site-routes.json'
         if not routes.exists():
             self.skipTest('Build the reviewed website first')
+        if (ROOT / 'deploy/release/website-r15.json').exists():
+            self.skipTest('The current build is a later website release (R15); R14 is a historical record')
         manifest = engine.make_manifest(ROOT)
         self.assertEqual(manifest, json.loads((ROOT / engine.MANIFEST).read_text()))
         engine.verify_build(ROOT, manifest)

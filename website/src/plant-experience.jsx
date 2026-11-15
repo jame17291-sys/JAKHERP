@@ -23,7 +23,7 @@ const PLANT_AREAS = [
   { icon: WrenchIcon, title: ['Maintenance', 'الصيانة'],
     body: ['Keep an equipment register and record planned servicing and breakdowns against each machine.', 'احتفظ بسجل للمعدات، وسجّل الصيانة المخطط لها والأعطال لكل معدة.'],
     points: [
-      ['Equipment by category, with serial number and cost. Load your current list from the implementation workbook.', 'المعدات حسب الفئة مع الرقم التسلسلي والتكلفة، ويمكنك تحميل قائمتك الحالية من ملف التطبيق.'],
+      ['Equipment by category, with serial number and cost. Load your current list from the implementation workbook.', 'المعدات حسب الفئة مع الرقم التسلسلي والتكلفة، ويمكنك تحميل قائمتك الحالية من مصنف مركز التهيئة والبيانات.'],
       ['Preventive and breakdown requests, each with a scheduled date and the date the problem was reported.', 'طلبات صيانة وقائية وطلبات أعطال، لكل منها موعد مجدول وتاريخ الإبلاغ عن المشكلة.'],
       ['Hour-meter readings, also taken from the hours of completed bookings. A reading cannot be changed; a correction needs a reason.', 'قراءات عداد الساعات، وتؤخذ أيضاً من ساعات الحجوزات المكتملة. لا تُعدَّل القراءة، والتصحيح يتطلب ذكر السبب.'],
       ['Servicing every set number of hours: when a machine is due, JAKH raises the preventive request itself.', 'صيانة كل عدد محدد من الساعات: عند استحقاق الصيانة يُنشئ JAKH طلب الصيانة الوقائية تلقائياً.'],
@@ -60,7 +60,7 @@ export const PLANT_SECTION_ID = 'plant';
 export function PlantSection({ locale }) {
   const ar = locale === 'ar';
   return <section className="container plant-section" id={PLANT_SECTION_ID}>
-    <div className="plant-heading"><p className="eyebrow">{word(locale, 'PLANT, EQUIPMENT AND FLEET', 'الآليات والمعدات والأسطول')}</p>
+    <div className="plant-heading"><p className="eyebrow">{word(locale, 'FROM BOOKING TO COST', 'من الحجز إلى التكلفة')}</p>
       <h2>{word(locale, 'Book plant to the job, keep it working and see what it costs.', 'احجز المعدات للمشروع، وحافظ على جاهزيتها، واعرف تكلفتها.')}</h2>
       <p>{word(locale, 'Machines, crews and vehicles sit in the same system as your projects and budgets. Plant time reaches project cost only after review, and the plant team follows breakdowns, servicing and vehicle contracts in one place.', 'تُدار المعدات وفرق العمل والمركبات في النظام نفسه الذي يضم مشاريعك وميزانياتك. لا يدخل وقت المعدات في تكلفة المشروع إلا بعد المراجعة، ويتابع فريق المعدات الأعطال والصيانة وعقود المركبات في مكان واحد.')}</p></div>
     <div className="plant-grid">{PLANT_AREAS.map(({ icon: Icon, title, body, points }) => <article key={title[0]}><Icon size={28} aria-hidden="true"/><h3>{title[ar ? 1 : 0]}</h3><p>{body[ar ? 1 : 0]}</p>

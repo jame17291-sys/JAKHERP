@@ -2,7 +2,7 @@ export const buyerContent = {
   "en": {
     "regional": {
       "title": "For contracting teams in the UAE",
-      "intro": "Estimate, manage projects and review commercial records in English and Arabic. Built for UAE contractors and Arabic-first teams across the GCC; Saudi requirements are scoped per project. Confirm tax, e-invoicing and hosting requirements for your entity during implementation.",
+      "intro": "Estimate, manage projects and review commercial records in English and Arabic. Built for contractors in the UAE; work in Saudi Arabia or another GCC country is reviewed per project. Confirm tax, e-invoicing and hosting requirements for your entity during implementation.",
       "capabilities": [
         {
           "title": "English and Arabic",
@@ -12,7 +12,7 @@ export const buyerContent = {
         {
           "title": "Contract records and terms",
           "status": "Configure for your contract",
-          "body": "Connect estimates, budgets, purchases, certificates, variations, advances and retention. Agree the rules against your contract, including any FIDIC or local conditions; no FIDIC certification is claimed."
+          "body": "Connect estimates, budgets, purchases, certificates, variations, advances and retention. Agree the rules against your contract, whether FIDIC-based or local conditions."
         },
         {
           "title": "Access by role and company",
@@ -27,17 +27,17 @@ export const buyerContent = {
         {
           "title": "Currency requirements",
           "status": "Confirm during setup",
-          "body": "Confirm company and foreign-currency requirements. Current contracting handover and service-entry controls use company currency."
+          "body": "Confirm company and foreign-currency requirements. Tender handover and subcontract service entries currently use the company currency."
         },
         {
           "title": "VAT and e-invoicing",
           "status": "Country-specific scope",
-          "body": "Review UAE VAT and e-invoicing requirements for your entity, and Saudi VAT and ZATCA requirements if you also work there. Required provider or regulator connections need separate validation and acceptance; the demonstration does not establish a live compliant connection."
+          "body": "Review UAE VAT and e-invoicing requirements for your entity, and Saudi VAT and ZATCA requirements if you also work there. Any connection to a tax authority or e-invoicing provider is validated and accepted separately; the demo has no live connection."
         },
         {
           "title": "Payroll, WPS and planning",
           "status": "Agreed integration scope",
-          "body": "JAKH does not run payroll, produce WPS wage files or pay salaries. Labour cost reaches projects through timesheets. Import Primavera P6 or MS Project schedule progress, and labour cost from Jisr, through approved file mappings. No live connection to these systems is claimed; scope and validate any connection separately."
+          "body": "JAKH does not run payroll, produce WPS wage files or pay salaries. Labour cost reaches projects through timesheets. Import Primavera P6 or MS Project schedule progress, and labour cost from Jisr, through approved file mappings. These are file imports, not live connections; any live connection is scoped and validated separately."
         },
         {
           "title": "Google Cloud hosting",
@@ -78,10 +78,6 @@ export const buyerContent = {
     },
     "implementationPractical": [
       {
-        "title": "Plan for around three months",
-        "body": "The indicative schedule depends on agreed workflows, configuration, data readiness, integrations and your team’s availability."
-      },
-      {
         "title": "Agree what data moves",
         "body": "Identify master data, BOQs, open purchase orders and opening balances. Agree mappings, currencies, responsibilities and any conversion work."
       },
@@ -90,20 +86,8 @@ export const buyerContent = {
         "body": "Trial the migration separately. Check record counts, balances, stock and open commitments with the responsible teams before the final load."
       },
       {
-        "title": "Train and test by role",
-        "body": "Use agreed scenarios for estimating, projects, procurement and finance. Check permissions and outputs, then complete user acceptance before go-live."
-      },
-      {
         "title": "Choose the production setup",
         "body": "Google Cloud hosting is sized per project and paid directly to Google. Confirm location, backups, recovery and cutover. The current website and demo run in the United States."
-      },
-      {
-        "title": "Agree ongoing support",
-        "body": "Define support scope, hours, severity levels, response targets, escalation contacts and any charges in your proposal."
-      },
-      {
-        "title": "Separate subscription from project work",
-        "body": "Software is US$12 per user per month, down to US$6 with user packs, with all apps included. Confirm any implementation, migration, integration, training and support charges separately. Hosting is paid directly to Google."
       }
     ],
     "privacy": {
@@ -113,7 +97,7 @@ export const buyerContent = {
         {
           "heading": "Information you choose to send",
           "paragraphs": [
-            "Both forms ask for your name, email address and company. A demo request can also include an optional workflow and message. The contact form asks for a topic and message so we can respond to your question.",
+            "Both forms ask for your name, email address and company. A demo request can also include an optional country, company size, workflow and message. The contact form asks for a topic and message so we can respond to your question.",
             "Use the form to describe your requirements. Please leave out passwords, access tokens, bank details and confidential employee or customer records."
           ]
         },
@@ -128,8 +112,8 @@ export const buyerContent = {
           "heading": "Website operation and abuse prevention",
           "paragraphs": [
             "The enquiry service checks the request’s website origin and uses an IP-address-based attempt counter to limit misuse. This counter is held in server memory within a 15-minute rate-limit window; it is separate from the email enquiry.",
-            "Google Cloud hosts the current website and demonstration in the United States. Cloudflare handles website traffic, caching and related traffic protection. These services process technical connection information needed to deliver and protect the site.",
-            "Signing in to the ERP uses its own session and security cookies. A website enquiry does not create an ERP account."
+            "Google Cloud hosts the current website and demonstration in the United States. Cloudflare handles website traffic, caching, traffic protection and visitor statistics (Cloudflare Web Analytics). These services process technical connection information needed to deliver and protect the site.",
+            "Signing in to the ERP uses its own session and security cookies. A website enquiry does not create an ERP account. If we arrange a demo after the call, we create a personal sign-in to a fictional sample company for up to two weeks."
           ]
         },
         {
@@ -182,7 +166,7 @@ export const buyerContent = {
         {
           "heading": "Country and contract requirements",
           "paragraphs": [
-            "Tax, e-invoicing, payroll, wage protection, contract procedures and data residency need review for your implementation. The website does not establish regulatory approval, FIDIC endorsement or acceptance of a live external connection.",
+            "Tax, e-invoicing, contract procedures and data residency need review for your implementation. JAKH does not run payroll. The website does not establish regulatory approval, FIDIC endorsement or approval of any live connection to another system.",
             "Articles and demonstrations provide general product and workflow information. They do not determine contractual entitlement or replace legal, tax or financial advice."
           ]
         },
@@ -205,13 +189,15 @@ export const buyerContent = {
       "reply": "We reply within one day.",
       "demo": "Allow around 30 minutes for a product demonstration.",
       "next": "Send your enquiry and we will arrange a suitable time with you.",
+      "nextDemo": "Send the form and we reply within one day to agree a time. After the call, you get your own sign-in to the demo company for up to two weeks.",
+      "nextContact": "Send the form and we reply within one day.",
       "privacy": "Your details are used to respond to this enquiry; sending the form does not subscribe you to automated marketing."
     }
   },
   "ar": {
     "regional": {
       "title": "لفرق المقاولات في الإمارات",
-      "intro": "أنجز الدراسات وأدر المشاريع وراجع السجلات التجارية بالعربية والإنجليزية. مصمم للمقاولين في الإمارات وللفرق العربية في أنحاء الخليج، وتُحدد متطلبات السعودية لكل مشروع. حدد متطلبات الضرائب والفوترة الإلكترونية والاستضافة لمنشأتك أثناء التنفيذ.",
+      "intro": "أنجز الدراسات وأدر المشاريع وراجع السجلات التجارية بالعربية والإنجليزية. مصمم للمقاولين في الإمارات، ويُراجع العمل في السعودية أو أي دولة خليجية أخرى لكل مشروع على حدة. حدد متطلبات الضرائب والفوترة الإلكترونية والاستضافة لمنشأتك أثناء التنفيذ.",
       "capabilities": [
         {
           "title": "العربية والإنجليزية",
@@ -221,7 +207,7 @@ export const buyerContent = {
         {
           "title": "سجلات العقد وشروطه",
           "status": "إعداد بحسب عقدك",
-          "body": "اربط الدراسات والميزانيات والمشتريات والمستخلصات والتغييرات والدفعات المقدمة والمحتجزات. طابق القواعد مع عقدك، بما فيه شروط FIDIC أو الشروط المحلية؛ دون ادعاء اعتماد من FIDIC."
+          "body": "اربط الدراسات والميزانيات والمشتريات والمستخلصات والتغييرات والدفعات المقدمة والمحتجزات. طابق القواعد مع عقدك، سواء كان مبنياً على FIDIC أو على شروط محلية."
         },
         {
           "title": "صلاحيات بحسب الدور والشركة",
@@ -236,17 +222,17 @@ export const buyerContent = {
         {
           "title": "متطلبات العملات",
           "status": "تُحدد أثناء الإعداد",
-          "body": "حدد عملة الشركة ومتطلبات العملات الأجنبية. يستخدم تسليم الدراسة وضوابط إثبات الخدمات حاليًا عملة الشركة."
+          "body": "حدد عملة الشركة ومتطلبات العملات الأجنبية. يستخدم تسليم الدراسة ومحاضر قبول أعمال مقاولي الباطن حالياً عملة الشركة."
         },
         {
           "title": "ضريبة القيمة المضافة والفوترة الإلكترونية",
           "status": "نطاق خاص بكل دولة",
-          "body": "راجع متطلبات ضريبة القيمة المضافة والفوترة الإلكترونية في الإمارات لمنشأتك، ومتطلبات ضريبة السعودية وزاتكا إن كنت تعمل هناك أيضًا. يحتاج الربط المطلوب مع المزود أو الجهة التنظيمية إلى تحقق وقبول مستقلين؛ ولا يثبت العرض التجريبي اتصالًا فعليًا مستوفيًا للمتطلبات."
+          "body": "راجع متطلبات ضريبة القيمة المضافة والفوترة الإلكترونية في الإمارات لمنشأتك، ومتطلبات ضريبة السعودية وزاتكا إن كنت تعمل هناك أيضًا. يُتحقق من أي ربط مع الجهة الضريبية أو مزود الفوترة الإلكترونية ويُقبل بشكل مستقل؛ ولا يتضمن العرض التجريبي أي ربط فعلي."
         },
         {
           "title": "الرواتب وحماية الأجور والتخطيط",
           "status": "نطاق ربط متفق عليه",
-          "body": "لا يتولى JAKH معالجة الرواتب أو إعداد ملفات حماية الأجور WPS أو صرف الأجور. تصل تكلفة العمالة إلى المشاريع عبر سجلات الوقت. استورد تقدم الجدول الزمني من Primavera P6 أو MS Project، وتكلفة العمالة من جسر، عبر مطابقات ملفات معتمدة. لا ندّعي وجود اتصال مباشر بهذه الأنظمة؛ حدد نطاق أي ربط وتحقق منه بشكل مستقل."
+          "body": "لا يتولى JAKH معالجة الرواتب أو إعداد ملفات حماية الأجور WPS أو صرف الأجور. تصل تكلفة العمالة إلى المشاريع عبر سجلات الوقت. استورد تقدم الجدول الزمني من Primavera P6 أو MS Project، وتكلفة العمالة من جسر، عبر مطابقات ملفات معتمدة. هذه عمليات استيراد ملفات وليست ربطاً مباشراً؛ ويُحدد نطاق أي ربط مباشر ويُتحقق منه بشكل مستقل."
         },
         {
           "title": "استضافة Google Cloud",
@@ -287,10 +273,6 @@ export const buyerContent = {
     },
     "implementationPractical": [
       {
-        "title": "خطط لنحو ثلاثة أشهر",
-        "body": "يعتمد الجدول الاسترشادي على مسارات العمل والإعدادات المتفق عليها وجاهزية البيانات والربط وتفرغ فريقك."
-      },
-      {
         "title": "حدد البيانات المطلوب نقلها",
         "body": "حدد البيانات الأساسية وجداول الكميات وأوامر الشراء المفتوحة والأرصدة الافتتاحية. واتفق على المطابقة والعملات والمسؤوليات وأي أعمال تحويل."
       },
@@ -299,20 +281,8 @@ export const buyerContent = {
         "body": "جرّب الترحيل في بيئة منفصلة. راجع أعداد السجلات والأرصدة والمخزون والالتزامات المفتوحة مع الفرق المسؤولة قبل التحميل النهائي."
       },
       {
-        "title": "درّب واختبر بحسب الأدوار",
-        "body": "استخدم سيناريوهات متفقًا عليها للدراسات والمشاريع والمشتريات والمالية. تحقق من الصلاحيات والمخرجات، وأكمل قبول المستخدم قبل التشغيل."
-      },
-      {
         "title": "حدد بيئة الإنتاج",
         "body": "تُحدد استضافة Google Cloud بحسب المشروع وتُدفع مباشرة إلى Google. حدد الموقع والنسخ الاحتياطية والاستعادة والانتقال. يعمل الموقع والعرض التجريبي حاليًا في الولايات المتحدة."
-      },
-      {
-        "title": "اتفق على الدعم المستمر",
-        "body": "حدد في العرض نطاق الدعم وساعاته ودرجات الأولوية وأهداف الاستجابة وجهات التصعيد وأي رسوم."
-      },
-      {
-        "title": "افصل الاشتراك عن أعمال المشروع",
-        "body": "اشتراك البرنامج 12 دولاراً أمريكياً لكل مستخدم شهريًا، وحتى 6 دولارات مع باقات المستخدمين، وجميع التطبيقات مشمولة. تُحدد أي رسوم للتنفيذ والترحيل والربط والتدريب والدعم بصورة مستقلة. تُدفع الاستضافة مباشرة إلى Google."
       }
     ],
     "privacy": {
@@ -322,7 +292,7 @@ export const buyerContent = {
         {
           "heading": "المعلومات التي تختار إرسالها",
           "paragraphs": [
-            "يطلب النموذجان الاسم والبريد الإلكتروني والشركة. ويمكن أن يتضمن طلب العرض مسار عمل ورسالة اختياريين. ويطلب نموذج التواصل الموضوع والرسالة لنتمكن من الرد على سؤالك.",
+            "يطلب النموذجان الاسم والبريد الإلكتروني والشركة. ويمكن أن يتضمن طلب العرض الدولة وحجم الشركة ومسار العمل ورسالة، وكلها اختيارية. ويطلب نموذج التواصل الموضوع والرسالة لنتمكن من الرد على سؤالك.",
             "استخدم النموذج لشرح احتياجاتك، وتجنب إرسال كلمات المرور أو رموز الوصول أو البيانات المصرفية أو سجلات الموظفين والعملاء السرية."
           ]
         },
@@ -337,8 +307,8 @@ export const buyerContent = {
           "heading": "تشغيل الموقع والحد من إساءة الاستخدام",
           "paragraphs": [
             "تتحقق خدمة الاستفسارات من مصدر الطلب، وتستخدم عداد محاولات بحسب عنوان IP للحد من إساءة الاستخدام. ويُحفظ هذا العداد في ذاكرة الخادم ضمن نافذة مدتها 15 دقيقة لتحديد معدل الطلبات، بصورة منفصلة عن رسالة الاستفسار.",
-            "تستضيف Google Cloud الموقع والعرض التجريبي الحاليين في الولايات المتحدة، وتتولى Cloudflare معالجة حركة الموقع والتخزين المؤقت والحماية المرتبطة بها. وتعالج هذه الخدمات معلومات الاتصال التقنية اللازمة لتقديم الموقع وحمايته.",
-            "يستخدم تسجيل الدخول إلى النظام ملفات تعريف ارتباط خاصة بالجلسة والأمان. ولا ينشئ إرسال استفسار عبر الموقع حسابًا في النظام."
+            "تستضيف Google Cloud الموقع والعرض التجريبي الحاليين في الولايات المتحدة، وتتولى Cloudflare معالجة حركة الموقع والتخزين المؤقت والحماية المرتبطة بها وإحصاءات الزيارات (Cloudflare Web Analytics). وتعالج هذه الخدمات معلومات الاتصال التقنية اللازمة لتقديم الموقع وحمايته.",
+            "يستخدم تسجيل الدخول إلى النظام ملفات تعريف ارتباط خاصة بالجلسة والأمان. ولا ينشئ إرسال استفسار عبر الموقع حسابًا في النظام. وإذا رتبنا عرضاً توضيحياً بعد المكالمة، ننشئ لك دخولاً شخصياً إلى شركة نموذجية خيالية لمدة أقصاها أسبوعان."
           ]
         },
         {
@@ -358,7 +328,7 @@ export const buyerContent = {
     },
     "terms": {
       "title": "شروط الموقع والاشتراك",
-      "intro": "اشتراك JAKH هو 12 دولاراً أمريكياً لكل مستخدم شهريًا، وحتى 6 دولارات للمستخدم مع باقات المستخدمين، وجميع التطبيقات مشمولة. استضافة Google Cloud مستقلة وتُدفع مباشرة إلى Google. يحدد العرض المكتوب التنفيذ والدعم والأعمال الأخرى المتفق عليها.",
+      "intro": "اشتراك JAKH هو 12 دولاراً أمريكياً لكل مستخدم شهريًا، وينخفض إلى 6 دولارات للمستخدم مع باقات المستخدمين، وجميع التطبيقات مشمولة. استضافة Google Cloud مستقلة وتُدفع مباشرة إلى Google. يحدد العرض التجاري المكتوب التنفيذ والدعم والأعمال الأخرى المتفق عليها.",
       "sections": [
         {
           "heading": "اشتراك البرنامج",
@@ -377,21 +347,21 @@ export const buyerContent = {
         {
           "heading": "معلومات المنتج والعروض التجريبية",
           "paragraphs": [
-            "تستخدم لقطات الشاشة وسجلات العرض بيانات مشاريع وأعمال خيالية لشرح مسارات العمل، ولا تمثل شهادات عملاء أو دليلًا على نتائج مالية.",
-            "تحتاج بعض الإمكانيات إلى إعداد أو صلاحيات مناسبة أو أعمال تنفيذ متفق عليها. استخدم العرض لمراجعة متطلباتك والمخرجات المطلوبة."
+            "تستخدم لقطات الشاشة وسجلات العرض التجريبي بيانات مشاريع وأعمال خيالية لشرح مسارات العمل، ولا تمثل شهادات عملاء أو دليلًا على نتائج مالية.",
+            "تحتاج بعض الإمكانيات إلى إعداد أو صلاحيات مناسبة أو أعمال تنفيذ متفق عليها. استخدم العرض التوضيحي لمراجعة متطلباتك والمخرجات المطلوبة."
           ]
         },
         {
           "heading": "التنفيذ والدعم",
           "paragraphs": [
-            "يحدد العرض الترحيل والإعداد والربط والتدريب والدعم وأي رسوم مرتبطة بها. تبلغ مدة التنفيذ الاسترشادية نحو ثلاثة أشهر بحسب النطاق والتعقيد وجاهزية البيانات وتفرغ الفريق.",
+            "يحدد العرض التجاري الترحيل والإعداد والربط والتدريب والدعم وأي رسوم مرتبطة بها. تبلغ مدة التنفيذ الاسترشادية نحو ثلاثة أشهر بحسب النطاق والتعقيد وجاهزية البيانات وتفرغ الفريق.",
             "اتفق كتابةً على نطاق الدعم وساعاته وأهداف الاستجابة والتصعيد. الرد على استفسارات الموقع خلال يوم واحد منفصل عن التزامات دعم المنتج المستمر."
           ]
         },
         {
           "heading": "متطلبات الدولة والعقد",
           "paragraphs": [
-            "تحتاج الضرائب والفوترة الإلكترونية والرواتب وحماية الأجور وإجراءات العقد وإقامة البيانات إلى مراجعة لبيئتك. لا يثبت الموقع اعتمادًا تنظيميًا أو تأييدًا من FIDIC أو قبول اتصال فعلي بجهة خارجية.",
+            "تحتاج الضرائب والفوترة الإلكترونية وإجراءات العقد وإقامة البيانات إلى مراجعة لبيئتك. لا يتولى JAKH إعداد الرواتب. ولا يثبت الموقع اعتمادًا تنظيميًا أو تأييدًا من FIDIC أو اعتماد أي اتصال فعلي بنظام خارجي.",
             "تقدم المقالات والعروض معلومات عامة عن المنتج ومسارات العمل. ولا تقرر الاستحقاق التعاقدي أو تحل محل المشورة القانونية أو الضريبية أو المالية."
           ]
         },
@@ -399,7 +369,7 @@ export const buyerContent = {
           "heading": "الاستخدام المسؤول",
           "paragraphs": [
             "استخدم النماذج العامة للاستفسارات الجادة، وشارك فقط المعلومات التي يحق لك تقديمها. تجنب بيانات الدخول والسجلات التشغيلية الحساسة.",
-            "يقتصر الوصول إلى النظام على المستخدمين المخولين وضمن صلاحياتهم. لا يجيز العرض تعديل سجلات أو أنظمة تخص أشخاصًا آخرين."
+            "يقتصر الوصول إلى النظام على المستخدمين المخولين وضمن صلاحياتهم. لا يجيز العرض التوضيحي تعديل سجلات أو أنظمة تخص أشخاصًا آخرين."
           ]
         },
         {
@@ -414,6 +384,8 @@ export const buyerContent = {
       "reply": "نرد خلال يوم واحد.",
       "demo": "خصص نحو 30 دقيقة للعرض التجريبي للمنتج.",
       "next": "أرسل استفسارك وسنتواصل معك لترتيب موعد مناسب.",
+      "nextDemo": "أرسل النموذج وسنرد خلال يوم واحد للاتفاق على موعد. وبعد المكالمة تحصل على تسجيل دخول خاص بك إلى الشركة التجريبية لمدة تصل إلى أسبوعين.",
+      "nextContact": "أرسل النموذج وسنرد خلال يوم واحد.",
       "privacy": "تُستخدم بياناتك للرد على هذا الاستفسار، ولا يؤدي إرسال النموذج إلى اشتراكك في تسويق آلي."
     }
   }

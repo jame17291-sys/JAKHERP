@@ -6,7 +6,7 @@ export const platformLabels = {
     "output": "What the system produces",
     "next": "What it connects to",
     "explore": "Explore this workflow",
-    "tour": "View the product tour"
+    "tour": "Take the product tour"
   },
   "ar": {
     "sequence": "مسار عمل مترابط",
@@ -14,38 +14,38 @@ export const platformLabels = {
     "output": "ما ينتجه النظام",
     "next": "ما يرتبط به",
     "explore": "استكشف مسار العمل",
-    "tour": "شاهد جولة المنتج"
+    "tour": "ابدأ جولة المنتج"
   }
 };
 
 export const platformModules = [
   {
     "workflowId": "tendering-estimating",
-    "file": "product-estimate-20261115.webp",
+    "file": "estimate",
     "en": {
       "eyebrow": "TENDERING & BOQ ESTIMATING",
       "title": "Keep the reasoning behind every BOQ rate.",
       "intro": "Keep quantities, resource costs and allowances together so the commercial team can explain each BOQ rate before handover.",
       "team": "Review Excel sources, units and quantities. Price materials, labour, plant and specialist work, with indirect allowances, overhead and markup shown separately. Compare versions before approval.",
-      "output": "The locked study preserves the reviewed pricing basis and source references. Handover creates draft budgets for separate approval.",
+      "output": "The locked estimate keeps the reviewed pricing basis and source references. Handover creates draft budgets for separate approval.",
       "next": [
-        "Approved study version",
+        "Approved estimate version",
         "Linked draft quotation",
         "Project and draft WBS budgets"
       ],
       "alt": "JAKH BOQ estimate showing item quantities and reviewed cost and selling values, using fictional demonstration data",
-      "caption": "Actual JAKH estimate with fictional records. The approved study supplies the handover basis."
+      "caption": "Actual JAKH estimate with fictional records. The approved estimate is the basis for handover."
     },
     "ar": {
       "eyebrow": "المناقصات وتقدير جدول الكميات",
       "title": "احتفظ بأساس كل سعر في جدول الكميات.",
       "intro": "اجمع الكميات وتكاليف الموارد والمخصصات ليشرح الفريق التجاري سعر كل بند قبل تسليم الدراسة للتنفيذ.",
-      "team": "راجع مصدر Excel والوحدات والكميات. سعّر المواد والعمالة والمعدات والأعمال المتخصصة، وافصل البدلات غير المباشرة والمصاريف العامة وهامش الإضافة. قارن الإصدارات قبل الاعتماد.",
+      "team": "راجع مصدر Excel والوحدات والكميات. سعّر المواد والعمالة والمعدات والأعمال المتخصصة، وافصل المخصصات غير المباشرة والمصاريف العامة ونسبة الإضافة. قارن الإصدارات قبل الاعتماد.",
       "output": "تحفظ الدراسة المقفلة أساس التسعير ومراجع المصدر. ينشئ التسليم مسودات ميزانيات تحتاج إلى اعتماد مستقل.",
       "next": [
         "إصدار الدراسة المعتمد",
         "مسودة عرض السعر المرتبطة",
-        "المشروع ومسودات ميزانيات هيكل العمل"
+        "المشروع ومسودات ميزانيات هيكل تجزئة العمل"
       ],
       "alt": "دراسة جدول كميات في JAKH تعرض كميات البنود وقيم التكلفة والبيع المراجعة ببيانات تجريبية خيالية",
       "caption": "شاشة دراسة فعلية من JAKH بسجلات خيالية. الدراسة المعتمدة هي أساس التسليم."
@@ -53,13 +53,13 @@ export const platformModules = [
   },
   {
     "workflowId": "projects-contracts",
-    "file": "product-sales-order-20261115.webp",
+    "file": "sales-order",
     "en": {
       "eyebrow": "PROJECTS & BUDGET HANDOVER",
       "title": "Give the project team a usable execution budget.",
       "intro": "Give the project manager the awarded scope and reviewed cost allowances. Keep the selling value and execution budget distinct.",
       "team": "Follow the sales order to its estimate, contract and project. Review the work breakdown structure (WBS), cost codes and building allocations before releasing the execution budget.",
-      "output": "Linked draft records retain the approved study’s cost basis. Keep the original budget visible alongside separately approved revisions.",
+      "output": "Linked draft records retain the approved estimate’s cost basis. Keep the original budget visible alongside separately approved revisions.",
       "next": [
         "Project and contract",
         "WBS and released cost budget",
@@ -72,11 +72,11 @@ export const platformModules = [
       "eyebrow": "المشاريع وتسليم الميزانية",
       "title": "حوّل نطاق الترسية إلى أساس واضح للتنفيذ.",
       "intro": "سلّم مدير المشروع نطاق الترسية ومخصصات التكلفة المراجعة، مع فصل قيمة البيع عن ميزانية التنفيذ.",
-      "team": "تتبع أمر البيع إلى الدراسة والعقد والمشروع. راجع هيكل تقسيم العمل ورموز التكلفة وتوزيعات المباني قبل إطلاق الميزانية.",
+      "team": "تتبع أمر البيع إلى الدراسة والعقد والمشروع. راجع هيكل تجزئة العمل ورموز التكلفة وتوزيعات المباني قبل إطلاق الميزانية.",
       "output": "تحتفظ المسودات المترابطة بأساس تكلفة الدراسة المعتمدة. راجع الميزانية الأصلية إلى جانب التعديلات المعتمدة عند تغير النطاق.",
       "next": [
         "المشروع والعقد",
-        "هيكل العمل وميزانية التكلفة بعد إطلاقها",
+        "هيكل تجزئة العمل وميزانية التكلفة بعد إطلاقها",
         "طلبات الشراء ومراجعات الميزانية المعتمدة"
       ],
       "alt": "أمر بيع في JAKH بأزرار ذكية للدراسة والعقد وفواتير العميل والمشروع المُرسى، بسجلات خيالية",
@@ -85,7 +85,7 @@ export const platformModules = [
   },
   {
     "workflowId": "procurement-site-operations",
-    "file": "product-materials-20261115.webp",
+    "file": "materials",
     "en": {
       "eyebrow": "PROCUREMENT & SITE MATERIALS",
       "title": "See what was ordered, received, issued and returned.",
@@ -104,8 +104,8 @@ export const platformModules = [
       "eyebrow": "المشتريات ومواد الموقع",
       "title": "اعرف ما طُلب وما استُلم وما صُرف وما أُعيد.",
       "intro": "تتبع كميات المواد من الطلب المعتمد إلى استخدامها في الموقع، لتفسير التوريدات والاستهلاك والمخزون المتبقي.",
-      "team": "أنشئ الطلبات وفق هيكل العمل ورمز التكلفة. راجع الميزانية وتابع أوامر الشراء، وسجل الاستلامات الجزئية والصرف للموقع وإرجاع المواد غير المستخدمة. طابق فواتير المورد مع الاستلامات والإشعارات الدائنة المرتبطة.",
-      "output": "تحتفظ كل حركة بمصدرها وتخصيصها للمشروع. تتبع العلاقة بين سجلات المخزون والاستهلاك وفواتير المورد والسداد.",
+      "team": "أنشئ الطلبات وفق هيكل تجزئة العمل ورمز التكلفة. راجع الميزانية وتابع أوامر الشراء، وسجل الاستلامات الجزئية والصرف للموقع وإرجاع المواد غير المستخدمة. طابق فواتير المورد مع الاستلامات والإشعارات الدائنة المرتبطة.",
+      "output": "تحتفظ كل حركة بمصدرها وتخصيصها للمشروع. وتبقى سجلات المخزون والاستهلاك وفواتير المورد والسداد منفصلة.",
       "next": [
         "أمر الشراء واستلامات المخزن",
         "الصرف للمشروع وإرجاع المواد",
@@ -117,7 +117,7 @@ export const platformModules = [
   },
   {
     "workflowId": "commercial-certificates-variations",
-    "file": "product-certificate-20261115.webp",
+    "file": "certificate",
     "en": {
       "eyebrow": "CERTIFICATES, VARIATIONS & SUBCONTRACTS",
       "title": "Follow measured work through billing and settlement.",
@@ -136,8 +136,8 @@ export const platformModules = [
       "eyebrow": "المستخلصات وأوامر التغيير ومقاولو الباطن",
       "title": "تتبع الأعمال المقاسة حتى الفوترة والتسوية.",
       "intro": "راجع أوامر التغيير وفوترة دفعات العميل ومدفوعات الباطن. تتبع كل مبلغ من الأعمال المقاسة إلى الفاتورة وسجل السداد.",
-      "team": "راجع القياسات التراكمية والتغييرات المعتمدة المؤهلة والمحتجزات واسترداد الدفعات المقدمة في المستخلصات المرحلية. اربط إدخالات خدمات الباطن المقبولة بالتقييمات والمستخلصات قبل مراجعة فواتير المورد.",
-      "output": "توضح المستخلصات إجمالي الأعمال والاستقطاعات ومبلغ الفترة. قد تُجهّز المستخلصات المعتمدة مسودات فواتير؛ ويظل الترحيل والسداد خطوتين مستقلتين.",
+      "team": "راجع القياسات التراكمية والتغييرات المعتمدة المؤهلة والمحتجزات واسترداد الدفعات المقدمة في المستخلصات المرحلية. اربط محاضر قبول أعمال مقاولي الباطن بالتقييمات والمستخلصات قبل مراجعة فواتير المورد.",
+      "output": "توضح المستخلصات إجمالي الأعمال والاستقطاعات ومبلغ الفترة. يمكن أن تُجهّز المستخلصات المعتمدة مسودات فواتير العميل أو مقاول الباطن؛ ويظل الترحيل والسداد خطوتين مستقلتين.",
       "next": [
         "فاتورة العميل أو فاتورة مقاول الباطن",
         "سجلات السداد والتسوية",
@@ -149,13 +149,13 @@ export const platformModules = [
   },
   {
     "workflowId": "cost-control-finance-reporting",
-    "file": "product-project-control-20261115.webp",
+    "file": "project-control",
     "en": {
       "eyebrow": "COST CONTROL & REPORTING",
       "title": "See the expected final cost behind today’s figures.",
       "intro": "Review budget, commitments, posted actuals and the completion forecast together. Low invoiced cost can hide work still to deliver.",
       "team": "Trace commitments and costs to their source records. Review cost-to-complete, keeping outstanding commitments separate from uncommitted remaining work to avoid counting the same scope twice.",
-      "output": "Distinguish physical, certified and billed progress. Review reports within your permissions, then export CSV or print HTML for reconciliation.",
+      "output": "Reports keep physical, certified and billed progress apart, within your permissions. Export them to CSV or print them for reconciliation.",
       "next": [
         "Contributing cost and commitment records",
         "Controlled forecast and budget revisions",
@@ -169,7 +169,7 @@ export const platformModules = [
       "title": "فسّر التكلفة المتوقعة عند الإتمام، لا تكلفة اليوم فقط.",
       "intro": "راجع الميزانية والالتزامات والتكاليف المرحلة وتوقع الإتمام معًا، واحتسب تكلفة الأعمال المتبقية عند تقييم موقف المشروع.",
       "team": "تتبع الالتزامات والتكاليف إلى سجلات المصدر. راجع تكلفة الأعمال المتبقية حتى الإتمام، وافصل الالتزامات القائمة عن الأعمال غير المتعاقد عليها لتجنب احتساب النطاق نفسه مرتين.",
-      "output": "ميّز بين الإنجاز الفعلي والمعتمد والمفوتر. راجع التقارير ضمن صلاحياتك، ثم صدّر CSV أو اطبع HTML للمطابقة.",
+      "output": "تفصل التقارير بين الإنجاز الفعلي والمعتمد والمفوتر ضمن صلاحياتك. صدّرها إلى CSV أو اطبعها للمطابقة.",
       "next": [
         "سجلات التكلفة والالتزامات المساهمة",
         "التوقعات ومراجعات الميزانية الخاضعة للضبط",

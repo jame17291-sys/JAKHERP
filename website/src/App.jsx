@@ -8,25 +8,23 @@ import { pageCallsToAction, workflowCallsToAction } from './page-cta.js';
 import { PlatformModules } from './platform-modules.jsx';
 import { OutcomeExample, ProductTour, RegionalContent, PracticalImplementation, LegalContent, EnquiryExperience, ResourceSignup } from './buyer-experience.jsx';
 import { safeArticleLink } from './enquiry-client.mjs';
-import { AboutContent, PricingContent, SoftwarePrice, SubscriptionSummary } from './commercial-experience.jsx';
+import { AboutContent, PriceRange, PricingContent, SubscriptionSummary } from './commercial-experience.jsx';
 import { RolesContent } from './roles-experience.jsx';
-import { RebuiltHome, ProductPreview, Ecosystem, FormInvitation } from './erp-experience.jsx';
-import { localizedScreen } from './screens.js';
-import { AiSection, CAPABILITY_PAGES, CapabilityContent, ChangelogContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
+import { RebuiltHome, ProductPreview, Ecosystem, FormInvitation, KnowledgeSection } from './erp-experience.jsx';
+import { fullScreen, screenImage } from './screens.js';
+import { AiSection, CompaniesSection, CAPABILITY_PAGES, CapabilityContent, ChangelogContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
 
 const workflowIds = ['tendering-estimating', 'projects-contracts', 'procurement-site-operations', 'commercial-certificates-variations', 'cost-control-finance-reporting'];
 const workflowIcons = [ClipboardTextIcon, FileTextIcon, ShoppingCartIcon, ClipboardTextIcon, ChartBarIcon];
 const pathFor = (locale, key) => pageById(`${locale}.${key}`).path;
 const demoHref = (locale, workflow) => pathFor(locale, 'demo') + (workflow ? `?workflow=${encodeURIComponent(workflow)}` : '');
 const evidence = {
-  'tendering-estimating': [['product-estimate-20261115.webp', 'Approved tender study with its cost, selling amount and margin', 'دراسة المناقصة المعتمدة مع التكلفة ومبلغ البيع والهامش'], ['product-sales-order-20261115.webp', 'The sales order linked to its estimate, contract, invoices and awarded project', 'أمر البيع المرتبط بالدراسة والعقد والفواتير والمشروع المُرسى']],
-  'projects-contracts': [['product-sales-order-20261115.webp', 'Sales order with estimate, contract, invoice and project links', 'أمر البيع وروابط الدراسة والعقد والفواتير والمشروع'], ['product-project-control-20261115.webp', 'Project control: revised budget, commitments, actual cost and certified revenue', 'رقابة المشروع: الميزانية المعدلة والالتزامات والتكلفة الفعلية والإيراد المستخلص']],
-  'procurement-site-operations': [['product-materials-20261115.webp', 'An installed window with its plan, lot or serial number and stock evidence', 'نافذة مركّبة مع خطتها ورقم الدفعة أو الرقم التسلسلي وأدلة المخزون'], ['product-project-control-20261115.webp', 'Commitments and actual project cost kept separate', 'فصل الالتزامات عن التكلفة الفعلية للمشروع']],
-  'commercial-certificates-variations': [['product-certificate-20261115.webp', 'Interim certificate: gross, retention, advance recovery and its invoice', 'المستخلص المرحلي: الإجمالي والمحتجزات واسترداد الدفعة المقدمة وفاتورته'], ['product-sales-order-20261115.webp', 'The original order keeps related contract and invoice links', 'أمر البيع الأصلي يحتفظ بروابط العقد والفواتير']],
-  'cost-control-finance-reporting': [['product-project-control-20261115.webp', 'Budget, commitments, actual cost and certified revenue in context', 'الميزانية والالتزامات والتكلفة الفعلية والإيراد المستخلص في سياقها'], ['product-portfolio-health-20261115.webp', 'Portfolio health: budget, actual cost, forecast and margin warnings by project', 'صحة المحفظة: الميزانية والتكلفة الفعلية والتوقعات وتنبيهات الهامش لكل مشروع']],
+  'tendering-estimating': [['estimate', 'Approved tender estimate with its cost, selling amount and margin', 'دراسة المناقصة المعتمدة مع التكلفة ومبلغ البيع والهامش'], ['sales-order', 'The sales order linked to its estimate, contract, invoices and awarded project', 'أمر البيع المرتبط بالدراسة والعقد والفواتير والمشروع المُرسى']],
+  'projects-contracts': [['sales-order', 'Sales order with estimate, contract, invoice and project links', 'أمر البيع وروابط الدراسة والعقد والفواتير والمشروع'], ['project-control', 'Project control: revised budget, commitments, actual cost and certified revenue', 'رقابة المشروع: الميزانية المعدلة والالتزامات والتكلفة الفعلية والإيراد المستخلص']],
+  'procurement-site-operations': [['materials', 'An installed window with its plan, lot or serial number and stock evidence', 'نافذة مركّبة مع خطتها ورقم الدفعة أو الرقم التسلسلي وأدلة المخزون'], ['project-control', 'Commitments and actual project cost kept separate', 'فصل الالتزامات عن التكلفة الفعلية للمشروع']],
+  'commercial-certificates-variations': [['certificate', 'Approved interim payment certificate with its draft invoice, contract and project links', 'مستخلص دفع مرحلي معتمد مع مسودة فاتورته وروابط العقد والمشروع'], ['project-control', 'Certified revenue beside budget, commitments and actual cost', 'الإيراد المستخلص بجانب الميزانية والالتزامات والتكلفة الفعلية']],
+  'cost-control-finance-reporting': [['project-control', 'Budget, commitments, actual cost and certified revenue in context', 'الميزانية والالتزامات والتكلفة الفعلية والإيراد المستخلص في سياقها'], ['portfolio-health', 'Portfolio health: budget, actual cost, forecast and margin warnings by project', 'صحة المحفظة: الميزانية والتكلفة الفعلية والتوقعات وتنبيهات الهامش لكل مشروع']],
 };
-// Screenshots captured on 15 November 2026 are sized in src/screens.js; these are the November 4 captures.
-const imageDimensions = { 'product-portfolio-20261104.webp':[1280,720], 'product-portfolio-ar-20261104.webp':[1280,720], 'product-plant-20261104.webp':[1280,720], 'product-documentation-20261104.webp':[1280,720] };
 
 
 function Arrow({ size = 18 }) { return <ArrowRightIcon className="direction-arrow" size={size} aria-hidden="true"/>; }
@@ -63,17 +61,10 @@ function Header({ page, t }) {
   </header>;
 }
 
-function WorkflowLinks({ locale, compact = false }) {
-  return <div className={compact ? 'workflow-directory' : 'workflow-strip container'}>{workflowIds.map((id, index) => {
-    const text = workflowDetails[id][locale], Icon = workflowIcons[index];
-    return <a href={pathFor(locale, `workflow.${id}`)} className="workflow-link" key={id}><Icon className="workflow-icon" size={35} weight="regular" aria-hidden="true"/><h3>{text.short}</h3><p>{text.summary}</p><Arrow size={22}/></a>;
-  })}</div>;
-}
-
-function ProductFigure({ file: requested, label, locale, className = '', fullSize = true, eager = false }) {
-  const screen = localizedScreen(requested, locale), file = screen ? screen.file : requested;
-  const dimensions = screen ? [screen.width, screen.height] : imageDimensions[requested] || [1600, 1000], t = copy[locale];
-  return <figure className={`product-figure ${className}`}><img src={`/assets/${file}`} width={dimensions[0]} height={dimensions[1]} loading={eager ? 'eager' : 'lazy'} decoding="async" alt={label}/><figcaption><span>{t.demoData}</span>{fullSize && <a href={`/assets/${file}`} target="_blank" rel="noopener noreferrer">{t.viewFull}<ArrowUpRightIcon size={13}/></a>}</figcaption></figure>;
+// Screenshots by name (src/screens.js): 1x/2x srcset with the Arabic twin on Arabic pages.
+function ProductFigure({ file: name, label, locale, className = '', fullSize = true, eager = false, sizes }) {
+  const t = copy[locale];
+  return <figure className={`product-figure ${className}`}><img {...screenImage(name, locale, sizes)} loading={eager ? 'eager' : 'lazy'} decoding="async" alt={label}/><figcaption><span>{t.demoData}</span>{fullSize && <a href={fullScreen(name, locale)} target="_blank" rel="noopener noreferrer">{t.viewFull}<ArrowUpRightIcon size={13}/></a>}</figcaption></figure>;
 }
 
 function ResourceCards({ locale, slugs, all = false }) {
@@ -92,7 +83,7 @@ function Cta({ locale, workflow, pageKey }) {
 }
 
 function Home({page,t}) {
-  return <RebuiltHome page={page} t={t} components={{ButtonLink,TextLink,WorkflowLinks,ResourceCards}}/>;
+  return <RebuiltHome page={page} t={t} components={{ButtonLink,TextLink}}/>;
 }
 
 function Breadcrumbs({ page, t }) {
@@ -109,9 +100,8 @@ function WorkflowPage({ page, t }) {
   return <><PageIntro page={page} t={t} label={t.workflowLabel} intro={story.intro}>{plant
     ? <div className="hero-actions"><ButtonLink href={demoHref(locale, page.workflowId)}>{t.demo}</ButtonLink><TextLink href="#material-lifecycle">{locale === 'ar' ? 'دورة حياة المواد' : 'Material lifecycle'}</TextLink></div>
     : <ButtonLink href={demoHref(locale, page.workflowId)}>{t.demo}</ButtonLink>}</PageIntro>
-    <section className="container workflow-story"><div><p className="eyebrow">{t.connected}</p><h2>{story.heading}</h2></div><div className="story-paragraphs">{story.paragraphs.map(text => <p key={text}>{text}</p>)}</div></section>
-    <section className="process-section"><div className="container"><h2>{t.connectedSteps}</h2><ol className="process-steps">{story.steps.map((step, index) => <li key={step}><span className="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{step}</h3>{index < story.steps.length - 1 && <Arrow/>}</li>)}</ol></div></section>
-    <section className="container capability-section"><div><p className="eyebrow">{t.capabilities}</p><h2>{workflow.value}</h2><p>{workflow.buyer}</p></div><ul className="capability-list">{workflow.capabilities.map(text => <li key={text}><CheckCircleIcon size={24}/><span>{text}</span></li>)}</ul></section>
+    <section className="process-section"><div className="container"><p className="eyebrow">{t.connected}</p><h2>{story.heading}</h2><ol className="process-steps">{story.steps.map((step, index) => <li key={step}><span className="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{step}</h3>{index < story.steps.length - 1 && <Arrow/>}</li>)}</ol></div></section>
+    <section className="container capability-section"><div><p className="eyebrow">{t.capabilities}</p><h2>{workflow.value}</h2><p><strong>{t.buyerLabel}</strong> {workflow.buyer}</p></div><ul className="capability-list">{workflow.capabilities.map(text => <li key={text}><CheckCircleIcon size={24}/><span>{text}</span></li>)}</ul></section>
     <section className="evidence-section" id="product-evidence"><div className="container"><div className="section-heading"><div><p className="eyebrow">{t.platform}</p><h2>{t.evidence}</h2><p>{t.evidenceIntro}</p></div></div><div className="workflow-snapshots">{evidence[page.workflowId].map(([file, en, ar]) => <div className="snapshot" key={file}><h3>{locale === 'ar' ? ar : en}</h3><ProductFigure file={file} label={locale === 'ar' ? ar : en} locale={locale}/></div>)}</div></div></section>
     <OutcomeExample locale={locale} id={page.workflowId}/>{plant && <MaterialLifecycleSection locale={locale}/>}<section className="container related-section"><div className="section-heading"><h2>{t.relatedGuides}</h2><TextLink href={pathFor(locale, 'resources')}>{t.allResources}</TextLink></div><ResourceCards locale={locale} slugs={workflow.articleSlugs}/></section>
     <section className="container connected-pages"><h2>{t.relatedWorkflows}</h2><div>{workflow.secondaryWorkflows.map(id => <TextLink key={id} href={pathFor(locale, `workflow.${id}`)}>{workflowDetails[id][locale].short}</TextLink>)}</div></section><Cta locale={locale} workflow={page.workflowId}/></>;
@@ -121,11 +111,13 @@ function PlatformPage({ page, t }) {
   const locale = page.locale;
   return <>
     <PageIntro page={page} t={t} title={t.platformTitle} intro={t.platformIntro}>
-      <div className="hero-actions"><ButtonLink href={pathFor(locale, 'tour')}>{locale === 'ar' ? 'شاهد جولة المنتج ذات المراحل الست' : 'Take the six-stage product tour'}</ButtonLink><TextLink href={`/downloads/jakh-cost-report-${locale}.html`}>{locale === 'ar' ? 'راجع نموذج تقرير التكلفة' : 'Review a sample cost report'}</TextLink></div>
+      <div className="hero-actions"><ButtonLink href={pathFor(locale, 'tour')}>{locale === 'ar' ? 'ابدأ جولة المنتج' : 'Take the product tour'}</ButtonLink><TextLink href={`/downloads/jakh-cost-report-${locale}.html`}>{locale === 'ar' ? 'افتح نموذج تقرير التكلفة' : 'Open the sample cost report'}</TextLink></div>
     </PageIntro>
-    <section className="container platform-screenshot"><ProductFigure file={locale === 'ar' ? 'product-portfolio-ar-20261104.webp' : 'product-portfolio-20261104.webp'} label={locale === 'ar' ? 'لوحة المشروع التجريبي تعرض الميزانية والتكاليف المرحلة والتكلفة النهائية المتوقعة' : 'Fictional project dashboard showing the budget, posted costs and forecast final cost'} locale={locale} eager/></section>
+    <section className="container platform-screenshot"><ProductFigure file="portfolio" label={locale === 'ar' ? 'لوحة المشروع التجريبي تعرض الميزانية والتكاليف المرحلة والتكلفة النهائية المتوقعة' : 'Fictional project dashboard showing the budget, posted costs and forecast final cost'} locale={locale} eager/></section>
     <Ecosystem locale={locale}/><ProductPreview locale={locale}/><PlatformModules locale={locale} Figure={ProductFigure}/>
-    <section className="tools-section"><div className="container tools-inner"><div><p className="eyebrow">{locale === 'ar' ? 'النماذج والتقارير والمتابعة' : 'FORMS, REPORTS AND FOLLOW-UP'}</p><h2>{t.toolsTitle}</h2><p>{t.toolsText}</p><ul className="tools-examples">{t.toolsItems.map(item => <li key={item}>{item}</li>)}</ul><p className="example-note">{t.toolsNote}</p></div><ProductFigure file="product-report-builder-20261115.webp" label={locale === 'ar' ? 'اختيار أعمدة التقرير وعوامل التصفية في منشئ التقارير في JAKH' : 'Choosing report columns and filters in the JAKH Report Builder'} locale={locale}/></div></section>
+    <section className="tools-section"><div className="container tools-inner"><div><p className="eyebrow">{locale === 'ar' ? 'النماذج والتقارير والمتابعة' : 'FORMS, REPORTS AND FOLLOW-UP'}</p><h2>{t.toolsTitle}</h2><p>{t.toolsText}</p><ul className="tools-examples">{t.toolsItems.map(item => <li key={item}>{item}</li>)}</ul><p className="example-note">{t.toolsNote}</p></div><ProductFigure file="report-builder" label={locale === 'ar' ? 'اختيار أعمدة التقرير وعوامل التصفية في منشئ التقارير في JAKH' : 'Choosing report columns and filters in the JAKH Report Builder'} locale={locale}/></div></section>
+    <KnowledgeSection locale={locale}/>
+    <CompaniesSection locale={locale}/>
     <AiSection locale={locale}/>
     <section className="container language-section"><GlobeIcon size={38}/><div><h2>{t.languagesTitle}</h2><p>{t.languagesText}</p><TextLink href={alternateFor(page).path}>{locale === 'ar' ? 'Explore this page in English' : 'استكشف هذه الصفحة بالعربية'}</TextLink></div></section>
     <Cta locale={locale} pageKey="platform"/>
@@ -150,7 +142,7 @@ function InlineText({ text }) {
 }
 function ArticlePage({ page, t }) {
   const { article, locale } = page, date = /^\d{4}-\d{2}-\d{2}$/.test(article.datePublished || '') ? article.datePublished : null;
-  return <><header className="container article-header"><Breadcrumbs page={page} t={t}/><div className="article-meta"><span>{t.articleBrand}</span><span>{article.readingMinutes} {t.minutes}</span>{date && <time dateTime={date}>{t.published} {date}</time>}</div><h1>{article.title}</h1><p className="article-lead">{article.lead}</p></header><div className="container article-layout"><aside className="article-sidebar"><nav aria-label={t.contents}><p className="eyebrow">{t.contents}</p>{article.sections.map((section, index) => <a key={section.heading} href={`#section-${index + 1}`}>{section.heading}</a>)}</nav><div className="article-aside-cta"><p>{t.relatedSolution}</p><h2>{page.workflow.title}</h2><TextLink href={pathFor(locale, `workflow.${article.relatedWorkflow}`)}>{locale === 'ar' ? 'استكشف الحل' : 'Explore the solution'}</TextLink></div></aside><article className="article-body">{article.sections.map((section, index) => <section id={`section-${index + 1}`} key={section.heading}><h2>{section.heading}</h2>{section.paragraphs?.map(text => <p key={text}><InlineText text={text}/></p>)}{section.bullets && <ul className="article-checklist">{section.bullets.map(text => <li key={text}><CheckCircleIcon size={21}/><span><InlineText text={text}/></span></li>)}</ul>}</section>)}<section className="article-sources"><h2>{t.sources}</h2><ul>{article.sourceLinks.map(source => <li key={source.url}><a href={safeArticleLink(source.url) || undefined}>{source.title}<ArrowUpRightIcon size={14}/></a></li>)}</ul></section><p className="article-note">{t.articleNote}</p><div className="article-end"><h2>{t.relatedSolution}</h2><p>{page.workflow.value}</p><div className="article-end-links"><TextLink href={pathFor(locale,'tour')}>{locale==='ar'?'استكشف جولة المنتج':'Explore the product tour'}</TextLink><TextLink href={pathFor(locale,'pricing')}>{locale==='ar'?'الأسعار والاستضافة':'Pricing and hosting'}</TextLink></div><ButtonLink href={demoHref(locale, article.relatedWorkflow)}>{t.demo}</ButtonLink></div></article></div><section className="container related-section"><div className="section-heading"><h2>{t.relatedGuides}</h2><TextLink href={pathFor(locale, 'resources')}>{t.allResources}</TextLink></div><ResourceCards locale={locale} slugs={ROUTES.filter(route => route.locale === locale && route.kind === 'article' && route.articleSlug !== article.slug).slice(0, 2).map(route => route.articleSlug)}/></section></>;
+  return <><header className="container article-header"><Breadcrumbs page={page} t={t}/><div className="article-meta"><span>{t.articleBrand}</span><span>{article.readingMinutes} {t.minutes}</span>{date && <time dateTime={date}>{t.published} {date}</time>}</div><h1>{article.title}</h1><p className="article-lead">{article.lead}</p></header><div className="container article-layout"><aside className="article-sidebar"><nav aria-label={t.contents}><p className="eyebrow">{t.contents}</p>{article.sections.map((section, index) => <a key={section.heading} href={`#section-${index + 1}`}>{section.heading}</a>)}</nav><div className="article-aside-cta"><p>{t.relatedSolution}</p><h2>{page.workflow.title}</h2><TextLink href={pathFor(locale, `workflow.${article.relatedWorkflow}`)}>{locale === 'ar' ? 'استكشف الحل' : 'Explore the solution'}</TextLink></div></aside><article className="article-body">{article.sections.map((section, index) => <section id={`section-${index + 1}`} key={section.heading}><h2>{section.heading}</h2>{section.paragraphs?.map(text => <p key={text}><InlineText text={text}/></p>)}{section.bullets && <ul className="article-checklist">{section.bullets.map(text => <li key={text}><CheckCircleIcon size={21}/><span><InlineText text={text}/></span></li>)}</ul>}</section>)}{article.sourceLinks.length > 0 && <section className="article-sources"><h2>{t.sources}</h2><ul>{article.sourceLinks.map(source => <li key={source.url}><a href={safeArticleLink(source.url) || undefined}>{source.title}<ArrowUpRightIcon size={14}/></a></li>)}</ul></section>}<p className="article-note">{t.articleNote}</p><div className="article-end"><h2>{t.relatedSolution}</h2><p>{page.workflow.value}</p><div className="article-end-links"><TextLink href={pathFor(locale,'tour')}>{locale==='ar'?'ابدأ جولة المنتج':'Take the product tour'}</TextLink><TextLink href={pathFor(locale,'pricing')}>{locale==='ar'?'اطّلع على الأسعار والاستضافة':'See pricing and hosting'}</TextLink></div><ButtonLink href={demoHref(locale, article.relatedWorkflow)}>{t.demo}</ButtonLink></div></article></div><section className="container related-section"><div className="section-heading"><h2>{t.relatedGuides}</h2><TextLink href={pathFor(locale, 'resources')}>{t.allResources}</TextLink></div><ResourceCards locale={locale} slugs={ROUTES.filter(route => route.locale === locale && route.kind === 'article' && route.articleSlug !== article.slug).sort((a, b) => (b.article?.relatedWorkflow === article.relatedWorkflow) - (a.article?.relatedWorkflow === article.relatedWorkflow)).slice(0, 2).map(route => route.articleSlug)}/></section></>;
 }
 
 function EnquiryPage({page,t}) {
@@ -161,7 +153,7 @@ function EnquiryPage({page,t}) {
 function Footer({ page, t }) {
  const locale=page.locale;
  const extra = locale==='ar' ? {about:'عن JAKH',roles:'لكل دور',pricing:'الأسعار',tour:'جولة المنتج',gcc:'متطلبات الإمارات',privacy:'الخصوصية',terms:'شروط الموقع',portals:'البوابات','plant-equipment':'الآليات والمعدات','quality-documents':'الجودة والمستندات','data-migration':'الانتقال من Excel','whats-new':'الجديد في JAKH'} : {about:'About JAKH',roles:'For every role',pricing:'Pricing',tour:'Product tour',gcc:'UAE requirements',privacy:'Privacy',terms:'Website terms',portals:'Portals','plant-equipment':'Plant & equipment','quality-documents':'Quality & documents','data-migration':'Move from Excel','whats-new':'What’s new'};
- return <footer className="site-footer container"><div className="footer-top"><Brand locale={locale}/><p>{locale==='ar'?'ضبط تكلفة المشاريع والمستخلصات والتغييرات لفرق المقاولات.':'Project costs, certificates and variations for contracting teams.'}</p><a className="footer-language" href={alternateFor(page).path}><GlobeIcon size={16}/>{locale==='ar'?'English':'العربية'}</a></div><p className="footer-offer"><a href={pathFor(locale,'pricing')}><SoftwarePrice locale={locale}/> · {locale==='ar'?'جميع التطبيقات مشمولة':'All apps included'}</a></p><nav aria-label={locale==='ar'?'روابط التذييل':'Footer navigation'}>{['platform','solutions','roles','portals','plant-equipment','quality-documents','tour','pricing','gcc','implementation','data-migration','resources','whats-new','about','contact','privacy','terms'].map(key=><a href={pathFor(locale,key)} key={key}>{extra[key]||t[key]}</a>)}</nav><div className="footer-bottom"><p>© 2026 JAKH. {locale==='ar'?'جميع الحقوق محفوظة.':'All rights reserved.'}</p><p>{locale==='ar'?'الرد على الاستفسارات خلال يوم واحد.':'Enquiries answered within one day.'}</p><span className="footer-sign-in"><a href={SIGN_IN_HREFS.ops}>{locale==='ar'?'تسجيل دخول OPS':'OPS sign in'}</a><a href={SIGN_IN_HREFS.demo}>{locale==='ar'?'تسجيل دخول DEMO':'DEMO sign in'}</a></span></div></footer>;
+ return <footer className="site-footer container"><div className="footer-top"><Brand locale={locale}/><p>{locale==='ar'?'نظام ERP واحد للمقاولين في الإمارات، من جدول الكميات إلى الحساب الختامي.':'One ERP for UAE contractors, from BOQ to final account.'}</p><a className="footer-language" href={alternateFor(page).path}><GlobeIcon size={16}/>{locale==='ar'?'English':'العربية'}</a></div><p className="footer-offer"><a href={pathFor(locale,'pricing')}><PriceRange locale={locale}/> · {locale==='ar'?'جميع التطبيقات مشمولة':'All apps included'}</a></p><nav aria-label={locale==='ar'?'روابط التذييل':'Footer navigation'}>{['about','privacy','terms'].map(key=><a href={pathFor(locale,key)} key={key}>{extra[key]||t[key]}</a>)}</nav><div className="footer-bottom"><p>© 2026 JAKH. {locale==='ar'?'جميع الحقوق محفوظة.':'All rights reserved.'}</p><p>{locale==='ar'?'الرد على الاستفسارات خلال يوم واحد.':'Enquiries answered within one day.'}</p><span className="footer-sign-in"><a href={SIGN_IN_HREFS.ops}>{locale==='ar'?'تسجيل دخول OPS':'OPS sign in'}</a><a href={SIGN_IN_HREFS.demo}>{locale==='ar'?'تسجيل دخول DEMO':'DEMO sign in'}</a></span></div></footer>;
 }
 
 export function App({ initialPage }) {
@@ -169,10 +161,10 @@ export function App({ initialPage }) {
   const t = copy[page.locale];let content;
   switch (page.kind) {
     case 'tour': content = <><PageIntro page={page} t={t} label={page.locale==='ar'?'جولة المنتج':'PRODUCT TOUR'}/><ProductTour locale={page.locale}/><Cta locale={page.locale} pageKey="tour"/></>;break;
-    case 'regional': content = <><PageIntro page={page} t={t} title={buyerContent[page.locale].regional.title} intro={buyerContent[page.locale].regional.intro}/><RegionalContent locale={page.locale}/><Cta locale={page.locale} pageKey="regional"/></>;break;
-    case 'privacy': case 'terms': content = <><PageIntro page={page} t={t} title={buyerContent[page.locale][page.kind].title} intro={buyerContent[page.locale][page.kind].intro}/><LegalContent locale={page.locale} type={page.kind}/></>;break;
+    case 'regional': content = <><PageIntro page={page} t={t} label={page.locale === 'ar' ? 'متطلبات الإمارات' : 'UAE REQUIREMENTS'} title={buyerContent[page.locale].regional.title} intro={buyerContent[page.locale].regional.intro}/><RegionalContent locale={page.locale}/><Cta locale={page.locale} pageKey="regional"/></>;break;
+    case 'privacy': case 'terms': content = <><PageIntro page={page} t={t} label={page.kind === 'privacy' ? (page.locale === 'ar' ? 'الخصوصية' : 'PRIVACY') : (page.locale === 'ar' ? 'شروط الموقع' : 'WEBSITE TERMS')} title={buyerContent[page.locale][page.kind].title} intro={buyerContent[page.locale][page.kind].intro}/><LegalContent locale={page.locale} type={page.kind}/></>;break;
     case 'pricing': content = <><PageIntro page={page} t={t} label={t.pricing} title={page.locale === 'ar' ? 'كل التطبيقات. أسعار أقل للفرق الأكبر.' : 'Every app. Lower prices for bigger teams.'}/><PricingContent locale={page.locale}/></>;break;
-    case 'about': content = <><PageIntro page={page} t={t} label={t.about}/><AboutContent locale={page.locale}/><Cta locale={page.locale} pageKey="about"/></>;break;
+    case 'about': content = <><PageIntro page={page} t={t} label={t.about} title={page.locale === 'ar' ? 'نظام ERP جديد للمقاولين في الإمارات.' : 'A new ERP for UAE contractors.'} intro={page.locale === 'ar' ? 'لماذا بنينا JAKH، وأين يقف اليوم، وما سنفعله وما لن نفعله.' : 'Why we built JAKH, where it stands today and what we will and will not do.'}/><AboutContent locale={page.locale}/><Cta locale={page.locale} pageKey="about"/></>;break;
     case 'roles': content = <><PageIntro page={page} t={t} label={page.locale==='ar'?'لكل دور':'FOR EVERY ROLE'} title={page.locale==='ar'?'كل شخص في فريقك يعمل على السجلات نفسها.':'Everyone on your team works from the same records.'}/><RolesContent locale={page.locale}/><Cta locale={page.locale} pageKey="roles"/></>;break;
     case 'portals': case 'data-migration': case 'quality': { const c = CAPABILITY_PAGES[page.key], ar = page.locale === 'ar';
       content = <><PageIntro page={page} t={t} label={c.label[ar ? 1 : 0]} title={c.title[ar ? 1 : 0]} intro={c.intro[ar ? 1 : 0]}><ButtonLink href={demoHref(page.locale, c.demo)}>{t.demo}</ButtonLink></PageIntro><CapabilityContent page={page} labels={t}/><Cta locale={page.locale} pageKey={page.key}/></>;break; }
@@ -188,5 +180,14 @@ export function App({ initialPage }) {
     case 'demo-form': case 'contact-form': content = <EnquiryPage page={page} t={t}/>;break;
     default: throw new Error('Unsupported public page kind.');
   }
-  return <><a className="skip-link" href="#main">{t.skip}</a><Header page={page} t={t}/><main id="main" className={`page-${page.kind}`} tabIndex={-1}>{content}</main>{!['home','demo-form','contact-form'].includes(page.kind)&&<FormInvitation locale={page.locale}/>}<Footer page={page} t={t}/></>;
+  return <><a className="skip-link" href="#main">{t.skip}</a><Header page={page} t={t}/><main id="main" className={`page-${page.kind}`} tabIndex={-1}>{content}</main>{!['home','demo-form','contact-form'].includes(page.kind)&&!closesWithDemo(page)&&<FormInvitation locale={page.locale}/>}<Footer page={page} t={t}/></>;
+}
+
+// A page whose closing band already goes to the demo form does not repeat it with the form
+// invitation (R15 page review): workflow pages always close with a demo; other pages by their CTA.
+const CLOSING_CTA_KEY = { tour: 'tour', roles: 'roles', plant: 'plant-equipment', changelog: 'whats-new', 'workflow-hub': 'solutions' };
+function closesWithDemo(page) {
+  if (page.kind === 'workflow') return true;
+  const key = CLOSING_CTA_KEY[page.kind] || (['portals', 'data-migration', 'quality'].includes(page.kind) ? page.key : undefined);
+  return pageCallsToAction[key]?.en?.target === 'demo';
 }
