@@ -250,6 +250,10 @@ PDF_HARDENING = ['--user', '101:101', '--read-only', '--tmpfs', '/tmp:rw,noexec,
                  '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', '--memory', '1g',
                  '--pids-limit', '256', '--shm-size', '256m', '--log-driver', 'json-file']
 PDF_SERVICE = '/opt/jakh-runtime/addons/jakh_operations/pdf_service.py'
+# docker-init is PID 1 in the PDF container and reaps what Chromium leaves behind. Without it the
+# service was PID 1 and reaped nothing: on 15 November 2026 the live jakh-pdf-r19 held 161 zombies
+# after 40 hours, and no new Chromium could start under --pids-limit (every governed PDF failed).
+PDF_INIT = ['--init']
 APPARMOR_DIR = Path('/etc/apparmor.d')
 APPARMOR_PROFILES = Path('/sys/kernel/security/apparmor/profiles')
 BUSINESS_PREFIXES = ('ir_', 'orm_', 'mail_', 'bus_', 'base_', 'web_', 'res_users_log', 'auth_', 'iap_', 'digest_',
@@ -1057,14 +1061,21 @@ def pdf_health(name):
     return health if health.get('ok') is True and health.get('browser') is True else None
 
 
+def pdf_run_args(name, image, network, token, security, seccomp, restart='unless-stopped'):
+    """docker run for the sandboxed PDF service (deploy/pdf/README.md); also used by
+    pdf_service_init.py to recreate a running one with exactly these settings."""
+    return ['docker', 'run', '-d', '--name', name, *PDF_INIT, *PDF_HARDENING, *security, '--security-opt', 'seccomp=%s' % seccomp,
+            '--restart', restart, '--network', network, '--network-alias', 'pdf',
+            '-e', 'HOME=/tmp', '-e', 'XDG_CACHE_HOME=/tmp', '-e', 'JAKH_PDF_SERVICE_PORT=%d' % PDF_PORT,
+            '-e', 'JAKH_PDF_SERVICE_TOKEN_FILE=%s/pdf-token' % CONTROL, '-v', '%s:%s/pdf-token:ro' % (token, CONTROL),
+            '--entrypoint', '/usr/local/bin/python', image, '-B', PDF_SERVICE]
+
+
 def start_pdf(name, image, network):
     """The sandboxed PDF service from the release image (deploy/pdf/README.md)."""
     security = pdf_security(user_namespaces())
-    run('docker', 'run', '-d', '--name', name, *PDF_HARDENING, *security, '--security-opt', 'seccomp=%s' % pdf_seccomp(),
-        '--restart', 'unless-stopped', '--network', network, '--network-alias', 'pdf',
-        '-e', 'HOME=/tmp', '-e', 'XDG_CACHE_HOME=/tmp', '-e', 'JAKH_PDF_SERVICE_PORT=%d' % PDF_PORT,
-        '-e', 'JAKH_PDF_SERVICE_TOKEN_FILE=%s/pdf-token' % CONTROL, '-v', '%s:%s/pdf-token:ro' % (pdf_token(), CONTROL),
-        '--entrypoint', '/usr/local/bin/python', image, '-B', PDF_SERVICE)
+    seccomp = pdf_seccomp()
+    run(*pdf_run_args(name, image, network, pdf_token(), security, seccomp))
     for _ in range(30):
         if pdf_health(name):
             return True

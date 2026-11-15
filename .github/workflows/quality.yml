@@ -164,33 +164,65 @@ jobs:
           set -eu
           python3 -c "import secrets; print(secrets.token_urlsafe(32))" > work/pdf-token && chmod 444 work/pdf-token
           docker network create --internal jakh-pdf-ci-net
-          docker run -d --name jakh-pdf --user 101:101 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=256m \
+          docker run -d --name jakh-pdf --init --user 101:101 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=256m \
             --cap-drop ALL --security-opt no-new-privileges --security-opt apparmor=jakh-pdf \
             --security-opt seccomp=deploy/pdf/chromium-seccomp.json --memory 1g --pids-limit 256 --shm-size 256m --network jakh-pdf-ci-net --network-alias pdf \
             -e HOME=/tmp -e XDG_CACHE_HOME=/tmp -e JAKH_PDF_SERVICE_PORT=8070 -e JAKH_PDF_SERVICE_TOKEN_FILE=/run/control/pdf-token \
             -v "$PWD/work/pdf-token:/run/control/pdf-token:ro" --entrypoint python jakh-pdf-ci -B /opt/jakh-pdf/pdf_service.py
           cat > work/render.py <<'PY'
-          import base64, json, sys, time, urllib.request
+          import base64, json, os, sys, time, urllib.request
+          host = os.environ.get('PDF_HOST', 'pdf')
           token = open('/run/control/pdf-token').read().strip()
           paper = json.dumps({'width': 297, 'height': 210, 'top': 20, 'right': 8, 'bottom': 12, 'left': 8})
           html = ("<html dir='rtl' data-jakh-paper='%s'><body><div class='article'><h2>تقرير المشروع</h2>"
                   "<p>Project cost report 275.00 AED</p></div><div class='footer'>JAKH ERP</div></body></html>" % paper)
           for attempt in range(30):
               try:
-                  urllib.request.urlopen('http://pdf:8070/health', timeout=5); break
+                  urllib.request.urlopen('http://%s:8070/health' % host, timeout=5); break
               except OSError:
                   time.sleep(1)
-          request = urllib.request.Request('http://pdf:8070/render', method='POST', headers={'X-JAKH-PDF-Token': token, 'Content-Type': 'application/json'},
-                                           data=json.dumps({'documents': [base64.b64encode(html.encode()).decode()]}).encode())
-          pdf = base64.b64decode(json.loads(urllib.request.urlopen(request, timeout=90).read())['pdfs'][0])
-          assert pdf.startswith(b'%PDF-') and len(pdf) > 1000, 'no valid PDF came back'
-          print('PDF_OK', len(pdf))
+          for round_ in range(int(os.environ.get('ROUNDS', '1'))):
+              request = urllib.request.Request('http://%s:8070/render' % host, method='POST', headers={'X-JAKH-PDF-Token': token, 'Content-Type': 'application/json'},
+                                               data=json.dumps({'documents': [base64.b64encode(html.encode()).decode()]}).encode())
+              pdf = base64.b64decode(json.loads(urllib.request.urlopen(request, timeout=90).read())['pdfs'][0])
+              assert pdf.startswith(b'%PDF-') and len(pdf) > 1000, 'no valid PDF came back'
+              print('PDF_OK', len(pdf))
           PY
-          docker run --rm --network jakh-pdf-ci-net -v "$PWD/work/render.py:/render.py:ro" -v "$PWD/work/pdf-token:/run/control/pdf-token:ro" \
+          # 15 November 2026: the live service leaked Chromium's helpers as zombies until --pids-limit stopped every print.
+          cat > work/zombies.py <<'PY'
+          import os
+          states = []
+          for name in os.listdir('/proc'):
+              if name.isdigit():
+                  try:
+                      raw = open('/proc/%s/stat' % name, 'rb').read()
+                  except OSError:
+                      continue
+                  states.append(raw[raw.rindex(b')') + 2:].split()[0])
+          print('PID 1:', open('/proc/1/cmdline', 'rb').read().split(b'\0')[0].decode(), '| processes', len(states), '| zombies', states.count(b'Z'))
+          assert states.count(b'Z') == 0, 'processes were left behind as zombies'
+          PY
+          docker run --rm --network jakh-pdf-ci-net -e ROUNDS=3 -v "$PWD/work/render.py:/render.py:ro" -v "$PWD/work/pdf-token:/run/control/pdf-token:ro" \
             --entrypoint python jakh-pdf-ci /render.py
+          sleep 3
+          docker exec -i jakh-pdf python - < work/zombies.py
+      - name: Started without --init (as the live R19-era container was), the service itself reaps as PID 1
+        run: |
+          set -eu
+          docker run -d --name jakh-pdf-noinit --user 101:101 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=256m \
+            --cap-drop ALL --security-opt no-new-privileges --security-opt apparmor=jakh-pdf \
+            --security-opt seccomp=deploy/pdf/chromium-seccomp.json --memory 1g --pids-limit 256 --shm-size 256m --network jakh-pdf-ci-net --network-alias pdf-noinit \
+            -e HOME=/tmp -e XDG_CACHE_HOME=/tmp -e JAKH_PDF_SERVICE_PORT=8070 -e JAKH_PDF_SERVICE_TOKEN_FILE=/run/control/pdf-token \
+            -v "$PWD/work/pdf-token:/run/control/pdf-token:ro" --entrypoint python jakh-pdf-ci -B /opt/jakh-pdf/pdf_service.py
+          docker run --rm --network jakh-pdf-ci-net -e ROUNDS=3 -e PDF_HOST=pdf-noinit -v "$PWD/work/render.py:/render.py:ro" \
+            -v "$PWD/work/pdf-token:/run/control/pdf-token:ro" --entrypoint python jakh-pdf-ci /render.py
+          sleep 3
+          docker exec -i jakh-pdf-noinit python - < work/zombies.py
       - name: Service log on failure (status lines only; content is never logged)
         if: failure()
-        run: docker logs jakh-pdf 2>&1 | tail -40 || true
+        run: |
+          docker logs jakh-pdf 2>&1 | tail -40 || true
+          docker logs jakh-pdf-noinit 2>&1 | tail -40 || true
 
   native-regression:
     runs-on: ubuntu-24.04

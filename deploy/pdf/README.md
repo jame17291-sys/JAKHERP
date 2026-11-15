@@ -24,7 +24,7 @@ It uses the same release image as the ERP, so Chromium and the Arabic fonts
 are already present. Only the command differs.
 
 ```
-docker run -d --name jakh-pdf \
+docker run -d --name jakh-pdf --init \
   --user 101:101 --read-only --tmpfs /tmp:rw,noexec,nosuid,size=256m \
   --cap-drop ALL --security-opt no-new-privileges \
   --security-opt seccomp=deploy/pdf/chromium-seccomp.json \
@@ -45,6 +45,18 @@ docker run -d --name jakh-pdf \
   read-only into both containers. The release tooling creates it. It never
   goes into Git, logs or chat.
 - **Health:** `GET /health` returns `{"ok": true, "browser": true}`.
+- **Processes (`--init`):** docker-init is PID 1 and reaps every process Chromium
+  leaves behind. Each render stops the browser with its whole process group
+  (`pdf_browser.stop_browser`); Chromium's crash handler starts its own session
+  and exits by itself once the browser is gone, so someone must reap it. Without
+  `--init` the service is PID 1 and reaps orphans itself (`pdf_service.reap_orphans`).
+  On 15 November 2026 the live `jakh-pdf-r19` (no `--init`, older code) held 161
+  zombies after 40 hours, 164 of its 256 tasks, and every governed PDF failed with
+  HTTP 422 until the container was restarted. A refused render now logs its reason
+  code (`render refused 422: chromium-start-failed (processes …, zombies …)`).
+  Releases overlay the image but never recreate this container: to move it to
+  `--init` and the running app's image, use `deploy/release/run_pdf_service_init.sh`
+  (`handover/pdf-service-zombies-2026-11-15/README.md`).
 
 ## Seccomp profile
 

@@ -1,7 +1,9 @@
 """The sandboxed PDF service: token, size and concurrency limits, with the browser stubbed."""
 import base64
+import errno
 import http.client
 import importlib.util
+import io
 import json
 from pathlib import Path
 import sys
@@ -83,6 +85,26 @@ class PdfService(unittest.TestCase):
             status, payload = self.request(port, 'POST', '/render', self.body(b'<html>x</html>'), {'X-JAKH-PDF-Token': TOKEN})
         self.assertEqual((status, payload), (503, {'error': 'busy'}))
         self.assertFalse(calls)
+
+    def test_a_refused_render_logs_only_its_reason_code(self):
+        # 15 November 2026: the live service answered 422 for every print and logged only "POST 422".
+        cases = ((ValueError('chromium-start-failed'), 'chromium-start-failed'),
+                 (ValueError('chromium-timeout'), 'chromium-timeout'),
+                 (ValueError('<p>Confidential project note</p>'), 'render-failed'),
+                 (FileNotFoundError(errno.ENOENT, 'No such file', '/opt/confidential/report.html'), 'os-error-enoent'),
+                 (BlockingIOError(errno.EAGAIN, 'Resource temporarily unavailable'), 'os-error-eagain'))
+        for error, code in cases:
+            def failing(documents, binary, error=error):
+                raise error
+            port, _calls = self.start(render=failing)
+            with self.subTest(code=code), mock.patch('sys.stderr', new_callable=io.StringIO) as log:
+                status, payload = self.request(port, 'POST', '/render', self.body(b'<html>Confidential</html>'),
+                                               {'X-JAKH-PDF-Token': TOKEN})
+                self.assertEqual((status, payload), (422, {'error': code}))
+                lines = [line for line in log.getvalue().splitlines() if line.startswith('render refused 422: ')]
+                self.assertEqual(len(lines), 1, log.getvalue())
+                self.assertTrue(lines[0].startswith('render refused 422: %s' % code), lines[0])
+                self.assertNotIn('onfidential', log.getvalue())
 
     def test_token_file_is_required(self):
         with tempfile.NamedTemporaryFile('w', suffix='.token') as short:
