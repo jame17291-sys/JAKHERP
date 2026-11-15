@@ -65,6 +65,17 @@
   "zombies_chrome_crashpad": 56,
   "zombies_chromium": 105
  },
+ "first_owner_plan": {
+  "app": "jakh-demo-r38-live",
+  "at_utc": "2026-11-15T13:46:49Z",
+  "cause": "publish_public_r19.py added --log-opt max-size=10m --log-opt max-file=3 to release.PDF_HARDENING",
+  "changed": false,
+  "exit": 2,
+  "fix": "helper a9fcf59 keeps the running json-file rotation options (max-size, max-file, compress) on the new container",
+  "refused": "jakh-pdf-r19 is not the reviewed PDF container (release.py start_pdf): HostConfig.LogConfig",
+  "source": "478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7",
+  "unit": "jakh-pdf-init-20261115T134649"
+ },
  "fix": {
   "files_sha256_at_code_commit": {
    ".github/workflows/quality.yml": "45154b13ebdbc21645c70453e660b0fe52c3fcdbf78b78c41d719c5a06fa2536",
@@ -105,20 +116,22 @@
   "kept": "jakh-pdf-r19-before-init-<id>",
   "passed": true
  },
+ "helper_commit": "a9fcf597e55e4aea500d97e4d56c0eaca4378aaf",
  "not_part_of": {
   "changed": false,
   "commit": "37d2e7b520b16fbd819258d19304c846a02e683b",
   "release": "R38"
  },
- "owner_command_apply": "git -C \"$HOME/jakh-publish-dcwaWA/source\" show 478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7:deploy/release/run_pdf_service_init.sh | bash -s -- 478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7",
- "owner_command_plan": "git -C \"$HOME/jakh-publish-dcwaWA/source\" show 478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7:deploy/release/run_pdf_service_init.sh | bash -s -- 478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7 --plan",
+ "owner_command_apply": "git -C \"$HOME/jakh-publish-dcwaWA/source\" show a9fcf597e55e4aea500d97e4d56c0eaca4378aaf:deploy/release/run_pdf_service_init.sh | bash -s -- a9fcf597e55e4aea500d97e4d56c0eaca4378aaf",
+ "owner_command_plan": "git -C \"$HOME/jakh-publish-dcwaWA/source\" show a9fcf597e55e4aea500d97e4d56c0eaca4378aaf:deploy/release/run_pdf_service_init.sh | bash -s -- a9fcf597e55e4aea500d97e4d56c0eaca4378aaf --plan",
  "release_queue": {
   "code_fix_reaches_container": "a later ERP release overlays pdf_browser.py and pdf_service.py, then this helper is run again",
-  "next_erp_release": "R38 37d2e7b (unchanged)",
+  "next_erp_release": "R38 is live (37d2e7b, 12:09 UTC); next is R39, not prepared",
   "recommended_order": [
-   "pdf helper --plan",
-   "pdf helper",
-   "R38 retry"
+   "pdf helper --plan (a9fcf59)",
+   "pdf helper (a9fcf59)",
+   "OPS update d870054",
+   "website R14"
   ]
  },
  "root_cause": [

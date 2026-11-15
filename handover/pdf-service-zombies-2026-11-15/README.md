@@ -7,6 +7,13 @@ container reap what is left. A guarded owner-run helper moves the live container
 now, without an ERP release. Not part of R38, and R38 is unchanged.
 
 - Code commit: `478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7` on `work/demo-readiness-2026-11-14`.
+- **Owner helper commit (use this one): `a9fcf597e55e4aea500d97e4d56c0eaca4378aaf`.** The
+  first owner plan from `478a8a6` (13:46 UTC, unit `jakh-pdf-init-20261115T134649`) refused
+  with exit 2 and changed nothing: `jakh-pdf-r19 is not the reviewed PDF container (release.py
+  start_pdf): HostConfig.LogConfig`. `publish_public_r19.py` had started it with
+  `--log-opt max-size=10m --log-opt max-file=3` on top of `release.PDF_HARDENING`; the helper
+  now keeps that json-file rotation (and only rotation options) on the new container, so it
+  still differs by `--init` alone. `result.json` records `log_options`.
 - Owner helper: `deploy/release/run_pdf_service_init.sh` → `deploy/release/pdf_service_init.py`.
 - Machine-readable record: [verification.json](verification.json).
 
@@ -150,7 +157,7 @@ First the read-only plan (every check and the stopped probe; the PDF service is 
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  JAKH_FIX_REF=478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7
+  JAKH_FIX_REF=a9fcf597e55e4aea500d97e4d56c0eaca4378aaf
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
   git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14
   git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_FIX_REF" FETCH_HEAD
@@ -166,7 +173,7 @@ Then the change, the same block without `--plan` (last line):
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  JAKH_FIX_REF=478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7
+  JAKH_FIX_REF=a9fcf597e55e4aea500d97e4d56c0eaca4378aaf
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
   git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14
   git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_FIX_REF" FETCH_HEAD
