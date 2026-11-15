@@ -6,7 +6,7 @@
     "kind": "home",
     "key": "home",
     "title": "Construction ERP for UAE Contractors | JAKH",
-    "description": "Construction ERP for BOQ estimating, project budgets, procurement, certificates, portals and cost control, in English and Arabic. $10 USD per user per month, all apps included."
+    "description": "Construction ERP for BOQ estimating, project budgets, procurement, certificates, portals and cost control, in English and Arabic. From $10 down to $6 USD per user per month, all apps included."
   },
   {
     "id": "en.platform",
@@ -185,7 +185,7 @@
     "kind": "home",
     "key": "home",
     "title": "برنامج ERP للمقاولات في الإمارات | JAKH",
-    "description": "برنامج ERP لجداول الكميات وميزانيات المشاريع والمشتريات والمستخلصات والبوابات وضبط التكلفة، بالعربية والإنجليزية. 10 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة."
+    "description": "برنامج ERP لجداول الكميات وميزانيات المشاريع والمشتريات والمستخلصات والبوابات وضبط التكلفة، بالعربية والإنجليزية. من 10 إلى 6 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة."
   },
   {
     "id": "ar.platform",
@@ -523,8 +523,8 @@
     "locale": "en",
     "kind": "pricing",
     "key": "pricing",
-    "title": "JAKH ERP Pricing: $10 USD per User per Month",
-    "description": "JAKH software is $10 USD per user per month, all apps included. Google Cloud hosting is scoped per project and paid directly to Google, separately."
+    "title": "JAKH ERP Pricing: User Packs from $10 down to $6 per User",
+    "description": "Every JAKH app for $10 USD per user per month, down to $6 with user packs for bigger teams, all apps included. Google Cloud hosting is separate and paid directly to Google."
   },
   {
     "id": "en.about",
@@ -541,8 +541,8 @@
     "locale": "ar",
     "kind": "pricing",
     "key": "pricing",
-    "title": "أسعار JAKH ERP: 10 دولارات لكل مستخدم شهريًا",
-    "description": "اشتراك JAKH بسعر 10 دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة. تُحدد استضافة Google Cloud لكل مشروع وتُدفع مباشرة إلى Google بصورة منفصلة."
+    "title": "أسعار JAKH ERP: باقات المستخدمين من 10 إلى 6 دولارات للمستخدم",
+    "description": "جميع تطبيقات JAKH بسعر 10 دولارات أمريكية لكل مستخدم شهريًا، وحتى 6 دولارات مع باقات الفرق الأكبر، وجميع التطبيقات مشمولة. استضافة Google Cloud منفصلة وتُدفع مباشرة إلى Google."
   },
   {
     "id": "ar.about",

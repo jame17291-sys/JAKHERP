@@ -1,5 +1,5 @@
 import { ORIGIN, alternateFor, pageById, ROUTES } from './site-routes.mjs';
-import { SOFTWARE_PRICE_USD, SOFTWARE_PRICE_UNIT } from './commercial-offer.mjs';
+import { LOWEST_PACK_RATE_USD, SOFTWARE_PRICE_USD, SOFTWARE_PRICE_UNIT, USER_PACKS } from './commercial-offer.mjs';
 
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const jsonForHtml = value => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
@@ -29,17 +29,14 @@ export function structuredData(route) {
   // explained visibly. A unit price does not establish a billing commitment.
   if (route.kind === 'pricing') {
     graph.find(item => item['@type'] === 'SoftwareApplication').offers = {
-      '@type': 'Offer', url: canonical, price: SOFTWARE_PRICE_USD, priceCurrency: 'USD',
+      '@type': 'AggregateOffer', url: canonical, lowPrice: LOWEST_PACK_RATE_USD, highPrice: SOFTWARE_PRICE_USD,
+      priceCurrency: 'USD', offerCount: USER_PACKS.length,
       name: route.locale === 'ar'
-        ? `${SOFTWARE_PRICE_USD} دولارات أمريكية لكل مستخدم شهريًا، وجميع التطبيقات مشمولة`
-        : `$${SOFTWARE_PRICE_USD} USD ${SOFTWARE_PRICE_UNIT}, all apps included`,
+        ? `من ${SOFTWARE_PRICE_USD} إلى ${LOWEST_PACK_RATE_USD} دولارات أمريكية لكل مستخدم شهريًا بحسب الباقة، وجميع التطبيقات مشمولة`
+        : `$${SOFTWARE_PRICE_USD} down to $${LOWEST_PACK_RATE_USD} USD ${SOFTWARE_PRICE_UNIT} by user pack, all apps included`,
       description: route.locale === 'ar'
-        ? 'اشتراك البرنامج يشمل جميع التطبيقات. استضافة Google Cloud منفصلة، وتُحدد متطلباتها وتكلفتها لكل مشروع وتُدفع مباشرة إلى Google.'
-        : 'The software subscription includes all apps. Google Cloud hosting is separate, with requirements and cost discussed per project and paid directly to Google.',
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification', price: SOFTWARE_PRICE_USD,
-        priceCurrency: 'USD', unitText: SOFTWARE_PRICE_UNIT,
-      },
+        ? 'تشمل كل باقة جميع التطبيقات ويختلف السعر بعدد المستخدمين فقط. استضافة Google Cloud منفصلة، وتُحدد متطلباتها وتكلفتها لكل مشروع وتُدفع مباشرة إلى Google.'
+        : 'Every user pack includes all apps; only the number of users changes the price. Google Cloud hosting is separate, with requirements and cost discussed per project and paid directly to Google.',
     };
   }
   if (route.kind === 'article') {

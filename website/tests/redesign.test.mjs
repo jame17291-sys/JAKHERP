@@ -9,7 +9,8 @@ test('every public page preserves all three sign-in destinations and has no stal
   for(const route of ROUTES){
     const html=await built(route);
     for(const url of Object.values(SIGN_IN_HREFS)) assert.ok(html.includes(`href="${url}"`),`${route.id}: ${url}`);
-    assert.ok(!/(?:\$7\b|US\$7\b|٧ دولارات|7 دولارات)/.test(html),route.id);
+    // The superseded flat $7 offer must not return; $7 is now only the Enterprise pack's per-user rate.
+    assert.ok(!/(?:\$7 USD per user|US\$7 per user|٧ دولارات أمريكية لكل مستخدم|7 دولارات أمريكية لكل مستخدم)/.test(html),route.id);
     assert.equal((html.match(/<h1\b/g)||[]).length,1,route.id);
     const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(ids.length,new Set(ids).size,`${route.id}: duplicate IDs`);

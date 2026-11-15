@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ArrowRightIcon, CheckCircleIcon, XCircleIcon } from '@phosphor-icons/react';
 import { pageById } from '../scripts/site-routes.mjs';
-import { SOFTWARE_PRICE_USD, monthlySoftwareEstimate } from '../scripts/commercial-offer.mjs';
+import { LOWEST_PACK_RATE_USD, PACK_MAX_USERS, SOFTWARE_PRICE_USD, USER_PACKS, packQuote } from '../scripts/commercial-offer.mjs';
 import { FOUNDER } from './about-founder.js';
 import { localizedScreen } from './screens.js';
 
@@ -14,28 +14,54 @@ export function SoftwarePrice({ locale }) {
 }
 
 export function SubscriptionSummary({ locale }) {
-  return <section className="subscription-summary container" aria-label={word(locale, 'Software subscription and hosting', 'اشتراك البرنامج والاستضافة')}><div><p className="eyebrow">{word(locale, 'ALL APPS INCLUDED', 'جميع التطبيقات مشمولة')}</p><h2><SoftwarePrice locale={locale}/></h2><p>{word(locale, 'Google Cloud hosting is separate, sized to your project and paid directly to Google.', 'استضافة Google Cloud منفصلة، وتُحدّد بحسب متطلبات مشروعك وتُدفع تكلفتها مباشرة إلى Google.')}</p></div><a className="text-link" href={url(locale, 'pricing')}>{word(locale, 'See pricing and hosting', 'اطّلع على الأسعار والاستضافة')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></section>;
+  return <section className="subscription-summary container" aria-label={word(locale, 'Software subscription and hosting', 'اشتراك البرنامج والاستضافة')}><div><p className="eyebrow">{word(locale, 'ALL APPS INCLUDED', 'جميع التطبيقات مشمولة')}</p><h2><SoftwarePrice locale={locale}/></h2><p>{word(locale, `Down to $${LOWEST_PACK_RATE_USD} per user with user packs for bigger teams. Google Cloud hosting is separate and paid directly to Google.`, `حتى ${money(locale, LOWEST_PACK_RATE_USD)} دولارات للمستخدم مع باقات الفرق الأكبر. استضافة Google Cloud منفصلة وتُدفع مباشرة إلى Google.`)}</p></div><a className="text-link" href={url(locale, 'pricing')}>{word(locale, 'See pricing and hosting', 'اطّلع على الأسعار والاستضافة')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></section>;
 }
 
 export function HeroOffer({ locale }) {
-  return <p className="hero-offer"><a href={url(locale, 'pricing')}><strong><SoftwarePrice locale={locale}/></strong><span>{word(locale, 'All apps included · Hosting separate', 'جميع التطبيقات مشمولة · الاستضافة منفصلة')}</span></a></p>;
+  return <p className="hero-offer"><a href={url(locale, 'pricing')}><strong><SoftwarePrice locale={locale}/></strong><span>{word(locale, `Down to $${LOWEST_PACK_RATE_USD} per user with user packs · All apps included`, `حتى ${money(locale, LOWEST_PACK_RATE_USD)} دولارات للمستخدم مع الباقات · جميع التطبيقات مشمولة`)}</span></a></p>;
 }
 
 export function PricingContent({ locale }) {
+  const ar = locale === 'ar', i = ar ? 1 : 0;
   const [users, setUsers] = useState('10');
-  const count = users.trim() === '' ? NaN : Number(users), total = monthlySoftwareEstimate(count);
-  const faq = locale === 'ar' ? [
-    ['ما سعر JAKH؟', 'قيمة اشتراك البرنامج ١٠ دولارات أمريكية لكل مستخدم شهرياً.'],
-    ['ما التطبيقات المشمولة؟', 'يشمل الاشتراك جميع تطبيقات JAKH. لا تحتاج إلى اختيار باقة تطبيقات منفصلة.'],
+  const count = users.trim() === '' ? NaN : Number(users), quote = packQuote(count);
+  const dollars = value => `$${money(locale, value)}`;
+  const faq = ar ? [
+    ['ما سعر JAKH؟', `${money(locale, SOFTWARE_PRICE_USD)} دولارات أمريكية لكل مستخدم شهرياً حتى 10 مستخدمين، ويقل سعر المستخدم مع الباقات الأكبر: 25 مستخدماً بـ 225 دولاراً، و50 بـ 400، و100 بـ 700، و250 بـ 1,500 دولار شهرياً.`],
+    ['ما التطبيقات المشمولة؟', 'كل تطبيقات JAKH مشمولة في كل باقة. تختلف الباقات بعدد المستخدمين فقط، لا بالميزات.'],
+    ['ماذا لو زاد عدد مستخدمينا عن الباقة؟', 'يُحتسب كل مستخدم إضافي بسعر المستخدم في باقتك، ونُصدر الفاتورة دائماً بالإجمالي الأقل بين الباقات.'],
+    ['أكثر من 250 مستخدماً؟', 'تحدث معنا لنتفق على سعر يناسب حجم مجموعتك.'],
     ['كيف تُحسب الاستضافة؟', 'تكون الاستضافة على Google Cloud. تُناقش المتطلبات والتكلفة بحسب المشروع، وتُدفع رسوم الاستضافة مباشرة إلى Google، وليس إلى JAKH.'],
-    ['كيف أخطّط لتنفيذ النظام؟', 'راجع معنا إجراءات العمل وترحيل البيانات والإعداد والتدريب والتكاملات المطلوبة لتحديد نطاق التنفيذ.']
+    ['كيف أخطّط لتنفيذ النظام؟', 'راجع معنا إجراءات العمل وترحيل البيانات والإعداد والتدريب والتكاملات المطلوبة لتحديد نطاق التنفيذ.'],
   ] : [
-    ['How much does JAKH cost?', 'The software subscription is $10 USD per user per month.'],
-    ['Which apps are included?', 'All JAKH apps are included in the subscription. You do not need to select a separate app bundle.'],
+    ['How much does JAKH cost?', `$${SOFTWARE_PRICE_USD} USD per user per month for up to 10 users, and less per user in bigger packs: 25 users for $225, 50 for $400, 100 for $700 and 250 for $1,500 a month.`],
+    ['Which apps are included?', 'Every JAKH app is included in every pack. Packs differ only by the number of users, never by features.'],
+    ['What if we have more users than our pack?', 'Each extra user costs your pack’s per-user rate, and we always bill whichever pack total is cheaper.'],
+    ['More than 250 users?', 'Talk to us and we will agree a price for your group.'],
     ['How is hosting charged?', 'Hosting is on Google Cloud. Requirements and cost are discussed for your project, and hosting is paid directly to Google, not to JAKH.'],
-    ['How do I plan implementation?', 'Review your workflows, migration, configuration, training and integration requirements with us to define the implementation scope.']
+    ['How do I plan implementation?', 'Review your workflows, migration, configuration, training and integration requirements with us to define the implementation scope.'],
   ];
-  return <><section className="container subscription-layout"><div className="subscription-plan"><p className="eyebrow">{word(locale, 'SOFTWARE SUBSCRIPTION', 'اشتراك البرنامج')}</p><p className="subscription-amount"><bdi>${SOFTWARE_PRICE_USD}</bdi><span>USD</span></p><p className="subscription-unit">{word(locale, 'per user per month', 'لكل مستخدم شهرياً')}</p><h2>{word(locale, 'Every app included.', 'كل التطبيقات مشمولة.')}</h2><p>{word(locale, 'Estimating, projects, procurement, stores, plant, certificates, finance, portals, documentation and the Data Centre are all included. There are no modules to buy, no feature tiers and no app bundles.', 'التقدير والمشاريع والمشتريات والمخازن والآليات والمستخلصات والمالية والبوابات والوثائق ومركز البيانات كلها مشمولة. لا وحدات إضافية للشراء ولا مستويات ميزات ولا باقات تطبيقات.')}</p><ul className="offer-examples" aria-label={word(locale, 'Examples', 'أمثلة')}>{[25, 60].map(n => <li key={n}><span>{word(locale, `${n} office and site users`, `${money(locale, n)} مستخدماً في المكتب والموقع`)}</span><strong><bdi>${money(locale, monthlySoftwareEstimate(n))}</bdi> {word(locale, 'USD per month', 'دولار أمريكي شهرياً')}</strong></li>)}</ul><a className="text-link" href={url(locale, 'platform')}>{word(locale, 'Explore the included apps', 'استكشف التطبيقات المشمولة')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div><div className="subscription-calculator"><h2>{word(locale, 'Estimate your software subscription.', 'قدّر قيمة اشتراك البرنامج.')}</h2><label htmlFor="pricing-users">{word(locale, 'Number of users', 'عدد المستخدمين')}<input id="pricing-users" name="users" type="number" min="1" step="1" inputMode="numeric" value={users} onChange={e => setUsers(e.target.value)} aria-invalid={total === null || undefined} aria-describedby={total === null ? "subscription-estimate-note pricing-users-error" : "subscription-estimate-note"}/></label><div className="subscription-total" role="status" aria-live="polite"><span>{word(locale, 'Monthly software subscription', 'اشتراك البرنامج الشهري')}</span><strong>{total === null ? '—' : <><bdi>${money(locale, total)}</bdi> <small>USD</small></>}</strong></div>{total === null && <p id="pricing-users-error" className="calculator-error" role="alert">{word(locale, 'Enter a positive whole number of users.', 'أدخل عدداً صحيحاً موجباً من المستخدمين.')}</p>}<p id="subscription-estimate-note">{word(locale, 'This calculates the software subscription only. Google Cloud hosting is separate and paid directly to Google.', 'هذا التقدير لاشتراك البرنامج فقط. استضافة Google Cloud منفصلة وتُدفع تكلفتها مباشرة إلى Google.')}</p><a className="button" href={url(locale, 'demo')}>{word(locale, 'Request a demo', 'اطلب عرضاً توضيحياً')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div></section><section className="container hosting-explanation"><p className="eyebrow">{word(locale, 'HOSTING', 'الاستضافة')}</p><h2>{word(locale, 'Google Cloud, sized to your project.', 'Google Cloud بحسب متطلبات مشروعك.')}</h2><p>{word(locale, 'We discuss your project requirements and hosting cost with you. Hosting is paid directly to Google, separately from the JAKH software subscription.', 'نناقش معك متطلبات مشروعك وتكلفة الاستضافة. تُدفع رسوم الاستضافة مباشرة إلى Google، بصورة منفصلة عن اشتراك برنامج JAKH.')}</p><a className="text-link" href={url(locale, 'implementation')}>{word(locale, 'Review the implementation process', 'راجع إجراءات تنفيذ النظام')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></section><section className="container pricing-faq"><h2>{word(locale, 'Questions about the offer', 'أسئلة حول الاشتراك')}</h2>{faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section></>;
+  return <>
+    <section className="container user-packs" aria-labelledby="packs-title">
+      <div className="section-heading"><div><p className="eyebrow">{word(locale, 'USER PACKS', 'باقات المستخدمين')}</p><h2 id="packs-title">{word(locale, 'The more users, the less each one costs.', 'كلما زاد المستخدمون، قلّت تكلفة كل مستخدم.')}</h2></div><p className="section-description">{word(locale, 'Every pack includes every app. Extra users cost the pack’s per-user rate, and we always bill the cheaper option.', 'كل باقة تشمل جميع التطبيقات. يُحتسب المستخدم الإضافي بسعر المستخدم في الباقة، ونُصدر الفاتورة دائماً بالخيار الأقل.')}</p></div>
+      <ol className="pack-grid">{USER_PACKS.map(pack => <li key={pack.id} className={quote && !quote.contact && quote.pack.id === pack.id ? 'is-current' : undefined}>
+        <p className="pack-name">{pack.name[i]}</p>
+        <p className="pack-users">{word(locale, `Up to ${pack.users} users`, `حتى ${money(locale, pack.users)} مستخدم`)}</p>
+        <p className="pack-price"><bdi>{pack.price === null ? dollars(pack.rate) : dollars(pack.price)}</bdi><span>{pack.price === null ? word(locale, 'per user / month', 'لكل مستخدم شهرياً') : word(locale, 'per month', 'شهرياً')}</span></p>
+        <p className="pack-rate">{pack.price === null ? word(locale, 'Pay only for the users you have', 'ادفع فقط مقابل مستخدميك') : word(locale, `= ${dollars(pack.rate)} per user`, `= ${dollars(pack.rate)} لكل مستخدم`)}</p>
+      </li>)}
+        <li className="pack-contact"><p className="pack-name">{word(locale, 'Larger groups', 'المجموعات الأكبر')}</p><p className="pack-users">{word(locale, `More than ${PACK_MAX_USERS} users`, `أكثر من ${money(locale, PACK_MAX_USERS)} مستخدم`)}</p><p className="pack-price"><bdi>{word(locale, 'Talk to us', 'تحدث معنا')}</bdi></p><a className="text-link" href={url(locale, 'contact')}>{word(locale, 'Ask for a price', 'اطلب السعر')}<ArrowRightIcon className="direction-arrow" size={16} aria-hidden="true"/></a></li>
+      </ol>
+    </section>
+    <section className="container subscription-layout"><div className="subscription-plan"><p className="eyebrow">{word(locale, 'EVERY APP INCLUDED', 'كل التطبيقات مشمولة')}</p><h2>{word(locale, 'No modules to buy. No feature tiers.', 'لا وحدات إضافية للشراء ولا مستويات ميزات.')}</h2><p>{word(locale, 'Estimating, projects, procurement, stores, plant, certificates, finance, portals, documentation and the Data Centre are in every pack. A 10-user team and a 250-user group use the same product.', 'التقدير والمشاريع والمشتريات والمخازن والآليات والمستخلصات والمالية والبوابات والوثائق ومركز البيانات موجودة في كل باقة. فريق من 10 مستخدمين ومجموعة من 250 مستخدماً يستخدمان المنتج نفسه.')}</p><a className="text-link" href={url(locale, 'platform')}>{word(locale, 'Explore the included apps', 'استكشف التطبيقات المشمولة')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
+      <div className="subscription-calculator"><h2>{word(locale, 'Find your pack.', 'اعرف باقتك.')}</h2><label htmlFor="pricing-users">{word(locale, 'Number of users', 'عدد المستخدمين')}<input id="pricing-users" name="users" type="number" min="1" step="1" inputMode="numeric" value={users} onChange={e => setUsers(e.target.value)} aria-invalid={quote === null || undefined} aria-describedby={quote === null ? 'subscription-estimate-note pricing-users-error' : 'subscription-estimate-note'}/></label>
+        <div className="subscription-total" role="status" aria-live="polite">{quote === null ? <><span>{word(locale, 'Monthly software subscription', 'اشتراك البرنامج الشهري')}</span><strong>—</strong></> : quote.contact ? <><span>{word(locale, `More than ${PACK_MAX_USERS} users`, `أكثر من ${money(locale, PACK_MAX_USERS)} مستخدم`)}</span><strong>{word(locale, 'Talk to us', 'تحدث معنا')}</strong></> : <><span>{word(locale, `${quote.pack.name[0]} pack · monthly software subscription`, `باقة ${quote.pack.name[1]} · اشتراك البرنامج الشهري`)}</span><strong><bdi>{dollars(quote.total)}</bdi> <small>USD</small></strong><span className="pack-per-user">{word(locale, `${dollars(quote.perUser)} per user`, `${dollars(quote.perUser)} لكل مستخدم`)}</span></>}</div>
+        {quote === null && <p id="pricing-users-error" className="calculator-error" role="alert">{word(locale, 'Enter a positive whole number of users.', 'أدخل عدداً صحيحاً موجباً من المستخدمين.')}</p>}
+        <p id="subscription-estimate-note">{word(locale, 'This calculates the software subscription only. Google Cloud hosting is separate and paid directly to Google.', 'هذا التقدير لاشتراك البرنامج فقط. استضافة Google Cloud منفصلة وتُدفع تكلفتها مباشرة إلى Google.')}</p>
+        <a className="button" href={url(locale, 'demo')}>{word(locale, 'Request a demo', 'اطلب عرضاً توضيحياً')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div></section>
+    <section className="container hosting-explanation"><p className="eyebrow">{word(locale, 'HOSTING', 'الاستضافة')}</p><h2>{word(locale, 'Google Cloud, sized to your project.', 'Google Cloud بحسب متطلبات مشروعك.')}</h2><p>{word(locale, 'We discuss your project requirements and hosting cost with you. Hosting is paid directly to Google, separately from the JAKH software subscription.', 'نناقش معك متطلبات مشروعك وتكلفة الاستضافة. تُدفع رسوم الاستضافة مباشرة إلى Google، بصورة منفصلة عن اشتراك برنامج JAKH.')}</p><a className="text-link" href={url(locale, 'implementation')}>{word(locale, 'Review the implementation process', 'راجع إجراءات تنفيذ النظام')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></section>
+    <section className="container pricing-faq"><h2>{word(locale, 'Questions about the offer', 'أسئلة حول الاشتراك')}</h2>{faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section>
+  </>;
 }
 
 function OwnerInput({ locale, label }) {
@@ -72,13 +98,13 @@ export function AboutContent({ locale }) {
   const promises = locale === 'ar' ? [
     [true, 'نعرض شاشات فعلية', 'كل لقطة على هذا الموقع من JAKH نفسه، ببيانات تجريبية موضّحة.'],
     [true, 'نفصل الخطوات المالية', 'اعتماد المستخلص والفوترة والترحيل والدفع خطوات منفصلة دائماً.'],
-    [true, 'سعر واضح', 'جميع التطبيقات بسعر واحد لكل مستخدم، والاستضافة تُدفع مباشرة إلى Google.'],
+    [true, 'سعر واضح', 'كل التطبيقات في كل باقة، والسعر بحسب عدد المستخدمين فقط، والاستضافة تُدفع مباشرة إلى Google.'],
     [false, 'لا عملاء أو شهادات مختلقة', 'لن نعرض شعارات أو آراء أو شهادات امتثال لا نملكها.'],
     [false, 'لا وعود امتثال قبل التحقق', 'متطلبات كل دولة تُراجع وتُقبل أثناء التنفيذ، لا في صفحة تسويقية.'],
   ] : [
     [true, 'We show actual screens', 'Every screenshot on this site is JAKH itself, with clearly labelled demo data.'],
     [true, 'We keep finance steps separate', 'Certificate approval, invoicing, posting and payment are always distinct steps.'],
-    [true, 'We keep pricing plain', 'All apps at one per-user price; hosting is paid directly to Google.'],
+    [true, 'We keep pricing plain', 'Every app in every pack, priced only by the number of users; hosting is paid directly to Google.'],
     [false, 'No invented customers or badges', 'We will not show logos, testimonials or compliance certificates we do not have.'],
     [false, 'No compliance promises before checking', 'Each country’s requirements are reviewed and accepted during implementation, not on a marketing page.'],
   ];

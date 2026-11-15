@@ -1,12 +1,28 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { SOFTWARE_PRICE_USD, monthlySoftwareEstimate } from '../scripts/commercial-offer.mjs';
+import { LOWEST_PACK_RATE_USD, PACK_MAX_USERS, SOFTWARE_PRICE_USD, USER_PACKS, monthlySoftwareEstimate, packQuote } from '../scripts/commercial-offer.mjs';
 import { ROUTES, pageFile } from '../scripts/site-routes.mjs';
 
-test('software estimates use the confirmed user price and refuse invalid counts', () => {
+test('user packs (owner, 15 November 2026) bill the cheapest pack and refuse invalid counts', () => {
   assert.equal(SOFTWARE_PRICE_USD, 10);
-  for (const [users, amount] of [[1,10],[10,100],[25,250],[50,500]]) assert.equal(monthlySoftwareEstimate(users), amount);
+  assert.equal(LOWEST_PACK_RATE_USD, 6);
+  assert.equal(PACK_MAX_USERS, 250);
+  assert.deepEqual(USER_PACKS.map(pack => [pack.users, pack.price, pack.rate]), [[10,null,10],[25,225,9],[50,400,8],[100,700,7],[250,1500,6]]);
+  for (const [users, amount, pack] of [[1,10,'starter'],[10,100,'starter'],[22,220,'starter'],[23,225,'team'],[25,225,'team'],[30,270,'team'],
+    [45,400,'company'],[50,400,'company'],[60,480,'company'],[88,700,'enterprise'],[100,700,'enterprise'],[215,1500,'group'],[250,1500,'group']]) {
+    assert.equal(monthlySoftwareEstimate(users), amount);
+    assert.equal(packQuote(users).pack.id, pack);
+  }
+  // Adding a user never lowers the monthly bill.
+  let previous = 0;
+  for (let users = 1; users <= PACK_MAX_USERS; users++) {
+    const total = monthlySoftwareEstimate(users);
+    assert.ok(total >= previous, `${users} users`);
+    previous = total;
+  }
+  assert.deepEqual(packQuote(251), { contact: true });
+  assert.equal(monthlySoftwareEstimate(251), null);
   for (const users of [0,-1,1.5,NaN,Infinity,'10',Number.MAX_SAFE_INTEGER]) assert.equal(monthlySoftwareEstimate(users), null);
 });
 

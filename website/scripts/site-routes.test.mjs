@@ -4,7 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { ROUTES, REDIRECTS, SIGN_IN_HREFS, resolvePage, redirectFor, pageFile, alternateFor, publicRouteManifest } from './site-routes.mjs';
-import { SOFTWARE_PRICE_USD, SOFTWARE_PRICE_UNIT } from './commercial-offer.mjs';
+import { LOWEST_PACK_RATE_USD, SOFTWARE_PRICE_USD, USER_PACKS } from './commercial-offer.mjs';
 import { loadPage } from './page-content.mjs';
 import { pageHead, sitemapXml, structuredData, escapeHtml } from './page-seo.mjs';
 import { prerenderAll, renderDocument } from './prerender.mjs';
@@ -126,15 +126,14 @@ test('pricing schema describes only the confirmed software unit price and separa
       assert.equal(software.offers, undefined);
       continue;
     }
-    assert.equal(software.offers['@type'], 'Offer');
+    assert.equal(software.offers['@type'], 'AggregateOffer');
     assert.equal(software.offers.url, `https://jakh.net${route.path}`);
-    assert.equal(software.offers.price, SOFTWARE_PRICE_USD);
-    assert.equal(software.offers.price, 10);
+    assert.equal(software.offers.highPrice, SOFTWARE_PRICE_USD);
+    assert.equal(software.offers.highPrice, 10);
+    assert.equal(software.offers.lowPrice, LOWEST_PACK_RATE_USD);
+    assert.equal(software.offers.lowPrice, 6);
+    assert.equal(software.offers.offerCount, USER_PACKS.length);
     assert.equal(software.offers.priceCurrency, 'USD');
-    assert.deepEqual(software.offers.priceSpecification, {
-      '@type': 'UnitPriceSpecification', price: SOFTWARE_PRICE_USD,
-      priceCurrency: 'USD', unitText: SOFTWARE_PRICE_UNIT,
-    });
     assert.match(software.offers.name, route.locale === 'en' ? /all apps included/ : /جميع التطبيقات مشمولة/);
     assert.match(software.offers.description, /Google Cloud/);
     assert.match(software.offers.description, route.locale === 'en' ? /paid directly to Google/ : /تُدفع مباشرة إلى Google/);

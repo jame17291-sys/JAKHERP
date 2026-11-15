@@ -5,7 +5,8 @@ R14 (15 November 2026) removes two overstated claims (the unqualified AI review 
 Officer role), leads with UAE contractors, rewords the About page, describes AI connections (MCP)
 and AI review with their actual status on the Platform page, and adds ten EN/AR pages: Portals,
 Data migration (Implementation & Data Centre), Plant & equipment, Quality, HSE & documents, and
-What's new. 68 canonical pages, 138 declared redirects. The October test-data screenshots are
+What's new, and introduces user packs on the pricing page (owner decision: up to 10 users at $10,
+25 for $225, 50 for $400, 100 for $700, 250 for $1,500 a month). 68 canonical pages, 138 declared redirects. The October test-data screenshots are
 replaced by English and Arabic captures from the live demo (15 November 2026).
 See handover/website-value-review-2026-11-15/README.md.
 
@@ -23,6 +24,8 @@ EXPECT_TEXT = {
     '/en/?r14=hero': 'From BOQ to final account.',
     '/ar/?r14=hero': 'من جدول الكميات إلى الحساب الختامي.',
     '/en/pricing/': '$10 USD per user per month',
+    '/en/pricing/?r14=packs': 'The more users, the less each one costs.',
+    '/ar/pricing/?r14=packs': 'كلما زاد المستخدمون، قلّت تكلفة كل مستخدم.',
     '/ar/pricing/': '10 دولارات',
     '/en/demo/': 'After the call, explore JAKH yourself.',
     '/en/platform/?r14=ai': 'AI connections (MCP)',
