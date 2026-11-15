@@ -5,10 +5,10 @@ Website R14 makes jakh.net follow the live R34 ERP. It applies the owner's decis
 new pages, UAE-first positioning and the suggested wording. **Nothing is deployed.** The live
 site stays website R13 until the owner runs the steps below. The ERP is not touched.
 
-Reviewed release commit: **`e8d4c388736736bfac486d7f7b19cb8ce7f8f87c`** (branch
+Reviewed release commit: **`4f38453f203145c98bc2d2cc21ad0771e9150baf`** (branch
 `work/demo-readiness-2026-11-14`). Identity: `jakh-website-20261115-r14`, folder
 `website-20261115-r14`, manifest `deploy/release/website-r14.json` (152 files, 68 pages,
-138 redirects, route map sha256 `2a081a55…ce9c`).
+138 redirects, route map sha256 `8da3b5c1…05b1`).
 
 ## What changes on jakh.net
 
@@ -37,6 +37,10 @@ Reviewed release commit: **`e8d4c388736736bfac486d7f7b19cb8ce7f8f87c`** (branch
   post, pay or delete, every call audited, can be switched off; leads can try them on the demo).
   AI review on every screen is labelled "In preparation · not yet released". What's new lists
   AI connections on 26 October 2026; the Data migration page mentions MCP drafts.
+- **Owner feedback round** (15 November 2026): closing banners rewritten in plain EN/AR with a
+  readable white heading; the homepage shows the AI and MCP section and six fact tiles (28 pre-made
+  user access rights, 70+ ready-made reports, 4 outside portals, Excel import checked row by row,
+  2 languages, AI connections through MCP).
 - **Retained**: the live R13 main JS/CSS and vendor chunk (with gzip sidecars) in
   `website/public/assets` and `website/deploy/retained-assets.json`.
 
@@ -80,7 +84,7 @@ still signed in to the VM from another release, type `exit` first.
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  JAKH_WEB_REF=e8d4c388736736bfac486d7f7b19cb8ce7f8f87c
+  JAKH_WEB_REF=4f38453f203145c98bc2d2cc21ad0771e9150baf
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
   JAKH_WEB="$HOME/jakh-website-r14-checkout"
   git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14
@@ -110,7 +114,7 @@ You enter the SSH passphrase yourself. If the folder already exists, stop and as
 [ "$(hostname)" = instance-20261015-185136 ] && R="$HOME/.jakh-releases/website-20261115-r14/source/deploy/release/website_release_r14.py" && test -f "$R" && git -C "$HOME/.jakh-releases/website-20261115-r14/source" log --oneline -1 && sudo python3 -B "$R" facts && sudo python3 -B "$R" build
 ```
 
-The first line printed must be `e8d4c38 Website R14: replace the October test-data screenshots…`. `build` makes the new image
+The first line printed must be `4f38453 Website R14: readable plain-language banners…`. `build` makes the new image
 FROM the live website image, runs it without a network and requests every page, the retained
 assets and the headers. Paste the result.
 
