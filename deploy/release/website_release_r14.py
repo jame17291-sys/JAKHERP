@@ -6,7 +6,7 @@ Officer role), leads with UAE contractors, rewords the About page, describes AI 
 and AI review with their actual status on the Platform page, and adds ten EN/AR pages: Portals,
 Data migration (Implementation & Data Centre), Plant & equipment, Quality, HSE & documents, and
 What's new, and introduces user packs on the pricing page (owner decision: up to 10 users at $12,
-25 for $250, 50 for $450, 100 for $800, 250 for $1,500 a month). 68 canonical pages, 138 declared redirects. The October test-data screenshots are
+25 for $250, 100 for $800, 250 for $1,500 a month). 68 canonical pages, 138 declared redirects. The October test-data screenshots are
 replaced by English and Arabic captures from the live demo (15 November 2026).
 See handover/website-value-review-2026-11-15/README.md.
 

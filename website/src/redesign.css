@@ -178,7 +178,7 @@ html[dir=rtl] .fact-tiles strong{text-align:right}
 @media(max-width:640px){.fact-tiles ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.fact-tiles a{padding:14px 12px}.fact-tiles strong{font-size:28px}.ai-section-home{padding:28px 18px;border-radius:10px}}
 /* R14 user packs (owner decision, 15 November 2026) */
 .user-packs{padding-block:55px 10px}
-.pack-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.pack-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
 .pack-grid li{display:flex;flex-direction:column;gap:6px;padding:22px 18px;border:1px solid #d9e4dc;border-radius:12px;background:#fff;box-shadow:0 6px 18px #193b3e0d}
 .pack-grid li.is-current{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset,0 10px 24px #193b3e1a}
 .pack-grid .pack-name{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}

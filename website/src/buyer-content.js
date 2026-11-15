@@ -154,7 +154,7 @@ export const buyerContent = {
         {
           "heading": "Software subscription",
           "paragraphs": [
-            "The software subscription is priced by user packs: up to 10 users at US$12 per user per month; 25 users for US$250, 50 for US$450, 100 for US$800 and 250 for US$1,500 per month. Extra users cost the pack’s per-user rate and the cheaper pack total applies. More than 250 users are priced on request. All JAKH apps are included in every pack.",
+            "The software subscription is priced by user packs: up to 10 users at US$12 per user per month; 25 users for US$250, 100 for US$800 and 250 for US$1,500 per month. Extra users cost the pack’s per-user rate and the cheaper pack total applies. More than 250 users are priced on request. All JAKH apps are included in every pack.",
             "Billing arrangements, taxes, payment terms and any implementation, migration, integration, training or support charges are confirmed in the written commercial agreement before proceeding."
           ]
         },
@@ -363,7 +363,7 @@ export const buyerContent = {
         {
           "heading": "اشتراك البرنامج",
           "paragraphs": [
-            "يُسعّر اشتراك البرنامج بباقات المستخدمين: حتى 10 مستخدمين بسعر 12 دولاراً أمريكياً لكل مستخدم شهريًا؛ و25 مستخدمًا بـ 250 دولارًا، و50 بـ 450، و100 بـ 800، و250 بـ 1,500 دولار شهريًا. يُحتسب المستخدم الإضافي بسعر المستخدم في الباقة ويُطبّق الإجمالي الأقل. ويُسعّر ما يزيد على 250 مستخدمًا عند الطلب. وجميع تطبيقات JAKH مشمولة في كل باقة.",
+            "يُسعّر اشتراك البرنامج بباقات المستخدمين: حتى 10 مستخدمين بسعر 12 دولاراً أمريكياً لكل مستخدم شهريًا؛ و25 مستخدمًا بـ 250 دولارًا، و100 بـ 800، و250 بـ 1,500 دولار شهريًا. يُحتسب المستخدم الإضافي بسعر المستخدم في الباقة ويُطبّق الإجمالي الأقل. ويُسعّر ما يزيد على 250 مستخدمًا عند الطلب. وجميع تطبيقات JAKH مشمولة في كل باقة.",
             "تُحدد ترتيبات الفوترة والضرائب وشروط السداد وأي رسوم للتنفيذ أو الترحيل أو الربط أو التدريب أو الدعم في الاتفاق التجاري المكتوب قبل المتابعة."
           ]
         },
