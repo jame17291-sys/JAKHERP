@@ -1,10 +1,10 @@
 {
   "date": "2026-11-15",
   "candidate": "R37 consultant and supplier portal corrections, pending owner rollout after R35 and R36",
-  "release_commit": "7c41fd50a8546c07fe34e63bdf21e661b549c5dc",
+  "release_commit": "4a2cea09d03ac756a34f158ae9caa7200692e77c",
   "parent": {
     "app": "jakh-demo-r36-live",
-    "source": "cdb9e2e5981384c7accadc0d1da4eb9523b168c4",
+    "source": "283fb20d96e7ca2abe9f812ac0ea535e9bf03b20",
     "release": "jakh-demo-20261115-r36",
     "image_and_receipt_folder": "read from the running R36 container only for the inherited exact comparison with committed state and passed receipt"
   },
@@ -173,5 +173,34 @@
     "Independent security testing and Finance UAT"
   ],
   "publish_check_on_clean_checkout_of_exact_index": true,
-  "status": "on hold: R35 re-cut as b3e8bd03e3bfa35414591414588dafa4b0d7f56b (branch work/r35-compact-build-2026-11-15, not merged); re-target R36, then regenerate R37 before offering the owner command"
+  "status": "prepared on the re-targeted R36 283fb20; run only after R35 (b3e8bd0) and R36 (283fb20) have completed successfully",
+  "branch": "work/r36-r37-compact-2026-11-15",
+  "superseded_release_commit": {
+    "commit": "7c41fd50a8546c07fe34e63bdf21e661b549c5dc",
+    "reason": "pinned the first R36 (cdb9e2e) on the first R35 (3ec454b), whose run stopped at the image build; do not run"
+  },
+  "image_build": {
+    "method": "inherited compact_overlay from R35.configure()",
+    "dockerfile_layer_instructions": 2,
+    "expected_layers": {
+      "r36": 457,
+      "r37": 459
+    },
+    "refuses_result_above": 470
+  },
+  "retarget_checkout": {
+    "publish_check_ok": true,
+    "portable": {
+      "tests": 952,
+      "failures": 0,
+      "errors": 0,
+      "skips": 1
+    },
+    "frontend_suites": {
+      "suites": 21,
+      "failures": 0
+    },
+    "r37_two_layer_build_test": true,
+    "portal_file_bytes_identical_to": "7c41fd5"
+  }
 }

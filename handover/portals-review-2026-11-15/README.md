@@ -7,11 +7,13 @@ subcontractor** portals of `jakh_portal`, in English and Arabic, locally and on 
 **Outcome.** Access isolation, grants, revocation, the supplier and consultant workflows and
 Arabic RTL behave as designed. Six defects were found and fixed in source with native tests
 (portal 20.0.3.0.3) and prepared as the guarded owner-run **R37**, which runs after R35 and R36
-(see "Release"; **on hold until R36 is re-targeted onto the re-cut R35**). **Nothing is deployed.** On the live demo, one View-as persona (Subcontractor)
+(see "Release"; re-targeted onto the re-cut R35 and R36 the same day). **Nothing is deployed.** On the live demo, one View-as persona (Subcontractor)
 and the consultant registers have nothing to show; both need an owner decision, listed below.
 No live data, grant, message or approval was changed.
 
-Release commit: **`7c41fd50a8546c07fe34e63bdf21e661b549c5dc`** (R37, prepared on R36, not deployed).
+Release commit: **`4a2cea09d03ac756a34f158ae9caa7200692e77c`** on branch `work/r36-r37-compact-2026-11-15`
+(R37, prepared on the re-targeted R36 `283fb20`, not deployed). The first R37 commit `7c41fd5`
+is superseded: do not run it.
 
 ## Live demo (read-only, 15 November 2026)
 
@@ -147,18 +149,19 @@ Finance UAT.
 
 ## Release (R37, prepared, not deployed)
 
-**On hold (15 November 2026, later the same day): do not run this R37 command yet.** The
-owner's R35 run from `3ec454b` stopped at the image build (live R34 has 453 image layers, near
-the mount limit); nothing live changed. R35 was re-cut as `b3e8bd03e3bfa35414591414588dafa4b0d7f56b`
-on branch `work/r35-compact-build-2026-11-15`, not yet merged here. R36 accepts only the old R35
-and R37 pins the old R35/R36 updater bytes, so after that branch is merged, R36 must be
-re-targeted first and then R37 regenerated on the new R36 (same seven portal files, same
-version). Until then the guards refuse: R37 cannot adopt an R36 that does not exist.
+**Re-targeted (15 November 2026, later the same day).** The owner's R35 run from `3ec454b`
+stopped at the image build (live R34 has 453 image layers, past the overlay mount limit for a
+per-file build); nothing live changed. R35 was re-cut as `b3e8bd03e3bfa35414591414588dafa4b0d7f56b`
+(two-layer build, branch `work/r35-compact-build-2026-11-15`), R36 was re-targeted onto it as
+`283fb20d96e7ca2abe9f812ac0ea535e9bf03b20`, and R37 is now the same seven portal files (identical
+bytes, same version) on that R36: release commit `4a2cea09d03ac756a34f158ae9caa7200692e77c` on
+branch `work/r36-r37-compact-2026-11-15`. R37 inherits the two-layer build (R36 457 layers,
+R37 459). The earlier `7c41fd5` command accepts only the old R36 and must not be run.
 
 R37 changes only `jakh_portal` controllers, templates, stylesheet, Arabic strings and version
 (`jakh_portal 20.0.3.0.3`) — no models, access rules, migrations, grants or data. It follows the
 R36 pattern exactly: `deploy/release/update_public_portals_review.py` accepts only the exact
-accepted R36 (app `jakh-demo-r36-live`, source `cdb9e2e5981384c7accadc0d1da4eb9523b168c4`,
+accepted R36 (app `jakh-demo-r36-live`, source `283fb20d96e7ca2abe9f812ac0ea535e9bf03b20`,
 release `jakh-demo-20261115-r36`); because it was prepared before R35 and R36 ran, R36's image
 and receipt folder (`public-r36-live-<12 hex>`) are read from the running container only to be
 compared exactly with the committed state and passed receipt. It overlays the seven portal
@@ -166,7 +169,8 @@ files listed in `verification.json` and reuses the R36 recipe (R35..R31 controll
 idempotent demo replay, isolated customer probe, preservation, PDFs, timing, backup/reset
 restores and the R32–R36 checks. New acceptance: the corrected subcontract/inspection templates
 in English and Arabic and the compiled LTR/RTL portal styles. On failure it restores R36. The
-transport `deploy/release/run_public_portals_review.sh` pins all 163 files by SHA-256.
+transport `deploy/release/run_public_portals_review.sh` pins all 164 files by SHA-256 (including
+`deploy/release/compact_overlay.py`).
 
 **Order: R35, then R36, then R37 — one at a time, never concurrently with a cleanup.** R37
 does not include any of the grant or sample-data decisions above; an approved demo grant or
@@ -177,9 +181,9 @@ Owner command (Google Cloud Shell only, after R36 has completed successfully):
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  JAKH_FIX_REF=7c41fd50a8546c07fe34e63bdf21e661b549c5dc
+  JAKH_FIX_REF=4a2cea09d03ac756a34f158ae9caa7200692e77c
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
-  git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14
+  git -C "$JAKH_SOURCE" fetch origin work/r36-r37-compact-2026-11-15
   git -C "$JAKH_SOURCE" show "$JAKH_FIX_REF:deploy/release/run_public_portals_review.sh" | bash -s -- "$JAKH_FIX_REF"
 )
 ```

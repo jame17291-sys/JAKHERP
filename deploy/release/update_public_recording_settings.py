@@ -5,10 +5,15 @@ recording readiness, consent, demo and secret-storage gates remain unchanged.
 Reuse the deployed R34 recipe (R31 controller) and its isolated rehearsal, customer,
 data, PDF, timing, restore and R32-R34 icon/top-bar checks. Prepared on R33 and
 re-targeted to R34 after the owner ran R34 first (15 November 2026).
+
+The first R35 run stopped while building its image (nothing live changed): R34 has
+453 image layers and the per-file build went past the kernel mount limit. R35 now
+builds through compact_overlay, adding two layers instead of thirty-five.
 """
 import json
 import signal
 
+import compact_overlay
 import update_public_app_icons as R34
 
 PARENT_APP='jakh-demo-r34-live'
@@ -68,6 +73,7 @@ def configure():
     U.ENRICH_DEMO,U.ENRICHMENT_HOOK=True,R34.T.S.C.enrich_demo
     if U.select_parent is not M.select_parent or U.TOOL_FILES!=R34.T.S.C.TOOL_FILES:
         raise RuntimeError('Exact inherited R34 parent check and tools required')
+    compact_overlay.install(U)
     U.__doc__=__doc__
 
 

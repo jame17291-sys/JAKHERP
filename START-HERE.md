@@ -34,33 +34,33 @@ not supply the full image or fresh container inspection; exhaustive browser
 acceptance remains incomplete. Read the [completion observation](handover/server-cleanup-2026-11-14/r33-completion-observed.json).
 Do not rerun R33. The next cleanup must use the revised progress/R33-aware tool.
 
-**R35 recording-settings correction is prepared on exact R34, not deployed:** clear
-actual readiness messages, an explicit public-demo recording restriction, readable full
-width/responsive layout, attached checkbox labels and expandable hosting details, in
-English and Arabic (`jakh_meeting 20.0.1.0.2`). Consent/readiness/demo gates are
-unchanged. Release commit `3ec454ba934d1cb8889095a22eba11ec0f92fbf4` (the R33-based
-`9de4148` is superseded and must not run). Read the
-[recording settings handover](handover/recording-settings-r35-2026-11-15/README.md) for
-the owner command and its re-target verification (native jakh_meeting tests and the
-R32-R35 acceptance chain on a synthetic database; Arabic Python strings now load).
-Do not run it concurrently with cleanup. No agent deployment or live acceptance is claimed.
+**Next owner releases, in this order, one at a time — R35, then R36, then R37
+(re-cut 15 November 2026):** the owner's first R35 run (`3ec454b`) stopped at the image
+build before anything live changed: live R34 has 453 image layers and a file-by-file build
+passed the overlay mount limit. All three now build in two layers through
+`deploy/release/compact_overlay.py` (expected layers R35 455, R36 457, R37 459; it refuses
+results above 470, so a flattened base image is needed after about seven more releases).
+Do **not** run `3ec454b`, `9de4148`, `cdb9e2e` or `7c41fd5`.
 
-**R36 read-only Apps page is prepared on R35, not deployed — run R35 first:** the
-hidden `/jakh/apps` page no longer lists paid vendor placeholders or shows vendor
-pricing/store links, marketing descriptions or Activate/Upgrade/Uninstall buttons; Module
-Info and author attribution stay (`jakh_branding 20.0.1.20.0`). Release commit
-`cdb9e2e5981384c7accadc0d1da4eb9523b168c4`; read [the R36 handover](handover/apps-cleanup-r36-2026-11-15/README.md).
-It accepts only exact R35 (source `3ec454b`) and refuses to run on R34.
+- **R35 recording settings** (`jakh_meeting 20.0.1.0.2`): clear readiness messages, explicit
+  public-demo recording restriction, responsive layout, EN/AR. Release commit
+  `b3e8bd03e3bfa35414591414588dafa4b0d7f56b`, branch `work/r35-compact-build-2026-11-15`;
+  owner command in the [recording settings handover](handover/recording-settings-r35-2026-11-15/README.md).
+- **R36 read-only Apps page** (`jakh_branding 20.0.1.20.0`): `/jakh/apps` no longer lists paid
+  vendor placeholders or shows vendor pricing/store links, marketing descriptions or
+  Activate/Upgrade/Uninstall buttons; Module Info and attribution stay. Release commit
+  `283fb20d96e7ca2abe9f812ac0ea535e9bf03b20`, branch `work/r36-r37-compact-2026-11-15`;
+  accepts only R35 `b3e8bd0`. [R36 handover](handover/apps-cleanup-r36-2026-11-15/README.md).
+- **R37 consultant and supplier portal corrections** (`jakh_portal 20.0.3.0.3`): a viewer-level
+  subcontractor contact can no longer submit payment applications, portal tables no longer
+  break words letter by letter on a phone, the subcontract upload states the real file rules,
+  and View-as inspection decisions are marked. Release commit
+  `4a2cea09d03ac756a34f158ae9caa7200692e77c`, same branch; accepts only R36 `283fb20`.
+  [Portals review](handover/portals-review-2026-11-15/README.md), which also lists owner
+  decisions on the View-as Subcontractor grant and empty Consultant registers.
 
-**R37 consultant and supplier portal corrections are prepared on R36, not deployed — ON HOLD:
-R35 was re-cut (`b3e8bd0`, branch `work/r35-compact-build-2026-11-15`); re-target R36, then
-regenerate R37, before running anything after R35:** a viewer-level subcontractor contact can no longer submit payment
-applications, portal tables no longer break words letter by letter on a phone (seen on live in
-Arabic), the subcontract upload states the real file rules with its own error, and inspection
-decisions made in View as are marked (`jakh_portal 20.0.3.0.3`). Release commit
-`7c41fd50a8546c07fe34e63bdf21e661b549c5dc`; read [the portals review](handover/portals-review-2026-11-15/README.md),
-which also lists two owner decisions: the live View-as Subcontractor persona has no project
-grant (empty page) and the live demo has no RFIs, submittals or shared NCRs for the Consultant.
+Never run them concurrently with each other or with a cleanup. No agent deployment or live
+acceptance is claimed.
 
 **Owner-run R34 is live (15 November 2026):** every addon shows a JAKH icon instead of
 Odoo's vendor app artwork in the Apps list, module pages, activity menu and Discuss
@@ -70,7 +70,7 @@ image `sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c`,
 verified, timers active, R33 rollback retained. Read-only live rechecks passed. Read
 [the R34 handover](handover/app-icons-r34-2026-11-15/README.md). Do not rerun R34.
 R33 live rechecks are in [its handover](handover/module-icons-r33-2026-11-15/README.md).
-R35 is now re-targeted to this exact R34 (see above). Never run a release
+R35, R36 and R37 follow this exact R34 (see above). Never run a release
 concurrently with cleanup.
 
 The owner-confirmed R31 rehearsal cleanup removed ten unused local copies and
@@ -92,7 +92,7 @@ soft-deleted versions. R33 recovery/backup additions explain why the final live
 total exceeds the older 9.08 GB projection. Original/historical recovery,
 operational retention and remaining VM artifacts still need dependency review;
 overall storage minimization is not yet certified complete. The recording-settings
-R35 fix is still pending after R34; do not run its old R33-based command.
+R35 fix is still pending after R34; run only `b3e8bd0` (see above).
 
 Standing owner storage requirement: keep cloud storage minimal even with spare
 capacity. Retired rehearsal archives are temporary safety copies, not permanent

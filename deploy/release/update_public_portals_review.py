@@ -9,6 +9,11 @@ separator. R37 overlays jakh_portal 20.0.3.0.3 (controllers, templates, styleshe
 Arabic strings): no model, access rule, migration, grant or data change. The R36 recipe
 (itself the R35..R31 controller) is reused unchanged with all its gates and checks.
 R36 stays the rollback parent.
+
+Re-targeted on 15 November 2026 to the re-cut R36 (283fb20, on the re-cut R35 b3e8bd0):
+the first R35 run stopped at the image build because live R34 has 453 image layers.
+R35.configure() installs compact_overlay, so this release also builds in two layers
+(R36 457, R37 459).
 """
 import json
 import re
@@ -17,7 +22,7 @@ import signal
 import update_public_apps_cleanup as R36
 
 PARENT_APP = 'jakh-demo-r36-live'
-PARENT_SOURCE = 'cdb9e2e5981384c7accadc0d1da4eb9523b168c4'
+PARENT_SOURCE = '283fb20d96e7ca2abe9f812ac0ea535e9bf03b20'
 PARENT_RELEASE = 'jakh-demo-20261115-r36'
 PARENT_DIRECTORY_PATTERN = 'public-r36-live-[0-9a-f]{12}'
 VERSION_CHANGES = {'jakh_portal': '20.0.3.0.3'}

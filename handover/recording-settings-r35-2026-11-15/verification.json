@@ -23,15 +23,79 @@
   "retarget_2026_11_15": {
     "release_commit": "3ec454ba934d1cb8889095a22eba11ec0f92fbf4",
     "superseded_never_run_commit": "9de41486e2c23ba423359612db32468008ef6fa3",
-    "parent": {"app": "jakh-demo-r34-live", "image": "sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c",
-               "source": "1f44955818ba21a70afeee5123b52171a2691c46", "receipt_directory": "public-r34-live-b2878fd6fc45",
-               "release": "jakh-demo-20261115-r34"},
+    "parent": {
+      "app": "jakh-demo-r34-live",
+      "image": "sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c",
+      "source": "1f44955818ba21a70afeee5123b52171a2691c46",
+      "receipt_directory": "public-r34-live-b2878fd6fc45",
+      "release": "jakh-demo-20261115-r34"
+    },
     "transport_files": 159,
     "arabic_python_terms_marked_odoo_python": 24,
-    "clean_checkout_of_exact_index": {"publish_check_ok": true, "portable_tests": 937, "portable_failures": 0, "skips": 1, "frontend_suites": 21},
-    "synthetic_local_target": {"jakh_meeting_upgrade_errors": 0, "native_jakh_meeting_tests": 41, "native_failures": 0,
-                               "acceptance_chain_r32_to_r35": true, "recording_settings": {"en_US": true, "ar_001": true},
-                               "demo_flag_set_only_in_rolled_back_check_transaction": true},
+    "clean_checkout_of_exact_index": {
+      "publish_check_ok": true,
+      "portable_tests": 937,
+      "portable_failures": 0,
+      "skips": 1,
+      "frontend_suites": 21
+    },
+    "synthetic_local_target": {
+      "jakh_meeting_upgrade_errors": 0,
+      "native_jakh_meeting_tests": 41,
+      "native_failures": 0,
+      "acceptance_chain_r32_to_r35": true,
+      "recording_settings": {
+        "en_US": true,
+        "ar_001": true
+      },
+      "demo_flag_set_only_in_rolled_back_check_transaction": true
+    },
+    "hosted_rehearsal_rollout_and_live_browser_acceptance": false
+  },
+  "compact_build_2026_11_15": {
+    "release_commit": "b3e8bd03e3bfa35414591414588dafa4b0d7f56b",
+    "branch": "work/r35-compact-build-2026-11-15",
+    "based_on": "9a8d061 (R35 handover)",
+    "do_not_run": [
+      "3ec454ba934d1cb8889095a22eba11ec0f92fbf4",
+      "9de41486e2c23ba423359612db32468008ef6fa3"
+    ],
+    "first_run": {
+      "commit": "3ec454ba934d1cb8889095a22eba11ec0f92fbf4",
+      "unit": "jakh-recording-settings-20261115T045836",
+      "private_folder": "public-r35-live-2b3391409743",
+      "stopped_phase": "build verified reviewed form/sidebar overlay without downloading or changing services",
+      "public_stop_started": false,
+      "live_after": "jakh-demo-r34-live up (owner read-only check)"
+    },
+    "cause": {
+      "parent_image_layers": 453,
+      "failed_step": "35/36 COPY tools_overlay.py",
+      "lower_layers_in_failed_mount": 486,
+      "mount_options_bytes": 4096,
+      "kernel_mount_options_limit_bytes": 4095,
+      "docker": "29.9.1, containerd overlayfs snapshotter",
+      "kernel": "7.0.0-1017-gcp"
+    },
+    "fix": {
+      "module": "deploy/release/compact_overlay.py",
+      "layers_added_per_release": 2,
+      "expected_r35_layers": 455,
+      "refuse_result_above_layers": 470,
+      "inherited_by": [
+        "R36 update_public_apps_cleanup",
+        "R37 update_public_portals_review (via R36)"
+      ]
+    },
+    "transport_files": 160,
+    "clean_checkout_of_exact_index": {
+      "publish_check_ok": true,
+      "portable_tests": 941,
+      "portable_failures": 0,
+      "skips": 1,
+      "frontend_suites": 21
+    },
+    "docker_build_run_locally": false,
     "hosted_rehearsal_rollout_and_live_browser_acceptance": false
   }
 }

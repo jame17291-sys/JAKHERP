@@ -1,4 +1,4 @@
-# 15 November 2026 — R34 live; R35 recording settings prepared on exact R34
+# 15 November 2026 — R34 live; R35, R36, R37 prepared (two-layer builds)
 
 Owner-run R34 completed from `1f44955818ba21a70afeee5123b52171a2691c46` (JAKH icons
 replace vendor app artwork for every addon): unit `jakh-app-icons-20261114T214902.service`
@@ -8,14 +8,20 @@ image `sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c`,
 rollback retained. Read-only live rechecks passed (Apps list 38/38 JAKH icons, activity
 menu JAKH tiles, live bundle carries the Discuss swap).
 [R34 handover](../handover/app-icons-r34-2026-11-15/README.md). Do not rerun R34.
-R35 (recording settings, jakh_meeting 20.0.1.0.2) is re-targeted to this exact R34 and
-prepared, not deployed: release commit `3ec454ba934d1cb8889095a22eba11ec0f92fbf4`
-(the R33-based `9de4148` must not run). It reuses the R34 recipe and gates.
-[Owner command and evidence](../handover/recording-settings-r35-2026-11-15/README.md).
-R36 (read-only Apps page without vendor promotion, jakh_branding 20.0.1.20.0) is prepared
-on R35, not deployed: release commit `cdb9e2e5981384c7accadc0d1da4eb9523b168c4`; run it
-only after R35 completes. [R36 handover](../handover/apps-cleanup-r36-2026-11-15/README.md).
-Do not overlap it with cleanup or another release.
+Next, in this order and one at a time (never with a cleanup): the first R35 run (`3ec454b`)
+stopped at the image build with nothing live changed, because R34 has 453 image layers and a
+file-by-file build passed the overlay mount limit. All three now build in two layers
+(`deploy/release/compact_overlay.py`; R35 455, R36 457, R37 459 layers; refused above 470).
+- R35 recording settings (`jakh_meeting 20.0.1.0.2`): release commit
+  `b3e8bd03e3bfa35414591414588dafa4b0d7f56b`, branch `work/r35-compact-build-2026-11-15`.
+  [Owner command and evidence](../handover/recording-settings-r35-2026-11-15/README.md).
+- R36 read-only Apps page (`jakh_branding 20.0.1.20.0`): release commit
+  `283fb20d96e7ca2abe9f812ac0ea535e9bf03b20`, branch `work/r36-r37-compact-2026-11-15`, exact R35
+  `b3e8bd0` only. [R36 handover](../handover/apps-cleanup-r36-2026-11-15/README.md).
+- R37 portal corrections (`jakh_portal 20.0.3.0.3`): release commit
+  `4a2cea09d03ac756a34f158ae9caa7200692e77c`, same branch, exact R36 `283fb20` only.
+  [Portals review](../handover/portals-review-2026-11-15/README.md).
+Superseded, never run: `9de4148`, `3ec454b` (R35), `cdb9e2e` (R36), `7c41fd5` (R37).
 
 ## 15 November 2026 — R33 live (module icons and top-bar fit)
 

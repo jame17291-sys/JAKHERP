@@ -9,6 +9,10 @@ those links, descriptions and buttons are removed, and every card keeps Module I
 Module methods are unchanged (Settings and command-line updates still work); author
 attribution stays. The deployed R35 recipe (itself the R34..R31 controller) is reused
 unchanged with all its gates and checks. R35 stays the rollback parent.
+
+Re-targeted on 15 November 2026 to the re-cut R35 (b3e8bd0): the first R35 run stopped
+at the image build because live R34 has 453 image layers. R35.configure() installs
+compact_overlay, so this release also builds in two layers (R35 455, R36 457).
 """
 import json
 import re
@@ -17,7 +21,7 @@ import signal
 import update_public_recording_settings as R35
 
 PARENT_APP = 'jakh-demo-r35-live'
-PARENT_SOURCE = '3ec454ba934d1cb8889095a22eba11ec0f92fbf4'
+PARENT_SOURCE = 'b3e8bd03e3bfa35414591414588dafa4b0d7f56b'
 PARENT_RELEASE = 'jakh-demo-20261115-r35'
 PARENT_DIRECTORY_PATTERN = 'public-r35-live-[0-9a-f]{12}'
 VERSION_CHANGES = {'jakh_branding': '20.0.1.20.0'}

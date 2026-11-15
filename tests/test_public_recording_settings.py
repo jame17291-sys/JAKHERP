@@ -25,7 +25,8 @@ import update_public_recording_settings as r
 r.configure();m=r.R34.T.S.C.D.B.I.M;u=m.U
 print(json.dumps({'parent':m.PARENT_APP,'image':m.PARENT_IMAGE,'source':m.PARENT_SOURCE,'directory':m.PARENT_DIRECTORY,'release':m.PARENT_RELEASE,
 'rollback':u.ROLLBACK_PARENTS,'files':u.FILES,'added':u.ADDED_FILES,'versions':u.VERSIONS,'parent_versions':m.PARENT_VERSIONS,'app':u.APP,
-'enrich':u.ENRICHMENT_HOOK.__module__,'check':u.AFTER_UPGRADE_CHECK,'select':u.select_parent.__module__}))
+'enrich':u.ENRICHMENT_HOOK.__module__,'check':u.AFTER_UPGRADE_CHECK,'select':u.select_parent.__module__,
+'compact':getattr(u.build_overlay,'compact_overlay',False)}))
 """
     return json.loads(subprocess.check_output([sys.executable,'-B','-c',code],cwd=ROOT,text=True))
 
@@ -48,6 +49,7 @@ class RecordingSettingsRelease(unittest.TestCase):
             self.assertIn(term,data['check'])
         self.assertEqual(data['check'].count("print('ERP_REVIEW_JSON:'"),1)
         self.assertEqual(data['select'],'update_public_erp_review','Inherited exact image/state/receipt check')
+        self.assertIs(data['compact'],True,'R34 has 453 image layers: R35 must build in two layers')
         # The runtime delta from live R34 is exactly the overlaid files.
         if R35_SOURCE:
             paths=subprocess.check_output(['git','diff','--name-only',data['source'],R35_SOURCE,'--','addons'],cwd=ROOT,text=True).splitlines()

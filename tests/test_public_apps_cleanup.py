@@ -38,8 +38,32 @@ print(json.dumps({'parent':m.PARENT_APP,'image':m.PARENT_IMAGE,'source':m.PARENT
 'release':m.PARENT_RELEASE,'parent_versions':m.PARENT_VERSIONS,'rollback':u.ROLLBACK_PARENTS,'app':u.APP,'target':u.RELEASE,
 'prefix':u.RELEASE_DIR_PREFIX,'files':u.FILES,'added':u.ADDED_FILES,'tools':u.TOOL_FILES,'versions':u.VERSIONS,
 'enrich':u.ENRICH_DEMO,'hook':u.ENRICHMENT_HOOK.__module__+'.'+u.ENRICHMENT_HOOK.__name__,
-'select':u.select_parent.__module__+'.'+u.select_parent.__name__,'checks':u.AFTER_UPGRADE_CHECK}))"""
+'select':u.select_parent.__module__+'.'+u.select_parent.__name__,'checks':u.AFTER_UPGRADE_CHECK,
+'compact':getattr(u.build_overlay,'compact_overlay',False)}))"""
     return json.loads(subprocess.check_output([sys.executable,'-B','-c',code],cwd=ROOT/'deploy/release',text=True))
+
+
+BUILD = r'''
+import json,shutil,sys
+from pathlib import Path
+sys.path.insert(0,'deploy/release')
+import update_public_apps_cleanup as r
+r.configure()
+U=r.R35.R34.T.S.C.D.B.I.M.U
+work=Path(sys.argv[1])
+U.BASE='sha256:'+'b'*64
+def run(*args,**kwargs):
+    args=tuple(str(a) for a in args)
+    if args[:3]==('docker','image','inspect') and '{{len .RootFS.Layers}}' in args:
+        return str(455 if args[-1]==U.BASE else 457).encode()
+    if args[:3]==('docker','image','inspect'):return ('sha256:'+'a'*64).encode()
+    if args[:2]==('docker','build'):shutil.copytree(args[-1],work/'context')
+    return b''
+U.R.run=run
+release=work/'public-r36-live-0123456789ab';release.mkdir()
+U.build_overlay(Path('.').resolve(),release,'c'*40)
+print(json.dumps({'files':list(U.FILES)}))
+'''
 
 
 class PublicAppsCleanup(unittest.TestCase):
@@ -62,6 +86,23 @@ class PublicAppsCleanup(unittest.TestCase):
             paths=subprocess.check_output(['git','diff','--name-only',r['source'],'--','addons'],cwd=ROOT,text=True).splitlines()
             paths+=subprocess.check_output(['git','ls-files','--others','--exclude-standard','--','addons'],cwd=ROOT,text=True).splitlines()
         self.assertEqual({p for p in paths if '/tests/' not in p},set(release.FILES))
+
+    def test_builds_in_two_layers_like_r35(self):
+        # Live R34 has 453 image layers; a per-file R36 build on R35 (455) would pass the
+        # overlayfs mount limit, so R36 must inherit R35's compact two-layer build.
+        import compact_overlay
+        self.assertIs(configured()['compact'],True)
+        with tempfile.TemporaryDirectory() as directory:
+            work=Path(directory)
+            out=subprocess.check_output([sys.executable,'-B','-c',BUILD,str(work)],cwd=ROOT,text=True)
+            files=json.loads(out.strip().splitlines()[-1])['files']
+            dockerfile=(work/'context/Dockerfile').read_text().splitlines()
+            self.assertEqual(dockerfile[1:],['USER root','COPY . /opt/jakh-overlay-stage/',
+                                             'RUN python -B /opt/jakh-overlay-stage/compact_overlay_steps.py','USER 101:101'])
+            _,steps=compact_overlay.parse((work/'context/Dockerfile.per-file').read_text())
+            self.assertEqual([s for s in steps if s[0]=='copy' and s[2].startswith('/opt/jakh-runtime/')],
+                             [['copy',n,'/opt/jakh-runtime/'+n,101] for n in files])
+            self.assertEqual(files,list(release.FILES))
 
     def test_parent_identity_is_adopted_only_to_compare(self):
         M=release.R35.R34.T.S.C.D.B.I.M
