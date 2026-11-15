@@ -84,6 +84,20 @@ Also observed: the staff UI is English with Arabic content shown `dir="auto"`;
 documents and the portal are bilingual. Staff ticket replies still email a removed
 raiser (the link in it does not sign in, because tokens require an active account).
 
+## User-pack pricing (owner decision, 15 November 2026)
+
+Commit `d870054`: OPS prices new deals, converted enquiries, quotations and customers
+with website R14's user packs (`crm/public/pricing.js`, a port of
+`website/scripts/commercial-offer.mjs`; `crm/tests/pricing.test.mjs` fails if they ever
+disagree for 1–400 users). A pack is recorded as its users at its rate (22 users → Team
+pack, 25 users at $10 = $250). More than 250 users or AED: price entered by hand.
+Quotation lines, subscription invoices, record views and the portal (EN/AR) name the
+pack. Saved prices never change (no migration, no backfill); Settings shows the packs.
+145/145 CRM tests, 51 release Python tests, publish check ok. Schema still 12.
+**Publish website R14 only after this OPS update is live.** Not changed: the
+"Website offer: $10" line in the repository's `CLAUDE.md` (an agent-instruction file,
+left for the owner to update); `AGENTS.md` and `deploy/CRM-RUNBOOK.md` have no price lines.
+
 ## Owner step: deploy the fixes (Google Cloud Shell only)
 
 Run in **Google Cloud Shell** (`jame17291@cloudshell`), not on the VM and not in the
@@ -91,14 +105,14 @@ Claude app. If you are still connected to the VM from another release, `exit` fi
 Do not run it while another release or cleanup is running.
 
 The command is in this folder's [`DEPLOY.md`](DEPLOY.md), pinned to
-`8b8e53967448d3a83f1f832015272c56e890b485` (both commits: `6a3ba6b` fixes and
-`8b8e539` defaults); it uses
+`d8700541b06225de03e9e3928daaf9e5f0732f72` (`6a3ba6b` fixes, `8b8e539` defaults,
+`d870054` user packs); it uses
 `deploy/release/run_ops_update.sh` (same sequence as the 5 Nov update that passed:
 new release folder, `plan`, `update` with checked off-VM backup and offline
 candidate on a copy of it, `status`, `backup`, `restore-test`). The new image tag
-must be **`jakh-crm:88e646f6c53e`**. Still no schema change (12).
+must be **`jakh-crm:5796928e1428`**. Still no schema change (12).
 
 After it finishes, the agent (or anyone) can check signed out that
 `https://ops.jakh.net/` answers `cache-control: no-store, no-transform` and serves
-`app.js?v=D770XKxhOr`. Then sign in once and open a quotation and Settings (Automation
+`app.js?v=nUOekDNmER`. Then sign in once and open a quotation and Settings (Automation
 and the reply-due note describe the new behaviour).
