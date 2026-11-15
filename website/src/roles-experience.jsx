@@ -2,6 +2,7 @@ import { ArrowRightIcon, BriefcaseIcon, CalculatorIcon, ChartLineUpIcon, CloudIc
 import { pageById } from '../scripts/site-routes.mjs';
 import { SOFTWARE_PRICE_USD } from '../scripts/commercial-offer.mjs';
 import { DESIGNATION_PRESET_COUNT, NEXT_RELEASE_LIVE } from './release-status.js';
+import { localizedScreen } from './screens.js';
 
 const url = (locale, key) => pageById(`${locale}.${key}`).path;
 const word = (locale, en, ar) => locale === 'ar' ? ar : en;
@@ -24,23 +25,23 @@ export function TrustStrip({ locale }) {
 
 const shot = (file, width, height) => ({ file, width, height });
 const ROLE_GROUPS = [
-  { id: 'leadership', icon: ChartLineUpIcon, image: shot('product-dashboard.webp', 1600, 856),
+  { id: 'leadership', icon: ChartLineUpIcon, image: shot('product-project-control-20261115.webp', 800, 598),
     titles: ['Construction Director', 'Chief Financial Officer', 'Read-only Auditor'],
     titlesAr: ['مدير الإنشاءات', 'المدير المالي', 'مدقق للاطلاع فقط'],
     heading: ['Leadership and control', 'الإدارة والرقابة'],
     body: ['See every project’s position on one dashboard, then open the records behind any figure. Auditors get read-only access to the same evidence.', 'اطّلع على وضع كل مشروع في لوحة واحدة، ثم افتح السجلات التي تقف وراء أي رقم. يحصل المدققون على صلاحية اطلاع فقط على الأدلة نفسها.'],
     tasks: [['Review budget, commitments, actuals and forecast per project', 'مراجعة الميزانية والالتزامات والتكاليف الفعلية والتوقعات لكل مشروع'], ['Act on the approvals routed to the role', 'اتخاذ القرار في الاعتمادات الموجهة إلى الدور'], ['Export reports to CSV for reconciliation', 'تصدير التقارير بصيغة CSV للمطابقة'], ['Close accounting periods with lock dates, each change recorded with its reason', 'إقفال الفترات المحاسبية بتواريخ الإقفال، مع تسجيل كل تغيير وسببه']] },
-  { id: 'tendering', icon: CalculatorIcon, image: shot('product-estimate.webp', 1336, 1027), workflow: 'tendering-estimating',
+  { id: 'tendering', icon: CalculatorIcon, image: shot('product-estimate-20261115.webp', 800, 624), workflow: 'tendering-estimating',
     titles: ['Tendering Manager', 'Estimator'], titlesAr: ['مدير المناقصات', 'المقدّر'],
     heading: ['Tendering and estimating', 'المناقصات والتقدير'],
     body: ['Price BOQ items from resource rates with the Excel source in view, compare versions and hand the approved study to the project team.', 'سعّر بنود جدول الكميات من أسعار الموارد مع بقاء مصدر Excel ظاهراً، وقارن النسخ، وسلّم الدراسة المعتمدة لفريق المشروع.'],
     tasks: [['Import and review BOQ quantities and units', 'استيراد كميات ووحدات جدول الكميات ومراجعتها'], ['Build rates from materials, labour, plant and subcontract', 'بناء الأسعار من المواد والعمالة والمعدات والمقاولين من الباطن'], ['Lock the approved study for handover', 'قفل الدراسة المعتمدة للتسليم']] },
-  { id: 'commercial', icon: ReceiptIcon, image: shot('product-certificate.webp', 1336, 1027), workflow: 'commercial-certificates-variations',
+  { id: 'commercial', icon: ReceiptIcon, image: shot('product-certificate-20261115.webp', 800, 598), workflow: 'commercial-certificates-variations',
     titles: ['Commercial Manager', 'Quantity Surveyor', 'Subcontract Manager'], titlesAr: ['المدير التجاري', 'مهندس الكميات', 'مدير عقود الباطن'],
     heading: ['Commercial and quantity surveying', 'الشؤون التجارية وحساب الكميات'],
     body: ['Measure work, prepare interim certificates with retention and advance recovery, and follow variations and subcontract valuations to billing.', 'قِس الأعمال، وأعدّ المستخلصات المرحلية مع المحتجزات واسترداد الدفعة المقدمة، وتابع أوامر التغيير وتقييمات مقاولي الباطن حتى الفوترة.'],
     tasks: [['Prepare client and subcontract certificates', 'إعداد مستخلصات العميل ومقاولي الباطن'], ['Register variation orders and their billing state', 'تسجيل أوامر التغيير وحالة فوترتها'], ['Keep certification, invoicing and payment as separate steps', 'إبقاء الاعتماد والفوترة والدفع خطوات منفصلة']] },
-  { id: 'delivery', icon: BriefcaseIcon, image: shot('product-sales-order.webp', 1336, 970), workflow: 'projects-contracts',
+  { id: 'delivery', icon: BriefcaseIcon, image: shot('product-sales-order-20261115.webp', 800, 598), workflow: 'projects-contracts',
     titles: ['Project Manager', 'Planning Engineer', 'Technical Engineer'], titlesAr: ['مدير المشروع', 'مهندس التخطيط', 'المهندس الفني'],
     heading: ['Project delivery', 'تنفيذ المشاريع'],
     body: ['Start from the awarded scope and its cost basis. Release the execution budget, raise requisitions against the WBS and track earned value.', 'ابدأ من النطاق المرسى وأساس تكلفته. أطلق ميزانية التنفيذ، وارفع طلبات الشراء على هيكل تجزئة العمل، وتابع القيمة المكتسبة.'],
@@ -50,12 +51,12 @@ const ROLE_GROUPS = [
     heading: ['Site and quality', 'الموقع والجودة'],
     body: ['Record what happens on site where it happens: daily diaries, material requests and quality records, linked to the project and WBS.', 'سجّل ما يحدث في الموقع في مكانه: اليوميات وطلبات المواد وسجلات الجودة، مرتبطة بالمشروع وهيكل تجزئة العمل.'],
     tasks: [['Daily site diaries', 'يوميات الموقع'], ['Phone entry for site receipts with a photo of the delivery note', 'إدخال استلامات الموقع من الهاتف مع صورة إشعار التسليم', true], ['Snag lists with photos', 'قوائم الملاحظات مع الصور', true], ['Drawing register: current, superseded and issued for construction', 'سجل المخططات: الحالي والملغى والصادر للتنفيذ', true]] },
-  { id: 'supply', icon: PackageIcon, image: shot('product-materials.webp', 1336, 760), workflow: 'procurement-site-operations',
+  { id: 'supply', icon: PackageIcon, image: shot('product-materials-20261115.webp', 800, 598), workflow: 'procurement-site-operations',
     titles: ['Procurement Officer', 'Purchasing Manager', 'Storekeeper', 'Inventory Manager', 'Plant & Equipment Manager', 'Workshop Supervisor', 'Maintenance Technician', 'Fleet Coordinator'], titlesAr: ['مسؤول المشتريات', 'مدير المشتريات', 'أمين المخزن', 'مدير المخزون', 'مدير الآليات والمعدات', 'مشرف الورشة', 'فني صيانة', 'منسق الأسطول'],
     heading: ['Procurement, stores and plant', 'المشتريات والمخازن والآليات'],
     body: ['Follow material from approved demand to purchase order, partial receipt, site issue and return, with every movement allocated to its project.', 'تابع المواد من الطلب المعتمد إلى أمر الشراء والاستلام الجزئي والصرف للموقع والإرجاع، مع تخصيص كل حركة لمشروعها.'],
     tasks: [['Raise and approve requisitions against budget', 'رفع طلبات الشراء واعتمادها مقابل الميزانية'], ['Record receipts, issues and returns', 'تسجيل الاستلامات والصرف والإرجاع'], ['Match supplier bills to linked receipts', 'مطابقة فواتير الموردين مع الاستلامات المرتبطة'], ['Book plant to projects and follow maintenance and vehicles', 'حجز المعدات للمشاريع ومتابعة الصيانة والمركبات'], ['Run the workshop: servicing by hour meter, repairs and the parts issued to them', 'إدارة الورشة: الصيانة حسب عداد الساعات والإصلاحات وقطع الغيار المصروفة لها']] },
-  { id: 'finance', icon: ChartLineUpIcon, image: shot('product-report.webp', 1600, 856), workflow: 'cost-control-finance-reporting',
+  { id: 'finance', icon: ChartLineUpIcon, image: shot('product-portfolio-health-20261115.webp', 800, 598), workflow: 'cost-control-finance-reporting',
     titles: ['Accountant', 'Project Accountant', 'Accounts Payable Clerk', 'Accounts Receivable Clerk'], titlesAr: ['المحاسب', 'محاسب المشروع', 'موظف الحسابات الدائنة', 'موظف الحسابات المدينة'],
     heading: ['Finance and accounts', 'المالية والحسابات'],
     body: ['Post invoices and bills prepared from approved certificates, record payments and reconcile project cost reports to the ledger.', 'رحّل الفواتير المُعدّة من المستخلصات المعتمدة، وسجّل الدفعات، وطابق تقارير تكلفة المشاريع مع الأستاذ العام.'],
@@ -83,7 +84,7 @@ function RoleGroup({ group, locale }) {
       <ul className="role-tasks">{group.tasks.map(([en, arabic, next]) => <li key={en}><span>{ar ? arabic : en}</span>{next && <Soon locale={locale}/>}</li>)}</ul>
       {group.workflow && <a className="text-link" href={url(locale, `workflow.${group.workflow}`)}>{word(locale, 'See the workflow', 'شاهد مسار العمل')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a>}
     </div>
-    {group.image && <figure className="product-figure"><img src={`/assets/${group.image.file}`} width={group.image.width} height={group.image.height} loading="lazy" decoding="async" alt={word(locale, `Actual JAKH screen used by ${group.titles[0]}s, with fictional records`, `شاشة JAKH فعلية يستخدمها ${group.titlesAr[0]}، ببيانات تجريبية`)}/><figcaption><span>{word(locale, 'Illustrative demo data', 'بيانات تجريبية توضيحية')}</span></figcaption></figure>}
+    {group.image && <figure className="product-figure"><img src={`/assets/${(localizedScreen(group.image.file, locale) || group.image).file}`} width={(localizedScreen(group.image.file, locale) || group.image).width} height={(localizedScreen(group.image.file, locale) || group.image).height} loading="lazy" decoding="async" alt={word(locale, `Actual JAKH screen used by ${group.titles[0]}s, with fictional records`, `شاشة JAKH فعلية يستخدمها ${group.titlesAr[0]}، ببيانات تجريبية`)}/><figcaption><span>{word(locale, 'Illustrative demo data', 'بيانات تجريبية توضيحية')}</span></figcaption></figure>}
   </article>;
 }
 

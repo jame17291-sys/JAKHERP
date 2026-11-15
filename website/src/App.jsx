@@ -11,6 +11,7 @@ import { safeArticleLink } from './enquiry-client.mjs';
 import { AboutContent, PricingContent, SoftwarePrice, SubscriptionSummary } from './commercial-experience.jsx';
 import { RolesContent } from './roles-experience.jsx';
 import { RebuiltHome, ProductPreview, Ecosystem, FormInvitation } from './erp-experience.jsx';
+import { localizedScreen } from './screens.js';
 import { AiSection, CAPABILITY_PAGES, CapabilityContent, ChangelogContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
 
 const workflowIds = ['tendering-estimating', 'projects-contracts', 'procurement-site-operations', 'commercial-certificates-variations', 'cost-control-finance-reporting'];
@@ -18,13 +19,14 @@ const workflowIcons = [ClipboardTextIcon, FileTextIcon, ShoppingCartIcon, Clipbo
 const pathFor = (locale, key) => pageById(`${locale}.${key}`).path;
 const demoHref = (locale, workflow) => pathFor(locale, 'demo') + (workflow ? `?workflow=${encodeURIComponent(workflow)}` : '');
 const evidence = {
-  'tendering-estimating': [['product-estimate.webp', 'Reviewed tender study and priced BOQ', 'الدراسة المراجعة وجدول الكميات المسعر'], ['product-sales-order.webp', 'The quotation linked to its estimate and awarded project', 'عرض السعر المرتبط بالدراسة والمشروع الناتج عن الترسية']],
-  'projects-contracts': [['product-sales-order.webp', 'Sales order with estimate, contract, invoice and project links', 'أمر البيع وروابط الدراسة والعقد والفواتير والمشروع'], ['product-dashboard-detail.webp', 'Project cost and progress position', 'موقف تكلفة المشروع والإنجاز']],
-  'procurement-site-operations': [['product-materials.webp', 'Material issue linked to its project and source records', 'صرف المواد المرتبط بالمشروع وسجلات المصدر'], ['product-dashboard-detail.webp', 'Commitments and posted project costs remain separate', 'فصل الالتزامات عن تكاليف المشروع المرحلة']],
-  'commercial-certificates-variations': [['product-certificate.webp', 'Measured client certificate with its linked commercial records', 'مستخلص العميل المقاس وسجلاته التجارية المرتبطة'], ['product-sales-order.webp', 'The original order keeps related contract and invoice links', 'أمر البيع الأصلي يحتفظ بروابط العقد والفواتير']],
-  'cost-control-finance-reporting': [['product-dashboard-detail.webp', 'Budget, forecast, posted cost and progress in context', 'الميزانية والتوقع والتكلفة المرحلة والإنجاز في سياقها'], ['product-report.webp', 'Permission-aware report with explicit currency values', 'تقرير يراعي الصلاحيات ويظهر قيم العملات بوضوح']],
+  'tendering-estimating': [['product-estimate-20261115.webp', 'Approved tender study with its cost, selling amount and margin', 'دراسة المناقصة المعتمدة مع التكلفة ومبلغ البيع والهامش'], ['product-sales-order-20261115.webp', 'The sales order linked to its estimate, contract, invoices and awarded project', 'أمر البيع المرتبط بالدراسة والعقد والفواتير والمشروع المُرسى']],
+  'projects-contracts': [['product-sales-order-20261115.webp', 'Sales order with estimate, contract, invoice and project links', 'أمر البيع وروابط الدراسة والعقد والفواتير والمشروع'], ['product-project-control-20261115.webp', 'Project control: revised budget, commitments, actual cost and certified revenue', 'رقابة المشروع: الميزانية المعدلة والالتزامات والتكلفة الفعلية والإيراد المستخلص']],
+  'procurement-site-operations': [['product-materials-20261115.webp', 'An installed window with its plan, lot or serial number and stock evidence', 'نافذة مركّبة مع خطتها ورقم الدفعة أو الرقم التسلسلي وأدلة المخزون'], ['product-project-control-20261115.webp', 'Commitments and actual project cost kept separate', 'فصل الالتزامات عن التكلفة الفعلية للمشروع']],
+  'commercial-certificates-variations': [['product-certificate-20261115.webp', 'Interim certificate: gross, retention, advance recovery and its invoice', 'المستخلص المرحلي: الإجمالي والمحتجزات واسترداد الدفعة المقدمة وفاتورته'], ['product-sales-order-20261115.webp', 'The original order keeps related contract and invoice links', 'أمر البيع الأصلي يحتفظ بروابط العقد والفواتير']],
+  'cost-control-finance-reporting': [['product-project-control-20261115.webp', 'Budget, commitments, actual cost and certified revenue in context', 'الميزانية والالتزامات والتكلفة الفعلية والإيراد المستخلص في سياقها'], ['product-portfolio-health-20261115.webp', 'Portfolio health: budget, actual cost, forecast and margin warnings by project', 'صحة المحفظة: الميزانية والتكلفة الفعلية والتوقعات وتنبيهات الهامش لكل مشروع']],
 };
-const imageDimensions = { 'product-portfolio-20261104.webp':[1280,720], 'product-portfolio-ar-20261104.webp':[1280,720], 'product-plant-20261104.webp':[1280,720], 'product-documentation-20261104.webp':[1280,720], 'product-dashboard.webp': [1600, 856], 'product-dashboard-ar.webp': [1600, 856], 'product-dashboard-detail.webp': [1600, 673], 'product-sales-order.webp': [1336, 970], 'product-designer.webp': [1600, 894], 'product-report.webp': [1600, 856], 'product-estimate.webp': [1336, 1027], 'product-materials.webp': [1336, 760], 'product-certificate.webp': [1336, 1027] };
+// Screenshots captured on 15 November 2026 are sized in src/screens.js; these are the November 4 captures.
+const imageDimensions = { 'product-portfolio-20261104.webp':[1280,720], 'product-portfolio-ar-20261104.webp':[1280,720], 'product-plant-20261104.webp':[1280,720], 'product-documentation-20261104.webp':[1280,720] };
 
 
 function Arrow({ size = 18 }) { return <ArrowRightIcon className="direction-arrow" size={size} aria-hidden="true"/>; }
@@ -68,8 +70,9 @@ function WorkflowLinks({ locale, compact = false }) {
   })}</div>;
 }
 
-function ProductFigure({ file, label, locale, className = '', fullSize = true, eager = false }) {
-  const dimensions = imageDimensions[file] || [1600, 1000], t = copy[locale];
+function ProductFigure({ file: requested, label, locale, className = '', fullSize = true, eager = false }) {
+  const screen = localizedScreen(requested, locale), file = screen ? screen.file : requested;
+  const dimensions = screen ? [screen.width, screen.height] : imageDimensions[requested] || [1600, 1000], t = copy[locale];
   return <figure className={`product-figure ${className}`}><img src={`/assets/${file}`} width={dimensions[0]} height={dimensions[1]} loading={eager ? 'eager' : 'lazy'} decoding="async" alt={label}/><figcaption><span>{t.demoData}</span>{fullSize && <a href={`/assets/${file}`} target="_blank" rel="noopener noreferrer">{t.viewFull}<ArrowUpRightIcon size={13}/></a>}</figcaption></figure>;
 }
 
@@ -122,7 +125,7 @@ function PlatformPage({ page, t }) {
     </PageIntro>
     <section className="container platform-screenshot"><ProductFigure file={locale === 'ar' ? 'product-portfolio-ar-20261104.webp' : 'product-portfolio-20261104.webp'} label={locale === 'ar' ? 'لوحة المشروع التجريبي تعرض الميزانية والتكاليف المرحلة والتكلفة النهائية المتوقعة' : 'Fictional project dashboard showing the budget, posted costs and forecast final cost'} locale={locale} eager/></section>
     <Ecosystem locale={locale}/><ProductPreview locale={locale}/><PlatformModules locale={locale} Figure={ProductFigure}/>
-    <section className="tools-section"><div className="container tools-inner"><div><p className="eyebrow">{locale === 'ar' ? 'النماذج والتقارير والمتابعة' : 'FORMS, REPORTS AND FOLLOW-UP'}</p><h2>{t.toolsTitle}</h2><p>{t.toolsText}</p><ul className="tools-examples">{t.toolsItems.map(item => <li key={item}>{item}</li>)}</ul><p className="example-note">{t.toolsNote}</p></div><ProductFigure file="product-designer.webp" label={locale === 'ar' ? 'سحب حقل إضافي إلى مسودة نموذج في مصمم JAKH' : 'Dragging an additional field into a draft form in JAKH Designer'} locale={locale}/></div></section>
+    <section className="tools-section"><div className="container tools-inner"><div><p className="eyebrow">{locale === 'ar' ? 'النماذج والتقارير والمتابعة' : 'FORMS, REPORTS AND FOLLOW-UP'}</p><h2>{t.toolsTitle}</h2><p>{t.toolsText}</p><ul className="tools-examples">{t.toolsItems.map(item => <li key={item}>{item}</li>)}</ul><p className="example-note">{t.toolsNote}</p></div><ProductFigure file="product-report-builder-20261115.webp" label={locale === 'ar' ? 'اختيار أعمدة التقرير وعوامل التصفية في منشئ التقارير في JAKH' : 'Choosing report columns and filters in the JAKH Report Builder'} locale={locale}/></div></section>
     <AiSection locale={locale}/>
     <section className="container language-section"><GlobeIcon size={38}/><div><h2>{t.languagesTitle}</h2><p>{t.languagesText}</p><TextLink href={alternateFor(page).path}>{locale === 'ar' ? 'Explore this page in English' : 'استكشف هذه الصفحة بالعربية'}</TextLink></div></section>
     <Cta locale={locale} pageKey="platform"/>

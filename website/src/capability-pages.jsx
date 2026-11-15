@@ -53,7 +53,7 @@ export const CAPABILITY_PAGES = {
     label: ['IMPLEMENTATION & DATA CENTRE', 'مركز التهيئة والبيانات'],
     title: ['Move from Excel without retyping.', 'انتقل من Excel دون إعادة الإدخال.'],
     intro: ['The Implementation & Data Centre brings your existing spreadsheets into JAKH through one controlled path: download the workbook, fill it in, check every row, review and import. Ordinary data entry stays available.', 'ينقل مركز التهيئة والبيانات جداولك الحالية إلى JAKH عبر مسار واحد مضبوط: نزّل المصنف، واملأه، وتحقق من كل صف، وراجع، ثم استورد. ويبقى الإدخال العادي متاحاً.'],
-    figure: { file: 'product-data-centre-20261115.webp', width: 852, height: 532, arFile: 'product-data-centre-ar-20261115.webp', arWidth: 1440, arHeight: 900, alt: ['Implementation & Data Centre library with workbooks by area, using fictional records', 'مكتبة مركز التهيئة والبيانات مع المصنفات حسب المجال، ببيانات توضيحية'] },
+    figure: { file: 'product-data-centre-20261115.webp', width: 800, height: 598, arFile: 'product-data-centre-ar-20261115.webp', arWidth: 800, arHeight: 598, alt: ['Implementation & Data Centre library with workbooks by area, using fictional records', 'مكتبة مركز التهيئة والبيانات مع المصنفات حسب المجال، ببيانات توضيحية'] },
     steps: [
       [['Choose the dataset', 'اختر مجموعة البيانات'], ['Pick an area and dataset from the library. What you see follows your permissions.', 'اختر المجال ومجموعة البيانات من المكتبة، ويتبع ما تراه صلاحياتك.']],
       [['Download the workbook', 'نزّل المصنف'], ['Each workbook is bilingual. Its guide explains the headings, keys and the records it depends on.', 'كل مصنف ثنائي اللغة، ويشرح دليله العناوين والمفاتيح والسجلات التي يعتمد عليها.']],
@@ -110,6 +110,7 @@ export const CAPABILITY_PAGES = {
         ['Records stay linked for later questions and claims.', 'تبقى السجلات مترابطة لأي استفسارات أو مطالبات لاحقة.'],
       ] },
     ],
+    figure: { file: 'product-quality-20261115.webp', width: 800, height: 598, arFile: 'product-quality-ar-20261115.webp', arWidth: 800, arHeight: 598, alt: ['Quality & HSE actions: inspections, NCRs and risk assessments by project, using fictional records', 'إجراءات الجودة والسلامة: الفحوصات وتقارير عدم المطابقة وتقييمات المخاطر حسب المشروع، ببيانات توضيحية'] },
     related: [['portals', 'Portals', 'البوابات'], ['workflow.procurement-site-operations', 'Procurement & site', 'المشتريات والموقع'], ['workflow.projects-contracts', 'Projects & contracts', 'المشاريع والعقود']],
     demo: 'projects-contracts',
   },

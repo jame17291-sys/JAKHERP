@@ -21,7 +21,7 @@ export const platformLabels = {
 export const platformModules = [
   {
     "workflowId": "tendering-estimating",
-    "file": "product-estimate.webp",
+    "file": "product-estimate-20261115.webp",
     "en": {
       "eyebrow": "TENDERING & BOQ ESTIMATING",
       "title": "Keep the reasoning behind every BOQ rate.",
@@ -53,7 +53,7 @@ export const platformModules = [
   },
   {
     "workflowId": "projects-contracts",
-    "file": "product-sales-order.webp",
+    "file": "product-sales-order-20261115.webp",
     "en": {
       "eyebrow": "PROJECTS & BUDGET HANDOVER",
       "title": "Give the project team a usable execution budget.",
@@ -85,7 +85,7 @@ export const platformModules = [
   },
   {
     "workflowId": "procurement-site-operations",
-    "file": "product-materials.webp",
+    "file": "product-materials-20261115.webp",
     "en": {
       "eyebrow": "PROCUREMENT & SITE MATERIALS",
       "title": "See what was ordered, received, issued and returned.",
@@ -117,7 +117,7 @@ export const platformModules = [
   },
   {
     "workflowId": "commercial-certificates-variations",
-    "file": "product-certificate.webp",
+    "file": "product-certificate-20261115.webp",
     "en": {
       "eyebrow": "CERTIFICATES, VARIATIONS & SUBCONTRACTS",
       "title": "Follow measured work through billing and settlement.",
@@ -149,7 +149,7 @@ export const platformModules = [
   },
   {
     "workflowId": "cost-control-finance-reporting",
-    "file": "product-dashboard-detail.webp",
+    "file": "product-project-control-20261115.webp",
     "en": {
       "eyebrow": "COST CONTROL & REPORTING",
       "title": "See the expected final cost behind today’s figures.",

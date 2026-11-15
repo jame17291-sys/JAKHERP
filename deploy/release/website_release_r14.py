@@ -5,8 +5,8 @@ R14 (15 November 2026) removes two overstated claims (the unqualified AI review 
 Officer role), leads with UAE contractors, rewords the About page, describes AI connections (MCP)
 and AI review with their actual status on the Platform page, and adds ten EN/AR pages: Portals,
 Data migration (Implementation & Data Centre), Plant & equipment, Quality, HSE & documents, and
-What's new. 68 canonical pages, 138 declared redirects. The October workflow screenshots remain
-until the owner can sign in for new captures.
+What's new. 68 canonical pages, 138 declared redirects. The October test-data screenshots are
+replaced by English and Arabic captures from the live demo (15 November 2026).
 See handover/website-value-review-2026-11-15/README.md.
 
 This assigns a fresh identity; it never reuses the R12 or R13 manifests or receipts. The
@@ -42,6 +42,9 @@ EXPECT_TEXT = {
     '/en/plant-equipment/': 'Straight-line depreciation by month',
     '/ar/plant-equipment/': 'قراءات عداد الساعات',
     '/en/about/?r14=today': 'We are choosing our first contracting teams.',
+    # Fresh screenshots from the live demo (15 November 2026), with Arabic twins on Arabic pages.
+    '/en/solutions/tendering-estimating/': 'product-estimate-20261115.webp',
+    '/ar/solutions/tendering-estimating/': 'product-estimate-ar-20261115.webp',
 }
 EXPECT_ABSENT = {
     '/en/pricing/': '$7 USD',
@@ -53,6 +56,8 @@ EXPECT_ABSENT = {
     '/en/roles/?r14=payroll': 'Payroll Officer',
     '/ar/roles/?r14=payroll': 'مسؤول الرواتب',
     '/en/about/': 'We are working with our first contracting teams.',
+    '/en/solutions/commercial-certificates-variations/': 'product-certificate.webp',
+    '/ar/solutions/commercial-certificates-variations/': 'product-certificate.webp',
 }
 
 
