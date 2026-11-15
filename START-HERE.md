@@ -45,6 +45,15 @@ Info and author attribution stay (`jakh_branding 20.0.1.20.0`). Release commit
 `cdb9e2e5981384c7accadc0d1da4eb9523b168c4`; read [the R36 handover](handover/apps-cleanup-r36-2026-11-15/README.md).
 It accepts only exact R35 (source `3ec454b`) and refuses to run on R34.
 
+**R37 consultant and supplier portal corrections are prepared on R36, not deployed — run
+R35, then R36, then R37:** a viewer-level subcontractor contact can no longer submit payment
+applications, portal tables no longer break words letter by letter on a phone (seen on live in
+Arabic), the subcontract upload states the real file rules with its own error, and inspection
+decisions made in View as are marked (`jakh_portal 20.0.3.0.3`). Release commit
+`7c41fd50a8546c07fe34e63bdf21e661b549c5dc`; read [the portals review](handover/portals-review-2026-11-15/README.md),
+which also lists two owner decisions: the live View-as Subcontractor persona has no project
+grant (empty page) and the live demo has no RFIs, submittals or shared NCRs for the Consultant.
+
 **Owner-run R34 is live (15 November 2026):** every addon shows a JAKH icon instead of
 Odoo's vendor app artwork in the Apps list, module pages, activity menu and Discuss
 notifications (`jakh_branding 20.0.1.19.0`). Source `1f44955818ba21a70afeee5123b52171a2691c46`,

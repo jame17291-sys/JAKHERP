@@ -1,0 +1,176 @@
+{
+  "date": "2026-11-15",
+  "candidate": "R37 consultant and supplier portal corrections, pending owner rollout after R35 and R36",
+  "release_commit": "7c41fd50a8546c07fe34e63bdf21e661b549c5dc",
+  "parent": {
+    "app": "jakh-demo-r36-live",
+    "source": "cdb9e2e5981384c7accadc0d1da4eb9523b168c4",
+    "release": "jakh-demo-20261115-r36",
+    "image_and_receipt_folder": "read from the running R36 container only for the inherited exact comparison with committed state and passed receipt"
+  },
+  "overlay": {
+    "changed_files": [
+      "addons/jakh_portal/__manifest__.py",
+      "addons/jakh_portal/controllers/portal.py",
+      "addons/jakh_portal/controllers/supplier.py",
+      "addons/jakh_portal/i18n/ar.po",
+      "addons/jakh_portal/static/src/portal.scss",
+      "addons/jakh_portal/views/portal_templates.xml",
+      "addons/jakh_portal/views/supplier_templates.xml"
+    ],
+    "new_files": [],
+    "version_changes": {
+      "jakh_portal": "20.0.3.0.3"
+    },
+    "runtime_source_sha256": {
+      "addons/jakh_portal/__manifest__.py": "7c79a33bf6ccb95a515ba05768a5a4f1badecd7c5538d5d495951e766147bcab",
+      "addons/jakh_portal/controllers/portal.py": "8a8612269f53b94ef951fe67620f5ac94e2f08315cb02a705c351b98de5d5709",
+      "addons/jakh_portal/controllers/supplier.py": "674e832a46f4a4747fba0c823d249e47cb97df81c094d866a8c13d014b2d2c72",
+      "addons/jakh_portal/i18n/ar.po": "df183632cb6feed245751d31c7a0c2934f0e3de5a883a292aba6ccdf32daddd5",
+      "addons/jakh_portal/static/src/portal.scss": "922f4c36cbe6fb9d44514b0817788c6679190aec68b0bd90f45d0c2795e25eb1",
+      "addons/jakh_portal/views/portal_templates.xml": "7b046784b9d3c0a91e3a95ca66a80fe1cdd3d87cf643a9477d8f9408895b685b",
+      "addons/jakh_portal/views/supplier_templates.xml": "cb2cefe4fe13dbf80e14f738d3d72f9cec0e68b26dba96a7b0ce2668f5e5e1ab"
+    }
+  },
+  "defects_fixed": [
+    "viewer-level Subcontractor contact could submit payment applications",
+    "subcontract upload advertised .xlsx and 5 files; refused file showed the quantity error",
+    "portal tables broke words into one letter per line at phone width (EN/AR)",
+    "consultant inspection decision in View as not marked recorded_in_view_as",
+    "dangling separator on inspections without a location",
+    "supplier order page recomputed invoice scope per bill; subcontract empty state and date format"
+  ],
+  "native_new_synthetic_targets": {
+    "baseline_unchanged_code_jakh_portal": {
+      "tests": 58,
+      "failures": 0,
+      "errors": 0
+    },
+    "fixed_jakh_portal": {
+      "tests": 61,
+      "failures": 0,
+      "errors": 0
+    },
+    "new_tests_failed_on_unfixed_code": [
+      "test_viewer_subcontractor_reads_but_cannot_apply_and_file_errors_are_explained",
+      "test_view_as_inspection_decision_is_marked_in_the_audit"
+    ],
+    "all_jakh_13_addons": {
+      "tests": 956,
+      "failures": 0,
+      "errors": 0,
+      "addons_loaded": 13,
+      "test_packages_started": 13,
+      "checker": "scripts/check_native_test_log.py ok"
+    }
+  },
+  "portable": {
+    "tests": 950,
+    "failures": 0,
+    "errors": 0,
+    "skips": 1,
+    "actual_native_rtl_compiler": true,
+    "release_tests_at_committed_release": [
+      "test_public_portals_review",
+      "test_public_apps_cleanup",
+      "test_public_form_navigation_update",
+      "test_public_combined_product",
+      "test_demo_readiness_candidate"
+    ]
+  },
+  "frontend_suites": {
+    "suites": 21,
+    "failures": 0
+  },
+  "r37_acceptance_check_on_corrected_synthetic_copy": {
+    "passed": true,
+    "portal_views": [
+      "en_US",
+      "ar_001"
+    ],
+    "portal_styles": [
+      "ltr",
+      "rtl"
+    ]
+  },
+  "local_browser_synthetic": {
+    "real_portal_group_signins": true,
+    "languages": [
+      "en_US",
+      "ar_001"
+    ],
+    "widths_px": [
+      375,
+      "desktop"
+    ],
+    "supplier": [
+      "only granted project orders listed",
+      "other project / foreign company / inspection / RFI / subcontract 404",
+      "rejected quote reply visible and not re-offered after correction",
+      "posted bill Paid, $0 outstanding",
+      "remittance PDF downloads"
+    ],
+    "engineer": [
+      "My court 2 RFIs, 1 submittal, 1 NCR (EN/AR)",
+      "RFI answered -> ball in court Contractor",
+      "code B refused without comments, recorded with comments",
+      "supplier and other-project pages refused"
+    ],
+    "inspection_engineer": [
+      "conditional decision with comment and PDF recorded once",
+      "RTL at 375 px without horizontal overflow"
+    ],
+    "subcontractor": [
+      "viewer sees read-only note and no form",
+      "reviewer sees the form",
+      "Arabic refused-file message"
+    ]
+  },
+  "live_read_only": {
+    "url": "https://demo.jakh.net",
+    "release": "R34",
+    "jakh_portal": "20.0.3.0.2",
+    "anonymous_portal_routes_redirect_to_signin": true,
+    "web_content_without_token": 404,
+    "external_portal_users": 4,
+    "external_users_all_view_as_personas": true,
+    "live_memberships": 3,
+    "subcontractor_persona_grant": false,
+    "rfis": 0,
+    "submittals": 0,
+    "ncrs": 18,
+    "ncrs_shared_with_parties": 0,
+    "view_as_used": true,
+    "changes_made": false,
+    "view_as_personas": [
+      "portal.supplier",
+      "portal.consultant"
+    ],
+    "view_as_approval": "owner approval relayed by the coordinating session; read-only page checks, returned to Administrator each time",
+    "view_as_audit_events": 4,
+    "supplier_persona_orders_listed": [
+      "P00058",
+      "P00057"
+    ],
+    "supplier_persona_other_project_orders": 404,
+    "supplier_phone_width_ar_letter_per_line": true,
+    "consultant_persona_court": {
+      "rfis": 0,
+      "submittals": 0,
+      "ncrs": 0,
+      "inspections": 1
+    },
+    "consultant_persona_other_project": 404,
+    "consultant_ar_375px_overflow": false,
+    "subcontractor_persona_opened": false
+  },
+  "deployed": false,
+  "live_services_changed": false,
+  "grants_changed": false,
+  "not_run": [
+    "Hosted rehearsal, rollout and receipt (needs R35 and R36 first)",
+    "Live Subcontractor persona page",
+    "Independent security testing and Finance UAT"
+  ],
+  "publish_check_on_clean_checkout_of_exact_index": true
+}
