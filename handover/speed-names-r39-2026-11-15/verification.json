@@ -1,0 +1,192 @@
+{
+ "date": "2026-11-15",
+ "status": "prepared, not deployed; nothing changed on the live demo",
+ "release": {
+  "name": "R39",
+  "commit": "14d71b0bb8989cf263cb27b2e0ad02b02517c32a",
+  "branch": "work/r39-speed-names-2026-11-15",
+  "merged_into": "work/demo-readiness-2026-11-14",
+  "app": "jakh-demo-r39-live",
+  "release_name": "jakh-demo-20261115-r39",
+  "receipt_prefix": "public-r39-live-",
+  "service_unit": "jakh-speed-names-<UTC>",
+  "updater": "deploy/release/update_public_speed_names.py",
+  "transport": "deploy/release/run_public_speed_names.sh",
+  "transport_files_pinned": 184
+ },
+ "parent": {
+  "release": "R38",
+  "commit": "37d2e7b520b16fbd819258d19304c846a02e683b",
+  "app": "jakh-demo-r38-live",
+  "release_name": "jakh-demo-20261115-r38",
+  "image": "sha256:e928ad9f2857c8296ddbf58215a64288055632b61823e4f47b726646675b1591",
+  "image_observed": "handover/pdf-service-zombies-2026-11-15/live-result-summary.json (helper run 14:34 UTC)",
+  "receipt_folder": "public-r38-live-69bfccb5b8a1",
+  "rollback_parent": true
+ },
+ "contents": {
+  "speed_review": {
+   "source": "3838e10",
+   "cherry_picked_as": "d5ae9c4",
+   "versions": {
+    "jakh_core": "20.0.2.30.3",
+    "jakh_designer": "20.0.1.2.1",
+    "jakh_operations": "20.0.6.25.1"
+   }
+  },
+  "ai_arabic_labels": {
+   "source": "05de186913af8a9f6c65fddbc856edac2e8fb6dd",
+   "cherry_picked_as": "4d8648d",
+   "versions": {
+    "jakh_ai": "20.0.1.4.2"
+   }
+  },
+  "pdf_service_code": {
+   "source": "478a8a6 + a9fcf59",
+   "cherry_picked_as": "0a380f0 + 8fc5641",
+   "runtime_files": [
+    "addons/jakh_operations/pdf_service.py",
+    "addons/jakh_operations/pdf_browser.py"
+   ],
+   "pdf_container": "unchanged by R39; owner reruns run_pdf_service_init.sh (a9fcf59) after R39"
+  },
+  "demo_company_names": {
+   "tool": "scripts/demo_company_names.py",
+   "renames": [
+    [
+     "sales_demo",
+     "JAKH Contracting LLC",
+     "Sandstone Contracting LLC"
+    ],
+    [
+     "main_company",
+     "My Company",
+     "Sandstone Fit-Out LLC"
+    ]
+   ],
+   "record": "ir.config_parameter jakh.sales_demo.company_names",
+   "facts": "new app facts.json company_name follows the approved rename only"
+  }
+ },
+ "runtime_files": [
+  "addons/jakh_ai/__manifest__.py",
+  "addons/jakh_ai/i18n/ar.po",
+  "addons/jakh_ai/lib/checks.py",
+  "addons/jakh_ai/lib/provider.py",
+  "addons/jakh_ai/models/collect.py",
+  "addons/jakh_ai/models/review.py",
+  "addons/jakh_core/__manifest__.py",
+  "addons/jakh_core/models/dashboard.py",
+  "addons/jakh_core/models/report_catalogue.py",
+  "addons/jakh_core/static/src/home.scss",
+  "addons/jakh_designer/__manifest__.py",
+  "addons/jakh_designer/models/designer.py",
+  "addons/jakh_operations/__manifest__.py",
+  "addons/jakh_operations/models/role_centre.py",
+  "addons/jakh_operations/pdf_browser.py",
+  "addons/jakh_operations/pdf_service.py",
+  "addons/jakh_operations/static/src/project_workspace.scss"
+ ],
+ "version_changes": {
+  "jakh_ai": "20.0.1.4.2",
+  "jakh_core": "20.0.2.30.3",
+  "jakh_designer": "20.0.1.2.1",
+  "jakh_operations": "20.0.6.25.1"
+ },
+ "image_layers": {
+  "parent": 461,
+  "expected": 463,
+  "refused_above": 470
+ },
+ "sha256_at_release_commit": {
+  "deploy/release/update_public_speed_names.py": "78617f13f8699b8a092dbdc51e189bb224d350d8535c142bd07273f3ac507784",
+  "deploy/release/run_public_speed_names.sh": "6f5a7b38fb783de3687604d2d9e9bc6b6ec9e9439686f525014df6f980b2740e",
+  "scripts/demo_company_names.py": "81c7bd3161597caf0abf715f8160f98a2a9228b928cecd3c78214afdce101fe0",
+  "scripts/seed_sales_demo.py": "f0dc6ce9327b6580897253452b2ac02639ca707706d61b44f777a2684717fbd8",
+  "scripts/seed_sales_demo_plant.py": "639d757b199091dfa66963f0c0fa817743c7eaf6b41f33afd4dba2eb18889740",
+  "deploy/release/pdf_service_init.py": "ee3753ac127084535691377447c1e5d29a13364e818799274af254955566efcb",
+  "deploy/release/run_pdf_service_init.sh": "3163288c98c48a8981062cedb90a84ff282635237610f685ae3503bdc537f336",
+  "deploy/release/release.py": "73bfe053a83f60afa2b28b8104cc3eb487114a7281110d3424b58bbc9d95519e"
+ },
+ "tests": {
+  "native": {
+   "target": "new synthetic cluster, temporary worktree JAKH-ERP/wt-r39, PostgreSQL port 18761, full 160-module runtime, database jakh_staging_a",
+   "command": "native_staging.py test --customer a --modules jakh_core,jakh_designer,jakh_operations,jakh_ai",
+   "started_test_packages": 13,
+   "tests": 962,
+   "failures": 0,
+   "errors": 0,
+   "skip_notices": 0
+  },
+  "names_tool_native": {
+   "database": "same synthetic database after the tests",
+   "result": "passed",
+   "checked": [
+    "dry run rolls back",
+    "both companies and their contacts renamed",
+    "en_US and ar_001 footers renamed separately",
+    "company details renamed",
+    "invoice display name followed",
+    "other company and look-alike contact unchanged",
+    "manifest label",
+    "record written",
+    "verify passed",
+    "replay changes nothing",
+    "hand rename without record accepted and recorded",
+    "'Sandstone Interiors LLC' refused",
+    "'JAKH Demo Contracting LLC' refused",
+    "superuser refused",
+    "nightly reset account export/apply keeps names"
+   ],
+   "reported_not_changed": {
+    "contacts_named_old": 1,
+    "warehouses_named_old": 1
+   },
+   "first_run_finding": "ORM write of a translated header in one language replaced the other language; the comparison refused; fixed by updating stored translations together"
+  },
+  "acceptance_snippet_native": {
+   "reports_hub_entries": 78,
+   "reports_hub_queries": 25,
+   "ai_arabic_labels": 88,
+   "pdf_service_reaps_orphans": true
+  },
+  "portable": {
+   "tree": "14d71b0bb8989cf263cb27b2e0ad02b02517c32a",
+   "ok": 1015,
+   "skipped": 2,
+   "skips": [
+    "Linux-only PID 1 reaper test",
+    "website R13 build test"
+   ]
+  },
+  "release_tests_after_commit": {
+   "test_public_*.py": 149,
+   "test_pdf_service_init.py": "OK (13, new R38 -> R39 image-change test)",
+   "test_demo_company_names.py": "OK (4)"
+  },
+  "frontend": {
+   "suites": 21,
+   "passed": 21
+  }
+ },
+ "owner_steps": [
+  "Cloud Shell: read-only check",
+  "Cloud Shell: R39 run (close demo tabs; not 21:50-22:40 UTC)",
+  "Cloud Shell: PDF helper plan, then run (a9fcf59)",
+  "Cloud Shell: read-only checks"
+ ],
+ "disk": {
+  "guard": "3 GiB free at start (inherited)",
+  "free_at_16_01_utc": "4.4 GB",
+  "estimate": "about 2-2.5 GB used during the run, about 1 GB retained (cloud inventory sizes, not a VM measurement)",
+  "if_short": "retire public-r38-live-4baba456fd38 and public-r38-live-1c1f1c183299 first (archive-first, separate step)"
+ },
+ "live_risk_reported": "A hand rename of the company pinned in the running app facts makes the startup guard refuse: nightly reset and restarts refuse, R39 refuses before changing anything. Reported to the coordinating session at about 17:20 UTC.",
+ "not_claimed": [
+  "no hosted rehearsal or live run",
+  "no browser check of R39",
+  "speed figures are local query counts, not page-load or capacity",
+  "VM disk need is an estimate",
+  "the live facts company id/name was not observed by this session"
+ ]
+}

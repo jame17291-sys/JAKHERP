@@ -1,3 +1,18 @@
+# 15 November 2026 — R39 prepared (not deployed)
+
+Release commit `14d71b0bb8989cf263cb27b2e0ad02b02517c32a` (branch `work/r39-speed-names-2026-11-15`,
+merged into `work/demo-readiness-2026-11-14`), chained on the exact live R38 (`37d2e7b`, app
+`jakh-demo-r38-live`, image `sha256:e928ad9f2857c8296ddbf58215a64288055632b61823e4f47b726646675b1591`,
+receipt `public-r38-live-69bfccb5b8a1`). Overlays 17 runtime files: speed review `3838e10`
+(`jakh_core 20.0.2.30.3`, `jakh_designer 20.0.1.2.1`, `jakh_operations 20.0.6.25.1`), AI review Arabic
+labels `05de186` (`jakh_ai 20.0.1.4.2`) and the PDF service code from `478a8a6`. Demo phase: the
+permanent demo company names (Sandstone Contracting LLC, Sandstone Fit-Out LLC) through
+`scripts/demo_company_names.py`, and the new app's facts name the renamed legal entity. Owner command
+`run_public_speed_names.sh` (unit `jakh-speed-names-<UTC>`, app `jakh-demo-r39-live`), then
+`run_pdf_service_init.sh` (`a9fcf59`) to move `jakh-pdf-r19` onto the R39 image. Local synthetic only:
+native 962 tests 0 failures/errors, portable 1,015 OK (2 skipped), 21 frontend suites.
+[R39 handover](../handover/speed-names-r39-2026-11-15/README.md). Not live until the owner's receipt.
+
 # 15 November 2026 — Website R14 live
 
 Owner-run website R14 cut-over (`jakh-website-20261115-r14`, shipped `e108cfcb704cefa946ad31ed10b1a6dbd38750b8`,

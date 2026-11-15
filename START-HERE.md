@@ -30,12 +30,23 @@ the R38 image with `--init` at 14:34 UTC: PID 1 docker-init, zero zombies after 
 renders, previous container kept stopped. Do not rerun it; a second run only checks. See
 [the live result](handover/pdf-service-zombies-2026-11-15/live-result-summary.json).
 
-**Speed, load and dead-code review (15 November 2026), source only, not deployed:** read
+**R39 prepared (15 November 2026), not deployed — the next owner release, after live R38:**
+read [the R39 handover](handover/speed-names-r39-2026-11-15/README.md) (owner steps in Google
+Cloud Shell: read-only check, R39, then the PDF helper rerun, then read-only checks). Release commit
+`14d71b0bb8989cf263cb27b2e0ad02b02517c32a`, branch `work/r39-speed-names-2026-11-15`; accepts only
+the exact R38 (`37d2e7b`, image `e928ad9f…`, receipt `public-r38-live-69bfccb5b8a1`). It ships the
+speed review below, the AI review panel's Arabic labels (`jakh_ai 20.0.1.4.2`) and the PDF service's
+process-group cleanup, and gives the demo companies their permanent names: "JAKH Contracting LLC" →
+**Sandstone Contracting LLC**, "My Company" → **Sandstone Fit-Out LLC** (a recorded demo-phase step;
+the new app's startup facts, nightly golden and nightly reset carry the new names). **Do not rename
+the demo companies by hand:** the app's startup guard pins the retained company's name, so a hand
+rename makes restarts and the nightly reset refuse until it is undone. 463 of 470 image layers.
+
+**Speed, load and dead-code review (15 November 2026), ships in R39 (above):** read
 [the performance review](handover/performance-review-2026-11-15/README.md). The Reports hub
 dropped from ~160 to 25 SQL queries per load, the home dashboard, cash projection and
 Designer shortcuts were batched, unused AI helpers and CSS were removed, and the gateway
-cookie/CDN-cache and worker-capacity recommendations are listed. It ships only with a future
-owner-run guarded release.
+cookie/CDN-cache and worker-capacity recommendations are listed.
 
 **Previous R32 deployment:** image `sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`,
 actual deployed source `e3eb49c41696c723445b196ea2a4fc66345f1498`, receipt
