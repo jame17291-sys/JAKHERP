@@ -7,7 +7,10 @@ database the owner has chosen as a demonstration system (jakh.net, decided on
 
 ## What it creates
 
-- **Company:** "JAKH Demo Contracting LLC". It is new, based in Dubai, uses AED,
+- **Company:** "Sandstone Contracting LLC" (owner decision, 15 November 2026; earlier
+  "JAKH Demo Contracting LLC", then "JAKH Contracting LLC"; on the public demo R39 renamed it
+  and the first company "My Company" to "Sandstone Fit-Out LLC" with
+  `scripts/demo_company_names.py`). It is new, based in Dubai, uses AED,
   and is set up with the UAE chart of accounts and 5% VAT (`l10n_ae`). Existing
   companies and their records are not changed. The owner only gains access to
   the new company.
