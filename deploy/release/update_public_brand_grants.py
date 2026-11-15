@@ -27,7 +27,7 @@ import signal
 import update_public_speed_names as R39
 
 PARENT_APP = 'jakh-demo-r39-live'
-PARENT_SOURCE = '14d71b0bb8989cf263cb27b2e0ad02b02517c32a'
+PARENT_SOURCE = 'a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0'
 PARENT_RELEASE = 'jakh-demo-20261115-r39'
 PARENT_DIRECTORY_PATTERN = 'public-r39-live-[0-9a-f]{12}'
 VERSION_CHANGES = {'jakh_branding': '20.0.1.20.1', 'jakh_core': '20.0.2.30.4', 'jakh_meeting': '20.0.1.0.3',
@@ -61,6 +61,10 @@ NEW_FILES = ('addons/jakh_branding/models/vendor_name.py',
              'addons/jakh_resources/views/vendor_name_views.xml')
 GRANTS_TOOL = 'scripts/demo_portal_grants.py'
 FINAL_MARKER = "print('ERP_REVIEW_JSON:'"
+# R39's acceptance pins the versions it installed. R40 installs a newer jakh_core, so R39's table follows
+# R40's versions for the same addons (R39's first hosted run stopped on exactly this kind of inherited pin).
+R39_PINS = ("r39_expected={'jakh_ai':'20.0.1.4.2','jakh_core':'20.0.2.30.3','jakh_designer':'20.0.1.2.1',"
+            "'jakh_operations':'20.0.6.25.1'}")
 BRAND_CHECK = r'''
 # R40: no vendor name in what people read. Read-only on the copy.
 from jakh_erp.addons.jakh_branding.models import vendor_name as r40_vendor
@@ -120,7 +124,7 @@ def select_parent(home):
 
     R40 was prepared before R39 ran, so R39's image and receipt folder are read from the running
     container; the inherited exact check then requires the private folder, committed state and passed
-    receipt to name the same image, source (14d71b0) and release. Then the demo company names, read only.
+    receipt to name the same image, source (a4aac1d, the R39 retry) and release. Then the demo company names, read only.
     """
     M = R39.R38.R37.R36.R35.R34.T.S.C.D.B.I.M
     Up = U()
@@ -194,6 +198,11 @@ def configure():
         raise RuntimeError('Exact inherited R39 acceptance required')
     M.ACCEPTANCE = (M.ACCEPTANCE.replace(FINAL_MARKER, "print('R39_ACCEPTANCE_JSON:'")
                     + BRAND_CHECK.replace('R40_VERSIONS', repr(VERSION_CHANGES)))
+    if M.ACCEPTANCE.count(R39_PINS) != 1:
+        raise RuntimeError('Exact inherited R39 version check required')
+    r39_addons = ('jakh_ai', 'jakh_core', 'jakh_designer', 'jakh_operations')
+    M.ACCEPTANCE = M.ACCEPTANCE.replace(R39_PINS, 'r39_expected=%r' % {name: M.VERSIONS[name] for name in r39_addons})
+    R39.require_current_pins(M.ACCEPTANCE, M.VERSIONS)
     M.configure()
     Up.select_parent = select_parent
     Up.ADDED_FILES = NEW_FILES

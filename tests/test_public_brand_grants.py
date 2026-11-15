@@ -17,7 +17,7 @@ import update_public_brand_grants as release
 
 UPDATER = 'deploy/release/update_public_brand_grants.py'
 TRANSPORT = 'deploy/release/run_public_brand_grants.sh'
-R39_SOURCE = '14d71b0bb8989cf263cb27b2e0ad02b02517c32a'
+R39_SOURCE = 'a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0'
 # Once committed, R40 is checked against its own release commit (the last one to change its
 # controller), so later releases built in the same tree never alter its evidence.
 R40_SOURCE = subprocess.check_output(['git', 'log', '-1', '--format=%H', '--', UPDATER], cwd=ROOT, text=True).strip()
@@ -173,6 +173,59 @@ class PublicBrandGrants(unittest.TestCase):
         self.assertLess(hook.index('R39.enrich_demo('), hook.index('grants.run(normal,commit=True)'))
         self.assertLess(hook.index('grants.run(normal,commit=True)'), hook.index('grants.verify(normal)'))
         self.assertIn('env.cr.rollback()', hook.split('grants.verify(normal)', 1)[1])
+
+    def test_composed_acceptance_expects_the_versions_r40_installs(self):
+        """Run every module-version statement of the full composed acceptance against R40's versions.
+
+        R39's first hosted run stopped on an inherited pin (R38's jakh_ai). R40 bumps jakh_core, which
+        R39's own check pins; R40 rewrites that table, and the unrewritten composition must fail.
+        """
+        code = r"""import ast,json,update_public_brand_grants as r
+r.configure();u=r.U()
+
+class Records(list):
+    @property
+    def latest_version(self):
+        assert len(self)==1,'one module expected';return self[0].latest_version
+class Module:
+    def __init__(self,name,version):self.name,self.latest_version=name,version
+class Registry:
+    def __init__(self,versions):self.versions=versions
+    def sudo(self):return self
+    def search(self,domain,**_):
+        names=set(self.versions)
+        for field,op,value in domain:
+            if field=='name':names&=set([value] if op=='=' else value)
+        return Records(Module(n,self.versions[n]) for n in sorted(names))
+
+def run(acceptance,versions):
+    tree=ast.parse(acceptance);seen=set();body=[];ran=[]
+    for node in tree.body:
+        segment=ast.get_source_segment(acceptance,node) or ''
+        targets={t.id for t in getattr(node,'targets',[]) if isinstance(t,ast.Name)}
+        reads={n.id for n in ast.walk(node) if isinstance(n,ast.Name)}
+        if isinstance(node,ast.Assign) and ('ir.module.module' in segment and 'latest_version' in segment or r.R39.VERSION_LITERAL.search(segment)):
+            body.append(node);seen|=targets
+        elif isinstance(node,ast.Assert) and reads&seen:
+            body.append(node);ran.append(segment)
+    exec(compile(ast.Module(body=body,type_ignores=[]),'composed-acceptance','exec'),{'env':{'ir.module.module':Registry(versions)}})
+    return ran
+
+ran=run(u.AFTER_UPGRADE_CHECK,u.VERSIONS)
+rewritten='r39_expected=%r'%{n:u.VERSIONS[n] for n in ('jakh_ai','jakh_core','jakh_designer','jakh_operations')}
+assert u.AFTER_UPGRADE_CHECK.count(rewritten)==1
+original=u.AFTER_UPGRADE_CHECK.replace(rewritten,r.R39_PINS)
+try:run(original,u.VERSIONS);unfixed='passed'
+except AssertionError as error:unfixed=str(error)
+try:r.R39.require_current_pins(original,u.VERSIONS);guard='passed'
+except RuntimeError as error:guard=str(error)
+print(json.dumps({'ran':ran,'unfixed':unfixed,'guard':guard,'versions':u.VERSIONS}))"""
+        result = json.loads(subprocess.check_output([sys.executable, '-B', '-c', code], cwd=ROOT / 'deploy/release', text=True))
+        self.assertEqual(result['versions']['jakh_core'], '20.0.2.30.4')
+        for term in ("ai_version=='20.0.1.4.2'", 'r39_versions==r39_expected', 'r40_versions==r40_expected'):
+            self.assertTrue(any(term in line for line in result['ran']), (term, result['ran']))
+        self.assertTrue(result['unfixed'].startswith('R39 addon versions not installed'), result['unfixed'])
+        self.assertIn("'jakh_core':'20.0.2.30.3'", result['guard'], 'configure() refuses the inherited older pin')
 
     def test_demo_steps_require_exact_verification(self):
         U = release.U()
