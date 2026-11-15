@@ -7,7 +7,7 @@ a demonstration system (it also turns on Settings -> Demonstration database):
     from seed_sales_demo import run
     run(env, commit=False)   # rehearse and roll back; commit=True keeps it
 
-Everything is created in a NEW company, "JAKH Contracting LLC" (Dubai,
+Everything is created in a NEW company, "Sandstone Contracting LLC" (Dubai,
 AED, UAE chart of accounts and 5% VAT). Existing companies and their records
 are not changed; the owner is only given access to the new company. Every
 business record goes through the normal actions as named demonstration users
@@ -40,7 +40,9 @@ from uae_calendar import require_covered, working_day
 SCENARIO = 'jakh-sales-demo-v3'
 PREFIX = 'JSD'
 MANIFEST_KEY = 'jakh.sales_demo.manifest'
-COMPANY_NAME = 'JAKH Contracting LLC'
+# Permanent fictional demo name (owner decision, 15 November 2026; the public demo's company was
+# "JAKH Contracting LLC" until R39 renamed it with scripts/demo_company_names.py).
+COMPANY_NAME = 'Sandstone Contracting LLC'
 REQUIRED_MODULES = {'jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance', 'jakh_workflow', 'jakh_branding', 'l10n_ae'}
 
 # Demonstration people: designation preset code -> fictional name.

@@ -9,7 +9,8 @@ from seed_construction_demo import RecoveryRejected
 
 
 def seed_plant_examples(demo):
-    if demo.company.name not in {'JAKH Contracting LLC', 'JAKH Demo Contracting LLC'}:
+    # Every name the fictional sales demonstration company has had; R39 made the last permanent.
+    if demo.company.name not in {'Sandstone Contracting LLC', 'JAKH Contracting LLC', 'JAKH Demo Contracting LLC'}:
         raise RecoveryRejected('Plant examples belong only to the fictional sales demonstration.')
     director = demo.actor_env('director')
     pm = demo.actor_env('project_manager')

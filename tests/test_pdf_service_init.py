@@ -169,7 +169,8 @@ class FakeHost:
         if name in self.containers:
             raise AssertionError('docker refuses a second container named ' + name)
         config['Env'] = self.images[image]['Env'] + config['Env']
-        identifier = '%064x' % (0xabc000 + self.next_id)
+        # Like Docker's random IDs, distinct in their first 12 characters (kept-container names use them).
+        identifier = '%012x' % (0xabc000 + self.next_id) + 'f' * 52
         self.next_id += 1
         info = {'Id': identifier, 'Name': '/' + name, 'Image': image, 'State': {'Running': False}, 'HostConfig': host, 'Config': config,
                 'NetworkSettings': {'Networks': {host['NetworkMode']: {'Aliases': aliases or None, 'IPAddress': '', 'IPAMConfig': None,
@@ -297,6 +298,47 @@ class PdfServiceInit(unittest.TestCase):
         self.host.calls.clear()
         code, again = self.main()
         self.assertEqual((code, again['already_in_place'], again['changed'], again['passed']), (0, True, False, True))
+        self.assertEqual(self.host.mutations(), [])
+
+    def test_after_the_next_release_it_moves_the_init_container_to_the_new_app_image(self):
+        """R39 (15 November 2026): jakh-pdf-r19 already runs with --init, on R38's image. After the
+        next release only the app image differs, so a rerun replaces it again from the new app's
+        image (its pdf_service.py) instead of only checking; the earlier kept container stays."""
+        code, first = self.main()
+        self.assertEqual((code, first['changed']), (0, True), first)
+        on_init = self.host.containers[helper.PDF]
+        self.assertEqual((on_init['Image'], on_init['HostConfig']['Init']), (APP_IMAGE, True))
+        # The release: a new app image, the previous app stopped and kept, the same token contents.
+        new_image = 'sha256:' + '9' * 64
+        self.host.images[new_image] = dict(self.host.images[APP_IMAGE])
+        self.host.containers[APP]['State']['Running'] = False
+        token = self.folder / '.jakh-releases/public-r39-live-0123456789ab/pdf-token'
+        token.parent.mkdir()
+        token.write_text(self.app_token.read_text())
+        token.chmod(0o400)
+        self.host.add(['docker', 'run', '-d', '--name', 'jakh-demo-r39-live', '--network', 'deploy_private', '--network-alias', 'app',
+                       '-v', '%s:/run/control/pdf-token:ro' % token, '--entrypoint', 'python', new_image, '-m', 'jakh_erp'],
+                      networks={'jakh-pdf-net': None})
+        self.host.calls.clear()
+        code, plan = self.main('--plan')
+        self.assertEqual((code, plan['passed'], plan['changed'], plan.get('already_in_place')), (0, True, False, None), plan)
+        self.assertEqual(plan['probe'], 'identical settings except --init')
+        self.assertEqual(self.host.containers[helper.PDF]['Id'], on_init['Id'], 'a plan touches nothing')
+        code, result = self.main()
+        self.assertEqual((code, result['passed'], result['changed'], result['app'], result['app_release']),
+                         (0, True, True, 'jakh-demo-r39-live', 39), result)
+        self.assertEqual(result['previous']['image'], APP_IMAGE)
+        self.assertTrue(result['previous']['init'])
+        new = self.host.containers[helper.PDF]
+        self.assertEqual((new['Image'], new['HostConfig']['Init'], new['State']['Running']), (new_image, True, True))
+        self.assertEqual(new['HostConfig']['LogConfig'], {'Type': 'json-file', 'Config': R19_ROTATION})
+        self.assertEqual(result['kept'], helper.KEPT + on_init['Id'][:12])
+        kept = self.host.containers[result['kept']]
+        self.assertEqual((kept['Image'], kept['State']['Running'], kept['HostConfig']['RestartPolicy']['Name']), (APP_IMAGE, False, 'no'))
+        self.assertIn(helper.KEPT + self.old_id[:12], self.host.containers, 'the R19 container kept by the first run stays')
+        self.host.calls.clear()
+        code, again = self.main()
+        self.assertEqual((code, again['already_in_place'], again['changed']), (0, True, False))
         self.assertEqual(self.host.mutations(), [])
 
     def test_a_failed_check_puts_the_previous_container_back(self):
