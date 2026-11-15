@@ -54,6 +54,7 @@ is prepared in source, not live**: see [the R14 release handover](../website-r14
 | 8 | Pages for general cards | Done: five new EN/AR pages (68 pages, 138 redirects) |
 | 9 | Hero and proof strip | Done |
 | 10 | Form qualification | Done: optional country and company size |
+| — | AI and MCP (owner request) | Done: Platform section with honest status (MCP available and set up with the customer; AI review in preparation, not released) |
 | 11 | SEO | `featureList`, schema screenshot and page titles done; new guides and the AI-crawler decision not done |
 | 12 | Arabic parity | Partly: new pages are fully Arabic; workflow screenshots and the Arabic demo login sentence (ERP side) remain |
 | 13 | Founder identity | **Declined by the owner** (15 November 2026): no personal information about the owner on the website. Do not raise again |

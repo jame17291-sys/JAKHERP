@@ -5,10 +5,10 @@ Website R14 makes jakh.net follow the live R34 ERP. It applies the owner's decis
 new pages, UAE-first positioning and the suggested wording. **Nothing is deployed.** The live
 site stays website R13 until the owner runs the steps below. The ERP is not touched.
 
-Reviewed release commit: **`840bcc9bf139f3abbd9bd8f58acc5670103d5602`** (branch
+Reviewed release commit: **`cfc888ff4b90598fdf31500009f544c347b835a7`** (branch
 `work/demo-readiness-2026-11-14`). Identity: `jakh-website-20261115-r14`, folder
 `website-20261115-r14`, manifest `deploy/release/website-r14.json` (152 files, 68 pages,
-138 redirects, route map sha256 `83f52db3…8b53`).
+138 redirects, route map sha256 `722e1852…763c`).
 
 ## What changes on jakh.net
 
@@ -31,6 +31,12 @@ Reviewed release commit: **`840bcc9bf139f3abbd9bd8f58acc5670103d5602`** (branch
   country and company size on the demo form (server contract unchanged), material lifecycle
   on the Procurement page, portals and 70+ reports on the workflow pages, updated schema
   `featureList`.
+- **AI and MCP** (owner request, 15 November 2026): the Platform page has an "AI, within
+  your permissions" section in EN/AR. AI connections (MCP) are labelled "Available · set up
+  with you" (read-only by default, drafts only through the same import review, never approve,
+  post, pay or delete, every call audited, can be switched off; leads can try them on the demo).
+  AI review on every screen is labelled "In preparation · not yet released". What's new lists
+  AI connections on 26 October 2026; the Data migration page mentions MCP drafts.
 - **Retained**: the live R13 main JS/CSS and vendor chunk (with gzip sidecars) in
   `website/public/assets` and `website/deploy/retained-assets.json`.
 
@@ -66,7 +72,7 @@ still signed in to the VM from another release, type `exit` first.
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  JAKH_WEB_REF=840bcc9bf139f3abbd9bd8f58acc5670103d5602
+  JAKH_WEB_REF=cfc888ff4b90598fdf31500009f544c347b835a7
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
   JAKH_WEB="$HOME/jakh-website-r14-checkout"
   git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14
@@ -96,7 +102,7 @@ You enter the SSH passphrase yourself. If the folder already exists, stop and as
 [ "$(hostname)" = instance-20261015-185136 ] && R="$HOME/.jakh-releases/website-20261115-r14/source/deploy/release/website_release_r14.py" && test -f "$R" && git -C "$HOME/.jakh-releases/website-20261115-r14/source" log --oneline -1 && sudo python3 -B "$R" facts && sudo python3 -B "$R" build
 ```
 
-The first line printed must be `840bcc9 Prepare website R14…`. `build` makes the new image
+The first line printed must be `cfc888f Website R14: describe AI connections…`. `build` makes the new image
 FROM the live website image, runs it without a network and requests every page, the retained
 assets and the headers. Paste the result.
 
