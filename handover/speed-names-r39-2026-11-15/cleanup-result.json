@@ -1,0 +1,48 @@
+{
+  "observed": "2026-11-16T02:55:58Z, owner-run read-only VM check pasted in chat",
+  "step": "R39 step 1b: archive-first retirement of the copies left by three stopped runs",
+  "attempt_1": {
+    "commit": "a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0",
+    "unit": "jakh-attempt-cleanup-20261115T230216",
+    "result": "refused before any upload: 'Failed attempt identity/recovery differs; nothing removed: public-r38-live-1c1f1c183299'",
+    "free": "3.1G before and after (38G root, 92% used)"
+  },
+  "cause": "The tool expected public-r38-live-1c1f1c183299 (R38 run 2, PDF HTTP 422) to have stopped in the rehearsal. Its recorded state, read on the VM at 23:19 UTC, shows it reached the cutover: original_stopped true, database_changed true, rolled_back true, checkpoint_cloud_verified true, with a 'before' copy, identical in form to run 1 (public-r38-live-4baba456fd38). The live-result summary of R38 ('stopped in rehearsal') was therefore incomplete for run 2.",
+  "fix": {
+    "commit": "94a834a484e89be2a631a2e75376aa22584666df",
+    "branch": "work/r39-speed-names-2026-11-15",
+    "changes": [
+      "run 2 treated as a cutover run (requires its cloud-verified checkpoint; 8 copies instead of 7)",
+      "refuses unless the copy size plus a 1 GiB reserve is free, before the first upload and before each copy (the temporary archive shares the live database's disk)"
+    ],
+    "tests": "12 cleanup tests pass (9 existing, 3 new)"
+  },
+  "attempt_2": {
+    "commit": "94a834a484e89be2a631a2e75376aa22584666df",
+    "receipt_folder": "failed-attempt-cleanup-fd0534ff8f01",
+    "all_cloud_readbacks_verified": true,
+    "archives_read_back": 8,
+    "removed_copies": [
+      "public-r38-live-4baba456fd38/sandbox",
+      "public-r38-live-4baba456fd38/preflight-before",
+      "public-r38-live-4baba456fd38/before",
+      "public-r38-live-1c1f1c183299/sandbox",
+      "public-r38-live-1c1f1c183299/preflight-before",
+      "public-r38-live-1c1f1c183299/before",
+      "public-r39-live-a77275e9ff5b/sandbox",
+      "public-r39-live-a77275e9ff5b/preflight-before"
+    ],
+    "cloud_location": "<backup bucket>/release-recovery/<folder>/retired-attempt/",
+    "free_after": "6.9G (38G root, 31G used, 82%)"
+  },
+  "after": {
+    "jakh-demo-r38-live": "running, sha256:e928ad9f2857c8296ddbf58215a64288055632b61823e4f47b726646675b1591",
+    "jakh-demo-r37-live": "stopped (rollback parent), sha256:97f98dd9e8206574f04cde2c233c6af51543690ff6809e33aa319eed0c31dd2d",
+    "r37_rollback_checkpoint_public_r38_live_69bfccb5b8a1_before": "kept",
+    "state_receipts_logs_in_each_folder": "kept"
+  },
+  "not_observed": [
+    "Per-copy archive sizes and sha256 (in the private receipt on the VM only)",
+    "The second run's unit name and journal (older than the 2-hour window of the check)"
+  ]
+}

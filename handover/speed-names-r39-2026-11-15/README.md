@@ -40,6 +40,13 @@ stopped **in the rehearsal on the private copy**: `public_stop_started` false, `
 
 ### Step 1b — retire the copies of the three stopped runs (about 10 minutes, optional)
 
+**Done (16 November, observed 02:55 UTC) with commit `94a834a484e89be2a631a2e75376aa22584666df`.** The first try with
+`a4aac1d` refused before any upload: R38 run 2 (`public-r38-live-1c1f1c183299`) had in fact reached the
+cutover and been rolled back (its state says so), not stopped in the rehearsal. `94a834a` treats it as a
+cutover run and adds a free-disk guard. All 8 copies were archived, read back from the cloud and removed;
+free space went from 3.1G to 6.9G; R38 running, R37 rollback and its checkpoint kept. See
+`cleanup-result.json`. Do not run step 1b again: there is nothing left for it to retire.
+
 Run it when step 1 shows less than **3.5G** free. It removes only the large copies inside
 `public-r38-live-4baba456fd38`, `public-r38-live-1c1f1c183299` and `public-r39-live-a77275e9ff5b`
 (the rehearsal copy `sandbox`, the matched pre-rehearsal copy `preflight-before` and, for the R38 run
@@ -67,7 +74,7 @@ the reset or a release.
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  JAKH_FIX_REF=a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0
+  JAKH_FIX_REF=94a834a484e89be2a631a2e75376aa22584666df
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
   git -C "$JAKH_SOURCE" fetch origin work/r39-speed-names-2026-11-15
   git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_FIX_REF" FETCH_HEAD
@@ -77,7 +84,7 @@ the reset or a release.
 
 It prints `Free space before:` (a `df` line), `Failed-attempt cleanup service: jakh-attempt-cleanup-<UTC
 time>` and one `archive and read back <folder>/<copy>` line per copy. A **good result** ends with exit 0, a
-JSON block with `"all_cloud_readbacks_verified": true`, the `removed_copies` list (up to 7) and `free_after`,
+JSON block with `"all_cloud_readbacks_verified": true`, the `removed_copies` list (up to 8) and `free_after`,
 then `Free space after:`. If it stops, it prints `FAILED ATTEMPT CLEANUP STOPPED: <reason>`. When it
 stops before the removal starts (any check or upload), nothing has been removed. Paste the last lines.
 
