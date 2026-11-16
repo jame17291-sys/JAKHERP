@@ -41,6 +41,16 @@ renders, previous container kept stopped. After R39 the same helper recreated it
 image (16 November, 06:09 UTC, passed). Do not rerun it; a second run only checks. See
 [the live result](handover/pdf-service-zombies-2026-11-15/live-result-summary.json).
 
+**R41 flattened base image (prepared 16 November 2026, NOT deployed):** read
+[the R41 handover](handover/flat-base-r41-2026-11-16/README.md) (owner steps in Google Cloud Shell: read-only
+check, R41, read-only checks; not 21:00–22:40 UTC). Release commit **`907f5b8721954d150a52fd616da1e6acc309a8be`**, branch
+`work/r41-flat-base-2026-11-16`; accepts only the exact live R40 (`f777eca`, image `0b0533b9…`, 465 layers).
+It changes no product file, version or record: it replaces R40's image with a one-layer copy (docker save,
+layers merged by the OCI rules with exact tar bytes, docker load with R40's configuration), proved identical
+before anything stops (same configuration, every file listed identically from inside each image, R40's own
+start guard passing on the copy), then runs R40's full recipe and gates. R40 stays the rollback parent. The
+next release builds on R41 with two-layer builds again (`U.build_overlay = R41.COMPACT_BUILD`).
+
 **R40 is live (16 November 2026, about 06:47 UTC) — passed:** see
 [the R40 live result](handover/brand-grants-r40-2026-11-15/live-result-summary.json): app
 `jakh-demo-r40-live` (image `0b0533b9…`, receipt `public-r40-live-0fbf4490dff7`), no "Odoo" on the

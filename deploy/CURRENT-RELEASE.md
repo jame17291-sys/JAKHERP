@@ -1,3 +1,19 @@
+# 16 November 2026 — R41 flattened base image prepared (not deployed)
+
+Release commit `907f5b8721954d150a52fd616da1e6acc309a8be` (branch `work/r41-flat-base-2026-11-16`, from `work/demo-readiness-2026-11-14`
+at `fbc7b08`): R40's runtime, file for file, in one image layer, so further ERP releases can be built again
+(R40 has 465 layers; compact builds refuse above 470, hosted builds fail near 485). Accepts only the exact live
+R40 (app `jakh-demo-r40-live`, image `sha256:0b0533b9f3a5e706f1ee1cdea59e2feef254702d7112d73b3b2d6f80a8f218fd`,
+receipt `public-r40-live-0fbf4490dff7`, source `f777eca`). No addon file, version, setting or record of its own
+changes. New `deploy/release/flatten_image.py` (save, digest-checked top-down OCI merge copying exact tar bytes,
+one-layer docker load with R40's configuration; proof by identical configuration, identical in-container file
+lists of both images and R40's own start guard on the copy, all before anything stops) and
+`update_public_flat_base.py` (R40's recipe and gates unchanged; refused 21:00–22:40 UTC; disk guards). Owner
+command `run_public_flat_base.sh` (unit `jakh-flat-base-<UTC>`, app `jakh-demo-r41-live`). Local only: flatten
+tests incl. 250 randomized layer stacks, controller tests with Docker stubbed, portable suite; real-Docker CI
+job under the classic and containerd image stores. [R41 handover](../handover/flat-base-r41-2026-11-16/README.md).
+Not live until the owner's receipt.
+
 # 16 November 2026 — Server cleanup done (10:35 UTC): 17 GB free, old OPS ERP removed
 
 Owner-approved archive-first cleanup after website R15. Old OPS ERP (stopped since 23 October) removed for good at
