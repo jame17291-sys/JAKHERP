@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Consultant portal: My court and the registers the Engineer answers. Owner-side members read
+       the RFI, submittal and NCR registers. Due dates are practice defaults in calendar days. -->
+  <template id="portal_court_table" name="JAKH court table">
+    <p t-if="not rows" class="text-muted">Nothing is waiting for the Engineer.</p>
+    <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+      <thead><tr><th>Item</th><th>Subject</th><th>Project</th><th>Due</th><th class="text-end">Days late</th></tr></thead>
+      <tbody><tr t-foreach="rows" t-as="row" t-att-class="'o_jakh_late' if row['days_late'] else None">
+        <td><span class="badge text-bg-light border me-1" t-out="row['type_label']"/><a t-att-href="row['url']" t-out="row['name']"/></td>
+        <td><t t-out="row['subject']"/><div t-if="row['discipline']" class="small text-muted" t-out="row['discipline']"/></td>
+        <td t-out="row['project']"/><td t-out="row['due']"/>
+        <td class="text-end"><span t-if="row['days_late']" class="text-danger" t-out="row['days_late']"/><t t-else="">—</t></td>
+      </tr></tbody>
+    </table></div>
+  </template>
+
+  <template id="portal_court" name="JAKH my court">
+    <t t-call="jakh_portal.portal_frame">
+      <h3 class="mt-3">My court</h3>
+      <p class="text-muted">What waits for the Engineer across your projects, soonest due first. Due dates use each project's practice default in calendar days; check them against the contract.</p>
+      <p class="small"><t t-out="counts['rfi']"/> RFIs · <t t-out="counts['submittal']"/> submittals · <t t-out="counts['ncr']"/> NCRs to verify · <t t-out="counts['inspection']"/> inspections</p>
+      <form method="get" class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <label class="form-label mb-0" for="project">Project</label>
+        <select id="project" name="project" class="form-select w-auto">
+          <option value="">All projects</option>
+          <option t-foreach="projects" t-as="item" t-att-value="item[0]" t-att-selected="item[0] == project" t-out="item[1]"/>
+        </select>
+        <div class="form-check ms-2"><input id="overdue" class="form-check-input" type="checkbox" name="overdue" value="1" t-att-checked="overdue"/>
+          <label class="form-check-label" for="overdue">Overdue only</label></div>
+        <button type="submit" class="btn btn-secondary btn-sm">Show</button>
+      </form>
+      <t t-call="jakh_portal.portal_court_table"/>
+      <p class="mt-3"><a href="/my/jakh/projects">Your projects</a></p>
+    </t>
+  </template>
+
+  <template id="portal_receipts" name="JAKH first opened">
+    <p t-if="view['receipts']" class="small text-muted mb-1">First opened by <t t-foreach="view['receipts']" t-as="receipt"><t t-out="receipt['name']"/> (<t t-out="receipt['date']"/>)<t t-if="not receipt_last">, </t></t></p>
+  </template>
+
+  <template id="portal_item_heading" name="JAKH item heading">
+    <h4 class="mt-2"><t t-out="view['name']"/> · <t t-out="view['subject']"/></h4>
+    <p class="mb-1"><span class="badge text-bg-light border" t-out="view['state']"/>
+      <span t-attf-class="badge ms-1 o_jakh_court o_jakh_court_#{view['court_key']}">Ball in court: <t t-out="view['court']"/></span>
+      <span t-if="view['due']" class="ms-2 small">Due <t t-out="view['due']"/></span>
+      <span t-if="view['days_late']" class="ms-2 small text-danger"><t t-out="view['days_late']"/> days late</span></p>
+    <t t-call="jakh_portal.portal_receipts"/>
+    <p class="small text-muted"><t t-if="view['submitted']">Submitted <t t-out="view['submitted']"/>. </t><t t-if="view['discipline']">Discipline: <t t-out="view['discipline']"/>. </t>The due date is a practice default in calendar days; check it against the contract.</p>
+  </template>
+
+  <template id="portal_rfis" name="JAKH RFI register">
+    <t t-call="jakh_portal.portal_frame">
+      <p t-if="not rows" class="text-muted">No RFIs yet.</p>
+      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>RFI</th><th>Subject</th><th>Status</th><th>Ball in court</th><th>Due</th><th class="text-end">Days late</th></tr></thead>
+        <tbody><tr t-foreach="rows" t-as="row">
+          <td><a t-att-href="row['url']" t-out="row['name']"/></td><td t-out="row['subject']"/><td t-out="row['state']"/>
+          <td t-out="row['court']"/><td t-out="row['due']"/><td class="text-end"><span t-if="row['days_late']" class="text-danger" t-out="row['days_late']"/></td>
+        </tr></tbody>
+      </table></div>
+    </t>
+  </template>
+
+  <template id="portal_submittals" name="JAKH submittal register">
+    <t t-call="jakh_portal.portal_frame">
+      <p t-if="not rows" class="text-muted">No submittals yet.</p>
+      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>Submittal</th><th>Subject</th><th>Document</th><th>Code</th><th>Status</th><th>Due</th><th class="text-end">Days late</th></tr></thead>
+        <tbody><tr t-foreach="rows" t-as="row">
+          <td><a t-att-href="row['url']" t-out="row['name']"/></td><td t-out="row['subject']"/>
+          <td><t t-out="row['document']"/> <span class="text-muted" t-out="row['revision']"/></td>
+          <td><span t-if="row['code']" class="badge text-bg-secondary" t-out="row['code']"/></td><td t-out="row['state']"/>
+          <td t-out="row['due']"/><td class="text-end"><span t-if="row['days_late']" class="text-danger" t-out="row['days_late']"/></td>
+        </tr></tbody>
+      </table></div>
+    </t>
+  </template>
+
+  <template id="portal_ncrs" name="JAKH NCR register">
+    <t t-call="jakh_portal.portal_frame">
+      <p t-if="not rows" class="text-muted">No non-conformance report is shared with the Engineer.</p>
+      <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
+        <thead><tr><th>NCR</th><th>Severity</th><th>Status</th><th>Ball in court</th><th>Verification due</th></tr></thead>
+        <tbody><tr t-foreach="rows" t-as="row">
+          <td><a t-att-href="row['url']" t-out="row['name']"/></td><td t-out="row['severity']"/><td t-out="row['state']"/>
+          <td t-out="row['court']"/><td t-out="row['due']"/>
+        </tr></tbody>
+      </table></div>
+    </t>
+  </template>
+
+  <template id="portal_rfi" name="JAKH RFI">
+    <t t-set="header" t-value="view['header']"/><t t-set="tabs" t-value="view['tabs']"/>
+    <t t-call="jakh_portal.portal_frame">
+      <t t-call="jakh_portal.portal_item_heading"/>
+      <div class="row g-3">
+        <div class="col-12 col-lg-8">
+          <h5>Question</h5>
+          <div class="o_jakh_text" t-out="view['question']"/>
+          <t t-if="view['proposal']"><h6 class="mt-3">Contractor's proposal</h6><div class="o_jakh_text" t-out="view['proposal']"/></t>
+          <div t-if="view['files']" class="mt-2 small"><t t-foreach="view['files']" t-as="file"><a t-att-href="file['url']" class="me-2" t-out="file['name']"/></t></div>
+          <t t-if="view['answer']"><h5 class="mt-4">Official answer</h5><div class="o_jakh_text" t-out="view['answer']"/>
+            <div class="small text-muted" t-out="view['answered_at']"/></t>
+        </div>
+        <div class="col-12 col-lg-4">
+          <table class="table table-sm o_jakh_figures">
+            <tr t-if="view['reference']"><th>Reference</th><td t-out="view['reference']"/></tr>
+            <tr t-if="view['required_by']"><th>Answer needed by</th><td t-out="view['required_by']"/></tr>
+            <tr><th>Cost impact</th><td t-out="view['cost_impact']"/></tr>
+            <tr><th>Time impact</th><td t-out="view['time_impact']"/></tr>
+          </table>
+        </div>
+      </div>
+      <t t-set="responses" t-value="view['responses']"/>
+      <t t-call="jakh_portal.portal_responses"/>
+      <t t-call="jakh_portal.portal_error"/>
+      <form t-if="view['can_answer']" method="post" t-att-action="'/my/jakh/rfis/%s/answer' % view['id']" enctype="multipart/form-data" class="mt-4">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <h5>Official answer</h5>
+        <textarea name="comment" class="form-control mb-2" rows="5" maxlength="4000" required="1" aria-label="Official answer"/>
+        <t t-call="jakh_portal.portal_upload"/>
+        <button type="submit" class="btn btn-primary">Send the answer</button>
+      </form>
+      <form t-if="view['can_comment']" method="post" t-att-action="'/my/jakh/rfis/%s/comment' % view['id']" enctype="multipart/form-data" class="mt-4">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <h5>Comment</h5>
+        <p class="small text-muted">A comment or co-review does not answer the RFI.</p>
+        <textarea name="comment" class="form-control mb-2" rows="3" maxlength="4000" required="1" aria-label="Comment"/>
+        <t t-call="jakh_portal.portal_upload"/>
+        <button type="submit" class="btn btn-outline-primary">Add the comment</button>
+      </form>
+    </t>
+  </template>
+
+  <template id="portal_submittal" name="JAKH submittal">
+    <t t-set="header" t-value="view['header']"/><t t-set="tabs" t-value="view['tabs']"/>
+    <t t-call="jakh_portal.portal_frame">
+      <t t-call="jakh_portal.portal_item_heading"/>
+      <table class="table table-sm w-auto o_jakh_figures">
+        <tr><th>Document</th><td><t t-out="view['document']"/> · <t t-out="view['document_kind']"/></td></tr>
+        <tr><th>Revision</th><td t-out="view['revision']"/></tr>
+        <tr t-if="view['previous']"><th>Resubmission of</th><td t-out="view['previous']"/></tr>
+        <tr t-if="view['code']"><th>Review code</th><td t-out="view['code_label']"/></tr>
+      </table>
+      <div t-if="view['description']" class="o_jakh_text" t-out="view['description']"/>
+      <h5 class="mt-3">Files</h5>
+      <p t-if="not view['files']" class="text-muted">No PDF or image file is attached to this revision.</p>
+      <ul t-else="" class="list-unstyled"><li t-foreach="view['files']" t-as="file"><a t-att-href="file['url']" t-out="file['name']"/></li></ul>
+      <t t-set="responses" t-value="view['responses']"/>
+      <t t-call="jakh_portal.portal_responses"/>
+      <t t-call="jakh_portal.portal_error"/>
+      <form t-if="view['can_review']" method="post" t-att-action="'/my/jakh/submittals/%s/review' % view['id']" enctype="multipart/form-data" class="mt-4">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <h5>Review</h5>
+        <fieldset class="mb-2"><legend class="form-label fs-6">Review code</legend>
+          <div t-foreach="view['codes']" t-as="code" class="form-check">
+            <input class="form-check-input" type="radio" name="code" required="1" t-att-id="'code_%s' % code['key']" t-att-value="code['key']"/>
+            <label class="form-check-label" t-att-for="'code_%s' % code['key']" t-out="code['label']"/>
+          </div>
+        </fieldset>
+        <label class="form-label" for="review_comment">Comments (required for C and D)</label>
+        <textarea id="review_comment" name="comment" class="form-control mb-2" rows="4" maxlength="4000"/>
+        <t t-call="jakh_portal.portal_upload"/>
+        <button type="submit" class="btn btn-primary">Send the review</button>
+      </form>
+      <form t-if="view['can_comment']" method="post" t-att-action="'/my/jakh/submittals/%s/comment' % view['id']" enctype="multipart/form-data" class="mt-4">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <h5>Comment</h5>
+        <p class="small text-muted">A comment or co-review does not code the submittal.</p>
+        <textarea name="comment" class="form-control mb-2" rows="3" maxlength="4000" required="1" aria-label="Comment"/>
+        <t t-call="jakh_portal.portal_upload"/>
+        <button type="submit" class="btn btn-outline-primary">Add the comment</button>
+      </form>
+    </t>
+  </template>
+
+  <template id="portal_ncr" name="JAKH NCR">
+    <t t-set="header" t-value="view['header']"/><t t-set="tabs" t-value="view['tabs']"/>
+    <t t-call="jakh_portal.portal_frame">
+      <h4 class="mt-2"><t t-out="view['name']"/></h4>
+      <p class="mb-1"><span class="badge text-bg-light border" t-out="view['state']"/> <span class="badge text-bg-light border ms-1" t-out="view['severity']"/>
+        <span class="ms-2">Ball in court: <t t-out="view['court']"/></span><span t-if="view['due']" class="ms-2 small">Verification due <t t-out="view['due']"/></span></p>
+      <p t-if="view['location']" class="small text-muted">Location: <t t-out="view['location']"/></p>
+      <t t-call="jakh_portal.portal_receipts"/>
+      <h5 class="mt-3">Non-conformance</h5>
+      <div class="o_jakh_text" t-out="view['description']"/>
+      <t t-if="view['resolution']"><h5 class="mt-3">Contractor's correction</h5><div class="o_jakh_text" t-out="view['resolution']"/></t>
+      <t t-if="view['files']"><h5 class="mt-3">Evidence</h5>
+        <ul class="list-unstyled"><li t-foreach="view['files']" t-as="file"><a t-att-href="file['url']" t-out="file['name']"/></li></ul></t>
+      <t t-set="responses" t-value="view['responses']"/>
+      <t t-call="jakh_portal.portal_responses"/>
+      <t t-call="jakh_portal.portal_error"/>
+      <form t-if="view['can_verify']" method="post" t-att-action="'/my/jakh/ncrs/%s/verify' % view['id']" enctype="multipart/form-data" class="mt-4">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <h5>Verification</h5>
+        <p class="small text-muted">The contractor's quality team closes the NCR after your verification.</p>
+        <label class="form-label" for="verify_comment">Comments (required when not accepted)</label>
+        <textarea id="verify_comment" name="comment" class="form-control mb-2" rows="3" maxlength="4000"/>
+        <t t-call="jakh_portal.portal_upload"/>
+        <button type="submit" name="decision" value="verified" class="btn btn-primary">Verified</button>
+        <button type="submit" name="decision" value="not_accepted" class="btn btn-outline-danger ms-2">Not accepted</button>
+      </form>
+      <form t-if="view['can_comment']" method="post" t-att-action="'/my/jakh/ncrs/%s/comment' % view['id']" enctype="multipart/form-data" class="mt-4">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <h5>Comment</h5>
+        <textarea name="comment" class="form-control mb-2" rows="3" maxlength="4000" required="1" aria-label="Comment"/>
+        <t t-call="jakh_portal.portal_upload"/>
+        <button type="submit" class="btn btn-outline-primary">Add the comment</button>
+      </form>
+    </t>
+  </template>
+</odoo>

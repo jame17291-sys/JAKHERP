@@ -13,6 +13,7 @@ from datetime import date, timedelta
 from odoo import fields
 from odoo.tools import html2plaintext
 from odoo.tools.misc import format_amount, format_date, format_datetime
+from odoo.addons.jakh_core.plural import count_phrase
 from odoo.addons.jakh_operations.models.schedule_import import planned_fraction
 
 from ..models.parties import CONSULTANT_ROLES, OWNER_ROLES, RESPONDING_OWNER_ROLES
@@ -44,6 +45,41 @@ def money(env, value, currency):
 
 def percent(value):
     return '%s%%' % round(value, 1)
+
+
+# Count phrases in both languages (R40 browser check, 16 November 2026: "1 submittals", "1 طلبات اعتماد").
+# Arabic follows the CLDR forms: one and two name the item without the digit (dual), 3-10 use the plural,
+# 11-99 the singular accusative, 0 and 100+ the singular. jakh_core.plural chooses the form.
+COUNT_FORMS = {
+    'rfi': {'en': {'one': '{count} RFI', 'other': '{count} RFIs'},
+            'ar': {'one': 'طلب استيضاح واحد', 'two': 'طلبا استيضاح', 'few': '{count} طلبات استيضاح',
+                   'other': '{count} طلب استيضاح'}},
+    'submittal': {'en': {'one': '{count} submittal', 'other': '{count} submittals'},
+                  'ar': {'one': 'طلب اعتماد واحد', 'two': 'طلبا اعتماد', 'few': '{count} طلبات اعتماد',
+                         'other': '{count} طلب اعتماد'}},
+    'ncr': {'en': {'one': '{count} NCR to verify', 'other': '{count} NCRs to verify'},
+            'ar': {'one': 'تقرير عدم مطابقة واحد للتحقق', 'two': 'تقريرا عدم مطابقة للتحقق',
+                   'few': '{count} تقارير عدم مطابقة للتحقق', 'other': '{count} تقرير عدم مطابقة للتحقق'}},
+    'inspection': {'en': {'one': '{count} inspection', 'other': '{count} inspections'},
+                   'ar': {'one': 'فحص واحد', 'two': 'فحصان', 'few': '{count} فحوصات', 'many': '{count} فحصًا',
+                          'other': '{count} فحص'}},
+    'overdue': {'en': {'other': '{count} overdue'},
+                'ar': {'one': 'بند واحد متأخر', 'two': 'بندان متأخران', 'few': '{count} بنود متأخرة',
+                       'many': '{count} بندًا متأخرًا', 'other': '{count} بند متأخر'}},
+    'days_late': {'en': {'one': '{count} day late', 'other': '{count} days late'},
+                  'ar': {'one': 'متأخر يومًا واحدًا', 'two': 'متأخر يومين', 'few': 'متأخر {count} أيام',
+                         'many': 'متأخر {count} يومًا', 'other': 'متأخر {count} يوم'}},
+}
+
+
+def count_text(env, kind, count):
+    """Return a count phrase such as "2 RFIs" / "طلبا استيضاح" in the reader's language."""
+    return count_phrase(env.lang, count, COUNT_FORMS[kind])
+
+
+def court_summary(env, counts, kinds=('rfi', 'submittal', 'ncr')):
+    """The parts of a "2 RFIs · 1 submittal · 1 NCR to verify" line, joined with " · " by the template."""
+    return [count_text(env, kind, counts.get(kind, 0)) for kind in kinds]
 
 
 def file_rows(attachments):
@@ -317,10 +353,11 @@ def milestones(env, project, limit=15):
     for activity in env['jakh.schedule.activity'].sudo().search(
             [('project_id', '=', project.id), '|', ('milestone', '=', True), ('critical', '=', True)],
             order='planned_finish, finish, code', limit=limit):
+        late = max(activity.finish_variance, 0) if activity.status != 'complete' else 0
         rows.append({'code': activity.code or '', 'name': activity.name or '', 'milestone': activity.milestone,
                      'critical': activity.critical, 'planned': day(env, activity.planned_finish),
                      'forecast': day(env, activity.actual_finish or activity.finish), 'status': label(activity, 'status'),
-                     'late': max(activity.finish_variance, 0) if activity.status != 'complete' else 0})
+                     'late': late, 'late_text': count_text(env, 'days_late', late)})
     return rows
 
 
@@ -395,8 +432,10 @@ def consultant_overview(env, member):
     counts = {'rfi': 0, 'submittal': 0, 'ncr': 0, 'inspection': 0}
     for row in court:
         counts[row['type']] += 1
+    late = len([row for row in court if row['days_late']])
     return {'header': header(env, member), 'tabs': tabs(env, member, 'overview'), 'owner': False,
-            'court': court, 'counts': counts, 'late': len([row for row in court if row['days_late']]),
+            'court': court, 'counts': counts, 'summary': court_summary(env, counts),
+            'late': late, 'late_text': count_text(env, 'overdue', late),
             'progress': progress(env, project, env['jakh.project.contract'].sudo().search([('project_id', '=', project.id)])),
             'milestones': milestones(env, project), 'changes': change_rows(env, member) if member._jakh_can('changes') else [],
             'photos': photos, 'photo_total': total}
@@ -406,9 +445,10 @@ def consultant_overview(env, member):
 
 def _item_base(env, item):
     today = fields.Date.context_today(env.user)
-    late = (today - item.due_date).days if item.due_date and item.court == 'engineer' else 0
+    late = max((today - item.due_date).days if item.due_date and item.court == 'engineer' else 0, 0)
     return {'id': item.id, 'name': item.name or '', 'subject': item.subject or '', 'state': label(item, 'state'),
-            'court': label(item, 'court'), 'court_key': item.court, 'due': day(env, item.due_date), 'days_late': max(late, 0),
+            'court': label(item, 'court'), 'court_key': item.court, 'due': day(env, item.due_date), 'days_late': late,
+            'days_late_text': count_text(env, 'days_late', late),
             'discipline': item.discipline_id.name or '', 'submitted': day(env, item.submitted_at and item.submitted_at.date())}
 
 

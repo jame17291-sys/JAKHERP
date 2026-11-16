@@ -1,0 +1,45 @@
+{
+  "status": "source only, not deployed",
+  "release_order": "R41 flattened base image first (no product changes); these fixes in a later release chained on R41",
+  "branch": "work/r40-ui-findings-2026-11-16",
+  "parent": "2e9251a (work/demo-readiness-2026-11-14, R41 live merged); cut from 35fbc0e and rebased. R41 adds no addon change, so the native results below (run before the rebase) still apply",
+  "versions": {"jakh_core": "20.0.2.31.0", "jakh_portal": "20.0.3.0.5", "jakh_branding": "20.0.1.20.2"},
+  "source_candidate": "deploy/release/r40_ui_findings_candidate.py",
+  "findings": {
+    "1_portal_plural_counts": "fixed",
+    "2_task_label_arabic": "fixed (new projects, existing ones in the 20.0.2.31.0 upgrade step, and when Arabic is switched on later)",
+    "3_task_stage_arabic": "fixed (same mechanism)",
+    "4_rtl_card_name_clipping": "fixed (dir=auto on the card name)",
+    "5_english_date_order": "proposal only, owner decision (README section 5); nothing changed",
+    "6_html_lang": "fixed"
+  },
+  "tests": {
+    "portable": "1,099 tests OK, 4 skipped (Linux-only or website-build checks), on the tree rebased onto 2e9251a with JAKH_NATIVE_SOURCE and JAKH_RTLCSS set",
+    "portable_new": "tests/test_r40_ui_findings.py (plural rules, portal phrases, catalogue, card view, html lang, source candidate)",
+    "portable_guards_updated": [
+      "tests/fixtures/r29: frozen R29 bytes of addons/jakh_portal/controllers/views.py and views/portal_consultant_templates.xml (the historical R28 transport pins them; bytes equal commit 9f571e7)",
+      "tests/test_public_form_navigation_update.py: child list now ends with r40_ui_findings_candidate.py"
+    ],
+    "frontend": "23 of 23 node suites pass, including new tests/test_page_language_frontend.mjs (engine locale round trip checked with JAKH_NATIVE_SOURCE); added to the CI list",
+    "native": {
+      "cluster": "new synthetic cluster wt-r40-ui-findings/work/u1, full 160-module runtime, PostgreSQL local tools; never live or retained data",
+      "full_run": "985 JAKH-tagged tests: 3 failures, all in the new tests and all test-side (raw SQL before flushing pending writes, twice; portal keeps its own language cookie), plus 1 intermittent error in jakh_operations TestConstructionIntegrationHttp",
+      "after_test_fixes": "TestProjectLanguage 6/6, TestPageLanguage 3/3, TestCountPhrases 3/3 pass",
+      "intermittent_integration_error": "ConnectionResetError on the first unauthenticated POST of /jakh/api/v1/(source-)feeds while odoo.http is muted. It hit 5 of the first 10 executions of that class on this branch; the server log (unmuted run) shows correct 401/403/200 answers; the next 4 runs on this branch and 4 runs of the parent 35fbc0e on its own fresh cluster all passed. The route and the test are untouched by this change. Watch it in CI."
+    }
+  },
+  "browser": {
+    "how": "local synthetic preview (work/u1, port 8961) seeded from the portal test fixture plus three projects with long English/Arabic names; portal pages in the in-app browser; staff screens in a throwaway headless Chrome (the in-app pane was hidden). Synthetic test-fixture accounts only.",
+    "portal_en": {"court": "2 RFIs · 1 submittal · 1 NCR to verify · 0 inspections", "project": "2 RFIs · 1 submittal · 1 NCR to verify · 1 overdue", "rfi_heading": "3 days late", "milestone": "2 days late", "html_lang": "en-US"},
+    "portal_ar": {"court": "طلبا استيضاح · طلب اعتماد واحد · تقرير عدم مطابقة واحد للتحقق · 0 فحص", "project": "طلبا استيضاح · طلب اعتماد واحد · تقرير عدم مطابقة واحد للتحقق · بند واحد متأخر", "rfi_heading": "متأخر 3 أيام", "milestone": "متأخر يومين", "html_lang": "ar-001", "digit_order": "0 placed to the right of فحص (reads 0 فحص)", "horizontal_overflow": false},
+    "projects_board_ar_390px": {"crescent_tower_name": "direction ltr, clipped, start visible, end cut (\"Crescent Tower — 20-floor glazing wal…\")", "arabic_name": "direction rtl, clipped, start visible, end cut", "same_cards_without_dir_auto": "English name loses its start (the live R40 symptom)", "task_label": "3 مهام", "html_lang": "ar-001"},
+    "projects_board_en": {"task_label": "3 Tasks", "html_lang": "en-US"},
+    "task_stages": {"ar": ["جديد", "قيد التنفيذ", "منجز", "تم الإلغاء"], "en": ["New", "In Progress", "Done", "Cancelled"]},
+    "screenshots": "kept outside Git (scratchpad), not committed"
+  },
+  "not_done": [
+    "No deployment, no VM or Cloud Shell step, no live data touched",
+    "English date order needs the owner's decision",
+    "CI could not be relied on: GitHub Actions jobs do not start for billing reasons (R41 note, 16 November 2026)"
+  ]
+}

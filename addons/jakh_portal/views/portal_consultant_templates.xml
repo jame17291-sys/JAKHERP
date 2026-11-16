@@ -19,7 +19,7 @@
     <t t-call="jakh_portal.portal_frame">
       <h3 class="mt-3">My court</h3>
       <p class="text-muted">What waits for the Engineer across your projects, soonest due first. Due dates use each project's practice default in calendar days; check them against the contract.</p>
-      <p class="small"><t t-out="counts['rfi']"/> RFIs · <t t-out="counts['submittal']"/> submittals · <t t-out="counts['ncr']"/> NCRs to verify · <t t-out="counts['inspection']"/> inspections</p>
+      <p class="small"><t t-foreach="summary" t-as="part"><t t-out="part"/><t t-if="not part_last"> · </t></t></p>
       <form method="get" class="d-flex flex-wrap align-items-center gap-2 mb-3">
         <label class="form-label mb-0" for="project">Project</label>
         <select id="project" name="project" class="form-select w-auto">
@@ -44,7 +44,7 @@
     <p class="mb-1"><span class="badge text-bg-light border" t-out="view['state']"/>
       <span t-attf-class="badge ms-1 o_jakh_court o_jakh_court_#{view['court_key']}">Ball in court: <t t-out="view['court']"/></span>
       <span t-if="view['due']" class="ms-2 small">Due <t t-out="view['due']"/></span>
-      <span t-if="view['days_late']" class="ms-2 small text-danger"><t t-out="view['days_late']"/> days late</span></p>
+      <span t-if="view['days_late']" class="ms-2 small text-danger" t-out="view['days_late_text']"/></p>
     <t t-call="jakh_portal.portal_receipts"/>
     <p class="small text-muted"><t t-if="view['submitted']">Submitted <t t-out="view['submitted']"/>. </t><t t-if="view['discipline']">Discipline: <t t-out="view['discipline']"/>. </t>The due date is a practice default in calendar days; check it against the contract.</p>
   </template>

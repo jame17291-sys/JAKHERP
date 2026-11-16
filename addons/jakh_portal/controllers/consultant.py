@@ -75,6 +75,7 @@ class JakhConsultantPortal(http.Controller):
             counts[row['type']] += 1
         return request.render('jakh_portal.portal_court', {
             'page_name': 'jakh_court', 'rows': rows, 'counts': counts, 'projects': projects,
+            'summary': views.court_summary(request.env, counts, ('rfi', 'submittal', 'ncr', 'inspection')),
             'project': int(project) if project and str(project).isdigit() else 0, 'overdue': bool(overdue)})
 
     @http.route('/my/jakh/projects/<int:project_id>/<string:register>', type='http', auth='user', website=True)

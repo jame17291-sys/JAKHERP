@@ -1,5 +1,8 @@
 <odoo>
   <template id="layout_brand" inherit_id="web.layout" name="JAKH browser identity">
+    <!-- The page language for screen readers, translation tools and the browser (R40 browser check,
+         16 November 2026: empty on portal and staff pages): en-US or ar-001, as on printed reports. -->
+    <xpath expr="//html" position="attributes"><attribute name="t-att-lang">lang and lang.replace('_', '-')</attribute></xpath>
     <xpath expr="//title" position="attributes"><attribute name="t-out">title or 'JAKH ERP'</attribute></xpath>
     <xpath expr="//link[@rel='shortcut icon']" position="attributes"><attribute name="t-att-href">'/jakh/brand/icon/32.png?v=2'</attribute></xpath>
   </template>
