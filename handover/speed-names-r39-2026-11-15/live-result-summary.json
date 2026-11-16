@@ -1,0 +1,65 @@
+{
+  "observed": "2026-11-16, owner-run read-only VM checks (06:03 and 06:05 UTC) and PDF helper output (06:09 UTC) pasted in chat",
+  "result": "R39 live and passed (second owner run; run 1 had stopped safely on 15 Nov)",
+  "release_commit": "a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0",
+  "branch": "work/r39-speed-names-2026-11-15",
+  "release": "jakh-demo-20261115-r39",
+  "app": "jakh-demo-r39-live",
+  "image": "sha256:49d260382a4f26428264d8341dadd8009bf05b883a57d4ba5093bf4ab1710034",
+  "receipt_folder": "public-r39-live-700a17a1c1d6",
+  "run": {
+    "unit": "not observed (started after the 03:53 UTC read-only check)",
+    "nightly_golden": "2026-11-16T042140Z",
+    "app_created_utc": "2026-11-16T04:23:50Z",
+    "restart_policy": "unless-stopped"
+  },
+  "public_result_private_json": {
+    "passed": true,
+    "studio_and_original_financial_facts_preserved": true,
+    "explicit_demo_enrichment_applied": true,
+    "nightly_restore_verified": true,
+    "daily_backup_restore_verified": true,
+    "timers_active": true,
+    "website_ops_unchanged": true,
+    "previous_release_rollback_retained": true,
+    "browser_acceptance_completed": false
+  },
+  "company_names": {
+    "res_company_1": "Sandstone Fit-Out LLC",
+    "res_company_2": "Sandstone Contracting LLC",
+    "verification": {"main_company": "Sandstone Fit-Out LLC", "sales_demo": "Sandstone Contracting LLC"}
+  },
+  "nightly_golden_pointer": {"stamp": "2026-11-16T042140Z", "app": "jakh-demo-r39-live", "release": "jakh-demo-20261115-r39"},
+  "native_performance_guard": {"passed": true, "public_median_ms": 220.12, "candidate_median_ms": 214.14, "limit_ms": 470.12,
+                               "basis": "median of three warm shared-process ORM reads; not browser/SLA evidence"},
+  "governed_pdfs_bytes": {"en_US": 70668, "ar_001": 99298},
+  "timers": {"jakh-demo-reset.timer": "active", "jakh-backup.timer": "active"},
+  "containers_after": {
+    "jakh-demo-r39-live": "running",
+    "jakh-demo-r38-live": "exited, retained as rollback parent (its checkpoint in the R39 receipt folder 'before')",
+    "jakh-demo-r37-live": "exited, retained"
+  },
+  "duplicate_run": "A second owner run at 06:00 UTC (unit jakh-speed-names-20261116T060003) refused before starting: 'Target release already exists'. phase 'not started', public_stop_started false; nothing changed.",
+  "public_check_from_outside": "demo.jakh.net/web/login HTTP 200 in English and Arabic, title 'JAKH ERP' (06:05 UTC)",
+  "pdf_service_moved_to_r39": {
+    "helper_commit": "a9fcf597e55e4aea500d97e4d56c0eaca4378aaf",
+    "plan_unit": "jakh-pdf-init-20261116T060812.service (passed, changed false)",
+    "unit": "jakh-pdf-init-20261116T060906.service",
+    "passed": true,
+    "changed": true,
+    "current": {"id": "31391448a8f8", "image": "sha256:49d260382a4f26428264d8341dadd8009bf05b883a57d4ba5093bf4ab1710034", "init": true},
+    "kept_stopped": "jakh-pdf-r19-before-init-960430233c3a (R38 image, with --init)",
+    "checks": {"pid1": "/sbin/docker-init", "after_renders_zombies": 0, "refuses_without_token": true, "sign_in_200": true,
+               "settings_identical_except_init": true, "renders_bytes": {"en": [21504, 21504, 21504], "ar": [40661, 40661, 40661]},
+               "render_seconds": [2.59, 1.37, 1.31, 1.55, 1.36, 1.32]},
+    "service_files_in_app_image": {"reaps_as_pid1": true}
+  },
+  "disk_free_after": "6.3G (38G root, 84% used) at 06:05 UTC",
+  "preceded_by": "cleanup-result.json (8 stopped-run copies archived, read back and removed; 3.1G -> 6.9G)",
+  "not_observed": [
+    "Reports hub entries/queries on the live database (not at the path the check read)",
+    "Image layer count",
+    "Signed-in browser check: company switcher, PDF headers, Arabic AI panel labels",
+    "Tonight's 22:00 UTC reset with the R39 golden copy"
+  ]
+}

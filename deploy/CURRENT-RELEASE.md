@@ -1,3 +1,19 @@
+# 16 November 2026 — R39 live (04:23 UTC), PDF service on R39, stopped-run copies retired
+
+Owner run of `a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0` passed: release `jakh-demo-20261115-r39`, app
+`jakh-demo-r39-live`, image `sha256:49d260382a4f26428264d8341dadd8009bf05b883a57d4ba5093bf4ab1710034`,
+receipt `public-r39-live-700a17a1c1d6`, `passed: true`, nightly golden `2026-11-16T042140Z` (pointer names
+R39), nightly and daily-backup restores verified, timers active, website/OPS unchanged, R38 kept stopped as
+rollback parent (checkpoint in the R39 folder). Companies: 1 **Sandstone Fit-Out LLC**, 2 **Sandstone
+Contracting LLC**. Native dashboard median 214.14 ms vs 220.12 ms (not browser/SLA evidence). Governed PDFs
+EN 70,668 / AR 99,298 bytes. A duplicate run at 06:00 UTC refused before starting; nothing changed.
+PDF helper `a9fcf59` then recreated `jakh-pdf-r19` from the R39 image with `--init` at 06:09 UTC (id
+`31391448a8f8`; PID 1 docker-init, zero zombies after 3 EN/AR render rounds, token refusal and sign-in
+200; `jakh-pdf-r19-before-init-960430233c3a` kept stopped). Before R39, cleanup `94a834a` archived to the
+bucket, read back and removed 8 copies of the stopped R38/R39 runs (3.1G → 6.9G free; 6.3G after R39).
+Browser acceptance not completed. [R39 live result](../handover/speed-names-r39-2026-11-15/live-result-summary.json).
+**Do not rerun R39, the cleanup or the PDF helper.** Next: R40 (`f777eca`).
+
 # 15 November 2026 — R40 re-chained on the R39 retry (not deployed)
 
 Release commit `f777eca5cdcb3076399e9e612b22463ed102044c` (branch `work/r40-brand-grants-2026-11-15`; first prepared as

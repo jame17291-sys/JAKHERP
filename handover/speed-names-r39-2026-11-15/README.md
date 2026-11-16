@@ -1,8 +1,17 @@
 # R39 — speed review, Arabic AI labels, PDF service code, permanent demo company names — 15 November 2026
 
-**Prepared, not deployed. Run 1 stopped safely in its rehearsal; live R38 unchanged.** R39 is the next
-guarded owner-run release of demo.jakh.net, chained on the exact live R38. The owner runs it from
-Google Cloud Shell.
+**LIVE since 16 November 2026, 04:23 UTC — passed.** The owner's run of `a4aac1d` committed and wrote
+`passed: true` (app `jakh-demo-r39-live`, image `sha256:49d260382a4f…`, receipt folder
+`public-r39-live-700a17a1c1d6`, nightly golden `2026-11-16T042140Z` pointing at R39). Companies are now
+**Sandstone Fit-Out LLC** (1) and **Sandstone Contracting LLC** (2); dashboard 214 ms vs R38 220 ms; EN/AR
+governed PDFs printed; backup/restore verified, timers active, R38 kept stopped as rollback parent. Step 1b
+(cleanup) ran first; step 3 moved `jakh-pdf-r19` onto the R39 image at 06:09 UTC (passed, zero zombies).
+A second owner run at 06:00 UTC refused at once ("Target release already exists"); nothing changed.
+**Do not rerun steps 1b, 2 or 3.** See `live-result-summary.json` and `cleanup-result.json`. Still open:
+signed-in browser check (company switcher, PDF headers, Arabic AI panel) and tonight's reset. Next: R40.
+
+Original preparation notes follow. R39 was the guarded owner-run release of demo.jakh.net chained on the
+exact live R38, run from Google Cloud Shell.
 
 - Release commit **`a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0`** (retry; first prepared as `14d71b0`), branch
   `work/r39-speed-names-2026-11-15`, merged into `work/demo-readiness-2026-11-14`. See "Run 1 stopped"

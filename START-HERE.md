@@ -27,10 +27,18 @@ What's new pages; 0 failures through the gateway and from outside. jakh.net and 
 the owner's 11:37 UTC restart was a stopgap. Owner-run `run_pdf_service_init.sh` (helper `a9fcf59`;
 the first plan from `478a8a6` refused on R19's log rotation, nothing changed) recreated it from
 the R38 image with `--init` at 14:34 UTC: PID 1 docker-init, zero zombies after EN/AR check
-renders, previous container kept stopped. Do not rerun it; a second run only checks. See
+renders, previous container kept stopped. After R39 the same helper recreated it again from the R39
+image (16 November, 06:09 UTC, passed). Do not rerun it; a second run only checks. See
 [the live result](handover/pdf-service-zombies-2026-11-15/live-result-summary.json).
 
-**R40 prepared (15 November 2026), not deployed — after R39 has passed:** read
+**R39 is live (16 November 2026, 04:23 UTC) — passed; R40 is the next owner release:** see
+[the R39 live result](handover/speed-names-r39-2026-11-15/live-result-summary.json): app
+`jakh-demo-r39-live` (image `49d26038…`, receipt `public-r39-live-700a17a1c1d6`), companies **Sandstone
+Fit-Out LLC** and **Sandstone Contracting LLC**, nightly golden on R39, PDF service moved onto the R39
+image at 06:09 UTC (zero zombies), R38 kept stopped as rollback parent. Do not rerun R39, its cleanup or
+the PDF helper. Browser acceptance still open.
+
+**R40 prepared (15 November 2026), not deployed — next, now that R39 has passed:** read
 [the R40 handover](handover/brand-grants-r40-2026-11-15/README.md) (owner steps in Google Cloud Shell:
 read-only check, R40, read-only checks). Release commit **`f777eca5cdcb3076399e9e612b22463ed102044c`** (re-chained on the R39 retry; first
 prepared as `af071fa`), branch `work/r40-brand-grants-2026-11-15`; accepts only the R39 retry `a4aac1d`
@@ -43,7 +51,7 @@ numbers unchanged), and **portal demo grants** (Subcontractor grant for Vinod Pi
 client end date 12 Feb 2027, fictional RFIs/submittal/NCR on Crescent Tower). **Extend the demo grants
 before 12 February 2027.** 465 of 470 image layers: **the next release must be a flattened base image.**
 
-**R39 prepared (15 November 2026), not deployed — the next owner release, after live R38:**
+**R39 (prepared 15 November 2026; live 16 November, see above):**
 read [the R39 handover](handover/speed-names-r39-2026-11-15/README.md) (owner steps in Google
 Cloud Shell: read-only check, optional archive-first cleanup of stopped runs, R39, then the PDF helper
 rerun, then read-only checks). Release commit **`a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0`** (retry: run 1 of `14d71b0`
