@@ -41,7 +41,10 @@ renders, previous container kept stopped. After R39 the same helper recreated it
 image (16 November, 06:09 UTC, passed). Do not rerun it; a second run only checks. See
 [the live result](handover/pdf-service-zombies-2026-11-15/live-result-summary.json).
 
-**R41 flattened base image (prepared 16 November 2026, NOT deployed):** read
+**R41 is live (16 November 2026, 19:33 UTC) — passed:** the ERP runs from a one-layer image proved identical to R40
+(`sha256:60e93816…`, app `jakh-demo-r41-live`, receipt `public-r41-live-e072c5b93d87`); R40 kept stopped as rollback
+parent; nightly golden on R41. [R41 live result](handover/flat-base-r41-2026-11-16/live-result-summary.json). Do not
+rerun it. As prepared: read
 [the R41 handover](handover/flat-base-r41-2026-11-16/README.md) (owner steps in Google Cloud Shell: read-only
 check, R41, read-only checks; not 21:00–22:40 UTC). Release commit **`907f5b8721954d150a52fd616da1e6acc309a8be`**, branch
 `work/r41-flat-base-2026-11-16`; accepts only the exact live R40 (`f777eca`, image `0b0533b9…`, 465 layers).

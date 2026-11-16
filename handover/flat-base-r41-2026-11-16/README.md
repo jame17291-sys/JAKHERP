@@ -1,7 +1,8 @@
 # R41 — the flattened base image (R40's runtime in one image layer) — 16 November 2026
 
-**Prepared, tested locally, NOT deployed.** Nothing on the VM has changed. R40 stays live until the
-owner runs step 2 below and its result comes back `passed: true`.
+**LIVE since 16 November 2026, 19:33 UTC — passed.** Owner run of `907f5b8721954d150a52fd616da1e6acc309a8be` passed (unit `jakh-flat-base-20261116T185908`, 18:59–19:33 UTC, runtime 33.5 min): release `jakh-demo-20261116-r41`, app `jakh-demo-r41-live`, one-layer image `sha256:60e93816ced8453fb2cdc99553b73a8fc40e5a4f314d7efef287bfdd8b00b823` (tag `jakh-flat-base:907f5b872195`), receipt `public-r41-live-e072c5b93d87`, `passed: true`. Proof before anything stopped: 465 layers merged to 1 (49,325 entries, 3,547 shadowed, 12 whiteouts), configuration identical, 49,322 paths identical (41,618 files, 1.61 GB; 4 modification times differ, not compared), R40's own start guard passed on the copy (check mode, read-only). Then R40's recipe: 39 users' menus preserved, demo phases unchanged, company names, portal grants (court 2 RFIs, 1 submittal, 1 NCR), Studio and financial facts preserved, PDFs EN 70,674 / AR 99,300 bytes, native dashboard 214.2 ms vs R40 212.1 ms (limit 462.1), nightly golden `2026-11-16T192905Z` on R41 with restore verified, daily backup verified, timers active, website/OPS unchanged. R40 kept stopped as rollback parent; R39 stopped and untouched; `jakh-pdf-r19` still on the R39 image. 13 GB free (was 17). Outside checks 19:34 UTC: demo sign-in, jakh.net, OPS, portal 200; sign-in EN/AR, Home and portal home EN/AR with no visible "Odoo"; Settings not re-rendered (browser pane hidden). [Live result](live-result-summary.json). **Do not rerun R41.**
+
+_Prepared text follows (written before the run)._
 
 - Release commit: **`907f5b8721954d150a52fd616da1e6acc309a8be`**, branch `work/r41-flat-base-2026-11-16` (from
   `work/demo-readiness-2026-11-14` at `fbc7b08`).

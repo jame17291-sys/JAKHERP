@@ -1,0 +1,110 @@
+{
+  "observed": "2026-11-16, owner-run Cloud Shell output pasted in chat; read-only VM check; outside and signed-in checks from the Mac",
+  "result": "R41 live; passed",
+  "release_commit": "907f5b8721954d150a52fd616da1e6acc309a8be",
+  "branch": "work/r41-flat-base-2026-11-16 (merged into work/demo-readiness-2026-11-14 after the run)",
+  "release": "jakh-demo-20261116-r41",
+  "app": "jakh-demo-r41-live",
+  "image": "sha256:60e93816ced8453fb2cdc99553b73a8fc40e5a4f314d7efef287bfdd8b00b823",
+  "tag": "jakh-flat-base:907f5b872195",
+  "receipt_folder": "public-r41-live-e072c5b93d87",
+  "unit": "jakh-flat-base-20261116T185908",
+  "run_utc": {
+    "started": "2026-11-16T18:59:08Z",
+    "finished": "about 19:33Z",
+    "runtime_min": 33.5
+  },
+  "preflight_18_58_utc": {
+    "r40": "running sha256:0b0533b9…",
+    "r39": "exited sha256:49d26038…",
+    "pdf_r19": "running",
+    "r40_layers": 465,
+    "companies": [
+      "Sandstone Fit-Out LLC",
+      "Sandstone Contracting LLC"
+    ],
+    "active_jakh_jobs": "none",
+    "docker": "29.9.1 overlayfs",
+    "free": "17G"
+  },
+  "flat_base_image": {
+    "parent_layers": 465,
+    "layers": 1,
+    "configuration_identical": true,
+    "files_identical": true,
+    "paths_compared": 49322,
+    "regular_files": 41618,
+    "file_bytes": 1606312699,
+    "modification_times_differing": 4,
+    "file_list_sha256": "8e18cdbdcdcb338128659c21fda79165614c5b227e50752e4fa121463035f8c9",
+    "merge": {
+      "entries": 49325,
+      "shadowed": 3547,
+      "whiteouts": 12,
+      "hardlinks_kept": 14
+    },
+    "saved_image_bytes": 489092096,
+    "layer_bytes": 1329155584,
+    "r40_start_guard_on_copy": {
+      "passed": true,
+      "mode": "check",
+      "database_read_only": true
+    }
+  },
+  "recipe": {
+    "menus_preserved_internal_users": 39,
+    "portal_court": {
+      "rfi": 2,
+      "submittal": 1,
+      "ncr": 1
+    },
+    "subcontract_orders_listed": 1,
+    "studio_and_original_financial_facts_preserved": true
+  },
+  "governed_pdfs": {
+    "en_US": 70674,
+    "ar_001": 99300
+  },
+  "native_performance_guard": {
+    "passed": true,
+    "public_median_ms": 212.12,
+    "candidate_median_ms": 214.2,
+    "limit_ms": 462.12
+  },
+  "nightly_golden": "2026-11-16T192905Z",
+  "nightly_restore_verified": true,
+  "daily_backup_restore_verified": true,
+  "timers_active": true,
+  "website_ops_unchanged": true,
+  "previous_release_rollback_retained": true,
+  "post_check_19_38_utc": {
+    "r41": "running sha256:60e93816…",
+    "r40": "exited (rollback parent)",
+    "r39": "exited",
+    "pdf_r19": "running (R39 image)",
+    "r41_layers": 1,
+    "public_result": "passed True, release jakh-demo-20261116-r41",
+    "golden_names": "jakh-demo-r41-live",
+    "timers": "active x3",
+    "free": "13G (66% used)"
+  },
+  "outside_checks_19_34_utc": {
+    "demo_sign_in": 200,
+    "jakh.net": 200,
+    "ops.jakh.net": 200,
+    "my.jakh.net/portal": 200,
+    "sign_in_visible_odoo_en_ar": 0,
+    "home_and_portal_home_en_ar_visible_odoo": 0,
+    "settings": "not re-rendered (in-app browser pane hidden; HTTP 200, no console errors)"
+  },
+  "not_observed": [
+    "tonight's 22:00 UTC reset on the R41 golden copy",
+    "real-Docker CI flatten job (GitHub billing blocks CI)",
+    "Settings page rendered in a visible browser",
+    "browser acceptance as a whole (browser_acceptance_completed: false)"
+  ],
+  "next": [
+    "R42 chains on R41 with U.build_overlay = R41.COMPACT_BUILD",
+    "move jakh-pdf-r19 to the R41 image, then retire R39/R40 and their 465-layer chain archive-first"
+  ]
+}
