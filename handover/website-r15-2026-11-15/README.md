@@ -1,4 +1,15 @@
-# Website R15 — 15 November 2026: prepared, not live
+# Website R15 — LIVE since 16 November 2026, 09:42 UTC
+
+**Live.** Owner-run cut-over of `b1074fe` passed at 09:42:14 UTC: image
+`sha256:cd41c6fa588bb2b169032146bb4d4cc047df94e04f2c3976119dd927dee6b714` built FROM the R14 image,
+55 routes added (none removed), 68 pages, three retained R14 assets and three new ones, headers and the
+ERP sign-in (302) through the gateway: 0 failures. Outside checks (68 pages, 39 expected and 14 removed
+texts, assets, no "Odoo") and EN/AR desktop and 375 px views passed. The first Cloud Shell run (07:58 UTC)
+never reached the VM and a resume (08:12) stopped before facts; a file-by-file size check matched the
+package before facts and build at 09:39. Rollback (`website_release_r15.py rollback`) was not used.
+[Live result](live-result-summary.json). **Do not rerun these steps.**
+
+## As prepared (15 November 2026)
 
 Owner-approved changes to jakh.net after R14 went live (16:03 UTC); the owner approved the homepage
 and R15 ("yes apply it"). Reviewed commit `b1074fe28fa1c07d3f982d40cadd4534c2008d83` on
@@ -99,9 +110,8 @@ fake enquiry) and the Sign in / OPS / DEMO links. Then record the live identity 
 
 - Privacy and Terms lack the operating entity's name, enquiry-email retention, governing law,
   liability and website-content-use wording: owner or legal to supply; nothing was invented.
-- Demo company names: the sample company is "Sandstone Contracting LLC" on the live demo; company 1
-  must stay exactly "My Company" (USD) because the ERP startup guard checks it (a rename was reverted
-  on 15 November). R39 is to make the names permanent with the guard facts; the nightly reset may
-  restore "JAKH Contracting LLC" until then. The screenshots show only the active company.
+- Demo company names: since ERP R39 (16 November 2026, 04:23 UTC) company 1 is "Sandstone Fit-Out LLC"
+  and company 2 "Sandstone Contracting LLC", pinned by the ERP startup guard and kept by the nightly
+  golden copy. Never rename them by hand. The screenshots show only the active company.
 - Recapture method for later releases: `website/scripts/capture-demo-screens.mjs` (Chrome DevTools,
   owner signs in to the capture window) and `website/scripts/encode-screens.py`; see `website/AGENTS.md`.

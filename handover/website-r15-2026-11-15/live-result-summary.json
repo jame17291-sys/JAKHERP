@@ -1,0 +1,91 @@
+{
+  "observed": "2026-11-16, owner-run Cloud Shell output pasted in chat; public checks and browser views from the Mac",
+  "result": "Website R15 live on jakh.net; passed",
+  "release": "jakh-website-20261115-r15",
+  "content_commit": "8926d3e",
+  "shipped_commit": "b1074fe28fa1c07d3f982d40cadd4534c2008d83",
+  "branch": "work/demo-readiness-2026-11-14",
+  "earlier_attempts": {
+    "first_run_utc": "2026-11-16T07:58Z",
+    "first_run": "Cloud Shell built and packed (~/jakh-website-r15-checkout, ~/jakh-website-r15-shipment) but never reached the VM; changed nothing",
+    "rerun_of_step_1": "refused at 'test ! -e' because those Cloud Shell folders existed; changed nothing",
+    "resume_utc": "2026-11-16T08:12Z",
+    "resume": "reused the package (gzip -t and commit b1074fe checked); sent it to a new VM folder; the second SSH (facts and build) did not run, so no receipts were written",
+    "completeness_check_utc": "2026-11-16T09:39Z",
+    "completeness_check": "every regular file's path and size on the VM matched the package before facts and build",
+    "files": 4688,
+    "file_list_sha256": "04de3ed5c64dac76f4313c7865ddcae7d1cc7da8649b22b8d0f82f542a7b2e7d"
+  },
+  "facts": {
+    "at_utc": "2026-11-16T09:39:43Z",
+    "website_image_before": "sha256:271d592d2a969c1a97e2d208fa556eca5bcc83c1b8c3644f77ebd3dcc2e7e92b",
+    "compose_dir_before": "~/.jakh-releases/website-20261115-r14/web",
+    "gateway_port": 8810,
+    "live_r14_assets": [
+      "/assets/index-DHP8PjBN.css",
+      "/assets/index-Xl8FRfep.js",
+      "/assets/vendor-DTvA2nfd.js"
+    ],
+    "map_sha256_before": "959816fbb94c9318450a21346a9e3a2fea2748e8003370208a15c0918427671f",
+    "erp_login": 302,
+    "erp_answers": true,
+    "disk_free_gb": 5.5
+  },
+  "build": {
+    "at_utc": "2026-11-16T09:40:05Z",
+    "image": "sha256:cd41c6fa588bb2b169032146bb4d4cc047df94e04f2c3976119dd927dee6b714",
+    "parent": "sha256:271d592d2a969c1a97e2d208fa556eca5bcc83c1b8c3644f77ebd3dcc2e7e92b",
+    "source_head": "b1074fe28fa1c07d3f982d40cadd4534c2008d83",
+    "routes_added": 55,
+    "rehearsal": {
+      "pages_ok": 68,
+      "assets_ok": 3,
+      "failures": []
+    }
+  },
+  "cutover": {
+    "at_utc": "2026-11-16T09:42:14Z",
+    "image": "sha256:cd41c6fa588bb2b169032146bb4d4cc047df94e04f2c3976119dd927dee6b714",
+    "pages_ok": 68,
+    "old_assets_ok": 3,
+    "new_assets": [
+      "/assets/index-BbpcCcL_.css",
+      "/assets/index-DMIeF8x9.js",
+      "/assets/vendor-CMOCQTWn.js"
+    ],
+    "erp_login": 302,
+    "failures": [],
+    "container_after": "jakh-public-website-1, healthy, image cd41c6fa588b"
+  },
+  "public_checks_from_mac": {
+    "via": "https://jakh.net (Cloudflare), after 09:42 UTC",
+    "pages_ok": 68,
+    "expected_texts_present": 39,
+    "removed_texts_absent": 14,
+    "new_and_retained_assets_200": true,
+    "odoo_mentions_in_68_pages": 0,
+    "root": "308 to /en/",
+    "hsts": "max-age=31536000",
+    "demo_sign_in_page": 200,
+    "ops": 200,
+    "failures": []
+  },
+  "browser": {
+    "en_home_desktop": "five sections, hero 'From BOQ to final account. In English and Arabic.', fact tiles, pillars, pack pricing $12/$10/$8/$6; no console errors, no broken images, no horizontal scroll",
+    "ar_home_desktop": "dir=rtl, lang=ar, Arabic product image product-portfolio-ar-20261115-1280.webp, no horizontal scroll",
+    "en_ar_home_375px": "no element wider than the screen, hero and product image shown"
+  },
+  "retained_on_vm": [
+    "R14 image jakh-website:20261115-r14 (271d592d2a96)",
+    "R14 Compose folder ~/.jakh-releases/website-20261115-r14/web",
+    "saved R14 route map in ~/.jakh-releases/website-20261115-r15/previous-marketing-routes.conf"
+  ],
+  "rollback": "website_release_r15.py rollback (restores the R14 Compose folder and the saved route map); not used",
+  "not_checked": [
+    "demo form submission (no fake enquiry sent)",
+    "every page visually in the browser",
+    "Sign in / OPS / DEMO header links clicked in the browser (the targets answered 200 from the Mac)"
+  ],
+  "unchanged": ["ERP R40", "OPS jakh-crm:5796928e1428", "pricing (user packs, same as OPS)"],
+  "cloud_shell_after": "~/jakh-website-r15-checkout (264M) and ~/jakh-website-r15-shipment (88M) are no longer needed; retire them in the planned cleanup (Cloud Shell had 491M free)"
+}

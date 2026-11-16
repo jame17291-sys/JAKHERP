@@ -484,7 +484,7 @@ The CI workflow (`.github/workflows/quality.yml`) is the exact, tested recipe:
   per month; extra users at the pack's rate, the cheaper pack total is billed; more than 250
   users on request. Google Cloud hosting is separate. `website/scripts/commercial-offer.mjs`
   and OPS `crm/public/pricing.js` must stay identical (parity test). OPS (`jakh-crm:5796928e1428`)
-  and jakh.net (website R14) both quote the packs since 15 November 2026.
+  and jakh.net (website R15 since 16 November 2026) both quote the packs since 15 November 2026.
   No invented customers, testimonials, addresses, phone numbers or compliance
   claims. Never display the private enquiry recipient or SMTP credentials.
 - Production (re-observe before any remote change): GCP project

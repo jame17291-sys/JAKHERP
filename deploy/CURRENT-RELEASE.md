@@ -1,3 +1,16 @@
+# 16 November 2026 — Website R15 live (09:42 UTC): five-section homepage, sharp screenshots, AI review released, multi-company
+
+Owner-run website R15 cut-over (`jakh-website-20261115-r15`, shipped `b1074fe28fa1c07d3f982d40cadd4534c2008d83`,
+content `8926d3e`) passed at 09:42:14 UTC: website image `sha256:cd41c6fa588bb2b169032146bb4d4cc047df94e04f2c3976119dd927dee6b714`
+built FROM the R14 image `sha256:271d592d…`, route map with 55 added routes (none removed), 68 pages, three
+retained R14 assets and three new ones (`index-DMIeF8x9.js`, `index-BbpcCcL_.css`, `vendor-CMOCQTWn.js`), headers
+and ERP sign-in (302) through the gateway: 0 failures. The first Cloud Shell run (07:58 UTC) built and packed but
+never reached the VM; a resume (08:12) sent the package but stopped before facts; at 09:39 every file's path and
+size on the VM matched the package (4,688 files) before facts and build. Outside checks (68 pages, 39 expected
+and 14 removed texts, assets, no "Odoo") and EN/AR desktop and 375 px views passed. ERP R40, OPS and pricing
+unchanged. Rollback: `website_release_r15.py rollback` (R14 Compose folder and saved route map); not used.
+[Website R15 live result](../handover/website-r15-2026-11-15/live-result-summary.json). **Do not rerun R15.**
+
 # 16 November 2026 — R40 live (about 06:47 UTC): no "Odoo" in what people see, Sandstone warehouse, portal grants
 
 Owner run of `f777eca5cdcb3076399e9e612b22463ed102044c` passed: release `jakh-demo-20261115-r40`, app
