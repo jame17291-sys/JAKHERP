@@ -223,8 +223,12 @@ build there; it replaces it only for its own run). R42 will then have 3 layers.
 - Portable suite on the release commit tree: **1,086 OK, 4 skipped**; publication check `ok`.
 - CI job `flat-base-image` (`tests/docker_flatten_check.py`): builds a ~60-layer synthetic image that
   exercises every rule above plus all configuration fields and a volume, flattens it exactly as R41 does
-  and proves it, under Docker's **classic** and **containerd** image stores. Its result is in the GitHub
-  Actions run for the release commit (see `verification.json` for what was observed).
+  and proves it, under Docker's **classic** and **containerd** image stores. **It has not run:** GitHub
+  Actions started no job for this branch (run #306: "recent account payments have failed or your spending
+  limit needs to be increased", GitHub billing on `jame17291-sys/JAKHERP`; every other CI job is blocked the
+  same way). After billing is fixed, "Re-run jobs" on that run gives the real-Docker evidence. Without it,
+  the first real Docker run of the flatten is R41's own lines 1–7 on the VM, which change nothing live and
+  stop safely on any problem.
 - Native tests: not rerun — R41 changes no addon, runtime or ORM code; its only new acceptance code reads
   two JSON files and was executed above.
 

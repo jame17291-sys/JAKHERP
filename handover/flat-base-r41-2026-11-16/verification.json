@@ -54,7 +54,7 @@
   "related_suites": "test_public_brand_grants, test_compact_overlay, test_ci_workflow OK",
   "native_tests": "not rerun: no addon, runtime or ORM code changed; R41's only new acceptance code reads two JSON files and was executed against synthetic runtime manifests",
   "docker": "none on this laptop; CI job flat-base-image runs tests/docker_flatten_check.py under the classic and containerd image stores",
-  "ci_observed": "not observed when this hand-over was written (no GitHub CLI or signed-in API on this laptop); read the Actions run for the branch"
+  "ci_observed": "NOT RUN: GitHub Actions run 43866825079 (#306, commit 5bda993) started no job; all 8 jobs, including flat-base-image (classic) and (containerd), say 'The job was not started because recent account payments have failed or your spending limit needs to be increased' (GitHub billing for jame17291-sys/JAKHERP). Re-run that run after billing is fixed; until then the first real Docker run of the flatten is R41 steps 1-7 on the VM, which change nothing live and stop safely."
  },
  "only_the_hosted_run_can_prove": ["docker image save/load of the real 465-layer R40 image on Docker 29.9.1 with the containerd overlayfs snapshotter (size, duration)",
                                    "file-for-file identity of the real images and R40's start guard on the copy against the live database",
