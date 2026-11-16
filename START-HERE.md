@@ -21,6 +21,11 @@ five-section homepage, 2x product screenshots EN/AR, AI review shown as released
 on Platform; 68 pages, 0 failures through the gateway and from outside; no "Odoo" on any page. Packs unchanged.
 [Website R15 live result](handover/website-r15-2026-11-15/live-result-summary.json). Do not rerun it.
 
+**Server cleanup done (16 November 2026, 10:35 UTC):** archive-first, every item read back from the bucket
+before removal: 18 stopped old ERP/PDF containers, superseded release folders and checkpoints, old tools and logs;
+old OPS ERP removed for good; VM 5.9 GB → 17 GB free, Cloud Shell 3.3 GB free. Live services unchanged.
+[Cleanup record](handover/server-cleanup-2026-11-16/README.md). Do not rerun it.
+
 **Website R14 (15 November 2026, 16:03 UTC, superseded by R15):** owner-run cut-over of `e108cfc` (content `4db34ff`):
 68 EN/AR pages, user packs $12/$10/$8/$6, new Portals, Data migration, Plant & equipment, Quality and
 What's new pages; 0 failures through the gateway and from outside. jakh.net and OPS quote the same packs.

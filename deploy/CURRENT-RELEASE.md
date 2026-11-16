@@ -1,3 +1,18 @@
+# 16 November 2026 — Server cleanup done (10:35 UTC): 17 GB free, old OPS ERP removed
+
+Owner-approved archive-first cleanup after website R15. Old OPS ERP (stopped since 23 October) removed for good at
+10:28 UTC with its runbook step (`tenant.py --tenant ops retire-remove`, final backup
+`gs://…/ops/daily/2026-10-23T163059Z/` checked first; it expires about 27 November). Cloud Shell: 71 old items
+removed (491 MB → 3.3 GB free). Server tool `deploy/cleanup/server_cleanup_20261116.py` (`8aced5f`, plan
+`e7b58999…`): 37 archives streamed to the bucket and read back before anything was removed; then 18 stopped
+containers (R19, R23–R38 ERPs, old R14 runtime and PDF, older stopped PDF), 208 paths (superseded release folders
+and checkpoints, stopped runs, old tools, archived journal files, `syslog.1` emptied) and 14 unused trial images.
+VM free 5.9 GB → 17 GB. Kept: R40 and its R39 checkpoint, stopped R39, the live database and volume, website R15
+and R14, gateway, CRM and its previous version, both PDF services and `jakh-pdf-r19-before-init-960430233c3a`,
+golden copy, reset runs, backups, `maintenance-20261030-r14` (named in the reset tool). All public sites 200 at
+10:56 UTC. Logs: 81% of the system log is the Google monitoring agent (`otelopscol`), about 1 GB a day; a fix is
+a separate owner decision. [Cleanup record](../handover/server-cleanup-2026-11-16/README.md).
+
 # 16 November 2026 — Website R15 live (09:42 UTC): five-section homepage, sharp screenshots, AI review released, multi-company
 
 Owner-run website R15 cut-over (`jakh-website-20261115-r15`, shipped `b1074fe28fa1c07d3f982d40cadd4534c2008d83`,

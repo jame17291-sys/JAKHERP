@@ -1,4 +1,9 @@
-# Server cleanup — 16 November 2026 (in progress)
+# Server cleanup — 16 November 2026: done (10:35 UTC, passed)
+
+**Done.** VM free space 5.5 GB → **17 GB** (38 GB disk, 58% used); Cloud Shell 491 MB → 3.3 GB. The old
+OPS ERP is removed for good. Every kept service was verified before and is unchanged; jakh.net (R15),
+demo.jakh.net sign-in, ops.jakh.net and my.jakh.net/portal answered 200 from outside at 10:56 UTC.
+[Result](live-result-summary.json). **Do not rerun the tool or the OPS removal.**
 
 Owner requests: "do it up to 100% perfect clean the server" (15 November), "Yes, start cleanup" and, for
 the old October OPS ERP, "Yes, remove it" (16 November). Website R15 went live first (09:42 UTC).
@@ -16,6 +21,7 @@ reclaimable; build cache 3.0 GB (188 MB reclaimable). Cloud Shell: 4.8 GB home, 
 | Step | Result |
 |---|---|
 | Old OPS ERP (stopped since 23 October; its database still ran) | 10:28:50 UTC, `tenant.py --tenant ops retire-remove --confirm ops` from the kept checkout `~/jakh-tools/0d36dd1…/jakherp-r6` (the runbook's step 6, `deploy/CRM-RUNBOOK.md`). It first checked the final backup `gs://jakh-erp-backups-312916931539/ops/daily/2026-10-23T163059Z/` at the recorded sizes. Removed containers `jakh-ops-live`, `jakh-pdf-ops`, `jakh-ops-db` (and absent rehearsal names), volumes `jakh-ops-pg`, `jakh-ops-data`, its networks, `~/.jakh-releases/jakh-ops-serving`, `/etc/jakh-backup/tenants/ops.json`, `alert-ops.key`, `/var/backups/jakh/ops`. Receipts kept in `~/.jakh-tenants/retired/ops-20261116T102850Z`. Nothing named `jakh-ops` left; 5.8 GB free. The final backup expires with the bucket lifecycle (about 27 November): after that the old OPS ERP cannot be restored. ops.jakh.net (JAKH CRM) unchanged. |
+| Server cleanup (`8aced5f`) | Read-only plan `e7b58999c97e80111cb71aa86b8f21b0dc7ce7f606f2144ef20203090a4df801`: 10,397 MB in 37 archives. Run as unit `jakh-server-cleanup-20261116T103554` (started 10:35:54 UTC): every item streamed to `gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261116/` and read back, then checked again, then removed: 18 stopped containers, 208 paths (14 release folders, 16 stopped runs, 2 checkpoints, 153 small items, `~/jakh-tools`, 21 archived journal files, `syslog.1` emptied), 14 of 14 images, `apt-get clean`, dangling build cache. Kept because still named: `maintenance-20261030-r14` and its image `c27f8cbb186e` (constants in `/opt/jakh-demo-reset/release.py`; the reset finds the live ERP by its network alias and uses only `gateway_port`, `http_full`, `restart_check`), one open user journal file. Free 5,873 MB → 16,538 MB (`df`: 17G). Receipt `~/.jakh-releases/server-cleanup-15a9ed608031/cleanup.receipt.json` (also uploaded). Archives expire with the bucket lifecycle (35 days, about 21 December). |
 | Cloud Shell | 71 old build/ship folders, checkouts and archives removed (all in Git or already delivered), after checking that no kept checkout points into them (remotes: GitHub only). Kept: `jakh-publish-dcwaWA`, `odoo_20.0.20261012.tar.gz`, `jakh-demo-r19-c95dc714`, `jakherp-r6`. 491 MB → 3.3 GB free. |
 
 ## Server cleanup tool
