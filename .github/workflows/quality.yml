@@ -224,6 +224,38 @@ jobs:
           docker logs jakh-pdf 2>&1 | tail -40 || true
           docker logs jakh-pdf-noinit 2>&1 | tail -40 || true
 
+  flat-base-image:
+    # R41: the one-layer copy of a many-layer image, made and proved exactly as on the VM, under both
+    # Docker image stores (the live VM uses Docker 29 with the containerd overlayfs snapshotter).
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        store: [classic, containerd]
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Use the containerd image store
+        if: matrix.store == 'containerd'
+        run: |
+          set -eu
+          sudo python3 - <<'PY'
+          import json, os
+          path = '/etc/docker/daemon.json'
+          config = json.load(open(path)) if os.path.exists(path) else {}
+          config.setdefault('features', {})['containerd-snapshotter'] = True
+          json.dump(config, open(path, 'w'), indent=2)
+          PY
+          sudo systemctl restart docker
+          docker info --format '{{.ServerVersion}} {{json .DriverStatus}}'
+      - name: Flatten a many-layer image and prove the copy identical
+        run: |
+          docker version --format '{{.Server.Version}}'
+          python3 -B tests/docker_flatten_check.py --store '${{ matrix.store }}'
+
   native-regression:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
