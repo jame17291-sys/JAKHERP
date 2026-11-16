@@ -10,8 +10,12 @@ and checkpoints, stopped runs, old tools, archived journal files, `syslog.1` emp
 VM free 5.9 GB → 17 GB. Kept: R40 and its R39 checkpoint, stopped R39, the live database and volume, website R15
 and R14, gateway, CRM and its previous version, both PDF services and `jakh-pdf-r19-before-init-960430233c3a`,
 golden copy, reset runs, backups, `maintenance-20261030-r14` (named in the reset tool). All public sites 200 at
-10:56 UTC. Logs: 81% of the system log is the Google monitoring agent (`otelopscol`), about 1 GB a day; a fix is
-a separate owner decision. [Cleanup record](../handover/server-cleanup-2026-11-16/README.md).
+10:56 UTC. Log noise fixed at 11:32 UTC (owner: "Grant the permission"): the Ops Agent could not write to Cloud
+Logging because the VM account `312916931539-compute@developer.gserviceaccount.com` had no project roles; every
+refusal was logged with a stack trace (81% of syslog, about 150 MB a day, plus 0.6 GB of agent logs). Granted
+`roles/logging.logWriter` and `roles/monitoring.metricWriter` (project only; undo with `remove-iam-policy-binding`).
+At 11:43 UTC server logs reached Cloud Logging and the collector had 0 export failures.
+[Cleanup record](../handover/server-cleanup-2026-11-16/README.md).
 
 # 16 November 2026 — Website R15 live (09:42 UTC): five-section homepage, sharp screenshots, AI review released, multi-company
 

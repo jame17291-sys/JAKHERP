@@ -65,3 +65,16 @@ refusal, journald removing its own files mid-run, syslog emptied only through th
 handle, symlink/process/mount-point/open-file references, single-tag images only and never one named in
 configuration, journal files and extras shown in the plan, no command output in the private log,
 unexpected errors end with a STOPPED line, low priority.
+
+## System log noise: fixed (11:32 UTC)
+
+The plan step showed 81% of `/var/log/syslog` came from the Google Ops Agent collector (`otelopscol`); a read-only
+check found Ops Agent 2.72.0 on default settings refused by Cloud Logging (`logging.logEntries.create` denied):
+the VM account `312916931539-compute@developer.gserviceaccount.com` had no project roles (its bucket access is
+granted on the bucket). Each refusal was logged with a stack trace: about 150 MB a day of syslog (1.1 GB per
+weekly rotation, not 1 GB a day as first said) plus 0.6 GB of agent logs, and no log reached Cloud Logging.
+Owner decision "Grant the permission": `roles/logging.logWriter` and `roles/monitoring.metricWriter` on the project
+(11:32:31 UTC, run by the owner in Cloud Shell). Verified 11:43 UTC: syslog entries in Cloud Logging, 0 collector
+export failures in 5 minutes, queued agent chunks delivered at 11:33 with no errors since. Undo: the same two
+bindings with `gcloud projects remove-iam-policy-binding`. Cloud Logging is free up to 50 GiB a month per
+project; the metric volume was not measured (check Billing).
