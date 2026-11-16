@@ -13,6 +13,9 @@ PDF helper `a9fcf59` then recreated `jakh-pdf-r19` from the R39 image with `--in
 bucket, read back and removed 8 copies of the stopped R38/R39 runs (3.1G → 6.9G free; 6.3G after R39).
 Browser acceptance not completed. [R39 live result](../handover/speed-names-r39-2026-11-15/live-result-summary.json).
 **Do not rerun R39, the cleanup or the PDF helper.** Next: R40 (`f777eca`).
+AI review switched on at ~06:12 UTC (owner decision; provider "Off (checks only)"): on the demo it shows
+only for visitor accounts with valid demo access (none at 06:14 UTC). It survives the 22:00 UTC reset only once
+R40 (or a new golden copy) captures it.
 
 # 15 November 2026 — R40 re-chained on the R39 retry (not deployed)
 
