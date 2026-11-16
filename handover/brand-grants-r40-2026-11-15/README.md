@@ -7,7 +7,11 @@ only). Names unchanged elsewhere (contacts 0, warehouses 0 left), warehouse 1 no
 consultant court 2 RFIs, 1 submittal, 1 NCR; 1 subcontract order listed; dashboard 233 ms (R39 211 ms,
 limit 461). Sign-in EN/AR, Home, Settings and portal home show no "Odoo". R39 kept stopped as rollback
 parent. **Do not rerun R40. The next release must be the flattened base image.** See
-`live-result-summary.json`. Still open: View-as portal screens and Arabic signed-in screens in a browser.
+`live-result-summary.json`. Browser checks 16 November (11:45–11:57 UTC): View as Subcontractor and Consultant portals in English and
+Arabic match the grants; Arabic staff screens (Home, Projects, a project, Reports) are Arabic and right-to-left;
+no visible "Odoo", no sideways scrolling. Six small wording/layout findings for a later release are listed in
+`live-result-summary.json` (`browser_checks_20261116`). Still open: the AI review panel (needs a demo visitor
+account).
 
 Original preparation notes follow. R40 was the guarded owner-run release after R39 on demo.jakh.net,
 run from Google Cloud Shell after R39 had passed.
