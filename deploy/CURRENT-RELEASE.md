@@ -1,3 +1,19 @@
+# 16 November 2026 — R40 live (about 06:47 UTC): no "Odoo" in what people see, Sandstone warehouse, portal grants
+
+Owner run of `f777eca5cdcb3076399e9e612b22463ed102044c` passed: release `jakh-demo-20261115-r40`, app
+`jakh-demo-r40-live`, image `sha256:0b0533b9f3a5e706f1ee1cdea59e2feef254702d7112d73b3b2d6f80a8f218fd`,
+receipt `public-r40-live-0fbf4490dff7`, `passed: true`, nightly golden `2026-11-16T064509Z` (pointer names
+R40; includes AI review switched on, provider off), nightly and daily-backup restores verified, timers
+active, website/OPS unchanged, R39 kept stopped as rollback parent. Companies unchanged (Sandstone);
+warehouse 1 renamed "Sandstone Fit-Out LLC" (codes unchanged; no contact or warehouse left with an old
+name). Portal grants: consultant court 2 RFIs, 1 submittal, 1 NCR; 1 subcontract order listed. Native
+dashboard 232.86 ms vs R39 210.69 ms (limit 460.69; not browser/SLA evidence). PDF service stays on the R39
+image (R40 does not change it). Outside and signed-in checks: sign-in EN/AR, Home, Settings and `/my` show
+no "Odoo" (footer "Copyright © Sandstone Fit-Out LLC … JAKH ERP"). 5.8G free. Browser acceptance not
+completed. [R40 live result](../handover/brand-grants-r40-2026-11-15/live-result-summary.json).
+**Do not rerun R40. The next ERP release must be the flattened base image** (465 of 470 layers).
+**Extend the demo portal grants before 12 February 2027.**
+
 # 16 November 2026 — R39 live (04:23 UTC), PDF service on R39, stopped-run copies retired
 
 Owner run of `a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0` passed: release `jakh-demo-20261115-r39`, app

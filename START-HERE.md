@@ -31,14 +31,22 @@ renders, previous container kept stopped. After R39 the same helper recreated it
 image (16 November, 06:09 UTC, passed). Do not rerun it; a second run only checks. See
 [the live result](handover/pdf-service-zombies-2026-11-15/live-result-summary.json).
 
-**R39 is live (16 November 2026, 04:23 UTC) — passed; R40 is the next owner release:** see
+**R40 is live (16 November 2026, about 06:47 UTC) — passed:** see
+[the R40 live result](handover/brand-grants-r40-2026-11-15/live-result-summary.json): app
+`jakh-demo-r40-live` (image `0b0533b9…`, receipt `public-r40-live-0fbf4490dff7`), no "Odoo" on the
+sign-in page (EN/AR), Home, Settings or portal home; warehouse 1 named Sandstone Fit-Out LLC; portal demo
+grants in place; nightly golden on R40 with AI review switched on (checks only; on the demo it shows to
+visitor accounts with valid demo access). R39 kept stopped as rollback parent. Do not rerun R40. **The
+next ERP release must be the flattened base image. Extend the demo portal grants before 12 February 2027.**
+
+**R39 is live (16 November 2026, 04:23 UTC) — passed; superseded by R40 (above):** see
 [the R39 live result](handover/speed-names-r39-2026-11-15/live-result-summary.json): app
 `jakh-demo-r39-live` (image `49d26038…`, receipt `public-r39-live-700a17a1c1d6`), companies **Sandstone
 Fit-Out LLC** and **Sandstone Contracting LLC**, nightly golden on R39, PDF service moved onto the R39
 image at 06:09 UTC (zero zombies), R38 kept stopped as rollback parent. Do not rerun R39, its cleanup or
 the PDF helper. Browser acceptance still open.
 
-**R40 prepared (15 November 2026), not deployed — next, now that R39 has passed:** read
+**R40 (prepared 15 November 2026; live 16 November, see above):** read
 [the R40 handover](handover/brand-grants-r40-2026-11-15/README.md) (owner steps in Google Cloud Shell:
 read-only check, R40, read-only checks). Release commit **`f777eca5cdcb3076399e9e612b22463ed102044c`** (re-chained on the R39 retry; first
 prepared as `af071fa`), branch `work/r40-brand-grants-2026-11-15`; accepts only the R39 retry `a4aac1d`

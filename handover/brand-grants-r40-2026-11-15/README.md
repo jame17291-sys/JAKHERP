@@ -1,7 +1,16 @@
 # R40 — no "Odoo" in what people see, demo warehouse names, portal demo grants — 15 November 2026
 
-**Prepared, not deployed. Nothing changed on the live demo.** R40 is the guarded owner-run release
-after R39 on demo.jakh.net. The owner runs it from Google Cloud Shell, **after R39 has passed**.
+**LIVE since 16 November 2026, about 06:47 UTC — passed.** Owner run of `f777eca`: app
+`jakh-demo-r40-live`, image `sha256:0b0533b9f3a5…`, receipt folder `public-r40-live-0fbf4490dff7`,
+`passed: true`, nightly golden `2026-11-16T064509Z` on R40 (it also carries AI review switched on, checks
+only). Names unchanged elsewhere (contacts 0, warehouses 0 left), warehouse 1 now "Sandstone Fit-Out LLC";
+consultant court 2 RFIs, 1 submittal, 1 NCR; 1 subcontract order listed; dashboard 233 ms (R39 211 ms,
+limit 461). Sign-in EN/AR, Home, Settings and portal home show no "Odoo". R39 kept stopped as rollback
+parent. **Do not rerun R40. The next release must be the flattened base image.** See
+`live-result-summary.json`. Still open: View-as portal screens and Arabic signed-in screens in a browser.
+
+Original preparation notes follow. R40 was the guarded owner-run release after R39 on demo.jakh.net,
+run from Google Cloud Shell after R39 had passed.
 
 - Release commit **`f777eca5cdcb3076399e9e612b22463ed102044c`** (re-chained on the R39 retry; first prepared as `af071fa`), branch
   `work/r40-brand-grants-2026-11-15`, merged into
