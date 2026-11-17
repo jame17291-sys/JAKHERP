@@ -1,0 +1,110 @@
+{
+  "observed": "2026-11-17, owner-run Cloud Shell output pasted in chat; read-only VM checks; outside and signed-in checks from the Mac",
+  "result": "R42 live; passed",
+  "release_commit": "41b7ccd300143a0777cb1c79aceb266a9f39bcfd",
+  "branch": "work/r42-ui-fixes-2026-11-17 (merged into work/demo-readiness-2026-11-14 after the run)",
+  "release": "jakh-demo-20261117-r42",
+  "app": "jakh-demo-r42-live",
+  "image": "sha256:4c56fc8bfeb0757c258b6caf6b486aaacb8c7313d72666fcc73cf81f8c56bcc9",
+  "image_layers": 3,
+  "receipt_folder": "public-r42-live-f378214334b9",
+  "unit": "jakh-ui-fixes-20261117T074913",
+  "run_utc": {
+    "started": "2026-11-17T07:49:13Z",
+    "finished": "before 08:21Z"
+  },
+  "preflight_07_45_utc": {
+    "r41": "running sha256:60e93816…",
+    "r40": "exited",
+    "r39": "exited",
+    "pdf_r19": "running",
+    "r41_layers": 1,
+    "companies": [
+      "Sandstone Fit-Out LLC",
+      "Sandstone Contracting LLC"
+    ],
+    "date_formats": {
+      "ar_001": "%d/%m/%Y",
+      "en_US": "%m/%d/%Y"
+    },
+    "task_labels": "{\"en_US\": \"Tasks\"} x13",
+    "active_jakh_jobs": "none",
+    "free": "14G"
+  },
+  "post_check_08_23_utc": {
+    "r42": "running",
+    "r41": "exited (rollback parent)",
+    "r40": "exited",
+    "r39": "exited",
+    "pdf_r19": "running (R39 image)",
+    "r42_layers": 3,
+    "timers": "active x3",
+    "date_formats": {
+      "ar_001": "%d/%m/%Y",
+      "en_US": "%d/%m/%Y"
+    },
+    "task_labels": "{\"en_US\": \"Tasks\", \"ar_001\": \"مهام\"} x13",
+    "free": "12G (70% used)"
+  },
+  "acceptance_ui_fixes": {
+    "card_name_direction": true,
+    "count_phrases": 16,
+    "portal_templates": 4,
+    "html_lang": true,
+    "english_dates": {
+      "date_format": "%d/%m/%Y",
+      "example": "17/11/2026",
+      "governed_pdf": {
+        "report": "jakh_operations.cost_snapshot_document",
+        "period_end": "31/07/2026"
+      },
+      "mail": {
+        "template": "purchase.email_template_edi_purchase_done",
+        "date": "17/10/2026"
+      },
+      "readable_locale_bundles": {
+        "web.assets_web": true,
+        "web.assets_frontend": true,
+        "mail.assets_public": true
+      }
+    }
+  },
+  "task_label_upgrade": {
+    "projects": 13,
+    "labels_filled": 13,
+    "unchanged": 0,
+    "filled_wording": {
+      "en_US": "Tasks",
+      "ar_001": "مهام"
+    },
+    "other_project_columns_compared_strictly": true
+  },
+  "native_performance_guard": {
+    "passed": true,
+    "public_median_ms": 200.39,
+    "candidate_median_ms": 205.75,
+    "limit_ms": 450.39
+  },
+  "nightly_golden": "2026-11-17T081708Z",
+  "nightly_restore_verified": true,
+  "daily_backup_restore_verified": true,
+  "timers_active": true,
+  "browser_from_mac": {
+    "html_lang_en": "en-US",
+    "english_project_card_dates": "3 Mar / 3 Nov (day first)",
+    "visible_odoo": 0
+  },
+  "not_observed": [
+    "portal counts, Arabic stage names, a date picker and a PDF by eye (in-app browser pane hidden)",
+    "tonight's 22:00 UTC reset on the R42 golden copy",
+    "English \"1 Tasks\" on project cards still uses the plural with 1 (the label is per project; not part of R42)"
+  ],
+  "local_after_merge": {
+    "merge": "6e5feef",
+    "unit_tests": "46 OK (R42, R41, cleanup)",
+    "frontend": [
+      "test_date_locale_frontend.mjs OK",
+      "test_page_language_frontend.mjs OK"
+    ]
+  }
+}

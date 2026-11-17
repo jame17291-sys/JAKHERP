@@ -41,7 +41,9 @@ renders, previous container kept stopped. After R39 the same helper recreated it
 image (16 November, 06:09 UTC, passed). Do not rerun it; a second run only checks. See
 [the live result](handover/pdf-service-zombies-2026-11-15/live-result-summary.json).
 
-**R42 prepared (17 November 2026) — NOT deployed:** the R40 browser-check fixes and English day-first dates
+**R42 is live (17 November 2026, about 08:20 UTC) — passed:** app `jakh-demo-r42-live`, image `sha256:4c56fc8b…`, receipt
+`public-r42-live-f378214334b9`; R41 kept stopped as rollback parent. [R42 live result](handover/ui-fixes-r42-2026-11-17/live-result-summary.json).
+Do not rerun it. As prepared: the R40 browser-check fixes and English day-first dates
 (17/11/2026, "13 Nov") on the exact live R41. Read [the R42 handover](handover/ui-fixes-r42-2026-11-17/README.md)
 (owner steps in Google Cloud Shell: read-only check, R42, read-only checks; not 21:00–22:40 UTC). Release commit
 **`41b7ccd300143a0777cb1c79aceb266a9f39bcfd`**, branch `work/r42-ui-fixes-2026-11-17`, controller `update_public_ui_fixes.py`, command `run_public_ui_fixes.sh`

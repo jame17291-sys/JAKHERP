@@ -1,6 +1,21 @@
-# 17 November 2026 — R42 prepared, NOT deployed: browser-check fixes and English day-first dates on R41
+# 17 November 2026 — R42 live (about 08:20 UTC): browser-check fixes and English day-first dates
 
-Live is still **R41** (below). Prepared: release commit `41b7ccd300143a0777cb1c79aceb266a9f39bcfd`, branch `work/r42-ui-fixes-2026-11-17`: `update_public_ui_fixes.py` and the
+Owner run of `41b7ccd300143a0777cb1c79aceb266a9f39bcfd` passed (unit `jakh-ui-fixes-20261117T074913`, 07:49–about 08:20
+UTC): release `jakh-demo-20261117-r42`, app `jakh-demo-r42-live`, image
+`sha256:4c56fc8bfeb0757c258b6caf6b486aaacb8c7313d72666fcc73cf81f8c56bcc9` (3 layers: R41 plus the two-layer build),
+receipt `public-r42-live-f378214334b9`, `passed: true`. Acceptance on the live data: 16 count phrases on 4 portal
+templates, card name direction, `<html lang>`, English `%d/%m/%Y` (example 17/11/2026; governed PDF
+`jakh_operations.cost_snapshot_document` period end 31/07/2026; purchase mail date 17/10/2026; readable-date
+bundles in web, frontend and public mail assets); task label filled on 13 of 13 projects
+(`{"en_US": "Tasks", "ar_001": "مهام"}`, other project columns compared strictly). 39 users' menus, demo phases,
+company names, portal grants preserved; native dashboard 205.75 ms vs R41 200.39 ms (limit 450.39); nightly golden
+`2026-11-17T081708Z` restore verified; daily backup verified; timers active. R41 kept stopped as rollback parent; R40
+and R39 stopped; `jakh-pdf-r19` still on the R39 image. 12 GB free. Seen in the browser at about 08:22 UTC: `<html
+lang="en-US">` and English project dates "3 Mar"; portal counts, Arabic stage names, a date picker and a PDF not yet
+looked at by eye (browser pane hidden).
+**Do not rerun R42.** The next release chains on R42.
+
+As prepared: release commit `41b7ccd300143a0777cb1c79aceb266a9f39bcfd`, branch `work/r42-ui-fixes-2026-11-17`: `update_public_ui_fixes.py` and the
 owner command `run_public_ui_fixes.sh` (app `jakh-demo-r42-live`, release `jakh-demo-20261117-r42`, receipt folder
 `public-r42-live-<id>`, unit `jakh-ui-fixes-<UTC>`). Accepts only the exact live R41 (image `sha256:60e93816…`, 1 layer,
 receipt `public-r41-live-e072c5b93d87`, source `907f5b8`); R40 and R39 must be stopped; refused 21:00–22:40 UTC.
@@ -8,7 +23,7 @@ Ships jakh_core 20.0.2.31.0, jakh_portal 20.0.3.0.5, jakh_branding 20.0.1.20.2 (
 Arabic task label and default stages, card name direction, `<html lang>`, English dates 17/11/2026 and "13 Nov".
 R41's recipe and gates unchanged; two-layer build restored (3 layers); inherited R39/R40/R41 pins rewritten; one
 checked exception to the strict business comparison (`project_project.label_tasks` default wording only). Native
-rehearsal of the upgrade and the full composed acceptance passed on a new synthetic cluster. Not yet run on the VM.
+rehearsal of the upgrade and the full composed acceptance passed on a new synthetic cluster.
 [R42 handover](../handover/ui-fixes-r42-2026-11-17/README.md).
 
 # 16 November 2026 — R41 live (19:33 UTC): the ERP runs from a one-layer image identical to R40

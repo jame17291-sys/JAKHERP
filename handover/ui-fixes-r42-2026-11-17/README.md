@@ -1,7 +1,10 @@
 # R42 — the R40 browser-check fixes and English day-first dates, on the live R41 — 17 November 2026
 
-**Prepared and tested, NOT deployed.** R41 is live (16 November 2026, 19:33 UTC). R42 is the release that puts the
-fixes from `handover/r40-ui-findings-2026-11-16/README.md` live.
+**LIVE since 17 November 2026, about 08:20 UTC — passed.** Owner run of `41b7ccd300143a0777cb1c79aceb266a9f39bcfd` passed (unit `jakh-ui-fixes-20261117T074913`, 07:49–about 08:20 UTC): release `jakh-demo-20261117-r42`, app `jakh-demo-r42-live`, image `sha256:4c56fc8bfeb0757c258b6caf6b486aaacb8c7313d72666fcc73cf81f8c56bcc9` (3 layers: R41 plus the two-layer build), receipt `public-r42-live-f378214334b9`, `passed: true`. Acceptance on the live data: 16 count phrases on 4 portal templates, card name direction, `<html lang>`, English `%d/%m/%Y` (example 17/11/2026; governed PDF `jakh_operations.cost_snapshot_document` period end 31/07/2026; purchase mail date 17/10/2026; readable-date bundles in web, frontend and public mail assets); task label filled on 13 of 13 projects (`{"en_US": "Tasks", "ar_001": "مهام"}`, other project columns compared strictly). 39 users' menus, demo phases, company names, portal grants preserved; native dashboard 205.75 ms vs R41 200.39 ms (limit 450.39); nightly golden `2026-11-17T081708Z` restore verified; daily backup verified; timers active. R41 kept stopped as rollback parent; R40 and R39 stopped; `jakh-pdf-r19` still on the R39 image. 12 GB free. Seen in the browser at about 08:22 UTC: `<html lang="en-US">` and English project dates "3 Mar"; portal counts, Arabic stage names, a date picker and a PDF not yet looked at by eye (browser pane hidden). [Live result](live-result-summary.json). **Do not rerun R42.**
+
+_Prepared text follows (written before the run)._
+
+R42 is the release that puts the fixes from `handover/r40-ui-findings-2026-11-16/README.md` live.
 
 - Release commit: **`41b7ccd300143a0777cb1c79aceb266a9f39bcfd`**, branch `work/r42-ui-fixes-2026-11-17` (from
   `work/demo-readiness-2026-11-14` at `6407632`, with `work/r40-ui-findings-2026-11-16` at `eaad2db` merged).
