@@ -10,3 +10,4 @@ from . import test_data_centre
 from . import test_navigation
 from . import test_documentation
 from . import test_project_language
+from . import test_date_format

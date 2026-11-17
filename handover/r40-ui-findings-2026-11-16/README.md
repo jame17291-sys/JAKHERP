@@ -15,7 +15,7 @@ Findings: `handover/brand-grants-r40-2026-11-15/live-result-summary.json`, key `
 | 2 | Project cards showed "3 Tasks" in English on Arabic screens | The task label gets Arabic "مهام" ("3 مهام"; indefinite after a count, not the heading form "المهام") for new projects at creation, for existing projects in the jakh_core 20.0.2.31.0 upgrade, and when Arabic is switched on later. A label someone typed (for example "Activities") is never changed. `jakh_core/models/project_language.py` |
 | 3 | Task stages "New", "In Progress", "Done", "Cancelled" had no Arabic | Same mechanism: جديد, قيد التنفيذ, منجز, تم الإلغاء (wording already used in jakh_core). The sample stages from `scripts/refine_sales_demo.py` ("To plan", "In progress") get بانتظار التخطيط and قيد التنفيذ. Only stages whose text is still one of these default words are filled; typed stages are left as typed. That script is a frozen historical helper and was not changed; the upgrade covers any stages it made. |
 | 4 | Long English project names in RTL cards were cut at their start ("…er — 20-floor glazing walkthrough") | The card's name takes its own direction (`dir="auto"`), so an English name on an Arabic screen is shortened at its end ("Crescent Tower — 20-floor gl…") and an Arabic name on an English screen keeps reading right to left. `jakh_core/views/project_language_views.xml` (inherits `project.view_project_card`, so the stage-grouped card gets it too) |
-| 5 | English portal dates are US month/day (11/17/2026); Arabic is day/month | **Proposal only — nothing changed.** See below. |
+| 5 | English portal dates are US month/day (11/17/2026); Arabic is day/month | **Owner chose day/month/year (17 November 2026).** English now uses `%d/%m/%Y` everywhere (17/11/2026). See below. |
 | 6 | `<html lang>` was empty on portal and staff pages | `web.layout` now writes `lang="en-US"` or `lang="ar-001"` from the active language (the same form the printed reports use; the web client's own reader turns it back into `en_US`/`ar_001`). Applies to sign-in, staff, portal and every other page on that layout. `jakh_branding/views/branding_templates.xml` |
 
 Versions: jakh_core 20.0.2.30.4 → **20.0.2.31.0** (new upgrade step), jakh_portal 20.0.3.0.4 → **20.0.3.0.5**,
@@ -39,23 +39,26 @@ jakh_branding 20.0.1.20.1 → **20.0.1.20.2**. No other addon changes. No vendor
   project page, an RFI with a late due date, the Projects board (task label, stage columns, a long
   English name such as the Crescent Tower walkthrough), and `document.documentElement.lang`.
 
-## 5. English date order — proposal for the owner
+## 5. English date order — day/month/year (owner decision, 17 November 2026)
 
-English uses the language record's date format `%m/%d/%Y` (US). Arabic uses `%d/%m/%Y`. Changing it
-is one setting (Settings → Languages → English → Date format), but it is **system wide**: every
-English staff screen and date picker, every English portal page, every English PDF (invoices,
-certificates, reports) and English email dates. Exports to Excel keep real dates and are unaffected.
+The owner chose day/month/year. English used the engine's US format `%m/%d/%Y`; Arabic already used
+`%d/%m/%Y`. English now uses `%d/%m/%Y` too (17/11/2026), **system wide**: English staff screens and date
+pickers, portal pages, PDFs (invoices, certificates, reports) and email dates. Excel exports keep real dates.
 
-Options:
+How: `jakh_core/data/date_format.xml` calls `res.lang._jakh_use_day_month_year` on install and on every
+jakh_core update (`jakh_core/models/language.py`). It changes English only while it still has the engine's
+US default, because the engine's base data puts that default back whenever base reloads; any other format
+an administrator picks (for example `%d %b %Y`) stays. No upgrade script is needed: the R42 update of
+jakh_core applies it. Do not change it by hand on the live demo; the nightly reset would undo it until the
+release. Related, not changed: English weeks start on Sunday in date pickers; UAE weeks start on Monday.
 
-1. **Day/month/year, `%d/%m/%Y`** (17/11/2026) — recommended. It is how UAE customers read dates,
-   matches the Arabic screens and the same width as today.
-2. Day, short month, year, `%d %b %Y` (17 Nov 2026) — unambiguous for any reader, slightly wider in lists.
-3. Keep the US order.
+After the release, check in English: a portal due date, a list and a form date, a date picker, and one
+English PDF (invoice or certificate) show day/month/year.
 
-If approved, ship it in a release (not by hand on the live demo): a jakh_core upgrade step that sets
-the English date format, with a check that English invoices/certificate PDFs and the portal show the
-new order. Related, not changed: English weeks start on Sunday in date pickers; UAE weeks start on Monday.
+Checked locally: English portal and staff dates, lists, date fields and pickers read 13/11/2026. Still
+month first: the compact read-only dates on staff forms ("Nov 13"), which follow the browser's English (US)
+locale rather than the date setting. A UAE English locale (en-AE) would give "13 Nov" with a 12-hour clock;
+that is a separate, small web-client change if wanted.
 
 ## Evidence
 

@@ -141,7 +141,7 @@ class TestDesigner(TransactionCase):
         self.assertIn('0.00', row['_display']['amount_total'])
         self.assertIs(row['is_move_sent'], False)
         self.assertEqual(row['_display']['is_move_sent'], 'No')
-        self.assertEqual(row['_display']['date'], '10/17/2026')
+        self.assertEqual(row['_display']['date'], '17/10/2026', 'English reads day/month/year')
         rows = list(csv.reader(io.StringIO(api.export_csv(report['id'])['csv'].lstrip('\ufeff'))))
         self.assertEqual(len(rows[0]), 7)
         self.assertEqual(rows[1][0], "'=DJR(1)")

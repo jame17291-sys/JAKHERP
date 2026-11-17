@@ -1,4 +1,5 @@
-"""Source candidate: fixes from the R40 browser check (16 November 2026). Not a deployment controller.
+"""Source candidate: fixes from the R40 browser check (16 November 2026) and English day/month/year dates
+(owner decision, 17 November 2026). Not a deployment controller.
 
 Ships only in a release chained on the R41 flattened base image; see
 handover/r40-ui-findings-2026-11-16/README.md. That release adds these versions to its own
@@ -11,9 +12,11 @@ FILES = (
     'addons/jakh_branding/__manifest__.py',
     'addons/jakh_branding/views/branding_templates.xml',
     'addons/jakh_core/__manifest__.py',
+    'addons/jakh_core/data/date_format.xml',
     'addons/jakh_core/i18n/ar.po',
     'addons/jakh_core/migrations/20.0.2.31.0/post-migrate.py',
     'addons/jakh_core/models/__init__.py',
+    'addons/jakh_core/models/language.py',
     'addons/jakh_core/models/project_language.py',
     'addons/jakh_core/plural.py',
     'addons/jakh_core/views/project_language_views.xml',
@@ -25,6 +28,7 @@ FILES = (
     'addons/jakh_portal/views/portal_templates.xml',
 )
 NEW_FILES = (
+    'addons/jakh_core/data/date_format.xml',
     'addons/jakh_core/migrations/20.0.2.31.0/post-migrate.py',
     'addons/jakh_core/models/project_language.py',
     'addons/jakh_core/plural.py',

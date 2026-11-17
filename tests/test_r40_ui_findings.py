@@ -1,8 +1,8 @@
 """Source checks for the six findings of the R40 browser check (16 November 2026).
 
 1 portal counts use singular, dual and plural forms; 2-3 the task label and default task stages have
-Arabic wording; 4 project names keep their own direction on cards; 5 (English date order) is a proposal
-in the handover, so nothing here; 6 every page names its language. Native behaviour is covered by
+Arabic wording; 4 project names keep their own direction on cards; 5 English dates read day/month/year
+(owner decision, 17 November 2026); 6 every page names its language. Native behaviour is covered by
 jakh_core test_project_language, jakh_branding test_page_language and jakh_portal test_count_phrases.
 """
 import ast
@@ -140,6 +140,27 @@ class TestTaskWording(unittest.TestCase):
         source = (ADDONS / 'jakh_core/models/project_language.py').read_text()
         self.assertIn('def create(self, vals_list)', source)
         self.assertIn("_lt('Tasks')", source)
+
+
+class TestEnglishDates(unittest.TestCase):
+    def test_english_reads_day_month_year_on_install_and_every_update(self):
+        source = (ADDONS / 'jakh_core/models/language.py').read_text()
+        self.assertEqual(literal(ADDONS / 'jakh_core/models/language.py', 'DAY_MONTH_YEAR'), '%d/%m/%Y')
+        self.assertEqual(literal(ADDONS / 'jakh_core/models/language.py', 'ENGINE_US_ORDER'), '%m/%d/%Y')
+        self.assertIn('if english.date_format == ENGINE_US_ORDER:', source, 'a format an administrator chose stays')
+        self.assertIn('data/date_format.xml', manifest('jakh_core')['data'])
+        data = ET.parse(ADDONS / 'jakh_core/data/date_format.xml').getroot()
+        self.assertNotEqual(data.get('noupdate'), '1', 'runs on every update: base data reload puts the US order back')
+        self.assertEqual([(f.get('model'), f.get('name')) for f in data.iter('function')],
+                         [('res.lang', '_jakh_use_day_month_year')])
+
+    @unittest.skipUnless(NATIVE_SOURCE, 'Set JAKH_NATIVE_SOURCE to check the engine default')
+    def test_engine_default_is_the_us_order_this_replaces(self):
+        import csv
+        with open(NATIVE_SOURCE / 'odoo/addons/base/data/res.lang.csv', newline='') as stream:
+            rows = {row['code']: row for row in csv.DictReader(stream)}
+        self.assertEqual(rows['en_US']['date_format'], '%m/%d/%Y')
+        self.assertEqual(rows['ar_001']['date_format'], '%d/%m/%Y')
 
 
 class TestSourceCandidate(unittest.TestCase):
