@@ -81,10 +81,15 @@
       "agent_latest": "queued chunks flushed at 11:33 UTC, no errors since"
     },
     "undo": "gcloud projects remove-iam-policy-binding for the two roles",
-    "cost_note": "Cloud Logging free up to 50 GiB a month per project; metric volume not measured, check Billing"
+    "cost_note": "Cloud Logging free up to 50 GiB a month per project; metric volume not measured, check Billing",
+    "after_one_night": {
+      "checked_utc": "2026-11-17T07:06:17Z",
+      "syslog": "195M (191 MB at 11:40 UTC on 16 Nov: about 4 MB in 20 hours)",
+      "journal": "104.0M"
+    }
   },
   "not_checked": [
-    "tonight's 22:00 UTC nightly reset (the cleanup did not touch R40, the golden copy or the reset tool)",
     "a listing of the bucket archives from Cloud Shell (each was read back by the tool)"
-  ]
+  ],
+  "first_nightly_reset_after_cleanup": "passed 2026-11-16T22:02:58Z on R41 (see the R41 live result)"
 }

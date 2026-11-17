@@ -13,7 +13,8 @@ active, website/OPS unchanged. R40 kept stopped as rollback parent; R39 stopped 
 the R39 image. 13 GB free (was 17). Outside checks 19:34 UTC: demo sign-in, jakh.net, OPS, portal 200; sign-in EN/AR,
 Home and portal home EN/AR with no visible "Odoo"; Settings not re-rendered (browser pane hidden).
 **Do not rerun R41.** The next release (R42) chains on R41 and restores the two-layer build
-(`U.build_overlay = R41.COMPACT_BUILD`). Tonight's 22:00 UTC reset is the first on R41's golden copy.
+(`U.build_overlay = R41.COMPACT_BUILD`). First nightly reset on R41 passed at 22:02:58 UTC (golden `2026-11-16T192905Z`, 44 accounts kept, nothing refused);
+the system log grew about 4 MB overnight (log noise fix holds).
 
 As prepared: Release commit `907f5b8721954d150a52fd616da1e6acc309a8be` (branch `work/r41-flat-base-2026-11-16`, from `work/demo-readiness-2026-11-14`
 at `fbc7b08`): R40's runtime, file for file, in one image layer, so further ERP releases can be built again

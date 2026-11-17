@@ -98,7 +98,6 @@
     "settings": "not re-rendered (in-app browser pane hidden; HTTP 200, no console errors)"
   },
   "not_observed": [
-    "tonight's 22:00 UTC reset on the R41 golden copy",
     "real-Docker CI flatten job (GitHub billing blocks CI)",
     "Settings page rendered in a visible browser",
     "browser acceptance as a whole (browser_acceptance_completed: false)"
@@ -106,5 +105,20 @@
   "next": [
     "R42 chains on R41 with U.build_overlay = R41.COMPACT_BUILD",
     "move jakh-pdf-r19 to the R41 image, then retire R39/R40 and their 465-layer chain archive-first"
-  ]
+  ],
+  "first_nightly_reset": {
+    "at_utc": "2026-11-16T22:02:58Z",
+    "run": "2026-11-16T220020Z",
+    "app": "jakh-demo-r41-live",
+    "golden": "2026-11-16T192905Z",
+    "erp_release": "jakh-demo-20261116-r41",
+    "users": 44,
+    "created": 0,
+    "updated": 44,
+    "reset_refused": "none",
+    "reset_failed": "only the old 2026-10-24 receipt",
+    "r41_running_since": "2026-11-16T22:01:44Z",
+    "checked_utc": "2026-11-17T07:06:17Z",
+    "free": "14G"
+  }
 }
