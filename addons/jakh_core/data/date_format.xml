@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- English dates day/month/year on install and on every update (see models/language.py). -->
+  <function model="res.lang" name="_jakh_use_day_month_year"/>
+</odoo>

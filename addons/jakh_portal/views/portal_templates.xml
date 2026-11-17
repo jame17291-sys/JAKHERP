@@ -81,7 +81,7 @@
         <td><span class="text-muted me-1" t-out="row['code']"/><t t-out="row['name']"/>
           <span t-if="row['milestone']" class="badge text-bg-light border ms-1">Milestone</span><span t-if="row['critical']" class="badge text-bg-warning ms-1">Critical</span></td>
         <td t-out="row['planned']"/><td t-out="row['forecast']"/>
-        <td><t t-out="row['status']"/><span t-if="row['late']" class="text-danger ms-1"><t t-out="row['late']"/> days late</span></td>
+        <td><t t-out="row['status']"/><span t-if="row['late']" class="text-danger ms-1" t-out="row['late_text']"/></td>
       </tr></tbody>
     </table></div>
   </template>
@@ -171,7 +171,7 @@
       </t>
       <t t-else="">
         <h5 class="mt-2">In the Engineer's court</h5>
-        <p class="small text-muted"><t t-out="view['counts']['rfi']"/> RFIs · <t t-out="view['counts']['submittal']"/> submittals · <t t-out="view['counts']['ncr']"/> NCRs to verify<t t-if="view['late']"> · <span class="text-danger"><t t-out="view['late']"/> overdue</span></t></p>
+        <p class="small text-muted"><t t-foreach="view['summary']" t-as="part"><t t-out="part"/><t t-if="not part_last"> · </t></t><t t-if="view['late']"> · <span class="text-danger" t-out="view['late_text']"/></t></p>
         <t t-set="rows" t-value="view['court']"/>
         <t t-call="jakh_portal.portal_court_table"/>
         <t t-call="jakh_portal.portal_progress"/>

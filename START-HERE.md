@@ -41,6 +41,14 @@ renders, previous container kept stopped. After R39 the same helper recreated it
 image (16 November, 06:09 UTC, passed). Do not rerun it; a second run only checks. See
 [the live result](handover/pdf-service-zombies-2026-11-15/live-result-summary.json).
 
+**R42 prepared (17 November 2026) — NOT deployed:** the R40 browser-check fixes and English day-first dates
+(17/11/2026, "13 Nov") on the exact live R41. Read [the R42 handover](handover/ui-fixes-r42-2026-11-17/README.md)
+(owner steps in Google Cloud Shell: read-only check, R42, read-only checks; not 21:00–22:40 UTC). Release commit
+**`41b7ccd300143a0777cb1c79aceb266a9f39bcfd`**, branch `work/r42-ui-fixes-2026-11-17`, controller `update_public_ui_fixes.py`, command `run_public_ui_fixes.sh`
+(app `jakh-demo-r42-live`, release `jakh-demo-20261117-r42`). Chains on R41 with the two-layer build restored,
+rewrites the inherited R39/R40/R41 pins, and allows exactly one checked change to the protected business values:
+the default task label of existing projects gets its Arabic wording. R41 stays the rollback parent.
+
 **R41 is live (16 November 2026, 19:33 UTC) — passed:** the ERP runs from a one-layer image proved identical to R40
 (`sha256:60e93816…`, app `jakh-demo-r41-live`, receipt `public-r41-live-e072c5b93d87`); R40 kept stopped as rollback
 parent; nightly golden on R41. [R41 live result](handover/flat-base-r41-2026-11-16/live-result-summary.json). Do not
@@ -61,6 +69,14 @@ sign-in page (EN/AR), Home, Settings or portal home; warehouse 1 named Sandstone
 grants in place; nightly golden on R40 with AI review switched on (checks only; on the demo it shows to
 visitor accounts with valid demo access). R39 kept stopped as rollback parent. Do not rerun R40. **The
 next ERP release must be the flattened base image. Extend the demo portal grants before 12 February 2027.**
+
+**R40 browser-check fixes (16 November 2026) — source only, not deployed; prepared as R42 (above):** branch
+`work/r40-ui-findings-2026-11-16`; read [the handover](handover/r40-ui-findings-2026-11-16/README.md).
+Portal counts with singular/dual/plural in EN/AR, Arabic task label and default stages (new and existing
+projects), English names no longer cut at their start on Arabic project cards, `<html lang>` set; English
+dates now read day/month/year and "13 Nov" (owner decisions, 17 November). jakh_core 20.0.2.31.0, jakh_portal 20.0.3.0.5,
+jakh_branding 20.0.1.20.2. Based on `2e9251a` (R41 live). **Ship in R42 or later, chained on R41**
+(`update_public_flat_base`, image `sha256:60e93816…`, receipt `public-r41-live-e072c5b93d87`).
 
 **R39 is live (16 November 2026, 04:23 UTC) — passed; superseded by R40 (above):** see
 [the R39 live result](handover/speed-names-r39-2026-11-15/live-result-summary.json): app

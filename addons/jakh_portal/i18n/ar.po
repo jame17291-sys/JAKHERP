@@ -1928,12 +1928,6 @@ msgid "NCRs"
 msgstr "تقارير عدم المطابقة"
 
 #. module: jakh_portal
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
-msgid "NCRs to verify"
-msgstr "تقارير عدم مطابقة للتحقق"
-
-#. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__name
 msgid "Name"
@@ -2756,12 +2750,6 @@ msgstr "مهلة الرد على طلب الاستيضاح (أيام)"
 #: model:ir.ui.menu,name:jakh_portal.menu_rfis
 msgid "RFIs"
 msgstr "طلبات الاستيضاح"
-
-#. module: jakh_portal
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
-msgid "RFIs ·"
-msgstr "طلبات استيضاح ·"
 
 #. module: jakh_portal
 #: model:portal.entry,description:jakh_portal.portal_entry_court
@@ -4020,17 +4008,6 @@ msgid "Your subcontracts, certificates and monthly payment applications"
 msgstr "عقود الباطن والشهادات وطلبات الدفع الشهرية الخاصة بك"
 
 #. module: jakh_portal
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_item_heading
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_progress
-msgid "days late"
-msgstr "أيام تأخير"
-
-#. module: jakh_portal
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
-msgid "overdue"
-msgstr "متأخر"
-
-#. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_responses
 msgid "received on"
 msgstr "المستلم في"
@@ -4040,12 +4017,6 @@ msgstr "المستلم في"
 #: code:addons/jakh_portal/controllers/views.py:0
 msgid "submittal"
 msgstr "طلب اعتماد"
-
-#. module: jakh_portal
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
-msgid "submittals ·"
-msgstr "طلبات اعتماد ·"
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.client_certificate_document
@@ -5248,11 +5219,6 @@ msgid "Review receipt or installation"
 msgstr "مراجعة الاستلام أو التركيب"
 
 #. module: jakh_portal
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court
-msgid "inspections"
-msgstr "فحوصات"
-
-#. module: jakh_portal
 #: model:ir.model,name:jakh_portal.model_sale_order
 msgid "Sales Order"
 msgstr "أمر البيع"
@@ -5270,11 +5236,6 @@ msgstr "سلسلة المراسلات"
 #: model:ir.module.module,shortdesc:base.module_jakh_portal
 msgid "JAKH Client, Consultant and Supplier Portals"
 msgstr "بوابات JAKH للعملاء والاستشاريين والموردين"
-
-#. module: jakh_portal
-#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court
-msgid "NCRs to verify ·"
-msgstr "تقارير عدم مطابقة للتحقق ·"
 
 #. module: jakh_portal
 #: model:ir.module.module,summary:base.module_jakh_portal

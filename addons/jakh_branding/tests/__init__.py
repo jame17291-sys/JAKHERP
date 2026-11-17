@@ -13,3 +13,4 @@ from . import test_dashboard_sharing
 from . import test_module_icons
 from . import test_apps_cleanup
 from . import test_vendor_name
+from . import test_page_language
