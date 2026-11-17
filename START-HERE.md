@@ -41,6 +41,11 @@ renders, previous container kept stopped. After R39 the same helper recreated it
 image (16 November, 06:09 UTC, passed). Do not rerun it; a second run only checks. See
 [the live result](handover/pdf-service-zombies-2026-11-15/live-result-summary.json).
 
+**Demo walkthrough (17 November 2026, on R42):** signed-in EN/AR walk from tender to payment, reports and the
+consultant portal; 18 findings ranked for R43 (raw HTML in tender clarifications, certificate status not following
+paid invoices, empty CVR on open, ageing demo dates, six-decimal quantities, chatter times month first…).
+[Walkthrough findings](handover/demo-walkthrough-2026-11-17/README.md).
+
 **R42 is live (17 November 2026, about 08:20 UTC) — passed:** app `jakh-demo-r42-live`, image `sha256:4c56fc8b…`, receipt
 `public-r42-live-f378214334b9`; R41 kept stopped as rollback parent. [R42 live result](handover/ui-fixes-r42-2026-11-17/live-result-summary.json).
 Do not rerun it. As prepared: the R40 browser-check fixes and English day-first dates
