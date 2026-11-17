@@ -61,7 +61,7 @@ assert.equal(context.withoutVendor(context.withoutVendor('Odoo and أودو')), 
 // The dialog's literal default title, and the core bundle every page includes.
 assert.deepEqual(Dialog.propsSchema.title, { default: 'JAKH ERP' });
 assert.deepEqual(Dialog.propsSchema.size, { default: 'lg' }, 'other dialog properties unchanged');
-assert.ok(manifest.includes("'web._assets_core': ['jakh_branding/static/src/vendor_name.js']"));
+assert.ok(manifest.includes("'web._assets_core': ['jakh_branding/static/src/vendor_name.js'"), 'in the core bundle (with date_locale.js since 17 November 2026)');
 assert.ok(/'web\.assets_frontend':[\s\S]*?'jakh_branding\/static\/src\/vendor_name\.js'/.test(manifest), 'portal and sign-in bundle too');
 assert.equal(manifest.split('vendor_name.js').length - 1, 2, 'the core and the portal bundle, nowhere else');
 console.log('vendor name frontend: ok');

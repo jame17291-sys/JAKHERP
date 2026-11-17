@@ -62,6 +62,14 @@ grants in place; nightly golden on R40 with AI review switched on (checks only; 
 visitor accounts with valid demo access). R39 kept stopped as rollback parent. Do not rerun R40. **The
 next ERP release must be the flattened base image. Extend the demo portal grants before 12 February 2027.**
 
+**R40 browser-check fixes (16 November 2026) — source only, not deployed:** branch
+`work/r40-ui-findings-2026-11-16`; read [the handover](handover/r40-ui-findings-2026-11-16/README.md).
+Portal counts with singular/dual/plural in EN/AR, Arabic task label and default stages (new and existing
+projects), English names no longer cut at their start on Arabic project cards, `<html lang>` set; English
+dates now read day/month/year and "13 Nov" (owner decisions, 17 November). jakh_core 20.0.2.31.0, jakh_portal 20.0.3.0.5,
+jakh_branding 20.0.1.20.2. Based on `2e9251a` (R41 live). **Ship in R42 or later, chained on R41**
+(`update_public_flat_base`, image `sha256:60e93816…`, receipt `public-r41-live-e072c5b93d87`).
+
 **R39 is live (16 November 2026, 04:23 UTC) — passed; superseded by R40 (above):** see
 [the R39 live result](handover/speed-names-r39-2026-11-15/live-result-summary.json): app
 `jakh-demo-r39-live` (image `49d26038…`, receipt `public-r39-live-700a17a1c1d6`), companies **Sandstone

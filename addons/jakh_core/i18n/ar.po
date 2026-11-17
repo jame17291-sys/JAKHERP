@@ -4892,6 +4892,8 @@ msgid "Returned for revision"
 msgstr "أُعيد للتعديل"
 
 #. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_request__state__cancelled
 msgid "Cancelled"
 msgstr "تم الإلغاء"
@@ -5345,6 +5347,8 @@ msgstr "الأعمال التمهيدية ومصاريف الموقع"
 
 #. module: jakh_core
 #. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
 #: code:addons/jakh_core/static/src/journey.js:0
 msgid "Done"
 msgstr "منجز"
@@ -7394,3 +7398,33 @@ msgstr "دليل الملف"
 msgid ""
 "Your role cannot export existing records. Download a blank template instead."
 msgstr "لا يسمح دورك بتصدير السجلات الحالية. نزّل قالباً فارغاً بدلاً من ذلك."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
+msgid "Tasks"
+msgstr "مهام"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
+msgid "New"
+msgstr "جديد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
+msgid "In Progress"
+msgstr "قيد التنفيذ"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
+msgid "To plan"
+msgstr "بانتظار التخطيط"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/project_language.py:0
+msgid "In progress"
+msgstr "قيد التنفيذ"

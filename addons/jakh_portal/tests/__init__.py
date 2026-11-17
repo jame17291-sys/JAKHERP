@@ -9,3 +9,4 @@ from . import test_registers
 from . import test_external_workflows
 
 from . import test_external_inspections
+from . import test_count_phrases
