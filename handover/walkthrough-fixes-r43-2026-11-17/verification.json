@@ -1,0 +1,521 @@
+{
+  "status": "prepared and tested, NOT deployed; R42 is live",
+  "prepared_utc": "2026-11-17",
+  "branch": "work/r43-demo-fixes-2026-11-17",
+  "base": "work/demo-readiness-2026-11-14 at 90fb26c (R42 live since 17 November 2026 about 08:20 UTC, walkthrough findings recorded)",
+  "release_commit": "213a3960bb338705d7cac0815c340190ee105593",
+  "findings": "handover/demo-walkthrough-2026-11-17/README.md",
+  "fixed": {
+    "product": [
+      1,
+      2,
+      3,
+      5,
+      7,
+      8,
+      9,
+      11,
+      12,
+      14
+    ],
+    "product_and_demo_data": [
+      4
+    ],
+    "demo_data": [
+      6,
+      10
+    ]
+  },
+  "left_out": {
+    "13": "a new Subcontracts menu changes every permitted user menu set; the inherited compare_menu_scopes check is exact and would need its own reviewed exception",
+    "15": "not in the R43 brief",
+    "16": "not in the R43 brief",
+    "18": "not in the R43 brief",
+    "17": "K04, F04 and P03 exist; the hub hides reports a person cannot open, so gaps are per person; renumbering would break guides and tests"
+  },
+  "release": {
+    "controller": "deploy/release/update_public_walkthrough_fixes.py",
+    "owner_command": "deploy/release/run_public_walkthrough_fixes.sh (148 files, each SHA-256 checked on the VM; R42 transport files byte-identical where R43 does not change them)",
+    "app": "jakh-demo-r43-live",
+    "release": "jakh-demo-20261117-r43",
+    "receipt_folder_prefix": "public-r43-live-",
+    "unit_prefix": "jakh-walkthrough-fixes-",
+    "refused_utc_window": "21:00-22:40",
+    "parent": {
+      "app": "jakh-demo-r42-live",
+      "image": "sha256:4c56fc8bfeb0757c258b6caf6b486aaacb8c7313d72666fcc73cf81f8c56bcc9",
+      "layers": 3,
+      "receipt": "public-r42-live-f378214334b9",
+      "source": "41b7ccd300143a0777cb1c79aceb266a9f39bcfd",
+      "release": "jakh-demo-20261117-r42"
+    },
+    "must_be_stopped": [
+      "jakh-demo-r39-live",
+      "jakh-demo-r40-live",
+      "jakh-demo-r41-live"
+    ],
+    "rollback_parent": "jakh-demo-r42-live",
+    "build": "two layers on the three-layer R42 image (U.build_overlay = R41.COMPACT_BUILD); expected 5 layers",
+    "versions": {
+      "jakh_branding": "20.0.1.21.0",
+      "jakh_core": "20.0.2.32.0",
+      "jakh_designer": "20.0.1.2.2",
+      "jakh_estimate": "20.0.2.9.0",
+      "jakh_operations": "20.0.6.26.0",
+      "jakh_portal": "20.0.3.0.6",
+      "jakh_resources": "20.0.1.21.2"
+    },
+    "files": 68,
+    "new_files": [
+      "addons/jakh_branding/models/demo_calendar.py",
+      "addons/jakh_branding/static/src/form_visibility_guard.js",
+      "addons/jakh_estimate/migrations/20.0.2.9.0/post-migrate.py"
+    ],
+    "demo_tool": "scripts/demo_walkthrough_fixes.py"
+  },
+  "inherited_acceptance_rewrites": {
+    "r39_expected": "jakh_core 20.0.2.32.0, jakh_designer 20.0.1.2.2, jakh_operations 20.0.6.26.0",
+    "r40_expected": "jakh_branding 20.0.1.21.0, jakh_core 20.0.2.32.0, jakh_portal 20.0.3.0.6, jakh_resources 20.0.1.21.2",
+    "r42_expected": "jakh_branding 20.0.1.21.0, jakh_core 20.0.2.32.0, jakh_portal 20.0.3.0.6",
+    "runtime_checks": "R42's overlay is sourceOverlays[-2], R41's (R40's runtime) [-3]; tools from R43's own commit",
+    "guard": "R39.require_current_pins on the composed acceptance in configure()"
+  },
+  "business_comparison": "no new exception; R42 task-label comparison stays installed and found 0 labels changed; the only upgrade step (jakh_estimate 20.0.2.9.0) writes jakh_tender_clarification, not a protected table",
+  "native_rehearsal": {
+    "tool": "tests/native_r43_rehearsal.py",
+    "cluster": "new synthetic cluster wt-r43-base/work/u2 installed with the live R42 addons (detached 41b7ccd); seeded; upgraded to R43",
+    "seed": {
+      "certificate": [
+        "invoiced",
+        "posted",
+        "paid"
+      ],
+      "glazing": [
+        "P00002",
+        8400.0,
+        8400.0,
+        "2026-11-14 00:00:00"
+      ],
+      "persona": [
+        "view-as.project_manager",
+        "Demo · Project Manager"
+      ],
+      "project_manager": "Demo · Project Manager",
+      "question": "<p>Confirm the air/water-test standard and phased delivery access before final pricing.</p>",
+      "task_deadline": "2026-11-12 10:00:00",
+      "wbs": "SHOW-WIN"
+    },
+    "upgrade": {
+      "addons": [
+        "jakh_ai",
+        "jakh_assurance",
+        "jakh_branding",
+        "jakh_core",
+        "jakh_designer",
+        "jakh_estimate",
+        "jakh_mcp",
+        "jakh_meeting",
+        "jakh_migration",
+        "jakh_operations",
+        "jakh_portal",
+        "jakh_resources",
+        "jakh_workflow"
+      ],
+      "log_errors": 0,
+      "task_label_check": {
+        "filled_wording": {
+          "ar_001": "مهام",
+          "en_US": "Tasks"
+        },
+        "labels_filled": 0,
+        "other_project_columns_compared_strictly": true,
+        "projects": 7,
+        "unchanged": 7
+      },
+      "business_values_unchanged": true,
+      "studio_and_users_unchanged": true,
+      "internal_users_menus_preserved": 4,
+      "clarification": {
+        "after": "Confirm the air/water-test standard and phased delivery access before final pricing.",
+        "before": "<p>Confirm the air/water-test standard and phased delivery access before final pricing.</p>"
+      },
+      "unchanged_business_tables": 36
+    },
+    "composed_acceptance_parts": [
+      "R31",
+      "R32",
+      "R33",
+      "R34",
+      "R35",
+      "R36",
+      "R37",
+      "R38",
+      "R39",
+      "R40",
+      "R41",
+      "R42",
+      "R43 (final ERP_REVIEW_JSON)"
+    ],
+    "r43_acceptance": {
+      "calendar": {},
+      "calendar_open_items": {
+        "crm.lead.date_deadline": 0,
+        "crm.lead.jakh_bond_expiry": 0,
+        "crm.lead.jakh_submission_deadline": 0,
+        "jakh.assurance.case.due_date": 0,
+        "jakh.document.revision.due_date": 0,
+        "jakh.equipment.request.required_date": 0,
+        "jakh.material.request.required_date": 0,
+        "jakh.purchase.request.required_date": 0,
+        "jakh.rfi.due_date": 0,
+        "jakh.submittal.due_date": 0,
+        "mail.activity.date_deadline": 0,
+        "project.task.date_deadline": 1,
+        "purchase.order.date_planned": 2,
+        "purchase.order.line.date_planned": 2,
+        "sale.order.validity_date": 0,
+        "stock.move.date": 2,
+        "stock.move.date_deadline": 2,
+        "stock.picking.date_deadline": 2,
+        "stock.picking.scheduled_date": 2
+      },
+      "certificate_status": {
+        "paid": 1
+      },
+      "clarifications": 1,
+      "cvr": {
+        "cpi": "Not enough data",
+        "lines": 1,
+        "spi": "Not enough data",
+        "title_has_project": true
+      },
+      "display_digits": {
+        "jakh.estimate.line.quantity": 2,
+        "jakh.estimate.line.unit_cost": 2,
+        "jakh.payment.certificate.line.cumulative_quantity": 2
+      },
+      "error_box_arabic": true,
+      "expected_arrival": "08:00",
+      "invoiced_label": {
+        "ar_001": "مفوترة",
+        "en_US": "Invoiced"
+      },
+      "native_wording": false,
+      "runtime": {
+        "files": [
+          "addons/jakh_branding/__manifest__.py",
+          "addons/jakh_branding/i18n/ar.po",
+          "addons/jakh_branding/models/__init__.py",
+          "addons/jakh_branding/models/demo_calendar.py",
+          "addons/jakh_branding/models/demo_reset.py",
+          "addons/jakh_branding/static/src/backend_branding.xml",
+          "addons/jakh_branding/static/src/date_locale.js",
+          "addons/jakh_branding/static/src/form_visibility_guard.js",
+          "addons/jakh_branding/views/branding_templates.xml",
+          "addons/jakh_core/__manifest__.py",
+          "addons/jakh_core/i18n/ar.po",
+          "addons/jakh_core/models/access_setup.py",
+          "addons/jakh_core/models/budget_lines.py",
+          "addons/jakh_core/models/project_language.py",
+          "addons/jakh_core/static/src/dashboard.js",
+          "addons/jakh_core/static/src/home.js",
+          "addons/jakh_core/static/src/home.xml",
+          "addons/jakh_core/static/src/navigation.js",
+          "addons/jakh_core/views/access_setup_views.xml",
+          "addons/jakh_core/views/project_language_views.xml",
+          "addons/jakh_designer/__manifest__.py",
+          "addons/jakh_designer/i18n/ar.po",
+          "addons/jakh_designer/static/src/designer.xml",
+          "addons/jakh_estimate/__manifest__.py",
+          "addons/jakh_estimate/i18n/ar.po",
+          "addons/jakh_estimate/migrations/20.0.2.9.0/post-migrate.py",
+          "addons/jakh_estimate/models/estimate.py",
+          "addons/jakh_estimate/models/tender.py",
+          "addons/jakh_estimate/views/estimate_views.xml",
+          "addons/jakh_estimate/views/tender_views.xml",
+          "addons/jakh_operations/__manifest__.py",
+          "addons/jakh_operations/i18n/ar.po",
+          "addons/jakh_operations/models/boq_location_budget.py",
+          "addons/jakh_operations/models/certificate_completion.py",
+          "addons/jakh_operations/models/closeout_workflow.py",
+          "addons/jakh_operations/models/commercial.py",
+          "addons/jakh_operations/models/construction_reporting.py",
+          "addons/jakh_operations/models/contract_measurement.py",
+          "addons/jakh_operations/models/contract_revision.py",
+          "addons/jakh_operations/models/execution_controls.py",
+          "addons/jakh_operations/models/landed_costs.py",
+          "addons/jakh_operations/models/material_lifecycle.py",
+          "addons/jakh_operations/models/material_workflow.py",
+          "addons/jakh_operations/models/month_end.py",
+          "addons/jakh_operations/models/procurement.py",
+          "addons/jakh_operations/models/project_control.py",
+          "addons/jakh_operations/models/reporting_workflow.py",
+          "addons/jakh_operations/models/subcontract_cash_workflow.py",
+          "addons/jakh_operations/models/subcontract_workflow.py",
+          "addons/jakh_operations/views/closeout_workflow_views.xml",
+          "addons/jakh_operations/views/execution_control_views.xml",
+          "addons/jakh_operations/views/interior_views.xml",
+          "addons/jakh_operations/views/material_return_views.xml",
+          "addons/jakh_operations/views/material_workflow_views.xml",
+          "addons/jakh_operations/views/operations_views.xml",
+          "addons/jakh_operations/views/wip_close_views.xml",
+          "addons/jakh_operations/wizard/financial_report.py",
+          "addons/jakh_portal/__manifest__.py",
+          "addons/jakh_portal/i18n/ar.po",
+          "addons/jakh_portal/models/external_scope.py",
+          "addons/jakh_portal/models/parties.py",
+          "addons/jakh_portal/models/portal.py",
+          "addons/jakh_portal/models/supplier.py",
+          "addons/jakh_portal/views/party_views.xml",
+          "addons/jakh_portal/wizard/external_access.py",
+          "addons/jakh_resources/__manifest__.py",
+          "addons/jakh_resources/data/report_catalogue.xml",
+          "addons/jakh_resources/i18n/ar.po"
+        ],
+        "parent_image": "sha256:4c56fc8bfeb0757c258b6caf6b486aaacb8c7313d72666fcc73cf81f8c56bcc9",
+        "release": "jakh-demo-20261117-r43",
+        "source": "90fb26cd5fec7c04d720d8a4d91ec5339460009b"
+      },
+      "staff_bundle": {
+        "getAreaLinks": true,
+        "hasLoadedRecord": true,
+        "jakh_branding.ErrorDialogBody": true,
+        "withDateLocale": true
+      },
+      "task_counts": 6,
+      "tender_status_header": true,
+      "versions": {
+        "jakh_branding": "20.0.1.21.0",
+        "jakh_core": "20.0.2.32.0",
+        "jakh_designer": "20.0.1.2.2",
+        "jakh_estimate": "20.0.2.9.0",
+        "jakh_operations": "20.0.6.26.0",
+        "jakh_portal": "20.0.3.0.6",
+        "jakh_resources": "20.0.1.21.2"
+      }
+    },
+    "demo_phase": {
+      "applied": {
+        "accounting_and_project_facts_unchanged": true,
+        "assignments_moved": {
+          "project.project.user_id": 1,
+          "project.task.user_ids": 2
+        },
+        "calendar": {
+          "anchor": "2026-11-17",
+          "days": 7,
+          "records": {
+            "project.task.date_deadline": 1,
+            "purchase.order.date_planned": 2,
+            "purchase.order.line.date_planned": 2,
+            "stock.move.date": 2,
+            "stock.move.date_deadline": 2,
+            "stock.picking.date_deadline": 2,
+            "stock.picking.scheduled_date": 2
+          },
+          "rolled": true
+        },
+        "codes": {
+          "products_cleared": 1,
+          "wbs_renamed": {
+            "SHOW-WIN": "FAC-W01"
+          }
+        },
+        "day_times": {
+          "purchase.order.date_planned": 1,
+          "purchase.order.line.date_planned": 1,
+          "stock.move.date": 1,
+          "stock.picking.scheduled_date": 1
+        },
+        "invitations_sent": false,
+        "mail_queued": false,
+        "purchase_vat": {
+          "billed_lines_left_as_billed": 0,
+          "lines": 1,
+          "orders": 1,
+          "tax": "VAT 5% (R43 synthetic purchase)"
+        },
+        "staff": {
+          "project_manager": "Omar Farouk"
+        },
+        "staff_created": 1,
+        "staff_ids": [
+          8
+        ],
+        "stage": "demo-walkthrough-fixes",
+        "supplier_bill_display_names": 0,
+        "vendor": {
+          "from": "Gulf Readymix Concrete",
+          "partner_id": 11,
+          "renamed": true,
+          "to": "Gulf Building Supplies Trading"
+        }
+      },
+      "verified": {
+        "browser_acceptance_completed": false,
+        "calendar_anchor": "2026-11-17",
+        "new_rows_created": 0,
+        "read_only_transaction": true,
+        "show_codes_left": 0,
+        "staff": [
+          "Omar Farouk"
+        ],
+        "stage": "demo-walkthrough-fixes-verification",
+        "unbilled_lines_without_vat": 0,
+        "view_as_assignments_left": 0
+      },
+      "after": {
+        "arrival": "21 Nov 08:00",
+        "calendar": {
+          "anchor": "2026-11-17",
+          "last_rolled_on": "2026-11-17",
+          "rolled_days": 7,
+          "started": "2026-11-17"
+        },
+        "codes": 0,
+        "order": [
+          "P00002",
+          8400.0,
+          420.0,
+          8820.0
+        ],
+        "project_manager": "Omar Farouk",
+        "task_assignees": [
+          "Omar Farouk"
+        ],
+        "task_deadline": "2026-11-19 10:00:00"
+      }
+    },
+    "first_run": "an earlier run on wt-r43-base/work/u1 found three tool/acceptance mistakes, all fixed before this clean run (configure once per process; env._ call; web translation message format)",
+    "demo_phase_note": "the demo script gained an explicit flush before its accounting baseline and names for four later designations after this run; neither changes what the run did"
+  },
+  "native_tests": {
+    "cluster": "new synthetic cluster wt-r43-fixes/work/t1 (full 160-module runtime from deploy/runtime-modules.json, R43 code)",
+    "command": "native_staging test -u all 13 JAKH addons --test-tags jakh",
+    "result": "1,007 JAKH tests, 0 failed, 0 errors (run twice; the second after the Arabic catalogue changes)",
+    "added_afterwards": "jakh_branding TestDemoWalkthroughFixes and TestDemoCalendar rerun alone after the last two script/test changes (posted supplier bill renamed: only its stored display name changes; flush before the baseline): 9 tests, 0 failed",
+    "new_native_tests": [
+      "jakh_operations test_demo_walkthrough_r43 (6)",
+      "jakh_estimate test_walkthrough_r43 (3)",
+      "jakh_core test_project_language singular/dual/plural (1)",
+      "jakh_branding test_demo_calendar (5)",
+      "jakh_branding test_demo_walkthrough_fixes (4)"
+    ]
+  },
+  "portable": "1,122 tests OK, 4 skipped (JAKH_NATIVE_SOURCE and JAKH_RTLCSS set), including tests/test_public_walkthrough_fixes.py (8, also rerun against the committed release) and tests/test_demo_walkthrough_fixes.py (2); historical transport guards satisfied by freezing 23 R29-identical files under tests/fixtures/r29",
+  "frontend": "25 of 25 suites (new: test_form_visibility_guard_frontend.mjs; extended: date locale with the engine luxon, navigation area links, dashboard \"Not enough data\")",
+  "browser": {
+    "how": "local preview of the rehearsal database (wt-r43-base/work/u1, R43 code) in a throwaway headless Chrome over DevTools (the in-app pane was not on screen); temporary synthetic sign-in user removed afterwards",
+    "en_US": {
+      "certificate_list": [
+        "R43 January certificate\tR43 contract\t17 Nov\t\nPaid\n\tApproved\t$ 400.00\t$ 400.00"
+      ],
+      "certificate_status": [
+        "Invoiced"
+      ],
+      "certificate_invoice_badge": [
+        "Paid"
+      ],
+      "certificate_buttons": [
+        "Create / open draft invoice",
+        "Register payment",
+        "Acknowledge credit note",
+        "...",
+        "Reversed / cancelled",
+        "Invoiced",
+        "Approved",
+        "Submitted",
+        "Draft",
+        "...",
+        "Invoiced"
+      ],
+      "cvr_title": [
+        "Project cost & forecast · R43 certified project"
+      ],
+      "cvr_indices": [
+        "Not enough data",
+        "Not enough data"
+      ],
+      "tender_header": [
+        "Won\nSubmitted\nEstimating\nInvitation received"
+      ],
+      "tender_clarifications": [
+        "Q-261117\t17 Nov\tOur question\t\tConfirm the air/water-test standard and phased delivery access before final pricing.\t\t\t\t\nWaiting for answer",
+        "Add a line",
+        "​",
+        "​"
+      ],
+      "order_partner": [
+        "Gulf Building Supplies Trading"
+      ],
+      "order_totals": [
+        "Untaxed Amount\t$ 8,400.00\nTax 15%\t\n$ 420.00\n\nTotal\t$ 8,820.00"
+      ],
+      "order_planned": [
+        "21 Nov, 8:00 AM"
+      ],
+      "task_assignees": [
+        "Omar Farouk"
+      ],
+      "chatter_time": "14 Nov, 4:07 PM",
+      "html_lang": "en-US",
+      "error_box_body": "Something went wrong. Try again; if it happens again, send this report to your JAKH ERP support contact.",
+      "area_duplicate_links": []
+    },
+    "ar_001": {
+      "certificate_list": [
+        "R43 January certificate\tR43 contract\t١٧ نوفمبر\t\nمدفوعة\n\tمعتمد\t$ 400.00\t$ 400.00"
+      ],
+      "certificate_status": [
+        "مفوترة"
+      ],
+      "certificate_invoice_badge": [
+        "مدفوعة"
+      ],
+      "cvr_title": [
+        "تكلفة المشروع وتوقعاته · R43 certified project"
+      ],
+      "cvr_indices": [
+        "البيانات غير كافية",
+        "البيانات غير كافية"
+      ],
+      "tender_header": [
+        "فائزة\nمقدّمة\nقيد التقدير\nتم استلام الدعوة"
+      ],
+      "order_planned": [
+        "٢١ نوفمبر، ٨:٠٠ ص"
+      ],
+      "chatter_time": "١٤ نوفمبر، ٤:٠٧ م",
+      "html_lang": "ar-001",
+      "error_box_body": "حدث خطأ ما. حاول مرة أخرى، وإذا تكرر الخطأ فأرسل هذا التقرير إلى جهة الدعم الخاصة بنظام JAKH ERP.",
+      "area_duplicate_links": []
+    },
+    "project_cards": {
+      "en_US": [
+        "1 Task",
+        "0 Tasks",
+        "0 Activities"
+      ],
+      "ar_001": [
+        "مهمة واحدة",
+        "0 مهمة"
+      ],
+      "source": "screenshots"
+    }
+  },
+  "hosted_only": [
+    "two-layer build from the three-layer R42 image and the 5-layer result",
+    "upgrade and inherited preservation checks on the real data",
+    "replays of every demo phase",
+    "R43 demo phase on the real data (colleagues, assignments, order lines, supplier bill display names)",
+    "governed PDFs through the real PDF service",
+    "speed guard",
+    "golden restore",
+    "daily backup",
+    "cut-over",
+    "first nightly reset with the calendar",
+    "browser recheck"
+  ],
+  "repository_private": "jame17291-sys/JAKHERP and JameelKhab/JAKH both answer 404 unauthenticated (17 November 2026)",
+  "publish_check": "scripts/verify_publish_tree.py ok (only historical-machine-path warnings already present)"
+}
