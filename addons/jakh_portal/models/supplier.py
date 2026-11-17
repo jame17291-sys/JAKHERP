@@ -160,9 +160,9 @@ class SupplierSubmissionLine(models.Model):
     submission_id = fields.Many2one('jakh.supplier.submission', required=True, ondelete='restrict')
     purchase_line_id = fields.Many2one('purchase.order.line', required=True)
     company_id = fields.Many2one(related='submission_id.company_id', store=True)
-    quantity = fields.Float(required=True, digits=(16, 6))
-    price = fields.Float(required=True, digits=(16, 6))
-    available = fields.Float(string='Available now', digits=(16, 6))
+    quantity = fields.Float(required=True, digits=(16, 6), min_display_digits=2)
+    price = fields.Float(required=True, digits=(16, 6), min_display_digits=2)
+    available = fields.Float(string='Available now', digits=(16, 6), min_display_digits=2)
     delivery_date = fields.Date(required=True)
 
     @api.model_create_multi

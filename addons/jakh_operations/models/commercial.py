@@ -108,8 +108,8 @@ class ContractLine(models.Model):
     name = fields.Char(required=True)
     wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)
     uom_id = fields.Many2one('uom.uom', required=True)
-    quantity = fields.Float(required=True, digits=(16, 6))
-    unit_price = fields.Float(required=True, digits=(16, 6), groups=FINANCIAL)
+    quantity = fields.Float(required=True, digits=(16, 6), min_display_digits=2)
+    unit_price = fields.Float(required=True, digits=(16, 6), min_display_digits=2, groups=FINANCIAL)
     _unique_code = models.Constraint('UNIQUE(contract_id,code)', 'BOQ codes must be unique within the contract.')
     _nonnegative = models.Constraint('CHECK(quantity >= 0 AND unit_price >= 0)', 'Quantities and unit prices must be non-negative.')
 
@@ -140,6 +140,27 @@ class ContractLine(models.Model):
                 raise ValidationError(_('The BOQ WBS must belong to this contract project.'))
 
 
+INVOICE_STATUS = [('invoice_draft', 'Draft invoice'), ('invoice_posted', 'Invoice posted'), ('partly_paid', 'Partly paid'),
+                  ('paid', 'Paid'), ('credited', 'Credited'), ('invoice_cancelled', 'Invoice cancelled')]
+PROGRESS = [('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('invoiced', 'Invoiced')] + INVOICE_STATUS + [
+    ('cancelled', 'Reversed / cancelled')]
+
+
+def invoice_status(state, payment_state):
+    """A certificate's invoice status from its invoice's state and payment state."""
+    if state == 'draft':
+        return 'invoice_draft'
+    if state == 'cancel':
+        return 'invoice_cancelled'
+    if payment_state in ('paid', 'in_payment'):
+        return 'paid'
+    if payment_state == 'partial':
+        return 'partly_paid'
+    if payment_state == 'reversed':
+        return 'credited'
+    return 'invoice_posted'
+
+
 class PaymentCertificate(models.Model):
     _name = 'jakh.payment.certificate'
     _description = 'Cumulative customer measurement certificate'
@@ -152,7 +173,11 @@ class PaymentCertificate(models.Model):
     date = fields.Date(required=True, default=fields.Date.context_today)
     line_ids = fields.One2many('jakh.payment.certificate.line', 'certificate_id')
     variation_line_ids = fields.One2many('jakh.payment.certificate.variation.line', 'certificate_id')
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('invoiced', 'Draft invoice created')], default='draft', readonly=True, required=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('invoiced', 'Invoiced')], default='draft', readonly=True, required=True, tracking=True)
+    # Where the certificate stands once invoiced follows its invoice (demo walkthrough, 17 November 2026): the
+    # stored state stays "Invoiced" (the certificate's own controls), these read the invoice as it is now.
+    invoice_status = fields.Selection(INVOICE_STATUS, string='Invoice status', compute='_compute_progress')
+    progress = fields.Selection(PROGRESS, string='Status', compute='_compute_progress')
     cumulative_gross = fields.Monetary(readonly=True, groups=FINANCIAL)
     previous_gross = fields.Monetary(readonly=True, groups=FINANCIAL)
     period_gross = fields.Monetary(readonly=True, groups=FINANCIAL)
@@ -186,6 +211,16 @@ class PaymentCertificate(models.Model):
         if self.filtered(lambda rec: rec.state != 'draft'):
             raise UserError(_('Only draft certificates can be deleted.'))
         return super().unlink()
+
+    @api.depends('state', 'invoice_id.state', 'invoice_id.payment_state')
+    def _compute_progress(self):
+        for cert in self:
+            # Read as superuser: the certificate's status words are visible to everyone who sees the
+            # certificate; the invoice itself (amounts, lines) keeps its financial access rules.
+            invoice = cert.sudo().invoice_id
+            status = invoice_status(invoice.state, invoice.payment_state) if invoice else False
+            cert.invoice_status = status
+            cert.progress = status if cert.state == 'invoiced' and status else cert.state
 
     def _transition(self, **values):
         self.check_access('write'); result = super().write(values)
@@ -316,7 +351,7 @@ class MeasurementLine(models.Model):
     certificate_id = fields.Many2one('jakh.payment.certificate', required=True, ondelete='cascade', check_company=True)
     company_id = fields.Many2one(related='certificate_id.company_id', store=True)
     contract_line_id = fields.Many2one('jakh.project.contract.line', required=True, check_company=True)
-    cumulative_quantity = fields.Float(required=True, digits=(16, 6))
+    cumulative_quantity = fields.Float(required=True, digits=(16, 6), min_display_digits=2)
     _one_item = models.Constraint('UNIQUE(certificate_id,contract_line_id)', 'Measure each BOQ item once per certificate.')
     _positive = models.Constraint('CHECK(cumulative_quantity >= 0)', 'Measured quantities cannot be negative.')
 

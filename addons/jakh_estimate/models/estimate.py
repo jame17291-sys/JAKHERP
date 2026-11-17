@@ -73,7 +73,7 @@ class JakhEstimate(models.Model):
     project_manager_id = fields.Many2one('res.users', domain=[('share', '=', False)])
     state = fields.Selection([('draft', 'Draft'), ('review', 'In review'), ('approved', 'Approved'), ('handed_over', 'Handed over'), ('cancel', 'Cancelled')], default='draft', required=True, readonly=True, copy=False, tracking=True)
     unit_count = fields.Integer(string='Repeated buildings', default=1, required=True, tracking=True, help="How many identical buildings this study prices. Each line's quantity per building is multiplied by this number, except for buildings with their own quantity override.")
-    header_markup_percent = fields.Float(string='Header markup (%)', default=0, digits=(16, 6), groups=FINANCIAL, tracking=True, help="A markup applied to every line's selling rate, after overhead, profit and the line's own markup.")
+    header_markup_percent = fields.Float(string='Header markup (%)', default=0, digits=(16, 6), min_display_digits=2, groups=FINANCIAL, tracking=True, help="A markup applied to every line's selling rate, after overhead, profit and the line's own markup.")
     # Preliminaries (1 November 2026, plan M1): an indirect cost pool spread over the lines' budgets and rates,
     # as before and the default, or itemised preliminaries lines that hand over to a preliminaries WBS section.
     prelims_mode = fields.Selection([('pool', 'Indirect cost pool'), ('itemised', 'Itemised preliminaries')], string='Preliminaries',
@@ -92,8 +92,8 @@ class JakhEstimate(models.Model):
                                            "each line's direct cost and priced into their selling rates. With an indirect cost pool they are also part "
                                            "of each line's budget. With itemised preliminaries this is the total of the lines spread into rates, "
                                            "and their budget goes to the preliminaries WBS lines.")
-    overhead_percent = fields.Float(string='Overhead (%)', default=0, digits=(16, 6), groups=FINANCIAL, tracking=True, help="Head-office overhead added to every line's cost to reach the selling rate.")
-    profit_percent = fields.Float(string='Profit (%)', default=0, digits=(16, 6), groups=FINANCIAL, tracking=True, help='Profit added to every line after overhead to reach the selling rate.')
+    overhead_percent = fields.Float(string='Overhead (%)', default=0, digits=(16, 6), min_display_digits=2, groups=FINANCIAL, tracking=True, help="Head-office overhead added to every line's cost to reach the selling rate.")
+    profit_percent = fields.Float(string='Profit (%)', default=0, digits=(16, 6), min_display_digits=2, groups=FINANCIAL, tracking=True, help='Profit added to every line after overhead to reach the selling rate.')
     pricing_basis = fields.Char(compute='_compute_pricing_basis', groups=FINANCIAL)
     line_ids = fields.One2many('jakh.estimate.line', 'estimate_id', string='BOQ lines', copy=True)
     building_ids = fields.One2many('jakh.estimate.building', 'estimate_id', string='Building overrides', copy=True)
@@ -598,7 +598,7 @@ class JakhEstimateLine(models.Model):
     parent_uuid = fields.Char(string='Parent BOQ identity', copy=True)
     parent_line_id = fields.Many2one('jakh.estimate.line', string='Parent BOQ group', compute='_compute_parent_line', inverse='_inverse_parent_line', check_company=True)
     is_group = fields.Boolean(string='Parent value cap / summary', default=False, help='A heading or summary line that groups the lines under it. Its value caps the total of its children.')
-    allocation_percent = fields.Float(string='Share of parent (%)', default=0, digits=(16, 6), groups=FINANCIAL, help="Price this line as a percentage of its parent group's value instead of quantity × rate.")
+    allocation_percent = fields.Float(string='Share of parent (%)', default=0, digits=(16, 6), min_display_digits=2, groups=FINANCIAL, help="Price this line as a percentage of its parent group's value instead of quantity × rate.")
     import_row_id = fields.Many2one('jakh.boq.import.row', readonly=True, copy=False, ondelete='restrict', groups=FINANCIAL)
     sequence = fields.Integer(default=10)
     code = fields.Char(required=True, help="The BOQ item number, as in the client's bill of quantities.")
@@ -606,18 +606,18 @@ class JakhEstimateLine(models.Model):
     cost_code_id = fields.Many2one('jakh.cost.code', check_company=True, help="The cost code this line's budget and costs are reported under after award.")
     product_id = fields.Many2one('product.product', check_company=True, help='The product used when the line becomes a quotation and contract line.')
     uom_id = fields.Many2one('uom.uom', string='Primary unit', required=True, default=lambda self: self.env.ref('uom.product_uom_unit'), help='The unit the BOQ quantity is measured in (m², m³, nr...).')
-    quantity = fields.Float(string='Quantity per building', default=0, digits=(16, 6), required=True, help='Quantity for one building. The study multiplies it by the number of repeated buildings.')
-    unit_cost = fields.Float(string='Direct unit cost', default=0, digits=(16, 6), groups=FINANCIAL, help='Direct cost of one unit. When resources are listed below, it is their total and cannot be typed.')
-    item_markup_percent = fields.Float(string='Item markup (%)', default=0, digits=(16, 6), groups=FINANCIAL, help='An extra markup for this line only, on top of overhead and profit.')
+    quantity = fields.Float(string='Quantity per building', default=0, digits=(16, 6), min_display_digits=2, required=True, help='Quantity for one building. The study multiplies it by the number of repeated buildings.')
+    unit_cost = fields.Float(string='Direct unit cost', default=0, digits=(16, 6), min_display_digits=2, groups=FINANCIAL, help='Direct cost of one unit. When resources are listed below, it is their total and cannot be typed.')
+    item_markup_percent = fields.Float(string='Item markup (%)', default=0, digits=(16, 6), min_display_digits=2, groups=FINANCIAL, help='An extra markup for this line only, on top of overhead and profit.')
     resource_ids = fields.One2many('jakh.estimate.resource', 'line_id', string='Resources per primary unit', copy=True, help='Material, labour, equipment, subcontract and other resources needed for one unit. Their total is the direct unit cost.')
     secondary_uom_id = fields.Many2one('uom.uom', string='Secondary unit', help='An optional second unit, for example tonnes for reinforcement measured in kilograms.')
-    conversion_factor = fields.Float(string='Secondary units per primary unit', default=0, digits=(16, 6), help='How many secondary units make one primary unit.')
-    total_quantity = fields.Float(compute='_compute_amounts', store=True, compute_sudo=True, digits=(16, 6), help='Quantity for all buildings, after building overrides.')
-    secondary_quantity = fields.Float(compute='_compute_amounts', store=True, compute_sudo=True, digits=(16, 6))
-    effective_unit_cost = fields.Float(compute='_compute_amounts', store=True, compute_sudo=True, digits=(16, 6), groups=FINANCIAL, help='The direct unit cost used in the calculation, from the resources or the typed rate.')
+    conversion_factor = fields.Float(string='Secondary units per primary unit', default=0, digits=(16, 6), min_display_digits=2, help='How many secondary units make one primary unit.')
+    total_quantity = fields.Float(compute='_compute_amounts', store=True, compute_sudo=True, digits=(16, 6), min_display_digits=2, help='Quantity for all buildings, after building overrides.')
+    secondary_quantity = fields.Float(compute='_compute_amounts', store=True, compute_sudo=True, digits=(16, 6), min_display_digits=2)
+    effective_unit_cost = fields.Float(compute='_compute_amounts', store=True, compute_sudo=True, digits=(16, 6), min_display_digits=2, groups=FINANCIAL, help='The direct unit cost used in the calculation, from the resources or the typed rate.')
     cost_amount = fields.Monetary(compute='_compute_amounts', store=True, compute_sudo=True, groups=FINANCIAL)
     sell_amount = fields.Monetary(compute='_compute_amounts', store=True, compute_sudo=True, groups=FINANCIAL)
-    selling_unit_rate = fields.Float(compute='_compute_amounts', store=True, compute_sudo=True, digits=(16, 6), groups=FINANCIAL, help='Selling rate per unit: (direct unit cost + indirect share) × overhead × profit × item markup × header markup.')
+    selling_unit_rate = fields.Float(compute='_compute_amounts', store=True, compute_sudo=True, digits=(16, 6), min_display_digits=2, groups=FINANCIAL, help='Selling rate per unit: (direct unit cost + indirect share) × overhead × profit × item markup × header markup.')
     indirect_allocated = fields.Monetary(compute='_compute_amounts', store=True, compute_sudo=True, groups=FINANCIAL, help="This line's share of the study's indirect cost, in proportion to its direct cost.")
     budget_total = fields.Monetary(compute='_compute_amounts', store=True, compute_sudo=True, groups=FINANCIAL, help='The cost budget this line hands to the project: direct cost plus its indirect share with an indirect cost pool; '
                                         'direct cost only with itemised preliminaries, whose budget is on the preliminaries section.')
@@ -727,10 +727,10 @@ class JakhEstimatePrelim(models.Model):
     uom = fields.Selection([('item', 'Item'), ('month', 'Month'), ('week', 'Week')], string='Priced per', compute='_compute_uom',
                            store=True, readonly=False, required=True, precompute=True, copy=True,
                            help='A fixed or removal charge is priced per item; a time-related one per month or per week.')
-    quantity = fields.Float(default=1, digits=(16, 6), required=True, help='How many: staff, cabins, generators and so on.')
+    quantity = fields.Float(default=1, digits=(16, 6), min_display_digits=2, required=True, help='How many: staff, cabins, generators and so on.')
     months = fields.Float(digits=(16, 2), default=0, help="How long a time-related line runs. Empty: the estimate's duration.")
     effective_months = fields.Float(string='Months priced', compute='_compute_effective_months', digits=(16, 2))
-    unit_cost = fields.Float(string='Unit cost', default=0, digits=(16, 6), groups=FINANCIAL,
+    unit_cost = fields.Float(string='Unit cost', default=0, digits=(16, 6), min_display_digits=2, groups=FINANCIAL,
                              help='The cost of one, per item, month or week.')
     cost_type = fields.Selection([(key, label) for key, label in COST_TYPES if key != 'overhead'], string='Cost type', required=True, default='preliminaries',
                                  help='How its budget is broken down after award: preliminaries, or labour for staff, equipment for plant and so on.')
@@ -857,8 +857,8 @@ class JakhEstimateResource(models.Model):
     currency_id = fields.Many2one(related='line_id.currency_id', groups=FINANCIAL)
     resource_type = fields.Selection([(key, label) for key, label in [('material', 'Material'), ('labour', 'Labour'), ('equipment', 'Equipment'), ('subcontract', 'Subcontract'), ('other', 'Other')]], required=True, default='material', help='Material, labour, equipment, subcontract or other. Used to break the cost down after award.')
     name = fields.Char(string='Description', required=True)
-    quantity = fields.Float(default=0, digits=(16, 6), required=True, help='How much of this resource one unit of the BOQ line needs (for example 0.12 m³ of concrete per m²).')
-    unit_cost = fields.Float(default=0, digits=(16, 6), groups=FINANCIAL, required=True, help='Cost of one unit of this resource.')
+    quantity = fields.Float(default=0, digits=(16, 6), min_display_digits=2, required=True, help='How much of this resource one unit of the BOQ line needs (for example 0.12 m³ of concrete per m²).')
+    unit_cost = fields.Float(default=0, digits=(16, 6), min_display_digits=2, groups=FINANCIAL, required=True, help='Cost of one unit of this resource.')
     uom_id = fields.Many2one('uom.uom', string='Resource unit')
 
     _positive_inputs = models.Constraint('CHECK(quantity >= 0 AND unit_cost >= 0)', 'Resource quantities and costs must be non-negative.')
@@ -926,7 +926,7 @@ class JakhEstimateQuantityOverride(models.Model):
     estimate_id = fields.Many2one(related='building_id.estimate_id', store=True)
     company_id = fields.Many2one(related='building_id.company_id', store=True)
     line_id = fields.Many2one('jakh.estimate.line', required=True, ondelete='cascade', check_company=True, domain="[('estimate_id', '=', estimate_id)]")
-    quantity = fields.Float(string='Quantity for this building', default=0, digits=(16, 6), required=True)
+    quantity = fields.Float(string='Quantity for this building', default=0, digits=(16, 6), min_display_digits=2, required=True)
 
     _unique_line = models.Constraint('UNIQUE(building_id, line_id)', 'A building can override a BOQ line only once.')
     _nonnegative_quantity = models.Constraint('CHECK(quantity >= 0)', 'Override quantities cannot be negative.')

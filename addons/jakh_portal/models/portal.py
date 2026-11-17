@@ -252,7 +252,7 @@ class SubcontractApplicationLine(models.Model):
     application_id = fields.Many2one('jakh.subcontract.application', required=True, ondelete='cascade', index=True)
     company_id = fields.Many2one(related='application_id.company_id', store=True)
     purchase_line_id = fields.Many2one('purchase.order.line', string='Order line', required=True, readonly=True)
-    claimed_quantity = fields.Float(string='Claimed this period', readonly=True, digits=(16, 6))
+    claimed_quantity = fields.Float(string='Claimed this period', readonly=True, digits=(16, 6), min_display_digits=2)
 
 
 class SiteDiary(models.Model):

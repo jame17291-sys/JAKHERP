@@ -35,7 +35,7 @@
               <field name="show_amounts"/><field name="date_to"/><field name="last_seen"/>
               <field name="state" widget="badge" decoration-success="state == 'active'" decoration-danger="state == 'revoked'"/></list>
           </field>
-          <div class="alert alert-info" role="note">Revoking or expiring access removes this project and its scoped native invoices, orders and downloads. Other active project grants remain available.</div>
+          <div class="alert alert-info" role="note">Revoking or expiring access removes this project and its project invoices, orders and downloads. Other active project grants remain available.</div>
         </sheet>
         <chatter/>
       </form>

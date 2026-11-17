@@ -151,7 +151,7 @@
   </record>
   <record id="report_l06" model="jakh.report.catalogue">
     <field name="code">L06</field><field name="name">Employee expenses</field><field name="section">people</field>
-    <field name="purpose">Native employee claims and their approval and accounting status. Posted project claims feed the CVR through their journal items.</field>
+    <field name="purpose">Employee expense claims and their approval and accounting status. Posted project claims feed the CVR through their journal items.</field>
     <field name="audience">Employees (own claims), expense approvers and Finance</field><field name="home_menu_id" ref="hr_expense.menu_hr_expense_all_expenses"/>
     <field name="display">pivot,graph,list</field><field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
   </record>

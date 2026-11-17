@@ -551,7 +551,7 @@ class MeasurementProposal(models.Model):
 
     currency_id = fields.Many2one(related='certificate_id.currency_id')
     measurement_method = fields.Selection(related='contract_line_id.measurement_method', string='Measured by')
-    proposed_quantity = fields.Float(string='Proposed quantity', digits=(16, 6), readonly=True,
+    proposed_quantity = fields.Float(string='Proposed quantity', digits=(16, 6), min_display_digits=2, readonly=True,
                                      help='What the certificate proposed by how the item is measured; the cumulative quantity may differ.')
     proposal_basis = fields.Char(string='How it was proposed', readonly=True)
     needs_variation = fields.Boolean(string='Needs a variation', readonly=True,

@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Platform Branding',
-    'version': '20.0.1.20.2',
+    'version': '20.0.1.21.0',
     'category': 'Construction',
     'summary': 'JAKH identity across sign-in, platform UI, portal and notifications',
     'author': 'JAKH',
@@ -27,6 +27,7 @@
         'web.assets_backend': [
             'jakh_branding/static/src/backend_branding.js',
             'jakh_branding/static/src/backend_branding.xml',
+            'jakh_branding/static/src/form_visibility_guard.js',
             'jakh_branding/static/src/frontend_cleanup.js',
             'jakh_branding/static/src/frontend_cleanup.xml',
             'jakh_branding/static/src/app_icons.js',

@@ -31,7 +31,7 @@ assert.equal('search_default_draft' in opened.context, false);
 assert.equal(opened.context.default_move_type, 'out_invoice');
 assert.equal(opened.help, 'No records match this indicator for your selected companies.');
 assert.match(dashboard.formatAmount(250, 'AED'), /250/);
-assert.equal(dashboard.formatIndex(null, true), 'Undefined');
+assert.equal(dashboard.formatIndex(null, true), 'Not enough data');
 assert.equal(dashboard.formatIndex(60, true), '60%');
 assert.equal(dashboard.formatIndex(0.375), '0.375');
 let reportRequest;
@@ -53,7 +53,7 @@ await assert.rejects(dashboard.openConstruction({ id: 82 }, { company_id: 5 }), 
 assert.equal(opened, generatedReport, 'a failed generation must not navigate to an empty or fabricated report');
 context.user.context.lang = 'ar_001';
 assert.match(dashboard.formatAmount(250, 'AED'), /د\.إ\./);
-assert.equal(dashboard.formatIndex(null), 'Undefined');
+assert.equal(dashboard.formatIndex(null), 'Not enough data');
 // First render must not wait for the potentially slow dashboard RPC.
 let resolveOverview;
 let overviewCalls = 0;

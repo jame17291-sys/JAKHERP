@@ -144,7 +144,7 @@ class SubcontractServiceEntry(models.Model):
     _inherit = 'jakh.subcontract.service.entry'
 
     reversal_ids = fields.One2many('jakh.subcontract.service.reversal', 'service_entry_id', readonly=True)
-    net_accepted_quantity = fields.Float(compute='_compute_net_accepted_quantity', digits=(16, 6))
+    net_accepted_quantity = fields.Float(compute='_compute_net_accepted_quantity', digits=(16, 6), min_display_digits=2)
     invoice_id = fields.Many2one('account.move', readonly=True, copy=False, check_company=True, groups=FINANCIAL)
     _server_fields = OriginalServiceEntry._server_fields | {'invoice_id'}
 
@@ -235,7 +235,7 @@ class SubcontractServiceReversal(models.Model):
     company_id = fields.Many2one(related='service_entry_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     date = fields.Date(required=True, default=fields.Date.context_today)
-    quantity = fields.Float(required=True, digits=(16, 6), tracking=True)
+    quantity = fields.Float(required=True, digits=(16, 6), min_display_digits=2, tracking=True)
     reason = fields.Text(required=True, tracking=True)
     reversed_amount = fields.Monetary(readonly=True, groups=FINANCIAL)
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')],

@@ -139,6 +139,50 @@ export function getSectionEntries(menuService, appId) {
     return menuService.getMenuAsTree(appId)?.childrenTree || [];
 }
 
+/** The pages under one section of an area landing page, its sub-headings flattened.
+ * A page reached under two sub-headings (the same action) is listed once (demo walkthrough, 17 November
+ * 2026: "Customers" and "Products" twice under Sales & Quotations). */
+export function getAreaLinks(section) {
+    const seen = new Set();
+    const links = [];
+    const walk = (menu) => {
+        for (const child of menu.childrenTree || []) {
+            if (child.childrenTree?.length) {
+                walk(child);
+            } else if (child.actionID && !seen.has(String(child.actionID))) {
+                seen.add(String(child.actionID));
+                links.push(child);
+            }
+        }
+    };
+    walk(section);
+    return links;
+}
+
+/** Two different pages with the same name (the product list and the products report) are told apart:
+ * the first keeps its name, each later one shows the sub-heading it sits under ("Products · Reporting"),
+ * so a flattened list never shows one name twice without telling them apart. */
+export function getAreaLinkHints(section, links) {
+    const headings = new Map();
+    const walk = (menu, heading) => {
+        for (const child of menu.childrenTree || []) {
+            if (child.childrenTree?.length) {
+                walk(child, child);
+            } else if (heading && !headings.has(child.id)) {
+                headings.set(child.id, heading.name);
+            }
+        }
+    };
+    walk(section, null);
+    const seen = new Set();
+    const later = links.filter((link) => {
+        const repeated = seen.has(link.name);
+        seen.add(link.name);
+        return repeated && headings.has(link.id);
+    });
+    return new Map(later.map((link) => [link.id, headings.get(link.id)]));
+}
+
 export function getFirstActionMenu(menu) {
     if (menu.actionID) return menu;
     for (const child of menu.childrenTree || []) {

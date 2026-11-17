@@ -287,7 +287,7 @@ export class JakhDashboard extends Component {
     }
 
     formatIndex(value, percent = false) {
-        if (value === null || value === undefined) { return _t("Undefined"); }
+        if (value === null || value === undefined) { return _t("Not enough data"); }
         return new Intl.NumberFormat(user.context.lang?.replace("_", "-") || "en", {
             maximumFractionDigits: percent ? 2 : 4,
         }).format(value) + (percent ? "%" : "");

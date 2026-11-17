@@ -10,7 +10,7 @@ once a second internal person approves the appointment letter.
 Portal pages follow live memberships only. The values that grant access (portal user, level,
 amounts, dates, revocation) are written by the external-access wizard under sudo, never by a
 form or a remote call, and every change is audited with its before and after values. Revoking a
-member also cuts off scoped native invoices, orders and downloads. Another current project
+member also cuts off project invoices, orders and downloads. Another current project
 grant may remain; archiving the sign-in ends the whole account.
 """
 from dateutil.relativedelta import relativedelta

@@ -67,7 +67,7 @@ class SubcontractServiceEntry(models.Model):
     company_id = fields.Many2one(related='purchase_line_id.jakh_request_line_id.request_id.company_id', store=True, readonly=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     partner_id = fields.Many2one(related='purchase_line_id.order_id.partner_id', store=True, readonly=True)
-    quantity = fields.Float(required=True, default=1, digits=(16, 6), tracking=True)
+    quantity = fields.Float(required=True, default=1, digits=(16, 6), min_display_digits=2, tracking=True)
     uom_id = fields.Many2one(related='purchase_line_id.uom_id', readonly=True)
     service_date = fields.Date(required=True, default=fields.Date.context_today, tracking=True)
     notes = fields.Text(required=True, tracking=True)
@@ -240,7 +240,7 @@ class ProjectActualFeed(models.Model):
     wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, tracking=True)
     work_date = fields.Date(required=True, default=fields.Date.context_today, tracking=True)
     resource_reference = fields.Char(required=True, tracking=True)
-    quantity = fields.Float(required=True, default=1, digits=(16, 6), tracking=True)
+    quantity = fields.Float(required=True, default=1, digits=(16, 6), min_display_digits=2, tracking=True)
     unit_label = fields.Char(required=True, default='hours', tracking=True)
     amount = fields.Monetary(required=True, tracking=True, groups=FINANCIAL)
     state = fields.Selection([

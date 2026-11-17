@@ -186,7 +186,7 @@ class ConstructionControl(models.AbstractModel):
 
     @api.model
     def _collections(self, project, as_of):
-        """Signed company-currency allocations of posted native payments.
+        """Signed company-currency allocations of posted payments.
 
         Credits, exchange differences and write-offs are not cash receipts.
         Tax-inclusive payment allocations remain separate from tax-exclusive
@@ -401,7 +401,7 @@ class ConstructionControl(models.AbstractModel):
 
     @api.model
     def _basis(self):
-        return _('Company currency, tax-exclusive signed approved and posted facts as of the report date. Received exposure is not added to actual costs. Each BOQ/location fact appears once; historical WBS-only data remains unallocated. WBS forecasts remain at project summary level, never silently split by building. Physical progress uses the latest accepted schedule percentage, weighted by original WBS budget; it is undefined if a funded WBS lacks status. Financial progress is approved certified gross divided by revised contract value; billing is posted gross divided by that same value. Values can be negative or exceed 100% after controlled adjustments. Matched receipts are tax-inclusive allocations of posted native payments or bank statements, including advances and retention releases; credits and write-offs are excluded and bank clearance is not asserted. Unbilled includes draft invoices and posted credits not yet acknowledged as cancelled measurements; age starts at approval, or certificate date for historical approvals without a timestamp.') + '\n\n' + self._forecast_basis_note()
+        return _('Company currency, tax-exclusive signed approved and posted facts as of the report date. Received exposure is not added to actual costs. Each BOQ/location fact appears once; historical WBS-only data remains unallocated. WBS forecasts remain at project summary level, never silently split by building. Physical progress uses the latest accepted schedule percentage, weighted by original WBS budget; it is undefined if a funded WBS lacks status. Financial progress is approved certified gross divided by revised contract value; billing is posted gross divided by that same value. Values can be negative or exceed 100% after controlled adjustments. Matched receipts are tax-inclusive allocations of posted payments or bank statements, including advances and retention releases; credits and write-offs are excluded and bank clearance is not asserted. Unbilled includes draft invoices and posted credits not yet acknowledged as cancelled measurements; age starts at approval, or certificate date for historical approvals without a timestamp.') + '\n\n' + self._forecast_basis_note()
 
     @api.model
     def _forecast_basis_note(self):
@@ -612,7 +612,7 @@ class ConstructionReport(models.TransientModel):
         }
 
     def _display_percent(self, value):
-        return self.env._('Undefined') if value is None else ('%.2f%%' % value)
+        return self.env._('Not enough data') if value is None else ('%.2f%%' % value)
 
     def _forecast_presentation(self, summary):
         """Explain existing totals without substituting a new forecast method."""
@@ -754,7 +754,7 @@ class ConstructionReport(models.TransientModel):
                 summary_sheet.write_string(index, 0, label)
                 value = payload['summary'][key]
                 if value is None:
-                    summary_sheet.write_string(index, 1, self.env._('Undefined'))
+                    summary_sheet.write_string(index, 1, self.env._('Not enough data'))
                 else:
                     summary_sheet.write_number(index, 1, value, money)
             summary_sheet.write_string(len(labels) + 1, 0, self.env._('Project totals are unfiltered; the detail table uses the selected BOQ/location filters.'))
@@ -988,7 +988,7 @@ def _sections_workbook(env, company, metadata, sections):
     (the sheet name, else the title), ``columns`` [(key, label, kind)], ``rows`` (dicts by key, or
     lists by position), optional ``total`` (one more row) and ``note``. Kinds: text, date, money,
     number, percent, index; a row's ``_kinds`` overrides a column's kind for that row. Numbers stay
-    numbers, so totals can be checked in the spreadsheet; None reads "Undefined"."""
+    numbers, so totals can be checked in the spreadsheet; None reads "Not enough data"."""
     output = io.BytesIO()
     workbook = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False})
     rtl = (env.context.get('lang') or env.user.lang or '').startswith('ar')
@@ -1025,7 +1025,7 @@ def _sections_workbook(env, company, metadata, sections):
                 elif isinstance(value, (int, float)) and not isinstance(value, bool):
                     sheet.write_number(index, column, value, (bold if total else formats)['money'])
                 elif value is None and kind in XLSX_FORMATS:
-                    sheet.write_string(index, column, env._('Undefined'))
+                    sheet.write_string(index, column, env._('Not enough data'))
                 else:
                     sheet.write_string(index, column, '' if value is None or value is False else str(value), strong if total else None)
         sheet.freeze_panes(start + 1, 1)
@@ -1209,7 +1209,7 @@ class ProjectThresholdPolicy(models.Model):
         lock_records(self)
         value = self._metric_value()
         now = fields.Datetime.now()
-        super(ProjectThresholdPolicy, self).write({'last_checked_at': now, 'evaluation_note': self.env._('Undefined measure; existing alerts remain open.') if value is None else False})
+        super(ProjectThresholdPolicy, self).write({'last_checked_at': now, 'evaluation_note': self.env._('Not enough data to measure; existing alerts remain open.') if value is None else False})
         Alert = self.env['jakh.project.threshold.alert']
         alert = Alert.search([('policy_id', '=', self.id)], limit=1)
         if value is None:

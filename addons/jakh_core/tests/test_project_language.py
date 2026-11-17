@@ -95,3 +95,25 @@ class TestProjectLanguage(TransactionCase):
                 self.assertEqual(len(spans), 1)
                 self.assertEqual(spans[0].get('dir'), 'auto')
                 self.assertIn('text-truncate', spans[0].get('class'), 'the name is still shortened, now at its own end')
+
+    def test_the_card_count_has_its_singular_and_arabic_forms(self):
+        """Demo walkthrough, 17 November 2026: "1 Tasks" / "1 مهام"."""
+        project = self.Project.create({'name': 'Synthetic tower'})
+        Task = self.env['project.task'].with_context(mail_create_nolog=True, tracking_disable=True)
+        expected = {0: ('0 Tasks', '0 مهمة'), 1: ('1 Task', 'مهمة واحدة'), 2: ('2 Tasks', 'مهمتان'),
+                    3: ('3 Tasks', '3 مهام'), 11: ('11 Tasks', '11 مهمة')}
+        made = 0
+        for count, (english, arabic) in expected.items():
+            if count > made:
+                Task.create([{'name': 'Task %d' % index, 'project_id': project.id} for index in range(made, count)])
+                made = count
+            project.invalidate_recordset()
+            with self.subTest(count=count):
+                self.assertEqual(project.with_context(lang='en_US').jakh_open_task_text, english)
+                self.assertEqual(project.with_context(lang='ar_001').jakh_open_task_text, arabic)
+        typed = self.Project.create({'name': 'Synthetic typed', 'label_tasks': 'Activities'})
+        Task.create({'name': 'One activity', 'project_id': typed.id})
+        self.assertEqual(typed.jakh_open_task_text, '1 Activities', 'a typed label is shown as typed')
+        arch = etree.fromstring(self.env.ref('project.view_project_card').get_combined_arch())
+        self.assertTrue(arch.xpath("//field[@name='jakh_open_task_text']"))
+        self.assertFalse(arch.xpath("//span[field[@name='open_task_count'] and field[@name='label_tasks' and not(@invisible)]]"))

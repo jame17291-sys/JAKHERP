@@ -531,7 +531,7 @@ class TestConstructionReporting(TransactionCase):
         self._fact('actual_cost', -1000, 'cpi-zero-denominator')
         policy.action_evaluate()
         self.assertEqual(policy.alert_ids.state, 'open')
-        self.assertIn('Undefined', policy.evaluation_note)
+        self.assertIn('Not enough data', policy.evaluation_note)
         self.manager.write({'group_ids': [Command.set(self.technical.group_ids.ids)]})
         with self.assertRaises(AccessError):
             policy.action_evaluate()

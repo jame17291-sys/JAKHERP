@@ -13,4 +13,15 @@
       </xpath>
     </field>
   </record>
+  <!-- "1 Task" / "مهمة واحدة" instead of "1 Tasks" / "1 مهام" (demo walkthrough, 17 November 2026). -->
+  <record id="project_card_task_count" model="ir.ui.view">
+    <field name="name">project.project.card.jakh.task.count</field>
+    <field name="model">project.project</field>
+    <field name="inherit_id" ref="project.view_project_card"/>
+    <field name="arch" type="xml">
+      <xpath expr="//span[field[@name='open_task_count']]" position="replace">
+        <span><field name="open_task_count" invisible="1"/><field name="label_tasks" invisible="1"/><field name="jakh_open_task_text" class="o_value"/></span>
+      </xpath>
+    </field>
+  </record>
 </odoo>

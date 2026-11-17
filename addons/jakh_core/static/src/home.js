@@ -9,7 +9,7 @@ import { _t } from "@web/core/l10n/translation";
 import { WebClient } from "@web/webclient/webclient";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import "@web/webclient/menus/menu_providers";
-import { filterCatalogue, getFirstActionMenu, getModuleEntries, iconForMenu, normalizeSearch, searchMenus, withAppIcons } from "@jakh_core/navigation";
+import { filterCatalogue, getAreaLinkHints, getAreaLinks, getFirstActionMenu, getModuleEntries, iconForMenu, normalizeSearch, searchMenus, withAppIcons } from "@jakh_core/navigation";
 
 export function recordAction(record) {
     return { type: "ir.actions.act_window", res_model: record.model, res_id: record.id, views: [[false, "form"]], target: "current" };
@@ -111,12 +111,10 @@ export class JakhArea extends Component {
     }
 
     get sections() {
-        const leaves = (menu) => menu.childrenTree?.length
-            ? menu.childrenTree.flatMap((child) => leaves(child)) : (menu.actionID ? [menu] : []);
-        return (this.area?.childrenTree || []).map((section) => ({
-            section, icon: iconForMenu(section),
-            links: section.childrenTree?.length ? leaves(section) : [],
-        })).filter((entry) => entry.section.actionID || entry.links.length);
+        return (this.area?.childrenTree || []).map((section) => {
+            const links = section.childrenTree?.length ? getAreaLinks(section) : [];
+            return { section, icon: iconForMenu(section), links, hints: getAreaLinkHints(section, links) };
+        }).filter((entry) => entry.section.actionID || entry.links.length);
     }
 
     open(menu) { return this.menu.selectMenu(menu); }

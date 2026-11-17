@@ -117,7 +117,7 @@ def check_document(env, model, record_id, level=None):
 class PurchaseOrder(models.Model):
     _inherit = 'purchase.order'
     jakh_portal_project_id = fields.Many2one('project.project', string='Supplier portal project', check_company=True,
-        help='Explicit project for native RFQs without a JAKH requisition. Give the supplier a dated project party membership too.')
+        help='Explicit project for requests for quotation without a JAKH requisition. Give the supplier a dated project party membership too.')
     jakh_external_scope = fields.Boolean(compute='_compute_external_scope', search='_search_external_scope', store=False)
 
     def _compute_external_scope(self):
