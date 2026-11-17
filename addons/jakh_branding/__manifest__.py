@@ -57,10 +57,10 @@
         ],
         # The back office, guest meeting pages, attendance kiosk and API doc include the core; the portal
         # and sign-in bundle lists the core files itself (below): no vendor name in any translated text (R40).
-        'web._assets_core': ['jakh_branding/static/src/vendor_name.js'],
+        'web._assets_core': ['jakh_branding/static/src/vendor_name.js', 'jakh_branding/static/src/date_locale.js'],
         'web.assets_frontend': [
             'jakh_branding/static/src/branding.scss',
-            'jakh_branding/static/src/vendor_name.js', 'jakh_branding/static/src/public_identity.js',
+            'jakh_branding/static/src/vendor_name.js', 'jakh_branding/static/src/date_locale.js', 'jakh_branding/static/src/public_identity.js',
             'jakh_branding/static/src/public_identity.xml',
         ],
     },

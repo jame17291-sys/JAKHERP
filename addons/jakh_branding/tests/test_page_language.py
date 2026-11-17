@@ -1,7 +1,7 @@
 """Every page names its language on <html lang> (R40 browser check, 16 November 2026: it was empty)."""
 from lxml import html
 
-from odoo.tests import HttpCase, tagged
+from odoo.tests import HttpCase, TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
 
@@ -45,3 +45,15 @@ class TestPageLanguage(HttpCase):
                 # The attribute names the language the page is really in: Arabic pages load the RTL styles.
                 styles = ' '.join(document.xpath('//link[@rel="stylesheet"]/@href'))
                 self.assertEqual('.rtl.' in styles, lang == 'ar_001', styles)
+
+
+@tagged('post_install', '-at_install', 'jakh')
+class TestEnglishDateLocale(TransactionCase):
+    """English readable dates day first ("13 Nov"): the locale mapping ships in every bundle (17 November 2026)."""
+
+    def test_staff_portal_and_public_bundles_carry_the_mapping(self):
+        for bundle in ('web.assets_web', 'web.assets_frontend', 'mail.assets_public'):
+            with self.subTest(bundle=bundle):
+                js = self.env['ir.qweb']._get_asset_bundle(bundle, css=False).js().raw.decode()
+                self.assertIn('jakhDateLocale', js)
+                self.assertIn('"en-AE"', js)

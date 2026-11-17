@@ -10,6 +10,7 @@ PARENT_SOURCE = '2e9251a91af3b4357fc0d387b1d59dd6bf3e121e'  # work/demo-readines
 VERSION_CHANGES = {'jakh_branding': '20.0.1.20.2', 'jakh_core': '20.0.2.31.0', 'jakh_portal': '20.0.3.0.5'}
 FILES = (
     'addons/jakh_branding/__manifest__.py',
+    'addons/jakh_branding/static/src/date_locale.js',
     'addons/jakh_branding/views/branding_templates.xml',
     'addons/jakh_core/__manifest__.py',
     'addons/jakh_core/data/date_format.xml',
@@ -28,6 +29,7 @@ FILES = (
     'addons/jakh_portal/views/portal_templates.xml',
 )
 NEW_FILES = (
+    'addons/jakh_branding/static/src/date_locale.js',
     'addons/jakh_core/data/date_format.xml',
     'addons/jakh_core/migrations/20.0.2.31.0/post-migrate.py',
     'addons/jakh_core/models/project_language.py',

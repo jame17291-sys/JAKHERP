@@ -154,6 +154,15 @@ class TestEnglishDates(unittest.TestCase):
         self.assertEqual([(f.get('model'), f.get('name')) for f in data.iter('function')],
                          [('res.lang', '_jakh_use_day_month_year')])
 
+    def test_readable_english_dates_use_uae_english_in_every_bundle(self):
+        for bundle in ('web._assets_core', 'web.assets_frontend'):  # the portal bundle lists core files itself
+            self.assertIn('jakh_branding/static/src/date_locale.js', manifest('jakh_branding')['assets'][bundle], bundle)
+        source = (ADDONS / 'jakh_branding/static/src/date_locale.js').read_text()
+        self.assertIn('export const UAE_ENGLISH = "en-AE";', source)
+        self.assertIn('/^en(-US)?$/i', source, 'only English (US) is mapped; Arabic and others pass through')
+        workflow = (ROOT / '.github/workflows/quality.yml').read_text()
+        self.assertIn('node tests/test_date_locale_frontend.mjs', workflow)
+
     @unittest.skipUnless(NATIVE_SOURCE, 'Set JAKH_NATIVE_SOURCE to check the engine default')
     def test_engine_default_is_the_us_order_this_replaces(self):
         import csv

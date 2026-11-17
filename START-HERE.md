@@ -66,7 +66,7 @@ next ERP release must be the flattened base image. Extend the demo portal grants
 `work/r40-ui-findings-2026-11-16`; read [the handover](handover/r40-ui-findings-2026-11-16/README.md).
 Portal counts with singular/dual/plural in EN/AR, Arabic task label and default stages (new and existing
 projects), English names no longer cut at their start on Arabic project cards, `<html lang>` set; English
-dates now read day/month/year (owner decision, 17 November). jakh_core 20.0.2.31.0, jakh_portal 20.0.3.0.5,
+dates now read day/month/year and "13 Nov" (owner decisions, 17 November). jakh_core 20.0.2.31.0, jakh_portal 20.0.3.0.5,
 jakh_branding 20.0.1.20.2. Based on `2e9251a` (R41 live). **Ship in R42 or later, chained on R41**
 (`update_public_flat_base`, image `sha256:60e93816…`, receipt `public-r41-live-e072c5b93d87`).
 

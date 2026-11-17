@@ -55,15 +55,20 @@ release. Related, not changed: English weeks start on Sunday in date pickers; UA
 After the release, check in English: a portal due date, a list and a form date, a date picker, and one
 English PDF (invoice or certificate) show day/month/year.
 
-Checked locally: English portal and staff dates, lists, date fields and pickers read 13/11/2026. Still
-month first: the compact read-only dates on staff forms ("Nov 13"), which follow the browser's English (US)
-locale rather than the date setting. A UAE English locale (en-AE) would give "13 Nov" with a 12-hour clock;
-that is a separate, small web-client change if wanted.
+The short readable dates (read-only form dates, chatter, calendar) do not use that setting: they follow
+the browser's English (US) conventions ("Nov 13", "Nov 16, 11:29 PM"). The owner asked for those day first
+too (17 November 2026), so `jakh_branding/static/src/date_locale.js` formats English dates in UAE English
+(`en-AE`): "13 Nov", "16 Nov, 11:29 PM", 12-hour clock kept. It wraps luxon's default-locale setter, which
+both the web client and the portal's public root assign, and is listed in `web._assets_core` and the
+portal bundle. The language code, translations and `<html lang>` stay en_US / en-US; Arabic is untouched.
+
+Checked locally in English: portal due dates 13/11/2026; staff lists, date fields and pickers 13/11/2026;
+read-only form dates "13 Nov" and "16 Nov, 11:29 PM"; portal scripts use en-AE; no console errors.
 
 ## Evidence
 
 Details in `verification.json`. In short: portable suite (with the new `tests/test_r40_ui_findings.py`) and
-all 23 frontend suites pass; 985 native tests on a new synthetic cluster, with the new native tests
+all 24 frontend suites pass; 988 native tests (0 failed) on a second new synthetic cluster after the date change, with the new native tests
 (jakh_core `test_project_language`, jakh_branding `test_page_language`, jakh_portal `test_count_phrases`)
 passing after test-side fixes. One jakh_operations HTTP test (`TestConstructionIntegrationHttp`) failed
 intermittently with a connection reset on an unauthenticated request; the server answered correctly, later

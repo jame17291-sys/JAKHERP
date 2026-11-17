@@ -14,7 +14,7 @@
     "2_task_label_arabic": "fixed (new projects, existing ones in the 20.0.2.31.0 upgrade step, and when Arabic is switched on later)",
     "3_task_stage_arabic": "fixed (same mechanism)",
     "4_rtl_card_name_clipping": "fixed (dir=auto on the card name)",
-    "5_english_date_order": "fixed: owner chose day/month/year on 17 November 2026; English uses %d/%m/%Y (jakh_core data/date_format.xml, on install and every jakh_core update, only while English still has the engine US default)",
+    "5_english_date_order": "fixed: owner chose day/month/year on 17 November 2026; English uses %d/%m/%Y (jakh_core data/date_format.xml, on install and every jakh_core update, only while English still has the engine US default); short readable English dates day first in UAE English (en-AE): \"13 Nov\" (jakh_branding static/src/date_locale.js)",
     "6_html_lang": "fixed"
   },
   "tests": {
@@ -24,14 +24,15 @@
       "tests/fixtures/r29: frozen R29 bytes of addons/jakh_portal/controllers/views.py and views/portal_consultant_templates.xml (the historical R28 transport pins them; bytes equal commit 9f571e7)",
       "tests/test_public_form_navigation_update.py: child list now ends with r40_ui_findings_candidate.py"
     ],
-    "frontend": "23 of 23 node suites pass, including new tests/test_page_language_frontend.mjs (engine locale round trip checked with JAKH_NATIVE_SOURCE); added to the CI list",
+    "frontend": "24 of 24 node suites pass, including new tests/test_page_language_frontend.mjs and tests/test_date_locale_frontend.mjs (engine luxon: \"13 Nov\", \"13 Nov 2026\", \"13 Nov, 7:29 PM\", numeric 13/11/2026, Arabic unchanged); both in the CI list",
     "native": {
       "cluster": "new synthetic cluster wt-r40-ui-findings/work/u1, full 160-module runtime, PostgreSQL local tools; never live or retained data",
       "full_run": "985 JAKH-tagged tests: 3 failures, all in the new tests and all test-side (raw SQL before flushing pending writes, twice; portal keeps its own language cookie), plus 1 intermittent error in jakh_operations TestConstructionIntegrationHttp",
       "after_test_fixes": "TestProjectLanguage 6/6, TestPageLanguage 3/3, TestCountPhrases 3/3 pass",
       "intermittent_integration_error": "ConnectionResetError on the first unauthenticated POST of /jakh/api/v1/(source-)feeds while odoo.http is muted. It hit 5 of the first 10 executions of that class on this branch; the server log (unmuted run) shows correct 401/403/200 answers; the next 4 runs on this branch and 4 runs of the parent 35fbc0e on its own fresh cluster all passed. The route and the test are untouched by this change. Watch it in CI."
     },
-    "native_date_decision": "new synthetic cluster work/u2 (full 160-module runtime): 988 JAKH-tagged tests, 0 failed, 0 errors, including TestEnglishDateOrder 3/3, TestProjectLanguage, TestPageLanguage, TestCountPhrases and the jakh_operations integration HTTP test; jakh_designer test now expects 17/10/2026"
+    "native_date_decision": "new synthetic cluster work/u2 (full 160-module runtime): 988 JAKH-tagged tests, 0 failed, 0 errors, including TestEnglishDateOrder 3/3, TestProjectLanguage, TestPageLanguage, TestCountPhrases and the jakh_operations integration HTTP test; jakh_designer test now expects 17/10/2026",
+    "native_date_locale": "work/u2: all jakh_branding tests plus TestEnglishDateOrder, 0 failed (new TestEnglishDateLocale: mapping present in web.assets_web, web.assets_frontend, mail.assets_public)"
   },
   "browser": {
     "how": "local synthetic preview (work/u1, port 8961) seeded from the portal test fixture plus three projects with long English/Arabic names; portal pages in the in-app browser; staff screens in a throwaway headless Chrome (the in-app pane was hidden). Synthetic test-fixture accounts only.",
@@ -83,19 +84,21 @@
         "dateFormat": "dd/MM/yyyy",
         "numeric": "13/11/2026",
         "date_time": "16/11/2025 11:29:00 PM",
-        "compact_read_only": "Nov 13 / Nov 16, 2025 (browser en-US locale, unchanged)"
+        "compact_read_only": "13 Nov / 16 Nov 2025; RFI form shows Due Date 13 Nov, Submitted At 16 Nov, 11:29 PM",
+        "luxon_locale": "en-AE",
+        "html_lang": "en-US"
       },
       "arabic_unchanged": {
         "dateFormat": "dd/MM/yyyy",
         "numeric": "١٣/١١/٢٠٢٦",
         "compact_read_only": "١٣ نوفمبر"
-      }
+      },
+      "portal_scripts": "luxon locale en-AE on /my/jakh/court; no console errors"
     }
   },
   "not_done": [
     "No deployment, no VM or Cloud Shell step, no live data touched",
     "CI could not be relied on: GitHub Actions jobs do not start for billing reasons (R41 note, 16 November 2026)",
-    "Compact read-only dates on staff forms still read month first in English (\"Nov 13\", from the browser's en-US locale); numeric dates, lists, date fields and pickers read 13/11/2026. A UAE English locale (en-AE) would give \"13 Nov\" with a 12-hour clock: separate follow-up",
     "Staff screens in Arabic show Arabic-Indic digits (١٣/١١/٢٠٢٦) while Arabic portal pages show 13/11/2026: existing difference, unchanged"
   ]
 }
