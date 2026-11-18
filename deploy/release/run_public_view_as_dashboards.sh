@@ -457,7 +457,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "e81ccbae0746d7816dc6426ffeebb0ea0de1c1e9d4ff2fe9fb92177983942f0d" "$JAKH_FORM_TOOLS/addons/jakh_portal/views/party_views.xml" \
       "d03873ac2c28ec7259381426f121e20f5f3f3b09ecb7f4f8bf7f95f5ad416738" "$JAKH_FORM_TOOLS/addons/jakh_portal/views/portal_consultant_templates.xml" \
       "44a91f18a45dcdea459ad85840cb973d520d89b9a2db4f95cf319295e2eda595" "$JAKH_FORM_TOOLS/addons/jakh_portal/views/portal_templates.xml" \
-      "202448c52af374b47f9c6174e19e2eba6f2b36b1bbb9c3d55813ae20c6897270" "$JAKH_FORM_TOOLS/addons/jakh_portal/views/supplier_templates.xml" \
+      "ed026723a646f7b90904f14d967b71ed36b0a732cf0b9d734c5e8068aa701bb2" "$JAKH_FORM_TOOLS/addons/jakh_portal/views/supplier_templates.xml" \
       "6522d55de1e74cc3c4cf32990b6d40a4fa5d31b7c162cb5e619bec788b1dd2e7" "$JAKH_FORM_TOOLS/addons/jakh_portal/wizard/external_access.py" \
       "29d1d8c091fed4b47f65519697fac442fbd7cf9871850793edefd47e3f4ef25f" "$JAKH_FORM_TOOLS/addons/jakh_resources/__manifest__.py" \
       "e21d009875d3e141352d6908d3effff6435bdf7112f6c09baab92d6f7c930f54" "$JAKH_FORM_TOOLS/addons/jakh_resources/data/report_catalogue.xml" \
