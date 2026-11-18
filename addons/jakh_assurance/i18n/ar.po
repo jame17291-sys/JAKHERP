@@ -990,12 +990,6 @@ msgid "WBS must belong to the selected project."
 msgstr "يجب أن يتبع هيكل تقسيم العمل المشروع المحدد."
 
 #. module: jakh_assurance
-#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__wbs_id
-#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document__wbs_id
-msgid "Wbs"
-msgstr "هيكل تقسيم العمل"
-
-#. module: jakh_assurance
 #. odoo-python
 #: code:addons/jakh_assurance/models/construction_context.py:0
 msgid ""
@@ -1311,3 +1305,9 @@ msgstr "ساعات العمل وإصابات العمل المضيعة للوق�
 #: model:jakh.report.catalogue,audience:jakh_assurance.report_h06
 msgid "Quality & HSE, Director"
 msgstr "الجودة والصحة والسلامة، مدير الإنشاءات"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__wbs_id
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document__wbs_id
+msgid "WBS"
+msgstr "هيكل تقسيم العمل"

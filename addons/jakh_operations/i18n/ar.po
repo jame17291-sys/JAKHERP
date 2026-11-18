@@ -3620,41 +3620,6 @@ msgid "Use the requisition workflow actions."
 msgstr "استخدم إجراءات سير عمل طلب الشراء."
 
 #. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report_line__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_boq_report_line__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_boq_revision_line__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_binding__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_event__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_actual_feed__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_budget_revision__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cash_forecast__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_entry__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_forecast__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_schedule_progress__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_amendment__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
-msgid "Wbs"
-msgstr "هيكل تقسيم العمل"
-
-#. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_financial_report_line__wizard_id
 msgid "Wizard"
 msgstr "المعالج"
@@ -4470,6 +4435,32 @@ msgstr "أساس الاحتساب"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_budget_revision
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_project_forecast
 #: model_terms:ir.ui.view,arch_db:jakh_operations.search_jakh_purchase_request
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report_line__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_boq_report_line__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_boq_revision_line__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_binding__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_event__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_actual_feed__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_budget_revision__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cash_forecast__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract_line__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_entry__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_forecast__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_schedule_progress__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_amendment__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__wbs_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
 msgid "WBS"
 msgstr "هيكل تقسيم العمل"
 
@@ -11654,11 +11645,6 @@ msgid "Original Value"
 msgstr "القيمة الأصلية"
 
 #. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__original_wbs_budget
-msgid "Original Wbs Budget"
-msgstr "موازنة هيكل العمل الأصلية"
-
-#. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report_line__original_revenue
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__original_contract_value
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_form
@@ -12417,11 +12403,6 @@ msgstr "موقع المخزن المصدر"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_binding__source_project_ref
 msgid "Source Project Ref"
 msgstr "مرجع المشروع في النظام المصدر"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_binding__source_wbs_ref
-msgid "Source Wbs Ref"
-msgstr "مرجع هيكل العمل في النظام المصدر"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_cost_line_list
@@ -16074,11 +16055,6 @@ msgstr "عدد إدخالات الخدمة المرتبطة"
 #: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_variation_count
 msgid "Jakh Process Variation Count"
 msgstr "عدد التغييرات المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_wbs_count
-msgid "Jakh Process Wbs Count"
-msgstr "عدد بنود هيكل تجزئة العمل المرتبطة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_site_diary_manpower__party
@@ -27626,3 +27602,18 @@ msgstr "الفاتورة ملغاة"
 #: code:addons/jakh_operations/models/project_control.py:0
 msgid "Project cost & forecast"
 msgstr "تكلفة المشروع وتوقعاته"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__original_wbs_budget
+msgid "Original WBS budget"
+msgstr "موازنة هيكل العمل الأصلية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_binding__source_wbs_ref
+msgid "Source WBS reference"
+msgstr "مرجع هيكل العمل في النظام المصدر"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_wbs_count
+msgid "Linked WBS lines"
+msgstr "بنود هيكل تجزئة العمل المرتبطة"

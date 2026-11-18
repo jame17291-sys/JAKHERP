@@ -86,7 +86,7 @@ class PurchaseRequest(models.Model):
     project_id = fields.Many2one('project.project', required=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True)
     required_date = fields.Date(required=True, default=fields.Date.context_today)
     material_plan_reference = fields.Char(required=True, help='Reference to the approved planning demand for this requisition.')
     supplier_id = fields.Many2one('res.partner', check_company=True, groups=FINANCIAL)

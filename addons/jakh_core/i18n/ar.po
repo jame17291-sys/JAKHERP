@@ -7437,3 +7437,33 @@ msgstr "قيد التنفيذ"
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_open_task_text
 msgid "Open tasks"
 msgstr "المهام المفتوحة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Submitted by %s."
+msgstr "قدّمه %s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Approved by %s."
+msgstr "اعتمده %s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Rejected by %s."
+msgstr "رفضه %s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Returned for revision by %s."
+msgstr "أعاده %s للمراجعة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Cancelled by %s."
+msgstr "ألغاه %s."

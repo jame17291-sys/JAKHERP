@@ -69,7 +69,7 @@ class MaterialRequest(models.Model):
     name = fields.Char(required=True, tracking=True)
     project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, ondelete='restrict')
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True, ondelete='restrict')
     # Site-wide preliminaries (cabins, hoarding, temporary services) belong to no BOQ item and no building:
     # on a preliminaries WBS line both are optional (1 November 2026, critique 54 of the plant plan), except
     # the BOQ item of a line that carries one (a client's priced preliminaries item), which is filled in when

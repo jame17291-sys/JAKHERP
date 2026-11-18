@@ -37,7 +37,7 @@ class IntegrationEvent(models.Model):
     external_id = fields.Char(required=True, readonly=True, index=True)
     company_id = fields.Many2one('res.company', required=True, readonly=True)
     project_id = fields.Many2one('project.project', required=True, readonly=True, check_company=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, readonly=True, check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, readonly=True, check_company=True)
     payload = fields.Text(required=True, readonly=True)
     payload_hash = fields.Char(required=True, readonly=True)
     state = fields.Selection([('received', 'Received'), ('prepared', 'Ready for business approval'), ('failed', 'Failed')], required=True, default='received', readonly=True)

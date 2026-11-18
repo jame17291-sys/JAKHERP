@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Quality, HSE and Document Control',
-    'version': '20.0.2.3.0',
+    'version': '20.0.2.4.0',
     'category': 'Construction',
     'summary': 'Controlled documents, inspections, NCRs, permits and corrective actions',
     'author': 'JAKH', 'license': 'LGPL-3',

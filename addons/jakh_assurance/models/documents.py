@@ -16,7 +16,7 @@ class Document(models.Model):
     code = fields.Char(required=True, index=True)
     project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True, index=True)
-    wbs_id = fields.Many2one('jakh.wbs', check_company=True, ondelete='restrict')
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', check_company=True, ondelete='restrict')
     kind = fields.Selection([
         ('drawing', 'Drawing'), ('submittal', 'Submittal'), ('specification', 'Specification'),
         ('method', 'Method Statement'), ('itp', 'Inspection / Test Plan'), ('correspondence', 'Correspondence'),

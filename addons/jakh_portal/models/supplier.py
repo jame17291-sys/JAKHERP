@@ -35,7 +35,8 @@ class SupplierSubmission(models.Model):
     comment = fields.Text(readonly=True)
     line_ids = fields.One2many('jakh.supplier.submission.line', 'submission_id', readonly=True)
     attachment_ids = fields.Many2many('ir.attachment', string='Supplier files', readonly=True)
-    state = fields.Selection([('submitted', 'Awaiting review'), ('accepted', 'Reviewed / accepted'), ('rejected', 'Revise and resubmit')], default='submitted', readonly=True)
+    state = fields.Selection([('submitted', 'Awaiting review'), ('accepted', 'Reviewed / accepted'), ('rejected', 'Revise and resubmit')], default='submitted', readonly=True,
+                             tracking=True)
     review_note = fields.Text(string='Reply / requested corrections')
     reviewed_by = fields.Many2one('res.users', readonly=True)
     reviewed_at = fields.Datetime(readonly=True)

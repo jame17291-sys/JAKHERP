@@ -44,7 +44,7 @@ class ProjectControlEntry(models.Model):
     company_id = fields.Many2one('res.company', required=True, readonly=True, index=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     project_id = fields.Many2one('project.project', required=True, readonly=True, check_company=True, index=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, readonly=True, check_company=True, index=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, readonly=True, check_company=True, index=True)
     cost_code_id = fields.Many2one(related='wbs_id.cost_code_id', readonly=True, store=True)
     partner_id = fields.Many2one('res.partner', readonly=True, check_company=True)
     contract_id = fields.Many2one('jakh.project.contract', readonly=True, check_company=True)
@@ -400,7 +400,7 @@ class ProjectBudgetRevision(models.Model):
     _order = 'date desc, id desc'
 
     name = fields.Char(required=True, default=lambda self: self.env._('New budget revision'), tracking=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True)
     project_id = fields.Many2one(related='wbs_id.project_id', store=True)
     company_id = fields.Many2one(related='wbs_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
@@ -497,7 +497,7 @@ class ProjectForecast(models.Model):
     _order = 'as_of_date desc, id desc'
 
     name = fields.Char(required=True, default=lambda self: self.env._('New cost forecast'), tracking=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True)
     project_id = fields.Many2one(related='wbs_id.project_id', store=True)
     company_id = fields.Many2one(related='wbs_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
@@ -618,7 +618,7 @@ class ProjectVariation(models.Model):
     project_id = fields.Many2one('project.project', required=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True)
     contract_id = fields.Many2one('jakh.project.contract', check_company=True)
     partner_id = fields.Many2one('res.partner', check_company=True)
     date = fields.Date(required=True, default=fields.Date.context_today)

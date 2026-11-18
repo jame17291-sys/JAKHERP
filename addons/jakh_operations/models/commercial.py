@@ -106,7 +106,7 @@ class ContractLine(models.Model):
     currency_id = fields.Many2one(related='company_id.currency_id')
     code = fields.Char(required=True)
     name = fields.Char(required=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True)
     uom_id = fields.Many2one('uom.uom', required=True)
     quantity = fields.Float(required=True, digits=(16, 6), min_display_digits=2)
     unit_price = fields.Float(required=True, digits=(16, 6), min_display_digits=2, groups=FINANCIAL)
