@@ -50,7 +50,7 @@ def _record(source, record, financial=False):
 class ProjectProcessNavigation(models.Model):
     _inherit = 'project.project'
 
-    jakh_process_wbs_count = fields.Integer(compute='_compute_jakh_process_counts')
+    jakh_process_wbs_count = fields.Integer(string='Linked WBS lines', compute='_compute_jakh_process_counts')
     jakh_process_contract_count = fields.Integer(compute='_compute_jakh_process_counts')
     jakh_process_request_count = fields.Integer(compute='_compute_jakh_process_counts')
     jakh_process_material_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)

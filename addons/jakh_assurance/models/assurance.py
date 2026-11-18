@@ -20,7 +20,7 @@ class AssuranceCase(models.Model):
     ], required=True, default='inspection', tracking=True)
     project_id = fields.Many2one('project.project', required=True, ondelete='restrict', index=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True, index=True)
-    wbs_id = fields.Many2one('jakh.wbs', check_company=True, ondelete='restrict')
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', check_company=True, ondelete='restrict')
     responsible_id = fields.Many2one('res.users', required=True, default=lambda s: s.env.user, tracking=True)
     due_date = fields.Date(required=True, tracking=True)
     permit_start = fields.Datetime()

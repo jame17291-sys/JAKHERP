@@ -107,7 +107,7 @@
           <group><field name="cash_account_ids" widget="many2many_tags" domain="[('company_ids','in',[company_id])]" readonly="state != 'draft'"/><field name="basis" readonly="state != 'draft'"/></group>
           <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="account_id" domain="[('company_ids','in',[parent.company_id])]"/><field name="category"/><field name="rationale"/></list></field>
           <div class="alert alert-info" role="status">Finance must approve which accounts represent cash and which counterpart accounts represent operating, investing and financing activity. Mixed, noncash and unmapped cash journals remain exceptions for review.</div>
-        </sheet>
+        </sheet><chatter/>
       </form>
     </field>
   </record>

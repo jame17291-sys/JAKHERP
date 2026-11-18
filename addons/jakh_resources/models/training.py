@@ -86,7 +86,8 @@ class TrainingAssignment(models.Model):
     completed_at = fields.Datetime(readonly=True, copy=False, tracking=True)
     completed_by_id = fields.Many2one('res.users', string='Reviewed by', readonly=True, copy=False)
     valid_until = fields.Date(readonly=True, copy=False, tracking=True)
-    state = fields.Selection([('assigned', 'Awaiting completion'), ('completed', 'Reviewed completion')], compute='_compute_state', store=True)
+    state = fields.Selection([('assigned', 'Awaiting completion'), ('completed', 'Reviewed completion')], compute='_compute_state', store=True,
+                             tracking=True)
 
     @api.depends('course_id.name', 'employee_id.name')
     def _compute_name(self):

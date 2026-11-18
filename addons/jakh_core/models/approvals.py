@@ -555,47 +555,103 @@ class ApprovalMixin(models.AbstractModel):
             self.sudo().message_post(body=body + (': ' + comment if comment else '.'), author_id=user.partner_id.id)
         return request
 
+    # History (18 November 2026, owner: "I don't see any history on who created it, when ..."). Submitting,
+    # approving, rejecting, returning and cancelling always leave a chatter entry with the person and the time,
+    # whether or not an approval rule matched: the engine's own note when a rule routes the document, the status
+    # tracking when the status changes and is tracked, otherwise a short note. The approval itself is unchanged.
+    def _jakh_states(self):
+        return {record.id: record.state for record in self}
+
+    def _jakh_history_note(self, before, action, noted=()):
+        """After ``action`` (submit, approve, reject, return, cancel): a note naming who did it, for each record whose
+        status changed when the engine did not already write about it (``noted``) and the tracking does not log it:
+        status not tracked, tracking switched off in the context, or a record created in this same transaction (the
+        engine tracks a new record's changes only from its next transaction). An action that changed nothing writes
+        nothing."""
+        if 'message_ids' not in self._fields:
+            return
+        tracked = 'state' in self._track_get_fields() and not self._track_disabled()
+        now = self.env.cr.now()
+        user = self.env.user
+        _ = self.env._
+        bodies = {'submit': _('Submitted by %s.', user.name), 'approve': _('Approved by %s.', user.name),
+                  'reject': _('Rejected by %s.', user.name), 'return': _('Returned for revision by %s.', user.name),
+                  'cancel': _('Cancelled by %s.', user.name)}
+        for record in self.exists():
+            if record.id in noted or record.state == before.get(record.id) or (tracked and record.create_date != now):
+                continue
+            # The person may only read the document (approvers); the note is the engine's, authored by them.
+            record.sudo().message_post(body=bodies[action], author_id=user.partner_id.id)
+
     # Engine wrappers around the document's own buttons.
     def action_submit(self):
+        before = self._jakh_states()
         result = super().action_submit()
         self.filtered(lambda r: r.state in self._jakh_approval['waiting'])._jakh_start_approval()
+        routed = {record.id for record in self.exists() if record._jakh_pending_request()}
+        self._jakh_history_note(before, 'submit', routed)
         return result
 
     def action_approve(self):
+        before = self._jakh_states()
         final = self.browse()
+        decided = set()
         for record in self:
             request = record._jakh_pending_request()
             if not request:
                 final |= record
                 continue
             record._jakh_decide('approved')
+            decided.add(record.id)
             if request._advance():
                 final |= record
-        return super(ApprovalMixin, final).action_approve() if final else True
+        result = super(ApprovalMixin, final).action_approve() if final else True
+        self._jakh_history_note(before, 'approve', decided)
+        return result
 
     def action_reject(self):
         if not self._jakh_approval.get('reject'):
             raise UserError(self.env._('%s cannot be rejected here; cancel it or return it for revision.', self._jakh_approval_label()))
+        before = self._jakh_states()
+        decided = set()
         for record in self:
             request = record._jakh_pending_request()
             if request:
                 record._jakh_decide('rejected')
+                decided.add(record.id)
                 request.write({'state': 'rejected', 'step_id': False})
                 request._notify()
-        return super().action_reject()
+        result = super().action_reject()
+        self._jakh_history_note(before, 'reject', decided)
+        return result
 
     def action_jakh_return(self, comment=False):
         """Send the document back to its author for changes (not a rejection)."""
         method = self._jakh_approval.get('return')
         if not method:
             raise UserError(self.env._('%s cannot be returned for revision; reject it instead.', self._jakh_approval_label()))
+        before = self._jakh_states()
+        decided = set()
         for record in self:
             request = record._jakh_pending_request()
             if request:
                 record._jakh_decide('returned', comment)
+                decided.add(record.id)
                 request.write({'state': 'returned', 'step_id': False})
                 request._notify()
-        return getattr(self, method)()
+        result = getattr(self, method)()
+        self._jakh_history_note(before, 'return', decided)
+        return result
+
+    def action_cancel(self):
+        """The document's own cancellation, with its history entry. Documents without a cancel action have none."""
+        cancel = getattr(super(), 'action_cancel', None)
+        if cancel is None:
+            raise AttributeError("'%s' has no action_cancel" % self._name)
+        before = self._jakh_states()
+        result = cancel()
+        self._jakh_history_note(before, 'cancel')
+        return result
 
 
 class ApprovalInbox(models.AbstractModel):

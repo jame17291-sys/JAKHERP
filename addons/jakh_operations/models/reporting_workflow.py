@@ -600,17 +600,20 @@ class ReportDelivery(models.Model):
 class CashflowPolicy(models.Model):
     _name = 'jakh.cashflow.policy'
     _description = 'Approved company cash-flow classification policy'
+    # Who created and approved a policy, and when, stays in its history (R44 product sweep, 18 November 2026).
+    _inherit = ['mail.thread']
     _check_company_auto = True
     _order = 'effective_from desc, id desc'
 
-    name = fields.Char(required=True, string='Policy')
+    name = fields.Char(required=True, string='Policy', tracking=True)
     company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company, string='Company')
-    effective_from = fields.Date(required=True, default=fields.Date.context_today, string='Effective from')
-    effective_to = fields.Date(string='Effective to')
+    effective_from = fields.Date(required=True, default=fields.Date.context_today, string='Effective from', tracking=True)
+    effective_to = fields.Date(string='Effective to', tracking=True)
     cash_account_ids = fields.Many2many('account.account', 'jakh_cashflow_policy_cash_account_rel', 'policy_id', 'account_id', string='Cash and cash-equivalent accounts', required=True)
     line_ids = fields.One2many('jakh.cashflow.policy.line', 'policy_id', string='Counterpart account classification')
     basis = fields.Text(required=True, string='Accounting policy and evidence reference')
-    state = fields.Selection([('draft', 'Draft'), ('approved', 'Approved'), ('retired', 'Retired')], default='draft', readonly=True, required=True)
+    state = fields.Selection([('draft', 'Draft'), ('approved', 'Approved'), ('retired', 'Retired')], default='draft', readonly=True, required=True,
+                             tracking=True)
     approved_by = fields.Many2one('res.users', readonly=True, string='Approved by')
     approved_at = fields.Datetime(readonly=True, string='Approved at')
 

@@ -39,7 +39,7 @@ class BoqLocationBudget(models.Model):
     replaces_id = fields.Many2one('jakh.boq.location.budget', check_company=True, ondelete='restrict', copy=False, string='Replaces allocation')
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', readonly=True, required=True, tracking=True)
     original_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2)
-    original_wbs_budget = fields.Monetary(readonly=True, groups=FINANCIAL)
+    original_wbs_budget = fields.Monetary(string='Original WBS budget', readonly=True, groups=FINANCIAL)
     allocated_quantity = fields.Float(compute='_compute_totals', digits=(16, 6), min_display_digits=2)
     allocated_budget = fields.Monetary(compute='_compute_totals', groups=FINANCIAL)
     unallocated_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2)

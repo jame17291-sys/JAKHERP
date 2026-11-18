@@ -32,8 +32,11 @@ MANIFEST_KEY = 'jakh.demo.manifest'
 ENABLED_KEY = 'jakh.demo.enabled'
 PREFIX = 'JDM'
 REQUIRED_MODULES = {'jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance'}
-CONTEXT = {'lang': 'en_US', 'tz': 'UTC', 'tracking_disable': True,
-           'mail_create_nosubscribe': True, 'mail_create_nolog': True,
+# Demo documents keep their creation entry and status tracking, as the product writes them (R44, 18 November 2026:
+# the owner found demo approvals without any history). Nobody is subscribed or notified and nothing is mailed:
+# no creator subscription, no assignment notice, notifications skipped by quiet_chatter(), delivery blocked by
+# offline_only(). Earlier seeds switched tracking and creation logs off; R44's demo phase rebuilt that history.
+CONTEXT = {'lang': 'en_US', 'tz': 'UTC', 'mail_create_nosubscribe': True, 'mail_auto_subscribe_no_notify': True,
            'mail_notify_force_send': False, 'no_reset_password': True}
 
 
@@ -57,6 +60,19 @@ def offline_only():
 
     with patch.object(socket.socket, 'connect', local), patch.object(socket.socket, 'connect_ex', local_ex), \
             patch.object(smtplib.SMTP, 'connect', no_mail):
+        yield
+
+
+@contextmanager
+def quiet_chatter(env):
+    """Chatter entries are written (creation, status tracking, notes), but nobody is notified: no inbox notice,
+    no mail queued."""
+    try:
+        thread = type(env['mail.thread'])
+    except KeyError:  # a registry without the chatter has nobody to notify
+        yield
+        return
+    with patch.object(thread, '_notify_thread', return_value={}):
         yield
 
 
@@ -864,7 +880,7 @@ def worker(root, customer_id):
                 before_mail = set(env['mail.mail'].search([]).ids)
                 def no_internal_commit(*args, **kwargs):
                     raise RecoveryRejected('Demo business actions must stay in the single seed transaction.')
-                with patch.object(type(cursor), 'commit', no_internal_commit):
+                with patch.object(type(cursor), 'commit', no_internal_commit), quiet_chatter(env):
                     manifest = Demo(env, customer_id, customer['database']).run()
                     if set(env['mail.mail'].search([]).ids) != before_mail:
                         raise RecoveryRejected('Demo actions queued mail; the complete scenario was rolled back.')

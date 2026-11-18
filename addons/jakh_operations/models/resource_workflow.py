@@ -162,7 +162,7 @@ class ResourceAssignment(models.Model):
     name = fields.Char(required=True)
     resource_id = fields.Many2one('jakh.site.resource', required=True, check_company=True, ondelete='restrict')
     project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, ondelete='restrict')
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     start_at = fields.Datetime(required=True)
