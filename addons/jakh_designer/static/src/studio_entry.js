@@ -7,13 +7,15 @@ import { useService } from "@web/core/utils/hooks";
 import { user } from "@web/core/user";
 import { STATIC_ACTIONS_GROUP_NUMBER } from "@web/search/action_menus/action_menus";
 
-/** Which models Studio supports, loaded once for Settings administrators only. */
+/** Which models Studio supports, loaded once for Settings administrators only. `ready` settles when
+ * the list has arrived: the gear menu waits for it, so the shortcut is there on the first form after
+ * a page load too (R44: it could be missing until the next form). */
 export const jakhStudioService = {
     dependencies: ["orm"],
     start(env, { orm }) {
-        const models = { forms: new Set(), reports: new Set() };
+        const models = { forms: new Set(), reports: new Set(), ready: Promise.resolve() };
         if (user.isSystem) {
-            orm.silent.call("jakh.designer.design", "studio_models", []).then((result) => {
+            models.ready = orm.silent.call("jakh.designer.design", "studio_models", []).then((result) => {
                 result.forms.forEach((model) => models.forms.add(model));
                 result.reports.forEach((model) => models.reports.add(model));
             }).catch(() => {});
@@ -39,13 +41,16 @@ export class JakhStudioEntry extends Component {
     }
 }
 
+export async function studioEntryDisplayed(studio, { config, searchModel }, isSystem = user.isSystem) {
+    if (!isSystem || config.actionType !== "ir.actions.act_window") return false;
+    await studio.ready;
+    if (config.viewType === "form") return studio.forms.has(searchModel.resModel);
+    return ["list", "kanban", "pivot", "graph"].includes(config.viewType) && studio.reports.has(searchModel.resModel);
+}
+
 registry.category("cogMenu").add("jakh-studio", {
     Component: JakhStudioEntry,
     groupNumber: STATIC_ACTIONS_GROUP_NUMBER,
-    isDisplayed: ({ config, searchModel }) => {
-        const studio = useService("jakh_studio");
-        if (!user.isSystem || config.actionType !== "ir.actions.act_window") return false;
-        if (config.viewType === "form") return studio.forms.has(searchModel.resModel);
-        return ["list", "kanban", "pivot", "graph"].includes(config.viewType) && studio.reports.has(searchModel.resModel);
-    },
+    // The gear menu awaits each item's answer; the service is read before waiting for its list.
+    isDisplayed: (env) => studioEntryDisplayed(useService("jakh_studio"), env),
 }, { sequence: 40 });

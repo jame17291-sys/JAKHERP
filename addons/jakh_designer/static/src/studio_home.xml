@@ -1,0 +1,22 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_designer.StudioHome">
+    <main class="jakh-designer jakh-scroll-root o_action jd-home">
+      <header class="jd-heading"><div><p class="text-muted">JAKH · Studio</p><h1>Studio</h1><p>Shape forms, screens, reports and simple automations without code. Record permissions, company rules, approvals and accounting controls always stay in force.</p></div><span class="badge text-bg-light">Settings administrators</span></header>
+      <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error" />
+      <div class="jd-home-grid">
+        <section t-foreach="this.tools" t-as="tool" t-key="tool.key" class="jd-home-card" t-att-data-tool="tool.key">
+          <h2><i t-att-class="'fa me-2 ' + tool.icon" aria-hidden="true" /><t t-out="tool.title" /></h2>
+          <p t-out="tool.line" />
+          <p class="text-muted jd-home-count" t-if="this.state.overview">
+            <t t-if="tool.key === 'forms'"><span><t t-out="this.count('forms_published')" /> published forms</span> · <span><t t-out="this.count('fields')" /> custom fields</span></t>
+            <t t-elif="tool.key === 'screens'"><span><t t-out="this.count('screens_published')" /> published screens</span> · <span><t t-out="this.count('screen_records')" /> records</span></t>
+            <t t-elif="tool.key === 'reports'"><span><t t-out="this.count('reports')" /> saved reports of yours</span></t>
+            <t t-else=""><span><t t-out="this.count('rules_enabled')" /> of <t t-out="this.count('rules')" /> rules of yours enabled</span></t>
+          </p>
+          <button class="btn btn-primary" t-on-click="() =&gt; this.open(tool)">Open <t t-out="tool.title" /></button>
+        </section>
+      </div>
+      <section class="jd-publish"><h2>How changes go live</h2><ol><li>Change a draft: nothing live changes yet.</li><li>Preview it, on a real record for forms.</li><li>Confirm the scope and publish; every publication is kept in its history and can be restored.</li></ol></section>
+    </main>
+  </t>
+</templates>

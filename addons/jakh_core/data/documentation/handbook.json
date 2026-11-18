@@ -1947,60 +1947,63 @@
     {
       "key": "studio",
       "title": {
-        "en": "Studio, screens, reports and bounded automation",
-        "ar": "الاستوديو والشاشات والتقارير والأتمتة المضبوطة"
+        "en": "Studio: forms, screens, reports and bounded automation",
+        "ar": "الاستوديو: النماذج والشاشات والتقارير والأتمتة المضبوطة"
       },
       "models": [
-        "jakh.screen",
-        "jakh.automation",
-        "jakh.custom.report"
+        "jakh.designer.design",
+        "jakh.designer.screen",
+        "jakh.designer.report",
+        "jakh.designer.automation"
       ],
       "purpose": {
-        "en": "Studio configures supported custom screens, fields, layouts, report presentation and bounded automations. It extends the user experience within defined permissions; it is not unrestricted server code execution or a way to bypass accounting and evidence locks.",
-        "ar": "يضبط الاستوديو الشاشات والحقول والتخطيطات وعرض التقارير والأتمتة المدعومة ضمن الصلاحيات. وليس منفذاً لتنفيذ كود غير مقيد أو تجاوز أقفال المحاسبة والأدلة."
+        "en": "Studio lets Settings administrators add fields to business forms, rename or hide original fields a business rule does not need, build new kinds of records with statuses and numbers, report on records and schedule bounded automations, in English and Arabic. Record permissions, company rules, approvals and accounting controls always stay in force; it never runs code typed by a person.",
+        "ar": "يتيح الاستوديو لمسؤولي الإعدادات إضافة حقول إلى نماذج الأعمال، وإعادة تسمية الحقول الأصلية التي لا تحتاجها قواعد الأعمال أو إخفاءها، وإنشاء أنواع سجلات جديدة بحالات وأرقام، وإعداد تقارير على السجلات وجدولة أتمتة مضبوطة، بالعربية والإنجليزية. تبقى صلاحيات السجلات وقواعد الشركات والموافقات والضوابط المحاسبية سارية دائماً، ولا يشغّل أي كود يكتبه شخص."
       },
       "steps": {
         "en": [
-          "Choose the supported target screen/model and review the intended audience before changing layout or adding fields.",
-          "Define field type, label, placement, choices and visibility/required conditions using the editor’s supported controls.",
-          "Preview normal and exceptional states, including restricted roles, Arabic/RTL and phone layout.",
-          "Configure a report with its actual source, scope, columns and outputs; verify the numbers still reconcile to the source.",
-          "For automation, choose a supported trigger, domain and bounded action. Test on isolated sample records and inspect the execution result before enabling it.",
-          "Keep a reviewed change record and revert through the supported revision/configuration process when a customization causes an error."
+          "Open Studio and choose a tool: Form Designer, Screen Builder, Report Builder or Automation Builder; or use \"Customise this form in Studio\" from a form's gear menu.",
+          "In Form Designer, add fields with English and Arabic labels, help text and a default, and place each section in the Studio tabs, inside an original tab or after an original field.",
+          "Choose conditions for showing or requiring a field, and whether it shows in lists and search filters; rename, hide or limit original fields to roles where the form allows it.",
+          "Save the draft and use \"Preview with a record\" to check it on a real record, in Arabic and on a phone, before ticking the scope and publishing.",
+          "In Screen Builder, name the screen in both languages, choose who opens and who edits it, its statuses, automatic numbers and calendar date, then design its form and choose its list columns.",
+          "Use the publication history to restore an earlier version or the original form; restoring asks before it replaces a saved, unpublished draft."
         ],
         "ar": [
-          "اختر الشاشة المدعومة وراجع جمهورها قبل تعديل التخطيط أو إضافة الحقول.",
-          "حدد النوع والتسمية والمكان والخيارات وشروط الظهور والإلزام بأدوات المحرر.",
-          "عاين الحالات العادية والاستثنائية والأدوار المقيدة والعربية والهاتف.",
-          "اضبط مصدر التقرير ونطاقه وأعمدته ومخرجاته وطابق أرقامه.",
-          "اختر للأتمتة محفزاً ونطاقاً وإجراءً مدعوماً، واختبرها على سجلات معزولة قبل التفعيل.",
-          "احفظ سجل التغيير وارجع بإجراء المراجعة المدعوم إذا ظهر خطأ."
+          "افتح الاستوديو واختر أداة: مصمم النماذج أو منشئ الشاشات أو منشئ التقارير أو منشئ الأتمتة، أو استخدم «خصّص هذا النموذج في الاستوديو» من قائمة الإعدادات في النموذج.",
+          "في مصمم النماذج، أضف حقولاً بتسميات عربية وإنجليزية ونص مساعدة وقيمة افتراضية، وضع كل قسم في علامات تبويب الاستوديو أو داخل علامة تبويب أصلية أو بعد حقل أصلي.",
+          "اختر شروط إظهار الحقل أو إلزامه، وهل يظهر في القوائم وعوامل تصفية البحث؛ وأعد تسمية الحقول الأصلية أو أخفها أو اقصرها على أدوار حيث يسمح النموذج.",
+          "احفظ المسودة واستخدم «معاينة على سجل» للتحقق منها على سجل حقيقي بالعربية وعلى الهاتف، قبل تأكيد النطاق والنشر.",
+          "في منشئ الشاشات، سمِّ الشاشة باللغتين واختر من يفتحها ومن يعدّلها وحالاتها وأرقامها التلقائية وتاريخ التقويم، ثم صمّم نموذجها واختر أعمدة قائمتها.",
+          "استخدم سجل النشر لاستعادة إصدار سابق أو النموذج الأصلي؛ وتطلب الاستعادة التأكيد قبل استبدال مسودة محفوظة غير منشورة."
         ]
       },
       "checks": {
         "en": [
-          "A field hidden on a layout is not a secure field unless server field/record rules also protect it.",
-          "A visual report total cannot replace a posted ledger amount.",
-          "Do not run destructive or bulk-changing automations as a demonstration. Review affected records and authority first."
+          "A field hidden on a layout is not a secure field: its access groups and the server's record rules protect it.",
+          "Fields a form requires, its status, company and currency, and fields other parts of the form depend on can be renamed but never hidden.",
+          "Making a field \"Required: always\" on a form with records asks you to confirm: people must complete those records before saving them.",
+          "A visual report total cannot replace a posted ledger amount, and approval rules are not offered for custom screens."
         ],
         "ar": [
-          "إخفاء الحقل في التخطيط ليس حماية ما لم تضبطه قواعد الخادم.",
-          "لا يستبدل إجمالي التقرير المرئي قيمة السجل المرحّل.",
-          "لا تشغّل أتمتة هدم أو تغيير جماعي كعرض؛ راجع النطاق والتفويض أولاً."
+          "إخفاء الحقل في التخطيط لا يحميه: تحميه مجموعات الوصول وقواعد السجلات في الخادم.",
+          "الحقول التي يشترطها النموذج وحالته وشركته وعملته والحقول التي تعتمد عليها أجزاء أخرى منه يمكن إعادة تسميتها ولا يمكن إخفاؤها.",
+          "جعل الحقل «إلزامياً دائماً» في نموذج له سجلات يطلب تأكيدك: يجب استكمال تلك السجلات قبل حفظها.",
+          "لا يستبدل إجمالي التقرير المرئي قيمة السجل المرحّل، ولا تُعرض قواعد الموافقات على الشاشات المخصصة."
         ]
       },
       "terms": {
         "en": [
-          "Layout controls placement; access controls data rights.",
-          "Conditional visibility depends on the current record.",
-          "Automation preview is not proof that a live run has completed.",
-          "Custom screens remain subject to the company and model permissions."
+          "Draft: changes saved but not live; publishing makes them live.",
+          "Placement: Studio tabs, inside an original tab, or after an original field.",
+          "Status: a step of a custom screen, shown as a status bar and kanban column.",
+          "Custom screens remain subject to the company and their per-role access."
         ],
         "ar": [
-          "يضبط التخطيط المكان وتضبط الصلاحيات الحقوق.",
-          "يعتمد الظهور المشروط على السجل الحالي.",
-          "معاينة الأتمتة ليست اكتمال تشغيل حي.",
-          "تخضع الشاشات المخصصة للشركة وصلاحيات النموذج."
+          "المسودة: تغييرات محفوظة غير مفعّلة؛ النشر يفعّلها.",
+          "المكان: علامات تبويب الاستوديو أو داخل علامة تبويب أصلية أو بعد حقل أصلي.",
+          "الحالة: خطوة في شاشة مخصصة تظهر شريط حالة وعموداً في البطاقات.",
+          "تخضع الشاشات المخصصة للشركة ولصلاحيات كل دور."
         ]
       }
     },
