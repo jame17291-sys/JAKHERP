@@ -17590,7 +17590,9 @@ msgid "Time bar"
 msgstr "المهلة"
 
 #. module: jakh_operations
+#. odoo-python
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_claim__deadline_status__ok
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
 msgid "On time"
 msgstr "ضمن المهلة"
 
@@ -24457,7 +24459,9 @@ msgid "Construction"
 msgstr "الإنشاءات"
 
 #. module: jakh_operations
+#. odoo-javascript
 #: model:ir.ui.menu,name:jakh_operations.menu_construction_dashboards
+#: code:addons/jakh_operations/static/src/construction_overview.xml:0
 msgid "Construction dashboards"
 msgstr "لوحات متابعة الإنشاءات"
 

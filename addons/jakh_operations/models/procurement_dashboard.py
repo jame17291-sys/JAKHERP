@@ -3,6 +3,11 @@
 The owner, 18 November 2026: "procurement has no dashboards". D7 shows, for the selected company and optionally one
 project, from the records the reader may open (their own rights and record rules, never more):
 
+Companies: those the reader has switched on that have purchase orders (an administrator works with every demonstration
+company active, and the current one may have none). Figures are never converted between currencies (a database may
+hold no exchange rates): when those companies use different currencies, only the ones in the current company's
+currency are shown.
+
 - cards: ordered in the last 12 months, open requests for quotation, open purchase orders, late deliveries (red
   when any), requisitions waiting for an order, requisition to order (average days), on-time deliveries (red
   below the target), projects whose purchases are committed above their budget (red when any); each opens the
@@ -42,13 +47,27 @@ class ProcurementDashboard(models.Model):
     _inherit = 'spreadsheet.dashboard'
 
     @api.model
+    def _jakh_procurement_companies(self):
+        """The active companies with purchase orders, in one currency (the current company's when they differ);
+        the current company when none has any."""
+        active, current = self.env.companies, self.env.company
+        with_orders = self.env['res.company'].union(*(row for row, in self.env['purchase.order']._read_group(
+            [('company_id', 'in', active.ids)], ['company_id'], [])))
+        if len(with_orders.currency_id) > 1:
+            with_orders = with_orders.filtered(lambda row: row.currency_id == current.currency_id)
+        if not with_orders:
+            return current
+        return (with_orders & current) | (with_orders - current)  # the current company first when it has orders
+
+    @api.model
     def _jakh_procurement_overview(self, dashboard, project_id=False):
         _ = self.env._
-        company = self.env.company
-        currency = company.currency_id
         Order = self.env['purchase.order']
         Order.check_access('read')
-        base = [('company_id', '=', company.id)]
+        companies = self._jakh_procurement_companies()
+        company = companies[:1]
+        currency = company.currency_id
+        base = [('company_id', 'in', companies.ids)]
         projects = sorted(({'id': project.id, 'name': project.display_name}
                            for project, in Order._read_group(base + [('project_id', '!=', False)], ['project_id'], [])),
                           key=lambda row: row['name'])
@@ -69,6 +88,7 @@ class ProcurementDashboard(models.Model):
         late = ordered + [('is_late', '=', True)]
 
         def company_amount(order):
+            # The order's amount in its company's currency (all companies shown share one currency).
             return order.amount_untaxed / (order.currency_rate or 1.0)
 
         # Suppliers: ordered in the last 12 months, still open, number of orders, on-time deliveries.
@@ -85,7 +105,7 @@ class ProcurementDashboard(models.Model):
         for order in Order.search(open_orders):
             supplier(order.partner_id)['open_value'] += company_amount(order)
         Picking = self.env['stock.picking']
-        receipts_domain = [('company_id', '=', company.id), ('picking_type_code', '=', 'incoming'), ('state', '=', 'done'),
+        receipts_domain = [('company_id', 'in', companies.ids), ('picking_type_code', '=', 'incoming'), ('state', '=', 'done'),
                            ('purchase_id', '!=', False), ('date_done', '>=', since)]
         if project_id:
             receipts_domain.append(('purchase_id.project_id', '=', project_id))
@@ -113,7 +133,7 @@ class ProcurementDashboard(models.Model):
 
         # Requisitions: waiting for an order, and the average days from approval to the confirmed order.
         Request = self.env['jakh.purchase.request']
-        request_base = [('company_id', '=', company.id)] + ([('project_id', '=', project_id)] if project_id else [])
+        request_base = [('company_id', 'in', companies.ids)] + ([('project_id', '=', project_id)] if project_id else [])
         waiting_domain = request_base + [('state', 'in', WAITING_REQUESTS)]
         released_domain = request_base + [('state', '=', 'released'), ('approved_at', '!=', False),
                                           ('purchase_order_id.date_approve', '>=', since)]
@@ -123,10 +143,11 @@ class ProcurementDashboard(models.Model):
 
         # Committed against budget by project, for the cost types bought through procurement.
         Analysis = self.env['jakh.project.cost.analysis']
-        analysis_domain = [('company_id', '=', company.id), ('cost_type', 'in', PROCUREMENT_COST_TYPES)] + (
+        analysis_domain = [('company_id', 'in', companies.ids), ('cost_type', 'in', PROCUREMENT_COST_TYPES)] + (
             [('project_id', '=', project_id)] if project_id else [])
         budget_rows = []
-        for project, committed, budget in Analysis._read_group(analysis_domain, ['project_id'], ['commitment:sum', 'budget:sum']):
+        for project, _project_company, committed, budget in Analysis._read_group(
+                analysis_domain, ['project_id', 'company_id'], ['commitment:sum', 'budget:sum']):
             if not project or not (committed or budget):
                 continue
             budget_rows.append({'key': str(project.id), 'name': project.display_name, 'value': round(committed or 0.0, 2),
@@ -183,7 +204,7 @@ class ProcurementDashboard(models.Model):
             'id': dashboard.id, 'code': 'D7', 'name': dashboard.name,
             'description': _('What you buy, from whom and for which project; what is still open, late or above budget.'),
             'headline': headline,
-            'company': company.display_name, 'company_id': company.id, 'currency': currency.name, 'monetary': False,
+            'company': ', '.join(companies.mapped('display_name')), 'company_id': company.id, 'currency': currency.name, 'monetary': False,
             'generated_at': fields.Datetime.to_string(now),
             'navigation': [{'id': d.id, 'code': d.jakh_construction_code, 'name': d.name}
                            for d in accessible.sorted('jakh_construction_code')],

@@ -39,11 +39,13 @@ from expand_sales_demo import financial_baseline
 from extend_demo_readiness import require_demo
 from seed_construction_demo import offline_only
 import uae_calendar
+from odoo.addons.jakh_core import chatter_history as history
 
 KEY = 'jakh.sales_demo.r45_screens.v1'
 FEATURE = 'screens'
 STAFF = 'staff.'
 MINIMUM = 3
+SETUP = 'Status at demo setup: %s'  # R44's wording (demo_r44_history.SETUP)
 
 
 def colleague(env, code):
@@ -351,9 +353,13 @@ def procurement(env, company, today):
         if not vendor or not all(row[0] for row in lines) or Order.search([('partner_id', '=', vendor.id), ('origin', '=', origin)], limit=1):
             continue
         planned = datetime.datetime.combine(ahead(today, 10), datetime.time(4))  # 08:00 in Dubai
+        # The company's 5% purchase VAT on every line (R43: no unbilled order line without VAT).
+        vat = env['account.tax'].search([('company_id', '=', company.id), ('type_tax_use', '=', 'purchase'), ('amount', '=', 5),
+                                         ('amount_type', '=', 'percent')], limit=1)
         order = Order.create({'partner_id': vendor.id, 'company_id': company.id, 'origin': origin,
                               'order_line': [Command.create({'product_id': item.id, 'product_qty': qty, 'price_unit': price,
-                                                             'date_planned': planned}) for item, qty, price in lines]})
+                                                             'date_planned': planned, 'tax_ids': [Command.set(vat.ids)]})
+                                             for item, qty, price in lines]})
         if send:
             # As the RFQ e-mail composer does (context mark_rfq_as_sent), logged as an internal note: nothing is sent.
             contact = vendor.child_ids.filtered('email')[:1] or vendor
@@ -460,6 +466,18 @@ def run(env, *, commit=False):
             with env.cr.savepoint():
                 for model, ids in filler(env, company, today).items():
                     created.setdefault(model, []).extend(ids)
+        # R44's history on the documents made here: who moved each one to its status, and when, from the stored facts
+        # (jakh_core/chatter_history.py), like every document R44 backfilled; a document waiting in My Approvals
+        # shows its creation and its status change.
+        history_entries = 0
+        for model, ids in created.items():
+            Model = env[model]
+            state = Model._fields.get('state')
+            if not ids or 'message_ids' not in Model._fields or not (state and state.store and state.type == 'selection'):
+                continue
+            records = Model.browse(ids)
+            written = history.apply(records, history.plan(records), env.user, lambda record, label: SETUP % label)
+            history_entries += sum(written.values())
         env.flush_all()
         if financial_baseline(env) != before:
             raise UserError('Screens: accounting or project-control facts changed; the transaction is refused.')
@@ -471,6 +489,7 @@ def run(env, *, commit=False):
         if thin:
             raise UserError('Screens: still fewer than %d records on %s' % (MINIMUM, thin))
         result = {'feature': FEATURE, 'company': company.name, 'today': str(today), 'created': created,
+                  'history_entries': history_entries,
                   'screens': {screen: [counted_before[screen], counted[screen]] for screen in SCREENS},
                   'accounting_and_project_facts_unchanged': True, 'mail_queued': False, 'invitations_sent': False,
                   'notifications_sent': 0}

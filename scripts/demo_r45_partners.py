@@ -625,6 +625,9 @@ def run(env, *, commit=False):
             if written:
                 partner.write(written)
                 resaves_skipped += keep_accounting_untouched(env)
+                # The partner's own derived fields (e-invoicing routing from the TRN) are computed now, in this quiet
+                # context, so no tracking entry claims someone changed them today.
+                partner.env.flush_all()
                 written = {field: stored(partner, field) for field in written}
             wanted = [tag(env, ROLE_TAG[profile['role']], tags_created)] + [tag(env, key, tags_created) for key in profile['tags']]
             links = [record.id for record in wanted if record not in partner.category_id]

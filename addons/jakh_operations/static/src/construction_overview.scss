@@ -141,3 +141,6 @@
 @media (max-width: 600px) {
     .jakh-overview .jakh-overview-section .jakh-comparison-row { grid-template-columns: minmax(80px, 36%) minmax(30px, 1fr) minmax(52px, auto) 30px; gap: 8px; }
 }
+// Every construction dashboard (R45 phone check): the table's screen-reader label is absolutely positioned; without a
+// positioned scroll box it escaped the box and stretched the page sideways at phone width.
+.jakh-overview .jakh-overview-table-wrap { position: relative; }

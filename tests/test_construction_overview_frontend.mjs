@@ -24,3 +24,17 @@ assert.equal(view.isProjectRow({key:'all'}),false);
 assert.equal(view.isProjectRow({key:'0'}),false);
 const template=readFileSync(new URL('../addons/jakh_operations/static/src/construction_overview.xml',import.meta.url),'utf8');
 assert.ok(!template.includes('Number('),'Owl expressions cannot use an unbound global constructor');
+// Procurement (D7, R45): problem cards flagged by the server, sections, a missing figure shows a dash, drill-down to
+// another model, and every column's own unit in the table header.
+assert.equal(view.isDanger({key:'late', value:4, danger:true}), true);
+assert.equal(view.isDanger({key:'late', value:0, danger:false}), false);
+assert.equal(view.isDanger({key:'overdue', value:2}), true, 'the original overdue rule still applies');
+assert.equal(view.sectionMax({rows:[{value:5, secondary:9}, {value:-12, secondary:null}]}), 12);
+assert.equal(view.number(null), '—');
+const kpiCalls=[];view.state.loading=false;view.state.data={...data, name:'Procurement'};view.action={doAction:a=>kpiCalls.push(a)};
+view.openKpi({label:'Requisitions waiting', model:'jakh.purchase.request', domain:[['state','=','submitted']]});
+assert.equal(kpiCalls[0].res_model,'jakh.purchase.request');assert.equal(kpiCalls[0].name,'Requisitions waiting');
+view.openKpi({domain:[['state','=','sent']]});assert.equal(kpiCalls[1].res_model,'qa.report','without a model the dashboard model opens');
+assert.ok(template.includes("column.unit or this.state.data.monetary"),'each column shows its own unit');
+assert.ok(template.includes('this.state.data.sections'),'extra sections render');
+console.log('Procurement problem cards, sections, dashes and drill-down to other models passed');

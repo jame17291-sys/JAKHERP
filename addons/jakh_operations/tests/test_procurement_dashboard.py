@@ -74,3 +74,12 @@ class TestProcurementDashboard(TransactionCase):
     def test_project_filter_refuses_foreign_projects(self):
         with self.assertRaises(AccessError):
             self.env['spreadsheet.dashboard'].with_user(self.buyer).get_jakh_construction_overview(self.dashboard.id, 999999)
+
+    def test_current_company_without_orders_shows_the_active_one_with_orders(self):
+        """An administrator works with every company active; the current one may have no purchases (the demo's)."""
+        other = self.env['res.company'].create({'name': 'QA D7 empty company', 'currency_id': self.company.currency_id.id})
+        self.buyer.write({'company_ids': [Command.link(other.id)]})
+        data = self.env['spreadsheet.dashboard'].with_user(self.buyer).with_context(
+            allowed_company_ids=[other.id, self.company.id]).get_jakh_construction_overview(self.dashboard.id)
+        self.assertEqual(data['company'], self.company.display_name)
+        self.assertGreaterEqual({kpi['key']: kpi for kpi in data['kpis']}['ordered']['value'], 250.0)
