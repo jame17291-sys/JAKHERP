@@ -39,9 +39,15 @@ const VIEW_TYPES = ['list', 'kanban', 'form', 'pivot', 'graph', 'calendar', 'act
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 mkdirSync(out, { recursive: true });
 
+// A DevTools port already answering belongs to another browser (another sweep, a leftover of a stopped one): driving it
+// would mix two runs. Refuse rather than attach to it.
+try { await fetch(`http://127.0.0.1:${PORT}/json/version`); throw new Error(`DevTools port ${PORT} is already in use; choose another --port`); }
+catch (error) { if (String(error).includes('already in use')) throw error; }
 const profile = mkdtempSync(join(tmpdir(), 'r44-sweep-'));
 const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--user-data-dir=${profile}`,
   `--remote-debugging-port=${PORT}`, '--no-first-run', '--hide-scrollbars=false', 'about:blank'], { stdio: 'ignore' });
+// A stopped sweep closes its browser too, so no headless Chrome is left holding the port.
+for (const signal of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(signal, () => { chrome.kill('SIGTERM'); process.exit(143); });
 
 // In-page check: is the lowest content element reachable by scrolling, and no horizontal page overflow on a phone?
 const CHECK = `(async (phone) => {
