@@ -11410,3 +11410,87 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
 msgid "Time Type"
 msgstr "نوع الإجازة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid "Plant and maintenance setup"
+msgstr "إعداد الآليات والصيانة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid ""
+"The lists behind every maintenance request and piece of plant. Open one to "
+"add or change its entries."
+msgstr ""
+"القوائم التي يقوم عليها كل طلب صيانة وكل آلية. افتح أيًّا منها لإضافة بنوده "
+"أو تعديلها."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid "Maintenance teams"
+msgstr "فرق الصيانة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid ""
+"Who handles maintenance requests: each team, its members and the equipment "
+"it looks after."
+msgstr "من يتولى طلبات الصيانة: كل فريق وأعضاؤه والمعدات التي يتولى رعايتها."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid "Open teams"
+msgstr "فتح الفرق"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid "Equipment categories"
+msgstr "فئات المعدات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid ""
+"Every category and type of plant and equipment, with the technician "
+"responsible for it."
+msgstr "كل فئة ونوع من الآليات والمعدات، مع الفني المسؤول عنها."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid "Open equipment categories"
+msgstr "فتح فئات المعدات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid "Plant categories"
+msgstr "فئات الآليات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid ""
+"The main plant categories, such as earthmoving or lifting, with their types,"
+" capabilities, site tracking and cost type."
+msgstr ""
+"فئات الآليات الرئيسية، مثل معدات الحفر وتحريك التربة أو الرفع، مع أنواعها "
+"وقدراتها والتتبع في الموقع ونوع التكلفة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid "Open plant categories"
+msgstr "فتح فئات الآليات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid "Maintenance stages"
+msgstr "مراحل الصيانة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid ""
+"The steps a maintenance request moves through, from a new request to "
+"repaired or scrapped."
+msgstr "المراحل التي يمر بها طلب الصيانة، من طلب جديد حتى الإصلاح أو التخريد."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
+msgid "Open stages"
+msgstr "فتح المراحل"

@@ -1,0 +1,336 @@
+// Settings in JAKH's own style (R44; owner, 18 November 2026: "setting page is not creative, it looks like
+// Odoo, localize it to JAKH ERP style"). The home workspace's language: a page heading with the app's icon tile,
+// cards for each block, quiet tiles for each setting, switches, and a clear save bar. Native fields, groups,
+// search and save logic are unchanged; templates are in frontend_cleanup.xml.
+$jakh-settings-ink: #20333b;
+$jakh-settings-heading: #24454d;
+$jakh-settings-muted: #7b9199;
+$jakh-settings-teal: #146e65;
+$jakh-settings-accent: #3b8c78;
+$jakh-settings-tile: #edf5f1;
+$jakh-settings-tile-ink: #438a75;
+$jakh-settings-line: #e1e9eb;
+$jakh-settings-soft-line: #e8eff0;
+$jakh-settings-page: #f4f7f8;
+$jakh-settings-switch: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%23fff'/%3e%3c/svg%3e");
+
+body.o_web_client .o_base_settings_view.o-settings-form-view {
+    // Control panel: the title, the save bar and the search.
+    .o_control_panel {
+        .o_form_button_save { min-width: 84px; }
+        .o_form_button_cancel {
+            background: #fff;
+            border: 1px solid #d5dfdd;
+            color: #3e6269;
+            &:hover { background: $jakh-settings-tile; border-color: #b9d6ca; color: $jakh-settings-teal; }
+        }
+        .o_searchview {
+            min-height: 38px;
+            border: 1px solid #dce7e8;
+            border-radius: 10px;
+            background: #fff;
+            box-shadow: 0 2px 8px rgba(30, 70, 73, .025);
+            .o_searchview_icon { color: $jakh-settings-teal; font-size: 19px; }
+            &:focus-within { border-color: $jakh-settings-accent; box-shadow: 0 0 0 3px rgba(59, 140, 120, .14); }
+        }
+        // Unsaved changes: an amber pill beside the title, and the bar itself turns amber, so Save is not missed.
+        .o_dirty_warning {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 3px 10px;
+            border-radius: 999px;
+            background: #fdf0d2;
+            color: #765015 !important;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            &::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #aa741e; }
+        }
+    }
+    &:has(.o_dirty_warning) .o_control_panel { background: #fffaf0; border-bottom-color: #ecd9ae; }
+
+    .o_content, .o_form_renderer, .o_setting_container { background: $jakh-settings-page; }
+
+    // The AI review and AI connections shortcuts name their arrow by a former icon name, which the icon font no longer
+    // draws (it showed as "--"): draw the native forward arrow the other settings use.
+    .oi[data-icon="oi-arrow-right"]::before { content: "east"; }
+
+    .o_form_renderer .o_setting_container {
+        // The app list: JAKH app icons on tiles; the open app is a raised card with a teal edge.
+        .settings_tab {
+            gap: 2px;
+            min-width: 232px;
+            max-width: 272px;
+            padding: 18px 10px 24px 14px;
+            background: transparent;
+            .jakh-settings-nav-label {
+                margin: 4px 10px 10px;
+                color: #8c9fa5;
+                font-size: 10px;
+                font-weight: 650;
+                letter-spacing: 1.1px;
+                text-transform: uppercase;
+            }
+            .tab {
+                gap: 12px;
+                height: auto;
+                min-height: 46px;
+                margin: 0;
+                padding: 6px 12px 6px 7px;
+                border-radius: 10px;
+                color: #5a727a;
+                font-size: 14px;
+                font-weight: 500;
+                line-height: 1.3;
+                white-space: normal;
+                .icon {
+                    width: 34px;
+                    min-width: 34px;
+                    height: 34px;
+                    margin: 0;
+                    border-radius: 10px;
+                    background: $jakh-settings-tile;
+                    color: $jakh-settings-tile-ink !important;
+                    line-height: 34px;
+                    text-align: center;
+                }
+                &:hover { background: rgba(255, 255, 255, .75); color: #24695d; }
+                &.selected {
+                    background: #fff;
+                    color: #1d6b5b;
+                    font-weight: 650;
+                    box-shadow: inset 3px 0 0 $jakh-settings-accent, 0 2px 9px rgba(30, 70, 73, .06);
+                    .icon { background: $jakh-settings-teal; color: #fff !important; }
+                }
+                &.o_page_invalid .icon { background: #fff0f1; color: #b52d3d !important; }
+            }
+        }
+
+        // Content: the heading, then one card per block.
+        .settings.jakh-settings-page {
+            padding: 26px clamp(16px, 2.4vw, 32px) 48px;
+            background: $jakh-settings-page;
+            > .app_settings_block, > .jakh-settings-heading, > .o_view_nocontent { max-width: 1100px; }
+            > .app_settings_block + .app_settings_block { margin-top: 8px; }
+        }
+        .jakh-settings-heading {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 0 0 22px;
+            .jakh-settings-heading-icon {
+                display: inline-flex;
+                flex: 0 0 52px;
+                align-items: center;
+                justify-content: center;
+                width: 52px;
+                height: 52px;
+                border-radius: 14px;
+                background: #e6f1ec;
+                color: #408774;
+                .oi { font-size: 28px; }
+            }
+            .jakh-settings-heading-text { min-width: 0; }
+            .jakh-settings-eyebrow {
+                margin: 0 0 4px;
+                color: #438575;
+                font-size: 11px;
+                font-weight: 650;
+                letter-spacing: .09em;
+                text-transform: uppercase;
+            }
+            h1 { margin: 0; color: $jakh-settings-ink; font-size: 28px; font-weight: 650; letter-spacing: -.6px; line-height: 1.25; }
+            .jakh-settings-lead { margin: 6px 0 0; color: $jakh-settings-muted; font-size: 13px; line-height: 1.55; }
+        }
+
+        .settings > .app_settings_block {
+            // While searching: each app's results under the app's name and icon tile.
+            .settingSearchHeader {
+                gap: 10px;
+                margin: 18px 0 12px;
+                padding: 0;
+                background: transparent;
+                color: #385b61;
+                font-size: 16px;
+                font-weight: 650;
+                .icon {
+                    width: 32px;
+                    height: 32px;
+                    margin: 0;
+                    border-radius: 9px;
+                    background: $jakh-settings-tile;
+                    color: $jakh-settings-tile-ink !important;
+                    line-height: 32px;
+                    text-align: center;
+                }
+            }
+            .highlighter { padding: 0 1px; border-radius: 3px; background: #fde8a6; color: inherit; font-weight: 650; }
+        }
+
+        .jakh-settings-card {
+            margin: 0 0 18px;
+            border: 1px solid $jakh-settings-line;
+            border-radius: 15px;
+            background: #fff;
+            box-shadow: 0 3px 14px rgba(36, 66, 73, .025);
+            // A block that has nothing to show for this viewer is not drawn (the compiled view removes it; this is the
+            // fallback for any setting a condition hides after the page is drawn).
+            &:not(:has(> .o_settings_container > *)) { display: none; }
+            // While searching, the native block hides its title, description and settings: hide the frame too.
+            &:not(:has(> .o_settings_container:not(.d-none))) { display: none; }
+            > h2 {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                padding: 20px 24px 0;
+                background: transparent;
+                color: $jakh-settings-heading;
+                font-size: 16px;
+                font-weight: 650;
+                line-height: 1.35;
+                &::before { content: ""; flex: 0 0 4px; width: 4px; height: 18px; border-radius: 2px; background: $jakh-settings-accent; }
+            }
+            > h3.o_setting_tip { padding: 5px 24px 0 38px; color: $jakh-settings-muted; font-size: 13px; line-height: 1.55; }
+            > .o_settings_container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(#{'min(100%, 340px)'}, 1fr));
+                gap: 10px;
+                max-width: none;
+                margin: 0 !important;
+                padding: 14px;
+                // Anything that is not a half-width setting (a widget, a note, a full-width setting) takes the whole row.
+                > :not(.col-lg-6) { grid-column: 1 / -1; }
+            }
+            > h2 ~ .o_settings_container { margin-top: 14px !important; border-top: 1px solid $jakh-settings-soft-line; }
+        }
+
+        // Each setting is a quiet tile: its switch, its name, what it does, then its control.
+        .jakh-settings-card .o_setting_box {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            width: auto;
+            max-width: none;
+            margin: 0;
+            padding: 16px 18px;
+            border: 1px solid $jakh-settings-soft-line;
+            border-radius: 12px;
+            background: #fbfdfc;
+            transition: border-color .12s ease, background-color .12s ease;
+            &:hover { border-color: #c4ddd2; background: #fff; }
+            > .o_setting_left_pane {
+                flex: 0 0 auto;
+                float: none;
+                padding-top: 1px;
+                &:empty { display: none; }
+            }
+            > .o_setting_right_pane {
+                flex: 1 1 auto;
+                min-width: 0;
+                margin-left: 0;
+                margin-right: 0;
+                padding-left: 0;
+                padding-right: 0;
+                border: 0;
+                > .o_form_label, > span.o_form_label { color: #29464f; font-size: 14px; font-weight: 600; line-height: 1.4; }
+                > .text-muted { margin-top: 3px; color: $jakh-settings-muted !important; font-size: 12.5px; line-height: 1.55; }
+                > .mt16 { margin-top: 10px !important; }
+                // A setting's single field uses the tile's width (natively half of it), so a choice is never cut off.
+                > .mt16 > .o_field_widget:not(.o_field_boolean):only-child {
+                    width: 100% !important;
+                    max-width: 440px;
+                    .o_select_menu { width: 100% !important; }
+                }
+                > .oi, > .o_doc_link { color: #8aa3a0; }
+                // Shortcuts to the lists a setting configures: soft teal buttons, like the report hub's "Open".
+                .btn-link {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 6px;
+                    margin-block: 2px;
+                    padding: 5px 11px;
+                    border-radius: 7px;
+                    background: $jakh-settings-tile;
+                    color: #2f7562;
+                    font-size: 12.5px;
+                    font-weight: 600;
+                    text-decoration: none;
+                    &:hover, &:focus-visible { background: #dcefe2; color: #245f50; }
+                    .oi { font-size: 13px; }
+                }
+            }
+        }
+
+        // Switches instead of check boxes (the native phone layout already uses switches); same input, same field.
+        .o_setting_left_pane .o_field_boolean:not(.form-switch) .o-checkbox {
+            min-height: 1.3em;
+            margin: 0;
+            padding-left: 2.55em;
+            padding-right: 0;
+            .form-check-input {
+                width: 2.2em;
+                height: 1.25em;
+                margin-top: .05em;
+                margin-left: -2.55em;
+                margin-right: 0;
+                border-color: #c4d2cf;
+                border-radius: 2em;
+                background-color: #d9e3e1;
+                background-image: $jakh-settings-switch;
+                background-position: left center;
+                background-repeat: no-repeat;
+                background-size: contain;
+                cursor: pointer;
+                transition: background-position .15s ease-in-out, background-color .15s ease-in-out;
+                &:checked { border-color: $jakh-settings-teal; background-color: $jakh-settings-teal; background-image: $jakh-settings-switch; background-position: right center; }
+                &:focus-visible { box-shadow: 0 0 0 3px rgba(20, 110, 101, .2); }
+                &:disabled { cursor: default; opacity: .6; }
+            }
+        }
+    }
+}
+
+// Arabic: the bundled Arabic face has no tracking; keep headings readable.
+body.o_web_client.o_rtl .o_base_settings_view.o-settings-form-view {
+    .jakh-settings-heading h1, .jakh-settings-eyebrow, .jakh-settings-nav-label { letter-spacing: 0; }
+    .jakh-settings-heading h1 { line-height: 1.4; }
+    // Forward arrows point left in Arabic, like the native "east" icon.
+    .oi[data-icon="oi-arrow-right"] { transform: scaleX(-1); }
+}
+
+// Phones: the native app picker above the content; full-width cards and one tile per row.
+@media (max-width: 767.98px) {
+    body.o_web_client .o_base_settings_view.o-settings-form-view .o_form_renderer .o_setting_container {
+        .settings_tab {
+            min-width: 0;
+            max-width: none;
+            padding: 12px 16px 0;
+            > div { padding: 0 !important; border: 0 !important; }
+            .dropdown-toggle, .btn-secondary {
+                margin: 0 !important;
+                padding: 7px 12px;
+                border: 1px solid $jakh-settings-line;
+                border-radius: 10px;
+                background: #fff;
+                color: #29464f;
+                font-weight: 600;
+                .oi { width: 28px; height: 28px; border-radius: 8px; background: $jakh-settings-tile; color: $jakh-settings-tile-ink !important; line-height: 28px; text-align: center; }
+            }
+        }
+        .settings.jakh-settings-page { padding: 18px 16px 40px; }
+        .jakh-settings-heading {
+            gap: 12px;
+            margin-bottom: 16px;
+            .jakh-settings-heading-icon { flex-basis: 44px; width: 44px; height: 44px; border-radius: 12px; .oi { font-size: 24px; } }
+            h1 { font-size: 22px; }
+        }
+        .jakh-settings-card {
+            border-radius: 12px;
+            > h2 { padding: 16px 16px 0; }
+            > h3.o_setting_tip { padding: 4px 16px 0 30px; }
+            > .o_settings_container { grid-template-columns: minmax(0, 1fr); padding: 10px; }
+        }
+        .jakh-settings-card .o_setting_box { padding: 14px; }
+    }
+}

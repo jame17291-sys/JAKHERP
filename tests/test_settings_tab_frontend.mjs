@@ -12,6 +12,8 @@ assert.equal(jakhSettingsTab(modules, 'project'), 'project', 'A visible app stay
 assert.equal(jakhSettingsTab(modules, ''), 'general_settings');
 assert.equal(jakhSettingsTab([], 'hr_expense'), 'hr_expense', 'No visible app: nothing to choose');
 assert.equal(jakhSettingsTab(undefined, 'crm'), 'crm');
-assert.match(source, /patch\(SettingsPage\.prototype, \{\s*setup\(\) \{\s*super\.setup\(\.\.\.arguments\);\s*this\.state\.selectedTab = jakhSettingsTab\(this\.props\.modules, this\.state\.selectedTab\);/,
+// R44: the fallback chooses among the apps listed for this viewer (an app with nothing to show is not listed).
+assert.match(source, /patch\(SettingsPage\.prototype, \{\s*setup\(\) \{\s*super\.setup\(\.\.\.arguments\);\s*this\.state\.selectedTab = jakhSettingsTab\(this\.jakhVisibleModules\(\), this\.state\.selectedTab\);/,
   'The settings page applies the fallback after its own setup');
-console.log('Settings tab: 7 assertions passed.');
+assert.match(source, /jakhVisibleModules\(modules = this\.props\.modules\) \{/, 'Visible apps are chosen from every app the page received');
+console.log('Settings tab: 8 assertions passed.');
