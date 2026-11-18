@@ -28,7 +28,24 @@ export function jakhSettingsIcon(key) {
     return SETTINGS_ICONS[key] || "settings";
 }
 
+/**
+ * A settings menu opens on the app its action names (Expenses, Timesheets ...). When the
+ * user's groups hide that app's block (an administrator who is not an expense or timesheet
+ * manager), the native page has no tab with that key and failed to draw its side panel.
+ * Open the first app the user can see instead.
+ */
+export function jakhSettingsTab(modules, selectedTab) {
+    if (!modules?.length || modules.some((module) => module.key === selectedTab)) {
+        return selectedTab;
+    }
+    return modules[0].key;
+}
+
 patch(SettingsPage.prototype, {
+    setup() {
+        super.setup(...arguments);
+        this.state.selectedTab = jakhSettingsTab(this.props.modules, this.state.selectedTab);
+    },
     jakhSettingsIcon(key) {
         return jakhSettingsIcon(key);
     },
