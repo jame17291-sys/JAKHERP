@@ -251,3 +251,51 @@ body.o_web_client.jakh-sidebar-collapsed { padding-inline-start: var(--jakh-side
 
 // "All apps" opens the JAKH home screen (30 October 2026).
 .jakh_sidebar .jakh_sidebar_home { margin-bottom: 8px; }
+
+// R45 getting around: "‹ All apps" back link, then the area's name opening its overview page.
+.jakh_sidebar .jakh_sidebar_back {
+    margin-bottom: 4px;
+    color: #4f666d;
+    font-size: 12.5px;
+    min-height: 36px;
+}
+.o_rtl .jakh_sidebar .jakh_sidebar_back_icon { transform: scaleX(-1); }
+.jakh_sidebar_area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    min-height: 48px;
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    color: inherit;
+    text-align: start;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--jakh-line);
+    border-radius: 0;
+    strong { display: block; font-size: 14px; font-weight: 650; line-height: 1.3; }
+    small { display: block; margin-top: 2px; font-size: 11px; color: #6e858d; font-weight: 500; }
+    &:not([disabled]):hover { background: rgba(20, 110, 101, 0.06); border-radius: 7px; }
+    &.is-active { background: #e8f3ee; border-radius: 7px; border-bottom-color: transparent; }
+    &[disabled] { cursor: default; opacity: 1; }
+}
+.jakh_sidebar.is-collapsed .jakh_sidebar_area { justify-content: center; padding-inline: 8px; }
+
+// R45: the area as the first breadcrumb.
+.jakh_area_crumb {
+    a { color: #5f7d78; text-decoration: none; font-weight: 500; }
+    a:hover { color: var(--jakh-teal); text-decoration: underline; }
+    &.is-inline {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        min-width: 0;
+        flex: 0 0 auto;
+        max-width: 220px;
+        font-size: 14px;
+        a { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+        .jakh_area_crumb_sep { color: #9cb0b4; font-size: 16px; }
+    }
+}
+.o_rtl .jakh_area_crumb_sep { transform: scaleX(-1); }

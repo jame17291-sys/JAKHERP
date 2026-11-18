@@ -19,3 +19,4 @@ from . import test_demo_walkthrough_fixes
 from . import test_view_as_dashboards
 from . import test_demo_login_companies
 from . import test_activity_clock
+from . import test_saved_views

@@ -2787,7 +2787,9 @@ msgid "Message"
 msgstr "الرسالة"
 
 #. module: jakh_branding
+#. odoo-javascript
 #: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__name
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
 msgid "Name"
 msgstr "الاسم"
 
@@ -2912,8 +2914,10 @@ msgid "Spam"
 msgstr "رسائل مزعجة"
 
 #. module: jakh_branding
+#. odoo-javascript
 #: model:ir.model.fields,field_description:jakh_branding.field_jakh_website_enquiry__state
 #: model_terms:ir.ui.view,arch_db:jakh_branding.enquiry_detail
+#: code:addons/jakh_branding/static/src/search_menu.js:0
 msgid "Status"
 msgstr "الحالة"
 
@@ -3417,3 +3421,671 @@ msgstr "نوع الوقت"
 #: model:ir.model,name:stock.model_stock_picking_batch
 msgid "Batch Transfer"
 msgstr "تحويل مجمّع"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Type"
+msgstr "النوع"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Ownership"
+msgstr "المسؤولية"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Dates"
+msgstr "التواريخ"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Activities"
+msgstr "الأنشطة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Other filters"
+msgstr "عوامل تصفية أخرى"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "This month"
+msgstr "هذا الشهر"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Last 12 months"
+msgstr "آخر 12 شهرًا"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "This year"
+msgstr "هذا العام"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "No colleagues were found in your department. Add the people to share with below."
+msgstr "لم يُعثر على زملاء في قسمك. أضف أدناه من تريد المشاركة معهم."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Give the view a name, for example “Overdue this month”."
+msgstr "أعطِ طريقة العرض اسمًا، مثل «المتأخر هذا الشهر»."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Add at least one colleague, or choose “Only me”."
+msgstr "أضف زميلًا واحدًا على الأقل، أو اختر «أنا فقط»."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "“%s” is saved in your Saved views."
+msgstr "حُفظت «%s» في طرق العرض المحفوظة لديك."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "“%s” is saved and shared with your team."
+msgstr "حُفظت «%s» وشوركت مع فريقك."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "“%s” is saved and shared with everyone."
+msgstr "حُفظت «%s» وشوركت مع الجميع."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Show all fields (%s more)"
+msgstr "عرض كل الحقول (%s إضافية)"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "This view no longer fits this screen, so it is switched off."
+msgstr "لم تعد طريقة العرض هذه تناسب هذه الشاشة، لذا أُوقفت."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Stop opening this screen with this view"
+msgstr "إيقاف فتح هذه الشاشة بطريقة العرض هذه"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Open this screen with this view (for you only)"
+msgstr "فتح هذه الشاشة بطريقة العرض هذه (لك وحدك)"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Everyone"
+msgstr "الجميع"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "Team · %s"
+msgstr "الفريق · %s"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "“%s” now opens by default on this screen (for you only)."
+msgstr "أصبحت «%s» تُفتح تلقائيًا في هذه الشاشة (لك وحدك)."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.js:0
+msgid "“%s” no longer opens by default."
+msgstr "لم تعد «%s» تُفتح تلقائيًا."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Search options"
+msgstr "خيارات البحث"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Show results"
+msgstr "عرض النتائج"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Active filters"
+msgstr "عوامل التصفية النشطة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Active"
+msgstr "النشطة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Remove this filter"
+msgstr "إزالة عامل التصفية هذا"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Clear all"
+msgstr "مسح الكل"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Tick what to show. In one group any tick counts; across groups all must match."
+msgstr "حدّد ما تريد عرضه. داخل المجموعة الواحدة يكفي أي تحديد، وبين المجموعات يجب أن تتطابق كلها."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Quick dates"
+msgstr "تواريخ سريعة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "by"
+msgstr "حسب"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Date used by the quick dates"
+msgstr "التاريخ الذي تعتمد عليه التواريخ السريعة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Custom Date..."
+msgstr "تاريخ مخصص..."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "No filter matches these words."
+msgstr "لا يطابق أي عامل تصفية هذه الكلمات."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Build a custom filter…"
+msgstr "إنشاء عامل تصفية مخصص…"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Group by"
+msgstr "تجميع حسب"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Gather the rows into groups with totals. Pick more than one to make sub-groups, in the order shown."
+msgstr "اجمع الصفوف في مجموعات مع مجاميعها. اختر أكثر من واحد لإنشاء مجموعات فرعية بالترتيب الظاهر."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Suggested"
+msgstr "مقترحة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Any other field"
+msgstr "أي حقل آخر"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "No field matches these words."
+msgstr "لا يطابق أي حقل هذه الكلمات."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Saved views"
+msgstr "طرق العرض المحفوظة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Keep these filters and groups under a name, for yourself or your team."
+msgstr "احفظ عوامل التصفية والمجموعات هذه باسم، لك أو لفريقك."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Save current view…"
+msgstr "حفظ طريقة العرض الحالية…"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "My views"
+msgstr "طرق العرض الخاصة بي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Shared with me"
+msgstr "مشاركة معي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "No saved views yet. Choose filters and groups, then save them here to reopen them in one click."
+msgstr "لا توجد طرق عرض محفوظة بعد. اختر عوامل التصفية والمجموعات، ثم احفظها هنا لتفتحها بنقرة واحدة."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "No saved view matches these words."
+msgstr "لا تطابق أي طريقة عرض محفوظة هذه الكلمات."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Rename, share or remove this view"
+msgstr "إعادة تسمية طريقة العرض هذه أو مشاركتها أو إزالتها"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Find a filter, a grouping or a saved view"
+msgstr "ابحث عن عامل تصفية أو تجميع أو طريقة عرض محفوظة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Save this view"
+msgstr "حفظ طريقة العرض هذه"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "For example: Overdue this month"
+msgstr "مثال: المتأخر هذا الشهر"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "It keeps the current filters, groups and sort order of this screen."
+msgstr "تحتفظ بعوامل التصفية والمجموعات وترتيب الفرز الحالية لهذه الشاشة."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Who can see it"
+msgstr "من يمكنه رؤيتها"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Only me"
+msgstr "أنا فقط"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "It appears only in your Saved views."
+msgstr "تظهر فقط في طرق العرض المحفوظة لديك."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "My team"
+msgstr "فريقي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "It appears under “Shared with me” for the colleagues you choose."
+msgstr "تظهر ضمن «مشاركة معي» للزملاء الذين تختارهم."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Your department, your manager and the people you lead are added. Remove or add anyone."
+msgstr "أُضيف قسمك ومديرك والأشخاص الذين تقودهم. احذف أو أضف من تشاء."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Add a colleague"
+msgstr "إضافة زميل"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Every user of this screen can open it."
+msgstr "يمكن لكل مستخدم لهذه الشاشة فتحها."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Sharing a view shares the search only: each person still sees only the records they are allowed to see."
+msgstr "مشاركة طريقة العرض تشارك البحث فقط: يظل كل شخص يرى السجلات المسموح له برؤيتها فقط."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Open this screen with this view"
+msgstr "فتح هذه الشاشة بطريقة العرض هذه"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "For you only. It replaces the view this screen opened with until now."
+msgstr "لك وحدك. تحل محل طريقة العرض التي كانت تُفتح بها هذه الشاشة حتى الآن."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Only a view kept for yourself can open by default, so nobody else's screen changes."
+msgstr "وحدها طريقة العرض الخاصة بك يمكن أن تُفتح تلقائيًا، فلا تتغير شاشة أي شخص آخر."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+msgid "Save view"
+msgstr "حفظ طريقة العرض"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/search_menu.xml:0
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is any of"
+msgstr "أيٌّ من"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is none of"
+msgstr "ليس أيًّا من"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is within"
+msgstr "ضمن"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is before"
+msgstr "قبل"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is after"
+msgstr "بعد"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is less than"
+msgstr "أقل من"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is more than"
+msgstr "أكثر من"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is on"
+msgstr "في"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is exactly"
+msgstr "يساوي تمامًا"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is"
+msgstr "يساوي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is not"
+msgstr "لا يساوي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "contains"
+msgstr "يحتوي على"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "does not contain"
+msgstr "لا يحتوي على"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "name contains"
+msgstr "الاسم يحتوي على"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "name does not contain"
+msgstr "الاسم لا يحتوي على"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "has a value"
+msgstr "له قيمة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is empty"
+msgstr "فارغ"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is yes"
+msgstr "نعم"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is no"
+msgstr "لا"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "is between"
+msgstr "بين"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "starts with"
+msgstr "يبدأ بـ"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "Give each rule a value to see how many records match."
+msgstr "أعطِ كل قاعدة قيمة لترى عدد السجلات المطابقة."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "Counting the matching records…"
+msgstr "جارٍ عدّ السجلات المطابقة…"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "No record on this screen matches these rules yet."
+msgstr "لا يوجد بعد سجل في هذه الشاشة يطابق هذه القواعد."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "1 record on this screen matches these rules."
+msgstr "سجل واحد في هذه الشاشة يطابق هذه القواعد."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "%s records on this screen match these rules."
+msgstr "عدد السجلات المطابقة لهذه القواعد في هذه الشاشة: %s"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "Rule %s needs a value."
+msgstr "القاعدة %s تحتاج إلى قيمة."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "Add at least one rule, or press Cancel to keep the list as it is."
+msgstr "أضف قاعدة واحدة على الأقل، أو اضغط «إلغاء» لإبقاء القائمة كما هي."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "Some rules are not finished: give each one a value, or delete it."
+msgstr "بعض القواعد غير مكتملة: أعطِ كل واحدة قيمة أو احذفها."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "These rules can't be read. Check each rule's field and value."
+msgstr "تعذّرت قراءة هذه القواعد. تحقق من حقل كل قاعدة وقيمتها."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.js:0
+msgid "These rules can't be used on this screen. Check each rule's field and value."
+msgstr "لا يمكن استخدام هذه القواعد في هذه الشاشة. تحقق من حقل كل قاعدة وقيمتها."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Build a filter"
+msgstr "إنشاء عامل تصفية"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Each rule picks a field, how to compare it and a value. Only the records that pass the rules stay in the list."
+msgstr "تختار كل قاعدة حقلًا وطريقة مقارنته وقيمة. تبقى في القائمة السجلات التي تجتاز القواعد فقط."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Search (Ctrl+Enter)"
+msgstr "بحث (Ctrl+Enter)"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Search and save as view…"
+msgstr "بحث وحفظ كطريقة عرض…"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Show records that match"
+msgstr "اعرض السجلات التي تطابق"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "of these rules"
+msgstr "من هذه القواعد"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "“All”: every rule must be true. “Any”: one true rule is enough. Click the word to switch."
+msgstr "«الكل»: يجب أن تتحقق كل القواعد. «أي»: تكفي قاعدة واحدة متحققة. انقر الكلمة للتبديل."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Add a rule"
+msgstr "إضافة قاعدة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Add group"
+msgstr "إضافة مجموعة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Include archived records"
+msgstr "تضمين السجلات المؤرشفة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Include archived"
+msgstr "تضمين المؤرشف"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/filter_builder.xml:0
+msgid "Archived records are kept but hidden from lists. Switch this on to search them too."
+msgstr "تُحفظ السجلات المؤرشفة لكنها تُخفى من القوائم. فعّل هذا للبحث فيها أيضًا."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/sidebar.xml:0
+msgid "Back to all apps"
+msgstr "العودة إلى كل التطبيقات"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/sidebar.xml:0
+msgid "Overview of this area"
+msgstr "نظرة عامة على هذا القسم"

@@ -1,6 +1,7 @@
 /** @odoo-module **/
 
 import { Component, onMounted, onWillStart, proxy, signal, useProps } from "@odoo/owl";
+import { browser } from "@web/core/browser/browser";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { debounce } from "@web/core/utils/timing";
@@ -9,7 +10,7 @@ import { _t } from "@web/core/l10n/translation";
 import { WebClient } from "@web/webclient/webclient";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import "@web/webclient/menus/menu_providers";
-import { filterCatalogue, getAreaLinkHints, getAreaLinks, getFirstActionMenu, getModuleEntries, iconForMenu, normalizeSearch, searchMenus, withAppIcons } from "@jakh_core/navigation";
+import { filterCatalogue, getAreaLinkHints, getAreaLinks, getFirstActionMenu, getModuleEntries, iconForMenu, normalizeSearch, rememberedScreen, searchMenus, withAppIcons } from "@jakh_core/navigation";
 
 export function recordAction(record) {
     return { type: "ir.actions.act_window", res_model: record.model, res_id: record.id, views: [[false, "form"]], target: "current" };
@@ -33,8 +34,10 @@ export class JakhHome extends Component {
     }
 
     get apps() {
+        // R45: an area opens again on the screen last used in it (said on its tile), else on its own page.
         return getModuleEntries(this.menu).map((app) => ({
             app, icon: iconForMenu(app), destination: app.actionID ? app : getFirstActionMenu(app),
+            lastScreen: rememberedScreen(app, browser.localStorage),
         })).filter((entry) => entry.destination);
     }
 
@@ -78,7 +81,7 @@ export class JakhHome extends Component {
         }
     }
 
-    openApp(entry) { return this.menu.selectMenu(entry.destination); }
+    openApp(entry) { return this.menu.selectMenu(entry.lastScreen || entry.destination); }
     openGuides() { return this.action.doAction("jakh_core.action_guides"); }
     openMenu(item) { return this.menu.selectMenu(item.menu); }
     openRecord(record) { return this.action.doAction(recordAction(record)); }

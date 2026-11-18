@@ -8132,3 +8132,9 @@ msgid ""
 msgstr ""
 "لا يمكن حذف «%(record)s»: تُحفظ السجلات كسجل تاريخي. اطلب من المسؤول "
 "إزالته."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Continue:"
+msgstr "متابعة:"
