@@ -15,7 +15,8 @@ export function documentationMatches(query, values) {
 export class JakhGuides extends Component {
     static template = "jakh_core.Guides";
     props = useProps(standardActionServiceProps);
-    state = proxy({ index: null, query: "", area: "all", mode: "articles", article: "workspace", screenId: null,
+    // A screen may open one article directly (the Delegations screen opens "approvals", R44).
+    state = proxy({ index: null, query: "", area: "all", mode: "articles", article: this.props.action?.context?.jakh_article || "workspace", screenId: null,
         screen: null, loading: false, indexFailed: false, screenFailed: false, tab: "0" });
     generation = 0;
     alive = true;

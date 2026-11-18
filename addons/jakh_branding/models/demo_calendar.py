@@ -13,6 +13,12 @@ reviews, RFIs and submittals. History never moves: accounting, payments, approva
 records, chatter, portal access end dates. The dates are moved in SQL, so no tracking message, write date or
 notification appears. Demonstration databases only (jakh_branding.demonstration_database); a failure is
 reported to the reset and never stops it.
+
+Registered records (R44, 18 November 2026): a demo phase may register open records by ID whose dates should
+move with the open items although no rule above selects them (RECORDS, {model: {'fields': [...], 'ids': [...]}}),
+such as the demonstration delegation whose stand-in decides a waiting approval step: its first and last day
+move together, so it stays active as the weeks pass. Other records of the same model (an administrator's own
+delegation, for instance) never move.
 """
 import datetime
 import json
@@ -26,6 +32,7 @@ from odoo.tools import SQL
 _logger = logging.getLogger(__name__)
 
 PARAMETER = 'jakh_branding.demo_calendar'
+RECORDS = 'jakh_branding.demo_calendar_records'
 DEMONSTRATION = 'jakh_branding.demonstration_database'
 TIMEZONE = 'Asia/Dubai'
 WEEK = 7
@@ -87,7 +94,33 @@ class DemoCalendar(models.AbstractModel):
             if any(term[0].split('.')[0] not in Model._fields for term in domain):
                 continue
             items[(model, field_name)] = Model.search(domain + [(field_name, '!=', False)])
+        for model, spec in self._registered().items():
+            if model not in self.env:
+                continue
+            Model = self.env[model].sudo().with_context(active_test=False)
+            records = Model.browse(spec.get('ids') or []).exists()
+            for field_name in spec.get('fields') or []:
+                field = Model._fields.get(field_name)
+                if not records or not field or not field.store or field.type not in ('date', 'datetime'):
+                    continue
+                key = (model, field_name)
+                items[key] = (items[key] | records) if key in items else records
         return items
+
+    @api.model
+    def _registered(self):
+        """{model: {'fields': [date fields], 'ids': [IDs]}}: the open records demo phases registered."""
+        return json.loads(self.env['ir.config_parameter'].sudo().get_str(RECORDS) or '{}')
+
+    @api.model
+    def _register_records(self, records, field_names):
+        """Register ``records``: their dates ``field_names`` move with the open items from now on. Idempotent."""
+        registered = self._registered()
+        entry = registered.setdefault(records._name, {'fields': [], 'ids': []})
+        entry['fields'] = sorted(set(entry['fields']) | set(field_names))
+        entry['ids'] = sorted(set(entry['ids']) | set(records.ids))
+        self.env['ir.config_parameter'].sudo().set_str(RECORDS, json.dumps(registered, sort_keys=True))
+        return registered
 
     @api.model
     def _move(self, days):

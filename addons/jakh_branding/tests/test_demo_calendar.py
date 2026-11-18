@@ -6,7 +6,7 @@ from unittest.mock import patch
 from odoo import fields
 from odoo.tests import TransactionCase, tagged
 
-from ..models.demo_calendar import PARAMETER, whole_weeks
+from ..models.demo_calendar import PARAMETER, RECORDS, whole_weeks
 from ..models.view_as import DEMONSTRATION_PARAMETER
 
 ANCHOR = datetime.date(2026, 11, 10)
@@ -19,6 +19,7 @@ class TestDemoCalendar(TransactionCase):
         self.parameters = self.env['ir.config_parameter'].sudo()
         self.parameters.set_bool(DEMONSTRATION_PARAMETER, True)
         self.parameters.set_str(PARAMETER, '')
+        self.parameters.set_str(RECORDS, '')
         self.Calendar = self.env['jakh.demo.calendar']
         Task = self.env['project.task'].with_context(mail_create_nolog=True)
         self.project = self.env['project.project'].with_context(mail_create_nolog=True).create({'name': 'Calendar project'})
@@ -82,3 +83,24 @@ class TestDemoCalendar(TransactionCase):
         self.assertEqual(result, {'rolled': False, 'error': 'RuntimeError'})
         self.moved(self.open_task, 'date_deadline', self.deadline, 0)
         self.assertEqual(json.loads(self.parameters.get_str(PARAMETER))['anchor'], str(ANCHOR), 'the anchor did not move either')
+
+    def test_registered_records_move_and_others_of_their_model_stay(self):
+        """R44: the demonstration delegation is registered by ID; its two dates move together, an administrator's
+        own delegation never moves."""
+        Delegation = self.env['jakh.approval.delegation'].with_context(mail_create_nolog=True)
+        stand_in = self.env['res.users'].create({'name': 'Calendar stand-in', 'login': 'calendar.stand.in'})
+        first, last = datetime.date(2026, 11, 8), datetime.date(2026, 11, 22)
+        demo = Delegation.create({'user_id': self.env.user.id, 'delegate_id': stand_in.id, 'date_from': first, 'date_to': last})
+        own = Delegation.create({'user_id': self.env.user.id, 'delegate_id': stand_in.id, 'date_from': first, 'date_to': last})
+        registered = self.Calendar._register_records(demo, ['date_from', 'date_to'])
+        self.assertEqual(registered, {'jakh.approval.delegation': {'fields': ['date_from', 'date_to'], 'ids': [demo.id]}})
+        self.assertEqual(self.Calendar._register_records(demo, ['date_to']), registered, 'registering again changes nothing')
+        result = self.Calendar._start(ANCHOR, today=ANCHOR + datetime.timedelta(days=10))
+        self.assertEqual(result['records']['jakh.approval.delegation.date_from'], 1)
+        self.moved(demo, 'date_from', first, 7)
+        self.moved(demo, 'date_to', last, 7)
+        self.moved(own, 'date_from', first, 0)
+        self.moved(own, 'date_to', last, 0)
+        demo.unlink()
+        self.assertFalse(self.Calendar._keep_current(today=datetime.date(2026, 11, 24))['records'].get('jakh.approval.delegation.date_from'),
+                         'a registered record that no longer exists is skipped')

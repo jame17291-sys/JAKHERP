@@ -28,6 +28,7 @@ msgstr ""
 "خاضعة للرقابة."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_needaction
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_needaction
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_needaction
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_needaction
@@ -52,26 +53,31 @@ msgid "Active projects"
 msgstr "المشاريع النشطة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_plans_ids
 msgid "Activity Plans"
 msgstr "خطط النشاط"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_state
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
@@ -98,6 +104,7 @@ msgstr ""
 "دون منح بيانات دخول نظام التشغيل."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_attachment_count
@@ -416,6 +423,7 @@ msgid "Finance"
 msgstr "المالية"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_follower_ids
@@ -424,6 +432,7 @@ msgid "Followers"
 msgstr "المتابعين"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_partner_ids
@@ -443,6 +452,7 @@ msgid "Generated"
 msgstr "تم التحديث في"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__has_message
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__has_message
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__has_message
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__has_message
@@ -489,16 +499,19 @@ msgid "ID"
 msgstr "المُعرف"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__activity_exception_icon
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__message_needaction
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_needaction
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_needaction
 #: model:ir.model.fields,help:jakh_core.field_jakh_project_location__message_needaction
@@ -507,6 +520,8 @@ msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__message_has_error
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__message_has_sms_error
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_has_error
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_has_sms_error
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_has_error
@@ -524,6 +539,7 @@ msgid "Immutable JAKH Business Event"
 msgstr "حدث أعمال JAKH غير قابل للتعديل"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_is_follower
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_is_follower
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_is_follower
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_is_follower
@@ -628,6 +644,7 @@ msgid "Material"
 msgstr "المواد"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__activity_type_icon
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة من مكتبة الرموز، مثل قائمة التحقق"
@@ -638,6 +655,7 @@ msgid "Menu"
 msgstr "القائمة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_has_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_has_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_has_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_has_error
@@ -646,6 +664,7 @@ msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسائل"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_ids
@@ -671,6 +690,7 @@ msgid "My Activities & Approvals"
 msgstr "أنشطتي واعتماداتي"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
@@ -695,21 +715,25 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "الفعالية التالية في تقويم الأنشطة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_summary
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_type_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
@@ -735,6 +759,7 @@ msgid "No records match this indicator for your selected companies."
 msgstr "لا توجد سجلات تطابق هذا المؤشر للشركات المحددة."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_needaction_counter
@@ -743,6 +768,7 @@ msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_has_error_counter
@@ -751,6 +777,7 @@ msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__message_needaction_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_needaction_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_needaction_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_project_location__message_needaction_counter
@@ -759,6 +786,7 @@ msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__message_has_error_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_has_error_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_has_error_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_project_location__message_has_error_counter
@@ -915,6 +943,7 @@ msgid "Quality, HSE & Specifications"
 msgstr "الجودة والصحة والسلامة والبيئة والمواصفات"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__rating_ids
@@ -999,11 +1028,13 @@ msgid "Resource Type"
 msgstr "نوع المورد"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_user_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_has_sms_error
@@ -1046,6 +1077,7 @@ msgid "State"
 msgstr "الحالة"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__activity_state
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__activity_state
 msgid ""
 "Status based on activities\n"
@@ -1081,6 +1113,7 @@ msgid "Technical Office — No Prices"
 msgstr "المكتب الفني — دون أسعار"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط المستثنى في السجل."
@@ -4027,6 +4060,7 @@ msgid "Cost code"
 msgstr "رمز التكلفة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__status
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__status
 #: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
@@ -4856,11 +4890,13 @@ msgstr "تُرسل التذكيرات إلى المعتمدين عندما تن�
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__user_id
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
 msgid "Away"
 msgstr "الغائب"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__delegate_id
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
 msgid "Approves instead"
 msgstr "يعتمد بدلاً منه"
 
@@ -4962,16 +4998,6 @@ msgid "Comment"
 msgstr "تعليق"
 
 #. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__date_from
-msgid "Date From"
-msgstr "من تاريخ"
-
-#. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__date_to
-msgid "Date To"
-msgstr "إلى تاريخ"
-
-#. module: jakh_core
 #: model:ir.model,name:jakh_core.model_jakh_approval_rule
 msgid "Approval rule"
 msgstr "قاعدة اعتماد"
@@ -5028,6 +5054,7 @@ msgid "Why this rule exists, for the people who maintain it."
 msgstr "سبب وجود هذه القاعدة، لمن يتولى صيانتها."
 
 #. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_search
 msgid "Archived"
@@ -7437,3 +7464,296 @@ msgstr "قيد التنفيذ"
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_open_task_text
 msgid "Open tasks"
 msgstr "المهام المفتوحة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__date_from
+msgid "From"
+msgstr "من"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__date_to
+msgid "To"
+msgstr "إلى"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__rights_warning
+msgid "Check"
+msgstr "تحقق"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__notice_activity_id
+msgid "Stand-in to-do"
+msgstr "مهمة البديل"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_delegation__status__active
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
+msgid "Active now"
+msgstr "سارٍ الآن"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_delegation__status__upcoming
+msgid "Upcoming"
+msgstr "قادم"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_delegation__status__ended
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
+msgid "Ended"
+msgstr "منتهٍ"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__user_id
+msgid "The person who is away. Their waiting approval steps go to the stand-in on these days."
+msgstr "الشخص الغائب. تنتقل خطوات الاعتماد المنتظرة لديه إلى البديل في هذه الأيام."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__delegate_id
+msgid "The stand-in: decides the approval steps waiting for the away person, in My Approvals, on these days. They get no other permission."
+msgstr "البديل: يحسم خطوات الاعتماد المنتظرة للغائب من «اعتماداتي» في هذه الأيام، ولا يحصل على أي صلاحية أخرى."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__date_from
+msgid "First day of the delegation (included)."
+msgstr "أول يوم في التفويض (مشمول)."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__date_to
+msgid "Last day of the delegation (included)."
+msgstr "آخر يوم في التفويض (مشمول)."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__note
+msgid "For the stand-in: for example why you are away and how to reach you."
+msgstr "للبديل: مثلاً سبب غيابك وكيفية التواصل معك."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__status
+msgid "Active now: the stand-in decides today. Upcoming: from the first day. Ended: after the last day, or archived."
+msgstr "سارٍ الآن: يحسم البديل اليوم. قادم: من أول يوم. منتهٍ: بعد آخر يوم أو عند الأرشفة."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__rights_warning
+msgid "What the stand-in cannot do for the away person. A warning only: the delegation is saved."
+msgstr "ما لا يستطيع البديل فعله نيابةً عن الغائب. هذا تنبيه فقط: يُحفظ التفويض."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_form
+msgid "For example: annual leave, reachable by phone for urgent approvals."
+msgstr "مثلاً: إجازة سنوية، ويمكن الاتصال هاتفياً للاعتمادات العاجلة."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
+msgid "Active now or upcoming"
+msgstr "سارٍ الآن أو قادم"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
+msgid "I am away"
+msgstr "أنا الغائب"
+
+#. module: jakh_core
+#: model:ir.actions.server,name:jakh_core.cron_approval_delegation_todos_ir_actions_server
+msgid "JAKH: approval delegation to-dos"
+msgstr "JAKH: مهام تفويض الاعتماد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(delegate)s for %(away)s"
+msgstr "%(delegate)s نيابةً عن %(away)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "New delegation"
+msgstr "تفويض جديد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(person)s cannot give the final approval of: %(kinds)s. Those final steps wait for someone else who may approve them (the away person can still decide them)."
+msgstr "%(person)s لا يملك صلاحية الاعتماد النهائي لـ: %(kinds)s. تنتظر هذه الخطوات النهائية شخصاً آخر يحق له اعتمادها (ويبقى للغائب أن يحسمها)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(person)s cannot open: %(kinds)s. Those steps will not appear in their My Approvals."
+msgstr "%(person)s لا يستطيع فتح: %(kinds)s. لن تظهر هذه الخطوات في صفحة «اعتماداتي» لديه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(person)s is not in %(companies)s. Documents of that company will not appear in their My Approvals."
+msgstr "%(person)s ليس عضواً في %(companies)s. لن تظهر مستندات تلك الشركة في صفحة «اعتماداتي» لديه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Check the stand-in’s rights"
+msgstr "تحقق من صلاحيات البديل"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(away)s named you to decide their waiting approval steps from %(start)s to %(end)s. They appear in your My Approvals marked “For %(away)s”, and the approval history records your decisions as on their behalf."
+msgstr "%(away)s سمّاك لتحسم خطوات الاعتماد المنتظرة لديه من %(start)s إلى %(end)s. تظهر في صفحة «اعتماداتي» لديك موسومة «نيابةً عن %(away)s»، ويسجل سجل الاعتماد قراراتك نيابةً عنه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "It covers documents routed through approval rules only, and gives you no other permission. The final approval still needs the document’s own approval rights."
+msgstr "يشمل فقط المستندات التي تمر عبر قواعد الاعتماد، ولا يمنحك أي صلاحية أخرى. ويبقى الاعتماد النهائي مشروطاً بصلاحية اعتماد المستند نفسه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Approve instead of %s"
+msgstr "اعتمد بدلاً من %s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Approve for %(away)s: %(step)s"
+msgstr "للاعتماد نيابةً عن %(away)s: %(step)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(document)s waits for the decision of %(away)s (%(step)s), which you take while they are away. Open My Approvals to approve, return or reject it."
+msgstr "%(document)s بانتظار قرار %(away)s (%(step)s)، وتتخذه أنت أثناء غيابه. افتح «اعتماداتي» لاعتماده أو إعادته أو رفضه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "Time off"
+msgstr "الإجازات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "Expenses"
+msgstr "المصروفات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "Purchase order confirmation"
+msgstr "تأكيد أوامر الشراء"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "Posting"
+msgstr "الترحيل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "%s (keeps its own approval route)"
+msgstr "%s (يحتفظ بمسار اعتماده الخاص)"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "You will approve instead of %(away)s from %(start)s to %(end)s."
+msgstr "ستعتمد بدلاً من %(away)s من %(start)s إلى %(end)s."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "You approve instead of %(away)s until %(end)s (since %(start)s)."
+msgstr "تعتمد بدلاً من %(away)s حتى %(end)s (منذ %(start)s)."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "How delegation works"
+msgstr "كيف يعمل التفويض"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "What it does"
+msgstr "ماذا يفعل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "While you are away, the person you name decides the approval steps waiting for you, in their My Approvals, from the first to the last day you set. The approval history and the document's messages record each decision as on your behalf."
+msgstr "أثناء غيابك يحسم الشخص الذي تسمّيه خطوات الاعتماد المنتظرة لديك، من صفحة «اعتماداتي» لديه، من أول يوم إلى آخر يوم تحددهما. ويسجل سجل الاعتماد ورسائل المستند كل قرار على أنه نيابةً عنك."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "They get a to-do when you save the delegation, and a to-do for each step waiting for you while it runs; those close when it ends."
+msgstr "يتلقى البديل مهمة عند حفظ التفويض، ومهمة لكل خطوة تنتظرك أثناء سريانه؛ وتُغلق هذه المهام عند انتهائه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "The rules still apply"
+msgstr "القواعد تبقى سارية"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "One hop only: if your stand-in is away too, their own stand-in does not decide for you."
+msgstr "خطوة واحدة فقط: إذا غاب بديلك أيضاً فلا يحسم بديلُه نيابةً عنك."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "You can still decide your waiting steps yourself."
+msgstr "يبقى بإمكانك أن تحسم خطواتك المنتظرة بنفسك."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid ""
+"Nobody approves what they submitted or raised: a stand-in never decides a "
+"document they submitted or raised either."
+msgstr "لا أحد يعتمد ما قدّمه أو أنشأه: ولا يحسم البديل أيضاً مستنداً قدّمه أو أنشأه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "The final approval needs the document's own approval rights. A stand-in without them cannot give it, and that step waits for someone who can; the delegation warns you when you choose such a stand-in."
+msgstr "يتطلب الاعتماد النهائي صلاحية اعتماد المستند نفسه. البديل الذي لا يملكها لا يستطيع منحه، فتنتظر تلك الخطوة من يملكها؛ وينبهك التفويض عند اختيار بديل كهذا."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "What it covers"
+msgstr "ماذا يشمل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "Documents routed through approval rules:"
+msgstr "المستندات التي تمر عبر قواعد الاعتماد:"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "The list of documents could not be loaded."
+msgstr "تعذر تحميل قائمة المستندات."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "What it does not cover"
+msgstr "ما لا يشمله"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "A delegation gives no other permission: the stand-in opens only the documents they may already open."
+msgstr "لا يمنح التفويض أي صلاحية أخرى: يفتح البديل فقط المستندات التي يحق له فتحها أصلاً."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "Read more:"
+msgstr "اقرأ المزيد:"
