@@ -32,12 +32,14 @@ for (const input of ['', ' ', 'yes', '0', 'falsey', undefined, null, 0, 1, {}]) 
 const builders = fs.readFileSync(new URL('builders.js', root),'utf8');
 vm.runInContext(builders.replace(/^import .*;\n/gm,'').replaceAll('export class','class') + '\nglobalThis.AutomationBuilder=JakhAutomationBuilder;globalThis.ReportBuilder=JakhReportBuilder;',context);
 const builder = new context.AutomationBuilder();
-const catalog = {models:[{model:'jakh.document',label:'Documents',fields:{flag:{type:'boolean',string:'Flag'}},custom_fields:{flag:{type:'boolean',string:'Flag'}}}],companies:[{id:1,name:'Test'}],rules:[]};
+// R44: a rule's actions are a list; a checkbox field's value is still parsed strictly before any call.
+const catalog = {models:[{model:'jakh.document',label:'Documents',fields:{flag:{type:'boolean',string:'Flag'}},custom_fields:{flag:{type:'boolean',string:'Flag'}},
+    automation:{activities:true,settable:{flag:{type:'boolean',string:'Flag'}},conditions:{},people:{},dates:{},watchable:{},templates:[]}}],companies:[{id:1,name:'Test'}],rules:[],presets:[]};
 let calls = [];
 builder.orm = {call:async(model,method,args)=>{calls.push({model,method,args}); return method==='get_automation_catalog' ? catalog : {id:1,enabled:false};}};
-Object.assign(builder.state,{catalog,model:'jakh.document',company:'1',name:'Boolean rule',updateField:'flag',actionKind:'custom_field'});
+Object.assign(builder.state,{catalog,model:'jakh.document',company:'1',name:'Boolean rule',actions:[{kind:'set',field:'flag',value:''}]});
 for(const input of ['', ' ', 'yes', '0', 'not false']) {
-    calls=[]; builder.state.value=input; builder.state.name='Keep my draft';
+    calls=[]; builder.state.actions[0].value=input; builder.state.name='Keep my draft';
     await builder.save();
     assert.equal(calls.length,0,'Invalid input must not call the save RPC.');
     assert.equal(builder.state.name,'Keep my draft');
@@ -45,16 +47,16 @@ for(const input of ['', ' ', 'yes', '0', 'not false']) {
     assert.equal(builder.state.busy,false);
 }
 for(const [input,expected] of [['TRUE',true],[' false ',false]]) {
-    calls=[]; builder.state.value=input; builder.state.name='Valid boolean';
+    calls=[]; builder.state.actions[0].value=input; builder.state.name='Valid boolean';
     await builder.save();
     assert.equal(calls[0].method,'save_rule');
-    assert.equal(calls[0].args[3].value,expected);
-    assert.equal(typeof calls[0].args[3].value,'boolean');
+    assert.equal(calls[0].args[3].actions[0].value,expected);
+    assert.equal(typeof calls[0].args[3].actions[0].value,'boolean');
 }
-calls=[]; Object.assign(builder.state,{actionKind:'activity',value:'',name:'To-do',summary:'Review it'});
+calls=[]; Object.assign(builder.state,{actions:[{kind:'todo',to:{type:'owner'},summary:'Review it',note:'',days:0}],name:'To-do'});
 await builder.save();
 assert.equal(calls[0].method,'save_rule','An activity must not validate an unused stale custom-field input.');
-assert.equal(calls[0].args[3].action,'activity');
+assert.equal(calls[0].args[3].actions[0].kind,'todo');
 // Custom screens in Report Builder and Automation Builder: grouped apart, titled by x_name, and
 // a rule is offered only to an owner who can change the screen's records.
 const screenCatalog = {models:[catalog.models[0],{model:'x_jakh_s4',label:'Site visitors',screen:true,can_act:false,

@@ -2002,3 +2002,1314 @@ msgstr "إنشاء تقرير قائمة أو Excel على أي نموذج يم�
 #: model:jakh.report.catalogue,audience:jakh_designer.report_z04
 msgid "Administrators"
 msgstr "المسؤولون"
+
+# R44 Automation Builder and Report Builder (18 November 2026)
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "%(count)s records are already due: at most 50 are acted on when a rule goes live. Turn off \"Also act on records already due\" or narrow the conditions."
+msgstr "%(count)s سجلاً مستحقة بالفعل: يُتعامل مع 50 سجلاً كحد أقصى عند تفعيل القاعدة. أوقف خيار \"تنفيذ الإجراء أيضاً على السجلات المستحقة بالفعل\" أو ضيّق الشروط."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "%(type)s in %(company)s, with your own access."
+msgstr "%(type)s في %(company)s، وفق صلاحياتك."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "%s records acted on"
+msgstr "نُفّذت الإجراءات على %s سجلات"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "%s updated"
+msgstr "تم تحديث %s"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "(nobody named: the owner)"
+msgstr "(لا يوجد شخص محدد: مالك القاعدة)"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid ". Nothing was changed and nobody was notified."
+msgstr ". لم يتغير شيء ولم يُبلَّغ أحد."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "1. When"
+msgstr "1. متى"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "2. Only if"
+msgstr "2. فقط إذا"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "3. Then"
+msgstr "3. عندها"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "A condition uses a field that is unavailable to your role."
+msgstr "يستخدم أحد الشروط حقلاً غير متاح لصلاحياتك."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "A date on it is due"
+msgstr "حلّ تاريخ فيه"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "A message to followers: %s"
+msgstr "رسالة إلى المتابعين: %s"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "A person named on the record"
+msgstr "شخص محدد في السجل"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "A record action was blocked by native permissions or workflow controls."
+msgstr "مُنع إجراء على سجل بسبب الصلاحيات أو ضوابط سير العمل."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "A record is created"
+msgstr "إنشاء سجل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "A record is saved"
+msgstr "حفظ سجل"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "A rule on an approval decision cannot submit the record again."
+msgstr "لا يمكن لقاعدة مرتبطة بقرار اعتماد أن ترسل السجل للاعتماد مرة أخرى."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "A rule refuses a save with one message."
+msgstr "ترفض القاعدة الحفظ برسالة واحدة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "A task \"%(name)s\" in %(project)s."
+msgstr "مهمة \"%(name)s\" في %(project)s."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "A to-do \"%(summary)s\" for %(people)s, due %(date)s."
+msgstr "مهمة متابعة \"%(summary)s\" لـ %(people)s، مستحقة في %(date)s."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Add an action"
+msgstr "إضافة إجراء"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Add between one and five actions."
+msgstr "أضف من إجراء واحد إلى خمسة إجراءات."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Add condition"
+msgstr "إضافة شرط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "All conditions"
+msgstr "كل الشروط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "All filters must match. Linked records are chosen by name."
+msgstr "يجب أن تنطبق كل عوامل التصفية. تُختار السجلات المرتبطة بالاسم."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Already waiting for approval"
+msgstr "بانتظار الاعتماد بالفعل"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Already waiting for approval: nothing to submit."
+msgstr "بانتظار الاعتماد بالفعل: لا شيء للإرسال."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Also act on records already due when it goes live (at most 50)"
+msgstr "تنفيذ الإجراء أيضاً على السجلات المستحقة بالفعل عند التفعيل (50 كحد أقصى)"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation__failure_code__action
+msgid "An action was refused by permissions or workflow controls."
+msgstr "رُفض إجراء بسبب الصلاحيات أو ضوابط سير العمل."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "An email from the template \"%s\"."
+msgstr "بريد إلكتروني من القالب \"%s\"."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "An internal note: %s"
+msgstr "ملاحظة داخلية: %s"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Any change"
+msgstr "أي تغيير"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Any condition"
+msgstr "أي شرط"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__event__approval
+msgid "Approval decided"
+msgstr "صدر قرار الاعتماد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Ascending"
+msgstr "تصاعدي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Assign a to-do"
+msgstr "إسناد مهمة متابعة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "At least … days ago"
+msgstr "قبل … يوماً على الأقل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/automation_history.xml:0
+msgid "Automation history"
+msgstr "سجل الأتمتة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Back to draft"
+msgstr "إعادة إلى مسودة"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__status__baseline
+msgid "Baseline"
+msgstr "خط الأساس"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__status__blocked
+msgid "Blocked"
+msgstr "مُنع"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Change"
+msgstr "تعديل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Change the rule"
+msgstr "تعديل القاعدة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose a person named on the record."
+msgstr "اختر شخصاً محدداً في السجل."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Choose a person."
+msgstr "اختر شخصاً."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose a record the rule can read."
+msgstr "اختر سجلاً يمكن للقاعدة قراءته."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose a record."
+msgstr "اختر سجلاً."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose a rule you own in one of your companies."
+msgstr "اختر قاعدة تملكها في إحدى شركاتك."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Choose an action"
+msgstr "اختر إجراءً"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose an available designation."
+msgstr "اختر مسمى وظيفياً متاحاً."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose approved or rejected."
+msgstr "اختر معتمد أو مرفوض."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Choose at most 12 columns."
+msgstr "اختر 12 عموداً كحد أقصى."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose one of the record’s statuses."
+msgstr "اختر إحدى حالات السجل."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose one of the reviewed email templates of this record type."
+msgstr "اختر أحد قوالب البريد المراجَعة لهذا النوع من السجلات."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Choose one of your companies."
+msgstr "اختر إحدى شركاتك."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Choose the designations to share with."
+msgstr "اختر المسميات الوظيفية للمشاركة معها."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Choose the linked record of the filter."
+msgstr "اختر السجل المرتبط لعامل التصفية."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Choose the linked record."
+msgstr "اختر السجل المرتبط."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose whether all or any conditions must match."
+msgstr "اختر ما إذا كان يجب أن تنطبق كل الشروط أو أي منها."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Choose who receives the to-do."
+msgstr "اختر من يتلقى مهمة المتابعة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Condition operator"
+msgstr "معامل الشرط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Create a task in its project"
+msgstr "إنشاء مهمة في مشروعه"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__event__create
+msgid "Created"
+msgstr "أُنشئ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Creation date"
+msgstr "تاريخ الإنشاء"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__event__date
+msgid "Date due"
+msgstr "حلّ التاريخ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Days after the date (negative: before)"
+msgstr "أيام بعد التاريخ (بالسالب: قبله)"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Decision"
+msgstr "القرار"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Descending"
+msgstr "تنازلي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Designation"
+msgstr "المسمى الوظيفي"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__details
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Direction"
+msgstr "الاتجاه"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__status__done
+msgid "Done"
+msgstr "تم"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation__stage__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Draft: being written. Testing: runs only on your own saves. Live: runs for everyone. Paused: stopped, with its history kept. Pausing also stops its schedule."
+msgstr "مسودة: قيد الكتابة. اختبار: تعمل فقط عند حفظك أنت. مفعّلة: تعمل للجميع. موقوفة: متوقفة مع الاحتفاظ بسجلها. الإيقاف يوقف جدولتها أيضاً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Dry run on one record"
+msgstr "تجربة على سجل واحد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Dry run:"
+msgstr "تجربة:"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Due in days"
+msgstr "الاستحقاق بعد (أيام)"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Each report uses one company of yours (with the records every company shares) and your current record and field permissions. Preview shows up to 200 records; Excel, CSV and print show up to 1,000 and are recorded in the audit trail. This builder does not aggregate financial statements or approve transactions."
+msgstr "يستخدم كل تقرير إحدى شركاتك (مع السجلات المشتركة بين كل الشركات) وصلاحياتك الحالية على السجلات والحقول. تعرض المعاينة حتى 200 سجل؛ ويعرض Excel وCSV والطباعة حتى 1,000 سجل وتُسجَّل في سجل التدقيق. لا يجمّع هذا المنشئ القوائم المالية ولا يعتمد المعاملات."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Email \"%s\" not sent: outgoing email is off"
+msgstr "لم يُرسل البريد \"%s\": البريد الصادر متوقف"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Email \"%s\" sent"
+msgstr "أُرسل البريد \"%s\""
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Enter a deadline of 0 to 365 days."
+msgstr "أدخل موعداً نهائياً من 0 إلى 365 يوماً."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Enter a message of 1 to 200 characters."
+msgstr "أدخل رسالة من 1 إلى 200 حرف."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Enter a note of 1 to 1,000 characters."
+msgstr "أدخل ملاحظة من 1 إلى 1,000 حرف."
+
+#. module: jakh_designer
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Enter a number of days from 0 to 3650."
+msgstr "أدخل عدد أيام من 0 إلى 3650."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Enter a number."
+msgstr "أدخل رقماً."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Enter a to-do note of at most 500 characters."
+msgstr "أدخل ملاحظة مهمة متابعة لا تتجاوز 500 حرف."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Enter a valid date."
+msgstr "أدخل تاريخاً صحيحاً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Enter a value."
+msgstr "أدخل قيمة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Enter days before or after the date, at most 365."
+msgstr "أدخل الأيام قبل التاريخ أو بعده، 365 يوماً كحد أقصى."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__event
+msgid "Event"
+msgstr "الحدث"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__failure_at
+msgid "Failure At"
+msgstr "وقت الإخفاق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Field"
+msgstr "الحقل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Find a column"
+msgstr "ابحث عن عمود"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Find a person"
+msgstr "ابحث عن شخص"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Find a record"
+msgstr "ابحث عن سجل"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Followers notified"
+msgstr "أُبلغ المتابعون"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "For"
+msgstr "لـ"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Internal note posted"
+msgstr "نُشرت ملاحظة داخلية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Is"
+msgstr "يساوي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Is empty"
+msgstr "فارغ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Is filled in"
+msgstr "مُعبأ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Is not"
+msgstr "لا يساوي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "It is approved or rejected"
+msgstr "اعتماده أو رفضه"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Its date is not due yet."
+msgstr "لم يحن تاريخه بعد."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Its status changes"
+msgstr "تغيّر حالته"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Linked records are filtered by equals, does not equal or contains."
+msgstr "تُصفّى السجلات المرتبطة بـ يساوي أو لا يساوي أو يحتوي."
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation__stage__live
+msgid "Live"
+msgstr "مفعّلة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Match"
+msgstr "التطابق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Me (the rule owner)"
+msgstr "أنا (مالك القاعدة)"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Message"
+msgstr "الرسالة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation__failure_code__population
+msgid "More than 1,000 records match the rule; narrow its conditions."
+msgstr "أكثر من 1,000 سجل يطابق القاعدة؛ ضيّق شروطها."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "No task: no project"
+msgstr "لا مهمة: لا يوجد مشروع"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "No task: the record has no project."
+msgstr "لا مهمة: السجل بلا مشروع."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Nobody is named on the record: it goes to the rule owner."
+msgstr "لا يوجد شخص محدد في السجل: تُسند إلى مالك القاعدة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Note (optional)"
+msgstr "ملاحظة (اختياري)"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Note posted (outgoing email is off: followers were not emailed)"
+msgstr "نُشرت ملاحظة (البريد الصادر متوقف: لم يُرسل بريد إلى المتابعين)"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Nothing yet."
+msgstr "لا شيء بعد."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Notify the followers (otherwise an internal note)"
+msgstr "إبلاغ المتابعين (وإلا فملاحظة داخلية)"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Only when one of these fields changes (none chosen: any save):"
+msgstr "فقط عند تغيّر أحد هذه الحقول (دون اختيار: أي حفظ):"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Outgoing email is off on the demonstration database: it is not sent."
+msgstr "البريد الصادر متوقف في قاعدة البيانات التجريبية: لا يُرسل."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Outgoing email is off on the demonstration database: it is posted as a note."
+msgstr "البريد الصادر متوقف في قاعدة البيانات التجريبية: تُنشر كملاحظة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Outgoing email is off on the demonstration database: rules never send email or notify followers by email here."
+msgstr "البريد الصادر متوقف في قاعدة البيانات التجريبية: لا ترسل القواعد هنا بريداً ولا تبلغ المتابعين بالبريد."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Pause"
+msgstr "إيقاف مؤقت"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Pause a Live rule before changing it."
+msgstr "أوقف القاعدة المفعّلة مؤقتاً قبل تعديلها."
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation__stage__paused
+msgid "Paused"
+msgstr "موقوفة"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__failure_code
+msgid "Paused because"
+msgstr "سبب الإيقاف"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Paused:"
+msgstr "موقوفة:"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "People of these designations find the report under Reports, \"Shared with you\", and run it with their own access: each sees only what their rights allow."
+msgstr "يجد أصحاب هذه المسميات الوظيفية التقرير ضمن التقارير، \"مُشارك معك\"، ويشغّلونه بصلاحياتهم: يرى كل منهم ما تسمح به صلاحياته فقط."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Person"
+msgstr "الشخص"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Post a note or notify followers"
+msgstr "نشر ملاحظة أو إبلاغ المتابعين"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Preview"
+msgstr "معاينة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Put live"
+msgstr "تفعيل"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Record"
+msgstr "السجل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Record number"
+msgstr "رقم السجل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Refuse the save with a message"
+msgstr "رفض الحفظ برسالة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Refuse the save with: %s"
+msgstr "رفض الحفظ مع: %s"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__reason__access
+msgid "Refused by permissions"
+msgstr "رُفض بسبب الصلاحيات"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__reason__workflow
+msgid "Refused by the record’s own controls"
+msgstr "رُفض بسبب ضوابط السجل نفسه"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Rejected"
+msgstr "مرفوض"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Relative days apply only to date columns."
+msgstr "تنطبق الأيام النسبية على أعمدة التاريخ فقط."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Restricted"
+msgstr "مقيّد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Reviewed template"
+msgstr "قالب مراجَع"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Rule saved as a draft. Test it on one record, then put it live."
+msgstr "حُفظت القاعدة كمسودة. جرّبها على سجل واحد ثم فعّلها."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Rules run as their owner, with the owner's own rights, in one company (and on records every company shares). A new rule starts as a draft. In Testing it runs only when you save a record yourself, and a dry run on one record shows what it would do without changing anything. Live rules run for everyone; date rules are checked about every five minutes. A rule that fails is paused with the reason. Rules never post, pay, approve, change accounting or approval fields, run code or change security. Limits: 25 live rules per administrator and 1,000 matching records per date rule."
+msgstr "تعمل القواعد باسم مالكها وبصلاحياته، في شركة واحدة (وعلى السجلات المشتركة بين كل الشركات). تبدأ القاعدة الجديدة كمسودة. في الاختبار تعمل فقط عندما تحفظ سجلاً بنفسك، وتُظهر التجربة على سجل واحد ما ستفعله دون تغيير أي شيء. تعمل القواعد المفعّلة للجميع؛ وتُفحص قواعد التواريخ كل خمس دقائق تقريباً. تُوقف القاعدة التي تفشل مع ذكر السبب. لا تقوم القواعد أبداً بالترحيل أو الدفع أو الاعتماد أو تغيير الحقول المحاسبية أو حقول الاعتماد أو تشغيل أكواد أو تغيير الأمان. الحدود: 25 قاعدة مفعّلة لكل مسؤول و1,000 سجل مطابق لكل قاعدة تاريخ."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Run log"
+msgstr "سجل التشغيل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Save as draft"
+msgstr "حفظ كمسودة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Save the changes to export or print."
+msgstr "احفظ التغييرات للتصدير أو الطباعة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__event__save
+msgid "Saved"
+msgstr "حُفظ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Select up to 12 columns. Use the arrows to set their order. Number and amount columns are totalled, amounts per currency."
+msgstr "اختر حتى 12 عموداً. استخدم الأسهم لترتيبها. تُجمع أعمدة الأرقام والمبالغ، والمبالغ لكل عملة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Send an email from a template"
+msgstr "إرسال بريد من قالب"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Set %(field)s to %(value)s."
+msgstr "تعيين %(field)s إلى %(value)s."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Set a field"
+msgstr "تعيين حقل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Share with designations"
+msgstr "المشاركة مع المسميات الوظيفية"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Shared report"
+msgstr "تقرير مُشارك"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_report__share_preset_ids
+msgid "Shared with designations"
+msgstr "مُشارك مع المسميات الوظيفية"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "Shared with you"
+msgstr "مُشارك معك"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Show a warning"
+msgstr "عرض تحذير"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Show records"
+msgstr "عرض السجلات"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Show the person saving: %s"
+msgstr "يُعرض على من يحفظ: %s"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Sort by"
+msgstr "الترتيب حسب"
+
+#. module: jakh_designer
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation__stage
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Start a new rule instead"
+msgstr "بدء قاعدة جديدة بدلاً من ذلك"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Start testing"
+msgstr "بدء الاختبار"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+#: model:ir.model.fields,field_description:jakh_designer.field_jakh_designer_automation_receipt__actor_id
+msgid "Started by"
+msgstr "بدأها"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__event__status
+msgid "Status changed"
+msgstr "تغيّرت الحالة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Submit it for approval"
+msgstr "إرساله للاعتماد"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Submit it into its approval route (people still decide it)."
+msgstr "إرساله إلى مسار اعتماده (يبقى القرار للأشخاص)."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Submits the record into its JAKH approval route, as you would with its Submit button. People still decide every step."
+msgstr "يرسل السجل إلى مسار اعتماده في JAKH كما لو ضغطت زر الإرسال. يبقى القرار في كل خطوة للأشخاص."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Submitted for approval"
+msgstr "أُرسل للاعتماد"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Subtotal"
+msgstr "المجموع الفرعي"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Task \"%s\" created"
+msgstr "أُنشئت المهمة \"%s\""
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Task name"
+msgstr "اسم المهمة"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation__stage__testing
+msgid "Testing"
+msgstr "اختبار"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "The people of a designation"
+msgstr "أصحاب مسمى وظيفي"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__reason__missing
+msgid "The record no longer exists"
+msgstr "لم يعد السجل موجوداً"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation__failure_code__checks
+msgid "The rule no longer passes its checks; rule paused."
+msgstr "لم تعد القاعدة تجتاز فحوصها؛ أُوقفت القاعدة مؤقتاً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "The rule would act:"
+msgstr "ستنفذ القاعدة:"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "The rule would not act on this record now. If it did:"
+msgstr "لن تنفذ القاعدة على هذا السجل الآن. لو نفذت:"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation__failure_code__owner_archived
+msgid "The rule's owner is archived."
+msgstr "حساب مالك القاعدة مؤرشف."
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation__failure_code__owner_rights
+msgid "The rule's owner no longer has Settings access."
+msgstr "لم يعد لدى مالك القاعدة صلاحية الإعدادات."
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation__failure_code__owner_company
+msgid "The rule's owner no longer has the rule's company."
+msgstr "لم تعد شركة القاعدة ضمن شركات مالكها."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "This record belongs to another company: the rule would not act on it."
+msgstr "ينتمي هذا السجل إلى شركة أخرى: لن تنفذ القاعدة عليه."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "This record type has no history to post on."
+msgstr "لا يملك هذا النوع من السجلات سجلاً للنشر عليه."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "This record type has no project to add a task to."
+msgstr "لا يملك هذا النوع من السجلات مشروعاً لإضافة مهمة إليه."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "This record type has no status to watch."
+msgstr "لا يملك هذا النوع من السجلات حالة لمراقبتها."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "This record type is not approved through JAKH approval routes."
+msgstr "لا يُعتمد هذا النوع من السجلات عبر مسارات اعتماد JAKH."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/reporting.py:0
+msgid "This report is not shared with your designation."
+msgstr "هذا التقرير غير مُشارك مع مسماك الوظيفي."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Time"
+msgstr "الوقت"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "To status"
+msgstr "إلى الحالة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "To-do \"%(summary)s\" for %(people)s"
+msgstr "مهمة متابعة \"%(summary)s\" لـ %(people)s"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Totals cover the records shown."
+msgstr "تشمل الإجماليات السجلات المعروضة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Type to find a person"
+msgstr "اكتب للبحث عن شخص"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Type to find a record"
+msgstr "اكتب للبحث عن سجل"
+
+#. module: jakh_designer
+#: model:ir.model.fields.selection,name:jakh_designer.selection__jakh_designer_automation_receipt__status__unchanged
+msgid "Unchanged"
+msgstr "دون تغيير"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Unsupported condition."
+msgstr "شرط غير مدعوم."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Use at most eight conditions."
+msgstr "استخدم ثمانية شروط كحد أقصى."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Value"
+msgstr "القيمة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "Warnings and refusals apply when someone creates or saves a record."
+msgstr "تنطبق التحذيرات وحالات الرفض عند إنشاء سجل أو حفظه."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "What it did"
+msgstr "ما نفذته"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "What the record's own form and list show, with linked records by name."
+msgstr "ما يعرضه نموذج السجل وقائمته، مع السجلات المرتبطة بأسمائها."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "When a date is due"
+msgstr "عند حلول تاريخ"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "When a record is created"
+msgstr "عند إنشاء سجل"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "When a record is saved"
+msgstr "عند حفظ سجل"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "When it is approved or rejected"
+msgstr "عند اعتماده أو رفضه"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "When its status changes"
+msgstr "عند تغيّر حالته"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "When something happens on a record, check conditions, then act: to-dos, notes, emails, fields, warnings, tasks or an approval submission."
+msgstr "عند حدوث شيء على سجل، تحقق من الشروط ثم نفّذ: مهام متابعة، ملاحظات، بريد، حقول، تحذيرات، مهام أو إرسال للاعتماد."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.js:0
+msgid "Within the next … days"
+msgstr "خلال الأيام … القادمة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Your rights would refuse this."
+msgstr "سترفض صلاحياتك ذلك."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "contains"
+msgstr "يحتوي على"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "does not equal"
+msgstr "لا يساوي"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "equals"
+msgstr "يساوي"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "has a value"
+msgstr "له قيمة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "has no value"
+msgstr "بلا قيمة"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "is at least … days ago"
+msgstr "قبل … يوماً على الأقل"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/automation.py:0
+msgid "is within the next … days"
+msgstr "خلال الأيام … القادمة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "· Shared with your designation. You see only the records and fields your own access allows."
+msgstr "· مُشارك مع مسماك الوظيفي. ترى فقط السجلات والحقول التي تسمح بها صلاحياتك."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "· linked"
+msgstr "· مرتبط"
