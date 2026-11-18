@@ -4,7 +4,8 @@ import vm from 'node:vm';
 const root = new URL('../addons/jakh_designer/static/src/', import.meta.url);
 const helpers = fs.readFileSync(new URL('layout.js', root), 'utf8');
 const context = vm.createContext({Component:class {},proxy:value=>value,useProps:()=>({}),
-    standardActionServiceProps:{},onWillStart(){},registry:{category:()=>({add(){}})},_t:value=>value});
+    standardActionServiceProps:{},onWillStart(){},onMounted(){},registry:{category:()=>({add(){}})},_t:value=>value,
+    View:class {},ConfirmationDialog:class {},useSetupAction(){}});
 vm.runInContext(helpers.replaceAll('export function', 'function') + '\nglobalThis.api={moveWithin,moveField,parseBooleanInput};', context);
 const {moveWithin, moveField, parseBooleanInput} = context.api;
 const fields = [{id:'one'}, {id:'two'}, {id:'three'}];
@@ -178,4 +179,141 @@ assert.equal(screenCalls[1].args[2], true);
 const screensXml = fs.readFileSync(new URL('screens.xml', root),'utf8');
 assert.ok(!screensXml.includes('t-raw') && screensXml.includes('Can add and change records') && screensXml.includes('Design its form'));
 assert.ok(xml.includes('Custom screens') && designerSource.includes('jakh_designer_model'), 'Form Designer lists screens and opens one directly.');
+// ------------------------------------------------------------------ R44 (18 November 2026)
+const r44 = {count: 0};
+const check = (value, message) => { assert.ok(value, message); r44.count += 1; };
+const same = (actual, expected, message) => { assert.deepEqual(JSON.parse(JSON.stringify(actual)), expected, message); r44.count += 1; };
+// Section placement: the Studio tabs, inside an original tab or after an original field.
+same([context.placementKey(undefined), context.placementKey({page:'other_info'}), context.placementKey({after:'partner_id'})],
+     ['studio', 'page:other_info', 'after:partner_id']);
+same([context.placementFromKey('studio'), context.placementFromKey('page:other_info'), context.placementFromKey('after:partner_id'), context.placementFromKey('page:')],
+     [null, {page:'other_info'}, {after:'partner_id'}, null]);
+// Original fields: an entry that changes nothing is dropped; hiding and roles exclude each other; no Arabic without English.
+const originals = {tabs:[]};
+check(context.setOriginal(originals, 'note', 'label', 'Site note'), 'renaming changes the layout');
+context.setOriginal(originals, 'note', 'label_ar', 'ملاحظة الموقع');
+same(originals.existing, [{name:'note', label:'Site note', label_ar:'ملاحظة الموقع'}]);
+context.setOriginal(originals, 'note', 'label', '');
+check(!originals.existing, 'clearing the English label clears the entry and its Arabic');
+context.setOriginal(originals, 'origin', 'roles', ['quality']);
+context.setOriginal(originals, 'origin', 'hide', true);
+same(originals.existing, [{name:'origin', hide:true}], 'hiding replaces roles');
+context.setOriginal(originals, 'origin', 'roles', ['manager']);
+same(originals.existing, [{name:'origin', roles:['manager']}], 'roles replace hiding');
+check(!context.setOriginal(originals, 'origin', 'roles', ['manager']), 'the same roles change nothing');
+// Default values are typed; an unsuitable entry means no default.
+const choiceField = {type:'selection', options:[{value:'low'}, {value:'high'}]};
+same([context.defaultFor({type:'boolean'}, 'false'), context.defaultFor({type:'integer'}, '12'), context.defaultFor({type:'integer'}, '1.5'),
+      context.defaultFor({type:'float'}, '2.25'), context.defaultFor(choiceField, 'high'), context.defaultFor(choiceField, 'medium'),
+      context.defaultFor({type:'char'}, 'North gate'), context.defaultFor({type:'char'}, '   '), context.defaultFor({type:'date'}, '2026-01-01')]
+     .map(value => value === undefined ? 'no default' : value),
+     [false, 12, 'no default', 2.25, 'high', 'no default', 'North gate', 'no default', 'no default']);
+same(context.cleanLayout({schema:1, tabs:[], existing:[]}), {schema:1, tabs:[]});
+same([context.nextStageValue([]), context.nextStageValue([{value:'status_2'}, {value:'done'}])], ['status_1', 'status_3']);
+// Form Designer: unsaved changes ask before leaving; restore never runs over edits; required-on-existing needs a tick.
+const r44form = new context.FormDesigner();
+let dialogs = [];
+r44form.dialog = {add:(Component, props, options)=>{dialogs.push({props, options});}};
+r44form.state.dirty = false;
+check((await r44form.confirmLeave()) === true && dialogs.length === 0, 'nothing to lose: leave at once');
+r44form.state.dirty = true;
+const leaving = r44form.confirmLeave();
+dialogs[0].props.cancel();
+check((await leaving) === false, 'Stay keeps the page');
+const leaving2 = r44form.confirmLeave();
+dialogs[1].props.confirm();
+check((await leaving2) === true, 'Leave without saving leaves');
+Object.assign(r44form.state, {busy:false, dirty:false, scope:true, design:{id:9, version:4, draft_pending:true, warnings:[{field:'f', label:'Permit', records:3}],
+    layout:{schema:1, tabs:[]}, registered_fields:{}, history:[]}});
+check(!r44form.canRestore, 'a saved, unpublished draft needs the replace tick');
+r44form.state.confirmReplace = true;
+check(r44form.canRestore);
+r44form.state.dirty = true;
+check(!r44form.canRestore, 'never over unsaved edits');
+r44form.state.dirty = false;
+check(!r44form.canPublish, 'fields newly required on existing records need the tick');
+r44form.state.confirmExisting = true;
+check(r44form.canPublish);
+let r44calls = [];
+r44form.orm = {call:async(model, method, args)=>{r44calls.push({method, args}); return method === 'records_action' ? 42 : {...r44form.state.design, version:5};}};
+r44form.action = {doAction:async(action)=>{r44calls.push({method:'doAction', args:[action]});}};
+await r44form.publish();
+same([r44calls[0].method, r44calls[0].args], ['publish_design', [9, 4, true, true]]);
+check(!r44form.state.scope && !r44form.state.confirmReplace, 'after an answer the scope and replace ticks are asked again');
+Object.assign(r44form.state, {scope:true, confirmReplace:true});
+await r44form.revert(3);
+same([r44calls[1].method, r44calls[1].args.slice(2)], ['revert_design', [3, true, true]]);
+r44form.state.design = {id:9, model:'x_jakh_s4', version:5, layout:{schema:1, tabs:[]}, registered_fields:{}, history:[]};
+await r44form.openRecords();
+same(r44calls.slice(2).map(call=>[call.method, call.args]), [['records_action', [9]], ['doAction', [42]]], 'a screen opens through its own action (bug 4)');
+// File fields; lists and filters only on business forms; amounts financial-only where the currency is.
+Object.assign(r44form.state, {catalog:{models:[{model:'jakh.estimate', amounts:true, amounts_financial_only:true, lists:true},
+    {model:'x_jakh_s4', screen:true, lists:false}], link_targets:[]}});
+const r44section = {id:'s', label:'S', fields:[]};
+r44form.state.design = {id:9, model:'jakh.estimate', version:5, layout:{schema:1, tabs:[{id:'t', label:'T', sections:[r44section]}]}, registered_fields:{}};
+r44form.addField('monetary', r44section); r44form.addField('binary', r44section);
+same(r44section.fields.map(field=>[field.type, field.visibility]), [['monetary', 'financial'], ['binary', 'internal']]);
+check(r44form.canList(r44section.fields[0]) && !r44form.canList(r44section.fields[1]) && !r44form.canSearch(r44section.fields[1]));
+r44form.state.design.model = 'x_jakh_s4';
+check(!r44form.canList(r44section.fields[0]) && !r44form.canSearch(r44section.fields[0]), 'a screen chooses columns in Screen Builder');
+r44form.setDefault(r44section.fields[0], '1500');
+same(r44section.fields[0].default, 1500);
+r44form.setText(r44section.fields[0], 'label_ar', '  ');
+check(!('label_ar' in r44section.fields[0]), 'an empty Arabic label is left out');
+// Screen Builder: statuses, numbers and calendar; Open records uses the screen's own action (bug 4).
+const r44screens = new context.ScreenBuilder();
+const r44def = {schema:1, label:'Toolbox talks', title_label:'Topic', menu:'custom', readers:['everyone'], editors:['everyone'], columns:[]};
+Object.assign(r44screens.state, {catalog:{screens:[], menus:[], groups:[], max_columns:8},
+    screen:{id:6, name:'Toolbox talks', version:1, published:true, action_id:77, published_stages:['planned'],
+            fields:[{id:'talk_date', label:'Talk date', type:'date'}, {id:'crew', label:'Crew', type:'integer'}], definition:r44def, history:[]}});
+r44def.stages = [{value:'planned', label:'Planned'}];
+r44screens.addStage(); r44screens.addStage();
+same(r44def.stages.map(stage=>stage.value), ['planned', 'status_2', 'status_3']);
+r44screens.removeStage(r44def.stages[0]);
+same(r44def.stages.length, 3, 'a published status is never removed');
+r44screens.moveStage(r44def.stages[2], -1);
+same(r44def.stages.map(stage=>stage.value), ['planned', 'status_3', 'status_2']);
+r44screens.removeStage(r44def.stages[1]); r44screens.removeStage(r44def.stages[1]);
+same(r44def.stages.map(stage=>stage.value), ['planned']);
+r44screens.setNumbering(true); r44screens.setPrefix('tbt-');
+same(r44def.numbering, {prefix:'TBT-'});
+same(r44screens.dateFields.map(field=>field.id), ['talk_date']);
+r44screens.setCalendar('talk_date'); r44screens.setCalendar('');
+check(!('calendar' in r44def));
+let r44actions = [];
+r44screens.action = {doAction:(action)=>{r44actions.push(action);}};
+r44screens.openRecords();
+same(r44actions, [77]);
+// "Customise this form in Studio": the gear menu waits for the model list (risk: missing on the first form).
+const entrySource = fs.readFileSync(new URL('studio_entry.js', root),'utf8');
+vm.runInContext(entrySource.replace(/^import .*;\n/gm,'').replace(/^\/\*\* @odoo-module \*\*\/\n/,'').replaceAll('export const','const').replaceAll('export class','class').replaceAll('export async function','async function')
+    .replace(/registry\.category\("cogMenu"\)[\s\S]*$/, '') + '\nglobalThis.studioEntryDisplayed=studioEntryDisplayed;',
+    Object.assign(context, {user:{isSystem:true}, DropdownItem:class {}, useService(){}, STATIC_ACTIONS_GROUP_NUMBER:1}));
+let release;
+const studio = {forms:new Set(), reports:new Set(), ready:new Promise(resolve=>{release = resolve;})};
+const shown = context.studioEntryDisplayed(studio, {config:{actionType:'ir.actions.act_window', viewType:'form'}, searchModel:{resModel:'jakh.estimate'}}, true);
+studio.forms.add('jakh.estimate'); release();
+check((await shown) === true, 'the shortcut shows once the list has arrived');
+check((await context.studioEntryDisplayed(studio, {config:{actionType:'ir.actions.act_window', viewType:'form'}, searchModel:{resModel:'res.users'}}, true)) === false);
+check((await context.studioEntryDisplayed(studio, {config:{actionType:'ir.actions.act_window', viewType:'form'}, searchModel:{resModel:'jakh.estimate'}}, false)) === false,
+      'administrators only');
+// Bug 5: the web client's own expression reader reads an Arabic condition with its marks (when the engine source is present).
+const engine = process.env.JAKH_NATIVE_SOURCE;
+if (engine) {
+    const tokenizer = fs.readFileSync(new URL(`file://${engine}/odoo/addons/web/static/src/core/py_js/py_tokenizer.js`), 'utf8');
+    const py = vm.createContext({});
+    vm.runInContext(tokenizer.replace(/^import .*;\n/gm,'').replace(/^export /gm,'') + '\nglobalThis.tokenize=tokenize;', py);
+    const text = 'عاجل‏‍';
+    const fixed = py.tokenize(`x_jakh_d1_note == '${text}'`).find(token => token.type === 1);
+    check(fixed.value === text, 'R44 literal keeps the right-to-left mark and the joiner');
+    const escaped = py.tokenize(`x_jakh_d1_note == 'عاجل\\u200f\\u200d'`).find(token => token.type === 1);
+    check(escaped.value !== text, 'the old repr() literal never matched in the web client');
+} else {
+    console.log('Designer frontend: JAKH_NATIVE_SOURCE is not set; the web expression reader check did not run.');
+}
+const homeXml = fs.readFileSync(new URL('studio_home.xml', root),'utf8');
+check(homeXml.includes('jakh-scroll-root o_action') && homeXml.includes('JAKH · Studio') && !homeXml.includes('t-raw'));
+check(xml.includes('JAKH · Studio') && screensXml.includes('JAKH · Studio') && !xml.includes('JAKH · Administration'));
+check(xml.includes('revision.operation_label') && !xml.includes('t-out="revision.operation"'), 'history shows labels, not codes (bug 7)');
+console.log(`Designer frontend R44: ${r44.count} assertions passed (placement, original fields, typed defaults, leave warning, restore and publish guards, screen action, files, statuses, numbers, calendar, Studio shortcut, Arabic condition literals, landing page).`);
 console.log('Designer frontend: 110 assertions passed (layout moves, strict Boolean parsing, invalid-input RPC prevention, typed values, activity isolation, dropdown/link/amount fields, show/require conditions, Screen Builder access and columns, custom screens in reports and automations).');

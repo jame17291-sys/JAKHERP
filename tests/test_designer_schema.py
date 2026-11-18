@@ -41,7 +41,8 @@ class TestDesignerSchema(unittest.TestCase):
             with self.subTest(key=key), self.assertRaises(ValueError):
                 schema.validate_layout(value)
         # A dropdown without choices or a link without a target is incomplete; the rest are unsupported.
-        for field_type in ['many2one', 'binary', 'html', 'selection', 'python', 'one2many', 'many2many']:
+        # (Files, 'binary', are supported since R44: see test_r44_files_defaults_lists_and_filters.)
+        for field_type in ['many2one', 'html', 'selection', 'python', 'one2many', 'many2many']:
             value = layout(); value['tabs'][0]['sections'][0]['fields'][0]['type'] = field_type
             with self.subTest(field_type=field_type), self.assertRaises(ValueError):
                 schema.validate_layout(value)
@@ -212,5 +213,202 @@ class TestDesignerSchema(unittest.TestCase):
         self.assertEqual(form.findall('.//button'), [])
         with self.assertRaises(ValueError):
             schema.screen_arches(3, screen)   # no columns before its form has published fields
+
+
+
+    # ------------------------------------------------------------------ R44
+
+    def test_r44_arabic_text_conditions_are_written_without_escapes(self):
+        """Bug 5: repr() wrote a right-to-left mark or a zero-width joiner as \\u200f, which the web
+        client's expression reader decodes only in u'' strings, so the condition never matched."""
+        value = self.conditional()
+        text = 'نعم\u200f\u200dتم'
+        value['tabs'][0]['sections'][0]['fields'][3]['show_if'] = {'field': 'field_reason', 'operator': '=', 'value': text}
+        expression = ET.fromstring(schema.inherited_arch(9, value)).find(".//field[@name='x_jakh_d9_field_owner']").get('invisible')
+        self.assertEqual(expression, "not (x_jakh_d9_field_reason == '%s')" % text)
+        self.assertNotIn('\\', expression)
+        self.assertEqual(schema.literal(text), "'%s'" % text)
+        self.assertEqual(schema.literal(3), '3')
+        self.assertEqual(schema.literal(True), 'True')
+        for bad in ("it's", 'a\\b', '\ud800', 'line\nbreak'):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                schema.literal(bad)
+
+    def test_r44_fields_shown_only_when_each_other_is_filled_in_are_refused(self):
+        """Bug 6: two fields could hide each other forever."""
+        value = self.conditional()
+        fields = value['tabs'][0]['sections'][0]['fields']
+        fields[0]['show_if'] = {'field': 'field_owner', 'operator': 'set'}      # risk <- owner <- reason <- risk
+        fields[1]['show_if'] = {'field': 'field_risk', 'operator': '=', 'value': 'high'}
+        with self.assertRaises(ValueError) as caught:
+            schema.validate_layout(value)
+        self.assertIn('would ever show', str(caught.exception))
+        two = self.conditional()
+        two['tabs'][0]['sections'][0]['fields'][0]['show_if'] = {'field': 'field_reason', 'operator': 'set'}
+        with self.assertRaises(ValueError):
+            schema.validate_layout(two)
+        # A chain is fine, and so is a required-when cycle (one of them must be filled in).
+        chain = self.conditional()
+        chain['tabs'][0]['sections'][0]['fields'][0]['require_if'] = {'field': 'field_reason', 'operator': 'set'}
+        self.assertTrue(schema.validate_layout(chain))
+        self.assertEqual(schema.show_cycle({'a': {'show_if': {'field': 'b'}}, 'b': {'show_if': {'field': 'c'}}, 'c': {}}), [])
+
+    def test_r44_arabic_labels_help_and_terms(self):
+        value = layout()
+        value['tabs'][0]['label_ar'] = 'تفاصيل'
+        value['tabs'][0]['sections'][0]['label_ar'] = 'الموقع'
+        field = value['tabs'][0]['sections'][0]['fields'][0]
+        field.update(label_ar='مرجع الموقع', help='Where the work happens', help_ar='مكان العمل')
+        value['tabs'][0]['sections'][0]['fields'].append({'id': 'field_risk', 'label': 'Risk', 'type': 'selection', 'visibility': 'internal',
+            'options': [{'value': 'low', 'label': 'Low', 'label_ar': 'منخفض'}, {'value': 'high', 'label': 'High', 'label_ar': ''}]})
+        cleaned = schema.validate_layout(value)
+        self.assertEqual(cleaned['tabs'][0]['sections'][0]['fields'][2]['options'][1], {'value': 'high', 'label': 'High'},
+                         'an empty Arabic label is left out')
+        self.assertEqual(schema.arch_terms(value), {'تفاصيل & details': 'تفاصيل', 'Site': 'الموقع', 'Site <reference>': 'مرجع الموقع'})
+        for key, bad in (('label_ar', 'x' * 101), ('help', 'x' * 301), ('help_ar', '\x00'), ('colour', 'red')):
+            broken = layout(); broken['tabs'][0]['sections'][0]['fields'][0][key] = bad
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                schema.validate_layout(broken)
+
+    def test_r44_files_defaults_lists_and_filters(self):
+        value = layout()
+        fields = value['tabs'][0]['sections'][0]['fields']
+        fields[0].update(default='North gate', in_list=True, in_search=True)
+        fields[1].update(default=12.5, in_list=True)
+        fields += [{'id': 'field_file', 'label': 'Permit scan', 'type': 'binary', 'visibility': 'internal'},
+                   {'id': 'field_done', 'label': 'Done', 'type': 'boolean', 'visibility': 'internal', 'default': True, 'in_search': True},
+                   {'id': 'field_due', 'label': 'Due', 'type': 'date', 'visibility': 'internal', 'in_search': True}]
+        self.assertEqual(schema.validate_layout(value), value)
+        form = ET.fromstring(schema.inherited_arch(4, value))
+        file_node = form.find(".//field[@name='x_jakh_d4_field_file']")
+        self.assertEqual(file_node.get('filename'), 'x_jakh_d4_field_file_fname')
+        self.assertEqual(form.find(".//field[@name='x_jakh_d4_field_file_fname']").get('invisible'), 'True')
+        listing = ET.fromstring(schema.list_arch(4, value))
+        self.assertEqual(listing[0].get('expr'), '/list')
+        self.assertEqual([(node.get('name'), node.get('optional'), node.get('groups')) for node in listing.iter('field')],
+                         [('x_jakh_d4_field_site', 'show', 'base.group_user'), ('x_jakh_d4_field_cost', 'show', 'jakh_core.group_financial')])
+        search = ET.fromstring(schema.search_arch(4, value))
+        self.assertEqual([node.get('name') for node in search.iter('field')], ['x_jakh_d4_field_site'])
+        filters = {node.get('name'): node for node in search.iter('filter')}
+        self.assertEqual(filters['jakh_x_jakh_d4_field_done'].get('domain'), "[('x_jakh_d4_field_done', '=', True)]")
+        self.assertEqual(filters['jakh_x_jakh_d4_field_due'].get('date'), 'x_jakh_d4_field_due')
+        self.assertIsNone(schema.list_arch(4, layout()))
+        bad = [({'type': 'binary', 'in_list': True}, 'file column'), ({'type': 'binary', 'in_search': True}, 'file filter'),
+               ({'type': 'text', 'in_list': True}, 'long text column'), ({'type': 'date', 'default': '2026-01-01'}, 'date default'),
+               ({'type': 'binary', 'default': 'x'}, 'file default'), ({'type': 'integer', 'default': 1.5}, 'decimal in whole number'),
+               ({'type': 'char', 'in_list': 'yes'}, 'flag not boolean')]
+        for change, why in bad:
+            broken = layout(); broken['tabs'][0]['sections'][0]['fields'][0].update(change)
+            with self.subTest(why=why), self.assertRaises(ValueError):
+                schema.validate_layout(broken)
+        conditional = self.conditional()
+        conditional['tabs'][0]['sections'][0]['fields'][3]['show_if'] = {'field': 'field_file', 'operator': 'set'}
+        conditional['tabs'][0]['sections'][0]['fields'].append({'id': 'field_file', 'label': 'File', 'type': 'binary', 'visibility': 'internal'})
+        with self.assertRaises(ValueError):
+            schema.validate_layout(conditional)   # a file is never a condition
+        choice = layout()
+        choice['tabs'][0]['sections'][0]['fields'][0] = {'id': 'field_risk', 'label': 'Risk', 'type': 'selection', 'visibility': 'internal',
+            'options': [{'value': 'low', 'label': 'Low'}], 'default': 'medium'}
+        with self.assertRaises(ValueError):
+            schema.validate_layout(choice)
+
+    def test_r44_sections_placed_in_original_tabs_or_after_original_fields(self):
+        value = layout()
+        value['tabs'][0]['sections'][0]['place'] = {'after': 'partner_id'}
+        value['tabs'][0]['sections'].append({'id': 'section_extra', 'label': 'Extra', 'fields': [
+            {'id': 'field_extra', 'label': 'Extra', 'type': 'char', 'visibility': 'internal'}], 'place': {'page': 'other_info'}})
+        value['tabs'].append({'id': 'tab_more', 'label': 'More', 'sections': [{'id': 'section_more', 'label': 'More', 'fields': [
+            {'id': 'field_more', 'label': 'More', 'type': 'char', 'visibility': 'internal'}]}]})
+        tree = ET.fromstring(schema.inherited_arch(5, value))
+        targets = [(node.get('expr'), node.get('position')) for node in tree.findall('./xpath')]
+        self.assertEqual(targets, [('/form/sheet', 'inside'), ("//field[@name='partner_id'][not(ancestor::field)]", 'after'),
+                                   ("//page[@name='other_info']", 'inside')])
+        notebook_pages = tree.findall('./xpath/notebook/page')
+        self.assertEqual([page.get('string') for page in notebook_pages], ['More'], 'only unplaced sections fill Studio tabs')
+        after = tree.findall('./xpath')[1]
+        self.assertEqual([node.get('name') for node in after], ['x_jakh_d5_field_site', 'x_jakh_d5_field_cost'])
+        for place in ({'after': "x'] | //button[@name='"}, {'page': 'Other Info'}, {'before': 'name'}, {'page': 'a', 'after': 'b'}, 'name'):
+            broken = layout(); broken['tabs'][0]['sections'][0]['place'] = place
+            with self.subTest(place=place), self.assertRaises(ValueError):
+                schema.validate_layout(broken)
+
+    def test_r44_original_fields_renamed_hidden_or_limited_to_roles(self):
+        value = layout()
+        value['existing'] = [{'name': 'client_order_ref', 'label': 'Client reference', 'label_ar': 'مرجع العميل'},
+                             {'name': 'note', 'hide': True}, {'name': 'origin', 'roles': ['quality', 'manager']}]
+        cleaned = schema.validate_layout(value)
+        self.assertEqual(cleaned['existing'][2]['roles'], ['manager', 'quality'], 'roles keep the reviewed order')
+        tree = ET.fromstring(schema.inherited_arch(6, value))
+        attributes = {node.get('expr'): {item.get('name'): item.text for item in node} for node in tree.findall('./xpath')
+                      if node.get('position') == 'attributes'}
+        self.assertEqual(attributes["//field[@name='client_order_ref'][not(ancestor::field)]"], {'string': 'Client reference'})
+        self.assertEqual(attributes["//field[@name='note'][not(ancestor::field)]"], {'invisible': 'True'})
+        self.assertEqual(attributes["//field[@name='origin'][not(ancestor::field)]"],
+                         {'groups': 'jakh_core.group_manager,jakh_core.group_quality,base.group_system'})
+        self.assertEqual(schema.arch_terms(value)['Client reference'], 'مرجع العميل')
+        for existing in ([{'name': 'note'}], [{'name': 'note', 'hide': True, 'roles': ['quality']}], [{'name': 'note', 'roles': ['everyone']}],
+                         [{'name': 'note', 'roles': ['base.group_system']}], [{'name': 'note', 'label_ar': 'ملاحظة'}],
+                         [{'name': 'Note', 'hide': True}], [{'name': 'note', 'hide': True}, {'name': 'note', 'hide': True}],
+                         [{'name': 'note', 'hide': 'yes'}], [{'name': 'note', 'required': '0'}]):
+            broken = layout(); broken['existing'] = existing
+            with self.subTest(existing=existing), self.assertRaises(ValueError):
+                schema.validate_layout(broken)
+
+    def test_r44_preview_shows_unpublished_fields_as_placeholders(self):
+        value = self.conditional()
+        tree = ET.fromstring(schema.inherited_arch(9, value, published={'field_risk'}))
+        self.assertEqual([node.get('name') for node in tree.iter('field')], ['x_jakh_d9_field_risk'])
+        self.assertEqual(len(tree.findall('.//div')), 5)
+        self.assertNotIn('invisible', tree.find('.//field').attrib)
+
+    def test_r44_links_are_limited_to_the_record_company(self):
+        value = layout()
+        value['tabs'][0]['sections'][0]['fields'] = [
+            {'id': 'field_partner', 'label': 'Consultant', 'type': 'many2one', 'visibility': 'internal', 'target': 'res.partner'},
+            {'id': 'field_user', 'label': 'Engineer', 'type': 'many2one', 'visibility': 'internal', 'target': 'res.users'}]
+        tree = ET.fromstring(schema.inherited_arch(3, value, 'company_id', ('res.partner', 'project.project')))
+        nodes = {node.get('name'): node for node in tree.iter('field')}
+        self.assertEqual(nodes['x_jakh_d3_field_partner'].get('domain'), "[('company_id', 'in', [company_id, False])]")
+        self.assertIsNone(nodes['x_jakh_d3_field_user'].get('domain'))
+        self.assertIsNone(ET.fromstring(schema.inherited_arch(3, value)).find('.//field').get('domain'))
+
+    def test_r44_screen_statuses_numbers_cards_calendar_and_search(self):
+        screen = {'schema': 1, 'label': 'Toolbox talks', 'label_ar': 'محادثات السلامة', 'title_label': 'Topic', 'menu': 'custom',
+                  'readers': ['everyone'], 'editors': ['everyone'], 'columns': ['field_date', 'field_crew'],
+                  'stages': [{'value': 'planned', 'label': 'Planned', 'label_ar': 'مخطط'}, {'value': 'done', 'label': 'Done'}],
+                  'numbering': {'prefix': 'TBT-'}, 'calendar': 'field_date'}
+        registered = {'field_date': {'type': 'date', 'visibility': 'internal', 'label': 'Talk date'},
+                      'field_crew': {'type': 'integer', 'visibility': 'internal', 'label': 'Crew'},
+                      'field_signed': {'type': 'boolean', 'visibility': 'internal', 'label': 'Signed'},
+                      'field_sheet': {'type': 'binary', 'visibility': 'internal', 'label': 'Sheet'}}
+        arches = schema.screen_arches(8, screen, 2, registered, 'مؤرشف')
+        self.assertEqual(sorted(arches), ['calendar', 'form', 'kanban', 'list', 'search'])
+        form = ET.fromstring(arches['form'])
+        self.assertEqual(form.find('./header/field').attrib, {'name': 'x_stage', 'widget': 'statusbar', 'options': "{'clickable': '1'}"})
+        self.assertEqual(form.find('.//field[@name="x_number"]').get('readonly'), 'True')
+        self.assertTrue(form.findall('./sheet'))
+        listing = ET.fromstring(arches['list'])
+        self.assertEqual([node.get('name') for node in listing.iter('field')],
+                         ['x_number', 'x_name', 'x_jakh_d2_field_date', 'x_jakh_d2_field_crew', 'x_stage', 'x_company_id'])
+        search = ET.fromstring(arches['search'])
+        self.assertEqual([node.get('name') for node in search.iter('field')], ['x_name', 'x_number', 'x_jakh_d2_field_crew', 'x_stage'])
+        self.assertEqual({node.get('name') for node in search.iter('filter')},
+                         {'jakh_x_jakh_d2_field_date', 'jakh_x_jakh_d2_field_signed', 'archived', 'group_stage'})
+        kanban = ET.fromstring(arches['kanban'])
+        self.assertEqual(kanban.get('default_group_by'), 'x_stage')
+        self.assertEqual([node.get('name') for node in kanban.iter('field')], ['x_number', 'x_name', 'x_jakh_d2_field_date', 'x_jakh_d2_field_crew'])
+        self.assertEqual(ET.fromstring(arches['calendar']).get('date_start'), 'x_jakh_d2_field_date')
+        plain = dict(screen, columns=[]); [plain.pop(key) for key in ('stages', 'numbering', 'calendar')]
+        arches = schema.screen_arches(8, plain, 2, registered)
+        self.assertNotIn('calendar', arches)
+        self.assertIsNone(ET.fromstring(arches['form']).find('./header'))
+        self.assertIsNone(ET.fromstring(arches['kanban']).get('default_group_by'))
+        for change in ({'stages': [{'value': 'a', 'label': 'A'}, {'value': 'a', 'label': 'B'}]},
+                       {'stages': [{'value': 'Done', 'label': 'Done'}]}, {'stages': [{'value': 's%d' % n, 'label': 'S'} for n in range(13)]},
+                       {'numbering': {'prefix': 'tbt-'}}, {'numbering': {'prefix': 'TOO-LONG-PREFIX'}}, {'numbering': {'prefix': 'A', 'padding': 9}},
+                       {'calendar': 'field_crew'}, {'calendar': 'field_missing'}, {'label_ar': 'x' * 101}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                schema.validate_screen(dict(screen, **change), list(registered), ['field_date'])
+
 
 if __name__ == '__main__': unittest.main()

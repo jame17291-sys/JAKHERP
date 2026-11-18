@@ -16,6 +16,7 @@
         'jakh_designer/static/src/screens.js',
         'jakh_designer/static/src/screens.xml',
         'jakh_designer/static/src/designer.scss', 'jakh_designer/static/src/studio_entry.js', 'jakh_designer/static/src/studio_entry.xml',
+        'jakh_designer/static/src/studio_home.js', 'jakh_designer/static/src/studio_home.xml',
     ]},
     'application': False,
     'installable': True,

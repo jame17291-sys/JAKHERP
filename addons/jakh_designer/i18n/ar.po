@@ -1555,7 +1555,9 @@ msgstr "تحتاج حقول المبالغ إلى نموذج له عملته ا�
 
 #. module: jakh_designer
 #. odoo-javascript
+#. odoo-python
 #: code:addons/jakh_designer/static/src/designer.js:0
+#: code:addons/jakh_designer/models/screens.py:0
 msgid "Status"
 msgstr "الحالة"
 
@@ -1971,8 +1973,10 @@ msgid "Rules act with your own rights, and you can only read this custom screen.
 msgstr "تعمل القواعد بصلاحياتك أنت، ولا يمكنك سوى قراءة هذه الشاشة المخصصة. في منشئ الشاشات، اسمح لأحد أدوارك بإضافة سجلاتها وتغييرها."
 
 #. module: jakh_designer
+#. odoo-javascript
 #: model:ir.ui.menu,name:jakh_designer.menu_area_studio
 #: model:ir.actions.client,name:jakh_designer.action_area_studio
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
 msgid "Studio"
 msgstr "الاستوديو"
 
@@ -2002,3 +2006,694 @@ msgstr "إنشاء تقرير قائمة أو Excel على أي نموذج يم�
 #: model:jakh.report.catalogue,audience:jakh_designer.report_z04
 msgid "Administrators"
 msgstr "المسؤولون"
+
+# R44 Studio (18 November 2026)
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "%(fields)s will be required on %(count)s existing records that have it empty: people must fill it in before they can save those records or use their buttons. Confirm this before publishing."
+msgstr "سيصبح %(fields)s إلزامياً في %(count)s من السجلات الحالية التي يخلو فيها: يجب على المستخدمين تعبئته قبل أن يتمكنوا من حفظ تلك السجلات أو استخدام أزرارها. أكّد ذلك قبل النشر."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "%s (file name)"
+msgstr "%s (اسم الملف)"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/screens.py:0
+msgid "Active"
+msgstr "نشط"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Field “%s” of this form cannot be renamed or hidden here."
+msgstr "لا يمكن إعادة تسمية الحقل “%s” في هذا النموذج أو إخفاؤه هنا."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/screens.py:0
+msgid "Number"
+msgstr "الرقم"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "On a custom screen, choose list columns in Screen Builder; every field of a screen can be searched there."
+msgstr "في الشاشة المخصصة، اختر أعمدة القائمة في منشئ الشاشات؛ ويمكن البحث في كل حقول الشاشة هناك."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "On this form the currency is shown only to the financial data role, so an amount must be financial-only too."
+msgstr "في هذا النموذج تظهر العملة لصلاحية البيانات المالية فقط، لذا يجب أن يكون المبلغ للبيانات المالية فقط أيضاً."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Original form restored"
+msgstr "استُعيد النموذج الأصلي"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/screens.py:0
+msgid "Published statuses keep their records: rename or move “%s”, but do not remove it."
+msgstr "تحتفظ الحالات المنشورة بسجلاتها: أعد تسمية “%s” أو انقلها، لكن لا تحذفها."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Section “%s” is placed next to a tab or field this form does not offer."
+msgstr "القسم “%s” موضوع بجانب علامة تبويب أو حقل لا يوفره هذا النموذج."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Version published"
+msgstr "نُشر الإصدار"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Version restored"
+msgstr "استُعيد الإصدار"
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "Your saved draft has changes that are not published. Restoring version %s replaces that draft; confirm to continue."
+msgstr "تحتوي مسودتك المحفوظة على تغييرات غير منشورة. استعادة الإصدار %s تستبدل تلك المسودة؛ أكّد للمتابعة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "“%s” already has its own access, so it cannot be limited to roles here."
+msgstr "للحقل “%s” صلاحيات خاصة به، لذا لا يمكن قصره على أدوار هنا."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/models/designer.py:0
+msgid "“%s” is needed by this form’s business rules: it can be renamed but never hidden."
+msgstr "يحتاج هذا النموذج إلى “%s” في قواعد أعماله: يمكن إعادة تسميته لكن لا يمكن إخفاؤه أبداً."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "These fields are shown only when each other is filled in, so none of them would ever show: %s. Remove one of their \"Show: only when\" conditions."
+msgstr "لا تظهر هذه الحقول إلا عند تعبئة بعضها بعضاً، لذا لن يظهر أي منها أبداً: %s. احذف أحد شروط «الإظهار: فقط عندما» فيها."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Lists and search filters are yes or no."
+msgstr "القوائم وعوامل تصفية البحث قيمتها نعم أو لا."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Files are never list columns or filters, and long text is not a list column."
+msgstr "لا تكون الملفات أعمدة في القوائم ولا عوامل تصفية أبداً، ولا يكون النص الطويل عموداً في القائمة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Only text, numbers, checkboxes and dropdowns take a default value."
+msgstr "لا تقبل القيمة الافتراضية إلا النصوص والأرقام ومربعات الاختيار والقوائم المنسدلة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "The default value does not suit that field."
+msgstr "القيمة الافتراضية لا تناسب هذا الحقل."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Rename or hide at most 40 original fields."
+msgstr "أعد تسمية 40 حقلاً أصلياً كحد أقصى أو أخفها."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Choose each original field once."
+msgstr "اختر كل حقل أصلي مرة واحدة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Give an original field its English label before its Arabic one."
+msgstr "أعطِ الحقل الأصلي تسميته الإنجليزية قبل تسميته العربية."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Hide is yes or no."
+msgstr "الإخفاء قيمته نعم أو لا."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Choose the roles from the list, each once."
+msgstr "اختر الأدوار من القائمة، كل دور مرة واحدة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "A hidden field is not shown to anyone; choose roles or hide it."
+msgstr "الحقل المخفي لا يظهر لأحد؛ اختر أدواراً أو أخفه."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Rename, hide or limit each original field you list."
+msgstr "أعد تسمية كل حقل أصلي تدرجه أو أخفه أو اقصره على أدوار."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Place a section inside an original tab or after an original field."
+msgstr "ضع القسم داخل علامة تبويب أصلية أو بعد حقل أصلي."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "A screen has up to 12 statuses."
+msgstr "للشاشة 12 حالة كحد أقصى."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Every status needs a unique, valid value."
+msgstr "تحتاج كل حالة إلى قيمة فريدة وصالحة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "A number prefix is 1 to 10 capital letters, digits, \"/\" or \"-\", such as TBT-."
+msgstr "بادئة الرقم من 1 إلى 10 أحرف كبيرة أو أرقام أو «/» أو «-»، مثل TBT-."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "A calendar uses a published date field of this screen's form."
+msgstr "يستخدم التقويم حقل تاريخ منشوراً في نموذج هذه الشاشة."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Invalid original field."
+msgstr "حقل أصلي غير صالح."
+
+#. module: jakh_designer
+#. odoo-python
+#: code:addons/jakh_designer/schema.py:0
+msgid "Invalid original tab."
+msgstr "علامة تبويب أصلية غير صالحة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "A business control of this form: it can be renamed, never hidden."
+msgstr "عنصر تحكم في أعمال هذا النموذج: يمكن إعادة تسميته ولا يمكن إخفاؤه أبداً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "A published date field of its form shows the records on a calendar."
+msgstr "يعرض حقل تاريخ منشور في نموذجها السجلات على تقويم."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.js:0
+msgid "Add fields to a business form: in its own tabs, inside an original tab or next to an original field, with conditions, help and defaults; rename or hide original fields a business rule does not need."
+msgstr "أضف حقولاً إلى نموذج أعمال: في علامات تبويب خاصة بها، أو داخل علامة تبويب أصلية، أو بجانب حقل أصلي، مع شروط ونص مساعدة وقيم افتراضية؛ وأعد تسمية الحقول الأصلية التي لا تحتاجها قواعد الأعمال أو أخفها."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Add status"
+msgstr "إضافة حالة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Add to search filters"
+msgstr "إضافة إلى عوامل تصفية البحث"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "After an original field"
+msgstr "بعد حقل أصلي"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Arabic choice label"
+msgstr "التسمية العربية للخيار"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Arabic field label"
+msgstr "التسمية العربية للحقل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Arabic help text"
+msgstr "نص المساعدة بالعربية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Arabic label"
+msgstr "التسمية العربية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Arabic record title label"
+msgstr "التسمية العربية لعنوان السجل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Arabic screen name"
+msgstr "اسم الشاشة بالعربية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Arabic section label"
+msgstr "التسمية العربية للقسم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Arabic status name"
+msgstr "اسم الحالة بالعربية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Arabic tab label"
+msgstr "التسمية العربية لعلامة التبويب"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Blank preview"
+msgstr "معاينة فارغة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Calendar date"
+msgstr "تاريخ التقويم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Capital letters, digits, \"/\" or \"-\": for example TBT- gives TBT-0001."
+msgstr "أحرف كبيرة أو أرقام أو «/» أو «-»: مثلاً TBT- تعطي TBT-0001."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "Change a draft: nothing live changes yet."
+msgstr "عدّل مسودة: لا يتغير شيء في النظام الفعلي بعد."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.js:0
+msgid "Choose columns and filters over the records you may read, then preview, export to Excel or print."
+msgstr "اختر الأعمدة وعوامل التصفية على السجلات التي يحق لك قراءتها، ثم عاينها أو صدّرها إلى Excel أو اطبعها."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "Confirm the scope and publish; every publication is kept in its history and can be restored."
+msgstr "أكّد النطاق وانشر؛ يُحفظ كل نشر في سجله ويمكن استعادته."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Default value"
+msgstr "القيمة الافتراضية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Existing records have these fields empty. Once required, people must fill them in before they can save those records or use their buttons:"
+msgstr "هذه الحقول فارغة في سجلات حالية. بعد جعلها إلزامية، يجب على المستخدمين تعبئتها قبل أن يتمكنوا من حفظ تلك السجلات أو استخدام أزرارها:"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "File"
+msgstr "ملف"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Help text"
+msgstr "نص المساعدة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Hide it"
+msgstr "إخفاؤه"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "How changes go live"
+msgstr "كيف تصبح التغييرات فعّالة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "I understand that these existing records must be completed."
+msgstr "أدرك أنه يجب استكمال هذه السجلات الحالية."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "In this tab of the Studio area"
+msgstr "في علامة التبويب هذه من منطقة الاستوديو"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Inside an original tab"
+msgstr "داخل علامة تبويب أصلية"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+#: code:addons/jakh_designer/static/src/screens.xml:0
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "JAKH · Studio"
+msgstr "JAKH · الاستوديو"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Layouts apply across this customer database, including all its companies. Record permissions, company rules, required fields, approvals and accounting controls stay in force. New fields go in their own tabs, inside an original tab or after an original field; original fields can be renamed, and hidden when no business rule needs them."
+msgstr "تنطبق التخطيطات على قاعدة بيانات هذا العميل بأكملها، بما في ذلك كل شركاتها. تبقى صلاحيات السجلات وقواعد الشركات والحقول الإلزامية والموافقات والضوابط المحاسبية سارية. تُضاف الحقول الجديدة في علامات تبويب خاصة بها، أو داخل علامة تبويب أصلية، أو بعد حقل أصلي؛ ويمكن إعادة تسمية الحقول الأصلية، وإخفاؤها حين لا تحتاجها أي قاعدة أعمال."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+#: code:addons/jakh_designer/static/src/screens.js:0
+msgid "Leave without saving"
+msgstr "المغادرة دون حفظ"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Lists, cards and searches: the record title, then the columns chosen here (the first three also on each card). Every published field can be searched."
+msgstr "القوائم والبطاقات والبحث: عنوان السجل، ثم الأعمدة المختارة هنا (وتظهر الثلاثة الأولى أيضاً على كل بطاقة). يمكن البحث في كل حقل منشور."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.js:0
+msgid "Make a new kind of record, such as toolbox talks or site visitors, with its own menu, list, cards, statuses, numbers and access."
+msgstr "أنشئ نوعاً جديداً من السجلات، مثل محادثات السلامة أو زوار الموقع، بقائمته وقوائمه وبطاقاته وحالاته وأرقامه وصلاحياته الخاصة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Move status earlier"
+msgstr "نقل الحالة إلى موضع سابق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Move status later"
+msgstr "نقل الحالة إلى موضع لاحق"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "New label"
+msgstr "التسمية الجديدة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.js:0
+msgid "New status"
+msgstr "حالة جديدة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "No calendar"
+msgstr "بدون تقويم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "None"
+msgstr "لا شيء"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Number new records automatically"
+msgstr "ترقيم السجلات الجديدة تلقائياً"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Number prefix"
+msgstr "بادئة الرقم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Numbers and calendar"
+msgstr "الأرقام والتقويم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Only optional fields are created. Published field types, access groups, dropdown values and links cannot be changed; labels, help and defaults can. Removing a field from a layout retains its stored values."
+msgstr "تُنشأ الحقول الاختيارية فقط. لا يمكن تغيير أنواع الحقول المنشورة ومجموعات الوصول وقيم القوائم المنسدلة والروابط؛ أما التسميات والمساعدة والقيم الافتراضية فيمكن تغييرها. إزالة حقل من التخطيط تحتفظ بقيمه المخزنة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Only records of the form's company or shared ones"
+msgstr "سجلات شركة النموذج أو السجلات المشتركة فقط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "Open"
+msgstr "فتح"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Optional steps such as Planned, Done and Closed: a status bar on the form, a badge in the list and one kanban column each. Editors move a record by clicking its status. A published status can be renamed or moved, never removed."
+msgstr "خطوات اختيارية مثل مخطط ومنجز ومغلق: شريط حالة في النموذج، وشارة في القائمة، وعمود لكل منها في عرض البطاقات. ينقل المحررون السجل بالنقر على حالته. يمكن إعادة تسمية الحالة المنشورة أو نقلها، لكن لا يمكن حذفها أبداً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Original fields of this form"
+msgstr "الحقول الأصلية لهذا النموذج"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Original fields, buttons and workflow remain. Sections placed in an original tab or after an original field appear there; the others appear in these tabs."
+msgstr "تبقى الحقول الأصلية والأزرار وسير العمل كما هي. تظهر الأقسام الموضوعة في علامة تبويب أصلية أو بعد حقل أصلي هناك؛ وتظهر الأقسام الأخرى في علامات التبويب هذه."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Other parts of this form depend on it: it can be renamed, never hidden."
+msgstr "تعتمد عليه أجزاء أخرى من هذا النموذج: يمكن إعادة تسميته ولا يمكن إخفاؤه أبداً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Place this section"
+msgstr "مكان هذا القسم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Preview"
+msgstr "معاينة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "Preview it, on a real record for forms."
+msgstr "عاينها، وعلى سجل حقيقي في حالة النماذج."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Preview of the saved draft on a real record, shown only to you. It is read-only: buttons and the chatter are left out and nothing is saved. New fields show where they will appear once published."
+msgstr "معاينة المسودة المحفوظة على سجل حقيقي، تظهر لك وحدك. وهي للقراءة فقط: تُستبعد الأزرار وسجل المراسلات ولا يُحفظ أي شيء. تظهر الحقول الجديدة في المكان الذي ستظهر فيه بعد النشر."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Preview with a record"
+msgstr "معاينة على سجل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Record"
+msgstr "السجل"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Remove status"
+msgstr "إزالة الحالة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Rename an original field in English and Arabic, hide it, or show it only to some roles. Fields the form requires, its business controls and fields other parts of the form depend on can be renamed but never hidden."
+msgstr "أعد تسمية حقل أصلي بالإنجليزية والعربية، أو أخفه، أو اعرضه لبعض الأدوار فقط. الحقول التي يشترطها النموذج وعناصر التحكم في أعماله والحقول التي تعتمد عليها أجزاء أخرى منه يمكن إعادة تسميتها لكن لا يمكن إخفاؤها أبداً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Replace my saved draft when I restore a version."
+msgstr "استبدل مسودتي المحفوظة عند استعادة إصدار."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "Required by this form: it can be renamed, never hidden."
+msgstr "يشترطه هذا النموذج: يمكن إعادة تسميته ولا يمكن إخفاؤه أبداً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Save the draft before publishing or restoring."
+msgstr "احفظ المسودة قبل النشر أو الاستعادة."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.js:0
+msgid "Schedule your own to-dos or fill in a custom field when a record is created, changed or due."
+msgstr "جدول مهامك أو املأ حقلاً مخصصاً عند إنشاء سجل أو تغييره أو حلول موعده."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "Shape forms, screens, reports and simple automations without code. Record permissions, company rules, approvals and accounting controls always stay in force."
+msgstr "صمّم النماذج والشاشات والتقارير والأتمتة البسيطة دون برمجة. تبقى صلاحيات السجلات وقواعد الشركات والموافقات والضوابط المحاسبية سارية دائماً."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Show in lists"
+msgstr "إظهار في القوائم"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Show it only to these roles"
+msgstr "إظهاره لهذه الأدوار فقط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Status name"
+msgstr "اسم الحالة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Statuses"
+msgstr "الحالات"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+#: code:addons/jakh_designer/static/src/screens.js:0
+msgid "Stay"
+msgstr "البقاء"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "There is no record of this form you can open yet."
+msgstr "لا يوجد بعد سجل من هذا النموذج يمكنك فتحه."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.js:0
+msgid "This design has changes that are not saved. Leave without saving them?"
+msgstr "يحتوي هذا التصميم على تغييرات غير محفوظة. هل تغادر دون حفظها؟"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "This field already has its own access, so it is not limited to roles here."
+msgstr "لهذا الحقل صلاحيات خاصة به، لذا لا يُقصر على أدوار هنا."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/screens.js:0
+msgid "This screen has changes that are not saved. Leave without saving them?"
+msgstr "تحتوي هذه الشاشة على تغييرات غير محفوظة. هل تغادر دون حفظها؟"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Your saved draft has changes that are not published. Restoring a version replaces it with that version."
+msgstr "تحتوي مسودتك المحفوظة على تغييرات غير منشورة. استعادة إصدار تستبدلها بذلك الإصدار."
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "custom fields"
+msgstr "حقول مخصصة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "published forms"
+msgstr "نماذج منشورة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "published screens"
+msgstr "شاشات منشورة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/designer.xml:0
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "records"
+msgstr "سجلات"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "rules of yours enabled"
+msgstr "من قواعدك مفعّلة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: code:addons/jakh_designer/static/src/studio_home.xml:0
+msgid "saved reports of yours"
+msgstr "من تقاريرك المحفوظة"
