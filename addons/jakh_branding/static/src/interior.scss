@@ -48,6 +48,10 @@ body.o_web_client.jakh-sidebar-enabled {
                 max-width: 100% !important;
             }
         }
+        // Every cell of a row starts on the same line (owner, 18 November 2026: "numbers are floating instead of
+        // being in a straight line"). Wrapped descriptions are top-aligned above, so figures, units, badges and the
+        // row checkbox align to their first line too, instead of floating to the middle of a tall row.
+        .o_list_table tbody > tr.o_data_row > td { vertical-align: top; }
         .o_list_table td.o_data_cell.o_list_char,
         .o_list_table td.o_data_cell.o_list_many2one,
         .o_list_table td.o_data_cell.o_list_text { min-width: 220px; }

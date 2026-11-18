@@ -25,7 +25,7 @@ body.o_web_client.jakh-sidebar-enabled {
     .o_content .o_list_renderer { background: #f4f7f8; padding: 16px 20px;
         .o_list_table { background: white; border: 1px solid #e0e8eb; border-radius: 12px; border-collapse: separate; border-spacing: 0; overflow: hidden; }
         .o_list_table thead th { background: #f6f9fa; font-size: 14px; font-weight: 600; color: #617b84; padding-block: 10px; border-bottom: 1px solid #e5edef; }
-        .o_data_row td { padding-block: 10px; border-bottom: 1px solid #eef3f4; font-size: 15px; vertical-align: middle; }
+        .o_data_row td { padding-block: 10px; border-bottom: 1px solid #eef3f4; font-size: 15px; vertical-align: top; }
         .o_data_row:hover td { background: #f4f9f6; }
         .o_data_row .o_field_monetary, .o_data_row .o_list_number { font-variant-numeric: tabular-nums; white-space: nowrap; }
         tfoot td { background: #eef6f2; color: #346e60; padding-block: 13px; font-variant-numeric: tabular-nums; }

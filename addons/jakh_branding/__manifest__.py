@@ -29,6 +29,7 @@
             'jakh_branding/static/src/backend_branding.xml',
             'jakh_branding/static/src/form_visibility_guard.js',
             'jakh_branding/static/src/frontend_cleanup.js',
+            'jakh_branding/static/src/list_alignment.js',
             'jakh_branding/static/src/frontend_cleanup.xml',
             'jakh_branding/static/src/app_icons.js',
             'jakh_branding/static/src/module_icons.js',

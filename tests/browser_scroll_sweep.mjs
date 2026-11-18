@@ -14,6 +14,10 @@
 // still sits below the viewport, or when a large box hides more than a line of content without being able to scroll (the
 // Documentation bug); at phone width also FAIL on horizontal page overflow. The sidebar and, for portal personas, their portal pages are checked the same way.
 // Writes <out>/sweep-<as>.json (every page: PASS/FAIL/ERROR, size, language, reason) and a PNG for each failure.
+// Figures in a straight line (owner, 18 November 2026: "numbers are floating instead of being in a straight line"): in every
+// table of the page, the first text line of each cell of a row starts at the same height (within 10 px), and a column whose
+// cells all hold figures shares one right edge with its header. A page that breaks either FAILs ("figures not in a straight
+// line"); --checks scroll leaves this check out.
 // Console errors (uncaught exceptions, console.error, browser error log entries) seen while a page loads and is checked are
 // recorded on that page ("console") and counted in the summary ("console_errors": pages with at least one).
 import { spawn } from 'node:child_process';
@@ -30,6 +34,7 @@ const as = opt('as', 'admin');
 const SIZES = { desktop: [1280, 800], phone: [390, 844] };
 const sizes = opt('sizes', 'desktop,phone').split(','), langs = opt('langs', 'en_US,ar_001').split(',');
 const PORT = Number(opt('port', 9450)), LIMIT = Number(opt('limit', 0)), ONLY = opt('only', '');
+const CHECKS = opt('checks', 'scroll,align').split(',');
 const VIEW_TYPES = ['list', 'kanban', 'form', 'pivot', 'graph', 'calendar', 'activity', 'gantt', 'map', 'hierarchy', 'cohort'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 mkdirSync(out, { recursive: true });
@@ -96,6 +101,47 @@ const CHECK = `(async (phone) => {
   return { ...out, result: 'PASS', reason: worst ? '' : 'empty content' };
 })`;
 
+// In-page check: every table's rows start their cells on one line; all-figure columns share one right edge with the header.
+const ALIGN = String.raw`(() => {
+  const FIGURE = /^[-−–(]?\s*(?:[A-Z]{3}|[$€£]|د\.إ\.?)?\s*[\d٠-٩][\d٠-٩.,  \s٬٫]*\s*(?:%|[A-Z]{3}|[$€£]|د\.إ\.?)?\)?$/;
+  const lines = cell => { const range = document.createRange(); range.selectNodeContents(cell);
+    return [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5); };
+  const visible = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
+  const issues = [];
+  const name = (table, index) => { const th = table.querySelectorAll('thead th')[index]; return ((th && th.innerText) || '#' + index).trim().replace(/\s+/g, ' ').slice(0, 30); };
+  for (const table of document.querySelectorAll('.o_action_manager table, .modal.show table, #wrapwrap table')) {
+    if (!visible(table) || table.closest('.o_popover, .dropdown-menu, .o-overlay-container')) continue;
+    const rows = [...table.querySelectorAll(':scope > tbody > tr')].filter(visible).slice(0, 30);
+    // 1. One line per row: the first text line of every cell with text starts at the same height.
+    for (const row of rows) {
+      const tops = [...row.children].filter(td => td.tagName === 'TD' && visible(td) && (td.innerText || '').trim())
+        .map((td, index) => ({ td, rects: lines(td) })).filter(item => item.rects.length)
+        .map(item => ({ td: item.td, top: Math.min(...item.rects.map(r => r.top)) }));
+      if (tops.length < 2) continue;
+      const highest = Math.min(...tops.map(t => t.top)), lowest = Math.max(...tops.map(t => t.top));
+      if (lowest - highest > 10) {
+        const low = tops.find(t => t.top === lowest).td, cells = [...row.children];
+        issues.push('row cells start ' + Math.round(lowest - highest) + 'px apart ("' + name(table, cells.indexOf(low)) + '": ' + (low.innerText || '').trim().slice(0, 20) + ')');
+        break;
+      }
+    }
+    // 2. A column of figures shares one right edge, with its header.
+    const width = Math.max(0, ...rows.map(r => r.children.length));
+    for (let index = 0; index < width; index++) {
+      const cells = rows.map(r => r.children[index]).filter(td => td && td.tagName === 'TD' && visible(td) && (td.innerText || '').trim());
+      if (cells.length < 2 || !cells.every(td => FIGURE.test(td.innerText.trim()))) continue;
+      const rights = cells.map(td => Math.max(...lines(td).map(r => r.right)));
+      const spread = Math.max(...rights) - Math.min(...rights);
+      const th = table.querySelectorAll('thead th')[index];
+      const header = th && (th.innerText || '').trim() ? Math.max(...lines(th).map(r => r.right)) : null;
+      if (spread > 3) issues.push('figures in "' + name(table, index) + '" do not share one right edge (' + Math.round(spread) + 'px)');
+      else if (header !== null && Math.abs(header - Math.max(...rights)) > 24 && getComputedStyle(cells[0]).direction !== 'rtl')
+        issues.push('header "' + name(table, index) + '" is not aligned with its figures');
+    }
+  }
+  return issues.slice(0, 5);
+})()`;
+
 let send, evaluate;
 async function connect() {
   for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${PORT}/json/version`); break; } catch { await sleep(250); } }
@@ -118,7 +164,7 @@ async function connect() {
       }
     }
   };
-  await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
+  await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable'); await send('Network.enable');
 }
 // Console errors since the last page check (reset by each check).
 let consoleBuffer = [];
@@ -162,6 +208,10 @@ async function check(entry) {
       await sleep(1000); await settle();   // the page navigated while being checked (a redirect): check it again once
     }
   }
+  if (CHECKS.includes('align') && entry.result === 'PASS') {
+    const issues = await evaluate(ALIGN).catch(() => []);
+    if (issues && issues.length) Object.assign(entry, { result: 'FAIL', reason: 'figures not in a straight line: ' + issues[0], align: issues });
+  }
   if (consoleBuffer.length) entry.console = consoleBuffer;
   consoleBuffer = [];
   if (!['PASS', 'SKIP'].includes(entry.result)) {
@@ -177,7 +227,15 @@ try {
   await go('/web/login');
   const auth = await rpc('/web/session/authenticate', { db: 'jakh_staging_a', login, password });
   if (!auth || auth.error) throw new Error('sign-in failed');
-  if (as !== 'admin') {
+  if (as === 'admin') {
+    // Every company of the administrator active (its own first), so lists show their records rather than one company's
+    // few: the live Administrator works in Sandstone Fit-Out LLC while the demonstration data is in the other company.
+    const info = await rpc('/web/session/get_session_info', {});
+    const companies = info.user_companies || {};
+    const current = companies.current_company;
+    const ids = [current, ...Object.keys(companies.allowed_companies || {}).map(Number).filter(id => id !== current)].filter(Boolean);
+    if (ids.length) await send('Network.setCookie', { name: 'cids', value: ids.join('-'), url: origin });
+  } else {
     const started = await rpc('/jakh/view_as/start', { code: as });
     if (!started || started.error) throw new Error('View as failed: ' + JSON.stringify(started));
   }
@@ -241,6 +299,24 @@ try {
           const url = `/web#action=${menu.actionID}&view_type=${type}`;
           await go(url); await settle();
           await check({ ...base, kind: type === 'form' ? 'form-new' : type, url });
+          // A saved record (desktop): its lines and every notebook tab, where embedded lists of figures live.
+          if (type === 'list' && size === 'desktop' && types.includes('form')) {
+            const opened = await evaluate(`(() => { const cell = document.querySelector('.o_list_table .o_data_row .o_data_cell'); if (!cell) return false; cell.click(); return true; })()`).catch(() => false);
+            if (!opened) continue;
+            await sleep(500); await settle();
+            if (!await evaluate(`!!document.querySelector('.o_form_view')`).catch(() => false)) continue;
+            await check({ ...base, kind: 'form-record', url });
+            // The first notebook's tabs, each once (the one open at first was checked with the record).
+            const first = await evaluate(`[...document.querySelectorAll('.o_form_view .o_notebook')].length ? [...document.querySelector('.o_form_view .o_notebook').querySelectorAll(':scope .nav-link')].findIndex(l => l.classList.contains('active')) : -1`).catch(() => -1);
+            const tabs = await evaluate(`document.querySelector('.o_form_view .o_notebook') ? document.querySelector('.o_form_view .o_notebook').querySelectorAll(':scope .nav-link').length : 0`).catch(() => 0);
+            for (let index = 0; index < Math.min(tabs, 9); index++) {
+              if (index === first) continue;
+              const tab = await evaluate(`(() => { const link = document.querySelector('.o_form_view .o_notebook').querySelectorAll(':scope .nav-link')[${index}]; if (!link || link.closest('.d-none')) return null; link.click(); return link.innerText.trim().slice(0, 40) || '#${index}'; })()`).catch(() => null);
+              if (!tab) continue;
+              await sleep(300); await settle();
+              await check({ ...base, kind: 'form-tab', url, tab });
+            }
+          }
         }
       }
     }
