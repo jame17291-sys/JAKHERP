@@ -4,7 +4,7 @@
 //
 //   node tests/browser_scroll_sweep.mjs --origin http://127.0.0.1:8988 --login <temporary admin> --password-file <600 file>
 //        --out <folder> [--as admin|<designation code>|portal.<persona>] [--sizes desktop,phone] [--langs en_US,ar_001]
-//        [--port 9450] [--limit N]
+//        [--port 9450] [--limit N] [--only <text in the menu path>]
 //
 // A throwaway headless Chrome (fresh profile) signs in with the temporary administrator; with --as <designation> it then
 // switches through View as (the named colleague) and back at the end. Every menu that opens a window action (each of its
@@ -27,7 +27,7 @@ const login = opt('login'), password = readFileSync(opt('password-file'), 'utf8'
 const as = opt('as', 'admin');
 const SIZES = { desktop: [1280, 800], phone: [390, 844] };
 const sizes = opt('sizes', 'desktop,phone').split(','), langs = opt('langs', 'en_US,ar_001').split(',');
-const PORT = Number(opt('port', 9450)), LIMIT = Number(opt('limit', 0));
+const PORT = Number(opt('port', 9450)), LIMIT = Number(opt('limit', 0)), ONLY = opt('only', '');
 const VIEW_TYPES = ['list', 'kanban', 'form', 'pivot', 'graph', 'calendar', 'activity', 'gantt', 'map', 'hierarchy', 'cohort'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 mkdirSync(out, { recursive: true });
@@ -94,9 +94,14 @@ async function connect() {
 const rpc = (url, params) => evaluate(`fetch(${JSON.stringify(url)}, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jsonrpc:'2.0', method:'call', params:${JSON.stringify(params || {})}})}).then(r=>r.json()).then(r=>r.error ? {error: (r.error.data && r.error.data.message) || r.error.message} : r.result)`);
 async function go(url) { await send('Page.navigate', { url: origin + url }); await sleep(700); }
 async function settle(webclient = true) {
-  for (let i = 0, quiet = 0; i < 40 && quiet < 3; i++) {
-    const busy = await evaluate(`document.readyState !== 'complete' || ${webclient ? "!document.querySelector('.o_action_manager > *, .modal.show')" : 'false'} || !!document.querySelector('.o_loading_indicator, .o_blockUI, .o_spinner')`).catch(() => true);
-    quiet = busy ? 0 : quiet + 1; await sleep(250);
+  // Settled: the page loaded, nothing is loading, and the action's own content (or the dialog) stopped changing:
+  // the same number of elements and the same scroll height three times in a row (at most about 15 s).
+  let last = '';
+  for (let i = 0, quiet = 0; i < 60 && quiet < 3; i++) {
+    const state = await evaluate(`(() => { if (document.readyState !== 'complete' || document.querySelector('.o_loading_indicator, .o_blockUI, .o_spinner')) return 'busy';
+      const root = document.querySelector('.modal.show .modal-body') || ${webclient ? "document.querySelector('.o_action_manager > *')" : "document.querySelector('#wrapwrap') || document.body"};
+      if (!root || !root.children.length) return 'busy'; return root.querySelectorAll('*').length + ':' + root.scrollHeight; })()`).catch(() => 'busy');
+    quiet = state !== 'busy' && state === last ? quiet + 1 : 0; last = state; await sleep(250);
   }
 }
 async function setLang(lang) {
@@ -159,10 +164,19 @@ try {
       for (const menu of byId.values()) {
         if (!menu.actionID || !['ir.actions.act_window', 'ir.actions.client'].includes(menu.actionModel) || seen.has(menu.actionID)) continue;
         seen.add(menu.actionID);
+        if (ONLY && !pathOf(menu).toLowerCase().includes(ONLY.toLowerCase())) continue;
         if (LIMIT && ++count > LIMIT) break;
         const base = { as, size, lang, menu: pathOf(menu), action: menu.actionID };
         if (menu.actionModel === 'ir.actions.client') {
           await go(`/web#action=${menu.actionID}`); await settle(); await check({ ...base, kind: 'client', url: `/web#action=${menu.actionID}` });
+          // A page with an article list (Documentation): the owner's failure showed only with a long article open.
+          const articles = await evaluate(`document.querySelectorAll('.jakh-doc-results > button').length`).catch(() => 0);
+          for (let index = 0; index < articles; index++) {
+            await evaluate(`document.querySelectorAll('.jakh-doc-results > button')[${index}].click()`);
+            await settle();
+            const title = await evaluate(`(document.querySelectorAll('.jakh-doc-results > button')[${index}]?.innerText || '').trim().slice(0, 60)`);
+            await check({ ...base, kind: 'client-article', url: `/web#action=${menu.actionID}`, article: title });
+          }
           continue;
         }
         const action = await rpc('/web/action/load', { action_id: menu.actionID });
