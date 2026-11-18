@@ -196,11 +196,11 @@ DASHBOARDS_TOOL = 'scripts/demo_view_as_dashboards.py'
 # View-as phase. Each has its own read-only acceptance check (deploy/release/r44_checks/<feature>.py, CHECK, ending
 # with its result in r44_<feature>) and, when it has demo data, its own demo phase (scripts/demo_r44_<feature>.py,
 # run() then the read-only verify()), so a failure names the feature.
-FEATURES = ('team', 'leave', 'delegation', 'setup', 'projects', 'studio', 'automation', 'clock', 'history', 'delete')
+FEATURES = ('team', 'leave', 'delegation', 'setup', 'projects', 'studio', 'automation', 'clock', 'history', 'settings', 'delete')
 # Project dashboards (projects) read existing records only and the admin-only delete rule (delete) needs no demo data:
 # an acceptance check each, no demo phase.
 FEATURE_TOOLS = {feature: 'scripts/demo_r44_%s.py' % feature
-                 for feature in ('team', 'leave', 'delegation', 'setup', 'studio', 'automation', 'clock', 'history')}
+                 for feature in ('team', 'leave', 'delegation', 'setup', 'studio', 'automation', 'clock', 'history', 'settings')}
 # Inherited tools R44 changes (reviewed): the seeds keep creation logs and status tracking (history) and build the
 # set-up teams from the named colleagues (setup). The live data is never reseeded; they ship because the demo phases
 # import their helpers, and every earlier phase was replayed with them unchanged. (scripts/seed_sales_demo.py also
