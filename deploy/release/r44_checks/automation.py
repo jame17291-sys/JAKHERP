@@ -88,7 +88,7 @@ assert r44auto_printed==1, 'R44 automation: HTML print is not audited'
 r44auto_arch=env['jakh.purchase.request'].with_user(r44auto_admin).get_view(env.ref('jakh_operations.request_form').id,'form')['arch']
 assert 'jakh_automation_history' in r44auto_arch, 'R44 automation: no Automation history on the requisition form'
 r44auto_rules=r44auto_Rule.sudo().search([])
-r44_automation={'module':'20.0.1.3.0','stages':r44auto_stages,'pause_reasons':len(r44auto_codes),'behaviour':r44auto_behaviour,
+r44_automation={'module':r44auto_module.latest_version,'stages':r44auto_stages,'pause_reasons':len(r44auto_codes),'behaviour':r44auto_behaviour,
                 'curated_columns':len(r44auto_offered),'linked_columns':sum(1 for r44auto_item in r44auto_catalog.values() if r44auto_item['type']=='link'),
                 'report_companies':len(r44auto_companies),'kwd_format':'#,##0.000','print_audited':True,
                 'rules':len(r44auto_rules),'live_rules':sum(1 for r44auto_row in r44auto_rules if r44auto_row._stage()=='live')}

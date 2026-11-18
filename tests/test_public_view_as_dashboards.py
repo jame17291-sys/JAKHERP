@@ -100,7 +100,9 @@ class PublicViewAsDashboards(unittest.TestCase):
             if '/data/' in path:
                 self.assertIn(path, ('addons/jakh_core/data/documentation/handbook.json', 'addons/jakh_resources/data/uae_leave_types.xml'))
         # The only upgrade step fills task stage names (project_task_type, not a protected table), never a project's label.
-        self.assertEqual([p for p in release.FILES if '/migrations/' in p], ['addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py'])
+        # Upgrade steps: the task-stage wording (core) and switching off the schedules of disabled automation rules (designer).
+        self.assertEqual(sorted(p for p in release.FILES if '/migrations/' in p),
+                         ['addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py', 'addons/jakh_designer/migrations/20.0.1.3.0/post-automation.py'])
         # New files are exactly the runtime files R43 did not have (the features' new models, views and assets).
         absent = tuple(p for p in release.FILES if subprocess.run(['git', 'cat-file', '-e', R43_SOURCE + ':' + p], cwd=ROOT,
                                                                   capture_output=True).returncode)
