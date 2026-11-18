@@ -19,70 +19,113 @@
   <record id="onboarding_form" model="ir.ui.view">
     <field name="name">jakh.project.onboarding.form</field><field name="model">jakh.project.onboarding</field>
     <field name="arch" type="xml">
-      <form string="Project set-up">
+      <!-- One card per step (R44): number, title and status pill, one line on what is needed, the step's button.
+           Statuses, buttons and access are the model's; static/src/onboarding.scss lays them out. -->
+      <form string="Project set-up" class="jakh-interior-form jakh-setup-form">
         <sheet>
           <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
-          <field name="progress" widget="progressbar"/>
-          <group>
+          <div class="jakh-setup-summary">
+            <field name="progress_summary" class="jakh-setup-count"/>
+            <field name="progress" widget="progressbar" class="jakh-setup-bar"/>
+            <div class="jakh-setup-facts">
+              <field name="start_summary" class="jakh-setup-start" invisible="step_project != 'done'"/>
+              <div class="jakh-setup-fact" invisible="not project_id"><label for="project_id"/><field name="project_id" readonly="1"/></div>
+              <div class="jakh-setup-fact" groups="base.group_multi_company"><label for="company_id"/><field name="company_id"/></div>
+            </div>
+          </div>
+          <group class="jakh-setup-start-edit" invisible="step_project == 'done'">
             <group>
               <field name="path" widget="radio" readonly="step_project == 'done'"/>
               <field name="estimate_id" invisible="path != 'tender'" readonly="step_project == 'done'" options="{'no_create': True}"/>
               <field name="new_project_name" invisible="path != 'direct' or project_id"/>
               <field name="client_id" invisible="path != 'direct' or project_id"/>
-              <field name="project_id" invisible="not project_id" readonly="1"/>
             </group>
-            <group><field name="company_id" groups="base.group_multi_company"/></group>
           </group>
-          <group string="1. Project" col="1">
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <field name="step_project" widget="badge" decoration-success="step_project == 'done'" decoration-warning="step_project == 'todo'" nolabel="1"/>
-              <field name="step_project_note" nolabel="1" class="flex-grow-1"/>
-              <button name="action_step_project" type="object" class="btn-secondary" string="Open the estimate" invisible="path != 'tender'"/>
-              <button name="action_step_project" type="object" class="btn-primary" string="Create the project" invisible="path != 'direct' or project_id"/>
-            </div>
-          </group>
-          <group string="2. BOQ" col="1">
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <field name="step_boq" widget="badge" decoration-success="step_boq == 'done'" decoration-warning="step_boq == 'todo'" nolabel="1"/>
-              <field name="step_boq_note" nolabel="1" class="flex-grow-1"/>
-              <button name="action_step_boq" type="object" class="btn-secondary" string="Open the BOQ"/>
-            </div>
-          </group>
-          <group string="3. Budget" col="1">
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <field name="step_budget" widget="badge" decoration-success="step_budget == 'done'" decoration-warning="step_budget == 'todo'" nolabel="1"/>
-              <field name="step_budget_note" nolabel="1" class="flex-grow-1"/>
-              <button name="action_step_budget" type="object" class="btn-secondary" string="Open WBS &amp; budgets" invisible="step_project != 'done'"/>
-            </div>
-          </group>
-          <group string="4. Team" col="1">
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <field name="step_team" widget="badge" decoration-success="step_team == 'done'" decoration-warning="step_team == 'todo'" nolabel="1"/>
-              <field name="step_team_note" nolabel="1" class="flex-grow-1"/>
-              <button name="action_apply_team" type="object" class="btn-primary" string="Apply team" invisible="step_project != 'done'"
-                      groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
-            </div>
-            <field name="team_line_ids" nolabel="1"><list editable="bottom"><field name="role"/><field name="user_id" options="{'no_create': True}"/></list></field>
-          </group>
-          <group string="5. Review &amp; activate" col="1">
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <field name="step_activate" widget="badge" decoration-success="step_activate == 'done'" decoration-warning="step_activate == 'todo'" nolabel="1"/>
-              <field name="step_activate_note" nolabel="1" class="flex-grow-1"/>
-              <button name="action_step_activate" type="object" class="btn-secondary" string="Open the contract" invisible="step_boq != 'done'"/>
-            </div>
-          </group>
-          <group string="6. Mobilise" col="1">
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <field name="step_mobilise" widget="badge" decoration-success="step_mobilise == 'done'" decoration-warning="step_mobilise == 'todo'"
-                     decoration-muted="step_mobilise == 'na'" nolabel="1"/>
-              <field name="step_mobilise_note" nolabel="1" class="flex-grow-1"/>
-              <button name="action_step_mobilise" type="object" class="btn-secondary" string="Open the mobilisation plan"
-                      invisible="step_project != 'done' or step_mobilise == 'na'"
-                      groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"/>
-              <button name="action_mobilisation_not_needed" type="object" string="No plan needed" invisible="step_mobilise != 'todo'"
-                      groups="jakh_core.group_manager" confirm="Record that this project needs no mobilisation plan?"/>
-            </div>
-          </group>
+          <ol class="jakh-setup-steps">
+            <li class="jakh-setup-step">
+              <div class="jakh-setup-step-main">
+                <div class="jakh-setup-step-head">
+                  <h2 class="jakh-setup-step-title">Project</h2>
+                  <field name="step_project" widget="badge" decoration-success="step_project == 'done'" decoration-warning="step_project == 'todo'"/>
+                </div>
+                <field name="step_project_note" class="jakh-setup-step-note"/>
+              </div>
+              <div class="jakh-setup-step-actions">
+                <button name="action_step_project" type="object" class="btn-secondary" string="Open the estimate" invisible="path != 'tender'"/>
+                <button name="action_step_project" type="object" class="btn-primary" string="Create the project" invisible="path != 'direct' or project_id"/>
+              </div>
+            </li>
+            <li class="jakh-setup-step">
+              <div class="jakh-setup-step-main">
+                <div class="jakh-setup-step-head">
+                  <h2 class="jakh-setup-step-title">BOQ</h2>
+                  <field name="step_boq" widget="badge" decoration-success="step_boq == 'done'" decoration-warning="step_boq == 'todo'"/>
+                </div>
+                <field name="step_boq_note" class="jakh-setup-step-note"/>
+              </div>
+              <div class="jakh-setup-step-actions">
+                <button name="action_step_boq" type="object" class="btn-secondary" string="Open the BOQ"/>
+              </div>
+            </li>
+            <li class="jakh-setup-step">
+              <div class="jakh-setup-step-main">
+                <div class="jakh-setup-step-head">
+                  <h2 class="jakh-setup-step-title">Budget</h2>
+                  <field name="step_budget" widget="badge" decoration-success="step_budget == 'done'" decoration-warning="step_budget == 'todo'"/>
+                </div>
+                <field name="step_budget_note" class="jakh-setup-step-note"/>
+              </div>
+              <div class="jakh-setup-step-actions">
+                <button name="action_step_budget" type="object" class="btn-secondary" string="Open WBS &amp; budgets" invisible="step_project != 'done'"/>
+              </div>
+            </li>
+            <li class="jakh-setup-step jakh-setup-step-team">
+              <div class="jakh-setup-step-main">
+                <div class="jakh-setup-step-head">
+                  <h2 class="jakh-setup-step-title">Team</h2>
+                  <field name="step_team" widget="badge" decoration-success="step_team == 'done'" decoration-warning="step_team == 'todo'"/>
+                </div>
+                <field name="step_team_note" class="jakh-setup-step-note"/>
+              </div>
+              <div class="jakh-setup-step-actions">
+                <button name="action_apply_team" type="object" class="btn-primary" string="Apply team" invisible="step_project != 'done' or step_team == 'done'"
+                        groups="jakh_core.group_manager,jakh_core.group_project_manager"/>
+                <button name="action_apply_team" type="object" class="btn-secondary" string="Re-apply team" invisible="step_team != 'done'"
+                        groups="jakh_core.group_manager,jakh_core.group_project_manager"
+                        confirm="Apply this team to the project again? The project manager line becomes the project's manager and every member follows the project."/>
+              </div>
+              <field name="team_line_ids" nolabel="1" class="jakh-setup-team"><list editable="bottom"><field name="role"/><field name="user_id" options="{'no_create': True}"/></list></field>
+            </li>
+            <li class="jakh-setup-step">
+              <div class="jakh-setup-step-main">
+                <div class="jakh-setup-step-head">
+                  <h2 class="jakh-setup-step-title">Review &amp; activate</h2>
+                  <field name="step_activate" widget="badge" decoration-success="step_activate == 'done'" decoration-warning="step_activate == 'todo'"/>
+                </div>
+                <field name="step_activate_note" class="jakh-setup-step-note"/>
+              </div>
+              <div class="jakh-setup-step-actions">
+                <button name="action_step_activate" type="object" class="btn-secondary" string="Open the contract" invisible="step_boq != 'done'"/>
+              </div>
+            </li>
+            <li class="jakh-setup-step">
+              <div class="jakh-setup-step-main">
+                <div class="jakh-setup-step-head">
+                  <h2 class="jakh-setup-step-title">Mobilise</h2>
+                  <field name="step_mobilise" widget="badge" decoration-success="step_mobilise == 'done'" decoration-warning="step_mobilise == 'todo'"
+                         decoration-muted="step_mobilise == 'na'"/>
+                </div>
+                <field name="step_mobilise_note" class="jakh-setup-step-note"/>
+              </div>
+              <div class="jakh-setup-step-actions">
+                <button name="action_step_mobilise" type="object" class="btn-secondary" string="Open the mobilisation plan"
+                        invisible="step_project != 'done' or step_mobilise == 'na'"
+                        groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_planner"/>
+                <button name="action_mobilisation_not_needed" type="object" class="btn-secondary" string="No plan needed" invisible="step_mobilise != 'todo'"
+                        groups="jakh_core.group_manager" confirm="Record that this project needs no mobilisation plan?"/>
+              </div>
+            </li>
+          </ol>
         </sheet>
         <chatter/>
       </form>

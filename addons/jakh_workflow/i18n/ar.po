@@ -175,6 +175,8 @@ msgstr "بند قياس جدول كميات العقد"
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_demobilisation_return__project_id
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_asset__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.demobilisation_return_search
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__project_id
 msgid "Project"
 msgstr "المشروع"
 
@@ -3773,3 +3775,84 @@ msgstr "سير العمل"
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.project_journey
 msgid "Location"
 msgstr "الموقع"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "%(done)s of %(total)s steps done"
+msgstr "أُنجزت %(done)s من %(total)s خطوات"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "%(done)s of %(total)s steps done, %(skipped)s not applicable"
+msgstr "أُنجزت %(done)s من %(total)s خطوات، و%(skipped)s لا تنطبق"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Started as an existing or direct project"
+msgstr "بدأ كمشروع قائم أو مباشر"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Started from a won tender"
+msgstr "بدأ من مناقصة فائزة"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "Started from a won tender: %s"
+msgstr "بدأ من مناقصة فائزة: %s"
+
+#. module: jakh_workflow
+#. odoo-python
+#: code:addons/jakh_workflow/onboarding.py:0
+msgid "A View-as demonstration account cannot be on a project team: %s. Choose the colleague who does the work."
+msgstr "لا يمكن أن يكون حساب تجريبي لميزة «العرض بصفة» ضمن فريق مشروع: %s. اختر الزميل الذي يقوم بالعمل."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__progress_summary
+msgid "Set-up progress"
+msgstr "تقدّم الإعداد"
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__start_summary
+msgid "Started from"
+msgstr "بدأ من"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "BOQ"
+msgstr "جدول الكميات"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Budget"
+msgstr "الموازنة"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Team"
+msgstr "الفريق"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Review &amp; activate"
+msgstr "المراجعة والتفعيل"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Mobilise"
+msgstr "التعبئة والحشد"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Re-apply team"
+msgstr "إعادة تطبيق الفريق"
+
+#. module: jakh_workflow
+#: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
+msgid "Apply this team to the project again? The project manager line becomes the project's manager and every member follows the project."
+msgstr "هل تريد تطبيق هذا الفريق على المشروع مرة أخرى؟ يصبح الشخص في سطر مدير المشروع مديرًا للمشروع، ويتابع كل عضو المشروع."
