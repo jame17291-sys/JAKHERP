@@ -1716,8 +1716,8 @@
         "jakh.lock.date"
       ],
       "purpose": {
-        "en": "Approval rules select a route by document, company, project and amount. Each step has eligible approvers, optional conditions and due dates. Submission and approval identities are preserved; delegation is bounded by its dates and does not grant all of another person’s permissions.",
-        "ar": "تختار القواعد المسار حسب المستند والشركة والمشروع والقيمة. ولكل خطوة معتمدون وشروط ومواعيد. تُحفظ هوية المقدّم والمعتمد، ويُقيد التفويض بتاريخه ولا ينقل كل صلاحيات الشخص."
+        "en": "Approval rules select a route by document, company, project and amount. Each step has eligible approvers, optional conditions and due dates. Submission and approval identities are preserved. A delegation lets a named stand-in decide, in My Approvals and between two dates, the steps waiting for someone who is away; it covers only documents routed through approval rules and grants no other permission.",
+        "ar": "تختار قواعد الاعتماد المسار حسب المستند والشركة والمشروع والقيمة. ولكل خطوة معتمدون مؤهلون وشروط اختيارية ومواعيد. تُحفظ هوية المقدّم والمعتمد. ويتيح التفويض لبديل مسمّى أن يحسم من اعتماداتي، بين تاريخين، الخطوات المنتظرة لشخص غائب؛ ويشمل فقط المستندات التي تمر عبر قواعد الاعتماد ولا يمنح أي صلاحية أخرى."
       },
       "steps": {
         "en": [
@@ -1725,7 +1725,8 @@
           "The originator completes the draft and submits it; My Approvals shows waiting steps the current person may decide.",
           "Read the source document and evidence, then approve, reject or return using the available decision and a meaningful note.",
           "Track the current step, deadline, earlier decisions and escalation rather than creating a second approval request manually.",
-          "For planned absence, define the away person, delegate and date range. Review overlapping delegations and the delegate’s actual document rights.",
+          "For planned absence, open My Work → Delegations (or Delegate while away in My Approvals) and set who is away, who approves instead, and the first and last day. The stand-in gets a to-do at once and, while the delegation is active, a to-do for each step waiting for the away person; the history records each decision as on that person's behalf.",
+          "Check each delegation's status (Active now, Upcoming, Ended) and any warning: a stand-in without the document's own approval rights cannot give the final approval, does not see documents they may not open, and gets nothing from a company they are not in.",
           "Respect project closeout, source immutability and accounting lock dates even after a route is approved."
         ],
         "ar": [
@@ -1733,7 +1734,8 @@
           "يكمل المنشئ المسودة ويقدمها؛ وتعرض موافقاتي الخطوات المسموح حسمها.",
           "اقرأ المصدر والدليل ثم اعتمد أو ارفض أو أعد للمراجعة بملاحظة مفيدة.",
           "تابع الخطوة والموعد والقرارات السابقة والتصعيد دون إنشاء طلب مكرر يدوياً.",
-          "حدد الغائب والمفوّض والفترة وراجع التداخل وصلاحية المفوض الفعلية.",
+          "للغياب المخطط افتح عملي ← التفويضات (أو فوّض أثناء الغياب في اعتماداتي) وحدد الغائب ومن يعتمد بدلاً منه وأول يوم وآخر يوم. يتلقى البديل مهمة فوراً، وأثناء سريان التفويض مهمة لكل خطوة تنتظر الغائب، ويسجل السجل كل قرار نيابةً عنه.",
+          "راجع حالة كل تفويض (سارٍ الآن، قادم، منتهٍ) وأي تنبيه: البديل الذي لا يملك صلاحية اعتماد المستند لا يمنح الاعتماد النهائي، ولا يرى المستندات التي لا يحق له فتحها، ولا يصله شيء من شركة ليس عضواً فيها.",
           "احترم إغلاق المشروع وثبات المصدر والفترات المحاسبية المقفلة رغم اعتماد المسار."
         ]
       },
@@ -1741,25 +1743,31 @@
         "en": [
           "Self-approval or reusing one decider for separated steps can be rejected even when the user holds a broad group.",
           "A menu being visible is not proof that every button is allowed in the current state.",
-          "If a step has no eligible independent approver, correct the route or assignments; do not disable separation to force the transaction."
+          "If a step has no eligible independent approver, correct the route or assignments; do not disable separation to force the transaction.",
+          "Delegation covers only documents routed through approval rules; time off, expenses, purchase order confirmation, posting and documents that keep their own route (such as payment certificates) are not delegated.",
+          "Delegation is one hop: a stand-in's own stand-in never decides for the first person, the away person may still decide, and a stand-in never decides a document they submitted or raised."
         ],
         "ar": [
           "قد يُرفض الاعتماد الذاتي أو تكرار المعتمد بين خطوات منفصلة رغم اتساع الدور.",
           "ظهور القائمة لا يجيز كل أزرارها في كل حالة.",
-          "إذا خلا المسار من معتمد مستقل مؤهل، صحح الإعداد أو الإسناد ولا تعطّل الفصل لفرض المعاملة."
+          "إذا خلا المسار من معتمد مستقل مؤهل، صحح الإعداد أو الإسناد ولا تعطّل الفصل لفرض المعاملة.",
+          "يشمل التفويض فقط المستندات التي تمر عبر قواعد الاعتماد؛ فلا تُفوَّض الإجازات والمصروفات وتأكيد أوامر الشراء والترحيل والمستندات ذات المسار الخاص (مثل شهادات الدفع).",
+          "التفويض خطوة واحدة: لا يحسم بديلُ البديلِ نيابةً عن الشخص الأول، ويبقى للغائب أن يحسم بنفسه، ولا يحسم البديل مستنداً قدّمه أو أنشأه."
         ]
       },
       "terms": {
         "en": [
           "Pending names the current decision, not a final approved transaction.",
           "Returned allows controlled revision; rejected records preserve their decision.",
-          "Delegation is date-bounded substitution, not identity sharing.",
+          "Delegation is date-bounded substitution for approval steps only, not identity sharing or a grant of permissions.",
+          "Active now, Upcoming and Ended describe a delegation's dates as of today; ended delegations stay findable under the Ended filter.",
           "Lock date limits financial posting/correction independently of business approval."
         ],
         "ar": [
           "المعلّق قرار جارٍ وليس معاملة معتمدة نهائياً.",
           "تتيح الإعادة مراجعة مضبوطة ويحفظ الرفض القرار.",
-          "التفويض بديل مؤقت وليس مشاركة هوية.",
+          "التفويض بديل مؤقت لخطوات الاعتماد فقط، وليس مشاركة هوية ولا منحاً للصلاحيات.",
+          "سارٍ الآن وقادم ومنتهٍ تصف تواريخ التفويض اعتباراً من اليوم؛ وتبقى التفويضات المنتهية متاحة عبر عامل التصفية منتهٍ.",
           "يقيد تاريخ القفل الترحيل والتصحيح مستقلاً عن الموافقة التجارية."
         ]
       }

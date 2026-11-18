@@ -1,0 +1,42 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_core.DelegationGuide">
+    <section class="jakh-delegation-guide border rounded bg-view p-3 mb-3" aria-labelledby="jakh-delegation-guide-title">
+      <h2 id="jakh-delegation-guide-title" class="h5 mb-2"><i class="oi me-1" data-icon="swap_horiz" aria-hidden="true"/>How delegation works</h2>
+      <p t-foreach="this.standingIn" t-as="line" t-key="line_index" class="alert alert-info py-2 mb-2" role="status" t-out="line"/>
+      <div class="row g-3">
+        <div class="col-12 col-lg-6">
+          <h3 class="h6 mb-1">What it does</h3>
+          <p class="mb-2">While you are away, the person you name decides the approval steps waiting for you, in their My Approvals, from the first to the last day you set. The approval history and the document's messages record each decision as on your behalf.</p>
+          <p class="mb-2">They get a to-do when you save the delegation, and a to-do for each step waiting for you while it runs; those close when it ends.</p>
+          <h3 class="h6 mb-1">The rules still apply</h3>
+          <ul class="mb-0 ps-3">
+            <li>One hop only: if your stand-in is away too, their own stand-in does not decide for you.</li>
+            <li>You can still decide your waiting steps yourself.</li>
+            <li>Nobody approves what they submitted or raised: a stand-in never decides a document they submitted or raised either.</li>
+            <li>The final approval needs the document's own approval rights. A stand-in without them cannot give it, and that step waits for someone who can; the delegation warns you when you choose such a stand-in.</li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-6">
+          <h3 class="h6 mb-1">What it covers</h3>
+          <p class="mb-1">Documents routed through approval rules:</p>
+          <p t-if="this.state.failed" class="text-muted mb-2">The list of documents could not be loaded.</p>
+          <ul class="list-unstyled d-flex flex-wrap gap-1 mb-2">
+            <li t-foreach="this.covered" t-as="kind" t-key="kind_index"><span class="badge rounded-pill text-bg-light border" t-out="kind"/></li>
+          </ul>
+          <h3 class="h6 mb-1">What it does not cover</h3>
+          <ul class="list-unstyled d-flex flex-wrap gap-1 mb-2">
+            <li t-foreach="this.notCovered" t-as="kind" t-key="kind_index"><span class="badge rounded-pill text-bg-light border" t-out="kind"/></li>
+          </ul>
+          <p class="mb-0">A delegation gives no other permission: the stand-in opens only the documents they may already open.</p>
+        </div>
+      </div>
+      <button t-if="this.article" type="button" class="btn btn-link px-0 mt-2" t-on-click="() => this.openArticle()"><i class="oi me-1" data-icon="menu_book" aria-hidden="true"/>Read more: <t t-out="this.article.title"/></button>
+    </section>
+  </t>
+
+  <t t-name="jakh_core.DelegationListRenderer" t-inherit="web.ListRenderer" t-inherit-mode="primary">
+    <xpath expr="//div[hasclass('o_list_renderer')]" position="before">
+      <JakhDelegationGuide/>
+    </xpath>
+  </t>
+</templates>
