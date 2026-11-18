@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Meetings and Recording',
-    'version': '20.0.1.0.3',
+    'version': '20.0.1.1.0',
     'category': 'Construction',
     'summary': 'Video-meeting recording through the built-in media server: who may record, consent from every participant, '
                'project and company scope, retention and legal hold',

@@ -13,3 +13,4 @@ from . import test_ecosystem
 from . import test_vendor_name
 from . import test_my_team
 from . import test_uae_leave
+from . import test_delete_guard_timesheets

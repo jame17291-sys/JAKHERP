@@ -92,10 +92,11 @@ class TestDelegationScreen(unittest.TestCase):
         arabic = ' '.join([article['purpose']['ar']] + article['steps']['ar'] + article['checks']['ar'] + article['terms']['ar'])
         for words in ('التفويضات', 'الإجازات والمصروفات', 'خطوة واحدة', 'الاعتماد النهائي', 'سارٍ الآن', 'لا يمنح أي صلاحية أخرى'):
             self.assertIn(words, arabic)
-        for lang in ('en', 'ar'):
-            self.assertEqual(len(article['steps'][lang]), 7)
-            self.assertEqual(len(article['checks'][lang]), 5)
-            self.assertEqual(len(article['terms'][lang]), 5)
+        # The delegation lines (7 steps, 5 checks, 5 terms) plus what other R44 features add (the admin-only delete rule
+        # adds one of each); English and Arabic stay line for line.
+        for part, least in (('steps', 7), ('checks', 5), ('terms', 5)):
+            self.assertGreaterEqual(len(article[part]['en']), least, part)
+            self.assertEqual(len(article[part]['en']), len(article[part]['ar']), part)
 
 
 if __name__ == '__main__':

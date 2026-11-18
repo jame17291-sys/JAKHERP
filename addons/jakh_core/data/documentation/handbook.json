@@ -24,7 +24,8 @@
           "Search a menu or document from the top search button. Ctrl+K then / starts menu search; po:, inv: and prj: narrow document search.",
           "Filter a list before exporting it. Combine project, status and date; clear saved favourites when investigating missing records.",
           "My Work contains approvals, activities and the report inbox. Employee learning and requests are in People & HR. A personal page can be empty while colleagues have records.",
-          "Use Sales & tenders for opportunities, quotations and estimating; Projects for delivery and timesheets; People & HR for employee services; Productivity for contacts, team discussions, calendar and personal tasks. A menu location never changes its access or approval rules."
+          "Use Sales & tenders for opportunities, quotations and estimating; Projects for delivery and timesheets; People & HR for employee services; Productivity for contacts, team discussions, calendar and personal tasks. A menu location never changes its access or approval rules.",
+          "Close an activity with Mark done and a short note on the outcome, or reschedule it. Activities, messages, notes and attachments are kept as history: only an administrator can delete them."
         ],
         "ar": [
           "اختر الشركة النشطة من ملفك قبل إدخال المعاملات؛ فهذا يغيّر السجلات المعروضة أيضاً.",
@@ -32,19 +33,22 @@
           "ابحث من زر البحث العلوي. يبدأ Ctrl+K ثم / البحث في القوائم؛ وتضيّق البادئات po: وinv: وprj: نطاق البحث.",
           "رشّح القائمة قبل تصديرها حسب المشروع والحالة والتاريخ، وأزل المفضلات المحفوظة عند البحث عن سجل مفقود.",
           "يضم عملي الاعتمادات والأنشطة وصندوق التقارير. يوجد التعلم وطلبات الموظفين في الأفراد والموارد البشرية. قد تكون صفحتك الشخصية فارغة بينما توجد سجلات لزملائك.",
-          "استخدم المبيعات والمناقصات للفرص وعروض الأسعار والتقدير، والمشاريع للتنفيذ وسجلات الوقت، والأفراد والموارد البشرية لخدمات الموظفين، والإنتاجية لجهات الاتصال ومناقشات الفريق والتقويم والمهام الشخصية. موقع القائمة لا يغير الصلاحيات أو قواعد الاعتماد."
+          "استخدم المبيعات والمناقصات للفرص وعروض الأسعار والتقدير، والمشاريع للتنفيذ وسجلات الوقت، والأفراد والموارد البشرية لخدمات الموظفين، والإنتاجية لجهات الاتصال ومناقشات الفريق والتقويم والمهام الشخصية. موقع القائمة لا يغير الصلاحيات أو قواعد الاعتماد.",
+          "أغلق النشاط بزر منجز مع ملاحظة قصيرة بالنتيجة، أو أعد جدولته. تُحفظ الأنشطة والرسائل والملاحظات والمرفقات سجلاً تاريخياً ولا يحذفها إلا المسؤول."
         ]
       },
       "checks": {
         "en": [
           "A missing menu may be outside the designation workspace even when a related model is readable. Ask the access administrator to review the designation, not to share another person’s login.",
           "A blank list is not proof of missing data: check company, project scope, dates, archived records, saved searches and personal ownership.",
-          "In a marked demonstration database, the eye control opens an existing designation persona. Return to admin when finished; this control is not production user provisioning."
+          "In a marked demonstration database, the eye control opens an existing designation persona. Return to admin when finished; this control is not production user provisioning.",
+          "A posted message or note cannot be edited or deleted: post a new note with the correction, and upload a corrected file as a new attachment. A file still waiting in the message box can be removed before posting."
         ],
         "ar": [
           "قد تكون القائمة خارج مساحة الوظيفة رغم إمكانية قراءة نموذج مرتبط. اطلب مراجعة الوظيفة من مسؤول الصلاحيات، ولا تستخدم حساب شخص آخر.",
           "لا تعني القائمة الفارغة فقدان البيانات: راجع الشركة ونطاق المشروع والتواريخ والأرشيف والمفضلات وملكية السجل.",
-          "في قاعدة العرض المعلّمة، يفتح زر العين شخصية وظيفية موجودة. ارجع إلى المسؤول عند الانتهاء؛ وليس هذا الإجراء إنشاء مستخدم إنتاجي."
+          "في قاعدة العرض المعلّمة، يفتح زر العين شخصية وظيفية موجودة. ارجع إلى المسؤول عند الانتهاء؛ وليس هذا الإجراء إنشاء مستخدم إنتاجي.",
+          "لا تُعدّل الرسالة أو الملاحظة المنشورة ولا تُحذف: انشر ملاحظة جديدة بالتصحيح، وارفع الملف المصحح كمرفق جديد. ويمكن إزالة ملف ما زال في مربع الرسالة قبل نشره."
         ]
       },
       "terms": {
@@ -1731,7 +1735,8 @@
           "Track the current step, deadline, earlier decisions and escalation rather than creating a second approval request manually.",
           "For planned absence, open My Work → Delegations (or Delegate while away in My Approvals) and set who is away, who approves instead, and the first and last day. The stand-in gets a to-do at once and, while the delegation is active, a to-do for each step waiting for the away person; the history records each decision as on that person's behalf.",
           "Check each delegation's status (Active now, Upcoming, Ended) and any warning: a stand-in without the document's own approval rights cannot give the final approval, does not see documents they may not open, and gets nothing from a company they are not in.",
-          "Respect project closeout, source immutability and accounting lock dates even after a route is approved."
+          "Respect project closeout, source immutability and accounting lock dates even after a route is approved.",
+          "Only an administrator deletes records. Cancel or archive a record you no longer need. While a document is still a draft you may remove its lines; once it is submitted, approved, posted or confirmed its lines stay and a correction is recorded instead."
         ],
         "ar": [
           "يضبط المسؤول نوع المستند ونطاقه وحدود القيمة والتسلسل والخطوة النهائية المؤهلة.",
@@ -1740,7 +1745,8 @@
           "تابع الخطوة والموعد والقرارات السابقة والتصعيد دون إنشاء طلب مكرر يدوياً.",
           "للغياب المخطط افتح عملي ← التفويضات (أو فوّض أثناء الغياب في اعتماداتي) وحدد الغائب ومن يعتمد بدلاً منه وأول يوم وآخر يوم. يتلقى البديل مهمة فوراً، وأثناء سريان التفويض مهمة لكل خطوة تنتظر الغائب، ويسجل السجل كل قرار نيابةً عنه.",
           "راجع حالة كل تفويض (سارٍ الآن، قادم، منتهٍ) وأي تنبيه: البديل الذي لا يملك صلاحية اعتماد المستند لا يمنح الاعتماد النهائي، ولا يرى المستندات التي لا يحق له فتحها، ولا يصله شيء من شركة ليس عضواً فيها.",
-          "احترم إغلاق المشروع وثبات المصدر والفترات المحاسبية المقفلة رغم اعتماد المسار."
+          "احترم إغلاق المشروع وثبات المصدر والفترات المحاسبية المقفلة رغم اعتماد المسار.",
+          "لا يحذف السجلات إلا المسؤول. ألغِ السجل الذي لم تعد تحتاجه أو أرشفه. يمكنك إزالة بنود المستند ما دام مسودة؛ فإذا قُدّم أو اعتُمد أو رُحّل أو أُكّد بقيت بنوده ويُسجَّل التصحيح بدلاً من الحذف."
         ]
       },
       "checks": {
@@ -1749,14 +1755,16 @@
           "A menu being visible is not proof that every button is allowed in the current state.",
           "If a step has no eligible independent approver, correct the route or assignments; do not disable separation to force the transaction.",
           "Delegation covers only documents routed through approval rules; time off, expenses, purchase order confirmation, posting and documents that keep their own route (such as payment certificates) are not delegated.",
-          "Delegation is one hop: a stand-in's own stand-in never decides for the first person, the away person may still decide, and a stand-in never decides a document they submitted or raised."
+          "Delegation is one hop: a stand-in's own stand-in never decides for the first person, the away person may still decide, and a stand-in never decides a document they submitted or raised.",
+          "An uncharged timesheet line is its author’s draft time and can be removed; once the labour charge has charged it to project cost, record a correcting line instead."
         ],
         "ar": [
           "قد يُرفض الاعتماد الذاتي أو تكرار المعتمد بين خطوات منفصلة رغم اتساع الدور.",
           "ظهور القائمة لا يجيز كل أزرارها في كل حالة.",
           "إذا خلا المسار من معتمد مستقل مؤهل، صحح الإعداد أو الإسناد ولا تعطّل الفصل لفرض المعاملة.",
           "يشمل التفويض فقط المستندات التي تمر عبر قواعد الاعتماد؛ فلا تُفوَّض الإجازات والمصروفات وتأكيد أوامر الشراء والترحيل والمستندات ذات المسار الخاص (مثل شهادات الدفع).",
-          "التفويض خطوة واحدة: لا يحسم بديلُ البديلِ نيابةً عن الشخص الأول، ويبقى للغائب أن يحسم بنفسه، ولا يحسم البديل مستنداً قدّمه أو أنشأه."
+          "التفويض خطوة واحدة: لا يحسم بديلُ البديلِ نيابةً عن الشخص الأول، ويبقى للغائب أن يحسم بنفسه، ولا يحسم البديل مستنداً قدّمه أو أنشأه.",
+          "سطر سجل الوقت غير المحمّل على التكلفة مسودة صاحبه ويمكن إزالته؛ وبعد تحميله على تكلفة المشروع سجّل سطراً تصحيحياً بدلاً من ذلك."
         ]
       },
       "terms": {
@@ -1765,14 +1773,16 @@
           "Returned allows controlled revision; rejected records preserve their decision.",
           "Delegation is date-bounded substitution for approval steps only, not identity sharing or a grant of permissions.",
           "Active now, Upcoming and Ended describe a delegation's dates as of today; ended delegations stay findable under the Ended filter.",
-          "Lock date limits financial posting/correction independently of business approval."
+          "Lock date limits financial posting/correction independently of business approval.",
+          "Delete is for the administrator; cancel and archive keep the record and its history for everyone else."
         ],
         "ar": [
           "المعلّق قرار جارٍ وليس معاملة معتمدة نهائياً.",
           "تتيح الإعادة مراجعة مضبوطة ويحفظ الرفض القرار.",
           "التفويض بديل مؤقت لخطوات الاعتماد فقط، وليس مشاركة هوية ولا منحاً للصلاحيات.",
           "سارٍ الآن وقادم ومنتهٍ تصف تواريخ التفويض اعتباراً من اليوم؛ وتبقى التفويضات المنتهية متاحة عبر عامل التصفية منتهٍ.",
-          "يقيد تاريخ القفل الترحيل والتصحيح مستقلاً عن الموافقة التجارية."
+          "يقيد تاريخ القفل الترحيل والتصحيح مستقلاً عن الموافقة التجارية.",
+          "الحذف للمسؤول وحده؛ أما الإلغاء والأرشفة فيحفظان السجل وتاريخه لغيره."
         ]
       }
     },

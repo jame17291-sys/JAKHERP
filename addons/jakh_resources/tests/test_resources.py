@@ -807,7 +807,10 @@ class TestJakhResources(TransactionCase):
             request.with_user(storekeeper).action_jakh_issue_parts()
         reminders = {reminder['label']: reminder['count'] for reminder in self.centre(plant)['reminders']}
         self.assertEqual(reminders['Repair parts waiting for stores'], 1)
-        short.with_user(technician).unlink()
+        # R44: the request is no draft document, so its lines are removed by the ERP administrator only.
+        with self.assertRaisesRegex(AccessError, 'Ask an administrator to remove it'), self.cr.savepoint():
+            short.with_user(technician).unlink()
+        short.sudo().unlink()
         # Issued lines and their request stay as the record of the repair; moves keep their part.
         for action in (lambda: line.with_user(technician).unlink(), lambda: line.with_user(technician).write({'quantity': 2}),
                        lambda: request.unlink()):
@@ -877,14 +880,17 @@ class TestJakhResources(TransactionCase):
         self.assertAlmostEqual(excavator.with_user(plant).jakh_book_value, 50000 - asset.depreciated_value, places=2)
         with self.assertRaises(UserError), self.cr.savepoint():
             asset.with_user(accountant).action_reset_draft()
-        # An entry changed after it was prepared does not post; deleted, it is prepared again.
+        # An entry changed after it was prepared does not post; deleted (R44: by the ERP administrator), it is prepared
+        # again.
         changed = due[2].move_id.with_user(accountant)
         expense_line = changed.line_ids.filtered(lambda item: item.account_id == accounts['expense'])
         changed.write({'line_ids': [Command.update(expense_line.id, {'debit': 100}),
                                     Command.update((changed.line_ids - expense_line).id, {'credit': 100})]})
         with self.assertRaisesRegex(UserError, 'changed after it was prepared'), self.cr.savepoint():
             changed.action_post()
-        changed.unlink()
+        with self.assertRaisesRegex(AccessError, 'Ask an administrator to remove it'), self.cr.savepoint():
+            changed.unlink()
+        changed.sudo().unlink()
         self.assertEqual(due[2].state, 'planned')
         self.assertEqual(asset.with_user(accountant).action_prepare_entries(), due[2].move_id)
         with self.assertRaises(AccessError), self.cr.savepoint():
