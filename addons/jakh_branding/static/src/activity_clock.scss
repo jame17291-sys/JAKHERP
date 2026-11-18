@@ -1,0 +1,25 @@
+// The activity clock (R44): two labelled parts and a red marker for others' late activities.
+.o_menu_systray .o-jakh-ActivityMenu-othersLate {
+    display: inline-block;
+    width: .55rem;
+    height: .55rem;
+    margin-inline-start: -.35rem;
+    border-radius: 50%;
+    background: var(--bs-danger, #c0392b);
+    box-shadow: 0 0 0 2px var(--NavBar-entry-bg, #fff);
+    vertical-align: top;
+    transform: translateY(-.15rem);
+}
+
+.o-mail-ActivityMenu {
+    // More screens than the engine's 400px panel held: the list scrolls instead of overflowing.
+    overflow-y: auto;
+
+    .o-jakh-ActivityMenu-part {
+        font-size: .8rem;
+        font-weight: 600;
+        color: var(--bs-secondary-color, #5f6b7a);
+        background: var(--bs-tertiary-bg, #f5f7f8);
+        text-align: start;
+    }
+}

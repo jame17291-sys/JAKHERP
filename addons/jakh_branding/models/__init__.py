@@ -15,4 +15,5 @@ from . import demo_calendar
 from . import onboarding
 from . import dashboard_sharing
 from . import module_icons
+from . import activity_clock
 from . import vendor_name

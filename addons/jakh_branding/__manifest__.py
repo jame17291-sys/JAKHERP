@@ -55,6 +55,9 @@
             'jakh_branding/static/src/ui_identity.scss',
             'jakh_branding/static/src/admin_identity.js',
             'jakh_branding/static/src/admin_identity.xml',
+            'jakh_branding/static/src/activity_clock.js',
+            'jakh_branding/static/src/activity_clock.xml',
+            'jakh_branding/static/src/activity_clock.scss',
         ],
         # The back office, guest meeting pages, attendance kiosk and API doc include the core; the portal
         # and sign-in bundle lists the core files itself (below): no vendor name in any translated text (R40).

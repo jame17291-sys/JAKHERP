@@ -3340,3 +3340,80 @@ msgid ""
 msgstr ""
 "حدث خطأ ما. حاول مرة أخرى، وإذا تكرر الخطأ فأرسل هذا التقرير إلى جهة الدعم "
 "الخاصة بنظام JAKH ERP."
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/activity_clock.py:0
+msgid "Other activities"
+msgstr "أنشطة أخرى"
+
+#. module: jakh_branding
+#. odoo-python
+#: code:addons/jakh_branding/models/activity_clock.py:0
+msgid "Upcoming meetings"
+msgstr "الاجتماعات القادمة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/activity_clock.xml:0
+msgid "Others have late activities you can see"
+msgstr "لدى آخرين أنشطة متأخرة يمكنك الاطلاع عليها"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/activity_clock.xml:0
+msgid "My activities"
+msgstr "أنشطتي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/activity_clock.xml:0
+msgid "Others' activities you can see"
+msgstr "أنشطة الآخرين التي يمكنك الاطلاع عليها"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/activity_clock.xml:0
+msgid "Activity"
+msgstr "النشاط"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/activity_clock.xml:0
+#: code:addons/mail/static/src/core/web/activity_menu.xml:0
+msgid "Late"
+msgstr "متأخرة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/activity_clock.xml:0
+msgid "Today"
+msgstr "اليوم"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/activity_clock.xml:0
+msgid "Future"
+msgstr "المستقبل"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/mail/static/src/core/web/activity_menu.xml:0
+msgid "View all activities"
+msgstr "عرض كل الأنشطة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/mail/static/src/core/web/activity_menu.xml:0
+msgid "To Assign"
+msgstr "بانتظار الإسناد"
+
+#. module: jakh_branding
+#: model:ir.model,name:hr_work_entry.model_hr_work_entry_type
+msgid "Time Type"
+msgstr "نوع الوقت"
+
+#. module: jakh_branding
+#: model:ir.model,name:stock.model_stock_picking_batch
+msgid "Batch Transfer"
+msgstr "تحويل مجمّع"
