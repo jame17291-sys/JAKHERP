@@ -61,6 +61,30 @@ test('actual page anchors and images resolve to canonical pages, native login, s
   }
 });
 
+test('every canonical page is reachable from the home HTML without clicking to create links', async () => {
+  const links = new Map();
+  for (const route of ROUTES) {
+    const html = await readFile(join(dist, pageFile(route)), 'utf8');
+    links.set(route.path, [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
+      .map(match => new URL(decode(match[1]), 'https://jakh.net' + route.path))
+      .filter(url => url.origin === 'https://jakh.net').map(url => url.pathname));
+    // Disclosure targets must exist even when collapsed. The native hidden
+    // attribute keeps their links out of keyboard and assistive navigation.
+    for (const key of ['platform', 'solutions', 'implementation', 'resources']) {
+      assert.match(html, new RegExp(`<div class="nav-dropdown" id="nav-${key}" hidden="">`), route.path);
+    }
+  }
+  for (const locale of ['en', 'ar']) {
+    const seen = new Set(), pending = [`/${locale}/`];
+    while (pending.length) {
+      const path = pending.pop();
+      if (seen.has(path) || !links.has(path)) continue;
+      seen.add(path); pending.push(...links.get(path));
+    }
+    assert.deepEqual(ROUTES.filter(route => !seen.has(route.path)).map(route => route.path), [], locale);
+  }
+});
+
 test('home hydration excludes guide bodies, forms preserve backend contract and launch dates are never manufactured', async () => {
   for (const locale of ['en', 'ar']) {
     const home = await loadPage(resolvePage(`/${locale}/`));assert.equal(home.article, null);

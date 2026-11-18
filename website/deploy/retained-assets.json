@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R13 main assets. R12 public bytes reverified 4 November 2026 before the R13 release; R13 main JS/CSS and vendor chunk fetched from jakh.net on 15 November 2026 before the R14 release. These intentionally retained files are not dead source code. R14 main JS/CSS fetched from jakh.net on 15 November 2026 before the R15 release with its vendor chunk; the R14 (800 px) and 4 November product screenshots are retained for cached pages after R15 moved to 2x captures.",
+  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R13 main assets. R12 public bytes reverified 4 November 2026 before the R13 release; R13 main JS/CSS and vendor chunk fetched from jakh.net on 15 November 2026 before the R14 release. These intentionally retained files are not dead source code. R14 main JS/CSS fetched from jakh.net on 15 November 2026 before the R15 release with its vendor chunk; the R14 (800 px) and 4 November product screenshots are retained for cached pages after R15 moved to 2x captures. R15 main JavaScript fetched from the live site and verified against the R15 manifest on 18 November 2026 before R16; its gzip sidecar is regenerated losslessly.",
   "original_archive_sha256": "43eb3bc1636fb2f60d3d425bd60d1e9b2e4ee690ac48127f81882b95326b1a0a",
   "files": [
     {
@@ -584,6 +584,16 @@
       "path": "assets/vendor-DTvA2nfd.js.gz",
       "bytes": 90730,
       "sha256": "ee228e299c46345c15ef5a01b7e792f167d9ca0306e1b19bdfcecb592aaadb70"
+    },
+    {
+      "path": "assets/index-DMIeF8x9.js",
+      "bytes": 274704,
+      "sha256": "23d8e0d63974e83fda0e9ee7a3322d3c883230bd5a4e9c95340ed89fe51711c1"
+    },
+    {
+      "path": "assets/index-DMIeF8x9.js.gz",
+      "bytes": 77435,
+      "sha256": "956037c4d9869177529a87963e80120afe0b5177ae9e016824b6aefc69972239"
     }
   ],
   "additional_source_packet_sha256": "acef3fd911de5be930bc3f67338eb255398804a808481bab9a7bb2188a4a088a"
