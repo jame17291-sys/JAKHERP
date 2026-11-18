@@ -97,10 +97,23 @@ FILES = ('addons/jakh_assurance/__manifest__.py',
          'addons/jakh_core/static/src/problem_number.xml',
          'addons/jakh_core/static/src/theme.scss',
          'addons/jakh_core/views/approval_views.xml',
+         'addons/jakh_designer/README.md',
          'addons/jakh_designer/__manifest__.py',
+         'addons/jakh_designer/i18n/ar.po',
+         'addons/jakh_designer/models/designer.py',
+         'addons/jakh_designer/models/screens.py',
+         'addons/jakh_designer/schema.py',
          'addons/jakh_designer/static/src/builders.xml',
+         'addons/jakh_designer/static/src/designer.js',
+         'addons/jakh_designer/static/src/designer.scss',
          'addons/jakh_designer/static/src/designer.xml',
+         'addons/jakh_designer/static/src/layout.js',
+         'addons/jakh_designer/static/src/screens.js',
          'addons/jakh_designer/static/src/screens.xml',
+         'addons/jakh_designer/static/src/studio_entry.js',
+         'addons/jakh_designer/static/src/studio_home.js',
+         'addons/jakh_designer/static/src/studio_home.xml',
+         'addons/jakh_designer/views/designer_views.xml',
          'addons/jakh_operations/__manifest__.py',
          'addons/jakh_operations/i18n/ar.po',
          'addons/jakh_operations/models/__init__.py',
@@ -154,16 +167,16 @@ FILES = ('addons/jakh_assurance/__manifest__.py',
          'addons/jakh_workflow/onboarding.py',
          'addons/jakh_workflow/static/src/onboarding.scss',
          'addons/jakh_workflow/views/onboarding_views.xml')
-NEW_FILES = ('addons/jakh_branding/controllers/activity_clock.py', 'addons/jakh_branding/models/activity_clock.py', 'addons/jakh_branding/static/src/activity_clock.js', 'addons/jakh_branding/static/src/activity_clock.scss', 'addons/jakh_branding/static/src/activity_clock.xml', 'addons/jakh_core/chatter_history.py', 'addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py', 'addons/jakh_core/static/src/chart.js', 'addons/jakh_core/static/src/chart.xml', 'addons/jakh_core/static/src/delegations.js', 'addons/jakh_core/static/src/delegations.xml', 'addons/jakh_core/static/src/problem_number.js', 'addons/jakh_core/static/src/problem_number.xml', 'addons/jakh_operations/models/project_health.py', 'addons/jakh_operations/models/project_overview.py', 'addons/jakh_operations/models/role_centre_outlook.py', 'addons/jakh_operations/static/src/project_overview.js', 'addons/jakh_operations/static/src/project_overview.scss', 'addons/jakh_operations/static/src/project_overview.xml', 'addons/jakh_operations/views/project_overview_views.xml', 'addons/jakh_resources/data/uae_leave_types.xml', 'addons/jakh_resources/models/my_team.py', 'addons/jakh_resources/models/time_off.py', 'addons/jakh_resources/static/src/my_team.js', 'addons/jakh_resources/static/src/my_team.scss', 'addons/jakh_resources/static/src/my_team.xml', 'addons/jakh_resources/views/my_team_views.xml', 'addons/jakh_resources/views/time_off_views.xml', 'addons/jakh_workflow/static/src/onboarding.scss',)
+NEW_FILES = ('addons/jakh_branding/controllers/activity_clock.py', 'addons/jakh_branding/models/activity_clock.py', 'addons/jakh_branding/static/src/activity_clock.js', 'addons/jakh_branding/static/src/activity_clock.scss', 'addons/jakh_branding/static/src/activity_clock.xml', 'addons/jakh_core/chatter_history.py', 'addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py', 'addons/jakh_core/static/src/chart.js', 'addons/jakh_core/static/src/chart.xml', 'addons/jakh_core/static/src/delegations.js', 'addons/jakh_core/static/src/delegations.xml', 'addons/jakh_core/static/src/problem_number.js', 'addons/jakh_core/static/src/problem_number.xml', 'addons/jakh_designer/static/src/studio_home.js', 'addons/jakh_designer/static/src/studio_home.xml', 'addons/jakh_operations/models/project_health.py', 'addons/jakh_operations/models/project_overview.py', 'addons/jakh_operations/models/role_centre_outlook.py', 'addons/jakh_operations/static/src/project_overview.js', 'addons/jakh_operations/static/src/project_overview.scss', 'addons/jakh_operations/static/src/project_overview.xml', 'addons/jakh_operations/views/project_overview_views.xml', 'addons/jakh_resources/data/uae_leave_types.xml', 'addons/jakh_resources/models/my_team.py', 'addons/jakh_resources/models/time_off.py', 'addons/jakh_resources/static/src/my_team.js', 'addons/jakh_resources/static/src/my_team.scss', 'addons/jakh_resources/static/src/my_team.xml', 'addons/jakh_resources/views/my_team_views.xml', 'addons/jakh_resources/views/time_off_views.xml', 'addons/jakh_workflow/static/src/onboarding.scss',)
 DASHBOARDS_TOOL = 'scripts/demo_view_as_dashboards.py'
 # The other R44 features (owner decisions of 18 November 2026), in the order their demo phases run after R44's own
 # View-as phase. Each has its own read-only acceptance check (deploy/release/r44_checks/<feature>.py, CHECK, ending
 # with its result in r44_<feature>) and, when it has demo data, its own demo phase (scripts/demo_r44_<feature>.py,
 # run() then the read-only verify()), so a failure names the feature.
-FEATURES = ('team', 'leave', 'delegation', 'setup', 'projects', 'clock', 'history')
+FEATURES = ('team', 'leave', 'delegation', 'setup', 'projects', 'studio', 'clock', 'history')
 # Project dashboards (projects) read existing records only: an acceptance check, no demo phase.
 FEATURE_TOOLS = {feature: 'scripts/demo_r44_%s.py' % feature
-                 for feature in ('team', 'leave', 'delegation', 'setup', 'clock', 'history')}
+                 for feature in ('team', 'leave', 'delegation', 'setup', 'studio', 'clock', 'history')}
 # Inherited tools R44 changes (reviewed): the seeds keep creation logs and status tracking (history) and build the
 # set-up teams from the named colleagues (setup). The live data is never reseeded; they ship because the demo phases
 # import their helpers, and every earlier phase was replayed with them unchanged. (scripts/seed_sales_demo.py also

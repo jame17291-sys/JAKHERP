@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # R44 View-as dashboards (18 November 2026) on the exact live R43 (owner-run from Google Cloud Shell only).
-# Sends the reviewed release tools, R43's files (byte-identical where R44 does not change them), R44's 97 addon
+# Sends the reviewed release tools, R43's files (byte-identical where R44 does not change them), R44's 110 addon
 # files, its acceptance checks and demo phases, checks every file's SHA-256 on the VM, then runs update_public_view_as_dashboards.py
 # as a systemd unit that survives a Cloud Shell disconnect.
 set -euo pipefail
@@ -73,11 +73,23 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   addons/jakh_core/views/access_setup_views.xml \
   addons/jakh_core/views/approval_views.xml \
   addons/jakh_core/views/project_language_views.xml \
+  addons/jakh_designer/README.md \
   addons/jakh_designer/__manifest__.py \
   addons/jakh_designer/i18n/ar.po \
+  addons/jakh_designer/models/designer.py \
+  addons/jakh_designer/models/screens.py \
+  addons/jakh_designer/schema.py \
   addons/jakh_designer/static/src/builders.xml \
+  addons/jakh_designer/static/src/designer.js \
+  addons/jakh_designer/static/src/designer.scss \
   addons/jakh_designer/static/src/designer.xml \
+  addons/jakh_designer/static/src/layout.js \
+  addons/jakh_designer/static/src/screens.js \
   addons/jakh_designer/static/src/screens.xml \
+  addons/jakh_designer/static/src/studio_entry.js \
+  addons/jakh_designer/static/src/studio_home.js \
+  addons/jakh_designer/static/src/studio_home.xml \
+  addons/jakh_designer/views/designer_views.xml \
   addons/jakh_estimate/__manifest__.py \
   addons/jakh_estimate/i18n/ar.po \
   addons/jakh_estimate/migrations/20.0.2.9.0/post-migrate.py \
@@ -186,6 +198,7 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   deploy/release/r44_checks/leave.py \
   deploy/release/r44_checks/projects.py \
   deploy/release/r44_checks/setup.py \
+  deploy/release/r44_checks/studio.py \
   deploy/release/r44_checks/team.py \
   deploy/release/rehearse_public_r19_recovery.py \
   deploy/release/release.py \
@@ -230,6 +243,7 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   scripts/demo_r44_history.py \
   scripts/demo_r44_leave.py \
   scripts/demo_r44_setup.py \
+  scripts/demo_r44_studio.py \
   scripts/demo_r44_team.py \
   scripts/demo_review_examples.py \
   scripts/demo_supporting_examples.py \
@@ -285,7 +299,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "5e2ebfa521668edecfc37f1328aa5328422b146b4b10f56325356e301cb69dd0" "$JAKH_FORM_TOOLS/addons/jakh_core/__manifest__.py" \
       "897520166914ae59e3ba80c9ce2b2a84d2300e6283f45551e2f43317d33922ae" "$JAKH_FORM_TOOLS/addons/jakh_core/chatter_history.py" \
       "9971d8f0d7c2e1b5bf9d100bcf437ed2600a295444404b47c4fc60ec039e7cf7" "$JAKH_FORM_TOOLS/addons/jakh_core/data/date_format.xml" \
-      "60ab0c4b7f52b4dea7fcb0dd476c9a20bb0ee0366e6b983e7e668c5983ec0446" "$JAKH_FORM_TOOLS/addons/jakh_core/data/documentation/handbook.json" \
+      "3405bdede5a1f38f2cf7d5616a585f28e5dd3cde70e1dd061497e353f3a5389b" "$JAKH_FORM_TOOLS/addons/jakh_core/data/documentation/handbook.json" \
       "ec44edecc3567a8725595537a829ebd71baf88cdbab2d39d9c377ca3550a726e" "$JAKH_FORM_TOOLS/addons/jakh_core/i18n/ar.po" \
       "630564fd84de891d80280e8b96785acb46aeb3e2ed3567fa1bca119bc12691f9" "$JAKH_FORM_TOOLS/addons/jakh_core/migrations/20.0.2.31.0/post-migrate.py" \
       "f60ca178bff11ca24986b54398b4ab18fe7bafef64b57f273f45dd3510698731" "$JAKH_FORM_TOOLS/addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py" \
@@ -317,11 +331,23 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "425805cc5ca6e399f3dad164d5f3eb09ee3ef53c17dd51f12028f2030c97f863" "$JAKH_FORM_TOOLS/addons/jakh_core/views/access_setup_views.xml" \
       "96fe1ba82388b6e94ab44652d12168717de02182997792b875e37b66d4317c71" "$JAKH_FORM_TOOLS/addons/jakh_core/views/approval_views.xml" \
       "b9f7beadd2022997201cfc751c987dc930a84b555aa0e32dff5cd5855f40ef64" "$JAKH_FORM_TOOLS/addons/jakh_core/views/project_language_views.xml" \
-      "8dddef9a57b60dec461b95cf5970eb34fedf6783f5f05643c717e83e624b6c15" "$JAKH_FORM_TOOLS/addons/jakh_designer/__manifest__.py" \
-      "49c38545ea1945861c7be580acb2b227bd26b9ce0fd473fd7656becb6d21442a" "$JAKH_FORM_TOOLS/addons/jakh_designer/i18n/ar.po" \
+      "f63982cdd5892ffe5aa1a2457e4895d0773c4f9838ec6cbd1cf6964df0014cb1" "$JAKH_FORM_TOOLS/addons/jakh_designer/README.md" \
+      "880be6d46893e51b7ff9d394a27232e055f51d4a7037344a89c956b490a1cfc2" "$JAKH_FORM_TOOLS/addons/jakh_designer/__manifest__.py" \
+      "dec7c836d86fd17ac928afd88423a80a5b4793ad4c9c4a80c287d092a07c2d64" "$JAKH_FORM_TOOLS/addons/jakh_designer/i18n/ar.po" \
+      "109b6fe69b039d2e8f9e0bf8807886b37566191fe5f6f1f733f7cd5a908deff8" "$JAKH_FORM_TOOLS/addons/jakh_designer/models/designer.py" \
+      "dd5e1cb6dc43382dcad5ef52b1b4b69260966d41515169ccfb6cec0c89e46343" "$JAKH_FORM_TOOLS/addons/jakh_designer/models/screens.py" \
+      "21f7b50c675025dfb5d4dbb78240d38bd05e34d90c59b00a8d0e806a82a39ad3" "$JAKH_FORM_TOOLS/addons/jakh_designer/schema.py" \
       "4d85ecb4caeb442122ac31cd6e93deea6c68cef36a733582f8b1cee5e6cb68af" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/builders.xml" \
-      "a92c6948d24b484b04b11bcf332eb130cf253d4eef3b61c0bdd16ae6f8f47eb1" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/designer.xml" \
-      "1ab94618c1285d72b90628b21697381a0f461ff13132f19d0383a706040590df" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/screens.xml" \
+      "029d860098a659d4e0cbb043ac0065d134740d6316be8aeccc64935e6c43e2e6" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/designer.js" \
+      "fea6f40901a3ae98895794a0a5fd938669297d52d0fee43a2d91d5ce87e99719" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/designer.scss" \
+      "25bfcb09fb5e954d2584fe5f2b666e51d286fd4e33665802b59b9dfdc0aa24b2" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/designer.xml" \
+      "bc8a48498b300991b218ddfee99be5d7f8c80f4e430f264278814f67a0cdc569" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/layout.js" \
+      "bf89c336aa08b18c11fa50d8c19576669617a1cabe2b74aab495fe1e284e10ca" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/screens.js" \
+      "fee0afcfefa09146f4c40df293c969bcca6319d0facfaa5563c79a36b495e4b8" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/screens.xml" \
+      "027f027947af67150eac8aa7c27b37e4d37cc63f69077a9fc746fa10f390e373" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/studio_entry.js" \
+      "814d15487836b20df9ff4e95b3d4db3cf0413404109b8dbfeca6841fe7036df1" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/studio_home.js" \
+      "ef113db44d8dc340c512785cf06f861ae46ec9103d841f2fb1eb9608504a9568" "$JAKH_FORM_TOOLS/addons/jakh_designer/static/src/studio_home.xml" \
+      "5e868e8af6a574cf493295935d6d0c984b63c9b3c0cb93cbe7b3198dfb777689" "$JAKH_FORM_TOOLS/addons/jakh_designer/views/designer_views.xml" \
       "dd29d34d6478957c8f41bff231f41d504bafb4bec7e1d074ba956a5259ae7b27" "$JAKH_FORM_TOOLS/addons/jakh_estimate/__manifest__.py" \
       "a7fb49f3f831e0a7a40fca8ac51526b702e998c14de8e1a25a956b5623c600af" "$JAKH_FORM_TOOLS/addons/jakh_estimate/i18n/ar.po" \
       "849642dd21cbc35a181933cd7d035f83339db8df1c81b3fbd7701367deed060b" "$JAKH_FORM_TOOLS/addons/jakh_estimate/migrations/20.0.2.9.0/post-migrate.py" \
@@ -430,6 +456,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "fba1bd8bb6da75f7f30cae4fa3585f5057c1239973a043ac8e4fb84355b78987" "$JAKH_FORM_TOOLS/deploy/release/r44_checks/leave.py" \
       "6eeeb5efdc6517bf81e3b95951728ab5ccc1293dd01809b9e0e0d5764d225d72" "$JAKH_FORM_TOOLS/deploy/release/r44_checks/projects.py" \
       "de01f97df2f19c05a91b650bd1c0f129fde9a6d631390953f46a9597624cda8d" "$JAKH_FORM_TOOLS/deploy/release/r44_checks/setup.py" \
+      "2b551477846fd65f6dc914886b840930e111656e512eacb315d12e4d12d411a7" "$JAKH_FORM_TOOLS/deploy/release/r44_checks/studio.py" \
       "67a7e0f1f7dd91cce06ecd4d8ac856e7a7be7b02ade2888f1315d1518d02b00a" "$JAKH_FORM_TOOLS/deploy/release/r44_checks/team.py" \
       "fb3bd79ccce57b35be7d610730e3fa81a7e6ee228c0ccb642c5dbea1ebacad05" "$JAKH_FORM_TOOLS/deploy/release/rehearse_public_r19_recovery.py" \
       "73bfe053a83f60afa2b28b8104cc3eb487114a7281110d3424b58bbc9d95519e" "$JAKH_FORM_TOOLS/deploy/release/release.py" \
@@ -453,7 +480,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "f7df452a60bf2007d8a1fb3bd1be705772db17a3e4f85cf15b54a51de53539b9" "$JAKH_FORM_TOOLS/deploy/release/update_public_speed_names.py" \
       "9cb6a876d00a3ec91550dcf2f8da815f1729a77ed066e30cc2141a180094f0b3" "$JAKH_FORM_TOOLS/deploy/release/update_public_table_visibility.py" \
       "e31ab070dd979b65587c6a168fc54605bb6813d8db387e03448679098cc81692" "$JAKH_FORM_TOOLS/deploy/release/update_public_ui_fixes.py" \
-      "749b0013be5064ff8c2909bb5cce7d787595ebcddb4cc4b342c6a99e76e1bc4d" "$JAKH_FORM_TOOLS/deploy/release/update_public_view_as_dashboards.py" \
+      "e29a3620eec1f565d74e8cd7373cf21813dc8b7a84b83247a3e3ed23fe2efe93" "$JAKH_FORM_TOOLS/deploy/release/update_public_view_as_dashboards.py" \
       "bde33c05d5acd6b5fc81a252e8f7b3e78d35c5dff0d5853ab2662c110f371d7f" "$JAKH_FORM_TOOLS/deploy/release/update_public_walkthrough_fixes.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
       "6d691e989cef3adb62a52aee16a65dcbc2c3f3a4da429b3a298fb885be14d9ad" "$JAKH_FORM_TOOLS/scripts/audit_demo_readiness.py" \
@@ -474,6 +501,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "92fe56764c0d5a2a4860bde714b79592391275c0c5bc821a4bf6f8a5a2ee2916" "$JAKH_FORM_TOOLS/scripts/demo_r44_history.py" \
       "9ebe8541dd61be97bdbb0bec3a91d46e54dea9584329d12402979e0f3d4ce0a2" "$JAKH_FORM_TOOLS/scripts/demo_r44_leave.py" \
       "8f22dbb2a8000b6f2dfb7a0e2d35e99d51b69518fe799412489bc403f96e9f5d" "$JAKH_FORM_TOOLS/scripts/demo_r44_setup.py" \
+      "b1f27dbf6a0e026988b30eb61ce546fe0a60f6df7a30ab5eb87dedd6b1742282" "$JAKH_FORM_TOOLS/scripts/demo_r44_studio.py" \
       "567576471b954814de365eda30021111ea68b7bf77c4f8dfad1c7c8a6de79655" "$JAKH_FORM_TOOLS/scripts/demo_r44_team.py" \
       "8826ba31d94e28ca0c4d8d259f42017a8d23763232a3d809c516b420f9dfb582" "$JAKH_FORM_TOOLS/scripts/demo_review_examples.py" \
       "3214034b96435fa3528d3bc2f517c696cf84d10f81cdea90369c267b0005651b" "$JAKH_FORM_TOOLS/scripts/demo_supporting_examples.py" \
