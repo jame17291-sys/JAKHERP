@@ -365,7 +365,7 @@ class TestPlantReports(TransactionCase):
         with self.assertRaisesRegex(UserError, 'site store'), self.cr.savepoint():
             from_site.with_user(self.stores).action_jakh_issue()
         # R44: a draft issue is a record of its own; only the ERP administrator deletes it.
-        with self.assertRaises(AccessError), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, 'Ask an administrator to remove it'), self.cr.savepoint():
             (not_fuel | from_site).with_user(self.stores).unlink()
         (not_fuel | from_site).sudo().unlink()
         issue.with_user(self.stores).action_jakh_issue()

@@ -27,3 +27,14 @@ class AnalyticLine(models.Model):
         timesheets = self.sudo().filtered(lambda line: line.project_id and not any(line[name] for name in links))
         uncharged = timesheets - timesheets._jakh_charged()
         return lines | self.browse(uncharged.ids)
+
+
+class AccountMove(models.Model):
+    _inherit = 'account.move'
+
+    def _jakh_delete_advice(self):
+        # A depreciation entry is prepared again from its asset once removed; it has no cancel step of its own.
+        # sudo: whether the entry belongs to an asset, for the refusal message only.
+        if any(self.sudo().mapped('jakh_asset_id')):
+            return 'administrator'
+        return super()._jakh_delete_advice()

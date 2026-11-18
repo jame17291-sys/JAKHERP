@@ -58,6 +58,11 @@ class TestDeleteGuardTimesheets(TransactionCase):
             charged.with_user(self.worker).unlink()
         self.assertTrue(charged.exists(), FEATURE)
 
+    def test_records_without_a_cancel_step_send_the_person_to_an_administrator(self):
+        for model in ('jakh.plant.fuel.issue', 'jakh.maintenance.part'):
+            self.assertEqual(self.env[model]._jakh_delete_advice(), 'administrator', FEATURE + ': ' + model)
+        self.assertEqual(self.env['account.move']._jakh_delete_advice(), 'cancel', FEATURE + ': an ordinary entry is cancelled')
+
     def test_analytic_lines_that_are_not_timesheets_follow_the_general_rule(self):
         plan = self.env['account.analytic.plan'].create({'name': 'R44 plan'})
         analytic = self.env['account.analytic.account'].create({'name': 'R44 account', 'plan_id': plan.id})
@@ -65,4 +70,4 @@ class TestDeleteGuardTimesheets(TransactionCase):
         self.assertFalse(entry.with_user(self.manager)._jakh_draft_lines(), FEATURE)
         with self.assertRaises(AccessError, msg=FEATURE) as caught:
             entry.with_user(self.manager).unlink()
-        self.assertIn('Cancel or archive it, or ask an administrator.', str(caught.exception), FEATURE)
+        self.assertIn('Ask an administrator to remove it.', str(caught.exception), FEATURE)

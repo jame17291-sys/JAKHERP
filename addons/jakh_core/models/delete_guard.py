@@ -63,6 +63,12 @@ MESSAGE_CONTENT = frozenset({'attachment_ids', 'author_guest_id', 'author_id', '
                              'is_internal', 'message_type', 'model', 'parent_id', 'partner_ids', 'record_name',
                              'res_id', 'subject', 'subtype_id', 'tracking_value_ids'})
 
+# What to do instead of deleting, derived from the model (Base._jakh_delete_advice): cancel and/or archive when the
+# model has that step, the quantity for the lines of a transfer, otherwise ask an administrator.
+CANCEL_ACTIONS = ('action_cancel', 'button_cancel', 'action_void', 'action_jakh_cancel')
+QUANTITY_LINES = frozenset({'stock.move', 'stock.move.line'})
+CANCEL, ARCHIVE, CANCEL_ARCHIVE, QUANTITY, ADMINISTRATOR = 'cancel', 'archive', 'cancel_archive', 'quantity', 'administrator'
+
 USER, ENGINE = 'user', 'engine'
 _DELETE_WORDS = re.compile('unlink|delete')
 # Methods through which a saved one2many/many2many command reaches the deleted (or edited) lines.
@@ -324,15 +330,31 @@ def refusal(records):
     if records._name == 'ir.attachment':
         return _("Attachments are kept and can't be deleted. Upload the corrected file as a new attachment, or ask "
                  "an administrator.")
+    advice = records._jakh_delete_advice()
     # sudo: the name of the record the person is deleting and the state of its document, for this message only.
     record = records[:1].sudo()
     for fname, drafts in line_parents(records):
         document = record[fname]
         if document and document.state not in drafts:
+            if advice == QUANTITY:
+                return _("“%(document)s” is no longer a draft, so its lines can't be removed. Set the quantity to 0, "
+                         "or ask an administrator.", document=document.display_name)
             return _("“%(document)s” is no longer a draft, so its lines can't be removed. Record a "
                      "correction instead, or ask an administrator.", document=document.display_name)
-    return _("“%(record)s” can't be deleted: records are kept as history. Cancel or archive it, or ask an "
-             "administrator.", record=record.display_name or records._description)
+    if advice == QUANTITY:
+        return _("Transfer lines can't be removed. Set the quantity to 0, or ask an administrator.")
+    name = record.display_name or records._description
+    if advice == CANCEL_ARCHIVE:
+        return _("“%(record)s” can't be deleted: records are kept as history. Cancel or archive it, or ask an "
+                 "administrator.", record=name)
+    if advice == CANCEL:
+        return _("“%(record)s” can't be deleted: records are kept as history. Cancel it, or ask an "
+                 "administrator.", record=name)
+    if advice == ARCHIVE:
+        return _("“%(record)s” can't be deleted: records are kept as history. Archive it, or ask an "
+                 "administrator.", record=name)
+    return _("“%(record)s” can't be deleted: records are kept as history. Ask an administrator to remove "
+             "it.", record=name)
 
 
 def edit_refusal(env):
@@ -356,6 +378,20 @@ class Base(models.AbstractModel):
     def _jakh_line_parents(self):
         """``(many2one, draft states)`` of the documents a record of this model is a line of (see line_parents)."""
         return line_parents(self)
+
+    def _jakh_delete_advice(self):
+        """What the person does instead of deleting: CANCEL, ARCHIVE, CANCEL_ARCHIVE, QUANTITY or ADMINISTRATOR.
+
+        Derived from the model: a cancel action (CANCEL_ACTIONS) and/or an active field; the lines of a transfer
+        are set to 0 instead. A model may refine it for some of its records (jakh_resources: depreciation entries).
+        """
+        if self._name in QUANTITY_LINES:
+            return QUANTITY
+        cancel = any(callable(getattr(type(self), action, None)) for action in CANCEL_ACTIONS)
+        archive = bool(self._active_name)
+        if cancel and archive:
+            return CANCEL_ARCHIVE
+        return CANCEL if cancel else ARCHIVE if archive else ADMINISTRATOR
 
     def _jakh_refuse_delete(self):
         refused = self - self._jakh_draft_lines()

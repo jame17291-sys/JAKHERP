@@ -73,7 +73,7 @@ class TestDeleteGuard(DeleteGuardCase):
     def test_business_records_are_refused_to_users_and_deleted_by_the_administrator(self):
         for user in (self.user, self.director):
             partner = self.env['res.partner'].create({'name': 'R44 spare contact'})
-            self.assertRefused(lambda: partner.with_user(user).unlink(), 'Cancel or archive it, or ask an administrator.')
+            self.assertRefused(lambda: partner.with_user(user).unlink(), 'Archive it, or ask an administrator.')
             self.assertRefused(lambda: partner.with_user(user).web_unlink())
             self.assertTrue(partner.exists(), FEATURE)
             partner.with_user(self.admin).unlink()
@@ -95,6 +95,38 @@ class TestDeleteGuard(DeleteGuardCase):
         self.assertRefused(lambda: self.order.with_user(self.user).write({'order_line': [Command.delete(second.id)]}), message)
         self.assertRefused(lambda: self.order.with_user(self.user).web_save({'order_line': [Command.delete(third.id)]}, {}), message)
         self.assertEqual(len(self.order.order_line), 3, FEATURE)
+
+    def test_each_refusal_says_what_to_do_instead(self):
+        advice = {model: self.env[model]._jakh_delete_advice() for model in (
+            'stock.move.line', 'stock.move', 'sale.order', 'res.partner', 'project.milestone')}
+        self.assertEqual(advice, {'stock.move.line': 'quantity', 'stock.move': 'quantity', 'sale.order': 'cancel',
+                                  'res.partner': 'archive', 'project.milestone': 'administrator'}, FEATURE)
+        # A detailed operation of a confirmed transfer: set its quantity to 0.
+        storekeeper = new_test_user(self.env, login='r44.delete.stores', groups='stock.group_stock_user',
+                                    context={'no_reset_password': True})
+        product = self.env['product.product'].create({'name': 'R44 cement bag', 'type': 'consu', 'is_storable': True})
+        receipt = self.env['stock.picking'].create({
+            'picking_type_id': self.env.ref('stock.picking_type_in').id, 'partner_id': self.customer.id,
+            'location_id': self.env.ref('stock.stock_location_suppliers').id,
+            'location_dest_id': self.env.ref('stock.stock_location_stock').id,
+            'move_ids': [Command.create({'product_id': product.id, 'product_uom_qty': 5,
+                                         'location_id': self.env.ref('stock.stock_location_suppliers').id,
+                                         'location_dest_id': self.env.ref('stock.stock_location_stock').id})]})
+        receipt.action_confirm()
+        receipt.action_assign()
+        self.assertTrue(receipt.move_line_ids, FEATURE)
+        quantity = 'is no longer a draft, so its lines can\'t be removed. Set the quantity to 0, or ask an administrator.'
+        self.assertRefused(lambda: receipt.move_line_ids.with_user(storekeeper).unlink(), receipt.name + '\u201d ' + quantity)
+        self.assertRefused(lambda: receipt.move_ids.with_user(storekeeper).unlink(), quantity)
+        # A record with no cancel or archive step: an administrator removes it.
+        milestone = self.env['project.milestone'].create({'name': 'R44 handover', 'project_id': self.env['project.project'].create(
+            {'name': 'R44 milestone project'}).id})
+        self.assertRefused(lambda: milestone.with_user(self.director).unlink(), 'Ask an administrator to remove it.')
+        # A document that can be cancelled.
+        self.assertRefused(lambda: self.order.with_user(self.user).unlink(), 'Cancel it, or ask an administrator.')
+        # And in Arabic.
+        self.env['res.lang']._activate_lang('ar_001')
+        self.assertRefused(lambda: self.order.with_user(self.user).with_context(lang='ar_001').unlink(), 'ألغِه، أو اطلب ذلك من المسؤول.')
 
     def test_documents_with_their_own_chatter_are_never_lines(self):
         for model in ('sale.order', 'project.task', 'account.move'):

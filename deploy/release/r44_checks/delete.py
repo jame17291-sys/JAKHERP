@@ -47,7 +47,7 @@ def r44del_outcome(r44del_operation):
             r44del_savepoint.rollback()
     except Exception as r44del_error:  # noqa: BLE001
         r44del_text = str(r44del_error)
-        r44del_ours = ('ask an administrator' in r44del_text or 'only an administrator can delete it' in r44del_text
+        r44del_ours = ('ask an administrator' in r44del_text.lower() or 'only an administrator can delete it' in r44del_text
                        or 'المسؤول' in r44del_text)
         if type(r44del_error).__name__ == 'AccessError' and r44del_ours:
             r44del_result = 'refused'

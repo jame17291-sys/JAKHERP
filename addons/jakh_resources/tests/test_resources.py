@@ -808,7 +808,7 @@ class TestJakhResources(TransactionCase):
         reminders = {reminder['label']: reminder['count'] for reminder in self.centre(plant)['reminders']}
         self.assertEqual(reminders['Repair parts waiting for stores'], 1)
         # R44: the request is no draft document, so its lines are removed by the ERP administrator only.
-        with self.assertRaises(AccessError), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, 'Ask an administrator to remove it'), self.cr.savepoint():
             short.with_user(technician).unlink()
         short.sudo().unlink()
         # Issued lines and their request stay as the record of the repair; moves keep their part.
@@ -888,7 +888,7 @@ class TestJakhResources(TransactionCase):
                                     Command.update((changed.line_ids - expense_line).id, {'credit': 100})]})
         with self.assertRaisesRegex(UserError, 'changed after it was prepared'), self.cr.savepoint():
             changed.action_post()
-        with self.assertRaises(AccessError), self.cr.savepoint():
+        with self.assertRaisesRegex(AccessError, 'Ask an administrator to remove it'), self.cr.savepoint():
             changed.unlink()
         changed.sudo().unlink()
         self.assertEqual(due[2].state, 'planned')
