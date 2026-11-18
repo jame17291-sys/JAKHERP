@@ -1,0 +1,87 @@
+<odoo>
+  <!-- R44: "Automation history" on the supported forms. Shows nothing until an automation rule acts on the record. -->
+  <record id="automation_history_jakh_estimate" model="ir.ui.view">
+    <field name="name">jakh.estimate.jakh.automation.history</field>
+    <field name="model">jakh.estimate</field>
+    <field name="inherit_id" ref="jakh_estimate.view_estimate_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_jakh_project_contract" model="ir.ui.view">
+    <field name="name">jakh.project.contract.jakh.automation.history</field>
+    <field name="model">jakh.project.contract</field>
+    <field name="inherit_id" ref="jakh_operations.contract_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_jakh_purchase_request" model="ir.ui.view">
+    <field name="name">jakh.purchase.request.jakh.automation.history</field>
+    <field name="model">jakh.purchase.request</field>
+    <field name="inherit_id" ref="jakh_operations.request_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_jakh_payment_certificate" model="ir.ui.view">
+    <field name="name">jakh.payment.certificate.jakh.automation.history</field>
+    <field name="model">jakh.payment.certificate</field>
+    <field name="inherit_id" ref="jakh_operations.certificate_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_jakh_wbs" model="ir.ui.view">
+    <field name="name">jakh.wbs.jakh.automation.history</field>
+    <field name="model">jakh.wbs</field>
+    <field name="inherit_id" ref="jakh_core.view_wbs_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_jakh_document" model="ir.ui.view">
+    <field name="name">jakh.document.jakh.automation.history</field>
+    <field name="model">jakh.document</field>
+    <field name="inherit_id" ref="jakh_assurance.view_document_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_jakh_assurance_case" model="ir.ui.view">
+    <field name="name">jakh.assurance.case.jakh.automation.history</field>
+    <field name="model">jakh.assurance.case</field>
+    <field name="inherit_id" ref="jakh_assurance.view_case_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_sale_order" model="ir.ui.view">
+    <field name="name">sale.order.jakh.automation.history</field>
+    <field name="model">sale.order</field>
+    <field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_purchase_order" model="ir.ui.view">
+    <field name="name">purchase.order.jakh.automation.history</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_project_project" model="ir.ui.view">
+    <field name="name">project.project.jakh.automation.history</field>
+    <field name="model">project.project</field>
+    <field name="inherit_id" ref="project.edit_project"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_crm_lead" model="ir.ui.view">
+    <field name="name">crm.lead.jakh.automation.history</field>
+    <field name="model">crm.lead</field>
+    <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+  <record id="automation_history_account_move" model="ir.ui.view">
+    <field name="name">account.move.jakh.automation.history</field>
+    <field name="model">account.move</field>
+    <field name="inherit_id" ref="account.view_move_form"/>
+    <field name="priority">98</field>
+    <field name="arch" type="xml"><xpath expr="//sheet" position="inside"><widget name="jakh_automation_history"/></xpath></field>
+  </record>
+</odoo>
