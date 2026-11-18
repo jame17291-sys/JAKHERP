@@ -374,3 +374,14 @@ body.o_web_client > .o_action_manager > .jakh-dashboard.o_action,
 .jakh-approvals-table { font-size: 13px; th { white-space: nowrap; } td { vertical-align: top; } }
 .jakh-approvals-table .jakh-approvals-project { max-width: 180px; }
 .jakh-approvals .jakh-area-heading p { font-size: 13px; }
+
+// R45: an area tile says where it reopens ("Continue: Invoices").
+.jakh-home-continue {
+    display: block;
+    margin-top: 3px;
+    color: #5f7d78;
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Custom filter window (R45). -->
+    <t t-name="jakh_branding.FilterBuilderDialog">
+        <Dialog title.translate="Build a filter" size="'lg'" contentClass="'jakh_filter_builder'">
+            <div class="jakh_fb_body" t-ref="this.body" t-on-keydown="this.onKeydown">
+                <p class="jakh_fb_intro">Each rule picks a field, how to compare it and a value. Only the records that pass the rules stay in the list.</p>
+                <JakhFilterDomainSelector resModel="this.props.resModel" domain="this.state.domain" update.bind="this.onUpdate"
+                    readonly="false" isDebugMode="this.props.isDebugMode" defaultConnector="this.props.defaultConnector"
+                    className="'jakh_fb_rules'"/>
+                <div class="jakh_fb_status" aria-live="polite" t-att-class="{ 'is-warning': this.state.attempted and this.state.problems.length, 'is-pending': this.state.problems.length }">
+                    <i class="oi" t-att-data-icon="this.state.attempted and this.state.problems.length ? 'warning' : 'filter_alt'" aria-hidden="true"/>
+                    <span t-out="this.countLabel"/>
+                </div>
+                <div t-if="this.state.message or (this.state.attempted and this.state.problems.length)" class="alert alert-warning jakh_fb_problems" role="alert">
+                    <p t-if="this.state.message" class="mb-1" t-out="this.state.message"/>
+                    <ul t-if="this.state.attempted and this.state.problems.length" class="mb-0">
+                        <li t-foreach="this.state.problems" t-as="problem" t-key="problem.number" t-out="this.problemText(problem)"/>
+                    </ul>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.apply()"
+                    title="Search (Ctrl+Enter)">Search</button>
+                <button type="button" class="btn btn-secondary" t-att-disabled="this.state.busy" t-on-click="() => this.apply(true)">Search and save as view…</button>
+                <button type="button" class="btn btn-link" t-on-click="() => this.props.close()">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- Plainer words in the rule editor, only inside the JAKH window (the editor is shared by other screens). -->
+    <t t-name="jakh_branding.TreeEditorWords" t-inherit="web.TreeEditor" t-inherit-mode="extension">
+        <xpath expr="//span[@t-if='!this.props.isSubTree'][text()='Match']" position="replace">
+            <span t-if="!this.props.isSubTree"><t t-if="this.env.jakhFilterBuilder">Show records that match</t><t t-else="">Match</t></span>
+        </xpath>
+        <xpath expr="//span[text()='of the following rules:']" position="replace">
+            <span t-else=""><t t-if="this.env.jakhFilterBuilder">of these rules</t><t t-else="">of the following rules:</t></span>
+        </xpath>
+        <xpath expr="//div[hasclass('o_tree_editor_connector')]" position="after">
+            <p t-if="this.env.jakhFilterBuilder and !this.props.isSubTree and node.children.length > 1" class="jakh_fb_connector_hint">
+                “All”: every rule must be true. “Any”: one true rule is enough. Click the word to switch.
+            </p>
+        </xpath>
+        <xpath expr="//button[text()='New Rule']" position="replace">
+            <button class="btn btn-link btn-link-inline jakh_fb_add_rule" t-on-click="() => this.addNewCondition(node)">
+                <t t-if="this.env.jakhFilterBuilder"><i class="oi" data-icon="add" aria-hidden="true"/> Add a rule</t>
+                <t t-else="">New Rule</t>
+            </button>
+        </xpath>
+    </t>
+
+    <t t-name="jakh_branding.TreeEditorControls" t-inherit="web.TreeEditor.controls" t-inherit-mode="extension">
+        <xpath expr="//button[@data-tooltip='Add nested rule']" position="inside">
+            <span t-if="this.env.jakhFilterBuilder" class="jakh_fb_control_label">Add group</span>
+        </xpath>
+    </t>
+
+    <t t-name="jakh_branding.DomainSelectorWords" t-inherit="web.DomainSelector" t-inherit-mode="extension">
+        <xpath expr="//CheckBox[@t-if='this.showArchivedCheckbox']" position="replace">
+            <div t-if="this.showArchivedCheckbox" class="jakh_fb_archived">
+                <CheckBox value="this.includeArchived" disabled="this.props.readonly" className="'form-switch'"
+                    onChange.bind="this.toggleIncludeArchived">
+                    <t t-if="this.env.jakhFilterBuilder">Include archived records</t>
+                    <t t-else="">Include archived</t>
+                </CheckBox>
+                <small t-if="this.env.jakhFilterBuilder" class="jakh_fb_archived_hint">Archived records are kept but hidden from lists. Switch this on to search them too.</small>
+            </div>
+        </xpath>
+    </t>
+</templates>

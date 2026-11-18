@@ -7796,7 +7796,6 @@ msgstr "ألغاه %s."
 msgid "%(value)s. %(reason)s. Open the explanation."
 msgstr "%(value)s. %(reason)s. افتح التفسير."
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
@@ -7811,20 +7810,17 @@ msgstr ""
 "الزمني أقل من 1، أو تأخر الإنجاز المعتمد عن الإنجاز الفعلي بأكثر من 10 نقاط."
 " اختره لفتح ما يفسّره. لا تظهر «البيانات غير كافية» بالأحمر أبداً."
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
 msgid "Approved cash-in forecast"
 msgstr "توقع التدفق النقدي الداخل المعتمد"
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Approved cash-in forecasts, next 6 months"
 msgstr "توقعات التدفق النقدي الداخل المعتمدة، الأشهر الستة القادمة"
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -7833,13 +7829,11 @@ msgstr "توقعات التدفق النقدي الداخل المعتمدة، �
 msgid "Bid pipeline by stage"
 msgstr "خط العطاءات حسب المرحلة"
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
 msgid "Certified revenue"
 msgstr "الإيراد المستخلص"
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -7851,20 +7845,17 @@ msgstr ""
 "الإيراد المستخلص هو المستخلصات المعتمدة حتى تاريخه؛ والتوقع هو توقعات التدفق"
 " النقدي الداخل المعتمدة حسب التاريخ المتوقع. لا يُجرى أي توقع آخر."
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Certified, last 6 months"
 msgstr "المستخلص، آخر 6 أشهر"
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Client"
 msgstr "العميل"
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -7873,7 +7864,6 @@ msgstr "العميل"
 msgid "Contract health"
 msgstr "سلامة العقود"
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
@@ -7881,13 +7871,11 @@ msgstr "سلامة العقود"
 msgid "Contract outlook"
 msgstr "آفاق العقود"
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Deadline"
 msgstr "الموعد النهائي"
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -7896,13 +7884,11 @@ msgstr "الموعد النهائي"
 msgid "Needs attention today"
 msgstr "يحتاج إلى متابعة اليوم"
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "No open tenders in your pipeline."
 msgstr "لا توجد مناقصات مفتوحة في خط عطاءاتك."
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -7910,20 +7896,17 @@ msgstr "لا توجد مناقصات مفتوحة في خط عطاءاتك."
 msgid "No open tenders."
 msgstr "لا توجد مناقصات مفتوحة."
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "No outlook is available for your current access."
 msgstr "لا تتوفر آفاق ضمن صلاحياتك الحالية."
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "No project figures are available for your current access."
 msgstr "لا تتوفر أرقام مشاريع ضمن صلاحياتك الحالية."
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -7932,13 +7915,11 @@ msgstr "لا تتوفر أرقام مشاريع ضمن صلاحياتك الحا
 msgid "Open bids"
 msgstr "العطاءات المفتوحة"
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Open bids value"
 msgstr "قيمة العطاءات المفتوحة"
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -7946,13 +7927,11 @@ msgstr "قيمة العطاءات المفتوحة"
 msgid "Open pipeline"
 msgstr "الخط المفتوح"
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Past its closing date"
 msgstr "تجاوز تاريخ الإغلاق"
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -7969,13 +7948,11 @@ msgstr ""
 "المعدّلة. يُحسب مؤشرا أداء التكلفة والجدول بالقيمة المكتسبة، وليس بالفوترة. "
 "تُعرض كل شركة وعملتها بصورة مستقلة."
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
 msgid "Probability 50% or more"
 msgstr "احتمال 50% أو أكثر"
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -7983,13 +7960,11 @@ msgstr "احتمال 50% أو أكثر"
 msgid "Projects at risk"
 msgstr "المشاريع المعرّضة للخطر"
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Tender"
 msgstr "المناقصة"
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -7997,13 +7972,11 @@ msgstr "المناقصة"
 msgid "Tenders are not available for your current access."
 msgstr "المناقصات غير متاحة ضمن صلاحياتك الحالية."
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "Value"
 msgstr "القيمة"
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -8011,13 +7984,11 @@ msgstr "القيمة"
 msgid "Win rate, last 12 months"
 msgstr "نسبة الفوز، آخر 12 شهراً"
 
-
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "open tenders"
 msgstr "مناقصات مفتوحة"
-
 
 #. module: jakh_core
 #. odoo-javascript
@@ -8189,3 +8160,8 @@ msgstr ""
 "\n"
 "المستخدم: %(user)s\n"
 "المجموعات: %(allowed_groups_msg)s"
+
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Continue:"
+msgstr "متابعة:"
