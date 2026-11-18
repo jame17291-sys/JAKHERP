@@ -9,6 +9,7 @@ from pathlib import Path
 from lxml import etree
 
 from odoo.tests import TransactionCase, tagged
+from odoo.tests.common import new_test_user
 
 from ..models.project_language import fill_all
 
@@ -71,6 +72,32 @@ class TestProjectLanguage(TransactionCase):
         arabic = {names['en_US']: names['ar_001'] for names in self.stage_names(project)}
         self.assertEqual(arabic, {**ARABIC_STAGES, 'To plan': 'بانتظار التخطيط'})
         self.assertEqual(fill_all(self.env), {'projects': 0, 'stages': 0}, 'a second run changes nothing')
+
+    def test_a_persons_own_stages_read_both_languages_and_the_upgrade_fills_older_ones(self):
+        """The engine's personal stages for someone who gets a task (18 November 2026)."""
+        person = new_test_user(self.env, login='qa.personal.stages', groups='project.group_project_user',
+                               context={'no_reset_password': True, 'mail_create_nolog': True})
+        project = self.Project.create({'name': 'Personal stages'})
+        self.env['project.task'].with_context(mail_create_nolog=True, tracking_disable=True).create(
+            {'name': 'Synthetic facade task', 'project_id': project.id, 'user_ids': [(6, 0, person.ids)]})
+        stages = self.env['project.task.type'].with_context(lang='en_US').search([('user_id', '=', person.id)])
+        named = {stage.name: stage for stage in stages}
+        self.assertEqual(self.wording(named['Done'], 'name'), {'en_US': 'Done', 'ar_001': 'منجز'})
+        self.assertEqual(self.wording(named['Cancelled'], 'name'), {'en_US': 'Cancelled', 'ar_001': 'تم الإلغاء'})
+        # Stages made before this version: English only. The 20.0.2.33.0 upgrade fills them; a project's label is left alone.
+        self.env.flush_all()
+        self.env.cr.execute("UPDATE project_task_type SET name = jsonb_build_object('en_US', name->>'en_US') WHERE id IN %s", [tuple(stages.ids)])
+        self.env.cr.execute("UPDATE project_project SET label_tasks = '{\"en_US\": \"Tasks\"}'::jsonb WHERE id = %s", [project.id])
+        self.env.invalidate_all()
+        script = Path(__file__).resolve().parents[1] / 'migrations/20.0.2.33.0/post-migrate.py'
+        spec = importlib.util.spec_from_file_location('jakh_core_post_migrate_20_0_2_33_0', script)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        module.migrate(self.env.cr, '20.0.2.32.0')
+        self.env.invalidate_all()
+        self.assertEqual(self.wording(named['Done'], 'name'), {'en_US': 'Done', 'ar_001': 'منجز'})
+        self.assertEqual(self.wording(named['Inbox'], 'name'), {'en_US': 'Inbox', 'ar_001': 'Inbox'}, 'not a default stage word')
+        self.assertEqual(self.wording(project, 'label_tasks'), {'en_US': 'Tasks', 'ar_001': 'Tasks'}, 'project labels are not written')
 
     def test_switching_arabic_on_later_fills_projects_created_before(self):
         if (self.env['res.users'].with_context(active_test=False).search_count([('lang', '=', 'ar_001')])

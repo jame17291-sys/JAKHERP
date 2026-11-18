@@ -4,7 +4,8 @@ The engine gives a new project its task label ("Tasks") and four task stages ("N
 "Done", "Cancelled") in the creating person's language and stores only that wording, so Arabic screens
 showed "3 Tasks" and English stage columns. JAKH stores each installed language's own wording for these
 defaults: for new projects when they are created, for existing ones in the 20.0.2.31.0 upgrade and when
-Arabic is switched on later.
+Arabic is switched on later; for any stage created with a default name, the engine's personal stages included, when it
+is created, and for existing stages in the 20.0.2.33.0 upgrade.
 
 Text is filled in only while every language still shows one of these default words (as JAKH or the
 engine words it, in either language). A label or stage someone typed differently is never changed; a
@@ -77,6 +78,14 @@ def fill_all(env):
             'stages': fill_default_wording(stages, 'name', TASK_STAGES, languages)}
 
 
+def fill_stages(env):
+    """Existing task stages only, personal stages included (the 20.0.2.33.0 upgrade). Never a project's task label.
+    Runs as superuser."""
+    env = env(su=True)
+    stages = env['project.task.type'].with_context(active_test=False).search([])
+    return fill_default_wording(stages, 'name', TASK_STAGES, installed_languages(env))
+
+
 def task_count_text(lang, count, label, default_labels):
     """The card's "3 Tasks" for ``count`` open tasks in ``lang``, given the project's label."""
     if not label or label in default_labels:
@@ -107,6 +116,19 @@ class Project(models.Model):
         languages = installed_languages(self.env)
         fill_default_wording(self, 'label_tasks', (TASK_LABEL,), languages)
         fill_default_wording(self.type_ids, 'name', TASK_STAGES, languages)
+
+
+class TaskStage(models.Model):
+    _inherit = 'project.task.type'
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        """A stage created with a default name reads in both languages: also the personal stages ("Done",
+        "Cancelled") the engine makes, in that person's language only, for each person who gets a task
+        (R44 rehearsal, 18 November 2026: R43's named colleagues' "Done" read English on Arabic screens)."""
+        stages = super().create(vals_list)
+        fill_default_wording(stages.sudo(), 'name', TASK_STAGES)
+        return stages
 
 
 class LanguageDefaults(models.Model):

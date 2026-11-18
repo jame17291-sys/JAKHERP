@@ -16,3 +16,4 @@ from . import test_vendor_name
 from . import test_page_language
 from . import test_demo_calendar
 from . import test_demo_walkthrough_fixes
+from . import test_view_as_dashboards

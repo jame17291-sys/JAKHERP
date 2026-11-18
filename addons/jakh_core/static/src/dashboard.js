@@ -11,12 +11,13 @@ import { getFirstActionMenu, getModuleEntries } from "@jakh_core/navigation";
 export class JakhDashboard extends Component {
     static template = "jakh_core.Dashboard";
     props = useProps(standardActionServiceProps);
-    state = proxy({ loading: true, error: "", showModules: false, projectOffsets: {}, period: "month", editing: false, draft: null,
+    state = proxy({ loading: true, error: "", showModules: false, projectOffsets: {}, period: null, editing: false, draft: null,
         data: { cards: [], companies: [], portfolio: [] } });
     periods = [
         { key: "month", label: _t("Month") },
         { key: "quarter", label: _t("Quarter") },
         { key: "year", label: _t("Year") },
+        { key: "twelve_months", label: _t("12 months") },
     ];
     notMeasured = _t("Not enough data");
     refreshRevision = 0;
@@ -41,9 +42,18 @@ export class JakhDashboard extends Component {
     }
 
     async refresh() {
-        await this.load(() => this.orm.call("jakh.dashboard", "get_data", [], {
-            project_offsets: { ...this.state.projectOffsets }, project_limit: 20, period: this.state.period,
-        }));
+        // Before the first answer there is no period: the server opens on the database's default one
+        // (month to date; the last twelve months on a demonstration database) and says which it chose.
+        await this.load(async () => {
+            const data = await this.orm.call("jakh.dashboard", "get_data", [], {
+                project_offsets: { ...this.state.projectOffsets }, project_limit: 20, period: this.state.period || false,
+            });
+            const chosen = data?.role_centre?.period?.key;
+            if (chosen && !this.state.period) {
+                this.state.period = chosen;
+            }
+            return data;
+        });
     }
 
     /** Show only the newest response; `fetch` resolves to the complete dashboard data. */

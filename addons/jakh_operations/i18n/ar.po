@@ -4455,6 +4455,7 @@ msgstr "بنود رقابة التكلفة"
 #: code:addons/jakh_operations/models/reporting_workflow.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cashflow_report__scope_note
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report__scope_note
+#: model_terms:ir.ui.view,arch_db:jakh_operations.control_report_form
 msgid "Calculation basis"
 msgstr "أساس الاحتساب"
 

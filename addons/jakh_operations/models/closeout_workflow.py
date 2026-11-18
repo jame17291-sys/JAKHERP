@@ -54,10 +54,15 @@ class ProjectContractCash(models.Model):
 
     @api.depends('cash_document_ids.invoice_id.state', 'cash_document_ids.invoice_id.amount_residual', 'cash_document_ids.amount', 'cash_document_ids.state')
     def _compute_cash_balances(self):
+        # The balances are facts of the contract, not of the person reading it: they come from all of its
+        # documents and certificates and their invoices' states. Commercial readers may see these fields but not
+        # journal entries; reading the invoice states as the reader refused their dashboards and the contract's
+        # Cash and closeout tab (18 November 2026). Only these three figures are computed this way.
+        Certificate = self.env['jakh.payment.certificate'].sudo()
         for contract in self:
-            documents = contract.cash_document_ids.filtered(lambda row: row.state == 'invoiced')
+            documents = contract.sudo().cash_document_ids.filtered(lambda row: row.state == 'invoiced')
             contract.settled_advance = sum(documents.filtered(lambda row: row.kind == 'advance' and _settled(row.invoice_id)).mapped('amount'))
-            certificates = self.env['jakh.payment.certificate'].search([('contract_id', '=', contract.id), ('state', '=', 'invoiced'), ('invoice_id.state', '=', 'posted')])
+            certificates = Certificate.search([('contract_id', '=', contract.id), ('state', '=', 'invoiced'), ('invoice_id.state', '=', 'posted')])
             contract.retention_held = sum(certificates.mapped('retention_amount'))
             contract.retention_released = sum(documents.filtered(lambda row: row.kind == 'retention' and row.invoice_id.state == 'posted').mapped('amount'))
 

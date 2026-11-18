@@ -161,7 +161,24 @@ periods.orm.call = async () => { throw new Error('Role centre failed'); };
 await periods.setPeriod('month');
 assert.equal(periods.state.error, 'Role centre failed');
 assert.equal(periods.state.data.cards[0].label, 'Full reload', 'a failed period switch keeps the loaded dashboard');
-console.log('Dashboard scope, navigation during pending RPC, mounted loading, error handling, project paging, stale-response and period-only reload checks passed.');
+// The first load asks for no period: the server opens on the database's default (the last twelve months on a
+// demonstration database, 18 November 2026) and the period buttons follow its answer; a chosen period is kept.
+const defaults = new context.Dashboard();
+const defaultCalls = [];
+defaults.orm = { call: async (...args) => { defaultCalls.push(args); return { cards: [], companies: [], portfolio: [],
+    role_centre: { family: 'projects', period: { key: 'twelve_months' } } }; } };
+assert.equal(defaults.state.period, null);
+assert.equal(defaults.periods.map((period) => period.key).join(), 'month,quarter,year,twelve_months');
+assert.equal(defaults.periods.at(-1).label, '12 months');
+await defaults.refresh();
+assert.equal(defaultCalls[0][3].period, false, 'no period: the database default');
+assert.equal(defaults.state.period, 'twelve_months');
+defaults.state.loading = false;
+await defaults.setPeriod('month');
+await defaults.refresh();
+assert.equal(defaultCalls.at(-1)[3].period, 'month', 'a refresh keeps the chosen period');
+assert.equal(defaults.state.period, 'month');
+console.log('Dashboard scope, navigation during pending RPC, mounted loading, error handling, project paging, stale-response and period-only reload and default-period checks passed.');
 // Role centre: sparkline geometry, change formatting and report shortcuts.
 const points = dashboard.sparkPoints([{ value: 0 }, { value: 50 }, { value: 100 }]).split(' ');
 assert.deepEqual(points, ['0.0,26.0', '50.0,14.0', '100.0,2.0']);

@@ -127,6 +127,35 @@ class TestCloseoutWorkflow(TransactionCase):
         self.assertTrue(self.project.active)
         self.assertTrue(self.env['jakh.audit.event'].search_count([('resource_model', '=', final._name), ('resource_id', '=', final.id)]))
 
+    def test_commercial_readers_see_the_cash_balances_without_journal_entry_access(self):
+        """18 November 2026: the Commercial Manager's, Quantity Surveyor's and Subcontract Manager's dashboards on the
+        public demo refused with "not allowed to access Journal Entry": the contract's cash balances read its
+        invoices' states as the reader. They are the contract's figures, the same for every reader."""
+        advance = self._cash('advance', 100)
+        advance.invoice_id.action_post()
+        self._settle(advance.invoice_id)
+        self._certificate()
+        retention = self._cash('retention', 40)
+        retention.invoice_id.action_post()
+        company = self.env.company
+        for code in ('commercial_manager', 'quantity_surveyor', 'subcontractor_manager'):
+            preset = self.env.ref('jakh_core.access_preset_' + code)
+            setup = self.env['jakh.access.setup'].create({
+                'name': 'Closeout ' + preset.name, 'login': 'jakh.closeout.' + code, 'preset_id': preset.id,
+                'project_scope': 'company', 'company_ids': [Command.set(company.ids)], 'company_id': company.id})
+            setup.action_preview()
+            setup.action_apply()
+            reader = setup.target_user_id
+            with self.subTest(designation=code):
+                self.assertFalse(self.env['account.move'].with_user(reader).has_access('read'), 'no journal entry access')
+                contract = self.contract.with_user(reader)
+                contract.invalidate_recordset(['settled_advance', 'retention_held', 'retention_released'])
+                self.assertEqual((contract.settled_advance, contract.retention_held, contract.retention_released), (100, 100, 40))
+                for period in ('month', 'twelve_months'):
+                    centre = self.env['jakh.dashboard'].with_user(reader).get_data(period=period)['role_centre']
+                    self.assertEqual(centre['family'], 'commercial')
+                    self.assertEqual(next(kpi for kpi in centre['kpis'] if kpi['key'] == 'retention')['value'], 100)
+
     def test_unpaid_invoices_open_work_and_excess_retention_block_closure(self):
         certificate = self._certificate()
         self.assertEqual(certificate.recovery_amount, 0, 'An unreceived advance ceiling must never authorize recovery.')

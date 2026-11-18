@@ -2962,6 +2962,12 @@ msgstr "السنة"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "12 months"
+msgstr "12 شهرًا"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
 msgid "Not enough data"
 msgstr "البيانات غير كافية"
 

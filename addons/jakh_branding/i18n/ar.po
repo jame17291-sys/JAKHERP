@@ -3066,6 +3066,12 @@ msgstr "مستخدم تجريبي لميزة «العرض بصفة» لوظيف�
 
 #. module: jakh_branding
 #. odoo-python
+#: code:addons/jakh_branding/models/view_as.py:0
+msgid "View as named colleague for %s"
+msgstr "الزميل المسمّى لميزة «العرض بصفة» لوظيفة %s"
+
+#. module: jakh_branding
+#. odoo-python
 #: code:addons/jakh_branding/controllers/view_as.py:0
 msgid "Return to your own account before viewing as another designation."
 msgstr "عُد إلى حسابك أولًا قبل العرض بصفة وظيفة أخرى."
