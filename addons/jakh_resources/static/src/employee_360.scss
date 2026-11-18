@@ -1,0 +1,67 @@
+// Employee 360 (R45): the Overview tab of the employee record. Logical properties only, so the Arabic (RTL) page
+// mirrors; one column at phone width.
+.jakh-360 {
+    --jakh-360-ink: #20333b;
+    --jakh-360-teal: #146e65;
+    --jakh-360-line: #e0e7e6;
+    color: var(--jakh-360-ink);
+    min-width: 0;
+    padding-block: 8px;
+}
+.jakh-360-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    margin-block-end: 14px;
+    p { margin: 0; overflow-wrap: anywhere; }
+}
+.jakh-360-role { font-weight: 600; }
+.jakh-360-fact { color: #5b6d73; }
+.jakh-360-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(#{"min(100%, 260px)"}, 1fr));
+    gap: 10px;
+    margin: 0 0 16px;
+}
+.jakh-360-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: 1px solid var(--jakh-360-line);
+    border-inline-start: 4px solid var(--jakh-360-teal);
+    border-radius: 8px;
+    background: #fff;
+}
+.jakh-360-danger { border-inline-start-color: #b42318; }
+.jakh-360-warning { border-inline-start-color: #b54708; }
+.jakh-360-open {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    text-align: start;
+    min-width: 0;
+}
+button.jakh-360-open:hover .jakh-360-label { color: var(--jakh-360-teal); text-decoration: underline; }
+.jakh-360-label { font-weight: 650; overflow-wrap: anywhere; }
+.jakh-360-summary { color: #3c4f56; overflow-wrap: anywhere; }
+.jakh-360-count { color: #5b6d73; }
+.jakh-360-danger .jakh-360-summary { color: #912018; }
+.jakh-360-more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    padding: 0 12px 10px;
+}
+.jakh-360-history {
+    h3 { font-size: 14px; font-weight: 650; margin: 0 0 6px; }
+    li { display: flex; flex-wrap: wrap; gap: 4px 10px; padding-block: 3px; border-block-end: 1px solid var(--jakh-360-line); }
+}
+.jakh-360-date { color: #5b6d73; min-width: 7em; }
+.jakh-360-notice { margin-block-start: 12px; font-size: 12px; }

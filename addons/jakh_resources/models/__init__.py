@@ -30,5 +30,10 @@ from . import labour_costing
 from . import expenses
 from . import training
 from . import my_team
+from . import fleet_history
+from . import employee_360
+from . import employee_360_fleet
+from . import salary_structure
+from . import employment_contract
 from . import time_off
 from . import delete_guard

@@ -241,6 +241,8 @@ OTHER_IMPORTERS = {
 
 # Not data entry here: what the reason says.
 EXCLUDED = {
+    'jakh.employee.recharge': 'HR: each deduction from salary is approved on its own, after the employee is informed; fleet raises recharges from fines and accidents',
+    'jakh.fleet.accident': 'Fleet: an accident is recorded on its own with its police report, insurance claim and evidence',
     'jakh.data.import.job': 'Implementation: reviewed import execution and immutable result history',
     'jakh.supplier.submission': 'Authenticated supplier submissions, immutable portal evidence',
     'jakh.supplier.submission.line': 'Immutable supplier submission lines',
@@ -332,6 +334,8 @@ EXCLUDED = {
 
 # Data entry that still waits for its sheet: area and the slice it belongs to.
 PLANNED = {
+    'jakh.fleet.fine': 'Fleet: traffic fines and Salik or Darb toll statements',
+    'jakh.fleet.fuel': 'Fleet: fuel card statements',
     'jakh.material.plan': 'Materials: approved quantity and budget provenance plans',
     'jakh.material.plan.allocation': 'Materials: quantities by floor and zone',
     'jakh.material.batch.release': 'Materials: draft receipt inspection evidence; approval stays on screen',

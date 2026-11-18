@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_resources.Employee360">
+    <section class="jakh-360" aria-label="Employee overview">
+      <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
+      <p t-elif="this.state.loading" class="text-muted" role="status">Loading the overview…</p>
+      <p t-elif="!this.state.data" class="text-muted">Save the employee to see the overview.</p>
+      <t t-else="">
+        <t t-set="data" t-value="this.state.data"/>
+        <header class="jakh-360-head">
+          <p class="jakh-360-role"><t t-out="data.header.job_title"/><t t-if="data.header.job_title and data.header.department"> · </t><t t-out="data.header.department"/><t t-if="data.header.company"> · <t t-out="data.header.company"/></t></p>
+          <p t-if="data.header.manager" class="jakh-360-fact">Reports to <bdi t-out="data.header.manager"/></p>
+          <p t-foreach="data.header.facts" t-as="fact" t-key="fact_index" class="jakh-360-fact" t-out="fact"/>
+          <span t-if="data.attention" class="badge text-bg-danger" t-out="this.attentionLabel(data.attention)"/>
+        </header>
+        <p t-if="!data.sections.length" class="text-muted">Nothing you may read for this person yet.</p>
+        <ul class="jakh-360-grid list-unstyled">
+          <li t-foreach="this.sections" t-as="section" t-key="section.key" class="jakh-360-card" t-att-class="{'jakh-360-danger': section.tone === 'danger', 'jakh-360-warning': section.tone === 'warning'}">
+            <button t-if="section.open" type="button" class="jakh-360-open" t-on-click="() => this.open(section.open)">
+              <span class="jakh-360-label" t-out="section.label"/>
+              <span class="jakh-360-summary" t-out="section.summary"/>
+              <small t-if="section.count" class="jakh-360-count" t-out="this.countLabel(section.count)"/>
+            </button>
+            <div t-else="" class="jakh-360-open jakh-360-static">
+              <span class="jakh-360-label" t-out="section.label"/>
+              <span class="jakh-360-summary" t-out="section.summary"/>
+            </div>
+            <div t-if="section.more and section.more.length" class="jakh-360-more">
+              <button t-foreach="section.more" t-as="target" t-key="target_index" type="button" class="btn btn-sm btn-link p-0" t-on-click="() => this.open(target)" t-out="target.name"/>
+            </div>
+          </li>
+        </ul>
+        <section t-if="data.history.length" class="jakh-360-history">
+          <h3>Recent history</h3>
+          <ol class="list-unstyled m-0">
+            <li t-foreach="data.history" t-as="event" t-key="event_index"><bdi class="jakh-360-date" t-out="event.date"/><span t-out="event.text"/></li>
+          </ol>
+        </section>
+        <p class="jakh-360-notice text-muted" t-out="data.notice"/>
+      </t>
+    </section>
+  </t>
+
+  <t t-name="jakh_resources.OpenInCompany">
+    <div class="o_action jakh-scroll-root p-4 text-muted" role="status">Selecting the company…</div>
+  </t>
+</templates>

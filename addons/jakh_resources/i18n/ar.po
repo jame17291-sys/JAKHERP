@@ -558,6 +558,12 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__company_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__responsibility__company
 msgid "Company"
 msgstr "الشركة"
 
@@ -870,6 +876,11 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1009,6 +1020,10 @@ msgstr "قطع الإصلاح"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recovery_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fuel_list
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -1317,6 +1332,10 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__state
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__state
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -1330,6 +1349,9 @@ msgstr "الحالة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_returnable_writeoff__state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_fuel_issue__state__draft
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__state__draft
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__recharge_state__draft
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__recharge_state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1415,6 +1437,8 @@ msgstr "الشهر"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_recharge_log_search
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
 #: model:ir.model.fields,field_description:hr_expense.field_hr_expense__date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__date
 msgid "Date"
 msgstr "التاريخ"
 
@@ -1553,6 +1577,9 @@ msgstr "إعداد قيد الاستبعاد"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnable_writedown_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -2085,6 +2112,13 @@ msgstr "منشأة مؤقتة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment__jakh_tracking_class__vehicle
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_whereabouts__tracking_class__vehicle
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_utilisation__tracking_class__vehicle
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__vehicle_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__vehicle_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__vehicle_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__vehicle_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__vehicle_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
 msgid "Vehicle"
 msgstr "مركبة"
 
@@ -2129,9 +2163,12 @@ msgid "Head office overhead"
 msgstr "تكاليف عامة للمكتب الرئيسي"
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__other
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__other
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_type__other
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__source__other
+#: code:addons/jakh_resources/models/salary_structure.py:0
 msgid "Other"
 msgstr "غير ذلك"
 
@@ -3054,6 +3091,8 @@ msgstr "فئة نوع الآلية، مثل معدات الرفع والمناو
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recovery__type_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__type_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__kind
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
 msgid "Type"
 msgstr "النوع"
 
@@ -3459,6 +3498,7 @@ msgstr "قاعدة اعتماد"
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
 msgid "Approve"
 msgstr "اعتماد"
 
@@ -3480,6 +3520,7 @@ msgstr "معتمد"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__approved_by
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__approved_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__approved_by_id
 msgid "Approved by"
 msgstr "اعتمده"
 
@@ -3487,11 +3528,13 @@ msgstr "اعتمده"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__approved_at
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__approved_at
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__approved_at
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__approved_date
 msgid "Approved on"
 msgstr "تاريخ الاعتماد"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
 msgid "Back to draft"
 msgstr "إعادة إلى مسودة"
 
@@ -3537,6 +3580,9 @@ msgstr "تحدد المالية السعر الذي تُحمَّل به المش
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__product_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_fuel_issue_search
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_fuel_count
+#: model_terms:ir.ui.view,arch_db:jakh_resources.fleet_vehicle_view_form_jakh_history
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fuel_list
 msgid "Fuel"
 msgstr "الوقود"
 
@@ -3670,6 +3716,7 @@ msgstr "لكل ساعة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__basis__month
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__rate_basis__month
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_recharge_log__basis__month
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__instalment_amount
 msgid "Per month"
 msgstr "لكل شهر"
 
@@ -3713,6 +3760,7 @@ msgstr "لا يمكن أن تكون الأسعار والتكاليف والحد
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnable_writeoff_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
 msgid "Reject"
 msgstr "رفض"
 
@@ -3726,6 +3774,9 @@ msgstr "ارفض بطاقة سعر مقدَّمة."
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_rate__state__rejected
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_returnable_writeoff__state__rejected
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__rejected
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__state__rejected
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__recharge_state__rejected
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__recharge_state__rejected
 msgid "Rejected"
 msgstr "مرفوض"
 
@@ -3776,6 +3827,7 @@ msgstr "قدّم بطاقة سعر مسودة."
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
 msgid "Submit for approval"
 msgstr "تقديم للاعتماد"
 
@@ -3791,6 +3843,7 @@ msgstr "مقدّم للاعتماد"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__submitted_by
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__submitted_by
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__submitted_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__submitted_by_id
 msgid "Submitted by"
 msgstr "قدّمه"
 
@@ -3805,9 +3858,17 @@ msgid "The rate covers fuel, which the plant cost centre then pays."
 msgstr "يغطي السعر الوقود، الذي يتحمله عندئذ مركز تكلفة الآليات."
 
 #. module: jakh_resources
+#. odoo-python
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_search
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__submitted
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_waiting_count
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__state__submitted
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__recharge_state__submitted
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__recharge_state__submitted
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_search
+#: code:addons/jakh_resources/models/employee_360.py:0
 msgid "Waiting for approval"
 msgstr "بانتظار الاعتماد"
 
@@ -3898,6 +3959,9 @@ msgstr "المضاف لبلوغ الحد الأدنى"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__amount
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_list
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__amount
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__amount
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__amount
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__amount
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -4549,9 +4613,11 @@ msgid "To confirm"
 msgstr "بانتظار التأكيد"
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__transport
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer__transport_mode
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_transfer_form
+#: code:addons/jakh_resources/models/salary_structure.py:0
 msgid "Transport"
 msgstr "نقل"
 
@@ -5005,6 +5071,11 @@ msgstr "الحجز المبدوء"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__cancelled
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__line_state__cancelled
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__state__cancelled
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__state__cancel
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__recharge_state__cancel
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__state__cancel
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__recharge_state__cancel
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__state__cancel
 msgid "Cancelled"
 msgstr "ملغى"
 
@@ -5391,6 +5462,9 @@ msgstr "الحركة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
 
@@ -6118,6 +6192,7 @@ msgstr "بانتظار الموافقة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writeoff__kind
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__description
 msgid "What happened"
 msgstr "ما حدث"
 
@@ -6568,14 +6643,24 @@ msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشار
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__activity_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_ids
+#: code:addons/jakh_resources/models/employee_360.py:0
 msgid "Activities"
 msgstr "الأنشطة"
 
@@ -6584,6 +6669,9 @@ msgstr "الأنشطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
@@ -6592,6 +6680,9 @@ msgstr "زخرفة استثناء النشاط"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_plans_ids
 msgid "Activity Plans"
 msgstr "خطط الأنشطة"
 
@@ -6600,6 +6691,9 @@ msgstr "خطط الأنشطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
@@ -6608,6 +6702,9 @@ msgstr "حالة النشاط"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
@@ -6662,6 +6759,11 @@ msgstr "على الأقل"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -6839,6 +6941,10 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -6850,6 +6956,10 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -6882,6 +6992,12 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_360__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -6942,6 +7058,11 @@ msgstr "التكلفة الخارجية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
 
@@ -6951,6 +7072,11 @@ msgstr "المتابعون"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
@@ -7037,6 +7163,11 @@ msgstr "التنفيذ"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
@@ -7064,6 +7195,12 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_utilisation__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_360__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -7072,12 +7209,18 @@ msgstr "المعرّف"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_exception_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "أيقونة تدل على نشاط استثنائي."
 
@@ -7085,6 +7228,11 @@ msgstr "أيقونة تدل على نشاط استثنائي."
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_needaction
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_needaction
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_event_mixin__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__message_needaction
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fuel__message_needaction
 msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج إلى انتباهك."
 
@@ -7095,6 +7243,16 @@ msgstr "إذا كان محددًا، فهناك رسائل جديدة تحتاج
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_has_sms_error
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_has_error
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_event_mixin__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_event_mixin__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__message_has_sms_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fuel__message_has_error
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fuel__message_has_sms_error
 msgid "If checked, some messages have a delivery error."
 msgstr "إذا كان محددًا، فبعض الرسائل بها خطأ في التسليم."
 
@@ -7119,6 +7277,11 @@ msgstr "الاستئجار الداخلي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -7153,6 +7316,10 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -7164,6 +7331,10 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -7205,6 +7376,9 @@ msgstr "آلة أو مادة في طلب معدات وأدوات"
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_type_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة Material Symbols مثل checklist"
 
@@ -7214,6 +7388,11 @@ msgstr "أيقونة Material Symbols مثل checklist"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
@@ -7223,6 +7402,11 @@ msgstr "خطأ في تسليم الرسالة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -7259,6 +7443,9 @@ msgstr "يحتاج موافقة فريق الآليات والمعدات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "حدث التقويم للنشاط التالي"
 
@@ -7267,6 +7454,9 @@ msgstr "حدث التقويم للنشاط التالي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
@@ -7275,6 +7465,9 @@ msgstr "الموعد النهائي للنشاط التالي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
@@ -7283,6 +7476,9 @@ msgstr "ملخص النشاط التالي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_type_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_type_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
@@ -7345,6 +7541,11 @@ msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآلي�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
@@ -7354,6 +7555,11 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
@@ -7361,6 +7567,11 @@ msgstr "عدد الأخطاء"
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_needaction_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_needaction_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_event_mixin__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__message_needaction_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fuel__message_needaction_counter
 msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب إجراء"
 
@@ -7368,6 +7579,11 @@ msgstr "عدد الرسائل التي تتطلب إجراء"
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__message_has_error_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__message_has_error_counter
 #: model:ir.model.fields,help:jakh_resources.field_jakh_plant_fuel_issue__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_event_mixin__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__message_has_error_counter
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fuel__message_has_error_counter
 msgid "Number of messages with delivery error"
 msgstr "عدد الرسائل التي بها خطأ في التسليم"
 
@@ -7526,6 +7742,11 @@ msgstr "أُنشئ من يومية الموقع بتاريخ %s."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -7582,6 +7803,9 @@ msgstr "تُنشأ طلبات الشراء للطلب من إجراء التنف
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__activity_user_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__activity_user_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__activity_user_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_user_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_user_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
@@ -7596,6 +7820,11 @@ msgstr "إعادة لإجراء تغييرات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية"
 
@@ -7645,6 +7874,9 @@ msgstr "المواصفات"
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_state
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_state
 msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
 msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط هو اليوم\nمخطط: أنشطة مستقبلية."
 
@@ -7803,6 +8035,9 @@ msgstr "تُنشأ عمليات النقل للطلب من إجراء التنف
 #. module: jakh_resources
 #: model:ir.model.fields,help:jakh_resources.field_jakh_equipment_request__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_resources.field_jakh_hire_order__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط الاستثنائي في السجل."
 
@@ -8229,6 +8464,7 @@ msgstr "اختر نوع آلية تابعًا لشركة الاستئجار ال
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_form
 msgid "Close"
 msgstr "إغلاق"
 
@@ -8245,6 +8481,7 @@ msgstr "إغلاق الاستئجار الخارجي؟ تُسجَّل آخر أ�
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_hire_order__state__closed
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__state__closed
 msgid "Closed"
 msgstr "مغلق"
 
@@ -8628,6 +8865,8 @@ msgstr "سجل الاستئجار: الآليات المستأجرة في الم
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__state__open
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_search
 msgid "Open"
 msgstr "مفتوح"
 
@@ -9261,6 +9500,7 @@ msgstr "صرف الوقود"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__issued_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__authority
 msgid "Issued by"
 msgstr "صُرف بواسطة"
 
@@ -10463,7 +10703,12 @@ msgid "Assignment"
 msgstr "التعيين"
 
 #. module: jakh_resources
+#. odoo-javascript
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__employee_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_search
+#: code:addons/jakh_resources/static/src/employee_avatar.js:0
 msgid "Employee"
 msgstr "الموظف"
 
@@ -10657,6 +10902,8 @@ msgstr "المصروفات"
 #. odoo-javascript
 #: code:addons/jakh_resources/models/my_team.py:0
 #: code:addons/jakh_resources/static/src/my_team.xml:0
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_equipment_count
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
 msgid "Equipment and devices"
 msgstr "المعدات والأجهزة"
 
@@ -10718,6 +10965,8 @@ msgstr "العقد"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/my_team.py:0
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_training_count
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
 msgid "Training"
 msgstr "التدريب"
 
@@ -11125,6 +11374,7 @@ msgstr "ملخص الفريق"
 
 #. module: jakh_resources
 #: model:hr.work.entry.type,name:jakh_resources.uae_leave_annual
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
 msgid "Annual leave"
 msgstr "الإجازة السنوية"
 
@@ -11410,3 +11660,2224 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
 msgid "Time Type"
 msgstr "نوع الإجازة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "%(company)s is not one of your companies."
+msgstr "%(company)s ليست من شركاتك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "%(days)s a year"
+msgstr "%(days)s في السنة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "%(days)s a year (%(plan)s)"
+msgstr "%(days)s في السنة (%(plan)s)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "%(document)s expired on %(date)s"
+msgstr "%(document)s: انتهت الصلاحية في %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "%(document)s expires on %(date)s"
+msgstr "%(document)s: تنتهي الصلاحية في %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "%(document)s until %(date)s"
+msgstr "%(document)s: الصلاحية حتى %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "%(hours)s (%(schedule)s)"
+msgstr "%(hours)s (%(schedule)s)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "%(kind)s %(number)s, %(plate)s"
+msgstr "%(kind)s %(number)s، %(plate)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "%(months)s, until %(date)s"
+msgstr "%(months)s، حتى %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "%(name)s has no contract yet."
+msgstr "لا يوجد عقد لـ %(name)s بعد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid ""
+"%(name)s is a deduction from your own salary, so another HR manager must "
+"approve it."
+msgstr "%(name)s خصم من راتبك أنت، لذا يجب أن يعتمده مدير موارد بشرية آخر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid ""
+"%(name)s works for %(company)s, which is not selected in the company "
+"switcher. Select it to see their records."
+msgstr ""
+"يعمل %(name)s لدى %(company)s، وهي غير محددة في مبدّل الشركات. حددها لترى "
+"سجلاته."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "%(number)s approved: %(amount)s"
+msgstr "اعتُمد %(number)s: %(amount)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "%(number)s, valid until %(date)s"
+msgstr "%(number)s، الصلاحية حتى %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "%(weekly)s hours a week, about %(daily)s hours a day"
+msgstr "ساعات الأسبوع: %(weekly)s، ونحو %(daily)s في اليوم"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "1. The parties"
+msgstr "1. الطرفان"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
+msgid "14 digits"
+msgstr "14 رقمًا"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "2. The work"
+msgstr "2. العمل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "3. Term"
+msgstr "3. المدة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "4. Pay (monthly, through the Wage Protection System)"
+msgstr "4. الأجر (شهريًا، عبر نظام حماية الأجور)"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "5. Leave and end of service"
+msgstr "5. الإجازات ونهاية الخدمة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "6. Visa and work permit"
+msgstr "6. التأشيرة وتصريح العمل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "7. Ending the contract"
+msgstr "7. إنهاء العقد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "8. Law"
+msgstr "8. القانون"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_contract
+msgid "<span class=\"o_stat_text\">Contract</span>"
+msgstr "<span class=\"o_stat_text\">العقد</span>"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_public_form_jakh_company
+msgid ""
+"<span>This person works for another company, which is not selected in the "
+"company switcher: select it to see their records.</span>"
+msgstr ""
+"<span>يعمل هذا الشخص لدى شركة أخرى غير محددة في مبدّل الشركات: حددها لترى "
+"سجلاته.</span>"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "A cancelled record is not recharged."
+msgstr "لا يُحمَّل سجل ملغى على أحد."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_visa_sponsor__family
+msgid "A family member"
+msgstr "أحد أفراد الأسرة"
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_fleet_fine_amount_positive
+msgid "A fine or toll cannot be negative."
+msgstr "لا يمكن أن تكون المخالفة أو رسوم الطريق سالبة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid ""
+"A fine with a recharge in progress cannot be cancelled: cancel the recharge "
+"first."
+msgstr "لا يمكن إلغاء مخالفة عليها تحميل قيد الإجراء: ألغِ التحميل أولًا."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_employee_recharge_amount_positive
+msgid "A recharge must have a positive amount."
+msgstr "يجب أن يكون مبلغ التحميل موجبًا."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_employee_recharge_instalments_positive
+msgid "A recharge needs at least one instalment."
+msgstr "يحتاج التحميل إلى قسط واحد على الأقل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid ""
+"A submitted or approved recharge cannot be changed: return it to draft or "
+"cancel it."
+msgstr "لا يمكن تغيير تحميل مقدّم أو معتمد: أعده إلى مسودة أو ألغه."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__authority__abu_dhabi_police
+msgid "Abu Dhabi Police"
+msgstr "شرطة أبوظبي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__accident_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_form
+msgid "Accident"
+msgstr "الحادث"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Accident %(number)s with %(vehicle)s"
+msgstr "الحادث %(number)s بالمركبة %(vehicle)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Accident %(number)s, %(plate)s"
+msgstr "الحادث %(number)s، %(plate)s"
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_fleet_accident_costs_positive
+msgid "Accident costs and recoveries cannot be negative."
+msgstr "لا يمكن أن تكون تكاليف الحادث والمبالغ المستردة سالبة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__source__accident
+msgid "Accident damage"
+msgstr "أضرار حادث"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_accident_count
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_accident_count
+#: model_terms:ir.ui.view,arch_db:jakh_resources.fleet_vehicle_view_form_jakh_history
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
+msgid "Accidents"
+msgstr "الحوادث"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_cost_accidents
+msgid "Accidents (net of insurance)"
+msgstr "الحوادث (بعد التأمين)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+#: model:ir.actions.act_window,name:jakh_resources.action_fleet_accidents
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_search
+msgid "Accidents and claims"
+msgstr "الحوادث والمطالبات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Accidents · %(name)s"
+msgstr "الحوادث · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Accidents: %(count)s"
+msgstr "الحوادث: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Activities · %(name)s"
+msgstr "الأنشطة · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Activity"
+msgstr "نشاط"
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_hr_version_jakh_allowances_positive
+msgid "Allowances cannot be negative."
+msgstr "لا يمكن أن تكون البدلات سالبة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_end_of_service__savings
+msgid "Alternative end-of-service savings scheme"
+msgstr "نظام الادخار البديل لمكافأة نهاية الخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__legal_basis__paid_for_employee
+msgid "Amount paid for the employee"
+msgstr "مبلغ دُفع عن الموظف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid ""
+"An accident with a recharge in progress cannot be cancelled: cancel the "
+"recharge first."
+msgstr "لا يمكن إلغاء حادث عليه تحميل قيد الإجراء: ألغِ التحميل أولًا."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
+msgid ""
+"An approved recharge is a deduction due from the employee's salary. Payroll takes it in the monthly\n"
+"                        instalments set here and keeps every month within the legal limits: an amount paid for the employee\n"
+"                        needs their written consent; damage they caused is at most five days' wage a month; all deductions\n"
+"                        together stay within half of the wage."
+msgstr ""
+"التحميل المعتمد خصم مستحق من راتب الموظف. يقتطعه نظام الرواتب على الأقساط "
+"الشهرية المحددة هنا، ويبقي كل شهر ضمن الحدود القانونية: المبلغ المدفوع عن "
+"الموظف يحتاج إلى موافقته الكتابية؛ والضرر الذي تسبب فيه لا يتجاوز أجر خمسة "
+"أيام في الشهر؛ ولا تتجاوز الخصومات مجتمعة نصف الأجر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_annual_leave_days
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_annual_leave_days
+msgid "Annual leave (days a year)"
+msgstr "الإجازة السنوية (أيام في السنة)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "Annual leave is a number of days in a year."
+msgstr "الإجازة السنوية عدد من الأيام في السنة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_leave_plan_id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_leave_plan_id
+msgid "Annual leave plan"
+msgstr "خطة الإجازة السنوية"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_visa_sponsor__group
+msgid "Another company of the group"
+msgstr "شركة أخرى في المجموعة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Approve a submitted recharge."
+msgstr "اعتمد تحميلًا مقدّمًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__state__approved
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__recharge_state__approved
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__recharge_state__approved
+msgid "Approved: deduction due"
+msgstr "معتمد: خصم مستحق"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "Arabic is not installed in this database."
+msgstr "اللغة العربية غير مثبتة في قاعدة البيانات هذه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Assignments: %(count)s"
+msgstr "فترات القيادة: %(count)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__fault
+msgid "At fault"
+msgstr "المتسبب"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "At fault: %(count)s"
+msgstr "متسبب فيها: %(count)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_probation_months
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_probation_months
+msgid ""
+"At most six months, once with an employer (Article 9). To end it the "
+"employer gives 14 days' written notice; a worker moving to another UAE "
+"employer gives one month's."
+msgstr ""
+"ستة أشهر كحد أقصى، مرة واحدة لدى صاحب العمل (المادة 9). لإنهائها يُخطر صاحب "
+"العمل كتابيًا قبل 14 يومًا؛ ويُخطر العامل المنتقل إلى صاحب عمل آخر في الدولة"
+" قبل شهر."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
+msgid "Basic wage"
+msgstr "الأجر الأساسي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_total_wage
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_total_wage
+msgid ""
+"Basic wage plus the allowances: the wage the legal limits on deductions are "
+"measured on."
+msgstr ""
+"الأجر الأساسي مضافًا إليه البدلات: الأجر الذي تُقاس عليه الحدود القانونية "
+"للخصومات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/salary_structure.py:0
+msgid "Basic: %(amount)s"
+msgstr "الأساسي: %(amount)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__black_points
+msgid "Black points"
+msgstr "النقاط السوداء"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Black points: %(points)s"
+msgstr "النقاط السوداء: %(points)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__claim_state__approved
+msgid "Claim approved"
+msgstr "المطالبة مقبولة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_search
+msgid "Claim in progress"
+msgstr "مطالبة قيد الإجراء"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__claim_number
+msgid "Claim number"
+msgstr "رقم المطالبة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__claim_state__rejected
+msgid "Claim rejected"
+msgstr "المطالبة مرفوضة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__claim_state__settled
+msgid "Claim settled"
+msgstr "المطالبة مسوّاة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__claim_state__submitted
+msgid "Claim submitted"
+msgstr "المطالبة مقدّمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee_public__jakh_company_allowed
+msgid "Company available"
+msgstr "الشركة متاحة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_currency_id
+msgid "Company currency"
+msgstr "عملة الشركة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee_public__jakh_company_active
+msgid "Company selected"
+msgstr "الشركة محددة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid "Contract terms"
+msgstr "شروط العقد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "Contract · %(name)s"
+msgstr "العقد · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "Contract: %(reference)s · Effective from: %(date)s"
+msgstr "العقد: %(reference)s · ساري من: %(date)s"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_form
+msgid "Cost and insurance"
+msgstr "التكلفة والتأمين"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.fleet_vehicle_view_form_jakh_history
+msgid "Cost of ownership"
+msgstr "تكلفة الملكية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.fleet_vehicle_view_form_jakh_history
+msgid "Costs to date"
+msgstr "التكاليف حتى اليوم"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__legal_basis__damage
+msgid "Damage caused by the employee"
+msgstr "ضرر تسبب فيه الموظف"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__kind__darb
+msgid "Darb toll"
+msgstr "رسوم درب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__date
+msgid "Date and time"
+msgstr "التاريخ والوقت"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Date of birth"
+msgstr "تاريخ الميلاد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__state__deducted
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__recharge_state__deducted
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__recharge_state__deducted
+msgid "Deducted"
+msgstr "مخصوم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__legal_basis
+msgid "Deducted as"
+msgstr "يُخصم بصفته"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__amount_deducted
+msgid "Deducted from the employee's salaries by payroll."
+msgstr "ما خصمه نظام الرواتب من رواتب الموظف."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__amount_deducted
+msgid "Deducted so far"
+msgstr "المخصوم حتى الآن"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Deducted: %(amount)s"
+msgstr "المخصوم: %(amount)s"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_search
+msgid "Deduction due"
+msgstr "خصم مستحق"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+#: model:ir.model,name:jakh_resources.model_jakh_employee_recharge
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
+msgid "Deduction from salary"
+msgstr "خصم من الراتب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
+msgid "Deductions"
+msgstr "الخصومات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+#: model:ir.actions.act_window,name:jakh_resources.action_employee_recharges
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_recharge_count
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_search
+msgid "Deductions from salary"
+msgstr "الخصومات من الراتب"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Deductions from salary · %(name)s"
+msgstr "الخصومات من الراتب · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Deductions waiting for approval · %(name)s"
+msgstr "خصومات بانتظار الاعتماد · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Deductions: %(count)s"
+msgstr "الخصومات: %(count)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__description
+msgid "Description"
+msgstr "الوصف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__distance
+msgid "Distance since the previous fill"
+msgstr "المسافة منذ التعبئة السابقة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fuel__consumption
+msgid ""
+"Distance since the previous fill with an odometer, divided by this fill's "
+"litres."
+msgstr ""
+"المسافة منذ التعبئة السابقة المسجلة بعداد المسافة، مقسومة على لترات هذه "
+"التعبئة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__driver_employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__driver_employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__driver_employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__driver_employee_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__responsibility__driver
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
+msgid "Driver"
+msgstr "السائق"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
+msgid "Driver pays, not recharged"
+msgstr "يدفعها السائق، ولم تُحمَّل عليه"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__driver_charge
+msgid "Driver's share"
+msgstr "حصة السائق"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Drives %(vehicles)s"
+msgstr "يقود %(vehicles)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__authority__dubai_police
+msgid "Dubai Police"
+msgstr "شرطة دبي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Due from salary: %(amount)s"
+msgstr "مستحق من الراتب: %(amount)s"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid ""
+"Either party ends the contract in writing with the notice period above, as "
+"Federal Decree-Law No. 33 of 2021 provides; during probation, as its Article"
+" 9 provides. On the last day the employer pays the wage, any annual leave "
+"not taken and the end-of-service amount due."
+msgstr ""
+"ينهي أي من الطرفين العقد كتابيًا مع مهلة الإشعار أعلاه، وفق المرسوم بقانون "
+"اتحادي رقم 33 لسنة 2021؛ وخلال فترة التجربة وفق المادة 9 منه. وفي اليوم "
+"الأخير يدفع صاحب العمل الأجر وبدل الإجازة السنوية غير المستخدمة ومستحقات "
+"نهاية الخدمة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Emirates ID"
+msgstr "الهوية الإماراتية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_emirates_id_expiry
+msgid "Emirates ID expiry"
+msgstr "انتهاء الهوية الإماراتية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Emirates ID number"
+msgstr "رقم الهوية الإماراتية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__informed_date
+msgid "Employee informed on"
+msgstr "تاريخ إبلاغ الموظف"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__source__loan
+msgid "Employee loan"
+msgstr "قرض للموظف"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.xml:0
+#: model:ir.model,name:jakh_resources.model_jakh_employee_360
+msgid "Employee overview"
+msgstr "نظرة عامة على الموظف"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Employer"
+msgstr "صاحب العمل"
+
+#. module: jakh_resources
+#: model:ir.actions.report,name:jakh_resources.report_employment_contract
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Employment contract"
+msgstr "عقد العمل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "End date"
+msgstr "تاريخ الانتهاء"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_end_of_service
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_end_of_service
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "End of service"
+msgstr "نهاية الخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_end_of_service__gratuity
+msgid "End-of-service gratuity (Article 51)"
+msgstr "مكافأة نهاية الخدمة (المادة 51)"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_renewal__end
+msgid "Ends on its end date"
+msgstr "ينتهي في تاريخ انتهائه"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid ""
+"Everything about %(name)s that your access lets you read. Each part opens "
+"the records behind it."
+msgstr ""
+"كل ما يتعلق بـ %(name)s مما تسمح لك صلاحياتك بقراءته. كل جزء يفتح السجلات "
+"التي خلفه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__excess
+msgid "Excess"
+msgstr "نسبة التحمل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Expenses waiting for approval · %(name)s"
+msgstr "مصروفات بانتظار الاعتماد · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Expenses: %(count)s"
+msgstr "المصروفات: %(count)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_emirates_id_expiry
+msgid ""
+"Expiry date of the Emirates ID card. The overview shows it with the visa, "
+"work permit and passport."
+msgstr ""
+"تاريخ انتهاء بطاقة الهوية الإماراتية. تعرضه النظرة العامة مع التأشيرة وتصريح"
+" العمل وجواز السفر."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid ""
+"Federal Decree-Law No. 33 of 2021 on the regulation of labour relations and "
+"its implementing regulation govern this contract. The employment contract "
+"registered with the Ministry of Human Resources and Emiratisation prevails "
+"over this document."
+msgstr ""
+"يخضع هذا العقد للمرسوم بقانون اتحادي رقم 33 لسنة 2021 بشأن تنظيم علاقات "
+"العمل ولائحته التنفيذية. ويسود عقد العمل المسجل لدى وزارة الموارد البشرية "
+"والتوطين على هذه الوثيقة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__fine_id
+msgid "Fine"
+msgstr "المخالفة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Fine %(number)s: %(offence)s, %(amount)s"
+msgstr "المخالفة %(number)s: %(offence)s، %(amount)s"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_form
+msgid "Fine or toll"
+msgstr "مخالفة أو رسوم طريق"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__name
+msgid "Fine or toll number"
+msgstr "رقم المخالفة أو الرسوم"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
+msgid "Fines"
+msgstr "المخالفات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+#: model:ir.actions.act_window,name:jakh_resources.action_fleet_fines
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_fine_count
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_fine_count
+#: model_terms:ir.ui.view,arch_db:jakh_resources.fleet_vehicle_view_form_jakh_history
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
+msgid "Fines and tolls"
+msgstr "المخالفات ورسوم الطرق"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_cost_fines
+msgid "Fines and tolls cost"
+msgstr "تكلفة المخالفات ورسوم الطرق"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Fines and tolls · %(name)s"
+msgstr "المخالفات ورسوم الطرق · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Fines: %(count)s, %(amount)s"
+msgstr "المخالفات: %(count)s، %(amount)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_work_pattern__flexible
+msgid "Flexible work"
+msgstr "العمل المرن"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__source
+msgid "For"
+msgstr "عن"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__paid_date
+msgid ""
+"For a salary advance or loan: when the company paid it. Advances and loans "
+"carry no interest."
+msgstr ""
+"للسلفة على الراتب أو القرض: تاريخ دفع الشركة له. لا تحمل السلف والقروض أي "
+"فائدة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__trips
+msgid "For a toll statement: the number of trips it covers."
+msgstr "لكشف رسوم الطرق: عدد الرحلات التي يغطيها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_site_project_id
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_site_project_id
+msgid "For site staff: the project they are posted to."
+msgstr "لموظفي الموقع: المشروع الذي يعملون فيه."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "For the employer"
+msgstr "عن صاحب العمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__card
+msgid "Fuel card"
+msgstr "بطاقة الوقود"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_cost_fuel
+msgid "Fuel cost"
+msgstr "تكلفة الوقود"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fuel_form
+msgid "Fuel fill"
+msgstr "تعبئة وقود"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Fuel · %(name)s"
+msgstr "الوقود · %(name)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_work_pattern__full_time
+msgid "Full-time"
+msgstr "دوام كامل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_annual_leave_days
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_annual_leave_days
+msgid ""
+"Full-time workers have 30 days for each year of service, and two days a "
+"month after six months in their first year (Article 29); part-time workers "
+"in proportion to their hours, at least five working days a year (Cabinet "
+"Resolution No. 1 of 2022, Article 18)."
+msgstr ""
+"للعامل بدوام كامل 30 يومًا عن كل سنة خدمة، ويومان عن كل شهر بعد ستة أشهر في "
+"سنته الأولى (المادة 29)؛ وللعامل بدوام جزئي بنسبة ساعات عمله، بحد أدنى خمسة "
+"أيام عمل في السنة (قرار مجلس الوزراء رقم 1 لسنة 2022، المادة 18)."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_daily_hours
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_daily_hours
+msgid "Hours a day"
+msgstr "ساعات في اليوم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_weekly_hours
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_weekly_hours
+msgid "Hours a week"
+msgstr "ساعات في الأسبوع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/salary_structure.py:0
+msgid "Housing"
+msgstr "السكن"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_housing_allowance
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_housing_allowance
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Housing allowance"
+msgstr "بدل السكن"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__legal_basis
+msgid ""
+"How payroll may deduct it under Federal Decree-Law No. 33 of 2021, Article "
+"25: an amount the company paid for the employee (a fine) is recovered like a"
+" loan, with the employee's written consent; damage the employee caused by "
+"their fault is deducted at most five days' wage a month. All deductions "
+"together stay within half of the wage."
+msgstr ""
+"كيف يجوز لنظام الرواتب خصمه وفق المادة 25 من المرسوم بقانون اتحادي رقم 33 "
+"لسنة 2021: المبلغ الذي دفعته الشركة عن الموظف (مخالفة) يُسترد كالقرض بموافقة"
+" الموظف الكتابية؛ والضرر الذي تسبب فيه الموظف بخطئه يُخصم بما لا يتجاوز أجر "
+"خمسة أيام في الشهر. ولا تتجاوز الخصومات مجتمعة نصف الأجر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Identity and permits"
+msgstr "الهوية والتصاريح"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "In service since %(date)s · Length of service in years: %(years)s"
+msgstr "في الخدمة منذ %(date)s · مدة الخدمة بالسنوات: %(years)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__injuries
+msgid "Injuries"
+msgstr "إصابات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__claim_state
+msgid "Insurance claim"
+msgstr "مطالبة التأمين"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__insurer_id
+msgid "Insurer"
+msgstr "شركة التأمين"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__authority__itc
+msgid "Integrated Transport Centre (Abu Dhabi)"
+msgstr "مركز النقل المتكامل (أبوظبي)"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_work_pattern__job_sharing
+msgid "Job sharing"
+msgstr "العمل المشترك"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__consumption
+msgid "Km per litre"
+msgstr "كم لكل لتر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_wps_person_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Labour ministry person ID"
+msgstr "الرقم الشخصي لدى وزارة الموارد البشرية والتوطين"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Late: %(count)s"
+msgstr "متأخرة: %(count)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_cost_contracts
+msgid "Leases and insurance"
+msgstr "الإيجار والتأمين"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid "Leave and end of service"
+msgstr "الإجازات ونهاية الخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__license_plate
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_event_mixin__license_plate
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__license_plate
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fuel__license_plate
+msgid "License plate number of the vehicle (i = plate number for a car)"
+msgstr "رقم لوحة المركبة (i = رقم لوحة لسيارة)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__litres
+msgid "Litres"
+msgstr "اللترات"
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_fleet_fuel_litres_positive
+msgid "Litres must be positive and the amount not negative."
+msgstr "يجب أن تكون اللترات موجبة والمبلغ غير سالب."
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.xml:0
+msgid "Loading the overview…"
+msgstr "جارٍ تحميل النظرة العامة…"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__location
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__location
+msgid "Location"
+msgstr "الموقع"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_form
+msgid "Mark paid"
+msgstr "تعيين كمدفوعة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_housing_allowance
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_housing_allowance
+msgid "Monthly housing allowance paid in cash with the salary."
+msgstr "بدل السكن الشهري المدفوع نقدًا مع الراتب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__instalments
+msgid "Monthly instalments"
+msgstr "الأقساط الشهرية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_transport_allowance
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_transport_allowance
+msgid "Monthly transport allowance paid in cash with the salary."
+msgstr "بدل المواصلات الشهري المدفوع نقدًا مع الراتب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Monthly wage: %(amount)s"
+msgstr "الأجر الشهري: %(amount)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "More than %(day)s hours a day or %(week)s hours a week"
+msgstr "أكثر من %(day)s ساعات في اليوم أو %(week)s ساعة في الأسبوع"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Name, signature and date: ______________________"
+msgstr "الاسم والتوقيع والتاريخ: ______________________"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Nationality"
+msgstr "الجنسية"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.js:0
+msgid "Needs attention: %s"
+msgstr "يحتاج إلى متابعة: %s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__company_cost
+msgid "Net cost to the company"
+msgstr "صافي التكلفة على الشركة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Net cost to the company: %(amount)s"
+msgstr "صافي التكلفة على الشركة: %(amount)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Next: %(summary)s on %(date)s"
+msgstr "التالي: %(summary)s في %(date)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__claim_state__none
+msgid "No claim"
+msgstr "لا مطالبة"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_employee_recharges
+msgid "No deduction from salary yet"
+msgstr "لا يوجد خصم من الراتب بعد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "No weekly rest day"
+msgstr "لا يوجد يوم راحة أسبوعي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "None"
+msgstr "لا يوجد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_visa_sponsor__national
+msgid "Not needed (UAE or GCC national)"
+msgstr "غير مطلوبة (مواطن إماراتي أو خليجي)"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
+msgid "Not paid"
+msgstr "غير مدفوعة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Not recharged yet: %(count)s"
+msgstr "لم تُحمَّل بعد: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "Not set"
+msgstr "غير محدد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Nothing about %(name)s is waiting for approval."
+msgstr "لا شيء يخص %(name)s بانتظار الاعتماد."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Notice period"
+msgstr "مهلة الإشعار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_notice_days
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_notice_days
+msgid "Notice period (days)"
+msgstr "مهلة الإشعار (أيام)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__odometer
+msgid "Odometer"
+msgstr "عداد المسافة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__odometer_id
+msgid "Odometer reading"
+msgstr "قراءة عداد المسافة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__description
+msgid "Offence or trip"
+msgstr "المخالفة أو الرحلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_staff_category
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_staff_category
+msgid "Office or site"
+msgstr "المكتب أو الموقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_staff_category__office
+msgid "Office staff"
+msgstr "موظفو المكتب"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "Only HR managers print employment contracts: they show the pay."
+msgstr "لا يطبع عقود العمل إلا مديرو الموارد البشرية: فهي تعرض الأجر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Only a recorded fine or toll is marked paid."
+msgstr "لا تُعيَّن كمدفوعة إلا مخالفة أو رسوم مسجلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Only a submitted or rejected recharge goes back to draft."
+msgstr "لا يعود إلى مسودة إلا تحميل مقدّم أو مرفوض."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Only an HR manager approves a recharge."
+msgstr "لا يعتمد التحميل إلا مدير الموارد البشرية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Only an HR manager cancels an approved recharge."
+msgstr "لا يلغي التحميل المعتمد إلا مدير الموارد البشرية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Only an HR manager rejects a recharge."
+msgstr "لا يرفض التحميل إلا مدير الموارد البشرية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid ""
+"Only an accident our driver caused, alone or in part, is recharged to the "
+"driver."
+msgstr "لا يُحمَّل على السائق إلا حادث تسبب فيه سائقنا كليًا أو جزئيًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Open claims: %(count)s"
+msgstr "مطالبات مفتوحة: %(count)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_other_allowance
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_other_allowance
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Other allowances"
+msgstr "بدلات أخرى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__other_cost
+msgid "Other costs"
+msgstr "تكاليف أخرى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_other_allowance
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_other_allowance
+msgid ""
+"Other fixed monthly cash allowances (for example telephone or site "
+"allowance)."
+msgstr "بدلات نقدية شهرية ثابتة أخرى (مثل بدل الهاتف أو بدل الموقع)."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__fault__driver
+msgid "Our driver"
+msgstr "سائقنا"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_search
+msgid "Our driver at fault"
+msgstr "سائقنا متسبب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__instalments
+msgid ""
+"Over how many monthly salaries the amount is deducted; payroll also keeps "
+"each month within the legal limit on deductions."
+msgstr ""
+"على كم راتبًا شهريًا يُخصم المبلغ؛ ويُبقي نظام الرواتب كل شهر ضمن الحد "
+"القانوني للخصومات."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__state__paid
+msgid "Paid"
+msgstr "مدفوعة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__paid_date
+msgid "Paid on"
+msgstr "تاريخ الدفع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__paid_date
+msgid "Paid to the employee on"
+msgstr "تاريخ الدفع للموظف"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__kind__parking
+msgid "Parking fine"
+msgstr "مخالفة وقوف"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_work_pattern__part_time
+msgid "Part-time"
+msgstr "دوام جزئي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Passport"
+msgstr "جواز السفر"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Passport number"
+msgstr "رقم جواز السفر"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Pay"
+msgstr "الأجر"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Pay · %(name)s"
+msgstr "الأجر · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid ""
+"Payroll has already deducted part of this recharge: it cannot be cancelled."
+msgstr "خصم نظام الرواتب جزءًا من هذا التحميل بالفعل: لا يمكن إلغاؤه."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_end_of_service__pension
+msgid "Pension (UAE and GCC nationals)"
+msgstr "المعاش التقاعدي (المواطنون الإماراتيون والخليجيون)"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Place of work"
+msgstr "مكان العمل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Planned: %(count)s"
+msgstr "المخطط لها: %(count)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__license_plate
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__license_plate
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__license_plate
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__license_plate
+msgid "Plate"
+msgstr "اللوحة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__authority__other_police
+msgid "Police of another emirate"
+msgstr "شرطة إمارة أخرى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__police_report
+msgid "Police report number"
+msgstr "رقم تقرير الشرطة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Position"
+msgstr "الوظيفة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "Prepared from the contract record on %(date)s."
+msgstr "أُعد من سجل العقد في %(date)s."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__price_per_litre
+msgid "Price per litre"
+msgstr "سعر اللتر"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid "Print in Arabic"
+msgstr "طباعة بالعربية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid "Print in English"
+msgstr "طباعة بالإنجليزية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Probation"
+msgstr "فترة التجربة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_probation_months
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_probation_months
+msgid "Probation (months)"
+msgstr "فترة التجربة (أشهر)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_probation_end
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_probation_end
+msgid "Probation ends"
+msgstr "نهاية فترة التجربة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "Probation is at most %(months)s months."
+msgstr "فترة التجربة %(months)s أشهر كحد أقصى."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Public holidays and other leave"
+msgstr "العطلات الرسمية والإجازات الأخرى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_cost_acquisition
+msgid "Purchase value"
+msgstr "قيمة الشراء"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.fleet_vehicle_view_form_jakh_history
+msgid ""
+"Purchase value for owned vehicles (none for leased ones), lease and insurance costs up to today,\n"
+"                        services and repairs, fuel, fines and tolls, and accidents net of insurance; less what drivers were\n"
+"                        recharged."
+msgstr ""
+"قيمة الشراء للمركبات المملوكة (لا شيء للمستأجرة)، وتكاليف الإيجار والتأمين "
+"حتى اليوم، والصيانة والإصلاحات، والوقود، والمخالفات ورسوم الطرق، والحوادث "
+"بعد التأمين؛ مطروحًا منها ما حُمِّل على السائقين."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Qualification"
+msgstr "المؤهل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__recharge_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__recharge_id
+msgid "Recharge"
+msgstr "التحميل"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_employee_recharges
+msgid ""
+"Recharge a fine or the driver's share of an accident from its record, or "
+"record a salary advance or loan; an HR manager approves it."
+msgstr ""
+"حمِّل مخالفة أو حصة السائق من حادث من سجلها، أو سجّل سلفة على الراتب أو "
+"قرضًا؛ ويعتمدها مدير الموارد البشرية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__recharge_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__recharge_state
+msgid "Recharge status"
+msgstr "حالة التحميل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_form
+msgid "Recharge the driver's share"
+msgstr "تحميل حصة السائق عليه"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_form
+msgid "Recharge to the driver"
+msgstr "تحميل على السائق"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_cost_recovered
+msgid "Recharged to drivers"
+msgstr "المحمَّل على السائقين"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_fleet_fines
+msgid "Record a traffic fine or a toll statement"
+msgstr "سجّل مخالفة مرورية أو كشف رسوم طرق"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_fleet_accidents
+msgid "Record an accident and its insurance claim"
+msgstr "سجّل حادثًا ومطالبة التأمين الخاصة به"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__state__draft
+msgid "Recorded"
+msgstr "مسجلة"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.js:0
+msgid "Records: %s"
+msgstr "السجلات: %s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__insurance_recovery
+msgid "Recovered from insurance"
+msgstr "المسترد من التأمين"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__name
+msgid "Reference"
+msgstr "المرجع"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Reject a submitted recharge."
+msgstr "ارفض تحميلًا مقدّمًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_work_pattern__remote
+msgid "Remote work"
+msgstr "العمل عن بُعد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_renewal
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_renewal
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Renewal"
+msgstr "التجديد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_renewal__agreement
+msgid "Renewed by written agreement"
+msgstr "يُجدَّد باتفاق مكتوب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_form
+msgid "Reopen"
+msgstr "إعادة فتح"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__service_id
+msgid "Repair"
+msgstr "الإصلاح"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__company_cost
+msgid ""
+"Repair and other costs less what insurance recovered (before any recharge to"
+" the driver)."
+msgstr ""
+"تكاليف الإصلاح والتكاليف الأخرى مطروحًا منها ما استُرد من التأمين (قبل أي "
+"تحميل على السائق)."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__repair_cost
+msgid "Repair cost"
+msgstr "تكلفة الإصلاح"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_fleet_accidents
+msgid ""
+"Repair costs less the insurer's recovery give the company's net cost; the "
+"driver's share can be recharged."
+msgstr ""
+"تكاليف الإصلاح مطروحًا منها ما استردته شركة التأمين تعطي صافي تكلفة الشركة؛ "
+"ويمكن تحميل حصة السائق عليه."
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.xml:0
+msgid "Reports to"
+msgstr "يتبع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_rest_days
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_rest_days
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Rest days"
+msgstr "أيام الراحة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__authority__rta
+msgid "Roads and Transport Authority (Dubai)"
+msgstr "هيئة الطرق والمواصلات (دبي)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_cost_per_km
+msgid "Running cost per km"
+msgstr "تكلفة التشغيل لكل كم"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__source__advance
+msgid "Salary advance"
+msgstr "سلفة على الراتب"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__kind__salik
+msgid "Salik toll"
+msgstr "رسوم سالك"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.xml:0
+msgid "Save the employee to see the overview."
+msgstr "احفظ الموظف لترى النظرة العامة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_schedule_warning
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_schedule_warning
+msgid "Schedule check"
+msgstr "فحص جدول العمل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_public_form_jakh_company
+msgid "Select their company"
+msgstr "حدد شركته"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.xml:0
+msgid "Selecting the company…"
+msgstr "جارٍ تحديد الشركة…"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_visa_sponsor__self
+msgid "Self-sponsored (long-term residence)"
+msgstr "كفالة ذاتية (إقامة طويلة الأمد)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_cost_services
+msgid "Services and repairs"
+msgstr "الصيانة والإصلاحات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_fleet_vehicle__jakh_cost_per_km
+msgid ""
+"Services, fuel, leases and insurance, fines and accidents, divided by the "
+"distance in the odometer log and the fuel fills."
+msgstr ""
+"الصيانة والوقود والإيجار والتأمين والمخالفات والحوادث، مقسومة على المسافة في"
+" سجل عداد المسافة وتعبئات الوقود."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_form
+msgid "Set back to recorded"
+msgstr "إعادة إلى مسجلة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Set the amount the driver is responsible for first."
+msgstr "حدد أولًا المبلغ الذي يتحمله السائق."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Set the driver first."
+msgstr "حدد السائق أولًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__fault__shared
+msgid "Shared"
+msgstr "مشترك"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__authority__sharjah_police
+msgid "Sharjah Police"
+msgstr "شرطة الشارقة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Signature and date: ______________________"
+msgstr "التوقيع والتاريخ: ______________________"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_site_project_id
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_site_project_id
+msgid "Site"
+msgstr "الموقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_staff_category__site
+msgid "Site staff"
+msgstr "موظفو الموقع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_staff_category
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_staff_category
+msgid ""
+"Site staff work on projects to the site's schedule; office staff in the "
+"office."
+msgstr ""
+"يعمل موظفو الموقع في المشاريع وفق جدول الموقع؛ وموظفو المكتب في المكتب."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Sponsor"
+msgstr "الكفيل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Start date"
+msgstr "تاريخ البدء"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Started driving %(vehicle)s"
+msgstr "بدأ قيادة %(vehicle)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__station
+msgid "Station"
+msgstr "المحطة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__balance
+msgid "Still to deduct"
+msgstr "المتبقي للخصم"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "Submit a draft recharge."
+msgstr "قدّم تحميلًا في حالة مسودة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid ""
+"Tell the employee about the recharge and its reason (and, for an amount paid"
+" for them, get their written consent), and record when, before submitting "
+"it."
+msgstr ""
+"أبلغ الموظف بالتحميل وسببه (واحصل على موافقته الكتابية إن كان مبلغًا دُفع "
+"عنه)، وسجّل التاريخ قبل تقديمه."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_work_pattern__temporary
+msgid "Temporary work"
+msgstr "العمل المؤقت"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid "Term"
+msgstr "المدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_wps_person_id
+msgid ""
+"The 14-digit personal number on the employee's work permit (labour card). It"
+" identifies the employee in the salary information file of the Wage "
+"Protection System."
+msgstr ""
+"الرقم الشخصي المكون من 14 رقمًا في تصريح عمل الموظف (بطاقة العمل). يعرّف "
+"الموظف في ملف معلومات الرواتب لنظام حماية الأجور."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_leave_plan_id
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_leave_plan_id
+msgid "The UAE annual leave plan the allocation accrues on."
+msgstr "خطة الإجازة السنوية الإماراتية التي يُستحق عليها الرصيد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_rest_days
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_rest_days
+msgid "The days the working schedule has no working hours."
+msgstr "الأيام التي لا ساعات عمل فيها في جدول العمل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "The driver's share cannot be more than the accident's costs."
+msgstr "لا يمكن أن تتجاوز حصة السائق تكاليف الحادث."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "The employee"
+msgstr "الموظف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/salary_structure.py:0
+msgid "The labour ministry person ID has %(digits)s digits."
+msgstr ""
+"يتكون الرقم الشخصي لدى وزارة الموارد البشرية والتوطين من %(digits)s رقمًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fuel__card
+msgid "The last digits of the fuel card used, if any."
+msgstr "آخر أرقام بطاقة الوقود المستخدمة، إن وجدت."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_end_of_service
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_end_of_service
+msgid ""
+"The law's gratuity on the last basic wage; the Alternative Voluntary End of "
+"Service Scheme (Cabinet Resolution No. 96 of 2023) when the employer joined "
+"it for this category of worker; or the pension of UAE and GCC nationals."
+msgstr ""
+"مكافأة القانون على آخر أجر أساسي؛ أو النظام الاختياري البديل لمكافأة نهاية "
+"الخدمة (قرار مجلس الوزراء رقم 96 لسنة 2023) إذا انضم إليه صاحب العمل لهذه "
+"الفئة من العمال؛ أو المعاش التقاعدي للمواطنين الإماراتيين والخليجيين."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_notice_days
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_notice_days
+msgid ""
+"The notice either party gives to end the contract: 30 to 90 days (Article "
+"43)."
+msgstr ""
+"الإشعار الذي يقدمه أي من الطرفين لإنهاء العقد: من 30 إلى 90 يومًا (المادة "
+"43)."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "The notice period is between %(low)s and %(high)s days."
+msgstr "مهلة الإشعار بين %(low)s و%(high)s يومًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__name
+msgid "The number on the fine notice or toll statement."
+msgstr "الرقم المدون في إشعار المخالفة أو كشف رسوم الطرق."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fuel__odometer
+msgid "The odometer when filling; recorded in the vehicle's odometer log."
+msgstr "قراءة عداد المسافة عند التعبئة؛ تُسجَّل في سجل عداد المركبة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__description
+msgid "The offence as written on the notice, or the toll gate."
+msgstr "المخالفة كما وردت في الإشعار، أو بوابة الرسوم."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid ""
+"The official UAE public holidays, sick leave and the other leave of the "
+"Labour Law."
+msgstr ""
+"العطلات الرسمية في الدولة والإجازة المرضية وسائر الإجازات وفق قانون العمل."
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/employee_360.js:0
+msgid "The overview could not be loaded."
+msgstr "تعذر تحميل النظرة العامة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__excess
+msgid "The part of the claim the policy leaves to the company (deductible)."
+msgstr "جزء المطالبة الذي تتركه الوثيقة على الشركة (نسبة التحمل)."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__authority
+msgid ""
+"The police force or transport authority that issued it (tolls: the road toll"
+" operator)."
+msgstr "جهة الشرطة أو هيئة النقل التي أصدرتها (رسوم الطرق: مشغل رسوم الطريق)."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__service_id
+msgid "The repair in the vehicle's service log."
+msgstr "الإصلاح في سجل صيانة المركبة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid ""
+"The terms a UAE employment contract states (Federal Decree-Law No. 33 of 2021 and Cabinet Resolution\n"
+"                        No. 1 of 2022): the work pattern, place of work, working hours and rest days, probation of at most six\n"
+"                        months, the term, a notice period of 30 to 90 days, annual leave, the end-of-service basis and the pay.\n"
+"                        A template passes these terms and the pay on to the contract it is applied to."
+msgstr ""
+"الشروط التي ينص عليها عقد العمل في الدولة (المرسوم بقانون اتحادي رقم 33 لسنة"
+" 2021 وقرار مجلس الوزراء رقم 1 لسنة 2022): نمط العمل، ومكان العمل، وساعات "
+"العمل وأيام الراحة، وفترة تجربة لا تتجاوز ستة أشهر، والمدة، ومهلة إشعار من "
+"30 إلى 90 يومًا، والإجازة السنوية، وأساس نهاية الخدمة، والأجر. وينقل النموذج"
+" هذه الشروط والأجر إلى العقد الذي يُطبَّق عليه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_work_pattern
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_work_pattern
+msgid ""
+"The work pattern (Federal Decree-Law No. 33 of 2021, Article 7; Cabinet "
+"Resolution No. 1 of 2022, Article 5): full-time for one employer; part-time "
+"for agreed hours or days; temporary work for a set period or job; flexible "
+"work whose hours or days change with the work; remote work outside the "
+"workplace; or job sharing, where workers split the tasks and the pay."
+msgstr ""
+"نمط العمل (المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 7؛ قرار مجلس "
+"الوزراء رقم 1 لسنة 2022، المادة 5): دوام كامل لدى صاحب عمل واحد؛ دوام جزئي "
+"لساعات أو أيام متفق عليها؛ عمل مؤقت لمدة أو مهمة محددة؛ عمل مرن تتغير ساعاته"
+" أو أيامه بحسب العمل؛ عمل عن بُعد خارج مكان العمل؛ أو عمل مشترك يتقاسم فيه "
+"العمال المهام والأجر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_schedule_warning
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_schedule_warning
+msgid ""
+"The working schedule against the law: at most 8 hours a day and 48 a week "
+"(Article 17), and at least one paid rest day a week (Article 21)."
+msgstr ""
+"جدول العمل مقارنة بالقانون: 8 ساعات في اليوم و48 ساعة في الأسبوع كحد أقصى "
+"(المادة 17)، ويوم راحة مدفوع الأجر في الأسبوع على الأقل (المادة 21)."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__fault__third_party
+msgid "Third party"
+msgstr "طرف ثالث"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_version__jakh_visa_sponsor__employer
+msgid "This company"
+msgstr "هذه الشركة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid ""
+"This fine is the company's to pay: set \"Who pays\" to the driver to "
+"recharge it."
+msgstr "هذه المخالفة على الشركة: اجعل \"من يدفع\" السائق لتحميلها عليه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "This is already recharged (%(name)s)."
+msgstr "حُمِّل هذا بالفعل (%(name)s)."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee_public__jakh_company_active
+msgid "This person works for a company selected in the company switcher."
+msgstr "يعمل هذا الشخص لدى شركة محددة في مبدّل الشركات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee_public__jakh_company_allowed
+msgid ""
+"This person works for one of your companies that is not selected in the "
+"company switcher."
+msgstr "يعمل هذا الشخص لدى إحدى شركاتك غير المحددة في مبدّل الشركات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "This recharge cannot be cancelled."
+msgstr "لا يمكن إلغاء هذا التحميل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Time off waiting for approval · %(name)s"
+msgstr "إجازات بانتظار الاعتماد · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Time off: %(count)s"
+msgstr "الإجازات: %(count)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__trips
+msgid "Toll trips"
+msgstr "رحلات الرسوم"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
+msgid "Tolls"
+msgstr "رسوم الطرق"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Tolls: %(amount)s"
+msgstr "رسوم الطرق: %(amount)s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_fleet_vehicle__jakh_cost_total
+msgid "Total cost of ownership"
+msgstr "إجمالي تكلفة الملكية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_total_wage
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_total_wage
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Total monthly wage"
+msgstr "إجمالي الأجر الشهري"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/salary_structure.py:0
+msgid "Total monthly wage: %(amount)s"
+msgstr "إجمالي الأجر الشهري: %(amount)s"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.fleet_vehicle_view_form_jakh_history
+msgid "Totals"
+msgstr "الإجماليات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__other_cost
+msgid "Towing, a replacement vehicle, third-party damage paid by the company."
+msgstr "السحب، ومركبة بديلة، وأضرار الغير التي دفعتها الشركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__responsibility
+msgid ""
+"Traffic and parking fines are the driver's unless the company decides "
+"otherwise; tolls are the company's."
+msgstr ""
+"المخالفات المرورية ومخالفات الوقوف على السائق ما لم تقرر الشركة غير ذلك؛ "
+"ورسوم الطرق على الشركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__kind__traffic
+msgid "Traffic fine"
+msgstr "مخالفة مرورية"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_fleet_fine
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__source__fine
+msgid "Traffic fine or toll"
+msgstr "مخالفة مرورية أو رسوم طريق"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_transport_allowance
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_transport_allowance
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Transport allowance"
+msgstr "بدل المواصلات"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__fault__pending
+msgid "Under investigation"
+msgstr "قيد التحقيق"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_fleet_accident
+msgid "Vehicle accident and insurance claim"
+msgstr "حادث مركبة ومطالبة تأمين"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_fleet_event_mixin
+msgid "Vehicle event"
+msgstr "حدث مركبة"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_fleet_fuel
+msgid "Vehicle fuel fill"
+msgstr "تعبئة وقود مركبة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Vehicle history"
+msgstr "سجل المركبات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Vehicle history · %(name)s"
+msgstr "سجل المركبات · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Visa"
+msgstr "التأشيرة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid "Visa and work permit"
+msgstr "التأشيرة وتصريح العمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_visa_expire
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_visa_expire
+msgid "Visa expiry"
+msgstr "انتهاء التأشيرة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_visa_no
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_visa_no
+msgid "Visa number"
+msgstr "رقم التأشيرة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_visa_sponsor
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_visa_sponsor
+msgid "Visa sponsor"
+msgstr "كفيل التأشيرة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+msgid "Waiting for approval: %(count)s"
+msgstr "بانتظار الاعتماد: %(count)s"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_form
+msgid "What happened, damage, witnesses..."
+msgstr "ما حدث، والأضرار، والشهود..."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__driver_charge
+msgid ""
+"What the driver is responsible for, for example the excess when they were at"
+" fault."
+msgstr "ما يتحمله السائق، مثل نسبة التحمل إذا كان متسببًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__insurance_recovery
+msgid "What the insurer paid or will pay for this accident."
+msgstr "ما دفعته أو ستدفعه شركة التأمين عن هذا الحادث."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__repair_cost
+msgid "What the repair of this vehicle cost or will cost."
+msgstr "تكلفة إصلاح هذه المركبة الفعلية أو المتوقعة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__informed_date
+msgid ""
+"When the employee was told about the recharge and its reason, and, for an "
+"amount paid for them, gave their written consent. Required before "
+"submitting."
+msgstr ""
+"تاريخ إبلاغ الموظف بالتحميل وسببه، وتاريخ موافقته الكتابية إن كان مبلغًا "
+"دُفع عنه. مطلوب قبل التقديم."
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.action_fleet_fines
+msgid ""
+"Who drove at the time comes from the vehicle's driver history; a fine the "
+"driver pays can be recharged to them."
+msgstr ""
+"يُؤخذ من كان يقود حينها من سجل سائقي المركبة؛ ويمكن تحميل المخالفة التي "
+"يدفعها السائق عليه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__driver_employee_id
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_event_mixin__driver_employee_id
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__driver_employee_id
+#: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fuel__driver_employee_id
+msgid ""
+"Who drove the vehicle then, from its driver history. Change it when someone "
+"else did."
+msgstr "من كان يقود المركبة حينها، من سجل سائقيها. غيّره إن كان شخصًا آخر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__responsibility
+msgid "Who pays"
+msgstr "من يدفع"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid "Work"
+msgstr "العمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_work_pattern
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_work_pattern
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Work pattern"
+msgstr "نمط العمل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Work permit"
+msgstr "تصريح العمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_permit_expire
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_permit_expire
+msgid "Work permit expiry"
+msgstr "انتهاء تصريح العمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_permit_no
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_permit_no
+msgid "Work permit number"
+msgstr "رقم تصريح العمل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Working hours"
+msgstr "ساعات العمل"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "You may not read this employee."
+msgstr "لا يحق لك قراءة هذا الموظف."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/fleet_history.py:0
+msgid "You submitted %(name)s, so another HR manager must approve it."
+msgstr "أنت قدّمت %(name)s، لذا يجب أن يعتمده مدير موارد بشرية آخر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "[Employee name]"
+msgstr "[اسم الموظف]"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_form
+msgid "e.g. 52813406"
+msgstr "مثال: 52813406"
