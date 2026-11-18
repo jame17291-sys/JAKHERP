@@ -1,6 +1,6 @@
 <templates xml:space="preserve">
   <t t-name="jakh_designer.ScreenBuilder">
-    <main class="jakh-designer o_action">
+    <main class="jakh-designer jakh-scroll-root o_action">
       <header class="jd-heading"><div><p class="text-muted">JAKH · Administration</p><h1>Screen Builder</h1><p>Make a new kind of record with its own list, form and menu.</p></div><span class="badge text-bg-light">Settings administrators</span></header>
       <div class="alert alert-info">A screen applies across this customer database. Each record belongs to one company and people see only their companies' records. Records are archived, never deleted. Publish the screen, then add its fields in Form Designer and choose its list columns here.</div>
       <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error" />

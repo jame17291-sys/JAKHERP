@@ -65,6 +65,31 @@ class TestCompiledScrollLayout(unittest.TestCase):
         self.assertIn('jakh-area', hub.get('class').split())
         self.assertIn('o_action', hub.get('class').split())
 
+    def test_every_jakh_page_root_owns_its_scrolling(self):
+        """18 November 2026: My Work > Documentation could not be scrolled below "Terms and calculations": its
+        root had overflow but not the action's full height. Every JAKH client action that renders its own content
+        (a template root carrying o_action) is a scroll root, through one shared rule."""
+        selector = 'body.o_web_client > .o_action_manager > .jakh-scroll-root.o_action'
+        declarations = self.declarations(self.home, selector)
+        for name, value in {'display': 'block', 'height': '100%', 'min-height': '0', 'min-width': '0',
+                            'overflow-y': 'auto', 'overflow-x': 'hidden'}.items():
+            self.assertEqual(declarations.get(name), (value, False), name)
+        self.assertEqual(action_specificity(selector), action_specificity(DASHBOARD))
+        covered = {'jakh-scroll-root', 'jakh-home', 'jakh-area', 'jakh-dashboard'}
+        roots = []
+        for path in sorted(ADDONS.glob('*/static/src/**/*.xml')):
+            for template in ET.parse(path).getroot().iter('t'):
+                if not template.get('t-name'):
+                    continue
+                for child in template:
+                    classes = (child.get('class') or '').split()
+                    if 'o_action' in classes:
+                        roots.append((path.relative_to(ADDONS).as_posix(), template.get('t-name')))
+                        self.assertTrue(covered & set(classes), (path.name, template.get('t-name'), classes))
+        names = {name for _path, name in roots}
+        self.assertLessEqual({'jakh_core.Guides', 'jakh_core.DataCentre', 'jakh_core.Dashboard', 'jakh_core.Home', 'jakh_core.Approvals',
+                              'jakh_designer.FormDesigner', 'jakh_designer.ScreenBuilder'}, names, roots)
+
     def test_dashboard_is_a_constrained_natural_flow_scroll_container(self):
         declarations = self.declarations(self.theme, DASHBOARD)
         for name, value in {

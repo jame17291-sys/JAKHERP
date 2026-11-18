@@ -1,6 +1,6 @@
 <templates xml:space="preserve">
   <t t-name="jakh_designer.FormDesigner">
-    <main class="jakh-designer o_action">
+    <main class="jakh-designer jakh-scroll-root o_action">
       <header class="jd-heading"><div><p class="text-muted">JAKH · Administration</p><h1>Form Designer</h1><p>Add controlled custom information to your contracting forms.</p></div><span class="badge text-bg-light">Settings administrators</span></header>
       <div class="alert alert-info">Layouts apply across this customer database, including all its companies. Record permissions, company rules, required fields, approvals and accounting controls stay in force. This designer adds tabs; it does not replace the original form.</div>
       <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error" />

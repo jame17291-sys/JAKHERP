@@ -55,7 +55,7 @@ STOPPED = {R43.PARENT_APP: R43.PARENT_IMAGE, **R43.STOPPED}
 DEMO_COMPANY_NAMES = R43.DEMO_COMPANY_NAMES
 APP, RELEASE = 'jakh-demo-r44-live', 'jakh-demo-20261118-r44'
 RESET_WINDOW = (datetime.time(21, 0), datetime.time(22, 40))
-VERSION_CHANGES = {'jakh_branding': '20.0.1.22.0', 'jakh_core': '20.0.2.33.0', 'jakh_operations': '20.0.6.27.0'}
+VERSION_CHANGES = {'jakh_branding': '20.0.1.22.0', 'jakh_core': '20.0.2.33.0', 'jakh_designer': '20.0.1.3.0', 'jakh_operations': '20.0.6.27.0'}
 FILES = ('addons/jakh_branding/__manifest__.py',
          'addons/jakh_branding/controllers/view_as.py',
          'addons/jakh_branding/i18n/ar.po',
@@ -66,6 +66,13 @@ FILES = ('addons/jakh_branding/__manifest__.py',
          'addons/jakh_core/models/dashboard.py',
          'addons/jakh_core/models/project_language.py',
          'addons/jakh_core/static/src/dashboard.js',
+         'addons/jakh_core/static/src/data_centre.xml',
+         'addons/jakh_core/static/src/guides.xml',
+         'addons/jakh_core/static/src/home.scss',
+         'addons/jakh_designer/__manifest__.py',
+         'addons/jakh_designer/static/src/builders.xml',
+         'addons/jakh_designer/static/src/designer.xml',
+         'addons/jakh_designer/static/src/screens.xml',
          'addons/jakh_operations/__manifest__.py',
          'addons/jakh_operations/i18n/ar.po',
          'addons/jakh_operations/models/closeout_workflow.py')

@@ -12,8 +12,11 @@
 }
 // These client actions render their own content, so the root must own scrolling.
 // Match native desktop/mobile action specificity without changing native forms.
+// Every other JAKH page that renders its own content marks its root jakh-scroll-root
+// (18 November 2026: the Documentation article could not be scrolled to its end).
 body.o_web_client > .o_action_manager > .jakh-home.o_action,
-body.o_web_client > .o_action_manager > .jakh-area.o_action {
+body.o_web_client > .o_action_manager > .jakh-area.o_action,
+body.o_web_client > .o_action_manager > .jakh-scroll-root.o_action {
     display: block;
     height: 100%;
     min-height: 0;

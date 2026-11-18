@@ -1,0 +1,29 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_core.DataCentre">
+    <main class="jakh-data-centre o_action" tabindex="-1">
+      <header><div><h1>Implementation &amp; Data Centre</h1><p t-out="this.state.company"/></div><div class="d-flex gap-2"><button class="btn btn-secondary" t-on-click="() => this.history()">My imports &amp; progress</button><button class="btn btn-outline-primary" t-on-click="() => this.load()" t-att-disabled="this.state.loading">Refresh</button></div></header>
+      <p class="jakh-data-rules" t-out="this.state.rules"/>
+      <div class="alert alert-danger" role="alert" t-if="this.state.error" t-out="this.state.error"/>
+      <nav aria-label="Data entry routes"><button t-foreach="this.tabs" t-as="tab" t-key="tab.key" t-att-class="this.state.mode === tab.key ? 'btn btn-primary' : 'btn btn-outline-primary'" t-att-aria-pressed="this.state.mode === tab.key" t-on-click="() => this.choose(tab.key)"><t t-out="tab.title"/> <span class="badge ms-1" t-out="tab.count"/></button></nav>
+      <div class="jakh-data-filters"><input class="form-control" type="search" placeholder="Find a dataset…" aria-label="Find a dataset" t-model.proxy="this.state.query"/><select class="form-select" aria-label="Area" t-model.proxy="this.state.area"><option value="">All areas</option><option t-foreach="this.areas" t-as="area" t-key="area" t-att-value="area" t-out="area"/></select></div>
+      <p t-if="this.state.mode === 'guided'">These areas use their normal business screens. A dedicated module workbook is not yet available; this is not a completed Excel template.</p>
+      <p t-if="this.state.mode === 'workflow'">These records are generated, approved or captured through a controlled workflow. Use that workflow rather than importing approvals or accounting results.</p>
+      <p role="status" t-if="this.state.loading">Loading your data library…</p>
+      <div class="jakh-data-grid" t-else="">
+        <article t-foreach="this.rows" t-as="row" t-key="row.engine + ':' + row.key">
+          <div class="jakh-data-area" t-out="row.area"/><h2 t-out="row.title"/><p t-if="row.mode !== 'ready'" t-out="row.detail"/>
+          <button t-if="row.mode === 'ready'" class="btn btn-primary" t-on-click="() => this.open(row)" t-att-disabled="this.state.busy"><t t-if="row.can_import">Prepare workbook</t><t t-else="">Download with my permissions</t></button>
+          <button t-elif="row.engine === 'specialist'" class="btn btn-primary" t-on-click="() => this.open(row)" t-att-disabled="this.state.busy">Open reviewed importer</button>
+          <button t-elif="row.can_open" class="btn btn-outline-primary" t-on-click="() => this.open(row)" t-att-disabled="this.state.busy">Open business screen</button>
+          <p t-else="" class="text-muted">Open the parent document to continue its workflow.</p>
+          <details t-if="row.mode === 'ready'" class="mt-3"><summary>Workbook guide</summary>
+            <p class="mt-2" t-out="row.detail"/><p t-out="row.identity"/>
+            <t t-foreach="row.sheet_guides || []" t-as="guide" t-key="guide.title"><p><strong t-out="guide.title"/><br/><t t-if="guide.required.length">Required: <t t-out="guide.required.join(', ')"/><br/></t><t t-if="guide.keys.length">Update keys: <t t-out="guide.keys.join(', ')"/></t></p></t>
+            <p t-if="row.dependencies.length"><strong>Referenced records first: </strong><t t-out="row.dependencies.join(', ')"/></p>
+          </details>
+        </article>
+      </div>
+      <p t-if="!this.state.loading &amp;&amp; !this.rows.length">No datasets match your selection and current permissions.</p>
+    </main>
+  </t>
+</templates>
