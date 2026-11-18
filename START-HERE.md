@@ -1,5 +1,10 @@
 # JAKH: start here on any laptop or with any AI
 
+**Website R16 live (18 November 2026, 14:33:56 UTC):** owner-run source `1e7078e` passed
+68-page rehearsal and gateway checks; external crawl also passed all 68 pages. Navigation
+links now exist in the initial HTML in both languages; content/pricing unchanged. R15 retained
+for rollback. [R16 record](handover/website-seo-2026-11-18/README.md). **Do not rerun R16.**
+
 Current handover: **14 November 2026**. Canonical private repository:
 [**jame17291-sys/JAKHERP**](https://github.com/jame17291-sys/JAKHERP).
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`

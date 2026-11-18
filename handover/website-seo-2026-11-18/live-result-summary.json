@@ -1,0 +1,28 @@
+{
+  "release": "jakh-website-20261118-r16",
+  "source_head": "1e7078ea193296b0d894451f81d9fc650807d001",
+  "image": "sha256:5ffab24e7fa957622fef57d1c82545a1b45b45ad12d25154425cab8e80d22fe5",
+  "cutover_at_utc": "2026-11-18T14:33:56.033966+00:00",
+  "receipt_source": "Owner pasted facts, build and cutover output into this chat",
+  "rehearsal": {
+    "pages_ok": 68,
+    "failures": []
+  },
+  "cutover": {
+    "pages_ok": 68,
+    "failures": [],
+    "erp_login": 302
+  },
+  "external": {
+    "pages_http_200": 68,
+    "seo_issues": [],
+    "duplicate_titles": [],
+    "duplicate_descriptions": [],
+    "r16_js_and_collapsed_navigation_pages": 68,
+    "reachable_from_home_html": 68
+  },
+  "limits": [
+    "No new Chrome control after owner requested copy/paste only",
+    "Search Console and field Core Web Vitals remain unverified"
+  ]
+}

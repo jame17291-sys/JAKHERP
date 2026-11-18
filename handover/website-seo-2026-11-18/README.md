@@ -1,8 +1,25 @@
 # Website SEO review — 18 November 2026
 
-Status: **reviewed source, not deployed**. Live public assets match website R15. R16 is a
+Status: **R16 live since 18 November 2026, 18:33:56 UAE (14:33:56 UTC)**. The owner returned
+successful build and cutover receipts for source `1e7078ea193296b0d894451f81d9fc650807d001`, image
+`sha256:5ffab24e7fa957622fef57d1c82545a1b45b45ad12d25154425cab8e80d22fe5`. Both rehearsal and
+gateway checks passed all 68 pages, retained assets and headers with zero failures; ERP login
+remained 302. One asset route was added, none removed. R15 remains the rollback parent.
+**Do not rerun the shipment or cutover commands below.** Transfer initially remained in progress;
+the build guard refused incomplete source before cutover. Once transfer finished, the exact build
+verification and owner-run facts/build/cutover passed. See `live-result-summary.json`.
+
+External verification after cutover: all 68 public pages returned HTTP 200, used R16's
+`index-B0GVp4EO.js`, and included all four collapsed navigation groups. All 68 were reachable
+through HTML anchors from the English homepage. Metadata, language pairs, headings and linked
+internal targets passed with no duplicate titles/descriptions or other audited SEO issues.
+No new Chrome control was used after the owner requested copy/paste only.
+
+## As prepared
+
+R16 is a
 website-only navigation correction requested by the owner: “check jakh.net SEO and make sure
-it's updated to best practices”. No server action was performed.
+it's updated to best practices”. The remaining preparation notes retain their original scope.
 
 ## Findings and fix
 

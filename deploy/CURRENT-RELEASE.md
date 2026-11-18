@@ -1,3 +1,16 @@
+# 18 November 2026 — Website R16 live (14:33:56 UTC): crawlable EN/AR navigation
+
+Owner-run source `1e7078ea193296b0d894451f81d9fc650807d001` on
+`work/website-seo-2026-11-18` passed build and cutover: image
+`sha256:5ffab24e7fa957622fef57d1c82545a1b45b45ad12d25154425cab8e80d22fe5`, release
+`jakh-website-20261118-r16`, folder `website-20261118-r16`. R15 parent image
+`sha256:cd41c6fa588bb2b169032146bb4d4cc047df94e04f2c3976119dd927dee6b714` retained.
+68 pages checked in rehearsal and through the gateway; zero failures; retained R15 JS/CSS/vendor
+served; new JS `index-B0GVp4EO.js`, CSS/vendor unchanged. One gateway asset route added, none removed.
+ERP sign-in remained 302. Initial incomplete transfer was refused before cutover; completed
+transfer matched the reviewed build before the owner resumed. No ERP/OPS/data release.
+[R16 handover](../handover/website-seo-2026-11-18/README.md). **Do not rerun R16.**
+
 # 17 November 2026 — R42 live (about 08:20 UTC): browser-check fixes and English day-first dates
 
 Owner run of `41b7ccd300143a0777cb1c79aceb266a9f39bcfd` passed (unit `jakh-ui-fixes-20261117T074913`, 07:49–about 08:20
