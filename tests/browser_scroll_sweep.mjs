@@ -1,0 +1,194 @@
+#!/usr/bin/env node
+// ERP-wide scroll sweep (R44, 18 November 2026; owner: "the scroll issue seem to be common, make sure it's not happening
+// across any other pages in the ERP"). Not a frontend unit suite: run it against a LOCAL rehearsal server only.
+//
+//   node tests/browser_scroll_sweep.mjs --origin http://127.0.0.1:8988 --login <temporary admin> --password-file <600 file>
+//        --out <folder> [--as admin|<designation code>|portal.<persona>] [--sizes desktop,phone] [--langs en_US,ar_001]
+//        [--port 9450] [--limit N]
+//
+// A throwaway headless Chrome (fresh profile) signs in with the temporary administrator; with --as <designation> it then
+// switches through View as (the named colleague) and back at the end. Every menu that opens a window action (each of its
+// view types, the form as a new record; a target="new" action opens as a dialog) or a client action is opened through the
+// web client's own URL, in each size (desktop 1280x800, phone 390x844) and language (the account's own language is set,
+// then put back). After the page settles, the content element that ends lowest is scrolled into view: FAIL when its bottom
+// is still below the viewport, or when an ancestor clips it and nothing can scroll it into view; at phone width also FAIL
+// on horizontal page overflow. The sidebar and, for portal personas, their portal pages are checked the same way.
+// Writes <out>/sweep-<as>.json (every page: PASS/FAIL/ERROR, size, language, reason) and a PNG for each failure.
+import { spawn } from 'node:child_process';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const argv = process.argv.slice(2);
+const opt = (name, fallback) => { const i = argv.indexOf(`--${name}`); return i >= 0 ? argv[i + 1] : fallback; };
+const origin = opt('origin');
+if (!origin || !/^http:\/\/127\.0\.0\.1:\d+$/.test(origin)) throw new Error('--origin must be a local rehearsal server (http://127.0.0.1:<port>)');
+const login = opt('login'), password = readFileSync(opt('password-file'), 'utf8').trim(), out = opt('out');
+const as = opt('as', 'admin');
+const SIZES = { desktop: [1280, 800], phone: [390, 844] };
+const sizes = opt('sizes', 'desktop,phone').split(','), langs = opt('langs', 'en_US,ar_001').split(',');
+const PORT = Number(opt('port', 9450)), LIMIT = Number(opt('limit', 0));
+const VIEW_TYPES = ['list', 'kanban', 'form', 'pivot', 'graph', 'calendar', 'activity', 'gantt', 'map', 'hierarchy', 'cohort'];
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+mkdirSync(out, { recursive: true });
+
+const profile = mkdtempSync(join(tmpdir(), 'r44-sweep-'));
+const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', ['--headless=new', `--user-data-dir=${profile}`,
+  `--remote-debugging-port=${PORT}`, '--no-first-run', '--hide-scrollbars=false', 'about:blank'], { stdio: 'ignore' });
+
+// In-page check: is the lowest content element reachable by scrolling, and no horizontal page overflow on a phone?
+const CHECK = `(async (phone) => {
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
+  const errorBox = document.querySelector('.o_error_dialog, .o_notification.bg-danger, .o_notification_manager .border-danger');
+  const dialog = [...document.querySelectorAll('.modal.show .modal-body, .o_dialog .modal-body')].pop();
+  const root = dialog || document.querySelector('.o_action_manager > .o_action') || document.querySelector('.o_action_manager > *')
+    || document.querySelector('#wrapwrap main, main, #wrapwrap');
+  if (!root) return { result: 'ERROR', reason: 'no action content' };
+  const skip = el => el.closest('.o_popover, .dropdown-menu, .o-overlay-container, .o_notification_manager, .tooltip, .visually-hidden, .o-tooltip');
+  let lowest = null, lowestBottom = -Infinity;
+  for (const el of root.querySelectorAll('*')) {
+    if (skip(el) || el.children.length > 0 && el.tagName !== 'BUTTON' && el.tagName !== 'A') continue;
+    const st = getComputedStyle(el);
+    if (st.display === 'none' || st.visibility === 'hidden' || st.position === 'fixed') continue;
+    const r = el.getBoundingClientRect();
+    if (r.width < 1 || r.height < 1) continue;
+    // Bottom in the coordinates of the fully scrolled content: add every scrollable ancestor's remaining scroll.
+    let bottom = r.bottom;
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) bottom += a.scrollTop;
+    if (bottom > lowestBottom) { lowestBottom = bottom; lowest = el; }
+  }
+  const refused = errorBox && /not allowed to create|cannot create|create.*not allowed/i.test(errorBox.innerText);
+  if (refused) return { result: 'SKIP', reason: 'this account may not create these records: no new form to check' };
+  if (!lowest) return { result: errorBox ? 'ERROR' : 'PASS', reason: errorBox ? 'error shown: ' + errorBox.innerText.slice(0, 120) : 'empty content' };
+  lowest.scrollIntoView({ block: 'end', inline: 'nearest' });
+  await sleep(150);
+  const r = lowest.getBoundingClientRect(), vh = window.innerHeight;
+  const out = { tag: lowest.tagName, text: (lowest.innerText || lowest.value || '').trim().slice(0, 50), bottom: Math.round(r.bottom), viewport: vh };
+  if (r.bottom > vh + 2) return { ...out, result: 'FAIL', reason: 'lowest content stays below the viewport after scrolling' };
+  for (let a = lowest.parentElement; a && a !== document.body; a = a.parentElement) {
+    const st = getComputedStyle(a);
+    if (['hidden', 'clip'].includes(st.overflowY) || ['hidden', 'clip'].includes(st.overflow)) {
+      const ar = a.getBoundingClientRect();
+      if (r.bottom > ar.bottom + 2 && a.scrollHeight <= a.clientHeight + 1) return { ...out, result: 'FAIL', reason: 'clipped by ' + a.className.toString().slice(0, 60) };
+    }
+  }
+  if (phone) {
+    const width = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
+    if (width > window.innerWidth + 1) return { ...out, result: 'FAIL', reason: 'horizontal page overflow ' + width + 'px at ' + window.innerWidth + 'px' };
+  }
+  return { ...out, result: errorBox ? 'ERROR' : 'PASS', reason: errorBox ? 'error shown: ' + errorBox.innerText.slice(0, 120) : '' };
+})`;
+
+let send, evaluate;
+async function connect() {
+  for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${PORT}/json/version`); break; } catch { await sleep(250); } }
+  const target = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find(t => t.type === 'page');
+  const socket = new WebSocket(target.webSocketDebuggerUrl);
+  await new Promise((res, rej) => { socket.onopen = res; socket.onerror = rej; });
+  let id = 0; const pending = new Map();
+  socket.onmessage = ({ data }) => { const m = JSON.parse(data); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); } };
+  send = (method, params = {}) => new Promise((res, rej) => { const n = ++id; pending.set(n, { resolve: res, reject: rej }); socket.send(JSON.stringify({ id: n, method, params })); });
+  evaluate = async expression => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 300)); return r.result.value; };
+  await send('Page.enable');
+}
+const rpc = (url, params) => evaluate(`fetch(${JSON.stringify(url)}, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jsonrpc:'2.0', method:'call', params:${JSON.stringify(params || {})}})}).then(r=>r.json()).then(r=>r.error ? {error: (r.error.data && r.error.data.message) || r.error.message} : r.result)`);
+async function go(url) { await send('Page.navigate', { url: origin + url }); await sleep(700); }
+async function settle(webclient = true) {
+  for (let i = 0, quiet = 0; i < 40 && quiet < 3; i++) {
+    const busy = await evaluate(`document.readyState !== 'complete' || ${webclient ? "!document.querySelector('.o_action_manager > *, .modal.show')" : 'false'} || !!document.querySelector('.o_loading_indicator, .o_blockUI, .o_spinner')`).catch(() => true);
+    quiet = busy ? 0 : quiet + 1; await sleep(250);
+  }
+}
+async function setLang(lang) {
+  const info = await rpc('/web/session/get_session_info', {});
+  await rpc('/web/dataset/call_kw/res.users/write', { model: 'res.users', method: 'write', args: [[info.uid], { lang }], kwargs: {} });
+}
+
+const results = [];
+let failures = 0;
+async function check(entry) {
+  try {
+    const value = await evaluate(`${CHECK}(${entry.size === 'phone'})`);
+    Object.assign(entry, value);
+  } catch (error) { Object.assign(entry, { result: 'ERROR', reason: String(error).slice(0, 200) }); }
+  if (!['PASS', 'SKIP'].includes(entry.result)) {
+    failures += 1;
+    const shot = await send('Page.captureScreenshot', { format: 'png' }).catch(() => null);
+    if (shot) { entry.screenshot = `fail-${as}-${failures}.png`; writeFileSync(join(out, entry.screenshot), Buffer.from(shot.data, 'base64')); }
+  }
+  results.push(entry);
+}
+
+try {
+  await connect();
+  await go('/web/login');
+  const auth = await rpc('/web/session/authenticate', { db: 'jakh_staging_a', login, password });
+  if (!auth || auth.error) throw new Error('sign-in failed');
+  if (as !== 'admin') {
+    const started = await rpc('/jakh/view_as/start', { code: as });
+    if (!started || started.error) throw new Error('View as failed: ' + JSON.stringify(started));
+  }
+  const portal = as.startsWith('portal.');
+  const original = (await rpc('/web/session/get_session_info', {})).user_context?.lang || 'en_US';
+  for (const lang of langs) {
+    await setLang(lang);
+    for (const size of sizes) {
+      const [width, height] = SIZES[size];
+      await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+      if (portal) {
+        const pages = ['/my', '/my/jakh/projects', '/my/jakh/court', '/my/jakh/supply', '/my/jakh/subcontracts', '/my/invoices', '/my/purchase'];
+        for (const page of pages) { await go(page); await settle(false); await check({ as, size, lang, kind: 'portal', url: page }); }
+        continue;
+      }
+      await go('/odoo'); await settle();
+      const menus = await evaluate(`fetch('/web/webclient/load_menus').then(r=>r.json())`);
+      const byId = new Map(Object.values(menus).filter(m => m && m.id !== 'root').map(m => [m.id, m]));
+      const pathOf = m => { const names = []; for (let x = m; x; x = byId.get(x.parentId ?? x.parent_id)) names.unshift(x.name); return names.join(' / '); };
+      // The sidebar navigation (desktop; a drawer on a phone) reaches its last item.
+      if (size === 'desktop') {
+        const sidebar = await evaluate(`(async () => { let n = null; for (let i = 0; i < 40 && !n; i++) { n = document.querySelector('.jakh_sidebar_navigation'); if (!n) await new Promise(r => setTimeout(r, 250)); }
+          if (!n) return { result: 'ERROR', reason: 'no sidebar' };
+          const last = [...n.querySelectorAll('a, button')].filter(e => e.getBoundingClientRect().height > 0).pop(); if (!last) return { result: 'PASS', reason: 'empty' };
+          last.scrollIntoView({ block: 'end' }); await new Promise(r => setTimeout(r, 150)); const r = last.getBoundingClientRect(), nr = n.getBoundingClientRect();
+          return { result: r.bottom <= Math.min(window.innerHeight, nr.bottom) + 2 ? 'PASS' : 'FAIL', reason: 'sidebar last item', bottom: Math.round(r.bottom), text: last.innerText.trim().slice(0, 40) }; })()`);
+        results.push({ as, size, lang, kind: 'sidebar', url: '/odoo', menu: 'sidebar', ...sidebar });
+        if (sidebar.result !== 'PASS') failures += 1;
+      }
+      const seen = new Set();
+      let count = 0;
+      for (const menu of byId.values()) {
+        if (!menu.actionID || !['ir.actions.act_window', 'ir.actions.client'].includes(menu.actionModel) || seen.has(menu.actionID)) continue;
+        seen.add(menu.actionID);
+        if (LIMIT && ++count > LIMIT) break;
+        const base = { as, size, lang, menu: pathOf(menu), action: menu.actionID };
+        if (menu.actionModel === 'ir.actions.client') {
+          await go(`/web#action=${menu.actionID}`); await settle(); await check({ ...base, kind: 'client', url: `/web#action=${menu.actionID}` });
+          continue;
+        }
+        const action = await rpc('/web/action/load', { action_id: menu.actionID });
+        if (!action || action.error) { results.push({ ...base, result: 'ERROR', reason: 'action load: ' + JSON.stringify(action).slice(0, 120) }); failures += 1; continue; }
+        if (action.target === 'new') {
+          await go(`/web#action=${menu.actionID}`); await settle(); await check({ ...base, kind: 'dialog', url: `/web#action=${menu.actionID}` });
+          continue;
+        }
+        const types = [...new Set((action.views || []).map(([, type]) => type))].filter(type => VIEW_TYPES.includes(type));
+        for (const type of types) {
+          const url = `/web#action=${menu.actionID}&view_type=${type}`;
+          await go(url); await settle();
+          await check({ ...base, kind: type === 'form' ? 'form-new' : type, url });
+        }
+      }
+    }
+  }
+  await setLang(original);
+  if (as !== 'admin') await rpc('/jakh/view_as/return', {});
+} catch (error) {
+  results.push({ as, result: 'ERROR', reason: 'sweep stopped: ' + String(error).slice(0, 300) });
+} finally {
+  const summary = { as, pages: results.length, pass: results.filter(r => r.result === 'PASS').length,
+                    fail: results.filter(r => r.result === 'FAIL').length, error: results.filter(r => r.result === 'ERROR').length,
+                    skip: results.filter(r => r.result === 'SKIP').length };
+  writeFileSync(join(out, `sweep-${as}.json`), JSON.stringify({ summary, results }, null, 1));
+  console.log(JSON.stringify(summary));
+  chrome.kill('SIGTERM'); await sleep(400); rmSync(profile, { recursive: true, force: true });
+}
