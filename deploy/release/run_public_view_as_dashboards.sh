@@ -405,7 +405,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "3b3dba770d25e480c9570fcad1863045034fadd78e75ce52aa02c622063dcd0a" "$JAKH_FORM_TOOLS/addons/jakh_estimate/views/tender_views.xml" \
       "3a7a9a6e0ef84481bca06c59692d18075a554d68a2b686ea1bc3004b8cb53b83" "$JAKH_FORM_TOOLS/addons/jakh_meeting/__manifest__.py" \
       "64b672fdf27ca21b677918751c13838066e673ea86d9b0daccc2d69ba64498db" "$JAKH_FORM_TOOLS/addons/jakh_operations/__manifest__.py" \
-      "ea1cb62e1d881544dfe221344599fc130421a5640472ad32551b5f1ac547a397" "$JAKH_FORM_TOOLS/addons/jakh_operations/i18n/ar.po" \
+      "2d4315092d383926134cd08b35eb543e55d00ce4d51e518a1bd5674dcfc53de7" "$JAKH_FORM_TOOLS/addons/jakh_operations/i18n/ar.po" \
       "1ed6b806e23d6eec289a215fcb05b45d80c521b61c7dd334367a529aeae2fc16" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/__init__.py" \
       "f529c465c9df3a09cfcc7bebc46812f1f4c52b21ca6874644e0e08562408c02b" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/boq_location_budget.py" \
       "03671c312be4a12f5c1bfd147bab2f32bc1e7e770dcbb0f8050b81a1660b2f37" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/certificate_completion.py" \
