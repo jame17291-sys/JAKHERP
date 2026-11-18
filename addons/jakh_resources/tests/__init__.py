@@ -11,3 +11,4 @@ from . import test_reimbursable_plant
 from . import test_plant_reports
 from . import test_ecosystem
 from . import test_vendor_name
+from . import test_uae_leave
