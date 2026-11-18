@@ -1,5 +1,6 @@
 """Product-facing web-client aliases; native authentication and APIs stay intact."""
 
+import json
 from urllib.parse import urlencode, urlsplit, urlunsplit
 
 from odoo import http
@@ -9,6 +10,8 @@ from odoo.addons.web.controllers.home import Home
 from .branding import JakhWebManifest
 from .view_as import COMPANIES_COOKIE, COOKIE_AGE
 from ..models.view_as import DEMONSTRATION_PARAMETER
+
+DEMO_MANIFEST = 'jakh.sales_demo.manifest'
 
 
 def canonical_backend_url(value):
@@ -24,9 +27,10 @@ def canonical_backend_url(value):
 
 
 def demo_companies_on_login(uid):
-    """An administrator signing in to a demonstration database starts with every company of theirs active, their own
-    first (owner, 18 November 2026: "Both companies ticked"): the demonstration data is in Sandstone Contracting LLC
-    while the Administrator's own company is Sandstone Fit-Out LLC, so one company alone showed empty screens. The
+    """An administrator signing in to a demonstration database starts with every company of theirs active, the one
+    holding the demonstration data first (owner, 18 November 2026: "Both companies ticked"): the demonstration data
+    is in Sandstone Contracting LLC while the Administrator's own company is Sandstone Fit-Out LLC, so one company
+    alone, or Fit-Out as the current company, showed empty screens and dashboards. The
     company switcher still changes it during the session; other users and other databases keep the native default
     (the user's own company). Returns the companies set, or None."""
     env = request.env
@@ -35,7 +39,16 @@ def demo_companies_on_login(uid):
     user = env['res.users'].sudo().browse(uid).exists()
     if not user or user.share or not user._is_system() or len(user.company_ids) < 2:
         return None
-    ids = [user.company_id.id] + [company.id for company in user.company_ids.sorted('id') if company != user.company_id]
+    # The company holding the demonstration data opens first (the current company: dashboards, role centres and
+    # reports that read the current company show the demonstration figures), then the user's own, then the rest.
+    first = user.company_id
+    try:
+        demo = json.loads(env['ir.config_parameter'].sudo().get_str(DEMO_MANIFEST) or '{}').get('company_id')
+    except ValueError:
+        demo = None
+    if demo in user.company_ids.ids:
+        first = env['res.company'].sudo().browse(demo)
+    ids = [first.id] + [company.id for company in (user.company_id | user.company_ids.sorted('id')) if company != first]
     request.future_response.set_cookie(COMPANIES_COOKIE, '-'.join(map(str, ids)), max_age=COOKIE_AGE, path='/', samesite='Lax')
     return ids
 

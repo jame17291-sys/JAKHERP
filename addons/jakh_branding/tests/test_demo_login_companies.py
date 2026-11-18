@@ -1,9 +1,10 @@
 """An administrator signing in to a demonstration database starts with every company active (R44, 18 November 2026).
 
 The owner kept seeing empty screens: the Administrator's own company holds little demonstration data, which is in the
-other company. On a demonstration database an administrator's sign-in now ticks every company of theirs, their own
-first; an ordinary user, or any user on another database, keeps the native default (their own company only).
+other company. On a demonstration database an administrator's sign-in now ticks every company of theirs, the
+demonstration data's company first; an ordinary user, or another database, keeps the native default.
 """
+import json
 import re
 
 from odoo import Command
@@ -43,6 +44,13 @@ class TestDemoLoginCompanies(HttpCase):
         self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)
         self.assertEqual(self.sign_in('qa.login.admin'), '%d-%d' % (self.home.id, self.other.id),
                          'Their own company first, then the others')
+
+    def test_the_company_holding_the_demonstration_data_opens_first(self):
+        # Dashboards and reports that read the current company show the demonstration figures (R44).
+        self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)
+        self.env['ir.config_parameter'].sudo().set_str('jakh.sales_demo.manifest', json.dumps({'company_id': self.other.id}))
+        self.assertEqual(self.sign_in('qa.login.admin'), '%d-%d' % (self.other.id, self.home.id),
+                         'The demonstration company first, then the administrator\'s own')
 
     def test_other_users_and_other_databases_keep_the_native_default(self):
         self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)
