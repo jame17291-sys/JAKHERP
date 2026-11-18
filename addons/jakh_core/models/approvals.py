@@ -571,8 +571,12 @@ class ApprovalRequest(models.Model):
         elif self.step_id.require_all:
             users -= self.decision_ids.filtered(lambda d: d.step_id == self.step_id and d.decision == 'approved').mapped('acting_for_id')
         approvers = {user: self.env['res.users'] for user in users}
+        # A stand-in is held to the same separation of duties as the people it stands in for: never the submitter,
+        # and never someone who decided another step of this route (R44: a stand-in who decided step 1 could
+        # decide step 2 on behalf of its away approver).
+        excluded = self._separated() | self._earlier_deciders()
         for delegate, away in self.env['jakh.approval.delegation']._delegates(users).items():
-            if delegate not in approvers and delegate not in self._separated():
+            if delegate not in approvers and delegate not in excluded:
                 approvers[delegate] = away
         return approvers
 
