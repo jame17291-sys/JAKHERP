@@ -23,7 +23,8 @@ for the upgrade. Steps, in order:
               image paths and the canonical package name mapped to this laptop.
   demo        as the controller runs it (tool verification mapped to this tree): R43's demo phase replayed
               (finds itself, changes nothing) and verified, then R44's demo phase with commit and its read-only
-              verification (every View-as dashboard in English and Arabic, every portal persona) with its replay.
+              verification (every View-as dashboard in English and Arabic, every portal persona) with its replay,
+              then every other R44 feature's demo phase and verification in the controller's order.
 
 Example (from the JAKH-ERP folder):
   .venv/bin/python -B wt-r44-dash/tests/native_r44_rehearsal.py --config wt-r44-base/work/v1/customer-a.conf \
@@ -290,6 +291,23 @@ print('VIEW_AS_DASHBOARDS_VERIFIED_JSON:'+json.dumps(fixes.verify(normal),sort_k
 env.cr.rollback()
 ''')
     report['demo'] = {'r43_replay': replayed, 'r43_replay_verified': replay_verified, 'applied': applied, 'verified': verified}
+    # Every other R44 feature's demo phase, in the controller's order: run with commit, then its read-only verification.
+    report['features'] = {}
+    for feature in r44.FEATURES:
+        if feature not in r44.FEATURE_TOOLS:
+            continue
+        module, marker = Path(r44.FEATURE_TOOLS[feature]).stem, 'R44_' + feature.upper()
+        done = phase(module, marker + '_JSON:', '''
+r=fixes.run(normal,commit=True)
+print('%s_JSON:'+json.dumps(r,sort_keys=True,default=str))
+''' % marker)
+        checked = phase(module, marker + '_VERIFIED_JSON:', '''
+print('%s_VERIFIED_JSON:'+json.dumps(fixes.verify(normal),sort_keys=True,default=str))
+env.cr.rollback()
+''' % marker)
+        report['features'][feature] = {'applied': done, 'verified': checked}
+        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True, default=str) + '\n')
+        print('demo feature %s: verified' % feature, flush=True)
     report['survey_after'] = shell(args, args.after, SURVEY.replace('SCRIPTS', repr(str(ROOT / 'scripts'))), 'SURVEY_JSON:')
 
 

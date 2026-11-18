@@ -36,6 +36,7 @@ View-as position's dashboard in English and Arabic and refuses one without figur
 Refused between 21:00 and 22:40 UTC (the 22:00 UTC nightly reset). R42, R41, R40 and R39 must stay stopped.
 """
 import datetime
+import importlib
 import json
 from pathlib import Path
 import signal
@@ -78,6 +79,12 @@ FILES = ('addons/jakh_branding/__manifest__.py',
          'addons/jakh_operations/models/closeout_workflow.py')
 NEW_FILES = ('addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py',)
 DASHBOARDS_TOOL = 'scripts/demo_view_as_dashboards.py'
+# The other R44 features (owner decisions of 18 November 2026), in the order their demo phases run after R44's own
+# View-as phase. Each has its own read-only acceptance check (deploy/release/r44_checks/<feature>.py, CHECK, ending
+# with its result in r44_<feature>) and, when it has demo data, its own demo phase (scripts/demo_r44_<feature>.py,
+# run() then the read-only verify()), so a failure names the feature.
+FEATURES = ()
+FEATURE_TOOLS = {}
 FINAL_MARKER = R43.FINAL_MARKER
 R39_ADDONS = R43.R39_ADDONS
 # R43's own checks read the last overlay, R42's the one under it and R41's the one under that. Under R44 each is
@@ -139,9 +146,26 @@ for r44_preset in env['jakh.access.preset'].sudo().search([('available','=',True
 env.cr.rollback()
 view_as_dashboards={'versions':r44_versions,'runtime':r44_runtime,'default_period':r44_period,'twelve_months_arabic':True,
                     'commercial_readers':r44_commercial,'cvr_tab_arabic':True,'dashboards_loaded':r44_loaded,'colleague_switch':True}
-print('ERP_REVIEW_JSON:'+json.dumps({'recording_settings':recording_settings,'apps_page':apps_page,'portal_views':portal_views,'portal_styles':portal_styles,'portal_members':portal_members,'ai_review':ai_review,'speed_review':speed_review,'brand':brand,'flat_base':flat_base,'ui_fixes':ui_fixes,'walkthrough_fixes':walkthrough_fixes,'view_as_dashboards':view_as_dashboards,'module_changes_offered':False,'browser_acceptance_completed':False},sort_keys=True))
 '''.replace('R44_VERSIONS', repr(VERSION_CHANGES)).replace('R44_RELEASE', repr(RELEASE)).replace(
     'R43_IMAGE', repr(PARENT_IMAGE)).replace('R44_FILES', repr(FILES))
+
+
+FINAL_PRINT = ("print('ERP_REVIEW_JSON:'+json.dumps({'recording_settings':recording_settings,'apps_page':apps_page,'portal_views':portal_views,"
+               "'portal_styles':portal_styles,'portal_members':portal_members,'ai_review':ai_review,'speed_review':speed_review,'brand':brand,"
+               "'flat_base':flat_base,'ui_fixes':ui_fixes,'walkthrough_fixes':walkthrough_fixes,'view_as_dashboards':view_as_dashboards,"
+               "'r44_features':r44_features,'module_changes_offered':False,'browser_acceptance_completed':False},sort_keys=True))\n")
+
+
+def feature_check(feature):
+    """The read-only acceptance of one R44 feature, introduced by its name."""
+    check = importlib.import_module('r44_checks.' + feature).CHECK
+    return '\n# R44 feature: %s (deploy/release/r44_checks/%s.py)\n' % (feature, feature) + check.strip('\n') + '\n'
+
+
+def r44_check():
+    """R44's acceptance: the View-as dashboards check, then every feature's own check, then the final result."""
+    return (DASHBOARD_CHECK + ''.join(feature_check(feature) for feature in FEATURES)
+            + 'r44_features={%s}\n' % ','.join('%r:r44_%s' % (feature, feature) for feature in FEATURES) + FINAL_PRINT)
 
 
 def U():
@@ -241,6 +265,10 @@ def require_acceptance(result, versions):
             or boards.get('default_period') != 'twelve_months' or not boards.get('commercial_readers')
             or not boards.get('dashboards_loaded') or boards.get('cvr_tab_arabic') is not True):
         raise RuntimeError('R44 acceptance did not verify the dashboards')
+    features = acceptance.get('r44_features') or {}
+    missing = [feature for feature in FEATURES if not isinstance(features.get(feature), dict) or not features[feature]]
+    if missing:
+        raise RuntimeError('R44 acceptance did not verify these features: %s' % ', '.join(missing))
     return boards
 
 
@@ -287,8 +315,28 @@ env.cr.rollback()
             or not verified.get('dashboards') or not all((verified.get('portals') or {}).values())
             or verified.get('show_order_lines_left') != 0):
         raise RuntimeError('The View-as dashboards phase was not applied and verified exactly')
+    features = {}
+    for feature in FEATURES:
+        if feature not in FEATURE_TOOLS:
+            continue
+        Up.R.phase('R44 %s: demo data, then its read-only verification' % feature)
+        module = Path(FEATURE_TOOLS[feature]).stem
+        marker = 'R44_' + feature.upper()
+        done, checked = apply_and_verify(config, data, socket_dir, module, marker, '''
+r=fixes.run(normal,commit=True)
+print('%s_JSON:'+json.dumps(r,sort_keys=True,default=str))
+''' % marker, '''
+print('%s_VERIFIED_JSON:'+json.dumps(fixes.verify(normal),sort_keys=True,default=str))
+env.cr.rollback()
+''' % marker)
+        if (done.get('mail_queued') is not False or done.get('invitations_sent') is not False
+                or done.get('accounting_and_project_facts_unchanged') is not True
+                or checked.get('new_rows_created') != 0 or checked.get('read_only_transaction') is not True):
+            raise RuntimeError('The R44 %s demo phase was not applied and verified exactly' % feature)
+        features[feature] = {'applied': done, 'verified': checked}
     return {**result, 'task_label_check': labels, 'walkthrough_demo_replay': replayed,
-            'walkthrough_demo_verification': replay_verified, 'view_as_demo': applied, 'view_as_demo_verification': verified}
+            'walkthrough_demo_verification': replay_verified, 'view_as_demo': applied, 'view_as_demo_verification': verified,
+            'r44_feature_demo': features}
 
 
 def configure():
@@ -309,7 +357,7 @@ def configure():
     M.FILES = FILES
     if M.ACCEPTANCE.count(FINAL_MARKER) != 1:
         raise RuntimeError('Exact inherited R43 acceptance required')
-    acceptance = M.ACCEPTANCE.replace(FINAL_MARKER, "print('R43_ACCEPTANCE_JSON:'") + DASHBOARD_CHECK
+    acceptance = M.ACCEPTANCE.replace(FINAL_MARKER, "print('R43_ACCEPTANCE_JSON:'") + r44_check()
     rewrites = (('r39_expected=%r' % {name: parent_versions[name] for name in R39_ADDONS},
                  'r39_expected=%r' % {name: M.VERSIONS[name] for name in R39_ADDONS}),
                 ('r40_expected=%r' % {name: parent_versions[name] for name in R43.R42.R41.R40.VERSION_CHANGES},
@@ -333,7 +381,7 @@ def configure():
     Up.RELEASE_DIR_PREFIX, Up.CONTROL_ARCHIVE = 'public-r44-live-', 'r44-control.tar.gz'
     Up.__doc__ = __doc__
     # R44's demo phase is a reviewed tool of its own, carried and checked like R39's, R40's and R43's.
-    Up.TOOL_FILES = D.TOOL_FILES = tools + (DASHBOARDS_TOOL,)
+    Up.TOOL_FILES = D.TOOL_FILES = tools + (DASHBOARDS_TOOL,) + tuple(FEATURE_TOOLS[feature] for feature in FEATURES if feature in FEATURE_TOOLS)
     Up.ENRICH_DEMO, Up.ENRICHMENT_HOOK = True, enrich_demo
     # Two image layers on R43's five (R44 has 7). R42's task-label comparison stays installed.
     Up.build_overlay = R43.R42.R41.COMPACT_BUILD

@@ -114,7 +114,8 @@ class PublicViewAsDashboards(unittest.TestCase):
         self.assertIs(r['build_is_compact'], True)
         r43_tools = subprocess.check_output([sys.executable, '-B', '-c', 'import json,update_public_walkthrough_fixes as r;r.configure();print(json.dumps(r.U().TOOL_FILES))'],
                                             cwd=ROOT / 'deploy/release', text=True)
-        self.assertEqual(r['tools'], json.loads(r43_tools) + [release.DASHBOARDS_TOOL], "R43's tools and R44's demo phase")
+        self.assertEqual(r['tools'], json.loads(r43_tools) + [release.DASHBOARDS_TOOL] + [release.FEATURE_TOOLS[f] for f in release.FEATURES
+                                                                                          if f in release.FEATURE_TOOLS], "R43's tools and R44's demo phases")
         self.assertEqual(r['d_tools'], r['tools'], 'the tool check inside the image expects the same list')
         with tempfile.TemporaryDirectory() as directory:
             work = Path(directory)
@@ -307,11 +308,26 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
     def test_r44_check_is_read_only_and_reads_only_defined_names(self):
         checks = configured()['checks']
         added = checks.split("print('R43_ACCEPTANCE_JSON:'", 1)[1].split('\n', 1)[1]
-        self.assertEqual(added, release.DASHBOARD_CHECK)
+        self.assertEqual(added, release.r44_check())
         for term in ('set_bool', 'set_str', '.write(', '.create(', '.unlink(', '.commit(', '_demonstration_user(', '_apply_access(',
                      'action_apply', 'send_mail', 'fixes.run', 'get_param('):
-            self.assertNotIn(term, added)
+            self.assertNotIn(term, release.DASHBOARD_CHECK)
+        # Every feature's check is its own read-only block: it never commits and ends by rolling back; a check that must
+        # try a refused action (admin-only delete, the View-as refusal) does so inside savepoints only.
+        for feature in release.FEATURES:
+            block = release.feature_check(feature)
+            self.assertIn(block, added)
+            self.assertNotIn('.commit(', block, feature)
+            self.assertNotIn('fixes.run', block, feature)
+            self.assertTrue(block.rstrip().endswith('env.cr.rollback()') or 'env.cr.rollback()' in block.rstrip().splitlines()[-3:][-1]
+                            or block.rstrip().splitlines()[-1].strip().startswith('r44_'), feature)
+            self.assertIn('r44_%s' % feature, block)
+            for term in ('.write(', '.create(', '.unlink('):
+                if term in block:
+                    self.assertIn('savepoint', block, (feature, term))
+        self.assertEqual(added.count("print('ERP_REVIEW_JSON:'"), 1)
         self.assertLess(added.index("get_data()"), added.index('env.cr.rollback()'))
+        self.assertLess(added.rindex('env.cr.rollback()'), added.index("print('ERP_REVIEW_JSON:'"))
         self.assertLess(added.index('env.cr.rollback()'), added.index("print('ERP_REVIEW_JSON:'"))
         import builtins
         head = checks[:checks.index(added)]
@@ -412,7 +428,8 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
         r43 = subprocess.check_output(['git', 'show', R43_SOURCE + ':deploy/release/run_public_walkthrough_fixes.sh'], cwd=ROOT, text=True)
         r43_paths = set(re.findall(r'^  ((?:addons|deploy|scripts)/[^\s]+)', r43, re.M))
         r43_hashes = {path: sha for sha, path in re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^\"]+)"', r43)}
-        self.assertEqual(paths, r43_paths | set(release.FILES) | {UPDATER, release.DASHBOARDS_TOOL})
+        checks = {'deploy/release/r44_checks/__init__.py'} | {'deploy/release/r44_checks/%s.py' % f for f in release.FEATURES}
+        self.assertEqual(paths, r43_paths | set(release.FILES) | {UPDATER, release.DASHBOARDS_TOOL} | checks | set(release.FEATURE_TOOLS.values()))
         for path in r43_paths - set(release.FILES):
             self.assertEqual(hashes[path], r43_hashes[path], 'inherited files are byte-identical to R43: ' + path)
         for path, sha in hashes.items():
