@@ -14,6 +14,8 @@
 // still sits below the viewport, or when a large box hides more than a line of content without being able to scroll (the
 // Documentation bug); at phone width also FAIL on horizontal page overflow. The sidebar and, for portal personas, their portal pages are checked the same way.
 // Writes <out>/sweep-<as>.json (every page: PASS/FAIL/ERROR, size, language, reason) and a PNG for each failure.
+// Console errors (uncaught exceptions, console.error, browser error log entries) seen while a page loads and is checked are
+// recorded on that page ("console") and counted in the summary ("console_errors": pages with at least one).
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -101,7 +103,7 @@ async function connect() {
   const socket = new WebSocket(target.webSocketDebuggerUrl);
   await new Promise((res, rej) => { socket.onopen = res; socket.onerror = rej; });
   let id = 0; const pending = new Map();
-  socket.onmessage = ({ data }) => { const m = JSON.parse(data); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); } };
+  socket.onmessage = ({ data }) => { const m = JSON.parse(data); noteConsole(m); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); } };
   send = (method, params = {}) => new Promise((res, rej) => { const n = ++id; pending.set(n, { resolve: res, reject: rej }); socket.send(JSON.stringify({ id: n, method, params })); });
   // A page that navigates while being read (a redirect, a reload after assets) is read again, at most three times.
   evaluate = async expression => {
@@ -116,10 +118,20 @@ async function connect() {
       }
     }
   };
-  await send('Page.enable');
+  await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable');
+}
+// Console errors since the last page check (reset by each check).
+let consoleBuffer = [];
+function noteConsole(m) {
+  const p = m.params || {};
+  let text = null;
+  if (m.method === 'Runtime.exceptionThrown') text = 'exception: ' + (p.exceptionDetails?.exception?.description || p.exceptionDetails?.text || '');
+  else if (m.method === 'Runtime.consoleAPICalled' && p.type === 'error') text = 'console.error: ' + (p.args || []).map(a => a.value ?? a.description ?? '').join(' ');
+  else if (m.method === 'Log.entryAdded' && p.entry?.level === 'error') text = `log (${p.entry.source}): ${p.entry.text} ${p.entry.url || ''}`;
+  if (text && consoleBuffer.length < 20) consoleBuffer.push(text.replace(/\s+/g, ' ').slice(0, 300));
 }
 const rpc = (url, params) => evaluate(`fetch(${JSON.stringify(url)}, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jsonrpc:'2.0', method:'call', params:${JSON.stringify(params || {})}})}).then(r=>r.json()).then(r=>r.error ? {error: (r.error.data && r.error.data.message) || r.error.message} : r.result)`);
-async function go(url) { await send('Page.navigate', { url: origin + url }); await sleep(700); }
+async function go(url) { consoleBuffer = []; await send('Page.navigate', { url: origin + url }); await sleep(700); }
 async function settle(webclient = true) {
   // Settled: the page loaded, nothing is loading, and the action's own content (or the dialog) stopped changing:
   // the same number of elements and the same scroll height three times in a row (at most about 15 s).
@@ -150,6 +162,8 @@ async function check(entry) {
       await sleep(1000); await settle();   // the page navigated while being checked (a redirect): check it again once
     }
   }
+  if (consoleBuffer.length) entry.console = consoleBuffer;
+  consoleBuffer = [];
   if (!['PASS', 'SKIP'].includes(entry.result)) {
     failures += 1;
     const shot = await send('Page.captureScreenshot', { format: 'png' }).catch(() => null);
@@ -182,7 +196,10 @@ try {
       await go('/odoo'); await settle();
       const menus = await evaluate(`fetch('/web/webclient/load_menus').then(r=>r.json())`);
       const byId = new Map(Object.values(menus).filter(m => m && m.id !== 'root').map(m => [m.id, m]));
-      const pathOf = m => { const names = []; for (let x = m; x; x = byId.get(x.parentId ?? x.parent_id)) names.unshift(x.name); return names.join(' / '); };
+      // load_menus gives each menu its children, not its parent: build the parent links from the children lists.
+      const parentOf = new Map();
+      for (const m of byId.values()) for (const child of m.children || []) parentOf.set(child, m.id);
+      const pathOf = m => { const names = []; for (let x = m; x; x = byId.get(parentOf.get(x.id))) names.unshift(x.name); return names.join(' / '); };
       // The sidebar navigation (desktop; a drawer on a phone) reaches its last item.
       if (size === 'desktop') {
         const sidebar = await evaluate(`(async () => { let n = null; for (let i = 0; i < 40 && !n; i++) { n = document.querySelector('.jakh_sidebar_navigation'); if (!n) await new Promise(r => setTimeout(r, 250)); }
@@ -235,7 +252,7 @@ try {
 } finally {
   const summary = { as, pages: results.length, pass: results.filter(r => r.result === 'PASS').length,
                     fail: results.filter(r => r.result === 'FAIL').length, error: results.filter(r => r.result === 'ERROR').length,
-                    skip: results.filter(r => r.result === 'SKIP').length };
+                    skip: results.filter(r => r.result === 'SKIP').length, console_errors: results.filter(r => r.console).length };
   writeFileSync(join(out, `sweep-${as}.json`), JSON.stringify({ summary, results }, null, 1));
   console.log(JSON.stringify(summary));
   chrome.kill('SIGTERM'); await sleep(400); rmSync(profile, { recursive: true, force: true });
