@@ -56,35 +56,119 @@ STOPPED = {R43.PARENT_APP: R43.PARENT_IMAGE, **R43.STOPPED}
 DEMO_COMPANY_NAMES = R43.DEMO_COMPANY_NAMES
 APP, RELEASE = 'jakh-demo-r44-live', 'jakh-demo-20261118-r44'
 RESET_WINDOW = (datetime.time(21, 0), datetime.time(22, 40))
-VERSION_CHANGES = {'jakh_branding': '20.0.1.22.0', 'jakh_core': '20.0.2.33.0', 'jakh_designer': '20.0.1.3.0', 'jakh_operations': '20.0.6.27.0'}
-FILES = ('addons/jakh_branding/__manifest__.py',
+VERSION_CHANGES = {'jakh_assurance': '20.0.2.4.0', 'jakh_branding': '20.0.1.22.0', 'jakh_core': '20.0.2.33.0', 'jakh_designer': '20.0.1.3.0', 'jakh_operations': '20.0.6.27.0', 'jakh_portal': '20.0.3.1.0', 'jakh_resources': '20.0.1.22.0', 'jakh_workflow': '20.0.2.12.0'}
+FILES = ('addons/jakh_assurance/__manifest__.py',
+         'addons/jakh_assurance/i18n/ar.po',
+         'addons/jakh_assurance/models/assurance.py',
+         'addons/jakh_assurance/models/documents.py',
+         'addons/jakh_branding/__manifest__.py',
+         'addons/jakh_branding/controllers/__init__.py',
+         'addons/jakh_branding/controllers/activity_clock.py',
          'addons/jakh_branding/controllers/view_as.py',
          'addons/jakh_branding/i18n/ar.po',
+         'addons/jakh_branding/models/__init__.py',
+         'addons/jakh_branding/models/activity_clock.py',
+         'addons/jakh_branding/models/demo_calendar.py',
          'addons/jakh_branding/models/view_as.py',
+         'addons/jakh_branding/static/src/activity_clock.js',
+         'addons/jakh_branding/static/src/activity_clock.scss',
+         'addons/jakh_branding/static/src/activity_clock.xml',
+         'addons/jakh_branding/static/src/frontend_cleanup.js',
          'addons/jakh_core/__manifest__.py',
+         'addons/jakh_core/chatter_history.py',
+         'addons/jakh_core/data/documentation/handbook.json',
          'addons/jakh_core/i18n/ar.po',
          'addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py',
+         'addons/jakh_core/models/approvals.py',
          'addons/jakh_core/models/dashboard.py',
+         'addons/jakh_core/models/foundation.py',
          'addons/jakh_core/models/project_language.py',
+         'addons/jakh_core/static/src/chart.js',
+         'addons/jakh_core/static/src/chart.xml',
          'addons/jakh_core/static/src/dashboard.js',
+         'addons/jakh_core/static/src/dashboard.xml',
          'addons/jakh_core/static/src/data_centre.xml',
+         'addons/jakh_core/static/src/delegations.js',
+         'addons/jakh_core/static/src/delegations.xml',
+         'addons/jakh_core/static/src/guides.js',
          'addons/jakh_core/static/src/guides.xml',
          'addons/jakh_core/static/src/home.scss',
+         'addons/jakh_core/static/src/problem_number.js',
+         'addons/jakh_core/static/src/problem_number.xml',
+         'addons/jakh_core/static/src/theme.scss',
+         'addons/jakh_core/views/approval_views.xml',
          'addons/jakh_designer/__manifest__.py',
          'addons/jakh_designer/static/src/builders.xml',
          'addons/jakh_designer/static/src/designer.xml',
          'addons/jakh_designer/static/src/screens.xml',
          'addons/jakh_operations/__manifest__.py',
          'addons/jakh_operations/i18n/ar.po',
-         'addons/jakh_operations/models/closeout_workflow.py')
-NEW_FILES = ('addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py',)
+         'addons/jakh_operations/models/__init__.py',
+         'addons/jakh_operations/models/boq_location_budget.py',
+         'addons/jakh_operations/models/closeout_workflow.py',
+         'addons/jakh_operations/models/commercial.py',
+         'addons/jakh_operations/models/construction_reporting.py',
+         'addons/jakh_operations/models/contract_revision.py',
+         'addons/jakh_operations/models/execution_controls.py',
+         'addons/jakh_operations/models/integration_mapping.py',
+         'addons/jakh_operations/models/integration_workflow.py',
+         'addons/jakh_operations/models/material_workflow.py',
+         'addons/jakh_operations/models/process_navigation.py',
+         'addons/jakh_operations/models/procurement.py',
+         'addons/jakh_operations/models/project_control.py',
+         'addons/jakh_operations/models/project_health.py',
+         'addons/jakh_operations/models/project_overview.py',
+         'addons/jakh_operations/models/project_workspace.py',
+         'addons/jakh_operations/models/reporting_workflow.py',
+         'addons/jakh_operations/models/resource_workflow.py',
+         'addons/jakh_operations/models/role_centre_delivery.py',
+         'addons/jakh_operations/models/role_centre_outlook.py',
+         'addons/jakh_operations/models/stores.py',
+         'addons/jakh_operations/static/src/project_overview.js',
+         'addons/jakh_operations/static/src/project_overview.scss',
+         'addons/jakh_operations/static/src/project_overview.xml',
+         'addons/jakh_operations/static/src/project_workspace.js',
+         'addons/jakh_operations/static/src/project_workspace.scss',
+         'addons/jakh_operations/static/src/project_workspace.xml',
+         'addons/jakh_operations/views/project_control_views.xml',
+         'addons/jakh_operations/views/project_overview_views.xml',
+         'addons/jakh_operations/views/report_dataset_views.xml',
+         'addons/jakh_operations/views/reporting_workflow_views.xml',
+         'addons/jakh_portal/__manifest__.py',
+         'addons/jakh_portal/models/supplier.py',
+         'addons/jakh_resources/__manifest__.py',
+         'addons/jakh_resources/data/uae_leave_types.xml',
+         'addons/jakh_resources/i18n/ar.po',
+         'addons/jakh_resources/models/__init__.py',
+         'addons/jakh_resources/models/my_team.py',
+         'addons/jakh_resources/models/role_centre.py',
+         'addons/jakh_resources/models/time_off.py',
+         'addons/jakh_resources/models/training.py',
+         'addons/jakh_resources/static/src/my_team.js',
+         'addons/jakh_resources/static/src/my_team.scss',
+         'addons/jakh_resources/static/src/my_team.xml',
+         'addons/jakh_resources/views/my_team_views.xml',
+         'addons/jakh_resources/views/time_off_views.xml',
+         'addons/jakh_workflow/__manifest__.py',
+         'addons/jakh_workflow/i18n/ar.po',
+         'addons/jakh_workflow/onboarding.py',
+         'addons/jakh_workflow/static/src/onboarding.scss',
+         'addons/jakh_workflow/views/onboarding_views.xml')
+NEW_FILES = ('addons/jakh_branding/controllers/activity_clock.py', 'addons/jakh_branding/models/activity_clock.py', 'addons/jakh_branding/static/src/activity_clock.js', 'addons/jakh_branding/static/src/activity_clock.scss', 'addons/jakh_branding/static/src/activity_clock.xml', 'addons/jakh_core/chatter_history.py', 'addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py', 'addons/jakh_core/static/src/chart.js', 'addons/jakh_core/static/src/chart.xml', 'addons/jakh_core/static/src/delegations.js', 'addons/jakh_core/static/src/delegations.xml', 'addons/jakh_core/static/src/problem_number.js', 'addons/jakh_core/static/src/problem_number.xml', 'addons/jakh_operations/models/project_health.py', 'addons/jakh_operations/models/project_overview.py', 'addons/jakh_operations/models/role_centre_outlook.py', 'addons/jakh_operations/static/src/project_overview.js', 'addons/jakh_operations/static/src/project_overview.scss', 'addons/jakh_operations/static/src/project_overview.xml', 'addons/jakh_operations/views/project_overview_views.xml', 'addons/jakh_resources/data/uae_leave_types.xml', 'addons/jakh_resources/models/my_team.py', 'addons/jakh_resources/models/time_off.py', 'addons/jakh_resources/static/src/my_team.js', 'addons/jakh_resources/static/src/my_team.scss', 'addons/jakh_resources/static/src/my_team.xml', 'addons/jakh_resources/views/my_team_views.xml', 'addons/jakh_resources/views/time_off_views.xml', 'addons/jakh_workflow/static/src/onboarding.scss',)
 DASHBOARDS_TOOL = 'scripts/demo_view_as_dashboards.py'
 # The other R44 features (owner decisions of 18 November 2026), in the order their demo phases run after R44's own
 # View-as phase. Each has its own read-only acceptance check (deploy/release/r44_checks/<feature>.py, CHECK, ending
 # with its result in r44_<feature>) and, when it has demo data, its own demo phase (scripts/demo_r44_<feature>.py,
 # run() then the read-only verify()), so a failure names the feature.
-FEATURES = ()
-FEATURE_TOOLS = {}
+FEATURES = ('team', 'leave', 'delegation', 'setup', 'projects', 'clock', 'history')
+# Project dashboards (projects) read existing records only: an acceptance check, no demo phase.
+FEATURE_TOOLS = {feature: 'scripts/demo_r44_%s.py' % feature
+                 for feature in ('team', 'leave', 'delegation', 'setup', 'clock', 'history')}
+# Inherited tools R44 changes (reviewed): the seeds keep creation logs and status tracking (history) and build the
+# set-up teams from the named colleagues (setup). The live data is never reseeded; they ship because the demo phases
+# import their helpers, and every earlier phase was replayed with them unchanged. (scripts/seed_sales_demo.py also
+# changed but no release tool carries or imports it.)
+CHANGED_TOOLS = ('scripts/seed_connected_demo.py', 'scripts/seed_construction_demo.py', 'scripts/seed_sales_demo_field.py')
 FINAL_MARKER = R43.FINAL_MARKER
 R39_ADDONS = R43.R39_ADDONS
 # R43's own checks read the last overlay, R42's the one under it and R41's the one under that. Under R44 each is
@@ -329,14 +413,55 @@ print('%s_JSON:'+json.dumps(r,sort_keys=True,default=str))
 print('%s_VERIFIED_JSON:'+json.dumps(fixes.verify(normal),sort_keys=True,default=str))
 env.cr.rollback()
 ''' % marker)
-        if (done.get('mail_queued') is not False or done.get('invitations_sent') is not False
-                or done.get('accounting_and_project_facts_unchanged') is not True
-                or checked.get('new_rows_created') != 0 or checked.get('read_only_transaction') is not True):
-            raise RuntimeError('The R44 %s demo phase was not applied and verified exactly' % feature)
+        require_feature_phase(feature, done, checked)
         features[feature] = {'applied': done, 'verified': checked}
-    return {**result, 'task_label_check': labels, 'walkthrough_demo_replay': replayed,
+    final = verify_all_again(config, data, socket_dir)
+    return {**result, 'r44_final_verification': final, 'task_label_check': labels, 'walkthrough_demo_replay': replayed,
             'walkthrough_demo_verification': replay_verified, 'view_as_demo': applied, 'view_as_demo_verification': verified,
             'r44_feature_demo': features}
+
+
+def require_feature_phase(feature, done, checked):
+    """A feature's demo phase: applied offline without mail, accounting and project control unchanged, then verified
+    read-only (no new row; its replay changed nothing)."""
+    if (done.get('mail_queued') is not False or done.get('invitations_sent') is not False
+            or done.get('accounting_and_project_facts_unchanged') is not True
+            or checked.get('new_rows_created') != 0 or checked.get('read_only_transaction') is not True):
+        raise RuntimeError('The R44 %s demo phase was not applied and verified exactly' % feature)
+
+
+def final_phases():
+    """(name, demo module, marker) of every R44 phase, in their order: R44's View-as phase, then the features'."""
+    return [('view_as_dashboards', Path(DASHBOARDS_TOOL).stem, 'VIEW_AS_DASHBOARDS')] + [
+        (feature, Path(FEATURE_TOOLS[feature]).stem, 'R44_' + feature.upper()) for feature in FEATURES if feature in FEATURE_TOOLS]
+
+
+def final_statement(marker):
+    return '''
+print('%s_FINAL_JSON:'+json.dumps(fixes.verify(normal),sort_keys=True,default=str))
+env.cr.rollback()
+''' % marker
+
+
+def require_final(name, checked):
+    """A phase verified again after the last phase: still read-only, nothing new, every dashboard with figures."""
+    if checked.get('new_rows_created') != 0 or (name != 'view_as_dashboards' and checked.get('read_only_transaction') is not True) \
+            or (name == 'view_as_dashboards' and checked.get('dashboards_without_figures') != 0):
+        raise RuntimeError('The R44 %s demo phase no longer verifies after the later phases' % name)
+
+
+def verify_all_again(config, data, socket_dir):
+    """After the last phase, every R44 phase verified again, read-only: a later phase must not undo an earlier one
+    (each verification ends with its own replay, which must change nothing)."""
+    Up = U()
+    Up.R.phase('R44: every demo phase verified again after the last one (read-only)')
+    final = {}
+    for name, module, marker in final_phases():
+        checked = Up.C.marker_json(Up.cli(Up.R.IMAGE, config, data, phase_code(module, final_statement(marker)), socket_dir=socket_dir),
+                                   marker + '_FINAL_JSON:')
+        require_final(name, checked)
+        final[name] = checked
+    return final
 
 
 def configure():

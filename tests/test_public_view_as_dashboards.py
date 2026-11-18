@@ -95,11 +95,18 @@ class PublicViewAsDashboards(unittest.TestCase):
             paths += subprocess.check_output(['git', 'ls-files', '--others', '--exclude-standard', '--', 'addons'], cwd=ROOT, text=True).splitlines()
         self.assertEqual({p for p in paths if '/tests/' not in p}, set(release.FILES), 'R44 ships every runtime change since R43, nothing else')
         for path in release.FILES:
-            self.assertFalse(path.endswith('.csv') or '/security/' in path or '/data/' in path, 'R44 changes no access rule or data file: ' + path)
+            self.assertFalse(path.endswith('.csv') or '/security/' in path, 'R44 changes no access rule: ' + path)
+            # Data files: only the owner-approved Documentation articles and the UAE leave types (18 November 2026).
+            if '/data/' in path:
+                self.assertIn(path, ('addons/jakh_core/data/documentation/handbook.json', 'addons/jakh_resources/data/uae_leave_types.xml'))
         # The only upgrade step fills task stage names (project_task_type, not a protected table), never a project's label.
         self.assertEqual([p for p in release.FILES if '/migrations/' in p], ['addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py'])
-        self.assertEqual(release.NEW_FILES, ('addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py',))
-        step = r44_bytes(release.NEW_FILES[0]).decode()
+        # New files are exactly the runtime files R43 did not have (the features' new models, views and assets).
+        absent = tuple(p for p in release.FILES if subprocess.run(['git', 'cat-file', '-e', R43_SOURCE + ':' + p], cwd=ROOT,
+                                                                  capture_output=True).returncode)
+        self.assertEqual(release.NEW_FILES, absent)
+        self.assertIn('addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py', release.NEW_FILES)
+        step = r44_bytes('addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py').decode()
         self.assertIn('fill_stages(', step)
         self.assertNotIn('fill_all(', step)
         protected = subprocess.check_output([sys.executable, '-B', '-c', 'import update_public_view_as_dashboards as r;r.configure();print(" ".join(r.U().R.TABLES))'],
@@ -319,8 +326,14 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
             self.assertIn(block, added)
             self.assertNotIn('.commit(', block, feature)
             self.assertNotIn('fixes.run', block, feature)
-            self.assertTrue(block.rstrip().endswith('env.cr.rollback()') or 'env.cr.rollback()' in block.rstrip().splitlines()[-3:][-1]
-                            or block.rstrip().splitlines()[-1].strip().startswith('r44_'), feature)
+            # Its last top-level rollback is followed by nothing but its result, r44_<feature> = {...}.
+            statements = ast.parse(block).body
+            rollbacks = [index for index, node in enumerate(statements) if isinstance(node, ast.Expr)
+                         and ast.unparse(node.value) == 'env.cr.rollback()']
+            self.assertTrue(rollbacks, feature)
+            for node in statements[rollbacks[-1] + 1:]:
+                self.assertTrue(isinstance(node, ast.Assign) and [ast.unparse(t) for t in node.targets] == ['r44_%s' % feature],
+                                (feature, ast.unparse(node)[:80]))
             self.assertIn('r44_%s' % feature, block)
             for term in ('.write(', '.create(', '.unlink('):
                 if term in block:
@@ -343,6 +356,13 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
         assigned |= {(alias.asname or alias.name).split('.')[0] for node in ast.walk(tree) if isinstance(node, (ast.Import, ast.ImportFrom)) for alias in node.names}
         assigned |= {arg.arg for node in ast.walk(tree) if isinstance(node, (ast.Lambda, ast.comprehension)) for arg in getattr(getattr(node, 'args', None), 'args', [])}
         assigned |= {target.id for node in ast.walk(tree) if isinstance(node, ast.comprehension) for target in ast.walk(node.target) if isinstance(target, ast.Name)}
+        # A feature check may define a helper function (its name and parameters) and name a caught exception.
+        functions = [node for node in ast.walk(tree) if isinstance(node, ast.FunctionDef)]
+        assigned |= {node.name for node in functions}
+        assigned |= {arg.arg for node in functions for arg in node.args.args + node.args.kwonlyargs + node.args.posonlyargs}
+        assigned |= {node.name for node in ast.walk(tree) if isinstance(node, ast.ExceptHandler) and node.name}
+        for node in functions:
+            self.assertTrue(node.name.startswith('r44'), 'feature helpers carry the r44 prefix: ' + node.name)
         self.assertEqual(read - assigned - defined, set())
         self.assertLessEqual({'json', 'r41_runtime', 'flat_base', 'brand', 'ui_fixes', 'walkthrough_fixes'}, defined)
         for literal in ("'twelve_months'", "'12 months'", "'أساس الاحتساب'", "'Calculation basis'", "'cids'", "'commercial_manager'",
@@ -362,7 +382,8 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
                                                      'cvr': {'lines': 3}, 'native_wording': False},
                                'view_as_dashboards': {'versions': release.VERSION_CHANGES, 'runtime': {'release': release.RELEASE},
                                                       'default_period': 'twelve_months', 'commercial_readers': {'staff.commercial_manager': [4803700.0]},
-                                                      'dashboards_loaded': {'cfo': 'view-as.cfo'}, 'cvr_tab_arabic': True}}}
+                                                      'dashboards_loaded': {'cfo': 'view-as.cfo'}, 'cvr_tab_arabic': True},
+                               'r44_features': {feature: {'checked': True} for feature in release.FEATURES}}}
         replayed = {'already_present': True, 'mail_queued': False}
         replay_verified = {'new_rows_created': 0, 'view_as_assignments_left': 0, 'show_codes_left': 0}
         applied = {'mail_queued': False, 'invitations_sent': False, 'accounting_and_project_facts_unchanged': True, 'colleagues': {'cfo': 77}}
@@ -393,9 +414,27 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
                  (good, ok, replayed, replay_verified, applied, dict(verified, dashboards_without_figures=1), 'not applied and verified'),
                  (good, ok, replayed, replay_verified, applied, dict(verified, portals={'portal.client': 0}), 'not applied and verified'),
                  (good, ok, replayed, replay_verified, applied, dict(verified, new_rows_created=3), 'not applied and verified')]
+        # Every feature's acceptance, demo phase and verification, then every phase verified again after the last one.
+        tools = [feature for feature in release.FEATURES if feature in release.FEATURE_TOOLS]
+        done = {'mail_queued': False, 'invitations_sent': False, 'accounting_and_project_facts_unchanged': True}
+        checked = {'new_rows_created': 0, 'read_only_transaction': True}
+        everything = (good, ok, replayed, replay_verified, applied, verified)
+        cases += [(changed(('acceptance', 'r44_features'), {}), *everything[1:], 'did not verify these features'),
+                  (changed(('acceptance', 'r44_features', release.FEATURES[0]), {}), *everything[1:], 'did not verify these features: ' + release.FEATURES[0]),
+                  (*everything, 'demo phase was not applied and verified exactly', {'done': dict(done, mail_queued=True)}),
+                  (*everything, 'demo phase was not applied and verified exactly', {'done': dict(done, accounting_and_project_facts_unchanged=False)}),
+                  (*everything, 'demo phase was not applied and verified exactly', {'checked': dict(checked, read_only_transaction=False)}),
+                  (*everything, 'demo phase was not applied and verified exactly', {'checked': dict(checked, new_rows_created=1)}),
+                  (*everything, 'no longer verifies after the later phases', {'final': dict(checked, new_rows_created=1)}),
+                  (*everything, 'view_as_dashboards demo phase no longer verifies', {'final_dashboards': dict(verified, dashboards_without_figures=2)})]
         U = release.U()
-        for result, labels, replay_result, replay_check, applied_result, verified_result, refusal in cases:
-            answers = iter([replay_result, replay_check, applied_result, verified_result])
+        for result, labels, replay_result, replay_check, applied_result, verified_result, refusal, *extra in cases:
+            extra = extra[0] if extra else {}
+            sequence = [replay_result, replay_check, applied_result, verified_result]
+            for _feature in tools:
+                sequence += [extra.get('done', done), extra.get('checked', checked)]
+            sequence += [extra.get('final_dashboards', verified_result)] + [extra.get('final', checked) for _feature in tools]
+            answers = iter(sequence)
             with self.subTest(refusal=refusal), \
                     mock.patch.object(release.R43.R42.R41.R40, 'enrich_demo', return_value=json.loads(json.dumps(result))) as inherited, \
                     mock.patch.dict(release.R43.R42.TASK_LABELS, {'db': labels} if labels else {}, clear=True), \
@@ -419,6 +458,26 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
                     for verification in (codes[1], codes[3]):
                         self.assertIn('env.cr.rollback()', verification)
                         self.assertNotIn('commit=True', verification)
+                    self.assertEqual(len(codes), 4 + 3 * len(tools) + 1)
+                    for index, feature in enumerate(tools):
+                        run, check = codes[4 + 2 * index], codes[5 + 2 * index]
+                        self.assertIn('import demo_r44_%s as fixes' % feature, run)
+                        self.assertIn('fixes.run(normal,commit=True)', run)
+                        self.assertIn('import demo_r44_%s as fixes' % feature, check)
+                        self.assertIn('fixes.verify(normal)', check)
+                        self.assertIn('env.cr.rollback()', check)
+                        self.assertNotIn('commit=True', check)
+                    finals = codes[4 + 2 * len(tools):]
+                    self.assertIn('import demo_view_as_dashboards as fixes', finals[0])
+                    for code, feature in zip(finals[1:], tools):
+                        self.assertIn('import demo_r44_%s as fixes' % feature, code)
+                    for code in finals:
+                        self.assertIn('fixes.verify(normal)', code)
+                        self.assertIn('_FINAL_JSON:', code)
+                        self.assertIn('env.cr.rollback()', code)
+                        self.assertNotIn('commit=True', code)
+                    self.assertEqual(list(out['r44_feature_demo']), tools)
+                    self.assertEqual(list(out['r44_final_verification']), ['view_as_dashboards'] + tools)
 
     def test_transport_is_complete_hashed_and_independent_of_laptop(self):
         script = r44_bytes(TRANSPORT).decode()
@@ -430,8 +489,12 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
         r43_hashes = {path: sha for sha, path in re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^\"]+)"', r43)}
         checks = {'deploy/release/r44_checks/__init__.py'} | {'deploy/release/r44_checks/%s.py' % f for f in release.FEATURES}
         self.assertEqual(paths, r43_paths | set(release.FILES) | {UPDATER, release.DASHBOARDS_TOOL} | checks | set(release.FEATURE_TOOLS.values()))
-        for path in r43_paths - set(release.FILES):
+        for path in r43_paths - set(release.FILES) - set(release.CHANGED_TOOLS):
             self.assertEqual(hashes[path], r43_hashes[path], 'inherited files are byte-identical to R43: ' + path)
+        for path in release.CHANGED_TOOLS:
+            self.assertIn(path, r43_paths, 'a changed tool is one R43 already carried: ' + path)
+            self.assertNotEqual(hashes[path], r43_hashes[path], 'listed as changed but unchanged: ' + path)
+            self.assertEqual(hashes[path], hashlib.sha256(r44_bytes(path)).hexdigest(), path)
         for path, sha in hashes.items():
             self.assertEqual(hashlib.sha256(r44_bytes(path)).hexdigest(), sha, path)
         for term in ('JAKH_FORM_UNIT="jakh-view-as-dashboards-', '--wait --collect', UPDATER + '" \\\n      --source', 'View-as dashboards update service:',

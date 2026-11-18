@@ -307,7 +307,16 @@ env.cr.rollback()
 ''' % marker)
         report['features'][feature] = {'applied': done, 'verified': checked}
         args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True, default=str) + '\n')
+        r44.require_feature_phase(feature, done, checked)   # the controller's own conditions
         print('demo feature %s: verified' % feature, flush=True)
+    # After the last phase, every R44 phase verified again, read-only, as the controller does.
+    report['final_verification'] = {}
+    for name, module, marker in r44.final_phases():
+        checked = phase(module, marker + '_FINAL_JSON:', r44.final_statement(marker))
+        report['final_verification'][name] = checked
+        args.out.write_text(json.dumps(report, indent=2, ensure_ascii=False, sort_keys=True, default=str) + '\n')
+        r44.require_final(name, checked)
+        print('final verification %s: ok' % name, flush=True)
     report['survey_after'] = shell(args, args.after, SURVEY.replace('SCRIPTS', repr(str(ROOT / 'scripts'))), 'SURVEY_JSON:')
 
 
