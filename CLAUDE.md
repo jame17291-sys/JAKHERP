@@ -417,6 +417,12 @@ Read `handover/continuation-2026-11-03/README.md` and `verification.json` for th
 `handover/recovered-design-2026-11-03/`. This work is source-only; use CURRENT-RELEASE for recorded live facts,
 and never treat a main-branch merge as deployment.
 
+## Owner standard (skill)
+
+Before designing, building, reviewing or releasing anything, load the `jakh-owner-standard` skill in
+`docs/skills/jakh-owner-standard/SKILL.md` (the laptop workspace links it into `.claude/skills/`). It is the owner's checklist: how the product must look,
+behave and be checked, and how to apply that across the whole ERP.
+
 ## Working with GitHub
 
 - Start every session with `git pull --ff-only`. Never reset, force-push or
