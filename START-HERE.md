@@ -12,6 +12,11 @@ previously empty report entries passed targeted live browser rechecks. Do not re
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
+**R44 prepared, NOT deployed (18 November 2026):** every View-as position shows its data on its dashboard, on the live R43 —
+owner steps in [the R44 handover](handover/view-as-dashboards-r44-2026-11-18/README.md) (release commit
+`9c4813c0c93a5bfebc0662dd0597fd3fa81dafd5`, branch `work/r44-view-as-dashboards-2026-11-18`). R43 (live since 17 November, about
+13:40 UTC) stays live until it runs.
+
 **R43 prepared, NOT deployed (17 November 2026):** the demo walkthrough fixes on the live R42 — owner steps in
 [the R43 handover](handover/walkthrough-fixes-r43-2026-11-17/README.md) (release commit `213a3960bb338705d7cac0815c340190ee105593`, branch
 `work/r43-demo-fixes-2026-11-17`). R42 (live since 17 November, 08:20 UTC) stays live until it runs.
