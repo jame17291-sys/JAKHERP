@@ -10,9 +10,9 @@
 // switches through View as (the named colleague) and back at the end. Every menu that opens a window action (each of its
 // view types, the form as a new record; a target="new" action opens as a dialog) or a client action is opened through the
 // web client's own URL, in each size (desktop 1280x800, phone 390x844) and language (the account's own language is set,
-// then put back). After the page settles, the content element that ends lowest is scrolled into view: FAIL when its bottom
-// is still below the viewport, or when an ancestor clips it and nothing can scroll it into view; at phone width also FAIL
-// on horizontal page overflow. The sidebar and, for portal personas, their portal pages are checked the same way.
+// then put back). After the page settles, every scroll box of the content is scrolled to its end: FAIL when visible content
+// still sits below the viewport, or when a large box hides more than a line of content without being able to scroll (the
+// Documentation bug); at phone width also FAIL on horizontal page overflow. The sidebar and, for portal personas, their portal pages are checked the same way.
 // Writes <out>/sweep-<as>.json (every page: PASS/FAIL/ERROR, size, language, reason) and a PNG for each failure.
 import { spawn } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -40,43 +40,58 @@ const chrome = spawn('/Applications/Google Chrome.app/Contents/MacOS/Google Chro
 const CHECK = `(async (phone) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const errorBox = document.querySelector('.o_error_dialog, .o_notification.bg-danger, .o_notification_manager .border-danger');
-  const dialog = [...document.querySelectorAll('.modal.show .modal-body, .o_dialog .modal-body')].pop();
+  const refused = errorBox && /not allowed to create|cannot create|create.*not allowed/i.test(errorBox.innerText);
+  if (refused) return { result: 'SKIP', reason: 'this account may not create these records: no new form to check' };
+  const dialog = [...document.querySelectorAll('.modal.show .modal-content')].pop();
   const root = dialog || document.querySelector('.o_action_manager > .o_action') || document.querySelector('.o_action_manager > *')
-    || document.querySelector('#wrapwrap main, main, #wrapwrap');
+    || document.querySelector('#wrapwrap') || document.body;
   if (!root) return { result: 'ERROR', reason: 'no action content' };
-  const skip = el => el.closest('.o_popover, .dropdown-menu, .o-overlay-container, .o_notification_manager, .tooltip, .visually-hidden, .o-tooltip');
-  let lowest = null, lowestBottom = -Infinity;
+  const skip = el => el.closest('.o_popover, .dropdown-menu, .o-overlay-container, .o_notification_manager, .tooltip, .visually-hidden, .o-tooltip, .o_kanban_ghost');
+  const scrolls = el => { const st = getComputedStyle(el); return /(auto|scroll)/.test(st.overflowY) && el.scrollHeight > el.clientHeight + 1; };
+  // 1. Scroll every scroll box of the content (and its ancestors, and the page) to its end, instantly; wait until still.
+  const boxes = [...root.querySelectorAll('*')].filter(scrolls);
+  for (let a = root; a; a = a.parentElement) if (scrolls(a)) boxes.push(a);
+  for (let pass = 0; pass < 3; pass++) {
+    for (const box of boxes) box.scrollTop = box.scrollHeight;
+    (document.scrollingElement || document.documentElement).scrollTop = 1e7;
+    await sleep(150);
+  }
+  // 2. After that, no visible part of any content may sit below the viewport (what is clipped by an ancestor counts only up
+  //    to that ancestor's edge).
+  const vh = window.innerHeight;
+  let worst = null, worstBottom = -Infinity;
   for (const el of root.querySelectorAll('*')) {
-    if (skip(el) || el.children.length > 0 && el.tagName !== 'BUTTON' && el.tagName !== 'A') continue;
+    if (el.children.length && !['BUTTON', 'A', 'IMG', 'INPUT', 'SELECT', 'TEXTAREA'].includes(el.tagName)) continue;
+    if (skip(el)) continue;
     const st = getComputedStyle(el);
     if (st.display === 'none' || st.visibility === 'hidden' || st.position === 'fixed') continue;
     const r = el.getBoundingClientRect();
     if (r.width < 1 || r.height < 1) continue;
-    // Bottom in the coordinates of the fully scrolled content: add every scrollable ancestor's remaining scroll.
-    let bottom = r.bottom;
-    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) bottom += a.scrollTop;
-    if (bottom > lowestBottom) { lowestBottom = bottom; lowest = el; }
-  }
-  const refused = errorBox && /not allowed to create|cannot create|create.*not allowed/i.test(errorBox.innerText);
-  if (refused) return { result: 'SKIP', reason: 'this account may not create these records: no new form to check' };
-  if (!lowest) return { result: errorBox ? 'ERROR' : 'PASS', reason: errorBox ? 'error shown: ' + errorBox.innerText.slice(0, 120) : 'empty content' };
-  lowest.scrollIntoView({ block: 'end', inline: 'nearest' });
-  await sleep(150);
-  const r = lowest.getBoundingClientRect(), vh = window.innerHeight;
-  const out = { tag: lowest.tagName, text: (lowest.innerText || lowest.value || '').trim().slice(0, 50), bottom: Math.round(r.bottom), viewport: vh };
-  if (r.bottom > vh + 2) return { ...out, result: 'FAIL', reason: 'lowest content stays below the viewport after scrolling' };
-  for (let a = lowest.parentElement; a && a !== document.body; a = a.parentElement) {
-    const st = getComputedStyle(a);
-    if (['hidden', 'clip'].includes(st.overflowY) || ['hidden', 'clip'].includes(st.overflow)) {
-      const ar = a.getBoundingClientRect();
-      if (r.bottom > ar.bottom + 2 && a.scrollHeight <= a.clientHeight + 1) return { ...out, result: 'FAIL', reason: 'clipped by ' + a.className.toString().slice(0, 60) };
+    let bottom = r.bottom, top = r.top;
+    for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+      if (getComputedStyle(a).overflowY !== 'visible') { const ar = a.getBoundingClientRect(); bottom = Math.min(bottom, ar.bottom); top = Math.max(top, ar.top); }
     }
+    if (bottom - top < 1) continue;   // entirely clipped away (another tab, a collapsed panel)
+    if (bottom > worstBottom) { worstBottom = bottom; worst = el; }
+  }
+  const out = worst ? { tag: worst.tagName, text: (worst.innerText || worst.value || worst.alt || '').trim().slice(0, 50), bottom: Math.round(worstBottom), viewport: vh } : { viewport: vh };
+  if (worst && worstBottom > vh + 2) return { ...out, result: 'FAIL', reason: 'content stays below the viewport with every scroll box at its end' };
+  // 3. A large box that hides more than a line of its content but cannot scroll (the Documentation bug: the page was cut off).
+  for (const a of [root, ...root.querySelectorAll('*'), root.parentElement].filter(Boolean)) {
+    if (skip(a)) continue;
+    const st = getComputedStyle(a);
+    if (!['hidden', 'clip'].includes(st.overflowY)) continue;
+    if (a.clientHeight < 200 || a.scrollHeight <= a.clientHeight + 24) continue;
+    const ar = a.getBoundingClientRect();
+    if (ar.height < 1 || ar.top >= vh) continue;
+    return { ...out, result: 'FAIL', reason: 'content cut off inside a box that cannot scroll: ' + (a.className || a.tagName).toString().slice(0, 60) + ' (' + a.scrollHeight + 'px in ' + a.clientHeight + 'px)' };
   }
   if (phone) {
     const width = Math.max(document.documentElement.scrollWidth, document.body.scrollWidth);
     if (width > window.innerWidth + 1) return { ...out, result: 'FAIL', reason: 'horizontal page overflow ' + width + 'px at ' + window.innerWidth + 'px' };
   }
-  return { ...out, result: errorBox ? 'ERROR' : 'PASS', reason: errorBox ? 'error shown: ' + errorBox.innerText.slice(0, 120) : '' };
+  if (errorBox) return { ...out, result: 'ERROR', reason: 'error shown: ' + errorBox.innerText.slice(0, 120) };
+  return { ...out, result: 'PASS', reason: worst ? '' : 'empty content' };
 })`;
 
 let send, evaluate;
@@ -88,7 +103,19 @@ async function connect() {
   let id = 0; const pending = new Map();
   socket.onmessage = ({ data }) => { const m = JSON.parse(data); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); } };
   send = (method, params = {}) => new Promise((res, rej) => { const n = ++id; pending.set(n, { resolve: res, reject: rej }); socket.send(JSON.stringify({ id: n, method, params })); });
-  evaluate = async expression => { const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }); if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 300)); return r.result.value; };
+  // A page that navigates while being read (a redirect, a reload after assets) is read again, at most three times.
+  evaluate = async expression => {
+    for (let attempt = 0; ; attempt++) {
+      try {
+        const r = await send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true });
+        if (r.exceptionDetails) throw new Error(JSON.stringify(r.exceptionDetails).slice(0, 300));
+        return r.result.value;
+      } catch (error) {
+        if (attempt >= 2 || !/navigated or closed|context was destroyed|Cannot find context/.test(String(error))) throw error;
+        await sleep(1500);
+      }
+    }
+  };
   await send('Page.enable');
 }
 const rpc = (url, params) => evaluate(`fetch(${JSON.stringify(url)}, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jsonrpc:'2.0', method:'call', params:${JSON.stringify(params || {})}})}).then(r=>r.json()).then(r=>r.error ? {error: (r.error.data && r.error.data.message) || r.error.message} : r.result)`);
@@ -112,10 +139,17 @@ async function setLang(lang) {
 const results = [];
 let failures = 0;
 async function check(entry) {
-  try {
-    const value = await evaluate(`${CHECK}(${entry.size === 'phone'})`);
-    Object.assign(entry, value);
-  } catch (error) { Object.assign(entry, { result: 'ERROR', reason: String(error).slice(0, 200) }); }
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const value = await evaluate(`${CHECK}(${entry.size === 'phone'})`);
+      Object.assign(entry, value);
+      break;
+    } catch (error) {
+      Object.assign(entry, { result: 'ERROR', reason: String(error).slice(0, 200) });
+      if (!/navigated or closed|Execution context was destroyed/.test(String(error))) break;
+      await sleep(1000); await settle();   // the page navigated while being checked (a redirect): check it again once
+    }
+  }
   if (!['PASS', 'SKIP'].includes(entry.result)) {
     failures += 1;
     const shot = await send('Page.captureScreenshot', { format: 'png' }).catch(() => null);
@@ -154,7 +188,7 @@ try {
         const sidebar = await evaluate(`(async () => { let n = null; for (let i = 0; i < 40 && !n; i++) { n = document.querySelector('.jakh_sidebar_navigation'); if (!n) await new Promise(r => setTimeout(r, 250)); }
           if (!n) return { result: 'ERROR', reason: 'no sidebar' };
           const last = [...n.querySelectorAll('a, button')].filter(e => e.getBoundingClientRect().height > 0).pop(); if (!last) return { result: 'PASS', reason: 'empty' };
-          last.scrollIntoView({ block: 'end' }); await new Promise(r => setTimeout(r, 150)); const r = last.getBoundingClientRect(), nr = n.getBoundingClientRect();
+          last.scrollIntoView({ block: 'end', behavior: 'instant' }); await new Promise(r => setTimeout(r, 400)); const r = last.getBoundingClientRect(), nr = n.getBoundingClientRect();
           return { result: r.bottom <= Math.min(window.innerHeight, nr.bottom) + 2 ? 'PASS' : 'FAIL', reason: 'sidebar last item', bottom: Math.round(r.bottom), text: last.innerText.trim().slice(0, 40) }; })()`);
         results.push({ as, size, lang, kind: 'sidebar', url: '/odoo', menu: 'sidebar', ...sidebar });
         if (sidebar.result !== 'PASS') failures += 1;
