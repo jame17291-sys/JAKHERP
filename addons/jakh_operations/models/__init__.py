@@ -56,3 +56,5 @@ from . import wip_close
 
 from . import interior
 from . import material_lifecycle
+
+from . import purchase_report

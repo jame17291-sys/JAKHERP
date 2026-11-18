@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # R44 View-as dashboards (18 November 2026) on the exact live R43 (owner-run from Google Cloud Shell only).
-# Sends the reviewed release tools, R43's files (byte-identical where R44 does not change them), R44's 129 addon
+# Sends the reviewed release tools, R43's files (byte-identical where R44 does not change them), R44's 130 addon
 # files, its acceptance checks and demo phases, checks every file's SHA-256 on the VM, then runs update_public_view_as_dashboards.py
 # as a systemd unit that survives a Cloud Shell disconnect.
 set -euo pipefail
@@ -137,6 +137,7 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   addons/jakh_operations/models/project_health.py \
   addons/jakh_operations/models/project_overview.py \
   addons/jakh_operations/models/project_workspace.py \
+  addons/jakh_operations/models/purchase_report.py \
   addons/jakh_operations/models/reporting_workflow.py \
   addons/jakh_operations/models/resource_workflow.py \
   addons/jakh_operations/models/role_centre_delivery.py \
@@ -395,7 +396,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "3a7a9a6e0ef84481bca06c59692d18075a554d68a2b686ea1bc3004b8cb53b83" "$JAKH_FORM_TOOLS/addons/jakh_meeting/__manifest__.py" \
       "64b672fdf27ca21b677918751c13838066e673ea86d9b0daccc2d69ba64498db" "$JAKH_FORM_TOOLS/addons/jakh_operations/__manifest__.py" \
       "ea1cb62e1d881544dfe221344599fc130421a5640472ad32551b5f1ac547a397" "$JAKH_FORM_TOOLS/addons/jakh_operations/i18n/ar.po" \
-      "749d221f95b1ee864da8a27555696510aa0dab22930a8244b924bb5c989e1fdf" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/__init__.py" \
+      "1ed6b806e23d6eec289a215fcb05b45d80c521b61c7dd334367a529aeae2fc16" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/__init__.py" \
       "f529c465c9df3a09cfcc7bebc46812f1f4c52b21ca6874644e0e08562408c02b" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/boq_location_budget.py" \
       "03671c312be4a12f5c1bfd147bab2f32bc1e7e770dcbb0f8050b81a1660b2f37" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/certificate_completion.py" \
       "63f2308db7860b2d4f72a471ef26585ea78f2083b1daa19ea7c8de83b8267451" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/closeout_workflow.py" \
@@ -416,6 +417,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "8ed7e29dce07d135a36bb4f447a884d8128aa76fa1524b9cf2b122aa8cb46114" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/project_health.py" \
       "5a0ef49148a018c746b98990475a9490c9849447a1fed600d45c22a046975257" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/project_overview.py" \
       "0eba11afcdee2e204b9d0233f337de0cecf7b8e461f3d8fc206d258d90471498" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/project_workspace.py" \
+      "fd949f4a5dec6aa1b86e7a1402fe4734c81e65c7d350e802abaa3ba3ee102dec" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/purchase_report.py" \
       "68205f857a0486219cc39a3d6187837ea4f699fc1e904e2942ef9e0f2dccd4c6" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/reporting_workflow.py" \
       "cdb0170a55f8c8a458f8822c56359e01b9e26562e13ea474f245057a2b17226d" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/resource_workflow.py" \
       "3fff0420cb3a5ce5982a1ac017aaabda608c010a5c1296cb2bccd8cb65d0130a" "$JAKH_FORM_TOOLS/addons/jakh_operations/models/role_centre_delivery.py" \
@@ -521,7 +523,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "f7df452a60bf2007d8a1fb3bd1be705772db17a3e4f85cf15b54a51de53539b9" "$JAKH_FORM_TOOLS/deploy/release/update_public_speed_names.py" \
       "9cb6a876d00a3ec91550dcf2f8da815f1729a77ed066e30cc2141a180094f0b3" "$JAKH_FORM_TOOLS/deploy/release/update_public_table_visibility.py" \
       "e31ab070dd979b65587c6a168fc54605bb6813d8db387e03448679098cc81692" "$JAKH_FORM_TOOLS/deploy/release/update_public_ui_fixes.py" \
-      "06ad02c05b290126707b3d81ed3b2e740650b4b7c4366121500213b0f784c08f" "$JAKH_FORM_TOOLS/deploy/release/update_public_view_as_dashboards.py" \
+      "b76f142519ae91fdd4a7e57b41b33de23c0a467cbf36d569ee0cd3edd1b23de9" "$JAKH_FORM_TOOLS/deploy/release/update_public_view_as_dashboards.py" \
       "bde33c05d5acd6b5fc81a252e8f7b3e78d35c5dff0d5853ab2662c110f371d7f" "$JAKH_FORM_TOOLS/deploy/release/update_public_walkthrough_fixes.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
       "6d691e989cef3adb62a52aee16a65dcbc2c3f3a4da429b3a298fb885be14d9ad" "$JAKH_FORM_TOOLS/scripts/audit_demo_readiness.py" \

@@ -55,3 +55,4 @@ from . import test_material_lifecycle
 from . import test_demo_walkthrough_r43
 from . import test_history_r44
 from . import test_project_health
+from . import test_purchase_report
