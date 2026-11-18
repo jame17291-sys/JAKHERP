@@ -479,6 +479,20 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
                     self.assertEqual(list(out['r44_feature_demo']), tools)
                     self.assertEqual(list(out['r44_final_verification']), ['view_as_dashboards'] + tools)
 
+    def test_every_feature_demo_phase_reports_what_the_controller_requires(self):
+        # require_feature_phase reads these from run() and verify(); a phase that never reports one stops the release.
+        for feature, tool in release.FEATURE_TOOLS.items():
+            source = r44_bytes(tool).decode()
+            tree = ast.parse(source)
+            functions = {node.name: ast.unparse(node) for node in tree.body if isinstance(node, ast.FunctionDef)}
+            self.assertIn('run', functions, feature)
+            self.assertIn('verify', functions, feature)
+            for key in ("'mail_queued'", "'invitations_sent'", "'accounting_and_project_facts_unchanged'"):
+                self.assertIn(key, functions['run'], (feature, key))
+            for key in ("'new_rows_created'", "'read_only_transaction'"):
+                self.assertIn(key, functions['verify'], (feature, key))
+            self.assertIn("KEY = 'jakh.sales_demo.r44_", source, feature)
+
     def test_transport_is_complete_hashed_and_independent_of_laptop(self):
         script = r44_bytes(TRANSPORT).decode()
         paths = set(re.findall(r'^  ((?:addons|deploy|scripts)/[^\s]+)', script, re.M))

@@ -187,7 +187,7 @@ def run(env, *, commit=False):
                   'project_draft_kept': kept_draft, 'projects_noted': sorted(noted), 'screen_id': screen['id'],
                   'screen_model': screen['model'], 'screen_design_id': screen_design, 'talk_ids': talks.ids,
                   'talk_numbers': talks.mapped('x_number'), 'talks_recorded_by': author.login if author else env.user.login,
-                  'accounting_and_project_facts_unchanged': True, 'mail_queued': False}
+                  'accounting_and_project_facts_unchanged': True, 'mail_queued': False, 'invitations_sent': False}
         params.set_str(KEY, json.dumps(result, sort_keys=True, default=str))
     if commit:
         env.cr.commit()
@@ -238,9 +238,17 @@ def verify(env):
     overview = env['jakh.designer.design'].studio_overview()
     if overview['forms_published'] < 1 or overview['screens_published'] < 1 or overview['screen_records'] < 4:
         raise UserError('Studio\'s landing page does not count the examples: %s' % overview)
+    # The replay finds the phase and creates nothing: counted around it, not assumed.
+    every_talk = Talks.with_context(active_test=False)
+    rows_before = (every_talk.search_count([]), env['jakh.designer.screen'].search_count([]), noted)
     replay = run(env)
     if replay.get('already_present') is not True:
         raise UserError('The Studio replay must change nothing.')
-    return {'stage': 'demo-r44-studio-verification', 'project_field_labels': labels, 'projects_noted': noted,
+    env.invalidate_all()
+    rows_after = (every_talk.search_count([]), env['jakh.designer.screen'].search_count([]),
+                  env['project.project'].search_count([('company_id', '=', company.id), (result['project_field'], '!=', False)]))
+    if rows_after != rows_before:
+        raise UserError('The Studio replay changed records: %s -> %s' % (rows_before, rows_after))
+    return {'stage': 'demo-r44-studio-verification', 'new_rows_created': 0, 'project_field_labels': labels, 'projects_noted': noted,
             'talks': len(talks), 'talk_numbers': sorted(talks.mapped('x_number')), 'statuses': stages, 'menu': names,
             'overview': overview, 'read_only_transaction': True, 'browser_acceptance_completed': False}

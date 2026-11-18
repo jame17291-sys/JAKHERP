@@ -501,7 +501,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "92fe56764c0d5a2a4860bde714b79592391275c0c5bc821a4bf6f8a5a2ee2916" "$JAKH_FORM_TOOLS/scripts/demo_r44_history.py" \
       "9ebe8541dd61be97bdbb0bec3a91d46e54dea9584329d12402979e0f3d4ce0a2" "$JAKH_FORM_TOOLS/scripts/demo_r44_leave.py" \
       "8f22dbb2a8000b6f2dfb7a0e2d35e99d51b69518fe799412489bc403f96e9f5d" "$JAKH_FORM_TOOLS/scripts/demo_r44_setup.py" \
-      "b1f27dbf6a0e026988b30eb61ce546fe0a60f6df7a30ab5eb87dedd6b1742282" "$JAKH_FORM_TOOLS/scripts/demo_r44_studio.py" \
+      "132e0105f8081fa7814b16b8e159050550b42741ec3c50f2ad005069c1cd1208" "$JAKH_FORM_TOOLS/scripts/demo_r44_studio.py" \
       "567576471b954814de365eda30021111ea68b7bf77c4f8dfad1c7c8a6de79655" "$JAKH_FORM_TOOLS/scripts/demo_r44_team.py" \
       "8826ba31d94e28ca0c4d8d259f42017a8d23763232a3d809c516b420f9dfb582" "$JAKH_FORM_TOOLS/scripts/demo_review_examples.py" \
       "3214034b96435fa3528d3bc2f517c696cf84d10f81cdea90369c267b0005651b" "$JAKH_FORM_TOOLS/scripts/demo_supporting_examples.py" \
