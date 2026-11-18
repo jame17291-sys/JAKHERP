@@ -9,6 +9,9 @@ Mobilise (1 November 2026, plan M3) comes after activation, since an advance is 
 contract (critique 53). It is done once the mobilisation plan is approved and its pre-mobilisation tasks are
 done. Projects that existed before it, or that a Director marked as needing no plan, show it as not
 applicable and count only the other five steps, so their set-up progress stays at 100%.
+
+A team member is a person who does the work, never a View-as demonstration account (jakh_branding marks them;
+walkthrough finding 6, R43): applying such a team made that account the project manager again (R44).
 """
 from odoo import _, api, Command, fields, models
 from odoo.exceptions import AccessError, ValidationError
@@ -18,6 +21,22 @@ TEAM_ROLES = [('project_manager', 'Project manager'), ('quantity_surveyor', 'Qua
               ('site_engineer', 'Site engineer'), ('storekeeper', 'Storekeeper'), ('planner', 'Planner'),
               ('quality', 'Quality & HSE')]
 STATUS = [('todo', 'To do'), ('done', 'Done'), ('na', 'Not applicable')]
+
+
+def view_as_accounts(users):
+    """The View-as demonstration accounts among these users (none when jakh_branding is not installed).
+    sudo: only the View-as flag of the people already named, which the person choosing may not read."""
+    if 'jakh_view_as_demo' not in users._fields:
+        return users.browse()
+    return users.sudo().filtered('jakh_view_as_demo').sudo(False)
+
+
+def person_domain(model):
+    """Internal people, never a View-as demonstration account."""
+    domain = [('share', '=', False)]
+    if 'jakh_view_as_demo' in model.env['res.users']._fields:
+        domain.append(('jakh_view_as_demo', '=', False))
+    return domain
 
 
 class ProjectOnboarding(models.Model):
@@ -50,6 +69,9 @@ class ProjectOnboarding(models.Model):
     step_activate_note = fields.Char(compute='_compute_steps')
     step_mobilise_note = fields.Char(compute='_compute_steps')
     progress = fields.Integer(compute='_compute_steps')
+    # What the checklist's summary says; the statuses above stay its only source.
+    progress_summary = fields.Char(compute='_compute_summary', string='Set-up progress')
+    start_summary = fields.Char(compute='_compute_summary', string='Started from')
 
     @api.depends('project_id.name', 'estimate_id.name', 'new_project_name')
     def _compute_name(self):
@@ -111,6 +133,24 @@ class ProjectOnboarding(models.Model):
             counted = [status for status in statuses.values() if status != 'na']
             row.progress = round(100 * counted.count('done') / len(counted))
 
+    @api.depends('step_project', 'step_boq', 'step_budget', 'step_team', 'step_activate', 'step_mobilise',
+                 'path', 'estimate_id')
+    @api.depends_context('lang')
+    def _compute_summary(self):
+        for row in self:
+            statuses = [row['step_' + step] for step in STEPS]
+            counted = [status for status in statuses if status != 'na']
+            values = {'done': counted.count('done'), 'total': len(counted), 'skipped': len(statuses) - len(counted)}
+            row.progress_summary = (_('%(done)s of %(total)s steps done, %(skipped)s not applicable', **values)
+                                    if values['skipped'] else _('%(done)s of %(total)s steps done', **values))
+            if row.path != 'tender':
+                row.start_summary = _('Started as an existing or direct project')
+            elif row.estimate_id:
+                # The reference the Tender estimate field shows (a link's name is read like this natively).
+                row.start_summary = _('Started from a won tender: %s', row.estimate_id.sudo().name)
+            else:
+                row.start_summary = _('Started from a won tender')
+
     # ---------------------------------------------------------------- step buttons
 
     def action_step_project(self):
@@ -168,6 +208,7 @@ class ProjectOnboarding(models.Model):
         project = self._jakh_project()
         if not project:
             raise ValidationError(_('Create the project first.'))
+        self.env['jakh.project.onboarding.team']._jakh_refuse_view_as(self.team_line_ids.user_id)
         managers = self.team_line_ids.filtered(lambda line: line.role == 'project_manager').user_id
         if len(managers) != 1:
             raise ValidationError(_('Choose exactly one project manager.'))
@@ -225,7 +266,19 @@ class ProjectOnboardingTeam(models.Model):
 
     onboarding_id = fields.Many2one('jakh.project.onboarding', required=True, ondelete='cascade', index=True)
     role = fields.Selection(TEAM_ROLES, required=True)
-    user_id = fields.Many2one('res.users', string='Person', required=True, domain=[('share', '=', False)])
+    user_id = fields.Many2one('res.users', string='Person', required=True, domain=lambda self: person_domain(self))
+
+    @api.model
+    def _jakh_refuse_view_as(self, users):
+        """Business data names the people who do the work, never a View-as demonstration account."""
+        personas = view_as_accounts(users)
+        if personas:
+            raise ValidationError(_('A View-as demonstration account cannot be on a project team: %s. '
+                                    'Choose the colleague who does the work.', ', '.join(personas.sudo().mapped('name'))))
+
+    @api.constrains('user_id')
+    def _check_not_view_as(self):
+        self._jakh_refuse_view_as(self.user_id)
 
     @api.model_create_multi
     def create(self, vals_list):
