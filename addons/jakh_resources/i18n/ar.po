@@ -23,7 +23,9 @@ msgid "Allocations to approve"
 msgstr "تخصيصات إجازات بانتظار الاعتماد"
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.ui.menu,name:hr_attendance.menu_hr_attendance_root
+#: code:addons/jakh_resources/models/my_team.py:0
 msgid "Attendance"
 msgstr "الحضور"
 
@@ -277,6 +279,7 @@ msgstr "الإجازات"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
+#: code:addons/jakh_resources/models/my_team.py:0
 msgid "Time off"
 msgstr "الإجازات"
 
@@ -311,7 +314,9 @@ msgid "Timesheet hours charged to a WBS"
 msgstr "ساعات الجداول الزمنية المحمّلة على هيكل تقسيم العمل"
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.ui.menu,name:hr_timesheet.timesheet_menu_root
+#: code:addons/jakh_resources/models/my_team.py:0
 msgid "Timesheets"
 msgstr "الجداول الزمنية"
 
@@ -348,6 +353,7 @@ msgstr "خدمات مركبات بانتظار الإنجاز"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
+#: code:addons/jakh_resources/models/my_team.py:0
 msgid "Vehicles"
 msgstr "المركبات"
 
@@ -10605,3 +10611,514 @@ msgstr "مثال: شركة الخليج للهندسة ذ.م.م"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.vendor_name_expense_submitted
 msgid "A new expense is waiting for your approval in JAKH ERP."
 msgstr "مصروف جديد بانتظار موافقتك في JAKH ERP."
+
+#. module: jakh_resources
+#. odoo-python
+#. odoo-javascript
+#: model:ir.actions.client,name:jakh_resources.action_my_team
+#: model:ir.model,name:jakh_resources.model_jakh_my_team
+#: code:addons/jakh_resources/models/my_team.py:0
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "My team"
+msgstr "فريقي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_expense_count
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee_public__jakh_expense_count
+msgid "Expense claims"
+msgstr "مطالبات المصروفات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_expense_count
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee_public__jakh_expense_count
+msgid "Expense claims of this employee that you may read."
+msgstr "مطالبات مصروفات هذا الموظف التي يمكنك قراءتها."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_device
+msgid "Personal devices"
+msgstr "الأجهزة الشخصية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_maintenance_equipment_category__jakh_device
+msgid "Laptops, phones, tablets and radios issued to people. Equipment of this category, or of a type of it, shows on the person's team card and is not counted as plant and equipment on the plant dashboard."
+msgstr "الحواسيب المحمولة والهواتف والأجهزة اللوحية وأجهزة اللاسلكي المسلّمة للأفراد. تظهر معدات هذه الفئة أو أحد أنواعها في بطاقة الشخص ضمن فريقه، ولا تُحتسب ضمن المعدات والآليات في لوحة المعدات."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_expenses
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_public_form_jakh_expenses
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Expenses"
+msgstr "المصروفات"
+
+#. module: jakh_resources
+#. odoo-python
+#. odoo-javascript
+#: code:addons/jakh_resources/models/my_team.py:0
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Equipment and devices"
+msgstr "المعدات والأجهزة"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "On leave today"
+msgstr "في إجازة اليوم"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "%(names)s and %(count)s more"
+msgstr "%(names)s و%(count)s أخرى"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Time off · %(name)s"
+msgstr "الإجازات · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Expenses · %(name)s"
+msgstr "المصروفات · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Hours in the last 30 days: %(hours)s"
+msgstr "الساعات في آخر 30 يومًا: %(hours)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Project hours in the last 30 days: %(hours)s"
+msgstr "ساعات المشاريع في آخر 30 يومًا: %(hours)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Your direct reports and their reports in %(company)s. Each part shows only what your own access lets you read, and opens the native records. Contracts stay with HR and pay is never shown here."
+msgstr "مرؤوسوك المباشرون ومرؤوسوهم في %(company)s. يعرض كل قسم ما تسمح لك صلاحياتك بقراءته فقط، ويفتح السجلات الأصلية. تبقى العقود لدى الموارد البشرية ولا تُعرض الرواتب هنا أبدًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Your account has no employee record in %(company)s, so there is no team to show."
+msgstr "لا يرتبط حسابك بسجل موظف في %(company)s، لذا لا يوجد فريق لعرضه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Contract"
+msgstr "العقد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Training"
+msgstr "التدريب"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Skills and certifications"
+msgstr "المهارات والشهادات"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Experience"
+msgstr "الخبرة"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Claims: %(count)s"
+msgstr "المطالبات: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Versions: %(count)s"
+msgstr "الإصدارات: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Last on %(date)s"
+msgstr "آخر حضور في %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "%(line)s, since %(date)s"
+msgstr "%(line)s، منذ %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "An internal account is required."
+msgstr "يلزم حساب داخلي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Time off waiting for your approval"
+msgstr "إجازات بانتظار موافقتك"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Expenses waiting for your approval"
+msgstr "مصروفات بانتظار موافقتك"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Equipment and devices of my team"
+msgstr "معدات وأجهزة فريقي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Time off of my team"
+msgstr "إجازات فريقي"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Days left: %(days)s"
+msgstr "الأيام المتبقية: %(days)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Waiting for your approval: %(count)s"
+msgstr "بانتظار موافقتك: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Requests this year: %(count)s"
+msgstr "طلبات هذا العام: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Next leave from %(date)s"
+msgstr "الإجازة القادمة من %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Claimed: %(amount)s"
+msgstr "المبلغ المطالب به: %(amount)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "%(type)s since %(date)s"
+msgstr "%(type)s منذ %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "until %(date)s"
+msgstr "حتى %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Completed: %(count)s"
+msgstr "المكتملة: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "To complete: %(count)s"
+msgstr "قيد الإكمال: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Renewals due: %(count)s"
+msgstr "التجديدات المستحقة: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Valid certifications: %(count)s"
+msgstr "الشهادات السارية: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Expiring within 30 days: %(count)s"
+msgstr "تنتهي خلال 30 يومًا: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Expired: %(count)s"
+msgstr "المنتهية: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Entries: %(count)s"
+msgstr "الإدخالات: %(count)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "%(type)s: %(days)s day(s), %(state)s"
+msgstr "%(type)s: %(days)s يوم، %(state)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Expense: %(name)s, %(amount)s (%(state)s)"
+msgstr "مصروف: %(name)s، %(amount)s (%(state)s)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Equipment and devices · %(name)s"
+msgstr "المعدات والأجهزة · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Received %(item)s"
+msgstr "استلم %(item)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Vehicles · %(name)s"
+msgstr "المركبات · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Contract history · %(name)s"
+msgstr "سجل العقود · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Contract version from %(date)s"
+msgstr "إصدار العقد من %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Attendance · %(name)s"
+msgstr "الحضور · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Timesheets · %(name)s"
+msgstr "الجداول الزمنية · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Training · %(name)s"
+msgstr "التدريب · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Completed %(course)s"
+msgstr "أكمل %(course)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Skills and certifications · %(name)s"
+msgstr "المهارات والشهادات · %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Certified: %(skill)s"
+msgstr "حصل على شهادة: %(skill)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/my_team.py:0
+msgid "Experience · %(name)s"
+msgstr "الخبرة · %(name)s"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "Everyone"
+msgstr "الجميع"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "Direct reports"
+msgstr "المرؤوسون المباشرون"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "Waiting for me"
+msgstr "بانتظاري"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "My team could not be loaded."
+msgstr "تعذّر تحميل فريقي."
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "Direct: %s · Through them: %s"
+msgstr "مباشرون: %s · عبرهم: %s"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "On leave today: %s"
+msgstr "في إجازة اليوم: %s"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "Waiting for you: %s"
+msgstr "بانتظارك: %s"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "Review (%s)"
+msgstr "مراجعة (%s)"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "Shown for your team: %s"
+msgstr "المعروض لفريقك: %s"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "Direct report"
+msgstr "مرؤوس مباشر"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "Reports to %s"
+msgstr "يتبع %s"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.js:0
+msgid "No records match for your access."
+msgstr "لا توجد سجلات مطابقة ضمن صلاحياتك."
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Claims you may approve"
+msgstr "مطالبات يمكنك اعتمادها"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Expenses waiting for me"
+msgstr "مصروفات بانتظاري"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Find a person"
+msgstr "ابحث عن شخص"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Find a person, role or department"
+msgstr "ابحث عن شخص أو وظيفة أو قسم"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Issued to your team"
+msgstr "مسلّمة إلى فريقك"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "JAKH · People & HR"
+msgstr "JAKH · الأفراد والموارد البشرية"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Loading your team…"
+msgstr "جارٍ تحميل فريقك…"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Nobody matches this view."
+msgstr "لا أحد يطابق هذا العرض."
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Nothing you may read for this person yet."
+msgstr "لا يوجد ما يمكنك قراءته لهذا الشخص بعد."
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Only the first 80 people are shown."
+msgstr "يُعرض أول 80 شخصًا فقط."
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "People"
+msgstr "الأفراد"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Recent history"
+msgstr "السجل الأخير"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Refresh"
+msgstr "تحديث"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Time off waiting for me"
+msgstr "إجازات بانتظاري"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Show"
+msgstr "عرض"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/jakh_resources/static/src/my_team.xml:0
+msgid "Team summary"
+msgstr "ملخص الفريق"

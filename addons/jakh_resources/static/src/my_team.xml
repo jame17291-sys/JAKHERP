@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_resources.MyTeam">
+    <main class="jakh-my-team jakh-scroll-root o_action" tabindex="-1">
+      <header class="jakh-team-heading">
+        <div>
+          <p class="jakh-team-eyebrow">JAKH · People &amp; HR</p>
+          <h1>My team</h1>
+          <p t-if="this.state.data.manager"><span t-out="this.state.data.manager.name"/><t t-if="this.state.data.manager.job_title"> · <span t-out="this.state.data.manager.job_title"/></t> · <span t-out="this.state.data.company"/></p>
+        </div>
+        <button type="button" class="btn btn-outline-primary" t-on-click="() => this.refresh()" t-att-disabled="this.state.loading"><i class="oi me-2" data-icon="refresh" aria-hidden="true"/>Refresh</button>
+      </header>
+      <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error"/>
+      <p t-if="this.state.loading" role="status">Loading your team…</p>
+      <t t-elif="!this.state.error">
+        <t t-set="totals" t-value="this.state.data.totals"/>
+        <section class="jakh-team-summary" aria-label="Team summary">
+          <button type="button" class="jakh-team-kpi" t-on-click="() => this.open(this.state.data.targets.people)" t-att-disabled="!this.state.data.targets.people">
+            <strong t-out="totals.people || 0"/><span>People</span>
+            <small t-out="this.peopleDetail(totals)"/>
+          </button>
+          <button type="button" class="jakh-team-kpi" t-att-class="{'jakh-team-kpi-attention': totals.time_off_waiting}" t-on-click="() => this.open(this.state.data.targets.time_off_waiting || this.state.data.targets.time_off)" t-att-disabled="!(this.state.data.targets.time_off_waiting || this.state.data.targets.time_off)">
+            <strong t-out="totals.time_off_waiting || 0"/><span>Time off waiting for me</span><small t-out="this.onLeaveDetail(totals)"/>
+          </button>
+          <button type="button" class="jakh-team-kpi" t-att-class="{'jakh-team-kpi-attention': totals.expenses_waiting}" t-on-click="() => this.open(this.state.data.targets.expenses_waiting)" t-att-disabled="!this.state.data.targets.expenses_waiting">
+            <strong t-out="totals.expenses_waiting || 0"/><span>Expenses waiting for me</span><small>Claims you may approve</small>
+          </button>
+          <button type="button" class="jakh-team-kpi" t-on-click="() => this.open(this.state.data.targets.equipment)" t-att-disabled="!this.state.data.targets.equipment">
+            <strong t-out="totals.equipment || 0"/><span>Equipment and devices</span><small>Issued to your team</small>
+          </button>
+        </section>
+        <div class="jakh-team-tools">
+          <div class="btn-group flex-wrap" role="group" aria-label="Show">
+            <button t-foreach="this.filters" t-as="filter" t-key="filter.key" type="button" class="btn btn-outline-primary" t-att-class="{'active': this.state.filter === filter.key}" t-att-aria-pressed="this.state.filter === filter.key ? 'true' : 'false'" t-on-click="() => this.setFilter(filter.key)" t-out="filter.label"/>
+          </div>
+          <label class="jakh-team-search"><span class="visually-hidden">Find a person</span><i class="oi" data-icon="search" aria-hidden="true"/><input type="search" class="form-control" placeholder="Find a person, role or department" t-att-value="this.state.query" t-on-input="(ev) => this.onSearch(ev)"/></label>
+        </div>
+        <p t-if="!this.state.data.people.length" class="jakh-team-empty" t-out="this.state.data.notice"/>
+        <p t-elif="!this.people.length" class="jakh-team-empty">Nobody matches this view.</p>
+        <section class="jakh-team-people" aria-label="People">
+          <article t-foreach="this.people" t-as="person" t-key="person.id" class="jakh-team-person" t-att-class="{'jakh-team-person-second': person.level === 2}">
+            <header class="jakh-team-person-head">
+              <span class="jakh-team-avatar" aria-hidden="true"><img t-att-src="person.avatar" alt="" loading="lazy" t-on-error="(ev) => this.imageFailed(ev)"/><span t-out="this.initials(person.name)"/></span>
+              <div class="jakh-team-person-name">
+                <button type="button" class="btn btn-link p-0" t-on-click="() => this.openPerson(person)"><h2 t-out="person.name"/></button>
+                <p><t t-out="person.job_title"/><t t-if="person.job_title and person.department"> · </t><t t-out="person.department"/></p>
+                <p class="jakh-team-badges"><span class="badge" t-att-class="person.level === 1 ? 'text-bg-light' : 'text-bg-secondary'" t-out="this.levelLabel(person)"/><span t-if="person.on_leave" class="badge text-bg-warning">On leave today</span><span t-if="person.attention" class="badge text-bg-danger" t-out="this.waitingLabel(person.attention)"/></p>
+              </div>
+            </header>
+            <ul class="jakh-team-facts list-unstyled">
+              <li t-foreach="person.sections" t-as="section" t-key="section.key">
+                <button type="button" class="jakh-team-fact" t-on-click="() => this.open(section.open)">
+                  <span class="jakh-team-fact-label" t-out="section.label"/>
+                  <span class="jakh-team-fact-value" t-out="section.summary"/>
+                </button>
+                <button t-if="section.open_waiting" type="button" class="btn btn-sm btn-danger jakh-team-waiting" t-on-click="() => this.open(section.open_waiting)" t-out="this.reviewLabel(section.attention)"/>
+              </li>
+              <li t-if="!person.sections.length" class="text-muted">Nothing you may read for this person yet.</li>
+            </ul>
+            <section t-if="person.history.length" class="jakh-team-history">
+              <h3>Recent history</h3>
+              <ol class="list-unstyled m-0">
+                <li t-foreach="person.history" t-as="event" t-key="event_index"><bdi class="jakh-team-date" t-out="event.date"/><span t-out="event.text"/></li>
+              </ol>
+            </section>
+          </article>
+        </section>
+        <p t-if="this.state.data.truncated" class="text-muted">Only the first 80 people are shown.</p>
+        <footer t-if="this.state.data.people.length" class="jakh-team-footer"><p t-out="this.state.data.notice"/><p t-if="this.state.data.parts.length" t-out="this.partsLabel(this.state.data.parts)"/></footer>
+      </t>
+    </main>
+  </t>
+</templates>
