@@ -228,6 +228,29 @@ class Attachment(models.Model):
     def _jakh_check_attachment_lock(self):
         self._jakh_check_attachment_targets([(row.res_model, row.res_id) for row in self])
 
+    def _jakh_locked_attachment_ids(self):
+        """The files among these that the lock refuses to change: their controlled record is past its editable
+        states, gone, or not readable by this user. Read only (no row lock), for the screens."""
+        states = self._jakh_controlled_attachment_states()
+        locked = set()
+        for model, rows in self.grouped('res_model').items():
+            if model not in states:
+                continue
+            records = self.env[model].browse({row.res_id for row in rows if row.res_id}).exists()._filtered_access('read')
+            editable = set(records.filtered(lambda record: record.state in states[model]).ids)
+            locked.update(row.id for row in rows if row.res_id not in editable)
+        return locked
+
+    def _store_attachment_fields(self, res, **kwargs):
+        # R44 fix (18 November 2026): opening a submitted revision or an approved material return showed "Files on locked
+        # controlled records are immutable". The chatter draws a PDF's first page (or a video frame) and saves it on the
+        # file the first time someone who may edit the record opens it; on a locked record that save is a change to a
+        # locked file, which the lock above refuses. The chatter is told which files are locked and does not try
+        # (jakh_assurance/static/src/locked_files.js); every change to them, a preview included, is still refused here.
+        super()._store_attachment_fields(res, **kwargs)
+        locked = self._jakh_locked_attachment_ids()
+        res.attr('jakh_locked', lambda attachment: attachment.id in locked)
+
     @api.model_create_multi
     def create(self, vals_list):
         defaults = self.default_get(['res_model', 'res_id', 'public'])

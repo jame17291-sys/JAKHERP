@@ -29,6 +29,24 @@ body.o_web_client > .o_action_manager > .jakh-scroll-root.o_action {
     &::-webkit-scrollbar-thumb { background: #93aaa7; border: 2px solid #f4f7f8; border-radius: 8px; }
     &::-webkit-scrollbar-track { background: #f4f7f8; }
 }
+// R44 fix (18 November 2026): pages scrolled sideways on a phone (My Approvals 595 px, the construction dashboards up
+// to 906 px, at 390 px) although each wide table scrolls inside its own box. A screen-reader label in a table header
+// (.visually-hidden is position: absolute) belongs to its nearest positioned ancestor; JAKH page roots and table
+// boxes were not positioned, so the label escaped their clipping and widened the page. One rule, as the native
+// content area does it: every JAKH page root and every box that scrolls a table sideways holds what it scrolls.
+body.o_web_client > .o_action_manager > .jakh-home.o_action,
+body.o_web_client > .o_action_manager > .jakh-area.o_action,
+body.o_web_client > .o_action_manager > .jakh-scroll-root.o_action,
+body.o_web_client > .o_action_manager > .jakh-dashboard.o_action,
+.o_action_manager .jakh-overview,
+.o_action_manager .jakh-overview-table-wrap,
+.o_action_manager .jakh-home .table-responsive,
+.o_action_manager .jakh-area .table-responsive,
+.o_action_manager .jakh-scroll-root .table-responsive,
+.o_action_manager .jakh-dashboard .table-responsive,
+.o_action_manager .jakh-overview .table-responsive {
+    position: relative;
+}
 .jakh-home-welcome { max-width: 1250px; margin: 0 auto 26px;
     .jakh-home-eyebrow { color: #438575; font-size: 11px; font-weight: 650; text-transform: uppercase; letter-spacing: .09em; margin-bottom: 9px; }
     h1 { font-size: clamp(28px, 2.8vw, 36px); letter-spacing: -.8px; font-weight: 650; margin: 0 0 10px; }

@@ -4,7 +4,9 @@
     'version': '20.0.6.27.0',
     'author': 'JAKH',
     'license': 'LGPL-3',
-    'depends': ['jakh_core', 'jakh_assurance', 'purchase_stock', 'sale_management', 'account', 'account_debit_note', 'spreadsheet_dashboard'],
+    # sale_project (installed with sales and projects; already loaded before this module): the project form's sales
+    # order item, whose engine onchange this module guards (models/project_workspace.py, R44 fix).
+    'depends': ['jakh_core', 'jakh_assurance', 'purchase_stock', 'sale_management', 'sale_project', 'account', 'account_debit_note', 'spreadsheet_dashboard'],
     'external_dependencies': {'python': ['websocket']},
     'assets': {
         'web.assets_backend': ['jakh_operations/static/src/material_lifecycle.scss', 'jakh_operations/static/src/project_workspace.js', 'jakh_operations/static/src/project_workspace.xml', 'jakh_operations/static/src/project_workspace.scss', 'jakh_operations/static/src/project_overview.js', 'jakh_operations/static/src/project_overview.xml', 'jakh_operations/static/src/project_overview.scss'],
