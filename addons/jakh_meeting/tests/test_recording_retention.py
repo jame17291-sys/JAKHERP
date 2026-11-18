@@ -4,9 +4,10 @@ from datetime import timedelta
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
+from odoo.tests.common import new_test_user
 
 from ..models.mail_template import INVITATION_TEMPLATES, VIDEO_LINK
-from .common import RecordingCase
+from .common import CONTEXT, RecordingCase
 
 SENTENCE_EN = 'The organiser may record this meeting.'
 
@@ -17,6 +18,10 @@ class TestRecordingRetention(RecordingCase):
     def setUp(self):
         super().setUp()
         self.call = self.join(self.organiser, self.participant)
+        # R44: only the ERP administrator deletes (a recording administrator who also holds Settings).
+        self.erp_admin = new_test_user(self.env, login='qa.rec.erp.admin', context=CONTEXT,
+                                       groups='jakh_meeting.group_meeting_recording_admin,base.group_system',
+                                       company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
 
     def age(self, artifact, *, expires=None, created=None):
         self.env.flush_all()
@@ -59,7 +64,7 @@ class TestRecordingRetention(RecordingCase):
         self.assertTrue(held.exists(), 'Legal hold blocks expiry')
         self.assertTrue(kept.exists())
         with self.assertRaises(UserError):
-            held.with_user(self.admin).unlink()
+            held.with_user(self.erp_admin).unlink()
         self.call.invalidate_recordset()
         self.assertTrue(self.call.jakh_legal_hold)
         self.call.with_user(self.admin).action_jakh_release_legal_hold()
@@ -91,7 +96,9 @@ class TestRecordingRetention(RecordingCase):
         self.env['mail.call.artifact']._cron_jakh_expire_recordings()
         self.assertTrue(consents.exists(), 'Kept while a recording of the call remains')
         self.assertTrue(self.channel.exists())
-        artifact.with_user(self.admin).unlink()
+        with self.assertRaises(AccessError):
+            artifact.with_user(self.admin).unlink()  # R44: a recording administrator is no ERP administrator
+        artifact.with_user(self.erp_admin).unlink()
         self.assertFalse(media.exists())
         self.call.sudo().end_dt = fields.Datetime.now()
         self.env['mail.call.artifact']._cron_jakh_expire_recordings()

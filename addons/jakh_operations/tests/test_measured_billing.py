@@ -112,7 +112,9 @@ class TestMeasuredBilling(TransactionCase):
         with self.assertRaises(UserError), self.cr.savepoint():
             order.with_context(jakh_measured_billing=False, skip_jakh_measured_billing=True,
                 default_jakh_measured_billing=False)._create_invoices()
-        contract.unlink()
+        # R44: only the ERP administrator deletes a (draft) contract configuration.
+        owner = new_test_user(self.env, login='jakh.billing.owner', groups='jakh_core.group_platform_owner')
+        contract.with_user(owner).unlink()
         self.assertFalse(order.jakh_measured_billing)
 
     def test_imported_or_edited_drafts_cannot_post_outside_certificates(self):

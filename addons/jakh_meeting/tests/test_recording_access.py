@@ -152,7 +152,13 @@ class TestRecordingAccess(RecordingCase):
             self.artifact.with_user(self.organiser).unlink()
         with self.assertRaises(AccessError):
             self.artifact.with_user(self.participant)._jakh_set_legal_hold('QA dispute')
-        self.artifact.with_user(self.admin).unlink()
+        # R44: only the ERP administrator deletes; a recording administrator is refused like everyone else.
+        with self.assertRaises(AccessError):
+            self.artifact.with_user(self.admin).unlink()
+        erp_admin = new_test_user(self.env, login='qa.rec.erp.admin', context=CONTEXT,
+                                  groups='jakh_meeting.group_meeting_recording_admin,base.group_system',
+                                  company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        self.artifact.with_user(erp_admin).unlink()
         self.assertFalse(self.media.exists(), 'The media goes with the recording')
         deleted = self.env['jakh.audit.event'].sudo().search([('operation', '=', 'meeting_recording.deleted')])
-        self.assertEqual(deleted.actor_id, self.admin)
+        self.assertEqual(deleted.actor_id, erp_admin)

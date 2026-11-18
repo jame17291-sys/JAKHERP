@@ -7437,3 +7437,63 @@ msgstr "قيد التنفيذ"
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_open_task_text
 msgid "Open tasks"
 msgstr "المهام المفتوحة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"An activity can't be deleted or cancelled. Mark it done with a note on what "
+"happened, or reschedule it; only an administrator can delete it."
+msgstr ""
+"لا يمكن حذف النشاط أو إلغاؤه. علّمه منجزاً مع ملاحظة بما حدث، أو أعد جدولته؛ "
+"ولا يحذفه إلا المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"Messages, notes and email history are kept and can't be deleted. Post a new "
+"note to correct or add information, or ask an administrator."
+msgstr ""
+"تُحفظ الرسائل والملاحظات وسجل البريد الإلكتروني ولا يمكن حذفها. انشر ملاحظة "
+"جديدة لتصحيح المعلومات أو إضافتها، أو اطلب ذلك من المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"Attachments are kept and can't be deleted. Upload the corrected file as a new "
+"attachment, or ask an administrator."
+msgstr ""
+"تُحفظ المرفقات ولا يمكن حذفها. ارفع الملف المصحح كمرفق جديد، أو اطلب ذلك من "
+"المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"“%(document)s” is no longer a draft, so its lines can't be removed. Record a "
+"correction instead, or ask an administrator."
+msgstr ""
+"لم يعد «%(document)s» مسودة، لذا لا يمكن إزالة بنوده. سجّل تصحيحاً بدلاً من "
+"ذلك، أو اطلب ذلك من المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"“%(record)s” can't be deleted: records are kept as history. Cancel or archive "
+"it, or ask an administrator."
+msgstr ""
+"لا يمكن حذف «%(record)s»: تُحفظ السجلات كسجل تاريخي. ألغِه أو أرشفه، أو اطلب "
+"ذلك من المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"A posted message or note can't be changed. Post a new note with the "
+"correction, or ask an administrator."
+msgstr ""
+"لا يمكن تغيير رسالة أو ملاحظة منشورة. انشر ملاحظة جديدة بالتصحيح، أو اطلب ذلك "
+"من المسؤول."

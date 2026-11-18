@@ -17,3 +17,4 @@ from . import documentation
 from . import data_centre
 
 from . import ui_views
+from . import delete_guard
