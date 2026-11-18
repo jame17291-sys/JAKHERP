@@ -109,6 +109,12 @@
             <xpath expr="//setting[@id='account_budget']" position="attributes">
                 <attribute name="invisible">not module_account_budget</attribute>
             </xpath>
+            <!-- VAT numbers checked with the European VIES service (R44): shown, as the engine shows its own OSS
+                 mapping, to a company in the EU, Switzerland or the UK, or while it is switched on; a UAE company
+                 does not see a European service. The saved value is unchanged. -->
+            <xpath expr="//setting[@id='vies_service_setting']" position="attributes">
+                <attribute name="invisible">not ('EU' in company_country_group_codes or company_country_code in ('CH', 'UK')) and not vat_check_vies</attribute>
+            </xpath>
         </field>
     </record>
 

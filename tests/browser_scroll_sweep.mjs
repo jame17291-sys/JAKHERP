@@ -4,7 +4,7 @@
 //
 //   node tests/browser_scroll_sweep.mjs --origin http://127.0.0.1:8988 --login <temporary admin> --password-file <600 file>
 //        --out <folder> [--as admin|<designation code>|portal.<persona>] [--sizes desktop,phone] [--langs en_US,ar_001]
-//        [--port 9450] [--limit N] [--only <text in the menu path>]
+//        [--port 9450] [--limit N] [--only <text in the menu path>] [--checks scroll,align,look] [--icons <names file>]
 //
 // A throwaway headless Chrome (fresh profile) signs in with the temporary administrator; with --as <designation> it then
 // switches through View as (the named colleague) and back at the end. Every menu that opens a window action (each of its
@@ -18,6 +18,10 @@
 // table of the page, the first text line of each cell of a row starts at the same height (within 10 px), and a column whose
 // cells all hold figures shares one right edge with its header. A page that breaks either FAILs ("figures not in a straight
 // line"); --checks scroll leaves this check out.
+// What the page shows (--checks look): no vendor name ("Odoo", in Latin or Arabic letters; owner: no "Odoo" anywhere users
+// can see), no element with the former icon class ("fa"), and, with --icons (one icon name per line: the engine's
+// web/icons.py), every displayed icon drawn by a name the icon font carries (a name outside it shows stray letters).
+// A page that breaks one FAILs ("shows ...").
 // Console errors (uncaught exceptions, console.error, browser error log entries) seen while a page loads and is checked are
 // recorded on that page ("console") and counted in the summary ("console_errors": pages with at least one).
 import { spawn } from 'node:child_process';
@@ -34,7 +38,8 @@ const as = opt('as', 'admin');
 const SIZES = { desktop: [1280, 800], phone: [390, 844] };
 const sizes = opt('sizes', 'desktop,phone').split(','), langs = opt('langs', 'en_US,ar_001').split(',');
 const PORT = Number(opt('port', 9450)), LIMIT = Number(opt('limit', 0)), ONLY = opt('only', '');
-const CHECKS = opt('checks', 'scroll,align').split(',');
+const CHECKS = opt('checks', 'scroll,align,look').split(',');
+const ICONS = opt('icons') ? readFileSync(opt('icons'), 'utf8').split('\n').map(name => name.trim()).filter(Boolean) : null;
 const VIEW_TYPES = ['list', 'kanban', 'form', 'pivot', 'graph', 'calendar', 'activity', 'gantt', 'map', 'hierarchy', 'cohort'];
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 mkdirSync(out, { recursive: true });
@@ -153,6 +158,30 @@ const ALIGN = String.raw`(() => {
   return issues.slice(0, 5);
 })()`;
 
+// In-page check: no vendor name in the page's text, no former icon class, every displayed icon drawn (when the icon
+// names are given).
+const LOOK = String.raw`((icons) => {
+  const issues = [];
+  const text = document.body.innerText || '';
+  const vendor = text.search(/odoo|أودو|اودو/i);
+  if (vendor >= 0) issues.push('shows the vendor name: "' + text.slice(Math.max(0, vendor - 30), vendor + 30).replace(/\s+/g, ' ') + '"');
+  const shown = el => el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden';
+  const former = [...document.querySelectorAll('.fa')].filter(shown);
+  if (former.length) issues.push('shows ' + former.length + ' icon(s) with the former icon class (' + former[0].className + ')');
+  if (icons) {
+    const known = new Set(icons);
+    const undrawn = new Set();
+    for (const el of document.querySelectorAll('.oi')) {
+      if (!shown(el)) continue;
+      const glyph = getComputedStyle(el, '::before').content.replace(/^["']|["']$/g, '');
+      if (!glyph || glyph === 'none' || glyph === 'normal' || glyph.startsWith('oi_') || known.has(glyph)) continue;
+      undrawn.add(glyph);
+    }
+    if (undrawn.size) issues.push('shows icons the icon font cannot draw: ' + [...undrawn].slice(0, 5).join(', '));
+  }
+  return issues;
+})`;
+
 let send, evaluate;
 async function connect() {
   for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${PORT}/json/version`); break; } catch { await sleep(250); } }
@@ -225,6 +254,10 @@ async function check(entry) {
   if (CHECKS.includes('align') && entry.result === 'PASS') {
     const issues = await evaluate(ALIGN).catch(() => []);
     if (issues && issues.length) Object.assign(entry, { result: 'FAIL', reason: 'figures not in a straight line: ' + issues[0], align: issues });
+  }
+  if (CHECKS.includes('look') && entry.result === 'PASS') {
+    const issues = await evaluate(`${LOOK}(${JSON.stringify(ICONS)})`).catch(() => []);
+    if (issues && issues.length) Object.assign(entry, { result: 'FAIL', reason: issues[0], look: issues });
   }
   if (consoleBuffer.length) entry.console = consoleBuffer;
   consoleBuffer = [];
