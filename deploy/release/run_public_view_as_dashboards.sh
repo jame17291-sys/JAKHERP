@@ -316,7 +316,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "e91c5b61d5fd9a9800e78ef0a0d0011aa373fa912450af2863ad914fcc4e0020" "$JAKH_FORM_TOOLS/addons/jakh_branding/controllers/activity_clock.py" \
       "629b053ba61aa1af000f20e1cb34ab9fafc3cbc1955eacb523dd7353c385894f" "$JAKH_FORM_TOOLS/addons/jakh_branding/controllers/routes.py" \
       "87dd6228969b740833ca98128dad267006bf290abdb96bcff0aafe45b5373402" "$JAKH_FORM_TOOLS/addons/jakh_branding/controllers/view_as.py" \
-      "af67f3baf4adfb3c659b8aa098c8fccfc188276258f724f74bedbc2690496a8a" "$JAKH_FORM_TOOLS/addons/jakh_branding/i18n/ar.po" \
+      "caa840de1e229ef9cf43368059f6c2061706e965fa03d67c87e9844248978bd4" "$JAKH_FORM_TOOLS/addons/jakh_branding/i18n/ar.po" \
       "f90564942fefd01277054358cd15c08873320fc20fe6e28c3ea167412758788e" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/__init__.py" \
       "058f13ef57acbf6de49155e8f5a6af3555845a8bbb3f78f08db9e9d6c6258efe" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/activity_clock.py" \
       "be52b7b6ace7b927847902262999f6b0f5cf9801172087379cde8cd8614df8ab" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/branding.py" \

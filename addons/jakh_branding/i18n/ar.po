@@ -3417,3 +3417,11 @@ msgstr "نوع الوقت"
 #: model:ir.model,name:stock.model_stock_picking_batch
 msgid "Batch Transfer"
 msgstr "تحويل مجمّع"
+
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/hr_expense/static/src/views/kanban.xml:0
+#: code:addons/hr_expense/static/src/views/list.xml:0
+msgid "Scan"
+msgstr "مسح ضوئي"
