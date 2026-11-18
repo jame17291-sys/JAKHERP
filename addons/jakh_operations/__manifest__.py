@@ -7,7 +7,7 @@
     'depends': ['jakh_core', 'jakh_assurance', 'purchase_stock', 'sale_management', 'account', 'account_debit_note', 'spreadsheet_dashboard'],
     'external_dependencies': {'python': ['websocket']},
     'assets': {
-        'web.assets_backend': ['jakh_operations/static/src/material_lifecycle.scss', 'jakh_operations/static/src/project_workspace.js', 'jakh_operations/static/src/project_workspace.xml', 'jakh_operations/static/src/project_workspace.scss'],
+        'web.assets_backend': ['jakh_operations/static/src/material_lifecycle.scss', 'jakh_operations/static/src/project_workspace.js', 'jakh_operations/static/src/project_workspace.xml', 'jakh_operations/static/src/project_workspace.scss', 'jakh_operations/static/src/project_overview.js', 'jakh_operations/static/src/project_overview.xml', 'jakh_operations/static/src/project_overview.scss'],
         'spreadsheet.o_spreadsheet': ['jakh_operations/static/src/construction_dashboards.js', 'jakh_operations/static/src/construction_overview.js', 'jakh_operations/static/src/construction_overview.xml', 'jakh_operations/static/src/construction_overview.scss']},
     'data': [
         'security/ir.access.csv', 'views/areas_views.xml', 'views/operations_views.xml',
@@ -26,6 +26,7 @@
         'views/forecast_reconciliation_views.xml',
         'views/excel_views.xml', 'views/search_views.xml', 'views/cost_control_views.xml', 'data/change_control_data.xml', 'views/change_control_views.xml', 'views/cost_snapshot_views.xml', 'report/month_end_templates.xml', 'data/stores_data.xml', 'data/site_categories.xml', 'views/stores_views.xml', 'views/cost_allocation_views.xml', 'views/landed_cost_views.xml', 'views/schedule_views.xml', 'views/analysis_views.xml', 'views/report_dataset_views.xml', 'views/advance_recovery_views.xml', 'views/prelims_recovery_views.xml', 'data/report_catalogue.xml', 'data/construction_dashboards.xml', 'views/report_distribution_views.xml', 'views/contract_measurement_views.xml',
         'views/wip_close_views.xml', 'views/interior_views.xml', 'views/material_lifecycle_views.xml',
+        'views/project_overview_views.xml',
     ],
     'application': False,
     'installable': True,

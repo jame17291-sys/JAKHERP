@@ -138,6 +138,7 @@ class ProjectWorkspace(models.Model):
                 tasks.insert(0, {'label': self.env._('%s WBS lines need an approved forecast', fallback),
                                 'count': fallback, 'action': target['action']})
 
+        page = self._jakh_project_page(today)
         snapshot = self.env['jakh.cost.snapshot']
         approved = (snapshot.search(company_domain + scope + [('state', '=', 'approved'), ('period', '<=', today)],
                                     order='period desc, id desc', limit=1)
@@ -156,8 +157,10 @@ class ProjectWorkspace(models.Model):
             value = totals[key] if rows and (has_contract_basis or key not in ('revised_revenue', 'forecast_margin')) else None
             if key == 'forecast_margin' and value is not None and value < 0:
                 label = self.env._('Forecast loss')
-            cards.append({'key': key, 'label': label, 'value': value})
-        return {'project_id': self.id, 'project': self.display_name, 'company': self.company_id.display_name,
+            # R44: a card's number is red when the shared project problem rules say so (project_health.py).
+            problem = page['health']['problems'].get(key) if value is not None else None
+            cards.append({'key': key, 'label': label, 'value': value, 'problem': problem})
+        return {'project_id': self.id, 'project': self.display_name, 'company': self.company_id.display_name, 'page': page,
                 'currency': self.company_id.currency_id.name, 'currency_digits': self.company_id.currency_id.decimal_places,
                 'as_of': fields.Date.to_string(today),
                 'generated_at': fields.Datetime.to_string(fields.Datetime.now()),

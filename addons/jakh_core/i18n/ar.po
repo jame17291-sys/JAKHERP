@@ -886,6 +886,8 @@ msgid "Project Work Breakdown Structure"
 msgstr "هيكل تقسيم أعمال المشروع"
 
 #. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
 #: model:ir.actions.act_window,name:jakh_core.action_projects
 #: model:ir.actions.client,name:jakh_core.action_area_projects
 #: model:ir.ui.menu,name:jakh_core.menu_area_projects
@@ -7437,3 +7439,239 @@ msgstr "قيد التنفيذ"
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_open_task_text
 msgid "Open tasks"
 msgstr "المهام المفتوحة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/problem_number.js:0
+msgid "%(value)s. %(reason)s. Open the explanation."
+msgstr "%(value)s. %(reason)s. افتح التفسير."
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid ""
+"A red figure is a problem: forecast above the revised budget, posted cost "
+"above the forecast, a forecast loss, CPI or SPI below 1, or certified "
+"progress more than 10 points behind physical progress. Select it to open "
+"what explains it. Not enough data is never red."
+msgstr ""
+"الرقم الأحمر مشكلة: تكلفة متوقعة أعلى من الميزانية المعدلة، أو تكلفة مرحّلة "
+"أعلى من التكلفة المتوقعة، أو خسارة متوقعة، أو مؤشر أداء التكلفة أو الجدول "
+"الزمني أقل من 1، أو تأخر الإنجاز المعتمد عن الإنجاز الفعلي بأكثر من 10 نقاط."
+" اختره لفتح ما يفسّره. لا تظهر «البيانات غير كافية» بالأحمر أبداً."
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Approved cash-in forecast"
+msgstr "توقع التدفق النقدي الداخل المعتمد"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Approved cash-in forecasts, next 6 months"
+msgstr "توقعات التدفق النقدي الداخل المعتمدة، الأشهر الستة القادمة"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Bid pipeline by stage"
+msgstr "خط العطاءات حسب المرحلة"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Certified revenue"
+msgstr "الإيراد المستخلص"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid ""
+"Certified revenue is approved certification to date; the forecast is the "
+"approved cash-in forecasts by expected date. No other forecast is made."
+msgstr ""
+"الإيراد المستخلص هو المستخلصات المعتمدة حتى تاريخه؛ والتوقع هو توقعات التدفق"
+" النقدي الداخل المعتمدة حسب التاريخ المتوقع. لا يُجرى أي توقع آخر."
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Certified, last 6 months"
+msgstr "المستخلص، آخر 6 أشهر"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Client"
+msgstr "العميل"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Contract health"
+msgstr "سلامة العقود"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Contract outlook"
+msgstr "آفاق العقود"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Deadline"
+msgstr "الموعد النهائي"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Needs attention today"
+msgstr "يحتاج إلى متابعة اليوم"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "No open tenders in your pipeline."
+msgstr "لا توجد مناقصات مفتوحة في خط عطاءاتك."
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "No open tenders."
+msgstr "لا توجد مناقصات مفتوحة."
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "No outlook is available for your current access."
+msgstr "لا تتوفر آفاق ضمن صلاحياتك الحالية."
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "No project figures are available for your current access."
+msgstr "لا تتوفر أرقام مشاريع ضمن صلاحياتك الحالية."
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Open bids"
+msgstr "العطاءات المفتوحة"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Open bids value"
+msgstr "قيمة العطاءات المفتوحة"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Open pipeline"
+msgstr "الخط المفتوح"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Past its closing date"
+msgstr "تجاوز تاريخ الإغلاق"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid ""
+"Physical progress is weighted by original WBS budget; a project without "
+"approved progress on every funded WBS line shows Not enough data. Financial "
+"progress is certified gross divided by revised contract value. CPI/SPI use "
+"earned value, not billing. Each company and currency remains separate."
+msgstr ""
+"يُرجّح الإنجاز الفعلي بالموازنة الأصلية لبنود هيكل العمل؛ ويُعرض «البيانات "
+"غير كافية» للمشروع الذي ينقصه إنجاز معتمد على أي بند ممول في هيكل العمل. "
+"الإنجاز المالي هو إجمالي المستخلصات المعتمدة مقسوماً على قيمة العقد "
+"المعدّلة. يُحسب مؤشرا أداء التكلفة والجدول بالقيمة المكتسبة، وليس بالفوترة. "
+"تُعرض كل شركة وعملتها بصورة مستقلة."
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Probability 50% or more"
+msgstr "احتمال 50% أو أكثر"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Projects at risk"
+msgstr "المشاريع المعرّضة للخطر"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Tender"
+msgstr "المناقصة"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Tenders are not available for your current access."
+msgstr "المناقصات غير متاحة ضمن صلاحياتك الحالية."
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Value"
+msgstr "القيمة"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Win rate, last 12 months"
+msgstr "نسبة الفوز، آخر 12 شهراً"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "open tenders"
+msgstr "مناقصات مفتوحة"
+
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Your to-do"
+msgstr "مهامك"
+

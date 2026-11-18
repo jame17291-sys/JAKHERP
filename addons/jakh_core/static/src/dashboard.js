@@ -7,9 +7,16 @@ import { user } from "@web/core/user";
 import { _t } from "@web/core/l10n/translation";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { getFirstActionMenu, getModuleEntries } from "@jakh_core/navigation";
+import { JakhProblemNumber } from "@jakh_core/problem_number";
+import { JAKH_COLORS, JakhChart } from "@jakh_core/chart";
+
+/** Default order of the role centre sections; the R44 project sections show only where the role centre has them. */
+const BASE_SECTIONS = ["kpis", "gauges", "chart", "reminders", "reports"];
+const PROJECT_SECTIONS = ["attention", "reminders", "kpis", "health", "pipeline", "outlook", "bids", "gauges", "chart", "reports"];
 
 export class JakhDashboard extends Component {
     static template = "jakh_core.Dashboard";
+    static components = { JakhProblemNumber, JakhChart };
     props = useProps(standardActionServiceProps);
     state = proxy({ loading: true, error: "", showModules: false, projectOffsets: {}, period: null, editing: false, draft: null,
         data: { cards: [], companies: [], portfolio: [] } });
@@ -113,12 +120,16 @@ export class JakhDashboard extends Component {
         });
     }
 
-    defaultSections() { return ["kpis", "gauges", "chart", "reminders", "reports"]; }
+    /** The sections this role centre has, in their default order (R44: projects and leadership add five). */
+    defaultSections(rc) {
+        if (!rc || !PROJECT_SECTIONS.some((key) => !BASE_SECTIONS.includes(key) && rc[key] !== undefined)) { return [...BASE_SECTIONS]; }
+        return PROJECT_SECTIONS.filter((key) => BASE_SECTIONS.includes(key) || rc[key] !== undefined);
+    }
 
     currentLayout(rc) { return this.state.editing ? this.state.draft : (rc.layout || {}); }
 
     sectionOrder(rc) {
-        const defaults = this.defaultSections();
+        const defaults = this.defaultSections(rc);
         const saved = (this.currentLayout(rc).order || []).filter((key) => defaults.includes(key));
         return [...saved, ...defaults.filter((key) => !saved.includes(key))];
     }
@@ -126,7 +137,9 @@ export class JakhDashboard extends Component {
     isHidden(rc, section) { return (this.currentLayout(rc).hidden || []).includes(section); }
 
     sectionLabel(section) {
-        return { kpis: _t("Key figures"), gauges: _t("Gauges"), chart: _t("Chart"), reminders: _t("Reminders"), reports: _t("Reports") }[section];
+        return { kpis: _t("Key figures"), gauges: _t("Gauges"), chart: _t("Chart"), reminders: _t("Reminders"), reports: _t("Reports"),
+            attention: _t("Needs attention today"), health: _t("Contract health"), outlook: _t("Contract outlook"),
+            bids: _t("Open bids"), pipeline: _t("Bid pipeline by stage") }[section];
     }
 
     startPersonalise(rc) {
@@ -148,7 +161,7 @@ export class JakhDashboard extends Component {
         this.state.draft.order = order;
     }
 
-    resetPersonalise() { this.state.draft = { order: this.defaultSections(), hidden: [] }; }
+    resetPersonalise(rc) { this.state.draft = { order: this.defaultSections(rc), hidden: [] }; }
 
     cancelPersonalise() { this.state.editing = false; this.state.draft = null; }
 
@@ -309,6 +322,59 @@ export class JakhDashboard extends Component {
         });
         return this.action.doAction(action);
     }
+
+    // ---------------------------------------------------------------- R44: red problem numbers
+
+    /** The shared rules' problem on one figure of a portfolio row, or null (never one for "Not enough data"). */
+    projectProblem(project, figure) {
+        return project.health?.problems?.[figure] || null;
+    }
+
+    /** Open what explains a red number, in the project's company: CVR lines, the CVR or the certificates. */
+    async openProblem(project, company, problem) {
+        const action = await this.orm.call("jakh.construction.control", "action_open_problem", [project.id, problem.rule], {
+            context: { ...user.context, allowed_company_ids: [company.company_id] },
+        });
+        return this.action.doAction(action);
+    }
+
+    openAction(item) {
+        if (item?.action) { return this.action.doAction(item.action); }
+    }
+
+    /** A project named under "Needs attention today": its project page (or its form without figure access). */
+    async openProject(project) {
+        const action = await this.orm.call("project.project", "action_jakh_open_overview_page", [[project.id]]);
+        return this.action.doAction(action);
+    }
+
+    // ---------------------------------------------------------------- R44: project manager and director sections
+
+    statusClass(status) { return `jakh-status jakh-status-${status}`; }
+
+    outlookSpec(outlook, currency) {
+        return { kind: "bar", currency, unit: "currency", labels: outlook.months.map((month) => month.label), series: [
+            { label: _t("Certified revenue"), values: outlook.months.map((month) => month.certified), color: JAKH_COLORS.teal },
+            { label: _t("Approved cash-in forecast"), values: outlook.months.map((month) => month.forecast), color: JAKH_COLORS.orange },
+        ] };
+    }
+
+    pipelineSpec(pipeline, currency) {
+        return { kind: "bar", horizontal: true, currency, unit: "currency", labels: pipeline.rows.map((row) => row.label), series: [
+            { label: _t("Open pipeline"), values: pipeline.rows.map((row) => row.total), color: JAKH_COLORS.teal },
+            { label: _t("Probability 50% or more"), values: pipeline.rows.map((row) => row.likely), color: JAKH_COLORS.orange },
+        ] };
+    }
+
+    /** Contract health: on track in teal, at risk in orange, over budget in red, not enough data muted. */
+    healthSpec(health) {
+        const colors = { on_track: JAKH_COLORS.teal, at_risk: JAKH_COLORS.orange, over_budget: JAKH_COLORS.red, not_enough_data: "#c3ccd0" };
+        const rows = health.rows.filter((row) => row.count);
+        return { kind: "doughnut", unit: "count", labels: rows.map((row) => row.label),
+            series: [{ label: _t("Projects"), values: rows.map((row) => row.count), colors: rows.map((row) => colors[row.key]) }] };
+    }
+
+    winRate(bids) { return bids.win_rate === null || bids.win_rate === undefined ? this.notMeasured : this.formatValue(bids.win_rate, "percent"); }
 
     openProjectAlerts(company) {
         return this.openCard({ label: _t("Project exceptions"), action: "jakh_operations.action_project_threshold_alerts", domain: company.alert_domain });

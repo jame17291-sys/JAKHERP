@@ -52,3 +52,4 @@ from . import test_interior
 
 from . import test_material_lifecycle
 from . import test_demo_walkthrough_r43
+from . import test_project_health
