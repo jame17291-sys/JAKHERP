@@ -58,7 +58,8 @@ for (const signal of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(signal, () => {
 const CHECK = `(async (phone) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const errorBox = document.querySelector('.o_error_dialog, .o_notification.bg-danger, .o_notification_manager .border-danger');
-  const refused = errorBox && /not allowed to create|cannot create|create.*not allowed|لا يُسمح لك بإنشاء|لا يسمح لك بإنشاء/i.test(errorBox.innerText);
+  // The engine's refusal to create, in English or Arabic ("لا يُسمح لك بإنشاء سجلات ..."): the same SKIP in both languages.
+  const refused = errorBox && /not allowed to create|cannot create|create.*not allowed|لا يُ?سمح لك بإنشاء/i.test(errorBox.innerText);
   if (refused) return { result: 'SKIP', reason: 'this account may not create these records: no new form to check' };
   const dialog = [...document.querySelectorAll('.modal.show .modal-content')].pop();
   const root = dialog || document.querySelector('.o_action_manager > .o_action') || document.querySelector('.o_action_manager > *')

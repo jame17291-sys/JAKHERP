@@ -6,5 +6,7 @@
     'author': 'JAKH', 'license': 'LGPL-3',
     'depends': ['jakh_core'],
     'data': ['security/ir.access.csv', 'views/assurance_views.xml', 'views/construction_context_views.xml', 'data/report_catalogue.xml'],
+    # R44 fix: opening a locked controlled record does not try to save a file preview (documents.py refuses it).
+    'assets': {'web.assets_backend': ['jakh_assurance/static/src/locked_files.js']},
     'installable': True,
 }
