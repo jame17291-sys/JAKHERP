@@ -7,6 +7,8 @@ from odoo.http import request
 from odoo.addons.web.controllers.home import Home
 
 from .branding import JakhWebManifest
+from .view_as import COMPANIES_COOKIE, COOKIE_AGE
+from ..models.view_as import DEMONSTRATION_PARAMETER
 
 
 def canonical_backend_url(value):
@@ -19,6 +21,23 @@ def canonical_backend_url(value):
     if parsed.path == '/odoo' or parsed.path.startswith('/odoo/'):
         return urlunsplit(parsed._replace(path='/jakh' + parsed.path[5:]))
     return value
+
+
+def demo_companies_on_login(uid):
+    """An administrator signing in to a demonstration database starts with every company of theirs active, their own
+    first (owner, 18 November 2026: "Both companies ticked"): the demonstration data is in Sandstone Contracting LLC
+    while the Administrator's own company is Sandstone Fit-Out LLC, so one company alone showed empty screens. The
+    company switcher still changes it during the session; other users and other databases keep the native default
+    (the user's own company). Returns the companies set, or None."""
+    env = request.env
+    if not env['ir.config_parameter'].sudo().get_bool(DEMONSTRATION_PARAMETER):
+        return None
+    user = env['res.users'].sudo().browse(uid).exists()
+    if not user or user.share or not user._is_system() or len(user.company_ids) < 2:
+        return None
+    ids = [user.company_id.id] + [company.id for company in user.company_ids.sorted('id') if company != user.company_id]
+    request.future_response.set_cookie(COMPANIES_COOKIE, '-'.join(map(str, ids)), max_age=COOKIE_AGE, path='/', samesite='Lax')
+    return ids
 
 
 def _sync_bootstrap_language(response):
@@ -116,8 +135,10 @@ class JakhHome(Home):
     def _login_redirect(self, uid, redirect=None):
         # Keep the native helper: partially authenticated/MFA sessions must
         # still go to identity verification, with a canonical return path.
-        return canonical_backend_url(super()._login_redirect(
+        url = canonical_backend_url(super()._login_redirect(
             uid, redirect=canonical_backend_url(redirect)))
+        demo_companies_on_login(uid)
+        return url
 
     @http.route([
         '/web', '/odoo', '/odoo/<path:subpath>', '/scoped_app/<path:subpath>',
