@@ -42,6 +42,8 @@
             'jakh_branding/static/src/sidebar.scss',
             'jakh_branding/static/src/readability.scss',
             'jakh_branding/static/src/interior.scss',
+            # Settings in JAKH's own style (R44): heading, cards, tiles, switches and save bar.
+            'jakh_branding/static/src/settings_page.scss',
             'jakh_branding/static/src/language_switch.js',
             'jakh_branding/static/src/language_switch.xml',
             'jakh_branding/static/src/language_switch.scss',
