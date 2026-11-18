@@ -52,6 +52,18 @@ body.o_web_client.jakh-sidebar-enabled {
         // being in a straight line"). Wrapped descriptions are top-aligned above, so figures, units, badges and the
         // row checkbox align to their first line too, instead of floating to the middle of a tall row.
         .o_list_table tbody > tr.o_data_row > td { vertical-align: top; }
+    }
+    // Pivot reports: every column heading sits over its figures. The engine centres the measure headings and
+    // left-aligns the column groups (months, projects, "Total") while the figures are right-aligned in both
+    // languages; the headings now follow the figures. The top-left corner keeps its own alignment.
+    .o_pivot table thead th {
+        /*rtl:ignore*/
+        text-align: right !important;
+    }
+    .o_pivot table thead tr:first-child > th:first-child {
+        text-align: start !important;
+    }
+    .o_list_renderer {
         .o_list_table td.o_data_cell.o_list_char,
         .o_list_table td.o_data_cell.o_list_many2one,
         .o_list_table td.o_data_cell.o_list_text { min-width: 220px; }

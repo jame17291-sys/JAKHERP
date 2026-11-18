@@ -7,6 +7,12 @@
     .table th, .table td {
         overflow-wrap: break-word;
     }
+    // Every cell of a row starts on the same line (owner, 18 November 2026: figures in a straight line): when a
+    // project name or subject wraps on a phone, dates, codes and amounts stay on its first line instead of floating
+    // to the middle of the row.
+    .table > tbody > tr > * {
+        vertical-align: top !important;
+    }
     // The supplier's line entry fields keep a width that can be typed into on a phone.
     .o_jakh_supplier_response .table .form-control {
         min-width: 6.5rem;

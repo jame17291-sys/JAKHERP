@@ -53,7 +53,7 @@ for (const signal of ['SIGTERM', 'SIGINT', 'SIGHUP']) process.on(signal, () => {
 const CHECK = `(async (phone) => {
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const errorBox = document.querySelector('.o_error_dialog, .o_notification.bg-danger, .o_notification_manager .border-danger');
-  const refused = errorBox && /not allowed to create|cannot create|create.*not allowed/i.test(errorBox.innerText);
+  const refused = errorBox && /not allowed to create|cannot create|create.*not allowed|لا يُسمح لك بإنشاء|لا يسمح لك بإنشاء/i.test(errorBox.innerText);
   if (refused) return { result: 'SKIP', reason: 'this account may not create these records: no new form to check' };
   const dialog = [...document.querySelectorAll('.modal.show .modal-content')].pop();
   const root = dialog || document.querySelector('.o_action_manager > .o_action') || document.querySelector('.o_action_manager > *')
@@ -138,11 +138,16 @@ const ALIGN = String.raw`(() => {
       if (cells.length < 2 || !cells.every(td => FIGURE.test(td.innerText.trim()))) continue;
       const rights = cells.map(td => Math.max(...lines(td).map(r => r.right)));
       const spread = Math.max(...rights) - Math.min(...rights);
-      const th = table.querySelectorAll('thead th')[index];
-      const header = th && (th.innerText || '').trim() ? Math.max(...lines(th).map(r => r.right)) : null;
-      if (spread > 3) issues.push('figures in "' + name(table, index) + '" do not share one right edge (' + Math.round(spread) + 'px)');
-      else if (header !== null && Math.abs(header - Math.max(...rights)) > 24 && getComputedStyle(cells[0]).direction !== 'rtl')
-        issues.push('header "' + name(table, index) + '" is not aligned with its figures');
+      // The heading over this column: the lowest header cell whose width covers the column (merged and multi-row
+      // headings included), found by position rather than by counting cells.
+      const box = cells[0].getBoundingClientRect(), centre = (box.left + box.right) / 2;
+      const heads = [...table.querySelectorAll('thead th')].filter(th => { const r = th.getBoundingClientRect(); return r.width > 0 && r.left <= centre && r.right >= centre && (th.innerText || '').trim(); });
+      const th = heads.sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom)[0];
+      const label = th ? th.innerText.trim().replace(/\s+/g, ' ').slice(0, 30) : name(table, index);
+      const header = th ? Math.max(...lines(th).map(r => r.right)) : null;
+      if (spread > 3) issues.push('figures in "' + label + '" do not share one right edge (' + Math.round(spread) + 'px)');
+      else if (header !== null && Math.abs(header - Math.max(...rights)) > 24)
+        issues.push('header "' + label + '" is not aligned with its figures');
     }
   }
   return issues.slice(0, 5);
@@ -180,6 +185,9 @@ function noteConsole(m) {
   if (m.method === 'Runtime.exceptionThrown') text = 'exception: ' + (p.exceptionDetails?.exception?.description || p.exceptionDetails?.text || '');
   else if (m.method === 'Runtime.consoleAPICalled' && p.type === 'error') text = 'console.error: ' + (p.args || []).map(a => a.value ?? a.description ?? '').join(' ');
   else if (m.method === 'Log.entryAdded' && p.entry?.level === 'error') text = `log (${p.entry.source}): ${p.entry.text} ${p.entry.url || ''}`;
+  // Chrome's own note that it blocked a "leave page?" prompt in a page nobody clicked (headless navigation) is not
+  // the page's error.
+  if (text && /Blocked attempt to show a 'beforeunload' confirmation panel/.test(text)) return;
   if (text && consoleBuffer.length < 20) consoleBuffer.push(text.replace(/\s+/g, ' ').slice(0, 300));
 }
 const rpc = (url, params) => evaluate(`fetch(${JSON.stringify(url)}, {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({jsonrpc:'2.0', method:'call', params:${JSON.stringify(params || {})}})}).then(r=>r.json()).then(r=>r.error ? {error: (r.error.data && r.error.data.message) || r.error.message} : r.result)`);
