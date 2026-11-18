@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- UAE private-sector leave types (R44, 18 November 2026): Federal Decree-Law No. 33 of 2021 regulating labour
+       relations (articles 29 to 33) and the UAE Government portal u.ae (Hajj and Umrah, which the Decree-Law does not
+       cover). New records with their own codes, in the UAE: a database's existing time types are never renamed,
+       changed or remapped. noupdate: once created, a company's own changes to these types and plans are kept.
+       "Days" in the law are counted as calendar days; "working days" (parental and study leave) as working days.
+       Arabic names and descriptions: i18n/ar.po. -->
+  <data noupdate="1">
+    <record id="uae_leave_annual" model="hr.work.entry.type">
+      <field name="name">Annual leave</field>
+      <field name="code">AE-ANNUAL</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">1</field>
+      <field name="color">10</field>
+      <field name="amount_rate">1.0</field>
+      <field name="requires_allocation" eval="True"/>
+      <field name="employee_requests" eval="False"/>
+      <field name="leave_validation_type">both</field>
+      <field name="allocation_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="include_public_holidays_in_duration" eval="True"/>
+      <field name="leave_notif_subtype_id" ref="hr_holidays.mt_leave"/>
+      <field name="allocation_notif_subtype_id" ref="hr_holidays.mt_leave_allocation"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 29: at least 30 days with full pay for each year of service, and 2 days for each month when service is more than six months and less than a year. Counted in calendar days: public holidays that fall within the leave form part of it (Article 29(7)). Leave year: 1 January to 31 December (accrual plans "UAE annual leave"). During probation, leave from the balance only by agreement (Article 29(3)). Carrying days into the next year needs the employer's approval (Article 29(5)); days not taken are paid at the basic wage when the worker leaves (Article 29(9)).</field>
+    </record>
+
+    <record id="uae_leave_sick_full" model="hr.work.entry.type">
+      <field name="name">Sick leave (full pay)</field>
+      <field name="code">AE-SICK-FULL</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">2</field>
+      <field name="color">3</field>
+      <field name="amount_rate">1.0</field>
+      <field name="requires_allocation" eval="False"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="support_document" eval="True"/>
+      <field name="hide_on_dashboard" eval="True"/>
+      <field name="leave_notif_subtype_id" ref="hr_holidays.mt_leave_sick"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 31: after probation, up to 90 days a year, continuous or intermittent: the first 15 days with full pay, the next 30 with half pay, the rest without pay. Inform the employer within 3 working days with a medical report. No paid sick leave during probation; the employer may grant unpaid sick leave on a medical report. No pay is due for sickness caused by the worker's misconduct (Article 31(4)). The time off form shows how a request falls into the three pay stages; record each stage with its own type.</field>
+    </record>
+    <record id="uae_leave_sick_half" model="hr.work.entry.type">
+      <field name="name">Sick leave (half pay)</field>
+      <field name="code">AE-SICK-HALF</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">3</field>
+      <field name="color">2</field>
+      <field name="amount_rate">0.5</field>
+      <field name="requires_allocation" eval="False"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="support_document" eval="True"/>
+      <field name="hide_on_dashboard" eval="True"/>
+      <field name="leave_notif_subtype_id" ref="hr_holidays.mt_leave_sick"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 31: after probation, up to 90 days a year, continuous or intermittent: the first 15 days with full pay, the next 30 with half pay, the rest without pay. Inform the employer within 3 working days with a medical report. No paid sick leave during probation; the employer may grant unpaid sick leave on a medical report. No pay is due for sickness caused by the worker's misconduct (Article 31(4)). The time off form shows how a request falls into the three pay stages; record each stage with its own type.</field>
+    </record>
+    <record id="uae_leave_sick_unpaid" model="hr.work.entry.type">
+      <field name="name">Sick leave (unpaid)</field>
+      <field name="code">AE-SICK-UNPAID</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">4</field>
+      <field name="color">1</field>
+      <field name="amount_rate">0.0</field>
+      <field name="unpaid" eval="True"/>
+      <field name="requires_allocation" eval="False"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="support_document" eval="True"/>
+      <field name="hide_on_dashboard" eval="True"/>
+      <field name="leave_notif_subtype_id" ref="hr_holidays.mt_leave_sick"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 31: after probation, up to 90 days a year, continuous or intermittent: the first 15 days with full pay, the next 30 with half pay, the rest without pay. Inform the employer within 3 working days with a medical report. No paid sick leave during probation; the employer may grant unpaid sick leave on a medical report. No pay is due for sickness caused by the worker's misconduct (Article 31(4)). The time off form shows how a request falls into the three pay stages; record each stage with its own type.</field>
+    </record>
+
+    <record id="uae_leave_maternity_full" model="hr.work.entry.type">
+      <field name="name">Maternity leave (full pay)</field>
+      <field name="code">AE-MAT-FULL</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">5</field>
+      <field name="color">6</field>
+      <field name="amount_rate">1.0</field>
+      <field name="requires_allocation" eval="False"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="support_document" eval="True"/>
+      <field name="hide_on_dashboard" eval="True"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 30: 60 days of maternity leave, the first 45 with full pay and the next 15 with half pay, also when the delivery is six months or more into the pregnancy. It may start, at her request, from the last day of the month before the month of the expected delivery, with a medical certificate. Afterwards, up to 45 days without pay, continuous or intermittent, for an illness of the mother or child resulting from pregnancy or childbirth, with a medical certificate; that period does not count as service. For a sick child or a child of determination who needs a constant companion: 30 more days with full pay, extendable by 30 days without pay (Article 30(4)). Record each pay stage with its own type.</field>
+    </record>
+    <record id="uae_leave_maternity_half" model="hr.work.entry.type">
+      <field name="name">Maternity leave (half pay)</field>
+      <field name="code">AE-MAT-HALF</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">6</field>
+      <field name="color">6</field>
+      <field name="amount_rate">0.5</field>
+      <field name="requires_allocation" eval="False"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="support_document" eval="True"/>
+      <field name="hide_on_dashboard" eval="True"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 30: 60 days of maternity leave, the first 45 with full pay and the next 15 with half pay, also when the delivery is six months or more into the pregnancy. It may start, at her request, from the last day of the month before the month of the expected delivery, with a medical certificate. Afterwards, up to 45 days without pay, continuous or intermittent, for an illness of the mother or child resulting from pregnancy or childbirth, with a medical certificate; that period does not count as service. For a sick child or a child of determination who needs a constant companion: 30 more days with full pay, extendable by 30 days without pay (Article 30(4)). Record each pay stage with its own type.</field>
+    </record>
+    <record id="uae_leave_maternity_unpaid" model="hr.work.entry.type">
+      <field name="name">Maternity leave (unpaid, related illness)</field>
+      <field name="code">AE-MAT-UNPAID</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">7</field>
+      <field name="color">6</field>
+      <field name="amount_rate">0.0</field>
+      <field name="unpaid" eval="True"/>
+      <field name="requires_allocation" eval="False"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="support_document" eval="True"/>
+      <field name="hide_on_dashboard" eval="True"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 30: 60 days of maternity leave, the first 45 with full pay and the next 15 with half pay, also when the delivery is six months or more into the pregnancy. It may start, at her request, from the last day of the month before the month of the expected delivery, with a medical certificate. Afterwards, up to 45 days without pay, continuous or intermittent, for an illness of the mother or child resulting from pregnancy or childbirth, with a medical certificate; that period does not count as service. For a sick child or a child of determination who needs a constant companion: 30 more days with full pay, extendable by 30 days without pay (Article 30(4)). Record each pay stage with its own type.</field>
+    </record>
+
+    <!-- Entitlements that arise from an event: the employee requests the allocation in My Allocations with the proof
+         (Article 32(4)); HR approves it, and the days are then taken within the allocation's dates. -->
+    <record id="uae_leave_parental" model="hr.work.entry.type">
+      <field name="name">Parental leave</field>
+      <field name="code">AE-PARENTAL</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">8</field>
+      <field name="color">7</field>
+      <field name="amount_rate">1.0</field>
+      <field name="requires_allocation" eval="True"/>
+      <field name="employee_requests" eval="True"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="allocation_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">working</field>
+      <field name="support_document" eval="True"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 32(1)(b): 5 working days with full pay for the father or the mother of a newborn child, continuous or intermittent, within six months from the date of birth. Request the allocation in My Allocations with the birth certificate (Article 32(4)); HR allocates 5 days valid for six months from the birth.</field>
+    </record>
+    <record id="uae_leave_bereavement" model="hr.work.entry.type">
+      <field name="name">Bereavement leave</field>
+      <field name="code">AE-BEREAVEMENT</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">9</field>
+      <field name="color">8</field>
+      <field name="amount_rate">1.0</field>
+      <field name="requires_allocation" eval="True"/>
+      <field name="employee_requests" eval="True"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="allocation_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="support_document" eval="True"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 32(1)(a): with full pay, 5 days on the death of the husband or wife; 3 days on the death of the mother, father, child, brother, sister, grandchild, grandfather or grandmother; starting from the date of death. Request the allocation with proof (Article 32(4)); HR allocates 5 or 3 days from the date of death.</field>
+    </record>
+    <record id="uae_leave_study" model="hr.work.entry.type">
+      <field name="name">Study leave (exams)</field>
+      <field name="code">AE-STUDY</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">10</field>
+      <field name="color">9</field>
+      <field name="amount_rate">1.0</field>
+      <field name="requires_allocation" eval="True"/>
+      <field name="employee_requests" eval="True"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="allocation_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">working</field>
+      <field name="support_document" eval="True"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 32(2): the employer may grant 10 working days a year to sit exams to a worker enrolled or regularly studying at an educational institution approved in the UAE, after at least two years of service with the employer; the UAE Government portal (u.ae) describes it as paid. Request the allocation with proof of enrolment and the exam timetable.</field>
+    </record>
+    <record id="uae_leave_hajj_umrah" model="hr.work.entry.type">
+      <field name="name">Hajj or Umrah leave (unpaid)</field>
+      <field name="code">AE-HAJJ-UMRAH</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">11</field>
+      <field name="color">4</field>
+      <field name="amount_rate">0.0</field>
+      <field name="unpaid" eval="True"/>
+      <field name="requires_allocation" eval="True"/>
+      <field name="employee_requests" eval="True"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="allocation_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="description">The Decree-Law has no Hajj or Umrah article. The UAE Government portal (u.ae) states that Hajj leave is unpaid, for 30 days at most, granted once while working for the same employer; for Umrah the employer may approve leave, deduct it from annual leave or grant it without pay. Unpaid leave does not count as service (Article 33(2)). Request the allocation; HR allocates the approved days.</field>
+    </record>
+    <record id="uae_leave_national_service" model="hr.work.entry.type">
+      <field name="name">National service leave (UAE nationals)</field>
+      <field name="code">AE-NATIONAL-SERVICE</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">12</field>
+      <field name="color">5</field>
+      <field name="amount_rate">1.0</field>
+      <field name="requires_allocation" eval="True"/>
+      <field name="employee_requests" eval="True"/>
+      <field name="leave_validation_type">hr</field>
+      <field name="allocation_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="support_document" eval="True"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 32(3): a UAE national worker is entitled to paid sabbatical leave to perform national service, in accordance with the legislation in force, with proof from the concerned authority (Article 32(4)). Request the allocation with the call-up papers; HR allocates the days of the service period.</field>
+    </record>
+    <record id="uae_leave_unpaid" model="hr.work.entry.type">
+      <field name="name">Unpaid leave (by agreement)</field>
+      <field name="code">AE-UNPAID</field>
+      <field name="country_id" ref="base.ae"/>
+      <field name="count_as">absence</field>
+      <field name="sequence">13</field>
+      <field name="color">0</field>
+      <field name="amount_rate">0.0</field>
+      <field name="unpaid" eval="True"/>
+      <field name="requires_allocation" eval="False"/>
+      <field name="leave_validation_type">both</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">working</field>
+      <field name="hide_on_dashboard" eval="True"/>
+      <field name="leave_notif_subtype_id" ref="hr_holidays.mt_leave_unpaid"/>
+      <field name="description">Federal Decree-Law No. 33 of 2021, Article 33: with the employer's approval, unpaid leave other than the leaves of the Decree-Law. It does not count in the service term or in the retirement contribution period.</field>
+    </record>
+
+    <!-- Annual leave accrual (Article 29(1)): the leave year runs from 1 January to 31 December; on 1 January nothing
+         is lost (Article 29(5) and (9): days carry over with the employer's approval or are paid on leaving). The
+         accrual is credited at the end of each month. -->
+    <record id="uae_annual_leave_plan" model="hr.leave.accrual.plan">
+      <field name="name">UAE annual leave: 30 days a year</field>
+      <field name="work_entry_type_id" ref="uae_leave_annual"/>
+      <field name="accrued_gain_time">end</field>
+      <field name="can_be_carryover" eval="True"/>
+      <field name="carryover_date">year_start</field>
+      <field name="carryover_month">1</field>
+      <field name="carryover_day">1</field>
+    </record>
+    <record id="uae_annual_leave_plan_monthly" model="hr.leave.accrual.level">
+      <field name="accrual_plan_id" ref="uae_annual_leave_plan"/>
+      <field name="milestone_date">creation</field>
+      <field name="start_count">0</field>
+      <field name="start_type">day</field>
+      <field name="added_value">2.5</field>
+      <field name="added_value_type">day</field>
+      <field name="frequency">monthly</field>
+      <field name="first_day">1</field>
+      <field name="action_with_unused_accruals">all</field>
+      <field name="carryover_options">unlimited</field>
+    </record>
+
+    <!-- A new joiner's allocation starts on the joining date: 2 days for each month of the first year (Article
+         29(1)(b)), then 30 days a year (2.5 days a month) from the first anniversary. -->
+    <record id="uae_annual_leave_plan_first_year" model="hr.leave.accrual.plan">
+      <field name="name">UAE annual leave: first year of service</field>
+      <field name="work_entry_type_id" ref="uae_leave_annual"/>
+      <field name="accrued_gain_time">end</field>
+      <field name="can_be_carryover" eval="True"/>
+      <field name="carryover_date">year_start</field>
+      <field name="carryover_month">1</field>
+      <field name="carryover_day">1</field>
+      <field name="transition_mode">immediately</field>
+    </record>
+    <record id="uae_annual_leave_plan_first_year_months" model="hr.leave.accrual.level">
+      <field name="accrual_plan_id" ref="uae_annual_leave_plan_first_year"/>
+      <field name="milestone_date">creation</field>
+      <field name="start_count">0</field>
+      <field name="start_type">day</field>
+      <field name="added_value">2</field>
+      <field name="added_value_type">day</field>
+      <field name="frequency">monthly</field>
+      <field name="first_day">1</field>
+      <field name="action_with_unused_accruals">all</field>
+      <field name="carryover_options">unlimited</field>
+    </record>
+    <record id="uae_annual_leave_plan_first_year_after" model="hr.leave.accrual.level">
+      <field name="accrual_plan_id" ref="uae_annual_leave_plan_first_year"/>
+      <field name="milestone_date">after</field>
+      <field name="start_count">1</field>
+      <field name="start_type">year</field>
+      <field name="added_value">2.5</field>
+      <field name="added_value_type">day</field>
+      <field name="frequency">monthly</field>
+      <field name="first_day">1</field>
+      <field name="action_with_unused_accruals">all</field>
+      <field name="carryover_options">unlimited</field>
+    </record>
+  </data>
+</odoo>

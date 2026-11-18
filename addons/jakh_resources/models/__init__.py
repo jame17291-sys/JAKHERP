@@ -30,3 +30,4 @@ from . import labour_costing
 from . import expenses
 from . import training
 from . import my_team
+from . import time_off

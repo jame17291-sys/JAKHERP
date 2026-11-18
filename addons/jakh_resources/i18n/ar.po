@@ -11122,3 +11122,291 @@ msgstr "عرض"
 #: code:addons/jakh_resources/static/src/my_team.xml:0
 msgid "Team summary"
 msgstr "ملخص الفريق"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_annual
+msgid "Annual leave"
+msgstr "الإجازة السنوية"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_annual
+msgid ""
+"Federal Decree-Law No. 33 of 2021, Article 29: at least 30 days with full "
+"pay for each year of service, and 2 days for each month when service is "
+"more than six months and less than a year. Counted in calendar days: public "
+"holidays that fall within the leave form part of it (Article 29(7)). Leave "
+"year: 1 January to 31 December (accrual plans \"UAE annual leave\"). During "
+"probation, leave from the balance only by agreement (Article 29(3)). "
+"Carrying days into the next year needs the employer's approval (Article "
+"29(5)); days not taken are paid at the basic wage when the worker leaves "
+"(Article 29(9))."
+msgstr ""
+"المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 29: إجازة بأجر كامل لا تقل عن "
+"30 يومًا عن كل سنة من سنوات الخدمة، ويومان عن كل شهر إذا كانت مدة الخدمة تزيد "
+"على ستة أشهر وتقل عن سنة. تُحتسب بالأيام التقويمية: العطلات الرسمية التي تقع "
+"خلال الإجازة جزء منها (المادة 29(7)). سنة الإجازة من 1 يناير إلى 31 ديسمبر "
+"(خطط الاستحقاق \"الإجازة السنوية (الإمارات)\"). خلال فترة التجربة تُمنح "
+"الإجازة من الرصيد بالاتفاق فقط (المادة 29(3)). ترحيل الأيام إلى السنة "
+"التالية يتطلب موافقة صاحب العمل (المادة 29(5))، والأيام غير المستخدمة يُدفع "
+"عنها الأجر الأساسي عند ترك العمل (المادة 29(9))."
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_sick_full
+msgid "Sick leave (full pay)"
+msgstr "إجازة مرضية (بأجر كامل)"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_sick_half
+msgid "Sick leave (half pay)"
+msgstr "إجازة مرضية (بنصف أجر)"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_sick_unpaid
+msgid "Sick leave (unpaid)"
+msgstr "إجازة مرضية (بدون أجر)"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_sick_full
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_sick_half
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_sick_unpaid
+msgid ""
+"Federal Decree-Law No. 33 of 2021, Article 31: after probation, up to 90 "
+"days a year, continuous or intermittent: the first 15 days with full pay, "
+"the next 30 with half pay, the rest without pay. Inform the employer within "
+"3 working days with a medical report. No paid sick leave during probation; "
+"the employer may grant unpaid sick leave on a medical report. No pay is due "
+"for sickness caused by the worker's misconduct (Article 31(4)). The time off "
+"form shows how a request falls into the three pay stages; record each stage "
+"with its own type."
+msgstr ""
+"المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 31: بعد انتهاء فترة التجربة، "
+"حتى 90 يومًا في السنة متصلة أو متقطعة: الأيام الخمسة عشر الأولى بأجر كامل، "
+"والثلاثون التالية بنصف أجر، وما بعدها بدون أجر. يُبلَّغ صاحب العمل خلال 3 "
+"أيام عمل مع تقرير طبي. لا إجازة مرضية مدفوعة الأجر خلال فترة التجربة، ويجوز "
+"لصاحب العمل منح إجازة مرضية بدون أجر بناءً على تقرير طبي. لا يُستحق الأجر عن "
+"المرض الناتج عن سوء سلوك العامل (المادة 31(4)). يبيّن نموذج الإجازة توزيع "
+"الطلب على مراحل الأجر الثلاث؛ سجّل كل مرحلة بنوعها."
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_maternity_full
+msgid "Maternity leave (full pay)"
+msgstr "إجازة وضع (بأجر كامل)"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_maternity_half
+msgid "Maternity leave (half pay)"
+msgstr "إجازة وضع (بنصف أجر)"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_maternity_unpaid
+msgid "Maternity leave (unpaid, related illness)"
+msgstr "إجازة وضع (بدون أجر، لمرض ناتج عن الحمل أو الولادة)"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_maternity_full
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_maternity_half
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_maternity_unpaid
+msgid ""
+"Federal Decree-Law No. 33 of 2021, Article 30: 60 days of maternity leave, "
+"the first 45 with full pay and the next 15 with half pay, also when the "
+"delivery is six months or more into the pregnancy. It may start, at her "
+"request, from the last day of the month before the month of the expected "
+"delivery, with a medical certificate. Afterwards, up to 45 days without pay, "
+"continuous or intermittent, for an illness of the mother or child resulting "
+"from pregnancy or childbirth, with a medical certificate; that period does "
+"not count as service. For a sick child or a child of determination who needs "
+"a constant companion: 30 more days with full pay, extendable by 30 days "
+"without pay (Article 30(4)). Record each pay stage with its own type."
+msgstr ""
+"المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 30: إجازة وضع مدتها 60 يومًا، "
+"الخمسة والأربعون الأولى بأجر كامل والخمسة عشر التالية بنصف أجر، وتُستحق أيضًا "
+"إذا تمت الولادة بعد ستة أشهر أو أكثر من الحمل. يجوز أن تبدأ، بناءً على طلبها، "
+"من آخر يوم في الشهر السابق لشهر الولادة المتوقع، بشهادة طبية. بعدها حتى 45 "
+"يومًا بدون أجر، متصلة أو متقطعة، لمرض الأم أو المولود الناتج عن الحمل أو "
+"الولادة، بشهادة طبية، ولا تُحتسب هذه المدة من مدة الخدمة. إذا كان المولود "
+"مريضًا أو من أصحاب الهمم ويحتاج إلى مرافق دائم: 30 يومًا إضافية بأجر كامل، "
+"قابلة للتمديد 30 يومًا بدون أجر (المادة 30(4)). سجّل كل مرحلة أجر بنوعها."
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_parental
+msgid "Parental leave"
+msgstr "إجازة والدية"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_parental
+msgid ""
+"Federal Decree-Law No. 33 of 2021, Article 32(1)(b): 5 working days with "
+"full pay for the father or the mother of a newborn child, continuous or "
+"intermittent, within six months from the date of birth. Request the "
+"allocation in My Allocations with the birth certificate (Article 32(4)); HR "
+"allocates 5 days valid for six months from the birth."
+msgstr ""
+"المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 32(1)(ب): 5 أيام عمل بأجر "
+"كامل للأب أو الأم لرعاية المولود، متصلة أو متقطعة، خلال ستة أشهر من تاريخ "
+"الولادة. اطلب التخصيص من \"رصيد إجازاتي\" مع شهادة الميلاد (المادة 32(4))؛ "
+"تخصص الموارد البشرية 5 أيام صالحة لستة أشهر من تاريخ الولادة."
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_bereavement
+msgid "Bereavement leave"
+msgstr "إجازة حداد"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_bereavement
+msgid ""
+"Federal Decree-Law No. 33 of 2021, Article 32(1)(a): with full pay, 5 days "
+"on the death of the husband or wife; 3 days on the death of the mother, "
+"father, child, brother, sister, grandchild, grandfather or grandmother; "
+"starting from the date of death. Request the allocation with proof (Article "
+"32(4)); HR allocates 5 or 3 days from the date of death."
+msgstr ""
+"المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 32(1)(أ): بأجر كامل، 5 أيام "
+"في حال وفاة الزوج أو الزوجة، و3 أيام في حال وفاة الأم أو الأب أو الابن أو "
+"الأخ أو الأخت أو الحفيد أو الجد أو الجدة، ابتداءً من تاريخ الوفاة. اطلب "
+"التخصيص مع ما يثبت ذلك (المادة 32(4))؛ تخصص الموارد البشرية 5 أيام أو 3 أيام "
+"من تاريخ الوفاة."
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_study
+msgid "Study leave (exams)"
+msgstr "إجازة دراسية (للامتحانات)"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_study
+msgid ""
+"Federal Decree-Law No. 33 of 2021, Article 32(2): the employer may grant 10 "
+"working days a year to sit exams to a worker enrolled or regularly studying "
+"at an educational institution approved in the UAE, after at least two years "
+"of service with the employer; the UAE Government portal (u.ae) describes it "
+"as paid. Request the allocation with proof of enrolment and the exam "
+"timetable."
+msgstr ""
+"المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 32(2): يجوز منح العامل "
+"المنتسب أو الدارس بانتظام في إحدى المؤسسات التعليمية المعتمدة في الدولة "
+"إجازة دراسية مدتها 10 أيام عمل في السنة لأداء الامتحانات، على ألا تقل مدة "
+"خدمته لدى صاحب العمل عن سنتين؛ وتصفها البوابة الرسمية لحكومة الإمارات (u.ae) "
+"بأنها مدفوعة الأجر. اطلب التخصيص مع إثبات القيد وجدول الامتحانات."
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_hajj_umrah
+msgid "Hajj or Umrah leave (unpaid)"
+msgstr "إجازة الحج أو العمرة (بدون أجر)"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_hajj_umrah
+msgid ""
+"The Decree-Law has no Hajj or Umrah article. The UAE Government portal "
+"(u.ae) states that Hajj leave is unpaid, for 30 days at most, granted once "
+"while working for the same employer; for Umrah the employer may approve "
+"leave, deduct it from annual leave or grant it without pay. Unpaid leave "
+"does not count as service (Article 33(2)). Request the allocation; HR "
+"allocates the approved days."
+msgstr ""
+"لا يتضمن المرسوم بقانون مادة عن الحج أو العمرة. تذكر البوابة الرسمية لحكومة "
+"الإمارات (u.ae) أن إجازة الحج بدون أجر، لمدة 30 يومًا كحد أقصى، وتُمنح مرة "
+"واحدة خلال العمل لدى صاحب العمل نفسه؛ أما العمرة فيجوز لصاحب العمل الموافقة "
+"على إجازة لها أو خصمها من الإجازة السنوية أو منحها بدون أجر. الإجازة بدون "
+"أجر لا تُحتسب من مدة الخدمة (المادة 33(2)). اطلب التخصيص؛ تخصص الموارد "
+"البشرية الأيام الموافق عليها."
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_national_service
+msgid "National service leave (UAE nationals)"
+msgstr "إجازة أداء الخدمة الوطنية (للمواطنين)"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_national_service
+msgid ""
+"Federal Decree-Law No. 33 of 2021, Article 32(3): a UAE national worker is "
+"entitled to paid sabbatical leave to perform national service, in "
+"accordance with the legislation in force, with proof from the concerned "
+"authority (Article 32(4)). Request the allocation with the call-up papers; "
+"HR allocates the days of the service period."
+msgstr ""
+"المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 32(3): يستحق العامل المواطن "
+"إجازة تفرغ مدفوعة الأجر لأداء الخدمة الوطنية وفقًا للتشريعات النافذة في "
+"الدولة، مع إثبات من الجهة المختصة (المادة 32(4)). اطلب التخصيص مع وثيقة "
+"الاستدعاء؛ تخصص الموارد البشرية أيام فترة الخدمة."
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.uae_leave_unpaid
+msgid "Unpaid leave (by agreement)"
+msgstr "إجازة بدون أجر (بموافقة صاحب العمل)"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.uae_leave_unpaid
+msgid ""
+"Federal Decree-Law No. 33 of 2021, Article 33: with the employer's approval, "
+"unpaid leave other than the leaves of the Decree-Law. It does not count in "
+"the service term or in the retirement contribution period."
+msgstr ""
+"المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 33: إجازة بدون أجر بعد موافقة "
+"صاحب العمل، غير الإجازات الواردة في المرسوم بقانون. لا تُحتسب ضمن مدة خدمة "
+"العامل ولا ضمن مدة الاشتراك في نظام التقاعد."
+
+#. module: jakh_resources
+#: model:hr.leave.accrual.plan,name:jakh_resources.uae_annual_leave_plan
+msgid "UAE annual leave: 30 days a year"
+msgstr "الإجازة السنوية (الإمارات): 30 يومًا في السنة"
+
+#. module: jakh_resources
+#: model:hr.leave.accrual.plan,name:jakh_resources.uae_annual_leave_plan_first_year
+msgid "UAE annual leave: first year of service"
+msgstr "الإجازة السنوية (الإمارات): السنة الأولى من الخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_leave__jakh_sick_pay_stages
+msgid "Sick leave pay stages"
+msgstr "مراحل أجر الإجازة المرضية"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/time_off.py:0
+msgid ""
+"Days of sick leave in this service year (from %(start)s) before this "
+"request: %(used)g."
+msgstr ""
+"عدد أيام الإجازة المرضية في سنة الخدمة هذه (منذ %(start)s) قبل هذا الطلب: "
+"%(used)g."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/time_off.py:0
+msgid ""
+"Days of this request: %(full)g with full pay, %(half)g with half pay, "
+"%(unpaid)g without pay."
+msgstr ""
+"أيام هذا الطلب: %(full)g بأجر كامل، و%(half)g بنصف أجر، و%(unpaid)g بدون "
+"أجر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/time_off.py:0
+msgid "Days beyond the 90 days of sick leave a year: %(days)g."
+msgstr "عدد الأيام التي تتجاوز تسعين يومًا من الإجازة المرضية في السنة: %(days)g."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/time_off.py:0
+msgid "Record each pay stage with its own sick leave type."
+msgstr "سجّل كل مرحلة أجر بنوع الإجازة المرضية الخاص بها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/time_off.py:0
+msgid ""
+"Article 31 of Federal Decree-Law No. 33 of 2021: up to 90 days a year after "
+"probation; the first 15 with full pay, the next 30 with half pay, the rest "
+"unpaid."
+msgstr ""
+"المادة 31 من المرسوم بقانون اتحادي رقم 33 لسنة 2021: حتى 90 يومًا في السنة "
+"بعد فترة التجربة؛ الخمسة عشر الأولى بأجر كامل، والثلاثون التالية بنصف أجر، "
+"وما بعدها بدون أجر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_allocation__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_accrual_plan__work_entry_type_id
+#: model_terms:ir.ui.view,arch_db:hr_holidays.hr_leave_view_form
+msgid "Time Type"
+msgstr "نوع الإجازة"
