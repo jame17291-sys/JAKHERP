@@ -9,6 +9,7 @@ row's status with ended rows hidden by default, and the explanation generated fr
 from datetime import timedelta
 
 from odoo import Command, fields
+from odoo.exceptions import AccessError
 from odoo.addons.jakh_core.models.approvals import _models_with_approval, delegation_kinds
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
@@ -125,7 +126,12 @@ class TestApprovalDelegation(TransactionCase):
         self.assertFalse(self.todos(request, self.deputy))
         third = self.delegate(self.today, self.today + timedelta(days=2))
         self.assertTrue(self.todos(request, self.deputy))
-        third.unlink()
+        # Only the ERP administrator deletes (R44 rule): the away person archives instead; an administrator's delete
+        # closes the stand-in's to-do too.
+        with self.assertRaises(AccessError):
+            third.unlink()
+        self.assertTrue(self.todos(request, self.deputy), 'The refused delete changed nothing')
+        third.sudo().unlink()
         self.assertFalse(self.todos(request, self.deputy))
 
     def test_the_scheduled_job_follows_the_dates(self):
