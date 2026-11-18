@@ -88,6 +88,19 @@ class TestViewAsDashboards(HttpCase):
         self.assertEqual(self.make_jsonrpc_request('/web/session/get_session_info')['uid'], self.admin_user.id)
         self.assertEqual(self.opener.cookies.get('cids'), str(self.other.id), "the administrator's own companies again")
 
+    def test_the_banner_names_the_designation_in_the_viewed_persons_language(self):
+        # On an Arabic page the banner named the designation in English (R44, the owner's Arabic standard).
+        self.env['res.lang']._activate_lang('ar_001')
+        self.preset.with_context(lang='ar_001').name = 'المدير المالي'
+        self.record(cfo=self.colleague.id)
+        self.authenticate('qa.dash.admin', 'qa.dash.admin.pass')
+        self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'cfo'})
+        self.assertEqual(self.make_jsonrpc_request('/web/session/get_session_info')['jakh_view_as']['preset'], self.preset.name)
+        self.colleague.lang = 'ar_001'   # the persona's language switched, as the language button does
+        self.assertEqual(self.make_jsonrpc_request('/web/session/get_session_info')['jakh_view_as']['preset'], 'المدير المالي')
+        self.colleague.lang = 'en_US'
+        self.make_jsonrpc_request('/jakh/view_as/return', {})
+
     def test_only_a_plain_colleague_account_is_opened(self):
         ViewAs = self.env['jakh.view.as'].with_user(self.admin_user)
         director = self.env.ref('jakh_core.access_preset_director')
