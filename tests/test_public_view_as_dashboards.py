@@ -419,6 +419,9 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
         # Every feature's acceptance, demo phase and verification, then every phase verified again after the last one.
         tools = [feature for feature in release.FEATURES if feature in release.FEATURE_TOOLS]
         done = {'mail_queued': False, 'invitations_sent': False, 'accounting_and_project_facts_unchanged': True}
+        # The expense phase reports its own accounting (R44's one reviewed exception).
+        ledger = dict(done, accounting_and_project_facts_unchanged=False, existing_accounting_unchanged=True,
+                      project_control_unchanged=True, accounting_created={'entries': 2})
         checked = {'new_rows_created': 0, 'read_only_transaction': True}
         everything = (good, ok, replayed, replay_verified, applied, verified)
         cases += [(changed(('acceptance', 'r44_features'), {}), *everything[1:], 'did not verify these features'),
@@ -434,7 +437,7 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
             extra = extra[0] if extra else {}
             sequence = [replay_result, replay_check, applied_result, verified_result]
             for _feature in tools:
-                sequence += [extra.get('done', done), extra.get('checked', checked)]
+                sequence += [extra.get('done', ledger if _feature in release.ACCOUNTING_PHASES else done), extra.get('checked', checked)]
             sequence += [extra.get('final_dashboards', verified_result)] + [extra.get('final', checked) for _feature in tools]
             answers = iter(sequence)
             with self.subTest(refusal=refusal), \
@@ -494,6 +497,30 @@ print(json.dumps({'ran':ran,'results':results,'versions':u.VERSIONS}))"""
             for key in ("'new_rows_created'", "'read_only_transaction'"):
                 self.assertIn(key, functions['verify'], (feature, key))
             self.assertIn("KEY = 'jakh.sales_demo.r44_", source, feature)
+            if feature in release.ACCOUNTING_PHASES:
+                for key in ("'existing_accounting_unchanged'", "'project_control_unchanged'", "'accounting_created'"):
+                    self.assertIn(key, functions['run'], (feature, key))
+
+    def test_only_the_expense_phase_may_create_accounting(self):
+        # Owner, 18 November 2026: twelve months of expense history, posted and paid. Only that phase may report new
+        # accounting, and only with existing accounting and project control unchanged.
+        self.assertEqual(release.ACCOUNTING_PHASES, ('expenses',))
+        self.assertIn('expenses', release.FEATURE_TOOLS)
+        self.assertLess(release.FEATURES.index('settings'), release.FEATURES.index('expenses'))
+        checked = {'new_rows_created': 0, 'read_only_transaction': True}
+        plain = {'mail_queued': False, 'invitations_sent': False, 'accounting_and_project_facts_unchanged': True}
+        ledger = dict(plain, accounting_and_project_facts_unchanged=False, existing_accounting_unchanged=True,
+                      project_control_unchanged=True, accounting_created={'entries': 367, 'lines': 913})
+        release.require_feature_phase('expenses', ledger, checked)
+        release.require_feature_phase('settings', plain, checked)
+        for feature, done in (('settings', ledger), ('budgets', ledger), ('expenses', plain),
+                              ('expenses', dict(ledger, existing_accounting_unchanged=False)),
+                              ('expenses', dict(ledger, project_control_unchanged=None)),
+                              ('expenses', dict(ledger, accounting_created={})),
+                              ('expenses', dict(ledger, mail_queued=True))):
+            with self.subTest(feature=feature, done=done), \
+                    self.assertRaisesRegex(RuntimeError, 'R44 %s demo phase was not applied and verified exactly' % feature):
+                release.require_feature_phase(feature, done, checked)
 
     def test_transport_is_complete_hashed_and_independent_of_laptop(self):
         script = r44_bytes(TRANSPORT).decode()

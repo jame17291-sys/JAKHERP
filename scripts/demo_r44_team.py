@@ -46,6 +46,9 @@ COLLEAGUES = 'jakh_branding.view_as_colleagues'
 VIEW_AS_LOGIN = 'view-as.'
 STAFF_LOGIN = 'staff.'
 LANGUAGES = ('en_US', 'ar_001')
+# R44's expense history phase (scripts/demo_r44_expenses.py) runs after this one and posts and pays its own claims;
+# they are checked by its verification, not here.
+EXPENSE_HISTORY = 'jakh.sales_demo.r44_expenses.v1'
 # Employee-level approvers (res.users) that move from a View-as account to its colleague.
 APPROVERS = ('leave_manager_id', 'expense_manager_id', 'attendance_manager_id')
 # Manager positions whose colleague must see a team with data (the brief's list).
@@ -460,6 +463,8 @@ def verify(env):
     if 'contracts' not in hr_parts or 'contracts' in director_parts:
         raise UserError('My team: contracts must show to HR only (HR %s, director %s).' % (sorted(hr_parts), sorted(director_parts)))
     claims = env['hr.expense'].sudo().search([('company_id', '=', company.id), ('employee_id', 'in', employees.ids)])
+    history = set(json.loads(params.get_str(EXPENSE_HISTORY) or '{}').get('claim_ids', []))
+    claims = claims.filtered(lambda claim: claim.id not in history)
     stages = {stage: len(claims.filtered(lambda claim: claim.state == stage)) for stage in STAGES}
     if not all(stages.values()) or claims.filtered(lambda claim: claim.state in ('posted', 'in_payment', 'paid')) \
             or claims.filtered('account_move_id'):
