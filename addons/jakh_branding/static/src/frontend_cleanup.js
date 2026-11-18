@@ -17,7 +17,7 @@ import { DEFAULT_ICON, glyphFor } from "@jakh_branding/app_icons";
 const SETTINGS_ICONS = Object.freeze({
     base: "settings",
     general_settings: "settings",
-    jakh_core: "construction",
+    jakh_core: "build",
 });
 
 export function jakhSettingsIcon(key) {

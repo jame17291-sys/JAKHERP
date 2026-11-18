@@ -52,10 +52,6 @@ body.o_web_client .o_base_settings_view.o-settings-form-view {
 
     .o_content, .o_form_renderer, .o_setting_container { background: $jakh-settings-page; }
 
-    // The AI review and AI connections shortcuts name their arrow by a former icon name, which the icon font no longer
-    // draws (it showed as "--"): draw the native forward arrow the other settings use.
-    .oi[data-icon="oi-arrow-right"]::before { content: "east"; }
-
     .o_form_renderer .o_setting_container {
         // The app list: JAKH app icons on tiles; the open app is a raised card with a teal edge.
         .settings_tab {
@@ -295,8 +291,6 @@ body.o_web_client .o_base_settings_view.o-settings-form-view {
 body.o_web_client.o_rtl .o_base_settings_view.o-settings-form-view {
     .jakh-settings-heading h1, .jakh-settings-eyebrow, .jakh-settings-nav-label { letter-spacing: 0; }
     .jakh-settings-heading h1 { line-height: 1.4; }
-    // Forward arrows point left in Arabic, like the native "east" icon.
-    .oi[data-icon="oi-arrow-right"] { transform: scaleX(-1); }
 }
 
 // Phones: the native app picker above the content; full-width cards and one tile per row.

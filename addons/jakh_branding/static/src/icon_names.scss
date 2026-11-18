@@ -1,0 +1,64 @@
+// Icon names the engine's icon font cannot draw (R44, 18 November 2026).
+//
+// The engine draws an icon from its name (<i class="oi" data-icon="name"/>, a button's icon="name") with a subset of
+// Material Symbols; web/icons.py lists the names it carries. A name outside the subset shows as stray letters or
+// dashes. Older JAKH screens still name the former FontAwesome icons (fa-…, oi-…) and a few Material icons the subset
+// leaves out. This one map draws each such name, on every screen, with the closest icon the subset carries.
+// tests/test_icon_names.py keeps every icon name JAKH uses either in the subset or in this map, and every
+// replacement in the subset.
+$jakh-icon-names: (
+    'fa-arrow-right': 'east',
+    'oi-arrow-right': 'east',
+    'fa-bank': 'account_balance',
+    'fa-bar-chart': 'bar_chart',
+    'fa-bolt': 'flash_on',
+    'fa-building': 'business',
+    'fa-building-o': 'business',
+    'fa-calendar': 'calendar_today',
+    'fa-check': 'check',
+    'fa-check-square-o': 'check_box',
+    'fa-cogs': 'settings',
+    'fa-download': 'download',
+    'fa-exchange': 'swap_horiz',
+    'fa-external-link': 'open_in_new',
+    'fa-file-excel-o': 'table_chart',
+    'fa-file-image-o': 'image',
+    'fa-file-pdf-o': 'picture_as_pdf',
+    'fa-file-text-o': 'description',
+    'fa-folder-open-o': 'folder_open',
+    'fa-line-chart': 'show_chart',
+    'fa-link': 'link',
+    'fa-list-ol': 'format_list_numbered',
+    'fa-lock': 'lock',
+    'fa-money': 'payments',
+    'fa-pencil': 'edit',
+    'fa-pencil-square-o': 'edit_square',
+    'fa-plus': 'add',
+    'fa-sliders': 'tune',
+    'fa-table': 'table',
+    'fa-th-list': 'view_list',
+    'fa-times': 'close',
+    'fa-truck': 'local_shipping',
+    'fa-unlink': 'link_off',
+    // Material Symbols names outside the engine's subset.
+    'construction': 'build',
+    'domain': 'business',
+    'language': 'translate',
+    'menu_book': 'book',
+    'receipt': 'receipt_long',
+    'space_dashboard': 'grid_view',
+    'verified_user': 'verified',
+);
+
+// Forward arrows point the other way in Arabic, as the engine turns its own "east".
+$jakh-icon-mirrored: ('fa-arrow-right', 'oi-arrow-right');
+
+@each $name, $glyph in $jakh-icon-names {
+    .oi[data-icon="#{$name}"]::before { content: "#{$glyph}"; }
+}
+
+.o_rtl {
+    @each $name in $jakh-icon-mirrored {
+        .oi[data-icon="#{$name}"] { transform: scaleX(-1); }
+    }
+}
