@@ -14,6 +14,8 @@ SOURCES = {
     'D4': ('stock.quant', 'location_id', ('quantity', 'reserved_quantity')),
     'D5': ('jakh.project.cost.analysis', 'project_id', ('certified', 'billed', 'actual')),
     'D6': ('jakh.assurance.case', 'kind', ('__count',)),
+    # Procurement (R45): its own overview, procurement_dashboard.py.
+    'D7': ('purchase.order', 'partner_id', ('amount_untaxed',)),
 }
 
 
@@ -35,6 +37,8 @@ class ConstructionOverview(models.Model):
         model_name, group_field, measures = SOURCES[code]
         Model = self.env[model_name]
         Model.check_access('read')
+        if code == 'D7':
+            return self._jakh_procurement_overview(dashboard, project_id)
         company = self.env.company
         domain = [('company_id', '=', company.id)]
         projects = []

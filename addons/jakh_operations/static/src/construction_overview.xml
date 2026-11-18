@@ -21,6 +21,7 @@
           <header class="jakh-overview-header">
             <div><p class="jakh-overview-eyebrow"><span class="jakh-live-dot"/> Construction dashboards</p>
               <h1 t-out="this.state.data.name"/><p class="jakh-overview-description" t-out="this.state.data.description"/>
+              <p t-if="this.state.data.headline" class="jakh-overview-headline" t-out="this.state.data.headline"/>
             </div>
             <div class="jakh-overview-tools">
               <span class="jakh-company-pill"><i class="oi" data-icon="business" aria-hidden="true"/><t t-out="this.state.data.company"/></span>
@@ -38,9 +39,9 @@
             <span class="jakh-overview-updated"><span t-if="this.state.loading" role="status">Refreshing…</span><t t-else="">Updated <t t-out="this.updatedTime()"/></t></span>
           </div>
           <section class="jakh-overview-kpis" aria-label="Key figures" t-att-aria-busy="this.state.loading ? 'true' : 'false'">
-            <button t-foreach="this.state.data.kpis" t-as="kpi" t-key="kpi.key" type="button" class="jakh-overview-kpi" t-att-data-tone="kpi_index % 4" t-att-class="kpi.key === 'overdue' &amp;&amp; kpi.value &gt; 0 ? 'is-danger' : ''" t-on-click="() => this.openKpi(kpi)">
+            <button t-foreach="this.state.data.kpis" t-as="kpi" t-key="kpi.key" type="button" class="jakh-overview-kpi" t-att-data-tone="kpi_index % 4" t-att-class="this.isDanger(kpi) ? 'is-danger' : ''" t-on-click="() => this.openKpi(kpi)">
               <span class="jakh-overview-kpi-label" t-out="kpi.label"/>
-              <strong t-att-title="this.number(kpi.value)"><bdi t-out="this.number(kpi.value, true)"/><small t-if="kpi.unit" t-out="kpi.unit"/></strong>
+              <strong t-att-title="this.number(kpi.value)"><bdi t-out="this.number(kpi.value, true)"/><small t-if="kpi.unit and kpi.value !== null" t-out="kpi.unit"/></strong>
               <span class="jakh-overview-kpi-link">View contributing records <i class="oi" data-icon="arrow_forward" aria-hidden="true"/></span>
             </button>
           </section>
@@ -61,10 +62,22 @@
               </div>
               <p t-else="" class="jakh-overview-zero">There are records here, with no activity in these measures yet.</p>
             </section>
+            <section t-foreach="this.state.data.sections || []" t-as="section" t-key="section.key" class="jakh-overview-comparison jakh-overview-section">
+              <header><div><p class="jakh-overview-eyebrow" t-out="section.eyebrow"/><h2 t-out="section.title"/></div><div class="jakh-overview-legend"><span><i/><t t-out="section.labels[0]"/></span><span t-if="section.labels[1]"><i class="secondary"/><t t-out="section.labels[1]"/></span></div></header>
+              <div t-if="section.rows.length" class="jakh-comparison-grid">
+                <div t-foreach="section.rows" t-as="row" t-key="row.key" class="jakh-comparison-row" t-att-class="row.danger ? 'is-danger' : ''">
+                  <span class="jakh-comparison-name" t-att-title="row.name" t-out="row.name"/>
+                  <div class="jakh-comparison-bars"><meter min="0" t-att-max="this.sectionMax(section)" t-att-value="Math.abs(row.value)" t-att-aria-label="row.name + ' — ' + section.labels[0]"/><meter t-if="row.secondary !== null and row.secondary !== undefined" class="secondary" min="0" t-att-max="this.sectionMax(section)" t-att-value="Math.abs(row.secondary)" t-att-aria-label="row.name + ' — ' + section.labels[1]"/></div>
+                  <span class="jakh-comparison-value"><bdi t-out="this.number(row.value, true)"/><small t-if="row.secondary !== null and row.secondary !== undefined"><bdi t-out="this.number(row.secondary, true)"/></small></span>
+                  <button type="button" class="jakh-overview-row-open" t-att-aria-label="this.openLabel(row.name)" t-on-click="() => this.openSource(row)"><i class="oi" data-icon="arrow_forward" aria-hidden="true"/></button>
+                </div>
+              </div>
+              <p t-else="" class="jakh-overview-zero">There are records here, with no activity in these measures yet.</p>
+            </section>
             <section class="jakh-overview-detail">
               <header><div><p class="jakh-overview-eyebrow">The detail behind the figures</p><h2>Everything in one place</h2></div><label class="jakh-overview-table-search"><i class="oi" data-icon="search" aria-hidden="true"/><input type="search" class="form-control" aria-label="Find in this overview" placeholder="Find a record…" t-att-value="this.state.query" t-on-input="this.search"/></label></header>
-              <div class="jakh-overview-table-wrap"><table><thead><tr><th t-out="this.state.data.group_label"/><th t-foreach="this.state.data.columns" t-as="column" t-key="column.key" class="jakh-number"><span t-out="column.label"/><small t-if="this.state.data.monetary" t-out="this.state.data.currency"/></th><th><span class="visually-hidden">Open records</span></th></tr></thead>
-                <tbody><tr t-foreach="this.shownRows" t-as="row" t-key="row.key"><th scope="row"><span t-out="row.name"/><small t-if="row.detail" t-out="row.detail"/></th><td t-foreach="this.state.data.columns" t-as="column" t-key="column.key" class="jakh-number"><bdi t-out="this.number(row.values[column.key])"/><small t-if="row.unit" t-out="row.unit"/></td><td><button t-if="['D1', 'D2', 'D5'].includes(this.state.data.code) and this.isProjectRow(row)" type="button" class="btn btn-link" t-on-click="() => this.openProjectOverview(row)">Project overview</button><button type="button" class="jakh-overview-row-open" t-att-aria-label="this.openLabel(row.name)" t-on-click="() => this.openSource(row)"><i class="oi" data-icon="arrow_forward" aria-hidden="true"/></button></td></tr><tr t-if="!this.shownRows.length"><td t-att-colspan="this.state.data.columns.length + 2" class="jakh-overview-no-results">No matching records. Try another name.</td></tr></tbody>
+              <div class="jakh-overview-table-wrap"><table><thead><tr><th t-out="this.state.data.group_label"/><th t-foreach="this.state.data.columns" t-as="column" t-key="column.key" class="jakh-number"><span t-out="column.label"/><small t-if="column.unit or this.state.data.monetary" t-out="column.unit or this.state.data.currency"/></th><th><span class="visually-hidden">Open records</span></th></tr></thead>
+                <tbody><tr t-foreach="this.shownRows" t-as="row" t-key="row.key"><th scope="row"><span t-out="row.name"/><small t-if="row.detail" t-out="row.detail"/></th><td t-foreach="this.state.data.columns" t-as="column" t-key="column.key" class="jakh-number" t-att-class="row.danger_key === column.key ? 'is-danger' : ''"><bdi t-out="this.number(row.values[column.key])"/><small t-if="row.unit" t-out="row.unit"/></td><td><button t-if="['D1', 'D2', 'D5'].includes(this.state.data.code) and this.isProjectRow(row)" type="button" class="btn btn-link" t-on-click="() => this.openProjectOverview(row)">Project overview</button><button type="button" class="jakh-overview-row-open" t-att-aria-label="this.openLabel(row.name)" t-on-click="() => this.openSource(row)"><i class="oi" data-icon="arrow_forward" aria-hidden="true"/></button></td></tr><tr t-if="!this.shownRows.length"><td t-att-colspan="this.state.data.columns.length + 2" class="jakh-overview-no-results">No matching records. Try another name.</td></tr></tbody>
                 <tfoot t-if="this.state.data.code !== 'D4' and !this.state.query"><tr><th>Total</th><td t-foreach="this.state.data.columns" t-as="column" t-key="column.key" class="jakh-number"><bdi t-out="this.number(this.state.data.totals[column.key])"/></td><td/></tr></tfoot>
               </table></div>
               <div t-if="this.pages > 1" class="jakh-overview-pagination"><span>Page <t t-out="this.state.page"/> of <t t-out="this.pages"/></span><button type="button" class="btn btn-outline-secondary" t-att-disabled="this.state.page === 1" t-on-click="() => this.changePage(-1)">Previous</button><button type="button" class="btn btn-outline-secondary" t-att-disabled="this.state.page === this.pages" t-on-click="() => this.changePage(1)">Next</button></div>

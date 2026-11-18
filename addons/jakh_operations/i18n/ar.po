@@ -28387,3 +28387,157 @@ msgstr "المفوتر للعميل"
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Your to-do"
 msgstr "مهامك"
+
+#. module: jakh_operations
+#: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d7
+#: model:ir.actions.client,name:jakh_operations.action_dashboard_d7
+msgid "Procurement"
+msgstr "المشتريات"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_procurement_dashboard
+#: model:jakh.report.catalogue,name:jakh_operations.report_d7
+msgid "Dashboard"
+msgstr "لوحة المعلومات"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d7
+msgid "What is bought, from whom, for which project; what is open, late or above budget"
+msgstr "ما يُشترى ومِن مَن ولأي مشروع، وما هو مفتوح أو متأخر أو فوق الميزانية"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d7
+msgid "Managers and procurement"
+msgstr "المدراء وفريق المشتريات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Ordered, last 12 months"
+msgstr "قيمة الطلبات، آخر 12 شهراً"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Open requests for quotation"
+msgstr "طلبات عروض الأسعار المفتوحة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Open purchase orders"
+msgstr "أوامر الشراء المفتوحة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Late deliveries"
+msgstr "التوريدات المتأخرة"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Requisitions waiting for an order"
+msgstr "طلبات شراء بانتظار أمر شراء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Requisition to order, average days"
+msgstr "من طلب الشراء إلى أمر الشراء، متوسط الأيام"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Delivered on time, last 12 months"
+msgstr "التوريد في الموعد، آخر 12 شهراً"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Projects committed above budget"
+msgstr "مشاريع التزاماتها فوق الميزانية"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "%(amount)s ordered in the last 12 months · Suppliers: %(suppliers)s · Open orders: %(open)s · Late deliveries: %(late)s · Projects committed above budget: %(over)s"
+msgstr "قيمة الطلبات خلال آخر 12 شهراً: %(amount)s · الموردون: %(suppliers)s · أوامر مفتوحة: %(open)s · توريدات متأخرة: %(late)s · مشاريع التزاماتها فوق الميزانية: %(over)s"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "What you buy, from whom and for which project; what is still open, late or above budget."
+msgstr "ما تشتريه ومِن مَن ولأي مشروع، وما لا يزال مفتوحاً أو متأخراً أو فوق الميزانية."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Still open"
+msgstr "لا يزال مفتوحاً"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Orders"
+msgstr "أوامر الشراء"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Last 12 months"
+msgstr "آخر 12 شهراً"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Spend by month"
+msgstr "الإنفاق حسب الشهر"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Ordered (%s)"
+msgstr "قيمة الطلبات (%s)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Material, subcontract and plant"
+msgstr "المواد والمقاولات من الباطن والمعدات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Committed against budget by project"
+msgstr "الالتزامات مقابل الميزانية حسب المشروع"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Committed (%s)"
+msgstr "الملتزم به (%s)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Budget (%s)"
+msgstr "الميزانية (%s)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Purchase figures appear here once your first purchase order is confirmed."
+msgstr "تظهر أرقام المشتريات هنا بعد تأكيد أول أمر شراء."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Suppliers: ordered and still open"
+msgstr "الموردون: قيمة الطلبات وما لا يزال مفتوحاً"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/procurement_dashboard.py:0
+msgid "Purchase orders, receipts and requisitions you can open in the selected company. Late: the planned date has passed and not everything is received. On time: received by the planned date (target %s%%)."
+msgstr "أوامر الشراء والاستلامات وطلبات الشراء التي يمكنك فتحها في الشركة المحددة. متأخر: مضى التاريخ المخطط ولم يُستلم كل شيء. في الموعد: استُلم بحلول التاريخ المخطط (الهدف %s%%)."
