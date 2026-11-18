@@ -11,6 +11,7 @@ const context = vm.createContext({
     onMounted(callback) { mountedCallback = callback; },
     useService(name) { return serviceMap[name]; },
     getModuleEntries: (menu) => menu.entries,
+    JakhProblemNumber: class {}, JakhChart: class {}, JAKH_COLORS: { teal: '#146e65', orange: '#d97706', red: '#b42318', slate: '#64748b' },
     getFirstActionMenu: (entry) => entry.childrenTree?.[0],
     registry: { category: () => ({ add() {} }) },
     user: { context: { uid: 17, lang: 'en_US' } }, _t: (value) => value,

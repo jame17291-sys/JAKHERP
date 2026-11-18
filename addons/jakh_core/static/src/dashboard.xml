@@ -11,7 +11,7 @@
               <button t-foreach="this.periods" t-as="period" t-key="period.key" type="button" class="btn btn-outline-primary" t-att-class="{'active': this.state.period === period.key}" t-att-aria-pressed="this.state.period === period.key ? 'true' : 'false'" t-att-disabled="this.state.loading" t-on-click="() => this.setPeriod(period.key)" t-out="period.label"/>
             </div>
             <button t-if="!this.state.editing" type="button" class="btn btn-outline-primary" t-on-click="() => this.startPersonalise(rc)"><i class="oi me-1" data-icon="tune" aria-hidden="true"/>Personalise</button>
-            <t t-else=""><button type="button" class="btn btn-primary" t-on-click="() => this.savePersonalise(rc)">Save layout</button><button type="button" class="btn btn-outline-primary" t-on-click="() => this.resetPersonalise()">Reset</button><button type="button" class="btn btn-link" t-on-click="() => this.cancelPersonalise()">Cancel</button></t>
+            <t t-else=""><button type="button" class="btn btn-primary" t-on-click="() => this.savePersonalise(rc)">Save layout</button><button type="button" class="btn btn-outline-primary" t-on-click="() => this.resetPersonalise(rc)">Reset</button><button type="button" class="btn btn-link" t-on-click="() => this.cancelPersonalise()">Cancel</button></t>
           </div>
         </div>
         <div class="jakh-role-grid">
@@ -60,13 +60,68 @@
                   </svg>
                   <div class="jakh-chart-labels"><span t-foreach="this.chartGeometry(rc.chart).labels" t-as="label" t-key="label_index" t-out="label"/></div>
                   <p t-if="rc.chart.note" class="text-muted small m-0" t-out="rc.chart.note"/>
-                  <table class="visually-hidden"><caption t-out="rc.chart.label"/><thead><tr><th>Period</th><th t-foreach="rc.chart.series" t-as="series" t-key="series_index" t-out="series.label"/></tr></thead>
-                    <tbody><tr t-foreach="this.chartRows(rc.chart)" t-as="row" t-key="row_index"><th t-out="row.label"/><td t-foreach="row.values" t-as="value" t-key="value_index" t-out="this.formatValue(value, rc.chart.unit, rc.currency)"/></tr></tbody></table>
+                  <div class="visually-hidden"><table><caption t-out="rc.chart.label"/><thead><tr><th>Period</th><th t-foreach="rc.chart.series" t-as="series" t-key="series_index" t-out="series.label"/></tr></thead>
+                    <tbody><tr t-foreach="this.chartRows(rc.chart)" t-as="row" t-key="row_index"><th t-out="row.label"/><td t-foreach="row.values" t-as="value" t-key="value_index" t-out="this.formatValue(value, rc.chart.unit, rc.currency)"/></tr></tbody></table></div>
                 </t>
                 <p t-else="" class="text-muted m-0">No chart for this role yet.</p>
               </div>
+              <section t-elif="section === 'attention'" aria-labelledby="jakh-attention-heading" class="jakh-role-panel jakh-attention-panel">
+                <h3 id="jakh-attention-heading">Needs attention today</h3>
+                <ul class="list-unstyled m-0">
+                  <li t-foreach="rc.attention.items" t-as="item" t-key="item.key"><button type="button" class="jakh-reminder" t-att-class="{'jakh-reminder-empty': !item.count, 'jakh-reminder-alert': item.count}" t-on-click="() => this.openAction(item)"><strong t-out="item.count"/><span t-out="item.label"/></button></li>
+                </ul>
+                <ul t-if="rc.attention.projects.length" class="list-unstyled m-0 jakh-attention-projects" aria-label="Projects at risk">
+                  <li t-foreach="rc.attention.projects" t-as="project" t-key="project.id"><button type="button" class="jakh-attention-project" t-on-click="() => this.openProject(project)"><span t-att-class="this.statusClass(project.status)" t-out="project.status_label"/><strong t-out="project.name"/><small t-foreach="project.reasons" t-as="reason" t-key="reason_index"><i class="oi" data-icon="warning" aria-hidden="true"/> <t t-out="reason"/></small></button></li>
+                </ul>
+              </section>
+              <section t-elif="section === 'health'" aria-labelledby="jakh-health-heading" class="jakh-role-panel">
+                <h3 id="jakh-health-heading">Contract health</h3>
+                <t t-if="rc.health">
+                  <JakhChart spec="this.healthSpec(rc.health)" label="this.sectionLabel('health')" height="170"/>
+                  <ul class="list-unstyled m-0 jakh-health-list">
+                    <li t-foreach="rc.health.rows" t-as="row" t-key="row.key"><button type="button" class="jakh-health-row" t-att-disabled="!row.count" t-on-click="() => this.openAction(row)"><span t-att-class="this.statusClass(row.key)" t-out="row.label"/><strong t-out="row.count"/></button></li>
+                  </ul>
+                </t>
+                <p t-else="" class="text-muted m-0">No project figures are available for your current access.</p>
+              </section>
+              <section t-elif="section === 'outlook'" aria-labelledby="jakh-outlook-heading" class="jakh-role-panel">
+                <h3 id="jakh-outlook-heading">Contract outlook</h3>
+                <t t-if="rc.outlook">
+                  <div class="jakh-mini-tiles">
+                    <button type="button" class="jakh-mini-tile" t-on-click="() => this.action.doAction(rc.outlook.certified_action)"><span>Certified, last 6 months</span><strong t-att-title="this.formatValue(rc.outlook.certified_total, 'currency', rc.currency)"><bdi t-out="this.formatHeadline(rc.outlook.certified_total, 'currency', rc.currency)"/></strong></button>
+                    <button type="button" class="jakh-mini-tile" t-on-click="() => this.action.doAction(rc.outlook.forecast_action)"><span>Approved cash-in forecasts, next 6 months</span><strong t-att-title="this.formatValue(rc.outlook.forecast_total, 'currency', rc.currency)"><bdi t-out="this.formatHeadline(rc.outlook.forecast_total, 'currency', rc.currency)"/></strong></button>
+                  </div>
+                  <JakhChart spec="this.outlookSpec(rc.outlook, rc.currency)" label="this.sectionLabel('outlook')" height="220"/>
+                  <p class="text-muted small m-0">Certified revenue is approved certification to date; the forecast is the approved cash-in forecasts by expected date. No other forecast is made.</p>
+                </t>
+                <p t-else="" class="text-muted m-0">No outlook is available for your current access.</p>
+              </section>
+              <section t-elif="section === 'bids'" aria-labelledby="jakh-bids-heading" class="jakh-role-panel">
+                <h3 id="jakh-bids-heading">Open bids</h3>
+                <t t-if="rc.bids and rc.bids.available">
+                  <div class="jakh-mini-tiles">
+                    <button type="button" class="jakh-mini-tile" t-on-click="() => this.action.doAction(rc.bids.action)"><span>Open bids value</span><strong t-att-title="this.formatValue(rc.bids.total, 'currency', rc.currency)"><bdi t-out="this.formatHeadline(rc.bids.total, 'currency', rc.currency)"/></strong><small><t t-out="rc.bids.count"/> open tenders</small></button>
+                    <div class="jakh-mini-tile"><span>Win rate, last 12 months</span><strong><bdi t-out="this.winRate(rc.bids)"/></strong></div>
+                  </div>
+                  <div class="jakh-table-scroll" tabindex="0" role="region" aria-label="Open bids">
+                    <table class="table table-sm align-middle m-0"><thead><tr><th>Tender</th><th>Client</th><th class="text-end">Value</th><th>Deadline</th></tr></thead>
+                      <tbody><tr t-foreach="rc.bids.rows" t-as="bid" t-key="bid.id"><td><button type="button" class="btn btn-link p-0 text-start" t-on-click="() => this.openAction(bid)" t-out="bid.name"/></td><td t-out="bid.client"/><td class="text-end text-nowrap"><bdi t-out="this.formatHeadline(bid.value, 'currency', rc.currency)"/></td><td class="text-nowrap"><span t-if="bid.overdue" class="jakh-problem-text" title="Past its closing date"><i class="oi" data-icon="warning" aria-hidden="true"/> <bdi dir="ltr" t-out="bid.deadline"/><span class="visually-hidden">Past its closing date</span></span><bdi t-else="" dir="ltr" t-out="bid.deadline or '—'"/></td></tr>
+                        <tr t-if="!rc.bids.rows.length"><td colspan="4" class="text-muted">No open tenders.</td></tr></tbody></table>
+                  </div>
+                </t>
+                <p t-else="" class="text-muted m-0">Tenders are not available for your current access.</p>
+              </section>
+              <section t-elif="section === 'pipeline'" aria-labelledby="jakh-pipeline-heading" class="jakh-role-panel">
+                <h3 id="jakh-pipeline-heading">Bid pipeline by stage</h3>
+                <t t-if="rc.pipeline and rc.pipeline.rows.length">
+                  <JakhChart spec="this.pipelineSpec(rc.pipeline, rc.currency)" label="this.sectionLabel('pipeline')" height="200"/>
+                  <ul class="list-unstyled m-0 jakh-health-list"><li t-foreach="rc.pipeline.rows" t-as="row" t-key="row_index"><button type="button" class="jakh-health-row" t-on-click="() => this.openAction(row)"><span t-out="row.label"/><bdi t-out="this.formatHeadline(row.total, 'currency', rc.currency)"/></button></li></ul>
+                </t>
+                <p t-elif="rc.pipeline and rc.pipeline.available" class="text-muted m-0">No open tenders in your pipeline.</p>
+                <p t-else="" class="text-muted m-0">Tenders are not available for your current access.</p>
+              </section>
               <section t-elif="section === 'reminders'" aria-labelledby="jakh-reminders-heading" class="jakh-role-panel">
-                <h3 id="jakh-reminders-heading">Reminders</h3>
+                <h3 id="jakh-reminders-heading"><t t-if="rc.attention !== undefined">Your to-do</t><t t-else="">Reminders</t></h3>
                 <ul class="list-unstyled m-0">
                   <li t-foreach="rc.reminders" t-as="reminder" t-key="reminder.label"><button class="jakh-reminder" t-att-class="{'jakh-reminder-empty': !reminder.count}" t-on-click="() => this.openCard(reminder)"><strong t-out="reminder.count"/><span t-out="reminder.label"/></button></li>
                 </ul>
@@ -95,14 +150,21 @@
           <div class="jakh-kpi-grid"><button t-foreach="company.cards" t-as="card" t-key="card.label" class="jakh-kpi" t-on-click="() => this.openCard(card)"><strong t-att-title="this.formatAmount(card.amount, company.currency)"><bdi t-out="this.formatHeadline(card.amount, 'currency', company.currency)"/></strong><span t-out="card.label"/><small>Open contributing records</small></button></div>
           <div class="jakh-project-control-table" tabindex="0" role="region" aria-label="Project performance table">
             <table class="table align-middle"><thead><tr><th>Project</th><th>Revised budget</th><th>Forecast final cost</th><th>Forecast margin</th><th>Physical progress</th><th>Certified financial progress</th><th>CPI</th><th>SPI</th><th/></tr></thead>
-              <tbody><tr t-if="!company.projects.length"><td colspan="9" class="text-muted">No active projects match your current access.</td></tr><tr t-foreach="company.projects" t-as="project" t-key="project.id"><th scope="row" t-out="project.name"/><td><bdi t-out="this.formatAmount(project.revised_budget, company.currency)"/></td><td><bdi t-out="this.formatAmount(project.forecast_final_cost, company.currency)"/></td><td><bdi t-out="this.formatAmount(project.forecast_margin, company.currency)"/></td><td><bdi t-out="this.formatIndex(project.physical_percent, true)"/></td><td><bdi t-out="this.formatIndex(project.financial_percent, true)"/></td><td><bdi t-out="this.formatIndex(project.cost_performance_index)"/></td><td><bdi t-out="this.formatIndex(project.schedule_performance_index)"/></td><td><button class="btn btn-link" t-on-click="() => this.openConstruction(project, company)">Open control report</button></td></tr></tbody>
+              <tbody><tr t-if="!company.projects.length"><td colspan="9" class="text-muted">No active projects match your current access.</td></tr><tr t-foreach="company.projects" t-as="project" t-key="project.id"><th scope="row" t-out="project.name"/><td><bdi t-out="this.formatAmount(project.revised_budget, company.currency)"/></td>
+                <td><JakhProblemNumber text="this.formatAmount(project.forecast_final_cost, company.currency)" problem="this.projectProblem(project, 'forecast_final_cost')" onOpen="(problem) => this.openProblem(project, company, problem)"/></td>
+                <td><JakhProblemNumber text="this.formatAmount(project.forecast_margin, company.currency)" problem="this.projectProblem(project, 'forecast_margin')" onOpen="(problem) => this.openProblem(project, company, problem)"/></td>
+                <td><JakhProblemNumber text="this.formatIndex(project.physical_percent, true)" muted="project.physical_percent === null"/></td>
+                <td><JakhProblemNumber text="this.formatIndex(project.financial_percent, true)" muted="project.financial_percent === null" problem="this.projectProblem(project, 'financial_percent')" onOpen="(problem) => this.openProblem(project, company, problem)"/></td>
+                <td><JakhProblemNumber text="this.formatIndex(project.cost_performance_index)" muted="project.cost_performance_index === null" problem="this.projectProblem(project, 'cost_performance_index')" onOpen="(problem) => this.openProblem(project, company, problem)"/></td>
+                <td><JakhProblemNumber text="this.formatIndex(project.schedule_performance_index)" muted="project.schedule_performance_index === null" problem="this.projectProblem(project, 'schedule_performance_index')" onOpen="(problem) => this.openProblem(project, company, problem)"/></td><td><button class="btn btn-link" t-on-click="() => this.openConstruction(project, company)">Open control report</button></td></tr></tbody>
             </table>
           </div>
           <div class="d-flex align-items-center justify-content-between gap-2 flex-wrap" role="group" aria-label="Project pages">
             <small role="status"><bdi><span t-out="company.range_start"/>–<span t-out="company.range_end"/> / <span t-out="company.project_count"/></bdi> · <span>Totals include all permitted active projects.</span></small>
             <div class="d-flex gap-2"><button class="btn btn-outline-primary" t-att-disabled="this.state.loading or !company.has_previous" t-on-click="() => this.pageProjects(company, -1)">Previous projects</button><button class="btn btn-outline-primary" t-att-disabled="this.state.loading or !company.has_next" t-on-click="() => this.pageProjects(company, 1)">Next projects</button></div>
           </div>
-          <p class="text-muted">Physical progress is weighted by original WBS budget; missing approved progress is Undefined. Financial progress is certified gross divided by revised contract value. CPI/SPI use earned value, not billing. Each company and currency remains separate.</p>
+          <p class="text-muted">Physical progress is weighted by original WBS budget; a project without approved progress on every funded WBS line shows Not enough data. Financial progress is certified gross divided by revised contract value. CPI/SPI use earned value, not billing. Each company and currency remains separate.</p>
+          <p class="text-muted"><i class="oi jakh-problem-text" data-icon="warning" aria-hidden="true"/> A red figure is a problem: forecast above the revised budget, posted cost above the forecast, a forecast loss, CPI or SPI below 1, or certified progress more than 10 points behind physical progress. Select it to open what explains it. Not enough data is never red.</p>
         </section>
         <section aria-labelledby="jakh-overview-heading">
           <div class="jakh-section-heading"><h2 id="jakh-overview-heading">Business &amp; project overview</h2><p>Open a count to see the records behind it.</p></div>

@@ -1,0 +1,64 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_operations.ProjectOverviewRenderer">
+    <div class="jakh-project-overview">
+      <JakhProjectOverviewStrip domain="this.props.list.domain"/>
+      <t t-call="web.KanbanRenderer"/>
+    </div>
+  </t>
+
+  <t t-name="jakh_operations.ProjectOverviewStrip">
+    <section class="jakh-overview-strip" aria-label="Projects summary">
+      <p t-if="this.state.loading and !this.state.data" class="jakh-figure-muted m-0" role="status">Adding up your projects…</p>
+      <p t-elif="this.state.error" class="m-0" role="alert">The project totals could not be loaded.</p>
+      <t t-elif="this.state.data">
+        <t t-set="data" t-value="this.state.data"/>
+        <p t-if="!data.figures" class="jakh-figure-muted m-0">Totals and red problem figures need Financial Data access and a project report role.</p>
+        <div t-foreach="data.currencies" t-as="group" t-key="group.currency" class="jakh-overview-tiles">
+          <button t-foreach="group.tiles" t-as="tile" t-key="tile.key" type="button" class="jakh-overview-tile" t-att-class="{'jakh-overview-tile-problem': tile.problem}" t-att-aria-label="tile.problem ? this.tileProblem(tile).reason : tile.label + ': ' + this.tileText(tile, group.currency)" t-att-title="tile.problem ? this.tileProblem(tile).reason : ''" t-on-click="() => this.open(tile)">
+            <span t-out="tile.label"/>
+            <strong><i t-if="tile.problem" class="oi" data-icon="warning" aria-hidden="true"/><bdi t-out="this.tileText(tile, group.currency)"/></strong>
+            <small t-if="tile.key === 'contract_value'"><t t-out="group.projects"/> projects · <t t-out="group.currency"/></small>
+          </button>
+        </div>
+        <p t-if="data.limited" class="jakh-figure-muted small m-0">Totals cover the first 500 projects of this search.</p>
+      </t>
+    </section>
+  </t>
+
+  <t t-name="jakh_operations.ProjectOverviewCard">
+    <t t-set="card" t-value="this.card"/>
+    <article class="jakh-overview-card" t-att-aria-label="this.name">
+      <header class="jakh-overview-card-head">
+        <div class="jakh-overview-title">
+          <h3 t-out="this.name"/>
+          <p><span t-if="card.client" t-out="card.client"/><span t-else="" class="jakh-figure-muted">No client</span><t t-if="card.hidden_kind"> · <span class="jakh-figure-muted" t-out="this.hiddenLabel"/></t></p>
+        </div>
+        <span t-if="card.health" t-att-class="'jakh-status jakh-status-' + card.health.status" t-out="card.health.status_label"/>
+      </header>
+      <p class="jakh-overview-manager"><i class="oi" data-icon="person" aria-hidden="true"/> <span class="visually-hidden">Project manager:</span> <span t-if="card.manager" t-out="card.manager"/><span t-else="" class="jakh-figure-muted">No project manager</span></p>
+      <t t-if="card.figures">
+        <dl class="jakh-overview-figures">
+          <div><dt>Revised contract value</dt><dd><JakhProblemNumber text="this.money(card.contract_value)" muted="!card.contract_value"/></dd></div>
+          <div><dt>Forecast final cost</dt><dd><JakhProblemNumber text="this.money(card.forecast_final_cost)" problem="this.problem('forecast_final_cost')" onOpen="(problem) => this.openProblem(problem)"/></dd></div>
+          <div><dt>Forecast margin</dt><dd><JakhProblemNumber text="this.money(card.forecast_margin)" problem="this.problem('forecast_margin')" onOpen="(problem) => this.openProblem(problem)"/></dd></div>
+        </dl>
+        <div class="jakh-overview-bars">
+          <div t-foreach="this.bars" t-as="bar" t-key="bar.key" class="jakh-overview-bar">
+            <span class="jakh-overview-bar-label" t-out="bar.label"/>
+            <span class="jakh-overview-bar-track" aria-hidden="true"><span class="jakh-overview-bar-fill" t-att-class="{'jakh-overview-bar-problem': bar.problem}" t-att-style="'width: ' + this.width(bar.value) + '%'"/></span>
+            <span class="jakh-overview-bar-value"><JakhProblemNumber text="this.percent(bar.value)" muted="bar.value === null" problem="bar.problem" onOpen="(problem) => this.openProblem(problem)"/></span>
+          </div>
+        </div>
+        <dl class="jakh-overview-indices">
+          <div><dt>CPI</dt><dd><JakhProblemNumber text="this.index(card.cost_performance_index)" muted="card.cost_performance_index === null" problem="this.problem('cost_performance_index')" onOpen="(problem) => this.openProblem(problem)"/></dd></div>
+          <div><dt>SPI</dt><dd><JakhProblemNumber text="this.index(card.schedule_performance_index)" muted="card.schedule_performance_index === null" problem="this.problem('schedule_performance_index')" onOpen="(problem) => this.openProblem(problem)"/></dd></div>
+        </dl>
+      </t>
+      <p t-else="" class="jakh-figure-muted small m-0">Figures need Financial Data access, a project report role and this project's company selected.</p>
+      <footer class="jakh-overview-card-foot">
+        <button t-if="card.exceptions !== null and card.exceptions !== undefined" type="button" class="oe_kanban_action jakh-overview-count" t-on-click="(ev) => this.openExceptions(ev)"><strong t-out="card.exceptions"/> open exceptions</button>
+        <button t-if="card.actions !== null and card.actions !== undefined" type="button" class="oe_kanban_action jakh-overview-count" t-on-click="(ev) => this.openActions(ev)"><strong t-out="card.actions"/> open quality and HSE actions</button>
+      </footer>
+    </article>
+  </t>
+</templates>

@@ -1,0 +1,45 @@
+<odoo>
+  <!-- R44 (18 November 2026): My Work > Projects as a projects overview. The menu and its window action
+       (jakh_core.action_projects) are kept, because the release compares every user's menu actions exactly; the
+       action gets this kanban (the list and form stay native), a default "Delivery projects" filter and the search
+       filter that shows templates, internal and demonstration-only projects again. -->
+  <record id="project_overview_kanban" model="ir.ui.view">
+    <field name="name">project.project.jakh.overview.kanban</field>
+    <field name="model">project.project</field>
+    <field name="priority">90</field>
+    <field name="arch" type="xml">
+      <kanban js_class="jakh_project_overview_kanban" action="action_jakh_open_overview_page" type="object" sample="0">
+        <field name="display_name"/>
+        <field name="jakh_overview_card"/>
+        <templates>
+          <t t-name="card" class="p-0 border-0">
+            <widget name="jakh_project_overview_card"/>
+          </t>
+        </templates>
+      </kanban>
+    </field>
+  </record>
+
+  <record id="project_overview_search" model="ir.ui.view">
+    <field name="name">project.project.jakh.overview.search</field>
+    <field name="model">project.project</field>
+    <field name="inherit_id" ref="project.view_project_project_filter"/>
+    <field name="arch" type="xml">
+      <xpath expr="//filter[@name='own_projects']" position="before">
+        <filter string="Delivery projects" name="jakh_delivery" domain="[('jakh_overview_hidden', '=', False)]"/>
+        <filter string="Templates, internal and demonstration-only" name="jakh_not_delivery" domain="[('jakh_overview_hidden', '=', True)]"/>
+        <separator/>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="jakh_core.action_projects" model="ir.actions.act_window">
+    <field name="context">{'search_default_jakh_delivery': 1}</field>
+  </record>
+  <record id="action_projects_overview_kanban" model="ir.actions.act_window.view">
+    <field name="sequence">1</field>
+    <field name="view_mode">kanban</field>
+    <field name="view_id" ref="project_overview_kanban"/>
+    <field name="act_window_id" ref="jakh_core.action_projects"/>
+  </record>
+</odoo>

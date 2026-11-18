@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reviewed_on": "2026-11-14",
+  "reviewed_on": "2026-11-18",
   "articles": [
     {
       "key": "workspace",
@@ -1676,13 +1676,15 @@
           "A generated report can faithfully preserve older data. Refresh the underlying summary and generate a new snapshot; never rewrite an approved historical pack to make it appear current.",
           "An empty personal inbox can be correct when the user is not a designated recipient. A broad owner snapshot is not copied to everyone.",
           "Saved spreadsheet/dashboard changes alter presentation, not the underlying ledger. Public sharing requires explicit configured authorization.",
-          "An export respects its source scope; a chart or PDF does not certify tax, regulatory or financial acceptance."
+          "An export respects its source scope; a chart or PDF does not certify tax, regulatory or financial acceptance.",
+          "A red number is a rule on figures, not a decision. Open it, review the CVR lines, forecasts or certificates behind it, and follow the normal approvals; the status chip (On track, At risk, Over budget, Not enough data) uses the same rules."
         ],
         "ar": [
           "قد يحفظ التقرير بيانات أقدم بدقة. حدّث الملخص وأنشئ لقطة جديدة ولا تغيّر حزمة تاريخية معتمدة لتبدو حديثة.",
           "قد يصح فراغ صندوق المستخدم غير المحدد كمستلم؛ ولا تُنسخ صلاحيات المالك للجميع.",
           "يغيّر حفظ اللوحات العرض لا سجل التكاليف، ويتطلب النشر العام ترخيصاً صريحاً.",
-          "يتبع التصدير نطاق المصدر ولا يشكل اعتماداً ضريبياً أو تنظيمياً أو مالياً."
+          "يتبع التصدير نطاق المصدر ولا يشكل اعتماداً ضريبياً أو تنظيمياً أو مالياً.",
+          "الرقم الأحمر قاعدة على الأرقام وليس قراراً. افتحه وراجع بنود التقرير أو التوقعات أو المستخلصات التي خلفه، واتبع الاعتمادات المعتادة؛ وتستخدم شارة الحالة (ضمن المسار، معرّض للخطر، متجاوز للميزانية، البيانات غير كافية) القواعد نفسها."
         ]
       },
       "terms": {
@@ -1691,14 +1693,16 @@
           "Forecast margin = current contractual value minus forecast final cost under that report’s basis.",
           "Cost-to-cost completion uses eligible actual cost and forecast final cost; inspect the report’s denominator and cap.",
           "WIP, certified revenue, posted billing and collected cash are different measures.",
-          "Approved month-end packs preserve the approved month, even if later facts are recorded with earlier dates."
+          "Approved month-end packs preserve the approved month, even if later facts are recorded with earlier dates.",
+          "Red figures (R44): on the My Work dashboard, the Projects cards, the project page, the CVR rows and Portfolio health a number is red only when one shared rule holds, and selecting it opens what explains it. Forecast final cost above a positive revised budget opens the CVR lines over budget; posted cost above the forecast final cost opens the lines where that holds; a forecast margin below 0 opens the CVR; CPI below 1 (also 0 when costs are posted but no value is earned) and SPI below 1 open the CVR lines below 1; certified financial progress more than 10 percentage points behind physical progress opens the project's payment certificates (the product had no such threshold before; 10 points is the R44 value). The project name stays normal and Not enough data is never red."
         ],
         "ar": [
           "يقطع تاريخ البيانات الحقائق، ويحدد وقت الإنشاء موعد صنع اللقطة.",
           "هامش التوقع = قيمة العقد الحالية ناقص تكلفة الإكمال وفق أساس التقرير.",
           "يستخدم الإنجاز بالتكلفة الفعلية والتكلفة النهائية المؤهلتين؛ افحص المقام والحد الأعلى.",
           "تختلف الأعمال تحت التنفيذ والقيمة المعتمدة والمفوتر والمحصّل.",
-          "تحفظ الحزمة المعتمدة الشهر كما اعتُمد حتى عند تسجيل حقائق مؤرخة سابقاً لاحقاً."
+          "تحفظ الحزمة المعتمدة الشهر كما اعتُمد حتى عند تسجيل حقائق مؤرخة سابقاً لاحقاً.",
+          "الأرقام الحمراء (R44): في لوحة «عملي» وبطاقات المشاريع وصفحة المشروع وصفوف تقرير التكلفة والقيمة (CVR) وسلامة المحفظة لا يظهر الرقم بالأحمر إلا عند تحقق قاعدة مشتركة واحدة، ويفتح اختياره ما يفسّره. التكلفة النهائية المتوقعة الأعلى من ميزانية معدلة موجبة تفتح بنود التقرير المتجاوزة للميزانية؛ والتكلفة المرحّلة الأعلى من التكلفة النهائية المتوقعة تفتح البنود التي يتحقق فيها ذلك؛ والهامش المتوقع الأقل من صفر يفتح التقرير؛ ومؤشر أداء التكلفة الأقل من 1 (ومنه 0 عند ترحيل تكاليف دون قيمة مكتسبة) ومؤشر أداء الجدول الزمني الأقل من 1 يفتحان بنود التقرير الأقل من 1؛ وتأخر الإنجاز المالي المعتمد عن الإنجاز الفعلي بأكثر من 10 نقاط مئوية يفتح مستخلصات الدفع للمشروع (لم يكن في النظام حدّ لذلك من قبل، و10 نقاط هي قيمة الإصدار R44). يبقى اسم المشروع بلونه العادي، ولا تظهر «البيانات غير كافية» بالأحمر أبداً."
         ]
       }
     },
@@ -2449,7 +2453,9 @@
           "Choose Prepare application for an active contract. JAKH reopens an accessible draft if one exists; otherwise it opens the native application form with that contract selected. Saving, measuring, approving and invoicing still use the original controls.",
           "Use Understand your figures to explain the difference from revised-budget margin, certification versus gross billing, or changes from the latest approved detailed month-end snapshot. These answers are deterministic calculations, not generated forecasts.",
           "Review each WBS forecast basis. Revised budget fallback is labelled explicitly; approved forecasts older than 30 days are marked for review. An old forecast is not automatically invalidated or replaced.",
-          "Open WIP and month-end evidence to inspect the approved reporting basis. The latest approved WIP period may differ from the current-day CVR. The existing AI review button reviews the saved project only after the normal consent and provider-readiness checks."
+          "Open WIP and month-end evidence to inspect the approved reporting basis. The latest approved WIP period may differ from the current-day CVR. The existing AI review button reviews the saved project only after the normal consent and provider-readiness checks.",
+          "My Work › Projects shows one card per delivery project: client, project manager, revised contract value, forecast final cost and margin, physical, certified and billed progress bars, CPI, SPI, open exceptions and actions, and a status chip. The strip above totals contract value, committed cost, billing, retention and projects at risk for the current search, each opening its records. Templates, internal and DEMO ONLY projects are hidden by the default Delivery projects filter; remove it or choose Templates, internal and demonstration-only to see them. The list view stays available.",
+          "Select a card to open the project page: a status headline written by fixed rules from the project's own figures (never by AI), contract tiles, earned value and billing with progress bars, progress billing per BOQ line, costs by cost type (they add up to the CVR's actual cost), your to-do on the project, quick links and the WIP table by WBS. Red numbers there open their explanation as on the dashboard."
         ],
         "ar": [
           "افتح المشروع واختر نظرة عامة على المشروع، أو استخدم الرابط بجوار المشروع في لوحات الإنشاءات. اختر الشركة الصحيحة أولاً؛ يلزم حق البيانات المالية ودور تقارير مسموح.",
@@ -2459,7 +2465,9 @@
           "اختر إعداد طلب دفعة لعقد نشط. يُفتح طلب مسودة متاح إن وجد، وإلا يُفتح النموذج الأصلي مع تحديد العقد. يبقى الحفظ والقياس والاعتماد والفوترة ضمن الضوابط الأصلية.",
           "استخدم افهم أرقامك لتفسير الفرق عن هامش الميزانية المعدّلة، أو التصديق مقابل إجمالي الفوترة، أو التغيّر عن أحدث نهاية شهر معتمدة مفصّلة. هذه حسابات محددة وليست توقعات مولّدة.",
           "راجع أساس توقع كل بند عمل. يُذكر استخدام الميزانية بديلاً بوضوح، وتُعلّم التوقعات المعتمدة الأقدم من 30 يوماً للمراجعة دون إبطالها أو استبدالها تلقائياً.",
-          "افتح أدلة الأعمال تحت التنفيذ ونهاية الشهر لفحص الأساس المعتمد؛ قد تختلف فترته عن تقرير اليوم. يراجع زر الذكاء الاصطناعي الموجود سجل المشروع المحفوظ فقط بعد الموافقة المعتادة والتحقق من جاهزية المزود."
+          "افتح أدلة الأعمال تحت التنفيذ ونهاية الشهر لفحص الأساس المعتمد؛ قد تختلف فترته عن تقرير اليوم. يراجع زر الذكاء الاصطناعي الموجود سجل المشروع المحفوظ فقط بعد الموافقة المعتادة والتحقق من جاهزية المزود.",
+          "تعرض «عملي › المشاريع» بطاقة لكل مشروع تنفيذ: العميل ومدير المشروع وقيمة العقد المعدّلة والتكلفة النهائية المتوقعة والهامش، وأشرطة الإنجاز الفعلي والمعتمد والمفوتر، ومؤشري أداء التكلفة والجدول الزمني، والاستثناءات والإجراءات المفتوحة، وشارة الحالة. ويجمع الشريط العلوي قيمة العقود والتكلفة الملتزم بها والفوترة والمحتجزات والمشاريع المعرّضة للخطر للبحث الحالي، ويفتح كل إجمالي سجلاته. تُخفى القوالب والمشاريع الداخلية ومشاريع «DEMO ONLY» بالمرشح الافتراضي «مشاريع التنفيذ»؛ أزله أو اختر «القوالب والمشاريع الداخلية والتجريبية فقط» لعرضها. وتبقى طريقة عرض القائمة متاحة.",
+          "اختر بطاقة لفتح صفحة المشروع: عنوان حالة تكتبه قواعد ثابتة من أرقام المشروع نفسه (وليس الذكاء الاصطناعي)، ومربعات العقد، والقيمة المكتسبة والفوترة مع أشرطة التقدم، والفوترة المرحلية لكل بند في جدول الكميات، والتكاليف حسب نوع التكلفة (يساوي مجموعها التكلفة الفعلية في تقرير التكلفة والقيمة)، ومهامك في المشروع، والروابط السريعة، وجدول الأعمال تحت التنفيذ حسب هيكل تقسيم العمل. وتفتح الأرقام الحمراء فيها تفسيرها كما في اللوحة."
         ]
       },
       "checks": {
@@ -2481,13 +2489,15 @@
           "Budget fallback: revised WBS budget used where there is no approved forecast; it is not a new forecast approval.",
           "Margin comparison: revenue less forecast cost compared against the stated baseline, with its date shown.",
           "Billing journey: linked queues and native forms, not an automatic posting pipeline.",
-          "Source date: the cutoff or approved period used for a figure; generation time alone does not make its evidence current."
+          "Source date: the cutoff or approved period used for a figure; generation time alone does not make its evidence current.",
+          "Project status chip: Over budget when the forecast exceeds the revised budget; At risk when any other red rule holds; On track when a budget and earned value exist and no rule holds; Not enough data otherwise."
         ],
         "ar": [
           "بديل الميزانية: استخدام ميزانية البند المعدّلة عند غياب توقع معتمد؛ ولا يمثل اعتماد توقع جديد.",
           "مقارنة الهامش: الإيراد ناقص التكلفة المتوقعة مقارنة بالأساس المحدد مع بيان تاريخه.",
           "مسار الفوترة: قوائم مترابطة ونماذج أصلية، وليس سلسلة ترحيل تلقائية.",
-          "تاريخ المصدر: تاريخ القطع أو الفترة المعتمدة المستخدمة للرقم؛ ولا يكفي وقت التوليد وحده لإثبات حداثة الأدلة."
+          "تاريخ المصدر: تاريخ القطع أو الفترة المعتمدة المستخدمة للرقم؛ ولا يكفي وقت التوليد وحده لإثبات حداثة الأدلة.",
+          "شارة حالة المشروع: «متجاوز للميزانية» عندما تتجاوز التكلفة المتوقعة الميزانية المعدلة؛ و«معرّض للخطر» عند تحقق أي قاعدة حمراء أخرى؛ و«ضمن المسار» عند وجود ميزانية وقيمة مكتسبة دون تحقق أي قاعدة؛ و«البيانات غير كافية» في غير ذلك."
         ]
       }
     },

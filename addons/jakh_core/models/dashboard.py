@@ -23,7 +23,8 @@ ROLE_FAMILIES = {
 # Period to date (month, quarter, year), or the last twelve months to today compared with the twelve before
 # (18 November 2026: a demonstration database's history is fixed, so its month to date reads 0).
 PERIODS = ('month', 'quarter', 'year', 'twelve_months')
-SECTIONS = ('kpis', 'gauges', 'chart', 'reminders', 'reports')
+# R44: the project manager's and director's dashboards add attention, health, outlook, bids and pipeline.
+SECTIONS = ('kpis', 'gauges', 'chart', 'reminders', 'reports', 'attention', 'health', 'outlook', 'bids', 'pipeline')
 LAYOUT_LIMIT = 80
 
 

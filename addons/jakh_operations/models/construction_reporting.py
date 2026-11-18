@@ -19,6 +19,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from odoo.tools.misc import format_date, formatLang
 
+from . import project_health
 from .procurement import REPORT_READ_ROLES, form_action, lock_records, require_role
 from .reporting_workflow import REPORT_ROLES, OriginalDelivery, _totals
 
@@ -430,9 +431,12 @@ class ConstructionControl(models.AbstractModel):
             summaries = self._summaries(self._scope_many(projects), as_of)
             for project in projects:
                 summary = summaries[project.id]
+                # R44: which of these numbers are problems, why and where to look (project_health.py, shared).
                 overview.append({'id': project.id, 'name': project.display_name,
                                  **{key: summary[key] for key in ('revised_budget', 'forecast_final_cost', 'forecast_margin',
-                                                                 'physical_percent', 'financial_percent', 'cost_performance_index', 'schedule_performance_index')}})
+                                                                 'physical_percent', 'financial_percent', 'cost_performance_index', 'schedule_performance_index',
+                                                                 'revised_revenue', 'actual_cost')},
+                                 'health': project_health.describe(self.env, summary, company.currency_id)})
             # Totals cover the entire permitted active portfolio, not just the
             # visible page. Native grouped queries retain record/field rules
             # and avoid materializing every historical fact in Python.

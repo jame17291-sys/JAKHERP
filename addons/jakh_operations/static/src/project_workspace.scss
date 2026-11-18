@@ -132,3 +132,61 @@ body.o_web_client.jakh-sidebar-enabled {
     .jakh-portfolio-cards .o_kanban_record { padding: 16px !important; }
     .jakh-portfolio-cards .jakh-portfolio-metrics { gap: 8px 16px; margin-block: 12px; }
 }
+
+// R44 project page (18 November 2026): white rounded cards on the soft background, deep teal bars, red only for
+// problems (a red number carries a warning icon and opens its explanation). Three columns, two, then one on phones.
+.jakh-page-grid {
+    display: grid; gap: 18px; margin-bottom: 24px; align-items: start;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
+    grid-template-areas: "todo status costs" "lines billing costs" "lines billing links" "wip wip wip";
+}
+.jakh-page-status { grid-area: status; } .jakh-page-todo { grid-area: todo; } .jakh-page-costs { grid-area: costs; }
+.jakh-page-billing { grid-area: billing; } .jakh-page-lines { grid-area: lines; } .jakh-page-links { grid-area: links; } .jakh-page-wip { grid-area: wip; }
+.jakh-page-card {
+    background: white; border: 1px solid var(--jakh-line); border-radius: 18px; padding: clamp(16px, 2cqi, 24px); min-width: 0;
+    box-shadow: 0 3px 12px #183e4208;
+    h2 { font-size: 17px; }
+}
+.jakh-page-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; h2 { margin: 0; } }
+.jakh-page-headline { font-size: clamp(18px, 2.2cqi, 23px); line-height: 1.4; font-weight: 600; margin: 12px 0 8px; overflow-wrap: anywhere; }
+.jakh-page-note { display: block; color: var(--jakh-muted); font-size: 12px; margin-top: 6px; }
+.jakh-page-reasons { display: grid; gap: 6px; margin: 4px 0 8px; }
+.jakh-page-reason {
+    display: flex; gap: 8px; align-items: center; width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid #f0d5d2;
+    background: #fffafa; color: #9f2531; font-weight: 600; text-align: start;
+    &:hover { border-color: #b42318; } &:focus-visible { outline: 3px solid #b42318; outline-offset: 2px; }
+}
+.jakh-page-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 130px)"}, 1fr)); gap: 10px; margin-top: 14px; }
+.jakh-page-tile {
+    display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; background: #f6f9f8; border: 1px solid #e6eeeb; min-width: 0;
+    span { font-size: 12px; font-weight: 600; color: var(--jakh-muted); } strong { font-size: clamp(16px, 4.5cqi, 19px); font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+}
+.jakh-page-bars { display: grid; gap: 10px; margin-top: 16px; }
+.jakh-page-bar { display: grid; grid-template-columns: minmax(80px, 34%) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13px; }
+.jakh-page-bar-label { color: #33505a; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jakh-page-bar-track { position: relative; height: 12px; border-radius: 999px; background: #e6ecea; overflow: hidden; }
+.jakh-page-bar-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 999px; background: #146e65; }
+.jakh-page-bar-problem { background: #b42318; }
+.jakh-page-bar-value { min-width: 58px; text-align: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+.jakh-page-line .jakh-page-bar-label { font-weight: 500; }
+.jakh-page-list { display: grid; gap: 4px; }
+.jakh-page-todo-item {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; width: 100%; text-align: start; padding: 10px 0;
+    border: 0; border-bottom: 1px solid #eef2f1; background: none; color: inherit;
+    strong { grid-row: span 2; font-size: 22px; color: #146e65; border-inline-start: 3px solid #d97706; padding-inline-start: 10px; }
+    small { grid-column: 2; } &:hover span { text-decoration: underline; }
+}
+.jakh-page-total { display: flex; flex-direction: column; margin: 0; strong { font-size: 22px; font-variant-numeric: tabular-nums; } span { font-size: 12px; color: var(--jakh-muted); } }
+.jakh-page-table { width: 100%; font-size: 13px; th, td { padding: 6px 0; border-bottom: 1px solid #eef2f1; } tfoot th { border-bottom: 0; } }
+.jakh-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 8px; }
+.jakh-page-wip .jakh-project-table table { min-width: 760px; }
+.jakh-page-wip tfoot th { font-weight: 700; background: #f7faf8; }
+.jakh-project-card-loss .jakh-problem-number, .jakh-project-card-featured .jakh-problem-number { color: inherit; }
+@container (max-width: 1100px) {
+    .jakh-page-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas: "status status" "todo costs" "billing billing" "lines links" "wip wip"; }
+}
+@container (max-width: 680px) {
+    .jakh-page-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "status" "todo" "billing" "costs" "lines" "links" "wip"; }
+    .jakh-page-bar { grid-template-columns: minmax(70px, 30%) minmax(0, 1fr) auto; }
+}

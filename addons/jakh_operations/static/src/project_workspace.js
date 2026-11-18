@@ -5,11 +5,54 @@ import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { localization } from "@web/core/l10n/localization";
 import { _t } from "@web/core/l10n/translation";
+import { JakhProblemNumber } from "@jakh_core/problem_number";
+import { JAKH_COLORS, JakhChart } from "@jakh_core/chart";
+
+const COST_TYPE_COLORS = { labour: JAKH_COLORS.teal, material: JAKH_COLORS.orange, subcontract: "#2f8f83", equipment: "#334155",
+    preliminaries: "#9cb7b1", overhead: "#b98a4a", other: "#94a3b8", unallocated: "#cbd5e1" };
+const BILLING_LINES_SHOWN = 8;
+
+/** Compact money for headlines (AED 1.13M), exact below a million. */
+export function compactMoney(value, currency) {
+    const compact = Math.abs(value) >= 1000000;
+    return new Intl.NumberFormat((localization.code || "en_US").replace("_", "-"), {
+        style: "currency", currency, minimumFractionDigits: 0, maximumFractionDigits: compact ? 2 : 0,
+        ...(compact ? { notation: "compact" } : {}),
+    }).format(value);
+}
+
+/**
+ * The project status headline (R44): one sentence from the project's own figures by fixed rules (cost against the
+ * revised budget, schedule from SPI). It is never written by an AI and never states more than the figures.
+ */
+export function projectHeadline(headline, currency) {
+    const values = { project: headline.project, amount: headline.overrun === null || headline.overrun === undefined ? "" : compactMoney(headline.overrun, currency),
+        spi: headline.spi === null || headline.spi === undefined ? "" : new Intl.NumberFormat((localization.code || "en_US").replace("_", "-"), { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(headline.spi) };
+    const sentences = {
+        over: {
+            behind: _t("%(project)s is %(amount)s over budget and behind schedule (SPI %(spi)s).", values),
+            on_track: _t("%(project)s is %(amount)s over budget; the schedule is on track (SPI %(spi)s).", values),
+            unknown: _t("%(project)s is %(amount)s over budget; there is not enough progress data to judge the schedule.", values),
+        },
+        within: {
+            behind: _t("%(project)s is within its revised budget but behind schedule (SPI %(spi)s).", values),
+            on_track: _t("%(project)s is within its revised budget and on schedule (SPI %(spi)s).", values),
+            unknown: _t("%(project)s is within its revised budget; there is not enough progress data to judge the schedule.", values),
+        },
+        no_budget: {
+            behind: _t("%(project)s has no positive revised budget yet and is behind schedule (SPI %(spi)s).", values),
+            on_track: _t("%(project)s has no positive revised budget yet; the schedule is on track (SPI %(spi)s).", values),
+            unknown: _t("%(project)s has no positive revised budget or approved progress to judge yet.", values),
+        },
+    };
+    return sentences[headline.cost][headline.schedule];
+}
 
 export class ProjectWorkspace extends Component {
     static template = "jakh_operations.ProjectWorkspace";
+    static components = { JakhProblemNumber, JakhChart };
     props = useProps(standardActionServiceProps);
-    state = proxy({ loading: true, data: null, error: false, question: "margin" });
+    state = proxy({ loading: true, data: null, error: false, question: "margin", allLines: false });
     request = 0;
     setup() {
         this.orm = useService("orm");
@@ -70,6 +113,69 @@ export class ProjectWorkspace extends Component {
             res_id: this.projectId, views: [[false, "form"]], target: "current" });
     }
     question(key) { this.state.question = key; }
+
+    // ------------------------------------------------------------------ R44 project page
+
+    get page() { return this.state.data?.page; }
+
+    get headline() { return projectHeadline(this.page.headline, this.state.data.currency); }
+
+    /** Problems beyond the headline's own cost and schedule sentence, each with its reason. */
+    get otherProblems() {
+        const problems = this.page?.health?.problems || {};
+        return Object.entries(problems).filter(([figure]) => !(figure === "forecast_final_cost" && this.page.headline.cost === "over")
+            && figure !== "schedule_performance_index").map(([figure, problem]) => ({ figure, ...problem }));
+    }
+
+    compact(value) {
+        if (value === null || value === undefined) return _t("Not available");
+        return compactMoney(value, this.state.data.currency);
+    }
+
+    percent(value) {
+        if (value === null || value === undefined) return _t("Not enough data");
+        return `${new Intl.NumberFormat((localization.code || "en_US").replace("_", "-"), { maximumFractionDigits: 1 }).format(value)}%`;
+    }
+
+    barWidth(value) { return value === null || value === undefined ? 0 : Math.max(0, Math.min(100, value)); }
+
+    get billingLines() {
+        const rows = this.page?.progress_billing || [];
+        return this.state.allLines ? rows : rows.slice(0, BILLING_LINES_SHOWN);
+    }
+
+    get moreBillingLines() { return Math.max(0, (this.page?.progress_billing || []).length - BILLING_LINES_SHOWN); }
+
+    toggleLines() { this.state.allLines = !this.state.allLines; }
+
+    get linesToggleLabel() {
+        return this.state.allLines ? _t("Show the top lines") : _t("Show all %s lines", (this.page?.progress_billing || []).length);
+    }
+
+    get costChartLabel() { return _t("Project costs by cost type"); }
+
+    overdueText(item) { return _t("%s overdue", item.overdue); }
+
+    costSpec() {
+        const rows = this.page.cost_types.rows;
+        return { kind: "doughnut", unit: "currency", currency: this.state.data.currency, labels: rows.map((row) => row.label),
+            series: [{ label: _t("Posted cost"), values: rows.map((row) => row.amount), colors: rows.map((row) => COST_TYPE_COLORS[row.key] || JAKH_COLORS.slate) }] };
+    }
+
+    costColor(row) { return COST_TYPE_COLORS[row.key] || JAKH_COLORS.slate; }
+
+    /** Open what explains a red number (CVR lines, the CVR or the certificates), or the CVR itself. */
+    async openProblem(problem) {
+        const action = await this.orm.call("jakh.construction.control", "action_open_problem", [this.projectId, problem.rule]);
+        return this.action.doAction(action);
+    }
+
+    openLink(link) {
+        if (link.rule) return this.openProblem(link);
+        return this.open(link);
+    }
+
+    wipTotal(key) { return (this.page?.wip || []).reduce((sum, row) => sum + (row[key] || 0), 0); }
     get questions() {
         return [{ key: "margin", label: _t("Why does forecast margin differ from budget?") },
             { key: "billing", label: _t("What is waiting to be billed?") },
