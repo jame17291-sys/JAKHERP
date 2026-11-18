@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # R44 View-as dashboards (18 November 2026) on the exact live R43 (owner-run from Google Cloud Shell only).
-# Sends the reviewed release tools, R43's files (byte-identical where R44 does not change them), R44's 132 addon
+# Sends the reviewed release tools, R43's files (byte-identical where R44 does not change them), R44's 133 addon
 # files, its acceptance checks and demo phases, checks every file's SHA-256 on the VM, then runs update_public_view_as_dashboards.py
 # as a systemd unit that survives a Cloud Shell disconnect.
 set -euo pipefail
@@ -28,6 +28,7 @@ git -C "$JAKH_FORM_CHECKOUT" archive "$JAKH_FORM_REF" \
   addons/jakh_branding/i18n/ar.po \
   addons/jakh_branding/models/__init__.py \
   addons/jakh_branding/models/activity_clock.py \
+  addons/jakh_branding/models/branding.py \
   addons/jakh_branding/models/demo_calendar.py \
   addons/jakh_branding/models/demo_reset.py \
   addons/jakh_branding/models/view_as.py \
@@ -310,6 +311,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "af67f3baf4adfb3c659b8aa098c8fccfc188276258f724f74bedbc2690496a8a" "$JAKH_FORM_TOOLS/addons/jakh_branding/i18n/ar.po" \
       "f90564942fefd01277054358cd15c08873320fc20fe6e28c3ea167412758788e" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/__init__.py" \
       "058f13ef57acbf6de49155e8f5a6af3555845a8bbb3f78f08db9e9d6c6258efe" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/activity_clock.py" \
+      "be52b7b6ace7b927847902262999f6b0f5cf9801172087379cde8cd8614df8ab" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/branding.py" \
       "7d24bb4efe20d077083c52bb76b716af9cbe98bed7f861e33d2b69d19b591286" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/demo_calendar.py" \
       "3e30075d542fbcbaffe86b8e6181fcfb7ffa8db3b86056295beb3fc64fec3f49" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/demo_reset.py" \
       "442a2d932295e8f3d6db6b6978b3c2549ddb9f4b6f9899ea98586ede8c8cb266" "$JAKH_FORM_TOOLS/addons/jakh_branding/models/view_as.py" \
@@ -527,7 +529,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "f7df452a60bf2007d8a1fb3bd1be705772db17a3e4f85cf15b54a51de53539b9" "$JAKH_FORM_TOOLS/deploy/release/update_public_speed_names.py" \
       "9cb6a876d00a3ec91550dcf2f8da815f1729a77ed066e30cc2141a180094f0b3" "$JAKH_FORM_TOOLS/deploy/release/update_public_table_visibility.py" \
       "e31ab070dd979b65587c6a168fc54605bb6813d8db387e03448679098cc81692" "$JAKH_FORM_TOOLS/deploy/release/update_public_ui_fixes.py" \
-      "8ed8479c134b5f578f056d00c960730219580bed809b0f1d48f74979a26f5988" "$JAKH_FORM_TOOLS/deploy/release/update_public_view_as_dashboards.py" \
+      "58f71c5e5e024479853e4e279675bd7d48e646e49a695ae4da6c6dd68cfb8490" "$JAKH_FORM_TOOLS/deploy/release/update_public_view_as_dashboards.py" \
       "bde33c05d5acd6b5fc81a252e8f7b3e78d35c5dff0d5853ab2662c110f371d7f" "$JAKH_FORM_TOOLS/deploy/release/update_public_walkthrough_fixes.py" \
       "12257130c76bbe64555bb0ae483c6863a2c44c1c063c9d20ae54612e1b7dc451" "$JAKH_FORM_TOOLS/deploy/release/verify_public_r19_candidate.py" \
       "6d691e989cef3adb62a52aee16a65dcbc2c3f3a4da429b3a298fb885be14d9ad" "$JAKH_FORM_TOOLS/scripts/audit_demo_readiness.py" \
