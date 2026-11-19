@@ -8161,6 +8161,7 @@ msgstr ""
 "المستخدم: %(user)s\n"
 "المجموعات: %(allowed_groups_msg)s"
 
+#. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/home.xml:0
 msgid "Continue:"
