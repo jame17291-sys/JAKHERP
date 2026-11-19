@@ -1,9 +1,20 @@
+import io
 from datetime import timedelta
 from freezegun import freeze_time
 from odoo import fields
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
+from odoo.tools import BinaryBytes
+from PIL import Image
+from odoo.addons.mail.tools.discuss import Store
+
+
+def preview_png():
+    """A small PNG, as the web client saves it on a PDF or video file (/mail/attachment/update_thumbnail)."""
+    stream = io.BytesIO()
+    Image.new('RGB', (4, 4), (0, 128, 128)).save(stream, format='PNG')
+    return BinaryBytes(stream.getvalue())
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -141,3 +152,41 @@ class TestJakhAssurance(TransactionCase):
         with freeze_time('2026-10-08 08:00:00'):
             pending.invalidate_recordset(['pending_days'])
             self.assertEqual(pending.pending_days, 5)
+
+    def test_opening_a_locked_record_reads_its_files_and_never_changes_them(self):
+        """R44 fix: opening a submitted revision showed "Files on locked controlled records are immutable". The form reads
+        (web_read with the form's own fields) and the chatter's file list both work; the files are marked locked so the
+        web client does not save a preview on them; every change to them, a preview included, is still refused."""
+        draft = self._revision('OPEN-DRAFT')
+        draft_file = self.env['ir.attachment'].with_user(self.author).create({
+            'name': 'Draft drawing.pdf', 'res_model': draft._name, 'res_id': draft.id,
+            'raw': b'%PDF-1.4 synthetic draft drawing', 'mimetype': 'application/pdf'})
+        locked = self._revision('OPEN-LOCKED')
+        drawing = self.env['ir.attachment'].with_user(self.author).create({
+            'name': 'Issued drawing.pdf', 'res_model': locked._name, 'res_id': locked.id,
+            'raw': b'%PDF-1.4 synthetic issued drawing', 'mimetype': 'application/pdf'})
+        locked.action_submit()
+        self.env.flush_all()
+        before = drawing.read(['write_date', 'checksum', 'name'])[0]
+        reviewer = locked.with_user(self.reviewer)
+        form = reviewer.get_views([(False, 'form')])
+        spec = {name: {} for name in form['models'][locked._name]['fields']}
+        [values] = reviewer.web_read(spec)
+        self.assertEqual((values['id'], values['state']), (locked.id, 'submitted'))
+        thread = Store().add(reviewer, '_store_thread_fields', as_thread=True, fields_params={
+            'request_list': ['attachments'], 'chatter_fields': True})._build_result()
+        files = {row['id']: row for row in thread['ir.attachment']}
+        self.assertIs(files[drawing.id]['jakh_locked'], True)
+        self.assertFalse(files[drawing.id]['has_thumbnail'])
+        draft_files = Store().add(draft_file.with_user(self.author), '_store_attachment_fields')._build_result()
+        self.assertIs(draft_files['ir.attachment'][0]['jakh_locked'], False)
+        self.env.flush_all()
+        self.assertEqual(drawing.read(['write_date', 'checksum', 'name'])[0], before)
+        for change in ({'thumbnail': preview_png()}, {'raw': b'changed'}, {'name': 'Renamed.pdf'}):
+            with self.subTest(change=list(change)), self.assertRaisesRegex(ValidationError, 'immutable'), self.cr.savepoint():
+                drawing.with_user(self.author).write(change)
+        with self.assertRaisesRegex(ValidationError, 'immutable'), self.cr.savepoint():
+            drawing.with_user(self.author).unlink()
+        # A file on a draft may still get its preview.
+        draft_file.with_user(self.author).write({'thumbnail': preview_png()})
+        self.assertTrue(draft_file.has_thumbnail)

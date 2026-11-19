@@ -33,7 +33,10 @@ class Http(models.AbstractModel):
         # View as: the banner while switched, and the menu for administrators
         # on demonstration databases. Never exposes the origin account.
         viewing = request.session.get('jakh_view_as') if request else None
-        preset = viewing and self.env['jakh.access.preset'].sudo().browse(viewing.get('preset_id') or 0).exists()
+        # Read in the person's current language: right after a language switch the environment can still carry the
+        # previous one, and the banner then named the designation in English on an Arabic page (R44).
+        preset = viewing and self.env['jakh.access.preset'].sudo().with_context(
+            lang=self.env.user.lang or self.env.lang).browse(viewing.get('preset_id') or 0).exists()
         result['jakh_view_as'] = {
             # The designation name follows the language of the person being viewed.
             'active': bool(viewing), 'preset': viewing and (preset.name if preset else self.env['jakh.view.as']._viewing_label(viewing)),

@@ -1,6 +1,7 @@
 """Supported UI languages; locale metadata remains available to the framework."""
 from odoo import api, fields, models
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
+from odoo.orm.models import NO_ACCESS
 
 
 SUPPORTED_LANGUAGES = ('en_US', 'ar_001')
@@ -34,3 +35,45 @@ class LanguageInstall(models.TransientModel):
     _inherit = 'base.language.install'
 
     lang_ids = fields.Many2many(domain=[('code', 'in', SUPPORTED_LANGUAGES)])
+
+
+class Base(models.AbstractModel):
+    _inherit = 'base'
+
+    @api.model
+    def check_field_access(self, field, operation):
+        # R44 fix (18 November 2026): an Arabic screen showed the engine's refusal to read or change a field in English
+        # ("You do not have enough rights to access the field ..."). The engine's catalogue has no Arabic for it and the
+        # engine reads only its own catalogue, so JAKH words the same message from its catalogue for other languages.
+        # The check is the engine's, unchanged; English keeps the engine's own text.
+        try:
+            return super().check_field_access(field, operation)
+        except AccessError as error:
+            if (self.env.lang or 'en_US') == 'en_US':
+                raise
+            raise AccessError(self._jakh_field_access_message(field, operation)) from error
+
+    @api.model
+    def _jakh_field_access_message(self, field, operation):
+        """The engine's field access message (orm check_field_access), word for word, from JAKH's catalogue."""
+        operations = {'read': self.env._('read'), 'write': self.env._('write')}
+        message = self.env._(
+            "You do not have enough rights to access the field \"%(field)s\""
+            " on %(document_kind)s (%(document_model)s). "
+            "Please contact your system administrator."
+            "\n\nOperation: %(operation)s",
+            field=field.name,
+            document_kind=self.env['ir.model']._get(self._name).name,
+            document_model=self._name,
+            operation=operations.get(operation, operation),
+        )
+        if self.env.user._has_group('base.group_no_one'):
+            if field.groups == NO_ACCESS:
+                allowed = self.env._("always forbidden")
+            elif not field.groups:
+                allowed = self.env._("custom field access rules")
+            else:
+                groups = self.env['res.groups'].union(*(self.env.ref(name) for name in field.groups.split(','))).sorted('id')
+                allowed = self.env._("allowed for groups %s", ', '.join(repr(group.display_name) for group in groups))
+            message += self.env._("\nUser: %(user)s\nGroups: %(allowed_groups_msg)s", user=self.env.uid, allowed_groups_msg=allowed)
+        return message

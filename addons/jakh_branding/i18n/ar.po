@@ -3417,3 +3417,59 @@ msgstr "نوع الوقت"
 #: model:ir.model,name:stock.model_stock_picking_batch
 msgid "Batch Transfer"
 msgstr "تحويل مجمّع"
+
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/hr_expense/static/src/views/kanban.xml:0
+#: code:addons/hr_expense/static/src/views/list.xml:0
+msgid "Scan"
+msgstr "مسح ضوئي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/frontend_cleanup.xml:0
+msgid "Settings by app"
+msgstr "الإعدادات حسب التطبيق"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/frontend_cleanup.xml:0
+msgid "Settings"
+msgstr "الإعدادات"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/frontend_cleanup.xml:0
+msgid "Search results"
+msgstr "نتائج البحث"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/frontend_cleanup.xml:0
+msgid "Settings of every app that match your search."
+msgstr "إعدادات كل التطبيقات المطابقة لبحثك."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/frontend_cleanup.xml:0
+msgid "Search settings"
+msgstr "ابحث في الإعدادات"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/frontend_cleanup.js:0
+msgid ""
+"Choose how %(app)s works for your company. Changes take effect when you "
+"save."
+msgstr "اختر طريقة عمل %(app)s في شركتك. تسري التغييرات عند الحفظ."
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/frontend_cleanup.js:0
+msgid ""
+"Your company, users, languages, email and the options every app shares. "
+"Changes take effect when you save."
+msgstr ""
+"شركتك والمستخدمون واللغات والبريد الإلكتروني والخيارات المشتركة بين كل "
+"التطبيقات. تسري التغييرات عند الحفظ."

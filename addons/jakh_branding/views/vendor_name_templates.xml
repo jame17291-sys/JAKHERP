@@ -104,7 +104,7 @@
     <field name="inherit_id" ref="mail.mail_activity_schedule_view_form"/>
     <field name="arch" type="xml">
       <xpath expr="//i[@data-icon='oi_odoo']" position="replace">
-        <i class="fa fa-link" title="Link to"/>
+        <i class="oi" data-icon="link" title="Link to"/>
       </xpath>
     </field>
   </record>

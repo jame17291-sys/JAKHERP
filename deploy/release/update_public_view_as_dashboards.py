@@ -61,6 +61,7 @@ FILES = ('addons/jakh_assurance/__manifest__.py',
          'addons/jakh_assurance/i18n/ar.po',
          'addons/jakh_assurance/models/assurance.py',
          'addons/jakh_assurance/models/documents.py',
+         'addons/jakh_assurance/static/src/locked_files.js',
          'addons/jakh_branding/__manifest__.py',
          'addons/jakh_branding/controllers/__init__.py',
          'addons/jakh_branding/controllers/activity_clock.py',
@@ -69,15 +70,21 @@ FILES = ('addons/jakh_assurance/__manifest__.py',
          'addons/jakh_branding/i18n/ar.po',
          'addons/jakh_branding/models/__init__.py',
          'addons/jakh_branding/models/activity_clock.py',
+         'addons/jakh_branding/models/branding.py',
          'addons/jakh_branding/models/demo_calendar.py',
          'addons/jakh_branding/models/view_as.py',
          'addons/jakh_branding/static/src/activity_clock.js',
          'addons/jakh_branding/static/src/activity_clock.scss',
          'addons/jakh_branding/static/src/activity_clock.xml',
          'addons/jakh_branding/static/src/frontend_cleanup.js',
+         'addons/jakh_branding/static/src/frontend_cleanup.xml',
+         'addons/jakh_branding/static/src/icon_names.scss',
          'addons/jakh_branding/static/src/interior.scss',
          'addons/jakh_branding/static/src/list_alignment.js',
          'addons/jakh_branding/static/src/readability.scss',
+         'addons/jakh_branding/static/src/settings_page.scss',
+         'addons/jakh_branding/views/settings_cleanup.xml',
+         'addons/jakh_branding/views/vendor_name_templates.xml',
          'addons/jakh_core/__manifest__.py',
          'addons/jakh_core/chatter_history.py',
          'addons/jakh_core/controllers/__init__.py',
@@ -90,6 +97,7 @@ FILES = ('addons/jakh_assurance/__manifest__.py',
          'addons/jakh_core/models/dashboard.py',
          'addons/jakh_core/models/delete_guard.py',
          'addons/jakh_core/models/foundation.py',
+         'addons/jakh_core/models/language.py',
          'addons/jakh_core/models/project_language.py',
          'addons/jakh_core/static/src/chart.js',
          'addons/jakh_core/static/src/chart.xml',
@@ -156,6 +164,7 @@ FILES = ('addons/jakh_assurance/__manifest__.py',
          'addons/jakh_operations/models/role_centre_delivery.py',
          'addons/jakh_operations/models/role_centre_outlook.py',
          'addons/jakh_operations/models/stores.py',
+         'addons/jakh_operations/static/src/construction_overview.scss',
          'addons/jakh_operations/static/src/project_overview.js',
          'addons/jakh_operations/static/src/project_overview.scss',
          'addons/jakh_operations/static/src/project_overview.xml',
@@ -182,6 +191,7 @@ FILES = ('addons/jakh_assurance/__manifest__.py',
          'addons/jakh_resources/static/src/my_team.js',
          'addons/jakh_resources/static/src/my_team.scss',
          'addons/jakh_resources/static/src/my_team.xml',
+         'addons/jakh_resources/views/maintenance_settings_views.xml',
          'addons/jakh_resources/views/my_team_views.xml',
          'addons/jakh_resources/views/time_off_views.xml',
          'addons/jakh_workflow/__manifest__.py',
@@ -189,17 +199,23 @@ FILES = ('addons/jakh_assurance/__manifest__.py',
          'addons/jakh_workflow/onboarding.py',
          'addons/jakh_workflow/static/src/onboarding.scss',
          'addons/jakh_workflow/views/onboarding_views.xml')
-NEW_FILES = ('addons/jakh_branding/controllers/activity_clock.py', 'addons/jakh_branding/models/activity_clock.py', 'addons/jakh_branding/static/src/activity_clock.js', 'addons/jakh_branding/static/src/activity_clock.scss', 'addons/jakh_branding/static/src/activity_clock.xml', 'addons/jakh_branding/static/src/list_alignment.js', 'addons/jakh_core/chatter_history.py', 'addons/jakh_core/controllers/delete_guard.py', 'addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py', 'addons/jakh_core/models/delete_guard.py', 'addons/jakh_core/static/src/chart.js', 'addons/jakh_core/static/src/chart.xml', 'addons/jakh_core/static/src/delegations.js', 'addons/jakh_core/static/src/delegations.xml', 'addons/jakh_core/static/src/delete_guard.js', 'addons/jakh_core/static/src/problem_number.js', 'addons/jakh_core/static/src/problem_number.xml', 'addons/jakh_designer/migrations/20.0.1.3.0/post-automation.py', 'addons/jakh_designer/static/src/automation_history.js', 'addons/jakh_designer/static/src/automation_history.xml', 'addons/jakh_designer/static/src/builders.scss', 'addons/jakh_designer/static/src/studio_home.js', 'addons/jakh_designer/static/src/studio_home.xml', 'addons/jakh_designer/views/automation_views.xml', 'addons/jakh_operations/models/project_health.py', 'addons/jakh_operations/models/project_overview.py', 'addons/jakh_operations/models/purchase_report.py', 'addons/jakh_operations/models/role_centre_outlook.py', 'addons/jakh_operations/static/src/project_overview.js', 'addons/jakh_operations/static/src/project_overview.scss', 'addons/jakh_operations/static/src/project_overview.xml', 'addons/jakh_operations/views/project_overview_views.xml', 'addons/jakh_resources/data/uae_leave_types.xml', 'addons/jakh_resources/models/delete_guard.py', 'addons/jakh_resources/models/my_team.py', 'addons/jakh_resources/models/time_off.py', 'addons/jakh_resources/static/src/my_team.js', 'addons/jakh_resources/static/src/my_team.scss', 'addons/jakh_resources/static/src/my_team.xml', 'addons/jakh_resources/views/my_team_views.xml', 'addons/jakh_resources/views/time_off_views.xml', 'addons/jakh_workflow/static/src/onboarding.scss',)
+NEW_FILES = ('addons/jakh_assurance/static/src/locked_files.js', 'addons/jakh_branding/controllers/activity_clock.py', 'addons/jakh_branding/models/activity_clock.py', 'addons/jakh_branding/static/src/activity_clock.js', 'addons/jakh_branding/static/src/activity_clock.scss', 'addons/jakh_branding/static/src/activity_clock.xml', 'addons/jakh_branding/static/src/icon_names.scss', 'addons/jakh_branding/static/src/list_alignment.js', 'addons/jakh_branding/static/src/settings_page.scss', 'addons/jakh_core/chatter_history.py', 'addons/jakh_core/controllers/delete_guard.py', 'addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py', 'addons/jakh_core/models/delete_guard.py', 'addons/jakh_core/static/src/chart.js', 'addons/jakh_core/static/src/chart.xml', 'addons/jakh_core/static/src/delegations.js', 'addons/jakh_core/static/src/delegations.xml', 'addons/jakh_core/static/src/delete_guard.js', 'addons/jakh_core/static/src/problem_number.js', 'addons/jakh_core/static/src/problem_number.xml', 'addons/jakh_designer/migrations/20.0.1.3.0/post-automation.py', 'addons/jakh_designer/static/src/automation_history.js', 'addons/jakh_designer/static/src/automation_history.xml', 'addons/jakh_designer/static/src/builders.scss', 'addons/jakh_designer/static/src/studio_home.js', 'addons/jakh_designer/static/src/studio_home.xml', 'addons/jakh_designer/views/automation_views.xml', 'addons/jakh_operations/models/project_health.py', 'addons/jakh_operations/models/project_overview.py', 'addons/jakh_operations/models/purchase_report.py', 'addons/jakh_operations/models/role_centre_outlook.py', 'addons/jakh_operations/static/src/project_overview.js', 'addons/jakh_operations/static/src/project_overview.scss', 'addons/jakh_operations/static/src/project_overview.xml', 'addons/jakh_operations/views/project_overview_views.xml', 'addons/jakh_resources/data/uae_leave_types.xml', 'addons/jakh_resources/models/delete_guard.py', 'addons/jakh_resources/models/my_team.py', 'addons/jakh_resources/models/time_off.py', 'addons/jakh_resources/static/src/my_team.js', 'addons/jakh_resources/static/src/my_team.scss', 'addons/jakh_resources/static/src/my_team.xml', 'addons/jakh_resources/views/maintenance_settings_views.xml', 'addons/jakh_resources/views/my_team_views.xml', 'addons/jakh_resources/views/time_off_views.xml', 'addons/jakh_workflow/static/src/onboarding.scss',)
 DASHBOARDS_TOOL = 'scripts/demo_view_as_dashboards.py'
 # The other R44 features (owner decisions of 18 November 2026), in the order their demo phases run after R44's own
 # View-as phase. Each has its own read-only acceptance check (deploy/release/r44_checks/<feature>.py, CHECK, ending
 # with its result in r44_<feature>) and, when it has demo data, its own demo phase (scripts/demo_r44_<feature>.py,
 # run() then the read-only verify()), so a failure names the feature.
-FEATURES = ('team', 'leave', 'delegation', 'setup', 'projects', 'studio', 'automation', 'clock', 'history', 'delete')
+FEATURES = ('approvers', 'team', 'leave', 'delegation', 'setup', 'projects', 'studio', 'automation', 'clock', 'history', 'budgets',
+            'settings', 'expenses', 'delete')
 # Project dashboards (projects) read existing records only and the admin-only delete rule (delete) needs no demo data:
 # an acceptance check each, no demo phase.
 FEATURE_TOOLS = {feature: 'scripts/demo_r44_%s.py' % feature
-                 for feature in ('team', 'leave', 'delegation', 'setup', 'studio', 'automation', 'clock', 'history')}
+                 for feature in ('approvers', 'team', 'leave', 'delegation', 'setup', 'studio', 'automation', 'clock', 'history',
+                                 'budgets', 'settings', 'expenses')}
+# R44's one reviewed exception to "demo phases leave accounting unchanged" (owner, 18 November 2026: twelve months of
+# expense history "posted and paid"): the expense phase creates accounting linked to its own claims only. Existing
+# accounting entries and project control must still be unchanged, which the phase proves and reports.
+ACCOUNTING_PHASES = ('expenses',)
 # Inherited tools R44 changes (reviewed): the seeds keep creation logs and status tracking (history) and build the
 # set-up teams from the named colleagues (setup). The live data is never reseeded; they ship because the demo phases
 # import their helpers, and every earlier phase was replayed with them unchanged. (scripts/seed_sales_demo.py also
@@ -458,10 +474,15 @@ env.cr.rollback()
 
 
 def require_feature_phase(feature, done, checked):
-    """A feature's demo phase: applied offline without mail, accounting and project control unchanged, then verified
-    read-only (no new row; its replay changed nothing)."""
-    if (done.get('mail_queued') is not False or done.get('invitations_sent') is not False
-            or done.get('accounting_and_project_facts_unchanged') is not True
+    """A feature's demo phase: applied offline without mail, accounting and project control unchanged (the expense
+    phase: existing accounting and project control unchanged, its own accounting reported), then verified read-only
+    (no new row; its replay changed nothing)."""
+    if feature in ACCOUNTING_PHASES:
+        facts = (done.get('accounting_and_project_facts_unchanged') is False and done.get('existing_accounting_unchanged') is True
+                 and done.get('project_control_unchanged') is True and bool(done.get('accounting_created')))
+    else:
+        facts = done.get('accounting_and_project_facts_unchanged') is True
+    if (done.get('mail_queued') is not False or done.get('invitations_sent') is not False or not facts
             or checked.get('new_rows_created') != 0 or checked.get('read_only_transaction') is not True):
         raise RuntimeError('The R44 %s demo phase was not applied and verified exactly' % feature)
 

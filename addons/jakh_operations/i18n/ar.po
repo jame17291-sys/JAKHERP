@@ -28545,3 +28545,9 @@ msgstr "الموردون: قيمة الطلبات وما لا يزال مفتو�
 #: code:addons/jakh_operations/models/procurement_dashboard.py:0
 msgid "Purchase orders, receipts and requisitions you can open in the selected company. Late: the planned date has passed and not everything is received. On time: received by the planned date (target %s%%)."
 msgstr "أوامر الشراء والاستلامات وطلبات الشراء التي يمكنك فتحها في الشركة المحددة. متأخر: مضى التاريخ المخطط ولم يُستلم كل شيء. في الموعد: استُلم بحلول التاريخ المخطط (الهدف %s%%)."
+
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_budget_revision__cost_type
+msgid "Cost Type"
+msgstr "نوع التكلفة"
