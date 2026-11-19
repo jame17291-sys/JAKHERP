@@ -184,7 +184,11 @@ const LOOK = String.raw`((icons) => {
   return issues;
 })`;
 
-let send, evaluate;
+let send, evaluate, reconnects = 0, metrics = null;
+// A DevTools call that never answers (a hung page) fails after two minutes, so the page is recorded as an ERROR and the
+// sweep goes on; a dropped DevTools connection (seen once, after two hours of one lane) is opened again, at most three
+// times a lane, with the same device size, and the call is repeated. Without these the lane waited for ever.
+const CALL_TIMEOUT = 120000;
 async function connect() {
   for (let i = 0; i < 60; i++) { try { await fetch(`http://127.0.0.1:${PORT}/json/version`); break; } catch { await sleep(250); } }
   const target = (await (await fetch(`http://127.0.0.1:${PORT}/json`)).json()).find(t => t.type === 'page');
@@ -192,7 +196,20 @@ async function connect() {
   await new Promise((res, rej) => { socket.onopen = res; socket.onerror = rej; });
   let id = 0; const pending = new Map();
   socket.onmessage = ({ data }) => { const m = JSON.parse(data); noteConsole(m); if (m.id && pending.has(m.id)) { const p = pending.get(m.id); pending.delete(m.id); m.error ? p.reject(new Error(m.error.message)) : p.resolve(m.result); } };
-  send = (method, params = {}) => new Promise((res, rej) => { const n = ++id; pending.set(n, { resolve: res, reject: rej }); socket.send(JSON.stringify({ id: n, method, params })); });
+  socket.onclose = () => { for (const p of pending.values()) p.reject(new Error('DevTools connection closed')); pending.clear(); };
+  const call = (method, params) => new Promise((res, rej) => {
+    if (socket.readyState !== WebSocket.OPEN) { rej(new Error('DevTools connection closed')); return; }
+    const n = ++id;
+    const timer = setTimeout(() => { if (pending.delete(n)) rej(new Error('DevTools call timed out: ' + method)); }, CALL_TIMEOUT);
+    pending.set(n, { resolve: v => { clearTimeout(timer); res(v); }, reject: e => { clearTimeout(timer); rej(e); } });
+    socket.send(JSON.stringify({ id: n, method, params }));
+  });
+  send = async (method, params = {}) => {
+    try { return await call(method, params); } catch (error) {
+      if (!/DevTools connection closed/.test(String(error)) || reconnects >= 3) throw error;
+      reconnects += 1; await sleep(2000); await connect(); return send(method, params);
+    }
+  };
   // A page that navigates while being read (a redirect, a reload after assets) is read again, at most three times.
   evaluate = async expression => {
     for (let attempt = 0; ; attempt++) {
@@ -207,6 +224,7 @@ async function connect() {
     }
   };
   await send('Page.enable'); await send('Runtime.enable'); await send('Log.enable'); await send('Network.enable');
+  if (metrics) await send('Emulation.setDeviceMetricsOverride', metrics);
 }
 // Console errors since the last page check (reset by each check).
 let consoleBuffer = [];
@@ -294,7 +312,8 @@ try {
     await setLang(lang);
     for (const size of sizes) {
       const [width, height] = SIZES[size];
-      await send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: false });
+      metrics = { width, height, deviceScaleFactor: 1, mobile: false };
+      await send('Emulation.setDeviceMetricsOverride', metrics);
       if (portal) {
         const pages = ['/my', '/my/jakh/projects', '/my/jakh/court', '/my/jakh/supply', '/my/jakh/subcontracts', '/my/invoices', '/my/purchase'];
         for (const page of pages) { await go(page); await settle(false); await check({ as, size, lang, kind: 'portal', url: page }); }
@@ -377,7 +396,8 @@ try {
 } finally {
   const summary = { as, pages: results.length, pass: results.filter(r => r.result === 'PASS').length,
                     fail: results.filter(r => r.result === 'FAIL').length, error: results.filter(r => r.result === 'ERROR').length,
-                    skip: results.filter(r => r.result === 'SKIP').length, console_errors: results.filter(r => r.console).length };
+                    skip: results.filter(r => r.result === 'SKIP').length, console_errors: results.filter(r => r.console).length,
+                    reconnects };
   writeFileSync(join(out, `sweep-${as}.json`), JSON.stringify({ summary, results }, null, 1));
   console.log(JSON.stringify(summary));
   chrome.kill('SIGTERM'); await sleep(400); rmSync(profile, { recursive: true, force: true });
