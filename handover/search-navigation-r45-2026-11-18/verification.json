@@ -1,0 +1,22 @@
+{
+  "release": "R45 (source only, not released, not deployed)",
+  "branch": "work/r45-search-panel-2026-11-18",
+  "parent": "a3ab45a (R44 branch tip)",
+  "date": "2026-11-19",
+  "frontend": {"tests/test_search_panel_frontend.mjs": "116 checks passed", "all_frontend_files": "34/34 passed"},
+  "portable": {"full_suite": "1,173 run: 5 failures, all fixed (R29 frozen copy of jakh_branding/static/src/sidebar.js for the R28-R27 transport pins; area header given its own class for the sidebar label guard); the 6 affected test files re-run OK. Full suite not re-run after the fixes."},
+  "native": {"cluster": "new synthetic cluster wt-r45-search/work/t1 (full runtime install)", "all_jakh_tests": "1,147 run, 1 failed: the new test_saved_views shared-defaults test (wrong assumption, corrected)", "jakh_branding_rerun": "119 run, 0 failed (6 TestSavedViews)"},
+  "browser": {
+    "data": "pg_dump copy of the R44 rehearsal database (wt-r44-base/work/v8), temporary admins r45.search.en/ar, company Sandstone Contracting LLC",
+    "screens": "CRM, purchase, invoices, projects, employees, stock, contacts; EN and AR; 1280x800 and 390x844",
+    "after": "40 screenshots, 0 step errors, 0 console errors; phone sheet 0,0,390,844 in EN and AR",
+    "before": "30 screenshots on the unchanged R44 code, same data",
+    "media": "JAKH-ERP/laptop-media-not-in-git/r45-search-2026-11-18/index.html"
+  },
+  "panel_sweep_all_menus": {"en": "375 screens: 64 panel PASS, 311 without a search panel, 0 FAIL, 0 console errors", "ar": "375 screens: 149 PASS, 225 without a search panel, 1 FAIL = Saved dashboards (spreadsheet dashboards keep their own separate search menu, not redesigned), 0 console errors"},
+  "scroll_sweep_sample": {
+    "ar_first_25_menus": "134 pages: 132 PASS, 2 ERROR = Call History new-record refusal (native create right; the sweep recognises the refusal only in English)",
+    "en_sales_and_tenders": "270 pages: 255 PASS, 2 SKIP, 13 FAIL all 'figures not in a straight line' on CRM/Sales reports and the Sales Orders list; no table or list style changed here, so they are expected on R44 too (not re-checked on the base code); 0 console errors"
+  },
+  "not_checked": ["full portable re-run after the fixes", "the 13 alignment fails on the base code", "live demo", "hosted R45 rehearsal"]
+}
