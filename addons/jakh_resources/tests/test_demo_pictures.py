@@ -67,6 +67,11 @@ class TestDemoPictures(TransactionCase):
         model = cls.env['fleet.vehicle.model'].create({'name': 'Double-cab pickup 4x4', 'brand_id': brand.id, 'vehicle_type': 'car'})
         cls.vehicle = cls.env['fleet.vehicle'].create({'model_id': model.id, 'license_plate': 'QA 48213', 'company_id': cls.company.id})
         cls.brand = brand
+        # Car makes the engine ships with real car makers' logos; one was given its own picture by the customer.
+        cls.engine_make = cls.env.ref('fleet.brand_audi', raise_if_not_found=False)
+        cls.own_make = cls.env.ref('fleet.brand_bmw', raise_if_not_found=False)
+        if cls.own_make:
+            cls.own_make.image_128 = BinaryBytes(cls.chosen, filename='own-make.png')
 
     @classmethod
     def designation(cls, code, login):
@@ -125,6 +130,27 @@ class TestDemoPictures(TransactionCase):
         self.assertEqual(planned[('fleet.vehicle.model.brand', 'image_128')][self.brand.id], ('vehicle', {'type': 'pickup', 'seed': 'QA Falcon Motors'}))
         self.assertTrue(picture(self.vehicle, 'image_128').startswith(b'\x89PNG'), "the vehicle shows its make's picture")
         self.assertGreaterEqual(kept['product.template'], 1)
+
+    def test_no_car_makers_logo_is_left(self):
+        if not self.engine_make:
+            self.skipTest('The engine ships no car makes in this database')
+        demo = phase()
+        logos = demo.engine_make_logos(self.env)
+        self.assertIn(self.engine_make.id, logos)
+        self.assertEqual(picture(self.engine_make, 'image_128'), logos[self.engine_make.id], 'before: the car maker\'s logo')
+        own_before = picture(self.own_make, 'image_128') if self.own_make else b''
+        demo, planned, written, replaced, kept = self.apply()
+        self.assertEqual(planned[('fleet.vehicle.model.brand', 'image_128')][self.engine_make.id], ('make', {}))
+        neutral = picture(self.engine_make, 'image_128')
+        self.assertTrue(neutral.startswith(b'\x89PNG'))
+        self.assertNotEqual(neutral, logos[self.engine_make.id], 'no car maker\'s trademark')
+        self.assertEqual(self.engine_make.name, 'Audi', 'the make stays as text')
+        self.assertEqual(demo.makers_logos_left(self.env), [])
+        if self.own_make:
+            self.assertEqual(picture(self.own_make, 'image_128'), own_before, "a make's own picture is kept (stored at 128 px)")
+            self.assertNotEqual(own_before, logos.get(self.own_make.id))
+        self.assertEqual(planned[('fleet.vehicle.model.brand', 'image_128')][self.brand.id][0], 'vehicle',
+                         "a demo vehicle's make keeps its vehicle-type badge")
 
     def test_my_team_and_directory_read_the_pictures_with_the_readers_access(self):
         demo, planned, written, replaced, kept = self.apply()

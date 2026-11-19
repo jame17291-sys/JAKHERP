@@ -1,5 +1,5 @@
 {
- "status": "prepared and tested, NOT deployed; R45 controller and wrapper follow the owner-run R44 receipt",
+ "status": "prepared and tested, NOT deployed; branch pushed to origin as a backup only (no merge, no controller)",
  "prepared_utc": "2026-11-18",
  "branch": "work/r45-demo-pictures-2026-11-18",
  "base": "work/r44-view-as-dashboards-2026-11-18 at 05cb28f",
@@ -8,7 +8,6 @@
   "source": "generated here (Pillow, local)",
   "release": "next release, R45"
  },
- "decision_to_confirm": "The engine's stored SVG initials placeholder counts as 'no picture' on people and is replaced; every other existing picture is kept",
  "files": {
   "demo_phase": "scripts/demo_r45_pictures.py",
   "drawing": "scripts/demo_r45_drawing.py",
@@ -25,14 +24,14 @@
    "res.partner": "image_1920 (people: portrait; organisations: logo); users show their partner",
    "product.template": "image_1920 (kanban image_128, form)",
    "product.product": "image_variant_1920 when several variants",
-   "fleet.vehicle.model.brand": "image_128 (vehicle and model kanban/list/form show the make's)",
+   "fleet.vehicle.model.brand": "image_128: demo makes show their vehicle type; the engine's 67 car makes lose the car makers' logos for one neutral badge",
    "res.company": "logo when empty",
    "discuss.channel": "image_128",
    "survey.survey": "background_image"
   },
   "kept_or_not_pictured": {
    "res.company": "JAKH logo already set (2)",
-   "engine_pictures": "expense categories, car makes, badges, karma ranks, payment methods/providers, languages, portal cards",
+   "engine_pictures": "expense categories, badges, karma ranks, payment methods/providers, languages, portal cards",
    "administrators_and_system_accounts": "never a fictional face",
    "signatures": "sale.order / stock.picking signature: never invented",
    "maintenance.equipment": "no picture field in this engine (100 records on the seeded copy, incl. personal devices)",
@@ -51,7 +50,7 @@
     "res.partner_logos": 35,
     "product.template": 18,
     "product.product": 0,
-    "fleet.vehicle.model.brand": 3,
+    "fleet.vehicle.model.brand": 70,
     "res.company": 0,
     "discuss.channel": 2,
     "survey.survey": 1
@@ -69,12 +68,23 @@
    "protected_tables_byte_identical": 116,
    "accounting_and_project_facts_unchanged": true,
    "mail_queued": false,
-   "chatter_messages_added": 0
+   "chatter_messages_added": 0,
+   "car_maker_logos_replaced": 67,
+   "car_maker_logos_left": 0,
+   "planned": {
+    "logo": 39,
+    "make": 67,
+    "portrait": 157,
+    "product": 25,
+    "scene": 1,
+    "vehicle": 3
+   }
   },
   "r45_verify": {
    "redrawn_identical": 211,
    "people_with_one_portrait": 60,
    "records_without_picture": 0,
+   "car_maker_logos_left": 0,
    "new_rows_created": 0,
    "read_only_transaction": true,
    "administrators_employees_without_picture": 1,
@@ -209,6 +219,7 @@
   "acceptance_check": {
    "before_phase": {
     "counts": {
+     "car_maker_logos": 67,
      "fleet.vehicle.model.brand": {
       "pictures": 0,
       "records": 3
@@ -234,6 +245,7 @@
    },
    "after_phase": {
     "counts": {
+     "car_maker_logos": 0,
      "fleet.vehicle.model.brand": {
       "pictures": 3,
       "records": 3
@@ -258,7 +270,7 @@
     "demo_phase": "applied",
     "written_by_demo_phase": {
      "discuss.channel/image_128": 2,
-     "fleet.vehicle.model.brand/image_128": 3,
+     "fleet.vehicle.model.brand/image_128": 70,
      "hr.employee/image_1920": 60,
      "product.product/image_variant_1920": 0,
      "product.template/image_1920": 18,
@@ -269,17 +281,23 @@
    },
    "views_checked": 14
   },
-  "final_code_redo": "p1 restored from the after-R44 snapshot and the whole R45 run repeated at the committed code: acceptance before, run (commit), verify, acceptance after, every R44 phase verified again - all passed"
+  "final_code_redo": "after the 19 November decisions: p1 restored from the after-R44 snapshot and the whole R45 run repeated at the committed code (acceptance before, run, verify, acceptance after, every R44 phase verified again) - all passed"
  },
  "screenshots": {
   "method": "headless Chrome over DevTools, fresh profile, signed in as the synthetic administrator (employees, products, contacts, vehicles) and as the director's named colleague (My team, Directory); 1280x800 and 390x844; English and Arabic",
-  "pages": 20,
+  "pages": 26,
   "picture_urls_png": 968,
   "picture_urls_failed": 0,
   "horizontal_scroll_at_390": false,
   "odoo_on_screen": false,
   "initials_left": "only the signed-in administrator (user 2) - deliberately never given a fictional face",
   "files": [
+   "car-makes-all-ar-desktop.png",
+   "car-makes-all-en-desktop.png",
+   "car-makes-kanban-ar-desktop.png",
+   "car-makes-kanban-ar-phone.png",
+   "car-makes-kanban-en-desktop.png",
+   "car-makes-kanban-en-phone.png",
    "contacts-kanban-ar-desktop.png",
    "contacts-kanban-en-desktop.png",
    "directory-ar-desktop.png",
@@ -300,6 +318,68 @@
    "products-kanban-en-phone.png",
    "vehicles-kanban-ar-desktop.png",
    "vehicles-kanban-en-desktop.png"
+  ],
+  "car_makes": [
+   {
+    "name": "car-makes-kanban-en-desktop",
+    "lang": "en-US",
+    "width": 1280,
+    "pictureUrls": 4,
+    "png": 3,
+    "failed": 0,
+    "overflowX": false,
+    "odoo": false
+   },
+   {
+    "name": "car-makes-kanban-en-phone",
+    "lang": "en-US",
+    "width": 390,
+    "pictureUrls": 4,
+    "png": 3,
+    "failed": 0,
+    "overflowX": false,
+    "odoo": false
+   },
+   {
+    "name": "car-makes-kanban-ar-desktop",
+    "lang": "ar-001",
+    "width": 1280,
+    "pictureUrls": 4,
+    "png": 3,
+    "failed": 0,
+    "overflowX": false,
+    "odoo": false
+   },
+   {
+    "name": "car-makes-kanban-ar-phone",
+    "lang": "ar-001",
+    "width": 390,
+    "pictureUrls": 4,
+    "png": 3,
+    "failed": 0,
+    "overflowX": false,
+    "odoo": false
+   },
+   {
+    "name": "car-makes-all-en-desktop",
+    "lang": "en-US",
+    "width": 1280,
+    "pictureUrls": 71,
+    "png": 70,
+    "failed": 0,
+    "overflowX": false,
+    "odoo": false
+   },
+   {
+    "name": "car-makes-all-ar-desktop",
+    "lang": "ar-001",
+    "width": 1280,
+    "pictureUrls": 71,
+    "png": 70,
+    "failed": 0,
+    "overflowX": false,
+    "odoo": false
+   }
   ]
  },
  "tests": {
@@ -307,31 +387,35 @@
    "ran": 1183,
    "ok": true,
    "skipped": 4,
-   "note": "whole tests/ discover; ran before the last two fixes (linked-account portrait, first-name lists), which touch only the R45 files"
-  },
-  "portable_r45_at_final_code": {
-   "file": "tests/test_demo_r45_pictures.py",
-   "ran": 10,
-   "ok": true
+   "at": "committed code"
   },
   "frontend_all": {
    "passed": 34,
    "failed": 0,
    "new": "tests/test_demo_pictures_frontend.mjs"
   },
-  "native_jakh_resources": {
+  "native_test_demo_pictures": {
    "cluster": "new synthetic cluster wt-r45-pics/work/p2 (PostgreSQL 18747)",
+   "tests": 4,
+   "failed": 0,
+   "at": "committed code"
+  },
+  "native_jakh_resources_full": {
    "tests": 277,
    "failed": 0,
-   "errors": 0,
-   "new": "addons/jakh_resources/tests/test_demo_pictures.py (3 tests)",
-   "found_and_fixed": "an account linked to an employee but named differently got its own portrait; it now always takes its employee's"
-  }
+   "at": "51a84b2 (only R45 files changed since)"
+  },
+  "found_and_fixed": "an account linked to an employee but named differently got its own portrait; it now always takes its employee's"
  },
  "not_checked": [
   "hosted rehearsal and live run",
   "owner's browser review",
   "native suites of the other addons (no addon code changed; only a test file was added to jakh_resources)"
  ],
- "browser_acceptance_completed": false
+ "browser_acceptance_completed": false,
+ "owner_decisions_2026_11_19": {
+  "initials_placeholders": "Yes, use them: the engine's grey initial-letter placeholder is replaced by the generated portrait; default, not an option",
+  "car_makes": "Neutral icons: no car makers' trademarks; make and model stay as text; the engine's car-maker logos get one neutral car badge (only where the picture is still exactly the engine's logo)"
+ },
+ "follow_up_product_decision": "R45's phase runs only on the demonstration database. New customer databases still receive the engine's 67 car-maker logos with the fleet app, and an update of the fleet app reloads them (its data is not protected from updates). The lasting fix belongs in jakh_branding (like the company logo and the assistant's picture); needs an addon version and a release."
 }

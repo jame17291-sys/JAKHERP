@@ -9,9 +9,11 @@ rollback. It passes before and after R45's demo phase (scripts/demo_r45_pictures
   picture, so the pictures written by the demo phase are seen;
 - the engine's initials placeholder is still the SVG the demo phase recognises (and replaces);
 - the pictures in the database are counted per model (pictures, initials placeholders, none);
+- the car makes still showing a car maker's logo loaded by the engine (fleet data) are counted;
 - once the demo phase has run (jakh.sales_demo.r45_pictures.v1): every picture it wrote is still there unchanged
-  (same digest), each a PNG of at most 60 KB, and every person (employee, account, contact person), organisation,
-  product and vehicle make of the demonstration data shows a picture, administrators' and system accounts aside.
+  (same digest), each a PNG of at most 60 KB, every person (employee, account, contact person), organisation,
+  product and vehicle make of the demonstration data shows a picture, administrators' and system accounts aside, and
+  no car make shows a car maker's logo (owner, 19 November 2026: no car makers' trademarks).
 """
 
 CHECK = r'''
@@ -20,6 +22,7 @@ import importlib as r45pic_importlib
 import inspect as r45pic_inspect
 import re as r45pic_re
 from lxml import etree as r45pic_etree
+r45pic_file_open = r45pic_importlib.import_module(type(env).__module__.split('.')[0] + '.tools').file_open
 r45pic_key = 'jakh.sales_demo.r45_pictures.v1'
 r45pic_limit = 60 * 1024
 # Where the ERP shows a picture (R45 survey of every installed app's views): (model, view type, field, widget).
@@ -96,6 +99,18 @@ r45pic_counts['product.template'] = {'records': len(r45pic_products),
 r45pic_brands = env['fleet.vehicle'].with_context(active_test=False).search([('company_id', 'in', r45pic_companies.ids)]).mapped('model_id.brand_id')
 r45pic_counts['fleet.vehicle.model.brand'] = {'records': len(r45pic_brands),
                                               'pictures': len(r45pic_brands.filtered(lambda r45pic_row: r45pic_bytes(r45pic_row.image_128)))}
+# Car makes still showing the logo the engine loaded for them (a car maker's trademark).
+r45pic_trademarks = []
+with r45pic_file_open('fleet/data/fleet_cars_data.xml', 'rb') as r45pic_source:
+    for r45pic_record in r45pic_etree.parse(r45pic_source).iter('record'):
+        r45pic_logo = r45pic_record.find("field[@name='image_128']")
+        r45pic_make = env.ref('fleet.' + (r45pic_record.get('id') or ''), raise_if_not_found=False)
+        if r45pic_record.get('model') != 'fleet.vehicle.model.brand' or r45pic_logo is None or not r45pic_logo.get('file') or not r45pic_make:
+            continue
+        with r45pic_file_open(r45pic_logo.get('file'), 'rb') as r45pic_logo_file:
+            if r45pic_bytes(r45pic_make.image_128) == r45pic_logo_file.read():
+                r45pic_trademarks.append(r45pic_make.id)
+r45pic_counts['car_maker_logos'] = len(r45pic_trademarks)
 r45pic_recorded = env['ir.config_parameter'].sudo().get_str(r45pic_key)
 r45pic_phase = 'not yet applied'
 r45pic_written = {}
@@ -115,7 +130,9 @@ if r45pic_recorded:
             'pictures: a picture the demo phase wrote was replaced or removed (%s)' % r45pic_name
         r45pic_written[r45pic_name] = len(r45pic_records)
     for r45pic_model, r45pic_row in r45pic_counts.items():
-        assert r45pic_row['pictures'] == r45pic_row['records'], 'pictures: some %s show no picture after the demo phase: %r' % (r45pic_model, r45pic_row)
+        if isinstance(r45pic_row, dict):
+            assert r45pic_row['pictures'] == r45pic_row['records'], 'pictures: some %s show no picture after the demo phase: %r' % (r45pic_model, r45pic_row)
+    assert not r45pic_trademarks, "pictures: car makes still show a car maker's logo after the demo phase: %r" % r45pic_trademarks[:10]
 env.cr.rollback()
 r45_pictures = {'feature': 'pictures', 'views_showing_pictures': r45pic_shown, 'my_team_links_avatar': True,
                 'engine_placeholder_recognised': True, 'counts': r45pic_counts, 'demo_phase': r45pic_phase,

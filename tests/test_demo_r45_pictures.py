@@ -69,7 +69,8 @@ class Drawing(unittest.TestCase):
                     'neutral portrait': lambda: module.portrait('Demo · Project Manager'),
                     'logo': lambda: module.logo('Arabian Steel Rebar Trading', mark='beam'),
                     'vehicle': lambda: module.vehicle('tanker', 'Oasis Trucks'),
-                    'scene': lambda: module.scene('Glazing traceability')}
+                    'scene': lambda: module.scene('Glazing traceability'),
+                    'neutral car make': module.make_icon}
         pictures.update({'product %s' % motif: (lambda motif=motif: module.product(motif, 'seed')) for motif in module.MOTIFS})
         pictures.update({'mark %s' % mark: (lambda mark=mark: module.logo('Seed company', mark=mark)) for mark in module.MARKS})
         pictures.update({'vehicle %s' % kind: (lambda kind=kind: module.vehicle(kind, 'Seed make')) for kind in module.VEHICLES})
@@ -90,6 +91,8 @@ class Drawing(unittest.TestCase):
         self.assertNotEqual(module.portrait('Ahmed Raza', gender='male'), module.portrait('Ahmed Raza', gender='male', hat='white'))
         self.assertEqual(module.chooser('a', 1).random(), module.chooser('a', 1).random())
         self.assertEqual(module.product('no such motif'), module.product('box'), 'an unknown motif draws a box')
+        self.assertEqual(module.make_icon(), module.make_icon(), 'one neutral icon for every car make')
+        self.assertNotIn(module.make_icon(), {module.vehicle(kind, 'Seed make') for kind in module.VEHICLES})
         digests = {hashlib.sha256(module.logo('Company %d' % index)).hexdigest() for index in range(12)}
         self.assertGreater(len(digests), 10, 'organisations get different logos')
 
@@ -107,7 +110,8 @@ class Drawing(unittest.TestCase):
 class Phase(unittest.TestCase):
     def test_choices(self):
         scope = pure({'KEY', 'FEATURE', 'LANGUAGES', 'FIELDS', 'STORED_AS_DRAWN', 'SYSTEM_ACCOUNTS', 'PROTECTED_TABLES',
-                      'PROTECTED_PREFIXES', 'PLACEHOLDER'})
+                      'PROTECTED_PREFIXES', 'PLACEHOLDER', 'ENGINE_MAKES'})
+        self.assertEqual(scope['ENGINE_MAKES'], 'fleet/data/fleet_cars_data.xml', "the engine's car makes and their logo files")
         self.assertEqual((scope['KEY'], scope['FEATURE']), ('jakh.sales_demo.r45_pictures.v1', 'pictures'))
         self.assertEqual(scope['LANGUAGES'], ('en_US', 'ar_001'))
         self.assertEqual({model for model, _field in scope['FIELDS']},
@@ -200,6 +204,13 @@ class Phase(unittest.TestCase):
             self.assertIn(key, body)
         apply_ = function('apply')
         self.assertIn('lacks_picture(record, field, placeholder_counts_as_empty=placeholders)', apply_)
+        self.assertIn('or is_engine_logo(record, field, logos)', apply_, "a car maker's logo is replaced (owner, 19 November)")
+        self.assertIn("record._name == 'fleet.vehicle.model.brand' and record.id in logos and (content(record[field]) == logos[record.id])",
+                      function('is_engine_logo'), "only the engine's exact logo: a make's own picture is kept")
+        self.assertIn("return drawing.make_icon()", function('draw'))
+        self.assertIn("setdefault(make_id, ('make', {}))", function('plan'), 'a demo vehicle\'s make keeps its vehicle-type badge')
+        for name in ('run', 'verify'):
+            self.assertIn('makers_logos_left(env)', function(name))
         self.assertIn("placeholders = model in ('hr.employee', 'res.partner')", apply_, 'only people lose the initials placeholder')
         verify = function('verify')
         self.assertNotIn('commit=True', verify)
@@ -207,7 +218,7 @@ class Phase(unittest.TestCase):
                     "'browser_acceptance_completed': False", 'draw(spec) != data'):
             self.assertIn(key, verify)
         for helper in ('verify', 'plan', 'still_missing', 'team_pictures', 'readers', 'not_pictured', 'protected_digest', 'row_counts',
-                       'system_users', 'digest'):
+                       'system_users', 'digest', 'engine_make_logos', 'is_engine_logo', 'makers_logos_left'):
             text = function(helper)
             for term in ('.write(', '.create(', 'set_str', '.commit(', 'unlink'):
                 self.assertNotIn(term, text, (helper, term))
@@ -239,6 +250,9 @@ class Acceptance(unittest.TestCase):
         for message in re.findall(r"assert [^\n]+?, \\?\s*'([^']+)'", check):
             self.assertTrue(message.startswith('pictures:'), message)
         self.assertIn("'jakh.sales_demo.r45_pictures.v1'", check)
+        self.assertIn("'fleet/data/fleet_cars_data.xml'", check)
+        self.assertIn("r45pic_counts['car_maker_logos'] = len(r45pic_trademarks)", check)
+        self.assertIn('assert not r45pic_trademarks', check)
 
     def test_acceptance_and_phase_agree(self):
         """The acceptance recognises the same placeholder and the same size limit as the phase."""

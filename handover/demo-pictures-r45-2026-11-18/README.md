@@ -1,4 +1,4 @@
-# R45 demo pictures — prepared and tested, NOT deployed (18 November 2026)
+# R45 demo pictures — prepared and tested, NOT deployed (18 November 2026; owner decisions applied 19 November)
 
 Owner, 18 November 2026: *"i want pictures for all employees and all products across the ERP, and anything else that
 can take a picture"*. Owner choices: pictures **generated here**, shipped in the **next release, R45**.
@@ -22,6 +22,8 @@ Every person, product, company contact and vehicle in the demo now shows a pictu
 - **Products**: a clean illustration of the item (blocks, ready-mix truck, rebar, tiles, window, façade, fuel can,
   barrier, filter, tools, excavator, piling rig, building going up...).
 - **Vehicles**: the vehicle's make shows the type of vehicle (pickup, staff bus, water tanker).
+- **Car makes the engine ships** (Audi, BMW, Toyota and 64 others, which came with the car makers' real logos): one
+  neutral grey car badge, the same for all. The make and model stay as text. No car maker's trademark is shown.
 - **Discussion channels** get a simple mark; the **survey** gets a site backdrop.
 
 All pictures are drawn on this laptop by a small Python program (`scripts/demo_r45_drawing.py`, Pillow only): no
@@ -34,16 +36,21 @@ same name always gives the same picture.
 | Record | Why it keeps what it has |
 |---|---|
 | Both companies (Sandstone Fit-Out LLC, Sandstone Contracting LLC) | They already show the **JAKH logo**, which also prints on documents. Never replaced. |
-| Expense categories, car makes, badges, payment methods, languages, portal cards | The engine ships its own pictures for these. Never replaced. |
+| Expense categories, badges, payment methods, languages, portal cards | The engine ships its own pictures for these. Never replaced. |
+| A car make that someone gave its own picture | Kept. Only the engine's exact car-maker logo is replaced. |
 | Administrators', the platform owner's and system accounts (and their employee records) | Never given a fictional face (they may be real people). |
 | Signatures on orders and deliveries | Never invented. |
 | Plant and equipment, including personal devices (100 records on the seeded copy) | This engine has **no picture field** for them; adding one is a product change, not demo data. |
 | Vehicles and vehicle models | The engine shows their **make's** picture; that is what R45 fills. |
 
-**Decision to confirm:** when the engine creates an account it stores a plain SVG with one initial letter. R45
-treats exactly that placeholder as "no picture" and replaces it with the portrait (on the seeded copy: 25 employee
-records and 57 contacts/accounts, including all 25 named colleagues). Without this the most visible people would
-keep the grey letter. Any other existing picture is never touched.
+**Owner decisions, 19 November 2026** (relayed by the R44 coordinator):
+
+1. *"Yes, use them"*: the grey initial letter the engine stores when an account is created counts as "no picture"
+   and is replaced by the portrait. This is the default, not an option (on the seeded copy: 25 employee records and
+   57 contacts/accounts, including all 25 named colleagues). Any other existing picture is never touched.
+2. *"Neutral icons"*: no car makers' trademarks; make and model stay as text. The 67 car makes the engine loads with
+   real logos (its fleet data) get one neutral car badge. A make is changed only while its picture is still exactly
+   the engine's logo (compared byte for byte with the engine's own file), so a make with its own picture keeps it.
 
 ## How the demo phase works (`scripts/demo_r45_pictures.py`)
 
@@ -51,14 +58,17 @@ keep the grey letter. Any other existing picture is never touched.
   offline (`offline_only`), no notifications, default rolls back. Recorded in `jakh.sales_demo.r45_pictures.v1`: per
   model, the ids written and one SHA-256 digest of their pictures. A replay finds the record and changes nothing
   (it refuses only if a picture R45 wrote has since been removed: "inspect rather than repeat").
-- It plans a picture for every record that shows one, then writes only where the record has **no picture** (or the
-  engine's initials placeholder, for people only). It refuses the whole transaction if any picture would exceed
-  60 KB, if any planned record still shows no picture, if mail or a chatter message appeared, or if any accounting or
+- It plans a picture for every record that shows one, then writes only where the record has **no picture**, the
+  engine's initials placeholder (people only), or a car maker's logo the engine loaded (car makes only, compared
+  byte for byte with the engine's file; 67 on the seeded copy). It refuses the whole transaction if any picture would
+  exceed 60 KB, if any planned record still shows no picture, if a car maker's logo is left, if mail or a chatter
+  message appeared, or if any accounting or
   project-control row changed: `financial_baseline` plus a digest of every row of every `account_*` and
   `jakh_project*` table, `project_project` and `project_task` (116 tables on the seeded copy), before and after.
 - `verify(env)` is read-only (it checks that the row counts and last writes of the touched tables are unchanged):
   every picture R45 wrote is still there (same digest), drawing it again gives the **same bytes** (211 of 211), each is
-  a plain PNG (no text or metadata chunks) of at most 60 KB, nothing that shows a picture lacks one, each person has
+  a plain PNG (no text or metadata chunks) of at most 60 KB, nothing that shows a picture lacks one, no car make
+  shows a car maker's logo, each person has
   one portrait across employee, work contact, account and View-as account (60 of 60), and each manager position's
   named colleague (director, CFO, commercial, HR, purchasing, quality/HSE, plant) and the site engineer read every
   picture in **My team** and the **Directory** with their own access, in English and Arabic. Then its replay.
@@ -68,11 +78,13 @@ keep the grey letter. Any other existing picture is never touched.
 Read-only `CHECK` (names prefixed `r45pic_`, result in `r45_pictures`, ends rolled back), for the release shell. It
 passes before and after the demo phase: every screen the survey found showing a picture still shows that field
 (14 views, incl. the JAKH avatar widget on both Directory kanbans), My team still links to each person's picture,
-the engine placeholder is still the SVG the phase recognises, pictures are counted per model; once the phase has run,
-every picture it wrote is unchanged and every employee, account, product and vehicle make shows one.
+the engine placeholder is still the SVG the phase recognises, pictures are counted per model, and the car makes still
+showing a car maker's logo are counted; once the phase has run, every picture it wrote is unchanged, every employee,
+account, product and vehicle make shows one, and no car maker's logo is left.
 
 Seeded copy, before the phase: employees 60 (25 placeholders, 35 none), accounts 62 (57 placeholders, 5 none),
-products 25 (7 pictured), makes 3 (0). After: all pictured; demo phase "applied".
+products 25 (7 pictured), demo makes 3 (0), car-maker logos 67. After: all pictured, car-maker logos 0, demo phase
+"applied".
 
 ## For the R45 release controller (later)
 
@@ -97,15 +109,18 @@ products 25 (7 pictured), makes 3 (0). After: all pictured; demo phase "applied"
   again after R45** (view_as_dashboards, team, leave, delegation, setup, studio, automation, clock, history: all ok).
 - Acceptance check: passed on the copy before the phase and after it.
 - Screenshots (`screens/`, 1280 × 800 and 390 × 844, English and Arabic): employee kanban, product kanban, My team
-  and Directory (director's named colleague), plus contacts and vehicles (desktop). On all 20 pages every picture
-  address loads (968 PNG, 0 failed), nothing scrolls sideways at 390 px, no "Odoo" on screen; the only initials left
-  are the signed-in administrator's own.
-- The whole R45 run was then repeated at the committed code from the after-R44 snapshot (acceptance before, run,
-  verify, acceptance after, every R44 phase again): same results.
-- Tests: portable suite 1,183 OK (4 skipped, as before), R45's own portable test again at the final code (10 OK);
-  frontend 34 of 34; native `jakh_resources` 277 tests, 0 failed, on a new cluster (`work/p2`), including the new
-  `test_demo_pictures` (3). The native test caught one real defect, fixed: an account linked to an employee but named
-  differently got its own face; it now always takes its employee's.
+  and Directory (director's named colleague), plus contacts and vehicles (desktop), and Fleet → Configuration →
+  Manufacturers as it opens ("With Models": the 3 demo makes with their vehicle type) and without that filter (all 70
+  makes; the 67 engine makes with the neutral badge, desktop). On all 26 pages every picture address loads, nothing
+  scrolls sideways at 390 px, no "Odoo" on screen; the only initials left are the signed-in administrator's own.
+- After the owner's 19 November decisions the whole R45 run was repeated at the committed code from the after-R44
+  snapshot (acceptance before, run, verify, acceptance after, every R44 phase again): all passed; 67 car-maker logos
+  replaced, 0 left.
+- Tests at the committed code: portable suite 1,183 OK (4 skipped, as before); frontend 34 of 34; native
+  `test_demo_pictures` 4 of 4 (incl. "no car maker's logo is left; a make's own picture is kept") on the new cluster
+  `work/p2`, where the whole `jakh_resources` suite (277 tests) passed earlier with only R45 files changed since. The
+  native test caught one real defect, fixed: an account linked to an employee but named differently got its own face;
+  it now always takes its employee's.
 
 ## Not checked here
 
@@ -116,4 +131,8 @@ code changed; only a test file was added to `jakh_resources`).
 
 - Arabic product kanban shows "On Hand" in English; department names, job titles and product names stay English on
   Arabic pages (Arabic-completeness).
-- Fleet → Configuration → Makes lists the engine's car makes with their real logos (shipped by the engine's fleet data).
+- Car-maker logos outside the demo (follow-up, product decision): R45's phase runs only on the demonstration
+  database. A customer's new database still receives the engine's 67 car-maker logos with the fleet app, and a later
+  update of the fleet app would load them again (its data is not protected from updates). The lasting fix belongs in
+  the product, like the company logo and the assistant's picture in `jakh_branding` (`_jakh_apply_brand_defaults`),
+  which needs an addon version and a release; not done here.

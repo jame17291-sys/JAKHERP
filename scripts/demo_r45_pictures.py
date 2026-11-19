@@ -21,21 +21,25 @@ company's logo, no text, so English and Arabic pages show the same picture):
   plant hire or the service.
 - the makes of the demonstration vehicles (fleet.vehicle.model.brand): a vehicle's kanban, list and form show its
   make's picture, so each fictional make shows the type of vehicle it supplies (pickup, staff bus, water tanker).
+- the car makes the engine ships with real car makers' logos (fleet data): owner, 19 November 2026, "no car makers'
+  trademarks; make and model stay as text". Each make whose picture is still exactly the engine's logo shows one
+  neutral car badge instead (a make a customer gave its own picture keeps it).
 - discussion channels and surveys without a picture get a simple mark and a site backdrop; a company without a logo
   gets a fictional one.
 
-Never changed: a picture that is already there (the companies' JAKH logo, the engine's own pictures of expense
-categories, car makes, badges, payment methods, languages and portal cards); administrators', the platform owner's
-and system accounts and their employee records; signatures on orders and deliveries, which are never invented. The
+Never changed: any other picture that is already there (the companies' JAKH logo, the engine's own pictures of
+expense categories, badges, payment methods, languages and portal cards); administrators', the platform owner's and
+system accounts and their employee records; signatures on orders and deliveries, which are never invented. The
 engine's generated initials placeholder (an SVG with one letter that the engine stores when an account is created)
-is not a picture: it is replaced by the portrait, and counted separately. Plant and equipment (maintenance.equipment,
+is not a picture: it is replaced by the portrait (owner, 19 November 2026), and counted separately. Plant and equipment (maintenance.equipment,
 including personal devices) has no picture field in this engine; vehicles and vehicle models show their make's.
 
 As the platform owner (never superuser), demonstration database only, offline, no mail. Accounting and project-control
 rows (every account_* and jakh_project_* table, project_project and project_task) are compared before and after and
 must be byte-identical. Default rolls back. Recorded in jakh.sales_demo.r45_pictures.v1; a replay finds it and changes
 nothing. verify() is read-only: every picture is still the one written (same digest), drawing it again gives the same
-bytes, each is a small PNG, every person, product, organisation and make that shows a picture has one, and each
+bytes, each is a small PNG, every person, product, organisation and make that shows a picture has one, no car
+maker's logo is left, and each
 manager's colleague reads the pictures of their team (My team) and the Directory with their own access.
 """
 import hashlib
@@ -44,7 +48,8 @@ import re
 from unittest.mock import patch
 
 from odoo.exceptions import UserError
-from odoo.tools import SQL, BinaryBytes
+from lxml import etree
+from odoo.tools import SQL, BinaryBytes, file_open
 from expand_sales_demo import financial_baseline
 from extend_demo_readiness import require_demo
 from seed_construction_demo import offline_only
@@ -68,6 +73,8 @@ PLACEHOLDER = re.compile(
 # Accounts that are never given a fictional face: the platform's own (system, public, templates, administrator).
 SYSTEM_ACCOUNTS = ('base.user_root', 'base.user_admin', 'base.public_user', 'base.default_user', 'base.template_portal_user_id')
 PROTECTED_TABLES = ('project_project', 'project_task')
+# The engine's car makes and the logo file each one is loaded with.
+ENGINE_MAKES = 'fleet/data/fleet_cars_data.xml'
 PROTECTED_PREFIXES = ('account_', 'jakh_project')
 
 # ------------------------------------------------------------------ who wears what
@@ -270,6 +277,32 @@ def product_motif(template):
     return motif or ('service' if template.type == 'service' else 'box')
 
 
+def engine_make_logos(env):
+    """{car make id: the engine's logo bytes} for the makes the engine ships (read from its own data file). Read-only."""
+    if 'fleet.vehicle.model.brand' not in env:
+        return {}
+    try:
+        with file_open(ENGINE_MAKES, 'rb') as source:
+            records = etree.parse(source).iter('record')
+            logos = {}
+            for record in records:
+                field = record.find("field[@name='image_128']")
+                if record.get('model') != 'fleet.vehicle.model.brand' or field is None or not field.get('file'):
+                    continue
+                make = env.ref('fleet.' + record.get('id'), raise_if_not_found=False)
+                if make:
+                    with file_open(field.get('file'), 'rb') as logo:
+                        logos[make.id] = logo.read()
+    except FileNotFoundError:
+        return {}
+    return logos
+
+
+def is_engine_logo(record, field, logos):
+    """True when a car make still shows exactly the logo the engine loaded for it (a car maker's trademark)."""
+    return record._name == 'fleet.vehicle.model.brand' and record.id in logos and content(record[field]) == logos[record.id]
+
+
 def draw(spec):
     kind, arguments = spec
     if kind == 'portrait':
@@ -282,6 +315,8 @@ def draw(spec):
         return drawing.vehicle(arguments['type'], arguments['seed'])
     if kind == 'scene':
         return drawing.scene(arguments['seed'])
+    if kind == 'make':
+        return drawing.make_icon()
     raise UserError('Pictures: unknown kind of picture %s.' % kind)
 
 
@@ -349,6 +384,8 @@ def plan(env):
             models = vehicles.filtered(lambda vehicle: vehicle.model_id.brand_id == brand).mapped('model_id').sorted('id')
             kind = first_match(' '.join(models.with_context(lang='en_US').mapped('name')), VEHICLE_WORDS, 'car')
             result[('fleet.vehicle.model.brand', 'image_128')][brand.id] = ('vehicle', {'type': kind, 'seed': brand.name})
+        for make_id in sorted(engine_make_logos(env)):
+            result[('fleet.vehicle.model.brand', 'image_128')].setdefault(make_id, ('make', {}))
     for company in companies:
         result[('res.company', 'logo')][company.id] = ('logo', {'seed': company.name, 'mark': 'tower'})
     if 'discuss.channel' in env:
@@ -374,14 +411,17 @@ def summary_of(planned):
 
 
 def apply(env, planned):
-    """Write the planned picture wherever the record has none (or only the engine's initials placeholder)."""
+    """Write the planned picture wherever the record has none (or only the engine's initials placeholder, or a car
+    maker's logo the engine loaded)."""
     written, replaced, kept, largest = {}, {}, {}, 0
+    logos = engine_make_logos(env)
     for model, field in FIELDS:
         specs = planned[(model, field)]
         records = env[model].sudo().with_context(active_test=False).browse(sorted(specs)).exists()
         placeholders = model in ('hr.employee', 'res.partner')
-        todo = records.filtered(lambda record: lacks_picture(record, field, placeholder_counts_as_empty=placeholders))
-        replaced[model] = len(todo.filtered(lambda record: is_placeholder(content(record[field]))))
+        todo = records.filtered(lambda record: lacks_picture(record, field, placeholder_counts_as_empty=placeholders)
+                                or is_engine_logo(record, field, logos))
+        replaced[model] = len(todo.filtered(lambda record: is_placeholder(content(record[field])) or is_engine_logo(record, field, logos)))
         kept[model] = len(records - todo)
         cache = {}
         for record in todo:
@@ -436,8 +476,12 @@ def run(env, *, commit=False):
         missing = still_missing(env, planned)
         if missing:
             raise UserError('Pictures: these records still show no picture: %s; the transaction is refused.' % missing)
+        trademarks = makers_logos_left(env)
+        if trademarks:
+            raise UserError('Pictures: car makers\' logos are still shown on makes %s; the transaction is refused.' % trademarks)
         result = {'stage': FEATURE, 'companies': env['res.company'].sudo().search([]).mapped('name'), 'pictures': pictures,
-                  'placeholders_replaced': {model: count for model, count in replaced.items() if count},
+                  'placeholders_replaced': {model: count for model, count in replaced.items() if count and model != 'fleet.vehicle.model.brand'},
+                  'car_maker_logos_replaced': replaced.get('fleet.vehicle.model.brand', 0), 'car_maker_logos_left': 0,
                   'already_pictured_kept': {model: count for model, count in kept.items() if count},
                   'planned': summary_of(planned), 'largest_bytes': largest, 'size_limit_bytes': drawing.LIMIT,
                   'not_pictured': not_pictured(env), 'accounting_and_project_facts_unchanged': True,
@@ -461,6 +505,13 @@ def still_missing(env, planned):
         if empty:
             missing['%s/%s' % (model, field)] = empty.ids[:20]
     return missing
+
+
+def makers_logos_left(env):
+    """Ids of car makes that still show the engine's car maker logo (must be none after the phase). Read-only."""
+    logos = engine_make_logos(env)
+    makes = env['fleet.vehicle.model.brand'].sudo().with_context(active_test=False).browse(sorted(logos)).exists() if logos else []
+    return [make.id for make in makes if is_engine_logo(make, 'image_128', logos)]
 
 
 def not_pictured(env):
@@ -571,6 +622,8 @@ def verify(env):
     missing = still_missing(env, planned)
     if missing:
         raise UserError('Pictures: these records show no picture: %s' % missing)
+    if makers_logos_left(env):
+        raise UserError('Pictures: car makers\' logos are still shown on makes %s.' % makers_logos_left(env))
     # One person, one portrait: an employee, its work contact, its own account (a named colleague's) and any internal
     # account of the same name (the View-as account) show the same bytes.
     Employee = env['hr.employee'].sudo()
@@ -609,6 +662,6 @@ def verify(env):
         raise UserError('Pictures: verification wrote rows (%s, was %s).' % (row_counts(env), rows_before))
     return {'stage': FEATURE + '-verification', 'pictures': {key: row['records'] for key, row in recorded['pictures'].items()},
             'redrawn_identical': redrawn, 'largest_bytes': max(sizes) if sizes else 0, 'size_limit_bytes': drawing.LIMIT,
-            'people_with_one_portrait': same, 'pages': pages, 'records_without_picture': 0,
+            'people_with_one_portrait': same, 'pages': pages, 'records_without_picture': 0, 'car_maker_logos_left': 0,
             'administrators_employees_without_picture': len(unpictured),
             'read_only_transaction': True, 'new_rows_created': 0, 'browser_acceptance_completed': False}

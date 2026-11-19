@@ -10,6 +10,8 @@ same on English and Arabic pages.
 - product(): a clean illustration of the item on a soft tile (materials, plant hire, services, expense categories).
 - logo(): a simple geometric mark for a fictional company.
 - vehicle(): the type of vehicle (pickup, bus, tanker, truck, van, car) on a badge, for the fictional vehicle makes.
+- make_icon(): one neutral car badge that replaces the engine's car-maker logos (no trademarks).
+- scene(): a wide site backdrop for a survey.
 
 Every function is deterministic: the same arguments give the same bytes (the choices come from a SHA-256 of the
 arguments, never from the clock or the process). Pictures are 512 x 512 PNG with a reduced palette, well under 60 KB.
@@ -1407,6 +1409,16 @@ def _vehicle_plant(draw, paint, rng):
 
 VEHICLES = {'pickup': _vehicle_pickup, 'bus': _vehicle_bus, 'tanker': _vehicle_tanker, 'truck': _vehicle_truck,
             'van': _vehicle_van, 'car': _vehicle_car, 'plant': _vehicle_plant}
+
+
+def make_icon():
+    """One neutral badge for every car make the engine ships (owner, 19 November 2026: no car makers' trademarks; the
+    make and model stay as text): a plain grey car, the same for all of them."""
+    image, draw = canvas('#EEF1F3')
+    ellipse(draw, box(CANVAS / 2, CANVAS / 2, CANVAS * 0.90, CANVAS * 0.90), '#8A939B')
+    ellipse(draw, box(CANVAS / 2, CANVAS / 2, CANVAS * 0.80, CANVAS * 0.80), '#F7F8F9')
+    _car_body(draw, '#6B7884', 0.66)
+    return finish(image)
 
 # ------------------------------------------------------------------ backdrops
 
