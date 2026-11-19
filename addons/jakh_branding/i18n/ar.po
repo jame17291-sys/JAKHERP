@@ -4144,3 +4144,57 @@ msgstr "العودة إلى كل التطبيقات"
 #: code:addons/jakh_branding/static/src/sidebar.xml:0
 msgid "Overview of this area"
 msgstr "نظرة عامة على هذا القسم"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
+msgid "Late RFQ"
+msgstr "طلبات عروض أسعار متأخرة"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
+msgid "Days to Order"
+msgstr "أيام حتى الطلب"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
+msgid "Late Receipt"
+msgstr "استلام متأخر"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
+msgid "My"
+msgstr "الخاصة بي"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
+msgid "My Days to Order"
+msgstr "أيامي حتى الطلب"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
+msgid "All Late Receipt POs"
+msgstr "كل أوامر الشراء المتأخرة الاستلام"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
+msgid "My Late Receipt POs"
+msgstr "أوامر الشراء الخاصة بي المتأخرة الاستلام"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
+msgid "All Not Acknowledged POs"
+msgstr "كل أوامر الشراء غير المؤكدة من المورد"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
+msgid "My Not Acknowledged POs"
+msgstr "أوامر الشراء الخاصة بي غير المؤكدة من المورد"

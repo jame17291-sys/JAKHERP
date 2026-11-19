@@ -13,3 +13,4 @@ from . import test_project_language
 from . import test_date_format
 from . import test_chatter_history
 from . import test_delete_guard
+from . import test_engine_messages

@@ -8162,3 +8162,135 @@ msgstr ""
 #: code:addons/jakh_core/static/src/home.xml:0
 msgid "Continue:"
 msgstr "متابعة:"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "You are not allowed to access '%(document_kind)s' (%(document_model)s) records."
+msgstr "لا يُسمح لك بالوصول إلى سجلات '%(document_kind)s' (%(document_model)s)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "You are not allowed to modify '%(document_kind)s' (%(document_model)s) records."
+msgstr "لا يُسمح لك بتعديل سجلات '%(document_kind)s' (%(document_model)s)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "You are not allowed to create '%(document_kind)s' (%(document_model)s) records."
+msgstr "لا يُسمح لك بإنشاء سجلات '%(document_kind)s' (%(document_model)s)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "You are not allowed to delete '%(document_kind)s' (%(document_model)s) records."
+msgstr "لا يُسمح لك بحذف سجلات '%(document_kind)s' (%(document_model)s)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid ""
+"This operation is allowed for the following groups:\n"
+"%(groups_list)s"
+msgstr ""
+"هذه العملية مسموح بها للمجموعات التالية:\n"
+"%(groups_list)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "No group currently allows this operation."
+msgstr "لا توجد حاليًا مجموعة تسمح بهذه العملية."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "Contact your administrator to request access if necessary."
+msgstr "تواصل مع المسؤول لطلب الصلاحية إذا لزم الأمر."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid ""
+"Uh-oh! Looks like you have stumbled upon some top-secret records.\n"
+"\n"
+"Sorry, %(user)s doesn't have '%(operation)s' access to:"
+msgstr ""
+"لا يمكنك الوصول إلى هذه السجلات.\n"
+"\n"
+"عذرًا، لا يملك %(user)s صلاحية '%(operation)s' على:"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "- %(description)s (%(model)s)"
+msgstr "- %(description)s (%(model)s)"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "If you really, really need access, perhaps you can win over your friendly administrator with a batch of freshly baked cookies."
+msgstr "إذا كنت تحتاج إلى هذه الصلاحية فعلًا، فتواصل مع مسؤول النظام."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "Note: this might be a multi-company issue. Switching company may help."
+msgstr "ملاحظة: قد يتعلق هذا بتعدد الشركات. قد يساعد التبديل إلى شركة أخرى."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "This seems to be a multi-company issue, you might be able to access the record by switching to the company: %s."
+msgstr "يبدو أن هذا يتعلق بتعدد الشركات، وقد تتمكن من الوصول إلى السجل بالتبديل إلى الشركة: %s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "This seems to be a multi-company issue, but you do not have access to the proper company to access the record anyhow."
+msgstr "يبدو أن هذا يتعلق بتعدد الشركات، لكنك لا تملك صلاحية الوصول إلى الشركة الصحيحة للوصول إلى السجل."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid ""
+"Blame the following accesses:\n"
+"%s"
+msgstr ""
+"صلاحيات الوصول المعنية:\n"
+"%s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid ""
+"Sorry, you are not allowed to access this document. Please contact your system administrator.\n"
+"\n"
+"(Operation: %(operation)s)\n"
+"\n"
+"Records: %(records)s, User: %(user)s"
+msgstr ""
+"عذرًا، لا يُسمح لك بالوصول إلى هذا المستند. يرجى التواصل مع مسؤول النظام.\n"
+"\n"
+"(العملية: %(operation)s)\n"
+"\n"
+"السجلات: %(records)s، المستخدم: %(user)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "Sorry, you are not allowed to access this document."
+msgstr "عذرًا، لا يُسمح لك بالوصول إلى هذا المستند."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "create"
+msgstr "إنشاء"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "delete"
+msgstr "حذف"
