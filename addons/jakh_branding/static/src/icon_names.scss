@@ -3,9 +3,9 @@
 // The engine draws an icon from its name (<i class="oi" data-icon="name"/>, a button's icon="name") with a subset of
 // Material Symbols; web/icons.py lists the names it carries. A name outside the subset shows as stray letters or
 // dashes. Older JAKH screens still name the former FontAwesome icons (fa-…, oi-…) and a few Material icons the subset
-// leaves out. This one map draws each such name, on every screen, with the closest icon the subset carries.
-// tests/test_icon_names.py keeps every icon name JAKH uses either in the subset or in this map, and every
-// replacement in the subset.
+// leaves out, as does one of the engine's own screens. This one map draws each such name, on every screen, with the
+// closest icon the subset carries. tests/test_icon_names.py keeps every icon name JAKH uses either in the subset or in
+// this map, and every replacement in the subset.
 $jakh-icon-names: (
     'fa-arrow-right': 'east',
     'oi-arrow-right': 'east',
@@ -48,6 +48,8 @@ $jakh-icon-names: (
     'receipt': 'receipt_long',
     'space_dashboard': 'grid_view',
     'verified_user': 'verified',
+    // A name an engine screen uses outside its own subset (found by the R44 sweep): "Not Invited" on employees.
+    'person_off': 'person_remove',
 );
 
 // Forward arrows point the other way in Arabic, as the engine turns its own "east".

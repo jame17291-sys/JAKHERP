@@ -24,7 +24,8 @@ const views = fs.readFileSync(new URL('../addons/jakh_operations/views/reporting
 assert.equal((views.match(/_performance_display" class="o_list_number"/g) || []).length, 4, 'CPI and SPI in the CVR lists are figure columns');
 assert.ok(/\.o_pivot table thead th \{\s*\/\*rtl:ignore\*\/\s*text-align: right !important;/.test(interior), 'Pivot headings sit over their right-aligned figures');
 const portal = fs.readFileSync(new URL('../addons/jakh_portal/static/src/portal.scss', import.meta.url), 'utf8');
-assert.ok(portal.includes('.table > tbody > tr > * {\n        vertical-align: top !important;'), 'Portal table rows start on one line');
+assert.ok(portal.includes('\n.o_portal_wrap .table > tbody > tr > * {\n    vertical-align: top !important;'),
+  'Portal table rows start on one line on every portal page (the portal wrapper, not one frame)');
 const supplier = fs.readFileSync(new URL('../addons/jakh_portal/views/supplier_templates.xml', import.meta.url), 'utf8');
 assert.equal((supplier.match(/<th class="text-end">(Total|Outstanding)<\/th>/g) || []).length, 3, 'Supplier amount headings align with their figures');
 assert.equal((supplier.match(/<td class="text-end text-nowrap" t-out="\w+\['(total|residual)'\]"\/>/g) || []).length, 3, 'Supplier amounts are right-aligned');

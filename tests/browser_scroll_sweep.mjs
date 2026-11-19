@@ -122,7 +122,8 @@ const ALIGN = String.raw`(() => {
   const issues = [];
   const name = (table, index) => { const th = table.querySelectorAll('thead th')[index]; return ((th && th.innerText) || '#' + index).trim().replace(/\s+/g, ' ').slice(0, 30); };
   for (const table of document.querySelectorAll('.o_action_manager table, .modal.show table, #wrapwrap table')) {
-    if (!visible(table) || table.closest('.o_popover, .dropdown-menu, .o-overlay-container')) continue;
+    // Screen-reader tables (a chart's data under .visually-hidden) are clipped to a pixel: never seen, so not measured.
+    if (!visible(table) || table.closest('.o_popover, .dropdown-menu, .o-overlay-container, .visually-hidden, .sr-only')) continue;
     const rows = [...table.querySelectorAll(':scope > tbody > tr')].filter(visible).slice(0, 30);
     // 1. One line per row: the first text line of every cell with text starts at the same height.
     for (const row of rows) {
