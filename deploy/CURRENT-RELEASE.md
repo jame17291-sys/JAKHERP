@@ -1,14 +1,15 @@
-# 18 November 2026 — R44 prepared, NOT deployed: every View-as position shows its data on its dashboard, on the live R43
+# 19 November 2026 — R44 prepared, NOT deployed: every View-as position shows its data, and the owner's R44 requests, on the live R43
 
 R43 is the live release (17 November 2026, about 13:40 UTC, passed: app `jakh-demo-r43-live`, image `sha256:28b6ac06…`, 5 layers,
 receipt `public-r43-live-5f788cf5b093`, release `jakh-demo-20261117-r43`; recorded by the release session on
-`work/demo-readiness-2026-11-14`) until the owner runs R44. Release commit `9c4813c0c93a5bfebc0662dd0597fd3fa81dafd5`, branch
-`work/r44-view-as-dashboards-2026-11-18`: `update_public_view_as_dashboards.py` and the owner command
-`run_public_view_as_dashboards.sh` (app `jakh-demo-r44-live`, release `jakh-demo-20261118-r44`, receipt folder `public-r44-live-<id>`,
-unit `jakh-view-as-dashboards-<UTC>`). Accepts only the exact live R43 (source `213a396`); R42, R41, R40 and R39 must be stopped;
-refused 21:00–22:40 UTC; 7 layers expected. Commercial dashboards load; View as opens the designation's named colleague on its own
-company; dashboards get "12 months" and the demo opens on it; portal cards per persona; Arabic CVR tab; default task stages in
-both languages (upgrade step jakh_core 20.0.2.33.0). Owner steps: `handover/view-as-dashboards-r44-2026-11-18/README.md`.
+`work/demo-readiness-2026-11-14`) until the owner runs R44. Release commit `b5da1e7b83744fbf5e28236f7f37159b27a80cf6`, branch
+`work/r44-view-as-dashboards-2026-11-18` (supersedes the first R44 commit `9c4813c`; do not run that):
+`update_public_view_as_dashboards.py` and the owner command `run_public_view_as_dashboards.sh` (292 files; app
+`jakh-demo-r44-live`, release `jakh-demo-20261118-r44`, receipt folder `public-r44-live-<id>`, unit
+`jakh-view-as-dashboards-<UTC>`). Accepts only the exact live R43 (source `213a396`); R42, R41, R40 and R39 must be stopped;
+refused 21:00–22:40 UTC; 7 layers expected. Fourteen features and twelve demo phases (each as the platform owner, offline,
+no mail, verified read-only with a replay, all verified again after the last); the expense phase alone creates accounting
+(its own twelve months of claims). Owner steps: `handover/view-as-dashboards-r44-2026-11-18/README.md`.
 
 # 17 November 2026 — R43 prepared, NOT deployed: the demo walkthrough fixes, on the live R42
 

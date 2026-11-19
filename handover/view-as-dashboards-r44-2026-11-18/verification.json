@@ -1,14 +1,15 @@
 {
  "status": "prepared and tested, NOT deployed; R43 is live",
- "prepared_utc": "2026-11-18",
+ "prepared_utc": "2026-11-19",
  "branch": "work/r44-view-as-dashboards-2026-11-18",
  "base": "work/r43-demo-fixes-2026-11-17 at cb6cf0d (R43 hand-over; R43 live since 17 November 2026 about 13:40 UTC, as recorded by the release session)",
- "release_commit": "9c4813c0c93a5bfebc0662dd0597fd3fa81dafd5",
- "owner_request": "make sure each 'view as' position has data to display in their dashboard, I see many designations with no data to be displayed, showing 0 or nothing, fix that in the next release",
- "owner_decisions_2026_11_18": {
-  "view_as": "View as opens the designation's named colleague (staff.<designation>)",
-  "period": "a 12-month period; demonstration databases open on it, other databases on the month"
+ "release_commit": "b5da1e7b83744fbf5e28236f7f37159b27a80cf6",
+ "superseded": {
+  "9c4813c0c93a5bfebc0662dd0597fd3fa81dafd5": "first R44 (dashboards only): do not run"
  },
+ "owner_request": "make sure each 'view as' position has data to display in their dashboard, I see many designations with no data to be displayed, showing 0 or nothing, fix that in the next release",
+ "owner_scope": "Keep all in R44 (18 November): team and My team with the Expenses button, UAE leave, delegations and the stand-in loophole, admin-only delete, red numbers and project dashboards, chatter history and WBS, activity clock, project set-up, Studio parts 1 and 2, the ERP-wide scroll sweep, figures in a straight line, both companies at the Administrator sign-in, 12 months of expense history, demo settings, the Settings page and Maintenance, budget examples, the purchase report fix; \"make sure everything runs perfectly please\"",
+ "owner_decisions": "see README \"Owner decisions\" (18 and 19 November, the owner's words)",
  "live_survey_2026_11_18": {
   "method": "in-app browser, a new tab, signed in as Administrator; /jakh/view_as/start per designation, jakh.dashboard.get_data in en_US and ar_001 with the web client company, /jakh/view_as/return; portal personas: /my, landing page, /my/counters. Personas' language never changed; no business record changed",
   "causes": {
@@ -41,7 +42,6 @@
  },
  "release": {
   "controller": "deploy/release/update_public_view_as_dashboards.py",
-  "owner_command": "deploy/release/run_public_view_as_dashboards.sh (154 files, each SHA-256 checked on the VM; R43 transport files byte-identical where R44 does not change them)",
   "app": "jakh-demo-r44-live",
   "release": "jakh-demo-20261118-r44",
   "receipt_folder_prefix": "public-r44-live-",
@@ -63,31 +63,53 @@
   ],
   "rollback_parent": "jakh-demo-r43-live",
   "build": "two layers on the five-layer R43 image (U.build_overlay = R41.COMPACT_BUILD); expected 7 layers",
+  "owner_command": "deploy/release/run_public_view_as_dashboards.sh (292 files, each SHA-256 checked on the VM; R43 transport files byte-identical where R44 does not change them)",
+  "features": [
+   "approvers",
+   "team",
+   "leave",
+   "delegation",
+   "setup",
+   "projects",
+   "studio",
+   "automation",
+   "clock",
+   "history",
+   "budgets",
+   "settings",
+   "expenses",
+   "delete"
+  ],
+  "feature_demo_phases": [
+   "approvers",
+   "automation",
+   "budgets",
+   "clock",
+   "delegation",
+   "expenses",
+   "history",
+   "leave",
+   "settings",
+   "setup",
+   "studio",
+   "team"
+  ],
+  "accounting_phases": [
+   "expenses"
+  ],
   "versions": {
+   "jakh_assurance": "20.0.2.4.0",
    "jakh_branding": "20.0.1.22.0",
    "jakh_core": "20.0.2.33.0",
-   "jakh_operations": "20.0.6.27.0"
+   "jakh_designer": "20.0.1.3.0",
+   "jakh_meeting": "20.0.1.1.0",
+   "jakh_operations": "20.0.6.27.0",
+   "jakh_portal": "20.0.3.1.0",
+   "jakh_resources": "20.0.1.22.0",
+   "jakh_workflow": "20.0.2.12.0"
   },
-  "files": 13,
-  "file_list": [
-   "addons/jakh_branding/__manifest__.py",
-   "addons/jakh_branding/controllers/view_as.py",
-   "addons/jakh_branding/i18n/ar.po",
-   "addons/jakh_branding/models/view_as.py",
-   "addons/jakh_core/__manifest__.py",
-   "addons/jakh_core/i18n/ar.po",
-   "addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py",
-   "addons/jakh_core/models/dashboard.py",
-   "addons/jakh_core/models/project_language.py",
-   "addons/jakh_core/static/src/dashboard.js",
-   "addons/jakh_operations/__manifest__.py",
-   "addons/jakh_operations/i18n/ar.po",
-   "addons/jakh_operations/models/closeout_workflow.py"
-  ],
-  "new_files": [
-   "addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py"
-  ],
-  "demo_tool": "scripts/demo_view_as_dashboards.py"
+  "runtime_files": 144,
+  "new_runtime_files": 46
  },
  "inherited_acceptance_rewrites": {
   "r39_expected": "jakh_core 20.0.2.33.0, jakh_operations 20.0.6.27.0",
@@ -97,418 +119,20 @@
   "runtime_checks": "R43's overlay is sourceOverlays[-2], R42's [-3], R41's (R40's runtime) [-4]; tools from R44's own commit",
   "guard": "R39.require_current_pins on the composed acceptance in configure()"
  },
- "business_comparison": "no new exception; R42 task-label comparison stays installed (0 labels filled in the rehearsal); the only upgrade step (jakh_core 20.0.2.33.0) writes project_task_type names, not a protected table, and never a project label",
+ "business_comparison": "no new exception; R42 task-label comparison stays installed (0 labels filled in the rehearsal); the only upgrade step (jakh_core 20.0.2.33.0) writes project_task_type names, not a protected table, and never a project label; the expense demo phase is the one phase allowed to create accounting (its own claims), and must report existing accounting and project control unchanged",
  "native_rehearsal": {
   "tool": "tests/native_r44_rehearsal.py",
-  "cluster": "new synthetic cluster wt-r44-base/work/v5 installed with the live R43 addons (detached 213a396); seeded; upgraded to R44",
-  "earlier_runs": {
-   "v1/v3": "seed phases need a process each (exclusive database); survey must not reuse another account's computed values",
-   "v3": "R42's label fill missing in the seed (known pitfall)",
-   "v4": "acceptance stopped on English-only personal stages made by R43's demo phase: fixed in R44 (stage wording on create and the 20.0.2.33.0 step)"
-  },
-  "seed": {
-   "company_names": true,
-   "complete_demo_showcase": true,
-   "expand_sales_demo": true,
-   "portal_grants": true,
-   "readiness.run": true,
-   "readiness.run_finance": true,
-   "readiness.run_operations": true,
-   "readiness.run_portals": true,
-   "readiness.run_presentations": true,
-   "readiness.run_reviews": true,
-   "readiness.run_supporting": true,
-   "report_coverage": "failed as known since R40: duplicate key value violates unique constraint \"maintenance_equipment_serial_no\"\nDETAIL:  Key (serial_no)=(GN-024) already exists.\n",
-   "seed_sales_demo": {
-    "company_id": 2,
-    "jobs": 5,
-    "records": 147
-   }
-  },
-  "as_live": {
-   "refreshed_personas": {
-    "fleet_coordinator": [
-     "view-as.fleet_coordinator",
-     "Demo · Fleet Coordinator",
-     "Sandstone Fit-Out LLC",
-     [
-      "Sandstone Contracting LLC",
-      "Sandstone Fit-Out LLC"
-     ]
-    ],
-    "maintenance_technician": [
-     "view-as.maintenance_technician",
-     "Demo · Maintenance Technician",
-     "Sandstone Fit-Out LLC",
-     [
-      "Sandstone Contracting LLC",
-      "Sandstone Fit-Out LLC"
-     ]
-    ],
-    "plant_manager": "view-as.plant_manager",
-    "project_manager": "view-as.project_manager",
-    "workshop_supervisor": [
-     "view-as.workshop_supervisor",
-     "Demo · Workshop Supervisor",
-     "Sandstone Fit-Out LLC",
-     [
-      "Sandstone Contracting LLC",
-      "Sandstone Fit-Out LLC"
-     ]
-    ]
-   },
-   "show_line": [
-    "P00052",
-    52
-   ]
-  },
-  "r43_phase": {
-   "assignments_moved": {
-    "crm.lead.jakh_estimator_id": 1,
-    "crm.lead.user_id": 11,
-    "jakh.assurance.case.responsible_id": 154,
-    "jakh.document.revision.reviewer_id": 37,
-    "jakh.estimate.estimator_id": 9,
-    "jakh.estimate.project_manager_id": 5,
-    "jakh.rfi.manager_id": 5,
-    "jakh.submittal.manager_id": 5,
-    "project.project.user_id": 8,
-    "project.task.user_ids": 28,
-    "purchase.order.user_id": 49,
-    "sale.order.user_id": 5
-   },
-   "purchase_vat": {
-    "billed_lines_left_as_billed": 47,
-    "lines": 5,
-    "orders": 5,
-    "tax": "5%"
-   }
-  },
-  "survey_before": {
-   "accountant": {
-    "account": "view-as.accountant",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 6,
-    "gauges": 2,
-    "chart_points": 13,
-    "reminders": 2,
-    "zero_kpis": []
-   },
-   "ap_clerk": {
-    "account": "view-as.ap_clerk",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 3,
-    "gauges": 1,
-    "chart_points": 1,
-    "reminders": 1,
-    "zero_kpis": []
-   },
-   "ar_clerk": {
-    "account": "view-as.ar_clerk",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 3,
-    "gauges": 1,
-    "chart_points": 3,
-    "reminders": 1,
-    "zero_kpis": []
-   },
-   "auditor": {
-    "account": "view-as.auditor",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 3,
-    "gauges": 0,
-    "chart_points": 1,
-    "reminders": 1,
-    "zero_kpis": [
-     "View as switches"
-    ]
-   },
-   "cfo": {
-    "account": "view-as.cfo",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 9,
-    "gauges": 3,
-    "chart_points": 13,
-    "reminders": 6,
-    "zero_kpis": []
-   },
-   "commercial_manager": {
-    "account": "view-as.commercial_manager",
-    "company": "Sandstone Contracting LLC",
-    "error": "AccessError: You are not allowed to access 'Journal Entry' (account.move) records."
-   },
-   "director": {
-    "account": "view-as.director",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 6,
-    "gauges": 3,
-    "chart_points": 12,
-    "reminders": 5,
-    "zero_kpis": [
-     "Contracts won"
-    ]
-   },
-   "document_controller": {
-    "account": "view-as.document_controller",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 3,
-    "gauges": 1,
-    "chart_points": 4,
-    "reminders": 1,
-    "zero_kpis": [
-     "Reviews past due"
-    ]
-   },
-   "estimator": {
-    "account": "view-as.estimator",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 3,
-    "gauges": 1,
-    "chart_points": 3,
-    "reminders": 3,
-    "zero_kpis": [
-     "Estimates approved"
-    ]
-   },
-   "fleet_coordinator": {
-    "account": "view-as.fleet_coordinator",
-    "company": "Sandstone Fit-Out LLC",
-    "kpis": 0,
-    "gauges": 0,
-    "chart_points": 0,
-    "reminders": 1,
-    "zero_kpis": [
-     "Plant and equipment",
-     "Breakdowns reported",
-     "Maintenance completed",
-     "Open maintenance requests",
-     "Vehicles",
-     "Fleet service costs"
-    ]
-   },
-   "hr_manager": {
-    "account": "view-as.hr_manager",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 4,
-    "gauges": 2,
-    "chart_points": 8,
-    "reminders": 4,
-    "zero_kpis": [
-     "New joiners",
-     "Time off taken"
-    ]
-   },
-   "inventory_manager": {
-    "account": "view-as.inventory_manager",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 5,
-    "gauges": 1,
-    "chart_points": 12,
-    "reminders": 5,
-    "zero_kpis": []
-   },
-   "maintenance_technician": {
-    "account": "view-as.maintenance_technician",
-    "company": "Sandstone Fit-Out LLC",
-    "kpis": 0,
-    "gauges": 0,
-    "chart_points": 0,
-    "reminders": 1,
-    "zero_kpis": [
-     "Plant and equipment",
-     "Breakdowns reported",
-     "Maintenance completed",
-     "Open maintenance requests"
-    ]
-   },
-   "planner": {
-    "account": "view-as.planner",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 3,
-    "gauges": 3,
-    "chart_points": 18,
-    "reminders": 2,
-    "zero_kpis": []
-   },
-   "plant_manager": {
-    "account": "view-as.plant_manager",
-    "company": "Sandstone Fit-Out LLC",
-    "kpis": 0,
-    "gauges": 0,
-    "chart_points": 0,
-    "reminders": 1,
-    "zero_kpis": [
-     "Plant and equipment",
-     "Breakdowns reported",
-     "Maintenance completed",
-     "Open maintenance requests",
-     "Units on hire",
-     "Hire-ins past their last day",
-     "Requests waiting for sourcing",
-     "Vehicles",
-     "Fleet service costs"
-    ]
-   },
-   "procurement": {
-    "account": "view-as.procurement",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 4,
-    "gauges": 2,
-    "chart_points": 6,
-    "reminders": 3,
-    "zero_kpis": []
-   },
-   "project_accountant": {
-    "account": "view-as.project_accountant",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 4,
-    "gauges": 0,
-    "chart_points": 12,
-    "reminders": 3,
-    "zero_kpis": []
-   },
-   "project_manager": {
-    "account": "view-as.project_manager",
-    "company": "Sandstone Fit-Out LLC",
-    "kpis": 0,
-    "gauges": 0,
-    "chart_points": 0,
-    "reminders": 0,
-    "zero_kpis": [
-     "Project costs posted",
-     "New commitments",
-     "Certified revenue",
-     "Open cost alerts",
-     "Variations not yet approved"
-    ]
-   },
-   "purchase_manager": {
-    "account": "view-as.purchase_manager",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 4,
-    "gauges": 2,
-    "chart_points": 6,
-    "reminders": 3,
-    "zero_kpis": []
-   },
-   "quality_hse": {
-    "account": "view-as.quality_hse",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 4,
-    "gauges": 2,
-    "chart_points": 4,
-    "reminders": 4,
-    "zero_kpis": [
-     "Overdue actions"
-    ]
-   },
-   "quantity_surveyor": {
-    "account": "view-as.quantity_surveyor",
-    "company": "Sandstone Contracting LLC",
-    "error": "AccessError: You are not allowed to access 'Journal Entry' (account.move) records."
-   },
-   "site_engineer": {
-    "account": "view-as.site_engineer",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 4,
-    "gauges": 1,
-    "chart_points": 10,
-    "reminders": 4,
-    "zero_kpis": []
-   },
-   "storekeeper": {
-    "account": "view-as.storekeeper",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 4,
-    "gauges": 1,
-    "chart_points": 12,
-    "reminders": 5,
-    "zero_kpis": []
-   },
-   "subcontractor_manager": {
-    "account": "view-as.subcontractor_manager",
-    "company": "Sandstone Contracting LLC",
-    "error": "AccessError: You are not allowed to access 'Journal Entry' (account.move) records."
-   },
-   "technical_engineer": {
-    "account": "view-as.technical_engineer",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 4,
-    "gauges": 1,
-    "chart_points": 10,
-    "reminders": 4,
-    "zero_kpis": []
-   },
-   "tendering_manager": {
-    "account": "view-as.tendering_manager",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 1,
-    "gauges": 1,
-    "chart_points": 0,
-    "reminders": 3,
-    "zero_kpis": [
-     "Open tender pipeline",
-     "New tender opportunities",
-     "Contracts won"
-    ]
-   },
-   "timekeeper": {
-    "account": "view-as.timekeeper",
-    "company": "Sandstone Contracting LLC",
-    "kpis": 2,
-    "gauges": 2,
-    "chart_points": 8,
-    "reminders": 2,
-    "zero_kpis": []
-   },
-   "workshop_supervisor": {
-    "account": "view-as.workshop_supervisor",
-    "company": "Sandstone Fit-Out LLC",
-    "kpis": 0,
-    "gauges": 0,
-    "chart_points": 0,
-    "reminders": 1,
-    "zero_kpis": [
-     "Plant and equipment",
-     "Breakdowns reported",
-     "Maintenance completed",
-     "Open maintenance requests"
-    ]
-   }
-  },
+  "cluster": "new synthetic cluster wt-r44-base/work/v9 installed with the live R43 addons (detached 213a396); seeded like live; upgraded to R44 at 0fa2762 (later commits change stylesheets and the sweep tool only)",
+  "run_utc": "2026-11-19T03:22:43+00:00",
+  "seed_report_coverage": "known since R40 (duplicate maintenance serial GN-024); every other seed step true",
   "upgrade": {
-   "addons": [
-    "jakh_ai",
-    "jakh_assurance",
-    "jakh_branding",
-    "jakh_core",
-    "jakh_designer",
-    "jakh_estimate",
-    "jakh_mcp",
-    "jakh_meeting",
-    "jakh_migration",
-    "jakh_operations",
-    "jakh_portal",
-    "jakh_resources",
-    "jakh_workflow"
-   ],
-   "log_errors": 0,
-   "task_label_check": {
-    "filled_wording": {
-     "ar_001": "مهام",
-     "en_US": "Tasks"
-    },
-    "labels_filled": 0,
-    "other_project_columns_compared_strictly": true,
-    "projects": 11,
-    "unchanged": 11
-   },
    "business_values_unchanged": true,
-   "studio_and_users_unchanged": true,
+   "i18n_overwrite": true,
    "internal_users_menus_preserved": 58,
-   "unchanged_business_tables": 36
+   "log_errors": 0,
+   "studio_and_users_unchanged": true
   },
-  "composed_acceptance_parts": [
+  "inherited_acceptance_parts": [
    "R31",
    "R32",
    "R33",
@@ -521,1014 +145,338 @@
    "R40",
    "R41",
    "R42",
-   "R43",
-   "R44 (final ERP_REVIEW_JSON)"
+   "R43"
   ],
-  "r44_acceptance": {
-   "colleague_switch": true,
-   "commercial_readers": {
-    "staff.commercial_manager": [
-     4656370.04
-    ],
-    "staff.quantity_surveyor": [
-     4656370.04
-    ],
-    "staff.subcontractor_manager": [
-     4656370.04
-    ],
-    "view-as.commercial_manager": [
-     4656370.04
-    ],
-    "view-as.quantity_surveyor": [
-     4656370.04
-    ],
-    "view-as.subcontractor_manager": [
-     4656370.04
-    ]
-   },
-   "cvr_tab_arabic": true,
-   "dashboards_loaded": {
-    "accountant": "view-as.accountant",
-    "ap_clerk": "view-as.ap_clerk",
-    "ar_clerk": "view-as.ar_clerk",
-    "auditor": "view-as.auditor",
-    "cfo": "view-as.cfo",
-    "commercial_manager": "view-as.commercial_manager",
-    "director": "view-as.director",
-    "document_controller": "view-as.document_controller",
-    "estimator": "view-as.estimator",
-    "fleet_coordinator": "view-as.fleet_coordinator",
-    "hr_manager": "view-as.hr_manager",
-    "inventory_manager": "view-as.inventory_manager",
-    "maintenance_technician": "view-as.maintenance_technician",
-    "planner": "view-as.planner",
-    "plant_manager": "view-as.plant_manager",
-    "procurement": "view-as.procurement",
-    "project_accountant": "view-as.project_accountant",
-    "project_manager": "view-as.project_manager",
-    "purchase_manager": "view-as.purchase_manager",
-    "quality_hse": "view-as.quality_hse",
-    "quantity_surveyor": "view-as.quantity_surveyor",
-    "site_engineer": "view-as.site_engineer",
-    "storekeeper": "view-as.storekeeper",
-    "subcontractor_manager": "view-as.subcontractor_manager",
-    "technical_engineer": "view-as.technical_engineer",
-    "tendering_manager": "view-as.tendering_manager",
-    "timekeeper": "view-as.timekeeper",
-    "workshop_supervisor": "view-as.workshop_supervisor"
-   },
-   "default_period": "twelve_months",
-   "runtime": {
-    "files": [
-     "addons/jakh_branding/__manifest__.py",
-     "addons/jakh_branding/controllers/view_as.py",
-     "addons/jakh_branding/i18n/ar.po",
-     "addons/jakh_branding/models/view_as.py",
-     "addons/jakh_core/__manifest__.py",
-     "addons/jakh_core/i18n/ar.po",
-     "addons/jakh_core/migrations/20.0.2.33.0/post-migrate.py",
-     "addons/jakh_core/models/dashboard.py",
-     "addons/jakh_core/models/project_language.py",
-     "addons/jakh_core/static/src/dashboard.js",
-     "addons/jakh_operations/__manifest__.py",
-     "addons/jakh_operations/i18n/ar.po",
-     "addons/jakh_operations/models/closeout_workflow.py"
-    ],
-    "parent_image": "sha256:28b6ac06c6211f031709060f2b7d04fef41c9873c9923134a591ca417b7bca9c",
-    "release": "jakh-demo-20261118-r44",
-    "source": "cb6cf0d3ec195d96487d6c97c6617d5ba00e75a1"
-   },
-   "twelve_months_arabic": true,
-   "versions": {
-    "jakh_branding": "20.0.1.22.0",
-    "jakh_core": "20.0.2.33.0",
-    "jakh_operations": "20.0.6.27.0"
-   }
-  },
-  "demo": {
-   "r43_replay_already_present": true,
-   "r43_replay_verified": {
-    "view_as_assignments_left": 0,
-    "show_codes_left": 0,
-    "unbilled_lines_without_vat": 0,
-    "new_rows_created": 0
-   },
-   "applied": {
-    "colleagues": {
-     "accountant": 65,
-     "ap_clerk": 62,
-     "ar_clerk": 40,
-     "auditor": 60,
-     "cfo": 63,
-     "commercial_manager": 42,
-     "director": 54,
-     "document_controller": 57,
-     "estimator": 41,
-     "fleet_coordinator": 43,
-     "hr_manager": 55,
-     "inventory_manager": 50,
-     "maintenance_technician": 44,
-     "planner": 56,
-     "plant_manager": 45,
-     "procurement": 48,
-     "project_accountant": 51,
-     "project_manager": 46,
-     "purchase_manager": 58,
-     "quality_hse": 49,
-     "quantity_surveyor": 61,
-     "site_engineer": 39,
-     "storekeeper": 53,
-     "subcontractor_manager": 64,
-     "technical_engineer": 59,
-     "tendering_manager": 66,
-     "timekeeper": 52,
-     "workshop_supervisor": 47
-    },
-    "designations_without_colleague": [],
-    "persona_default_company": [
-     "view-as.fleet_coordinator",
-     "view-as.maintenance_technician",
-     "view-as.plant_manager",
-     "view-as.project_manager",
-     "view-as.workshop_supervisor"
-    ],
-    "order_lines_cleared": {
-     "purchase.order.line": [
-      "P00050/50",
-      "P00052/52"
-     ],
-     "sale.order.line": []
-    },
-    "accounting_and_project_facts_unchanged": true,
+  "feature_phases": {
+   "approvers": {
     "mail_queued": false,
-    "invitations_sent": false
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
    },
-   "verified": {
-    "dashboards_without_figures": 0,
-    "portals": {
-     "portal.client": 1,
-     "portal.consultant": 2,
-     "portal.subcontractor": 1,
-     "portal.supplier": 2
-    },
-    "show_order_lines_left": 0,
-    "new_rows_created": 0,
-    "read_only_transaction": true
+   "automation": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
+   },
+   "budgets": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
+   },
+   "clock": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
+   },
+   "delegation": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
+   },
+   "expenses": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": false,
+    "verified_read_only": true,
+    "verified_new_rows": 0,
+    "existing_accounting_unchanged": true,
+    "project_control_unchanged": true
+   },
+   "history": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
+   },
+   "leave": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
+   },
+   "settings": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
+   },
+   "setup": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
+   },
+   "studio": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
+   },
+   "team": {
+    "mail_queued": false,
+    "invitations_sent": false,
+    "accounting_and_project_facts_unchanged": true,
+    "verified_read_only": true,
+    "verified_new_rows": 0
    }
   },
-  "survey_after": {
-   "accountant": {
-    "account": "staff.accountant",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 6,
-    "gauges": 2,
-    "chart_points": 13,
-    "reminders": 2,
-    "zero_kpis": [],
-    "ar_001_kpis": 6
-   },
-   "ap_clerk": {
-    "account": "staff.ap_clerk",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 3,
-    "gauges": 1,
-    "chart_points": 1,
-    "reminders": 1,
-    "zero_kpis": [],
-    "ar_001_kpis": 3
-   },
-   "ar_clerk": {
-    "account": "staff.ar_clerk",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 3,
-    "gauges": 1,
-    "chart_points": 3,
-    "reminders": 1,
-    "zero_kpis": [],
-    "ar_001_kpis": 3
-   },
-   "auditor": {
-    "account": "staff.auditor",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 3,
-    "gauges": 0,
-    "chart_points": 1,
-    "reminders": 1,
-    "zero_kpis": [
-     "View as switches"
-    ],
-    "ar_001_kpis": 3
-   },
-   "cfo": {
-    "account": "staff.cfo",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 9,
-    "gauges": 3,
-    "chart_points": 13,
-    "reminders": 6,
-    "zero_kpis": [],
-    "ar_001_kpis": 9
-   },
-   "commercial_manager": {
-    "account": "staff.commercial_manager",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 6,
-    "gauges": 2,
-    "chart_points": 24,
-    "reminders": 6,
-    "zero_kpis": [],
-    "ar_001_kpis": 6
-   },
-   "director": {
-    "account": "staff.director",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 7,
-    "gauges": 3,
-    "chart_points": 24,
-    "reminders": 5,
-    "zero_kpis": [],
-    "ar_001_kpis": 7
-   },
-   "document_controller": {
-    "account": "staff.document_controller",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 3,
-    "gauges": 1,
-    "chart_points": 16,
-    "reminders": 1,
-    "zero_kpis": [
-     "Reviews past due"
-    ],
-    "ar_001_kpis": 3
-   },
-   "estimator": {
-    "account": "staff.estimator",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 1,
-    "chart_points": 3,
-    "reminders": 3,
-    "zero_kpis": [],
-    "ar_001_kpis": 4
-   },
-   "fleet_coordinator": {
-    "account": "staff.fleet_coordinator",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 6,
-    "gauges": 2,
-    "chart_points": 23,
-    "reminders": 5,
-    "zero_kpis": [],
-    "ar_001_kpis": 6
-   },
-   "hr_manager": {
-    "account": "staff.hr_manager",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 5,
-    "gauges": 2,
-    "chart_points": 8,
-    "reminders": 4,
-    "zero_kpis": [
-     "New joiners"
-    ],
-    "ar_001_kpis": 5
-   },
-   "inventory_manager": {
-    "account": "staff.inventory_manager",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 5,
-    "gauges": 1,
-    "chart_points": 24,
-    "reminders": 5,
-    "zero_kpis": [],
-    "ar_001_kpis": 5
-   },
-   "maintenance_technician": {
-    "account": "staff.maintenance_technician",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 2,
-    "chart_points": 23,
-    "reminders": 4,
-    "zero_kpis": [],
-    "ar_001_kpis": 4
-   },
-   "planner": {
-    "account": "staff.planner",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 3,
-    "gauges": 3,
-    "chart_points": 36,
-    "reminders": 2,
-    "zero_kpis": [],
-    "ar_001_kpis": 3
-   },
-   "plant_manager": {
-    "account": "staff.plant_manager",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 6,
-    "gauges": 3,
-    "chart_points": 23,
-    "reminders": 5,
-    "zero_kpis": [
-     "Units on hire",
-     "Hire-ins past their last day",
-     "Requests waiting for sourcing"
-    ],
-    "ar_001_kpis": 6
-   },
-   "procurement": {
-    "account": "staff.procurement",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 2,
-    "chart_points": 12,
-    "reminders": 3,
-    "zero_kpis": [],
-    "ar_001_kpis": 4
-   },
-   "project_accountant": {
-    "account": "staff.project_accountant",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 0,
-    "chart_points": 24,
-    "reminders": 3,
-    "zero_kpis": [],
-    "ar_001_kpis": 4
-   },
-   "project_manager": {
-    "account": "staff.project_manager",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 5,
-    "gauges": 3,
-    "chart_points": 36,
-    "reminders": 4,
-    "zero_kpis": [],
-    "ar_001_kpis": 5
-   },
-   "purchase_manager": {
-    "account": "staff.purchase_manager",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 2,
-    "chart_points": 12,
-    "reminders": 3,
-    "zero_kpis": [],
-    "ar_001_kpis": 4
-   },
-   "quality_hse": {
-    "account": "staff.quality_hse",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 2,
-    "chart_points": 4,
-    "reminders": 4,
-    "zero_kpis": [
-     "Overdue actions"
-    ],
-    "ar_001_kpis": 4
-   },
-   "quantity_surveyor": {
-    "account": "staff.quantity_surveyor",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 6,
-    "gauges": 2,
-    "chart_points": 24,
-    "reminders": 6,
-    "zero_kpis": [],
-    "ar_001_kpis": 6
-   },
-   "site_engineer": {
-    "account": "staff.site_engineer",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 1,
-    "chart_points": 16,
-    "reminders": 4,
-    "zero_kpis": [],
-    "ar_001_kpis": 4
-   },
-   "storekeeper": {
-    "account": "staff.storekeeper",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 1,
-    "chart_points": 24,
-    "reminders": 5,
-    "zero_kpis": [],
-    "ar_001_kpis": 4
-   },
-   "subcontractor_manager": {
-    "account": "staff.subcontractor_manager",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 6,
-    "gauges": 2,
-    "chart_points": 24,
-    "reminders": 6,
-    "zero_kpis": [],
-    "ar_001_kpis": 6
-   },
-   "technical_engineer": {
-    "account": "staff.technical_engineer",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 1,
-    "chart_points": 16,
-    "reminders": 4,
-    "zero_kpis": [],
-    "ar_001_kpis": 4
-   },
-   "tendering_manager": {
-    "account": "staff.tendering_manager",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 2,
-    "chart_points": 3,
-    "reminders": 4,
-    "zero_kpis": [],
-    "ar_001_kpis": 4
-   },
-   "timekeeper": {
-    "account": "staff.timekeeper",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 2,
-    "gauges": 2,
-    "chart_points": 8,
-    "reminders": 2,
-    "zero_kpis": [],
-    "ar_001_kpis": 2
-   },
-   "workshop_supervisor": {
-    "account": "staff.workshop_supervisor",
-    "company": "Sandstone Contracting LLC",
-    "period": "twelve_months",
-    "kpis": 4,
-    "gauges": 2,
-    "chart_points": 23,
-    "reminders": 4,
-    "zero_kpis": [],
-    "ar_001_kpis": 4
-   }
+  "final_verification_read_only": {
+   "approvers": true,
+   "automation": true,
+   "budgets": true,
+   "clock": true,
+   "delegation": true,
+   "expenses": true,
+   "history": true,
+   "leave": true,
+   "settings": true,
+   "setup": true,
+   "studio": true,
+   "team": true,
+   "view_as_dashboards": true
   }
  },
- "browser": {
-  "how": "upgraded rehearsal database (v5) served locally with the R44 addons; throwaway headless Chrome over DevTools; temporary synthetic administrator working in Sandstone Fit-Out LLC (archived without password afterwards; cluster stopped)",
-  "dashboards": {
-   "accountant": {
-    "account": "staff.accountant",
-    "en_US": {
-     "period": "12 months",
-     "figures": 6,
-     "gauges": 2,
-     "chart_marks": 1,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 6,
-     "title": "محاسب",
-     "error": false
-    },
-    "returned_to_admin": true
+ "dashboards": "all 28 View-as positions show figures in English and Arabic on the final rehearsal copy (README table \"Before and after\"); the live run reads every live dashboard the same way and refuses one without figures",
+ "native_tests": "1,155 JAKH tests, 0 failed, 0 errors on b5da1e7 (all thirteen jakh_* modules upgraded on the synthetic cluster wt-r44-dash/work/t3, full 160-module runtime; also 1,155/0 on 0fa2762); the only logged errors are expected: the engine retrying a read-only request read-write (res_users_settings) and the deliberate site-diary uniqueness test",
+ "portable": "1,216 tests OK, 4 skipped (3 need the built website, 1 is Linux-only), on the release commit with the hand-over (also on 942d780)",
+ "frontend": "35 of 35 suites on the release commit with the hand-over",
+ "final_sweep": {
+  "lanes": [
+   {
+    "lane": "Administrator",
+    "scope": "English · desktop",
+    "as": "admin",
+    "pages": 1398,
+    "pass": 1374,
+    "fail": 4,
+    "error": 0,
+    "skip": 20,
+    "console_errors": 0,
+    "reconnects": 0
    },
-   "ap_clerk": {
-    "account": "staff.ap_clerk",
-    "en_US": {
-     "period": "12 months",
-     "figures": 3,
-     "gauges": 1,
-     "chart_marks": 5,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 3,
-     "title": "موظف حسابات الموردين",
-     "error": false
-    },
-    "returned_to_admin": true
+   {
+    "lane": "Administrator",
+    "scope": "Arabic · desktop",
+    "as": "admin",
+    "pages": 1406,
+    "pass": 1386,
+    "fail": 0,
+    "error": 0,
+    "skip": 20,
+    "console_errors": 0,
+    "reconnects": 0
    },
-   "ar_clerk": {
-    "account": "staff.ar_clerk",
-    "en_US": {
-     "period": "12 months",
-     "figures": 3,
-     "gauges": 1,
-     "chart_marks": 5,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 3,
-     "title": "موظف حسابات العملاء",
-     "error": false
-    },
-    "returned_to_admin": true
+   {
+    "lane": "Administrator",
+    "scope": "English and Arabic · phone",
+    "as": "admin",
+    "pages": 2054,
+    "pass": 2009,
+    "fail": 2,
+    "error": 4,
+    "skip": 39,
+    "console_errors": 0,
+    "reconnects": 1
    },
-   "cfo": {
-    "account": "staff.cfo",
-    "en_US": {
-     "period": "12 months",
-     "figures": 9,
-     "gauges": 3,
-     "chart_marks": 1,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 9,
-     "title": "المدير المالي",
-     "error": false
-    },
-    "returned_to_admin": true
+   {
+    "lane": "Project Manager",
+    "scope": "English and Arabic · desktop and phone",
+    "as": "project_manager",
+    "pages": 1802,
+    "pass": 1701,
+    "fail": 1,
+    "error": 0,
+    "skip": 100,
+    "console_errors": 0,
+    "reconnects": 0
    },
-   "commercial_manager": {
-    "account": "staff.commercial_manager",
-    "en_US": {
-     "period": "12 months",
-     "figures": 6,
-     "gauges": 2,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 6,
-     "title": "المدير التجاري",
-     "error": false
-    },
-    "returned_to_admin": true
+   {
+    "lane": "Chief Financial Officer",
+    "scope": "English and Arabic · desktop and phone",
+    "as": "cfo",
+    "pages": 2363,
+    "pass": 2188,
+    "fail": 2,
+    "error": 3,
+    "skip": 170,
+    "console_errors": 0,
+    "reconnects": 1
    },
-   "director": {
-    "account": "staff.director",
-    "en_US": {
-     "period": "12 months",
-     "figures": 7,
-     "gauges": 3,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 7,
-     "title": "مدير الإنشاءات",
-     "error": false
-    },
-    "returned_to_admin": true
+   {
+    "lane": "Storekeeper",
+    "scope": "English and Arabic · desktop and phone",
+    "as": "storekeeper",
+    "pages": 718,
+    "pass": 660,
+    "fail": 0,
+    "error": 3,
+    "skip": 55,
+    "console_errors": 0,
+    "reconnects": 1
    },
-   "document_controller": {
-    "account": "staff.document_controller",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 1,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "مراقب المستندات",
-     "error": false
-    },
-    "returned_to_admin": true
+   {
+    "lane": "HR Manager",
+    "scope": "English and Arabic · desktop and phone",
+    "as": "hr_manager",
+    "pages": 1098,
+    "pass": 1059,
+    "fail": 0,
+    "error": 4,
+    "skip": 35,
+    "console_errors": 0,
+    "reconnects": 1
    },
-   "estimator": {
-    "account": "staff.estimator",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 1,
-     "chart_marks": 3,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "مهندس التكاليف والتقدير",
-     "error": false
-    },
-    "returned_to_admin": true
+   {
+    "lane": "Portal: client",
+    "scope": "English and Arabic · desktop and phone",
+    "as": "portal.client",
+    "pages": 28,
+    "pass": 28,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "console_errors": 0,
+    "reconnects": 0
    },
-   "fleet_coordinator": {
-    "account": "staff.fleet_coordinator",
-    "en_US": {
-     "period": "12 months",
-     "figures": 6,
-     "gauges": 2,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 6,
-     "title": "منسق الأسطول",
-     "error": false
-    },
-    "returned_to_admin": true
+   {
+    "lane": "Portal: consultant",
+    "scope": "English and Arabic · desktop and phone",
+    "as": "portal.consultant",
+    "pages": 28,
+    "pass": 28,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "console_errors": 0,
+    "reconnects": 0
    },
-   "hr_manager": {
-    "account": "staff.hr_manager",
-    "en_US": {
-     "period": "12 months",
-     "figures": 6,
-     "gauges": 2,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 6,
-     "title": "مدير الموارد البشرية",
-     "error": false
-    },
-    "returned_to_admin": true
+   {
+    "lane": "Portal: subcontractor",
+    "scope": "English and Arabic · desktop and phone",
+    "as": "portal.subcontractor",
+    "pages": 28,
+    "pass": 28,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "console_errors": 0,
+    "reconnects": 0
    },
-   "inventory_manager": {
-    "account": "staff.inventory_manager",
-    "en_US": {
-     "period": "12 months",
-     "figures": 5,
-     "gauges": 1,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 5,
-     "title": "مدير المخزون",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "maintenance_technician": {
-    "account": "staff.maintenance_technician",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 2,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "فني صيانة",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "planner": {
-    "account": "staff.planner",
-    "en_US": {
-     "period": "12 months",
-     "figures": 3,
-     "gauges": 3,
-     "chart_marks": 3,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 3,
-     "title": "مهندس تخطيط",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "plant_manager": {
-    "account": "staff.plant_manager",
-    "en_US": {
-     "period": "12 months",
-     "figures": 9,
-     "gauges": 3,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 9,
-     "title": "مدير الآليات والمعدات",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "procurement": {
-    "account": "staff.procurement",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 2,
-     "chart_marks": 12,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "مسؤول مشتريات",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "project_accountant": {
-    "account": "staff.project_accountant",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 0,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "محاسب مشروع",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "project_manager": {
-    "account": "staff.project_manager",
-    "en_US": {
-     "period": "12 months",
-     "figures": 5,
-     "gauges": 3,
-     "chart_marks": 3,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 5,
-     "title": "مدير المشروع",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "purchase_manager": {
-    "account": "staff.purchase_manager",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 2,
-     "chart_marks": 12,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "مدير المشتريات",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "quality_hse": {
-    "account": "staff.quality_hse",
-    "en_US": {
-     "period": "12 months",
-     "figures": 5,
-     "gauges": 2,
-     "chart_marks": 4,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 5,
-     "title": "مسؤول الجودة والصحة والسلامة والبيئة",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "quantity_surveyor": {
-    "account": "staff.quantity_surveyor",
-    "en_US": {
-     "period": "12 months",
-     "figures": 6,
-     "gauges": 2,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 6,
-     "title": "مهندس حصر كميات",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "auditor": {
-    "account": "staff.auditor",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 0,
-     "chart_marks": 12,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "مدقق — قراءة فقط",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "site_engineer": {
-    "account": "staff.site_engineer",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 1,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "مهندس موقع",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "storekeeper": {
-    "account": "staff.storekeeper",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 1,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "أمين المخزن",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "subcontractor_manager": {
-    "account": "staff.subcontractor_manager",
-    "en_US": {
-     "period": "12 months",
-     "figures": 6,
-     "gauges": 2,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 6,
-     "title": "مدير مقاولي الباطن",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "technical_engineer": {
-    "account": "staff.technical_engineer",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 1,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "مهندس مكتب فني",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "tendering_manager": {
-    "account": "staff.tendering_manager",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 2,
-     "chart_marks": 3,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "مدير المناقصات",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "timekeeper": {
-    "account": "staff.timekeeper",
-    "en_US": {
-     "period": "12 months",
-     "figures": 2,
-     "gauges": 2,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 2,
-     "title": "مسجل الدوام",
-     "error": false
-    },
-    "returned_to_admin": true
-   },
-   "workshop_supervisor": {
-    "account": "staff.workshop_supervisor",
-    "en_US": {
-     "period": "12 months",
-     "figures": 4,
-     "gauges": 2,
-     "chart_marks": 24,
-     "error": false
-    },
-    "ar_001": {
-     "period": "12 شهرًا",
-     "figures": 4,
-     "title": "مشرف الورشة",
-     "error": false
-    },
-    "returned_to_admin": true
+   {
+    "lane": "Portal: supplier",
+    "scope": "English and Arabic · desktop and phone",
+    "as": "portal.supplier",
+    "pages": 28,
+    "pass": 28,
+    "fail": 0,
+    "error": 0,
+    "skip": 0,
+    "console_errors": 0,
+    "reconnects": 0
    }
-  },
-  "tendering_manager_en": [
-   "Open tender pipeline = AED 74.3M",
-   "New tender opportunities = 7",
-   "Contracts won = AED 60.11M",
-   "Estimates in review (sell value) = AED 13.78M"
   ],
-  "portal_cards": {
-   "consultant": [
-    "Your Invoices",
-    "Your Orders",
-    "Contract administration",
-    "Construction projects",
-    "Addresses",
-    "Connection & Security"
-   ],
-   "subcontractor": [
-    "Your Invoices",
-    "Your Orders",
-    "Subcontracts",
-    "Our Invoices",
-    "Our Orders",
-    "Addresses",
-    "Connection & Security"
-   ],
-   "client": [
-    "Your Invoices",
-    "Your Orders",
-    "Construction projects",
-    "Addresses",
-    "Connection & Security"
-   ]
+  "totals": {
+   "pages": 10951,
+   "pass": 10489,
+   "fail": 9,
+   "error": 14,
+   "skip": 439,
+   "console_errors": 0
   },
-  "admin_company_cookie": {
-   "before": "cids=1",
-   "after": "cids=1"
-  },
-  "note": "the English read of document_controller and estimator missed the page load once and was repeated (4 figures each)"
+  "recheck": {
+   "text": "300 pages (the failing and error pages of every lane: Administrator, CFO, storekeeper, HR Manager, Project Manager), all pass; the first Arabic page after a server restart waits for the right-to-left stylesheet to build, so the sidebar check was repeated once for the Administrator and the HR Manager: pass in English and Arabic",
+   "lanes": {
+    "admin-sidebar": {
+     "as": "admin",
+     "pages": 6,
+     "pass": 6,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "console_errors": 0,
+     "reconnects": 0
+    },
+    "admin": {
+     "as": "admin",
+     "pages": 108,
+     "pass": 106,
+     "fail": 0,
+     "error": 1,
+     "skip": 1,
+     "console_errors": 0,
+     "reconnects": 0
+    },
+    "cfo": {
+     "as": "cfo",
+     "pages": 48,
+     "pass": 48,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "console_errors": 0,
+     "reconnects": 0
+    },
+    "hr-sidebar": {
+     "as": "hr_manager",
+     "pages": 6,
+     "pass": 6,
+     "fail": 0,
+     "error": 0,
+     "skip": 0,
+     "console_errors": 0,
+     "reconnects": 0
+    },
+    "hr": {
+     "as": "hr_manager",
+     "pages": 80,
+     "pass": 78,
+     "fail": 0,
+     "error": 1,
+     "skip": 1,
+     "console_errors": 0,
+     "reconnects": 0
+    },
+    "pm": {
+     "as": "project_manager",
+     "pages": 36,
+     "pass": 32,
+     "fail": 0,
+     "error": 0,
+     "skip": 4,
+     "console_errors": 0,
+     "reconnects": 0
+    },
+    "storekeeper": {
+     "as": "storekeeper",
+     "pages": 28,
+     "pass": 24,
+     "fail": 0,
+     "error": 0,
+     "skip": 4,
+     "console_errors": 0,
+     "reconnects": 0
+    }
+   },
+   "fail_after": 0,
+   "error_after": 0
+  }
  },
- "native_tests": {
-  "cluster": "new synthetic cluster wt-r44-dash/work/t2 (full 160-module runtime from deploy/runtime-modules.json) at the release commit 9c4813c; also earlier on wt-r44-dash/work/t1",
-  "result": "1,017 JAKH tests, 0 failed, 0 errors (native_staging test, 13 JAKH addons)",
-  "new_native_tests": [
-   "jakh_branding test_view_as_dashboards (6)",
-   "jakh_operations test_closeout_workflow commercial readers (1)",
-   "jakh_operations test_role_centre twelve months (1, and twelve_months in two period loops)",
-   "jakh_core test_project_language personal stages (1)"
-  ]
- },
- "portable": "1,132 tests OK, 4 skipped (JAKH_NATIVE_SOURCE and JAKH_RTLCSS set), including tests/test_public_view_as_dashboards.py (8, also rerun against the release commit) and tests/test_demo_view_as_dashboards.py (2)",
- "frontend": "25 of 25 suites (extended: dashboard default period and the 12 months button)",
+ "findings": "README \"Final sweep findings\" (keyed to the owner-standard questions)",
  "left_out": {
   "hr_new_joiners": "the demo has no fictional hire after October 2025; adding employees touches HR history",
   "auditor_view_as_switches": "switches are recorded in the administrator's default company (Sandstone Fit-Out LLC)",
@@ -1536,7 +484,11 @@
   "employees_link_view_as_accounts": "26 of 27 linked employees point to View-as accounts (live, read-only check); the colleague's own time off/expenses are empty; team views are the owner's separate question in the main session",
   "view_as_banner_language": "on an Arabic page the View-as banner still names the designation in English (the dashboard title is Arabic); pre-existing, not changed",
   "history_ages": "the demo history runs about December 2025 to November 2026; refresh it before late 2027 or later releases replaying R44's verification will refuse",
-  "personal_stage_names": "only Done and Cancelled (the default stage words) get Arabic; Inbox, Today, This Week, This Month, Later keep the person's language"
+  "personal_stage_names": "only Done and Cancelled (the default stage words) get Arabic; Inbox, Today, This Week, This Month, Later keep the person's language",
+  "time_types": "Time Types (People & HR) shows the engine's generic types twice (generic and UAE copies) next to R44's UAE leave types, with English names and menu words on Arabic pages; owner decision for R45 (demo shows the UAE time-off types only) and R46 (engine Arabic)",
+  "demo_project_tasks": "the Sandstone Contracting LLC demo projects have no tasks on the rehearsal copy (opening one from the project register shows \"No tasks found\"); live to be checked; R45 demo data",
+  "estimate_version_name": "an approved estimate version name is stored in the approver's language (English on Arabic pages); R45",
+  "project_name_label": "the engine project form shows \"Project name\" without Arabic below 768 px; R45"
  },
  "hosted_only": [
   "two-layer build from the five-layer R43 image and the 7-layer result",
@@ -1551,6 +503,6 @@
   "first nightly reset after R44",
   "browser recheck at demo.jakh.net"
  ],
- "repository_private": "jame17291-sys/JAKHERP and JameelKhab/JAKH both answer 404 unauthenticated (18 November 2026)",
- "publish_check": "scripts/verify_publish_tree.py ok (only historical-machine-path warnings already present, none in R44 files)"
+ "repository_private": "jame17291-sys/JAKHERP and JameelKhab/JAKH both answer 404 unauthenticated (19 November 2026)",
+ "publish_check": "scripts/verify_publish_tree.py ok"
 }
