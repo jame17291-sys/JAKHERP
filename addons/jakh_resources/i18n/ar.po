@@ -2911,6 +2911,7 @@ msgstr "آليات استؤجرت بينما كانت وحدات مماثلة م
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,audience:jakh_resources.report_q10
+#: model:jakh.report.catalogue,audience:jakh_resources.report_d3
 msgid "Director, plant team"
 msgstr "مدير الإنشاءات، فريق الآليات والمعدات"
 
@@ -9822,7 +9823,6 @@ msgstr "الساعات المسجلة"
 #: model:spreadsheet.dashboard,name:jakh_resources.dashboard_d3
 #: model:ir.actions.client,name:jakh_resources.action_dashboard_d3
 #: model:jakh.report.catalogue,name:jakh_resources.report_d3
-#: model:jakh.report.catalogue,audience:jakh_resources.report_d3
 #: model:ir.ui.menu,name:jakh_resources.menu_dashboard_d3
 msgid "Plant & equipment"
 msgstr "الآليات والمعدات"
@@ -9836,7 +9836,6 @@ msgstr "ساعات العمل"
 #. module: jakh_resources
 #. odoo-javascript
 #: code:addons/jakh_resources/data/dashboards/D3.osheet.json:0
-#: model:jakh.report.catalogue,purpose:jakh_resources.report_d3
 msgid "Your permitted records only"
 msgstr "السجلات المصرح لك بها فقط"
 
@@ -11490,3 +11489,9 @@ msgstr "المراحل التي يمر بها طلب الصيانة، من طل�
 #: model_terms:ir.ui.view,arch_db:jakh_resources.maintenance_settings_setup
 msgid "Open stages"
 msgstr "فتح المراحل"
+
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_d3
+msgid "See recorded machine hours and where time is being used."
+msgstr "اطّلع على ساعات الآليات المسجلة وكيفية استخدام الوقت."

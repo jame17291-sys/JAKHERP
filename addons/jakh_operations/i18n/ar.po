@@ -20047,6 +20047,7 @@ msgstr "لوحة معتمدة واحدة للمحفظة لأعضاء الإدا�
 #. module: jakh_operations
 #: model:jakh.report.catalogue,audience:jakh_operations.report_e03
 #: model:jakh.report.catalogue,audience:jakh_operations.report_e04
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d1
 msgid "Director, CFO"
 msgstr "مدير الإنشاءات، المدير المالي"
 
@@ -24356,7 +24357,6 @@ msgstr "العدد"
 #: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d6
 #: model:ir.actions.client,name:jakh_operations.action_dashboard_d6
 #: model:jakh.report.catalogue,name:jakh_operations.report_d6
-#: model:jakh.report.catalogue,audience:jakh_operations.report_d6
 #: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d6
 msgid "Quality & HSE"
 msgstr "الجودة والصحة والسلامة والبيئة"
@@ -24368,11 +24368,6 @@ msgstr "الجودة والصحة والسلامة والبيئة"
 #: code:addons/jakh_operations/data/dashboards/D2.osheet.json:0
 #: code:addons/jakh_operations/data/dashboards/D4.osheet.json:0
 #: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_d1
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_d2
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_d4
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_d5
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_d6
 msgid "Your permitted records only"
 msgstr "السجلات المصرح لك بها فقط"
 
@@ -24382,7 +24377,6 @@ msgstr "السجلات المصرح لك بها فقط"
 #: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d5
 #: model:ir.actions.client,name:jakh_operations.action_dashboard_d5
 #: model:jakh.report.catalogue,name:jakh_operations.report_d5
-#: model:jakh.report.catalogue,audience:jakh_operations.report_d5
 #: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d5
 msgid "Commercial & cash"
 msgstr "العقود والتدفقات النقدية"
@@ -24399,7 +24393,6 @@ msgstr "الالتزام"
 #: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d2
 #: model:ir.actions.client,name:jakh_operations.action_dashboard_d2
 #: model:jakh.report.catalogue,name:jakh_operations.report_d2
-#: model:jakh.report.catalogue,audience:jakh_operations.report_d2
 #: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d2
 msgid "Project control"
 msgstr "رقابة المشروع"
@@ -24416,7 +24409,6 @@ msgstr "الكمية المحجوزة"
 #: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d4
 #: model:ir.actions.client,name:jakh_operations.action_dashboard_d4
 #: model:jakh.report.catalogue,name:jakh_operations.report_d4
-#: model:jakh.report.catalogue,audience:jakh_operations.report_d4
 #: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d4
 msgid "Procurement & stores"
 msgstr "المشتريات والمخازن"
@@ -24427,7 +24419,6 @@ msgstr "المشتريات والمخازن"
 #: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d1
 #: model:ir.actions.client,name:jakh_operations.action_dashboard_d1
 #: model:jakh.report.catalogue,name:jakh_operations.report_d1
-#: model:jakh.report.catalogue,audience:jakh_operations.report_d1
 #: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d1
 msgid "Executive portfolio"
 msgstr "محفظة المشاريع التنفيذية"
@@ -24476,12 +24467,14 @@ msgstr "المسميات الوظيفية للمستلمين"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_overview.py:52
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d1
 msgid "A clear view of budgets, cost and forecast across your projects."
 msgstr "نظرة واضحة على الميزانيات والتكاليف والتوقعات في مشاريعك."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_overview.py:53
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d2
 msgid "Keep each project budget, commitment and actual cost in view."
 msgstr "تابع ميزانية كل مشروع والتزاماته وتكلفته الفعلية."
 
@@ -24494,18 +24487,21 @@ msgstr "اطّلع على ساعات الآليات المسجلة وكيفية 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_overview.py:55
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d4
 msgid "See what is on hand, where it is stored and what is reserved."
 msgstr "اطّلع على المخزون المتاح وموقع تخزينه والكميات المحجوزة."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_overview.py:56
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d5
 msgid "Follow certified work, billing and project cost together."
 msgstr "تابع الأعمال المعتمدة والفوترة وتكلفة المشروع معاً."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_overview.py:57
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d6
 msgid "Keep inspections, actions and follow-up work in view."
 msgstr "تابع الفحوصات والإجراءات وأعمال المتابعة."
 
@@ -28380,3 +28376,24 @@ msgstr "مهامك"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_budget_revision__cost_type
 msgid "Cost Type"
 msgstr "نوع التكلفة"
+
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d2
+msgid "Director, project managers, commercial team, Finance"
+msgstr "مدير الإنشاءات، مديرو المشاريع، الفريق التجاري، المالية"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d4
+msgid "Director, Procurement, Stores"
+msgstr "مدير الإنشاءات، المشتريات، المخازن"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d5
+msgid "Director, commercial team, CFO"
+msgstr "مدير الإنشاءات، الفريق التجاري، المدير المالي"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d6
+msgid "Director, Quality & HSE team"
+msgstr "مدير الإنشاءات، فريق الجودة والصحة والسلامة والبيئة"
