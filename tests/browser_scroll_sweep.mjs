@@ -276,6 +276,11 @@ async function check(entry) {
       await sleep(1000); await settle();   // the page navigated while being checked (a redirect): check it again once
     }
   }
+  // The page is in the language being checked (the account language or the portal address took effect).
+  if (entry.lang && ['PASS', 'SKIP'].includes(entry.result)) {
+    const shown = await evaluate('document.documentElement.lang').catch(() => '');
+    if (!String(shown).toLowerCase().startsWith(entry.lang.slice(0, 2).toLowerCase())) Object.assign(entry, { result: 'ERROR', reason: 'page shown in "' + shown + '", not ' + entry.lang });
+  }
   if (CHECKS.includes('align') && entry.result === 'PASS') {
     const issues = await evaluate(ALIGN).catch(() => []);
     if (issues && issues.length) Object.assign(entry, { result: 'FAIL', reason: 'figures not in a straight line: ' + issues[0], align: issues });
@@ -321,7 +326,10 @@ try {
       await send('Emulation.setDeviceMetricsOverride', metrics);
       if (portal) {
         const pages = ['/my', '/my/jakh/projects', '/my/jakh/court', '/my/jakh/supply', '/my/jakh/subcontracts', '/my/invoices', '/my/purchase'];
-        for (const page of pages) { await go(page); await settle(false); await check({ as, size, lang, kind: 'portal', url: page }); }
+        // A portal page's language is in its address (/ar/my, /en/my): a portal persona cannot change its account
+        // language, so without the prefix every "Arabic" portal page was the English one.
+        const prefix = lang.startsWith('ar') ? '/ar' : '/en';
+        for (const page of pages) { await go(prefix + page); await settle(false); await check({ as, size, lang, kind: 'portal', url: prefix + page }); }
         continue;
       }
       await go('/odoo'); await settle();
