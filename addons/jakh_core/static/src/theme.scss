@@ -36,7 +36,15 @@ body.o_web_client > .o_action_manager > .jakh-dashboard.o_action {
 .jakh-portfolio-heading { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
 .jakh-project-control-table { overflow-x: auto; margin-block: 20px 12px; background: #fff; border: 1px solid #e0e7e6; border-radius: 12px; padding: 8px; }
 .jakh-project-control-table table { min-width: 980px; margin: 0; }
-.jakh-project-control-table th, .jakh-project-control-table td { text-align: start; padding: 14px; }
+.jakh-project-control-table th, .jakh-project-control-table td { text-align: start; vertical-align: top !important; padding: 14px; }
+// Figures (revised budget to SPI) on the row's first line, right-aligned under their headings in both languages, like
+// every list (owner, 18 November 2026: "numbers are floating instead of being in a straight line"). A red problem
+// number keeps its figure on that edge; its hover shading is drawn outside the text.
+.jakh-project-control-table :is(th, td):not(:first-child):not(:last-child) {
+    /*rtl:ignore*/
+    text-align: right;
+}
+.jakh-project-control-table td .jakh-problem-number { padding-inline: 0; margin-inline: 0; &:hover { box-shadow: 0 0 0 5px #fdeceb; } }
 .jakh-project-control-table button { white-space: nowrap; }
 .jakh-portfolio .jakh-kpi strong { font-size: clamp(19px, 2.2vw, 28px); }
 @media(max-width: 540px) { .jakh-dashboard-heading { align-items: flex-start; gap: 12px; } .jakh-kpi-grid, .jakh-module-grid { grid-template-columns: 1fr; } }

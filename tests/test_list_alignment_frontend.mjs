@@ -29,4 +29,15 @@ assert.ok(portal.includes('\n.o_portal_wrap .table > tbody > tr > * {\n    verti
 const supplier = fs.readFileSync(new URL('../addons/jakh_portal/views/supplier_templates.xml', import.meta.url), 'utf8');
 assert.equal((supplier.match(/<th class="text-end">(Total|Outstanding)<\/th>/g) || []).length, 3, 'Supplier amount headings align with their figures');
 assert.equal((supplier.match(/<td class="text-end text-nowrap" t-out="\w+\['(total|residual)'\]"\/>/g) || []).length, 3, 'Supplier amounts are right-aligned');
-console.log('List alignment: 16 assertions passed.');
+assert.ok(/\.o_action_manager table, \.modal table \{\s*td\.text-end:not\(:has\(\.btn\)\), th\.text-end:not\(:has\(\.btn\)\) \{\s*\/\*rtl:ignore\*\/\s*text-align: right !important;/.test(interior),
+  'Figure cells marked text-end stay on the right in Arabic too, action cells keep the end');
+assert.ok(/\.o_portal_wrap \.table td\.text-end:not\(:has\(\.btn\)\), \.o_portal_wrap \.table th\.text-end:not\(:has\(\.btn\)\) \{\s*\/\*rtl:ignore\*\/\s*text-align: right !important;/.test(portal),
+  'Portal figures stay on the right in Arabic too');
+const theme = fs.readFileSync(new URL('../addons/jakh_core/static/src/theme.scss', import.meta.url), 'utf8');
+assert.ok(theme.includes('.jakh-project-control-table th, .jakh-project-control-table td { text-align: start; vertical-align: top !important;'),
+  'The dashboard project table starts every cell on the first line');
+assert.ok(/\.jakh-project-control-table :is\(th, td\):not\(:first-child\):not\(:last-child\) \{\s*\/\*rtl:ignore\*\/\s*text-align: right;/.test(theme),
+  'Its figures and their headings share the right edge in both languages');
+assert.ok(theme.includes('.jakh-project-control-table td .jakh-problem-number { padding-inline: 0; margin-inline: 0;'),
+  'A red problem number keeps its figure on that edge');
+console.log('List alignment: 21 assertions passed.');

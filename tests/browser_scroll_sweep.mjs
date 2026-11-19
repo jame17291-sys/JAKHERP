@@ -115,7 +115,9 @@ const CHECK = `(async (phone) => {
 
 // In-page check: every table's rows start their cells on one line; all-figure columns share one right edge with the header.
 const ALIGN = String.raw`(() => {
-  const FIGURE = /^[-−–(]?\s*(?:[A-Z]{3}|[$€£]|د\.إ\.?)?\s*[\d٠-٩][\d٠-٩.,  \s٬٫]*\s*(?:%|[A-Z]{3}|[$€£]|د\.إ\.?)?\)?$/;
+  const FIGURE_RE = /^[-−–(]?\s*(?:[A-Z]{3}|[$€£]|د\.إ\.?)?\s*[\d٠-٩][\d٠-٩.,  \s٬٫]*\s*(?:%|[A-Z]{3}|[$€£]|د\.إ\.?)?\)?$/;
+  // Arabic amounts carry invisible direction marks around the currency ("‏0.00 د.إ.‏"): a figure all the same.
+  const FIGURE = { test: text => FIGURE_RE.test(text.replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, '').trim()) };
   const lines = cell => { const range = document.createRange(); range.selectNodeContents(cell);
     return [...range.getClientRects()].filter(r => r.width > 0.5 && r.height > 0.5); };
   const visible = el => { const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(el).visibility !== 'hidden'; };
@@ -138,10 +140,13 @@ const ALIGN = String.raw`(() => {
         break;
       }
     }
-    // 2. A column of figures shares one right edge, with its header.
-    const width = Math.max(0, ...rows.map(r => r.children.length));
+    // 2. A column of figures shares one right edge, with its header. Columns are counted with merged cells, so a group
+    // row (its name spanning three columns, then its totals) is read under the right headings.
+    const columnsOf = row => { const at = []; let column = 0; for (const cell of row.children) { at[column] = cell; column += Math.max(1, cell.colSpan || 1); } return at; };
+    const grid = rows.map(columnsOf);
+    const width = Math.max(0, ...grid.map(at => at.length));
     for (let index = 0; index < width; index++) {
-      const cells = rows.map(r => r.children[index]).filter(td => td && td.tagName === 'TD' && visible(td) && (td.innerText || '').trim());
+      const cells = grid.map(at => at[index]).filter(td => td && td.tagName === 'TD' && visible(td) && (td.innerText || '').trim());
       if (cells.length < 2 || !cells.every(td => FIGURE.test(td.innerText.trim()))) continue;
       const rights = cells.map(td => Math.max(...lines(td).map(r => r.right)));
       const spread = Math.max(...rights) - Math.min(...rights);

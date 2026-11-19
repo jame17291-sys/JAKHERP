@@ -63,6 +63,16 @@ body.o_web_client.jakh-sidebar-enabled {
     .o_pivot table thead tr:first-child > th:first-child {
         text-align: start !important;
     }
+    // Figures stay on the right in both languages, as in the engine's lists (owner, 18 November 2026: figures in a
+    // straight line). JAKH's own tables (dashboards, cost breakdowns, approvals, Studio reports) and some engine tables
+    // mark figure cells and their headings "text-end", which Arabic turns to the left edge, so amounts of different
+    // lengths no longer shared one edge. A cell with buttons (an action column) keeps the end of the row.
+    .o_action_manager table, .modal table {
+        td.text-end:not(:has(.btn)), th.text-end:not(:has(.btn)) {
+            /*rtl:ignore*/
+            text-align: right !important;
+        }
+    }
     .o_list_renderer {
         .o_list_table td.o_data_cell.o_list_char,
         .o_list_table td.o_data_cell.o_list_many2one,

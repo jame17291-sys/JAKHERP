@@ -343,7 +343,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "a7c3928a354ba9186c6947d5358b8941c99686a81f582c3edf00b4a6b9c47ab7" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/frontend_cleanup.js" \
       "38cde6f048ea9bf2490d395c6ea5d5c6c13829f89813e43b5cd9e72a2ab8da7c" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/frontend_cleanup.xml" \
       "a8b0c45ad4bf92d6eed438182e45446e66daf46ac14859f2256a57cea5aab884" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/icon_names.scss" \
-      "7b14a1dd890fdf4966075c702c2c6ea3833ac7cc9dbe3bb9c6da5cf689714e5e" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/interior.scss" \
+      "7c838685f63f9f76145d5ef8400f7f26d40bded5d704c2e4622e5c5a8876a7ee" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/interior.scss" \
       "851345f157bdbd551ddd7854640106ec7dba888ae3dcec20d4a9b135a56195a6" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/list_alignment.js" \
       "63cabaefb3ab67f07e2385ba2cbd7e1af490d49ca35aa41902a9c88f9f9de4a4" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/readability.scss" \
       "8401c009f7cb9197e48a7b1e24ba8b3e2449e3c8380cfb6acd8ef004f8dedbb4" "$JAKH_FORM_TOOLS/addons/jakh_branding/static/src/settings_page.scss" \
@@ -387,7 +387,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "1ad87897163581577a7d289f1a6560f92d5b484317bc6970e54b452ee85c8f7e" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/navigation.js" \
       "543ce20622789e7939d7ad99cdc57db92a862805da865eff13e4e96a0e8ba226" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/problem_number.js" \
       "af52d95003c1df61fd7933f57b36469f83604f587e438fc8329c64c7f6fd2746" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/problem_number.xml" \
-      "794843eb31aa77fb27cc81a1e77ef1a3eb6d1d42f1981549184d8c3d5f3b74d2" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/theme.scss" \
+      "a47e52f7ec648540b62798219a463c543aeae4260755b95b793929a96eb7ad68" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/theme.scss" \
       "425805cc5ca6e399f3dad164d5f3eb09ee3ef53c17dd51f12028f2030c97f863" "$JAKH_FORM_TOOLS/addons/jakh_core/views/access_setup_views.xml" \
       "96fe1ba82388b6e94ab44652d12168717de02182997792b875e37b66d4317c71" "$JAKH_FORM_TOOLS/addons/jakh_core/views/approval_views.xml" \
       "b9f7beadd2022997201cfc751c987dc930a84b555aa0e32dff5cd5855f40ef64" "$JAKH_FORM_TOOLS/addons/jakh_core/views/project_language_views.xml" \
@@ -482,7 +482,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "6b9c84c26d505696adbcbb6d125856bb3dd5e67fe1f1fac7951213c152cd0260" "$JAKH_FORM_TOOLS/addons/jakh_portal/models/parties.py" \
       "ca03e3979cb745980fb73ad819a6172420861841342136c52c0e53af405ac0ab" "$JAKH_FORM_TOOLS/addons/jakh_portal/models/portal.py" \
       "8d2b77e05d3d294ea97f2047d07a740d9ce2696d13132721b34e2c1b4d550a2a" "$JAKH_FORM_TOOLS/addons/jakh_portal/models/supplier.py" \
-      "ad2a47f0b5339202f820a676c0eb5623053513820802bdedeb6d84b4ab202e3a" "$JAKH_FORM_TOOLS/addons/jakh_portal/static/src/portal.scss" \
+      "26bde232f7b079f924610cbf326c6b51a214ecd4a6a0c59a1e146668852b856f" "$JAKH_FORM_TOOLS/addons/jakh_portal/static/src/portal.scss" \
       "e81ccbae0746d7816dc6426ffeebb0ea0de1c1e9d4ff2fe9fb92177983942f0d" "$JAKH_FORM_TOOLS/addons/jakh_portal/views/party_views.xml" \
       "d03873ac2c28ec7259381426f121e20f5f3f3b09ecb7f4f8bf7f95f5ad416738" "$JAKH_FORM_TOOLS/addons/jakh_portal/views/portal_consultant_templates.xml" \
       "44a91f18a45dcdea459ad85840cb973d520d89b9a2db4f95cf319295e2eda595" "$JAKH_FORM_TOOLS/addons/jakh_portal/views/portal_templates.xml" \
