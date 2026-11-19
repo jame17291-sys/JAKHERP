@@ -125,8 +125,9 @@ number `973623904233`, in the existing owner organization. Google required linki
 the existing billing account; no VM, database, storage bucket, key or workload was
 created. Production and the existing demo project were not modified.
 
-Use only synthetic data. An available TDX zone, a spend ceiling and a cleanup
-deadline still need to be established before starting chargeable resources.
+Use only synthetic data. The owner approved a US$10 one-off test budget. An available TDX zone, exact
+resource estimate and a cleanup deadline still need to be established before
+starting chargeable resources.
 This Mac has no Docker or gcloud executable, but an authenticated Cloud Console
 session was available. Current project rules reserve VM SSH execution to the
 owner; do not reuse a remembered production project or weaken those rules.

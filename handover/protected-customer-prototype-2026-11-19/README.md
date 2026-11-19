@@ -79,3 +79,17 @@ Code, cloud experiment, licence and eventual customer acceptance remain distinct
 The earlier 14-item [continuation register](../customer-release-integration-2026-11-19/gaps.json)
 remains open, including R44–R47, configuration parity, fleet control, P6 EPPM,
 Primavera Cloud, Unifier and 4D. Local-demo work remains paused.
+
+## Latest continuation note
+
+The owner approved **US$10** for the one-off hardware test. No test compute was
+started. Establish the exact priced resource plan and automatic end/cleanup
+before spending; a Cloud Billing budget alert is not a hard spending cap.
+
+The Cloud Console session created the test project successfully, but browser
+control tools were removed during the turn. The available Node REPL has no
+browser agent/session binding, there is no local gcloud/Docker, and plugin
+discovery found no usable Google Cloud/browser connector. Do not claim the real
+hardware test ran or read browser credentials to work around this. Restore an
+approved authenticated control path, then continue the cloud implementation.
+The private source and local verification can still be backed up normally.

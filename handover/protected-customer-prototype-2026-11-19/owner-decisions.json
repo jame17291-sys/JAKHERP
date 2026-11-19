@@ -17,5 +17,7 @@
     "Proprietary relicense clearance",
     "Confidential hardware acceptance"
   ],
-  "source_licences_changed": false
+  "source_licences_changed": false,
+  "hardware_test_budget_usd": 10,
+  "budget_scope": "One-off synthetic hardware test in isolated cloud setup; not customer deployment or ongoing hosting"
 }

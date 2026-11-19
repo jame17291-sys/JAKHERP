@@ -14,6 +14,8 @@
   "keys_or_service_credentials_created": false,
   "production_project_modified": false,
   "real_hardware_protection_tested": false,
-  "runtime_spend_ceiling": "not_yet_authorized",
-  "cleanup_deadline": "establish_before_billable_test_resources"
+  "runtime_spend_ceiling": "Owner approved US$10 for the one-off hardware test",
+  "cleanup_deadline": "establish_before_billable_test_resources",
+  "runtime_spend_ceiling_usd": 10,
+  "authenticated_cloud_control": "Cloud project created through browser; browser-control tools subsequently became unavailable; no local gcloud or active cloud connector"
 }
