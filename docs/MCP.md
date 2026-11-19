@@ -1,5 +1,23 @@
 # AI connections (MCP)
 
+## Continuation checkpoint, 19 November 2026
+
+An implementor connects to the customer's ERP address, never directly to PostgreSQL.
+Do not give implementors Git, image registry, SSH, Docker, cloud-admin or database-owner
+access. Current tools cover controlled reads, reviewed draft imports and limited Designer
+drafts; they do not provide complete implementation through MCP. Settings/security,
+specialist setup and publishing still require the appropriate ERP screens and approvals.
+A delegated implementation role and broader controlled configuration tools need separate
+implementation and tenant-isolation acceptance; do not give every implementor Settings
+administrator privileges merely to expose Designer tools.
+
+Fresh unauthenticated checks: browser-style requests receive login 200, OAuth discovery
+200 and MCP 401 with its resource challenge. Generic Python requests receive 403. This
+does not establish a particular blocking rule or a successful AI-provider connection.
+Complete real-client consent, scoped reads, preview/import, refresh, revocation and a
+second-customer isolation test before claiming implementation from any laptop works.
+See `handover/customer-release-integration-2026-11-19/` for the full gap register.
+
 Steps 2 and 4 of the AI/Excel/Studio plan in `ROADMAP.md`. Addon `jakh_mcp`. Any AI app that
 supports remote MCP connectors (Claude, ChatGPT, Claude Code and others) can read JAKH ERP
 as the signed-in person. It sees exactly what that person's role can see. It changes nothing,

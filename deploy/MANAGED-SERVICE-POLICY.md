@@ -98,7 +98,12 @@ revoke JAKH's infrastructure access. Software cannot override that ownership;
 report that customer as blocked/non-current and resolve access operationally.
 The optional support login is separate from narrowly scoped deployment identity.
 
-All customers target the same immutable, tested JAKH release. Roll out through
+Owner clarification, 19 November 2026: plan four managed upgrades per year. JAKH
+selects the target release for each customer or cohort; customers do not choose
+their own forks. Record each customer's desired and installed release separately.
+No calendar automation or fleet operator has been deployed by this clarification.
+
+Customers assigned a release target the same immutable, tested JAKH image. Roll out through
 an internal acceptance environment and a small first batch, then the remaining
 customers in bounded batches. Track desired versus installed image, schema and
 addon versions for every customer, with success/failure receipts and bounded

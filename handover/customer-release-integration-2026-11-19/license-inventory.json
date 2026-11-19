@@ -1,0 +1,211 @@
+{
+  "date": "2026-11-19",
+  "source_commit": "011f60a",
+  "copyright_declaration": "JAKH custom addons and deployment tools are supplied under LGPL version 3 as declared in their manifests and LICENSE.",
+  "modules": [
+    {
+      "module": "jakh_ai",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_mcp",
+        "jakh_operations",
+        "jakh_estimate",
+        "jakh_assurance",
+        "jakh_resources",
+        "jakh_workflow",
+        "jakh_designer",
+        "bus"
+      ],
+      "manifest_sha256": "973b67248cf7d604935dc3459cb329140dd32df9b374df1d9b31b69132ebbec2",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_assurance",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_core"
+      ],
+      "manifest_sha256": "080ae1874031154979855a141419ced8c9310c687d9e42b2775d042b44052a90",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_branding",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_core",
+        "auth_signup",
+        "portal",
+        "base_setup",
+        "mysubscription",
+        "digest",
+        "iap",
+        "partner_autocomplete",
+        "sms",
+        "stock_sms",
+        "crm_iap_enrich",
+        "crm_iap_mine",
+        "mail_bot",
+        "mail_plugin",
+        "spreadsheet",
+        "spreadsheet_dashboard",
+        "html_editor",
+        "base_import",
+        "auth_totp_mail",
+        "calendar",
+        "account_edi_ubl_cii"
+      ],
+      "manifest_sha256": "2f66d368e3c0e3b9cb76ead1c3d11e5bc21531611bd2c7faf8f99e6728e0d01b",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_core",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "web",
+        "mail",
+        "crm",
+        "sale_management",
+        "project",
+        "purchase_stock",
+        "account",
+        "auth_totp"
+      ],
+      "manifest_sha256": "b0fa5acfd77f63c0339f085ed8ac1e048e80d73da39a5576f81494fecab7cd3a",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_designer",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_core",
+        "jakh_estimate",
+        "jakh_operations",
+        "jakh_assurance"
+      ],
+      "manifest_sha256": "fb4767b0393249209f056fbacb3773ac5e7ec5c58cc80bffc7bf991bf2a35c57",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_estimate",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_core",
+        "sale_management",
+        "sale_crm",
+        "project",
+        "mail",
+        "maintenance"
+      ],
+      "manifest_sha256": "dd29d34d6478957c8f41bff231f41d504bafb4bec7e1d074ba956a5259ae7b27",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_mcp",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_core",
+        "jakh_branding"
+      ],
+      "manifest_sha256": "6676c63f9d4e2bb459b779adbfea852917a8569a4205af4d855b65704c5bbc57",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_meeting",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_core",
+        "jakh_branding",
+        "mail",
+        "calendar",
+        "project"
+      ],
+      "manifest_sha256": "9ca0640b62d37b622fea8741d1aa56f753e77422157156763bdc4352db42517e",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_migration",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_estimate",
+        "jakh_operations"
+      ],
+      "manifest_sha256": "a47f54b142524fd4bf722147dcb54072333d7dae5c6d7dc891c6980637fee25b",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_operations",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_core",
+        "jakh_assurance",
+        "purchase_stock",
+        "sale_management",
+        "account",
+        "account_debit_note",
+        "spreadsheet_dashboard"
+      ],
+      "manifest_sha256": "da0b053364cc4f342fa9d65891fc652dd6726a6ad438d68f42c5a241a0adae04",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_portal",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_operations",
+        "portal",
+        "auth_signup"
+      ],
+      "manifest_sha256": "ec69f01d8f29ba0f095444041293cdebbb35a6060d738b25bf279514f1639543",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_resources",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_core",
+        "jakh_operations",
+        "hr",
+        "hr_holidays",
+        "hr_attendance",
+        "hr_timesheet",
+        "maintenance",
+        "fleet",
+        "purchase_requisition",
+        "stock_maintenance",
+        "hr_skills",
+        "hr_maintenance",
+        "hr_expense",
+        "survey",
+        "board"
+      ],
+      "manifest_sha256": "4e386faed91a0f1367fcf28bfdcaae4ae8b466c893ce3e04a34b6b5db93ebc6f",
+      "ownership_and_relicensing_rights": "not_verified"
+    },
+    {
+      "module": "jakh_workflow",
+      "declared_license": "LGPL-3",
+      "declared_author": "JAKH",
+      "dependencies": [
+        "jakh_estimate",
+        "jakh_operations",
+        "jakh_resources"
+      ],
+      "manifest_sha256": "938caaf33365e5b5dc112ce227ac86c259f662ff1169a353e4374b169f0b5fd3",
+      "ownership_and_relicensing_rights": "not_verified"
+    }
+  ],
+  "scope": "Manifest inventory only, not file-level ownership/provenance or legal clearance",
+  "license_changes_made": false
+}

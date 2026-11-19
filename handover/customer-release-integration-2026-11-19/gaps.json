@@ -1,0 +1,123 @@
+{
+  "schema": 1,
+  "date": "2026-11-19",
+  "scope": "Source/readiness audit; no deployment or acceptance",
+  "last_recorded_live_release": "R43",
+  "local_demo_work": "paused_by_owner",
+  "first_oracle_target": "P6 EPPM (recommendation, not market-share certification)",
+  "hosting_candidate": "Customer-owned confidential runtime; JAKH-controlled code keys; ownership/licence review required",
+  "items": [
+    {
+      "id": "IP-01",
+      "priority": "highest",
+      "status": "not_accepted",
+      "requirement": "Code ownership and distribution licence",
+      "finding": "All 13 JAKH addon manifests and COPYRIGHT declare LGPL-3.",
+      "closure_evidence": "File-level provenance, ownership/assignments and compatible commercial distribution reviewed; existing rights retained."
+    },
+    {
+      "id": "IP-02",
+      "priority": "highest",
+      "status": "prototype_required",
+      "requirement": "Protected workload on customer-owned hosting",
+      "finding": "Current deployment ships readable Python application files.",
+      "closure_evidence": "Encrypted payload, independent key policy and production attestation; hostile project-owner extraction tests pass."
+    },
+    {
+      "id": "DATA-01",
+      "priority": "highest",
+      "status": "design_required",
+      "requirement": "Minimize JAKH customer-data access and clarify responsibilities",
+      "finding": "Hosting ownership alone does not determine software/support/data responsibilities.",
+      "closure_evidence": "Customer-owned data/backups and keys; approved support access, retention and contracts; no claim of zero liability."
+    },
+    {
+      "id": "PARITY-01",
+      "priority": "high",
+      "status": "source_gap",
+      "requirement": "Current demo settings reach clean customers",
+      "finding": "R44 settings exceed the older shared product-default profile; tests compare older profiles.",
+      "closure_evidence": "One versioned reusable configuration contract; clean install and preserved-customer upgrade tests for each chosen release."
+    },
+    {
+      "id": "PROVISION-01",
+      "priority": "high",
+      "status": "source_gap",
+      "requirement": "Current customer provisioning path",
+      "finding": "tenant.py init does not invoke shared product defaults; legacy promoted launcher identifies R15.",
+      "closure_evidence": "All supported enrollment paths use selected immutable current release and common defaults without sample business data."
+    },
+    {
+      "id": "MCP-01",
+      "priority": "high",
+      "status": "partly_implemented",
+      "requirement": "Implementation through MCP without code access",
+      "finding": "Reads and controlled drafts exist; some setup is UI-only and Designer needs Settings rights.",
+      "closure_evidence": "Dedicated temporary implementor role, restricted configuration tools, preview/diff/version/audit controls and two-customer denial tests."
+    },
+    {
+      "id": "MCP-02",
+      "priority": "high",
+      "status": "live_client_unverified",
+      "requirement": "Real provider authentication and revocation",
+      "finding": "Unauthenticated discovery passes with browser-style user agent; generic Python gets 403.",
+      "closure_evidence": "Real client sign-in, consent, refresh, draft preview/import, revocation and cross-customer isolation."
+    },
+    {
+      "id": "RELEASE-01",
+      "priority": "high",
+      "status": "not_ready",
+      "requirement": "R44 to R47 continuation",
+      "finding": "R43 last confirmed live; R44 sweep unfinished at last coordinator checkpoint; R45 parts; R46 runtime planned; R47 payroll planned.",
+      "closure_evidence": "Each release finalized, rehearsed and accepted with exact image/controller/receipt; payroll evidence before R47."
+    },
+    {
+      "id": "FLEET-01",
+      "priority": "high",
+      "status": "not_implemented",
+      "requirement": "Four upgrades per year to JAKH-selected customer targets",
+      "finding": "Per-customer tooling exists; central fleet orchestration/reporting is unaccepted.",
+      "closure_evidence": "Desired/observed versions, compatibility, bounded rollout, failure visibility and recovery proved across isolated customers."
+    },
+    {
+      "id": "P6-01",
+      "priority": "high",
+      "status": "adapter_missing",
+      "requirement": "P6 EPPM live bidirectional integration",
+      "finding": "XER/XML import, WBS XML export and inbound progress inbox exist; not full live transport.",
+      "closure_evidence": "Licensed P6 EPPM endpoint; REST adapter, outbound state, reconciliation, restart/retry and actual readback accepted."
+    },
+    {
+      "id": "OPC-01",
+      "priority": "high",
+      "status": "adapter_missing",
+      "requirement": "Primavera Cloud",
+      "finding": "No dedicated connector found.",
+      "closure_evidence": "Dedicated authenticated API adapter and end-to-end customer-version acceptance."
+    },
+    {
+      "id": "UNIFIER-01",
+      "priority": "high",
+      "status": "adapter_missing",
+      "requirement": "Primavera Unifier",
+      "finding": "No dedicated connector found.",
+      "closure_evidence": "Shell/business-process/financial mappings and supported API workflows independently accepted."
+    },
+    {
+      "id": "BIM-01",
+      "priority": "high",
+      "status": "not_implemented",
+      "requirement": "4D planning",
+      "finding": "No BIM element-to-activity mapping and playback synchronization found.",
+      "closure_evidence": "Selected BIM/4D system; stable element IDs/model revisions; time-linked visualization and updates accepted."
+    },
+    {
+      "id": "OPS-01",
+      "priority": "high",
+      "status": "existing_gaps_preserved",
+      "requirement": "Managed-service readiness",
+      "finding": "Session policy, independent backup freshness and customization acceptance gaps remain in managed-service policy.",
+      "closure_evidence": "Existing policy acceptance fulfilled on selected customer release; matched DB/files restore and operational evidence."
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "observed_at_utc": "2026-11-19T07:06:22.383978+00:00",
+  "scope": "Unauthenticated discovery only; no connection consent, customer data, credentials, or mutation",
+  "results": [
+    {
+      "path": "/web/login",
+      "client_user_agent": "Python-urllib/3.12",
+      "status": 403,
+      "content_type": "application/json; charset=utf-8",
+      "challenge": null
+    },
+    {
+      "path": "/jakh/mcp",
+      "client_user_agent": "Python-urllib/3.12",
+      "status": 403,
+      "content_type": "application/json; charset=utf-8",
+      "challenge": null
+    },
+    {
+      "path": "/.well-known/oauth-protected-resource/jakh/mcp",
+      "client_user_agent": "Python-urllib/3.12",
+      "status": 403,
+      "content_type": "application/json; charset=utf-8",
+      "challenge": null
+    },
+    {
+      "path": "/.well-known/oauth-authorization-server",
+      "client_user_agent": "Python-urllib/3.12",
+      "status": 403,
+      "content_type": "application/json; charset=utf-8",
+      "challenge": null
+    },
+    {
+      "path": "/web/login",
+      "client_user_agent": "Mozilla/5.0",
+      "status": 200,
+      "content_type": "text/html; charset=utf-8",
+      "challenge": null
+    },
+    {
+      "path": "/jakh/mcp",
+      "client_user_agent": "Mozilla/5.0",
+      "status": 401,
+      "content_type": "application/json; charset=utf-8",
+      "challenge": "Bearer resource_metadata=\"https://demo.jakh.net/.well-known/oauth-protected-resource/jakh/mcp\""
+    },
+    {
+      "path": "/.well-known/oauth-protected-resource/jakh/mcp",
+      "client_user_agent": "Mozilla/5.0",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "challenge": null,
+      "metadata": {
+        "resource": "https://demo.jakh.net/jakh/mcp",
+        "authorization_servers": [
+          "https://demo.jakh.net"
+        ],
+        "scopes_supported": [
+          "jakh.read",
+          "jakh.drafts"
+        ]
+      }
+    },
+    {
+      "path": "/.well-known/oauth-authorization-server",
+      "client_user_agent": "Mozilla/5.0",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "challenge": null,
+      "metadata": {
+        "issuer": "https://demo.jakh.net",
+        "authorization_endpoint": "https://demo.jakh.net/jakh/oauth/authorize",
+        "token_endpoint": "https://demo.jakh.net/jakh/oauth/token",
+        "scopes_supported": [
+          "jakh.read",
+          "jakh.drafts"
+        ],
+        "code_challenge_methods_supported": [
+          "S256"
+        ]
+      }
+    }
+  ]
+}

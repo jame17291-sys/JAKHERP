@@ -1,5 +1,18 @@
 # JAKH: start here on any laptop or with any AI
 
+**19 November 2026 continuation review (source/documentation only):** read
+[customer releases, implementation and Primavera](handover/customer-release-integration-2026-11-19/README.md)
+before onboarding or claiming R47 ready. R43 remains the last recorded confirmed live ERP;
+R44/R45 are unfinished candidates, R46 is the runtime-module release, R47 is planned payroll.
+The owner paused local-demo work, requires shared demo/customer configuration, implementors
+without code access, and four managed upgrades per year to releases selected by JAKH.
+P6 EPPM is the recommended first live integration target; existing file imports are not a
+live bidirectional connector. The owner's top priority is code protection without JAKH owning
+customer hosting. A customer-hosted confidential application with JAKH-controlled key release
+is the research candidate, subject to licence/ownership review and a security prototype.
+It is not a deployed replacement for the existing hosting plan. The linked gap register
+separates verified checks, missing implementation and external acceptance. No live change occurred.
+
 Current handover: **14 November 2026**. Canonical private repository:
 [**jame17291-sys/JAKHERP**](https://github.com/jame17291-sys/JAKHERP).
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`

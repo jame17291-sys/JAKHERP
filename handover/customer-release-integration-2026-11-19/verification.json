@@ -1,0 +1,40 @@
+{
+  "date": "2026-11-19",
+  "scope": "Documentation and readiness review only",
+  "live_changed": false,
+  "licences_changed": false,
+  "local_demo_refreshed": false,
+  "cloud_resources_created": false,
+  "customer_tests": {
+    "source_branch": "work/r45-demo-data-2026-11-18",
+    "source_commit": "ffb4c52",
+    "suites": [
+      "test_customer_product",
+      "test_tenant_records",
+      "test_tenant_tool",
+      "test_gateway_config"
+    ],
+    "passed": 79,
+    "skipped": 0,
+    "note": "Portable/mocked tests; loopback HTTP permission needed; no real customer acceptance"
+  },
+  "documentation_tests": {
+    "passed": 3,
+    "skipped": 0
+  },
+  "json_and_new_local_links_valid": true,
+  "repository_verified_private": true,
+  "publication_guard_ok": true,
+  "publication_guard_limit": "Tracked/staged tree only; existing historical-machine-path warnings; no full Git history audit",
+  "not_accepted": [
+    "Code-protection prototype",
+    "File-level IP ownership/provenance",
+    "Licence restructuring",
+    "Native/hosted customer deployment",
+    "Real AI-client connection",
+    "R44-R47 release acceptance",
+    "Live Oracle adapters",
+    "4D",
+    "Fleet orchestration"
+  ]
+}

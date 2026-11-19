@@ -14,7 +14,8 @@ controls; include their agreed service terms and evidence in customer onboarding
 
 ## 1. Commercial and legal (owner)
 
-- [ ] Written proposal: users, apps (all included at US$10 per user per month),
+- [ ] Written proposal: users, apps (all included; use the owner-approved user packs
+      in `website/AGENTS.md`, section "User packs", rather than the superseded flat US$10 offer),
       implementation scope and timeline (about three months, subject to scope),
       support, and that Google Cloud hosting is paid directly to Google.
 - [ ] OPS enquiry converted to a deal; quotation issued and accepted, with the
