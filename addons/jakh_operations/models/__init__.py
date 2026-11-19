@@ -58,3 +58,4 @@ from . import interior
 from . import material_lifecycle
 
 from . import purchase_report
+from . import purchase_dashboard

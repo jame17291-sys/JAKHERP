@@ -9546,6 +9546,7 @@ msgstr "فرق التسوية غير المصنف"
 #: code:addons/jakh_operations/models/project_health.py:0
 #: code:addons/jakh_operations/static/src/project_overview.js:0
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
+#: code:addons/jakh_operations/static/src/purchase_dashboard.xml:0
 msgid "Not enough data"
 msgstr "البيانات غير كافية"
 

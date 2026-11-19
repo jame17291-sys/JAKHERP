@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Days to Order (R45): "Not enough data" instead of a figure when no order can be measured; never negative. -->
+    <t t-name="jakh_operations.PurchaseDashboardDays" t-inherit="purchase.PurchaseDashboard" t-inherit-mode="extension">
+        <xpath expr="//div[@title='All Days to Order']//div[hasclass('fs-2')]" position="replace">
+            <div class="fs-2">
+                <t t-if="this.state.purchaseData['global']['days_to_order'] !== false" t-out="this.state.purchaseData['global']['days_to_order']"/>
+                <span t-else="" class="jakh_po_not_enough fs-6 text-muted">Not enough data</span>
+            </div>
+        </xpath>
+        <xpath expr="//div[@title='My Days to Order']//div[@t-out]" position="replace">
+            <div>
+                <t t-if="this.state.purchaseData['my']['days_to_order'] !== false" t-out="this.state.purchaseData['my']['days_to_order']"/>
+                <span t-else="" class="jakh_po_not_enough text-muted">Not enough data</span>
+            </div>
+        </xpath>
+    </t>
+</templates>
