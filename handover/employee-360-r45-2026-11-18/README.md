@@ -2,7 +2,8 @@
 
 **Prepared on branch `work/r45-employee-360-2026-11-18` (from R44's branch, `05cb28f`). Not deployed, not merged.**
 The R45 release command comes after the owner pastes back R44's live receipt; this hand-over is what it ships for
-these features. Payslips are R46 (owner: "Split: payslips in R46 (Recommended)").
+these features. Payslips are R47 (owner, 18 November: "Split: payslips in R46 (Recommended)"; renumbered R47 on
+19 November, when R46 became a small runtime release).
 
 ## What the owner asked (18 November 2026)
 
@@ -38,7 +39,7 @@ these features. Payslips are R46 (owner: "Split: payslips in R46 (Recommended)")
   and deductions as their rights allow; never contract, pay or permits unless they are HR (owner standard question 8).
 - New smart buttons: **Contract** (opens the current contract), Waiting for approval, Equipment and devices,
   Training, Fines and tolls, Accidents, Deductions. The engine's contract **History** list now opens each contract.
-- New fields: Emirates ID expiry; labour ministry person ID (14 digits, for the Wage Protection System file in R46).
+- New fields: Emirates ID expiry; labour ministry person ID (14 digits, for the Wage Protection System file in R47).
 
 **Contracts (People & HR → Configuration → Contract Templates, and every employee's contract)**
 - Terms a UAE contract states (Federal Decree-Law 33/2021, Cabinet Resolution 1/2022 Art. 10): work pattern
@@ -62,13 +63,13 @@ these features. Payslips are R46 (owner: "Split: payslips in R46 (Recommended)")
   driver's share; the repair in the service log.
 - Fuel: litres, price, odometer, station, card; km per litre since the previous fill.
 
-**Deductions from salary** (one document for payroll in R46)
+**Deductions from salary** (one document for payroll in R47)
 - A fine or accident the driver is responsible for → **Recharge to the driver**; HR records **salary advances** and
   **employee loans** (no interest) on the same document. The employee must be told (and, for money paid for them,
   give written consent) before it is submitted; an **HR manager** approves (never the person who submitted it); it
   is listed in My Approvals. Approved = deduction due, in monthly instalments. Nothing posts to accounting.
 - Each records its legal basis (Art. 25): money paid for the employee (written consent) or damage by their fault (at
-  most five days' wage a month); payroll (R46) applies the caps, including the 50% overall cap.
+  most five days' wage a month); payroll (R47) applies the caps, including the 50% overall cap.
 
 ## The owner's standard, question by question (jakh-owner-standard)
 

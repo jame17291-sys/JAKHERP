@@ -18,7 +18,7 @@ A fine or damage the driver is responsible for becomes a **recharge** to the emp
 then approved by an HR manager (the JAKH approval inbox lists it; the person who submitted it never approves it).
 An approved recharge is a deduction due from the employee's salary, which payroll takes in instalments. HR records
 salary advances and employee loans on the same document (the owner: "advances/loans recorded as deductions due"), so
-payroll (R46) reads one list of deductions due. The driver
+payroll (R47) reads one list of deductions due. The driver
 is told before approval (the recharge records when). Recharges and deductions never post accounting by themselves.
 
 Fleet users record fines, tolls, accidents, fuel and recharges for their vehicles; fleet managers too; HR users
