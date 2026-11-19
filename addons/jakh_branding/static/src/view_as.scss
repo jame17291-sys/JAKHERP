@@ -36,13 +36,25 @@
         &:hover { background: #fef3c7 !important; }
     }
 }
+.o_main_navbar .jakh_view_as_active .jakh_view_as_return {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    .oi { font-size: 17px; }
+}
+// The way out points the other way in Arabic.
+.o_rtl .o_main_navbar .jakh_view_as_active .jakh_view_as_return .oi { transform: scaleX(-1); }
 // Beside the sidebar on narrower windows the button keeps its icon and title.
 @media (max-width: 1199.98px) {
     .o_main_navbar .jakh_view_as_label { display: none; }
     .o_main_navbar .jakh_view_as_button span { display: none; }
 }
-// Phones: the banner keeps only its return button, tight enough that the
-// bar still fits beside the language switch (no sideways page scroll).
+// Phones: the banner keeps only its return button, as an icon (its name stays its title and accessible name), so the
+// language switch and the phone menu stay on screen (R44: the full label pushed them off a 390 px bar).
 @media (max-width: 767px) {
-    .o_main_navbar .jakh_view_as_active { padding: 3px; .btn { margin-inline-start: 0 !important; padding-inline: 8px; } }
+    .o_main_navbar .jakh_view_as_active {
+        padding: 3px;
+        .btn { margin-inline-start: 0 !important; padding-inline: 8px; min-height: 36px; }
+        .jakh_view_as_return_label { display: none; }
+    }
 }
