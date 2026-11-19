@@ -33,6 +33,9 @@ these features. Payslips are R46 (owner: "Split: payslips in R46 (Recommended)")
   timesheets, expenses, vehicles, vehicle history (fleet users), fines and tolls, accidents and claims, deductions
   from salary, equipment and devices, training, skills and certifications, experience, activities, and the recent
   history. Parts needing attention come first.
+- **Managers see the same Overview on their own people's profiles** (direct reports and their reports, as on My
+  team), read with the manager's own access: time off and expenses they approve, equipment, vehicles, fines, accidents
+  and deductions as their rights allow; never contract, pay or permits unless they are HR (owner standard question 8).
 - New smart buttons: **Contract** (opens the current contract), Waiting for approval, Equipment and devices,
   Training, Fines and tolls, Accidents, Deductions. The engine's contract **History** list now opens each contract.
 - New fields: Emirates ID expiry; labour ministry person ID (14 digits, for the Wage Protection System file in R46).
@@ -67,6 +70,25 @@ these features. Payslips are R46 (owner: "Split: payslips in R46 (Recommended)")
 - Each records its legal basis (Art. 25): money paid for the employee (written consent) or damage by their fault (at
   most five days' wage a month); payroll (R46) applies the caps, including the 50% overall cap.
 
+## The owner's standard, question by question (jakh-owner-standard)
+
+1 explains itself: every new screen says what it does (Overview notice, contract terms note, deduction rules, cost of
+ownership note, Directory notice). 2 real data: the demo phase fills every new screen (60 people, 10 vehicles, 9
+templates). 3 problems red at the number: "Needs attention: N" and red/amber cards for expired permits, waiting
+approvals and unrecharged fines. 4 layout: cards in a grid, one column at phone width. 5 reach: no sideways scroll at
+390 px (browser check). 6 history: fines, accidents and deductions have a chatter, a creation entry and tracked
+status (listed in the history sweep). 7 alerts: deductions are in My Approvals; renewal activities reach the activity
+clock. 8 a manager sees their people: the Overview on their people's profiles. 9 UAE-correct: Decree-Law 33/2021 and
+Cabinet Resolution 1/2022 (official texts), AED, Asia/Dubai, office week Monday–Friday (Saturday–Sunday weekend),
+day-first dates. 10 Arabic: every new string, plural forms through jakh_core/plural.py, job positions and departments
+of the demo company named in Arabic. 11 safety: no access widened, no menu, separation of duties (submitter and the
+employee never approve), no "Odoo". 13 clicks: no console errors in the browser check. 14 consistency: a recharge's
+status shows on its fine or accident; the cost of ownership subtracts recharges. 15 numbers: AED shown, day-first
+dates. 18 honesty: the printed contract says the MOHRE-registered contract prevails; no WPS or payroll claim.
+Not met fully: 9/14 — 21 of 60 demo people keep the company's default schedule (changing it would have changed their
+stored time off or attendance), so some site and part-time staff still show a Monday–Friday 40-hour week; job titles
+typed by hand stay as typed; work locations and schedules hold one name only (locations carry both languages).
+
 ## Access (least privilege; no access widened, no menu added)
 
 New records only: fleet users record fines, tolls, accidents, fuel and fleet recharges; fleet managers too; HR users
@@ -90,7 +112,10 @@ unchanged (refused otherwise); a replay changes nothing.
 ## For the R45 release controller (not written yet)
 
 - `VERSION_CHANGES = {'jakh_resources': '20.0.1.23.0'}` (`deploy/release/r45_employee_candidate.py`).
-- Rewrite R44's inherited pins of jakh_resources 20.0.1.22.0 (`r44_checks/team.py`, `r44_checks/leave.py`).
+- `VERSION_CHANGES` also has `jakh_core 20.0.2.34.0` (the document registries: chatter history and Excel decisions).
+- Rewrite R44's inherited pins of jakh_resources 20.0.1.22.0 (`r44_checks/team.py`, `r44_checks/leave.py`) and of
+  jakh_core 20.0.2.33.0. In this tree R44's history check already lists the three new documents
+  (`r44_checks/history.py`); the R28 transport's pin of `jakh_core/excel_registry.py` reads its frozen R29 copy.
 - Run `deploy/release/r45_checks/employee_360.py` (read-only acceptance) and the demo phase, then its verification.
 - No migration; no protected table gains a column (new columns are on hr_employee, hr_version, fleet_vehicle).
 
@@ -102,19 +127,29 @@ unchanged (refused otherwise); a replay changes nothing.
    Approvals). A Fleet → Fines and tolls menu for the fleet coordinator would add a menu: yes or no?
 3. Settings-only administrators keep the public profile in the Directory (see above). Give them HR read rights?
 
-## Evidence
+## Evidence (laptop; no Docker here)
 
-(filled in below after the runs)
+- **Native**, all 13 JAKH addons on a new synthetic cluster: **1,156 tests, 0 failed, 0 errors** (19 November). After
+  that run's start, the translated-position and contract-header edits were re-tested: R45's 18 tests, My team, the
+  chatter-history and Excel-coverage sweeps, 32 tests, 0 failed.
+- **Portable**: 1,173 tests; the one failure (R28 transport pin of `jakh_core/excel_registry.py`) fixed with its
+  frozen R29 copy; the affected modules re-run (54 tests OK). **Frontend**: 34 of 34 suites.
+- **Seeded demo built like live** (sales seed and expansion, showcase, readiness, company names, portal grants, "as
+  live" View-as accounts, R43's phase and all eight R44 phases), restored from its snapshot and upgraded to this code:
+  R45 acceptance **passed before and after** the demo phase (8 readers incl. managers, 22 overviews, Cars History
+  checked for 5 fleet users, 10 vehicles costed, 0 unreadable records). The phase: 60 people with permits, pay
+  structure, contract terms and a salary-review version; 9 templates covering the 6 work patterns; schedules applied
+  39 / kept 21; 45 job positions and 8 departments named in Arabic; fines, tolls, accidents, deductions, advances and a
+  loan at their stages; accounting and project control unchanged; no mail; the replay changed nothing. Its
+  verification: the HR manager's overview of Abdul Basit (13 parts) and the plant manager's (11 parts, no contract,
+  pay or permits) in English and Arabic; the contract printed in both languages; the Directory and Cars History case.
+- **Headless Chrome**, English and Arabic, 1366 px and 390 px, temporary synthetic sign-in (removed): the Directory
+  hides the other company's driver; his public profile there has no buttons and the notice; the card opens the full
+  record (16 Overview parts); the manager's view through View as (11 parts); contract form with Print buttons; vehicle
+  cost tab; both printed contracts downloaded (155 KB / 173 KB, producer "JAKH ERP", Arabic position and site); no
+  console errors, no sideways scroll, no "Odoo".
 
-- Native (new synthetic cluster, all 13 JAKH addons): 1,155 tests; the 3 failures were the ERP-wide sweeps asking
-  to register the new documents (chatter history, Excel decision), fixed afterwards in jakh_core 20.0.2.34.0 — the
-  full run was NOT repeated after that fix. The 16 R45 tests passed; the last two code changes (self-approval refusal,
-  Contract button position) were not re-run natively.
-- Portable 1,173 (4 failures, all fixed and re-run: Arabic catalogue, R44 version pin, R45 candidate pins, scroll
-  root); the full portable suite was not re-run after the fixes. Frontend 34/34.
-- Seeded demo built like live (sales seed, R43 and all R44 phases): R45 acceptance passed before and after the demo
-  phase; the phase applied and verified (60 contracts, 9 templates, 6 work patterns, schedules applied 39 / kept 21,
-  accounting unchanged, no mail, replay unchanged).
-- Headless Chrome EN/AR, 1366 and 390 px: Directory hides the other company's driver; his public profile there shows
-  no buttons and the notice; the card opens the full record; Overview 16 parts in Arabic; no sideways scroll; no
-  "Odoo"; no console errors; both printed contracts downloaded (152 KB EN, 171 KB AR). Screenshots in work/d2/shots.
+## Only the hosted run can prove
+
+The upgrade on the real demo data, the demo phase on its real people and vehicles, the printed contract through the
+real PDF service, and the browser check at demo.jakh.net.

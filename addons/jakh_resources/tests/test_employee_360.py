@@ -158,6 +158,26 @@ class TestEmployee360(TransactionCase):
             data, arabic = self.overview(self.hr_manager, lang='ar_001')
             self.assertEqual(arabic, self.overview(self.hr_manager)[1], 'The same parts in Arabic')
 
+    def test_a_manager_sees_the_overview_of_their_people(self):
+        """The owner's standard: a manager sees their people in one place, read with the manager's own access."""
+        context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
+        manager = new_test_user(self.env, login='qa.360.manager', groups='base.group_user', context=context,
+                                company_id=self.c1.id, company_ids=[Command.set(self.c1.ids)])
+        lead = self.env['hr.employee'].create({'name': 'QA Transport Supervisor', 'company_id': self.c1.id, 'user_id': manager.id})
+        self.driver.parent_id = lead
+        self.env['maintenance.equipment'].create({'name': 'QA radio RD-9', 'company_id': self.c1.id, 'equipment_assign_to': 'employee',
+                                                  'employee_id': self.driver.id})
+        profile = self.as_user('hr.employee.public', manager, self.c1).browse(self.driver.id)
+        self.assertTrue(profile.jakh_led_by_me)
+        self.assertFalse(self.as_user('hr.employee.public', self.staff, self.c1).browse(self.driver.id).jakh_led_by_me)
+        arch = profile.get_views([(False, 'form')])['views']['form']['arch']
+        self.assertIn('jakh_employee_360', arch)
+        data, keys = self.overview(manager)
+        self.assertIn('equipment', keys)
+        self.assertFalse({'contracts', 'pay', 'documents'} & keys, 'Contract, pay and permits stay with HR')
+        with self.assertRaises(AccessError):
+            self.overview(self.staff)
+
     def test_employee_buttons_count_with_the_readers_access(self):
         fine = self.fine()
         recharge = self.env['jakh.employee.recharge'].browse(fine.with_user(self.fleet).action_jakh_recharge()['res_id'])

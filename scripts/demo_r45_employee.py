@@ -302,7 +302,8 @@ SCHEDULES = {
     'site': ('Site week: Monday to Saturday, 07:00 to 16:00', range(6), 7, 16),
     'part_time': ('Part-time week: Monday to Wednesday, 08:00 to 17:00', range(3), 8, 17),
 }
-LOCATIONS = {'office': ('Head office, Al Quoz', 'office'), 'site': ('Project sites', 'other')}
+# Work locations cannot hold a second language: their names carry both.
+LOCATIONS = {'office': ('Head office, Al Quoz · المكتب الرئيسي، القوز', 'office'), 'site': ('Project sites · مواقع المشاريع', 'other')}
 # Fictional templates: (name, job title, pattern, office or site, schedule, (basic, housing, transport, other),
 # probation months, notice days, annual leave days, renewal).
 TEMPLATES = (
@@ -322,6 +323,27 @@ PATTERNS = {'Assistant Quantity Surveyor': 'part_time', 'Land Surveyor': 'tempor
 SPONSOR = {'David Morgan': 'self', 'Aisha Rahman': 'family'}
 NATIONAL = ('Khalid Al Mansoori',)
 SITE_DEPARTMENTS = ('Site', 'Plant', 'HSE')
+# Arabic names of the demo company's job positions and departments (they are translatable; the seed made them in
+# English only, so Arabic pages showed English titles).
+JOBS_AR = {
+    'Accountant': 'محاسب', 'Accounts Payable Clerk': 'موظف حسابات الدائنين', 'Accounts Receivable Clerk': 'موظف حسابات المدينين',
+    'Administration Assistant': 'مساعد إداري', 'Assistant Quantity Surveyor': 'مساعد مهندس كميات', 'Bus Driver': 'سائق حافلة',
+    'Chief Financial Officer': 'المدير المالي', 'Commercial Manager': 'المدير التجاري', 'Construction Manager': 'مدير الإنشاءات',
+    'Crane Operator': 'مشغل رافعة', 'Document Controller': 'مراقب الوثائق', 'Estimator': 'مقدّر تكاليف',
+    'Excavator Operator': 'مشغل حفارة', 'Foreman': 'ملاحظ عمال', 'General Foreman': 'كبير ملاحظي العمال',
+    'Heavy Vehicle Driver': 'سائق مركبات ثقيلة', 'HR Manager': 'مدير الموارد البشرية', 'HR Officer': 'موظف موارد بشرية',
+    'HSE Officer': 'موظف الصحة والسلامة والبيئة', 'Internal Auditor': 'مدقق داخلي', 'Inventory Manager': 'مدير المخزون',
+    'Land Surveyor': 'مساح أراضٍ', 'MEP Supervisor': 'مشرف الأعمال الكهروميكانيكية', 'Operations Director': 'مدير العمليات',
+    'Planning Engineer': 'مهندس تخطيط', 'Plant & Equipment Manager': 'مدير الآليات والمعدات', 'Plant Electrician': 'كهربائي آليات',
+    'Plant Mechanic': 'ميكانيكي آليات', 'Procurement Officer': 'موظف مشتريات', 'Project Accountant': 'محاسب مشاريع',
+    'Project Engineer': 'مهندس مشروع', 'Project Manager': 'مدير مشروع', 'Public Relations Officer': 'مندوب علاقات عامة',
+    'Purchasing Manager': 'مدير المشتريات', 'QA/QC and HSE Manager': 'مدير الجودة والصحة والسلامة والبيئة',
+    'Quantity Surveyor': 'مهندس كميات', 'Safety Officer': 'مسؤول السلامة', 'Senior Project Engineer': 'مهندس مشروع أول',
+    'Site Engineer': 'مهندس موقع', 'Site Supervisor': 'مشرف موقع', 'Storekeeper': 'أمين مخزن', 'Subcontracts Manager': 'مدير عقود الباطن',
+    'Technical Engineer': 'مهندس فني', 'Tendering Manager': 'مدير المناقصات', 'Timekeeper': 'مراقب الدوام',
+}
+DEPARTMENTS_AR = {'Projects': 'المشاريع', 'Site': 'الموقع', 'Commercial': 'التجاري', 'Finance': 'المالية', 'Procurement': 'المشتريات',
+                  'HSE': 'الصحة والسلامة والبيئة', 'Plant': 'الآليات', 'HR & Admin': 'الموارد البشرية والإدارة'}
 PART_TIME_SHARE = 0.6
 REVIEW_RAISE = 0.06
 
@@ -381,6 +403,18 @@ def work_locations(env, company):
     return made
 
 
+def arabic_names(env, company):
+    """Arabic names for the company's job positions and departments that have none: {'jobs', 'departments'}."""
+    counts = {'jobs': 0, 'departments': 0}
+    for model, names, key in (('hr.job', JOBS_AR, 'jobs'), ('hr.department', DEPARTMENTS_AR, 'departments')):
+        for record in env[model].sudo().search([('company_id', '=', company.id)]):
+            english = record.with_context(lang='en_US').name
+            if english in names and record.with_context(lang='ar_001').name == english:
+                record.update_field_translations('name', {'ar_001': names[english]})
+                counts[key] += 1
+    return counts
+
+
 def job(env, company, title):
     return env['hr.job'].sudo().search([('company_id', '=', company.id), ('name', '=', title)], limit=1)
 
@@ -418,7 +452,9 @@ def contract_terms(env, company, calendars, locations):
     today = fields.Date.context_today(env['res.users'])
     plan = env.ref('jakh_resources.uae_annual_leave_plan', raise_if_not_found=False)
     uae = env.ref('base.ae', raise_if_not_found=False)
-    projects = env['project.project'].sudo().search([('company_id', '=', company.id)], order='id', limit=6)
+    # Construction projects only, never the timesheets' internal project.
+    projects = env['project.project'].sudo().search([('company_id', '=', company.id), ('id', '!=', company.internal_project_id.id),
+                                                     ('partner_id', '!=', False)], order='id', limit=6)
     patterns, reviews, applied, kept = {}, 0, 0, 0
     people = company_people(env, company)
     for index, employee in enumerate(people):
@@ -466,9 +502,10 @@ def contract_terms(env, company, calendars, locations):
             review -= relativedelta(years=1)
         if review > start and version.wage and len(employee.version_ids) == 1:
             new = {name: round(version[name] * (1 + REVIEW_RAISE)) for name in ('wage',)}
-            quiet(employee).create_version({'date_version': review, 'name': 'Salary review %s' % review.year,
+            # Version names hold one language: the demo's carry both.
+            quiet(employee).create_version({'date_version': review, 'name': 'Salary review %s · مراجعة الراتب %s' % (review.year, review.year),
                                             'contract_date_start': start, 'contract_date_end': end, **new})
-            quiet(version).write({'name': 'Hire'})
+            quiet(version).write({'name': 'Hire · التعيين'})
             reviews += 1
     return {'contracts': len(people), 'patterns': patterns, 'reviews': reviews, 'schedules_applied': applied,
             'schedules_kept': kept}
@@ -543,6 +580,7 @@ def run(env, *, commit=False):
         # stored must not change.
         env.flush_all()
         times_before = time_facts(env)
+        names = arabic_names(env, company)
         calendars, locations = schedules(env, company), work_locations(env, company)
         template_ids = templates(env, company, hr_user, calendars, locations)
         contracts = contract_terms(env, company, calendars, locations)
@@ -568,7 +606,7 @@ def run(env, *, commit=False):
                   'recharges': {key: {'name': row.name, 'state': row.state, 'amount': row.amount, 'instalments': row.instalments}
                                 for key, row in charged.items()},
                   'drivers': [driver.name, second.name], 'records': records, 'vehicles': vehicles_of(env, company).ids,
-                  'templates': len(template_ids), 'contracts': contracts, 'advances_and_loans': {name: row.state for name, row in loans.items()},
+                  'templates': len(template_ids), 'contracts': contracts, 'arabic_names': names, 'advances_and_loans': {name: row.state for name, row in loans.items()},
                   'fleet_labels': labels,
                   'accounting_and_project_facts_unchanged': True, 'mail_queued': False, 'invitations_sent': False}
         params.set_str(KEY, json.dumps(result, sort_keys=True, default=str))
@@ -635,13 +673,14 @@ def verify(env):
     if not driver_vehicles:
         raise UserError('Employee 360: no vehicle shows fines and accidents.')
     contracts = contracts_check(env, company, hr_user)
+    manager = manager_check(env, company, driver)
     # The Directory and Cars History follow the selected companies (the owner's multi-company case).
     directory = directory_check(env, company, driver)
     replay = run(env)
     if replay.get('already_present') is not True:
         raise UserError('Employee 360: the replay must change nothing.')
     return {'stage': FEATURE + '-verification', 'overview': pages, 'reader': hr_user.login, 'vehicles': vehicles,
-            'directory': directory, 'contracts': contracts, 'records_not_readable': 0, 'read_only_transaction': True, 'new_rows_created': 0,
+            'directory': directory, 'contracts': contracts, 'manager': manager, 'records_not_readable': 0, 'read_only_transaction': True, 'new_rows_created': 0,
             'browser_acceptance_completed': False}
 
 
@@ -712,3 +751,25 @@ def contracts_check(env, company, hr_user):
         printed[lang] = len(html)
     return {'people': len(people), 'patterns': patterns, 'template_patterns': template_patterns, 'with_history': histories,
             'printed_html': printed}
+
+
+def manager_check(env, company, driver):
+    """The owner's standard (a manager sees their people in one place): the driver's manager opens his overview on his
+    profile, read with the manager's own access, without contract, pay or permits unless HR."""
+    lead = driver.sudo().parent_id.user_id
+    if not lead or lead.share:
+        return {'checked': False, 'reason': 'the driver has no manager with an account'}
+    env.invalidate_all()
+    profile = env['hr.employee.public'].with_user(lead).with_context(allowed_company_ids=[company.id]).browse(driver.id)
+    if not profile.jakh_led_by_me:
+        raise UserError('Employee 360: %s does not see %s as one of their people.' % (lead.login, driver.name))
+    pages = {}
+    for lang in LANGUAGES:
+        data, problems = overview(env, lead, driver, company, lang)
+        if problems:
+            raise UserError('Employee 360: the manager read records they may not read: %s' % problems)
+        pages[lang] = sorted(section['key'] for section in data['sections'])
+    hr = env['hr.version'].with_user(lead).has_access('read')
+    if not pages['en_US'] or pages['en_US'] != pages['ar_001'] or (not hr and {'contracts', 'pay', 'documents'} & set(pages['en_US'])):
+        raise UserError('Employee 360: the manager\'s overview of %s is wrong: %s' % (driver.name, pages))
+    return {'checked': True, 'manager': lead.login, 'parts': pages['en_US']}

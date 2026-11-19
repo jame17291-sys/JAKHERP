@@ -208,8 +208,6 @@ class Version(models.Model):
         if self.jakh_weekly_hours:
             hours = _('%(weekly)s hours a week, about %(daily)s hours a day', weekly=number(round(self.jakh_weekly_hours, 1)),
                       daily=number(round(self.jakh_daily_hours, 1)))
-        if self.resource_calendar_id:
-            hours = _('%(hours)s (%(schedule)s)', hours=hours, schedule=self.resource_calendar_id.name) if hours else self.resource_calendar_id.name
         lang = self.env.lang
         probation = _('None')
         if self.jakh_probation_months:
@@ -225,14 +223,15 @@ class Version(models.Model):
         # sudo: the site's name only (HR may not read the project itself).
         place = ' · '.join(filter(None, [self.work_location_id.name, self.sudo().jakh_site_project_id.name]))
         return {
-            'header': _('Contract: %(reference)s · Effective from: %(date)s', reference=self.display_name, date=date(self.date_version)),
+            'header': _('Contract: %(reference)s · Effective from: %(date)s', reference=self.name or employee.name or self.display_name,
+                        date=date(self.date_version)),
             'employer': ', '.join(filter(None, [company.name, company.city, company.country_id.name])),
             'employee': employee.name or _('[Employee name]'), 'nationality': employee.country_id.name or '',
             'birthday': date(employee.birthday),
             'qualification': ', '.join(filter(None, [selection(employee, 'certificate'), employee.study_field or ''])),
             'passport': employee.passport_id or '', 'emirates_id': employee.identification_id or '',
             'person_id': employee.jakh_wps_person_id or '',
-            'position': ' · '.join(filter(None, [self.job_title or self.job_id.name, self.department_id.name])),
+            'position': ' · '.join(filter(None, [job_label(self), self.department_id.name])),
             'pattern': ' · '.join(filter(None, [selection(self, 'jakh_work_pattern'), selection(self, 'jakh_staff_category')])),
             'place': place, 'hours': hours, 'rest_days': self.jakh_rest_days or '',
             'start': date(self.contract_date_start), 'end': date(self.contract_date_end) or _('Not set'),
@@ -244,6 +243,15 @@ class Version(models.Model):
             'other': money(self.jakh_other_allowance), 'total': money(self.jakh_total_wage),
             'printed': _('Prepared from the contract record on %(date)s.', date=date(fields.Date.context_today(self))),
         }
+
+
+def job_label(record):
+    """The position in the reader's language: the job position's (translated) name unless the title was written by
+    hand (the engine copies the position's English name into the title)."""
+    job = record.job_id
+    if job and (not record.job_title or record.job_title == job.with_context(lang='en_US').name):
+        return job.name
+    return record.job_title or job.name or ''
 
 
 class Employee(models.Model):

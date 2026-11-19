@@ -11699,12 +11699,6 @@ msgstr "%(document)s: الصلاحية حتى %(date)s"
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/employment_contract.py:0
-msgid "%(hours)s (%(schedule)s)"
-msgstr "%(hours)s (%(schedule)s)"
-
-#. module: jakh_resources
-#. odoo-python
 #: code:addons/jakh_resources/models/fleet_history.py:0
 msgid "%(kind)s %(number)s, %(plate)s"
 msgstr "%(kind)s %(number)s، %(plate)s"
@@ -12612,6 +12606,11 @@ msgid "Identity and permits"
 msgstr "الهوية والتصاريح"
 
 #. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee_public__jakh_led_by_me
+msgid "In my team"
+msgstr "ضمن فريقي"
+
+#. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/employee_360.py:0
 msgid "In service since %(date)s · Length of service in years: %(years)s"
@@ -12944,6 +12943,7 @@ msgstr ""
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_public_form_jakh_company
 msgid "Overview"
 msgstr "نظرة عامة"
 
@@ -13858,6 +13858,15 @@ msgstr "رقم تصريح العمل"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
 msgid "Working hours"
 msgstr "ساعات العمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee_public__jakh_led_by_me
+msgid ""
+"You lead this person (a direct report or one of their reports): their "
+"profile shows the overview of what your access lets you read."
+msgstr ""
+"أنت تدير هذا الشخص (مرؤوس مباشر أو أحد مرؤوسيه): يعرض ملفه نظرة عامة على ما "
+"تسمح لك صلاحياتك بقراءته."
 
 #. module: jakh_resources
 #. odoo-python

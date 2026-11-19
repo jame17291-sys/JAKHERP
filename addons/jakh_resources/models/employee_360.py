@@ -17,7 +17,8 @@ Directory (People & HR > Employees > Directory, the engine's public profiles):
   count read every company's driver history; it now counts what the viewer may read in the selected companies.
 
 Employee 360 (the employee form, for the people who may read it): an "Overview" tab first, and smart buttons for the
-parts the engine had no button for. Every part is read with the viewer's own access, never sudo: a part the viewer
+parts the engine had no button for. A manager who leads the person (My team: direct reports and their reports) sees
+the same Overview on the person's profile: "a manager sees their people in one place" (the owner's standard). Every part is read with the viewer's own access, never sudo: a part the viewer
 may not read is left out. Contract history stays with HR, pay with the HR managers who see the engine's Payroll
 tab. Each part opens its native records. No menu is added.
 """
@@ -26,6 +27,8 @@ from datetime import timedelta
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.tools.misc import format_date, formatLang
+
+from .employment_contract import job_label
 
 # Documents whose expiry HR follows: (field on hr.employee or its current version, label key).
 DOCUMENT_FIELDS = (('visa_expire', 'visa'), ('work_permit_expiration_date', 'work_permit'),
@@ -55,6 +58,21 @@ class EmployeePublic(models.Model):
     jakh_company_allowed = fields.Boolean(
         string='Company available', compute='_compute_jakh_company',
         help='This person works for one of your companies that is not selected in the company switcher.')
+    jakh_led_by_me = fields.Boolean(
+        string='In my team', compute='_compute_jakh_led_by_me',
+        help='You lead this person (a direct report or one of their reports): their profile shows the overview of what '
+             'your access lets you read.')
+
+    @api.depends_context('uid', 'allowed_company_ids')
+    def _compute_jakh_led_by_me(self):
+        team = self.env['jakh.my.team']
+        me = team._jakh_me()
+        led = set()
+        if me:
+            direct, second = team._jakh_team(me)
+            led = set((direct | second).ids)
+        for person in self:
+            person.jakh_led_by_me = person.id in led
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_jakh_company(self):
@@ -399,9 +417,9 @@ class Employee360(models.AbstractModel):
         """The overview of one employee, as the viewer may read it (see the module docstring)."""
         _ = self.env._
         employee = self.env['hr.employee'].browse(int(employee_id)).exists()
-        if not employee or not employee._filtered_access('read'):
-            raise AccessError(_('You may not read this employee.'))
         person = self.env['hr.employee.public'].browse(employee.id)
+        if not employee or not (employee._filtered_access('read') or self._jakh_leads(person)):
+            raise AccessError(_('You may not read this employee.'))
         today = fields.Date.context_today(self)
         sections, events = [], []
         for key, read in self._jakh_360_parts():
@@ -419,7 +437,7 @@ class Employee360(models.AbstractModel):
         events = [event for event in events if event[0]]
         events.sort(key=lambda event: (event[0], event[1]), reverse=True)
         # The public profile's fields: the employee's own job fields live on its contract version (HR only).
-        header = {'name': person.name, 'job_title': person.job_title or person.job_id.name or '',
+        header = {'name': person.name, 'job_title': job_label(person),
                   'department': person.department_id.name or '', 'manager': person.parent_id.name or '',
                   'company': person.company_id.name or '', 'facts': self._jakh_header_facts(employee, today)}
         return {
@@ -429,6 +447,16 @@ class Employee360(models.AbstractModel):
             'notice': _('Everything about %(name)s that your access lets you read. Each part opens the records behind it.',
                         name=employee.name),
         }
+
+    @api.model
+    def _jakh_leads(self, person):
+        """The viewer leads this person (My team: direct reports and their reports, in the active company)."""
+        team = self.env['jakh.my.team']
+        me = team._jakh_me()
+        if not me or not person:
+            return False
+        direct, second = team._jakh_team(me)
+        return person.id in (direct | second).ids
 
     def _jakh_header_facts(self, employee, today):
         """Service length and contract type for HR (from the contract dates HR may read)."""

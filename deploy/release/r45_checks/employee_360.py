@@ -7,8 +7,9 @@ with a rollback:
 - jakh_resources at R45's version; the new screens reached without menus of their own; the employment contract a
   governed JAKH PDF for HR managers only; the deduction document listed in My Approvals;
 - the Directory lists the companies selected; every internal user who may read employees and contracts opens the
-  overview of up to three people of their own company in English and Arabic, with only records they may read
-  (contract for HR users, pay for HR managers); everyone else is refused it;
+  overview of up to three people of their own company, and every manager the overview of up to two people they lead,
+  in English and Arabic, with only records they may read (contract and permits for HR users, pay for HR managers);
+  anyone else is refused it;
 - for every fleet user with more than one company: a person of a company not selected shows no Cars History and
   its button refuses with the company to select, never an access error;
 - every company's vehicles compute their cost of ownership for a fleet user of that company.
@@ -52,19 +53,21 @@ for r45e360_user in r45e360_users:
     r45e360_reader = (env['hr.employee'].with_user(r45e360_user).has_access('read')
                       and env['hr.version'].with_user(r45e360_user).has_access('read'))
     r45e360_people = env['hr.employee'].sudo().search([('company_id', '=', r45e360_user.company_id.id)], order='id', limit=3)
-    if not r45e360_people:
-        continue
-    if not r45e360_reader:
-        try:
-            env['jakh.employee.360'].with_user(r45e360_user).with_context(**r45e360_context).get_data(r45e360_people[0].id)
-        except r45e360_AccessError:
-            pass
-        else:
-            if not env['hr.employee'].with_user(r45e360_user).has_access('read'):
-                r45e360_problems.append('%s: overview opened without employee access' % r45e360_user.login)
-        continue
+    r45e360_overview = env['jakh.employee.360'].with_user(r45e360_user).with_context(**r45e360_context)
+    r45e360_team = env['jakh.my.team'].with_user(r45e360_user).with_context(**r45e360_context)
+    r45e360_me = r45e360_team._jakh_me()
+    r45e360_mine = sum(r45e360_team._jakh_team(r45e360_me), env['hr.employee.public']).ids if r45e360_me else []
+    # A manager also opens the overview of the people they lead (My team), never of anyone else.
+    r45e360_people |= env['hr.employee'].sudo().browse(r45e360_mine[:2])
     r45e360_manager = r45e360_user.has_group('hr.group_hr_manager')
     for r45e360_person in r45e360_people:
+        if not (r45e360_reader or r45e360_person.id in r45e360_mine):
+            try:
+                r45e360_overview.get_data(r45e360_person.id)
+                r45e360_problems.append('%s: overview of %s opened without employee access' % (r45e360_user.login, r45e360_person.id))
+            except r45e360_AccessError:
+                pass
+            continue
         r45e360_keys = {}
         for r45e360_lang in ('en_US', 'ar_001'):
             env.invalidate_all()   # each account computes its own overview
@@ -80,6 +83,8 @@ for r45e360_user in r45e360_users:
                         r45e360_problems.append('%s: %s of %s' % (r45e360_user.login, r45e360_set['model'], r45e360_person.id))
             if 'pay' in r45e360_keys[r45e360_lang] and not r45e360_manager:
                 r45e360_problems.append('%s: pay shown to someone who is not an HR manager' % r45e360_user.login)
+            if not r45e360_reader and {'contracts', 'documents'} & set(r45e360_keys[r45e360_lang]):
+                r45e360_problems.append('%s: contract or permits shown without HR access' % r45e360_user.login)
         if r45e360_keys['en_US'] != r45e360_keys['ar_001']:
             r45e360_problems.append('%s: English and Arabic overviews differ for %s' % (r45e360_user.login, r45e360_person.id))
         r45e360_rows.setdefault(r45e360_user.login, []).append(len(r45e360_keys['en_US']))

@@ -17,7 +17,13 @@
             <div name="button_box" position="attributes">
                 <attribute name="invisible">not jakh_company_active</attribute>
             </div>
+            <xpath expr="//notebook/page[1]" position="before">
+                <page name="jakh_overview" string="Overview" invisible="not jakh_led_by_me">
+                    <widget name="jakh_employee_360"/>
+                </page>
+            </xpath>
             <div name="button_box" position="before">
+                <field name="jakh_led_by_me" invisible="1"/>
                 <field name="jakh_company_active" invisible="1"/>
                 <field name="jakh_company_allowed" invisible="1"/>
                 <div class="alert alert-info d-flex flex-wrap align-items-center gap-2" role="status" invisible="jakh_company_active">
