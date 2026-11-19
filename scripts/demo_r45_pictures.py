@@ -22,8 +22,9 @@ company's logo, no text, so English and Arabic pages show the same picture):
 - the makes of the demonstration vehicles (fleet.vehicle.model.brand): a vehicle's kanban, list and form show its
   make's picture, so each fictional make shows the type of vehicle it supplies (pickup, staff bus, water tanker).
 - the car makes the engine ships with real car makers' logos (fleet data): owner, 19 November 2026, "no car makers'
-  trademarks; make and model stay as text". Each make whose picture is still exactly the engine's logo shows one
-  neutral car badge instead (a make a customer gave its own picture keeps it).
+  trademarks; make and model stay as text", "yes, everywhere". The product does it in every database
+  (jakh_resources 20.0.1.23.0, models/fleet_makes.py, on install and on every update): this phase only refuses to run,
+  and verify() fails, while any make still shows a car maker's logo.
 - discussion channels and surveys without a picture get a simple mark and a site backdrop; a company without a logo
   gets a fictional one.
 
@@ -48,8 +49,7 @@ import re
 from unittest.mock import patch
 
 from odoo.exceptions import UserError
-from lxml import etree
-from odoo.tools import SQL, BinaryBytes, file_open
+from odoo.tools import SQL, BinaryBytes
 from expand_sales_demo import financial_baseline
 from extend_demo_readiness import require_demo
 from seed_construction_demo import offline_only
@@ -73,8 +73,6 @@ PLACEHOLDER = re.compile(
 # Accounts that are never given a fictional face: the platform's own (system, public, templates, administrator).
 SYSTEM_ACCOUNTS = ('base.user_root', 'base.user_admin', 'base.public_user', 'base.default_user', 'base.template_portal_user_id')
 PROTECTED_TABLES = ('project_project', 'project_task')
-# The engine's car makes and the logo file each one is loaded with.
-ENGINE_MAKES = 'fleet/data/fleet_cars_data.xml'
 PROTECTED_PREFIXES = ('account_', 'jakh_project')
 
 # ------------------------------------------------------------------ who wears what
@@ -277,32 +275,6 @@ def product_motif(template):
     return motif or ('service' if template.type == 'service' else 'box')
 
 
-def engine_make_logos(env):
-    """{car make id: the engine's logo bytes} for the makes the engine ships (read from its own data file). Read-only."""
-    if 'fleet.vehicle.model.brand' not in env:
-        return {}
-    try:
-        with file_open(ENGINE_MAKES, 'rb') as source:
-            records = etree.parse(source).iter('record')
-            logos = {}
-            for record in records:
-                field = record.find("field[@name='image_128']")
-                if record.get('model') != 'fleet.vehicle.model.brand' or field is None or not field.get('file'):
-                    continue
-                make = env.ref('fleet.' + record.get('id'), raise_if_not_found=False)
-                if make:
-                    with file_open(field.get('file'), 'rb') as logo:
-                        logos[make.id] = logo.read()
-    except FileNotFoundError:
-        return {}
-    return logos
-
-
-def is_engine_logo(record, field, logos):
-    """True when a car make still shows exactly the logo the engine loaded for it (a car maker's trademark)."""
-    return record._name == 'fleet.vehicle.model.brand' and record.id in logos and content(record[field]) == logos[record.id]
-
-
 def draw(spec):
     kind, arguments = spec
     if kind == 'portrait':
@@ -315,8 +287,6 @@ def draw(spec):
         return drawing.vehicle(arguments['type'], arguments['seed'])
     if kind == 'scene':
         return drawing.scene(arguments['seed'])
-    if kind == 'make':
-        return drawing.make_icon()
     raise UserError('Pictures: unknown kind of picture %s.' % kind)
 
 
@@ -384,8 +354,6 @@ def plan(env):
             models = vehicles.filtered(lambda vehicle: vehicle.model_id.brand_id == brand).mapped('model_id').sorted('id')
             kind = first_match(' '.join(models.with_context(lang='en_US').mapped('name')), VEHICLE_WORDS, 'car')
             result[('fleet.vehicle.model.brand', 'image_128')][brand.id] = ('vehicle', {'type': kind, 'seed': brand.name})
-        for make_id in sorted(engine_make_logos(env)):
-            result[('fleet.vehicle.model.brand', 'image_128')].setdefault(make_id, ('make', {}))
     for company in companies:
         result[('res.company', 'logo')][company.id] = ('logo', {'seed': company.name, 'mark': 'tower'})
     if 'discuss.channel' in env:
@@ -411,17 +379,14 @@ def summary_of(planned):
 
 
 def apply(env, planned):
-    """Write the planned picture wherever the record has none (or only the engine's initials placeholder, or a car
-    maker's logo the engine loaded)."""
+    """Write the planned picture wherever the record has none (or only the engine's initials placeholder)."""
     written, replaced, kept, largest = {}, {}, {}, 0
-    logos = engine_make_logos(env)
     for model, field in FIELDS:
         specs = planned[(model, field)]
         records = env[model].sudo().with_context(active_test=False).browse(sorted(specs)).exists()
         placeholders = model in ('hr.employee', 'res.partner')
-        todo = records.filtered(lambda record: lacks_picture(record, field, placeholder_counts_as_empty=placeholders)
-                                or is_engine_logo(record, field, logos))
-        replaced[model] = len(todo.filtered(lambda record: is_placeholder(content(record[field])) or is_engine_logo(record, field, logos)))
+        todo = records.filtered(lambda record: lacks_picture(record, field, placeholder_counts_as_empty=placeholders))
+        replaced[model] = len(todo.filtered(lambda record: is_placeholder(content(record[field]))))
         kept[model] = len(records - todo)
         cache = {}
         for record in todo:
@@ -455,6 +420,10 @@ def run(env, *, commit=False):
             raise UserError('Pictures: pictures written by R45 were removed since (%s); inspect rather than repeat.' % emptied)
         return dict(result, already_present=True)
     env.flush_all()
+    trademarks = makers_logos_left(env)
+    if trademarks:
+        raise UserError('Pictures: car makes %s still show a car maker\'s logo: update jakh_resources (20.0.1.23.0) first; '
+                        'nothing was changed.' % trademarks[:10])
     before = financial_baseline(env)
     protected_before = protected_digest(env)
     mail_before = set(env['mail.mail'].sudo().search([]).ids)
@@ -476,12 +445,9 @@ def run(env, *, commit=False):
         missing = still_missing(env, planned)
         if missing:
             raise UserError('Pictures: these records still show no picture: %s; the transaction is refused.' % missing)
-        trademarks = makers_logos_left(env)
-        if trademarks:
-            raise UserError('Pictures: car makers\' logos are still shown on makes %s; the transaction is refused.' % trademarks)
         result = {'stage': FEATURE, 'companies': env['res.company'].sudo().search([]).mapped('name'), 'pictures': pictures,
-                  'placeholders_replaced': {model: count for model, count in replaced.items() if count and model != 'fleet.vehicle.model.brand'},
-                  'car_maker_logos_replaced': replaced.get('fleet.vehicle.model.brand', 0), 'car_maker_logos_left': 0,
+                  'placeholders_replaced': {model: count for model, count in replaced.items() if count},
+                  'car_maker_logos_left': 0,
                   'already_pictured_kept': {model: count for model, count in kept.items() if count},
                   'planned': summary_of(planned), 'largest_bytes': largest, 'size_limit_bytes': drawing.LIMIT,
                   'not_pictured': not_pictured(env), 'accounting_and_project_facts_unchanged': True,
@@ -508,10 +474,13 @@ def still_missing(env, planned):
 
 
 def makers_logos_left(env):
-    """Ids of car makes that still show the engine's car maker logo (must be none after the phase). Read-only."""
-    logos = engine_make_logos(env)
-    makes = env['fleet.vehicle.model.brand'].sudo().with_context(active_test=False).browse(sorted(logos)).exists() if logos else []
-    return [make.id for make in makes if is_engine_logo(make, 'image_128', logos)]
+    """Ids of car makes still showing a car maker's logo, as the product (jakh_resources) finds them. Read-only."""
+    if 'fleet.vehicle.model.brand' not in env:
+        return []
+    Makes = env['fleet.vehicle.model.brand'].sudo()
+    if not hasattr(Makes, '_jakh_makes_showing_maker_logos'):
+        raise UserError('Pictures: jakh_resources 20.0.1.23.0 (no car makers\' logos) is not installed.')
+    return Makes._jakh_makes_showing_maker_logos().ids
 
 
 def not_pictured(env):

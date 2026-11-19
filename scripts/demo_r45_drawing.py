@@ -63,9 +63,9 @@ def canvas(background):
     return image, ImageDraw.Draw(image)
 
 
-def finish(image):
+def finish(image, size=SIZE):
     """Reduce to the stored size and a fixed palette; PNG without metadata, so the bytes depend on the drawing only."""
-    small = image.resize((SIZE, SIZE), Image.Resampling.LANCZOS)
+    small = image.resize((size, size), Image.Resampling.LANCZOS)
     flat = small.quantize(colors=COLOURS, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
     out = io.BytesIO()
     flat.save(out, 'PNG', optimize=True)
@@ -1411,14 +1411,16 @@ VEHICLES = {'pickup': _vehicle_pickup, 'bus': _vehicle_bus, 'tanker': _vehicle_t
             'van': _vehicle_van, 'car': _vehicle_car, 'plant': _vehicle_plant}
 
 
-def make_icon():
-    """One neutral badge for every car make the engine ships (owner, 19 November 2026: no car makers' trademarks; the
-    make and model stay as text): a plain grey car, the same for all of them."""
+def make_icon(size=SIZE):
+    """One neutral badge for every car make the engine ships (owner, 19 November 2026: no car makers' trademarks, in
+    every database; the make and model stay as text): a plain grey car, the same for all of them. The product ships
+    it at 128 px as jakh_resources/static/img/neutral_make.png (python -c "import demo_r45_drawing as d;
+    open(path, 'wb').write(d.make_icon(128))" from scripts/)."""
     image, draw = canvas('#EEF1F3')
     ellipse(draw, box(CANVAS / 2, CANVAS / 2, CANVAS * 0.90, CANVAS * 0.90), '#8A939B')
     ellipse(draw, box(CANVAS / 2, CANVAS / 2, CANVAS * 0.80, CANVAS * 0.80), '#F7F8F9')
     _car_body(draw, '#6B7884', 0.66)
-    return finish(image)
+    return finish(image, size)
 
 # ------------------------------------------------------------------ backdrops
 

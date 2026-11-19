@@ -9,11 +9,13 @@ rollback. It passes before and after R45's demo phase (scripts/demo_r45_pictures
   picture, so the pictures written by the demo phase are seen;
 - the engine's initials placeholder is still the SVG the demo phase recognises (and replaces);
 - the pictures in the database are counted per model (pictures, initials placeholders, none);
-- the car makes still showing a car maker's logo loaded by the engine (fleet data) are counted;
+- no car makers' trademarks, in every database (owner, 19 November 2026, "yes, everywhere"): jakh_resources
+  20.0.1.23.0 is installed and no car make shows the logo the fleet app loaded for it (compared here, independently,
+  with the fleet app's own files); the makes show the neutral badge instead, names unchanged. The module upgrade does
+  this, so it holds before and after the demo phase;
 - once the demo phase has run (jakh.sales_demo.r45_pictures.v1): every picture it wrote is still there unchanged
-  (same digest), each a PNG of at most 60 KB, every person (employee, account, contact person), organisation,
-  product and vehicle make of the demonstration data shows a picture, administrators' and system accounts aside, and
-  no car make shows a car maker's logo (owner, 19 November 2026: no car makers' trademarks).
+  (same digest), each a PNG of at most 60 KB, and every person (employee, account, contact person), organisation,
+  product and vehicle make of the demonstration data shows a picture, administrators' and system accounts aside.
 """
 
 CHECK = r'''
@@ -111,6 +113,15 @@ with r45pic_file_open('fleet/data/fleet_cars_data.xml', 'rb') as r45pic_source:
             if r45pic_bytes(r45pic_make.image_128) == r45pic_logo_file.read():
                 r45pic_trademarks.append(r45pic_make.id)
 r45pic_counts['car_maker_logos'] = len(r45pic_trademarks)
+r45pic_resources = env['ir.module.module'].search([('name', '=', 'jakh_resources')])
+assert r45pic_resources.state == 'installed' and r45pic_resources.latest_version == '20.0.1.23.0', \
+    'pictures: jakh_resources must be installed at 20.0.1.23.0 (found %s)' % r45pic_resources.latest_version
+r45pic_step = getattr(type(env['fleet.vehicle.model.brand']), '_jakh_neutral_makes', None)
+assert callable(r45pic_step), 'pictures: the neutral car badge step is missing'
+assert not r45pic_trademarks, "pictures: car makes still show a car maker's logo: %r" % r45pic_trademarks[:10]
+r45pic_badge = env['fleet.vehicle.model.brand']._jakh_neutral_badge()
+r45pic_counts['neutral_car_badges'] = len(env['fleet.vehicle.model.brand'].with_context(active_test=False).search([]).filtered(
+    lambda r45pic_make: r45pic_bytes(r45pic_make.image_128) == r45pic_badge))
 r45pic_recorded = env['ir.config_parameter'].sudo().get_str(r45pic_key)
 r45pic_phase = 'not yet applied'
 r45pic_written = {}
@@ -132,9 +143,8 @@ if r45pic_recorded:
     for r45pic_model, r45pic_row in r45pic_counts.items():
         if isinstance(r45pic_row, dict):
             assert r45pic_row['pictures'] == r45pic_row['records'], 'pictures: some %s show no picture after the demo phase: %r' % (r45pic_model, r45pic_row)
-    assert not r45pic_trademarks, "pictures: car makes still show a car maker's logo after the demo phase: %r" % r45pic_trademarks[:10]
 env.cr.rollback()
 r45_pictures = {'feature': 'pictures', 'views_showing_pictures': r45pic_shown, 'my_team_links_avatar': True,
-                'engine_placeholder_recognised': True, 'counts': r45pic_counts, 'demo_phase': r45pic_phase,
+                'engine_placeholder_recognised': True, 'counts': r45pic_counts, 'car_maker_logos': 0, 'demo_phase': r45pic_phase,
                 'written_by_demo_phase': r45pic_written, 'size_limit_bytes': r45pic_limit, 'read_only': True}
 '''

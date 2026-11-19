@@ -1,4 +1,4 @@
-# R45 demo pictures — prepared and tested, NOT deployed (18 November 2026; owner decisions applied 19 November)
+# R45 pictures — prepared and tested, NOT deployed (18 November 2026; owner decisions of 19 November applied)
 
 Owner, 18 November 2026: *"i want pictures for all employees and all products across the ERP, and anything else that
 can take a picture"*. Owner choices: pictures **generated here**, shipped in the **next release, R45**.
@@ -22,8 +22,9 @@ Every person, product, company contact and vehicle in the demo now shows a pictu
 - **Products**: a clean illustration of the item (blocks, ready-mix truck, rebar, tiles, window, façade, fuel can,
   barrier, filter, tools, excavator, piling rig, building going up...).
 - **Vehicles**: the vehicle's make shows the type of vehicle (pickup, staff bus, water tanker).
-- **Car makes the engine ships** (Audi, BMW, Toyota and 64 others, which came with the car makers' real logos): one
-  neutral grey car badge, the same for all. The make and model stay as text. No car maker's trademark is shown.
+- **Car makes, in every database** (not only the demo): the engine ships 67 car makes (Audi, BMW, Toyota...) with the
+  car makers' real logos. JAKH now shows one neutral grey car badge for all of them, on install and on upgrade, for
+  every customer. The make and model stay as text. No car maker's trademark is shown anywhere.
 - **Discussion channels** get a simple mark; the **survey** gets a site backdrop.
 
 All pictures are drawn on this laptop by a small Python program (`scripts/demo_r45_drawing.py`, Pillow only): no
@@ -48,9 +49,33 @@ same name always gives the same picture.
 1. *"Yes, use them"*: the grey initial letter the engine stores when an account is created counts as "no picture"
    and is replaced by the portrait. This is the default, not an option (on the seeded copy: 25 employee records and
    57 contacts/accounts, including all 25 named colleagues). Any other existing picture is never touched.
-2. *"Neutral icons"*: no car makers' trademarks; make and model stay as text. The 67 car makes the engine loads with
-   real logos (its fleet data) get one neutral car badge. A make is changed only while its picture is still exactly
-   the engine's logo (compared byte for byte with the engine's own file), so a make with its own picture keeps it.
+2. *"Neutral icons"*: no car makers' trademarks; make and model stay as text.
+3. *"Yes, everywhere"*: the neutral badge for every customer too, not only the demo. A new database gets it on install,
+   an existing customer's upgrade replaces the logos. A make is changed only while its picture is still exactly the
+   logo the fleet app loaded (compared byte for byte with the fleet app's own file), so a make with its own picture
+   keeps it. The fleet app's files and licence stay in its source; only what users see changes.
+
+## Product change: no car makers' trademarks (every database)
+
+`jakh_resources` **20.0.1.23.0** (the only JAKH addon that depends on fleet):
+
+- `models/fleet_makes.py`: reads the fleet app's own data file to know each make's logo, and replaces exactly those
+  logos with the neutral badge `static/img/neutral_make.png` (128 px, 3.5 KB, drawn by
+  `scripts/demo_r45_drawing.make_icon(128)`; nothing else is written; names untouched).
+- `data/fleet_make_data.xml` calls it on install and on **every update** of `jakh_resources`. Because the module
+  depends on fleet, it runs after the fleet app's data; updating the fleet app alone also updates `jakh_resources`
+  after it (checked: after `-u fleet` no logo is left). Running it again changes nothing.
+
+**Release-recipe impact (for the R45 controller):**
+- Version bump `jakh_resources` 20.0.1.22.0 → **20.0.1.23.0**, in `deploy/release/r45_pictures_candidate.py`
+  (VERSION_CHANGES, FILES, NEW_FILES). The R45 employee-360 candidate moves `jakh_resources` to the same 20.0.1.23.0:
+  one version for both when merged. The guard test's child list gains this candidate.
+- Rewrite the inherited acceptance pins naming `jakh_resources` 20.0.1.22.0 (R44's "team", "leave" and "clock" checks).
+- **No protected-table exception:** the upgrade writes only `fleet_vehicle_model_brand` rows (write date/user) and
+  their image attachments. Neither is in the release's strict business tables (R19's list and later additions) nor
+  in its audit review.
+- R45's module upgrade must include `jakh_resources`; the pictures demo phase refuses to start while a car maker's
+  logo is shown (it tells you to update `jakh_resources` first).
 
 ## How the demo phase works (`scripts/demo_r45_pictures.py`)
 
@@ -58,11 +83,10 @@ same name always gives the same picture.
   offline (`offline_only`), no notifications, default rolls back. Recorded in `jakh.sales_demo.r45_pictures.v1`: per
   model, the ids written and one SHA-256 digest of their pictures. A replay finds the record and changes nothing
   (it refuses only if a picture R45 wrote has since been removed: "inspect rather than repeat").
-- It plans a picture for every record that shows one, then writes only where the record has **no picture**, the
-  engine's initials placeholder (people only), or a car maker's logo the engine loaded (car makes only, compared
-  byte for byte with the engine's file; 67 on the seeded copy). It refuses the whole transaction if any picture would
-  exceed 60 KB, if any planned record still shows no picture, if a car maker's logo is left, if mail or a chatter
-  message appeared, or if any accounting or
+- It plans a picture for every record that shows one, then writes only where the record has **no picture** or the
+  engine's initials placeholder (people only). Car makes are the product's (above): the phase refuses to start while
+  any make still shows a car maker's logo. It refuses the whole transaction if any picture would exceed 60 KB, if any
+  planned record still shows no picture, if mail or a chatter message appeared, or if any accounting or
   project-control row changed: `financial_baseline` plus a digest of every row of every `account_*` and
   `jakh_project*` table, `project_project` and `project_task` (116 tables on the seeded copy), before and after.
 - `verify(env)` is read-only (it checks that the row counts and last writes of the touched tables are unchanged):
@@ -78,13 +102,14 @@ same name always gives the same picture.
 Read-only `CHECK` (names prefixed `r45pic_`, result in `r45_pictures`, ends rolled back), for the release shell. It
 passes before and after the demo phase: every screen the survey found showing a picture still shows that field
 (14 views, incl. the JAKH avatar widget on both Directory kanbans), My team still links to each person's picture,
-the engine placeholder is still the SVG the phase recognises, pictures are counted per model, and the car makes still
-showing a car maker's logo are counted; once the phase has run, every picture it wrote is unchanged, every employee,
-account, product and vehicle make shows one, and no car maker's logo is left.
+the engine placeholder is still the SVG the phase recognises, pictures are counted per model, `jakh_resources`
+20.0.1.23.0 is installed and **no car make shows a car maker's logo** (compared independently with the fleet app's
+own files; the upgrade guarantees it, so it holds before and after the phase); once the phase has run, every picture
+it wrote is unchanged and every employee, account, product and vehicle make shows one.
 
 Seeded copy, before the phase: employees 60 (25 placeholders, 35 none), accounts 62 (57 placeholders, 5 none),
-products 25 (7 pictured), demo makes 3 (0), car-maker logos 67. After: all pictured, car-maker logos 0, demo phase
-"applied".
+products 25 (7 pictured), demo makes 3 (0); car-maker logos 67 before the module upgrade and 0 after it. After the
+phase: all pictured, demo phase "applied".
 
 ## For the R45 release controller (later)
 
@@ -111,28 +136,31 @@ products 25 (7 pictured), demo makes 3 (0), car-maker logos 67. After: all pictu
 - Screenshots (`screens/`, 1280 × 800 and 390 × 844, English and Arabic): employee kanban, product kanban, My team
   and Directory (director's named colleague), plus contacts and vehicles (desktop), and Fleet → Configuration →
   Manufacturers as it opens ("With Models": the 3 demo makes with their vehicle type) and without that filter (all 70
-  makes; the 67 engine makes with the neutral badge, desktop). On all 26 pages every picture address loads, nothing
+  makes; the 67 engine makes with the neutral badge, desktop), and a vehicle form. On all of them every picture loads, nothing
   scrolls sideways at 390 px, no "Odoo" on screen; the only initials left are the signed-in administrator's own.
-- After the owner's 19 November decisions the whole R45 run was repeated at the committed code from the after-R44
-  snapshot (acceptance before, run, verify, acceptance after, every R44 phase again): all passed; 67 car-maker logos
-  replaced, 0 left.
-- Tests at the committed code: portable suite 1,183 OK (4 skipped, as before); frontend 34 of 34; native
-  `test_demo_pictures` 4 of 4 (incl. "no car maker's logo is left; a make's own picture is kept") on the new cluster
-  `work/p2`, where the whole `jakh_resources` suite (277 tests) passed earlier with only R45 files changed since. The
-  native test caught one real defect, fixed: an account linked to an employee but named differently got its own face;
-  it now always takes its employee's.
+- The whole R45 run was then repeated the release's way at the committed code, from the after-R44 snapshot (which
+  still had the 67 logos): module update of `jakh_resources` (no error; logos 67 → 0), acceptance, the demo phase,
+  verify, acceptance again, every R44 phase again: all passed.
+- **Install:** a new cluster (`work/p3`) installed at this code: the whole `jakh_resources` suite, 281 tests, 0 failed,
+  including `test_neutral_car_makes` (no make shows a maker logo after install).
+- **Upgrade:** a database installed at the previous code (`work/p2`): `-u jakh_resources` replaced all 67 logos with no
+  error; `-u fleet` alone afterwards left none; then `test_neutral_car_makes` (install state; an upgrade from logos
+  keeps a make's own picture, names unchanged; nothing served from `/web/image` for a make, a model or a vehicle is a
+  maker logo) and `test_demo_pictures`: 7 of 7.
+- **Fleet sweep** (`fleet-sweep.json`): every Fleet screen in the menus (13), Manufacturers without its default filter
+  and a vehicle form, English and Arabic, 1280 × 800 and 390 × 844: 58 pages, 398 pictures loaded, 0 failed, **0 car
+  maker logos served** (fingerprints of all 67 logo files), 0 console errors, nothing scrolls sideways, no "Odoo".
+- Tests at the committed code: portable suite 1,187 OK (4 skipped, as before); frontend 34 of 34. The native test
+  caught one real defect earlier, fixed: an account linked to an employee but named differently got its own face; it
+  now always takes its employee's.
 
 ## Not checked here
 
-The hosted rehearsal and live run; the owner's own browser review; the native suites of the other addons (no addon
-code changed; only a test file was added to `jakh_resources`).
+The hosted rehearsal and live run; the owner's own browser review; the native suites of the other addons (only
+`jakh_resources` changed).
 
 ## Seen on the way (not pictures; for the screens owners)
 
 - Arabic product kanban shows "On Hand" in English; department names, job titles and product names stay English on
   Arabic pages (Arabic-completeness).
-- Car-maker logos outside the demo (follow-up, product decision): R45's phase runs only on the demonstration
-  database. A customer's new database still receives the engine's 67 car-maker logos with the fleet app, and a later
-  update of the fleet app would load them again (its data is not protected from updates). The lasting fix belongs in
-  the product, like the company logo and the assistant's picture in `jakh_branding` (`_jakh_apply_brand_defaults`),
-  which needs an addon version and a release; not done here.
+- The Arabic vehicle form shows "Available From" in English.

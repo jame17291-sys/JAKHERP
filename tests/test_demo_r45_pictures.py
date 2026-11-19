@@ -70,7 +70,7 @@ class Drawing(unittest.TestCase):
                     'logo': lambda: module.logo('Arabian Steel Rebar Trading', mark='beam'),
                     'vehicle': lambda: module.vehicle('tanker', 'Oasis Trucks'),
                     'scene': lambda: module.scene('Glazing traceability'),
-                    'neutral car make': module.make_icon}
+                    'neutral car make': module.make_icon, 'neutral car make 128': lambda: module.make_icon(128)}
         pictures.update({'product %s' % motif: (lambda motif=motif: module.product(motif, 'seed')) for motif in module.MOTIFS})
         pictures.update({'mark %s' % mark: (lambda mark=mark: module.logo('Seed company', mark=mark)) for mark in module.MARKS})
         pictures.update({'vehicle %s' % kind: (lambda kind=kind: module.vehicle(kind, 'Seed make')) for kind in module.VEHICLES})
@@ -82,7 +82,7 @@ class Drawing(unittest.TestCase):
                 self.assertEqual(data[:8], b'\x89PNG\r\n\x1a\n')
                 self.assertLessEqual(set(chunks(data)), {'IHDR', 'PLTE', 'tRNS', 'IDAT', 'IEND'}, 'no text or metadata chunk')
                 image = Image.open(io.BytesIO(data))
-                self.assertEqual(image.size, module.SCENE if name == 'scene' else (module.SIZE, module.SIZE))
+                self.assertEqual(image.size, module.SCENE if name == 'scene' else (128, 128) if name.endswith('128') else (module.SIZE, module.SIZE))
                 self.assertGreater(len(set(image.convert('RGB').getdata())), 8, 'an actual drawing, not a flat tile')
 
     def test_choices_follow_the_input_only(self):
@@ -110,8 +110,7 @@ class Drawing(unittest.TestCase):
 class Phase(unittest.TestCase):
     def test_choices(self):
         scope = pure({'KEY', 'FEATURE', 'LANGUAGES', 'FIELDS', 'STORED_AS_DRAWN', 'SYSTEM_ACCOUNTS', 'PROTECTED_TABLES',
-                      'PROTECTED_PREFIXES', 'PLACEHOLDER', 'ENGINE_MAKES'})
-        self.assertEqual(scope['ENGINE_MAKES'], 'fleet/data/fleet_cars_data.xml', "the engine's car makes and their logo files")
+                      'PROTECTED_PREFIXES', 'PLACEHOLDER'})
         self.assertEqual((scope['KEY'], scope['FEATURE']), ('jakh.sales_demo.r45_pictures.v1', 'pictures'))
         self.assertEqual(scope['LANGUAGES'], ('en_US', 'ar_001'))
         self.assertEqual({model for model, _field in scope['FIELDS']},
@@ -204,13 +203,10 @@ class Phase(unittest.TestCase):
             self.assertIn(key, body)
         apply_ = function('apply')
         self.assertIn('lacks_picture(record, field, placeholder_counts_as_empty=placeholders)', apply_)
-        self.assertIn('or is_engine_logo(record, field, logos)', apply_, "a car maker's logo is replaced (owner, 19 November)")
-        self.assertIn("record._name == 'fleet.vehicle.model.brand' and record.id in logos and (content(record[field]) == logos[record.id])",
-                      function('is_engine_logo'), "only the engine's exact logo: a make's own picture is kept")
-        self.assertIn("return drawing.make_icon()", function('draw'))
-        self.assertIn("setdefault(make_id, ('make', {}))", function('plan'), 'a demo vehicle\'s make keeps its vehicle-type badge')
+        self.assertNotIn('is_engine_logo', SOURCE.read_text(), "car makes are the product's (jakh_resources), not the phase's")
         for name in ('run', 'verify'):
-            self.assertIn('makers_logos_left(env)', function(name))
+            self.assertIn('makers_logos_left(env)', function(name), "the phase refuses while a car maker's logo is shown")
+        self.assertIn('_jakh_makes_showing_maker_logos()', function('makers_logos_left'))
         self.assertIn("placeholders = model in ('hr.employee', 'res.partner')", apply_, 'only people lose the initials placeholder')
         verify = function('verify')
         self.assertNotIn('commit=True', verify)
@@ -218,7 +214,7 @@ class Phase(unittest.TestCase):
                     "'browser_acceptance_completed': False", 'draw(spec) != data'):
             self.assertIn(key, verify)
         for helper in ('verify', 'plan', 'still_missing', 'team_pictures', 'readers', 'not_pictured', 'protected_digest', 'row_counts',
-                       'system_users', 'digest', 'engine_make_logos', 'is_engine_logo', 'makers_logos_left'):
+                       'system_users', 'digest', 'makers_logos_left'):
             text = function(helper)
             for term in ('.write(', '.create(', 'set_str', '.commit(', 'unlink'):
                 self.assertNotIn(term, text, (helper, term))
@@ -230,6 +226,50 @@ class Phase(unittest.TestCase):
         users = function('system_users')
         for term in ('_is_superuser()', '_is_admin()', '_is_system()', 'group_platform_owner'):
             self.assertIn(term, users)
+
+
+class NeutralCarMakes(unittest.TestCase):
+    """Product rule, every database (owner, 19 November 2026): no car makers' trademarks; make and model stay as text."""
+    MODULE = ROOT / 'addons/jakh_resources'
+
+    def test_runs_on_install_and_every_update_after_fleet(self):
+        manifest = ast.literal_eval((self.MODULE / '__manifest__.py').read_text())
+        self.assertEqual(manifest['version'], '20.0.1.23.0')
+        self.assertIn('fleet', manifest['depends'], "after the fleet app's data")
+        self.assertIn('data/fleet_make_data.xml', manifest['data'])
+        data = (self.MODULE / 'data/fleet_make_data.xml').read_text()
+        self.assertIn('<function model="fleet.vehicle.model.brand" name="_jakh_neutral_makes"/>', data)
+        self.assertNotIn('noupdate', data, 'it must run on every update, not only on install')
+        self.assertIn('from . import fleet_makes', (self.MODULE / 'models/__init__.py').read_text())
+
+    def test_only_the_fleet_apps_exact_logos_change(self):
+        source = (self.MODULE / 'models/fleet_makes.py').read_text()
+        self.assertIn("FLEET_MAKES = 'fleet/data/fleet_cars_data.xml'", source)
+        self.assertIn('make.image_128 and make.image_128.content == logos[make.id]', source, "a make's own picture is kept")
+        code = source.split('"""', 2)[2]
+        for term in ('unlink', "'name'", 'ir.attachment', 'UPDATE ', 'DELETE ', 'Odoo'):
+            self.assertNotIn(term, code)
+
+    def test_badge_is_a_small_plain_png(self):
+        data = (self.MODULE / 'static/img/neutral_make.png').read_bytes()
+        self.assertEqual(data[:8], b'\x89PNG\r\n\x1a\n')
+        self.assertLessEqual(set(chunks(data)), {'IHDR', 'PLTE', 'tRNS', 'IDAT', 'IEND'})
+        self.assertLess(len(data), 8 * 1024)
+        if Image:
+            self.assertEqual(Image.open(io.BytesIO(data)).size, (128, 128), 'stored as is: image_128 keeps 128 px')
+            import PIL
+            if PIL.__version__ == '10.2.0':   # the runtime's Pillow (Python 3.12): the file is exactly the generator's output
+                self.assertEqual(data, drawing().make_icon(128))
+
+    def test_release_candidate(self):
+        tree_ = ast.parse((ROOT / 'deploy/release/r45_pictures_candidate.py').read_text())
+        values = {target.id: ast.literal_eval(node.value) for node in tree_.body if isinstance(node, ast.Assign)
+                  for target in node.targets if isinstance(target, ast.Name)}
+        self.assertEqual(values['VERSION_CHANGES'], {'jakh_resources': '20.0.1.23.0'})
+        self.assertLessEqual(set(values['NEW_FILES']), set(values['FILES']))
+        for path in values['FILES'] + values['DEMO_TOOLS'] + (values['ACCEPTANCE'],):
+            self.assertTrue((ROOT / path).is_file(), path)
+        self.assertEqual(values['PARENT_SOURCE'], '05cb28f0308b1c6ca18db9d8478280b5a876145a')
 
 
 class Acceptance(unittest.TestCase):
@@ -253,6 +293,8 @@ class Acceptance(unittest.TestCase):
         self.assertIn("'fleet/data/fleet_cars_data.xml'", check)
         self.assertIn("r45pic_counts['car_maker_logos'] = len(r45pic_trademarks)", check)
         self.assertIn('assert not r45pic_trademarks', check)
+        self.assertIn("r45pic_resources.latest_version == '20.0.1.23.0'", check)
+        self.assertNotIn("logo after the demo phase", check, 'car makes hold before and after the demo phase')
 
     def test_acceptance_and_phase_agree(self):
         """The acceptance recognises the same placeholder and the same size limit as the phase."""

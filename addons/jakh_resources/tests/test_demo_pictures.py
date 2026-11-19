@@ -131,26 +131,21 @@ class TestDemoPictures(TransactionCase):
         self.assertTrue(picture(self.vehicle, 'image_128').startswith(b'\x89PNG'), "the vehicle shows its make's picture")
         self.assertGreaterEqual(kept['product.template'], 1)
 
-    def test_no_car_makers_logo_is_left(self):
-        if not self.engine_make:
-            self.skipTest('The engine ships no car makes in this database')
+    def test_the_phase_leaves_car_makes_to_the_product(self):
+        """No car maker's logo after install (jakh_resources, test_neutral_car_makes); the phase draws only the demo
+        vehicles' makes, keeps a make's own picture, and refuses while a car maker's logo is shown."""
         demo = phase()
-        logos = demo.engine_make_logos(self.env)
-        self.assertIn(self.engine_make.id, logos)
-        self.assertEqual(picture(self.engine_make, 'image_128'), logos[self.engine_make.id], 'before: the car maker\'s logo')
+        self.assertEqual(demo.makers_logos_left(self.env), [])
         own_before = picture(self.own_make, 'image_128') if self.own_make else b''
         demo, planned, written, replaced, kept = self.apply()
-        self.assertEqual(planned[('fleet.vehicle.model.brand', 'image_128')][self.engine_make.id], ('make', {}))
-        neutral = picture(self.engine_make, 'image_128')
-        self.assertTrue(neutral.startswith(b'\x89PNG'))
-        self.assertNotEqual(neutral, logos[self.engine_make.id], 'no car maker\'s trademark')
-        self.assertEqual(self.engine_make.name, 'Audi', 'the make stays as text')
-        self.assertEqual(demo.makers_logos_left(self.env), [])
+        makes = planned[('fleet.vehicle.model.brand', 'image_128')]
+        self.assertEqual(makes[self.brand.id][0], 'vehicle', "a demo vehicle's make shows its vehicle type")
+        if self.engine_make:
+            self.assertNotIn(self.engine_make.id, makes, "the engine's makes are the product's (neutral badge)")
+            self.assertEqual(picture(self.engine_make, 'image_128'), self.env['fleet.vehicle.model.brand']._jakh_neutral_badge())
         if self.own_make:
-            self.assertEqual(picture(self.own_make, 'image_128'), own_before, "a make's own picture is kept (stored at 128 px)")
-            self.assertNotEqual(own_before, logos.get(self.own_make.id))
-        self.assertEqual(planned[('fleet.vehicle.model.brand', 'image_128')][self.brand.id][0], 'vehicle',
-                         "a demo vehicle's make keeps its vehicle-type badge")
+            self.assertEqual(picture(self.own_make, 'image_128'), own_before, "a make's own picture is kept")
+        self.assertEqual(demo.makers_logos_left(self.env), [])
 
     def test_my_team_and_directory_read_the_pictures_with_the_readers_access(self):
         demo, planned, written, replaced, kept = self.apply()
