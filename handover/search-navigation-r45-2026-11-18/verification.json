@@ -28,7 +28,7 @@
   },
   "scroll_sweep_sample": {
     "ar_first_25_menus": "134 pages: 132 PASS, 2 ERROR = Call History new-record refusal (native create right; the sweep recognises the refusal only in English)",
-    "en_sales_and_tenders": "R45: 270 pages (desktop+phone), 255 PASS, 2 SKIP, 13 FAIL, 0 console errors. Same sweep, desktop, on the unchanged R44 code (same database copy, warm server): 159 pages, 151 PASS, 7 FAIL on exactly the same 7 pivot views (CRM Activities/Pipeline, Sales Orders, Sales Customers/Products/Sales/Salespersons): the pivot column header 'Total' is not aligned with its figures. R45 adds no failure; the 7 are pre-existing (R44 'figures in a straight line' check vs native pivot headers)."
+    "en_sales_and_tenders": "R45: 270 pages (desktop+phone), 255 PASS, 2 SKIP, 13 FAIL, 0 console errors. Same sweep, desktop, on the unchanged R44 code (same database copy, warm server): 159 pages, 151 PASS, 7 FAIL on exactly the same 7 pivot views (CRM Activities/Pipeline, Sales Orders, Sales Customers/Products/Sales/Salespersons): the pivot column header 'Total' is not aligned with its figures. R45 adds no failure; the 7 are pre-existing (R44 'figures in a straight line' check vs native pivot headers). Fixed on R44 by c697f92 (after this branch's base a3ab45a); inherited on rebase."
   },
   "not_checked": [
     "live demo",

@@ -103,8 +103,9 @@ No Python model, view, menu, access rule or data file changed. Module versions a
 
 - Saved dashboards (spreadsheet) use their own search menu; give it the same Saved views design if the owner wants.
 - The scroll sweep recognises a "may not create" refusal only in English (Call History, Arabic): a sweep-tool fix.
-- Pre-existing on R44: 7 pivot reports (CRM Activities/Pipeline, Sales Orders, Sales Customers/Products/Sales/Salespersons)
-  fail "figures in a straight line": the pivot's column header "Total" is not aligned with its right-aligned figures.
+- 7 pivot reports (CRM Activities/Pipeline, Sales Orders, Sales Customers/Products/Sales/Salespersons) fail "figures in
+  a straight line" on this branch's base `a3ab45a` too. R44 fixed them later in `c697f92` (pivot headings in a straight
+  line); this branch picks the fix up when it is rebased on R44. No R45 action.
 
 ## Not checked / for the release
 
