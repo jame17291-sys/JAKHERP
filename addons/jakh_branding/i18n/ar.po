@@ -937,11 +937,10 @@ msgstr "الحساب الختامي"
 #: model_terms:ir.ui.view,arch_db:jakh_branding.demo_page
 msgid ""
 "Follow the completed reference journey, then practise with the pending work."
-" Every record opens in the native JAKH ERP form with your normal "
-"permissions."
+" Every record opens in its usual JAKH ERP form with your normal permissions."
 msgstr ""
 "تتبّع المسار المرجعي المكتمل ثم تدرّب بالمعاملات المعلّقة. يُفتح كل سجل في "
-"نموذج JAKH ERP الأصلي وفق صلاحياتك المعتادة."
+"نموذج JAKH ERP المعتاد وفق صلاحياتك المعتادة."
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.demo_page
@@ -1218,11 +1217,11 @@ msgstr "جدول التقارير"
 #: model_terms:ir.ui.view,arch_db:jakh_branding.demo_page
 msgid ""
 "Report schedules and external delivery remain disabled unless separately "
-"reviewed and configured. The native workflow still enforces approval roles "
-"and record access."
+"reviewed and configured. The workflow still enforces approval roles and "
+"record access."
 msgstr ""
 "تبقى جداول التقارير والإرسال الخارجي معطلة ما لم تتم مراجعتها وتهيئتها بشكل "
-"منفصل. يواصل مسار العمل الأصلي فرض أدوار الاعتماد وصلاحيات السجلات."
+"منفصل. يواصل مسار العمل فرض أدوار الاعتماد وصلاحيات السجلات."
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.demo_page
@@ -3325,3 +3324,13 @@ msgstr "النص التالي مجرد اقتراح؛ راجعه قبل الاع
 #: model_terms:ir.ui.view,arch_db:jakh_branding.vendor_name_activity_schedule
 msgid "Link to"
 msgstr "رابط إلى"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/jakh_branding/static/src/backend_branding.xml:0
+msgid ""
+"Something went wrong. Try again; if it happens again, send this report to "
+"your JAKH ERP support contact."
+msgstr ""
+"حدث خطأ ما. حاول مرة أخرى، وإذا تكرر الخطأ فأرسل هذا التقرير إلى جهة الدعم "
+"الخاصة بنظام JAKH ERP."

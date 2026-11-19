@@ -4866,3 +4866,8 @@ msgstr "فتح أمر البيع"
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
 msgid "Additional quotation"
 msgstr "عرض سعر إضافي"
+
+#. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
+msgid "Pipeline stage"
+msgstr "مرحلة مسار المبيعات"

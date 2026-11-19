@@ -14,3 +14,5 @@ from . import test_module_icons
 from . import test_apps_cleanup
 from . import test_vendor_name
 from . import test_page_language
+from . import test_demo_calendar
+from . import test_demo_walkthrough_fixes

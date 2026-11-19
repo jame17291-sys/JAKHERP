@@ -27,7 +27,7 @@
           </group>
         </group>
         <div class="alert alert-warning" role="note" invisible="state == 'done'">
-          Assigned-project scope restricts project and linked JAKH records. Native accounting, purchasing and stock permissions can still expose company-wide records. The review shows inherited rights; a designation does not replace workflow approvals.
+          Assigned-project scope restricts project and linked JAKH records. Standard accounting, purchasing and stock permissions can still expose company-wide records. The review shows inherited rights; a designation does not replace workflow approvals.
         </div>
         <group string="Advanced additions" invisible="state == 'done'">
           <field name="extra_group_ids" string="Additional approved roles" widget="many2many_tags" readonly="state != 'draft'" options="{'no_create': True, 'no_create_edit': True}"/>
@@ -104,7 +104,7 @@
             Review and apply changes through Manage JAKH Access. Existing permissions are not changed by choosing or editing a designation alone.
           </div>
           <div class="alert alert-info" role="note">
-            This setup does not set a password or send an invitation. Manage passwords through the native user security controls separately.
+            This setup does not set a password or send an invitation. Manage passwords through the standard user security controls separately.
           </div>
           <group>
             <group>
@@ -199,5 +199,5 @@
   <menuitem id="menu_access_add_user" name="Add User" parent="menu_users_access" action="action_access_setup" sequence="10" groups="base.group_system"/>
   <menuitem id="menu_access_manage_users" name="Manage Users" parent="menu_users_access" action="action_access_users" sequence="20" groups="base.group_system"/>
   <menuitem id="menu_access_presets" name="Access Presets" parent="menu_users_access" action="action_access_presets" sequence="30" groups="base.group_system"/>
-  <menuitem id="menu_access_native_users" name="Advanced Native User Settings" parent="menu_users_access" action="base.action_res_users" sequence="40" groups="base.group_system"/>
+  <menuitem id="menu_access_native_users" name="Advanced User Settings" parent="menu_users_access" action="base.action_res_users" sequence="40" groups="base.group_system"/>
 </odoo>

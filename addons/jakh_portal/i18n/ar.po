@@ -4440,8 +4440,8 @@ msgstr "وضح الشروط أو سبب الرفض والأعمال التصحي
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_purchase_order__jakh_portal_project_id
 msgid ""
-"Explicit project for native RFQs without a JAKH requisition. Give the "
-"supplier a dated project party membership too."
+"Explicit project for requests for quotation without a JAKH requisition. Give"
+" the supplier a dated project party membership too."
 msgstr ""
 "المشروع المحدد لطلبات عروض الأسعار غير المرتبطة بطلب شراء JAKH. يجب منح "
 "المورد عضوية طرف مشروع محددة المدة أيضاً."
@@ -4611,8 +4611,8 @@ msgstr "ملاحظة"
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_member_revoke__archive_user
 msgid ""
-"Only when the contact has no other project. Revocation also ends native "
-"document access for this project; other active project grants remain."
+"Only when the contact has no other project. Revocation also ends document "
+"access for this project; other active project grants remain."
 msgstr ""
 "فقط إذا لم يكن لجهة الاتصال مشروع آخر. يؤدي إلغاء الصلاحية أيضاً إلى إنهاء "
 "الوصول إلى مستندات هذا المشروع، مع بقاء منح المشاريع الأخرى السارية."
@@ -4914,9 +4914,8 @@ msgstr "تعديل وإعادة تقديم"
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.party_form
 msgid ""
-"Revoking or expiring access removes this project and its scoped native "
-"invoices, orders and downloads. Other active project grants remain "
-"available."
+"Revoking or expiring access removes this project and its project invoices, "
+"orders and downloads. Other active project grants remain available."
 msgstr ""
 "يؤدي إلغاء الصلاحية أو انتهاؤها إلى حجب هذا المشروع وفواتيره وأوامره "
 "وتنزيلاته المشمولة. تظل منح المشاريع الأخرى السارية متاحة."

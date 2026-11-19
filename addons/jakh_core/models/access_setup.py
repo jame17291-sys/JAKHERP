@@ -358,7 +358,7 @@ class AccessSetup(models.TransientModel):
             forbidden = self.env['res.groups'].union((self.env.ref(xid) for xid in (
                 'base.group_system', 'base.group_erp_manager', 'jakh_core.group_platform_owner')))
             if target == self.env.user or target.all_group_ids & forbidden:
-                raise AccessError(self.env._('Use Advanced Native User Settings for your own account or a system administrator.'))
+                raise AccessError(self.env._('Use Advanced User Settings for your own account or a system administrator.'))
             if target.share or not target.active:
                 raise ValidationError(self.env._('Select an active internal user.'))
             if not (self.reason or '').strip():
@@ -372,14 +372,14 @@ class AccessSetup(models.TransientModel):
         forbidden = self.env['res.groups'].union((self.env.ref(xid) for xid in (
             'base.group_system', 'base.group_erp_manager', 'jakh_core.group_platform_owner', 'base.group_portal', 'base.group_public')))
         if closure & forbidden:
-            raise ValidationError(self.env._('Existing permissions include administration or an external-user role. Review them in Advanced Native User Settings first.'))
+            raise ValidationError(self.env._('Existing permissions include administration or an external-user role. Review them in Advanced User Settings first.'))
         auditor = self.env.ref('jakh_core.group_auditor') in closure
         readonly = self.preset_id.readonly_business or auditor
         if readonly:
             neutral = self.env['res.groups'].union((self.env.ref(xid) for xid in (
                 'base.group_user', 'base.group_multi_company')))
             if retained - neutral:
-                raise ValidationError(self.env._('Read-only presets require a clean business-role assignment. Remove unrelated legacy groups in Advanced Native User Settings, then review again.'))
+                raise ValidationError(self.env._('Read-only presets require a clean business-role assignment. Remove unrelated legacy groups in Advanced User Settings, then review again.'))
             if groups - self.env.ref('jakh_core.group_auditor'):
                 raise ValidationError(self.env._('Do not combine a read-only preset with business preparation or approval capabilities.'))
         ap = self.env.ref('jakh_core.group_ap_clerk') in closure

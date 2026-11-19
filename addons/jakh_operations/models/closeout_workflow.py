@@ -604,7 +604,7 @@ class CertificatePaymentNavigation(models.Model):
             if certificate.state == 'cancelled':
                 continue
             if certificate.contract_id.state != 'active' or certificate.state != 'invoiced' or not _reversal_reconciled(certificate.invoice_id):
-                raise UserError(_('Reconcile a full native credit against the invoice before acknowledging the certificate reversal.'))
+                raise UserError(_('Reconcile a full credit note against the invoice before acknowledging the certificate reversal.'))
             later = self.search_count([('contract_id', '=', certificate.contract_id.id), ('state', 'in', ['approved', 'invoiced']), ('approval_sequence', '>', certificate.approval_sequence)])
             if later:
                 raise UserError(_('Reverse and acknowledge later certificates before correcting an earlier cumulative measurement.'))
@@ -616,7 +616,7 @@ class CertificatePaymentNavigation(models.Model):
                               source_key='account.move:%s:reversed_certified:%s' % (reversal.id, fact.id), entry_date=reversal.date,
                               partner=certificate.contract_id.partner_id, contract=certificate.contract_id, contract_line=fact.contract_line_id,
                               location=fact.location_id, discipline=fact.discipline_id,
-                              notes=_('Verified native credit reverses approved measurement'))
+                              notes=_('Verified credit note reverses approved measurement'))
             for variation in certificate.variation_line_ids.variation_id.filtered(lambda row: row.state == 'certified'):
                 variation._transition(state='approved')
             certificate._transition(state='cancelled')

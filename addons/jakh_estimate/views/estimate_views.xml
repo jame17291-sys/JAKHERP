@@ -108,7 +108,8 @@
                                     <field name="product_id" optional="hide"/>
                                     <field name="uom_id"/>
                                     <field name="quantity"/>
-                                    <field name="unit_cost" groups="jakh_core.group_financial"/>
+                                    <!-- A summary or share-of-parent line takes its value from other lines: no direct unit cost to show. -->
+                                    <field name="unit_cost" groups="jakh_core.group_financial" invisible="(is_group or allocation_percent) and not unit_cost"/>
                                     <field name="item_markup_percent" groups="jakh_core.group_financial"/>
                                     <field name="total_quantity" readonly="1"/>
                                     <field name="currency_id" column_invisible="True" groups="jakh_core.group_financial"/>

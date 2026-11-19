@@ -1,3 +1,7 @@
+import datetime
+
+import pytz
+
 from odoo import api, fields, models, Command, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
@@ -55,6 +59,22 @@ def lock_editable(parents, allowed_states, message):
     lock_records(parents, touch=True)
     if parents.filtered(lambda parent: parent.state not in allowed_states):
         raise UserError(message)
+
+
+# A purchase order's expected arrival is a date and time. The requisition gives only the day it is needed; the
+# order expects it at the start of that working day where the person works (08:00 Dubai), not at midnight UTC,
+# which showed as "4:00 AM" (demo walkthrough, 17 November 2026).
+ARRIVAL_HOUR = 8
+DEFAULT_TIMEZONE = 'Asia/Dubai'
+
+
+def planned_arrival(env, day):
+    """The expected arrival (naive UTC, as stored) for goods needed on ``day``."""
+    if not day:
+        return False
+    zone = pytz.timezone(env.user.tz or env.company.partner_id.tz or DEFAULT_TIMEZONE)
+    local = zone.localize(datetime.datetime.combine(fields.Date.to_date(day), datetime.time(ARRIVAL_HOUR)))
+    return local.astimezone(pytz.UTC).replace(tzinfo=None)
 
 
 class PurchaseRequest(models.Model):
@@ -206,7 +226,7 @@ class PurchaseRequest(models.Model):
         self.env['purchase.order.line']._create_jakh([{'order_id': order.id, 'name': cost.line_id.name, 'product_id': cost.line_id.product_id.id,
                 'product_qty': cost.line_id.quantity, 'uom_id': cost.line_id.uom_id.id,
                 'price_unit': cost.unit_price, 'tax_ids': [Command.set(cost.tax_ids.ids)],
-                'date_planned': fields.Datetime.to_datetime(self.required_date),
+                'date_planned': planned_arrival(self.env, self.required_date),
                 'jakh_request_line_id': cost.line_id.id} for cost in self.cost_ids])
         self._transition(state='released', purchase_order_id=order.id)
         return form_action(order)
@@ -248,7 +268,7 @@ class RequestLine(models.Model):
     name = fields.Char(required=True)
     product_id = fields.Many2one('product.product', required=True, check_company=True)
     uom_id = fields.Many2one('uom.uom', required=True)
-    quantity = fields.Float(required=True, default=1, digits=(16, 6))
+    quantity = fields.Float(required=True, default=1, digits=(16, 6), min_display_digits=2)
 
     @api.onchange('product_id')
     def _onchange_product(self):
@@ -296,7 +316,7 @@ class RequestCost(models.Model):
     request_id = fields.Many2one(related='line_id.request_id', store=True)
     company_id = fields.Many2one(related='request_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
-    unit_price = fields.Float(required=True, digits=(16, 6))
+    unit_price = fields.Float(required=True, digits=(16, 6), min_display_digits=2)
     tax_ids = fields.Many2many('account.tax', check_company=True, domain=[('type_tax_use', '=', 'purchase')])
     _one_price = models.Constraint('UNIQUE(line_id)', 'One cost record per requisition line.')
     _positive_price = models.Constraint('CHECK(unit_price >= 0)', 'Unit prices must not be negative.')

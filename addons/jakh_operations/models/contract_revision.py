@@ -27,7 +27,7 @@ def _finite(values, names):
 class ContractBaselineCost(models.Model):
     _inherit = 'jakh.project.contract.line'
 
-    original_direct_unit_cost = fields.Float(digits=(16, 6), groups=FINANCIAL, string='Award direct unit cost')
+    original_direct_unit_cost = fields.Float(digits=(16, 6), min_display_digits=2, groups=FINANCIAL, string='Award direct unit cost')
     original_cost_total = fields.Monetary(groups=FINANCIAL, string='Award direct cost')
     original_budget_total = fields.Monetary(groups=FINANCIAL, string='Award cost budget',
         help='Frozen direct cost plus allocated indirect cost (an indirect cost pool), or direct cost only with itemised '
@@ -294,9 +294,9 @@ class ContractBOQRevisionLine(models.Model):
     location_id = fields.Many2one('jakh.project.location', check_company=True)
     discipline_id = fields.Many2one('jakh.discipline', check_company=True)
     uom_id = fields.Many2one('uom.uom', required=True)
-    quantity = fields.Float(required=True, digits=(16, 6), default=1)
-    unit_price = fields.Float(required=True, digits=(16, 6), groups=FINANCIAL)
-    direct_unit_cost = fields.Float(required=True, digits=(16, 6), groups=FINANCIAL)
+    quantity = fields.Float(required=True, digits=(16, 6), min_display_digits=2, default=1)
+    unit_price = fields.Float(required=True, digits=(16, 6), min_display_digits=2, groups=FINANCIAL)
+    direct_unit_cost = fields.Float(required=True, digits=(16, 6), min_display_digits=2, groups=FINANCIAL)
     budget_delta = fields.Monetary(compute='_compute_delta', groups=FINANCIAL)
     variation_id = fields.Many2one('jakh.project.variation', readonly=True, copy=False, check_company=True)
 
@@ -445,9 +445,9 @@ class ContractBOQReportLine(models.TransientModel):
     location_id = fields.Many2one('jakh.project.location', check_company=True)
     discipline_id = fields.Many2one('jakh.discipline', check_company=True)
     uom_id = fields.Many2one('uom.uom')
-    original_quantity = fields.Float(digits=(16, 6))
-    current_quantity = fields.Float(digits=(16, 6))
-    unit_price = fields.Float(digits=(16, 6), groups=FINANCIAL)
+    original_quantity = fields.Float(digits=(16, 6), min_display_digits=2)
+    current_quantity = fields.Float(digits=(16, 6), min_display_digits=2)
+    unit_price = fields.Float(digits=(16, 6), min_display_digits=2, groups=FINANCIAL)
     selling_value = fields.Monetary(groups=FINANCIAL)
 
     @api.model_create_multi

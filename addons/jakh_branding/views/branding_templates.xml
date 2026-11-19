@@ -135,7 +135,7 @@
         <img src="/jakh_branding/static/img/wordmark.svg" alt="JAKH ERP" width="240"/>
         <p class="jakh-demo-label">SYNTHETIC DEMO · RETAINED DATA</p>
         <h1>Construction demo walkthrough</h1>
-        <p>Follow the completed reference journey, then practise with the pending work. Every record opens in the native JAKH ERP form with your normal permissions.</p>
+        <p>Follow the completed reference journey, then practise with the pending work. Every record opens in its usual JAKH ERP form with your normal permissions.</p>
         <div class="jakh-demo-intro">
           <h2>Before you start</h2>
           <p>Select only the synthetic demo company. Use the single Modules column for all work and the language selector for English or Arabic. Keep this guide open while you follow its record links.</p>
@@ -163,7 +163,7 @@
           <p>Restoring application source alone does not undo database changes.</p>
           <h2>Demo boundaries</h2>
           <p>All scenario data is synthetic. It is for training and review, not production, compliance evidence or statutory localization acceptance. No external API keys, live Primavera service, banking connection or real payment is required.</p>
-          <p>Report schedules and external delivery remain disabled unless separately reviewed and configured. The native workflow still enforces approval roles and record access.</p>
+          <p>Report schedules and external delivery remain disabled unless separately reviewed and configured. The workflow still enforces approval roles and record access.</p>
         </section>
         <div class="jakh-demo-links"><a href="/jakh" class="btn btn-primary">Return to JAKH ERP</a><a href="/jakh/help" class="btn btn-outline-primary">Help &amp; product information</a></div>
       </main>

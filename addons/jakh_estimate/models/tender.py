@@ -3,9 +3,11 @@ submission deadline, estimator, the bid/no-bid decision with its reasons, the bi
 the bid validity, clarifications, and where the tender stands from invitation to award.
 """
 from datetime import timedelta
+import re
 
 from odoo import api, fields, models, _
 from odoo.exceptions import AccessError, UserError
+from odoo.tools import html2plaintext
 
 from .estimate import EDITORS, _has_role
 
@@ -139,3 +141,28 @@ class TenderClarification(models.Model):
     def _compute_state(self):
         for row in self:
             row.state = 'answered' if (row.response or '').strip() else 'open'
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        return super().create([plain_clarification(vals) for vals in vals_list])
+
+    def write(self, vals):
+        return super().write(plain_clarification(vals))
+
+
+# Question and answer are plain text: the clarification list shows them as typed. Text pasted or
+# imported with markup (an email body, "<p>Confirm …</p>") is kept as its readable text instead of
+# showing its tags (demo walkthrough, 17 November 2026).
+CLARIFICATION_TEXT = ('question', 'response')
+_MARKUP = re.compile(r'<\s*/?\s*(p|br|div|span|ul|ol|li|b|i|u|strong|em|table|tr|td|th|h[1-6])\b[^>]*>', re.IGNORECASE)
+
+
+def plain_text(value):
+    """``value`` without HTML markup, or unchanged when it has none."""
+    if not isinstance(value, str) or not _MARKUP.search(value):
+        return value
+    return html2plaintext(value).strip()
+
+
+def plain_clarification(vals):
+    return {key: plain_text(value) if key in CLARIFICATION_TEXT else value for key, value in vals.items()}

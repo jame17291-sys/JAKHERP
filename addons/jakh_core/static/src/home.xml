@@ -57,7 +57,7 @@
             </button>
             <h2 t-else="" class="jakh-area-title"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/><span t-out="entry.section.name"/></h2>
             <ul>
-              <li t-foreach="entry.links" t-as="link" t-key="link.id"><button type="button" t-on-click="() => this.open(link)" t-out="link.name"/></li>
+              <li t-foreach="entry.links" t-as="link" t-key="link.id"><button type="button" t-on-click="() => this.open(link)"><t t-out="link.name"/><small t-if="entry.hints.get(link.id)" class="text-muted"> · <t t-out="entry.hints.get(link.id)"/></small></button></li>
             </ul>
           </t>
         </section>

@@ -1578,7 +1578,7 @@ msgstr "المشاريع المسندة"
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 msgid ""
-"Assigned-project scope restricts project and linked JAKH records. Native "
+"Assigned-project scope restricts project and linked JAKH records. Standard "
 "accounting, purchasing and stock permissions can still expose company-wide "
 "records. The review shows inherited rights; a designation does not replace "
 "workflow approvals."
@@ -1781,8 +1781,8 @@ msgstr "إدارة المستخدمين"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:jakh_core.menu_access_native_users
-msgid "Advanced Native User Settings"
-msgstr "إعدادات المستخدم المتقدمة في النظام"
+msgid "Advanced User Settings"
+msgstr "إعدادات المستخدم المتقدمة"
 
 #. module: jakh_core
 #: model:jakh.access.preset,description:jakh_core.access_preset_director
@@ -2153,7 +2153,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
 msgid ""
 "This setup does not set a password or send an invitation. Manage passwords "
-"through the native user security controls separately."
+"through the standard user security controls separately."
 msgstr ""
 "لا يضبط هذا الإعداد كلمة مرور ولا يرسل دعوة. أدِر كلمات المرور بشكل منفصل من"
 " خلال ضوابط أمان المستخدم في النظام."
@@ -2445,10 +2445,10 @@ msgstr "اسم الدخول هذا مستخدم بالفعل لمستخدم آخ
 #: code:addons/jakh_core/models/access_setup.py:0
 msgid ""
 "Existing permissions include administration or an external-user role. Review"
-" them in Advanced Native User Settings first."
+" them in Advanced User Settings first."
 msgstr ""
 "تتضمن الصلاحيات الحالية إدارة النظام أو دور مستخدم خارجي. راجعها أولاً في "
-"إعدادات المستخدم المتقدمة في النظام."
+"إعدادات المستخدم المتقدمة."
 
 #. module: jakh_core
 #. odoo-python
@@ -2561,11 +2561,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_core/models/access_setup.py:0
 msgid ""
-"Use Advanced Native User Settings for your own account or a system "
-"administrator."
+"Use Advanced User Settings for your own account or a system administrator."
 msgstr ""
-"استخدم إعدادات المستخدم المتقدمة في النظام لحسابك الخاص أو لحساب مسؤول "
-"الإعدادات."
+"استخدم إعدادات المستخدم المتقدمة لحسابك الخاص أو لحساب مسؤول الإعدادات."
 
 #. module: jakh_core
 #. odoo-python
@@ -2584,10 +2582,10 @@ msgstr "أدخل سبباً عند تغيير صلاحيات مستخدم حال
 #: code:addons/jakh_core/models/access_setup.py:0
 msgid ""
 "Read-only presets require a clean business-role assignment. Remove unrelated"
-" legacy groups in Advanced Native User Settings, then review again."
+" legacy groups in Advanced User Settings, then review again."
 msgstr ""
 "تتطلب قوالب القراءة فقط تعيين أدوار عمل خالياً من التعارضات. أزل المجموعات "
-"القديمة غير المرتبطة من إعدادات المستخدم المتقدمة في النظام ثم أعد المراجعة."
+"القديمة غير المرتبطة من إعدادات المستخدم المتقدمة ثم أعد المراجعة."
 
 #. module: jakh_core
 #. odoo-python
@@ -7428,3 +7426,8 @@ msgstr "بانتظار التخطيط"
 #: code:addons/jakh_core/models/project_language.py:0
 msgid "In progress"
 msgstr "قيد التنفيذ"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_open_task_text
+msgid "Open tasks"
+msgstr "المهام المفتوحة"

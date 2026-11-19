@@ -10,10 +10,11 @@ Text is filled in only while every language still shows one of these default wor
 engine words it, in either language). A label or stage someone typed differently is never changed; a
 stage typed as exactly "Done" gets the Arabic of that same word.
 """
-from odoo import api, models
+from odoo import api, fields, models
 from odoo.tools import LazyTranslate
 from odoo.tools.translate import get_translation
 
+from ..plural import count_phrase
 from .language import SUPPORTED_LANGUAGES
 
 _lt = LazyTranslate(__name__)
@@ -24,6 +25,11 @@ TASK_LABEL = _lt('Tasks')
 # The engine's default stages (project.project._default_type_ids), then the sample stages that
 # scripts/refine_sales_demo.py adds to demonstration projects without stages.
 TASK_STAGES = (_lt('New'), _lt('In Progress'), _lt('Done'), _lt('Cancelled'), _lt('To plan'), _lt('In progress'))
+# The open task count on project cards with its singular, dual and plural (demo walkthrough, 17 November 2026:
+# "1 Tasks", "1 مهام"), while the label is still the default wording. A typed label keeps "<count> <label>".
+TASK_COUNT = {'en': {'one': '{count} Task', 'other': '{count} Tasks'},
+              'ar': {'zero': '{count} مهمة', 'one': 'مهمة واحدة', 'two': 'مهمتان', 'few': '{count} مهام',
+                     'many': '{count} مهمة', 'other': '{count} مهمة'}}
 
 
 def installed_languages(env):
@@ -71,8 +77,25 @@ def fill_all(env):
             'stages': fill_default_wording(stages, 'name', TASK_STAGES, languages)}
 
 
+def task_count_text(lang, count, label, default_labels):
+    """The card's "3 Tasks" for ``count`` open tasks in ``lang``, given the project's label."""
+    if not label or label in default_labels:
+        return count_phrase(lang, count, TASK_COUNT)
+    return '%d %s' % (count, label)
+
+
 class Project(models.Model):
     _inherit = 'project.project'
+
+    jakh_open_task_text = fields.Char(string='Open tasks', compute='_compute_jakh_open_task_text')
+
+    @api.depends('open_task_count', 'label_tasks')
+    @api.depends_context('lang')
+    def _compute_jakh_open_task_text(self):
+        lang = self.env.lang or 'en_US'
+        default_labels = default_wording(TASK_LABEL, installed_languages(self.env))[1]
+        for project in self:
+            project.jakh_open_task_text = task_count_text(lang, project.open_task_count, project.label_tasks, default_labels)
 
     @api.model_create_multi
     def create(self, vals_list):

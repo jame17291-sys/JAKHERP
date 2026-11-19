@@ -617,10 +617,10 @@ msgstr "آخر فحص:"
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid ""
 "Layout preview uses blank inputs. It does not load or modify business "
-"records. Published fields use native form widgets."
+"records. Published fields use the standard form widgets."
 msgstr ""
 "تستخدم معاينة التخطيط حقولاً فارغة. لا تُحمّل سجلات الأعمال ولا تعدّلها. "
-"تستخدم الحقول المنشورة عناصر النموذج الأصلية."
+"تستخدم الحقول المنشورة عناصر النموذج القياسية."
 
 #. module: jakh_designer
 #. odoo-javascript

@@ -51,3 +51,4 @@ from . import test_wip_close
 from . import test_interior
 
 from . import test_material_lifecycle
+from . import test_demo_walkthrough_r43
