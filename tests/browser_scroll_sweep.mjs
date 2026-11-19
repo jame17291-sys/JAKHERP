@@ -4,7 +4,7 @@
 //
 //   node tests/browser_scroll_sweep.mjs --origin http://127.0.0.1:8988 --login <temporary admin> --password-file <600 file>
 //        --out <folder> [--as admin|<designation code>|portal.<persona>] [--sizes desktop,phone] [--langs en_US,ar_001]
-//        [--port 9450] [--limit N] [--only <text in the menu path>] [--checks scroll,align,look] [--icons <names file>]
+//        [--port 9450] [--limit N] [--only <text in the menu path>|<action ids>] [--checks scroll,align,look] [--icons <names file>]
 //
 // A throwaway headless Chrome (fresh profile) signs in with the temporary administrator; with --as <designation> it then
 // switches through View as (the named colleague) and back at the end. Every menu that opens a window action (each of its
@@ -360,7 +360,8 @@ try {
       for (const menu of byId.values()) {
         if (!menu.actionID || !['ir.actions.act_window', 'ir.actions.client'].includes(menu.actionModel) || seen.has(menu.actionID)) continue;
         seen.add(menu.actionID);
-        if (ONLY && !pathOf(menu).toLowerCase().includes(ONLY.toLowerCase())) continue;
+        // --only: text in the menu path (in the language being checked), or action numbers ("322,339") for both languages.
+        if (ONLY && !(pathOf(menu).toLowerCase().includes(ONLY.toLowerCase()) || ONLY.split(',').includes(String(menu.actionID)))) continue;
         if (LIMIT && ++count > LIMIT) break;
         const base = { as, size, lang, menu: pathOf(menu), action: menu.actionID };
         if (menu.actionModel === 'ir.actions.client') {
