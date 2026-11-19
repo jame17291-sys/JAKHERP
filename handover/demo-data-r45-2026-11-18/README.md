@@ -15,6 +15,7 @@ after R44".
 | Thin screens phase | `scripts/demo_r45_screens.py` | 23 screens from 0–2 to 3–8 records (list below), each through its own workflow, by the named colleague who does that work. |
 | People phase | `scripts/demo_r45_people.py` | 9 HR screens handed over by the employee 360 session: mandatory days, training courses and assignments (half reviewed complete with an uploaded attendance sheet), training attendances on the résumé, two scored knowledge assessments answered by four colleagues (surveys, questions, suggested answers, participants, detailed answers). |
 | Procurement dashboard (D7) | `jakh_operations` 20.0.6.28.0: `models/procurement_dashboard.py`, `data/construction_dashboards.xml`, `data/dashboards/D7.osheet.json`, `i18n/ar.po` | Procurement › **Dashboard** (the only new menu) and the Reports hub. Cards: ordered (12 months), open RFQs, open orders, late deliveries (red), requisitions waiting, requisition to order (days), on time (%), projects committed above budget (red); a headline sentence; suppliers table and chart; spend by month; committed against budget by project (red when over). Every card opens its records. |
+| Subcontracts › Agreements | `views/subcontract_agreement_views.xml`, `i18n/ar.po` | Walkthrough finding 13: the subcontract agreements (the purchase orders placed with subcontractors from project requisitions: subcontracted work, never hire, lease or borrowing) in their own list, "Agreements" / "الاتفاقيات", at the top of Subcontracts. The demo shows its five agreements (Skyline MEP, BlueShield, Apex Façade, Greenline, Precision Joinery). No "New" button: agreements come from requisitions. |
 | Every construction dashboard (D1–D7) | `models/construction_overview.py`, `models/report_distribution.py`, `static/src/construction_overview.*` | A dashboard reads the companies the user has switched on that hold its records, in one currency (the current company's when they differ), never converted (the database holds no exchange rates). Before, it read the current company only, which for the demo Administrator can be the empty Fit-Out company (asked by the R44 coordinator, 19 Nov). Also: no sideways scroll on a phone; "Construction dashboards" label in Arabic. |
 
 Fictional data rules (enforced by `tests/test_demo_r45_phases.py`): emails and websites on `.example` (RFC 2606); phones
@@ -33,6 +34,23 @@ overwritten. The Administrator's own employee record is never written.
   `jakh_operations.action_dashboard_d7`), added for exactly the internal users in those two groups; nothing removed.
   `deploy/release/demo_data_r45_candidate.py` records it (`MENU_EXCEPTION`).
 - The Reports hub entry is named "Dashboard" like its menu (the catalogue rule "one name per report").
+- 19 Nov 2026, walkthrough finding 13 (relayed): **"Yes, add in R45 (Recommended)"**: menu
+  `jakh_operations.menu_subcontract_agreements` (action `jakh_operations.action_subcontract_agreements`), the second
+  reviewed menu exception, for the Subcontracts area's groups that may read purchase orders: managers, finance and
+  procurement (`jakh_core.group_manager`, `group_finance`, `group_procurement`). Project managers, commercial and
+  commercial reviewers see the Subcontracts area but cannot read purchase orders, so they do not get it, and **the
+  Subcontract Manager designation (commercial + commercial reviewer) does not either**: giving it would need an access
+  change, which the owner has not asked for.
+- Menu delta measured on the rehearsal copy (58 internal users): Dashboard added for 7 (director, procurement, purchase
+  manager, their View-as accounts, the Administrator), Agreements for 13 (also CFO, accountant, project accountant and
+  their View-as accounts). Nothing removed. Both are in `MENU_EXCEPTIONS` of `deploy/release/demo_data_r45_candidate.py`.
+- 19 Nov 2026 (relayed): "always enable" Margin Analysis, Expiration Dates, Landed Costs, Dropshipping. **Stopped, not
+  in R45**: they install `product_margin`, `product_expiry`, `stock_landed_costs`, `stock_dropshipping` and, with them,
+  the bridges `project_stock_landed_costs` and `sale_stock_product_expiry`. None of these six is in the clean runtime
+  (`scripts/build_lean_runtime.py` packages only the dependency closure of the 160 modules in
+  `deploy/runtime-modules.json`), so the live image has no code for them. They need a runtime rebuild (a new base image,
+  like R41's) with a reviewed module-count change and a rehearsal; copying engine modules into the overlay would bypass
+  the runtime manifest and its verification. (`sale_margin`, the margin on sales orders, is already installed.)
 
 ## What the R45 release controller must do (not written yet)
 
@@ -67,8 +85,8 @@ VAT on new order lines, so R44's history check and R43's VAT check still pass.
 - As the Administrator with both companies active and Sandstone Fit-Out LLC current: D2–D7 show Sandstone Contracting
   LLC's AED figures (D2 budget 80.5 M, D5 certified 67.5 M, D7 ordered 25.2 M). D1 shows Fit-Out's own portfolio row
   (zero), because Fit-Out holds one in USD; R44 (8d7283f) now opens the demo with Sandstone Contracting LLC current.
-- Native tests on `work/t1`: `TestProcurementDashboard` (5, incl. storekeeper refused and multi-company),
-  `TestReportCatalogue`, `TestReportDistribution` (cross-company cases updated to the new rule): 29/29.
+- Native tests on `work/t1`: `TestSubcontractAgreements` (2), `TestProcurementDashboard` (5, incl. storekeeper refused
+  and multi-company), `TestReportCatalogue`, `TestReportDistribution` (cross-company cases updated): 31/31.
 - Portable suite: the final count is in the commit message; frontend 35/35. Files older transports pin
   (`construction_overview.*`, `report_distribution.py`) are frozen at their R29 bytes under `tests/fixtures/r29/`; the
   version bump is declared by `deploy/release/demo_data_r45_candidate.py`, listed in the version-chain test.

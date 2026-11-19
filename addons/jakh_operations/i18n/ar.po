@@ -28551,3 +28551,28 @@ msgstr "أوامر الشراء والاستلامات وطلبات الشراء
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_budget_revision__cost_type
 msgid "Cost Type"
 msgstr "نوع التكلفة"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_subcontract_agreements
+msgid "Subcontract agreements"
+msgstr "اتفاقيات المقاولات من الباطن"
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_subcontract_agreements
+msgid "Agreements"
+msgstr "الاتفاقيات"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,help:jakh_operations.action_subcontract_agreements
+msgid "No subcontract agreements yet"
+msgstr "لا توجد اتفاقيات مقاولات من الباطن بعد"
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,help:jakh_operations.action_subcontract_agreements
+msgid ""
+"A subcontract agreement is the purchase order placed with a subcontractor "
+"from an approved project requisition. Open one to see its service entries, "
+"amendments and finance terms."
+msgstr ""
+"اتفاقية المقاولة من الباطن هي أمر الشراء المُصدر لمقاول من الباطن بناءً على "
+"طلب شراء معتمد للمشروع. افتحها لعرض إدخالات الخدمة والتعديلات والشروط المالية."
