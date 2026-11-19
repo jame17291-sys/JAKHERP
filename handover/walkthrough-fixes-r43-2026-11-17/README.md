@@ -1,6 +1,10 @@
 # R43 — the demo walkthrough fixes of 17 November 2026, on the live R42
 
-**Prepared and tested, NOT deployed. R42 is live.** R43 puts right what the signed-in walkthrough of
+**LIVE since 17 November 2026, about 13:40 UTC — passed.** Owner run of `213a3960bb338705d7cac0815c340190ee105593` (unit `jakh-walkthrough-fixes-20261117T130624`, from 13:06:24 UTC): release `jakh-demo-20261117-r43`, app `jakh-demo-r43-live`, image `sha256:28b6ac06c6211f031709060f2b7d04fef41c9873c9923134a591ca417b7bca9c`, receipt `public-r43-live-5f788cf5b093`, `passed: true`, nightly golden `2026-11-17T133621Z` restored and daily backup verified, timers active. R42 is stopped as the rollback parent. The first nightly reset on R43 passed at 22:03 UTC. Browser checks on 18 November confirmed the fixes in English and Arabic; P00057 (already billed) keeps no VAT and its '[SHOW-W01]' line text. [Live result](live-result-summary.json).
+
+_Prepared text follows (written before the run)._
+
+**Prepared and tested; at the time, R42 was live.** R43 puts right what the signed-in walkthrough of
 `handover/demo-walkthrough-2026-11-17/README.md` found (findings by number below).
 
 - Release commit: **`213a3960bb338705d7cac0815c340190ee105593`**, branch `work/r43-demo-fixes-2026-11-17` (from `work/demo-readiness-2026-11-14`

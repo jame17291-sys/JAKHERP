@@ -12,7 +12,9 @@ previously empty report entries passed targeted live browser rechecks. Do not re
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
 
-**R43 prepared, NOT deployed (17 November 2026):** the demo walkthrough fixes on the live R42 — owner steps in
+**R43 is live (17 November 2026, about 13:40 UTC) — passed:** app `jakh-demo-r43-live`, image `sha256:28b6ac06…`, receipt `public-r43-live-5f788cf5b093`; R42 kept stopped as rollback parent; first nightly reset passed. [R43 live result](handover/walkthrough-fixes-r43-2026-11-17/live-result-summary.json). Do not rerun R43.
+
+**R43 (now live) as prepared on 17 November 2026:** the demo walkthrough fixes on the live R42 — owner steps in
 [the R43 handover](handover/walkthrough-fixes-r43-2026-11-17/README.md) (release commit `213a3960bb338705d7cac0815c340190ee105593`, branch
 `work/r43-demo-fixes-2026-11-17`). R42 (live since 17 November, 08:20 UTC) stays live until it runs.
 

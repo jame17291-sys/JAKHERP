@@ -1,0 +1,78 @@
+{
+  "observed": "2026-11-17 and 2026-11-18, owner-run Cloud Shell output pasted in chat (pre-check, then a read-only status check the next morning); signed-in browser checks on demo.jakh.net from the Mac (Administrator, and the Project Manager View-as persona for Arabic)",
+  "result": "R43 live; passed",
+  "release_commit": "213a3960bb338705d7cac0815c340190ee105593",
+  "branch": "work/r43-demo-fixes-2026-11-17 (merged into work/demo-readiness-2026-11-14 on 19 Nov after the owner's \"Yes, merge and record\")",
+  "release": "jakh-demo-20261117-r43",
+  "app": "jakh-demo-r43-live",
+  "image": "sha256:28b6ac06c6211f031709060f2b7d04fef41c9873c9923134a591ca417b7bca9c",
+  "image_layers": "expected 5 (R42's 3 plus the two-layer build); not confirmed by an owner-run step 3. R44's exact-parent pre-check verifies it before anything changes",
+  "receipt_folder": "public-r43-live-5f788cf5b093",
+  "unit": "jakh-walkthrough-fixes-20261117T130624",
+  "run_utc": {
+    "started": "2026-11-17T13:06:24Z",
+    "nightly_golden": "2026-11-17T133621Z",
+    "golden_receipt": "2026-11-17T13:38:31Z",
+    "finished": "unit deactivated successfully, about 13:40Z"
+  },
+  "journal_milestones": [
+    "R43 parent: exact live R42 (3 image layers); jakh-demo-r39-live stopped, jakh-demo-r40-live stopped, jakh-demo-r41-live stopped",
+    "rehearsal passed; take a fresh cloud-verified final rollback checkpoint",
+    "create matching updated nightly golden and rehearse its restore on the disposable copy",
+    "Deactivated successfully"
+  ],
+  "receipt": {
+    "passed": true,
+    "release": "jakh-demo-20261117-r43",
+    "nightly_restore_verified": true,
+    "daily_backup_restore_verified": true,
+    "timers_active": true
+  },
+  "preflight_2026_11_17_13_04_utc": {
+    "r42": "running sha256:4c56fc8b…",
+    "r42_layers": 3,
+    "r41": "exited sha256:60e93816…",
+    "r40": "exited sha256:0b0533b9…",
+    "r39": "exited sha256:49d26038…",
+    "pdf_r19": "running (R39 image)",
+    "companies": ["Sandstone Fit-Out LLC", "Sandstone Contracting LLC"],
+    "jakh_core": "20.0.2.31.0",
+    "payment_certificate_states": {"approved": 1, "invoiced": 41, "submitted": 2},
+    "active_jakh_jobs": "none",
+    "free": "12G"
+  },
+  "status_check_2026_11_18_05_40_utc": {
+    "r43": "running sha256:28b6ac06…",
+    "r42": "exited (rollback parent)",
+    "r41": "exited",
+    "pdf_r19": "running (R39 image)",
+    "jakh_core": "20.0.2.32.0",
+    "demo_calendar": {"anchor": "2026-11-17", "last_rolled_on": "2026-11-17", "rolled_days": 7, "started": "2026-11-17"},
+    "free": "11G (72% used)"
+  },
+  "first_nightly_reset": {
+    "at": "2026-11-17T22:03:06Z",
+    "app": "jakh-demo-r43-live",
+    "erp_release": "jakh-demo-20261117-r43",
+    "result": "passed (no refused or failed receipt since 24 October)"
+  },
+  "browser_checks_2026_11_18": {
+    "passed": [
+      "Payment certificates: status follows the invoice (Paid / Invoice posted; Arabic مدفوعة / تم ترحيل الفاتورة); stage 'Invoiced' / مفوترة",
+      "Certificate form: 'Acknowledge credit note', 'the usual accounting permissions and checks', quantities 12.00 / 13.992 / 18.1896",
+      "CVR opens on Palm Crest Villas with figures; 'Not enough data' / البيانات غير كافية instead of Undefined",
+      "Tender CT-TQ-01 clarification is plain text; tender status at the top, pipeline stage in the Tender tab",
+      "Chatter time '14 Nov, 4:07 PM'",
+      "Project cards '1 Task', '3 Tasks'; Arabic مهمة واحدة, مهمتان, 3 مهام",
+      "Marina Gate open tasks due 19, 22 and 25 Nov; project manager Omar Farouk",
+      "Sales & tenders area page: no repeated link in a section",
+      "P00057: supplier 'Gulf Building Supplies Trading', expected arrival 8:00 AM"
+    ],
+    "left_open": [
+      "P00057 is already billed, so it keeps no VAT and its order line still reads '[SHOW-W01]' (billed records are not rewritten); sent to R44 as an optional extra",
+      "'Calculation basis' is still English on the Arabic CVR; sent to R44",
+      "Approval history still names 'Demo · Project Manager' as a past reviewer (by design: approval history is never rewritten)"
+    ],
+    "not_checked": ["the invoice tab-switch crash fix on screen", "PDFs by eye", "image layer count", "projects managed by a View-as account (expected 0)"]
+  }
+}

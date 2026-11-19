@@ -1,3 +1,10 @@
+# 17 November 2026 — R43 live (about 13:40 UTC): the demo walkthrough fixes
+
+Owner run of `213a3960bb338705d7cac0815c340190ee105593` passed (unit `jakh-walkthrough-fixes-20261117T130624`, 13:06 to about 13:40 UTC): release `jakh-demo-20261117-r43`, app `jakh-demo-r43-live`, image
+`sha256:28b6ac06c6211f031709060f2b7d04fef41c9873c9923134a591ca417b7bca9c` (5 layers expected: R42's 3 plus the two-layer build; verified by R44's exact-parent pre-check), receipt `public-r43-live-5f788cf5b093`, `passed: true`, nightly golden
+`2026-11-17T133621Z` with its restore verified, daily backup verified, timers active. `jakh_core` 20.0.2.32.0; demonstration calendar anchored on 17 November. R42 (`jakh-demo-r42-live`) is stopped as the rollback parent; R41, R40 and R39 stay stopped;
+`jakh-pdf-r19` still runs on the R39 image. First nightly reset on R43 passed (22:03 UTC). Browser checks on 18 November: certificate status, CVR, tender, chatter dates, task counts (EN/AR), named colleagues and current dates all confirmed. [R43 live result](../handover/walkthrough-fixes-r43-2026-11-17/live-result-summary.json). **Do not rerun R43.**
+
 # 17 November 2026 — R43 prepared, NOT deployed: the demo walkthrough fixes, on the live R42
 
 R42 stays the live release until the owner runs R43. Release commit `213a3960bb338705d7cac0815c340190ee105593`, branch
