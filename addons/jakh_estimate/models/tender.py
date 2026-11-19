@@ -135,7 +135,7 @@ class TenderClarification(models.Model):
     response = fields.Text()
     response_date = fields.Date()
     addendum = fields.Char(string='Addendum', help='The addendum number when the answer changed the tender documents.')
-    state = fields.Selection([('open', 'Waiting for answer'), ('answered', 'Answered')], compute='_compute_state', store=True)
+    state = fields.Selection([('open', 'Waiting for answer'), ('answered', 'Answered')], compute='_compute_state', store=True, string='Status')
 
     @api.depends('response')
     def _compute_state(self):

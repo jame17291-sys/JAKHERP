@@ -613,7 +613,7 @@ class CashflowPolicy(models.Model):
     line_ids = fields.One2many('jakh.cashflow.policy.line', 'policy_id', string='Counterpart account classification')
     basis = fields.Text(required=True, string='Accounting policy and evidence reference')
     state = fields.Selection([('draft', 'Draft'), ('approved', 'Approved'), ('retired', 'Retired')], default='draft', readonly=True, required=True,
-                             tracking=True)
+                             tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True, string='Approved by')
     approved_at = fields.Datetime(readonly=True, string='Approved at')
 

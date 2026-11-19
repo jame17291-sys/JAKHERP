@@ -120,7 +120,7 @@ class Wbs(models.Model):
     budget_amount = fields.Monetary(default=0, groups='jakh_core.group_financial')
     forecast_amount = fields.Monetary(default=0, groups='jakh_core.group_financial')
     state = fields.Selection([('draft', 'Draft'), ('released', 'Released')], default='draft', required=True, readonly=True, copy=False,
-                             tracking=True)
+                             tracking=True, string='Status')
     # Preliminaries as WBS lines of their own (31 October 2026). A preliminaries line decides the cost
     # type of products charged to it: an item issued to it is preliminaries whatever its product
     # category. Flagging changes only later facts; recorded facts keep their cost type.

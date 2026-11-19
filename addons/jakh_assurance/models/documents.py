@@ -70,7 +70,7 @@ class DocumentRevision(models.Model):
     submitted_at = fields.Datetime(readonly=True, copy=False)
     completed_at = fields.Datetime(readonly=True, copy=False)
     approved_by_id = fields.Many2one('res.users', readonly=True, copy=False)
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Awaiting Review'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, copy=False)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Awaiting Review'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, copy=False, string='Status')
     attachment_ids = fields.One2many('ir.attachment', 'res_id', domain=[('res_model', '=', 'jakh.document.revision')], string='Files')
     cycle_days = fields.Float(compute='_compute_cycle', store=True, aggregator='avg')
     pending_days = fields.Float(compute='_compute_pending_days', string='Pending review age (days)')

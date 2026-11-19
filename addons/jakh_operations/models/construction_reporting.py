@@ -1122,7 +1122,7 @@ class ProjectThresholdPolicy(models.Model):
     comparison = fields.Selection([('gt', 'Greater than'), ('lt', 'Less than')], required=True, default='gt')
     threshold = fields.Float(required=True, digits=(16, 4))
     escalation_days = fields.Integer(required=True, default=3)
-    state = fields.Selection([('draft', 'Draft'), ('active', 'Approved / active'), ('retired', 'Retired')], required=True, default='draft', readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('active', 'Approved / active'), ('retired', 'Retired')], required=True, default='draft', readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     alert_ids = fields.One2many('jakh.project.threshold.alert', 'policy_id', readonly=True)
@@ -1275,7 +1275,7 @@ class ProjectThresholdAlert(models.Model):
     escalation_at = fields.Datetime(readonly=True)
     resolved_at = fields.Datetime(readonly=True)
     occurrence_count = fields.Integer(readonly=True, default=1)
-    state = fields.Selection([('open', 'Open'), ('escalated', 'Escalated'), ('resolved', 'Resolved')], readonly=True, required=True, default='open', tracking=True)
+    state = fields.Selection([('open', 'Open'), ('escalated', 'Escalated'), ('resolved', 'Resolved')], readonly=True, required=True, default='open', tracking=True, string='Status')
     resolution_note = fields.Text(readonly=True)
     _policy_once = models.Constraint('UNIQUE(policy_id)', 'A policy has one deduplicated exception history.')
 

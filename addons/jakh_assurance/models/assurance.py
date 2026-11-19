@@ -41,7 +41,7 @@ class AssuranceCase(models.Model):
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Awaiting Review'), ('in_progress', 'In Progress'),
         ('resolved', 'Resolved'), ('closed', 'Verified / Closed'), ('cancelled', 'Cancelled'),
-    ], required=True, default='draft', readonly=True, tracking=True, copy=False)
+    ], required=True, default='draft', readonly=True, tracking=True, copy=False, string='Status')
     submitted_at = fields.Datetime(readonly=True, copy=False)
     resolved_at = fields.Datetime(readonly=True, copy=False)
     closed_at = fields.Datetime(readonly=True, copy=False)

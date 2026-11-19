@@ -34,7 +34,7 @@ class TrainingCourse(models.Model):
     active = fields.Boolean(default=True)
     published = fields.Boolean(string='Available for assignment', default=False, tracking=True)
     content = fields.Html(string='Learning material', required=True, sanitize=True, translate=True)
-    state = fields.Selection([('draft', 'Editable course'), ('assigned', 'Assigned course')], compute='_compute_course_state')
+    state = fields.Selection([('draft', 'Editable course'), ('assigned', 'Assigned course')], compute='_compute_course_state', string='Status')
     assignment_ids = fields.One2many('jakh.training.assignment', 'course_id', readonly=True)
     validity_days = fields.Integer(string='Valid for (days)', default=365)
     assessment_id = fields.Many2one('survey.survey', string='Knowledge assessment', ondelete='restrict',
@@ -87,7 +87,7 @@ class TrainingAssignment(models.Model):
     completed_by_id = fields.Many2one('res.users', string='Reviewed by', readonly=True, copy=False)
     valid_until = fields.Date(readonly=True, copy=False, tracking=True)
     state = fields.Selection([('assigned', 'Awaiting completion'), ('completed', 'Reviewed completion')], compute='_compute_state', store=True,
-                             tracking=True)
+                             tracking=True, string='Status')
 
     @api.depends('course_id.name', 'employee_id.name')
     def _compute_name(self):

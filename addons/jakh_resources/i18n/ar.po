@@ -1317,6 +1317,8 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__state
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -10450,12 +10452,6 @@ msgstr "دورة التدريب والتعريف"
 #: model:ir.model,name:jakh_resources.model_jakh_training_assignment
 msgid "Employee training and induction"
 msgstr "تدريب الموظف وتعريفه"
-
-#. module: jakh_resources
-#: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__state
-#: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__state
-msgid "State"
-msgstr "الحالة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__assignment_ids

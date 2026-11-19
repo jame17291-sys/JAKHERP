@@ -1547,13 +1547,10 @@ msgid "Stable line IDs must be unique within the study."
 msgstr "يجب أن تكون المعرّفات الثابتة للبنود فريدة داخل الدراسة."
 
 #. module: jakh_estimate
+#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_search
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__state
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_estimate
-#: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_search
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_tender_clarification__state
 msgid "Status"
 msgstr "الحالة"
 

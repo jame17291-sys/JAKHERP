@@ -17,7 +17,7 @@ class ProjectContract(models.Model):
     partner_id = fields.Many2one('res.partner', required=True, check_company=True)
     sale_order_id = fields.Many2one('sale.order', check_company=True)
     line_ids = fields.One2many('jakh.project.contract.line', 'contract_id')
-    state = fields.Selection([('draft', 'Finance configuration'), ('active', 'Active'), ('closed', 'Closed')], default='draft', readonly=True, required=True, tracking=True)
+    state = fields.Selection([('draft', 'Finance configuration'), ('active', 'Active'), ('closed', 'Closed')], default='draft', readonly=True, required=True, tracking=True, string='Status')
     retention_percent = fields.Float(default=0, groups=FINANCIAL)
     retention_cap = fields.Monetary(default=0, groups=FINANCIAL)
     recovery_percent = fields.Float(default=0, groups=FINANCIAL)
@@ -173,7 +173,7 @@ class PaymentCertificate(models.Model):
     date = fields.Date(required=True, default=fields.Date.context_today)
     line_ids = fields.One2many('jakh.payment.certificate.line', 'certificate_id')
     variation_line_ids = fields.One2many('jakh.payment.certificate.variation.line', 'certificate_id')
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('invoiced', 'Invoiced')], default='draft', readonly=True, required=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('invoiced', 'Invoiced')], default='draft', readonly=True, required=True, tracking=True, string='Status')
     # Where the certificate stands once invoiced follows its invoice (demo walkthrough, 17 November 2026): the
     # stored state stays "Invoiced" (the certificate's own controls), these read the invoice as it is now.
     invoice_status = fields.Selection(INVOICE_STATUS, string='Invoice status', compute='_compute_progress')

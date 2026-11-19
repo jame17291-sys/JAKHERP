@@ -1070,15 +1070,6 @@ msgid "Sequence"
 msgstr "تسلسل"
 
 #. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__state
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__state
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__state
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__state
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_core
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__activity_state
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__activity_state
 msgid ""
@@ -4067,6 +4058,11 @@ msgstr "رمز التكلفة"
 #: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__state
 msgid "Status"
 msgstr "الحالة"
 

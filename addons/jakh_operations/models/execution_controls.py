@@ -73,7 +73,7 @@ class SubcontractServiceEntry(models.Model):
     notes = fields.Text(required=True, tracking=True)
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected'),
-    ], default='draft', required=True, readonly=True, tracking=True)
+    ], default='draft', required=True, readonly=True, tracking=True, string='Status')
     accepted_by = fields.Many2one('res.users', readonly=True)
     accepted_at = fields.Datetime(readonly=True)
     accepted_amount = fields.Monetary(readonly=True, groups=FINANCIAL)
@@ -245,7 +245,7 @@ class ProjectActualFeed(models.Model):
     amount = fields.Monetary(required=True, tracking=True, groups=FINANCIAL)
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Validated'), ('accepted', 'Accepted'), ('rejected', 'Rejected'),
-    ], default='draft', required=True, readonly=True, tracking=True)
+    ], default='draft', required=True, readonly=True, tracking=True, string='Status')
     accepted_by = fields.Many2one('res.users', readonly=True)
     accepted_at = fields.Datetime(readonly=True)
 
@@ -370,7 +370,7 @@ class ProjectScheduleProgress(models.Model):
     forecast_finish = fields.Date(tracking=True)
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Validated'), ('accepted', 'Accepted'), ('rejected', 'Rejected'),
-    ], default='draft', required=True, readonly=True, tracking=True)
+    ], default='draft', required=True, readonly=True, tracking=True, string='Status')
     accepted_by = fields.Many2one('res.users', readonly=True)
     accepted_at = fields.Datetime(readonly=True)
 
@@ -482,7 +482,7 @@ class ProjectCashForecast(models.Model):
     source_reference = fields.Char(required=True, tracking=True)
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected'),
-    ], default='draft', required=True, readonly=True, tracking=True)
+    ], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
 
@@ -678,7 +678,7 @@ class ReportSchedule(models.Model):
     owner_id = fields.Many2one('res.users', required=True, default=lambda self: self.env.user)
     frequency = fields.Selection([('daily', 'Daily'), ('weekly', 'Weekly'), ('monthly', 'Monthly')], required=True, default='weekly')
     next_run_on = fields.Date(required=True, default=fields.Date.context_today)
-    state = fields.Selection([('active', 'Active'), ('paused', 'Paused')], required=True, default='active')
+    state = fields.Selection([('active', 'Active'), ('paused', 'Paused')], required=True, default='active', string='Status')
     last_run_at = fields.Datetime(readonly=True)
     delivery_ids = fields.One2many('jakh.report.delivery', 'schedule_id', readonly=True)
 
@@ -771,7 +771,7 @@ class ReportDelivery(models.Model):
     report_type = fields.Selection(related='schedule_id.report_type', store=True, readonly=True)
     generated_at = fields.Datetime(required=True, readonly=True)
     snapshot = fields.Text(required=True, readonly=True)
-    state = fields.Selection([('generated', 'Generated')], default='generated', required=True, readonly=True)
+    state = fields.Selection([('generated', 'Generated')], default='generated', required=True, readonly=True, string='Status')
 
     @api.model_create_multi
     def create(self, values_list):
@@ -813,7 +813,7 @@ class ProductionReadiness(models.Model):
     zero_critical_high_defects = fields.Boolean(string='No open critical or high defects')
     rpo_minutes = fields.Integer(required=True, default=60, string='Measured RPO (minutes)')
     rto_minutes = fields.Integer(required=True, default=480, string='Measured RTO (minutes)')
-    state = fields.Selection([('draft', 'Draft'), ('ready', 'Evidence complete'), ('accepted', 'Production accepted'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('ready', 'Evidence complete'), ('accepted', 'Production accepted'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     accepted_by = fields.Many2one('res.users', readonly=True)
     accepted_at = fields.Datetime(readonly=True)
 

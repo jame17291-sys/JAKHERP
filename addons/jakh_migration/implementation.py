@@ -133,7 +133,7 @@ class ImplementationImport(models.Model):
     upload = fields.Binary(string='Filled workbook', attachment=True)
     filename = fields.Char()
     state = fields.Selection([('draft', 'Draft'), ('previewed', 'Previewed'), ('done', 'Imported')], default='draft',
-                             required=True, readonly=True)
+                             required=True, readonly=True, string='Status')
     reviewed = fields.Boolean(string='I reviewed the preview')
     result = fields.Text(readonly=True)
     issues = fields.Json(readonly=True)

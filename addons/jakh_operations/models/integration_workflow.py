@@ -40,7 +40,7 @@ class IntegrationEvent(models.Model):
     wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, readonly=True, check_company=True)
     payload = fields.Text(required=True, readonly=True)
     payload_hash = fields.Char(required=True, readonly=True)
-    state = fields.Selection([('received', 'Received'), ('prepared', 'Ready for business approval'), ('failed', 'Failed')], required=True, default='received', readonly=True)
+    state = fields.Selection([('received', 'Received'), ('prepared', 'Ready for business approval'), ('failed', 'Failed')], required=True, default='received', readonly=True, string='Status')
     target_model = fields.Char(readonly=True)
     target_id = fields.Integer(readonly=True)
     error_message = fields.Text(readonly=True)

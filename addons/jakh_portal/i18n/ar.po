@@ -3225,17 +3225,6 @@ msgid "Start"
 msgstr "البداية"
 
 #. module: jakh_portal
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party_member__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_search
 #: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_changes
@@ -3247,6 +3236,13 @@ msgstr "الحالة"
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_submittals
 #: model_terms:ir.ui.view,arch_db:jakh_portal.rfi_search
 #: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_home
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party_member__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__state
 msgid "Status"
 msgstr "الحالة"
 
