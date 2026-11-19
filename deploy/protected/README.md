@@ -3,8 +3,19 @@
 Owner-selected direction, 19 November 2026: customer-owned hosting/data, with
 JAKH-controlled release signing and protected-code unlock. This package is an
 isolated **synthetic prototype**, not a deployable or accepted JAKH ERP edition.
-It never imports the ERP, reads customer records, executes decrypted code or
-packages JAKH business addons. Existing licences and running services are unchanged.
+It never imports the ERP, reads customer records or packages JAKH business
+addons. The separate native workload executes only a fixed SHA-pinned public dummy. Existing licences and running services are unchanged.
+
+## Native cloud fixture milestone — 19 November 2026
+
+The owner-observed v4.1 Google TDX fixture passed: public result47 and an
+independent author-project KMS Decrypt audit confirmed; VM/disk deleted and
+verification disabled. [Exact receipt and limits](../../handover/protected-customer-prototype-2026-11-19/hardware-positive-owner-receipt.json).
+Full ERP packaging, licence clearance, hostile-owner extraction/relay tests and
+customer runtime acceptance remain open. Key/image/access retirement is prepared
+but not yet owner-executed. The earlier local broker below is a different path:
+it does not inherit native hardware acceptance or transfer its nonce guarantees
+to the STS/KMS fixture. Keep these evidence scopes distinct.
 
 ## Implemented
 
@@ -34,7 +45,8 @@ packages JAKH business addons. Existing licences and running services are unchan
 The broker is NOT a network service, KMS, licensing system or production
 credential issuer. It has no deployment command. There is no flag that switches
 this fixture builder to packaging real application source. Actual cloud
-attestation, external encryption-key storage, approved distribution and the full
+attestation and author KMS use now have separate native dummy-fixture evidence;
+this local broker has no hardware acceptance. Approved distribution and the full
 ERP runtime remain separate gates. Do not expose this Python object as an
 Internet endpoint or use its local SQLite challenge store as a fleet service.
 

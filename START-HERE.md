@@ -1,14 +1,17 @@
 # JAKH: start here on any laptop or with any AI
 
-**19 November 2026 owner-selected protection work:** the owner accepted customer-owned
-hosting with JAKH-controlled protected-code unlock. [Phase 1 prototype](deploy/protected/README.md)
-is isolated synthetic encryption, Google-token policy and key-wrapping code with local tests;
-it does not package actual ERP source or establish cloud/production protection. Real hardware
-testing, compatible ERP deployment and ownership/licence clearance remain open. No current
-licence, release runtime or live system was changed. A separate empty test project was created;
-read the [implementation checkpoint](handover/protected-customer-prototype-2026-11-19/README.md).
-The owner reports sole development using official Community source and OpenAI/Claude Pro.
-Continue the earlier gap register below.
+**19 November 2026 protection milestone:** the owner selected customer-owned
+hosting/data with separate JAKH-controlled protected-code unlock. The native
+Google TDX **public dummy fixture passed** at17:29:49Z: expected result and
+independent key-project Decrypt audit confirmed, VM/disk deleted, provider
+disabled. [Receipt, exact scope and next cleanup](handover/protected-customer-prototype-2026-11-19/README.md).
+89 isolated tests pass. This did not package actual ERP code or establish full
+ERP/theft-resistance/customer acceptance. Licence clearance, hostile-owner
+extraction/relay tests and full runtime adaptation remain open. The dummy key,
+image and temporary-resource retirement is prepared but not yet cloud-executed;
+key billing continues until actual scheduled destruction. No ERP release,
+licence or live demo was changed. The owner reports sole development using
+official Community source and OpenAI/Claude Pro. Preserve the gap register below.
 
 **19 November 2026 continuation review (source/documentation only):** read
 [customer releases, implementation and Primavera](handover/customer-release-integration-2026-11-19/README.md)

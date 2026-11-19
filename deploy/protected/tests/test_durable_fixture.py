@@ -153,3 +153,23 @@ class DurableFixtureTests(unittest.TestCase):
         self.assertTrue(report['test_vm_deleted'])
         self.assertTrue(report['test_boot_disk_deleted'])
         self.assertEqual(report['checkpoint_cleanup_failure_type'], 'OSError')
+
+    def test_readiness_log_query_has_explicit_five_minute_bound_and_newest_first(self):
+        base = Mock()
+        base.resource.return_value = []
+        with patch.object(runner, 'base', base), patch.object(runner, 'utcnow', return_value=
+                datetime(2026, 11, 19, 14, 0, tzinfo=timezone.utc)):
+            self.assertEqual(runner.logs(runner.PROJECT, 'logName="fixed-public-fixture"', limit=1), [])
+        args, kwargs = base.resource.call_args
+        self.assertIn('timestamp>="2026-11-19T13:55:00Z"', args[2])
+        self.assertIn('--order=desc', args)
+        self.assertFalse(any(a.startswith('--freshness') for a in args))
+        self.assertEqual(kwargs['timeout'], 40)
+
+    def test_recovery_query_keeps_original_run_time_instead_of_only_recent_logs(self):
+        base = Mock()
+        base.resource.return_value = []
+        query = 'timestamp>="2026-11-19T12:00:00Z" AND resource.labels.instance_id="456"'
+        with patch.object(runner, 'base', base):
+            runner.logs(runner.PROJECT, query)
+        self.assertEqual(base.resource.call_args.args[2], query)

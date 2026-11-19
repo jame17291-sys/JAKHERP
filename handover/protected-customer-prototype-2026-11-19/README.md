@@ -22,13 +22,22 @@ useToDecrypt permission denial after an unrelated disabled-API error was fixed.
 All-layer known-marker scanning passed with only an exact unchanged public
 GnuTLS self-test-library exception. This does not prove arbitrary leak resistance.
 
-Three bounded TDX VMs ran. The first exposed delayed IAM read-back; a no-VM probe
-confirmed it and bounded convergence checks were added. The second refused STS
-federation. Google source showed HOSTNAME is included in runtime claims; the
-corrected exact-environment rule compiled. The third controller disconnected;
-recovery found its stopped VM but could not read stopped-instance serial output.
-Recovery confirmed all three VMs and boot disks deleted and the provider disabled.
-**No hardware-fixture positive has been accepted.**
+Four bounded TDX VMs ran. The first exposed delayed IAM read-back; bounded
+convergence checks fixed it. The second refused federation; a missing measured
+HOSTNAME was corrected. The third controller disconnected and stopped-instance
+serial output was unavailable. Recovery removed those VMs/disks without accepting
+an unproven result. Cloud Logging, exact author audit evidence and atomic
+checkpoints replaced serial-only observation; explicit timestamp bounds fixed
+an ASC/freshness readiness-query bug.
+
+**The fourth public hardware fixture PASSED.** Owner-observed controller output
+for VM `7613811923054923630` shows the expected dummy result and author-project
+KMS Decrypt audit both confirmed (one event each). It started at17:27:24.429236Z
+and completed at17:29:49.725850Z. The controller stopped, provider was disabled,
+and VM/boot disk were deleted. The exact v4.1 source SHA and observed fields are
+in [hardware-positive-owner-receipt.json](hardware-positive-owner-receipt.json).
+This is a native Google WIF/KMS hardware-flow result for public dummy code only.
+It does not accept full JAKH ERP protection or hostile-owner extraction resistance.
 
 The key version and private fixture image remain; final billable-resource cleanup
 is not complete. The software key lists at US$0.06/month prorated. Actual invoice
@@ -39,35 +48,36 @@ or start another VM after it expires without reviewing cleanup.
 
 ## Current next step
 
-The owner confirmed both Logging APIs, an expiring workload-project-only
-LogWriter grant, and unexempted KMS DATA_READ audit setup in the author project.
-That audit-only REST update excluded IAM bindings and preserved the etag.
+Preserve the sanitized accepted report before cleanup. The prepared retirement
+helper checks the exact accepted VM/time/result, both project IDs/numbers,
+absence of workload-project VMs/disks, disabled final enrollment and the one
+software fixture key version. It then disables/schedules version1 destruction,
+removes only the exact dummy digest, deletes an otherwise empty fixture repo,
+removes scoped temporary grants/account/pool and the isolated network. Unexpected
+resources stop the affected cleanup. Projects and audit evidence are retained.
 
-V4 is implemented and locally tested, but not installed/checked or run in Cloud
-Shell yet. Install the fingerprint-checked helper and run **--check only** first.
-It validates logging, owner private-log read permissions, the pinned v3 helper and
-exact disabled policy. It can reset only the independently recovered dead-VM
-rule, with no existing VM/fixture disk. It creates no VM.
+No retirement command has been run in the cloud yet. Even scheduled key
+versions remain billable until actual destruction (configured wait24h). Keep
+actual destruction/invoice confirmation separate from completed cleanup actions.
+Do not start another old helper against the retired resources.
 
-A later separately started --start run will use Cloud Logging, atomic checkpoints,
-an exclusive controller lock and exact instance enrollment. Acceptance requires
-both the fixed dummy result and author-project successful KMS Decrypt evidence
-for that VM's mapped federated subject/key/permission. Workload-project logs alone
-can be forged with ordinary LogWriter credentials and are insufficient.
---recover collects durable evidence and cleans up without creating a VM.
-The fixed runtime deadline and nohup do not guarantee stopped-disk deletion;
-explicit cleanup confirmation remains required after interruption. Disabling a
-provider does not revoke already-issued bearer access tokens.
+V4.1 used an exclusive controller lock, a detached starter/receipt, durable Cloud
+Logging, atomic checkpoints and exact instance enrollment. Acceptance required
+both the fixed dummy result and author-project successful Decrypt for that VM's
+mapped federated subject/key/permission; ordinary workload LogWriter output alone
+is forgeable and was insufficient. Disabling a provider does not revoke an
+already-issued bearer token; key retirement and binding removal close this fixture.
 
 ## Local verification and remaining acceptance
 
-76 isolated tests passed, zero failures/errors/skips. They cover cryptography,
+89 isolated tests passed, zero failures/errors/skips. They cover cryptography,
 JWT policy, known-marker scans, startup refusal, exact runtime environment,
 IAM convergence, audit-only policy updates, independent author evidence,
 checkpoint persistence, disconnect recovery and ownership-safe cleanup.
 Google JWT keys are substituted by a local test authority in local crypto tests.
-These checks do not establish a real Google-issued positive, hostile-owner
-extraction resistance or ERP compatibility. The earlier 17 documentation tests
+Local checks alone do not establish real hardware acceptance; the separate
+owner-reported native hardware flow passed. Hostile-owner extraction resistance
+and ERP compatibility remain unaccepted. The earlier 17 documentation tests
 were historical checks, not a new run against every subsequent cloud helper.
 
 The earlier local broker uses nonce/recipient-bound single-use challenges. The

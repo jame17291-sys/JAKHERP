@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "evidence_source": "Owner Cloud Shell output from read-only checkpoint status of the SHA-pinned v4.1 controller",
+  "controller_script_sha256": "9024149f08f9d581f68cef5c2a0f45efc8348461888f4fa9b2b79504c580ed2b",
+  "owner_observed_controller_running": false,
+  "owner_observed_result": {
+    "stage": "complete",
+    "instance_id": "7613811923054923630",
+    "started_utc": "2026-11-19T17:27:24.429236Z",
+    "updated_utc": "2026-11-19T17:29:49.725850Z",
+    "absolute_vm_delete_deadline_utc": "2026-11-19T17:57:24Z",
+    "hardware_fixture_positive": true,
+    "workload_result_seen": true,
+    "workload_unlocked": true,
+    "author_decryption_confirmed": true,
+    "verification_disabled_after_test": true,
+    "test_vm_deleted": true,
+    "test_boot_disk_deleted": true,
+    "workload_log_entries_seen": 1,
+    "author_audit_entries_seen": 1
+  },
+  "synthetic_only": true,
+  "actual_jakh_source_packaged": false,
+  "customer_erp_accepted": false,
+  "hostile_owner_extraction_accepted": false,
+  "agent_authenticated_direct_cloud_access": false,
+  "full_cloud_evidence_snapshot": "~/jakh-protection-fixture-261119/author/hardware-durable-current.json; cleanup preserves a separate accepted-hardware-positive-7613811923054923630.json",
+  "actual_invoice_verified": false
+}

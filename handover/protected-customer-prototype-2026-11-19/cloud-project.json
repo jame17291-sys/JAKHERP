@@ -7,13 +7,13 @@
   "verified_by": "Cloud Console completion notification and selected project welcome page",
   "existing_billing_account_linked": true,
   "billing_account_id_saved": false,
-  "virtual_machines_created": 3,
+  "virtual_machines_created": 4,
   "databases_created": 0,
   "storage_buckets_created": 0,
   "application_deployed": false,
   "keys_or_service_credentials_created": true,
   "production_project_modified": false,
-  "real_hardware_protection_tested": false,
+  "real_hardware_protection_tested": true,
   "runtime_spend_ceiling": "Owner approved US$10 for the one-off hardware test",
   "cleanup_deadline": "2026-11-20T10:30:00Z",
   "runtime_spend_ceiling_usd": 10,
@@ -111,7 +111,7 @@
     "ordinary_container_denial_verified": true,
     "ordinary_container_denial_scope": "Launcher startup guard refused missing launcher token, in network-disabled read-only container. Short check did not inspect UID/files or all layers; no hostile-admin extraction or KMS IAM denial demonstrated."
   },
-  "next_stage": "Owner installs SHA-checked v4 and runs --check only; no VM. Confirm cloud logging and audit-read permissions, reset only the known disabled dead-VM rule, then separately start a bounded test. Original gaps remain open.",
+  "next_stage": "Preserve the successful public hardware evidence and retire its key/image/temporary access/network. Full JAKH ERP packaging, hostile-owner resistance and all original product/Oracle/MCP/fleet gaps remain unaccepted.",
   "cleanup_plan": {
     "deadline_utc": "2026-11-20T10:30:00Z",
     "scope": "One disposable software KMS version; one fixture image/repository; one isolated VPC and dedicated workload identity; at most one c3-standard-4 TDX VM at a time in us-central1-c.",
@@ -413,6 +413,26 @@
         },
         "note": "Snapshot was taken before successful recovery cleanup. Recovery then confirmed both VM and disk deleted; no result could be recovered from the stopped VM serial API."
       }
+    },
+    "v4_1": {
+      "source_sha256": "9024149f08f9d581f68cef5c2a0f45efc8348461888f4fa9b2b79504c580ed2b",
+      "accepted_scope": "public dummy native Google WIF/KMS hardware flow only",
+      "owner_result": {
+        "stage": "complete",
+        "instance_id": "7613811923054923630",
+        "started_utc": "2026-11-19T17:27:24.429236Z",
+        "updated_utc": "2026-11-19T17:29:49.725850Z",
+        "absolute_vm_delete_deadline_utc": "2026-11-19T17:57:24Z",
+        "hardware_fixture_positive": true,
+        "workload_result_seen": true,
+        "workload_unlocked": true,
+        "author_decryption_confirmed": true,
+        "verification_disabled_after_test": true,
+        "test_vm_deleted": true,
+        "test_boot_disk_deleted": true,
+        "workload_log_entries_seen": 1,
+        "author_audit_entries_seen": 1
+      }
     }
   },
   "billing_status_explained_to_owner": {
@@ -440,9 +460,68 @@
     "reason": "Stopped VM serial output unavailable; Cloud Shell lost controller before final report. Application logs writable with ordinary SA credentials cannot by themselves prove attested key release.",
     "key_audit_setup_prepared_and_locally_tested": true,
     "v4_helper_sha256": "825a86a00d21e7251cd2673a27d830b0a3d28d3229943c8605945c11f3bf76b0",
-    "v4_installed_or_checked_in_cloud_shell": false,
+    "v4_installed_or_checked_in_cloud_shell": true,
     "v4_started_a_vm": false,
     "local_synthetic_suite_tests": 76,
-    "local_synthetic_suite_passed": true
-  }
+    "local_synthetic_suite_passed": true,
+    "v4_source_installed_fingerprint_verified": true,
+    "v4_cloud_readiness_passed": false,
+    "v4_readiness_failure": "TimeoutExpired; original CLI hid which gcloud subprocess timed out; no VM created by --check.",
+    "v4_readiness_trace": {
+      "account_seconds": 0.7,
+      "token_seconds": 0.8,
+      "key_project_policy_seconds": 2.0,
+      "workload_project_policy_seconds": 1.9,
+      "timed_out_command": "logging read / test project",
+      "subprocess_timeout_seconds": 40,
+      "no_vm_created": true
+    },
+    "log_search_fix": {
+      "finding": "ASC order disables --freshness. Original preflight had no explicit timestamp, so searched all available history; this is a confirmed query defect, not proof no other latency exists.",
+      "source": "https://docs.cloud.google.com/sdk/gcloud/reference/logging/read",
+      "corrected_sha256": "9024149f08f9d581f68cef5c2a0f45efc8348461888f4fa9b2b79504c580ed2b",
+      "newest_first": true,
+      "readiness_lower_bound_minutes": 5,
+      "original_runtime_recovery_start_preserved": true,
+      "cloud_applied_or_checked": true,
+      "local_suite_tests": 80,
+      "local_suite_passed": true,
+      "installer_reconstruction_and_idempotence_checked": true
+    },
+    "v4_1_cloud_readiness_passed": true,
+    "v4_1_readiness_owner_output": "PASS: durable logging, owner read access and disabled policy checked. No server started.",
+    "v4_1_started_a_vm": true,
+    "latest_local_suite_tests": 89,
+    "latest_local_suite_passed": true,
+    "detached_controller_start_receipt": {
+      "controller_pid": 2983,
+      "launched_utc": "2026-11-19T17:27:04.228155+00:00",
+      "script_sha256": "9024149f08f9d581f68cef5c2a0f45efc8348461888f4fa9b2b79504c580ed2b",
+      "controller_log": "durable-controller-1795109224227562550.log",
+      "synthetic_only": true,
+      "child_claimed_run_lock": true
+    },
+    "v4_1_controller_started": true,
+    "v4_1_vm_creation_confirmed": true,
+    "v4_1_result": {
+      "stage": "complete",
+      "instance_id": "7613811923054923630",
+      "started_utc": "2026-11-19T17:27:24.429236Z",
+      "updated_utc": "2026-11-19T17:29:49.725850Z",
+      "absolute_vm_delete_deadline_utc": "2026-11-19T17:57:24Z",
+      "hardware_fixture_positive": true,
+      "workload_result_seen": true,
+      "workload_unlocked": true,
+      "author_decryption_confirmed": true,
+      "verification_disabled_after_test": true,
+      "test_vm_deleted": true,
+      "test_boot_disk_deleted": true,
+      "workload_log_entries_seen": 1,
+      "author_audit_entries_seen": 1
+    },
+    "v4_1_controller_finished": true
+  },
+  "hardware_fixture_positive_verified": true,
+  "hardware_fixture_only_accepted": true,
+  "actual_jakh_runtime_protection_accepted": false
 }

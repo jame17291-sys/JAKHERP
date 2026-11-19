@@ -19,11 +19,11 @@
     {
       "id": "IP-02",
       "priority": "highest",
-      "status": "synthetic_prototype_tested_hardware_pending",
+      "status": "dummy_hardware_passed_erp_and_hostile_owner_pending",
       "requirement": "Protected workload on customer-owned hosting",
       "finding": "Current deployment ships readable Python application files.",
       "closure_evidence": "Encrypted payload, independent key policy and production attestation; hostile project-owner extraction tests pass.",
-      "progress_2026_11_19": "Isolated fixture encryption, Google OIDC policy verification and recipient-bound wrapped-key broker implemented; see deploy/protected and the new handover. Local tests are not hardware acceptance."
+      "progress_2026_11_19": "Owner observed native Google hardware fixture success at17:29:49Z: VM7613811923054923630, expected public result and independent author KMS Decrypt audit both true; VM/disk deleted and verification disabled. Actual ERP code was not packaged. Hostile-owner/relay/extraction, licence clearance and full customer runtime acceptance remain open. See protected-customer-prototype handover and hardware-positive-owner-receipt.json."
     },
     {
       "id": "DATA-01",

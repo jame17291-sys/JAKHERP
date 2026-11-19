@@ -178,3 +178,42 @@ contain public header-only PEM marker literals, with no key body. The publish
 guard keeps those source literals intact and exempts only their exact complete
 file SHA-256 plus path from the header category. Other categories still scan;
 any edit or copied path restores the finding. Regression checks cover both.
+
+Owner installed the exact v4 fingerprint and ran --check. It stopped with
+TimeoutExpired, so cloud readiness has not passed and no new VM was started.
+The next diagnostic wraps only gcloud command-family names and elapsed times,
+without printing stdout/stderr, credentials, queries or IAM expressions. It
+reuses the pinned v4 unchanged, keeps existing timeouts, and selects --check.
+Two isolated checks verify token output and timeout arguments stay hidden.
+
+Trace identified the first logging read as the timed-out call (40s); preceding
+account/token/IAM reads took 0.7/0.8/2.0/1.9s. Google documents that --freshness
+is ignored with ASC ordering; that original no-timestamp readiness query had no
+time bound. V4.1 searches newest first, supplies an explicit last-five-minute
+readiness bound, and preserves the original run timestamp for actual/recovery
+evidence. Identity/evidence/hardware/cleanup gates and the 40s timeout are
+unchanged. 80 isolated tests passed; exact installer reconstruction, idempotence
+and differing-file refusal were checked locally. Cloud application/check pending;
+no new VM. Reference: https://docs.cloud.google.com/sdk/gcloud/reference/logging/read
+
+Owner applied v4.1, both recent log checks returned and readiness PASSED.
+No server started by that check. Next command starts the exact SHA-pinned v4.1
+controller detached with nohup, exclusive starter/controller locks, a private
+log and saved PID receipt. It repeats all preflight gates and retains the
+original 30-minute VM deadline; Cloud Shell VM loss still needs recovery.
+No fourth VM or hardware-positive result is confirmed yet.
+
+Owner started detached controller PID2983 at2026-11-19T17:27:04.228155+00:00;
+v4.1 SHA9024149f08f9d581f68cef5c2a0f45efc8348461888f4fa9b2b79504c580ed2b,
+private log durable-controller-1795109224227562550.log. Child claimed the run
+lock. This confirms a controller, not VM creation or hardware success. Next
+read only the checkpoint matching this launch and confirm cleanup separately.
+
+Accepted public hardware milestone: owner read complete checkpoint for VM
+7613811923054923630, started17:27:24.429236Z, finished17:29:49.725850Z. Both
+workload result and author-project decryption audit were true (one entry each).
+Controller stopped, provider disabled, VM and boot disk deleted. This accepts
+only the public native WIF/KMS fixture, not ERP protection or hostile-owner
+resistance. The new owner receipt preserves exact observed fields. Next retire
+the fixed public fixture key/image/access/network, preserving evidence first.
+89 local tests passed; no cleanup command has been run in the cloud yet.

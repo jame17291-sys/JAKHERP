@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "observed_at_utc": "2026-11-19T13:08:26.766662+00:00",
-  "scope": "76 isolated synthetic crypto, policy, image and cloud-controller tests; separate owner cloud receipts in cloud-project.json",
-  "tests_run": 76,
+  "observed_at_utc": "2026-11-19T17:38:33.458074+00:00",
+  "scope": "89 isolated tests plus a separately owner-observed positive native Google hardware fixture result",
+  "tests_run": 89,
   "failures": [],
   "errors": [],
   "skipped": [],
@@ -14,12 +14,19 @@
   "production_accepted": false,
   "keys_or_tokens_saved": false,
   "customer_data_used": false,
-  "latest_suite_rerun": "76 tests, 0 failures/errors/skips",
+  "latest_suite_rerun": "89 tests, 0 failures/errors/skips; fixed-fixture retirement safety cases included",
   "existing_documentation_deployment_structural_tests_passed": 17,
   "erp_runtime_dependencies_changed": false,
   "addon_runtime_changed": false,
   "cloud_test_project_created": true,
   "billable_test_compute_started": true,
   "full_customer_erp_protected": false,
-  "confidential_hardware_positive_accepted": false
+  "confidential_hardware_positive_accepted": true,
+  "cloud_v4_readiness_passed": false,
+  "cloud_v4_1_fix_local_reconstruction_verified": true,
+  "cloud_v4_1_readiness_passed": true,
+  "detached_v4_1_start_owner_execution_pending": false,
+  "native_google_federation_and_kms_positive": true,
+  "local_custom_jwt_validator_tested_with_real_google_token": false,
+  "real_google_attestation_validated_note": "Local custom JWT validation still uses a test authority. The separate native Google WIF/STS + KMS author audit hardware fixture succeeded; no raw Google JWT was exported or validated by that custom local path."
 }

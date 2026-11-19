@@ -1,4 +1,4 @@
-"""V4 public-dummy controller: durable logs, author audit, atomic recovery.
+"""V4.1 public-dummy controller: durable logs, author audit, atomic recovery.
 
 --check creates no VM. --start creates one bounded TDX VM. --recover never
 creates a VM. Uses the exact previously installed v3 helper for reviewed Google
@@ -75,8 +75,15 @@ def load_base():
 
 
 def logs(project, query, limit=100):
+    # gcloud --freshness is ignored with ASC ordering. The original readiness
+    # query therefore had no time bound. Keep a literal lower bound for empty
+    # readiness searches, preserve the run's bound during execution/recovery,
+    # and read newest first. No timeouts or evidence requirements are relaxed.
+    if 'timestamp>=' not in query:
+        since = (utcnow()-timedelta(minutes=5)).isoformat().replace('+00:00', 'Z')
+        query += ' AND timestamp>="'+since+'"'
     rows = base.resource('logging', 'read', query, '--project='+project,
-                         '--order=asc', '--limit='+str(limit), '--freshness=2h', timeout=40)
+                         '--order=desc', '--limit='+str(limit), timeout=40)
     if not isinstance(rows, list):
         raise RuntimeError('Invalid logging response.')
     return rows
@@ -227,6 +234,7 @@ def preflight():
                for b in operator.get('bindings', [])):
         raise RuntimeError('Expiring workload log-write grant not confirmed.')
     for project in (PROJECT, AUTHOR):
+        print('Checking recent log access: '+project, flush=True)
         logs(project, 'logName="projects/'+project+'/logs/confidential-space-launcher"', limit=1)
     # Reset only the exact independently recovered third-run rule, while disabled
     # and with no VM or fixture disk. An arbitrary policy is never approved.
