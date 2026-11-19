@@ -1,6 +1,9 @@
 # Actual ERP protection — boundary review after the hardware fixture
 
-19 November 2026. Source inspection and acceptance requirements only. No ERP
+Historical inspection baseline,19 November 2026. Subsequently implemented and
+tested the separate [internal offline rehearsal](INTERNAL-ERP-REHEARSAL.md);
+its evidence supersedes the inspection-only status below. Customer/hardware
+acceptance remains pending. At the inspection stage, no ERP
 process, database, licence, permission or live service was changed. The local
 ERP demo stays paused; the retired public cloud fixture must not be reused.
 

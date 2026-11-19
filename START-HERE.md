@@ -1,11 +1,21 @@
 # JAKH: start here on any laptop or with any AI
 
+**19 November 2026 actual ERP protection progress:** a separate internal build
+now inventories all13 addons, encrypts417 Python files and initializes the actual
+ERP in a new synthetic database (155 total modules; HTTP/schedulers off). Ten ORM
+checks and five signed-startup checks passed; 116 isolated component tests pass.
+The test database is stopped. [Scope, evidence and remaining work](deploy/protected/INTERNAL-ERP-REHEARSAL.md).
+Existing LGPL declarations are retained. This build uses local private test keys;
+it is not hardware-unlocked or approved for customer distribution. Full bilingual
+workflows, PDF/workers/migrations/restore, real-ERP hostile-host/relay tests and
+licence clearance remain open. No retained demo or live customer data was used.
+
 **19 November 2026 protection milestone:** the owner selected customer-owned
 hosting/data with separate JAKH-controlled protected-code unlock. The native
 Google TDX **public dummy fixture passed** at17:29:49Z: expected result and
 independent key-project Decrypt audit confirmed, VM/disk deleted, provider
 disabled. [Receipt, exact scope and next cleanup](handover/protected-customer-prototype-2026-11-19/README.md).
-94 isolated tests pass. This did not package actual ERP code or establish full
+At that dummy-fixture milestone,94 isolated tests passed. It did not package actual ERP code or establish full
 ERP/theft-resistance/customer acceptance. Licence clearance, hostile-owner
 extraction/relay tests and full runtime adaptation remain open. Immediate test cleanup succeeded twice; the image, test identities and network
 are removed. The dummy key is scheduled for20Nov17:44:43UTC; actual destruction

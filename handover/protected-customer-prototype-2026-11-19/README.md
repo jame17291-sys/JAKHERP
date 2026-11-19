@@ -71,7 +71,23 @@ Settings access as trusted signing/key authority. Keep business configuration
 available through reviewed interfaces while accepting the full runtime against
 hostile hosting-owner and database-owner tests.
 
-## Local verification and remaining acceptance
+## Actual ERP continuation — internal offline build
+
+The subsequent [actual-ERP rehearsal](../../deploy/protected/INTERNAL-ERP-REHEARSAL.md)
+inventories all13 addons, encrypts417 backend/test Python files and initializes155
+native/JAKH modules in a new synthetic database with HTTP/schedulers disabled.
+Ten actual ORM checks and five signed-startup checks passed. The latter activate
+the signed allowlist before registry load and reject customer-supplied startup
+modules. The test database is stopped; existing demos/customer data are untouched.
+The expanded component suite passes116 tests with no failures/errors/skips.
+[Receipt](real-erp-offline-receipt.json), [source split](real-erp-distribution.json).
+
+This uses local private test keys, not actual-ERP hardware key release. No new
+cloud compute was launched. Current LGPL notices/manifests are unchanged; no
+customer-distribution approval is implied. Complete runtime coverage and hostile
+hosting-owner extraction/relay tests still remain, as do the original14 gaps.
+
+## Earlier dummy-fixture verification and remaining acceptance
 
 94 isolated tests passed, zero failures/errors/skips. They cover cryptography,
 JWT policy, known-marker scans, startup refusal, exact runtime environment,

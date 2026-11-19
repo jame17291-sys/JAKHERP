@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "date": "2026-11-19",
+  "scope": "internal-offline-real-erp-security-evaluation",
+  "source_commit": "2588db9a9bb3acd3b01de9dc94ddfa9f3f7e4b31",
+  "customer_distribution_approved": false,
+  "licences_changed": false,
+  "build": {
+    "schema": 1,
+    "purpose": "internal-real-erp-security-evaluation",
+    "customer_distribution_approved": false,
+    "source_commit": "2588db9a9bb3acd3b01de9dc94ddfa9f3f7e4b31",
+    "source_boundary": {
+      "backend_candidate": 260,
+      "upstream_adapted": 1,
+      "browser_assets": 169,
+      "customer_configuration": 240,
+      "acceptance_only": 157,
+      "licence_notices": 2
+    },
+    "module_count": 13,
+    "encrypted_python_files": 417,
+    "encrypted_import_entries": 417,
+    "native_patch": {
+      "purpose": "internal-real-erp-security-evaluation",
+      "customer_distribution_approved": false,
+      "upstream_license": "LGPL-3.0",
+      "files": [
+        {
+          "path": "tools/safe_eval/evaluation.py",
+          "original_sha256": "5e07c2f9d3446365083ecb9aef2bda9f40e4bfcedfcfbfb972d10ae255b6c6bb",
+          "modified_sha256": "506f9da901f3639d752f42d8ab08bfbd02f5ac447a195559f6c6726b23df0ce1",
+          "hooks": [
+            "database-expression-authorization"
+          ]
+        },
+        {
+          "path": "addons/base/models/ir_qweb.py",
+          "original_sha256": "f80ca78702c43017bb094d5f1b345cbf2a8f3c886cbe20f6f49a1f3581329a65",
+          "modified_sha256": "fff218f05556338743765008d1819d295d4370e181ce5ed8f7912d0ba37b9bd3",
+          "hooks": [
+            "database-template-authorization"
+          ]
+        },
+        {
+          "path": "addons/base/models/ir_attachment.py",
+          "original_sha256": "ec0939025764f4df8e3f4c67bb06791dd78ef07bcd301c24f899597d39b59dc1",
+          "modified_sha256": "41b2bfc1ded8b17710e4ffec3c40f1bc0928e9dbab1801d272b310b2ac15e7da",
+          "hooks": [
+            "descriptor-relative-attachment-read",
+            "http-attachment-root-binding"
+          ]
+        },
+        {
+          "path": "addons/base/models/ir_module.py",
+          "original_sha256": "578940ac4122d1aa6fe8832726ab26ea0f4f892ec0ee4530337747a73e3528eb",
+          "modified_sha256": "be754f70562caf526b5aa1808346e0d18d63853ba30f936e7a50b81049e50bd4",
+          "hooks": [
+            "button_immediate_install",
+            "button_immediate_uninstall",
+            "button_immediate_upgrade",
+            "button_install",
+            "button_reset_state",
+            "button_uninstall",
+            "button_uninstall_wizard",
+            "button_upgrade",
+            "update_list"
+          ]
+        },
+        {
+          "path": "modules/module.py",
+          "original_sha256": "6f219fd607f78fb0d45fffc5492c7d673a2b0db9e04cfb6010f4a9611c66e819",
+          "modified_sha256": "4e2c1d46995ee511cb0f57e9c48efd92c2c4b185c137c7041dcb9176a55c029c",
+          "hooks": [
+            "encrypted-migration-dispatch",
+            "signed-startup-module-allowlist",
+            "exclude-customer-addon-directory"
+          ]
+        },
+        {
+          "path": "addons/base_import_module/models/ir_module.py",
+          "original_sha256": "a09ee2948ceafc1200550c5895dde97c9d3526a6facab32528f660fdb7769cac",
+          "modified_sha256": "f3ac6c5f9ecda16a7e279cf61276bfd200764861fcebdc6329c38de3c4304dd6",
+          "hooks": [
+            "uploaded-module-execution-block"
+          ]
+        },
+        {
+          "path": "http/stream.py",
+          "original_sha256": "646b58c3896566dad096c74a44be76a79bbb146f36d1722d344fd5757e1d5c81",
+          "modified_sha256": "9c9e822e8b63ebfb9d86f162607e8be166e73b9cdb9368625986a471a9738471",
+          "hooks": [
+            "descriptor-pinned-http-stream"
+          ]
+        },
+        {
+          "path": "http/dispatcher.py",
+          "original_sha256": "e16d745c6b592e4a5be80f6e08f83e8e208448d48791b7db1b580b546cc29528",
+          "modified_sha256": "a6f91e69b5cc66a57ec3bb0c2fd261316c3e2e9a2a3bce4d1f9f1e42dbe8813c",
+          "hooks": [
+            "source-free-client-exceptions"
+          ]
+        }
+      ]
+    },
+    "public_tree_private_source_hashes_absent": true,
+    "raw_encryption_key_in_public_tree": false,
+    "hardware_key_release_used": false,
+    "full_erp_started": false,
+    "copyright_or_licences_changed": false
+  },
+  "reviewed_upstream_import_only_files": 140,
+  "initialization": {
+    "synthetic_only": true,
+    "hardware_key_release_used": false,
+    "full_erp_initialized": true,
+    "test_database_stopped": true,
+    "customer_distribution_approved": false,
+    "http_server_started": false,
+    "initialization_exit_code": 0
+  },
+  "orm_checks": {
+    "schema": 1,
+    "synthetic_only": true,
+    "checks": {
+      "all_13_jakh_modules_installed": true,
+      "jakh_packages_use_encrypted_importer": true,
+      "real_estimate_runs_from_source_free_filename": true,
+      "approved_action_still_runs": true,
+      "literal_configuration_still_works": true,
+      "approved_template_still_renders": true,
+      "unapproved_action_changed_via_sql_refused": true,
+      "module_install_even_for_superuser_refused": true,
+      "arbitrary_expression_refused": true,
+      "modified_database_template_refused": true
+    },
+    "all_checks_passed": true,
+    "installed_native_and_jakh_modules": 155,
+    "approved_expression_hashes": 688,
+    "approved_template_hashes": 458,
+    "hardware_extraction_tested": false,
+    "full_browser_workflows_tested": false,
+    "customer_distribution_approved": false
+  },
+  "signed_startup": {
+    "check_exit_code": 0,
+    "result": {
+      "checks": {
+        "signed_policy_loaded_before_registry": true,
+        "native_registry_read_works": true,
+        "customer_addon_directory_excluded": true,
+        "estimate_works_after_signed_restart": true,
+        "actual_startup_loader_refuses_unapproved_module": true
+      },
+      "all_checks_passed": true,
+      "hardware_extraction_tested": false
+    },
+    "synthetic_database_stopped": true
+  },
+  "actual_native_file_canary_probe": {
+    "scope": "actual native attachment function bodies with owned synthetic canary",
+    "baseline_read_outside_filestore_via_symlink": true,
+    "patched_native_read_denied": true,
+    "legitimate_document_read_unchanged": true,
+    "full_http_orm_tested": false,
+    "customer_host_hardware_tested": false,
+    "real_secrets_read": false,
+    "native_source_files": [
+      {
+        "path": "tools/safe_eval/evaluation.py",
+        "original_sha256": "5e07c2f9d3446365083ecb9aef2bda9f40e4bfcedfcfbfb972d10ae255b6c6bb",
+        "modified_sha256": "506f9da901f3639d752f42d8ab08bfbd02f5ac447a195559f6c6726b23df0ce1",
+        "hooks": [
+          "database-expression-authorization"
+        ]
+      },
+      {
+        "path": "addons/base/models/ir_qweb.py",
+        "original_sha256": "f80ca78702c43017bb094d5f1b345cbf2a8f3c886cbe20f6f49a1f3581329a65",
+        "modified_sha256": "fff218f05556338743765008d1819d295d4370e181ce5ed8f7912d0ba37b9bd3",
+        "hooks": [
+          "database-template-authorization"
+        ]
+      },
+      {
+        "path": "addons/base/models/ir_attachment.py",
+        "original_sha256": "ec0939025764f4df8e3f4c67bb06791dd78ef07bcd301c24f899597d39b59dc1",
+        "modified_sha256": "41b2bfc1ded8b17710e4ffec3c40f1bc0928e9dbab1801d272b310b2ac15e7da",
+        "hooks": [
+          "descriptor-relative-attachment-read",
+          "http-attachment-root-binding"
+        ]
+      },
+      {
+        "path": "addons/base/models/ir_module.py",
+        "original_sha256": "578940ac4122d1aa6fe8832726ab26ea0f4f892ec0ee4530337747a73e3528eb",
+        "modified_sha256": "be754f70562caf526b5aa1808346e0d18d63853ba30f936e7a50b81049e50bd4",
+        "hooks": [
+          "button_immediate_install",
+          "button_immediate_uninstall",
+          "button_immediate_upgrade",
+          "button_install",
+          "button_reset_state",
+          "button_uninstall",
+          "button_uninstall_wizard",
+          "button_upgrade",
+          "update_list"
+        ]
+      },
+      {
+        "path": "modules/module.py",
+        "original_sha256": "6f219fd607f78fb0d45fffc5492c7d673a2b0db9e04cfb6010f4a9611c66e819",
+        "modified_sha256": "c3f1bcbad277088c5fc36cb42995cf58552918fed81660370b267b2fd914a18a",
+        "hooks": [
+          "encrypted-migration-dispatch"
+        ]
+      },
+      {
+        "path": "addons/base_import_module/models/ir_module.py",
+        "original_sha256": "a09ee2948ceafc1200550c5895dde97c9d3526a6facab32528f660fdb7769cac",
+        "modified_sha256": "f3ac6c5f9ecda16a7e279cf61276bfd200764861fcebdc6329c38de3c4304dd6",
+        "hooks": [
+          "uploaded-module-execution-block"
+        ]
+      },
+      {
+        "path": "http/stream.py",
+        "original_sha256": "646b58c3896566dad096c74a44be76a79bbb146f36d1722d344fd5757e1d5c81",
+        "modified_sha256": "9c9e822e8b63ebfb9d86f162607e8be166e73b9cdb9368625986a471a9738471",
+        "hooks": [
+          "descriptor-pinned-http-stream"
+        ]
+      },
+      {
+        "path": "http/dispatcher.py",
+        "original_sha256": "e16d745c6b592e4a5be80f6e08f83e8e208448d48791b7db1b580b546cc29528",
+        "modified_sha256": "a6f91e69b5cc66a57ec3bb0c2fd261316c3e2e9a2a3bce4d1f9f1e42dbe8813c",
+        "hooks": [
+          "source-free-client-exceptions"
+        ]
+      }
+    ]
+  },
+  "limitations": [
+    "Private local test keys; not hardware-unlocked actual ERP.",
+    "Native components and offline ORM only; no full browser, Arabic/PDF/worker/restore acceptance.",
+    "No customer hosting-owner extraction or key/token relay tests for actual ERP.",
+    "155 initialized modules; complete selected runtime inventory parity remains pending.",
+    "Existing native ORM warnings retained for follow-up; no blanket workflow compatibility claim.",
+    "Current LGPL declarations and combined-work obligations not commercially cleared.",
+    "No live or retained local demo used. No cloud server started this stage."
+  ]
+}

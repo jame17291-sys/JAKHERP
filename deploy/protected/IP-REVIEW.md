@@ -46,7 +46,7 @@ Sources: [OpenAI terms](https://openai.com/policies/terms-of-use/),
   a missing notice is not evidence that a file is original. Review the chosen
   production release again before customer distribution.
 
-## Required decision before packaging business code
+## Required decision before customer distribution
 
 Separate (a) upstream Community, its modifications and third-party code/notices,
 (b) eligible independently authored JAKH additions, and (c) browser-delivered
@@ -60,7 +60,18 @@ export rights, while preserving mandatory upstream rights. Confirm the approved
 module/file boundaries and distribution mechanism with qualified IP counsel.
 Do not simply rename all manifests to a proprietary licence or strip attribution.
 
-Only after that boundary is cleared should the fixture-only protection package
-gain a reviewed builder for actual eligible JAKH source. Encrypted deployment
+The separate actual-source builder is restricted to internal security evaluation,
+with existing licences retained and customer distribution explicitly false. The
+original fixture-only builder is unchanged. Encrypted deployment
 does not provide an exception to licence obligations. Retain the old release's
 legal/source materials and existing recipients' rights as applicable.
+
+Rechecked primary sources on19November2026: the official
+[20.0 source licence](https://github.com/odoo/odoo/blob/20.0/LICENSE) declares
+LGPLv3. [LGPL section4](https://www.gnu.org/licenses/lgpl-3.0.en.html) requires
+notices and one of its specified mechanisms for combined works, with modification,
+recombination/relinking and applicable installation-information conditions.
+Protecting independently eligible JAKH additions does not remove those rights.
+An image that only accepts JAKH-approved framework hashes cannot be pronounced
+compliant merely because matching upstream source is offered. The actual locking
+mechanism and chosen code boundary still need a concrete distribution review.

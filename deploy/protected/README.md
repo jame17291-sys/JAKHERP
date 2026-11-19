@@ -1,17 +1,20 @@
-# Protected customer installation: phase 1
+# Protected customer installation: engineering prototype
 
 Owner-selected direction, 19 November 2026: customer-owned hosting/data, with
 JAKH-controlled release signing and protected-code unlock. This package is an
 isolated **synthetic prototype**, not a deployable or accepted JAKH ERP edition.
-It never imports the ERP, reads customer records or packages JAKH business
-addons. The separate native workload executes only a fixed SHA-pinned public dummy. Existing licences and running services are unchanged.
+The original cloud fixture executes only a fixed SHA-pinned public dummy. A
+separate [internal actual-ERP rehearsal](INTERNAL-ERP-REHEARSAL.md) now encrypts
+committed addon Python and initializes a new synthetic database with HTTP off.
+It uses private local test keys, not hardware key release. Existing licences,
+retained demos and customer records are unchanged.
 
 ## Native cloud fixture milestone — 19 November 2026
 
 The owner-observed v4.1 Google TDX fixture passed: public result47 and an
 independent author-project KMS Decrypt audit confirmed; VM/disk deleted and
 verification disabled. [Exact receipt and limits](../../handover/protected-customer-prototype-2026-11-19/hardware-positive-owner-receipt.json).
-Full ERP packaging, licence clearance, hostile-owner extraction/relay tests and
+Customer-ready ERP packaging, licence clearance, hostile-owner extraction/relay tests and
 customer runtime acceptance remain open. Immediate key/image/access retirement actions succeeded twice. The key remains
 scheduled until20Nov17:44:43UTC; billing ends after actual destruction. The earlier local broker below is a different path:
 it does not inherit native hardware acceptance or transfer its nonce guarantees
