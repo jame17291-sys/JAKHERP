@@ -39,7 +39,10 @@ overwritten. The Administrator's own employee record is never written.
 1. Upgrade `jakh_operations` to 20.0.6.28.0 with `--i18n-overwrite` (D7, its menu, the hub entry, the Arabic).
 2. Run the demo phases in this order, each in its own process (exclusive database), `run(commit=True)` then `verify()`
    read-only: `demo_r45_partners`, `demo_r45_screens`, `demo_r45_people`, **then** the pictures phase
-   (`demo_r45_pictures`, other session): partners creates contact people who need portraits.
+   (`demo_r45_pictures`, other session): partners creates contact people who need portraits. The employee 360 phase
+   (`demo_r45_employee`, branch `work/r45-employee-360-2026-11-18`) verifies that every employee of Sandstone
+   Contracting LLC has a complete contract: it must run after any phase that creates employees. These three phases
+   create none (partners adds contact people, not employees), so it may run before or after them.
 3. Require for each: `mail_queued is False`, `invitations_sent is False`, `accounting_and_project_facts_unchanged is
    True`; verification `new_rows_created == 0`, `read_only_transaction is True` (R44's `require_feature_phase`).
 4. Re-verify R43's and R44's phases afterwards (done here: all pass).
