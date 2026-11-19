@@ -14,7 +14,7 @@
       "requirement": "Code ownership and distribution licence",
       "finding": "All 13 JAKH addon manifests and COPYRIGHT declare LGPL-3.",
       "closure_evidence": "File-level provenance, ownership/assignments and compatible commercial distribution reviewed; existing rights retained.",
-      "progress_2026_11_19": "Owner reports sole developer using official Community source and OpenAI/Claude Pro; no outside contributor reported. File-level inventory prepared. Upstream modifications and explicit LGPL adaptation notice remain review items; no licences changed."
+      "progress_2026_11_19": "Owner reports sole developer using official Community source and OpenAI/Claude Pro; no outside contributor reported. File-level inventory prepared. Upstream modifications and explicit LGPL adaptation notice remain review items; no licences changed. Owner further reports private backend accounts only, no public/given copies. LGPL combined-work modification/relinking implications of whole-image pinning remain for review; no licence changed."
     },
     {
       "id": "IP-02",
@@ -23,7 +23,7 @@
       "requirement": "Protected workload on customer-owned hosting",
       "finding": "Current deployment ships readable Python application files.",
       "closure_evidence": "Encrypted payload, independent key policy and production attestation; hostile project-owner extraction tests pass.",
-      "progress_2026_11_19": "Owner observed native Google hardware fixture success at17:29:49Z: VM7613811923054923630, expected public result and independent author KMS Decrypt audit both true; VM/disk deleted and verification disabled. Actual ERP code was not packaged. Hostile-owner/relay/extraction, licence clearance and full customer runtime acceptance remain open. See protected-customer-prototype handover and hardware-positive-owner-receipt.json."
+      "progress_2026_11_19": "Owner observed native Google hardware fixture success at17:29:49Z: VM7613811923054923630, expected public result and independent author KMS Decrypt audit both true; VM/disk deleted and verification disabled. Actual ERP code was not packaged. Hostile-owner/relay/extraction, licence clearance and full customer runtime acceptance remain open. See protected-customer-prototype handover and hardware-positive-owner-receipt.json. Immediate dummy cleanup subsequently succeeded twice; key destruction scheduled20Nov17:44:43UTC. Static real-ERP review identified database-executed code/admin configuration boundaries requiring separate acceptance; no extraction exploit demonstrated. See deploy/protected/REAL-ERP-BOUNDARY.md."
     },
     {
       "id": "DATA-01",

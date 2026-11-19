@@ -12,8 +12,8 @@ The owner-observed v4.1 Google TDX fixture passed: public result47 and an
 independent author-project KMS Decrypt audit confirmed; VM/disk deleted and
 verification disabled. [Exact receipt and limits](../../handover/protected-customer-prototype-2026-11-19/hardware-positive-owner-receipt.json).
 Full ERP packaging, licence clearance, hostile-owner extraction/relay tests and
-customer runtime acceptance remain open. Key/image/access retirement is prepared
-but not yet owner-executed. The earlier local broker below is a different path:
+customer runtime acceptance remain open. Immediate key/image/access retirement actions succeeded twice. The key remains
+scheduled until20Nov17:44:43UTC; billing ends after actual destruction. The earlier local broker below is a different path:
 it does not inherit native hardware acceptance or transfer its nonce guarantees
 to the STS/KMS fixture. Keep these evidence scopes distinct.
 

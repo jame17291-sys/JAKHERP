@@ -8,6 +8,9 @@ opinion, copyright determination or new licence. No existing licence was changed
 The owner reports that they downloaded Odoo Community from the official download
 site, then built JAKH themselves using OpenAI and Claude Pro. They report no other
 developer, contractor or purchased product code beyond the standard foundation.
+The owner subsequently confirmed that backend source has stayed in private
+accounts and has not been made public or given to others. This is a reported
+distribution history, not an independently verified account-history audit.
 This answers the outside-contributor question; it does not make upstream code
 original or prove every generated line is exclusively protectable.
 

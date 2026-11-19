@@ -4,6 +4,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock, patch
+import urllib.error
 
 from deploy.protected import cloud_retire_fixture as cleanup
 
@@ -47,26 +48,67 @@ class FixtureRetirementTests(unittest.TestCase):
         base.gcloud.assert_not_called()
 
     def test_other_package_prevents_repository_deletion(self):
-        base = Mock()
-        base.resource.return_value = [{'name':'projects/other-package'}]
-        with patch.object(cleanup, 'base', base), \
-                patch.object(cleanup, 'optional', side_effect=[None, None, {'format':'DOCKER'}]):
+        with patch.object(cleanup, 'api', side_effect=[{'format':'DOCKER'},
+                {'packages':[{'name':'projects/other-package'}]}]) as api:
             with self.assertRaisesRegex(RuntimeError, 'Unexpected package'):
                 cleanup.retire_image({})
-        base.gcloud.assert_not_called()
+        self.assertTrue(all(call.kwargs.get('method', 'GET') == 'GET' for call in api.call_args_list))
 
     def test_existing_other_version_prevents_repository_deletion(self):
-        base = Mock()
         package = 'projects/'+cleanup.PROJECT+'/locations/us-central1/repositories/'+cleanup.NAME+'/packages/fixture'
-        base.resource.side_effect = [[{'name':package}], [{'name':'another-version'}]]
-        with patch.object(cleanup, 'base', base), \
-                patch.object(cleanup, 'optional', side_effect=[None, None, {'format':'DOCKER'}]):
+        with patch.object(cleanup, 'api', side_effect=[{'format':'DOCKER'},
+                {'packages':[{'name':package}]}, {'versions':[{'name':'another-version'}]}]) as api:
             with self.assertRaisesRegex(RuntimeError, 'Other artifact versions'):
                 cleanup.retire_image({})
-        base.gcloud.assert_not_called()
+        self.assertTrue(all(call.kwargs.get('method', 'GET') == 'GET' for call in api.call_args_list))
 
     def test_permission_failure_is_never_treated_as_absence(self):
-        base = Mock()
-        base.gcloud.return_value = SimpleNamespace(returncode=1, stderr='PERMISSION_DENIED', stdout='')
-        with patch.object(cleanup, 'base', base), self.assertRaises(RuntimeError):
-            cleanup.optional('artifacts','repositories','describe','fixed-fixture')
+        opener = Mock()
+        opener.open.side_effect = urllib.error.HTTPError('synthetic',403,'not-to-be-displayed',None,None)
+        with patch.object(cleanup, 'API_TOKEN', 'synthetic'), \
+                patch.object(cleanup.urllib.request, 'build_opener', return_value=opener), \
+                self.assertRaisesRegex(RuntimeError, 'HTTP 403'):
+            cleanup.api('https://artifactregistry.googleapis.com/v1/'+cleanup.REPOSITORY)
+
+    def test_typed_get_404_is_absent_without_reading_error_body(self):
+        opener = Mock()
+        opener.open.side_effect = urllib.error.HTTPError('synthetic',404,'not-to-be-displayed',None,None)
+        with patch.object(cleanup, 'API_TOKEN', 'synthetic'), \
+                patch.object(cleanup.urllib.request, 'build_opener', return_value=opener):
+            self.assertIsNone(cleanup.api('https://artifactregistry.googleapis.com/v1/'+cleanup.REPOSITORY))
+
+    def test_already_deleted_repository_is_a_successful_idempotent_check(self):
+        receipt = {}
+        with patch.object(cleanup, 'api', return_value=None) as api:
+            cleanup.retire_image(receipt)
+        self.assertTrue(receipt['exact_dummy_image_deleted'])
+        self.assertTrue(receipt['empty_repository_deleted'])
+        api.assert_called_once()
+
+    def test_only_the_known_public_digest_allows_repository_cleanup(self):
+        receipt = {}
+        package = cleanup.REPOSITORY+'/packages/fixture'
+        version = package+'/versions/'+cleanup.IMAGE.split('@')[1]
+        with patch.object(cleanup, 'api', side_effect=[{'format':'DOCKER'},
+                {'packages':[{'name':package}]}, {'versions':[{'name':version}]},
+                {'name':'synthetic-operation'}, None]) as api:
+            cleanup.retire_image(receipt)
+        self.assertTrue(receipt['empty_repository_deleted'])
+        deletes = [c for c in api.call_args_list if c.kwargs.get('method') == 'DELETE']
+        self.assertEqual(len(deletes), 1)
+        self.assertEqual(deletes[0].args[0], 'https://artifactregistry.googleapis.com/v1/'+cleanup.REPOSITORY)
+
+    def test_another_project_or_sibling_repository_is_refused_before_auth(self):
+        with patch.object(cleanup, 'base') as base:
+            for url in ('https://artifactregistry.googleapis.com/v1/'+cleanup.REPOSITORY+'-other',
+                        'https://example.invalid/'+cleanup.REPOSITORY):
+                with self.assertRaises(RuntimeError):
+                    cleanup.api(url)
+            base.gcloud.assert_not_called()
+
+    def test_delete_confirmation_waits_for_known_iam_readback_lag(self):
+        with patch.object(cleanup, 'optional', side_effect=[{'state':'ACTIVE'}, {'state':'DELETED'}]) as read, \
+                patch.object(cleanup.time, 'sleep') as sleep:
+            cleanup.confirm_deleted('iam', 'workload-identity-pools', 'describe', cleanup.NAME, soft=True)
+        self.assertEqual(read.call_count, 2)
+        sleep.assert_called_once_with(2)

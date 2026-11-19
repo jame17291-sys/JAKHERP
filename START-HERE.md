@@ -5,11 +5,11 @@ hosting/data with separate JAKH-controlled protected-code unlock. The native
 Google TDX **public dummy fixture passed** at17:29:49Z: expected result and
 independent key-project Decrypt audit confirmed, VM/disk deleted, provider
 disabled. [Receipt, exact scope and next cleanup](handover/protected-customer-prototype-2026-11-19/README.md).
-89 isolated tests pass. This did not package actual ERP code or establish full
+94 isolated tests pass. This did not package actual ERP code or establish full
 ERP/theft-resistance/customer acceptance. Licence clearance, hostile-owner
-extraction/relay tests and full runtime adaptation remain open. The dummy key,
-image and temporary-resource retirement is prepared but not yet cloud-executed;
-key billing continues until actual scheduled destruction. No ERP release,
+extraction/relay tests and full runtime adaptation remain open. Immediate test cleanup succeeded twice; the image, test identities and network
+are removed. The dummy key is scheduled for20Nov17:44:43UTC; actual destruction
+and invoice verification remain pending. No ERP release,
 licence or live demo was changed. The owner reports sole development using
 official Community source and OpenAI/Claude Pro. Preserve the gap register below.
 

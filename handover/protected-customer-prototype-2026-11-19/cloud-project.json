@@ -52,11 +52,12 @@
     "protection_level": "software",
     "destroy_scheduled_duration": "24h",
     "owner_confirmed_empty_key_setup_completed": true,
-    "note": "Version 1 was subsequently created and encrypted the public fixture; still enabled and billable pending final cleanup.",
+    "note": "Public fixture version1 disabled, scheduled for destruction2026-11-20T17:44:43.322828Z, federated decrypt binding removed. Scheduled versions remain billable until destruction.",
     "key_version_subsequently_created": "1",
     "key_version_primary": "1",
-    "key_version_state": "ENABLED (inferred from successful encryption)",
-    "key_version_charges_started": true
+    "key_version_state": "DESTROY_SCHEDULED (repeated owner cleanup read-back)",
+    "key_version_charges_started": true,
+    "key_destroy_time_utc": "2026-11-20T17:44:43.322828Z"
   },
   "owner_verified_regional_quota": {
     "region": "us-central1",
@@ -111,7 +112,7 @@
     "ordinary_container_denial_verified": true,
     "ordinary_container_denial_scope": "Launcher startup guard refused missing launcher token, in network-disabled read-only container. Short check did not inspect UID/files or all layers; no hostile-admin extraction or KMS IAM denial demonstrated."
   },
-  "next_stage": "Preserve the successful public hardware evidence and retire its key/image/temporary access/network. Full JAKH ERP packaging, hostile-owner resistance and all original product/Oracle/MCP/fleet gaps remain unaccepted.",
+  "next_stage": "Immediate cloud cleanup confirmed twice; no new paid resource. Await automatic key destruction20Nov17:44:43Z (21:44Dubai), actual-state verification remains separate. Next review original-code/licence boundaries and customer-DB/admin trust before real ERP packaging; original customer/MCP/fleet/R47/Oracle gaps remain open.",
   "cleanup_plan": {
     "deadline_utc": "2026-11-20T10:30:00Z",
     "scope": "One disposable software KMS version; one fixture image/repository; one isolated VPC and dedicated workload identity; at most one c3-standard-4 TDX VM at a time in us-central1-c.",
@@ -168,7 +169,9 @@
     "push_platform": "linux/amd64",
     "buildkit_index_and_provenance_uploaded": false,
     "note": "Docker --platform notice concerns BuildKit image index/provenance; independent Google runtime hardware attestation has not occurred.",
-    "digest_verified_by_registry_describe": true
+    "digest_verified_by_registry_describe": true,
+    "exact_test_image_deleted_verified": true,
+    "repository_deleted_verified": true
   },
   "workload_identity": {
     "service_account": "fixture-workload@jakh-protection-test-261119.iam.gserviceaccount.com",
@@ -285,7 +288,8 @@
     "created": true,
     "private_google_access_requested": true,
     "ingress_allow_rules_created": false,
-    "firewall_example_commands_not_authorized_or_needed": true
+    "firewall_example_commands_not_authorized_or_needed": true,
+    "deleted_verified": true
   },
   "price_quote": {
     "verified_by": "Owner Cloud Billing Catalog API output, 7 pages; effective 2026-11-19T08:00:00Z",
@@ -438,8 +442,7 @@
   "billing_status_explained_to_owner": {
     "vm_and_boot_disk_latest_confirmed_deleted": true,
     "remaining_billable_items": [
-      "one active software KMS version",
-      "stored fixture image in Artifact Registry"
+      "Software KMS version1 scheduled until2026-11-20T17:44:43.322828Z; actual destruction still unverified. Audit logs retained; actual invoice total unverified."
     ],
     "final_resource_cleanup_complete": false,
     "actual_invoice_total_verified": false,
@@ -447,7 +450,10 @@
     "software_key_monthly_list_price_usd": "0.06",
     "owner_approved_budget_usd": 10,
     "budget_is_automatic_google_billing_cap": false,
-    "new_paid_vm_started_since_last_cleanup": false
+    "new_paid_vm_started_since_last_cleanup": false,
+    "key_destroy_time_utc": "2026-11-20T17:44:43.322828Z",
+    "immediate_cleanup_actions_complete": true,
+    "automatic_key_destruction_pending": true
   },
   "durable_logging": {
     "workload_project_logging_api_enabled_verified": true,
@@ -523,5 +529,51 @@
   },
   "hardware_fixture_positive_verified": true,
   "hardware_fixture_only_accepted": true,
-  "actual_jakh_runtime_protection_accepted": false
+  "actual_jakh_runtime_protection_accepted": false,
+  "fixture_retirement": {
+    "owner_observed_partial_result": {
+      "instance_id": "7613811923054923630",
+      "synthetic_only": true,
+      "accepted_evidence_preserved": true,
+      "cleanup_complete": false,
+      "key_version_state": "DESTROY_SCHEDULED",
+      "key_destroy_time_utc": "2026-11-20T17:44:43.322828Z",
+      "key_billing_ends_after_actual_destruction": true,
+      "federated_key_grant_removed": true,
+      "stopped_at": "Cleanup inventory failed: artifacts docker images"
+    },
+    "image_state_confirmed": true,
+    "remaining_access_and_network_retirement_confirmed": true,
+    "cleanup_actions_complete": true,
+    "revision": "Direct typed REST status for presence checks and narrowly inventoried repository removal; permission failures never count as absence. Existing key schedule retained.",
+    "revision_local_suite_passed": true,
+    "revision_local_suite_tests": 94,
+    "revision_executed_in_cloud": true,
+    "owner_observed_final_result": {
+      "schema": 1,
+      "evidence_source": "Owner pasted matching successful cleanup output twice; second run was idempotent",
+      "owner_observed_cleanup": {
+        "instance_id": "7613811923054923630",
+        "synthetic_only": true,
+        "accepted_evidence_preserved": true,
+        "cleanup_complete": false,
+        "key_version_state": "DESTROY_SCHEDULED",
+        "key_destroy_time_utc": "2026-11-20T17:44:43.322828Z",
+        "key_billing_ends_after_actual_destruction": true,
+        "federated_key_grant_removed": true,
+        "exact_dummy_image_deleted": true,
+        "empty_repository_deleted": true,
+        "workload_service_account_deleted": true,
+        "test_identity_pool_deleted": true,
+        "test_network_deleted": true,
+        "cleanup_actions_complete": true,
+        "key_destruction_pending": true
+      },
+      "direct_registry_first_retry_versions_remaining": 0,
+      "actual_key_destruction_verified": false,
+      "actual_invoice_verified": false,
+      "cloud_shell_can_be_closed": true,
+      "interpretation": "All immediate cleanup actions completed. cleanup_complete stays false solely because Google scheduled key destruction has not occurred yet. No further Cloud Shell command required now."
+    }
+  }
 }

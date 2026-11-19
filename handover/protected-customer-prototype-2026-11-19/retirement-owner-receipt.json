@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "evidence_source": "Owner pasted matching successful cleanup output twice; second run was idempotent",
+  "owner_observed_cleanup": {
+    "instance_id": "7613811923054923630",
+    "synthetic_only": true,
+    "accepted_evidence_preserved": true,
+    "cleanup_complete": false,
+    "key_version_state": "DESTROY_SCHEDULED",
+    "key_destroy_time_utc": "2026-11-20T17:44:43.322828Z",
+    "key_billing_ends_after_actual_destruction": true,
+    "federated_key_grant_removed": true,
+    "exact_dummy_image_deleted": true,
+    "empty_repository_deleted": true,
+    "workload_service_account_deleted": true,
+    "test_identity_pool_deleted": true,
+    "test_network_deleted": true,
+    "cleanup_actions_complete": true,
+    "key_destruction_pending": true
+  },
+  "direct_registry_first_retry_versions_remaining": 0,
+  "actual_key_destruction_verified": false,
+  "actual_invoice_verified": false,
+  "cloud_shell_can_be_closed": true,
+  "interpretation": "All immediate cleanup actions completed. cleanup_complete stays false solely because Google scheduled key destruction has not occurred yet. No further Cloud Shell command required now."
+}

@@ -39,38 +39,41 @@ in [hardware-positive-owner-receipt.json](hardware-positive-owner-receipt.json).
 This is a native Google WIF/KMS hardware-flow result for public dummy code only.
 It does not accept full JAKH ERP protection or hostile-owner extraction resistance.
 
-The key version and private fixture image remain; final billable-resource cleanup
-is not complete. The software key lists at US$0.06/month prorated. Actual invoice
-spend, including the suggested US$0.60 figure, is unverified. The US$10 approval
-is not a Google billing hard cap. Temporary IAM expires 20 November at 10:30 UTC;
-there is no unattended full-resource cleanup service. Do not extend the window
-or start another VM after it expires without reviewing cleanup.
+All immediate cleanup actions are now confirmed twice. The image/repository,
+service account, identity pool and test network are removed; accepted evidence
+was preserved. The first cleanup had already scheduled key destruction and
+removed its decrypt grant; the revised typed API check found zero remaining
+image versions and finished resource retirement. Repeating the helper produced
+the same successful result. See [retirement-owner-receipt.json](retirement-owner-receipt.json).
+
+The remaining key version is DESTROY_SCHEDULED for **20 November2026 at
+17:44:43.322828UTC (21:44Dubai)**. That scheduled version remains billable until
+actual destruction. The receipt's cleanup_complete=false is expected while
+key_destruction_pending=true; cleanup_actions_complete=true confirms the owner
+steps are done. Google executes the schedule independently of Cloud Shell.
+Actual destruction/invoice totals have not been verified; US$0.60 is unconfirmed.
+The original US$10 budget was authorization, not a Google billing hard cap.
+Projects/audit logs remain for evidence. No more Cloud Shell command is required now.
 
 ## Current next step
 
-Preserve the sanitized accepted report before cleanup. The prepared retirement
-helper checks the exact accepted VM/time/result, both project IDs/numbers,
-absence of workload-project VMs/disks, disabled final enrollment and the one
-software fixture key version. It then disables/schedules version1 destruction,
-removes only the exact dummy digest, deletes an otherwise empty fixture repo,
-removes scoped temporary grants/account/pool and the isolated network. Unexpected
-resources stop the affected cleanup. Projects and audit evidence are retained.
+Review [the real ERP boundary](../../deploy/protected/REAL-ERP-BOUNDARY.md) before
+packaging actual JAKH code. The owner reports sole development from official
+Community with AI tools and no backend distribution outside private accounts.
+Original-code eligibility, existing LGPL/adapted parts, relinking/modification
+rights and browser assets still need distinct treatment; no licence was changed.
+A hardware-locked full combined runtime must not be assumed LGPL-compatible.
 
-No retirement command has been run in the cloud yet. Even scheduled key
-versions remain billable until actual destruction (configured wait24h). Keep
-actual destruction/invoice confirmation separate from completed cleanup actions.
-Do not start another old helper against the retired resources.
-
-V4.1 used an exclusive controller lock, a detached starter/receipt, durable Cloud
-Logging, atomic checkpoints and exact instance enrollment. Acceptance required
-both the fixed dummy result and author-project successful Decrypt for that VM's
-mapped federated subject/key/permission; ordinary workload LogWriter output alone
-is forgeable and was insufficient. Disabling a provider does not revoke an
-already-issued bearer token; key retirement and binding removal close this fixture.
+Source inspection also found native database-held executable actions/computed
+fields and DB-controlled MCP settings. These are trust-boundary review items,
+not a demonstrated exploit. Do not treat customer-owned SQL data or broad ERP
+Settings access as trusted signing/key authority. Keep business configuration
+available through reviewed interfaces while accepting the full runtime against
+hostile hosting-owner and database-owner tests.
 
 ## Local verification and remaining acceptance
 
-89 isolated tests passed, zero failures/errors/skips. They cover cryptography,
+94 isolated tests passed, zero failures/errors/skips. They cover cryptography,
 JWT policy, known-marker scans, startup refusal, exact runtime environment,
 IAM convergence, audit-only policy updates, independent author evidence,
 checkpoint persistence, disconnect recovery and ownership-safe cleanup.

@@ -1,0 +1,11 @@
+{
+  "instance_id": "7613811923054923630",
+  "synthetic_only": true,
+  "accepted_evidence_preserved": true,
+  "cleanup_complete": false,
+  "key_version_state": "DESTROY_SCHEDULED",
+  "key_destroy_time_utc": "2026-11-20T17:44:43.322828Z",
+  "key_billing_ends_after_actual_destruction": true,
+  "federated_key_grant_removed": true,
+  "stopped_at": "Cleanup inventory failed: artifacts docker images"
+}

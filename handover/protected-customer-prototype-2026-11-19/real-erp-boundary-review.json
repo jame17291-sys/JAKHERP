@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "scope": "Read-only static boundary inspection, no exploit/runtime acceptance",
+  "local_upstream_version": "20.0.post20261012",
+  "vendor_archive_pin": "53b2b33a58b9e0f743d2076b01b5a955a867c044de232aed109d838e45018961",
+  "whole_archive_fresh_verification_performed": false,
+  "native_file_fingerprints": [
+    {
+      "archive_relative_path": "odoo/addons/base/models/ir_actions.py",
+      "sha256": "b6c3993ae3ce8fbdc2329dc1e43bda1dbfb7473cea300dcecfd1bced703b94f6"
+    },
+    {
+      "archive_relative_path": "odoo/addons/base/models/ir_model.py",
+      "sha256": "8cf0f5ee2e9a537b392a6bfd80bce452e8c55a9dab8d0f89a3114a6d083cba87"
+    },
+    {
+      "archive_relative_path": "odoo/addons/base/models/ir_qweb.py",
+      "sha256": "f80ca78702c43017bb094d5f1b345cbf2a8f3c886cbe20f6f49a1f3581329a65"
+    },
+    {
+      "archive_relative_path": "odoo/tools/safe_eval/runtime.py",
+      "sha256": "3388ad499a1d873199da086267b6cbaf4e7cd7c4519f5d8e98a82db2550b07de"
+    }
+  ],
+  "jakh_file_fingerprints": [
+    {
+      "repository_path": "addons/jakh_designer/models/designer.py",
+      "sha256": "511801cd6c50c45e5e795aa4990f8e2c6d0d323b9c72a63f35321280f1e74c5c"
+    },
+    {
+      "repository_path": "addons/jakh_designer/models/automation.py",
+      "sha256": "16a4089096425f44ffa110714db6d1076cae4dcee587fe567a9041d12552b88d"
+    },
+    {
+      "repository_path": "addons/jakh_designer/models/screens.py",
+      "sha256": "ae0c858249f986a71b6acc8434da2a91e67f0122cce5fec6432de23f3e913665"
+    },
+    {
+      "repository_path": "addons/jakh_mcp/access.py",
+      "sha256": "5d32aef373db9e535bdcbc49d01bfaf0492ef15225747f7a96b0bea4eef34995"
+    },
+    {
+      "repository_path": "addons/jakh_mcp/models/tools.py",
+      "sha256": "909ad7f81ce217f5cb9c744228ebb2434dfb3a1d392abaf9429774bb1c184ca5"
+    },
+    {
+      "repository_path": "addons/jakh_meeting/controllers/recording.py",
+      "sha256": "a19b9885f7e24d020c72c45e12d750eb4b51e63e3e7891c7a9e72147995b666b"
+    },
+    {
+      "repository_path": "COPYRIGHT",
+      "sha256": "8c76458449a85150d38409a0b216f54298fcfee3553bcef5fc1fd77e7433b332"
+    },
+    {
+      "repository_path": "LICENSE",
+      "sha256": "77b9bd4b78a703d784107d997c68a8a48e3f650b0d60b221215f55981038ce49"
+    }
+  ],
+  "actual_erp_source_extraction_demonstrated": false,
+  "runtime_changed": false,
+  "licences_changed": false
+}

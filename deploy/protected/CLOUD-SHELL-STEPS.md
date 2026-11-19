@@ -217,3 +217,22 @@ only the public native WIF/KMS fixture, not ERP protection or hostile-owner
 resistance. The new owner receipt preserves exact observed fields. Next retire
 the fixed public fixture key/image/access/network, preserving evidence first.
 89 local tests passed; no cleanup command has been run in the cloud yet.
+
+First retirement owner output: evidence preserved, key version1
+DESTROY_SCHEDULED until2026-11-20T17:44:43.322828Z, federated decrypt grant removed.
+It stopped at artifacts docker images inventory; exact cause (missing versus
+access/SDK error) is not yet known. Do not infer image deletion. Revised cleanup
+uses direct typed HTTP status and strict repo package/version inventory; only
+404 counts as absent, never403. It keeps the original key schedule, preserves
+evidence, and confirms IAM/network deletion with bounded read-back retries.
+94 isolated tests passed. Revised cleanup cloud execution is still pending.
+
+Owner confirmed revised cleanup SUCCEEDED twice with identical receipts.
+Direct registry inventory found0 remaining versions; image/repository, service
+account, identity pool and network are deleted. Evidence was preserved. Key
+version1 remains DESTROY_SCHEDULED for2026-11-20T17:44:43.322828Z, grant removed.
+cleanup_actions_complete=true; cleanup_complete=false is expected solely while
+key destruction is pending. No more Cloud Shell action is required now. Do not
+claim actual destruction, zero account-wide charges or verified invoice totals.
+Owner also reports backend source has stayed in private accounts and was not
+made public or given to others. No licences/addons/live ERP were changed.

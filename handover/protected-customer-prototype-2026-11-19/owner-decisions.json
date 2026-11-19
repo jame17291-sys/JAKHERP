@@ -19,5 +19,11 @@
   ],
   "source_licences_changed": false,
   "hardware_test_budget_usd": 10,
-  "budget_scope": "One-off synthetic hardware test in isolated cloud setup; not customer deployment or ongoing hosting"
+  "budget_scope": "One-off synthetic hardware test in isolated cloud setup; not customer deployment or ongoing hosting",
+  "source_distribution_history_reported_by_owner": {
+    "backend_publicly_released": false,
+    "backend_given_to_others": false,
+    "scope": "Owner says No, private accounts only",
+    "does_not_establish": "File originality, absence of third-party rights or legal clearance for hardware-locked LGPL combined distribution"
+  }
 }

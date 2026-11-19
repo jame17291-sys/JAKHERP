@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "observed_at_utc": "2026-11-19T17:38:33.458074+00:00",
-  "scope": "89 isolated tests plus a separately owner-observed positive native Google hardware fixture result",
-  "tests_run": 89,
+  "observed_at_utc": "2026-11-19T18:23:24.466484+00:00",
+  "scope": "94 isolated tests plus a separately owner-observed positive native Google hardware fixture result",
+  "tests_run": 94,
   "failures": [],
   "errors": [],
   "skipped": [],
@@ -14,7 +14,7 @@
   "production_accepted": false,
   "keys_or_tokens_saved": false,
   "customer_data_used": false,
-  "latest_suite_rerun": "89 tests, 0 failures/errors/skips; fixed-fixture retirement safety cases included",
+  "latest_suite_rerun": "94 tests, 0 failures/errors/skips; typed HTTP absence/permission distinction and bounded cleanup convergence included",
   "existing_documentation_deployment_structural_tests_passed": 17,
   "erp_runtime_dependencies_changed": false,
   "addon_runtime_changed": false,
@@ -28,5 +28,9 @@
   "detached_v4_1_start_owner_execution_pending": false,
   "native_google_federation_and_kms_positive": true,
   "local_custom_jwt_validator_tested_with_real_google_token": false,
-  "real_google_attestation_validated_note": "Local custom JWT validation still uses a test authority. The separate native Google WIF/STS + KMS author audit hardware fixture succeeded; no raw Google JWT was exported or validated by that custom local path."
+  "real_google_attestation_validated_note": "Local custom JWT validation still uses a test authority. The separate native Google WIF/STS + KMS author audit hardware fixture succeeded; no raw Google JWT was exported or validated by that custom local path.",
+  "cloud_cleanup_actions_passed": true,
+  "cloud_cleanup_second_idempotent_run_passed": true,
+  "actual_key_destruction_verified": false,
+  "actual_invoice_verified": false
 }

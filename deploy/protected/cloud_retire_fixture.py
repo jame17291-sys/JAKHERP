@@ -13,6 +13,9 @@ from pathlib import Path
 import subprocess
 import time
 import types
+import urllib.error
+import urllib.parse
+import urllib.request
 
 ROOT = Path.home()/'jakh-protection-fixture-261119/author'
 PROJECT = 'jakh-protection-test-261119'
@@ -27,6 +30,8 @@ MEMBER = ('principalSet://iam.googleapis.com/projects/862604638262/locations/glo
           'workloadIdentityPools/'+NAME+'/attribute.image_digest/'+IMAGE.split('@')[1])
 CONDITION = "expression=request.time < timestamp('2026-11-20T10:30:00Z'),title=jakh-fixture-test-window"
 base = None
+API_TOKEN = None
+REPOSITORY = 'projects/'+PROJECT+'/locations/us-central1/repositories/'+NAME
 
 
 def load_base():
@@ -51,13 +56,69 @@ def save(name, value):
     os.replace(temporary, target)
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        raise RuntimeError('Unexpected cleanup API redirect.')
+
+
+def api(url, method='GET'):
+    global API_TOKEN
+    prefixes = ('https://artifactregistry.googleapis.com/v1/'+REPOSITORY,
+        'https://iam.googleapis.com/v1/projects/862604638262/locations/global/workloadIdentityPools/'+NAME,
+        'https://iam.googleapis.com/v1/projects/'+PROJECT+'/serviceAccounts/'+ACCOUNT,
+        'https://compute.googleapis.com/compute/v1/projects/'+PROJECT+'/global/networks/'+NAME,
+        'https://compute.googleapis.com/compute/v1/projects/'+PROJECT+'/regions/us-central1/subnetworks/'+NAME)
+    if method not in ('GET', 'DELETE') or not any(url == p or url.startswith(p+'/') for p in prefixes):
+        raise RuntimeError('Cleanup endpoint is outside the disposable resource scope.')
+    if method == 'DELETE' and not url.startswith(prefixes[0]):
+        raise RuntimeError('Only fixed artifact deletion is supported by this API helper.')
+    if API_TOKEN is None:
+        API_TOKEN = base.gcloud('auth', 'print-access-token', '--account=jame17291@gmail.com').stdout.strip()
+        if not API_TOKEN or any(c.isspace() for c in API_TOKEN):
+            raise RuntimeError('Invalid cleanup authentication response.')
+    request = urllib.request.Request(url, method=method,
+        headers={'Authorization':'Bearer '+API_TOKEN})
+    try:
+        with urllib.request.build_opener(NoRedirect).open(request, timeout=40) as response:
+            value = json.load(response)
+        if not isinstance(value, dict):
+            raise RuntimeError('Invalid cleanup API response.')
+        return value
+    except urllib.error.HTTPError as error:
+        if error.code == 404 and method == 'GET':
+            return None
+        raise RuntimeError('Cleanup API returned HTTP '+str(error.code)+'.') from None
+    except (urllib.error.URLError, ValueError):
+        raise RuntimeError('Cleanup API response could not be verified.') from None
+
+
 def optional(*args):
-    result = base.gcloud(*args, '--format=json', check=False)
-    if result.returncode == 0:
-        return json.loads(result.stdout) if result.stdout.strip() else {}
-    if 'NOT_FOUND' in result.stderr:
-        return None
-    raise RuntimeError('Cleanup inventory failed: '+' '.join(args[:3]))
+    # Typed API status avoids depending on human gcloud error wording. A 403
+    # never counts as a missing resource; no error bodies/credentials are read.
+    prefix = 'https://'
+    if args[:3] == ('iam', 'service-accounts', 'describe') and args[3] == ACCOUNT:
+        return api(prefix+'iam.googleapis.com/v1/projects/'+PROJECT+'/serviceAccounts/'+ACCOUNT)
+    pool = prefix+'iam.googleapis.com/v1/projects/862604638262/locations/global/workloadIdentityPools/'+NAME
+    if args[:3] == ('iam', 'workload-identity-pools', 'describe') and args[3] == NAME:
+        return api(pool)
+    if args[:4] == ('iam', 'workload-identity-pools', 'providers', 'describe') and args[4] == 'attestation':
+        return api(pool+'/providers/attestation')
+    compute = prefix+'compute.googleapis.com/compute/v1/projects/'+PROJECT
+    if args[:4] == ('compute', 'networks', 'subnets', 'describe') and args[4] == NAME:
+        return api(compute+'/regions/us-central1/subnetworks/'+NAME)
+    if args[:3] == ('compute', 'networks', 'describe') and args[3] == NAME:
+        return api(compute+'/global/networks/'+NAME)
+    raise RuntimeError('Unexpected optional cleanup resource; nothing deleted.')
+
+
+def confirm_deleted(*args, soft=False):
+    for attempt in range(8):
+        state = optional(*args)
+        if state is None or (soft and state.get('state') == 'DELETED'):
+            return
+        if attempt < 7:
+            time.sleep(2)
+    raise RuntimeError('Resource deletion read-back has not converged; rerun cleanup to verify.')
 
 
 def accepted_result(report):
@@ -132,27 +193,42 @@ def retire_key(receipt):
 
 
 def retire_image(receipt):
-    image = optional('artifacts', 'docker', 'images', 'describe', IMAGE, '--project='+PROJECT)
-    if image is not None:
-        base.gcloud('artifacts', 'docker', 'images', 'delete', IMAGE, '--delete-tags', '--project='+PROJECT)
-    if optional('artifacts', 'docker', 'images', 'describe', IMAGE, '--project='+PROJECT) is not None:
-        raise RuntimeError('Exact dummy image deletion is not confirmed.')
-    receipt['exact_dummy_image_deleted'] = True
-    repo = optional('artifacts', 'repositories', 'describe', NAME, '--location=us-central1', '--project='+PROJECT)
-    if repo is not None:
-        packages = base.resource('artifacts', 'packages', 'list', '--repository='+NAME,
-                                '--location=us-central1', '--project='+PROJECT)
-        for package in packages:
-            expected = 'projects/'+PROJECT+'/locations/us-central1/repositories/'+NAME+'/packages/fixture'
-            if package.get('name') != expected:
-                raise RuntimeError('Unexpected package remains; repository kept.')
-            versions = base.resource('artifacts', 'versions', 'list', '--package=fixture',
-                '--repository='+NAME, '--location=us-central1', '--project='+PROJECT)
-            if versions:
+    url = 'https://artifactregistry.googleapis.com/v1/'+REPOSITORY
+    repo = api(url)
+    if repo is None:
+        receipt.update(exact_dummy_image_deleted=True, empty_repository_deleted=True)
+        return
+    if repo.get('format') != 'DOCKER':
+        raise RuntimeError('Unexpected repository type; repository kept.')
+    package_list = api(url+'/packages?pageSize=1000')
+    if package_list is None or package_list.get('nextPageToken'):
+        raise RuntimeError('Package inventory incomplete; repository kept.')
+    expected = REPOSITORY+'/packages/fixture'
+    wanted = expected+'/versions/'+IMAGE.split('@')[1]
+    version_count = 0
+    for package in package_list.get('packages', []):
+        if package.get('name') != expected:
+            raise RuntimeError('Unexpected package remains; repository kept.')
+        version_list = api(url+'/packages/fixture/versions?pageSize=1000')
+        if version_list is None or version_list.get('nextPageToken'):
+            raise RuntimeError('Version inventory incomplete; repository kept.')
+        for version in version_list.get('versions', []):
+            if urllib.parse.unquote(version.get('name', '')) != wanted:
                 raise RuntimeError('Other artifact versions remain; repository kept.')
-        base.gcloud('artifacts', 'repositories', 'delete', NAME, '--location=us-central1', '--project='+PROJECT)
-    if optional('artifacts', 'repositories', 'describe', NAME, '--location=us-central1', '--project='+PROJECT) is not None:
-        raise RuntimeError('Empty repository deletion not confirmed.')
+            version_count += 1
+    # This exact disposable repo may contain only the approved public digest,
+    # or its empty package metadata after earlier deletion. No broad force flag.
+    print('Direct registry check: approved dummy versions remaining = '+str(version_count), flush=True)
+    operation = api(url, method='DELETE')
+    if operation is None or operation.get('error'):
+        raise RuntimeError('Repository deletion was not accepted.')
+    for attempt in range(15):
+        if api(url) is None:
+            break
+        if attempt == 14:
+            raise RuntimeError('Repository deletion not yet confirmed; rerun cleanup to verify.')
+        time.sleep(2)
+    receipt['exact_dummy_image_deleted'] = True
     receipt['empty_repository_deleted'] = True
 
 
@@ -172,8 +248,7 @@ def retire_access(receipt):
     sa = optional('iam', 'service-accounts', 'describe', ACCOUNT, '--project='+PROJECT)
     if sa is not None:
         base.gcloud('iam', 'service-accounts', 'delete', ACCOUNT, '--project='+PROJECT)
-    if optional('iam', 'service-accounts', 'describe', ACCOUNT, '--project='+PROJECT) is not None:
-        raise RuntimeError('Service account deletion not confirmed.')
+    confirm_deleted('iam', 'service-accounts', 'describe', ACCOUNT, '--project='+PROJECT)
     receipt['workload_service_account_deleted'] = True
     pool = optional('iam', 'workload-identity-pools', 'describe', NAME, '--location=global', '--project='+AUTHOR)
     if pool is not None and pool.get('state') != 'DELETED':
@@ -182,9 +257,8 @@ def retire_access(receipt):
         if any(p.get('name', '').split('/')[-1] != 'attestation' for p in providers):
             raise RuntimeError('Unexpected identity provider; pool kept for review.')
         base.gcloud('iam', 'workload-identity-pools', 'delete', NAME, '--location=global', '--project='+AUTHOR)
-    state = optional('iam', 'workload-identity-pools', 'describe', NAME, '--location=global', '--project='+AUTHOR)
-    if state is not None and state.get('state') != 'DELETED':
-        raise RuntimeError('Identity pool soft-deletion not confirmed.')
+    confirm_deleted('iam', 'workload-identity-pools', 'describe', NAME,
+                    '--location=global', '--project='+AUTHOR, soft=True)
     receipt['test_identity_pool_deleted'] = True
 
 
@@ -199,8 +273,7 @@ def retire_network(receipt):
     network = optional('compute', 'networks', 'describe', NAME, '--project='+PROJECT)
     if network is not None:
         base.gcloud('compute', 'networks', 'delete', NAME, '--project='+PROJECT)
-    if optional('compute', 'networks', 'describe', NAME, '--project='+PROJECT) is not None:
-        raise RuntimeError('Test network deletion not confirmed.')
+    confirm_deleted('compute', 'networks', 'describe', NAME, '--project='+PROJECT)
     receipt['test_network_deleted'] = True
 
 
