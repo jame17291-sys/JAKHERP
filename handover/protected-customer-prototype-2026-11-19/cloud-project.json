@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-19",
+  "project_name": "JAKH Protection Test",
+  "project_id": "jakh-protection-test-261119",
+  "project_number": "973623904233",
+  "created": true,
+  "verified_by": "Cloud Console completion notification and selected project welcome page",
+  "existing_billing_account_linked": true,
+  "billing_account_id_saved": false,
+  "virtual_machines_created": 0,
+  "databases_created": 0,
+  "storage_buckets_created": 0,
+  "application_deployed": false,
+  "keys_or_service_credentials_created": false,
+  "production_project_modified": false,
+  "real_hardware_protection_tested": false,
+  "runtime_spend_ceiling": "not_yet_authorized",
+  "cleanup_deadline": "establish_before_billable_test_resources"
+}

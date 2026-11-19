@@ -1,0 +1,21 @@
+{
+  "date": "2026-11-19",
+  "owner_selected": "Customer-owned hosting; confidential runtime with JAKH-controlled signing/unlock",
+  "new_separate_test_project_authorized": true,
+  "development_origin_reported_by_owner": {
+    "foundation": "Official Odoo Community download",
+    "human_developers": "Owner only",
+    "tools": [
+      "OpenAI assistant",
+      "Claude Pro"
+    ],
+    "outside_developer_or_purchased_product_reported": false
+  },
+  "does_not_establish": [
+    "Ownership of upstream material",
+    "Copyrightability/exclusivity of every AI output",
+    "Proprietary relicense clearance",
+    "Confidential hardware acceptance"
+  ],
+  "source_licences_changed": false
+}

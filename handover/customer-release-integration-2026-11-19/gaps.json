@@ -13,15 +13,17 @@
       "status": "not_accepted",
       "requirement": "Code ownership and distribution licence",
       "finding": "All 13 JAKH addon manifests and COPYRIGHT declare LGPL-3.",
-      "closure_evidence": "File-level provenance, ownership/assignments and compatible commercial distribution reviewed; existing rights retained."
+      "closure_evidence": "File-level provenance, ownership/assignments and compatible commercial distribution reviewed; existing rights retained.",
+      "progress_2026_11_19": "Owner reports sole developer using official Community source and OpenAI/Claude Pro; no outside contributor reported. File-level inventory prepared. Upstream modifications and explicit LGPL adaptation notice remain review items; no licences changed."
     },
     {
       "id": "IP-02",
       "priority": "highest",
-      "status": "prototype_required",
+      "status": "synthetic_prototype_tested_hardware_pending",
       "requirement": "Protected workload on customer-owned hosting",
       "finding": "Current deployment ships readable Python application files.",
-      "closure_evidence": "Encrypted payload, independent key policy and production attestation; hostile project-owner extraction tests pass."
+      "closure_evidence": "Encrypted payload, independent key policy and production attestation; hostile project-owner extraction tests pass.",
+      "progress_2026_11_19": "Isolated fixture encryption, Google OIDC policy verification and recipient-bound wrapped-key broker implemented; see deploy/protected and the new handover. Local tests are not hardware acceptance."
     },
     {
       "id": "DATA-01",
@@ -119,5 +121,6 @@
       "finding": "Session policy, independent backup freshness and customization acceptance gaps remain in managed-service policy.",
       "closure_evidence": "Existing policy acceptance fulfilled on selected customer release; matched DB/files restore and operational evidence."
     }
-  ]
+  ],
+  "owner_selected_direction": "Customer-owned hosting with JAKH-controlled protected-code unlock; selected 19 November 2026"
 }

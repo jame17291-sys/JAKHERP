@@ -1,5 +1,15 @@
 # JAKH: start here on any laptop or with any AI
 
+**19 November 2026 owner-selected protection work:** the owner accepted customer-owned
+hosting with JAKH-controlled protected-code unlock. [Phase 1 prototype](deploy/protected/README.md)
+is isolated synthetic encryption, Google-token policy and key-wrapping code with local tests;
+it does not package actual ERP source or establish cloud/production protection. Real hardware
+testing, compatible ERP deployment and ownership/licence clearance remain open. No current
+licence, release runtime or live system was changed. A separate empty test project was created;
+read the [implementation checkpoint](handover/protected-customer-prototype-2026-11-19/README.md).
+The owner reports sole development using official Community source and OpenAI/Claude Pro.
+Continue the earlier gap register below.
+
 **19 November 2026 continuation review (source/documentation only):** read
 [customer releases, implementation and Primavera](handover/customer-release-integration-2026-11-19/README.md)
 before onboarding or claiming R47 ready. R43 remains the last recorded confirmed live ERP;

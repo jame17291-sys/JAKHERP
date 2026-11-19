@@ -1,0 +1,12 @@
+{
+  "observed_at_utc": "2026-11-19T08:16:30.446405+00:00",
+  "issuer": "https://confidentialcomputing.googleapis.com",
+  "jwks_uri": "https://www.googleapis.com/service_accounts/v1/metadata/jwk/signer@confidentialspace-sign.iam.gserviceaccount.com",
+  "key_count": 2,
+  "key_types": [
+    "RSA"
+  ],
+  "oidc_metadata_matches_verifier": true,
+  "real_workload_attestation_tested": false,
+  "cloud_resources_created": false
+}
