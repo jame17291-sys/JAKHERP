@@ -84,11 +84,27 @@ database, so the release needs no upgrade step for it (assets and Arabic text ar
 No Python model, view, menu, access rule or data file changed. Module versions are unchanged (jakh_branding
 20.0.1.22.0, jakh_core 20.0.2.33.0): the R45 release recipe decides any bump.
 
-## Evidence
+## Evidence (details in `verification.json`)
 
-See `verification.json` (filled in at the end of this work) for the test counts, the browser checks and the sweep.
-Before/after screenshots (EN/AR, 1280 and 390 px) are kept outside Git in
-`JAKH-ERP/laptop-media-not-in-git/r45-search-2026-11-18/`.
+- Frontend: `tests/test_search_panel_frontend.mjs` 116 checks; all 34 frontend test files pass.
+- Native, new synthetic cluster with the full runtime: all 1,147 JAKH tests ran; the only failure was a wrong
+  assumption in the new saved-views test (corrected); `jakh_branding` re-run 119 tests, 0 failed.
+- Browser (headless Chrome, a copy of the R44 rehearsal database, company Sandstone Contracting LLC): CRM, purchase,
+  invoices, projects, employees, stock, contacts in EN and AR at 1280 and 390 px — 40 after and 30 before
+  screenshots on the same data, no console errors; the phone panel fills the screen (390×844) in both languages.
+- Every menu screen (375), EN and AR: the search panel opens wherever the screen has a search, no console errors.
+  Saved dashboards keep their own separate search menu (not part of this change).
+- Portable suite: 1,173 tests OK (4 skipped).
+- Scroll sweep, EN "Sales & tenders" (270 pages) and AR first 25 menus (134 pages): no console errors and no new
+  failure. 7 pivot reports fail "figures in a straight line" exactly as on the unchanged R44 code (pre-existing, see follow-ups).
+- Before/after screenshots are kept outside Git: `JAKH-ERP/laptop-media-not-in-git/r45-search-2026-11-18/index.html`.
+
+## Follow-ups (not done here)
+
+- Saved dashboards (spreadsheet) use their own search menu; give it the same Saved views design if the owner wants.
+- The scroll sweep recognises a "may not create" refusal only in English (Call History, Arabic): a sweep-tool fix.
+- Pre-existing on R44: 7 pivot reports (CRM Activities/Pipeline, Sales Orders, Sales Customers/Products/Sales/Salespersons)
+  fail "figures in a straight line": the pivot's column header "Total" is not aligned with its right-aligned figures.
 
 ## Not checked / for the release
 
