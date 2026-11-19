@@ -23,8 +23,24 @@ class ConstructionOverview(models.Model):
     _inherit = 'spreadsheet.dashboard'
 
     @api.model
+    def _jakh_reporting_companies(self, model_name):
+        """The companies a construction dashboard reports on (R45, 19 November 2026): those the reader has switched on
+        that hold records of ``model_name``, in one currency (the current company's when they differ), the current
+        company first when it holds any; the current company alone when none does. Figures are never converted
+        between currencies (a database may hold no exchange rates). An administrator works with every demonstration
+        company active, and the current one may hold none of the data (the demo walkthrough: every dashboard empty)."""
+        active, current = self.env.companies, self.env.company
+        holding = self.env['res.company'].union(*(company for company, in self.env[model_name]._read_group(
+            [('company_id', 'in', active.ids)], ['company_id'], [])))
+        if len(holding.currency_id) > 1:
+            holding = holding.filtered(lambda company: company.currency_id == current.currency_id)
+        if not holding:
+            return current
+        return (holding & current) | (holding - current)
+
+    @api.model
     def get_jakh_construction_overview(self, dashboard_id, project_id=False):
-        """Company-scoped, read-only presentation of the user's accessible facts."""
+        """Read-only presentation of the user's accessible facts, over the companies _jakh_reporting_companies chooses."""
         if type(dashboard_id) is not int:
             raise AccessError(self.env._('This dashboard is not available.'))
         dashboard = self.browse(dashboard_id).exists()
@@ -39,8 +55,9 @@ class ConstructionOverview(models.Model):
         Model.check_access('read')
         if code == 'D7':
             return self._jakh_procurement_overview(dashboard, project_id)
-        company = self.env.company
-        domain = [('company_id', '=', company.id)]
+        companies = self._jakh_reporting_companies(model_name)
+        company = companies[:1]
+        domain = [('company_id', 'in', companies.ids)]
         projects = []
         if 'project_id' in Model._fields:
             projects = [{'id': p.id, 'name': p.display_name} for p, in Model._read_group(domain, ['project_id'], []) if p]
@@ -111,7 +128,7 @@ class ConstructionOverview(models.Model):
         accessible = self.search([('jakh_construction_code', 'in', list(SOURCES))])
         return {
             'id': dashboard.id, 'code': code, 'name': dashboard.name, 'description': descriptions[code],
-            'company': company.display_name, 'company_id': company.id, 'currency': company.currency_id.name,
+            'company': ', '.join(companies.mapped('display_name')), 'company_id': company.id, 'currency': company.currency_id.name,
             'monetary': monetary, 'generated_at': fields.Datetime.to_string(fields.Datetime.now()),
             'navigation': [{'id': d.id, 'code': d.jakh_construction_code, 'name': d.name} for d in accessible.sorted('jakh_construction_code')],
             'projects': projects, 'project_id': project_id or False,

@@ -13,7 +13,8 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-PHASES = {'partners': ROOT / 'scripts/demo_r45_partners.py', 'screens': ROOT / 'scripts/demo_r45_screens.py'}
+PHASES = {'partners': ROOT / 'scripts/demo_r45_partners.py', 'screens': ROOT / 'scripts/demo_r45_screens.py',
+          'people': ROOT / 'scripts/demo_r45_people.py'}
 
 
 def stand_ins():
@@ -150,6 +151,30 @@ class TestR45Screens(unittest.TestCase):
         self.assertIn('action_submit()', source)
         self.assertNotIn('action_approve', source)
         self.assertNotIn('action_release', source)
+
+
+class TestR45People(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.phase = load('people')
+
+    def test_courses_and_assessments_are_bilingual_and_scored(self):
+        for name, arabic, days, content, content_ar in self.phase.COURSES:
+            self.assertRegex(arabic + content_ar, '[\u0600-\u06ff]', name)
+            self.assertTrue(1 <= days <= 36500)
+        for title, arabic, questions in self.phase.ASSESSMENTS:
+            self.assertRegex(arabic, '[\u0600-\u06ff]', title)
+            for text, *answers in questions:
+                self.assertEqual(sum(1 for _value, correct in answers if correct), 1, text)
+
+    def test_never_writes_the_administrators_own_employee(self):
+        source = PHASES['people'].read_text()
+        self.assertIn("('user_id.login', '=like', STAFF + '%')", source)
+        self.assertIn("'id', 'not in', exclude.ids", source)
+
+    def test_every_screen_reaches_the_minimum(self):
+        self.assertGreaterEqual(self.phase.MINIMUM, 3)
+        self.assertGreaterEqual(len(self.phase.SCREENS), 9)
 
 
 if __name__ == '__main__':

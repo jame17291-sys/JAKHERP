@@ -9,6 +9,7 @@ from datetime import timedelta
 from markupsafe import Markup, escape
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from .construction_overview import SOURCES
 
 CUSTOM_TYPES = ('project_pack', 'plant_utilisation', 'prelims_recovery', 'portfolio')
 
@@ -195,9 +196,12 @@ class ConstructionDashboard(models.Model):
         result = json.loads(dashboard._get_serialized_readonly_dashboard())
         result['jakh_construction_code'] = dashboard.jakh_construction_code
         snapshot = result['snapshot']
-        company = self.env.company
+        # The companies the overview reports on (R45): the active ones holding the dashboard's records, one currency.
+        source_model = SOURCES.get(dashboard.jakh_construction_code, (None,))[0]
+        companies = self._jakh_reporting_companies(source_model) if source_model else self.env.company
+        company = companies[:1]
         for source in [*snapshot.get('pivots', {}).values(), *snapshot.get('lists', {}).values()]:
-            source['domain'] = source.get('domain', []) + [('company_id', '=', company.id)]
+            source['domain'] = source.get('domain', []) + [('company_id', 'in', companies.ids)]
             if 'name' in source:
                 source['name'] = dashboard.name
         snapshot.setdefault('formats', {})['10'] = '#,##0.00 "' + company.currency_id.name + '"'
@@ -209,7 +213,7 @@ class ConstructionDashboard(models.Model):
                 # The optional spreadsheet detail must also keep monetary
                 # columns readable; native defaults are too narrow for AED.
                 sheet['cols'] = {'0': {'size': 300}, **{str(i): {'size': 190} for i in range(1, 6)}}
-            sheet['cells']['B2'] = company.display_name + ' (' + company.currency_id.name + ')'
+            sheet['cells']['B2'] = ', '.join(companies.mapped('display_name')) + ' (' + company.currency_id.name + ')'
             sheet.setdefault('formats', {})['B3'] = 11
             for cell in ('A5', 'C5', 'E5', 'G5'):
                 if cell in sheet['cells']:

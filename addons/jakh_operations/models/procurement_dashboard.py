@@ -48,16 +48,8 @@ class ProcurementDashboard(models.Model):
 
     @api.model
     def _jakh_procurement_companies(self):
-        """The active companies with purchase orders, in one currency (the current company's when they differ);
-        the current company when none has any."""
-        active, current = self.env.companies, self.env.company
-        with_orders = self.env['res.company'].union(*(row for row, in self.env['purchase.order']._read_group(
-            [('company_id', 'in', active.ids)], ['company_id'], [])))
-        if len(with_orders.currency_id) > 1:
-            with_orders = with_orders.filtered(lambda row: row.currency_id == current.currency_id)
-        if not with_orders:
-            return current
-        return (with_orders & current) | (with_orders - current)  # the current company first when it has orders
+        """The active companies with purchase orders, in one currency (construction_overview._jakh_reporting_companies)."""
+        return self._jakh_reporting_companies('purchase.order')
 
     @api.model
     def _jakh_procurement_overview(self, dashboard, project_id=False):
