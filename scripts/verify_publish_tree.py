@@ -62,6 +62,19 @@ DASHBOARD_TEMPLATES = {
 # Authored bilingual product documentation; never customer records or exports.
 DOCUMENTATION_SOURCE = PurePosixPath('addons/jakh_core/data/documentation/handbook.json')
 
+# Reviewed header-only public scanner patterns and synthetic regression inputs.
+# These exact complete files contain no PEM body or private key. Only the
+# private-key-header category is exempt, and only for the path AND full digest.
+# Every change restores the finding until reviewed; other secret categories and
+# actual key material added to either file remain rejected. Never broaden by
+# directory, extension, comment marker or a matching header alone.
+PUBLIC_HEADER_PATTERN_SOURCES = {
+    'deploy/protected/cloud_scan_fixture.py':
+        'b812a26006d4cc26f605c0abaff2339dc6a5066e06a0a7494d09f90f4afd6e87',
+    'deploy/protected/tests/test_cloud_layer_scan.py':
+        'eb7715e79d59f9eb1c8543f008813e03fa16b7302d26688ca569969c363781ca',
+}
+
 # Patterns are deliberately high confidence. Report categories and paths only.
 SECRET_PATTERNS = [
     ('private-key', re.compile(r'-----BEGIN (?:RSA |DSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY-----')),
@@ -161,6 +174,9 @@ def scan_content(path, payload):
             found = any(not PLACEHOLDER.fullmatch(match.group(1)) for match in matches)
         else:
             found = next(matches, None) is not None
+        if (found and category == 'private-key'
+                and PUBLIC_HEADER_PATTERN_SOURCES.get(str(path)) == hashlib.sha256(payload).hexdigest()):
+            found = False
         if found:
             issues.append(Issue(str(path), category))
     if payload.startswith(b'PGDMP') or any(marker in payload[:2048] for marker in

@@ -1,95 +1,85 @@
-# Protected customer installation — first implementation
+# Protected customer installation — implementation checkpoint
 
-19 November 2026. The owner chose the protected customer-hosting recommendation
-and authorized a new separate test project. Implementation is in
-[`deploy/protected`](../../deploy/protected/README.md). This checkpoint supersedes
-the earlier audit's "research candidate only" status, but does **not** declare
-JAKH ERP protected, deployed or production-ready.
+19 November 2026. The owner approved an isolated US$10 total synthetic test of
+customer-owned Confidential Space hosting with separate JAKH key authority.
+No ERP release controller, addon, live demo, customer data or licence was changed.
+Local-demo work remains paused. This is not customer deployment acceptance.
 
-## Completed
+## Current cloud state
 
-- Separate source branch; no release controller, addon or live configuration changed.
-- A fixed synthetic program can be encrypted, signed, authorized for one
-  customer/release/runtime policy and unlocked only with the expected recipient
-  private key. The prototype deliberately cannot package actual business addons.
-- Google JWT signature verification uses the fixed official issuer/JWKS, then
-  validates the production runtime, TDX, exact approved OS/image/arguments/effective
-  environment, project/instance, service account, nonce, audience and token freshness.
-- Wrapped-key response binds to the workload's recipient key and manifest.
-  Single-use challenges persist and consume atomically across local connections.
-- Docker-save preflight catches known source/staging paths even when a later
-  layer deletes them. It is explicitly not a comprehensive leak certificate.
-- File-level review inventory: 1,075 committed maintained files at `87c7018`, with
-  hashes, first reachable Git appearance and declared licences. No ownership is
-  inferred. Four automatic upstream-reference flags: three branding replacement/
-  test strings, and one explicit LGPL/adaptation notice in meeting recording.
-- The owner confirms sole development from official Community source with
-  OpenAI and Claude Pro; no outside developer or other purchased code reported.
-  See [IP review input](../../deploy/protected/IP-REVIEW.md). This is a contributor
-  statement, not clearance to relicense upstream or copied/adapted material.
-- New **JAKH Protection Test** project created and verified in Cloud Console:
-  `jakh-protection-test-261119` / `973623904233`. Google required the existing
-  billing account. No VM, database, bucket, service credential or workload was
-  created. The existing demo project and its services were not changed.
+The owner operates Cloud Shell; this agent has no authenticated GCP control.
+The simulated customer project is `jakh-protection-test-261119` (973623904233),
+and the separate JAKH key project is `jakh-protection-keys-261119` (862604638262).
+All resource identities, fingerprints and owner receipts are in
+[cloud-project.json](cloud-project.json). Generic fixture code and commands live
+in [deploy/protected](../../deploy/protected/CLOUD-SHELL-STEPS.md).
 
-## Verification and its limits
+A pinned private amd64 image contains encrypted public dummy code, fixed public
+bootstrap and settings. No actual JAKH code, customer database or credentials are
+in the image. Ordinary container startup refused a missing hardware token. An
+independently impersonated ordinary workload account received the specific KMS
+useToDecrypt permission denial after an unrelated disabled-API error was fixed.
+All-layer known-marker scanning passed with only an exact unchanged public
+GnuTLS self-test-library exception. This does not prove arbitrary leak resistance.
 
-34 isolated tests pass, zero failures/errors/skips, with real AES-GCM, Ed25519,
-RSA-OAEP and JWT cryptographic verification. Google's JWKS fetch is replaced in
-tests by a local, in-memory RSA test authority. This is **not a Google-issued
-attestation token or confidential hardware result**. No test key/token is saved.
+Three bounded TDX VMs ran. The first exposed delayed IAM read-back; a no-VM probe
+confirmed it and bounded convergence checks were added. The second refused STS
+federation. Google source showed HOSTNAME is included in runtime claims; the
+corrected exact-environment rule compiled. The third controller disconnected;
+recovery found its stopped VM but could not read stopped-instance serial output.
+Recovery confirmed all three VMs and boot disks deleted and the provider disabled.
+**No hardware-fixture positive has been accepted.**
 
-Checks cover tampered bundles, wrong signer/key/customer/release, weak recipient
-keys, recipient substitution, replay/expiry/concurrent challenge consumption,
-forged/unsigned/HMAC JWTs, untrusted key headers, authority fetch failure, stale
-or missing claims, debug/plain machines, cloned identity, changed image/command/
-environment/restart/monitoring, lower-layer source leaks, malformed archives and
-committed-only provenance reading. The fixture-only gate rejects business-code
-grants. 17 existing documentation/deployment structural tests also pass.
+The key version and private fixture image remain; final billable-resource cleanup
+is not complete. The software key lists at US$0.06/month prorated. Actual invoice
+spend, including the suggested US$0.60 figure, is unverified. The US$10 approval
+is not a Google billing hard cap. Temporary IAM expires 20 November at 10:30 UTC;
+there is no unattended full-resource cleanup service. Do not extend the window
+or start another VM after it expires without reviewing cleanup.
 
-Google's public OIDC discovery and JWKS were fetched: the configured issuer/key
-URL matches and two RSA public signing keys were returned. This confirms public
-trust-anchor discovery, not real workload verification.
+## Current next step
 
-Dependencies are pinned separately with official wheel hashes and installed in
-an isolated environment; the retained ERP's dependencies were not changed. There
-are no affected ERP screens, so no new native/EN-AR browser acceptance is claimed.
-Code, cloud experiment, licence and eventual customer acceptance remain distinct.
+The owner confirmed both Logging APIs, an expiring workload-project-only
+LogWriter grant, and unexempted KMS DATA_READ audit setup in the author project.
+That audit-only REST update excluded IAM bindings and preserved the etag.
 
-## Next work
+V4 is implemented and locally tested, but not installed/checked or run in Cloud
+Shell yet. Install the fingerprint-checked helper and run **--check only** first.
+It validates logging, owner private-log read permissions, the pinned v3 helper and
+exact disabled policy. It can reset only the independently recovered dead-VM
+rule, with no existing VM/fixture disk. It creates no VM.
 
-1. Supply a source-free Google workload/bootstrap, real launcher-socket token
-   flow, hardened TLS test broker, private key provisioning, reproducible image
-   build, attested release policy and reviewable Cloud Shell steps. The current
-   in-process fixture broker is not a deployed service.
-2. Establish the hardware test's region/available TDX machine, spend ceiling and
-   cleanup deadline before chargeable resources. Keep key-release authority
-   outside the simulated customer's administrator scope. The project is empty
-   preparation; this checkpoint does not approve public endpoints, broad IAM or
-   production access. Follow the existing owner-operated VM SSH boundary.
-3. Prove extraction resistance from a hostile project-owner test account: image/
-   disk copies, clone, debug boot, changed policies/args/env, token/key relay,
-   application admin paths, logs and crash dumps. Review independently.
-4. Complete original/derived/third-party licence boundaries before packaging
-   eligible actual JAKH code; preserve the engine's LGPL rights and notices.
-5. Adapt and accept the full JAKH runtime, customer-controlled PostgreSQL/files,
-   PDF/websocket/workers, operations/recovery, scoped implementor MCP and selected
-   quarterly updates. None of this is established by passing the fixture tests.
+A later separately started --start run will use Cloud Logging, atomic checkpoints,
+an exclusive controller lock and exact instance enrollment. Acceptance requires
+both the fixed dummy result and author-project successful KMS Decrypt evidence
+for that VM's mapped federated subject/key/permission. Workload-project logs alone
+can be forged with ordinary LogWriter credentials and are insufficient.
+--recover collects durable evidence and cleans up without creating a VM.
+The fixed runtime deadline and nohup do not guarantee stopped-disk deletion;
+explicit cleanup confirmation remains required after interruption. Disabling a
+provider does not revoke already-issued bearer access tokens.
 
-The earlier 14-item [continuation register](../customer-release-integration-2026-11-19/gaps.json)
-remains open, including R44–R47, configuration parity, fleet control, P6 EPPM,
-Primavera Cloud, Unifier and 4D. Local-demo work remains paused.
+## Local verification and remaining acceptance
 
-## Latest continuation note
+76 isolated tests passed, zero failures/errors/skips. They cover cryptography,
+JWT policy, known-marker scans, startup refusal, exact runtime environment,
+IAM convergence, audit-only policy updates, independent author evidence,
+checkpoint persistence, disconnect recovery and ownership-safe cleanup.
+Google JWT keys are substituted by a local test authority in local crypto tests.
+These checks do not establish a real Google-issued positive, hostile-owner
+extraction resistance or ERP compatibility. The earlier 17 documentation tests
+were historical checks, not a new run against every subsequent cloud helper.
 
-The owner approved **US$10** for the one-off hardware test. No test compute was
-started. Establish the exact priced resource plan and automatic end/cleanup
-before spending; a Cloud Billing budget alert is not a hard spending cap.
+The earlier local broker uses nonce/recipient-bound single-use challenges. The
+native Google STS/KMS fixture is a separate experiment and does not inherit those
+replay/relay guarantees. Complete independent hostile-owner, clone/debug,
+command/env/mount, token/key relay, admin endpoint/log/core-dump and recovery
+checks before considering actual application protection.
 
-The Cloud Console session created the test project successfully, but browser
-control tools were removed during the turn. The available Node REPL has no
-browser agent/session binding, there is no local gcloud/Docker, and plugin
-discovery found no usable Google Cloud/browser connector. Do not claim the real
-hardware test ran or read browser credentials to work around this. Restore an
-approved authenticated control path, then continue the cloud implementation.
-The private source and local verification can still be backed up normally.
+The owner reports sole development using official Community source and AI tools.
+That is not clearance to relicense upstream/adapted LGPL code. Keep IP review,
+full ERP runtime adaptation, customer-controlled databases/files, scoped MCP,
+quarterly selected releases and operations acceptance open. The earlier
+[14-item gap register](../customer-release-integration-2026-11-19/gaps.json)
+remains open, including R44–R47, demo/customer parity, fleet control, P6 EPPM,
+Primavera Cloud, Unifier and 4D. Existing file imports are not a live connector.

@@ -62,6 +62,15 @@ class TestPublicationCandidate(unittest.TestCase):
         self.assertIsNotNone(publish.path_rejection('addons/other/data/dashboards/D1.osheet.json'))
         self.assertIn('database-dump-content', {issue.category for issue in publish.scan_content(path, b'PGDMP synthetic')})
 
+    def test_public_scanner_header_exemption_requires_path_and_complete_digest(self):
+        for relative, digest in publish.PUBLIC_HEADER_PATTERN_SOURCES.items():
+            payload = (SCRIPT.parent.parent / relative).read_bytes()
+            self.assertEqual(hashlib.sha256(payload).hexdigest(), digest)
+            categories = lambda path, data: {i.category for i in publish.scan_content(path, data)}
+            self.assertNotIn('private-key', categories(relative, payload))
+            self.assertIn('private-key', categories(relative, payload + b'\n# changed\n'))
+            self.assertIn('private-key', categories('scripts/another.py', payload))
+
     def test_private_and_runtime_names_rejected_before_content_read(self):
         bad = ['secrets/owner', '.env', 'deploy/.env.local', 'runtime/customer.conf',
                'deploy/pgdata/PG_VERSION', 'tests/__pycache__/test.pyc',
