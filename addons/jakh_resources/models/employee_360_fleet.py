@@ -25,6 +25,13 @@ class Employee(models.Model):
         })
         return specs
 
+    def action_open_employee_cars(self):
+        # The engine names this window in hr_fleet's Python, whose Arabic file leaves it empty (and a Python
+        # translation is read only from the calling module's files): name it here, translated with JAKH's Arabic.
+        action = super().action_open_employee_cars()
+        action['name'] = self.env._('Cars History')
+        return action
+
     def action_jakh_open_fines(self):
         return self._jakh_360_open('jakh.fleet.fine', 'driver_employee_id', self.env._('Fines and tolls · %(name)s', name=self.name))
 

@@ -27,7 +27,7 @@ from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
-from odoo.tools.misc import format_date, formatLang
+from odoo.tools.misc import format_date, formatLang, get_lang
 
 from odoo.addons.jakh_core.plural import count_phrase
 
@@ -161,6 +161,18 @@ class Version(models.Model):
         for version in self:
             if version.contract_date_start and version.jakh_probation_months:
                 version.trial_date_end = version.contract_date_start + relativedelta(months=version.jakh_probation_months, days=-1)
+
+    @api.depends_context('lang')
+    def _compute_display_name(self):
+        """An employee's versions are labelled with the engine's CLDR medium date, which in Arabic carries right-to-left
+        marks (dd‏/MM‏/y): in the employee form's version bar they scramble the date ("012026/10/" for 01/10/2026). In a
+        right-to-left language the label is the language's own day-first date, like every other date on the screen.
+        Other languages keep the engine's label, which its version bar parses to sort the versions."""
+        super()._compute_display_name()
+        if get_lang(self.env).direction != 'rtl':
+            return
+        for version in self.filtered(lambda version: version.employee_id and version.date_version):
+            version.display_name = format_date(version.env, version.date_version)
 
     @api.model
     def _get_whitelist_fields_from_template(self):

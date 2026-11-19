@@ -109,6 +109,35 @@ class TestEmployee360(TransactionCase):
         with self.assertRaises(UserError):
             stranger.action_jakh_show_in_company()
 
+    def test_employee_form_header_reads_in_arabic(self):
+        """The owner's deck review (19 November): on the Arabic employee form the engine's Cars History button and
+        Not Invited pill were English, and the version bar showed 01/10/2026 as "012026/10/"."""
+        if not self.env['res.lang']._lang_get('ar_001'):
+            self.skipTest('Arabic is not installed')
+        reader = new_test_user(self.env, login='qa.360.hrfleet', groups='base.group_user,hr.group_hr_user,fleet.fleet_group_user',
+                               context={'no_reset_password': True}, company_id=self.c1.id, company_ids=[Command.set((self.c1 | self.c2).ids)])
+        for model in ('hr.employee', 'hr.employee.public'):
+            arch = self.as_user(model, reader).with_context(lang='ar_001').get_views([(False, 'form')])['views']['form']['arch']
+            self.assertIn('سجل المركبات', arch, model)
+            self.assertNotIn('Cars History', arch, model)
+        driver = self.as_user('hr.employee', reader).browse(self.driver.id)
+        self.assertEqual(driver.action_open_employee_cars()['name'], 'Cars History')
+        self.assertEqual(driver.with_context(lang='ar_001').action_open_employee_cars()['name'], 'سجل المركبات')
+        # The web client's Arabic for the status pill and the version bar (the engine leaves them empty).
+        from odoo.tools.translate import code_translations
+        web = {message['id']: message['string'] for message in code_translations.get_web_translations('jakh_resources', 'ar_001')['messages']}
+        for term in ('Not Invited', 'Invited', 'Confirmed', 'Resend Invitation', 'New Employee Record', 'No contract'):
+            self.assertTrue(web.get(term), term)
+        # The version label: the language's day-first date without bidi marks in Arabic; the engine's label in English.
+        from odoo.addons.hr.models.hr_version import format_date_abbr
+        version = self.driver.version_id
+        arabic_env = self.env(context=dict(self.env.context, lang='ar_001'))
+        arabic = version.with_env(arabic_env).display_name
+        self.assertEqual(arabic, format_date(arabic_env, version.date_version))
+        self.assertFalse(set(arabic) & {'‎', '‏', '؜'}, ascii(arabic))
+        english_env = self.env(context=dict(self.env.context, lang='en_US'))
+        self.assertEqual(version.with_env(english_env).display_name, format_date_abbr(english_env, version.date_version))
+
     def test_directory_opens_the_full_record_for_hr_and_administrators(self):
         for reader in (self.hr_officer, self.hr_administrator):
             Public = self.as_user('hr.employee.public', reader, self.c1)

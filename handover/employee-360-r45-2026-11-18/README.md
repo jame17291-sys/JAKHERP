@@ -40,6 +40,12 @@ these features. Payslips are R47 (owner, 18 November: "Split: payslips in R46 (R
 - New smart buttons: **Contract** (opens the current contract), Waiting for approval, Equipment and devices,
   Training, Fines and tolls, Accidents, Deductions. The engine's contract **History** list now opens each contract.
 - New fields: Emirates ID expiry; labour ministry person ID (14 digits, for the Wage Protection System file in R47).
+- The employee form's header in Arabic (deck review, 19 November): the engine left **Cars History**, the user status
+  pill (**Not Invited**, Invited, Confirmed, its menu and deactivation dialog) and the version bar's "New Employee
+  Record" / "No contract" in English; `jakh_resources/i18n/ar.po` now carries them (as R44 did for hr_holidays' view
+  terms), and the Cars History window is named in JAKH's code. The version bar showed 01/10/2026 as "012026/10/": the
+  engine labels versions with the CLDR Arabic date, whose right-to-left marks scramble it; in a right-to-left
+  language the label is now the language's day-first date (English keeps the engine's label, which the bar sorts by).
 
 **Contracts (People & HR → Configuration → Contract Templates, and every employee's contract)**
 - Terms a UAE contract states (Federal Decree-Law 33/2021, Cabinet Resolution 1/2022 Art. 10): work pattern
@@ -148,7 +154,12 @@ unchanged (refused otherwise); a replay changes nothing.
   hides the other company's driver; his public profile there has no buttons and the notice; the card opens the full
   record (16 Overview parts); the manager's view through View as (11 parts); contract form with Print buttons; vehicle
   cost tab; both printed contracts downloaded (155 KB / 173 KB, producer "JAKH ERP", Arabic position and site); no
-  console errors, no sideways scroll, no "Odoo".
+  console errors, no sideways scroll, no "Odoo". **Caveat:** that local server ran without the right-to-left stylesheet
+  compiler on its PATH, so its Arabic pages used an unmirrored stylesheet (the deck review saw the sidebar on the
+  left). Re-checked on 19 November with the compiler and the demo copy upgraded to the header fixes: the HR manager's
+  Arabic employee record is mirrored (sidebar on the right), its header reads سجل المركبات / غير مدعو / 01/10/2026,
+  no sideways scroll at 390 px, no console errors. Native: R45's tests with the new Arabic header test, My team and
+  the two sweeps, 33 tests, 0 failed. The rest of the Arabic 390 px pages were not re-checked with the compiler.
 
 ## Only the hosted run can prove
 

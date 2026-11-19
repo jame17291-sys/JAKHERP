@@ -4093,7 +4093,9 @@ msgid "Confirm idle causes once the site diary is submitted."
 msgstr "أكّد أسباب التوقف بعد تقديم يومية الموقع."
 
 #. module: jakh_resources
+#. odoo-javascript
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_diary_hours__cause_status__confirmed
+#: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
 msgid "Confirmed"
 msgstr "مؤكَّد"
 
@@ -13890,3 +13892,89 @@ msgstr "[اسم الموظف]"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_form
 msgid "e.g. 52813406"
 msgstr "مثال: 52813406"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/employee_user_status/user_deactivation_dialog.xml:0
+msgid "Are you sure you want to deactivate this user?"
+msgstr "هل تريد بالتأكيد تعطيل هذا المستخدم؟"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employee_360_fleet.py:0
+#: model_terms:ir.ui.view,arch_db:hr_fleet.hr_employee_public_view_form
+#: model_terms:ir.ui.view,arch_db:hr_fleet.view_employee_form
+msgid "Cars History"
+msgstr "سجل المركبات"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
+msgid "Copy Invitation Link"
+msgstr "نسخ رابط الدعوة"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
+#: code:addons/hr/static/src/components/employee_user_status/user_deactivation_dialog.xml:0
+msgid "Deactivate"
+msgstr "تعطيل"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/employee_user_status/user_deactivation_dialog.xml:0
+msgid "Deactivate & End Collaboration"
+msgstr "تعطيل وإنهاء التعاون"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
+msgid "Invitation link copied to clipboard."
+msgstr "نُسخ رابط الدعوة إلى الحافظة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:hr.view_employee_form
+msgid "Invite"
+msgstr "دعوة"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
+msgid "Invited"
+msgstr "مدعو"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/versions_timeline/versions_timeline.xml:0
+msgid "New Employee Record"
+msgstr "إصدار جديد لسجل الموظف"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/versions_timeline/versions_timeline.js:0
+msgid "No contract"
+msgstr "لا يوجد عقد"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
+msgid "Not Invited"
+msgstr "غير مدعو"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
+msgid "Reactivate"
+msgstr "إعادة التفعيل"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
+msgid "Resend Invitation"
+msgstr "إعادة إرسال الدعوة"
+
+#. module: jakh_resources
+#. odoo-javascript
+#: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
+msgid "Reset Password"
+msgstr "إعادة تعيين كلمة المرور"
