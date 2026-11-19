@@ -39,8 +39,9 @@ overwritten. The Administrator's own employee record is never written.
   reviewed menu exception, for the Subcontracts area's groups that may read purchase orders: managers, finance and
   procurement (`jakh_core.group_manager`, `group_finance`, `group_procurement`). Project managers, commercial and
   commercial reviewers see the Subcontracts area but cannot read purchase orders, so they do not get it, and **the
-  Subcontract Manager designation (commercial + commercial reviewer) does not either**: giving it would need an access
-  change, which the owner has not asked for.
+  Subcontract Manager designation (commercial + commercial reviewer) does not either**.
+- 19 Nov 2026, owner's decision on that (relayed): **"Leave access as is (Recommended)"**. No new purchase-order read
+  access; the Agreements menu shows only to the groups that can already read purchase orders.
 - Menu delta measured on the rehearsal copy (58 internal users): Dashboard added for 7 (director, procurement, purchase
   manager, their View-as accounts, the Administrator), Agreements for 13 (also CFO, accountant, project accountant and
   their View-as accounts). Nothing removed. Both are in `MENU_EXCEPTIONS` of `deploy/release/demo_data_r45_candidate.py`.
@@ -51,6 +52,12 @@ overwritten. The Administrator's own employee record is never written.
   `deploy/runtime-modules.json`), so the live image has no code for them. They need a runtime rebuild (a new base image,
   like R41's) with a reviewed module-count change and a rehearsal; copying engine modules into the overlay would bypass
   the runtime manifest and its verification. (`sale_margin`, the margin on sales orders, is already installed.)
+- 19 Nov 2026, owner's decision on that (relayed): **"Small release after R45 (Recommended)"**. R45 ships as built.
+  The four modules (`product_margin`, `product_expiry`, `stock_landed_costs`, `stock_dropshipping`) and the two
+  bridges go to **R46**, a separate runtime release right after R45: a rebuilt and verified base image, the recorded
+  module-count change, a full rehearsal and demo examples. Nobody copies modules into the overlay.
+- Release numbers from 19 Nov 2026: **R45** = this branch's parts (with the other R45 sessions' work); **R46** = that
+  runtime release; **R47** = payroll (payslips, WPS, gratuity).
 
 ## What the R45 release controller must do (not written yet)
 
