@@ -387,7 +387,7 @@ gcloud compute ssh jame17291@instance-20261015-185136 \
       "1ad87897163581577a7d289f1a6560f92d5b484317bc6970e54b452ee85c8f7e" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/navigation.js" \
       "543ce20622789e7939d7ad99cdc57db92a862805da865eff13e4e96a0e8ba226" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/problem_number.js" \
       "af52d95003c1df61fd7933f57b36469f83604f587e438fc8329c64c7f6fd2746" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/problem_number.xml" \
-      "a47e52f7ec648540b62798219a463c543aeae4260755b95b793929a96eb7ad68" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/theme.scss" \
+      "ad89ca7602ceb1c9c1853f72048533474f15a8bb864a7a9c714ca9ac5f754115" "$JAKH_FORM_TOOLS/addons/jakh_core/static/src/theme.scss" \
       "425805cc5ca6e399f3dad164d5f3eb09ee3ef53c17dd51f12028f2030c97f863" "$JAKH_FORM_TOOLS/addons/jakh_core/views/access_setup_views.xml" \
       "96fe1ba82388b6e94ab44652d12168717de02182997792b875e37b66d4317c71" "$JAKH_FORM_TOOLS/addons/jakh_core/views/approval_views.xml" \
       "b9f7beadd2022997201cfc751c987dc930a84b555aa0e32dff5cd5855f40ef64" "$JAKH_FORM_TOOLS/addons/jakh_core/views/project_language_views.xml" \

@@ -136,3 +136,6 @@ button.jakh-mini-tile:focus-visible { outline: 3px solid $jakh-teal; outline-off
 .jakh-chart-canvas { position: relative; width: 100%; min-width: 0; margin-block: 4px 8px; }
 .jakh-role-section-attention, .jakh-role-section-health, .jakh-role-section-pipeline { grid-column: auto; }
 @media(max-width: 860px) { .jakh-role-section-attention, .jakh-role-section-health, .jakh-role-section-pipeline { grid-column: 1 / -1; } }
+// Delegations (R44): the guide sits above the list, so the "Going away?" message of an empty list follows the guide
+// instead of being drawn over it (the engine places that message over the whole content area).
+.o_jakh_delegation_list_view .o_list_renderer .o_view_nocontent { position: static; padding-block: 24px; }

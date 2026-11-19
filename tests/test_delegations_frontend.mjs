@@ -75,4 +75,7 @@ for (const [props, expected] of [[{ action: { context: { jakh_article: 'approval
     vm.runInContext(guides + '\nthis.Doc = JakhGuides;', docs);
     assert.equal(new docs.Doc().state.article, expected);
 }
-console.log('Delegations explanation, generated kinds, stand-in lines, article link and list/form registration passed.');
+const theme = fs.readFileSync(new URL('../addons/jakh_core/static/src/theme.scss', import.meta.url), 'utf8');
+assert.ok(theme.includes('.o_jakh_delegation_list_view .o_list_renderer .o_view_nocontent { position: static;'),
+  'An empty list shows its message below the guide, never drawn over it');
+console.log('Delegations explanation, generated kinds, stand-in lines, article link, list/form registration and the empty-list message below the guide passed.');
