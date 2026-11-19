@@ -148,7 +148,13 @@ const ALIGN = String.raw`(() => {
     for (let index = 0; index < width; index++) {
       const cells = grid.map(at => at[index]).filter(td => td && td.tagName === 'TD' && visible(td) && (td.innerText || '').trim());
       if (cells.length < 2 || !cells.every(td => FIGURE.test(td.innerText.trim()))) continue;
-      const rights = cells.map(td => Math.max(...lines(td).map(r => r.right)));
+      // Codes (all digits: an account code, a revision "01", a matching number) are identifiers, aligned at the start
+      // like their heading; amounts, quantities and percentages share the right edge.
+      const style = getComputedStyle(cells[0]), rtl = style.direction === 'rtl', ta = style.textAlign;
+      const codes = cells.every(td => /^[\d٠-٩]+$/.test(td.innerText.replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, '').trim()));
+      const leftEdge = codes && (ta === 'left' || (ta === 'start' && !rtl) || (ta === 'end' && rtl));
+      const edgeOf = el => { const rects = lines(el); return leftEdge ? Math.min(...rects.map(r => r.left)) : Math.max(...rects.map(r => r.right)); };
+      const rights = cells.map(edgeOf);
       const spread = Math.max(...rights) - Math.min(...rights);
       // The heading over this column: the lowest header cell whose width covers the column (merged and multi-row
       // headings included), found by position rather than by counting cells.
@@ -156,9 +162,9 @@ const ALIGN = String.raw`(() => {
       const heads = [...table.querySelectorAll('thead th')].filter(th => { const r = th.getBoundingClientRect(); return r.width > 0 && r.left <= centre && r.right >= centre && (th.innerText || '').trim(); });
       const th = heads.sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom)[0];
       const label = th ? th.innerText.trim().replace(/\s+/g, ' ').slice(0, 30) : name(table, index);
-      const header = th ? Math.max(...lines(th).map(r => r.right)) : null;
-      if (spread > 3) issues.push('figures in "' + label + '" do not share one right edge (' + Math.round(spread) + 'px)');
-      else if (header !== null && Math.abs(header - Math.max(...rights)) > 24)
+      const header = th && lines(th).length ? edgeOf(th) : null;
+      if (spread > 3) issues.push('figures in "' + label + '" do not share one ' + (leftEdge ? 'left' : 'right') + ' edge (' + Math.round(spread) + 'px)');
+      else if (header !== null && Math.abs(header - (leftEdge ? Math.min(...rights) : Math.max(...rights))) > 24)
         issues.push('header "' + label + '" is not aligned with its figures');
     }
   }
