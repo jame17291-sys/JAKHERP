@@ -283,3 +283,20 @@ See [the product parity contract](../handover/customer-product-parity-2026-11-12
 Required reference records and native unbooked HR/To-do setup remain; each customer's
 company, accounting, users, integrations and real records are set during implementation.
 Provisioning and upgrade acceptance remain required even after a successful demo update.
+
+The R44 shared profile applies reviewed group settings, the Replenish on Order
+route, lead capture for opportunity teams, restrictive audit history and AI
+checks-only defaults during fresh enrollment. Fresh enrollment leaves purchase
+approval modes and thresholds to the customer's approved setup.
+
+After restoring an existing customer's matched database and filestore to a private
+rehearsal environment, run the selected candidate runtime's comparison:
+
+```sh
+python /opt/jakh/scripts/customer_product.py --config /private/rehearsal.conf --database customer_rehearsal
+```
+
+The report runs its queries in a read-only transaction. Review group grants,
+warehouse and CRM choices, AI mode and purchase approval settings with the
+customer before any change. Keep the report private. It gives no authority to
+change customer settings or connect to the live database.

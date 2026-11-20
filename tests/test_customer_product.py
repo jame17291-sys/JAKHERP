@@ -26,6 +26,21 @@ class CustomerProduct(unittest.TestCase):
         self.assertIn('require_exclusive_database(env)',profile)
         self.assertEqual(product.COMPANY_SETTINGS,settings)
 
+    def test_r44_group_and_route_defaults_match_the_demo_phase(self):
+        names = {'GROUP_SETTINGS', 'MTO_ROUTE'}
+        source = ast.parse((ROOT/'scripts/demo_r44_settings.py').read_text())
+        settings = {
+            node.targets[0].id: ast.literal_eval(node.value)
+            for node in source.body if isinstance(node, ast.Assign)
+            and isinstance(node.targets[0], ast.Name) and node.targets[0].id in names
+        }
+        self.assertEqual(product.R44_GROUP_SETTINGS, settings['GROUP_SETTINGS'])
+        self.assertEqual(product.MTO_ROUTE, settings['MTO_ROUTE'])
+        self.assertTrue(product.PROFILE_COMPANY_SETTINGS['restrictive_audit_trail'])
+        self.assertTrue(product.PROFILE_COMPANY_SETTINGS['jakh_ai_enabled'])
+        self.assertNotIn('po_double_validation', product.PROFILE_COMPANY_SETTINGS)
+        self.assertNotIn('po_double_validation_amount', product.PROFILE_COMPANY_SETTINGS)
+
     def test_customer_init_uses_full_image_inventory_without_demo_and_enables_profile(self):
         entry=(ROOT/'deploy/container_entrypoint.py').read_text()
         self.assertIn("','.join(initialization_modules())",entry)

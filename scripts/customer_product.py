@@ -1,8 +1,8 @@
-"""Shared product capabilities on a NEW customer database, without sample data.
+"""Shared product capabilities and a read-only comparison for customer copies.
 
-Only explicit fresh owner enrollment invokes this policy. Normal serve, upgrades
-and existing customers never run it. Demo-specific identities/reset/mail guards
-remain separate. Parity with the retained demo settings is regression checked.
+Only explicit fresh owner enrollment applies defaults. Upgrades can compare
+settings on a restored customer copy. Demo fixtures and customer approval
+policies are managed separately.
 """
 import ast
 import hashlib
@@ -42,6 +42,25 @@ COMPANY_SETTINGS = {
     'display_product_images_on_so': True,
     'show_sol_numbers': True,
 }
+# Match the reviewed R44 settings phase and the native settings definitions.
+R44_GROUP_SETTINGS = {
+    'group_analytic_accounting': ('analytic.group_analytic_accounting', ('base.group_user',)),
+    'group_stock_production_lot': ('stock.group_production_lot', ('base.group_user', 'base.group_portal')),
+    'group_lot_on_delivery_slip': ('stock.group_lot_on_delivery_slip', ('base.group_user', 'base.group_portal')),
+    'group_stock_tracking_owner': ('stock.group_tracking_owner', ('base.group_user',)),
+    'group_lot_on_invoice': ('stock_account.group_lot_on_invoice', ('base.group_user',)),
+    'group_use_lead': ('crm.group_use_lead', ('base.group_user',)),
+    'group_use_recurring_revenues': ('crm.group_use_recurring_revenues', ('base.group_user',)),
+}
+MTO_ROUTE = 'stock.route_warehouse0_mto'
+PROFILE_COMPANY_SETTINGS = {
+    **COMPANY_SETTINGS,
+    'restrictive_audit_trail': True,
+    'jakh_ai_enabled': True,
+}
+AI_ENABLED = 'jakh_ai.enabled'
+AI_PROVIDER = 'jakh_ai.provider'
+AI_DESIGNATIONS = 'jakh_ai.designations'
 # Infrastructure users/companies, countries, currencies, roles, sequences, workflow
 # and report templates are required reference data, not fictitious business facts.
 EMPTY_BUSINESS_MODELS = (
@@ -122,18 +141,116 @@ def verify_release_inventory(env, runtime):
         (runtime/'runtime-manifest.json').read_bytes()).hexdigest()}
 
 
+def profile_groups(env):
+    internal = env.ref('base.group_user').sudo()
+    r44_features = {definition[0] for definition in R44_GROUP_SETTINGS.values()}
+    groups = {
+        xmlid: (internal, env.ref(xmlid).sudo())
+        for xmlid in FEATURE_GROUPS if xmlid not in r44_features
+    }
+    settings = env['res.config.settings']._get_classified_fields(list(R44_GROUP_SETTINGS))['group']
+    for name, targets, feature in settings:
+        feature_xmlid, target_xmlids = R44_GROUP_SETTINGS[name]
+        if feature.get_external_id().get(feature.id) != feature_xmlid or set(targets.get_external_id().values()) != set(target_xmlids):
+            raise ValueError('Unexpected product setting definition: ' + name)
+        groups[feature_xmlid] = (targets.sudo(), feature.sudo())
+    if not r44_features <= groups.keys():
+        raise ValueError('Required product settings are absent')
+    return groups
+
+
+def crm_teams_missing_leads(env):
+    teams = env['crm.team'].sudo()
+    return teams.search([('use_opportunities', '=', True), ('use_leads', '=', False)])
+
+
+def product_profile_status(env):
+    """Compare the selected release defaults without writing customer settings.
+
+    Only configuration flags, purchase approval settings, and company IDs are
+    included. CRM records, company names and provider credentials are excluded.
+    """
+    store = env['ir.config_parameter'].sudo()
+    return {
+        'profile': 'r44-shared-v1',
+        'feature_groups': {
+            xmlid: {
+                target.get_external_id()[target.id]: feature in target.all_implied_ids
+                for target in targets
+            }
+            for xmlid, (targets, feature) in sorted(profile_groups(env).items())
+        },
+        'replenish_on_order': env.ref(MTO_ROUTE).sudo().active,
+        'crm_teams_missing_leads': len(crm_teams_missing_leads(env)),
+        'ai_review_enabled': store.get_bool(AI_ENABLED),
+        'ai_checks_only_provider': (store.get_str(AI_PROVIDER) or 'off') == 'off',
+        'ai_restricted_to_selected_designations': bool(store.get_str(AI_DESIGNATIONS)),
+        'companies': {
+            str(company.id): {
+                'settings_match': {
+                    name: company[name] == expected for name, expected in PROFILE_COMPANY_SETTINGS.items()
+                },
+                'purchase_approval': {
+                    'mode': company.po_double_validation,
+                    'minimum': company.po_double_validation_amount,
+                    'currency': company.currency_id.name,
+                },
+            }
+            for company in env['res.company'].sudo().search([], order='id')
+        },
+    }
+
+
 def apply_fresh_product_defaults(env, *, runtime):
     require_empty_customer(env)
     inventory = verify_release_inventory(env, runtime)
-    internal = env.ref('base.group_user').sudo()
-    for xmlid in FEATURE_GROUPS:
-        feature = env.ref(xmlid)
-        if feature not in internal.all_implied_ids:
-            internal._apply_group(feature.sudo())
-    for company in env['res.company'].sudo().search([]):
-        for name, value in COMPANY_SETTINGS.items():
-            if name not in company._fields:
-                raise ValueError('Required product setting is absent: ' + name)
-            company.write({name:value})
-    require_empty_customer(env)
+    groups = profile_groups(env)
+    store = env['ir.config_parameter'].sudo()
+    if (store.get_str(AI_PROVIDER) or 'off') != 'off' or store.get_str(AI_DESIGNATIONS):
+        raise ValueError('Inspect preconfigured AI settings before applying fresh product defaults')
+    with env.cr.savepoint():
+        for targets, feature in groups.values():
+            targets._apply_group(feature)
+        route = env.ref(MTO_ROUTE).sudo().with_context(active_test=False)
+        if not route.active:
+            route.write({'active': True})
+        teams = crm_teams_missing_leads(env)
+        if teams:
+            teams.write({'use_leads': True})  # crm.team also updates alias defaults
+        for company in env['res.company'].sudo().search([]):
+            values = {name: value for name, value in PROFILE_COMPANY_SETTINGS.items() if company[name] != value}
+            if values:
+                company.write(values)
+        if not store.get_bool(AI_ENABLED):
+            store.set_bool(AI_ENABLED, True)
+            env['jakh.audit.event']._append(env.company, 'ai.switched_on', env['ir.model']._get('jakh.ai.review'), {})
+        require_empty_customer(env)
     return inventory
+
+
+def main():
+    """Report on an already-restored, isolated customer database."""
+    import argparse
+    import json
+
+    from runtime_config import identifier
+
+    parser = argparse.ArgumentParser(description=main.__doc__)
+    parser.add_argument('--config', type=Path, required=True)
+    parser.add_argument('--database', required=True)
+    args = parser.parse_args()
+    identifier(args.database)
+
+    import odoo
+    from odoo import api
+    from odoo.modules.registry import Registry
+    odoo.tools.config.parse_config(['-c', str(args.config), '-d', args.database, '--no-http'], setup_logging=True)
+    with Registry(args.database).cursor() as cursor:
+        cursor.execute('SET TRANSACTION READ ONLY')
+        env = api.Environment(cursor, odoo.SUPERUSER_ID, {})
+        result = product_profile_status(env)
+    print(json.dumps(result, indent=2, sort_keys=True))
+
+
+if __name__ == '__main__':
+    main()
