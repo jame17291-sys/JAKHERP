@@ -172,7 +172,8 @@ class Version(models.Model):
         if get_lang(self.env).direction != 'rtl':
             return
         for version in self.filtered(lambda version: version.employee_id and version.date_version):
-            version.display_name = format_date(version.env, version.date_version)
+            label = format_date(version.env, version.date_version)
+            version.display_name = label.translate(str.maketrans('', '', '\u200e\u200f\u061c'))
 
     @api.model
     def _get_whitelist_fields_from_template(self):

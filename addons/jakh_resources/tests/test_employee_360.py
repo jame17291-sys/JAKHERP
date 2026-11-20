@@ -133,8 +133,10 @@ class TestEmployee360(TransactionCase):
         version = self.driver.version_id
         arabic_env = self.env(context=dict(self.env.context, lang='ar_001'))
         arabic = version.with_env(arabic_env).display_name
-        self.assertEqual(arabic, format_date(arabic_env, version.date_version))
-        self.assertFalse(set(arabic) & {'‎', '‏', '؜'}, ascii(arabic))
+        direction_marks = '\u200e\u200f\u061c'
+        localized = format_date(arabic_env, version.date_version)
+        self.assertEqual(arabic, localized.translate(str.maketrans('', '', direction_marks)))
+        self.assertFalse(set(arabic) & set(direction_marks), ascii(arabic))
         english_env = self.env(context=dict(self.env.context, lang='en_US'))
         self.assertEqual(version.with_env(english_env).display_name, format_date_abbr(english_env, version.date_version))
 
