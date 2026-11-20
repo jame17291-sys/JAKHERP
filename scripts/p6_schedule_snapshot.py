@@ -177,7 +177,7 @@ def build_snapshot(project, wbs_rows, activity_rows, relationship_rows):
     return result
 
 
-def fetch_snapshot(base_url, token, project_object_id, project_code, expected_counts):
+def authorized_reader(base_url, token):
     origin = urlsplit(base_url)
     if (origin.scheme != 'https' or not origin.hostname or origin.username or origin.password
             or origin.query or origin.fragment or any(ch.isspace() for ch in base_url)
@@ -185,12 +185,17 @@ def fetch_snapshot(base_url, token, project_object_id, project_code, expected_co
         raise ValueError('Enter the authorized HTTPS P6 EPPM base URL ending in /p6ws/restapi')
     if not re.fullmatch(r'[A-Za-z0-9._~+/=-]+', token):
         raise ValueError('P6 access token is not in the expected bearer-token format')
-    project_object_id = object_id(project_object_id)
     opener = build_opener(ProxyHandler({}), NoRedirect())
 
     def read(resource, fields, condition):
         return read_resource(base_url.rstrip('/'), token, opener, resource, fields, condition)
 
+    return read
+
+
+def fetch_snapshot(base_url, token, project_object_id, project_code, expected_counts):
+    project_object_id = object_id(project_object_id)
+    read = authorized_reader(base_url, token)
     project_filter = f'ObjectId:eq:{project_object_id}'
     project_scope = f'ProjectObjectId:eq:{project_object_id}'
     projects = read('project', PROJECT_FIELDS, project_filter)

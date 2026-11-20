@@ -35,12 +35,56 @@ from the new file. The current JAKH importer displays schedule dates and
 uses its existing eight-hour day convention for duration, float and lag.
 Compare Oracle's returned units, data date and calendars on the test project.
 
-This checkpoint covers P6 EPPM schedule retrieval and reviewed manual import.
-Approved outbound progress, cost reconciliation, Primavera Cloud, Unifier and
-BIM-linked 4D playback each require separate implementation and acceptance.
+## Review an outgoing physical progress change
+
+`p6_progress_review.py` checks a scheduler-reviewed, activity-level proposal
+against P6. It uses the same read-only connection and prints the narrow request
+for review. After the scheduler applies an approved change in P6, rerun the
+same command with `--verify-reviewed` to check the values in P6.
+
+```sh
+python scripts/p6_progress_review.py \
+  --base-url https://p6.example.invalid/p6ws/restapi \
+  --token-file /private/p6-read-token \
+  --reviewed-proposal /private/qa-progress-proposal.json
+```
+
+The proposal uses the reviewed P6 project and activity ObjectIds and codes,
+each activity's last update and current percentage, and the proposed percentage.
+The values below are synthetic. Use percentages on the 0–100 scale.
+
+```json
+{
+  "project_object_id": 7,
+  "project_code": "QA-PROJECT",
+  "changes": [
+    {
+      "activity_object_id": 42,
+      "activity_code": "A42",
+      "expected_last_update": "2026-11-20T09:00:00",
+      "expected_percent": 25,
+      "reviewed_percent": 40
+    }
+  ]
+}
+```
+
+The review covers started activities whose physical progress is entered manually.
+A change in activity identity, timestamp, baseline percentage or project header
+stops the review. Steps, milestones, automatic actuals, status review, progress
+reversals and activity completion require separate workflows. Review each
+activity with the scheduler because JAKH's WBS-level figures cannot identify
+the physical progress of individual P6 activities.
+
+The CLI sends GET requests only. It has no automated P6 writer. Licensed P6
+test-project validation, automated outbound approvals and conflict handling,
+cost reconciliation, Primavera Cloud, Unifier and BIM-linked 4D playback
+remain separate acceptance items.
 
 [Oracle OAuth guide](https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/26/rest-api/D99930.html),
 [Project](https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/26/rest-api/op-project-get.html),
 [WBS](https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/26/rest-api/op-wbs-get.html),
 [Activity](https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/26/rest-api/op-activity-get.html),
+[Activity update](https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/26/rest-api/op-activity-put.html),
+[Activity steps](https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/26/rest-api/api-activitystep.html),
 and [Relationship](https://docs.oracle.com/en/industries/construction-engineering/primavera-p6-project/26/rest-api/op-relationship-get.html).
