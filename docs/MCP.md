@@ -57,8 +57,8 @@ requires Settings access. This includes publishing Designer layouts and
 configuring finance, security and specialist integrations. Use customer-approved
 data and connection settings for the AI client.
 
-At handoff, the owner disconnects the account's visible AI grants, revokes any
-personal API key they issued for the work, and archives the implementation
+At handoff, the implementor revokes any personal API keys used for the work.
+The owner disconnects the account's AI grants and archives the implementation
 account when its assignment ends. Capture the scope and completion in the
 customer's implementation record. A dedicated setup-only role, automatic
 assignment expiry and a hosted external-client acceptance test remain open.
