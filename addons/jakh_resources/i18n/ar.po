@@ -63,13 +63,13 @@ msgstr "الأعطال المبلغ عنها"
 #. odoo-python
 #: code:addons/jakh_resources/models/timesheet.py:0
 msgid "Charge time only to a released WBS."
-msgstr "سجّل الوقت على هيكل تقسيم عمل معتمد فقط."
+msgstr "سجّل الوقت على هيكل تجزئة عمل معتمد فقط."
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Charged to a WBS"
-msgstr "محمّلة على هيكل تقسيم العمل"
+msgstr "محمّلة على هيكل تجزئة العمل"
 
 #. module: jakh_resources
 #. odoo-python
@@ -254,7 +254,7 @@ msgid ""
 "project WBS, for the selected projects. Does not grant employee "
 "administration, time-off approval or payroll."
 msgstr ""
-"يسجل الحضور والجداول الزمنية للمشاريع ويصححها مع تحميلها على هيكل تقسيم "
+"يسجل الحضور والجداول الزمنية للمشاريع ويصححها مع تحميلها على هيكل تجزئة "
 "العمل للمشروع، وذلك للمشاريع المحددة. لا يمنح إدارة الموظفين أو اعتماد "
 "الإجازات أو الرواتب."
 
@@ -269,7 +269,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_resources/models/timesheet.py:0
 msgid "The WBS must belong to the timesheet project."
-msgstr "يجب أن يتبع هيكل تقسيم العمل مشروع الجدول الزمني."
+msgstr "يجب أن يتبع هيكل تجزئة العمل مشروع الجدول الزمني."
 
 #. module: jakh_resources
 #: model:ir.ui.menu,name:hr_holidays.menu_hr_holidays_root
@@ -311,7 +311,7 @@ msgstr "ساعات الجداول الزمنية حسب الشهر"
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Timesheet hours charged to a WBS"
-msgstr "ساعات الجداول الزمنية المحمّلة على هيكل تقسيم العمل"
+msgstr "ساعات الجداول الزمنية المحمّلة على هيكل تجزئة العمل"
 
 #. module: jakh_resources
 #. odoo-python
@@ -330,7 +330,7 @@ msgstr "الجداول الزمنية حسب المشروع"
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Timesheets without a WBS"
-msgstr "جداول زمنية دون هيكل تقسيم العمل"
+msgstr "جداول زمنية دون هيكل تجزئة العمل"
 
 #. module: jakh_resources
 #. odoo-python
@@ -361,13 +361,13 @@ msgstr "المركبات"
 #: model:ir.model.fields,field_description:jakh_resources.field_account_analytic_line__jakh_wbs_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_timesheet_search_wbs
 msgid "WBS"
-msgstr "هيكل تقسيم العمل"
+msgstr "هيكل تجزئة العمل"
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
 msgid "Without a WBS"
-msgstr "دون هيكل تقسيم العمل"
+msgstr "دون هيكل تجزئة العمل"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_reported_on
@@ -10092,7 +10092,7 @@ msgstr "ساعات التوقف"
 #: code:addons/jakh_resources/models/expenses.py:10
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_expense__jakh_wbs_id
 msgid "Project WBS"
-msgstr "بند هيكل تقسيم عمل المشروع"
+msgstr "بند هيكل تجزئة عمل المشروع"
 
 #. module: jakh_resources
 #. odoo-python
@@ -10118,14 +10118,14 @@ msgstr "استخدم إشعاراً دائناً أصلياً لتصحيح مص�
 #: code:addons/jakh_resources/models/expenses.py:19
 #: code:addons/jakh_resources/models/expenses.py:19
 msgid "The expense and its WBS must belong to the selected company."
-msgstr "يجب أن يتبع المصروف وبند هيكل العمل الشركة المحددة."
+msgstr "يجب أن يتبع المصروف وبند هيكل تجزئة العمل الشركة المحددة."
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/expenses.py:22
 #: code:addons/jakh_resources/models/expenses.py:22
 msgid "Charge expenses to a released, non-summary WBS line."
-msgstr "حمّل المصروفات على بند تفصيلي معتمد في هيكل تقسيم العمل."
+msgstr "حمّل المصروفات على بند تفصيلي معتمد في هيكل تجزئة العمل."
 
 #. module: jakh_resources
 #. odoo-python

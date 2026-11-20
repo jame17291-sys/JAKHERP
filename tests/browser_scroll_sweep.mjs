@@ -5,6 +5,7 @@
 //   node tests/browser_scroll_sweep.mjs --origin http://127.0.0.1:8988 --login <temporary admin> --password-file <600 file>
 //        --out <folder> [--as admin|<designation code>|portal.<persona>] [--sizes desktop,phone] [--langs en_US,ar_001]
 //        [--port 9450] [--limit N] [--only <text in the menu path>|<action ids>] [--checks scroll,align,look] [--icons <names file>]
+//        [--side-panel-only]   (sizes may also be WIDTHxHEIGHT, e.g. --sizes 1100x800,1280x800)
 //
 // A throwaway headless Chrome (fresh profile) signs in with the temporary administrator; with --as <designation> it then
 // switches through View as (the named colleague) and back at the end. Every menu that opens a window action (each of its
@@ -16,8 +17,9 @@
 // Writes <out>/sweep-<as>.json (every page: PASS/FAIL/ERROR, size, language, reason) and a PNG for each failure.
 // Figures in a straight line (owner, 18 November 2026: "numbers are floating instead of being in a straight line"): in every
 // table of the page, the first text line of each cell of a row starts at the same height (within 10 px), and a column whose
-// cells all hold figures shares one right edge with its header. A page that breaks either FAILs ("figures not in a straight
-// line"); --checks scroll leaves this check out.
+// cells all hold figures shares one edge with its header: the end for amounts, the start for codes kept as text (R45:
+// account codes start at the left in English and at the right in Arabic). A page that breaks either FAILs ("figures not
+// in a straight line"); --checks scroll leaves this check out.
 // What the page shows (--checks look): no vendor name ("Odoo", in Latin or Arabic letters; owner: no "Odoo" anywhere users
 // can see), no element with the former icon class ("fa"), and, with --icons (one icon name per line: the engine's
 // web/icons.py), every displayed icon drawn by a name the icon font carries (a name outside it shows stray letters).
@@ -37,6 +39,10 @@ const login = opt('login'), password = readFileSync(opt('password-file'), 'utf8'
 const as = opt('as', 'admin');
 const SIZES = { desktop: [1280, 800], phone: [390, 844] };
 const sizes = opt('sizes', 'desktop,phone').split(','), langs = opt('langs', 'en_US,ar_001').split(',');
+// R45 (19 November 2026): a size may be WIDTHxHEIGHT (laptop widths between desktop and phone); --side-panel-only checks
+// only the list of each register with a side panel (status panel), where the list must fit beside the panel (R45 fix 4).
+for (const size of sizes) if (!SIZES[size] && /^\d+x\d+$/.test(size)) SIZES[size] = size.split('x').map(Number);
+const SIDE_PANEL_ONLY = argv.includes('--side-panel-only');
 const PORT = Number(opt('port', 9450)), LIMIT = Number(opt('limit', 0)), ONLY = opt('only', '');
 const CHECKS = opt('checks', 'scroll,align,look').split(',');
 const ICONS = opt('icons') ? readFileSync(opt('icons'), 'utf8').split('\n').map(name => name.trim()).filter(Boolean) : null;
@@ -140,7 +146,7 @@ const ALIGN = String.raw`(() => {
         break;
       }
     }
-    // 2. A column of figures shares one right edge, with its header. Columns are counted with merged cells, so a group
+    // 2. A column of figures shares an edge with its header. Columns are counted with merged cells, so a group
     // row (its name spanning three columns, then its totals) is read under the right headings.
     const columnsOf = row => { const at = []; let column = 0; for (const cell of row.children) { at[column] = cell; column += Math.max(1, cell.colSpan || 1); } return at; };
     const grid = rows.map(columnsOf);
@@ -148,13 +154,13 @@ const ALIGN = String.raw`(() => {
     for (let index = 0; index < width; index++) {
       const cells = grid.map(at => at[index]).filter(td => td && td.tagName === 'TD' && visible(td) && (td.innerText || '').trim());
       if (cells.length < 2 || !cells.every(td => FIGURE.test(td.innerText.trim()))) continue;
-      // Codes (all digits: an account code, a revision "01", a matching number) are identifiers, aligned at the start
-      // like their heading; amounts, quantities and percentages share the right edge.
-      const style = getComputedStyle(cells[0]), rtl = style.direction === 'rtl', ta = style.textAlign;
-      const codes = cells.every(td => /^[\d٠-٩]+$/.test(td.innerText.replace(/[\u200e\u200f\u061c\u202a-\u202e\u2066-\u2069]/g, '').trim()));
-      const leftEdge = codes && (ta === 'left' || (ta === 'start' && !rtl) || (ta === 'end' && rtl));
-      const edgeOf = el => { const rects = lines(el); return leftEdge ? Math.min(...rects.map(r => r.left)) : Math.max(...rects.map(r => r.right)); };
-      const rights = cells.map(edgeOf);
+      // The edge the column is aligned to: amounts sit at the end; codes and numbers kept as text at the start (in
+      // English the left, in Arabic the right): their heading starts where they start.
+      const style = getComputedStyle(cells[0]), rtl = style.direction === 'rtl';
+      const atLeft = style.textAlign === 'left' || (style.textAlign === 'start' && !rtl) || (style.textAlign === 'end' && rtl);
+      const edgeOf = rects => atLeft ? Math.min(...rects.map(r => r.left)) : Math.max(...rects.map(r => r.right));
+      const rights = cells.map(td => lines(td)).filter(rects => rects.length).map(edgeOf);
+      if (rights.length < 2) continue;
       const spread = Math.max(...rights) - Math.min(...rights);
       // The heading over this column: the lowest header cell whose width covers the column (merged and multi-row
       // headings included), found by position rather than by counting cells.
@@ -162,9 +168,10 @@ const ALIGN = String.raw`(() => {
       const heads = [...table.querySelectorAll('thead th')].filter(th => { const r = th.getBoundingClientRect(); return r.width > 0 && r.left <= centre && r.right >= centre && (th.innerText || '').trim(); });
       const th = heads.sort((a, b) => b.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom)[0];
       const label = th ? th.innerText.trim().replace(/\s+/g, ' ').slice(0, 30) : name(table, index);
-      const header = th && lines(th).length ? edgeOf(th) : null;
-      if (spread > 3) issues.push('figures in "' + label + '" do not share one ' + (leftEdge ? 'left' : 'right') + ' edge (' + Math.round(spread) + 'px)');
-      else if (header !== null && Math.abs(header - (leftEdge ? Math.min(...rights) : Math.max(...rights))) > 24)
+      const headingLines = th ? lines(th) : [];
+      const header = headingLines.length ? edgeOf(headingLines) : null;
+      if (spread > 3) issues.push('figures in "' + label + '" do not share one ' + (atLeft ? 'left' : 'right') + ' edge (' + Math.round(spread) + 'px)');
+      else if (header !== null && Math.abs(header - (atLeft ? Math.min(...rights) : Math.max(...rights))) > 24)
         issues.push('header "' + label + '" is not aligned with its figures');
     }
   }
@@ -287,6 +294,15 @@ async function check(entry) {
     const shown = await evaluate('document.documentElement.lang').catch(() => '');
     if (!String(shown).toLowerCase().startsWith(entry.lang.slice(0, 2).toLowerCase())) Object.assign(entry, { result: 'ERROR', reason: 'page shown in "' + shown + '", not ' + entry.lang });
   }
+  // Beside a side panel the list fits its box: no sideways scrolling (R45 fix 4, owner decision "Fold the side panel").
+  if (entry.result === 'PASS' && entry.kind === 'list') {
+    const side = await evaluate(`(() => { const list = document.querySelector('.o_component_with_search_panel .o_list_renderer');
+      return list ? [list.scrollWidth, list.clientWidth] : null; })()`).catch(() => null);
+    if (side) {
+      entry.side_panel = true;
+      if (side[0] > side[1] + 1) Object.assign(entry, { result: 'FAIL', reason: 'list scrolls sideways beside its side panel: ' + side[0] + 'px in ' + side[1] + 'px' });
+    }
+  }
   if (CHECKS.includes('align') && entry.result === 'PASS') {
     const issues = await evaluate(ALIGN).catch(() => []);
     if (issues && issues.length) Object.assign(entry, { result: 'FAIL', reason: 'figures not in a straight line: ' + issues[0], align: issues });
@@ -364,6 +380,8 @@ try {
         if (ONLY && !(pathOf(menu).toLowerCase().includes(ONLY.toLowerCase()) || ONLY.split(',').includes(String(menu.actionID)))) continue;
         if (LIMIT && ++count > LIMIT) break;
         const base = { as, size, lang, menu: pathOf(menu), action: menu.actionID };
+        // --side-panel-only: lists beside a side panel only (client pages and dialogs have none).
+        if (SIDE_PANEL_ONLY && (menu.actionModel === 'ir.actions.client')) continue;
         if (menu.actionModel === 'ir.actions.client') {
           await go(`/web#action=${menu.actionID}`); await settle(); await check({ ...base, kind: 'client', url: `/web#action=${menu.actionID}` });
           // A page with an article list (Documentation): the owner's failure showed only with a long article open.
@@ -378,11 +396,21 @@ try {
         }
         const action = await rpc('/web/action/load', { action_id: menu.actionID });
         if (!action || action.error) { results.push({ ...base, result: 'ERROR', reason: 'action load: ' + JSON.stringify(action).slice(0, 120) }); failures += 1; continue; }
+        if (SIDE_PANEL_ONLY && action.target === 'new') continue;
         if (action.target === 'new') {
           await go(`/web#action=${menu.actionID}`); await settle(); await check({ ...base, kind: 'dialog', url: `/web#action=${menu.actionID}` });
           continue;
         }
-        const types = [...new Set((action.views || []).map(([, type]) => type))].filter(type => VIEW_TYPES.includes(type));
+        let types = [...new Set((action.views || []).map(([, type]) => type))].filter(type => VIEW_TYPES.includes(type));
+        if (SIDE_PANEL_ONLY) {
+          if (!types.includes('list')) continue;
+          await go(`/web#action=${menu.actionID}&view_type=list`); await settle();
+          // The panel loads after the list: wait up to 3 s before deciding the list has none.
+          const besidePanel = `(async () => { for (let i = 0; i < 12; i++) { if (document.querySelector('.o_component_with_search_panel')) return true; await new Promise(r => setTimeout(r, 250)); } return false; })()`;
+          if (!await evaluate(besidePanel).catch(() => false)) continue;
+          await check({ ...base, kind: 'list', url: `/web#action=${menu.actionID}&view_type=list` });
+          continue;
+        }
         for (const type of types) {
           const url = `/web#action=${menu.actionID}&view_type=${type}`;
           await go(url); await settle();

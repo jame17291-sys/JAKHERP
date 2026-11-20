@@ -455,7 +455,7 @@ class TestJakhResources(TransactionCase):
         plant = self.preset('plant_manager').with_context(lang='ar_001')
         self.assertEqual(plant.name, 'مدير الآليات والمعدات')
         field = self.env['ir.model.fields']._get('account.analytic.line', 'jakh_wbs_id')
-        self.assertEqual(field.with_context(lang='ar_001').field_description, 'هيكل تقسيم العمل')
+        self.assertEqual(field.with_context(lang='ar_001').field_description, 'هيكل تجزئة العمل')
 
     def centre(self, user, period='month'):
         return self.env['jakh.dashboard'].with_user(user).get_data(period=period)['role_centre']

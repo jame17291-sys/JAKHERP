@@ -15,7 +15,7 @@ msgstr ""
 #: code:addons/jakh_core/models/construction_setup.py:0
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "A construction manager must release the WBS."
-msgstr "يجب أن يعتمد مدير الإنشاءات هيكل تقسيم العمل."
+msgstr "يجب أن يعتمد مدير الإنشاءات هيكل تجزئة العمل."
 
 #. module: jakh_core
 #. odoo-python
@@ -24,7 +24,7 @@ msgid ""
 "A released WBS is locked. Budget changes require a later controlled "
 "revision."
 msgstr ""
-"هيكل تقسيم العمل المعتمد مقفل. تتطلب تغييرات الميزانية إصدار مراجعة لاحقة "
+"هيكل تجزئة العمل المعتمد مقفل. تتطلب تغييرات الميزانية إصدار مراجعة لاحقة "
 "خاضعة للرقابة."
 
 #. module: jakh_core
@@ -271,7 +271,7 @@ msgstr "لا يمكن أن يتضمن تسلسل رموز التكلفة حلق�
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Create a draft WBS and release it through its action."
-msgstr "أنشئ مسودة لهيكل تقسيم العمل ثم اعتمدها من خلال الإجراء المخصص."
+msgstr "أنشئ مسودة لهيكل تجزئة العمل ثم اعتمدها من خلال الإجراء المخصص."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__create_uid
@@ -858,7 +858,7 @@ msgstr "العنصر الرئيسي"
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Parent WBS must belong to the same project."
-msgstr "يجب أن يتبع العنصر الأب في هيكل تقسيم العمل المشروع نفسه."
+msgstr "يجب أن يتبع العنصر الأب في هيكل تجزئة العمل المشروع نفسه."
 
 #. module: jakh_core
 #. odoo-python
@@ -911,7 +911,7 @@ msgstr "مدير المشروع"
 #. module: jakh_core
 #: model:ir.model,name:jakh_core.model_jakh_wbs
 msgid "Project Work Breakdown Structure"
-msgstr "هيكل تقسيم أعمال المشروع"
+msgstr "هيكل تجزئة العمل للمشروع"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -985,7 +985,7 @@ msgstr "تحديث"
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
 msgid "Release WBS"
-msgstr "اعتماد هيكل تقسيم العمل"
+msgstr "اعتماد هيكل تجزئة العمل"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__state__released
@@ -997,7 +997,7 @@ msgstr "مُفرج عنه"
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Released WBS records cannot be deleted."
-msgstr "لا يمكن حذف سجلات هيكل تقسيم العمل المعتمدة للتنفيذ."
+msgstr "لا يمكن حذف سجلات هيكل تجزئة العمل المعتمدة للتنفيذ."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -1122,7 +1122,7 @@ msgstr "بالتوقيت العالمي · الشركات المحددة"
 msgid ""
 "Unified contracting ERP, typed WBS and cost codes, shared module navigation"
 msgstr ""
-"نظام موحّد لإدارة موارد شركات المقاولات، مع هيكل تقسيم العمل ورموز التكلفة "
+"نظام موحّد لإدارة موارد شركات المقاولات، مع هيكل تجزئة العمل ورموز التكلفة "
 "والتنقل الموحّد بين الوحدات"
 
 #. module: jakh_core
@@ -1140,29 +1140,29 @@ msgstr "جارٍ تحديث الملخص…"
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Use the WBS release action to change its state."
-msgstr "استخدم إجراء اعتماد هيكل تقسيم العمل لتغيير حالته."
+msgstr "استخدم إجراء اعتماد هيكل تجزئة العمل لتغيير حالته."
 
 #. module: jakh_core
 #: model:ir.actions.act_window,name:jakh_core.action_wbs
 #: model:ir.ui.menu,name:jakh_core.menu_wbs
 msgid "WBS & Budgets"
-msgstr "هيكل تقسيم العمل والميزانيات"
+msgstr "هيكل تجزئة العمل والميزانيات"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_wbs_ids
 msgid "WBS / Cost Control"
-msgstr "هيكل تقسيم العمل وضبط التكاليف"
+msgstr "هيكل تجزئة العمل وضبط التكاليف"
 
 #. module: jakh_core
 #: model:ir.model.constraint,message:jakh_core.constraint_jakh_wbs_code_unique
 msgid "WBS code must be unique within its project."
-msgstr "يجب أن يكون رمز هيكل تقسيم العمل فريداً داخل المشروع."
+msgstr "يجب أن يكون رمز هيكل تجزئة العمل فريداً داخل المشروع."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "WBS hierarchy cannot contain a cycle."
-msgstr "لا يمكن أن يتضمن هيكل تقسيم العمل حلقة دائرية."
+msgstr "لا يمكن أن يتضمن هيكل تجزئة العمل حلقة دائرية."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -1472,7 +1472,7 @@ msgstr "غير محدد"
 #. odoo-python
 #: code:addons/jakh_core/models/construction_setup.py:0
 msgid "WBS accounting and legal-entity links are derived from the project."
-msgstr "تُستمد روابط هيكل العمل بالمحاسبة والكيان القانوني من المشروع."
+msgstr "تُستمد روابط هيكل تجزئة العمل بالمحاسبة والكيان القانوني من المشروع."
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_project_location__kind__zone
@@ -1817,7 +1817,7 @@ msgid ""
 "operational approvals and native finance management. No Settings or Platform"
 " Owner rights."
 msgstr ""
-"إشراف إنشائي شامل، واعتماد التقديرات وتسليمها، وإصدار هيكل تقسيم العمل، "
+"إشراف إنشائي شامل، واعتماد التقديرات وتسليمها، وإصدار هيكل تجزئة العمل، "
 "والاعتمادات التشغيلية، وإدارة المالية في النظام. لا يشمل صلاحيات الإعدادات "
 "أو مسؤول النظام."
 
@@ -7178,7 +7178,7 @@ msgid ""
 "project WBS, for the selected projects. Does not grant employee "
 "administration, time-off approval or payroll."
 msgstr ""
-"يسجل الحضور والجداول الزمنية للمشاريع ويصححها مع تحميلها على هيكل تقسيم "
+"يسجل الحضور والجداول الزمنية للمشاريع ويصححها مع تحميلها على هيكل تجزئة "
 "العمل للمشروع، وذلك للمشاريع المحددة. لا يمنح إدارة الموظفين أو اعتماد "
 "الإجازات أو الرواتب."
 
@@ -7939,7 +7939,7 @@ msgid ""
 "earned value, not billing. Each company and currency remains separate."
 msgstr ""
 "يُرجّح الإنجاز الفعلي بالموازنة الأصلية لبنود هيكل العمل؛ ويُعرض «البيانات "
-"غير كافية» للمشروع الذي ينقصه إنجاز معتمد على أي بند ممول في هيكل العمل. "
+"غير كافية» للمشروع الذي ينقصه إنجاز معتمد على أي بند ممول في هيكل تجزئة العمل. "
 "الإنجاز المالي هو إجمالي المستخلصات المعتمدة مقسوماً على قيمة العقد "
 "المعدّلة. يُحسب مؤشرا أداء التكلفة والجدول بالقيمة المكتسبة، وليس بالفوترة. "
 "تُعرض كل شركة وعملتها بصورة مستقلة."

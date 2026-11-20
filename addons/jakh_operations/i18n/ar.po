@@ -94,7 +94,7 @@ msgstr "لا يمكن إنشاء أكثر من أمر شراء واحد من ط�
 #. odoo-python
 #: code:addons/jakh_operations/models/procurement.py:0
 msgid "A submitted requisition and released WBS budget are required."
-msgstr "يلزم طلب شراء مقدّم وميزانية معتمدة لهيكل تقسيم العمل."
+msgstr "يلزم طلب شراء مقدّم وميزانية معتمدة لهيكل تجزئة العمل."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_financial_report_line__account_id
@@ -493,7 +493,7 @@ msgid ""
 "bills keep their standard workflow."
 msgstr ""
 "تحجز الأسعار المعتمدة بعملة الشركة وغير الشاملة للضريبة من ميزانية هيكل "
-"تقسيم العمل المعتمدة. أدرج مرجع الاحتياج التخطيطي المعتمد؛ وتحتفظ استلامات "
+"تجزئة العمل المعتمدة. أدرج مرجع الاحتياج التخطيطي المعتمد؛ وتحتفظ استلامات "
 "أوامر الشراء والفواتير بإجراءاتها القياسية."
 
 #. module: jakh_operations
@@ -3377,7 +3377,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_operations/models/commercial.py:0
 msgid "The BOQ WBS must belong to this contract project."
-msgstr "يجب أن يتبع هيكل تقسيم العمل لجدول الكميات مشروع هذا العقد."
+msgstr "يجب أن يتبع هيكل تجزئة العمل لجدول الكميات مشروع هذا العقد."
 
 #. module: jakh_operations
 #. odoo-python
@@ -3389,7 +3389,7 @@ msgstr "يجب أن يحتفظ أمر الشراء بشركة طلب الشرا�
 #. odoo-python
 #: code:addons/jakh_operations/models/procurement.py:0
 msgid "The WBS must belong to the selected project."
-msgstr "يجب أن يتبع هيكل تقسيم العمل المشروع المحدد."
+msgstr "يجب أن يتبع هيكل تجزئة العمل المشروع المحدد."
 
 #. module: jakh_operations
 #. odoo-python
@@ -3415,7 +3415,7 @@ msgstr "يجب أن يتبع بند القياس هذا العقد."
 #. odoo-python
 #: code:addons/jakh_operations/services.py:0
 msgid "The requested commitment exceeds the released WBS budget."
-msgstr "يتجاوز الالتزام المطلوب ميزانية هيكل تقسيم العمل المعتمدة."
+msgstr "يتجاوز الالتزام المطلوب ميزانية هيكل تجزئة العمل المعتمدة."
 
 #. module: jakh_operations
 #. odoo-python
@@ -3649,7 +3649,7 @@ msgid ""
 "Select the matching company, project and WBS before recording project "
 "control."
 msgstr ""
-"اختر الشركة والمشروع وهيكل تقسيم العمل المطابق قبل تسجيل رقابة المشروع."
+"اختر الشركة والمشروع وهيكل تجزئة العمل المطابق قبل تسجيل رقابة المشروع."
 
 #. module: jakh_operations
 #. odoo-python
@@ -3669,7 +3669,7 @@ msgstr "يجب أن يتبع العقد التجاري مشروع رقابة ا�
 msgid ""
 "The commercial BOQ line must match the project-control contract and WBS."
 msgstr ""
-"يجب أن يطابق بند جدول الكميات التجاري عقد رقابة المشروع وهيكل تقسيم العمل."
+"يجب أن يطابق بند جدول الكميات التجاري عقد رقابة المشروع وهيكل تجزئة العمل."
 
 #. module: jakh_operations
 #. odoo-python
@@ -3677,7 +3677,7 @@ msgstr ""
 msgid ""
 "A project-control entry must use a WBS from its project and legal entity."
 msgstr ""
-"يجب أن يستخدم قيد رقابة المشروع هيكل تقسيم عمل تابعاً لمشروعه وكيانه "
+"يجب أن يستخدم قيد رقابة المشروع هيكل تجزئة عمل تابعاً لمشروعه وكيانه "
 "القانوني."
 
 #. module: jakh_operations
@@ -3715,7 +3715,7 @@ msgstr "تعديلات الميزانية المقدمة غير قابلة لل�
 #. odoo-python
 #: code:addons/jakh_operations/models/project_control.py:0
 msgid "Create a new budget revision instead of moving it to another WBS."
-msgstr "أنشئ تعديل ميزانية جديداً بدلاً من نقله إلى هيكل تقسيم عمل آخر."
+msgstr "أنشئ تعديل ميزانية جديداً بدلاً من نقله إلى هيكل تجزئة عمل آخر."
 
 #. module: jakh_operations
 #. odoo-python
@@ -3733,7 +3733,7 @@ msgstr "قدّم تعديل الميزانية المسودة مع سبب موث
 #. odoo-python
 #: code:addons/jakh_operations/models/project_control.py:0
 msgid "Approve a submitted revision against a released WBS."
-msgstr "اعتمد تعديلاً مقدماً مقابل هيكل تقسيم عمل معتمد."
+msgstr "اعتمد تعديلاً مقدماً مقابل هيكل تجزئة عمل معتمد."
 
 #. module: jakh_operations
 #. odoo-python
@@ -3779,7 +3779,7 @@ msgstr "التوقعات المقدمة غير قابلة للتعديل. أنش
 #. odoo-python
 #: code:addons/jakh_operations/models/project_control.py:0
 msgid "Create a new forecast instead of moving it to another WBS."
-msgstr "أنشئ توقعاً جديداً بدلاً من نقله إلى هيكل تقسيم عمل آخر."
+msgstr "أنشئ توقعاً جديداً بدلاً من نقله إلى هيكل تجزئة عمل آخر."
 
 #. module: jakh_operations
 #. odoo-python
@@ -3797,7 +3797,7 @@ msgstr "قدّم التوقع المسودة مع أساس احتسابه."
 #. odoo-python
 #: code:addons/jakh_operations/models/project_control.py:0
 msgid "Approve a submitted forecast against a released WBS."
-msgstr "اعتمد توقعاً مقدماً مقابل هيكل تقسيم عمل معتمد."
+msgstr "اعتمد توقعاً مقدماً مقابل هيكل تجزئة عمل معتمد."
 
 #. module: jakh_operations
 #. odoo-python
@@ -3853,7 +3853,7 @@ msgstr "لا يمكن حذف إلا التغييرات المسودة."
 #. odoo-python
 #: code:addons/jakh_operations/models/project_control.py:0
 msgid "The variation WBS must belong to its project."
-msgstr "يجب أن يتبع هيكل تقسيم عمل التغيير مشروعه."
+msgstr "يجب أن يتبع هيكل تجزئة عمل التغيير مشروعه."
 
 #. module: jakh_operations
 #. odoo-python
@@ -3871,7 +3871,7 @@ msgstr "يجب أن يطابق عميل تغيير المالك عقد المش�
 #. odoo-python
 #: code:addons/jakh_operations/models/project_control.py:0
 msgid "Submit a documented variation against a released WBS."
-msgstr "قدّم تغييراً موثقاً مقابل هيكل تقسيم عمل معتمد."
+msgstr "قدّم تغييراً موثقاً مقابل هيكل تجزئة عمل معتمد."
 
 #. module: jakh_operations
 #. odoo-python
@@ -4167,7 +4167,7 @@ msgid ""
 "audit."
 msgstr ""
 "يسجل كل اعتماد واقعة مؤرخة للتكلفة النهائية المتوقعة. يستخدم تقرير القيمة "
-"والتكلفة (CVR) أحدث توقع معتمد لكل هيكل تقسيم عمل ويحتفظ بالتوقعات السابقة "
+"والتكلفة (CVR) أحدث توقع معتمد لكل هيكل تجزئة عمل ويحتفظ بالتوقعات السابقة "
 "للتدقيق."
 
 #. module: jakh_operations
@@ -4408,7 +4408,7 @@ msgstr "أساس الاحتساب"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__wbs_id
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "WBS"
-msgstr "هيكل تقسيم العمل"
+msgstr "هيكل تجزئة العمل"
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -4584,7 +4584,7 @@ msgstr "اختر الكيان القانوني المطابق قبل التنف�
 #. odoo-python
 #: code:addons/jakh_operations/models/execution_controls.py:0
 msgid "The WBS must belong to the selected project and legal entity."
-msgstr "يجب أن ينتمي هيكل تقسيم العمل إلى المشروع والكيان القانوني المحددين."
+msgstr "يجب أن ينتمي هيكل تجزئة العمل إلى المشروع والكيان القانوني المحددين."
 
 #. module: jakh_operations
 #. odoo-python
@@ -4961,7 +4961,7 @@ msgstr "أكد أمر شراء المقاولة الفرعية قبل إرسال
 #: code:addons/jakh_operations/models/execution_controls.py:0
 #: code:addons/jakh_operations/models/subcontract_workflow.py:0
 msgid "Approve a submitted service entry against a released WBS."
-msgstr "اعتمد محضر قبول أعمال مقدماً مقابل بند هيكل أعمال معتمد للتنفيذ."
+msgstr "اعتمد محضر قبول أعمال مقدماً مقابل بند هيكل تجزئة عمل معتمد للتنفيذ."
 
 #. module: jakh_operations
 #. odoo-python
@@ -5029,7 +5029,7 @@ msgstr "لا يمكن تسجيل مصدر عمالة جسر كمعدات."
 #. odoo-python
 #: code:addons/jakh_operations/models/execution_controls.py:0
 msgid "Validate a draft actual-cost feed against a released WBS."
-msgstr "وثّق تغذية تكلفة فعلية مسودة مقابل هيكل تقسيم عمل صادر."
+msgstr "وثّق تغذية تكلفة فعلية مسودة مقابل هيكل تجزئة عمل صادر."
 
 #. module: jakh_operations
 #. odoo-python
@@ -5062,7 +5062,7 @@ msgstr "يجب أن يكون تقدم البرنامج بين 0 و100 بالما
 #. odoo-python
 #: code:addons/jakh_operations/models/execution_controls.py:0
 msgid "Validate draft schedule progress against a released WBS."
-msgstr "وثّق تقدم برنامج مسودة مقابل هيكل تقسيم عمل صادر."
+msgstr "وثّق تقدم برنامج مسودة مقابل هيكل تجزئة عمل صادر."
 
 #. module: jakh_operations
 #. odoo-python
@@ -5088,7 +5088,7 @@ msgstr "يتطلب التنبؤ النقدي مبلغاً غير سالب وأس
 #. odoo-python
 #: code:addons/jakh_operations/models/execution_controls.py:0
 msgid "Submit a draft cash forecast against a released WBS."
-msgstr "أرسل تنبؤاً نقدياً مسودة مقابل هيكل تقسيم عمل صادر."
+msgstr "أرسل تنبؤاً نقدياً مسودة مقابل هيكل تجزئة عمل صادر."
 
 #. module: jakh_operations
 #. odoo-python
@@ -5472,7 +5472,7 @@ msgid ""
 "A cost correction must preserve its project, WBS line, resource type and "
 "cost type, and explain the correction."
 msgstr ""
-"يجب أن يحتفظ تصحيح التكلفة بالمشروع وبند هيكل تقسيم العمل ونوع المورد ونوع "
+"يجب أن يحتفظ تصحيح التكلفة بالمشروع وبند هيكل تجزئة العمل ونوع المورد ونوع "
 "التكلفة الأصلية، مع توضيح سبب التصحيح."
 
 #. module: jakh_operations
@@ -5515,7 +5515,7 @@ msgid ""
 "A replacement cash forecast must retain the original project, WBS and "
 "direction."
 msgstr ""
-"يجب أن يحتفظ التنبؤ النقدي البديل بالمشروع وبند هيكل تقسيم العمل واتجاه "
+"يجب أن يحتفظ التنبؤ النقدي البديل بالمشروع وبند هيكل تجزئة العمل واتجاه "
 "التدفق الأصلي."
 
 #. module: jakh_operations
@@ -5567,7 +5567,7 @@ msgstr "تحتفظ فاتورة محضر قبول الأعمال بمرجع ال
 msgid ""
 "A site resource allocation must use the same legal entity, project and WBS."
 msgstr ""
-"يجب أن يرتبط تخصيص مورد الموقع بالكيان القانوني والمشروع وهيكل تقسيم العمل "
+"يجب أن يرتبط تخصيص مورد الموقع بالكيان القانوني والمشروع وهيكل تجزئة العمل "
 "نفسه."
 
 #. module: jakh_operations
@@ -5597,7 +5597,7 @@ msgid ""
 "A subcontract amendment must match the variation project, WBS, supplier and "
 "approved service unit."
 msgstr ""
-"يجب أن يطابق تعديل عقد مقاول الباطن مشروع التغيير وبند هيكل الأعمال والمورد "
+"يجب أن يطابق تعديل عقد مقاول الباطن مشروع التغيير وبند هيكل تجزئة العمل والمورد "
 "ووحدة الخدمة المعتمدة."
 
 #. module: jakh_operations
@@ -5885,7 +5885,7 @@ msgstr "الاتفاقية المالية"
 msgid ""
 "Allocate a draft assignment against a released WBS and available resource."
 msgstr ""
-"اعتمد تخصيصاً في حالة المسودة على هيكل تقسيم عمل ذي ميزانية مُجازة ومورد "
+"اعتمد تخصيصاً في حالة المسودة على هيكل تجزئة عمل ذي ميزانية مُجازة ومورد "
 "متاح."
 
 #. module: jakh_operations
@@ -6009,7 +6009,7 @@ msgstr "اعتماد السياسة المحاسبية"
 #: code:addons/jakh_operations/models/subcontract_workflow.py:0
 msgid ""
 "Approve additional WBS budget before increasing the subcontract commitment."
-msgstr "اعتمد ميزانية إضافية لبند هيكل الأعمال قبل زيادة التزام مقاول الباطن."
+msgstr "اعتمد ميزانية إضافية لبند هيكل تجزئة العمل قبل زيادة التزام مقاول الباطن."
 
 #. module: jakh_operations
 #. odoo-python
@@ -6640,7 +6640,7 @@ msgstr ""
 "ضبط المشروع بعملة الشركة حتى التاريخ المحدد. التكاليف الفعلية هي التكاليف "
 "المحاسبية المرحلة، بما فيها قيود العمالة والمعدات المعتمدة. يُعرض تعرض "
 "التكلفة المستلمة بشكل مستقل. تعتمد التكلفة النهائية المتوقعة على أحدث تنبؤ "
-"معتمد لبند هيكل تقسيم العمل أو الميزانية المعدلة. تعتمد القيم المخططة "
+"معتمد لبند هيكل تجزئة العمل أو الميزانية المعدلة. تعتمد القيم المخططة "
 "والمكتسبة على أحدث حالة تراكمية مقبولة للجدول الزمني لكل بند حتى تاريخ "
 "التقرير. مؤشر أداء التكلفة للمشروع هو إجمالي القيمة المكتسبة مقسوماً على "
 "إجمالي التكلفة الفعلية، ومؤشر أداء الجدول الزمني هو إجمالي القيمة المكتسبة "
@@ -7407,7 +7407,7 @@ msgstr "يجب أن تكون مبالغ التكامل وكمياته ونسب �
 msgid ""
 "Integration company, project and WBS references must be valid record IDs."
 msgstr ""
-"يجب أن تكون مراجع الشركة والمشروع وهيكل تقسيم العمل في التكامل معرّفات سجلات"
+"يجب أن تكون مراجع الشركة والمشروع وهيكل تجزئة العمل في التكامل معرّفات سجلات"
 " صالحة."
 
 #. module: jakh_operations
@@ -8451,7 +8451,7 @@ msgstr "الإفراج عن المحتجزات"
 #. odoo-python
 #: code:addons/jakh_operations/models/integration_workflow.py:0
 msgid "Release the project WBS budget before preparing integration evidence."
-msgstr "أجِز ميزانية هيكل تقسيم العمل للمشروع قبل تجهيز أدلة التكامل."
+msgstr "أجِز ميزانية هيكل تجزئة العمل للمشروع قبل تجهيز أدلة التكامل."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_final_account__released_retention
@@ -8621,7 +8621,7 @@ msgstr "المحتجز المفرج عنه"
 #: model:ir.model.fields.selection,name:jakh_operations.selection__account_move_line__jakh_subcontract_control__retention
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "Retention held"
-msgstr "المحتجزات المحجوزة"
+msgstr "المحتجزات القائمة"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__account_move_line__jakh_subcontract_control__release
@@ -9704,7 +9704,7 @@ msgid ""
 "Use the version 1 integration envelope with explicit company, project, WBS "
 "and source identity."
 msgstr ""
-"استخدم بنية رسالة التكامل للإصدار 1 مع تحديد الشركة والمشروع وهيكل تقسيم "
+"استخدم بنية رسالة التكامل للإصدار 1 مع تحديد الشركة والمشروع وهيكل تجزئة "
 "العمل وهوية المصدر صراحةً."
 
 #. module: jakh_operations
@@ -10031,7 +10031,7 @@ msgid ""
 "separate financial correction."
 msgstr ""
 "تحافظ المراجعة على العقد وجدول الكميات الأصليين. ينشئ الاعتماد أوامر تغيير "
-"المالك وتعديلات موازنة هيكل تقسيم العمل في المشروع نفسه. احذف النطاق الأصلي "
+"المالك وتعديلات موازنة هيكل تجزئة العمل في المشروع نفسه. احذف النطاق الأصلي "
 "غير المنفّذ فقط؛ وتتطلب الأعمال المعتمدة سابقاً تصحيحاً مالياً مستقلاً."
 
 #. module: jakh_operations
@@ -10113,9 +10113,9 @@ msgid ""
 "quantities and unused WBS budget remain explicitly unallocated. A "
 "replacement preserves previous approved plans for historical reporting."
 msgstr ""
-"وزّع كميات جدول الكميات الأصلية وموازنة هيكل العمل الأصلية على مبانٍ أو "
-"طوابق فعلية. لا يغيّر الاعتماد أساس العقد أو هيكل العمل. تبقى الكميات "
-"الجزئية والموازنة غير المستخدمة من هيكل العمل غير موزعة صراحةً. تحتفظ الخطة "
+"وزّع كميات جدول الكميات الأصلية وموازنة هيكل تجزئة العمل الأصلية على مبانٍ أو "
+"طوابق فعلية. لا يغيّر الاعتماد أساس العقد أو هيكل تجزئة العمل. تبقى الكميات "
+"الجزئية والموازنة غير المستخدمة من هيكل تجزئة العمل غير موزعة صراحةً. تحتفظ الخطة "
 "البديلة بالخطط المعتمدة السابقة للتقارير التاريخية."
 
 #. module: jakh_operations
@@ -10237,7 +10237,7 @@ msgstr "تاريخ الاعتماد"
 #. odoo-python
 #: code:addons/jakh_operations/models/integration_mapping.py:0
 msgid "Approve a draft source mapping against a released WBS."
-msgstr "اعتمد مسودة ربط المصدر على هيكل عمل تم إصداره."
+msgstr "اعتمد مسودة ربط المصدر على هيكل تجزئة عمل تم إصداره."
 
 #. module: jakh_operations
 #. odoo-python
@@ -10256,7 +10256,7 @@ msgstr "اعتمد مراجعة جدول الكميات المقدّمة على 
 #: code:addons/jakh_operations/models/boq_location_budget.py:0
 msgid ""
 "Approve a submitted allocation against an active contract and released WBS."
-msgstr "اعتمد خطة توزيع مقدّمة على عقد نشط وهيكل عمل تم إصداره."
+msgstr "اعتمد خطة توزيع مقدّمة على عقد نشط وهيكل تجزئة عمل تم إصداره."
 
 #. module: jakh_operations
 #. odoo-python
@@ -10293,7 +10293,7 @@ msgstr "اعتماد ربط المصدر"
 #. odoo-python
 #: code:addons/jakh_operations/models/material_workflow.py:0
 msgid "Approve submitted site demand against a released WBS."
-msgstr "اعتمد طلب مواد الموقع المقدّم على هيكل عمل تم إصداره."
+msgstr "اعتمد طلب مواد الموقع المقدّم على هيكل تجزئة عمل تم إصداره."
 
 #. module: jakh_operations
 #. odoo-python
@@ -10320,7 +10320,7 @@ msgstr "اعتمد طلب مواد الموقع قبل حجز المواد لل�
 msgid ""
 "Approve the source project/WBS mapping before accepting specialist data."
 msgstr ""
-"اعتمد ربط المشروع وهيكل العمل المصدر قبل قبول بيانات الأنظمة المتخصصة."
+"اعتمد ربط المشروع وهيكل تجزئة العمل المصدر قبل قبول بيانات الأنظمة المتخصصة."
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.threshold_policy_form
@@ -10354,7 +10354,7 @@ msgid ""
 "Approved building allocations exceed their frozen WBS budget. Review source "
 "allocation evidence."
 msgstr ""
-"تجاوزت توزيعات المباني المعتمدة موازنة هيكل العمل الثابتة. راجع أدلة التوزيع"
+"تجاوزت توزيعات المباني المعتمدة موازنة هيكل تجزئة العمل الثابتة. راجع أدلة التوزيع"
 " المصدرية."
 
 #. module: jakh_operations
@@ -10760,7 +10760,7 @@ msgstr ""
 "يستخدم التقرير عملة الشركة والوقائع المعتمدة والمُرحّلة الموقّعة دون الضريبة"
 " حتى تاريخ التقرير. لا تُضاف تكاليف الاستلام المحتملة إلى التكاليف الفعلية. "
 "تظهر كل واقعة لبند جدول الكميات أو الموقع مرة واحدة؛ وتبقى البيانات "
-"التاريخية الخاصة بهيكل العمل فقط غير موزعة. تبقى توقعات هيكل العمل ضمن ملخص "
+"التاريخية الخاصة بهيكل تجزئة العمل فقط غير موزعة. تبقى توقعات هيكل تجزئة العمل ضمن ملخص "
 "المشروع ولا تُقسّم على المباني دون دليل. يعتمد الإنجاز الفعلي على أحدث نسبة "
 "إنجاز مقبولة من الجدول، مرجّحة بالموازنة الأصلية لهيكل العمل؛ ويكون غير محدد"
 " إذا غابت حالة بند ذي موازنة. الإنجاز المالي هو إجمالي المستخلصات المعتمدة "
@@ -11082,7 +11082,7 @@ msgid ""
 "External project and WBS references must be non-empty and at most 160 "
 "characters."
 msgstr ""
-"يجب ألا تكون مراجع المشروع وهيكل العمل الخارجية فارغة وألا تتجاوز 160 حرفاً."
+"يجب ألا تكون مراجع المشروع وهيكل تجزئة العمل الخارجية فارغة وألا تتجاوز 160 حرفاً."
 
 #. module: jakh_operations
 #. odoo-python
@@ -11326,7 +11326,7 @@ msgstr "سبب الإعادة الأخير"
 msgid ""
 "Latest approved building allocations cannot exceed the original WBS budget."
 msgstr ""
-"لا يمكن أن يتجاوز مجموع أحدث توزيعات المباني المعتمدة موازنة هيكل العمل "
+"لا يمكن أن يتجاوز مجموع أحدث توزيعات المباني المعتمدة موازنة هيكل تجزئة العمل "
 "الأصلية."
 
 #. module: jakh_operations
@@ -11644,7 +11644,7 @@ msgstr "البند الأصلي في جدول الكميات"
 #: code:addons/jakh_operations/models/contract_revision.py:0
 msgid "Original BOQ item, WBS and unit must match this contract revision."
 msgstr ""
-"يجب أن يتطابق البند الأصلي وهيكل تقسيم العمل والوحدة مع مراجعة هذا العقد."
+"يجب أن يتطابق البند الأصلي وهيكل تجزئة العمل والوحدة مع مراجعة هذا العقد."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__original_quantity
@@ -12511,7 +12511,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_operations/models/boq_location_budget.py:0
 msgid "Submit a draft allocation against an active contract and released WBS."
-msgstr "قدّم مسودة توزيع للاعتماد على عقد نشط وهيكل عمل تم إصداره."
+msgstr "قدّم مسودة توزيع للاعتماد على عقد نشط وهيكل تجزئة عمل تم إصداره."
 
 #. module: jakh_operations
 #. odoo-python
@@ -12610,13 +12610,13 @@ msgstr "المراجعة الفنية ← الاعتماد المالي"
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_dimensions.py:0
 msgid "The BOQ item must match the project and WBS."
-msgstr "يجب أن يطابق بند جدول الكميات المشروع وهيكل العمل."
+msgstr "يجب أن يطابق بند جدول الكميات المشروع وهيكل تجزئة العمل."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_dimensions.py:0
 msgid "The WBS must belong to the project."
-msgstr "يجب أن يتبع هيكل العمل المشروع."
+msgstr "يجب أن يتبع هيكل تجزئة العمل المشروع."
 
 #. module: jakh_operations
 #. odoo-python
@@ -12707,7 +12707,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_operations/models/contract_revision.py:0
 msgid "The revised BOQ WBS and location must belong to the contract project."
-msgstr "يجب أن ينتمي هيكل تقسيم العمل والموقع للبند المعدّل إلى مشروع العقد."
+msgstr "يجب أن ينتمي هيكل تجزئة العمل والموقع للبند المعدّل إلى مشروع العقد."
 
 #. module: jakh_operations
 #. odoo-python
@@ -12763,7 +12763,7 @@ msgstr "الكمية غير الموزعة"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__unallocated_wbs_budget
 msgid "Unallocated WBS budget at approval"
-msgstr "موازنة هيكل العمل غير الموزعة وقت الاعتماد"
+msgstr "موازنة هيكل تجزئة العمل غير الموزعة وقت الاعتماد"
 
 #. module: jakh_operations
 #. odoo-python
@@ -12870,7 +12870,7 @@ msgid ""
 "references."
 msgstr ""
 "استخدم بنية رسالة المصدر من الإصدار 1 مع مراجع خارجية مُراجعة للمشروع وهيكل "
-"العمل."
+"تجزئة العمل."
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.construction_report_form
@@ -12983,7 +12983,7 @@ msgid ""
 "A dated building allocation cannot exceed the original WBS budget at any "
 "reporting date."
 msgstr ""
-"لا يجوز أن يتجاوز التوزيع المؤرّخ على المباني موازنة هيكل العمل الأصلية في "
+"لا يجوز أن يتجاوز التوزيع المؤرّخ على المباني موازنة هيكل تجزئة العمل الأصلية في "
 "أي تاريخ للتقرير."
 
 #. module: jakh_operations
@@ -13326,7 +13326,7 @@ msgstr ""
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_process_navigation
 msgid "WBS / Budgets"
-msgstr "هيكل الأعمال / الميزانيات"
+msgstr "هيكل تجزئة العمل / الميزانيات"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_process_navigation
@@ -13466,7 +13466,7 @@ msgstr "فواتير العميل"
 #. odoo-python
 #: code:addons/jakh_operations/models/process_navigation.py:0
 msgid "WBS and budgets"
-msgstr "هيكل الأعمال والميزانيات"
+msgstr "هيكل تجزئة العمل والميزانيات"
 
 #. module: jakh_operations
 #. odoo-python
@@ -19782,7 +19782,7 @@ msgid ""
 "Cost forecasts. Lines without an approved forecast are not listed; the CVR "
 "counts them at their revised budget."
 msgstr ""
-"التكلفة النهائية المتوقعة حسب المشروع وبند هيكل تقسيم العمل: أحدث توقع معتمد"
+"التكلفة النهائية المتوقعة حسب المشروع وبند هيكل تجزئة العمل: أحدث توقع معتمد"
 " لكل بند، وهو الذي يستخدمه تقرير التكلفة والقيمة. تبقى المراجعات السابقة ضمن"
 " توقعات التكلفة. لا تظهر هنا البنود التي ليس لها توقع معتمد؛ إذ يحتسبها "
 "تقرير التكلفة والقيمة بميزانيتها المعدلة."
@@ -19944,7 +19944,7 @@ msgstr "نسخة تقرير المستخلصات غير المفوترة"
 #. odoo-python
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
 msgid "WBS & Budgets"
-msgstr "هيكل تقسيم العمل والميزانيات"
+msgstr "هيكل تجزئة العمل والميزانيات"
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_commitments_by_supplier
@@ -19983,7 +19983,7 @@ msgid ""
 "The latest approved forecast of its WBS line: the one the cost report (CVR) "
 "uses."
 msgstr ""
-"أحدث توقع معتمد لبند هيكل تقسيم العمل الخاص به: وهو الذي يستخدمه تقرير "
+"أحدث توقع معتمد لبند هيكل تجزئة العمل الخاص به: وهو الذي يستخدمه تقرير "
 "التكلفة والقيمة."
 
 #. module: jakh_operations
@@ -24908,7 +24908,7 @@ msgstr "مراجعة مواعيد إشعارات المطالبات القريب
 #. odoo-python
 #: code:addons/jakh_operations/models/project_workspace.py:0
 msgid "WBS and forecasts"
-msgstr "هيكل تقسيم العمل والتوقعات"
+msgstr "هيكل تجزئة العمل والتوقعات"
 
 #. module: jakh_operations
 #. odoo-python
@@ -24938,7 +24938,7 @@ msgstr "استخدام الميزانية المعدّلة بديلاً"
 #. odoo-python
 #: code:addons/jakh_operations/models/project_workspace.py:0
 msgid "%s WBS lines need an approved forecast"
-msgstr "تحتاج %s بنود من هيكل العمل إلى توقع معتمد"
+msgstr "تحتاج %s بنود من هيكل تجزئة العمل إلى توقع معتمد"
 
 #. module: jakh_operations
 #. odoo-python
@@ -27651,12 +27651,12 @@ msgstr "تكلفة المشروع وتوقعاته"
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__original_wbs_budget
 msgid "Original WBS budget"
-msgstr "موازنة هيكل العمل الأصلية"
+msgstr "موازنة هيكل تجزئة العمل الأصلية"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_binding__source_wbs_ref
 msgid "Source WBS reference"
-msgstr "مرجع هيكل العمل في النظام المصدر"
+msgstr "مرجع هيكل تجزئة العمل في النظام المصدر"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_wbs_count
@@ -28279,28 +28279,28 @@ msgstr "تشمل الإجماليات أول 500 مشروع في هذا البح
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "WBS lines over budget"
-msgstr "بنود هيكل العمل المتجاوزة للميزانية"
+msgstr "بنود هيكل تجزئة العمل المتجاوزة للميزانية"
 
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "WBS lines with CPI below 1"
-msgstr "بنود هيكل العمل بمؤشر أداء تكلفة أقل من 1"
+msgstr "بنود هيكل تجزئة العمل بمؤشر أداء تكلفة أقل من 1"
 
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "WBS lines with SPI below 1"
-msgstr "بنود هيكل العمل بمؤشر أداء جدول زمني أقل من 1"
+msgstr "بنود هيكل تجزئة العمل بمؤشر أداء جدول زمني أقل من 1"
 
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "WBS lines with posted cost above forecast"
-msgstr "بنود هيكل العمل بتكلفة مرحّلة أعلى من المتوقعة"
+msgstr "بنود هيكل تجزئة العمل بتكلفة مرحّلة أعلى من المتوقعة"
 
 
 #. module: jakh_operations
@@ -28329,7 +28329,7 @@ msgstr "سبب ظهور رقم في هذا الصف بالأحمر: قواعد �
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Work in progress by WBS"
-msgstr "الأعمال تحت التنفيذ حسب هيكل تقسيم العمل"
+msgstr "الأعمال تحت التنفيذ حسب هيكل تجزئة العمل"
 
 
 #. module: jakh_operations

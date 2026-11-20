@@ -107,7 +107,57 @@ No Python model, view, menu, access rule or data file changed. Module versions a
   a straight line" on this branch's base `a3ab45a` too. R44 fixed them later in `c697f92` (pivot headings in a straight
   line); this branch picks the fix up when it is rebased on R44. No R45 action.
 
+- **My Work (R44's dashboard), not a side-panel register:** the project control table centres its cells vertically
+  and left-aligns its amounts, so at 1,100 and 1,280 px a wrapped project name puts that row's figures 21 px lower and
+  the amounts do not share one right edge ("figures not in a straight line"). The fix belongs in
+  `jakh_core/static/src/dashboard.xml` / `theme.scss` (top-aligned cells, amounts at the end), which R44 owns; reported
+  to the coordinator, not changed here.
+
 ## Not checked / for the release
 
 - The live demo itself (only a local copy of the R44 rehearsal database was used).
 - Hosted R45 rehearsal and release acceptance.
+
+## R45 walkthrough fixes (19 November 2026)
+
+Six fixes from the coordinator (owner's walkthrough), each with its own commit and test, branch rebased on R44 `0fa2762`.
+
+| # | What the user saw | Fix (shared rule) | Commit | Test |
+|---|---|---|---|---|
+| 1 | Procurement > Requests for Quotation: "Days to Order" -155.66 | Orders approved before they were created (seeded or imported history) are left out; "Not enough data" (muted) when none is left, EN/AR. Demo phase `scripts/demo_r45_walkthrough.py` dates the demo's orders 1–4 days before their approval and moves each creation entry with it | fe42296 | `jakh_operations/tests/test_purchase_dashboard.py`, `tests/test_demo_r45_walkthrough.py` |
+| 2 | Some contacts end in "(Demo)" | The R45 demo phase removes the suffix from every contact (never a company's own record) and from resume lines; `demo_r44_team` no longer writes it; no seed or demo tool writes it | c9d9380 (+ the phase in fe42296) | `tests/test_demo_r45_walkthrough.py` |
+| 3 | Reports hub card D1 "Who uses it" = its own name | D1–D6 name the roles their access groups allow and what they answer, EN/AR; all 95 cards checked | b78f2a9 | `tests/test_report_catalogue_audience.py` |
+| 4 | Tender register scrolls sideways at ~1,000 px | Owner decision "Fold the side panel", one shared rule for every list beside a side panel (`jakh_branding/static/src/register_fit.js` and `.scss`): below 1,280 px the panel starts folded to its narrow strip (it still shows the selection); text columns 120 px and wrapping, money never cut; every column except the record name, its main status and its first and last money column can be hidden from the column picker, and columns that do not fit start hidden (the view's own optional ones first, then the others, then the money columns in between, rightmost first). A person's own panel or column choice always wins and is remembered. Left menu unchanged, no frozen column | (this change) | `tests/test_register_fit_frontend.mjs`; side-panel sweep below |
+| 5 | History lines say "State" | 70 JAKH status fields labelled "Status" (EN), "الحالة" (AR) moved to "Status" in each catalogue | fe886ec | `tests/test_status_labels.py` |
+| 6 | English refusals on Arabic screens; "Late RFQ" in English | jakh_core rewords the engine's access refusals from its own catalogue (model, record, file); English keeps the engine text minus the vendor name; purchase dashboard words in Arabic | 142d12d | `tests/test_engine_messages.py`, `jakh_core/tests/test_engine_messages.py` |
+
+Rehearsal of the R45 demo phase on a copy of the R44 rehearsal database: 48 orders dated (Days to Order 2.18), the
+marked contacts renamed, 61 resume lines, 24 bills' stored display names (the only accounting change allowed);
+`verify()` and R44's history and team replays pass afterwards.
+
+**Fix 4 proof (owner: "Prove it with the sweep at 1,100 and 1,280 px in EN and AR, on every register with a side
+panel").** `node tests/browser_scroll_sweep.mjs ... --sizes 1100x800,1280x800 --side-panel-only`, as the administrator
+(every company), on the s1 copy: see `verification.json` (`fix4_side_panel_sweep`). The tender register needed 1,836 px
+at JAKH's old minimums. With the panel fold, the tighter minimums and only the views' own optional columns hidden, 38
+registers still scrolled sideways at both widths (the tender register 954 px in a 780 px space): most have few or no
+optional columns. With every column but the kept ones choosable, none does. The sweep gained `--side-panel-only` (lists beside a side panel only; client
+pages and dialogs have none), WIDTHxHEIGHT sizes, a "list scrolls sideways beside its side panel" check, a 3 s wait for
+the panel, and its "figures in a straight line" heading check now compares the edge a column is aligned to (account
+codes start at the left in English, at the right in Arabic; the English Chart of Accounts failed only because of that).
+Found on the way and fixed: the first version read the engine's removed `env.isSmall` and showed an error on 17 lists
+(21 in Arabic; the test now guards it); the "Save current view" icon (`bookmark_add`) is not in the engine's icon font, now `bookmark` (R44's icon
+test).
+
+**Arabic names (main session, 19 November 2026, found while building the sales deck).** One Arabic name per term:
+"Retention held" is "المحتجزات القائمة" everywhere (the projects summary strip said "المحتجزات المحجوزة"); WBS is
+"هيكل تجزئة العمل" everywhere ("هيكل تجزئة عمل" where the sentence needs the indefinite form), replacing "هيكل تقسيم
+العمل" and the shorter "هيكل العمل" / "هيكل الأعمال" / "هيكل أعمال" (112 places in 10 catalogues, the documentation
+handbook and one Excel transfer heading; "Project Work Breakdown Structure" is "هيكل تجزئة العمل للمشروع"). Test
+`tests/test_arabic_terms.py`. Applied by the module upgrade. A trial merge with the other R45 branches (employee 360,
+demo data, demo pictures) adds no conflict: the conflicts those merges have in `jakh_resources` and `jakh_operations`
+`ar.po` are the same with or without this change (both sides append entries at the end; keep both). None of those
+branches, nor R44's newer commits, adds text with an old wording. The public website (`website/`) was not changed.
+
+**For the R45 release recipe:** run `scripts/demo_r45_walkthrough.py` (run, then verify) after every inherited phase
+and replay, before the nightly golden is refreshed, as R44 does with its phases; upgrade every JAKH module (fix 5's
+labels and fix 3's catalogue data are applied by the upgrade; no module version was bumped here).
