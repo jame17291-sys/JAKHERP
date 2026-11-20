@@ -201,3 +201,20 @@ training_response_company,Training responses company scope,survey.user_input,,cr
 managed_readonly_hr_expense,Managed auditor cannot change expenses,hr.expense,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 managed_readonly_training_course,Managed auditor cannot change courses,jakh.training.course,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
 managed_readonly_training_assignment,Managed auditor cannot change learning,jakh.training.assignment,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+fleet_fine_user,Fleet users record fines and tolls,jakh.fleet.fine,fleet.fleet_group_user,cru,
+fleet_fine_manager,Fleet managers manage fines and tolls,jakh.fleet.fine,fleet.fleet_group_manager,crud,
+fleet_fine_hr,HR reads fines and tolls for the employee overview,jakh.fleet.fine,hr.group_hr_user,r,
+fleet_fine_driver,Drivers read their own fines and tolls,jakh.fleet.fine,base.group_user,r,"[('driver_employee_id.user_id', '=', user.id)]"
+fleet_fine_company,Fines and tolls company scope,jakh.fleet.fine,,crud,"[('company_id', 'in', company_ids)]"
+fleet_accident_user,Fleet users record accidents and claims,jakh.fleet.accident,fleet.fleet_group_user,cru,
+fleet_accident_manager,Fleet managers manage accidents and claims,jakh.fleet.accident,fleet.fleet_group_manager,crud,
+fleet_accident_hr,HR reads accidents for the employee overview,jakh.fleet.accident,hr.group_hr_user,r,
+fleet_accident_driver,Drivers read their own accidents,jakh.fleet.accident,base.group_user,r,"[('driver_employee_id.user_id', '=', user.id)]"
+fleet_accident_company,Accidents and claims company scope,jakh.fleet.accident,,crud,"[('company_id', 'in', company_ids)]"
+fleet_fuel_user,Fleet users record fuel,jakh.fleet.fuel,fleet.fleet_group_user,cru,
+fleet_fuel_manager,Fleet managers manage fuel,jakh.fleet.fuel,fleet.fleet_group_manager,crud,
+fleet_fuel_company,Fuel company scope,jakh.fleet.fuel,,crud,"[('company_id', 'in', company_ids)]"
+employee_recharge_fleet,Fleet users recharge fines and accidents to drivers,jakh.employee.recharge,fleet.fleet_group_user,cru,"[('source', 'in', ('fine', 'accident'))]"
+employee_recharge_hr,HR manages recharges to employees,jakh.employee.recharge,hr.group_hr_user,crud,
+employee_recharge_own,Employees read the recharges submitted to them,jakh.employee.recharge,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('state', 'not in', ('draft', 'cancel'))]"
+employee_recharge_company,Recharges company scope,jakh.employee.recharge,,crud,"[('company_id', 'in', company_ids)]"

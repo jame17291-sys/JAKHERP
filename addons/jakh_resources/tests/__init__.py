@@ -15,3 +15,4 @@ from . import test_my_team
 from . import test_uae_leave
 from . import test_delete_guard_timesheets
 from . import test_maintenance_settings
+from . import test_employee_360

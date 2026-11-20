@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Directory (R45): the people of the companies selected in the company switcher, like the engine's HR list.
+         HR users and administrators open the full record from it (hr.employee.public._get_view). -->
+    <record id="hr.hr_employee_public_action" model="ir.actions.act_window">
+        <field name="domain">[('company_id', 'in', allowed_company_ids)]</field>
+    </record>
+
+    <!-- A public profile of someone whose company is not selected: no smart buttons (each would fail), and how to
+         see them. -->
+    <record id="view_employee_public_form_jakh_company" model="ir.ui.view">
+        <field name="name">hr.employee.public.form.jakh.company</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <div name="button_box" position="attributes">
+                <attribute name="invisible">not jakh_company_active</attribute>
+            </div>
+            <xpath expr="//notebook/page[1]" position="before">
+                <page name="jakh_overview" string="Overview" invisible="not jakh_led_by_me">
+                    <widget name="jakh_employee_360"/>
+                </page>
+            </xpath>
+            <div name="button_box" position="before">
+                <field name="jakh_led_by_me" invisible="1"/>
+                <field name="jakh_company_active" invisible="1"/>
+                <field name="jakh_company_allowed" invisible="1"/>
+                <div class="alert alert-info d-flex flex-wrap align-items-center gap-2" role="status" invisible="jakh_company_active">
+                    <span>This person works for another company, which is not selected in the company switcher: select it to see their records.</span>
+                    <button name="action_jakh_show_in_company" type="object" string="Select their company" class="btn btn-sm btn-primary"
+                            invisible="not jakh_company_allowed"/>
+                </div>
+            </div>
+        </field>
+    </record>
+
+    <!-- Employee 360: the Overview tab first, and smart buttons for the parts the engine has no button for. -->
+    <record id="view_employee_form_jakh_360" model="ir.ui.view">
+        <field name="name">hr.employee.form.jakh.360</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_jakh_open_waiting" type="object" class="oe_stat_button" icon="hourglass_top"
+                        invisible="not jakh_waiting_count">
+                    <field name="jakh_waiting_count" string="Waiting for approval" widget="statinfo"/>
+                </button>
+                <button name="action_jakh_open_equipment" type="object" class="oe_stat_button" icon="build"
+                        invisible="not jakh_equipment_count">
+                    <field name="jakh_equipment_count" string="Equipment and devices" widget="statinfo"/>
+                </button>
+                <button name="action_jakh_open_training" type="object" class="oe_stat_button" icon="school"
+                        invisible="not jakh_training_count">
+                    <field name="jakh_training_count" string="Training" widget="statinfo"/>
+                </button>
+                <button name="action_jakh_open_fines" type="object" class="oe_stat_button" icon="receipt_long"
+                        invisible="not jakh_fine_count">
+                    <field name="jakh_fine_count" string="Fines and tolls" widget="statinfo"/>
+                </button>
+                <button name="action_jakh_open_accidents" type="object" class="oe_stat_button" icon="warning"
+                        invisible="not jakh_accident_count">
+                    <field name="jakh_accident_count" string="Accidents" widget="statinfo"/>
+                </button>
+                <button name="action_jakh_open_recharges" type="object" class="oe_stat_button" icon="payments"
+                        invisible="not jakh_recharge_count">
+                    <field name="jakh_recharge_count" string="Deductions" widget="statinfo"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook/page[1]" position="before">
+                <page name="jakh_overview" string="Overview">
+                    <widget name="jakh_employee_360"/>
+                </page>
+            </xpath>
+            <field name="identification_id" position="after">
+                <field name="jakh_emirates_id_expiry"/>
+            </field>
+            <xpath expr="//label[@for='permit_no']" position="before">
+                <field name="jakh_wps_person_id" placeholder="14 digits"/>
+            </xpath>
+            <!-- The UAE salary structure: the engine's wage is the basic wage; allowances beside it (HR managers). -->
+            <xpath expr="//label[@for='wage']" position="attributes">
+                <attribute name="string">Basic wage</attribute>
+            </xpath>
+            <xpath expr="//div[@name='wage']" position="after">
+                <field name="jakh_housing_allowance"/>
+                <field name="jakh_transport_allowance"/>
+                <field name="jakh_other_allowance"/>
+                <field name="jakh_total_wage" class="fw-bold"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

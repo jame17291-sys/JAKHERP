@@ -1,0 +1,385 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vehicle history (R45): fines and tolls, accidents and claims, fuel, recharges to drivers. Reached from the
+         vehicle's and the employee's smart buttons and from My Approvals; no menu. -->
+
+    <!-- Fines and tolls -->
+    <record id="view_fleet_fine_list" model="ir.ui.view">
+        <field name="name">jakh.fleet.fine.list</field>
+        <field name="model">jakh.fleet.fine</field>
+        <field name="arch" type="xml">
+            <list string="Fines and tolls" decoration-muted="state == 'cancel'">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="kind"/>
+                <field name="vehicle_id"/>
+                <field name="driver_employee_id"/>
+                <field name="authority" optional="show"/>
+                <field name="description" optional="show"/>
+                <field name="black_points" optional="hide"/>
+                <field name="responsibility"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount" sum="Total"/>
+                <field name="recharge_state" optional="show"/>
+                <field name="state" widget="badge" decoration-success="state == 'paid'" decoration-info="state == 'draft'"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fleet_fine_form" model="ir.ui.view">
+        <field name="name">jakh.fleet.fine.form</field>
+        <field name="model">jakh.fleet.fine</field>
+        <field name="arch" type="xml">
+            <form string="Fine or toll">
+                <header>
+                    <button name="action_mark_paid" type="object" string="Mark paid" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_jakh_recharge" type="object" string="Recharge to the driver"
+                            invisible="state == 'cancel' or responsibility != 'driver' or (recharge_id and recharge_state not in ('rejected', 'cancel'))"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancel'"/>
+                    <button name="action_reset_to_recorded" type="object" string="Set back to recorded" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. 52813406"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="kind"/>
+                            <field name="authority"/>
+                            <field name="date"/>
+                            <field name="location"/>
+                            <field name="description"/>
+                            <field name="trips" invisible="kind not in ('salik', 'darb')"/>
+                            <field name="black_points" invisible="kind in ('salik', 'darb')"/>
+                        </group>
+                        <group>
+                            <field name="vehicle_id"/>
+                            <field name="driver_employee_id"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount"/>
+                            <field name="responsibility" widget="radio"/>
+                            <field name="paid_date" invisible="state != 'paid'"/>
+                            <field name="recharge_id" invisible="not recharge_id"/>
+                            <field name="recharge_state" invisible="not recharge_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_fleet_fine_search" model="ir.ui.view">
+        <field name="name">jakh.fleet.fine.search</field>
+        <field name="model">jakh.fleet.fine</field>
+        <field name="arch" type="xml">
+            <search string="Fines and tolls">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="driver_employee_id"/>
+                <filter name="fines" string="Fines" domain="[('kind', 'in', ('traffic', 'parking'))]"/>
+                <filter name="tolls" string="Tolls" domain="[('kind', 'in', ('salik', 'darb'))]"/>
+                <separator/>
+                <filter name="unpaid" string="Not paid" domain="[('state', '=', 'draft')]"/>
+                <filter name="to_recharge" string="Driver pays, not recharged" domain="[('responsibility', '=', 'driver'), ('recharge_id', '=', False), ('state', '!=', 'cancel')]"/>
+                <group>
+                    <filter name="by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="by_driver" string="Driver" context="{'group_by': 'driver_employee_id'}"/>
+                    <filter name="by_kind" string="Type" context="{'group_by': 'kind'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_fleet_fines" model="ir.actions.act_window">
+        <field name="name">Fines and tolls</field>
+        <field name="res_model">jakh.fleet.fine</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Record a traffic fine or a toll statement</p><p>Who drove at the time comes from the vehicle's driver history; a fine the driver pays can be recharged to them.</p></field>
+    </record>
+
+    <!-- Accidents and insurance claims -->
+    <record id="view_fleet_accident_list" model="ir.ui.view">
+        <field name="name">jakh.fleet.accident.list</field>
+        <field name="model">jakh.fleet.accident</field>
+        <field name="arch" type="xml">
+            <list string="Accidents and claims" decoration-muted="state == 'cancel'">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="driver_employee_id"/>
+                <field name="fault"/>
+                <field name="claim_state" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="repair_cost" sum="Total" optional="show"/>
+                <field name="insurance_recovery" sum="Total" optional="show"/>
+                <field name="company_cost" sum="Total"/>
+                <field name="driver_charge" sum="Total" optional="hide"/>
+                <field name="state" widget="badge" decoration-info="state == 'open'" decoration-success="state == 'closed'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fleet_accident_form" model="ir.ui.view">
+        <field name="name">jakh.fleet.accident.form</field>
+        <field name="model">jakh.fleet.accident</field>
+        <field name="arch" type="xml">
+            <form string="Accident">
+                <header>
+                    <button name="action_close" type="object" string="Close" class="btn-primary" invisible="state != 'open'"/>
+                    <button name="action_jakh_recharge" type="object" string="Recharge the driver's share"
+                            invisible="state == 'cancel' or fault not in ('driver', 'shared') or not driver_charge or (recharge_id and recharge_state not in ('rejected', 'cancel'))"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state == 'open'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,closed"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group string="Accident">
+                            <field name="vehicle_id"/>
+                            <field name="driver_employee_id"/>
+                            <field name="date"/>
+                            <field name="location"/>
+                            <field name="police_report"/>
+                            <field name="fault"/>
+                            <field name="injuries"/>
+                        </group>
+                        <group string="Cost and insurance">
+                            <field name="currency_id" invisible="1"/>
+                            <field name="repair_cost"/>
+                            <field name="other_cost"/>
+                            <field name="service_id"/>
+                            <field name="insurer_id"/>
+                            <field name="claim_number"/>
+                            <field name="claim_state"/>
+                            <field name="excess"/>
+                            <field name="insurance_recovery"/>
+                            <field name="company_cost"/>
+                            <field name="driver_charge"/>
+                            <field name="recharge_id" invisible="not recharge_id"/>
+                            <field name="recharge_state" invisible="not recharge_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="description" placeholder="What happened, damage, witnesses..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_fleet_accident_search" model="ir.ui.view">
+        <field name="name">jakh.fleet.accident.search</field>
+        <field name="model">jakh.fleet.accident</field>
+        <field name="arch" type="xml">
+            <search string="Accidents and claims">
+                <field name="name"/>
+                <field name="vehicle_id"/>
+                <field name="driver_employee_id"/>
+                <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+                <filter name="open_claims" string="Claim in progress" domain="[('claim_state', 'in', ('submitted', 'approved'))]"/>
+                <filter name="driver_fault" string="Our driver at fault" domain="[('fault', 'in', ('driver', 'shared'))]"/>
+                <group>
+                    <filter name="by_vehicle" string="Vehicle" context="{'group_by': 'vehicle_id'}"/>
+                    <filter name="by_driver" string="Driver" context="{'group_by': 'driver_employee_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_fleet_accidents" model="ir.actions.act_window">
+        <field name="name">Accidents and claims</field>
+        <field name="res_model">jakh.fleet.accident</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Record an accident and its insurance claim</p><p>Repair costs less the insurer's recovery give the company's net cost; the driver's share can be recharged.</p></field>
+    </record>
+
+    <!-- Fuel -->
+    <record id="view_fleet_fuel_list" model="ir.ui.view">
+        <field name="name">jakh.fleet.fuel.list</field>
+        <field name="model">jakh.fleet.fuel</field>
+        <field name="arch" type="xml">
+            <list string="Fuel" editable="top">
+                <field name="date"/>
+                <field name="vehicle_id"/>
+                <field name="driver_employee_id" optional="show"/>
+                <field name="litres" sum="Total"/>
+                <field name="price_per_litre" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount" sum="Total"/>
+                <field name="odometer" optional="show"/>
+                <field name="consumption" optional="show"/>
+                <field name="station" optional="hide"/>
+                <field name="card" optional="hide"/>
+                <field name="company_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_fleet_fuel_form" model="ir.ui.view">
+        <field name="name">jakh.fleet.fuel.form</field>
+        <field name="model">jakh.fleet.fuel</field>
+        <field name="arch" type="xml">
+            <form string="Fuel fill">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="vehicle_id"/>
+                            <field name="driver_employee_id"/>
+                            <field name="date"/>
+                            <field name="station"/>
+                            <field name="card"/>
+                        </group>
+                        <group>
+                            <field name="litres"/>
+                            <field name="price_per_litre"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount"/>
+                            <field name="odometer"/>
+                            <field name="distance" invisible="not distance"/>
+                            <field name="consumption" invisible="not consumption"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- Recharges to employees -->
+    <record id="view_employee_recharge_list" model="ir.ui.view">
+        <field name="name">jakh.employee.recharge.list</field>
+        <field name="model">jakh.employee.recharge</field>
+        <field name="arch" type="xml">
+            <list string="Deductions from salary" decoration-muted="state in ('cancel', 'rejected')">
+                <field name="date"/>
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="description"/>
+                <field name="legal_basis" optional="hide"/>
+                <field name="vehicle_id" optional="show"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount" sum="Total"/>
+                <field name="instalments" optional="show"/>
+                <field name="balance" sum="Total" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state == 'submitted'" decoration-success="state in ('approved', 'deducted')"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_employee_recharge_form" model="ir.ui.view">
+        <field name="name">jakh.employee.recharge.form</field>
+        <field name="model">jakh.employee.recharge</field>
+        <field name="arch" type="xml">
+            <form string="Deduction from salary">
+                <header>
+                    <button name="action_submit" type="object" string="Submit for approval" class="btn-primary" invisible="state not in ('draft', 'rejected')"/>
+                    <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'submitted'" groups="hr.group_hr_manager"/>
+                    <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'" groups="hr.group_hr_manager"/>
+                    <button name="action_return_to_draft" type="object" string="Back to draft" invisible="state not in ('submitted', 'rejected')"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('cancel', 'deducted')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,approved,deducted"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="employee_id" readonly="state not in ('draft', 'rejected')"/>
+                            <field name="description" readonly="state not in ('draft', 'rejected')"/>
+                            <field name="source" readonly="fine_id or accident_id or state not in ('draft', 'rejected')"/>
+                            <field name="fine_id" invisible="not fine_id"/>
+                            <field name="accident_id" invisible="not accident_id"/>
+                            <field name="vehicle_id"/>
+                            <field name="date"/>
+                            <field name="paid_date" invisible="source not in ('advance', 'loan')"/>
+                            <field name="informed_date"/>
+                        </group>
+                        <group>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="amount" readonly="state not in ('draft', 'rejected')"/>
+                            <field name="instalments" readonly="state not in ('draft', 'rejected')"/>
+                            <field name="instalment_amount"/>
+                            <field name="legal_basis" readonly="state not in ('draft', 'rejected')"/>
+                            <field name="amount_deducted"/>
+                            <field name="balance"/>
+                            <field name="submitted_by_id" invisible="not submitted_by_id"/>
+                            <field name="approved_by_id" invisible="not approved_by_id"/>
+                            <field name="approved_date" invisible="not approved_date"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <div class="alert alert-info mb-0" role="status">
+                        An approved recharge is a deduction due from the employee's salary. Payroll takes it in the monthly
+                        instalments set here and keeps every month within the legal limits: an amount paid for the employee
+                        needs their written consent; damage they caused is at most five days' wage a month; all deductions
+                        together stay within half of the wage.
+                    </div>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_employee_recharge_search" model="ir.ui.view">
+        <field name="name">jakh.employee.recharge.search</field>
+        <field name="model">jakh.employee.recharge</field>
+        <field name="arch" type="xml">
+            <search string="Deductions from salary">
+                <field name="name"/>
+                <field name="employee_id"/>
+                <field name="vehicle_id"/>
+                <filter name="waiting" string="Waiting for approval" domain="[('state', '=', 'submitted')]"/>
+                <filter name="due" string="Deduction due" domain="[('state', '=', 'approved')]"/>
+                <group>
+                    <filter name="by_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+                    <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_employee_recharges" model="ir.actions.act_window">
+        <field name="name">Deductions from salary</field>
+        <field name="res_model">jakh.employee.recharge</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No deduction from salary yet</p><p>Recharge a fine or the driver's share of an accident from its record, or record a salary advance or loan; an HR manager approves it.</p></field>
+    </record>
+
+    <!-- The vehicle: its fines, accidents and fuel, and its total cost of ownership -->
+    <record id="fleet_vehicle_view_form_jakh_history" model="ir.ui.view">
+        <field name="name">fleet.vehicle.form.jakh.history</field>
+        <field name="model">fleet.vehicle</field>
+        <field name="inherit_id" ref="fleet.fleet_vehicle_view_form"/>
+        <field name="arch" type="xml">
+            <div name="button_box" position="inside">
+                <button name="action_jakh_open_fines" type="object" class="oe_stat_button" icon="receipt_long">
+                    <field name="jakh_fine_count" widget="statinfo" string="Fines and tolls"/>
+                </button>
+                <button name="action_jakh_open_accidents" type="object" class="oe_stat_button" icon="warning">
+                    <field name="jakh_accident_count" widget="statinfo" string="Accidents"/>
+                </button>
+                <button name="action_jakh_open_fuel" type="object" class="oe_stat_button" icon="water_drop">
+                    <field name="jakh_fuel_count" widget="statinfo" string="Fuel"/>
+                </button>
+            </div>
+            <notebook position="inside">
+                <page name="jakh_cost" string="Cost of ownership" groups="fleet.fleet_group_user">
+                    <field name="jakh_currency_id" invisible="1"/>
+                    <group>
+                        <group string="Costs to date">
+                            <field name="jakh_cost_acquisition"/>
+                            <field name="jakh_cost_contracts"/>
+                            <field name="jakh_cost_services"/>
+                            <field name="jakh_cost_fuel"/>
+                            <field name="jakh_cost_fines"/>
+                            <field name="jakh_cost_accidents"/>
+                            <field name="jakh_cost_recovered"/>
+                        </group>
+                        <group string="Totals">
+                            <field name="jakh_cost_total" class="fw-bold"/>
+                            <field name="jakh_cost_per_km"/>
+                        </group>
+                    </group>
+                    <p class="text-muted">
+                        Purchase value for owned vehicles (none for leased ones), lease and insurance costs up to today,
+                        services and repairs, fuel, fines and tolls, and accidents net of insurance; less what drivers were
+                        recharged.
+                    </p>
+                </page>
+            </notebook>
+        </field>
+    </record>
+</odoo>

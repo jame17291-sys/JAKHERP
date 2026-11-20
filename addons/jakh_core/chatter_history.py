@@ -22,11 +22,13 @@ from lxml import html as lxml_html
 
 # Every JAKH document a person approves or edits through a workflow status (product sweep, 18 November 2026): each
 # has a chatter, a creation entry and its status tracked. tests/test_chatter_history and the R44 acceptance check it.
+# R45 adds deductions from salary, vehicle accidents and fines (jakh_resources); its release rewrites R44's list.
 HISTORY_MODELS = (
     'jakh.assurance.case', 'jakh.bank.guarantee', 'jakh.boq.import.batch', 'jakh.boq.location.budget',
     'jakh.cashflow.policy', 'jakh.change.event', 'jakh.claim', 'jakh.contract.boq.revision', 'jakh.contract.cash.document',
-    'jakh.cost.allocation', 'jakh.cost.snapshot', 'jakh.document.revision', 'jakh.equipment.rate', 'jakh.equipment.request',
-    'jakh.equipment.transfer', 'jakh.estimate', 'jakh.fixed.asset', 'jakh.hire.order', 'jakh.integration.binding',
+    'jakh.cost.allocation', 'jakh.cost.snapshot', 'jakh.document.revision', 'jakh.employee.recharge', 'jakh.equipment.rate',
+    'jakh.equipment.request', 'jakh.equipment.transfer', 'jakh.estimate', 'jakh.fixed.asset', 'jakh.fleet.accident',
+    'jakh.fleet.fine', 'jakh.hire.order', 'jakh.integration.binding',
     'jakh.landed.cost', 'jakh.material.batch.release', 'jakh.material.installation', 'jakh.material.plan',
     'jakh.material.request', 'jakh.material.request.batch', 'jakh.material.return', 'jakh.mobilisation.plan',
     'jakh.payment.certificate', 'jakh.plant.fuel.issue', 'jakh.production.readiness', 'jakh.project.actual.feed',
