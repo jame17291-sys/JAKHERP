@@ -12,10 +12,11 @@ class TestCompanyLocalization(TransactionCase):
         Company = cls.env['res.company']
         cls.uae = Company.create({'name': 'QA UAE legal entity', 'country_id': cls.env.ref('base.ae').id})
         cls.saudi = Company.create({'name': 'QA Saudi legal entity', 'country_id': cls.env.ref('base.sa').id})
+        quiet = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         cls.hr = new_test_user(cls.env, login='qa.localization.saudi.hr', groups='hr.group_hr_manager',
-                               company_id=cls.saudi.id, company_ids=[Command.set(cls.saudi.ids)])
+                               company_id=cls.saudi.id, company_ids=[Command.set(cls.saudi.ids)], context=quiet)
         cls.general = new_test_user(cls.env, login='qa.localization.staff', groups='base.group_user',
-                                    company_id=cls.saudi.id, company_ids=[Command.set(cls.saudi.ids)])
+                                    company_id=cls.saudi.id, company_ids=[Command.set(cls.saudi.ids)], context=quiet)
 
     def test_country_applies_company_currency_and_correct_chart(self):
         for company, expected in ((self.uae, ('AE', 'AED', 'ae', 5)), (self.saudi, ('SA', 'SAR', 'sa', 15))):
