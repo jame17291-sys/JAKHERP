@@ -74,21 +74,21 @@ class McpImplementation(models.Model):
 
     def _assignments(self, grant):
         """Private MCP entry point. The controller supplies the authenticated OAuth grant."""
+        parameters = self.env['ir.config_parameter'].sudo()
         if (not grant or grant.user_id.id != self.env.uid or grant.state != 'active'
                 or not grant._jakh_can_draft() or not access_state(self.env, grant.user_id)[0]
-                or self.env['ir.config_parameter'].sudo().get_bool(DRAFTS_DISABLED_PARAMETER)
-                or self.env['ir.config_parameter'].sudo().get_bool(DEMONSTRATION_PARAMETER)
+                or parameters.get_bool(DRAFTS_DISABLED_PARAMETER)
+                or parameters.get_bool(DEMONSTRATION_PARAMETER)
                 or 'jakh.designer.design' not in self.env):
             return self.browse()
-        return self.sudo().search([('grant_id', '=', grant.id), ('implementor_id', '=', self.env.uid),
-                                   ('expires_at', '>', fields.Datetime.now()),
-                                   ('state', 'in', ('open', 'submitted'))])
+        rows = self.sudo().search([('grant_id', '=', grant.id), ('implementor_id', '=', self.env.uid),
+                                   ('expires_at', '>', fields.Datetime.now()), ('state', 'in', ('open', 'submitted'))])
+        return rows.filtered(lambda row: self.env[row.target_model].has_access('read'))
 
     def _available_drafts(self, grant):
         return [{'assignment_id': row.id, 'model': row.target_model, 'expires_at': row.expires_at.isoformat() + 'Z',
                  'base_version': row.base_version, 'base_layout': row.base_layout, 'state': row.state}
-                for row in self._assignments(grant)
-                if self.env[row.target_model].has_access('read')]
+                for row in self._assignments(grant)]
 
     def _submit(self, grant, assignment_id, layout):
         if type(assignment_id) is not int:
@@ -99,7 +99,6 @@ class McpImplementation(models.Model):
         row._lock()
         if row not in self._assignments(grant):
             raise AccessError(self.env._('This form draft assignment is unavailable.'))
-        self.env[row.target_model].check_access('read')
         canonical = self._designer()._validate(layout)
         if row.state == 'submitted':
             if row.proposed_layout != canonical:
@@ -132,7 +131,7 @@ class McpImplementation(models.Model):
         if not design:
             created = Design.create_design(self.target_model)
             design = Design.browse(created['id'])
-        Design.save_draft(design.id, self.base_version or design.version, self.proposed_layout)
+        Design.save_draft(design.id, self.base_version or 1, self.proposed_layout)
         super(McpImplementation, self.sudo()).write({'state': 'staged'})
         self._audit('staged')
         return True

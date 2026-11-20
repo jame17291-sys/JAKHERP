@@ -511,7 +511,18 @@ class McpTools(models.AbstractModel):
                         'Administration, Report Builder to export it to Excel or CSV, or to print it.'}
 
     def _tool_list_form_assignments(self, grant):
-        return {'assignments': self.env['jakh.mcp.implementation']._available_drafts(grant)}
+        return {
+            'assignments': self.env['jakh.mcp.implementation']._available_drafts(grant),
+            'layout_example': {'schema': 1, 'tabs': [{
+                'id': 'tab_site', 'label': 'Site details', 'sections': [{
+                    'id': 'section_site', 'label': 'Site', 'fields': [
+                        {'id': 'field_crew', 'label': 'Crew size', 'type': 'integer', 'visibility': 'internal'},
+                    ],
+                }],
+            }]},
+            'next': 'Review the whole proposed layout with the person before submitting it. Start from the assignment’s '
+                    'base_layout when provided. A Settings administrator reviews it before sending it to Form Designer.',
+        }
 
     def _tool_submit_form_proposal(self, assignment_id, layout, *, grant):
         return self.env['jakh.mcp.implementation']._submit(grant, assignment_id, layout)
@@ -631,6 +642,8 @@ TOOLS.update([
           'List the form drafts assigned to this connection, with the starting layout and expiry.', {}),
     _tool('submit_form_proposal', 'Submit a form draft for review',
           'Submit one complete Form Designer layout to the owner for review. It does not change the ERP form.',
-          {'assignment_id': {'type': 'integer'}, 'layout': _LAYOUT}, ['assignment_id', 'layout'], annotations=_DRAFTS),
+          {'assignment_id': {'type': 'integer'},
+           'layout': {'type': 'object', 'description': 'The complete layout. See list_form_assignments for an example.'}},
+          ['assignment_id', 'layout'], annotations=_DRAFTS),
 ])
 IMPLEMENTATION_TOOLS = ('list_form_assignments', 'submit_form_proposal')

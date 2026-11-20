@@ -121,6 +121,26 @@ system with `jakh_designer`, four more tools go through the Designer's controlle
 Other people, read-only connections and API keys do not see these tools. Automations are not
 offered: enabling one acts on records, which is not a draft.
 
+### Assigned form proposals
+
+This development branch adds a customer setup workflow for WBS and Projects forms. The
+implementor connects to the customer's ERP MCP address with a named account and allows
+drafts. A Settings administrator opens **Administration → Form Draft Assignments** and
+selects the implementor's exact AI connection, the form and an expiry. The account needs
+read permission for that form. Each assignment covers a customer-wide form layout.
+
+The implementor uses `list_form_assignments` to see the approved starting layout and
+`submit_form_proposal` to send one complete proposed layout. The server validates its
+structure and saves it for review. An identical retry returns the existing proposal.
+The administrator compares the layouts and selects **Send to Form Designer** if approved.
+The action refuses to replace a newer Designer draft. Publishing still requires a person
+to open Form Designer and confirm the customer-wide change.
+
+Expiry or disconnect removes the implementor's access to the assignment. An administrator
+can review a proposal that was already submitted, or revoke its assignment to close it.
+Assignments and review actions are recorded in Business Audit. Hosted acceptance with
+two isolated customer deployments is pending.
+
 ## Audit
 
 Business Audit records `mcp.connected`, `mcp.disconnected`, `mcp.<tool>` (client, model or

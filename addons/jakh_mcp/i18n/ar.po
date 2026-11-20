@@ -461,8 +461,8 @@ msgstr "لا يستطيع اعتماد أي شيء أو ترحيله أو دفع
 
 #. module: jakh_mcp
 #: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
-msgid "Also let it prepare drafts: new records and changes to drafts through the Excel import (each import previewed first, all rows or none) and, for Settings administrators, Designer form drafts and private report definitions. A person still publishes, submits and approves."
-msgstr "اسمح له أيضًا بإعداد المسودات: سجلات جديدة وتعديلات على المسودات عبر الاستيراد من Excel (يُعاين كل استيراد أولًا، وكل الصفوف أو لا شيء)، وكذلك لمسؤولي الإعدادات مسودات النماذج في المصمم وتعريفات التقارير الخاصة. يبقى النشر والتقديم والاعتماد لشخص."
+msgid "Also let it prepare drafts through the reviewed Excel import and submit assigned form proposals for review. For Settings administrators, this also allows Designer drafts and private report definitions. Publishing and approvals stay with people."
+msgstr "اسمح له أيضًا بإعداد المسودات عبر الاستيراد المراجَع من Excel وتقديم مقترحات النماذج المكلّف بها للمراجعة. ويسمح ذلك لمسؤولي الإعدادات أيضًا بإعداد مسودات المصمم وتعريفات التقارير الخاصة. يبقى النشر والاعتماد بيد المستخدمين."
 
 #. module: jakh_mcp
 #: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
@@ -474,3 +474,28 @@ msgstr "السماح بالوصول"
 #: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__state
 msgid "Status"
 msgstr "الحالة"
+
+#. module: jakh_mcp
+#: model:ir.actions.act_window,name:jakh_mcp.action_implementation model:ir.ui.menu,name:jakh_mcp.menu_implementation
+msgid "Form Draft Assignments"
+msgstr "تكليفات مسودات النماذج"
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.view_implementation_form
+msgid "Send to Form Designer"
+msgstr "إرسال إلى مصمم النماذج"
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.view_implementation_form
+msgid "Review the customer-wide form layout"
+msgstr "مراجعة تخطيط النموذج على مستوى العميل"
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.view_implementation_form
+msgid "Starting layout"
+msgstr "التخطيط الأصلي"
+
+#. module: jakh_mcp
+#: model_terms:ir.ui.view,arch_db:jakh_mcp.view_implementation_form
+msgid "Proposed layout"
+msgstr "التخطيط المقترح"
