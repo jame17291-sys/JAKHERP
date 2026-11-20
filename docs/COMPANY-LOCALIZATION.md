@@ -17,7 +17,7 @@ using them on customer transactions.
 
 ## Workforce assessments
 
-An HR Manager opens **People → Workforce Localization**, chooses the company
+An HR Manager opens **People & HR → Workforce Localization**, chooses the company
 and records the establishment, assessment date, scope and reference from the
 authority. Enter the reported target, band and rate where available. Keep
 separate dated entries for different establishments or occupational scopes.
