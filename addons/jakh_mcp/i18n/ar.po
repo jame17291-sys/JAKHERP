@@ -471,7 +471,7 @@ msgstr "السماح بالوصول"
 
 
 #. module: jakh_mcp
-#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__state
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__state model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_implementation__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -499,3 +499,81 @@ msgstr "التخطيط الأصلي"
 #: model_terms:ir.ui.view,arch_db:jakh_mcp.view_implementation_form
 msgid "Proposed layout"
 msgstr "التخطيط المقترح"
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:27
+msgid "A Settings administrator must manage form draft assignments."
+msgstr "يجب أن يدير مسؤول الإعدادات تكليفات مسودات النماذج."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:31
+msgid "Form Designer is not installed."
+msgstr "مصمم النماذج غير مثبّت."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:42
+msgid "Form draft assignments are for customer databases."
+msgstr "تُستخدم تكليفات مسودات النماذج في قواعد بيانات العملاء."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:47
+msgid "Choose only the connection, form and expiry."
+msgstr "اختر الاتصال والنموذج وتاريخ الانتهاء فقط."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:52
+msgid "Choose a connected account that allowed MCP drafts."
+msgstr "اختر حسابًا متصلًا سمح بمسودات MCP."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:54
+msgid "Choose an expiry in the future."
+msgstr "اختر تاريخ انتهاء في المستقبل."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:57
+msgid "Choose a supported implementation form."
+msgstr "اختر نموذج إعداد مدعومًا."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:72
+msgid "This form draft assignment is unavailable."
+msgstr "هذا التكليف بمسودة النموذج غير متاح."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:95
+msgid "Choose an assignment from your form draft list."
+msgstr "اختر تكليفًا من قائمة مسودات النماذج الخاصة بك."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:105
+msgid "This proposal is already submitted. Ask the owner for a new assignment."
+msgstr "أُرسل هذا المقترح بالفعل. اطلب من المالك تكليفًا جديدًا."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:126
+msgid "A submitted form proposal is required."
+msgstr "يلزم وجود مقترح نموذج مرسل."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/models/implementation.py:130
+msgid "The Form Designer draft changed. Review it and make a new assignment."
+msgstr "تغيرت المسودة في مصمم النماذج. راجعها وأنشئ تكليفًا جديدًا."
+
+#. module: jakh_mcp
+#. odoo-python
+#: code:addons/jakh_mcp/controllers/mcp.py:222
+msgid "No active form draft assignment for this AI connection."
+msgstr "لا يوجد تكليف نشط بمسودة نموذج لهذا الاتصال."

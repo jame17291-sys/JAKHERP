@@ -20,7 +20,7 @@ class McpImplementation(models.Model):
     base_layout = fields.Json(readonly=True)
     proposed_layout = fields.Json(readonly=True)
     state = fields.Selection([('open', 'Open'), ('submitted', 'Submitted'), ('staged', 'In Form Designer'),
-                              ('revoked', 'Revoked')], default='open', required=True, readonly=True)
+                              ('revoked', 'Revoked')], string='Status', default='open', required=True, readonly=True)
 
     def _guard_admin(self):
         if not self.env.user.has_group('base.group_system'):

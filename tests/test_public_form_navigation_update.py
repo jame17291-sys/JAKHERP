@@ -25,7 +25,11 @@ class PublicFormUpdate(unittest.TestCase):
             current.update(next(ast.literal_eval(node.value) for node in child.body if isinstance(node, ast.Assign)
                                 and any(isinstance(target, ast.Name) and target.id == 'VERSION_CHANGES' for target in node.targets)))
         for module, version in {**M.P.guard.VERSIONS, **current}.items():
-            manifest = ast.literal_eval((ROOT/'addons'/module/'__manifest__.py').read_text())
+            manifest_path = f'addons/{module}/__manifest__.py'
+            # Delegated form proposals are on a separate development branch.
+            # The hosted composite still expects its previously accepted MCP addon.
+            manifest = ast.literal_eval(source_bytes(manifest_path).decode() if module == 'jakh_mcp'
+                                        else (ROOT / manifest_path).read_text())
             self.assertEqual(manifest['version'], version, module)
 
     def test_child_guard_preserves_engine_and_security_and_changes_only_release_identity(self):
