@@ -91,7 +91,7 @@ class TestReportDistribution(TransactionCase):
         result = dashboard.with_user(self.director).with_context(allowed_company_ids=other.ids).get_jakh_dashboard_data(dashboard.id)
         self.assertEqual(result['default_currency']['code'], 'EUR')
         for pivot in result['snapshot']['pivots'].values():
-            self.assertIn(('company_id', '=', other.id), pivot['domain'])
+            self.assertIn(('company_id', 'in', [other.id]), pivot['domain'])
         self.assertIn('EUR', result['snapshot']['formats']['10'])
         self.assertIn('EUR', result['snapshot']['sheets'][0]['cells']['B2'])
 
@@ -107,12 +107,20 @@ class TestReportDistribution(TransactionCase):
         self.assertIn(('project_id', '=', self.project.id), result['rows'][0]['domain'])
         other = self.env['res.company'].create({'name': 'QA overview second company', 'currency_id': self.env.ref('base.EUR').id})
         self.director.company_ids = [Command.link(other.id)]
+        # R45: with both companies switched on and the current one (EUR) holding no project figures, the dashboard
+        # reports on the switched-on company that holds them, in that company's currency (never converted).
         second = Dashboard.with_context(allowed_company_ids=[other.id, self.company.id])
         result = second.get_jakh_construction_overview(dashboard.id)
-        self.assertEqual(result['currency'], 'EUR')
-        self.assertEqual(result['rows'], [])
+        self.assertEqual(result['currency'], self.company.currency_id.name)
+        self.assertEqual((result['company_id'], result['company']), (self.company.id, self.company.display_name))
+        self.assertTrue(result['rows'])
+        self.assertEqual(second.get_jakh_construction_overview(dashboard.id, self.project.id)['totals']['budget'], 100)
+        # Only the EUR company switched on: its own (empty) figures, never another company's.
+        alone = Dashboard.with_context(allowed_company_ids=[other.id])
+        result = alone.get_jakh_construction_overview(dashboard.id)
+        self.assertEqual((result['currency'], result['rows']), ('EUR', []))
         with self.assertRaises(AccessError):
-            second.get_jakh_construction_overview(dashboard.id, self.project.id)
+            alone.get_jakh_construction_overview(dashboard.id, self.project.id)
         for invalid in [False, '7', 0, -1]:
             with self.assertRaises(AccessError):
                 Dashboard.get_jakh_construction_overview(invalid)

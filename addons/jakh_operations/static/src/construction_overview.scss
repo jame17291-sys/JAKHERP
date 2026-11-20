@@ -132,3 +132,19 @@
     .jakh-overview-kpi.is-danger::before { background: #ba2424; }
     .jakh-overview-kpi.is-danger strong, .jakh-overview-kpi.is-danger .jakh-overview-kpi-label { color: #9e2020; }
 }
+
+// Procurement (R45): a headline sentence from the figures, extra sections and red problem figures in rows.
+.jakh-overview {
+    .jakh-overview-headline { margin: 10px 0 0; color: #233c44; font-size: 15px; font-weight: 550; line-height: 1.5; max-width: 900px; }
+    .jakh-overview-section .jakh-comparison-row { grid-template-columns: minmax(110px, 40%) minmax(60px, 1fr) minmax(64px, auto) 30px; }
+    .jakh-comparison-row.is-danger .jakh-comparison-value { color: #9e2020; font-weight: 650; }
+    .jakh-comparison-row.is-danger .jakh-comparison-bars meter::-webkit-meter-optimum-value { background: #ba2424; }
+    .jakh-comparison-row.is-danger .jakh-comparison-bars meter::-moz-meter-bar { background: #ba2424; }
+    .jakh-overview-table-wrap td.is-danger { color: #9e2020; font-weight: 650; }
+}
+@media (max-width: 600px) {
+    .jakh-overview .jakh-overview-section .jakh-comparison-row { grid-template-columns: minmax(80px, 36%) minmax(30px, 1fr) minmax(52px, auto) 30px; gap: 8px; }
+}
+// Every construction dashboard (R45 phone check): the table's screen-reader label is absolutely positioned; without a
+// positioned scroll box it escaped the box and stretched the page sideways at phone width.
+.jakh-overview .jakh-overview-table-wrap { position: relative; }

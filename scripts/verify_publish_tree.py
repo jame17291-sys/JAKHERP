@@ -57,7 +57,7 @@ WEBSITE_PRECOMPRESSED = PurePosixPath('website/public/assets')
 # Reviewed source-only spreadsheet definitions, never exported customer workbooks.
 DASHBOARD_TEMPLATES = {
     PurePosixPath('addons/jakh_operations/data/dashboards/' + code + '.osheet.json')
-    for code in ('D1', 'D2', 'D4', 'D5', 'D6')
+    for code in ('D1', 'D2', 'D4', 'D5', 'D6', 'D7')
 } | {PurePosixPath('addons/jakh_resources/data/dashboards/D3.osheet.json')}
 # Authored bilingual product documentation; never customer records or exports.
 DOCUMENTATION_SOURCE = PurePosixPath('addons/jakh_core/data/documentation/handbook.json')
