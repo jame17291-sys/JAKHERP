@@ -16,3 +16,5 @@ from . import test_uae_leave
 from . import test_delete_guard_timesheets
 from . import test_maintenance_settings
 from . import test_employee_360
+from . import test_demo_pictures
+from . import test_neutral_car_makes

@@ -16,6 +16,8 @@
     'data': ['security/groups.xml', 'data/ecosystem_groups.xml', 'security/ir.access.csv', 'views/timesheet_views.xml', 'views/labour_charge_views.xml', 'views/maintenance_views.xml', 'views/meter_views.xml', 'views/parts_views.xml', 'views/asset_views.xml', 'views/plant_category_views.xml', 'views/plant_rate_views.xml', 'views/whereabouts_views.xml', 'views/resource_charge_views.xml', 'views/transfer_views.xml', 'views/equipment_request_views.xml', 'views/hire_order_views.xml', 'views/operator_views.xml', 'views/plant_report_views.xml', 'data/access_presets.xml', 'data/ecosystem_presets.xml', 'data/plant_categories.xml',  'data/cron.xml', 'data/transfer_data.xml', 'data/hire_data.xml', 'data/fuel_data.xml', 'views/search_views.xml', 'views/ecosystem_views.xml', 'data/menus.xml', 'data/report_catalogue.xml', 'data/construction_dashboards.xml', 'views/interior_views.xml', 'views/vendor_name_views.xml', 'views/maintenance_settings_views.xml', 'views/my_team_views.xml',
              # UAE private-sector leave types and annual leave accrual plans (R44).
              'data/uae_leave_types.xml', 'views/time_off_views.xml',
+             # No car makers' trademarks: car makes show a neutral badge on install and every update (R45).
+             'data/fleet_make_data.xml',
              # Employee 360, the Directory in the active companies, vehicle history and driver recharges (R45).
              'data/fleet_history_data.xml', 'views/fleet_history_views.xml', 'views/employee_360_views.xml',
              # Employment contracts to UAE best practice and their printed contract (R45).

@@ -37,3 +37,4 @@ from . import salary_structure
 from . import employment_contract
 from . import time_off
 from . import delete_guard
+from . import fleet_makes
