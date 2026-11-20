@@ -52,8 +52,10 @@ class TestUaeLeave(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.company = cls.env.company
-        cls.company.country_id = cls.env.ref('base.ae')
+        cls.company = cls.env['res.company'].create({
+            'name': 'QA UAE leave company', 'country_id': cls.env.ref('base.ae').id,
+        })
+        cls.env = cls.env(context={**cls.env.context, 'allowed_company_ids': [cls.company.id]})
         cls.types = {name: cls.env.ref('jakh_resources.' + name) for name in RULES}
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         cls.hr = new_test_user(cls.env, login='qa.uae.leave.hr', groups='base.group_user,hr_holidays.group_hr_holidays_manager',

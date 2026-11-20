@@ -14095,7 +14095,7 @@ msgstr "لا يمكن أن يكون عدد أيام الإشعار سالبًا.
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/employment_contract.py:166
+#: code:addons/jakh_resources/models/employment_contract.py:170
 msgid "Choose a Saudi time-off plan for the Saudi company."
 msgstr "اختر خطة إجازات سعودية للشركة السعودية."
 
