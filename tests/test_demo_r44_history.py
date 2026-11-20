@@ -3,6 +3,7 @@ platform owner, offline, no mail and no notification, accounting never touched, 
 verification read-only. Native behaviour: jakh_core test_chatter_history, jakh_operations test_history_r44."""
 import ast
 from pathlib import Path
+from types import SimpleNamespace
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,6 +74,18 @@ class DemoHistory(unittest.TestCase):
         self.assertNotIn("'jakh.approval.decision'", function(tree, 'evidence'), 'decisions are the engine\'s, never written again')
         self.assertNotIn('sudo().message_post', helpers)
         self.assertNotIn('_notify', helpers)
+
+    def test_earlier_state_label_keeps_its_exact_historical_change(self):
+        node = next(node for node in tree_of(HELPERS).body
+                    if isinstance(node, ast.FunctionDef) and node.name == 'status_text_matches')
+        scope = {'status_text': lambda record, user, old, new: 'Draft → Submitted (Status)'}
+        exec(compile(ast.Module(body=[node], type_ignores=[]), str(HELPERS), 'exec'), scope)
+        matches = scope['status_text_matches']
+        wbs = SimpleNamespace(_name='jakh.wbs')
+        self.assertTrue(matches(wbs, None, 'draft', 'submitted', 'Draft → Submitted (State)'))
+        self.assertFalse(matches(wbs, None, 'draft', 'submitted', 'Draft → Approved (State)'))
+        purchase = SimpleNamespace(_name='purchase.order')
+        self.assertFalse(matches(purchase, None, 'draft', 'submitted', 'Draft → Submitted (State)'))
 
     def test_seeds_keep_history_and_send_nothing(self):
         seed = (ROOT / 'scripts/seed_construction_demo.py').read_text()

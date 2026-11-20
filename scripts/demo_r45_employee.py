@@ -35,6 +35,9 @@ from dateutil.relativedelta import relativedelta
 from odoo import fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.safe_eval import safe_eval
+from odoo.addons.jakh_core import chatter_history as history
+
+from demo_r44_history import setup_body
 from expand_sales_demo import financial_baseline
 from extend_demo_readiness import require_demo
 from seed_construction_demo import offline_only
@@ -580,7 +583,7 @@ def run(env, *, commit=False):
         driver, second = person(env, company, DRIVER), person(env, company, SECOND_DRIVER)
         permits = documents(env, company, hr_user)
         structured = salary_structure(env, company)
-        history = earlier_assignment(env, company, driver)
+        assignment = earlier_assignment(env, company, driver)
         fills = fuel(env, company, fleet_user)
         fines, bus, tanker = tolls_and_fines(env, company, fleet_user, driver, second)
         crashes = accidents(env, company, fleet_user, plant_user, bus, tanker)
@@ -594,6 +597,9 @@ def run(env, *, commit=False):
         template_ids = templates(env, company, hr_user, calendars, locations)
         contracts = contract_terms(env, company, calendars, locations)
         loans = advances(env, company, hr_user)
+        recharge_ids = sorted({row.id for row in (*charged.values(), *loans.values())})
+        deductions = env['jakh.employee.recharge'].browse(recharge_ids)
+        history.apply(deductions, history.plan(deductions), env.user, setup_body)
         labels = fleet_labels(env, company, plant_user)
         env.flush_all()
         if time_facts(env) != times_before:
@@ -605,11 +611,11 @@ def run(env, *, commit=False):
         records = {
             'jakh.fleet.fine': sorted(row.id for row in fines.values()),
             'jakh.fleet.accident': sorted(row.id for row in crashes.values()),
-            'jakh.employee.recharge': sorted(row.id for row in list(charged.values()) + list(loans.values())),
+            'jakh.employee.recharge': recharge_ids,
             'hr.version': sorted(template_ids),
         }
         result = {'stage': FEATURE, 'company': company.name, 'permits': permits, 'salary_structures': structured,
-                  'earlier_assignments': history, 'fuel_fills': fills,
+                  'earlier_assignments': assignment, 'fuel_fills': fills,
                   'fines': {'traffic': 2, 'parking': 1, 'tolls': len(fines) - 3},
                   'accidents': {key: row.name for key, row in crashes.items()},
                   'recharges': {key: {'name': row.name, 'state': row.state, 'amount': row.amount, 'instalments': row.instalments}

@@ -114,6 +114,8 @@ def state_tracking(record, messages):
     """The messages tracking the record's status (the engine's "Draft → Submitted (Status)")."""
     labels = {record.with_context(lang=lang)._fields['state']._description_string(record.with_context(lang=lang).env)
               for lang in LANGUAGES}
+    if 'Status' in labels and record._name.startswith('jakh.'):
+        labels.add('State')  # R44 and earlier stored this label in the message body.
     return [message for message in messages if message.message_type == 'tracking'
             and any('(%s)' % label in plain(message.body) for label in labels)]
 
@@ -218,6 +220,13 @@ def status_text(record, user, old, new):
     """The plain text of that change as the chatter shows it ("Draft → Submitted (Status)")."""
     localized = record.with_context(lang=user.lang or 'en_US')
     return plain(localized._message_compute_body_with_trackings('', [status_tracking(record, user, old, new)]))
+
+
+def status_text_matches(record, user, old, new, body):
+    expected = status_text(record, user, old, new)
+    if record._name.startswith('jakh.') and expected.endswith(' (Status)') and body.endswith(' (State)'):
+        body = body.removesuffix(' (State)') + ' (Status)'
+    return expected == body
 
 
 def plain(body):

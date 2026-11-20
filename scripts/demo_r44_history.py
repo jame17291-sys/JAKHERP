@@ -233,7 +233,7 @@ def check_written(env, result):
                 facts = history.evidence(record)[record.id]
                 expected[key] = history.status_entries(record, facts)
             match = [row for row in expected[key] if row[1].partner_id == message.author_id and same_time(row[0], message.date)
-                     and history.status_text(record, row[1], row[2], row[3]) == body]
+                     and history.status_text_matches(record, row[1], row[2], row[3], body)]
             if not match:
                 mismatches.append((message.id, 'status'))
                 continue
