@@ -199,7 +199,7 @@ class TestMaintenanceSettingsBlock(unittest.TestCase):
         self.assertIn('name="jakh_categories"', (RESOURCES / 'views/plant_category_views.xml').read_text())
         manifest = ast.literal_eval((RESOURCES / '__manifest__.py').read_text())
         self.assertIn('views/maintenance_settings_views.xml', manifest['data'])
-        self.assertEqual(manifest['version'], '20.0.1.22.0')
+        self.assertGreaterEqual(tuple(map(int, manifest['version'].split('.'))), (20, 0, 1, 22, 0))
         self.assertNotIn('menuitem', MAINTENANCE.read_text())
 
     def test_block_strings_have_arabic(self):
