@@ -271,7 +271,10 @@ class Employee360(models.AbstractModel):
             return None
         labels = {'visa': _('Visa'), 'work_permit': _('Work permit'), 'emirates_id': _('Emirates ID'), 'passport': _('Passport')}
         parts, attention, events = [], 0, []
+        employer_country = employee.company_id.root_id.country_id.code
         for name, key in DOCUMENT_FIELDS:
+            if key == 'emirates_id' and employer_country == 'SA':
+                continue
             expiry = employee[name]
             if not expiry:
                 continue

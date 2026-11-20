@@ -49,7 +49,9 @@ and Mudad Wage Protection with the employer.
 · [GOSI registration](https://beta.gosi.gov.sa/services/business/Add_Contributor)
 · [Mudad Wage Protection](https://www.hrsd.gov.sa/en/media-center/news/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%AD%D9%85%D8%A7%D9%8A%D8%A9-%D8%A7%D9%84%D8%A3%D8%AC%D9%88%D8%B1)
 
-The runtime includes the Saudi e-invoicing addon and certificate dependency.
-Fatoora still needs the business's approved onboarding, applicable journals,
-and clearance and reporting acceptance for the relevant taxpayer.
+Fatoora needs a separate, approved rollout for the taxpayer. Installing the
+native Saudi e-invoicing addon in a populated test copy refreshed existing
+invoice modification metadata. The shared upgrade therefore keeps the
+basic Saudi accounting chart, taxes and fiscal positions. Fatoora onboarding,
+certificate handling and clearance and reporting need their own rehearsal.
 [ZATCA e-invoicing guidelines](https://zatca.gov.sa/en/E-Invoicing/Introduction/Guidelines/Pages/default.aspx)
