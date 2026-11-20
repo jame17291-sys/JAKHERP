@@ -349,20 +349,29 @@ REVIEW_RAISE = 0.06
 
 
 def time_facts(env, employee=None):
-    """Time off, allocations and attendance as stored (of one person, or everyone): a schedule or contract change
-    must not alter them."""
+    """Stored time off, its calendar entries, allocations and attendance."""
     facts = {}
     for table, columns in (('hr_leave', 'number_of_days, state'), ('hr_leave_allocation', 'number_of_days, state'),
                            ('hr_attendance', 'worked_hours')):
         where = 'WHERE employee_id = %d' % employee.id if employee else ''
         env.cr.execute('SELECT id, %s FROM %s %s ORDER BY id' % (columns, table, where))
         facts[table] = env.cr.fetchall()
+    calendar_query = (
+        'SELECT entry.id, entry.holiday_id, entry.resource_id, entry.calendar_id, '
+        'entry.work_entry_type_id, entry.date_from, entry.date_to '
+        'FROM resource_calendar_leaves entry JOIN hr_leave leave ON leave.id = entry.holiday_id'
+    )
+    if employee:
+        env.cr.execute(calendar_query + ' WHERE leave.employee_id = %s ORDER BY entry.id', [employee.id])
+    else:
+        env.cr.execute(calendar_query + ' ORDER BY entry.id')
+    facts['resource_calendar_leaves'] = env.cr.fetchall()
     return facts
 
 
 def apply_schedule(env, employee, calendar):
     """The schedule on every version of the person's contract (the engine refuses time off across versions with
-    different schedules), kept only when their stored time off and attendance stay exactly as they are."""
+    different schedules), kept only when stored time off, calendar entries and attendance stay the same."""
     if not employee.version_ids.filtered(lambda row: row.resource_calendar_id != calendar):
         return 'already'
     env.flush_all()
@@ -588,7 +597,7 @@ def run(env, *, commit=False):
         labels = fleet_labels(env, company, plant_user)
         env.flush_all()
         if time_facts(env) != times_before:
-            raise UserError('Employee 360: contracts or schedules changed stored time off or attendance; the transaction is refused.')
+            raise UserError('Employee 360: contracts or schedules changed stored time off, calendar entries or attendance.')
         if financial_baseline(env) != before:
             raise UserError('Employee 360: accounting or project-control facts changed; the transaction is refused.')
         if set(env['mail.mail'].sudo().search([]).ids) != mail_before:
