@@ -1,8 +1,13 @@
 """Quarterly selection and canary gating for 15 synthetic customers."""
 from datetime import datetime, timedelta, timezone
+import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
+from io import StringIO
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'deploy/release'))
 import fleet_release_plan as fleet
@@ -64,3 +69,31 @@ class FleetReleasePlan(unittest.TestCase):
         self.targets.append(self.targets[0])
         with self.assertRaisesRegex(ValueError, 'Duplicate'):
             self.plan()
+
+    def test_host_target_switches_waves_only_after_confirmed_readback(self):
+        issued = fleet.select_host_target(self.plan(), 'client-01')
+        self.assertEqual(issued, {'campaign': '2026-q4', **self.targets[0]})
+        with self.assertRaisesRegex(ValueError, 'not eligible'):
+            fleet.select_host_target(self.plan(), 'client-02')
+        self.mark_current(0)
+        self.assertEqual(fleet.select_host_target(self.plan(), 'client-02')['wave'], 2)
+        self.observations[3]['services_running'] = False
+        with self.assertRaisesRegex(ValueError, 'not eligible'):
+            fleet.select_host_target(self.plan(), 'client-02')
+
+    def test_cli_collects_host_observations_and_emits_only_the_selected_tenant(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            selection, pilot, other, ticket = (root / name for name in ('selection', 'pilot', 'others', 'target'))
+            selection.write_text(json.dumps({'campaign': '2026-q4', 'targets': self.targets}))
+            for observation in self.observations:
+                observation['observed_at'] = datetime.now(timezone.utc).isoformat()
+            pilot.write_text(json.dumps(self.observations[0]))
+            other.write_text(json.dumps(self.observations[1:]))
+            args = ['fleet_release_plan.py', '--selection', str(selection), '--observations', str(pilot),
+                    '--observations', str(other), '--max-observation-hours', '1', '--target-for', 'client-01']
+            with patch.object(sys, 'argv', args), redirect_stdout(StringIO()) as output:
+                fleet.main()
+            ticket.write_text(output.getvalue())
+            self.assertEqual(fleet.read_selected_target(ticket), {'campaign': '2026-q4', **self.targets[0]})
+            self.assertNotIn('client-02', output.getvalue())
