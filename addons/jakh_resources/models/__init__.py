@@ -35,6 +35,7 @@ from . import employee_360
 from . import employee_360_fleet
 from . import salary_structure
 from . import employment_contract
+from . import company_localization
 from . import time_off
 from . import delete_guard
 from . import fleet_makes

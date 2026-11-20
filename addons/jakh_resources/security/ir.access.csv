@@ -1,4 +1,6 @@
 id,name,model_id,group_id/id,operation,domain
+workforce_localization_hr,HR manages workforce assessments,jakh.workforce.localization,hr.group_hr_manager,cru,
+workforce_localization_company,Workforce assessment company scope,jakh.workforce.localization,,crud,"[('company_id', 'in', company_ids)]"
 managed_scope_timesheet,Managed project scope for timesheets,account.analytic.line,,crud,"['|', ('project_id', '=', False), ('project_id', 'in', user.jakh_allowed_project_ids.ids)] if user.jakh_access_managed and user.jakh_project_scope == 'assigned' else []"
 maintenance_request_technician,Technicians see every maintenance request,maintenance.request,jakh_resources.group_maintenance_technician,r,
 meter_reading_reader,Employees read hour-meter readings,jakh.equipment.meter.reading,base.group_user,r,

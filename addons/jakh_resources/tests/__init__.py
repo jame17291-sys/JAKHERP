@@ -18,3 +18,4 @@ from . import test_maintenance_settings
 from . import test_employee_360
 from . import test_demo_pictures
 from . import test_neutral_car_makes
+from . import test_company_localization
