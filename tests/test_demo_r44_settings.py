@@ -126,8 +126,12 @@ class SettingsDefinitions(unittest.TestCase):
         self.assertEqual(scope['NOT_IN_R44'], {'Margin Analysis': 'product_margin', 'Expiration Dates': 'product_expiry',
                                                'Landed Costs': 'stock_landed_costs', 'Dropshipping': 'stock_dropshipping'})
         installed = set(json.loads((ROOT / 'deploy/runtime-modules.json').read_text())['installedModules'])
-        self.assertFalse(installed & set(scope['NOT_IN_R44'].values()))
         self.assertTrue({'analytic', 'stock_account', 'purchase_stock', 'crm', 'jakh_ai'} <= installed, 'every setting is in an installed module')
+
+    def test_r46_runtime_includes_the_four_deferred_modules_and_their_bridges(self):
+        installed = set(json.loads((ROOT / 'deploy/runtime-modules.json').read_text())['installedModules'])
+        deferred = set(constants()['NOT_IN_R44'].values())
+        self.assertTrue(deferred | {'project_stock_landed_costs', 'sale_stock_product_expiry'} <= installed)
 
 
 class DemonstrationData(unittest.TestCase):

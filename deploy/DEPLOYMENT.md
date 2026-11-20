@@ -284,6 +284,13 @@ Required reference records and native unbooked HR/To-do setup remain; each custo
 company, accounting, users, integrations and real records are set during implementation.
 Provisioning and upgrade acceptance remain required even after a successful demo update.
 
+The R46 draft adds Margin Analysis, Expiration Dates, Landed Costs and
+Dropshipping to the common native runtime. The inventory also includes
+`project_stock_landed_costs` and `sale_stock_product_expiry`. Use the rebuilt
+runtime for the selected R46 release and confirm exactly those six additions
+against the R45 inventory. Rehearse installing them on a matched database and
+filestore copy before any upgrade. A new installation gets the same inventory.
+
 The R44 shared profile applies reviewed group settings, the Replenish on Order
 route, lead capture for opportunity teams, restrictive audit history and AI
 checks-only defaults during fresh enrollment. Fresh enrollment leaves purchase
