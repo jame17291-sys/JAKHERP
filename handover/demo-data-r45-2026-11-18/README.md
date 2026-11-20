@@ -59,7 +59,19 @@ overwritten. The Administrator's own employee record is never written.
 - Release numbers from 19 Nov 2026: **R45** = this branch's parts (with the other R45 sessions' work); **R46** = that
   runtime release; **R47** = payroll (payslips, WPS, gratuity).
 
-## What the R45 release controller must do (not written yet)
+## R45 data rehearsal and remaining hosted checks
+
+The combined local draft runs these steps through
+`deploy/release/r45_demo_plan.py`. It expects an exclusive disposable demo
+copy with the verified R43 and R44 phase records. The caller supplies a
+fresh offline ERP shell for each operation and the exact candidate's addon
+versions. Keep the database and matching filestore snapshot together.
+
+Use the accepted R44 live receipt and observed image as the starting point
+for a hosted run. Rehearse only on its isolated matched copy and keep
+outbound delivery disabled. Each data phase commits independently on the
+copy, so use a fresh restore after a failed phase or failed verification.
+Keep this demonstration recipe away from new customer databases.
 
 1. Upgrade `jakh_operations` to 20.0.6.28.0 with `--i18n-overwrite` (D7, its menu, the hub entry, the Arabic).
 2. Run the demo phases in this order, each in its own process (exclusive database), `run(commit=True)` then `verify()`
@@ -71,6 +83,16 @@ overwritten. The Administrator's own employee record is never written.
 3. Require for each: `mail_queued is False`, `invitations_sent is False`, `accounting_and_project_facts_unchanged is
    True`; verification `new_rows_created == 0`, `read_only_transaction is True` (R44's `require_feature_phase`).
 4. Re-verify R43's and R44's phases afterwards (done here: all pass).
+5. The combined draft verifies R45's own phases again after the inherited
+   checks. The walkthrough runs last, after the preceding R45 data changes.
+6. The hosted controller still needs to prove the expected menu changes and
+   company access, English and Arabic browser coverage, governed PDF output,
+   and a matched backup/restore with the chosen release before cutover.
+
+Employee 360's schedule examples compare the stored calendar entries linked
+to approved leave as well as leave totals, allocations and attendance. Keep
+an employee's existing schedule if changing it would replace or change one
+of those entries.
 
 ## How accounting stays untouched (worth knowing)
 
