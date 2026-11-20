@@ -42,6 +42,27 @@ The consent page shows the name the app gave itself and where the browser return
 Preferences, AI connections lists each connection with Disconnect; administrators see all
 of them under Administration, AI connections.
 
+### Customer implementors
+
+The customer owner creates a named internal account on that customer's ERP and
+assigns the companies and existing roles needed for the agreed work. The
+implementor signs in to that system's `/jakh/mcp` from a compatible client on
+their laptop. The ERP uses its private database connection. The implementor's
+account needs neither a hosting login nor a database or source credential.
+
+Start with reads. If the customer approves draft import, enable and consent to
+it for that connection, preview the rows, and have the customer review the
+drafts through their usual workflow. The customer owner handles setup that
+requires Settings access. This includes publishing Designer layouts and
+configuring finance, security and specialist integrations. Use customer-approved
+data and connection settings for the AI client.
+
+At handoff, the owner disconnects the account's visible AI grants, revokes any
+personal API key they issued for the work, and archives the implementation
+account when its assignment ends. Capture the scope and completion in the
+customer's implementation record. A dedicated setup-only role, automatic
+assignment expiry and a hosted external-client acceptance test remain open.
+
 ## Tools
 
 The read tools, all annotated read-only. Records come through the normal ORM as the person: record rules,
