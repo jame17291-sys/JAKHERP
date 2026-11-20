@@ -1,0 +1,590 @@
+// Search panel (R45, 18 November 2026): Filters, Group by and Saved views under the search bar.
+// JAKH tokens (teal #146e65, ink #20333b, lines #e1e9eb, tints #e6f2eb / #f2f7f5); logical properties for Arabic.
+.o_search_bar_menu.jakh_search_menu {
+    --jakh-sm-teal: #146e65;
+    --jakh-sm-ink: #20333b;
+    --jakh-sm-muted: #66808a;
+    --jakh-sm-line: #e1e9eb;
+    --jakh-sm-tint: #e6f2eb;
+    --jakh-sm-hover: #f2f7f5;
+    display: flex !important;
+    flex-direction: column;
+    width: unquote("min(880px, calc(100vw - var(--jakh-sidebar-width, 0px) - 48px))");
+    max-width: calc(100vw - 32px);
+    max-height: unquote("min(80vh, 760px)");
+    padding: 0;
+    overflow: hidden;
+    color: var(--jakh-sm-ink);
+    background: #fff;
+    border: 1px solid var(--jakh-sm-line);
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(36, 69, 77, 0.16);
+
+    .jakh_sm_sheet_header {
+        display: none;
+    }
+
+    .jakh_sm_top {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 14px 18px 12px;
+        background: #fbfcfc;
+        border-bottom: 1px solid var(--jakh-sm-line);
+    }
+
+    .jakh_sm_find {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0;
+        padding: 0 12px;
+        background: #fff;
+        border: 1px solid #d5e1e4;
+        border-radius: 10px;
+
+        > .oi {
+            color: var(--jakh-sm-muted);
+        }
+
+        input {
+            flex: 1 1 auto;
+            min-width: 0;
+            min-height: 38px;
+            padding: 0;
+            background: transparent;
+            border: 0;
+            outline: none;
+            box-shadow: none;
+            font-size: 14px;
+        }
+
+        &:focus-within {
+            border-color: var(--jakh-sm-teal);
+            box-shadow: 0 0 0 3px rgba(20, 110, 101, 0.14);
+        }
+    }
+
+    .jakh_sm_active {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .jakh_sm_active_label,
+    .jakh_sm_heading {
+        color: #7f949a;
+        font-size: 11px;
+        font-weight: 650;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .jakh_sm_active_label {
+        margin-inline-end: 2px;
+    }
+
+    .jakh_sm_chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-height: 30px;
+        max-width: 100%;
+        padding: 2px 11px;
+        color: var(--jakh-sm-ink);
+        font-size: 13px;
+        line-height: 1.2;
+        background: #fff;
+        border: 1px solid #d9e5e3;
+        border-radius: 999px;
+
+        &.is-active {
+            color: #1d6b5b;
+            background: var(--jakh-sm-tint);
+            border-color: #aed0c0;
+        }
+
+        &.is-groupBy.is-active {
+            color: #2f5f86;
+            background: #eaf2f9;
+            border-color: #bcd3e6;
+        }
+
+        &.is-favorite.is-active {
+            color: #85600d;
+            background: #fbf3df;
+            border-color: #ecd59d;
+        }
+    }
+
+    button.jakh_sm_chip {
+        cursor: pointer;
+
+        &:hover {
+            background: var(--jakh-sm-hover);
+            border-color: #9dc6b8;
+        }
+
+        &.is-active:hover {
+            background: #d9ece2;
+        }
+    }
+
+    .jakh_sm_chip_text {
+        overflow: hidden;
+        max-width: 280px;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+    }
+
+    .jakh_sm_chip_remove {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        padding: 0;
+        margin-inline-end: -4px;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        border-radius: 50%;
+
+        &:hover,
+        &.focus {
+            background: rgba(20, 110, 101, 0.14);
+        }
+    }
+
+    .jakh_sm_clear {
+        padding: 2px 6px;
+        font-weight: 600;
+    }
+
+    .jakh_sm_columns {
+        display: grid;
+        flex: 1 1 auto;
+        grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr);
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .jakh_sm_section {
+        min-width: 0;
+        max-width: none !important;
+        padding: 14px 14px 16px;
+        border: 0 !important;
+        border-inline-end: 1px solid var(--jakh-sm-line) !important;
+
+        &:last-child {
+            border-inline-end: 0 !important;
+        }
+    }
+
+    .jakh_sm_head {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 0 4px 10px;
+
+        > .oi {
+            display: inline-flex;
+            flex: none;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            color: #438a75;
+            font-size: 18px;
+            background: #edf5f1;
+            border-radius: 8px;
+        }
+
+        h5 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 650;
+        }
+
+        p {
+            margin: 2px 0 0;
+            color: var(--jakh-sm-muted);
+            font-size: 12px;
+            line-height: 1.4;
+        }
+    }
+
+    .o_group_by_menu .jakh_sm_head > .oi {
+        color: #3e6f99;
+        background: #edf3f9;
+    }
+
+    .o_favorite_menu .jakh_sm_head > .oi {
+        color: #b07d12;
+        background: #fbf4e2;
+    }
+
+    .jakh_sm_group {
+        margin-top: 4px;
+
+        > .jakh_sm_heading {
+            display: block;
+            margin: 10px 0 2px;
+            padding-inline: 8px;
+        }
+    }
+
+    .jakh_sm_or_divider {
+        margin: 4px 8px;
+        border-color: #eef3f4;
+    }
+
+    .dropdown-item,
+    .o_menu_item,
+    .o_accordion_toggle {
+        min-height: 32px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        white-space: nowrap;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item.focus,
+    .o_accordion_toggle:hover {
+        background: var(--jakh-sm-hover);
+    }
+
+    .o_menu_item.selected,
+    .dropdown-item.selected {
+        color: #1d6b5b;
+        font-weight: 600;
+    }
+
+    .jakh_sm_quick_dates {
+        margin: 0 0 6px;
+        padding: 8px 10px 10px;
+        background: #f6f9f8;
+        border: 1px solid #e3ecea;
+        border-radius: 10px;
+    }
+
+    .jakh_sm_quick_head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .jakh_sm_date_field,
+    .jakh_sm_date_field_name {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin: 0;
+        color: var(--jakh-sm-muted);
+        font-size: 12px;
+
+        select {
+            width: auto;
+            max-width: 170px;
+            padding-block: 2px;
+            font-size: 12px;
+        }
+    }
+
+    .jakh_sm_chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+    }
+
+    .jakh_sm_dategroup {
+        padding: 6px 8px;
+        border-radius: 8px;
+
+        .jakh_sm_dategroup_name {
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+
+        .jakh_sm_chips {
+            margin-top: 4px;
+        }
+
+        .jakh_sm_chip {
+            min-height: 26px;
+            padding: 1px 9px;
+            font-size: 12px;
+        }
+
+        &.is-active .jakh_sm_dategroup_name {
+            color: #1d6b5b;
+            font-weight: 600;
+        }
+    }
+
+    button.jakh_sm_chip.focus,
+    button.jakh_sm_chip:focus-visible,
+    .jakh_sm_chip_remove:focus-visible {
+        outline: 2px solid var(--jakh-sm-teal);
+        outline-offset: 2px;
+    }
+
+    .jakh_sm_order {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 18px;
+        height: 18px;
+        margin-inline-end: 6px;
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        background: #3e6f99;
+        border-radius: 50%;
+    }
+
+    .jakh_sm_action {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 8px;
+        color: var(--jakh-sm-teal);
+        font-weight: 600;
+    }
+
+    .jakh_sm_save {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        margin: 0 0 6px;
+        color: var(--jakh-sm-teal);
+        font-weight: 600;
+        border: 1px dashed #9dc6b8;
+    }
+
+    .jakh_sm_saved_row {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .jakh_sm_saved_name {
+        flex: 1 1 auto;
+        min-width: 0;
+    }
+
+    .jakh_sm_badge {
+        flex: none;
+        padding: 1px 7px;
+        color: #4f666d;
+        font-size: 11px;
+        font-weight: 500;
+        white-space: nowrap;
+        background: #eef3f4;
+        border-radius: 999px;
+
+        &.is-default {
+            color: #1d6b5b;
+            background: var(--jakh-sm-tint);
+        }
+    }
+
+    .jakh_sm_icon_button {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        color: #748891;
+        visibility: hidden;
+        background: transparent;
+        border: 0;
+        border-radius: 6px;
+
+        &.is-on {
+            color: #c98a0c;
+            visibility: visible;
+        }
+
+        &:hover,
+        &:focus-visible {
+            color: var(--jakh-sm-teal);
+            background: #eef3f4;
+            visibility: visible;
+        }
+    }
+
+    .jakh_sm_saved_view:hover .jakh_sm_icon_button,
+    .jakh_sm_saved_view.focus .jakh_sm_icon_button,
+    .jakh_sm_saved_view:focus-within .jakh_sm_icon_button {
+        visibility: visible;
+    }
+
+    .jakh_sm_empty {
+        margin: 6px 0;
+        padding: 6px 8px;
+        color: var(--jakh-sm-muted);
+        font-size: 12.5px;
+        line-height: 1.4;
+    }
+
+    .jakh_sm_other_fields .dropdown-item {
+        color: #33474e;
+    }
+
+    @media (max-width: 991.98px) {
+        .jakh_sm_columns {
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        }
+
+        .o_favorite_menu {
+            grid-column: 1 / -1;
+            border-top: 1px solid var(--jakh-sm-line) !important;
+        }
+    }
+}
+
+.o_rtl .o_search_bar_menu.jakh_search_menu {
+    .jakh_sm_active_label,
+    .jakh_sm_heading {
+        letter-spacing: 0;
+    }
+}
+
+// Phones: the panel is a full-screen sheet with its own title and a Done button.
+@media (max-width: 575.98px) {
+    .o_search_bar_menu.jakh_search_menu {
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        margin: 0 !important;
+        transform: none !important;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+
+        .jakh_sm_sheet_header {
+            display: flex;
+            flex: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 16px;
+            background: #fff;
+            border-bottom: 1px solid var(--jakh-sm-line);
+
+            strong {
+                font-size: 16px;
+            }
+        }
+
+        .jakh_sm_top {
+            padding: 12px 16px;
+        }
+
+        .jakh_sm_columns {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .jakh_sm_section {
+            padding: 14px 12px;
+            border-inline-end: 0 !important;
+            border-bottom: 1px solid var(--jakh-sm-line) !important;
+        }
+
+        .jakh_sm_chip_text {
+            max-width: 230px;
+        }
+
+        .jakh_sm_icon_button {
+            visibility: visible;
+        }
+
+        .dropdown-item,
+        .o_menu_item,
+        .o_accordion_toggle {
+            min-height: 40px;
+        }
+    }
+}
+
+// "Save this view" dialog.
+.jakh_save_view_dialog {
+    .jakh_sv_field {
+        margin-bottom: 18px;
+    }
+
+    legend.form-label {
+        float: none;
+        width: auto;
+        margin-bottom: 8px;
+        font-size: inherit;
+        font-weight: 500;
+    }
+
+    .form-text {
+        display: block;
+        margin-top: 4px;
+        color: #66808a;
+    }
+
+    .jakh_sv_choice {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin: 0 0 8px;
+        padding: 10px 12px;
+        cursor: pointer;
+        border: 1px solid #dfe9e8;
+        border-radius: 10px;
+
+        input {
+            margin-top: 3px;
+            accent-color: #146e65;
+        }
+
+        strong,
+        small {
+            display: block;
+        }
+
+        small {
+            color: #66808a;
+        }
+
+        &.is-selected {
+            background: #f2f8f5;
+            border-color: #9dc6b8;
+        }
+    }
+
+    .jakh_sv_team {
+        margin: -2px 0 10px;
+        padding: 10px 12px;
+        background: #f8fbfa;
+        border: 1px solid #e3ecea;
+        border-radius: 10px;
+    }
+
+    .jakh_sv_hint {
+        margin: 0 0 8px;
+        color: #4f666d;
+        font-size: 13px;
+    }
+}

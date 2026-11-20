@@ -41,7 +41,7 @@ class LandedCost(models.Model):
     journal_id = fields.Many2one('account.journal', check_company=True, domain="[('type', '=', 'general')]", groups=FINANCIAL)
     line_ids = fields.One2many('jakh.landed.cost.line', 'landed_cost_id', string='Allocation', readonly=True)
     state = fields.Selection([('draft', 'Draft'), ('done', 'Posted'), ('cancelled', 'Cancelled')], default='draft', required=True,
-                             readonly=True, tracking=True)
+                             readonly=True, tracking=True, string='Status')
     move_id = fields.Many2one('account.move', string='Journal entry', readonly=True, copy=False, check_company=True, groups=FINANCIAL)
 
     _server_fields = {'state', 'move_id', 'line_ids'}

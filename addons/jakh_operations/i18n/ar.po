@@ -3245,66 +3245,6 @@ msgid "Signed balance"
 msgstr "الرصيد بإشارته"
 
 #. module: jakh_operations
-#. odoo-python
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cashflow_policy__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_boq_revision__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_cash_document__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_binding__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_event__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_production_readiness__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_actual_feed__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_budget_revision__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cash_forecast__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_final_account__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_forecast__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_schedule_progress__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_threshold_alert__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_threshold_policy__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_delivery__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_schedule__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_amendment__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wip_policy__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_boq_location_budget__activity_state
 #: model:ir.model.fields,help:jakh_operations.field_jakh_contract_boq_revision__activity_state
 #: model:ir.model.fields,help:jakh_operations.field_jakh_contract_cash_document__activity_state
@@ -9016,6 +8956,53 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_advance_recovery__status
 #: model_terms:ir.ui.view,arch_db:jakh_operations.advance_recovery_search
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate__progress
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_bank_guarantee__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cashflow_policy__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_change_event__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_claim__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_boq_revision__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_contract_cash_document__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation_line__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_line__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_snapshot_type__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_binding__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_integration_event__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_batch_release__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_installation__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_plan__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_payment_certificate__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_production_readiness__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_actual_feed__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_budget_revision__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_cash_forecast__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_final_account__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_forecast__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_schedule_progress__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_threshold_alert__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_threshold_policy__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_variation__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_delivery__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_report_schedule__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_resource_assignment__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_schedule_import__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_diary__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_amendment__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_cash_document__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_payment_certificate__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_reversal__state
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_wip_policy__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -9559,6 +9546,7 @@ msgstr "فرق التسوية غير المصنف"
 #: code:addons/jakh_operations/models/project_health.py:0
 #: code:addons/jakh_operations/static/src/project_overview.js:0
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
+#: code:addons/jakh_operations/static/src/purchase_dashboard.xml:0
 msgid "Not enough data"
 msgstr "البيانات غير كافية"
 
@@ -20062,6 +20050,7 @@ msgstr "لوحة معتمدة واحدة للمحفظة لأعضاء الإدا�
 #. module: jakh_operations
 #: model:jakh.report.catalogue,audience:jakh_operations.report_e03
 #: model:jakh.report.catalogue,audience:jakh_operations.report_e04
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d1
 msgid "Director, CFO"
 msgstr "مدير الإنشاءات، المدير المالي"
 
@@ -24371,7 +24360,6 @@ msgstr "العدد"
 #: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d6
 #: model:ir.actions.client,name:jakh_operations.action_dashboard_d6
 #: model:jakh.report.catalogue,name:jakh_operations.report_d6
-#: model:jakh.report.catalogue,audience:jakh_operations.report_d6
 #: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d6
 msgid "Quality & HSE"
 msgstr "الجودة والصحة والسلامة والبيئة"
@@ -24383,11 +24371,6 @@ msgstr "الجودة والصحة والسلامة والبيئة"
 #: code:addons/jakh_operations/data/dashboards/D2.osheet.json:0
 #: code:addons/jakh_operations/data/dashboards/D4.osheet.json:0
 #: code:addons/jakh_operations/data/dashboards/D1.osheet.json:0
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_d1
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_d2
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_d4
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_d5
-#: model:jakh.report.catalogue,purpose:jakh_operations.report_d6
 msgid "Your permitted records only"
 msgstr "السجلات المصرح لك بها فقط"
 
@@ -24397,7 +24380,6 @@ msgstr "السجلات المصرح لك بها فقط"
 #: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d5
 #: model:ir.actions.client,name:jakh_operations.action_dashboard_d5
 #: model:jakh.report.catalogue,name:jakh_operations.report_d5
-#: model:jakh.report.catalogue,audience:jakh_operations.report_d5
 #: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d5
 msgid "Commercial & cash"
 msgstr "العقود والتدفقات النقدية"
@@ -24414,7 +24396,6 @@ msgstr "الالتزام"
 #: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d2
 #: model:ir.actions.client,name:jakh_operations.action_dashboard_d2
 #: model:jakh.report.catalogue,name:jakh_operations.report_d2
-#: model:jakh.report.catalogue,audience:jakh_operations.report_d2
 #: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d2
 msgid "Project control"
 msgstr "رقابة المشروع"
@@ -24431,7 +24412,6 @@ msgstr "الكمية المحجوزة"
 #: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d4
 #: model:ir.actions.client,name:jakh_operations.action_dashboard_d4
 #: model:jakh.report.catalogue,name:jakh_operations.report_d4
-#: model:jakh.report.catalogue,audience:jakh_operations.report_d4
 #: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d4
 msgid "Procurement & stores"
 msgstr "المشتريات والمخازن"
@@ -24442,7 +24422,6 @@ msgstr "المشتريات والمخازن"
 #: model:spreadsheet.dashboard,name:jakh_operations.dashboard_d1
 #: model:ir.actions.client,name:jakh_operations.action_dashboard_d1
 #: model:jakh.report.catalogue,name:jakh_operations.report_d1
-#: model:jakh.report.catalogue,audience:jakh_operations.report_d1
 #: model:ir.ui.menu,name:jakh_operations.menu_dashboard_d1
 msgid "Executive portfolio"
 msgstr "محفظة المشاريع التنفيذية"
@@ -24493,12 +24472,14 @@ msgstr "المسميات الوظيفية للمستلمين"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_overview.py:52
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d1
 msgid "A clear view of budgets, cost and forecast across your projects."
 msgstr "نظرة واضحة على الميزانيات والتكاليف والتوقعات في مشاريعك."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_overview.py:53
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d2
 msgid "Keep each project budget, commitment and actual cost in view."
 msgstr "تابع ميزانية كل مشروع والتزاماته وتكلفته الفعلية."
 
@@ -24511,18 +24492,21 @@ msgstr "اطّلع على ساعات الآليات المسجلة وكيفية 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_overview.py:55
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d4
 msgid "See what is on hand, where it is stored and what is reserved."
 msgstr "اطّلع على المخزون المتاح وموقع تخزينه والكميات المحجوزة."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_overview.py:56
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d5
 msgid "Follow certified work, billing and project cost together."
 msgstr "تابع الأعمال المعتمدة والفوترة وتكلفة المشروع معاً."
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/construction_overview.py:57
+#: model:jakh.report.catalogue,purpose:jakh_operations.report_d6
 msgid "Keep inspections, actions and follow-up work in view."
 msgstr "تابع الفحوصات والإجراءات وأعمال المتابعة."
 
@@ -28576,3 +28560,23 @@ msgid ""
 msgstr ""
 "اتفاقية المقاولة من الباطن هي أمر الشراء المُصدر لمقاول من الباطن بناءً على "
 "طلب شراء معتمد للمشروع. افتحها لعرض إدخالات الخدمة والتعديلات والشروط المالية."
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d2
+msgid "Director, project managers, commercial team, Finance"
+msgstr "مدير الإنشاءات، مديرو المشاريع، الفريق التجاري، المالية"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d4
+msgid "Director, Procurement, Stores"
+msgstr "مدير الإنشاءات، المشتريات، المخازن"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d5
+msgid "Director, commercial team, CFO"
+msgstr "مدير الإنشاءات، الفريق التجاري، المدير المالي"
+
+#. module: jakh_operations
+#: model:jakh.report.catalogue,audience:jakh_operations.report_d6
+msgid "Director, Quality & HSE team"
+msgstr "مدير الإنشاءات، فريق الجودة والصحة والسلامة والبيئة"

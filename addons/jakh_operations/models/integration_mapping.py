@@ -26,7 +26,7 @@ class IntegrationBinding(models.Model):
     location_id = fields.Many2one('jakh.project.location', check_company=True, ondelete='restrict')
     discipline_id = fields.Many2one('jakh.discipline', check_company=True, ondelete='restrict')
     state = fields.Selection([('draft', 'Draft'), ('approved', 'Approved'), ('retired', 'Retired')], default='draft', readonly=True, required=True,
-                             tracking=True)
+                             tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     _unique_source = models.Constraint('UNIQUE(company_id,kind,source_project_ref,source_wbs_ref,revision)',
         'A source mapping revision must be unique.')

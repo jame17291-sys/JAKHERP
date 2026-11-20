@@ -175,7 +175,7 @@ class ResourceAssignment(models.Model):
                                        'or the booked period (day, week and month rates), at least the minimum quantity. '
                                        'Only Finance changes it, with a reason.')
     completion_reference = fields.Char()
-    state = fields.Selection([('draft', 'Draft'), ('approved', 'Allocated'), ('completed', 'Actuals prepared'), ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('approved', 'Allocated'), ('completed', 'Actuals prepared'), ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     actual_feed_id = fields.Many2one('jakh.project.actual.feed', readonly=True, copy=False, check_company=True, groups=FINANCIAL)
     # Frozen when the booking is allocated (plan E2). Quantities are for everyone who reads bookings;

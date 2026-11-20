@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="jakh_branding.BreadcrumbsArea" t-inherit="web.Breadcrumbs" t-inherit-mode="extension">
+        <xpath expr="//ol[hasclass('breadcrumb')]/*[1]" position="before">
+            <t t-set="jakhArea" t-value="this.jakhArea"/>
+            <li t-if="jakhArea" class="breadcrumb-item d-inline-flex jakh_area_crumb">
+                <a href="#" t-on-click="(ev) => this.jakhOpenArea(ev)" t-att-title="jakhArea.name"><t t-out="jakhArea.name"/></a>
+            </li>
+        </xpath>
+        <xpath expr="//div[@t-else=''][hasclass('o_breadcrumb')]/div[hasclass('o_last_breadcrumb_item')]" position="before">
+            <t t-set="jakhArea" t-value="this.jakhArea"/>
+            <span t-if="jakhArea" class="jakh_area_crumb is-inline">
+                <a href="#" t-on-click="(ev) => this.jakhOpenArea(ev)" t-att-title="jakhArea.name"><t t-out="jakhArea.name"/></a>
+                <i class="oi jakh_area_crumb_sep" data-icon="chevron_forward" aria-hidden="true"/>
+            </span>
+        </xpath>
+    </t>
+</templates>

@@ -58,3 +58,4 @@ from . import test_project_health
 from . import test_purchase_report
 from . import test_procurement_dashboard
 from . import test_subcontract_agreements
+from . import test_purchase_dashboard

@@ -264,3 +264,74 @@ export function filterCatalogue(sections, query) {
         }))
         .filter((section) => section.entries.length);
 }
+
+/* ---------------------------------------------------------------------------------------------------------------
+ * Getting around (R45, 18 November 2026). The owner: "once you are in a screen, going back is difficult … the things
+ * which were opened in all apps, stay open". These helpers keep the sidebar on the area of the screen shown, open
+ * only that screen's group, and remember each area's last screen. They read native menus only.
+ * ------------------------------------------------------------------------------------------------------------- */
+
+export const LAST_SCREEN_KEY = "jakh.navigation.lastScreen.v1";
+
+/**
+ * The menu to show for a screen reached by link, search, breadcrumb or browser Back when the sidebar's area does
+ * not contain it: among the menus opening that action, one in an app the person can open, a page before a branch.
+ * `isLeaf(menu)` tells whether a menu has no visible children.
+ */
+export function chooseActionMenu(matches, visibleAppIds, isLeaf = () => true) {
+    const visible = matches.filter((menu) => visibleAppIds.has(menu.appID));
+    return visible.find((menu) => menu.id !== menu.appID && isLeaf(menu))
+        || visible.find((menu) => menu.id !== menu.appID)
+        || visible[0]
+        || null;
+}
+
+/**
+ * Accordion: opening a group closes the others. What stays open is the group just opened (with its parents) and
+ * the group of the screen on show, so the person never loses where they are.
+ */
+export function accordionExpanded(openingPath = [], activePath = []) {
+    const expanded = {};
+    for (const id of [...openingPath, ...activePath.slice(0, -1)]) {
+        expanded[id] = true;
+    }
+    return expanded;
+}
+
+/** Each area's last screen, by area XML ID → menu XML ID. Storage problems never break navigation. */
+export function readLastScreens(storage) {
+    try {
+        const value = JSON.parse(storage?.getItem(LAST_SCREEN_KEY) || "{}");
+        return value && typeof value === "object" && !Array.isArray(value) ? value : {};
+    } catch {
+        return {};
+    }
+}
+
+export function rememberLastScreen(storage, areaXmlid, menuXmlid) {
+    if (!areaXmlid || !menuXmlid || areaXmlid === menuXmlid) return;
+    try {
+        const screens = readLastScreens(storage);
+        if (screens[areaXmlid] === menuXmlid) return;
+        screens[areaXmlid] = menuXmlid;
+        storage?.setItem(LAST_SCREEN_KEY, JSON.stringify(screens));
+    } catch {
+        // Private browsing: the area simply opens on its own page next time.
+    }
+}
+
+/** The remembered screen of an area, only while it is still a page of that area the person can open. */
+export function rememberedScreen(area, storage) {
+    const xmlid = readLastScreens(storage)[area?.xmlid];
+    if (!xmlid) return null;
+    let found = null;
+    const walk = (menu) => {
+        for (const child of menu.childrenTree || []) {
+            if (found) return;
+            if (child.xmlid === xmlid && child.actionID) found = child;
+            else walk(child);
+        }
+    };
+    walk(area);
+    return found;
+}

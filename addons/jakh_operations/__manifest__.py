@@ -9,7 +9,7 @@
     'depends': ['jakh_core', 'jakh_assurance', 'purchase_stock', 'sale_management', 'sale_project', 'account', 'account_debit_note', 'spreadsheet_dashboard'],
     'external_dependencies': {'python': ['websocket']},
     'assets': {
-        'web.assets_backend': ['jakh_operations/static/src/material_lifecycle.scss', 'jakh_operations/static/src/project_workspace.js', 'jakh_operations/static/src/project_workspace.xml', 'jakh_operations/static/src/project_workspace.scss', 'jakh_operations/static/src/project_overview.js', 'jakh_operations/static/src/project_overview.xml', 'jakh_operations/static/src/project_overview.scss'],
+        'web.assets_backend': ['jakh_operations/static/src/material_lifecycle.scss', 'jakh_operations/static/src/project_workspace.js', 'jakh_operations/static/src/project_workspace.xml', 'jakh_operations/static/src/project_workspace.scss', 'jakh_operations/static/src/project_overview.js', 'jakh_operations/static/src/project_overview.xml', 'jakh_operations/static/src/project_overview.scss', 'jakh_operations/static/src/purchase_dashboard.xml'],
         'spreadsheet.o_spreadsheet': ['jakh_operations/static/src/construction_dashboards.js', 'jakh_operations/static/src/construction_overview.js', 'jakh_operations/static/src/construction_overview.xml', 'jakh_operations/static/src/construction_overview.scss']},
     'data': [
         'security/ir.access.csv', 'views/areas_views.xml', 'views/operations_views.xml',

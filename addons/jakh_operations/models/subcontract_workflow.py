@@ -239,7 +239,7 @@ class SubcontractServiceReversal(models.Model):
     reason = fields.Text(required=True, tracking=True)
     reversed_amount = fields.Monetary(readonly=True, groups=FINANCIAL)
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')],
-                             default='draft', required=True, readonly=True, tracking=True)
+                             default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     _server_fields = {'state', 'reversed_amount', 'approved_by', 'approved_at'}
@@ -430,7 +430,7 @@ class SubcontractAmendment(models.Model):
     applied_line_id = fields.Many2one('purchase.order.line', readonly=True, copy=False, check_company=True)
     commitment_delta = fields.Monetary(readonly=True, groups=FINANCIAL)
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected'), ('cancelled', 'Cancelled')],
-                             default='draft', required=True, readonly=True, tracking=True)
+                             default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     _server_fields = {'state', 'applied_line_id', 'commitment_delta', 'approved_by', 'approved_at'}

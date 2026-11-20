@@ -26,13 +26,31 @@
                         <i class="oi" t-att-data-icon="this.state.isMobile ? 'close' : (this.state.collapsed ? 'chevron_forward' : 'chevron_backward')" aria-hidden="true"/>
                     </button>
                 </div>
-                <nav id="jakh-sidebar-navigation" class="jakh_sidebar_navigation" aria-label="Modules" t-att-aria-busy="this.state.navigating ? 'true' : 'false'">
-                    <button type="button" class="jakh_sidebar_link jakh_sidebar_home" t-att-class="{ 'is-active': this.onHome }"
-                        title="All apps" aria-label="All apps" t-att-aria-current="this.onHome ? 'page' : undefined" t-on-click="() => this.goHome()">
-                        <i class="oi" data-icon="apps" aria-hidden="true"/>
-                        <span class="jakh_sidebar_label jakh_sidebar_home_label">All apps</span>
-                    </button>
-                    <p class="jakh_sidebar_section_label" t-out="this.sectionLabel"/>
+                <nav id="jakh-sidebar-navigation" class="jakh_sidebar_navigation" aria-label="Modules" t-att-aria-busy="this.state.navigating ? 'true' : 'false'"
+                    t-on-keydown="this.onNavKeydown">
+                    <t t-set="area" t-value="this.currentApp"/>
+                    <t t-if="area">
+                        <!-- R45: one clear way back, then the area itself (its overview page). -->
+                        <button type="button" class="jakh_sidebar_link jakh_sidebar_home jakh_sidebar_back"
+                            title="Back to all apps" aria-label="Back to all apps" t-on-click="() => this.goHome()">
+                            <i class="oi jakh_sidebar_back_icon" data-icon="arrow_back" aria-hidden="true"/>
+                            <span class="jakh_sidebar_label jakh_sidebar_home_label">All apps</span>
+                        </button>
+                        <button type="button" class="jakh_sidebar_area" t-att-class="{ 'is-active': this.onAreaPage }"
+                            t-att-title="area.name" t-att-aria-current="this.onAreaPage ? 'page' : undefined"
+                            t-att-disabled="!area.actionID or this.state.navigating" t-on-click="() => this.openArea()">
+                            <i class="oi" t-att-data-icon="this.iconFor(area)" aria-hidden="true"/>
+                            <span class="jakh_sidebar_label jakh_sidebar_area_label"><strong t-out="area.name"/><small t-if="area.actionID">Overview of this area</small></span>
+                        </button>
+                    </t>
+                    <t t-else="">
+                        <button type="button" class="jakh_sidebar_link jakh_sidebar_home" t-att-class="{ 'is-active': this.onHome }"
+                            title="All apps" aria-label="All apps" t-att-aria-current="this.onHome ? 'page' : undefined" t-on-click="() => this.goHome()">
+                            <i class="oi" data-icon="apps" aria-hidden="true"/>
+                            <span class="jakh_sidebar_label jakh_sidebar_home_label">All apps</span>
+                        </button>
+                        <p class="jakh_sidebar_section_label" t-out="this.sectionLabel"/>
+                    </t>
                     <ul>
                         <t t-foreach="this.entries" t-as="menu" t-key="menu.id">
                             <t t-call="jakh_branding.SidebarItem" menu="menu"/>

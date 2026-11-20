@@ -217,7 +217,7 @@ class Rfi(models.Model):
     attachment_ids = fields.Many2many('ir.attachment', 'jakh_rfi_attachment_rel', 'rfi_id', 'attachment_id',
                                       string='Files sent with the RFI', help='PDF or images the Engineer sees with the question.')
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'With the Engineer'), ('answered', 'Answered'),
-                              ('closed', 'Closed'), ('void', 'Void')], default='draft', required=True, readonly=True, tracking=True)
+                              ('closed', 'Closed'), ('void', 'Void')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     answer = fields.Text(string='Official answer', readonly=True, copy=False)
     answered_at = fields.Datetime(readonly=True, copy=False)
     change_event_id = fields.Many2one('jakh.change.event', readonly=True, copy=False)
@@ -325,7 +325,7 @@ class Submittal(models.Model):
     description = fields.Text()
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'With the Engineer'), ('reviewed', 'Reviewed'),
                               ('closed', 'Closed'), ('superseded', 'Superseded'), ('void', 'Void')],
-                             default='draft', required=True, readonly=True, tracking=True)
+                             default='draft', required=True, readonly=True, tracking=True, string='Status')
     review_code = fields.Selection(REVIEW_CODES, readonly=True, copy=False, tracking=True)
     reviewed_at = fields.Datetime(readonly=True, copy=False)
     code_applied = fields.Boolean(string='Code applied to the revision', readonly=True, copy=False)

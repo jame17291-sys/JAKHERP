@@ -63,6 +63,16 @@
             'jakh_branding/static/src/activity_clock.js',
             'jakh_branding/static/src/activity_clock.xml',
             'jakh_branding/static/src/activity_clock.scss',
+            'jakh_branding/static/src/search_menu_logic.js',
+            'jakh_branding/static/src/search_menu.js',
+            'jakh_branding/static/src/search_menu.xml',
+            'jakh_branding/static/src/search_menu.scss',
+            'jakh_branding/static/src/filter_builder_logic.js',
+            'jakh_branding/static/src/filter_builder.js',
+            'jakh_branding/static/src/filter_builder.xml',
+            'jakh_branding/static/src/filter_builder.scss',
+            'jakh_branding/static/src/area_crumb.js',
+            'jakh_branding/static/src/area_crumb.xml',
         ],
         # The back office, guest meeting pages, attendance kiosk and API doc include the core; the portal
         # and sign-in bundle lists the core files itself (below): no vendor name in any translated text (R40).

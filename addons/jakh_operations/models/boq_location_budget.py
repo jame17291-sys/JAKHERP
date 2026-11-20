@@ -37,7 +37,7 @@ class BoqLocationBudget(models.Model):
     allocation_mode = fields.Selection([('complete', 'Complete quantity allocation'), ('partial', 'Partial; remainder unallocated')], required=True, default='complete')
     line_ids = fields.One2many('jakh.boq.location.budget.line', 'allocation_id', string='Building allocations')
     replaces_id = fields.Many2one('jakh.boq.location.budget', check_company=True, ondelete='restrict', copy=False, string='Replaces allocation')
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', readonly=True, required=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', readonly=True, required=True, tracking=True, string='Status')
     original_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2)
     original_wbs_budget = fields.Monetary(string='Original WBS budget', readonly=True, groups=FINANCIAL)
     allocated_quantity = fields.Float(compute='_compute_totals', digits=(16, 6), min_display_digits=2)

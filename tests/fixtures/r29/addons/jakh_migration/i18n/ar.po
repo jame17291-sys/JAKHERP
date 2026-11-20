@@ -1,0 +1,944 @@
+# Arabic translation of JAKH ERP customer-facing modules.
+# Common framework terminology follows the bundled upstream Arabic catalogs.
+# Original component license and copyright notices remain in the source distribution.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH ERP 2.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid ""
+"%s opportunities imported; %s existing sources skipped. Foreign amounts were"
+" not relabelled as company currency."
+msgstr ""
+"تم استيراد %s فرصة وتجاوز %s مصدر موجود. لم تُعد تسمية المبالغ الأجنبية "
+"باعتبارها بعملة الشركة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid ""
+"%s valid opportunities. Original fields and currencies will be retained. No "
+"contacts, balances, posted journals or user credentials are imported."
+msgstr ""
+"توجد %s فرصة صالحة. ستُحفظ الحقول والعملات الأصلية. لن تُستورد جهات اتصال أو"
+" أرصدة أو قيود مرحّلة أو بيانات دخول المستخدمين."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid ""
+"An authorized construction manager must import into an allowed company."
+msgstr "يجب أن يجري الاستيراد مدير إنشاءات مخوّل إلى شركة مسموح بها."
+
+#. module: jakh_migration
+#: model:ir.model.constraint,message:jakh_migration.constraint_crm_lead_jakh_source_unique
+msgid "An original CRM source can be imported only once per legal entity."
+msgstr ""
+"يمكن استيراد المصدر الأصلي لعلاقات العملاء مرة واحدة فقط لكل كيان قانوني."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "An original amount requires an explicit three-letter currency."
+msgstr "يتطلب المبلغ الأصلي رمز عملة صريحاً من ثلاثة أحرف."
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.view_crm_import
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__company_id
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__create_uid
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__create_date
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__display_name
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_centre__display_name
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_import_job__display_name
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "Each opportunity requires a unique source ID and a title."
+msgstr "تتطلب كل فرصة معرّف مصدر فريداً وعنواناً."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "Every opportunity must be a JSON object."
+msgstr "يجب أن تكون كل فرصة كائناً بصيغة JSON."
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__filename
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__filename
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__reviewed
+msgid ""
+"I reviewed the source and confirmed it contains real customer CRM data, not "
+"illustrative financial balances"
+msgstr ""
+"راجعت المصدر وأؤكد أنه يحتوي على بيانات حقيقية لعلاقات العملاء، وليس أرصدة "
+"مالية توضيحية"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_crm_lead__id
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__id
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_centre__id
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_import_job__id
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.view_crm_import
+msgid "Import Reviewed CRM"
+msgstr "استيراد بيانات علاقات العملاء المراجَعة"
+
+#. module: jakh_migration
+#: model:ir.module.module,shortdesc:base.module_jakh_migration
+msgid "JAKH CRM Data Import"
+msgstr "استيراد بيانات علاقات العملاء في JAKH"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__write_uid
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__write_date
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_migration
+#: model:ir.model,name:jakh_migration.model_crm_lead
+msgid "Lead"
+msgstr "عميل مهتم"
+
+#. module: jakh_migration
+#: model:ir.model,name:jakh_migration.model_jakh_crm_import
+#: model:ir.ui.menu,name:jakh_migration.menu_crm_import
+msgid "CRM Data Import"
+msgstr "استيراد بيانات علاقات العملاء"
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.view_crm_import
+msgid ""
+"Only CRM opportunities are imported. Original financial fields are "
+"protected. Review sample-versus-real data before loading. Passwords, opening"
+" balances and accounting history are never guessed."
+msgstr ""
+"تُستورد فرص علاقات العملاء فقط. الحقول المالية الأصلية محمية. ميّز بين "
+"البيانات التجريبية والحقيقية قبل التحميل. لا تُخمَّن كلمات المرور أو الأرصدة"
+" الافتتاحية أو السجل المحاسبي مطلقاً."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "Original amounts cannot be negative or non-finite."
+msgstr "لا يمكن أن تكون المبالغ الأصلية سالبة أو غير محدودة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "Original amounts must be finite non-negative decimal numbers."
+msgstr "يجب أن تكون المبالغ الأصلية أعداداً عشرية محدودة وغير سالبة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "Original amounts must be numeric."
+msgstr "يجب أن تكون المبالغ الأصلية رقمية."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "Provide between 1 and 20,000 CRM opportunity records."
+msgstr "قدّم ما بين 1 و20,000 سجل لفرص علاقات العملاء."
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__result
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__result
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "Review and confirm the source before importing."
+msgstr "راجع المصدر وأكّده قبل الاستيراد."
+
+#. module: jakh_migration
+#: model:ir.actions.act_window,name:jakh_migration.action_crm_import
+msgid "Import CRM Data"
+msgstr "استيراد بيانات علاقات العملاء"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "Select a JSON file no larger than 20 MiB."
+msgstr "اختر ملف JSON لا يتجاوز حجمه 20 ميبيبايت."
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__source_system
+msgid "Source System"
+msgstr "النظام المصدر"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "The original currency is not available in the ERP."
+msgstr "العملة الأصلية غير متاحة في نظام إدارة الموارد."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "The source must be valid UTF-8 JSON."
+msgstr "يجب أن يكون المصدر ملف JSON صالحاً بترميز UTF-8."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/migration.py:0
+msgid "The workspace records must be a JSON object."
+msgstr "يجب أن تكون سجلات مساحة العمل كائناً بصيغة JSON."
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_crm_import__upload
+msgid "Upload"
+msgstr "رفع الملف"
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.view_crm_import
+msgid "Validate / Preview"
+msgstr "تحقق ومعاينة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "%(sheet)s row %(row)s: %(error)s"
+msgstr "%(sheet)s الصف %(row)s: %(error)s"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "%(sheet)s: %(created)s new, %(updated)s updated"
+msgstr "%(sheet)s: %(created)s جديد، %(updated)s محدّث"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "%s must be a date (YYYY-MM-DD)."
+msgstr "يجب أن يكون %s تاريخًا (YYYY-MM-DD)."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "%s must be a number."
+msgstr "يجب أن يكون %s رقمًا."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "%s rows need attention:"
+msgstr "%s صفوف تحتاج إلى مراجعة:"
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.implementation_import_form
+msgid "1. Download the template"
+msgstr "1. تنزيل القالب"
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.implementation_import_form
+msgid "2. Upload the filled workbook"
+msgstr "2. رفع الملف بعد تعبئته"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"A construction director imports implementation data into an allowed company."
+msgstr "يستورد مدير الإنشاءات بيانات التطبيق إلى شركة مسموح بها."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Budget"
+msgstr "الموازنة"
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.implementation_import_list
+msgid "By"
+msgstr "بواسطة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Contract BOQ: lines go to the project's draft contract (created for the "
+"project's client when missing)."
+msgstr ""
+"جدول كميات العقد: تُضاف البنود إلى العقد المسودة للمشروع (ويُنشأ لعميل "
+"المشروع إن لم يوجد)."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.implementation_import_form
+msgid "Download Excel template"
+msgstr "تنزيل قالب إكسل"
+
+#. module: jakh_migration
+#: model_terms:ir.actions.act_window,help:jakh_migration.action_implementation_import
+msgid ""
+"Download the template, fill it, upload it and preview: the preview shows "
+"exactly what the import will do before anything changes."
+msgstr ""
+"نزّل القالب واملأه وارفعه ثم عاين النتيجة: تُظهر المعاينة بالضبط ما سيفعله "
+"الاستيراد قبل أي تغيير."
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_implementation_import__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "End date"
+msgstr "تاريخ الانتهاء"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Every listed project must exist once in this company."
+msgstr "يجب أن يوجد كل مشروع مدرج مرة واحدة في هذه الشركة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Fill one sheet per dataset from row 3. Row 1 holds the column names (* = "
+"required); row 2 explains them in Arabic."
+msgstr ""
+"املأ ورقة لكل مجموعة بيانات بدءًا من الصف 3. يحتوي الصف 1 على أسماء الأعمدة "
+"(* = إلزامي)؛ ويشرحها الصف 2 بالعربية."
+
+#. module: jakh_migration
+#: model:ir.model.fields,help:jakh_migration.field_jakh_implementation_import__include_existing
+msgid "Fill the template with the records that already exist, to update them."
+msgstr "املأ القالب بالسجلات الموجودة لتحديثها."
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__upload
+msgid "Filled workbook"
+msgstr "الملف المعبأ"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Give the project a client first (Projects sheet)."
+msgstr "حدد عميلًا للمشروع أولًا (ورقة المشاريع)."
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__reviewed
+msgid "I reviewed the preview"
+msgstr "راجعت المعاينة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+#: model:ir.actions.act_window,name:jakh_migration.action_implementation_import
+#: model:ir.model,name:jakh_migration.model_jakh_implementation_import
+#: model:ir.ui.menu,name:jakh_migration.menu_implementation_import
+#: model_terms:ir.ui.view,arch_db:jakh_migration.implementation_import_form
+msgid "Implementation workbook"
+msgstr "ملف التطبيق"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Implementation workbook import"
+msgstr "استيراد ملف التطبيق"
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.implementation_import_form
+msgid "Import"
+msgstr "استيراد"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_implementation_import__state__done
+msgid "Imported"
+msgstr "تم الاستيراد"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__include_existing
+msgid "Include existing records"
+msgstr "تضمين السجلات الموجودة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "JAKH implementation workbook"
+msgstr "ملف تطبيق JAKH"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Main contract — %s"
+msgstr "العقد الرئيسي — %s"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "No errors."
+msgstr "لا توجد أخطاء."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Not imported: opening receivables, payables and ledger balances, passwords "
+"and payroll."
+msgstr ""
+"لا يُستورد: الأرصدة الافتتاحية للذمم المدينة والدائنة ودفتر الأستاذ، وكلمات "
+"المرور والرواتب."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Nothing was imported. Fix these rows and preview again:\n"
+"%s"
+msgstr ""
+"لم يُستورد شيء. صحّح هذه الصفوف وعاين مرة أخرى:\n"
+"%s"
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.implementation_import_list
+msgid "On"
+msgstr "في"
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.implementation_import_form
+msgid ""
+"One sheet per dataset: users, partners, cost codes, products, projects, WBS "
+"and budgets, contract BOQ, employees, equipment and opening stock. Codes are"
+" the keys: importing the same code again updates the record. Opening "
+"receivables, payables and ledger balances are not imported."
+msgstr ""
+"ورقة لكل مجموعة بيانات: المستخدمون والشركاء ورموز التكلفة والمنتجات "
+"والمشاريع وهيكل تجزئة العمل والموازنات وجدول كميات العقد والموظفون والمعدات "
+"والمخزون الافتتاحي. الرموز هي المفاتيح: استيراد الرمز نفسه مرة أخرى يحدّث "
+"السجل. لا تُستورد الأرصدة الافتتاحية للذمم ودفتر الأستاذ."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Only an administrator imports users and designations."
+msgstr "لا يستورد المستخدمين والمسميات الوظيفية إلا مدير النظام."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Opening stock: counted quantities for the main warehouse; stores review and "
+"apply them in Inventory."
+msgstr ""
+"المخزون الافتتاحي: كميات مُعدّة للمستودع الرئيسي؛ تراجعها المخازن وتعتمدها "
+"في المخزون."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Order of import: users, partners, cost codes, products, projects, WBS & "
+"budgets, contract BOQ, employees, equipment, opening stock."
+msgstr ""
+"ترتيب الاستيراد: المستخدمون، الشركاء، رموز التكلفة، المنتجات، المشاريع، هيكل"
+" تجزئة العمل والموازنات، جدول كميات العقد، الموظفون، المعدات، المخزون "
+"الافتتاحي."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Partners: Type is client, supplier or subcontractor. Products: Type is "
+"material or service; Unit must be an existing unit."
+msgstr ""
+"الشركاء: النوع client أو supplier أو subcontractor. المنتجات: النوع material"
+" أو service؛ ويجب أن تكون الوحدة موجودة."
+
+#. module: jakh_migration
+#: model_terms:ir.ui.view,arch_db:jakh_migration.implementation_import_form
+msgid "Preview"
+msgstr "معاينة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Preview the workbook and confirm that you reviewed the result first."
+msgstr "عاين الملف وأكد أنك راجعت النتيجة أولًا."
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_implementation_import__state__previewed
+msgid "Previewed"
+msgstr "تمت المعاينة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Project \"%s\" must exist once in this company."
+msgstr "يجب أن يوجد المشروع \"%s\" مرة واحدة في هذه الشركة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Quantity"
+msgstr "الكمية"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Quantity must be zero or more."
+msgstr "يجب أن تكون الكمية صفرًا أو أكثر."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Rate"
+msgstr "سعر الوحدة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Rights: you import with your own rights. Users need an administrator, "
+"products the product manager role, employees and equipment their HR and "
+"maintenance roles."
+msgstr ""
+"الصلاحيات: تستورد بصلاحياتك الخاصة. يحتاج المستخدمون إلى مدير النظام، "
+"والمنتجات إلى دور مدير المنتجات، والموظفون والمعدات إلى أدوار الموارد "
+"البشرية والصيانة."
+
+#. module: jakh_migration
+#: model_terms:ir.actions.act_window,help:jakh_migration.action_implementation_import
+msgid "Set up JAKH from one Excel workbook"
+msgstr "أعدّ JAKH من ملف إكسل واحد"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Sheet %(sheet)s is missing the columns: %(columns)s"
+msgstr "تنقص الورقة %(sheet)s الأعمدة: %(columns)s"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Sheet %(sheet)s row %(row)s contains a formula. Paste values only."
+msgstr "يحتوي الصف %(row)s في الورقة %(sheet)s على معادلة. الصق القيم فقط."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Sheet %s has more than 10,000 rows."
+msgstr "تحتوي الورقة %s على أكثر من 10,000 صف."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Start date"
+msgstr "تاريخ البدء"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "The company has no warehouse."
+msgstr "لا يوجد مستودع للشركة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "The expanded workbook is too large."
+msgstr "الملف بعد فك ضغطه كبير جدًا."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "The file is not a readable XLSX workbook."
+msgstr "الملف ليس ملف XLSX قابلًا للقراءة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "The parent code must be listed above this row in the same project."
+msgstr "يجب أن يُدرج رمز الأب فوق هذا الصف في المشروع نفسه."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "The product must exist and be a stocked material."
+msgstr "يجب أن يكون المنتج موجودًا ومادة مخزنية."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"The project's contract is already active; change its BOQ with a BOQ "
+"revision."
+msgstr "عقد المشروع مفعّل بالفعل؛ عدّل جدول كمياته بمراجعة جدول الكميات."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "The workbook has no rows to import."
+msgstr "لا يحتوي الملف على صفوف للاستيراد."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "This WBS is released; change its budget with a budget revision."
+msgstr "هذا البند في هيكل تجزئة العمل معتمد؛ عدّل موازنته بمراجعة موازنة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Type must be client, supplier or subcontractor."
+msgstr "يجب أن يكون النوع client أو supplier أو subcontractor."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Type must be material or service."
+msgstr "يجب أن يكون النوع material أو service."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Unit \"%s\" must match one existing unit."
+msgstr "يجب أن تطابق الوحدة \"%s\" وحدة واحدة موجودة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Unknown WBS code for this project."
+msgstr "رمز هيكل تجزئة العمل غير معروف لهذا المشروع."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Unknown client code."
+msgstr "رمز العميل غير معروف."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Unknown cost code."
+msgstr "رمز التكلفة غير معروف."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Unknown manager login."
+msgstr "دخول المدير غير معروف."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Unknown or unavailable designation code."
+msgstr "رمز المسمى الوظيفي غير معروف أو غير متاح."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Unknown user login."
+msgstr "دخول المستخدم غير معروف."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Upload the filled workbook first."
+msgstr "ارفع الملف المعبأ أولًا."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Upload the filled workbook, press Preview, check the result, tick \"I "
+"reviewed the preview\" and press Import."
+msgstr ""
+"ارفع الملف المعبأ، واضغط معاينة، وتحقق من النتيجة، وحدد \"راجعت المعاينة\" "
+"ثم اضغط استيراد."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Use the XLSX workbook, no larger than 20 MiB."
+msgstr "استخدم ملف XLSX لا يزيد على 20 ميغابايت."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Use the codes as keys: importing the same code again updates the record "
+"instead of creating a duplicate."
+msgstr ""
+"استخدم الرموز مفاتيح: استيراد الرمز نفسه مرة أخرى يحدّث السجل بدلًا من إنشاء"
+" نسخة مكررة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"WBS & budgets: a released WBS keeps its budget; change it later with a "
+"budget revision. Release = yes releases a draft WBS."
+msgstr ""
+"هيكل تجزئة العمل والموازنات: يحتفظ البند المعتمد بموازنته؛ عدّلها لاحقًا "
+"بمراجعة موازنة. Release = yes يعتمد البند المسودة."
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__all
+msgid "Complete setup workbook"
+msgstr "ملف التأسيس الكامل"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__contract_boq
+msgid "Contract BOQ"
+msgstr "جدول كميات العقد"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__cost_codes
+msgid "Cost codes"
+msgstr "رموز التكلفة"
+
+#. module: jakh_migration
+#: model:ir.model,name:jakh_migration.model_jakh_data_import_job
+msgid "Data import job"
+msgstr "عملية استيراد البيانات"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__employees
+msgid "Employees"
+msgstr "الموظفون"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_import_job__engine
+msgid "Engine"
+msgstr "طريقة الاستيراد"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__equipment
+msgid "Equipment"
+msgstr "المعدات"
+
+#. module: jakh_migration
+#: model:ir.model,name:jakh_migration.model_jakh_data_centre
+msgid "Implementation and Data Centre"
+msgstr "مركز التهيئة والبيانات"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Initial setup"
+msgstr "التأسيس الأولي"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Initial setup requires the construction director role."
+msgstr "يتطلب التأسيس الأولي دور مدير الإنشاءات."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__engine__setup
+msgid "Initial setup workbook"
+msgstr "ملف التأسيس الأولي"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__issues
+msgid "Issues"
+msgstr "الملاحظات"
+
+#. module: jakh_migration
+#: model:ir.module.module,shortdesc:base.module_jakh_migration
+msgid "JAKH Data Import and Implementation Workbook"
+msgstr "JAKH لاستيراد البيانات وملف التأسيس"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Keep the implementation module while setup import history exists."
+msgstr "احتفظ بوحدة التهيئة ما دام سجل استيراد التأسيس موجوداً."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid ""
+"Open the existing reviewed importer. Its mapping, source review and approval"
+" steps remain required."
+msgstr ""
+"افتح أداة الاستيراد الحالية. تبقى مطابقة الحقول ومراجعة المصدر وخطوات "
+"الاعتماد مطلوبة."
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__opening_stock
+msgid "Opening stock"
+msgstr "المخزون الافتتاحي"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "P6 / Jisr source mappings"
+msgstr "ربط مصادر P6 / جسر"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__partners
+msgid "Partners"
+msgstr "الشركاء"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__products
+msgid "Products"
+msgstr "المنتجات"
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__projects
+msgid "Projects"
+msgstr "المشاريع"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Reviewed BOQ intake"
+msgstr "استيراد جدول الكميات المراجع"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Reviewed CRM migration"
+msgstr "نقل بيانات CRM بعد المراجعة"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Schedule import: P6 / MS Project"
+msgstr "استيراد البرنامج: P6 / MS Project"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_import_job__setup_sheet
+msgid "Setup dataset"
+msgstr "بيانات التأسيس"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Sheet %s is not included in the selected setup dataset."
+msgstr "الورقة %s غير مشمولة في مجموعة بيانات التأسيس المختارة."
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "Specialist imports"
+msgstr "الاستيراد المتخصص"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid ""
+"Use stable codes and exact project names. Review matches before importing."
+msgstr ""
+"استخدم رموزاً ثابتة وأسماء مشاريع مطابقة تماماً. راجع المطابقات قبل "
+"الاستيراد."
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__users
+msgid "Users"
+msgstr "المستخدمون"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid ""
+"Users, partners, products, projects, budgets, people, equipment and counted "
+"opening stock. Choose one dataset or the complete setup workbook."
+msgstr ""
+"المستخدمون والشركاء والمنتجات والمشاريع والموازنات والموظفون والمعدات وكميات"
+" جرد المخزون الافتتاحي. اختر مجموعة بيانات واحدة أو ملف التأسيس الكامل."
+
+#. module: jakh_migration
+#: model:ir.model.fields.selection,name:jakh_migration.selection__jakh_data_import_job__setup_sheet__wbs
+msgid "WBS & budgets"
+msgstr "هيكل تجزئة العمل والموازنات"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "boq"
+msgstr "جدول الكميات"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "mapping"
+msgstr "مطابقة المصدر"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/data_centre.py:0
+msgid "schedule"
+msgstr "البرنامج"
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_data_import_job__engine
+msgid "Import method"
+msgstr "طريقة الاستيراد"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid ""
+"Your role cannot export existing records. Download a blank template instead."
+msgstr "لا يسمح دورك بتصدير السجلات الحالية. نزّل قالباً فارغاً بدلاً من ذلك."

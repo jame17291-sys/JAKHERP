@@ -93,7 +93,7 @@ class PurchaseRequest(models.Model):
     line_ids = fields.One2many('jakh.purchase.request.line', 'request_id')
     cost_ids = fields.One2many('jakh.purchase.request.cost', 'request_id', groups=FINANCIAL)
     attachment_ids = fields.Many2many('ir.attachment', 'jakh_request_attachment_rel', 'request_id', 'attachment_id', check_company=True)
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('released', 'PO created'), ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('released', 'PO created'), ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     reserved_amount = fields.Monetary(readonly=True, groups=FINANCIAL)

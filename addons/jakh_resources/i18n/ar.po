@@ -1336,6 +1336,8 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__state
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -2946,6 +2948,7 @@ msgstr "آليات استؤجرت بينما كانت وحدات مماثلة م
 
 #. module: jakh_resources
 #: model:jakh.report.catalogue,audience:jakh_resources.report_q10
+#: model:jakh.report.catalogue,audience:jakh_resources.report_d3
 msgid "Director, plant team"
 msgstr "مدير الإنشاءات، فريق الآليات والمعدات"
 
@@ -10062,7 +10065,6 @@ msgstr "الساعات المسجلة"
 #: model:spreadsheet.dashboard,name:jakh_resources.dashboard_d3
 #: model:ir.actions.client,name:jakh_resources.action_dashboard_d3
 #: model:jakh.report.catalogue,name:jakh_resources.report_d3
-#: model:jakh.report.catalogue,audience:jakh_resources.report_d3
 #: model:ir.ui.menu,name:jakh_resources.menu_dashboard_d3
 msgid "Plant & equipment"
 msgstr "الآليات والمعدات"
@@ -10076,7 +10078,6 @@ msgstr "ساعات العمل"
 #. module: jakh_resources
 #. odoo-javascript
 #: code:addons/jakh_resources/data/dashboards/D3.osheet.json:0
-#: model:jakh.report.catalogue,purpose:jakh_resources.report_d3
 msgid "Your permitted records only"
 msgstr "السجلات المصرح لك بها فقط"
 
@@ -10692,12 +10693,6 @@ msgstr "دورة التدريب والتعريف"
 #: model:ir.model,name:jakh_resources.model_jakh_training_assignment
 msgid "Employee training and induction"
 msgstr "تدريب الموظف وتعريفه"
-
-#. module: jakh_resources
-#: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__state
-#: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__state
-msgid "State"
-msgstr "الحالة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__assignment_ids
@@ -14062,3 +14057,8 @@ msgstr "إعادة إرسال الدعوة"
 #: code:addons/hr/static/src/components/employee_user_status/employee_user_status.js:0
 msgid "Reset Password"
 msgstr "إعادة تعيين كلمة المرور"
+
+#. module: jakh_resources
+#: model:jakh.report.catalogue,purpose:jakh_resources.report_d3
+msgid "See recorded machine hours and where time is being used."
+msgstr "اطّلع على ساعات الآليات المسجلة وكيفية استخدام الوقت."

@@ -137,7 +137,7 @@ class ContractBOQRevision(models.Model):
     reason = fields.Text(required=True, tracking=True)
     line_ids = fields.One2many('jakh.contract.boq.revision.line', 'revision_id')
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')],
-                            readonly=True, required=True, default='draft', tracking=True)
+                            readonly=True, required=True, default='draft', tracking=True, string='Status')
     basis_revision = fields.Integer(readonly=True, copy=False)
     approved_number = fields.Integer(readonly=True, copy=False)
     approved_by = fields.Many2one('res.users', readonly=True, copy=False)

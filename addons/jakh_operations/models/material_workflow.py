@@ -95,7 +95,7 @@ class MaterialRequest(models.Model):
     request_id = fields.Many2one('jakh.purchase.request', readonly=True, copy=False, check_company=True)
     picking_ids = fields.One2many('stock.picking', 'jakh_material_request_id', readonly=True)
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'),
-        ('done', 'Fully issued'), ('cancelled', 'Cancelled')], readonly=True, required=True, default='draft', tracking=True)
+        ('done', 'Fully issued'), ('cancelled', 'Cancelled')], readonly=True, required=True, default='draft', tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     reason = fields.Text(required=True)
     _jakh_audit_fields = ('name', 'quantity', 'required_date', 'reason', 'issue_quantity')
@@ -547,7 +547,7 @@ class MaterialReturn(models.Model):
         'material_return_id', 'attachment_id', check_company=True, string='Return evidence')
     picking_ids = fields.One2many('stock.picking', 'jakh_material_return_id', readonly=True)
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'),
-                              ('done', 'Returned'), ('rejected', 'Rejected')], default='draft', readonly=True, required=True, tracking=True)
+                              ('done', 'Returned'), ('rejected', 'Rejected')], default='draft', readonly=True, required=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     # Salvage credit (plan M4, decision 9): the share of the issue cost the project is credited with, as assessed and

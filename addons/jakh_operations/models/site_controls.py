@@ -47,7 +47,7 @@ class BankGuarantee(models.Model):
     responsible_id = fields.Many2one('res.users', string='Responsible', required=True, default=lambda self: self.env.user, tracking=True)
     notes = fields.Text()
     state = fields.Selection([('draft', 'Draft'), ('active', 'Active'), ('released', 'Released'), ('claimed', 'Called by beneficiary'),
-                              ('expired', 'Expired'), ('cancelled', 'Cancelled')], required=True, default='draft', readonly=True, tracking=True)
+                              ('expired', 'Expired'), ('cancelled', 'Cancelled')], required=True, default='draft', readonly=True, tracking=True, string='Status')
     expiry_reminded = fields.Boolean(readonly=True, copy=False)
     days_to_expiry = fields.Integer(compute='_compute_days_to_expiry')
     _server_fields = {'state', 'released_date', 'expiry_reminded'}
@@ -191,7 +191,7 @@ class SiteDiary(models.Model):
     hse_notes = fields.Text(string='Safety observations')
     photo_ids = fields.Many2many('ir.attachment', 'jakh_site_diary_photo_rel', 'diary_id', 'attachment_id', string='Photos')
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved')],
-                             required=True, default='draft', readonly=True, tracking=True)
+                             required=True, default='draft', readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True, copy=False)
     approved_at = fields.Datetime(readonly=True, copy=False)
     _server_fields = {'state', 'approved_by', 'approved_at'}

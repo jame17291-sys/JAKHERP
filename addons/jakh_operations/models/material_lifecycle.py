@@ -78,7 +78,7 @@ class MaterialPlan(models.Model):
     replaces_id = fields.Many2one('jakh.material.plan', string='Replaces approved plan', check_company=True, ondelete='restrict', copy=False)
     revision_reason = fields.Text(string='Revision reason')
     state = fields.Selection([('draft', 'Draft'), ('review', 'Waiting for approval'), ('approved', 'Approved'),
-                              ('superseded', 'Replaced')], default='draft', required=True, readonly=True, copy=False, tracking=True)
+                              ('superseded', 'Replaced')], default='draft', required=True, readonly=True, copy=False, tracking=True, string='Status')
     submitted_by = fields.Many2one('res.users', readonly=True, copy=False)
     submitted_at = fields.Datetime(readonly=True, copy=False)
     approved_by = fields.Many2one('res.users', readonly=True, copy=False)
@@ -307,7 +307,7 @@ class MaterialBatchRelease(models.Model):
     inspection_id = fields.Many2one('jakh.assurance.case', required=True, check_company=True, ondelete='restrict')
     manufacturer_batch = fields.Char(string='Manufacturer batch / certificate reference', required=True)
     state = fields.Selection([('draft', 'Quarantine / awaiting inspection'), ('released', 'Released for use')],
-                             default='draft', required=True, readonly=True, copy=False, tracking=True)
+                             default='draft', required=True, readonly=True, copy=False, tracking=True, string='Status')
     released_by = fields.Many2one('res.users', readonly=True, copy=False)
     released_at = fields.Datetime(readonly=True, copy=False)
     _unique_receipt = models.Constraint('UNIQUE(receipt_line_id)', 'A receipt movement has one material inspection release.')
@@ -389,7 +389,7 @@ class MaterialInstallation(models.Model):
                                     ('scrap', 'Scrapped')], string='Removed item disposition')
     disposition_line_id = fields.Many2one('stock.move.line', string='Completed return / scrap movement', check_company=True, ondelete='restrict')
     state = fields.Selection([('draft', 'Ready to install'), ('installed', 'Awaiting inspection'), ('accepted', 'Accepted'),
-                              ('rejected', 'Rejected / action required'), ('removed', 'Removed')], default='draft', required=True, readonly=True, copy=False, tracking=True)
+                              ('rejected', 'Rejected / action required'), ('removed', 'Removed')], default='draft', required=True, readonly=True, copy=False, tracking=True, string='Status')
     installed_by = fields.Many2one('res.users', readonly=True, copy=False)
     installed_at = fields.Datetime(readonly=True, copy=False)
     decided_by = fields.Many2one('res.users', readonly=True, copy=False)

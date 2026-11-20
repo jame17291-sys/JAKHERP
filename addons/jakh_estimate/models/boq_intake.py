@@ -138,7 +138,7 @@ class BoqImportBatch(models.Model):
     currency_id = fields.Many2one(related='estimate_id.currency_id', groups=FINANCIAL)
     file_ids = fields.One2many('jakh.boq.import.file', 'batch_id', copy=False)
     row_ids = fields.One2many('jakh.boq.import.row', 'batch_id', readonly=True, copy=False)
-    state = fields.Selection([('draft', 'Draft mapping'), ('preview', 'Previewed'), ('reviewed', 'Reviewed'), ('committed', 'Committed')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft mapping'), ('preview', 'Previewed'), ('reviewed', 'Reviewed'), ('committed', 'Committed')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     preview_json = fields.Json(readonly=True, groups=FINANCIAL)
     preview_text = fields.Text(compute='_compute_preview_display', groups=FINANCIAL)
     error_count = fields.Integer(readonly=True)

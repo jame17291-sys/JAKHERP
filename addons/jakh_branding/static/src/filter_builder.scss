@@ -1,0 +1,138 @@
+// Custom filter window (R45, 18 November 2026).
+.jakh_filter_builder {
+    .jakh_fb_intro {
+        margin: 0 0 14px;
+        color: #4f666d;
+    }
+
+    .jakh_fb_rules .o_tree_editor > .o_tree_editor_node {
+        gap: 8px !important;
+    }
+
+    // Each rule is a card row; nested groups are indented with a teal rule line so the nesting reads at a glance.
+    .o_tree_editor_condition {
+        padding: 8px 10px;
+        background: #fbfcfc;
+        border: 1px solid #e1e9eb;
+        border-radius: 10px;
+    }
+
+    .o_tree_editor_node .o_tree_editor_node .o_tree_editor_node {
+        margin-inline-start: 6px;
+        padding-inline-start: 12px !important;
+        border-inline-start: 3px solid #b9d8cc;
+    }
+
+    .o_tree_editor_connector {
+        font-weight: 500;
+
+        .o_tree_editor_connector_value .btn {
+            padding: 0 6px !important;
+            background: #e6f2eb;
+            border-radius: 6px;
+            opacity: 1 !important;
+        }
+    }
+
+    .jakh_fb_connector_hint {
+        margin: -2px 0 4px;
+        color: #66808a;
+        font-size: 12.5px;
+    }
+
+    .jakh_fb_add_rule {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-weight: 600;
+    }
+
+    .o_tree_editor_node_control_panel .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .jakh_fb_control_label {
+        font-size: 12.5px;
+        font-weight: 600;
+    }
+
+    .jakh_fb_archived {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 2px;
+        margin-inline-start: auto;
+        text-align: end;
+    }
+
+    .jakh_fb_archived_hint {
+        max-width: 300px;
+        color: #66808a;
+        font-size: 12px;
+    }
+
+    .jakh_fb_status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        padding: 10px 12px;
+        color: #1d6b5b;
+        font-weight: 600;
+        background: #f2f8f5;
+        border: 1px solid #d3e7dd;
+        border-radius: 10px;
+
+        &.is-pending {
+            color: #4f666d;
+            font-weight: 500;
+            background: #f6f8f8;
+            border-color: #e1e9eb;
+        }
+
+        &.is-warning {
+            color: #8a5a00;
+            background: #fff8e8;
+            border-color: #f0dcae;
+        }
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    .jakh_fb_problems {
+        margin: 10px 0 0;
+    }
+
+    @media (max-width: 575.98px) {
+        .o_tree_editor_row {
+            flex-wrap: wrap;
+        }
+
+        .o_tree_editor_condition {
+            flex-direction: column;
+            align-items: stretch !important;
+            gap: 6px !important;
+
+            > .o_tree_editor_editor {
+                width: 100%;
+                max-width: 100%;
+                padding: 0 !important;
+                flex: none;
+            }
+        }
+
+        .jakh_fb_archived {
+            align-items: flex-start;
+            margin-inline-start: 0;
+            text-align: start;
+        }
+
+        .modal-footer .btn {
+            flex: 1 1 auto;
+        }
+    }
+}

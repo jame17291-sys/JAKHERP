@@ -838,13 +838,9 @@ msgid "Standard Edition"
 msgstr "إصدار المعيار"
 
 #. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_case_search
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__state
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document_revision__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_assurance
-#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_case_search
 msgid "Status"
 msgstr "الحالة"
 

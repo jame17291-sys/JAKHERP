@@ -186,7 +186,7 @@ class SubcontractApplication(models.Model):
                                       'attachment_id', string='Supporting documents', readonly=True)
     submitted_by = fields.Many2one('res.users', readonly=True)
     state = fields.Selection([('submitted', 'Submitted'), ('accepted', 'Accepted'), ('rejected', 'Rejected')],
-                             default='submitted', required=True, readonly=True, tracking=True)
+                             default='submitted', required=True, readonly=True, tracking=True, string='Status')
     service_entry_ids = fields.Many2many('jakh.subcontract.service.entry', string='Service entries', readonly=True)
     review_note = fields.Text(string='Review note')
 

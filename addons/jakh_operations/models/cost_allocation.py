@@ -40,7 +40,7 @@ class CostAllocation(models.Model):
     line_ids = fields.One2many('jakh.cost.allocation.line', 'allocation_id', string='Projects', copy=True)
     allocated = fields.Monetary(compute='_compute_allocated', groups=FINANCIAL)
     state = fields.Selection([('draft', 'Draft'), ('posted', 'Posted'), ('reversed', 'Reversed')], default='draft', required=True,
-                             readonly=True, tracking=True)
+                             readonly=True, tracking=True, string='Status')
     move_id = fields.Many2one('account.move', string='Journal entry', readonly=True, copy=False, check_company=True, groups=FINANCIAL)
     reversal_move_id = fields.Many2one('account.move', string='Reversal entry', readonly=True, copy=False, check_company=True, groups=FINANCIAL)
 
@@ -223,7 +223,7 @@ class CostAllocationLine(models.Model):
     allocation_id = fields.Many2one('jakh.cost.allocation', required=True, ondelete='cascade', index=True)
     company_id = fields.Many2one(related='allocation_id.company_id', store=True)
     currency_id = fields.Many2one(related='allocation_id.currency_id')
-    state = fields.Selection(related='allocation_id.state')
+    state = fields.Selection(related='allocation_id.state', string='Status')
     project_id = fields.Many2one('project.project', required=True, index=True)
     wbs_id = fields.Many2one('jakh.wbs', string='Charged to WBS line', required=True, domain="[('project_id', '=', project_id), ('state', '=', 'released')]")
     basis_value = fields.Float(string='Basis', readonly=True, digits=(16, 2), help='Direct cost or labour hours of the project in the period.')

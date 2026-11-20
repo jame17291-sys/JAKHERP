@@ -280,7 +280,7 @@ class AccessSetup(models.TransientModel):
     reason = fields.Text(string='Reason for access change')
     preview = fields.Text(string='Effective access review', readonly=True)
     review_token = fields.Char(readonly=True)
-    state = fields.Selection([('draft', 'Draft'), ('review', 'Review'), ('done', 'Applied')], default='draft', readonly=True, required=True)
+    state = fields.Selection([('draft', 'Draft'), ('review', 'Review'), ('done', 'Applied')], default='draft', readonly=True, required=True, string='Status')
 
     def _target_defaults(self, target):
         return {'name': target.name, 'login': target.login, 'email': target.email,

@@ -71,7 +71,7 @@ class JakhEstimate(models.Model):
     partner_id = fields.Many2one('res.partner', string='Customer', check_company=True, required=True, tracking=True)
     estimator_id = fields.Many2one('res.users', default=lambda self: self.env.user, required=True, help='The estimator responsible for this study.')
     project_manager_id = fields.Many2one('res.users', domain=[('share', '=', False)])
-    state = fields.Selection([('draft', 'Draft'), ('review', 'In review'), ('approved', 'Approved'), ('handed_over', 'Handed over'), ('cancel', 'Cancelled')], default='draft', required=True, readonly=True, copy=False, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('review', 'In review'), ('approved', 'Approved'), ('handed_over', 'Handed over'), ('cancel', 'Cancelled')], default='draft', required=True, readonly=True, copy=False, tracking=True, string='Status')
     unit_count = fields.Integer(string='Repeated buildings', default=1, required=True, tracking=True, help="How many identical buildings this study prices. Each line's quantity per building is multiplied by this number, except for buildings with their own quantity override.")
     header_markup_percent = fields.Float(string='Header markup (%)', default=0, digits=(16, 6), min_display_digits=2, groups=FINANCIAL, tracking=True, help="A markup applied to every line's selling rate, after overhead, profit and the line's own markup.")
     # Preliminaries (1 November 2026, plan M1): an indirect cost pool spread over the lines' budgets and rates,

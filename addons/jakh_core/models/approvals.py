@@ -515,7 +515,7 @@ class ApprovalRequest(models.Model):
     step_id = fields.Many2one('jakh.approval.step', string='Current step', ondelete='restrict')
     step_deadline = fields.Date()
     state = fields.Selection([('pending', 'Waiting'), ('approved', 'Approved'), ('rejected', 'Rejected'),
-                              ('returned', 'Returned for revision'), ('cancelled', 'Cancelled')], default='pending', required=True, index=True)
+                              ('returned', 'Returned for revision'), ('cancelled', 'Cancelled')], default='pending', required=True, index=True, string='Status')
     submitted_by_id = fields.Many2one('res.users', required=True)
     submitted_at = fields.Datetime(required=True, default=fields.Datetime.now)
     decision_ids = fields.One2many('jakh.approval.decision', 'request_id')

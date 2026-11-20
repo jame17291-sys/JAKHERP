@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Search panel (R45). The native component, search model and sub-templates stay; only the panel's body changes. -->
+    <t t-name="jakh_branding.SearchBarMenu" t-inherit="web.SearchBarMenu" t-inherit-mode="extension">
+        <xpath expr="//SearchBarDropdown" position="attributes">
+            <attribute name="menuClass">'o_search_bar_menu jakh_search_menu p-0 mt-2'</attribute>
+        </xpath>
+        <xpath expr="//t[@t-set-slot='content']" position="replace">
+            <t t-set-slot="content">
+                <div class="jakh_sm_sheet_header">
+                    <strong>Search options</strong>
+                    <button type="button" class="btn btn-primary btn-sm jakh_sm_done" t-on-click="() => this.jakhClose()">Show results</button>
+                </div>
+                <div class="jakh_sm_top">
+                    <JakhSearchMenuFind value="this.jakh.query" onInput.bind="this.jakhSetQuery" onOpened.bind="this.jakhOnOpened"/>
+                    <t t-set="facets" t-value="this.jakhFacets"/>
+                    <div class="jakh_sm_active" t-if="facets.length" role="group" aria-label="Active filters">
+                        <span class="jakh_sm_active_label">Active</span>
+                        <span t-foreach="facets" t-as="entry" t-key="entry.key" class="jakh_sm_chip is-active" t-att-class="'is-' + entry.kind">
+                            <i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/>
+                            <span class="jakh_sm_chip_text" t-out="entry.label" t-att-title="entry.label"/>
+                            <button type="button" class="jakh_sm_chip_remove o-navigable" tabindex="0" aria-label="Remove this filter"
+                                title="Remove this filter" t-on-click.stop="() => this.jakhRemoveFacet(entry.facet)">
+                                <i class="oi" data-icon="close" aria-hidden="true"/>
+                            </button>
+                        </span>
+                        <button type="button" class="btn btn-link btn-sm jakh_sm_clear o-navigable" t-on-click.stop="() => this.jakhClearAll()">Clear all</button>
+                    </div>
+                </div>
+
+                <div class="jakh_sm_columns">
+                    <!-- Filters -->
+                    <section t-if="this.env.searchModel.searchMenuTypes.has('filter')" class="o_dropdown_container o_filter_menu jakh_sm_section" aria-labelledby="jakh-sm-filters">
+                        <header class="jakh_sm_head">
+                            <i class="oi oi-filled" t-att-data-icon="this.facet_icons.filter" aria-hidden="true"/>
+                            <div>
+                                <h5 id="jakh-sm-filters" class="o_dropdown_title">Filters</h5>
+                                <p>Tick what to show. In one group any tick counts; across groups all must match.</p>
+                            </div>
+                        </header>
+                        <t t-set="quickDates" t-value="this.jakhQuickDates"/>
+                        <div t-if="quickDates.length and !this.jakh.query" class="jakh_sm_quick_dates" role="group" aria-label="Quick dates">
+                            <div class="jakh_sm_quick_head">
+                                <span class="jakh_sm_heading">Quick dates</span>
+                                <t t-set="dateChoices" t-value="this.jakhDateChoices"/>
+                                <label t-if="dateChoices.length > 1" class="jakh_sm_date_field">
+                                    <span>by</span>
+                                    <select class="form-select form-select-sm" t-on-change="(ev) => this.jakhChooseDate(ev.target.value)" aria-label="Date used by the quick dates">
+                                        <option t-foreach="dateChoices" t-as="choice" t-key="choice.key" t-att-value="choice.key"
+                                            t-att-selected="choice.key === this.jakhDateChoice.key" t-out="choice.label"/>
+                                    </select>
+                                </label>
+                                <span t-else="" class="jakh_sm_date_field_name">by <t t-out="this.jakhDateChoice.label"/></span>
+                            </div>
+                            <div class="jakh_sm_chips">
+                                <button t-foreach="quickDates" t-as="chip" t-key="chip.period" type="button"
+                                    class="jakh_sm_chip jakh_sm_quick o-navigable" t-att-class="{ 'is-active': chip.active }"
+                                    t-att-aria-pressed="chip.active ? 'true' : 'false'" t-on-click.stop="() => this.jakhToggleQuickDate(chip.period)">
+                                    <t t-out="chip.label"/>
+                                </button>
+                            </div>
+                        </div>
+                        <t t-foreach="this.jakhFilterSections" t-as="section" t-key="section.key">
+                            <div class="jakh_sm_group" t-att-data-heading="section.key">
+                                <span class="jakh_sm_heading" t-out="section.label"/>
+                                <t t-foreach="section.groups" t-as="group" t-key="group_index">
+                                    <div t-if="!group_first" class="dropdown-divider jakh_sm_or_divider" role="separator"/>
+                                    <t t-foreach="group" t-as="item" t-key="item.id">
+                                        <t t-set="relativeItem" t-value="item.relativeItem"/>
+                                        <t t-if="item.options">
+                                            <AccordionItem class="'text-truncate'" description="item.description" selected="item.isActive"
+                                                open="this.hasActiveOption(item, relativeItem) or !!this.jakh.query"
+                                                onWillToggle="() => this.onToggle({ itemId: item.id, optionsParams: item.optionsParams })">
+                                                <t t-if="relativeItem" t-call="web.SearchBarMenu.RelativeFilterOptions"/>
+                                                <t t-call="web.SearchBarMenu.FilterOptions"/>
+                                                <DropdownItem t-if="item.optionsParams.limit and item.optionsParams.count > item.optionsParams.limit" class="'o_item_option'" closingMode="'none'" onSelected.bind="() => this.onLoadMoreOptions({ itemId: item.id })">More...</DropdownItem>
+                                                <div class="dropdown-divider" role="separator"/>
+                                                <DropdownItem t-if="item.type === 'dateFilter'" class="'o_menu_item o_add_custom_filter'" onSelected="() => this.onAddCustomDateFilterClick(item)">Custom Date...</DropdownItem>
+                                            </AccordionItem>
+                                        </t>
+                                        <CheckboxItem t-else="" class="{ 'o_menu_item text-truncate': true, selected: item.isActive }"
+                                            checked="item.isActive" closingMode="'none'" t-out="item.description"
+                                            attrs="{ title: item.description.length > 28 ? item.description : '' }"
+                                            onSelected="() => this.onFilterSelected({ itemId: item.id })"/>
+                                    </t>
+                                </t>
+                            </div>
+                        </t>
+                        <p t-if="this.jakh.query and !this.jakhFilterSections.length" class="jakh_sm_empty">No filter matches these words.</p>
+                        <DropdownItem class="'o_menu_item o_add_custom_filter jakh_sm_action'" onSelected.bind="this.onAddCustomFilterClick">
+                            <i class="oi" data-icon="tune" aria-hidden="true"/> <span>Build a custom filter…</span>
+                        </DropdownItem>
+                    </section>
+
+                    <!-- Group by -->
+                    <section t-if="this.env.searchModel.searchMenuTypes.has('groupBy')" class="o_dropdown_container o_group_by_menu jakh_sm_section" aria-labelledby="jakh-sm-groupby">
+                        <header class="jakh_sm_head">
+                            <i class="oi oi-filled" t-att-data-icon="this.facet_icons.groupBy" aria-hidden="true"/>
+                            <div>
+                                <h5 id="jakh-sm-groupby" class="o_dropdown_title">Group by</h5>
+                                <p>Gather the rows into groups with totals. Pick more than one to make sub-groups, in the order shown.</p>
+                            </div>
+                        </header>
+                        <t t-set="suggested" t-value="this.jakhGroupBySuggested"/>
+                        <div t-if="suggested.length" class="jakh_sm_group">
+                            <span class="jakh_sm_heading">Suggested</span>
+                            <t t-foreach="suggested" t-as="entry" t-key="entry.item.id">
+                                <t t-set="item" t-value="entry.item"/>
+                                <t t-if="item.fieldType === 'properties'">
+                                    <PropertiesGroupByItem item="item" onGroup.bind="this.onGroupBySelected"/>
+                                </t>
+                                <div t-elif="item.options" class="jakh_sm_dategroup" t-att-class="{ 'is-active': item.isActive }">
+                                    <span class="jakh_sm_dategroup_name">
+                                        <span t-if="entry.position" class="jakh_sm_order" t-out="entry.position"/>
+                                        <t t-out="item.description"/>
+                                    </span>
+                                    <span class="jakh_sm_chips">
+                                        <button t-foreach="item.options" t-as="option" t-key="option.id" type="button"
+                                            class="jakh_sm_chip o-navigable o_item_option" t-att-class="{ 'is-active': option.isActive, selected: option.isActive }"
+                                            t-att-aria-pressed="option.isActive ? 'true' : 'false'"
+                                            t-on-click.stop="() => this.onGroupBySelected({ itemId: item.id, optionId: option.id })"
+                                            t-out="option.description"/>
+                                    </span>
+                                </div>
+                                <CheckboxItem t-else="" class="{ 'o_menu_item text-truncate': true, selected: item.isActive }"
+                                    checked="item.isActive" closingMode="'none'"
+                                    attrs="{ title: item.description.length > 28 ? item.description : '' }"
+                                    onSelected="() => this.onGroupBySelected({ itemId: item.id })">
+                                    <span t-if="entry.position" class="jakh_sm_order" t-out="entry.position"/>
+                                    <t t-out="item.description"/>
+                                </CheckboxItem>
+                            </t>
+                        </div>
+                        <t t-if="!this.hideCustomGroupBy and this.fields.length">
+                            <t t-set="others" t-value="this.jakhOtherFields"/>
+                            <div class="jakh_sm_group jakh_sm_other_fields">
+                                <span class="jakh_sm_heading">Any other field</span>
+                                <DropdownItem t-foreach="others.fields" t-as="field" t-key="field.name"
+                                    class="'o_menu_item o_add_custom_group_menu text-truncate'" closingMode="'none'"
+                                    onSelected="() => this.onAddCustomGroup(field.name)">
+                                    <t t-out="field.string"/>
+                                </DropdownItem>
+                                <DropdownItem t-if="others.more" class="'o_menu_item jakh_sm_action'" closingMode="'none'" onSelected.bind="this.jakhShowAllFields">
+                                    <t t-out="this.jakhMoreFieldsLabel(others.more)"/>
+                                </DropdownItem>
+                                <p t-if="this.jakh.query and !others.fields.length and !suggested.length" class="jakh_sm_empty">No field matches these words.</p>
+                            </div>
+                        </t>
+                    </section>
+
+                    <!-- Saved views (favorites) -->
+                    <section t-if="this.env.searchModel.searchMenuTypes.has('favorite')" class="o_dropdown_container o_favorite_menu jakh_sm_section" aria-labelledby="jakh-sm-saved">
+                        <header class="jakh_sm_head">
+                            <i class="oi oi-filled" t-att-data-icon="this.facet_icons.favorite" aria-hidden="true"/>
+                            <div>
+                                <h5 id="jakh-sm-saved" class="o_dropdown_title">Saved views</h5>
+                                <p>Keep these filters and groups under a name, for yourself or your team.</p>
+                            </div>
+                        </header>
+                        <DropdownItem class="'o_menu_item o_add_favorite jakh_sm_save'" onSelected.bind="this.jakhOpenSaveDialog">
+                            <i class="oi" data-icon="bookmark_add" aria-hidden="true"/> <span>Save current view…</span>
+                        </DropdownItem>
+                        <t t-set="saved" t-value="this.jakhSavedViews"/>
+                        <div t-if="saved.mine.length" class="jakh_sm_group">
+                            <span class="jakh_sm_heading">My views</span>
+                            <t t-foreach="saved.mine" t-as="entry" t-key="entry.item.id">
+                                <t t-call="jakh_branding.SearchMenuSavedView"/>
+                            </t>
+                        </div>
+                        <div t-if="saved.shared.length" class="jakh_sm_group">
+                            <span class="jakh_sm_heading">Shared with me</span>
+                            <t t-foreach="saved.shared" t-as="entry" t-key="entry.item.id">
+                                <t t-call="jakh_branding.SearchMenuSavedView"/>
+                            </t>
+                        </div>
+                        <p t-if="!saved.total and !this.jakh.query" class="jakh_sm_empty">No saved views yet. Choose filters and groups, then save them here to reopen them in one click.</p>
+                        <p t-if="!saved.mine.length and !saved.shared.length and this.jakh.query" class="jakh_sm_empty">No saved view matches these words.</p>
+                        <t t-set="registryItems" t-value="this.jakhRegistryItems"/>
+                        <div t-if="registryItems.length" class="jakh_sm_group">
+                            <t t-foreach="registryItems" t-as="registryItem" t-key="registryItem.key">
+                                <t t-component="registryItem.Component"/>
+                            </t>
+                        </div>
+                    </section>
+                    <t t-call-slot="default"/>
+                </div>
+            </t>
+        </xpath>
+    </t>
+
+    <t t-name="jakh_branding.SearchMenuSavedView">
+        <t t-set="item" t-value="entry.item"/>
+        <CheckboxItem class="{ 'o_menu_item o_favorite_item jakh_sm_saved_view': true, selected: item.isActive }"
+            checked="item.isActive" closingMode="'none'" onSelected="() => this.onFavoriteSelected(item.id)">
+            <span class="jakh_sm_saved_row">
+                <span class="jakh_sm_saved_name text-truncate" t-att-class="{ 'text-muted': item.isInvalid }" t-out="item.description"
+                    t-att-title="this.jakhSavedViewTitle(item)"/>
+                <span t-if="item.isDefault" class="jakh_sm_badge is-default">Default</span>
+                <span t-if="entry.sharing !== 'me'" class="jakh_sm_badge" t-out="this.jakhSharingLabel(entry)"/>
+                <button t-if="entry.sharing === 'me'" type="button" class="jakh_sm_icon_button"
+                    t-att-class="{ 'is-on': item.isDefault }"
+                    t-att-title="this.jakhDefaultLabel(item)" t-att-aria-label="this.jakhDefaultLabel(item)"
+                    t-on-click.stop="() => this.jakhToggleDefault(entry)">
+                    <i class="oi" t-att-class="{ 'oi-filled': item.isDefault }" data-icon="star" aria-hidden="true"/>
+                </button>
+                <button type="button" class="jakh_sm_icon_button" title="Rename, share or remove this view"
+                    aria-label="Rename, share or remove this view" t-on-click.stop="() => this.editFavorite(item.id)">
+                    <i class="oi" data-icon="edit" aria-hidden="true"/>
+                </button>
+            </span>
+        </CheckboxItem>
+    </t>
+
+    <t t-name="jakh_branding.SearchMenuFind">
+        <label class="jakh_sm_find">
+            <i class="oi" data-icon="search" aria-hidden="true"/>
+            <input type="search" class="o_input o-navigable" t-ref="this.input" t-att-value="this.props.value"
+                placeholder="Find a filter, a grouping or a saved view" aria-label="Find a filter, a grouping or a saved view"
+                autocomplete="off" t-on-input="(ev) => this.props.onInput(ev.target.value)" t-on-keydown="this.onKeydown"/>
+        </label>
+    </t>
+
+    <t t-name="jakh_branding.SaveViewDialog">
+        <Dialog title.translate="Save this view" size="'md'" contentClass="'jakh_save_view_dialog'">
+            <div class="jakh_sv_field">
+                <label for="jakh-sv-name" class="form-label">Name</label>
+                <input id="jakh-sv-name" type="text" class="form-control" t-ref="this.nameInput" t-att-value="this.state.name"
+                    t-on-input="(ev) => { this.state.name = ev.target.value; this.state.error = ''; }" t-on-keydown="this.onNameKeydown"
+                    placeholder="For example: Overdue this month"/>
+                <small class="form-text">It keeps the current filters, groups and sort order of this screen.</small>
+            </div>
+            <fieldset class="jakh_sv_field">
+                <legend class="form-label">Who can see it</legend>
+                <label class="jakh_sv_choice" t-att-class="{ 'is-selected': this.state.share === 'me' }">
+                    <input type="radio" name="jakh-sv-share" value="me" t-att-checked="this.state.share === 'me'" t-on-change="() => this.chooseShare('me')"/>
+                    <span><strong>Only me</strong><small>It appears only in your Saved views.</small></span>
+                </label>
+                <label class="jakh_sv_choice" t-att-class="{ 'is-selected': this.state.share === 'team' }">
+                    <input type="radio" name="jakh-sv-share" value="team" t-att-checked="this.state.share === 'team'" t-on-change="() => this.chooseShare('team')"/>
+                    <span><strong>My team</strong><small>It appears under “Shared with me” for the colleagues you choose.</small></span>
+                </label>
+                <div t-if="this.state.share === 'team'" class="jakh_sv_team">
+                    <p t-if="this.state.teamMessage" class="jakh_sv_hint" t-out="this.state.teamMessage"/>
+                    <p t-elif="this.state.teamIds.length" class="jakh_sv_hint">Your department, your manager and the people you lead are added. Remove or add anyone.</p>
+                    <MultiRecordSelector resModel="'res.users'" resIds="this.state.teamIds" domain="this.userDomain"
+                        update.bind="this.updateTeam" placeholder.translate="Add a colleague"/>
+                </div>
+                <label class="jakh_sv_choice" t-att-class="{ 'is-selected': this.state.share === 'everyone' }">
+                    <input type="radio" name="jakh-sv-share" value="everyone" t-att-checked="this.state.share === 'everyone'" t-on-change="() => this.chooseShare('everyone')"/>
+                    <span><strong>Everyone</strong><small>Every user of this screen can open it.</small></span>
+                </label>
+                <small class="form-text">Sharing a view shares the search only: each person still sees only the records they are allowed to see.</small>
+            </fieldset>
+            <div class="jakh_sv_field">
+                <div class="form-check form-switch">
+                    <input id="jakh-sv-default" class="form-check-input" type="checkbox" role="switch" t-att-checked="this.state.isDefault"
+                        t-att-disabled="this.state.share !== 'me'" t-on-change="(ev) => { this.state.isDefault = ev.target.checked; }"/>
+                    <label class="form-check-label" for="jakh-sv-default">Open this screen with this view</label>
+                </div>
+                <small class="form-text" t-if="this.state.share === 'me'">For you only. It replaces the view this screen opened with until now.</small>
+                <small class="form-text" t-else="">Only a view kept for yourself can open by default, so nobody else's screen changes.</small>
+            </div>
+            <div t-if="this.state.error" class="alert alert-warning mb-0 jakh_sv_error" role="alert" t-out="this.state.error"/>
+            <t t-set-slot="footer">
+                <button type="button" class="btn btn-primary" t-att-disabled="this.state.saving" t-on-click="() => this.save()">Save view</button>
+                <button type="button" class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+</templates>

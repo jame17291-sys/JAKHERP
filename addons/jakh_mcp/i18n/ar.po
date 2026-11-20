@@ -292,11 +292,6 @@ msgid "Returns to"
 msgstr "يعود إلى"
 
 #. module: jakh_mcp
-#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_mcp
 #. odoo-python
 #: code:addons/jakh_mcp/models/settings.py:0
 msgid "Subscription active until %(date)s (reported by JAKH CRM on %(reported)s)."
@@ -473,3 +468,9 @@ msgstr "اسمح له أيضًا بإعداد المسودات: سجلات جد�
 #: model_terms:ir.ui.view,arch_db:jakh_mcp.consent
 msgid "Allow access"
 msgstr "السماح بالوصول"
+
+
+#. module: jakh_mcp
+#: model:ir.model.fields,field_description:jakh_mcp.field_jakh_mcp_grant__state
+msgid "Status"
+msgstr "الحالة"

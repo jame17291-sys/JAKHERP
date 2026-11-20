@@ -90,8 +90,8 @@ CERTIFICATES = (
     ({'en_US': 'Lifting supervisor', 'ar_001': 'مشرف عمليات الرفع'}, 3),
 )
 SITE_DEPARTMENTS = ('Site', 'Plant', 'HSE')
-EARLIER_FIRMS = ('Dunebridge Construction (Demo)', 'Saltmarsh Engineering (Demo)', 'Coralline Building Works (Demo)',
-                 'Sandpiper Facilities (Demo)')
+# Fictional earlier employers, named like every other contact of the demonstration (R45: no "(Demo)" suffix).
+EARLIER_FIRMS = ('Dunebridge Construction', 'Saltmarsh Engineering', 'Coralline Building Works', 'Sandpiper Facilities')
 
 
 def view_as_accounts(env):

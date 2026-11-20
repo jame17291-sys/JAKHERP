@@ -42,7 +42,7 @@ class McpGrant(models.Model):
     access = fields.Selection([('read', 'Read only'), ('drafts', 'Read and prepare drafts')], string='Access',
                               required=True, readonly=True, default='read')
     state = fields.Selection([('pending', 'Waiting for the app'), ('active', 'Connected'), ('ended', 'Disconnected')],
-                             required=True, readonly=True, default='pending')
+                             required=True, readonly=True, default='pending', string='Status')
     connected_at = fields.Datetime(readonly=True)
     last_used_at = fields.Datetime(string='Last used', readonly=True)
     ended_at = fields.Datetime(string='Disconnected on', readonly=True)

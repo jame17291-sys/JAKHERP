@@ -32,7 +32,7 @@
         <button t-foreach="this.apps" t-as="entry" t-key="entry.app.id" type="button" class="jakh-home-app"
           t-att-data-menu-xmlid="entry.app.xmlid" t-on-click="() => this.openApp(entry)">
           <span class="jakh-home-icon"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/></span>
-          <span class="jakh-home-label" t-out="entry.app.name"/>
+          <span class="jakh-home-label"><t t-out="entry.app.name"/><small t-if="entry.lastScreen" class="jakh-home-continue">Continue: <t t-out="entry.lastScreen.name"/></small></span>
           <i class="oi jakh-home-card-arrow" data-icon="arrow_forward" aria-hidden="true"/>
         </button>
       </nav>
