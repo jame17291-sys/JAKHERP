@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 import p6_schedule_snapshot as snapshot
 
 BASE = 'https://planner.example.invalid/p6ws/restapi'
-TOKEN = 'synthetic-token-for-offline-test-only'
+TOKEN = 'synthetic-p6-token'
 PROJECT = {'ObjectId': 7, 'Id': 'QA-PROJECT', 'DataDate': '2026-11-20T08:00:00', 'LastUpdateDate': '2026-11-20T09:00:00'}
 WBS = {'ObjectId': 101, 'ProjectObjectId': 7, 'ParentObjectId': 7, 'Code': 'WBS-1', 'Name': 'Substructure'}
 FIRST = {'ObjectId': 1, 'ProjectObjectId': 7, 'WBSObjectId': 101, 'Id': 'A001', 'Name': 'Excavation & backfill',
