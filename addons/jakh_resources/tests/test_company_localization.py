@@ -33,7 +33,8 @@ class TestCompanyLocalization(TransactionCase):
 
     def test_assessments_follow_the_employer_and_company_permissions(self):
         values = {'establishment_reference': 'QA-EST-001', 'assessment_scope': 'QA construction',
-                  'authority_reference': 'QA-PORTAL-2026-11', 'reported_rate': 20, 'reported_target': '25%'}
+                  'authority_reference': 'QA-PORTAL-2026-11', 'rate_reported': True, 'reported_rate': 20,
+                  'reported_target': '25%'}
         Reports = self.env['jakh.workforce.localization']
         saudi = Reports.with_user(self.hr).with_company(self.saudi).create(values)
         uae = Reports.create({**values, 'company_id': self.uae.id})
@@ -45,6 +46,9 @@ class TestCompanyLocalization(TransactionCase):
             saudi.reported_rate = 110
 
     def test_saudi_contract_defaults_and_print_respect_employer(self):
+        defaults = self.env['hr.version'].with_company(self.saudi).default_get(
+            ['jakh_annual_leave_days', 'jakh_leave_plan_id', 'jakh_notice_days'])
+        self.assertEqual(defaults, {'jakh_annual_leave_days': 21, 'jakh_leave_plan_id': False, 'jakh_notice_days': 0})
         employee = self.env['hr.employee'].with_company(self.saudi).create(
             {'name': 'QA Saudi Employee', 'company_id': self.saudi.id})
         version = employee.version_id

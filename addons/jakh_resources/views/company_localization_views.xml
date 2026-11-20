@@ -30,7 +30,8 @@
         <field name="review_date"/>
         <field name="reported_band"/>
         <field name="reported_target"/>
-        <field name="reported_rate"/>
+        <field name="rate_reported" column_invisible="True"/>
+        <field name="reported_rate" invisible="not rate_reported"/>
       </list>
     </field>
   </record>
@@ -42,7 +43,7 @@
         <sheet>
           <group>
             <group>
-              <field name="company_id" domain="[('parent_id', '=', False), ('country_id.code', 'in', ('AE', 'SA'))]" options="{'no_create': True}"/>
+              <field name="company_id" domain="[('parent_id', '=', False), ('partner_id.country_id.code', 'in', ('AE', 'SA'))]" options="{'no_create': True}"/>
               <field name="programme"/>
               <field name="establishment_reference"/>
               <field name="assessment_scope"/>
@@ -52,7 +53,8 @@
               <field name="authority_reference"/>
               <field name="reported_band"/>
               <field name="reported_target"/>
-              <field name="reported_rate"/>
+              <field name="rate_reported"/>
+              <field name="reported_rate" invisible="not rate_reported"/>
             </group>
           </group>
           <field name="notes"/>

@@ -37,6 +37,10 @@ REPORT_ACTION = 'jakh_resources.report_employment_contract'
 CONTRACT_FORM = 'hr.hr_contract_template_form_view'
 PROBATION_MONTHS = 6
 NOTICE_DAYS = (30, 90)
+SAUDI_CONTRACT_DEFAULTS = {
+    'jakh_annual_leave_days': 21, 'jakh_probation_months': 0, 'jakh_notice_days': 0,
+    'jakh_leave_plan_id': False, 'jakh_end_of_service': False, 'jakh_visa_sponsor': False,
+}
 # Federal Decree-Law No. 33 of 2021, Article 7(1), and Cabinet Resolution No. 1 of 2022, Article 5(1).
 WORK_PATTERNS = [('full_time', 'Full-time'), ('part_time', 'Part-time'), ('temporary', 'Temporary work'),
                  ('flexible', 'Flexible work'), ('remote', 'Remote work'), ('job_sharing', 'Job sharing')]
@@ -113,19 +117,26 @@ class Version(models.Model):
                                         help='The working schedule against the law: at most 8 hours a day and 48 a week '
                                              '(Article 17), and at least one paid rest day a week (Article 21).')
 
+    def _jakh_contract_company(self, values):
+        employee = self.env['hr.employee'].browse(values.get('employee_id', self.env.context.get('default_employee_id')))
+        return employee.company_id or self.env['res.company'].browse(
+            values.get('company_id', self.env.context.get('default_company_id'))) or self.env.company
+
+    @api.model
+    def default_get(self, field_names):
+        values = super().default_get(field_names)
+        if self._jakh_contract_company(values).root_id.country_id.code == 'SA':
+            for name in set(field_names) & SAUDI_CONTRACT_DEFAULTS.keys():
+                if 'default_' + name not in self.env.context:
+                    values[name] = SAUDI_CONTRACT_DEFAULTS[name]
+        return values
+
     @api.model_create_multi
     def create(self, values_list):
         prepared = []
         for values in values_list:
-            employee = self.env['hr.employee'].browse(values.get('employee_id', self.env.context.get('default_employee_id')))
-            company = employee.company_id or self.env['res.company'].browse(
-                values.get('company_id', self.env.context.get('default_company_id'))) or self.env.company
-            if company.root_id.country_id.code == 'SA':
-                values = {
-                    'jakh_annual_leave_days': 21, 'jakh_probation_months': 0, 'jakh_notice_days': 0,
-                    'jakh_leave_plan_id': False, 'jakh_end_of_service': False, 'jakh_visa_sponsor': False,
-                    **values,
-                }
+            if self._jakh_contract_company(values).root_id.country_id.code == 'SA':
+                values = {**SAUDI_CONTRACT_DEFAULTS, **values}
             prepared.append(values)
         return super().create(prepared)
 

@@ -14062,3 +14062,169 @@ msgstr "إعادة تعيين كلمة المرور"
 #: model:jakh.report.catalogue,purpose:jakh_resources.report_d3
 msgid "See recorded machine hours and where time is being used."
 msgstr "اطّلع على ساعات الآليات المسجلة وكيفية استخدام الوقت."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/company_localization.py:44
+msgid "The fiscal country cannot change after local accounting or workforce assessments have been recorded."
+msgstr "لا يمكن تغيير البلد الضريبي بعد إعداد المحاسبة المحلية أو تسجيل تقييمات التوطين."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/company_localization.py:89
+msgid "Choose a UAE or Saudi legal entity for this assessment."
+msgstr "اختر كيانًا قانونيًا إماراتيًا أو سعوديًا لهذا التقييم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/company_localization.py:91
+msgid "The reported localization rate must be between 0 and 100 percent."
+msgstr "يجب أن تكون نسبة التوطين المبلّغ عنها بين 0 و100 في المئة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:161
+msgid "Enter the Qiwa contract reference before recording its documentation date."
+msgstr "أدخل مرجع العقد في قوى قبل تسجيل تاريخ توثيقه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:163
+msgid "Notice days cannot be negative."
+msgstr "لا يمكن أن يكون عدد أيام الإشعار سالبًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:166
+msgid "Choose a Saudi time-off plan for the Saudi company."
+msgstr "اختر خطة إجازات سعودية للشركة السعودية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_workforce_program
+msgid "Workforce programme"
+msgstr "برنامج توطين الوظائف"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__res_company__jakh_workforce_program__AE
+msgid "Emiratisation"
+msgstr "التوطين في الإمارات"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__res_company__jakh_workforce_program__SA
+msgid "Saudization (Nitaqat)"
+msgstr "السعودة (نطاقات)"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_workforce_localization model:ir.ui.menu,name:jakh_resources.menu_workforce_localization
+msgid "Workforce Localization"
+msgstr "توطين الوظائف"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_company_localization
+msgid "Localization"
+msgstr "الإعدادات المحلية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_company_localization
+msgid "Record MoHRE Emiratisation assessments per establishment. Review Nafis, pension registration and UAE Wage Protection separately for the employer."
+msgstr "سجّل تقييمات التوطين الصادرة عن وزارة الموارد البشرية والتوطين لكل منشأة. راجع متطلبات نافس والتسجيل في المعاشات ونظام حماية الأجور لصاحب العمل على حدة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_company_localization
+msgid "Record Nitaqat assessments per establishment and economic activity. Review Qiwa contract documentation, GOSI registration, Mudad Wage Protection and ZATCA onboarding for the employer."
+msgstr "سجّل تقييمات نطاقات لكل منشأة ونشاط اقتصادي. راجع توثيق العقود في قوى، والتسجيل في التأمينات الاجتماعية، وحماية الأجور في مُدد، والربط مع هيئة الزكاة والضريبة والجمارك لصاحب العمل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__establishment_reference
+msgid "Establishment Reference"
+msgstr "مرجع المنشأة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__assessment_scope
+msgid "Assessment Scope"
+msgstr "نطاق التقييم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__review_date
+msgid "Review Date"
+msgstr "تاريخ التقييم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__authority_reference
+msgid "Authority Reference"
+msgstr "مرجع الجهة المختصة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__reported_target
+msgid "Reported Target"
+msgstr "المستهدف المبلّغ عنه"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__reported_band
+msgid "Reported band or status"
+msgstr "النطاق أو الحالة المبلّغ عنها"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__rate_reported
+msgid "Authority supplied a rate"
+msgstr "أفادت الجهة المختصة بنسبة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__reported_rate
+msgid "Reported localization rate (%)"
+msgstr "نسبة التوطين المبلّغ عنها (%)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__programme
+msgid "Programme"
+msgstr "البرنامج"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_qiwa_reference model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Qiwa contract reference"
+msgstr "مرجع العقد في قوى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_qiwa_documented_on model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Documented in Qiwa on"
+msgstr "تاريخ التوثيق في قوى"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid "Qiwa contract documentation"
+msgstr "توثيق عقد العمل في قوى"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid "Use the documented Qiwa contract to confirm the terms. Review the leave entitlement after five consecutive years of service."
+msgstr "اعتمد على العقد الموثّق في قوى للتحقق من الشروط. راجع استحقاق الإجازة بعد خمس سنوات متتالية من الخدمة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Saudi employment record summary"
+msgstr "ملخّص سجل العمل السعودي"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Saudi national ID or Iqama"
+msgstr "رقم الهوية الوطنية السعودية أو الإقامة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "7. Contract documentation"
+msgstr "٧. توثيق عقد العمل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "This is an internal employment record summary. Use the documented Qiwa contract for the official employment terms."
+msgstr "هذا ملخّص داخلي لسجل العمل. ارجع إلى العقد الموثّق في قوى للاطلاع على شروط العمل الرسمية."
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.saudi_leave_annual
+msgid "Saudi annual leave"
+msgstr "الإجازة السنوية السعودية"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.saudi_leave_annual
+msgid "Saudi Labor Law, Article 109. Review the employee's service and contract before approving the allocation. The general minimum is 21 days, increasing to 30 after five consecutive years of service."
+msgstr "المادة 109 من نظام العمل السعودي. راجع خدمة الموظف وعقده قبل اعتماد رصيد الإجازة. الحد الأدنى العام 21 يومًا، ويزداد إلى 30 يومًا بعد خمس سنوات متتالية من الخدمة."

@@ -26,10 +26,14 @@ class PublicFormUpdate(unittest.TestCase):
                                 and any(isinstance(target, ast.Name) and target.id == 'VERSION_CHANGES' for target in node.targets)))
         for module, version in {**M.P.guard.VERSIONS, **current}.items():
             manifest_path = f'addons/{module}/__manifest__.py'
-            # Delegated form proposals are on a separate development branch.
-            # The hosted composite still expects its previously accepted MCP addon.
-            manifest = ast.literal_eval(source_bytes(manifest_path).decode() if module == 'jakh_mcp'
-                                        else (ROOT / manifest_path).read_text())
+            # The historical composite has its own exact Resources and MCP versions.
+            if module == 'jakh_resources':
+                contents = (ROOT / 'tests/fixtures/r45/resources-manifest.py').read_text()
+            elif module == 'jakh_mcp':
+                contents = source_bytes(manifest_path).decode()
+            else:
+                contents = (ROOT / manifest_path).read_text()
+            manifest = ast.literal_eval(contents)
             self.assertEqual(manifest['version'], version, module)
 
     def test_child_guard_preserves_engine_and_security_and_changes_only_release_identity(self):

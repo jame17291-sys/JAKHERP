@@ -41,7 +41,7 @@ class Company(models.Model):
                 [('company_id', '=', company.id)], limit=1)
             if has_assessment or company.chart_template in COUNTRY_PROFILES.values() or (
                     country.code in COUNTRY_PROFILES and company._existing_accounting()):
-                raise ValidationError(self.env._('The fiscal country cannot change after local accounting has been set up.'))
+                raise ValidationError(self.env._('The fiscal country cannot change after local accounting or workforce assessments have been recorded.'))
         # Base schedules the chart on first country assignment. It skips a correction
         # from a different address country, even for an empty, unconfigured company.
         pending = changed.filtered(lambda company: company.country_id and not company.chart_template)
@@ -73,6 +73,7 @@ class WorkforceLocalization(models.Model):
     authority_reference = fields.Char(required=True, help='Reference for the assessment from the relevant authority portal.')
     reported_target = fields.Char(help='Record the target in the units shown by the authority.')
     reported_band = fields.Char(string='Reported band or status')
+    rate_reported = fields.Boolean(string='Authority supplied a rate')
     reported_rate = fields.Float(string='Reported localization rate (%)', digits=(6, 2),
                                  help='Enter the rate shown by the authority for this scope.')
     notes = fields.Text()
