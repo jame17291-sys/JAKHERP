@@ -152,7 +152,7 @@ class Version(models.Model):
             if not 0 <= version.jakh_annual_leave_days <= 365:
                 raise ValidationError(self.env._('Annual leave is a number of days in a year.'))
 
-    @api.constrains('jakh_qiwa_reference', 'jakh_qiwa_documented_on', 'jakh_notice_days', 'jakh_leave_plan_id')
+    @api.constrains('jakh_qiwa_reference', 'jakh_qiwa_documented_on', 'jakh_notice_days')
     def _check_jakh_saudi_terms(self):
         for version in self:
             if version.jakh_contract_country != 'SA':
@@ -161,6 +161,10 @@ class Version(models.Model):
                 raise ValidationError(self.env._('Enter the Qiwa contract reference before recording its documentation date.'))
             if version.jakh_notice_days < 0:
                 raise ValidationError(self.env._('Notice days cannot be negative.'))
+
+    @api.constrains('jakh_leave_plan_id')
+    def _check_jakh_saudi_leave_plan(self):
+        for version in self.filtered(lambda row: row.jakh_contract_country == 'SA'):
             plan_country = version.sudo().jakh_leave_plan_id.work_entry_type_id.country_id.code
             if plan_country and plan_country != 'SA':
                 raise ValidationError(self.env._('Choose a Saudi time-off plan for the Saudi company.'))

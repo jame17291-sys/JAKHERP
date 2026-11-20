@@ -59,9 +59,16 @@ class TestCompanyLocalization(TransactionCase):
             version.jakh_leave_plan_id = self.env.ref('jakh_resources.uae_annual_leave_plan')
         with self.assertRaisesRegex(ValidationError, 'Qiwa contract reference'), self.env.cr.savepoint():
             version.jakh_qiwa_documented_on = fields.Date.today()
+        # Earlier Saudi records could carry the UAE plan. Recording Qiwa evidence must preserve that history.
+        old_plan = self.env.ref('jakh_resources.uae_annual_leave_plan')
+        version.flush_recordset(['jakh_leave_plan_id'])
+        self.env.cr.execute('UPDATE hr_version SET jakh_leave_plan_id = %s WHERE id = %s', [old_plan.id, version.id])
+        version.invalidate_recordset(['jakh_leave_plan_id'])
         version.write({'jakh_qiwa_reference': 'QA-QIWA-TEST', 'jakh_qiwa_documented_on': fields.Date.today()})
+        self.assertEqual(version.jakh_leave_plan_id, old_plan)
         report = self.env['ir.actions.report'].with_user(self.hr).with_company(self.saudi)
         content = report._render_qweb_html('jakh_resources.employment_contract_document', version.ids)[0].decode()
         self.assertIn('Saudi employment record summary', content)
         self.assertIn('QA-QIWA-TEST', content)
         self.assertNotIn('Ministry of Human Resources and Emiratisation', content)
+        self.assertNotIn('UAE annual leave', content)
