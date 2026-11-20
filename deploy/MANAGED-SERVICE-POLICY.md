@@ -117,9 +117,29 @@ forward recovery or a matched pre-upgrade restore, accounting for later writes.
 Preserve data and incident evidence. A failed update must not delete customer
 customizations, reset their database, or activate subscriptions as a side effect.
 
-Current gap: per-customer release plan/rehearsal/cutover and backup-based recovery
-exist. Central fleet scheduling, least-privilege deployment identities, desired
-version reporting and mandatory rollout orchestration are not yet accepted.
+Per-customer plan, rehearsal, cutover and backup-based recovery exist.
+For a quarterly review, record the approved release and exact image ID for
+each tenant. Collect `release_observation` from `tenant.py status` on each
+authorized host and feed those observations to the read-only fleet plan.
+
+```sh
+python deploy/release/fleet_release_plan.py \
+  --selection /private/quarterly-release-targets.json \
+  --observations /private/customer-host-observations.json \
+  --max-observation-hours 24
+```
+
+The selection has a `campaign` such as `2027-q1` and a `targets` list. Each
+target contains `tenant`, `release`, `image_id` and numbered `wave`. The
+observations file is a list of the corresponding status objects. Use the
+image ID from the accepted build receipt. Keep both files private and collect
+observations through authenticated customer-approved channels.
+
+The report identifies the first incomplete wave and holds it when a status is
+missing, stale, unavailable or conflicts with the exact image recorded on the
+host. Eligible customers still need their individual rehearsal, review and
+authorized cutover. Central scheduling, deployment identities and live fleet
+acceptance remain open.
 
 ## Studio and a common core
 

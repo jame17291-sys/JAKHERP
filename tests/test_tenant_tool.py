@@ -98,6 +98,17 @@ class TenantTool(unittest.TestCase):
         patches.update(changes)
         return patches
 
+    def test_release_observation_reports_running_image_independently_of_saved_state(self):
+        self.select()
+        tenant.ROOT.mkdir(parents=True)
+        tenant.write_state({'app': 'qa-app', 'pdf': 'qa-pdf', 'image': OLD, 'release': 'r44'})
+        with mock.patch.multiple(release, **self.plan_patches()), mock.patch.object(release, 'report') as report:
+            tenant.stage_status(None)
+        row = report.call_args.args[0]['release_observation']
+        self.assertEqual((row['tenant'], row['release'], row['recorded_image_id'], row['running_image_id']),
+                         ('atlas', 'r44', OLD, self.image))
+        self.assertTrue(row['services_running'])
+
     def test_an_adopted_system_like_jakh_net_is_never_created_or_changed(self):
         self.select('demo')
         for stage in (tenant.stage_plan, tenant.stage_create, tenant.stage_init, tenant.stage_facts, tenant.stage_serve,

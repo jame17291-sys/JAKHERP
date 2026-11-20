@@ -799,10 +799,20 @@ def stage_website_only_rollback(_args):
 def stage_status(_args):
     current = state() if (ROOT / 'state.json').is_file() else {'app': app_name(), 'pdf': pdf_name()}
     names = [RECORD['db_container'], current['app'], current['pdf']]
+    containers = {name: ('running' if release.running(name) else 'present' if release.exists(name) else 'absent')
+                  for name in names}
+    image = release.inspect(current['app']).get('Image') if containers[current['app']] == 'running' else None
     release.report({'tenant': RECORD['name'], 'adopted': RECORD['adopted'], 'hostname': RECORD['hostname'],
                     'release': current.get('release'),
-                    'containers': {name: ('running' if release.running(name) else 'present' if release.exists(name) else 'absent')
-                                   for name in names},
+                    'containers': containers,
+                    'release_observation': {
+                        'tenant': RECORD['name'],
+                        'observed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+                        'release': current.get('release'),
+                        'recorded_image_id': current.get('image'),
+                        'running_image_id': image,
+                        'services_running': all(value == 'running' for value in containers.values()),
+                    },
                     'receipts': sorted(str(path.relative_to(ROOT)) for path in ROOT.rglob('*.receipt.json')) if ROOT.exists() else []})
 
 
