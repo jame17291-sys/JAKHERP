@@ -31,8 +31,15 @@ class Payroll(models.Model):
     approved_by_id = fields.Many2one('res.users', readonly=True)
     move_id = fields.Many2one('account.move', readonly=True, check_company=True)
     reversal_id = fields.Many2one('account.move', readonly=True, check_company=True)
-    wps_status = fields.Char(default='Pending agent selection', readonly=True)
+    wps_status = fields.Char(string='WPS status', compute='_compute_wps_status', readonly=True)
     _period_unique = models.Constraint('UNIQUE(company_id, month)', 'A payroll period already exists for this company.')
+
+    @api.depends_context('lang')
+    def _compute_wps_status(self):
+        # No agent/file integration is configured in this release. Translate the
+        # display label without implying that a WPS payment was generated.
+        for payroll in self:
+            payroll.wps_status = self.env._('Pending agent selection')
 
     @api.depends('company_id', 'month')
     def _compute_name(self):
