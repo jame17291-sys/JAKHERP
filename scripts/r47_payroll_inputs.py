@@ -2,11 +2,12 @@
 import argparse
 from calendar import monthrange
 from collections import Counter
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta, timezone
 from decimal import Decimal
 import json
 from pathlib import Path
 import re
+from zoneinfo import ZoneInfo
 
 from runtime_config import identifier
 
@@ -99,7 +100,52 @@ def approved_reduced_pay_days(env, company_id, employees, start, end):
     return days_by_employee, needs_review
 
 
-def fixed_pay_rehearsal(env, company_id, start, end, *, include_approved_leave=False):
+def approved_recharge_inputs(env, company_id, employees, end):
+    """Preview first instalments on eligible, audited UAE recharge records."""
+    from odoo.addons.jakh_resources.models.payroll_calculation import Deduction
+
+    through = datetime.combine(end + timedelta(days=1), time.min, ZoneInfo('Asia/Dubai'))
+    cutoff = through.astimezone(timezone.utc).replace(tzinfo=None)
+    recharges = env['jakh.employee.recharge'].search([
+        ('employee_id', 'in', employees.ids), ('company_id', '=', company_id),
+        ('date', '<=', end), ('state', '=', 'approved'), ('balance', '>', 0),
+    ], order='date,id')
+    # The named reviewer must see each original recharge. Read only its
+    # immutable approval marker here because HR managers need not be auditors.
+    events = env['jakh.audit.event'].sudo().search([
+        ('company_id', '=', company_id), ('resource_model', '=', recharges._name),
+        ('resource_id', 'in', recharges.ids), ('operation', '=', 'employee_recharge.approved'),
+        ('create_date', '<', cutoff),
+    ])
+    approvals = {}
+    for event in events:
+        approvals.setdefault(event.resource_id, event)
+    included = {}
+    review = set()
+    for recharge in recharges:
+        event = approvals.get(recharge.id)
+        advance = (recharge.source in ('advance', 'loan') and recharge.legal_basis == 'paid_for_employee'
+                   and recharge.paid_date and recharge.paid_date <= end)
+        damage = (recharge.source == 'accident' and recharge.legal_basis == 'damage'
+                  and recharge.accident_id.fault == 'driver')
+        if (recharge.amount_deducted or not (advance or damage) or not recharge.informed_date
+                or recharge.informed_date > end or not recharge.approved_date
+                or recharge.approved_date >= cutoff or not recharge.submitted_by_id
+                or not event or event.actor_id != recharge.approved_by_id
+                or event.actor_id == recharge.submitted_by_id
+                or json.loads(event.details) != {'amount': recharge.amount, 'instalments': recharge.instalments}):
+            review.add(recharge.employee_id.id)
+            continue
+        instalment = Decimal(str(recharge.instalment_amount))
+        included.setdefault(recharge.employee_id.id, []).append(Deduction(
+            str(recharge.id), 'damage' if damage else 'consented_loan',
+            Decimal(str(recharge.balance)), instalment, instalment,
+        ))
+    return included, review
+
+
+def fixed_pay_rehearsal(env, company_id, start, end, *, include_approved_leave=False,
+                        include_approved_recharges=False):
     """Aggregate an AED fixed-wage calculation without payment instructions."""
     from odoo.addons.jakh_resources.models.payroll_calculation import ContractPay, monthly_pay
 
@@ -111,11 +157,16 @@ def fixed_pay_rehearsal(env, company_id, start, end, *, include_approved_leave=F
     if include_approved_leave:
         pay_days, leave_review = approved_reduced_pay_days(
             env, company_id, versions.employee_id, start, end)
+    recharges, recharge_review = ({}, set())
+    if include_approved_recharges:
+        recharges, recharge_review = approved_recharge_inputs(env, company_id, versions.employee_id, end)
     basic = allowances = Decimal('0.00')
+    deducted = Decimal('0.00')
     valid, omitted = 0, 0
     unpaid_count = half_pay_count = 0
+    recharge_count = 0
     for employee, employee_versions in versions.grouped('employee_id').items():
-        if employee.id in leave_review or any(
+        if employee.id in leave_review or employee.id in recharge_review or any(
                 not version.date_start or version.wage <= 0 for version in employee_versions):
             omitted += 1
             continue
@@ -130,12 +181,15 @@ def fixed_pay_rehearsal(env, company_id, start, end, *, include_approved_leave=F
         try:
             result = monthly_pay(start, min(s.start for s in segments),
                                  max(s.end for s in segments), segments,
-                                 unpaid_days=unpaid, half_pay_days=half_pay)
+                                 unpaid_days=unpaid, half_pay_days=half_pay,
+                                 deductions=recharges.get(employee.id, ()))
         except ValueError:
             omitted += 1
             continue
         basic += result.basic
         allowances += result.allowances
+        deducted += result.deducted
+        recharge_count += sum(line.applied > 0 for line in result.deductions)
         unpaid_count += len(unpaid)
         half_pay_count += len(half_pay)
         valid += 1
@@ -147,6 +201,10 @@ def fixed_pay_rehearsal(env, company_id, start, end, *, include_approved_leave=F
         result.update(calendar_day_policy='synthetic fixed pay including supported approved leave',
                       unpaid_days_applied=unpaid_count, half_pay_days_applied=half_pay_count,
                       employees_with_leave_requiring_review=len(leave_review))
+    if include_approved_recharges:
+        result.update(recharge_instalments_previewed=recharge_count, deductions_aed=str(deducted),
+                      net_preview_aed=str(basic+allowances-deducted),
+                      employees_with_recharges_requiring_review=len(recharge_review))
     return result
 
 
@@ -160,9 +218,11 @@ def main():
     parser.add_argument('--rehearse-fixed-pay', action='store_true', help='Calculate fixed pay only on the isolated copy')
     parser.add_argument('--include-approved-leave', action='store_true',
                         help='Apply supported full-day UAE leave to the fixed-pay rehearsal')
+    parser.add_argument('--include-approved-recharges', action='store_true',
+                        help='Preview eligible first instalments on approved, audited UAE recharges')
     args = parser.parse_args()
-    if args.include_approved_leave and not args.rehearse_fixed_pay:
-        parser.error('--include-approved-leave requires --rehearse-fixed-pay')
+    if (args.include_approved_leave or args.include_approved_recharges) and not args.rehearse_fixed_pay:
+        parser.error('Leave and recharge options require --rehearse-fixed-pay')
     try:
         identifier(args.database)
         start, end = monthly_period(args.month)
@@ -189,7 +249,8 @@ def main():
             result = payroll_inputs(env, args.company_id, start, end)
             if args.rehearse_fixed_pay:
                 result['fixed_pay_rehearsal'] = fixed_pay_rehearsal(
-                    env, args.company_id, start, end, include_approved_leave=args.include_approved_leave)
+                    env, args.company_id, start, end, include_approved_leave=args.include_approved_leave,
+                    include_approved_recharges=args.include_approved_recharges)
     except ValueError as error:
         parser.exit(1, f'{error}\n')
     except AccessError:
