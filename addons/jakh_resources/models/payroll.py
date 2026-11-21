@@ -200,6 +200,7 @@ class Payroll(models.Model):
 class Payslip(models.Model):
     _name = 'jakh.payroll.slip'
     _description = 'Payroll payslip'
+    _rec_name = 'employee_name'
     _check_company_auto = True
     payroll_id = fields.Many2one('jakh.payroll',required=True,ondelete='restrict')
     company_id = fields.Many2one(related='payroll_id.company_id',store=True)
@@ -215,6 +216,11 @@ class Payslip(models.Model):
     net = fields.Monetary()
     deduction_snapshot = fields.Text(groups='hr.group_hr_manager,jakh_core.group_finance')
     _employee_unique = models.Constraint('UNIQUE(payroll_id, employee_id)', 'Only one payslip per employee and payroll period.')
+
+    def action_print(self):
+        self.ensure_one()
+        self.check_access('read')
+        return self.env.ref('jakh_resources.payslip_report').report_action(self)
 
     @api.model_create_multi
     def create(self, values):

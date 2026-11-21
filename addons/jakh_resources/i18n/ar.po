@@ -14483,3 +14483,8 @@ msgstr "استخدم إجراء عكس الرواتب لتصحيح القيود 
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wps_status
 msgid "WPS status"
 msgstr "حالة نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_form
+msgid "Print payslip"
+msgstr "طباعة كشف الراتب"
