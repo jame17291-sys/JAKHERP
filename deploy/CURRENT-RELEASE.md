@@ -1,3 +1,11 @@
+**Repository navigation — 21 November 2026:** start from `main` in the private
+[`jame17291-sys/JAKHERP`](https://github.com/jame17291-sys/JAKHERP) repository and
+read [START-HERE](../START-HERE.md). Former feature branches, including
+`plant-reports`, have been deleted after their history was retained. Branch names
+in the dated release records below identify historical work; they are not
+checkout instructions. This navigation correction does not approve a deployment
+or change any recorded release/test result.
+
 ## R29 browser audit — 14 November 2026 Dubai / 13 November UTC, source tested; rollout pending
 
 The owner supplied the successful exact R28 receipt (source `36e156ac`, image

@@ -1,5 +1,11 @@
 # JAKH ERP roadmap
 
+**Repository navigation — 21 November 2026:** use `main` in the private
+[`jame17291-sys/JAKHERP`](https://github.com/jame17291-sys/JAKHERP) repository;
+read [START-HERE](START-HERE.md) for the current continuation instructions.
+Deleted feature-branch names below describe the original development history,
+not branches a new machine must check out. Dated release claims remain historical.
+
 Agreed with the owner on 21 October 2026, after comparing JAKH with NetSuite's
 construction-management capabilities. Order: finish the current release, then
 Phase 0 → 1 → 2 and 3 → 4 → 5. Phase 1 starts with the Financial Controller
@@ -12,7 +18,7 @@ on main, tested and browser-checked on synthetic data; release r15 is prepared (
 owner steps in `deploy/CURRENT-RELEASE.md`);
 "Delivered" in `docs/PRODUCT-REVIEW.md` maps each step to the code and lists its limits.
 
-## AI review on every screen (asked 31 October 2026; branch `ai-review`, not released)
+## AI review on every screen (asked 31 October 2026; historical `ai-review` work)
 
 The owner asked for an AI button on every screen that summarises the page and highlights the
 risks to pay attention to. Addon `jakh_ai`, documented in `docs/AI-REVIEW.md`:
@@ -97,7 +103,7 @@ asset management. Plan and default decisions: `docs/PLANT.md`.
    that finance posts, disposal with gain or loss that retires the machine, net book value on the
    machine. Later: an internal hire rate per hour.
 5. **Plant, mobilisation and reports** (planned 31 October 2026, all default decisions accepted;
-   branch `plant-reports`). Requests for plant and tools by category, internal hire rates and charges,
+   historical `plant-reports` work, now retained on `main`). Requests for plant and tools by category, internal hire rates and charges,
    transfers, hire-ins and off-hire, mobilisation and preliminaries, one report catalogue. Built so far:
    S01 foundations (cost source and machine on new ledger facts, category cost types and tracking,
    equipment categories and types with capabilities, preliminaries WBS lines); S02 reports clean-up
