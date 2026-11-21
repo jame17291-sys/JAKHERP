@@ -33,6 +33,19 @@ class PayrollCalculationTests(unittest.TestCase):
                                   unpaid_days=[date(2026, 11, 9), date(2026, 11, 20)])
         self.assertEqual((pay.basic, pay.allowances, pay.net), (D('4050.00'), D('630.00'), D('4680.00')))
 
+    def test_half_and_unpaid_days_apply_to_the_effective_contract(self):
+        old_half, new_unpaid = date(2026, 11, 10), date(2026, 11, 22)
+        versions = [
+            payroll.ContractPay(START, date(2026, 11, 15), D('6000'), D('1200')),
+            payroll.ContractPay(date(2026, 11, 16), END, D('9000'), D('1800')),
+        ]
+        pay = payroll.monthly_pay(START, START, END, versions,
+                                  unpaid_days=[new_unpaid], half_pay_days=[old_half])
+        self.assertEqual((pay.basic, pay.allowances, pay.net), (D('7100'), D('1420'), D('8520')))
+        with self.assertRaises(ValueError):
+            payroll.monthly_pay(START, START, END, versions,
+                                unpaid_days=[old_half], half_pay_days=[old_half])
+
     def test_deduction_aggregate_caps_and_balances(self):
         versions = [payroll.ContractPay(START, END, D('6000'))]
         items = [

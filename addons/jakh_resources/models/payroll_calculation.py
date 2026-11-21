@@ -62,7 +62,8 @@ class PayrollTotals:
     deductions: tuple[DeductionResult, ...]
 
 
-def monthly_pay(month, employed_from, employed_through, contracts, unpaid_days=(), variable=ZERO, deductions=()):
+def monthly_pay(month, employed_from, employed_through, contracts, unpaid_days=(), variable=ZERO, deductions=(),
+                *, half_pay_days=()):
     """Reconcile one pay period using the calendar-day policy for the test company.
 
     Contract ranges and employment endpoints are inclusive. Deductions come from
@@ -78,8 +79,9 @@ def monthly_pay(month, employed_from, employed_through, contracts, unpaid_days=(
     if first > last:
         raise ValueError('No employment in this pay period')
     unpaid = set(unpaid_days)
-    if any(not first <= day <= last for day in unpaid):
-        raise ValueError('Unpaid dates must fall within employment and the pay period')
+    half_pay = set(half_pay_days)
+    if unpaid & half_pay or any(not first <= day <= last for day in unpaid | half_pay):
+        raise ValueError('Reduced-pay dates must be distinct and fall within employment and the pay period')
     covered = set()
     basic = allowances = ZERO
     for segment in contracts:
@@ -92,7 +94,7 @@ def monthly_pay(month, employed_from, employed_through, contracts, unpaid_days=(
         if covered & segment_days:
             raise ValueError('Overlapping contract ranges in payroll period')
         covered.update(segment_days)
-        paid_fraction = Decimal(len(segment_days - unpaid)) / days
+        paid_fraction = (Decimal(len(segment_days - unpaid)) - Decimal(len(segment_days & half_pay)) / 2) / days
         basic += amount(segment.basic) * paid_fraction
         allowances += amount(segment.allowances) * paid_fraction
     if len(covered) != (last - first).days + 1:
