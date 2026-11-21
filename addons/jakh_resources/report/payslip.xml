@@ -50,11 +50,11 @@
                 </tr>
                 <tr>
                   <td style="padding:0 0 12px;border:0;">
-                    <span style="font-size:11px;color:#52646a;">Payroll status</span><br/>
+                    <div style="font-size:11px;color:#52646a;">Payroll status</div>
                     <span t-field="o.state" style="font-weight:700;"/>
                   </td>
                   <td style="padding:0 0 12px;border:0;text-align:end;">
-                    <span style="font-size:11px;color:#52646a;">Currency</span><br/>
+                    <div style="font-size:11px;color:#52646a;">Currency</div>
                     <span t-field="o.currency_id.name" style="font-weight:700;"/>
                   </td>
                 </tr>
