@@ -885,6 +885,7 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__currency_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 msgid "Currency"
 msgstr "العملة"
 
@@ -3976,6 +3977,7 @@ msgstr "المضاف لبلوغ الحد الأدنى"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__amount
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__amount
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__amount
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -10730,6 +10732,7 @@ msgstr "التعيين"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_search
 #: code:addons/jakh_resources/static/src/employee_avatar.js:0
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__employee_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 msgid "Employee"
 msgstr "الموظف"
 
@@ -12354,6 +12357,7 @@ msgstr "الخصومات: %(count)s"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__description
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 msgid "Description"
 msgstr "الوصف"
 

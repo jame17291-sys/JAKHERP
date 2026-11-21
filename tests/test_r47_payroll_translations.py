@@ -45,6 +45,11 @@ class PayrollTranslations(unittest.TestCase):
         for template in report_tree.iter('template'):
             terms.update(element.text.strip() for element in template.iter()
                          if element.text and element.text.strip())
+        for template in report_tree.iter('template'):
+            for element in template.iter():
+                if element.text and element.text.strip():
+                    self.assertIn(('model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document', ''),
+                                  self.catalog.find(element.text.strip()).occurrences)
         for message in terms | {'Payroll', 'My payslips', 'WPS status'}:
             with self.subTest(message=message):
                 self.translated(message)
