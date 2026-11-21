@@ -36,6 +36,7 @@ class PayrollTranslations(unittest.TestCase):
         for message in terms:
             with self.subTest(message=message):
                 self.translated(message)
+                self.assertIn('odoo-python', self.catalog.find(message).comment.splitlines())
 
     def test_payroll_buttons_and_payslip_headings_are_translated(self):
         tree = ElementTree.parse(ROOT/'addons/jakh_resources/views/payroll_views.xml')

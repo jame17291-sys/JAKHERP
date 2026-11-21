@@ -14096,6 +14096,7 @@ msgid "A payroll period already exists for this company."
 msgstr "توجد فترة رواتب لهذه الشركة بالفعل."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "A separate finance reviewer must post approved payroll."
@@ -14109,6 +14110,7 @@ msgid "Allowances"
 msgstr "البدلات"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Another HR Manager must approve the prepared payroll."
@@ -14145,12 +14147,14 @@ msgid "Basic pay"
 msgstr "الراتب الأساسي"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Calculated payroll is frozen. Use the controlled payroll actions."
 msgstr "الرواتب المحتسبة مقفلة. استخدم إجراءات الرواتب المعتمدة."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid ""
@@ -14161,6 +14165,7 @@ msgstr ""
 "يومية عاماً وثلاثة حسابات مختلفة للرواتب."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid ""
@@ -14171,6 +14176,7 @@ msgstr ""
 "متداول لاستردادات الرواتب."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Choose active accounts belonging to the payroll company."
@@ -14195,6 +14201,7 @@ msgid "Employee Name"
 msgstr "اسم الموظف"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid ""
@@ -14208,12 +14215,14 @@ msgid "Expense Account"
 msgstr "حساب المصروفات"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Finance access is required to post payroll."
 msgstr "تلزم صلاحية الإدارة المالية لترحيل الرواتب."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Finance access is required to reverse payroll."
@@ -14232,6 +14241,7 @@ msgid "Gross pay"
 msgstr "إجمالي الراتب"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "HR Manager access is required."
@@ -14289,6 +14299,7 @@ msgid "Payroll"
 msgstr "الرواتب"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Payroll amounts must be nonnegative."
@@ -14307,18 +14318,21 @@ msgid "Payroll period"
 msgstr "فترة الرواتب"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Payroll periods are retained for audit."
 msgstr "تُحفظ فترات الرواتب لأغراض التدقيق."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Payroll reversal"
 msgstr "عكس قيد الرواتب"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Payroll settlement controls recovered salary amounts."
@@ -14332,6 +14346,7 @@ msgid "Payslip"
 msgstr "كشف الراتب"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Pending agent selection"
@@ -14344,6 +14359,7 @@ msgid "Post payroll accrual"
 msgstr "ترحيل استحقاق الرواتب"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Prepare a draft payroll period."
@@ -14356,6 +14372,7 @@ msgid "Prepare payslips"
 msgstr "إعداد كشوف الرواتب"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Prepare payslips through the payroll period."
@@ -14368,12 +14385,14 @@ msgid "Prepared By"
 msgstr "أعد بواسطة"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Prepared payslips are immutable."
 msgstr "لا يمكن تعديل كشوف الرواتب المعدّة."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Prepared payslips are retained for audit."
@@ -14386,6 +14405,7 @@ msgid "Reversal"
 msgstr "القيد العكسي"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Reverse a posted payroll period."
@@ -14404,18 +14424,21 @@ msgid "Reversed"
 msgstr "معكوس"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Review missing contract dates or basic wages."
 msgstr "راجع تواريخ العقود أو الرواتب الأساسية الناقصة."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Review the dated salary inputs before preparing payroll."
 msgstr "راجع بيانات الرواتب المؤرخة قبل إعداد الرواتب."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid ""
@@ -14425,6 +14448,7 @@ msgstr ""
 "راجع سجلات الإجازات أو استردادات الرواتب غير المدعومة قبل إعداد الرواتب."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid ""
@@ -14441,12 +14465,14 @@ msgid "State"
 msgstr "الحالة"
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Use payroll actions to change the period."
 msgstr "استخدم إجراءات الرواتب لتغيير الفترة."
 
 #. module: jakh_resources
+#. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Use the payroll reversal action to correct payroll accounting."
