@@ -24,11 +24,15 @@ class PayrollTranslations(unittest.TestCase):
     def test_payroll_validation_and_pending_status_are_translated(self):
         terms = set()
         for node in ast.walk(ast.parse((ROOT/'addons/jakh_resources/models/payroll.py').read_text())):
-            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
-                    and node.func.attr == '_' and node.args
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                    and node.func.id == '_lt' and node.args
                     and isinstance(node.args[0], ast.Constant) and isinstance(node.args[0].value, str)):
                 terms.add(node.args[0].value)
         self.assertIn('Pending agent selection', terms)
+        self.assertGreaterEqual(len(terms), 20)
+        source = (ROOT/'addons/jakh_resources/models/payroll.py').read_text()
+        self.assertIn("_lt = LazyTranslate('jakh_resources')", source)
+        self.assertNotRegex(source, r"self\.env\._\(['\"]")
         for message in terms:
             with self.subTest(message=message):
                 self.translated(message)
