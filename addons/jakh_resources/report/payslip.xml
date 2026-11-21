@@ -1,0 +1,100 @@
+<odoo>
+  <record id="paperformat_payslip" model="report.paperformat">
+    <field name="name">JAKH Payslip</field>
+    <field name="default" eval="False"/>
+    <field name="format">A4</field>
+    <field name="orientation">Portrait</field>
+    <field name="margin_top">14</field>
+    <field name="margin_bottom">14</field>
+    <field name="margin_left">14</field>
+    <field name="margin_right">14</field>
+    <field name="header_line" eval="False"/>
+    <field name="header_spacing">0</field>
+    <field name="dpi">90</field>
+  </record>
+  <template id="payslip_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-set="company" t-value="o.company_id"/>
+        <div class="article" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
+             t-att-dir="'rtl' if env.lang and env.lang.startswith('ar') else 'ltr'">
+          <div class="page">
+            <div style="font-family:Arial,'Noto Sans Arabic',sans-serif;font-size:13px;line-height:1.45;color:#20333b;text-align:start;">
+              <div style="border-top:5px solid #176f67;padding-top:16px;">
+                <table style="width:100%;margin-bottom:18px;">
+                  <tr>
+                    <td style="width:65%;padding:0;border:0;vertical-align:top;">
+                      <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Company logo" style="max-width:36mm;max-height:14mm;object-fit:contain;margin-bottom:10px;"/>
+                      <div t-field="company.name" style="font-size:17px;font-weight:700;color:#20333b;"/>
+                      <div t-if="company.street" t-field="company.street" style="font-size:11px;color:#52646a;"/>
+                      <div t-if="company.street2" t-field="company.street2" style="font-size:11px;color:#52646a;"/>
+                      <div style="font-size:11px;color:#52646a;"><span t-if="company.city" t-field="company.city"/> <span t-field="company.country_id.name"/></div>
+                    </td>
+                    <td style="padding:0;border:0;text-align:end;vertical-align:top;">
+                      <div style="font-size:25px;font-weight:700;letter-spacing:1px;color:#176f67;">PAYSLIP</div>
+                      <div t-field="o.month" t-options="{'widget':'date','format':'MMMM yyyy'}" style="font-size:14px;color:#52646a;"/>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+              <table style="width:100%;border-top:1px solid #dbe5e3;border-bottom:1px solid #dbe5e3;margin-bottom:22px;">
+                <tr>
+                  <td style="width:58%;padding:12px 0;border:0;vertical-align:top;">
+                    <div style="font-size:10px;font-weight:700;color:#52646a;">Employee</div>
+                    <div t-field="o.employee_name" style="font-size:18px;font-weight:700;margin-top:4px;"/>
+                  </td>
+                  <td style="padding:12px 0;border:0;vertical-align:top;text-align:end;">
+                    <div style="font-size:10px;font-weight:700;color:#52646a;">Statement reference</div>
+                    <div style="font-size:13px;font-weight:700;margin-top:4px;" dir="ltr" t-out="'PS-%s-%05d' % (o.month.strftime('%Y%m'), o.id)"/>
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:0 0 12px;border:0;">
+                    <span style="font-size:11px;color:#52646a;">Payroll status</span><br/>
+                    <span t-field="o.state" style="font-weight:700;"/>
+                  </td>
+                  <td style="padding:0 0 12px;border:0;text-align:end;">
+                    <span style="font-size:11px;color:#52646a;">Currency</span><br/>
+                    <span t-field="o.currency_id.name" style="font-weight:700;"/>
+                  </td>
+                </tr>
+              </table>
+              <table style="width:100%;margin-bottom:22px;">
+                <tr>
+                  <td style="width:48%;padding:0;border:0;vertical-align:top;">
+                    <h3 style="font-size:14px;color:#176f67;margin:0 0 10px;">Earnings</h3>
+                    <table style="width:100%;font-size:12px;">
+                      <tr><th style="padding:9px;text-align:start;">Description</th><th style="padding:9px;text-align:end;">Amount</th></tr>
+                      <tr><td style="padding:11px 9px;">Basic pay</td><td style="padding:11px 9px;text-align:end;white-space:nowrap;"><span t-field="o.basic"/></td></tr>
+                      <tr><td style="padding:11px 9px;">Allowances</td><td style="padding:11px 9px;text-align:end;white-space:nowrap;"><span t-field="o.allowances"/></td></tr>
+                      <tr><td style="padding:12px 9px;font-weight:700;border-top:2px solid #b8ceca;">Total earnings</td><td style="padding:12px 9px;text-align:end;font-weight:700;border-top:2px solid #b8ceca;white-space:nowrap;"><span t-field="o.gross"/></td></tr>
+                    </table>
+                  </td>
+                  <td style="width:4%;padding:0;border:0;"/>
+                  <td style="width:48%;padding:0;border:0;vertical-align:top;">
+                    <h3 style="font-size:14px;color:#176f67;margin:0 0 10px;">Deductions</h3>
+                    <table style="width:100%;font-size:12px;">
+                      <tr><th style="padding:9px;text-align:start;">Description</th><th style="padding:9px;text-align:end;">Amount</th></tr>
+                      <tr><td style="padding:11px 9px;">Payroll deductions</td><td style="padding:11px 9px;text-align:end;white-space:nowrap;"><span t-field="o.deductions"/></td></tr>
+                      <tr><td style="padding:12px 9px;font-weight:700;border-top:2px solid #b8ceca;">Total deductions</td><td style="padding:12px 9px;text-align:end;font-weight:700;border-top:2px solid #b8ceca;white-space:nowrap;"><span t-field="o.deductions"/></td></tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+              <table style="width:100%;margin-bottom:20px;background:#176f67;color:#ffffff;">
+                <tr>
+                  <td style="padding:18px;border:0;background:#176f67;color:#ffffff;vertical-align:middle;font-size:15px;font-weight:700;">Net pay</td>
+                  <td style="padding:18px;border:0;background:#176f67;color:#ffffff;text-align:end;vertical-align:middle;white-space:nowrap;font-size:26px;font-weight:700;"><span t-field="o.net"/></td>
+                </tr>
+              </table>
+              <div style="font-size:10px;color:#52646a;line-height:1.6;border-top:1px solid #dbe5e3;padding-top:12px;">
+                <div>Confidential - for the named employee.</div>
+                <div>Payment confirmation is issued separately.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </t>
+    </t>
+  </template>
+</odoo>

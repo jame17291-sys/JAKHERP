@@ -14488,3 +14488,53 @@ msgstr "حالة نظام حماية الأجور"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_form
 msgid "Print payslip"
 msgstr "طباعة كشف الراتب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "PAYSLIP"
+msgstr "كشف الراتب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "Statement reference"
+msgstr "مرجع كشف الراتب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "Payroll status"
+msgstr "حالة الرواتب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "Earnings"
+msgstr "المستحقات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "Total earnings"
+msgstr "إجمالي المستحقات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "Payroll deductions"
+msgstr "استقطاعات الرواتب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "Total deductions"
+msgstr "إجمالي الاستقطاعات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "Confidential - for the named employee."
+msgstr "سري - خاص بالموظف المسمى في هذا الكشف."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "Payment confirmation is issued separately."
+msgstr "يصدر تأكيد الدفع بشكل مستقل."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "Company logo"
+msgstr "شعار الشركة"

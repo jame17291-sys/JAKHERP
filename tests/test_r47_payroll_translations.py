@@ -41,7 +41,8 @@ class PayrollTranslations(unittest.TestCase):
     def test_payroll_buttons_and_payslip_headings_are_translated(self):
         tree = ElementTree.parse(ROOT/'addons/jakh_resources/views/payroll_views.xml')
         terms = {element.get('string') for element in tree.iter() if element.get('string')}
-        for template in tree.iter('template'):
+        report_tree = ElementTree.parse(ROOT/'addons/jakh_resources/report/payslip.xml')
+        for template in report_tree.iter('template'):
             terms.update(element.text.strip() for element in template.iter()
                          if element.text and element.text.strip())
         for message in terms | {'Payroll', 'My payslips', 'WPS status'}:
