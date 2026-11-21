@@ -14089,57 +14089,68 @@ msgstr "إعادة تعيين كلمة المرور"
 msgid "See recorded machine hours and where time is being used."
 msgstr "اطّلع على ساعات الآليات المسجلة وكيفية استخدام الوقت."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_period_unique
 msgid "A payroll period already exists for this company."
 msgstr "توجد فترة رواتب لهذه الشركة بالفعل."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "A separate finance reviewer must post approved payroll."
 msgstr "يجب أن يرحّل الرواتب المعتمدة مراجع مالي مستقل."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__allowances
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 msgid "Allowances"
 msgstr "البدلات"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Another HR Manager must approve the prepared payroll."
 msgstr "يجب أن يعتمد الرواتب المعدّة مدير آخر للموارد البشرية."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
 msgid "Approve payroll"
 msgstr "اعتماد الرواتب"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__approved_by_id
 msgid "Approved By"
 msgstr "اعتمد بواسطة"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__state__review
 msgid "Awaiting approval"
 msgstr "بانتظار الاعتماد"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__basic
 msgid "Basic"
 msgstr "الأساسي"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 msgid "Basic pay"
 msgstr "الراتب الأساسي"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Calculated payroll is frozen. Use the controlled payroll actions."
 msgstr "الرواتب المحتسبة مقفلة. استخدم إجراءات الرواتب المعتمدة."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid ""
@@ -14149,6 +14160,7 @@ msgstr ""
 "اختر شركة إماراتية بعملة الدرهم الإماراتي، واليوم الأول من الشهر، ودفتر "
 "يومية عاماً وثلاثة حسابات مختلفة للرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid ""
@@ -14158,98 +14170,117 @@ msgstr ""
 "اختر حساب مصروف الرواتب، وحساب التزام متداول للرواتب المستحقة، وحساب أصل "
 "متداول لاستردادات الرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Choose active accounts belonging to the payroll company."
 msgstr "اختر حسابات نشطة تابعة لشركة الرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__deduction_account_id
 msgid "Deduction Account"
 msgstr "حساب الاستقطاعات"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__deduction_snapshot
 msgid "Deduction Snapshot"
 msgstr "تفاصيل الاستقطاعات المحفوظة"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__employee_name
 msgid "Employee Name"
 msgstr "اسم الموظف"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid ""
 "Every active employee needs a dated contract before payroll preparation."
 msgstr "يجب أن يكون لكل موظف نشط عقد محدد التواريخ قبل إعداد الرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__expense_account_id
 msgid "Expense Account"
 msgstr "حساب المصروفات"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Finance access is required to post payroll."
 msgstr "تلزم صلاحية الإدارة المالية لترحيل الرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Finance access is required to reverse payroll."
 msgstr "تلزم صلاحية الإدارة المالية لعكس الرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__gross
 msgid "Gross"
 msgstr "الإجمالي"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 msgid "Gross pay"
 msgstr "إجمالي الراتب"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "HR Manager access is required."
 msgstr "تلزم صلاحية مدير الموارد البشرية."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__line_ids
 msgid "Line"
 msgstr "البنود"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__move_id
 msgid "Move"
 msgstr "القيد المحاسبي"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.actions.act_window,name:jakh_resources.payslip_action
 #: model:ir.ui.menu,name:jakh_resources.menu_my_payslips
 msgid "My payslips"
 msgstr "كشوف راتبي"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__net
 msgid "Net"
 msgstr "الصافي"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 msgid "Net pay"
 msgstr "صافي الراتب"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_slip_employee_unique
 msgid "Only one payslip per employee and payroll period."
 msgstr "يسمح بكشف راتب واحد فقط لكل موظف في فترة الرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__payable_account_id
 msgid "Payable Account"
 msgstr "حساب الرواتب المستحقة"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.actions.act_window,name:jakh_resources.payroll_action
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__payroll_id
@@ -14257,112 +14288,134 @@ msgstr "حساب الرواتب المستحقة"
 msgid "Payroll"
 msgstr "الرواتب"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Payroll amounts must be nonnegative."
 msgstr "يجب ألا تكون مبالغ الرواتب سالبة."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model,name:jakh_resources.model_jakh_payroll_slip
 msgid "Payroll payslip"
 msgstr "كشف الراتب"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model,name:jakh_resources.model_jakh_payroll
 msgid "Payroll period"
 msgstr "فترة الرواتب"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Payroll periods are retained for audit."
 msgstr "تُحفظ فترات الرواتب لأغراض التدقيق."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Payroll reversal"
 msgstr "عكس قيد الرواتب"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Payroll settlement controls recovered salary amounts."
 msgstr "تتحكم تسوية الرواتب في مبالغ الرواتب المستردة."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.actions.report,name:jakh_resources.payslip_report
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 msgid "Payslip"
 msgstr "كشف الراتب"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Pending agent selection"
 msgstr "بانتظار اختيار جهة نظام حماية الأجور"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
 msgid "Post payroll accrual"
 msgstr "ترحيل استحقاق الرواتب"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Prepare a draft payroll period."
 msgstr "أعد فترة رواتب بحالة مسودة."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
 msgid "Prepare payslips"
 msgstr "إعداد كشوف الرواتب"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Prepare payslips through the payroll period."
 msgstr "أعد كشوف الرواتب من خلال فترة الرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__prepared_by_id
 msgid "Prepared By"
 msgstr "أعد بواسطة"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Prepared payslips are immutable."
 msgstr "لا يمكن تعديل كشوف الرواتب المعدّة."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Prepared payslips are retained for audit."
 msgstr "تُحفظ كشوف الرواتب المعدّة لأغراض التدقيق."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__reversal_id
 msgid "Reversal"
 msgstr "القيد العكسي"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Reverse a posted payroll period."
 msgstr "اعكس فترة رواتب مرحّلة."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
 msgid "Reverse accrual"
 msgstr "عكس قيد الاستحقاق"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__state__reversed
 msgid "Reversed"
 msgstr "معكوس"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Review missing contract dates or basic wages."
 msgstr "راجع تواريخ العقود أو الرواتب الأساسية الناقصة."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Review the dated salary inputs before preparing payroll."
 msgstr "راجع بيانات الرواتب المؤرخة قبل إعداد الرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid ""
@@ -14371,6 +14424,7 @@ msgid ""
 msgstr ""
 "راجع سجلات الإجازات أو استردادات الرواتب غير المدعومة قبل إعداد الرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid ""
@@ -14379,22 +14433,26 @@ msgid ""
 msgstr ""
 "تغيّر استرداد الراتب بعد إعداد الرواتب. راجع الرواتب قبل الترحيل أو العكس."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__state
 msgid "State"
 msgstr "الحالة"
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Use payroll actions to change the period."
 msgstr "استخدم إجراءات الرواتب لتغيير الفترة."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
 msgid "Use the payroll reversal action to correct payroll accounting."
 msgstr "استخدم إجراء عكس الرواتب لتصحيح القيود المحاسبية للرواتب."
 
+#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wps_status
 msgid "WPS status"

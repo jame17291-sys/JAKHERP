@@ -19,6 +19,7 @@ class PayrollTranslations(unittest.TestCase):
         self.assertIsNotNone(entry, message)
         self.assertRegex(entry.msgstr, r'[\u0600-\u06ff]', message)
         self.assertTrue(entry.occurrences, message)
+        self.assertRegex(entry.comment, r'^modules?: jakh_resources(?:$|\n)', message)
 
     def test_payroll_validation_and_pending_status_are_translated(self):
         terms = set()
