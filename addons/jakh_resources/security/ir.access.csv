@@ -218,3 +218,13 @@ employee_recharge_fleet,Fleet users recharge fines and accidents to drivers,jakh
 employee_recharge_hr,HR manages recharges to employees,jakh.employee.recharge,hr.group_hr_user,crud,
 employee_recharge_own,Employees read the recharges submitted to them,jakh.employee.recharge,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('state', 'not in', ('draft', 'cancel'))]"
 employee_recharge_company,Recharges company scope,jakh.employee.recharge,,crud,"[('company_id', 'in', company_ids)]"
+
+payroll_hr,HR payroll management,jakh.payroll,hr.group_hr_manager,cru,
+payroll_finance,Finance payroll posting,jakh.payroll,jakh_core.group_finance,ru,
+payroll_company,Payroll company scope,jakh.payroll,,crud,"[('company_id', 'in', company_ids)]"
+payroll_slip_hr,HR payroll slips,jakh.payroll.slip,hr.group_hr_manager,cr,
+payroll_slip_finance,Finance payroll slips,jakh.payroll.slip,jakh_core.group_finance,r,
+payroll_slip_employee,Own posted payslips,jakh.payroll.slip,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('payroll_id.state', '=', 'posted')]"
+payroll_slip_company,Payroll slip company scope,jakh.payroll.slip,,crud,"[('company_id', 'in', company_ids)]"
+payroll_hr_journal,HR reads payroll journals,account.journal,hr.group_hr_manager,r,"[('company_id', 'in', company_ids), ('type', '=', 'general')]"
+payroll_hr_accounts,HR reads payroll account references,account.account,hr.group_hr_manager,r,"[('company_ids', 'in', company_ids), ('account_type', 'in', ['expense', 'expense_direct_cost', 'liability_current', 'asset_current'])]"
