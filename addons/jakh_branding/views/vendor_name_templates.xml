@@ -73,7 +73,7 @@
 
   <!-- Default terms and conditions a company can publish: no vendor in the disclaimer. -->
   <template id="vendor_name_default_terms" inherit_id="account.account_default_terms_and_conditions" name="JAKH default terms disclaimer">
-    <xpath expr="//p[contains(., 'S.A.')]" position="replace">
+    <xpath expr="//div/p[following-sibling::*[1][self::ol]]" position="replace">
       <p>Below text serves as a suggestion only; have it reviewed before you rely on it.</p>
     </xpath>
   </template>
