@@ -3,6 +3,7 @@ import argparse
 from calendar import monthrange
 from collections import Counter
 from datetime import date
+from decimal import Decimal
 import json
 from pathlib import Path
 import re
@@ -17,7 +18,7 @@ def monthly_period(value):
     return start, start.replace(day=monthrange(start.year, start.month)[1])
 
 
-def payroll_inputs(env, company_id, start, end):
+def matching_contracts(env, company_id, start, end):
     Employees = env['hr.employee']
     Versions = env['hr.version']
     if not env.user.has_group('hr.group_hr_manager') or company_id not in env.user.company_ids.ids:
@@ -29,6 +30,11 @@ def payroll_inputs(env, company_id, start, end):
     employees = Employees.with_context(active_test=False).search([('company_id', '=', company_id)])
     versions = employees.with_context(active_test=True)._get_versions_with_contract_overlap_with_period(start, end)
     matching = versions.filtered_domain([('company_id', '=', company_id)])
+    return employees, matching, len(versions) - len(matching)
+
+
+def payroll_inputs(env, company_id, start, end):
+    employees, matching, excluded = matching_contracts(env, company_id, start, end)
     version_counts = Counter(version.employee_id.id for version in matching)
     scheduled = employees.browse(sorted(version_counts))
     person_ids = [employee.jakh_wps_person_id for employee in scheduled]
@@ -44,13 +50,47 @@ def payroll_inputs(env, company_id, start, end):
                                                           for employee in employees),
         'employees_with_multiple_contract_versions_in_period': sum(count > 1 for count in version_counts.values()),
         'contract_versions_in_period': len(matching),
-        'version_company_mismatches_excluded': len(versions) - len(matching),
+        'version_company_mismatches_excluded': excluded,
         'versions_without_positive_basic_wage': sum(version.wage <= 0 for version in matching),
         'versions_without_end_of_service_basis': sum(not version.jakh_end_of_service for version in matching),
         'employees_without_wps_person_id': sum(not value for value in person_ids),
         'employees_with_unexpected_wps_person_id_format': sum(bool(value) for value in person_ids) - len(valid_ids),
         'duplicate_wps_person_id_groups': sum(count > 1 for count in Counter(valid_ids).values()),
     }
+
+
+def fixed_pay_rehearsal(env, company_id, start, end):
+    """Aggregate an AED fixed-wage calculation without payment instructions."""
+    from odoo.addons.jakh_resources.models.payroll_calculation import ContractPay, monthly_pay
+
+    _, versions, _ = matching_contracts(env, company_id, start, end)
+    company = env['res.company'].browse(company_id)
+    if company.country_id.code != 'AE' or company.currency_id.name != 'AED':
+        raise ValueError('Select a UAE company using AED for this rehearsal')
+    basic = allowances = Decimal('0.00')
+    valid, omitted = 0, 0
+    for employee_versions in versions.grouped('employee_id').values():
+        if any(not version.date_start or version.wage <= 0 for version in employee_versions):
+            omitted += 1
+            continue
+        segments = [ContractPay(
+            version.date_start, version.date_end or end, Decimal(str(version.wage)),
+            sum((Decimal(str(value)) for value in (version.jakh_housing_allowance,
+                version.jakh_transport_allowance, version.jakh_other_allowance)), Decimal(0)),
+        ) for version in employee_versions]
+        try:
+            result = monthly_pay(start, min(s.start for s in segments),
+                                 max(s.end for s in segments), segments)
+        except ValueError:
+            omitted += 1
+            continue
+        basic += result.basic
+        allowances += result.allowances
+        valid += 1
+    return {'record_write_attempted':False,'payment_file_generated':False,
+            'calendar_day_policy':'synthetic fixed pay only',
+            'employees_calculated':valid,'employees_requiring_input_review':omitted,
+            'basic_aed':str(basic),'allowances_aed':str(allowances),'gross_fixed_aed':str(basic+allowances)}
 
 
 def main():
@@ -60,6 +100,7 @@ def main():
     parser.add_argument('--company-id', required=True, type=int)
     parser.add_argument('--reviewer-id', required=True, type=int, help='Named HR Manager in the isolated copy')
     parser.add_argument('--month', required=True)
+    parser.add_argument('--rehearse-fixed-pay', action='store_true', help='Calculate fixed pay only on the isolated copy')
     args = parser.parse_args()
     try:
         identifier(args.database)
@@ -85,6 +126,8 @@ def main():
             if not env.user.exists() or not env.user.active or env.user.share:
                 raise ValueError('Use an active internal HR Manager from the copy')
             result = payroll_inputs(env, args.company_id, start, end)
+            if args.rehearse_fixed_pay:
+                result['fixed_pay_rehearsal'] = fixed_pay_rehearsal(env, args.company_id, start, end)
     except ValueError as error:
         parser.exit(1, f'{error}\n')
     except AccessError:

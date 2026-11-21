@@ -1,0 +1,72 @@
+from datetime import date
+from decimal import Decimal
+import importlib.util
+from pathlib import Path
+import sys
+import unittest
+
+
+PAYROLL_FILE = (Path(__file__).resolve().parents[1] / 'addons/jakh_resources/models/payroll_calculation.py')
+spec = importlib.util.spec_from_file_location('r47_payroll_calculation', PAYROLL_FILE)
+payroll = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = payroll
+spec.loader.exec_module(payroll)
+D = Decimal
+START = date(2026, 11, 1)
+END = date(2026, 11, 30)
+
+
+class PayrollCalculationTests(unittest.TestCase):
+    def test_full_pay_fixed_and_variable(self):
+        pay = payroll.monthly_pay(START, START, END, [payroll.ContractPay(START, END, D('6000'), D('1200'))],
+                                  variable=D('250.005'))
+        self.assertEqual((pay.basic, pay.allowances, pay.variable, pay.gross, pay.net),
+                         (D('6000.00'), D('1200.00'), D('250.01'), D('7450.01'), D('7450.01')))
+
+    def test_join_exit_and_midmonth_change_with_unpaid_days(self):
+        join, amendment, exit_date = (date(2026, 11, n) for n in (6, 16, 25))
+        versions = [
+            payroll.ContractPay(join, date(2026, 11, 15), D('6000'), D('900')),
+            payroll.ContractPay(amendment, END, D('7500'), D('1200')),
+        ]
+        pay = payroll.monthly_pay(START, join, exit_date, versions,
+                                  unpaid_days=[date(2026, 11, 9), date(2026, 11, 20)])
+        self.assertEqual((pay.basic, pay.allowances, pay.net), (D('4050.00'), D('630.00'), D('4680.00')))
+
+    def test_deduction_aggregate_caps_and_balances(self):
+        versions = [payroll.ContractPay(START, END, D('6000'))]
+        items = [
+            payroll.Deduction('one', 'disciplinary', D('800'), D('400'), D('400')),
+            payroll.Deduction('two', 'disciplinary', D('300'), D('200'), D('200')),
+            payroll.Deduction('three', 'overpayment', D('1200'), D('1200'), D('1400')),
+            payroll.Deduction('four', 'consented_loan', D('800'), D('400'), D('350')),
+            payroll.Deduction('five', 'consented_loan', D('2200'), D('1400'), D('1400')),
+            payroll.Deduction('six', 'consented_loan', D('999'), D('500'), D('500')),
+        ]
+        pay = payroll.monthly_pay(START, START, END, versions, deductions=items)
+        self.assertEqual([x.applied for x in pay.deductions], [D(n) for n in ('300','0','1200','350','1150','0')])
+        self.assertEqual([x.remaining for x in pay.deductions], [D(n) for n in ('500','300','0','450','1050','999')])
+        self.assertEqual((pay.deducted, pay.net), (D('3000.00'), D('3000.00')))
+
+    def test_coverage_invalid_deductions_and_inconsistent_unpaid_dates_refused(self):
+        initial = payroll.ContractPay(START, END, D('6000'))
+        for versions in ([initial, initial], [payroll.ContractPay(START, date(2026, 11, 18), D('6000'))]):
+            with self.assertRaises(ValueError):
+                payroll.monthly_pay(START, START, END, versions)
+        item = payroll.Deduction('duplicate', 'damage', D('600'), D('150'), D('200'))
+        with self.assertRaises(ValueError):
+            payroll.monthly_pay(START, START, END, [initial], deductions=[item, item])
+        with self.assertRaises(ValueError):
+            payroll.monthly_pay(START, START, END, [initial], unpaid_days=[date(2026, 12, 1)])
+
+    def test_reviewed_gratuity_tiers_part_year_and_explicit_cap(self):
+        check = payroll.traditional_gratuity
+        self.assertEqual(check('6000', 364, two_year_wage_limit='144000'), D('0.00'))
+        self.assertEqual(check('6000', 365, two_year_wage_limit='144000'), D('4200.00'))
+        self.assertEqual(check('6000', 365 * 5, two_year_wage_limit='144000'), D('21000.00'))
+        self.assertEqual(check('6000', 365 * 6 + 182, two_year_wage_limit='144000'), D('29991.78'))
+        self.assertEqual(check('6000', 365 * 40, two_year_wage_limit='167400'), D('167400.00'))
+
+
+if __name__ == '__main__':
+    unittest.main()
