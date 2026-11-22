@@ -9,11 +9,3 @@ export const DESIGNATION_PRESET_COUNT = 28;
 // While false, the roles page labels them "Next release"; set it back to false only for
 // capabilities that are not hosted yet.
 export const NEXT_RELEASE_LIVE = true;
-
-// ERP releases R44 to R47 (employee overview, My team, UAE contracts and leave, delegations, vehicle
-// costs, Studio, stock and margin tools, payroll and payslips) are prepared and tested but NOT live:
-// R43 is the last confirmed live ERP (checked 22 November 2026). While false, the website labels them
-// "Next release" (homepage teaser, What's new, roles page). After the owner confirms R47 is live:
-// set it to true, move UPCOMING (src/capability-pages.jsx) into RELEASE_NOTES with the live dates,
-// and review the payroll wording on the UAE requirements page.
-export const UPCOMING_LIVE = false;

@@ -93,7 +93,8 @@ export const copy = {
     "toolsItems": [
       "Drag an optional field onto a supported form and arrange its layout in a draft before publishing.",
       "Choose report columns and filters, preview the matching records, then export CSV or print the report.",
-      "Set a rule to create a follow-up task when a date is due, or update an optional field after a record changes."
+      "Set a rule to create a follow-up task when a date is due, or update an optional field after a record changes.",
+      "Schedule a report so it reaches the right people automatically."
     ],
     "toolsNote": "Each report and rule works within its owner’s permissions. Rules start disabled; test them before enabling. Financial approval, posting and payment retain their own controls.",
     "about": "About JAKH"
@@ -192,7 +193,8 @@ export const copy = {
     "toolsItems": [
       "اسحب حقلاً اختيارياً إلى نموذج مدعوم، ورتّب تخطيطه في مسودة قبل النشر.",
       "اختر أعمدة التقرير ومرشحاته، وعاين السجلات المطابقة، ثم صدّر CSV أو اطبع التقرير.",
-      "اضبط قاعدة لإنشاء مهمة متابعة عند حلول تاريخ، أو لتحديث حقل اختياري بعد تغيّر سجل."
+      "اضبط قاعدة لإنشاء مهمة متابعة عند حلول تاريخ، أو لتحديث حقل اختياري بعد تغيّر سجل.",
+      "جدوِل تقريراً ليصل تلقائياً إلى الأشخاص المعنيين."
     ],
     "toolsNote": "تراعي التقارير والقواعد صلاحيات مالكها. تبدأ القواعد معطّلة؛ اختبرها قبل تفعيلها. وللاعتماد المالي والترحيل والسداد ضوابط مستقلة.",
     "about": "عن JAKH"

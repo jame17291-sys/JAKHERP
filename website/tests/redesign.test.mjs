@@ -78,13 +78,15 @@ test('product evidence is present in the built site',async()=>{
     assert.ok(html.includes(`product-portfolio${locale==='ar'?'-ar':''}-20261115-1280.webp`));
     assert.ok(platform.includes('id="companies"'));
     assert.ok(html.includes(`href="/${locale}/platform/#companies"`));
-    // 22 November 2026: no pricing on the site; the fourth section is the labelled next-release teaser.
-    assert.ok(html.includes('class="next-ladder"'));
-    assert.ok(html.includes(`href="/${locale}/whats-new/#next"`));
-    assert.ok(html.includes(locale==='en'?'NEXT RELEASE':'الإصدار القادم'));
-    const news=await built(ROUTES.find(r=>r.id===`${locale}.whats-new`));
-    assert.ok(news.includes('id="next"')&&news.includes(locale==='en'?'not on the demo yet':'ليست على العرض التجريبي بعد'));
-    assert.ok(news.includes(locale==='en'?'(WPS) files are not included yet':'(WPS) غير مشمولة بعد'));
+    // 22 November 2026: no pricing on the site; the fourth section is People and payroll, shown as
+    // part of the product (owner: no "new" or "next release" category; payroll and WPS listed).
+    assert.ok(html.includes('class="people-ladder"'));
+    assert.ok(html.includes(`href="/${locale}/platform/#people"`));
+    assert.ok(platform.includes('id="people"')&&platform.includes('(WPS)'));
+    for(const key of ['home','platform','roles','whats-new','plant-equipment','gcc']){
+      const page=await built(ROUTES.find(r=>r.id===`${locale}.${key}`));
+      assert.ok(!/release-badge|Next release|next release|الإصدار القادم|not on the demo yet|not included yet/.test(page),`${locale}.${key}`);
+    }
   }
 });
 

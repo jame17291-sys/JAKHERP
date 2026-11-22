@@ -133,28 +133,30 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Retain R15's main JS/CSS and vendor chunk (`index-DMIeF8x9.js`, `index-BbpcCcL_.css`, `vendor-CMOCQTWn.js`, live since 16 November) before the next client change, as R15 retained R14's
   (`index-Xl8FRfep.js`, `index-DHP8PjBN.css`, `vendor-DTvA2nfd.js`, fetched from jakh.net with their .gz).
 
-## No pricing, and the next-release list (owner, 22 November 2026; prepared as website R17, not live)
+## No pricing; people, payroll, WPS and Saudi where they belong (owner, 22 November 2026; website R17, not live)
 - The owner said: "hide pricing from the website fully, not to be mentioned anywhere". This supersedes every earlier
   pricing note in this file for the website (the $12 to $6 packs, "See pricing", the pricing teaser, the footer price
   line, the pricing schema). Removed: the Pricing pages and menu item, calculator, FAQ, price lines on the demo,
   contact, article and tour pages, the footer line, the homepage teaser, the terms figures and the offer metadata.
-  66 pages, 140 redirects; `/en/pricing*` and `/ar/pricing*` forward to the demo request page, so the gateway route
-  map does not change. "Price" in guides and product copy means the contractor's BOQ and supplier prices and stays.
+  `/en/pricing*` and `/ar/pricing*` forward to the demo request page, so no gateway route is removed. "Price" in guides and product copy means the contractor's BOQ and supplier prices and stays.
 - `scripts/commercial-offer.mjs` is kept unchanged: OPS (`crm/tests/pricing.test.mjs`) checks its packs against it.
   Nothing in `src/` may import it. `tests/subscription.test.mjs` fails if any built page, download or metadata shows
   a price, a pack or a pricing link. Older retained bundles in `public/assets` still contain the old figures; they
   are unlinked and kept only for cached pages.
-- The owner also asked to promote what the prepared ERP R47 has that the website lacks. R44 to R47 are NOT live
-  (R43 is the last confirmed live ERP), so they appear only under a "Next release" label: a homepage teaser in place
-  of the pricing teaser, a "Coming in the next release" block on What's new (`UPCOMING` in
-  `src/capability-pages.jsx`, anchor `#next`) and two badged tasks on the roles page. Content: payroll and payslips
-  (no WPS file yet), employee overview, My team, UAE contracts and leave types, approval delegation, vehicle fines,
-  tolls, accidents, fuel and cost of ownership, red problem numbers on dashboards, Studio, document history, and
-  margin analysis, expiry dates, landed costs and drop-shipping.
-- "JAKH does not run payroll" was replaced by wording that payroll is built for the next release and not on the
-  demo yet; "does not produce WPS wage files or pay salaries" stays. When the owner confirms R47 live, set
-  `UPCOMING_LIVE` to true in `src/release-status.js`, move the items into `RELEASE_NOTES` with their live dates and
-  review the UAE requirements page.
+- The owner asked to promote what the prepared ERP R47 has that the website lacks, then (same day): "do not add them
+  as what is new, i don't have any clients yet, put everything where it belongs, no new or old category, also, add
+  WPS, even if it's not yet live, I am working on it and I don't want to do the website again in a day or two".
+  So R44 to R47 features are ordinary product content with NO "new", "coming" or "Next release" label, and payroll
+  and the WPS salary file are listed although they are not on the demo yet (owner's instruction; do not re-add a
+  label or a "not included yet" line). Where they live: `PEOPLE_AREAS` in `src/capability-pages.jsx` (Platform
+  section `#people` and the homepage "People and payroll" teaser in the old pricing slot), the roles page people,
+  supply and finance tasks, vehicle costs on the plant page, and the UAE requirements "Payroll, WPS and planning"
+  card. What's new keeps only its dated live notes; do not add a "coming" block there.
+- Saudi Arabia page (owner: "saudi page is missing, while the Erp supports it"): `/en/saudi-arabia/`,
+  `/ar/saudi-arabia/` (kind `saudi`, content `buyerContent[locale].saudi`, in the Platform menu): SAR, Saudi chart,
+  15% VAT, Qiwa and Nitaqat records, Saudi leave defaults, UAE and Saudi companies together. ZATCA Fatoora, GOSI and
+  Mudad are "set up with you", never claimed as a live connection. 68 pages, 144 redirects.
+- Hosting wording no longer mentions cost: "arranged directly with Google".
 - Prepared as website R17 on `work/website-r17-no-pricing-2026-11-22`, built on the live R16 source (R16 is the SEO
   navigation release of 18 November, live from `work/website-seo-2026-11-18`). R16's main JS/CSS and vendor chunk
   (`index-B0GVp4EO.js`, `index-BbpcCcL_.css`, `vendor-CMOCQTWn.js`) are retained. Owner steps:

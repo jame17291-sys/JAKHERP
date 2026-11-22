@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRightIcon, ChartBarIcon, CheckCircleIcon, ClipboardTextIcon, FileXlsIcon, HandshakeIcon, SealCheckIcon, TruckIcon, WrenchIcon } from '@phosphor-icons/react';
 import { DESIGNATION_PRESET_COUNT } from './release-status.js';
 import { pageById } from '../scripts/site-routes.mjs';
-import { ComingNextTeaser } from './capability-pages.jsx';
+import { PeopleTeaser } from './capability-pages.jsx';
 import { fullScreen, screenImage } from './screens.js';
 
 const path = (locale, key) => pageById(`${locale}.${key}`).path;
@@ -19,7 +19,7 @@ export function RebuiltHome({page,t,components}) {
     </div></section>
     <FactTiles locale={locale}/>
     <HomePillars locale={locale}/>
-    <ComingNextTeaser locale={locale} href={path(locale,'whats-new')+'#next'}/>
+    <PeopleTeaser locale={locale} href={path(locale,'platform')+'#people'}/>
     <section className="home-closing" aria-labelledby="home-closing-title"><div className="container home-closing-inner"><div><p className="eyebrow">{ar?'لنتحدث عن شركتك':'LET’S TALK ABOUT YOUR COMPANY'}</p><h2 id="home-closing-title">{ar?'شاهد JAKH على طريقة عمل شركتك.':'See JAKH the way your company works.'}</h2><p>{ar?'أخبرنا بما يهمك، وسنرد خلال يوم واحد.':'Tell us what matters to your team. We reply within one day.'}</p></div><div className="home-closing-actions"><ButtonLink href={demo} light>{t.demo}</ButtonLink><a className="home-closing-link" href={path(locale,'contact')}>{ar?'لديك استفسار مختلف؟':'Have a different question?'}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div></div></section>
   </>;
 }
@@ -100,7 +100,7 @@ export function FormInvitation({locale,home=false}) {
 // connections (MCP, read-only as the signed-in person) and AI review (checks-only, R38).
 const FACTS = [
   ['roles', `${DESIGNATION_PRESET_COUNT}`, ['pre-made user access rights', 'مجموعة صلاحيات جاهزة للمستخدمين']],
-  ['workflow.cost-control-finance-reporting', '70+', ['ready-made reports', 'تقريراً جاهزاً']],
+  ['workflow.cost-control-finance-reporting', '80+', ['ready-made reports', 'تقريراً جاهزاً']],
   ['portals', ['Portals', 'بوابات'], ['for the consultant, suppliers, subcontractors and clients', 'للاستشاري والموردين ومقاولي الباطن والعملاء']],
   ['data-migration', ['Easy migration', 'انتقال سهل'], ['import, checked row by row', 'استيراد مع فحص كل صف']],
   ['platform', 'AI + MCP', ['Ask your AI assistant about your projects. AI review flags issues on every screen.', 'اسأل مساعد الذكاء الاصطناعي عن مشاريعك، وتنبّهك المراجعة إلى المشكلات في كل شاشة.'], '#ai'],

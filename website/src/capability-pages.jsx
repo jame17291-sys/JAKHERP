@@ -1,5 +1,4 @@
 import { ArrowRightIcon, CameraIcon, CheckCircleIcon, ClipboardTextIcon, EyeIcon, FileTextIcon, FileXlsIcon, FirstAidKitIcon, HandshakeIcon, HardHatIcon, ListChecksIcon, LockIcon, PackageIcon, SealCheckIcon, ShieldCheckIcon, SparkleIcon, WarningIcon } from '@phosphor-icons/react';
-import { UPCOMING_LIVE } from './release-status.js';
 import { pageById } from '../scripts/site-routes.mjs';
 import { PlantSection } from './plant-experience.jsx';
 import { fullScreen, screenImage } from './screens.js';
@@ -9,7 +8,7 @@ import { fullScreen, screenImage } from './screens.js';
 // Supplier and consultant portals: R28, rechecked through View as on R30/R31. Client and
 // subcontractor portals: r5. Implementation & Data Centre: R28 (library live; import path proven
 // on a synthetic copy). Quality/HSE/document control: jakh_assurance, jakh_operations, jakh_portal.
-// Do not add meeting recording, payroll, WPS or tax-compliance claims here. AI review is described
+// Do not add meeting recording or tax-compliance claims here (payroll and WPS: see PEOPLE_AREAS). AI review is described
 // only as released (checks-only mode, R38) in AI_CARDS below.
 const url = (locale, key) => pageById(`${locale}.${key}`).path;
 const pick = (locale, value) => Array.isArray(value) ? value[locale === 'ar' ? 1 : 0] : value;
@@ -168,56 +167,54 @@ export const RELEASE_NOTES = [
   ['2026-10-22', ['Client and subcontractor portals, site entry and snags', 'بوابتا العملاء ومقاولي الباطن وإدخال الموقع والملاحظات'], [['Phone-browser site receipts, snag lists, the drawing register, guided project set-up and role workspaces, plus portals for clients and subcontractors.', 'استلامات الموقع من متصفح الهاتف، وقوائم الملاحظات، وسجل المخططات، والإعداد الموجّه للمشروع، ومساحات العمل حسب الدور، إضافة إلى بوابتي العملاء ومقاولي الباطن.']]],
 ];
 
-// Prepared ERP releases R44 to R47 (hand-overs of 18 to 22 November 2026). Not live: shown only as
-// "Next release" while UPCOMING_LIVE is false. No WPS claim: the wage file is not built.
-export const UPCOMING = [
-  { key: 'payroll', title: ['Payroll and payslips', 'الرواتب وقسائم الراتب'], short: ['Monthly payroll with English and Arabic payslips, approved by HR and posted by Finance.', 'رواتب شهرية بقسائم راتب عربية وإنجليزية، يعتمدها مسؤول الموارد البشرية وترحّلها المالية.'], points: [
+// People, HR and payroll (owner, 22 November 2026): shown as part of the product, where it belongs,
+// with no "new" or "next release" label. The owner asked for payroll and WPS to be listed although
+// they are not on the demo yet (ERP R47; the WPS file is still being built).
+export const PEOPLE_AREAS = [
+  { key: 'payroll', title: ['Payroll and WPS', 'الرواتب ونظام حماية الأجور'], short: ['Monthly payroll, English and Arabic payslips and the WPS salary file.', 'رواتب شهرية وقسائم راتب عربية وإنجليزية وملف الرواتب لنظام حماية الأجور.'], points: [
     ['Monthly payroll from each employee’s dated contract: basic wage, allowances, part months, unpaid leave and approved deductions.', 'رواتب شهرية من عقد كل موظف وتواريخه: الراتب الأساسي والبدلات وأجزاء الشهر والإجازة غير المدفوعة والخصومات المعتمدة.'],
     ['HR approves and Finance posts as two separate steps, and a posted payroll can be reversed.', 'تعتمد الموارد البشرية وترحّل المالية في خطوتين منفصلتين، ويمكن عكس الرواتب المرحّلة.'],
     ['Payslips in English and Arabic, and end-of-service gratuity worked out from the contract.', 'قسائم راتب بالعربية والإنجليزية، واحتساب مكافأة نهاية الخدمة من العقد.'],
-    ['Wage Protection System (WPS) files are not included yet.', 'ملفات نظام حماية الأجور (WPS) غير مشمولة بعد.', false],
+    ['The Wage Protection System (WPS) salary file, ready for your bank or exchange house.', 'ملف الرواتب لنظام حماية الأجور (WPS) جاهزاً لمصرفك أو شركة الصرافة.'],
   ] },
-  { key: 'people', title: ['Everything about an employee on one page', 'كل ما يخص الموظف في صفحة واحدة'], short: ['Employee overview, My team for managers, UAE contracts and leave types.', 'نظرة شاملة على الموظف، و«فريقي» للمديرين، وعقود وإجازات وفق أنظمة الإمارات.'], points: [
-    ['Employee overview: contract, visa and Emirates ID expiry, time off, expenses, vehicles, equipment, training and history.', 'نظرة شاملة على الموظف: العقد وانتهاء التأشيرة والهوية الإماراتية والإجازات والمصروفات والمركبات والعهد والتدريب والسجل.'],
+  { key: 'record', title: ['One record for every employee', 'سجل واحد لكل موظف'], short: ['Contract, visa and Emirates ID expiry, time off, expenses, vehicles and equipment on one page.', 'العقد وانتهاء التأشيرة والهوية الإماراتية والإجازات والمصروفات والمركبات والعهد في صفحة واحدة.'], points: [
+    ['One overview per employee: contract, time off, expenses, vehicles, equipment, training and history.', 'نظرة شاملة لكل موظف: العقد والإجازات والمصروفات والمركبات والعهد والتدريب والسجل.'],
+    ['Visa, work permit, Emirates ID and passport expiry dates, shown in red when expired or due soon.', 'تواريخ انتهاء التأشيرة وتصريح العمل والهوية الإماراتية وجواز السفر، وتظهر بالأحمر عند انتهائها أو اقتراب موعدها.'],
+    ['UAE employment contracts with work pattern, probation, notice, leave and allowances, printed in English and Arabic.', 'عقود عمل إماراتية تشمل نمط العمل وفترة التجربة والإشعار والإجازات والبدلات، وتُطبع بالعربية والإنجليزية.'],
+    ['Pay and contract details are visible to HR only.', 'تفاصيل الراتب والعقد تظهر للموارد البشرية فقط.'],
+  ] },
+  { key: 'leave', title: ['Leave and My team', 'الإجازات و«فريقي»'], short: ['UAE leave types, and one place where managers see their people.', 'أنواع الإجازات في الإمارات، ومكان واحد يرى فيه المدير فريقه.'], points: [
+    ['UAE leave types with their rules: annual, sick, maternity, parental, bereavement, study, Hajj and unpaid leave.', 'أنواع الإجازات في الإمارات مع قواعدها: السنوية والمرضية والوضع والوالدية والحداد والدراسية والحج وغير المدفوعة.'],
     ['My team: managers see their people’s time off, expenses and equipment, and what is waiting for their approval.', '«فريقي»: يرى المدير إجازات فريقه ومصروفاتهم وعهدهم وما ينتظر اعتماده.'],
-    ['UAE employment contracts printed in English and Arabic, and UAE leave types such as annual, sick, maternity, parental and Hajj leave.', 'عقود عمل إماراتية تُطبع بالعربية والإنجليزية، وأنواع الإجازات في الإمارات مثل السنوية والمرضية والوضع والوالدية والحج.'],
-    ['Approval delegation: hand your approvals to a stand-in while you are away, with separation of duties kept.', 'تفويض الاعتماد: سلّم اعتماداتك إلى من ينوب عنك أثناء غيابك مع بقاء الفصل بين المهام.'],
+    ['Every employee requests leave, claims expenses and records time from their own account.', 'يطلب كل موظف إجازته ويقدّم مصروفاته ويسجّل وقته من حسابه.'],
   ] },
-  { key: 'vehicles', title: ['What each vehicle really costs', 'التكلفة الحقيقية لكل مركبة'], short: ['Fines, Salik and Darb tolls, accidents, fuel and cost of ownership per vehicle.', 'المخالفات ورسوم سالك ودرب والحوادث والوقود وتكلفة امتلاك كل مركبة.'], points: [
-    ['Traffic fines and Salik and Darb tolls, matched to the driver at the time.', 'المخالفات المرورية ورسوم سالك ودرب، مع ربطها بالسائق وقت وقوعها.'],
-    ['Accidents with the police report, repair cost, insurance claim and the net cost to the company.', 'الحوادث مع تقرير الشرطة وتكلفة الإصلاح ومطالبة التأمين وصافي التكلفة على الشركة.'],
-    ['Fuel fills with km per litre, and a cost-of-ownership view with the running cost per km.', 'تعبئات الوقود مع الكيلومترات لكل لتر، وعرض لتكلفة الامتلاك مع تكلفة التشغيل لكل كيلومتر.'],
-  ] },
-  { key: 'control', title: ['Clearer dashboards and your own screens', 'لوحات أوضح وشاشات من تصميمك'], short: ['Problem numbers in red with the records behind them, plus Studio for your own fields and reports.', 'أرقام المشكلات بالأحمر مع السجلات التي تفسّرها، و«الاستوديو» لحقولك وتقاريرك.'], points: [
-    ['Project dashboards show the problem number in red, and one click opens the records that explain it.', 'تعرض لوحات المشاريع رقم المشكلة بالأحمر، وبنقرة واحدة تفتح السجلات التي تفسّره.'],
-    ['Studio: add your own fields, screens, reports and simple workflows without code. It never changes access rights.', 'الاستوديو: أضف حقولك وشاشاتك وتقاريرك ومسارات عمل بسيطة دون برمجة، ولا يغيّر الصلاحيات أبداً.'],
+  { key: 'approvals', title: ['Approvals that keep moving', 'اعتمادات لا تتوقف'], short: ['Hand approvals to a stand-in while you are away, with a full history on every document.', 'سلّم اعتماداتك إلى من ينوب عنك أثناء غيابك، مع سجل كامل لكل مستند.'], points: [
+    ['Delegation: hand your approvals to a stand-in for set dates. Nobody approves two steps of the same document.', 'التفويض: سلّم اعتماداتك إلى من ينوب عنك لفترة محددة، ولا يعتمد أحد خطوتين في المستند نفسه.'],
     ['Every document keeps its history: who created it and who approved, rejected or returned it.', 'يحتفظ كل مستند بسجله: من أنشأه ومن اعتمده أو رفضه أو أعاده.'],
-    ['Sales margin analysis, expiry dates on stock, landed costs on purchases and drop-shipping.', 'تحليل هامش المبيعات، وتواريخ انتهاء صلاحية المخزون، وتكاليف الاستيراد على المشتريات، والشحن المباشر من المورّد.'],
+    ['Dashboards show a problem number in red, and one click opens the records that explain it.', 'تعرض اللوحات رقم المشكلة بالأحمر، وبنقرة واحدة تفتح السجلات التي تفسّره.'],
   ] },
 ];
-const NEXT_LABEL = ['Next release', 'في الإصدار القادم'];
+const PEOPLE_ICONS = { payroll: ListChecksIcon, record: FileTextIcon, leave: HandshakeIcon, approvals: ShieldCheckIcon };
 
-function UpcomingSection({ locale }) {
-  if (UPCOMING_LIVE) return null;
-  return <section className="container upcoming" id="next" aria-labelledby="upcoming-title">
-    <div className="upcoming-head"><h2 id="upcoming-title">{pick(locale, ['Coming in the next release', 'قريباً في الإصدار القادم'])}</h2><span className="release-badge">{pick(locale, NEXT_LABEL)}</span></div>
-    <p>{pick(locale, ['Built and tested, but not on the demo yet. We will move each item to the list below when it is live.', 'جاهزة ومختبرة، لكنها ليست على العرض التجريبي بعد. سننقل كل بند إلى القائمة أدناه عند إتاحته.'])}</p>
-    <ul className="upcoming-grid">{UPCOMING.map(group => <li key={group.key}><h3>{pick(locale, group.title)}</h3><ul>{group.points.map(point => <li key={point[0]} className={point[2] === false ? 'is-not' : undefined}>{point[2] === false ? <WarningIcon size={18} aria-hidden="true"/> : <CheckCircleIcon size={18} aria-hidden="true"/>}<span>{pick(locale, point)}</span></li>)}</ul></li>)}</ul>
+// Platform page section (#people).
+export function PeopleSection({ locale }) {
+  return <section className="container plant-section people-section" id="people" aria-labelledby="people-title">
+    <div className="plant-heading"><p className="eyebrow">{pick(locale, ['PEOPLE, HR AND PAYROLL', 'الموظفون والموارد البشرية والرواتب'])}</p><h2 id="people-title">{pick(locale, ['Your people and payroll in the same system as your projects.', 'موظفوك ورواتبهم في النظام نفسه الذي يضم مشاريعك.'])}</h2><p>{pick(locale, ['Contracts, leave, expenses and payroll follow UAE practice, in English and Arabic. Your WPS agent, worker categories and payroll policies are confirmed with you during setup.', 'العقود والإجازات والمصروفات والرواتب وفق الممارسات المعمول بها في الإمارات، بالعربية والإنجليزية. ونحدد معك أثناء الإعداد وكيل نظام حماية الأجور وفئات العاملين وسياسات الرواتب.'])}</p></div>
+    <div className="plant-grid">{PEOPLE_AREAS.map(area => { const Icon = PEOPLE_ICONS[area.key]; return <article key={area.key}><Icon size={28} aria-hidden="true"/><h3>{pick(locale, area.title)}</h3><ul className="plant-points">{area.points.map(point => <li key={point[0]}>{pick(locale, point)}</li>)}</ul></article>; })}</div>
   </section>;
 }
 
-// Homepage teaser for the same list: four short cards that open What's new.
-export function ComingNextTeaser({ locale, href }) {
-  if (UPCOMING_LIVE) return null;
-  return <section className="container next-teaser" aria-labelledby="next-teaser-title">
-    <div className="next-teaser-copy"><p className="eyebrow">{pick(locale, ['NEXT RELEASE', 'الإصدار القادم'])}</p><h2 id="next-teaser-title">{pick(locale, ['Payroll, payslips and a full view of every employee.', 'الرواتب وقسائم الراتب ونظرة كاملة على كل موظف.'])}</h2><p>{pick(locale, ['Built and tested, and arriving on the demo with the next release.', 'جاهزة ومختبرة، وتصل إلى العرض التجريبي مع الإصدار القادم.'])}</p><a className="text-link" href={href}>{pick(locale, ['See what is coming', 'اطّلع على القادم'])}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
-    <ol className="next-ladder">{UPCOMING.map(group => <li key={group.key}><span className="ladder-name">{pick(locale, group.title)}</span><span className="ladder-users">{pick(locale, group.short)}</span></li>)}</ol>
+// Homepage: the same four areas as short cards that open the Platform section.
+export function PeopleTeaser({ locale, href }) {
+  return <section className="container people-teaser" aria-labelledby="people-teaser-title">
+    <div className="people-teaser-copy"><p className="eyebrow">{pick(locale, ['PEOPLE AND PAYROLL', 'الموظفون والرواتب'])}</p><h2 id="people-teaser-title">{pick(locale, ['HR, payroll and WPS, connected to your projects.', 'الموارد البشرية والرواتب ونظام حماية الأجور، مرتبطة بمشاريعك.'])}</h2><p>{pick(locale, ['Employee records, UAE leave and contracts, payslips and the WPS salary file, in English and Arabic.', 'سجلات الموظفين والإجازات والعقود وفق أنظمة الإمارات، وقسائم الراتب وملف الرواتب لنظام حماية الأجور، بالعربية والإنجليزية.'])}</p><a className="text-link" href={href}>{pick(locale, ['See people and payroll', 'اطّلع على الموظفين والرواتب'])}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
+    <ol className="people-ladder">{PEOPLE_AREAS.map(area => <li key={area.key}><span className="ladder-name">{pick(locale, area.title)}</span><span className="ladder-users">{pick(locale, area.short)}</span></li>)}</ol>
   </section>;
 }
 
 export function ChangelogContent({ locale }) {
   const format = date => new Intl.DateTimeFormat(locale === 'ar' ? 'ar-AE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
-  return <><UpcomingSection locale={locale}/><section className="container release-notes"><p className="release-notes-intro">{locale === 'ar' ? 'نذكر هنا الإصدارات المتاحة فعلياً على العرض التجريبي فقط، الأحدث أولاً. وتُراجع متطلبات كل عميل وتُقبل أثناء التنفيذ.' : 'Only releases that are live on the demo are listed, newest first. Each customer’s requirements are still reviewed and accepted during implementation.'}</p><ol>{RELEASE_NOTES.map(([date, title, items]) => <li key={`${date}-${title[0]}`}><time dateTime={date}>{format(date)}</time><div><h2>{pick(locale, title)}</h2><ul>{items.map(item => <li key={item[0]}><CheckCircleIcon size={18} aria-hidden="true"/><span>{pick(locale, item)}</span></li>)}</ul></div></li>)}</ol></section></>;
+  return <section className="container release-notes"><p className="release-notes-intro">{locale === 'ar' ? 'نذكر هنا الإصدارات المتاحة فعلياً على العرض التجريبي فقط، الأحدث أولاً. وتُراجع متطلبات كل عميل وتُقبل أثناء التنفيذ.' : 'Only releases that are live on the demo are listed, newest first. Each customer’s requirements are still reviewed and accepted during implementation.'}</p><ol>{RELEASE_NOTES.map(([date, title, items]) => <li key={`${date}-${title[0]}`}><time dateTime={date}>{format(date)}</time><div><h2>{pick(locale, title)}</h2><ul>{items.map(item => <li key={item[0]}><CheckCircleIcon size={18} aria-hidden="true"/><span>{pick(locale, item)}</span></li>)}</ul></div></li>)}</ol></section>;
 }
 
 export const CAPABILITY_ICONS = { portals: HandshakeIcon, 'data-migration': FileXlsIcon, 'quality-documents': SealCheckIcon };

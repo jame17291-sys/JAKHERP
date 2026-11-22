@@ -1,13 +1,13 @@
 import { ArrowRightIcon, BriefcaseIcon, CalculatorIcon, ChartLineUpIcon, CloudIcon, EyeIcon, HandshakeIcon, HardHatIcon, IdentificationBadgeIcon, PackageIcon, ReceiptIcon, TagIcon, TranslateIcon, UserCircleIcon } from '@phosphor-icons/react';
 import { pageById } from '../scripts/site-routes.mjs';
-import { DESIGNATION_PRESET_COUNT, NEXT_RELEASE_LIVE, UPCOMING_LIVE } from './release-status.js';
+import { DESIGNATION_PRESET_COUNT, NEXT_RELEASE_LIVE } from './release-status.js';
 import { screenImage } from './screens.js';
 
 const url = (locale, key) => pageById(`${locale}.${key}`).path;
 const word = (locale, en, ar) => locale === 'ar' ? ar : en;
 
-function Soon({ locale, upcoming }) {
-  return (upcoming ? UPCOMING_LIVE : NEXT_RELEASE_LIVE) ? null : <span className="release-badge">{word(locale, 'Next release', 'في الإصدار القادم')}</span>;
+function Soon({ locale }) {
+  return NEXT_RELEASE_LIVE ? null : <span className="release-badge">{word(locale, 'Next release', 'في الإصدار القادم')}</span>;
 }
 
 // Verifiable product facts only: no customers, certifications or service levels.
@@ -44,17 +44,17 @@ const ROLE_GROUPS = [
     titles: ['Procurement Officer', 'Purchasing Manager', 'Storekeeper', 'Inventory Manager', 'Plant & Equipment Manager', 'Workshop Supervisor', 'Maintenance Technician', 'Fleet Coordinator'], titlesAr: ['مسؤول المشتريات', 'مدير المشتريات', 'أمين المخزن', 'مدير المخزون', 'مدير الآليات والمعدات', 'مشرف الورشة', 'فني صيانة', 'منسق الأسطول'],
     heading: ['Procurement, stores and plant', 'المشتريات والمخازن والآليات'],
     body: ['Follow material from approved demand to purchase order, partial receipt, site issue and return, with every movement allocated to its project.', 'تابع المواد من الطلب المعتمد إلى أمر الشراء والاستلام الجزئي والصرف للموقع والإرجاع، مع تخصيص كل حركة لمشروعها.'],
-    tasks: [['Raise and approve requisitions against budget', 'رفع طلبات الشراء واعتمادها مقابل الميزانية'], ['Record receipts, issues and returns', 'تسجيل الاستلامات والصرف والإرجاع'], ['Match supplier bills to linked receipts', 'مطابقة فواتير الموردين مع الاستلامات المرتبطة'], ['Book plant to projects and follow maintenance and vehicles', 'حجز المعدات للمشاريع ومتابعة الصيانة والمركبات'], ['Run the workshop: servicing by hour meter, repairs and the parts issued to them', 'إدارة الورشة: الصيانة حسب عداد الساعات والإصلاحات وقطع الغيار المصروفة لها']] },
+    tasks: [['Raise and approve requisitions against budget', 'رفع طلبات الشراء واعتمادها مقابل الميزانية'], ['Record receipts, issues and returns', 'تسجيل الاستلامات والصرف والإرجاع'], ['Match supplier bills to linked receipts', 'مطابقة فواتير الموردين مع الاستلامات المرتبطة'], ['Landed costs on purchases, expiry dates on stock and drop-shipping to site', 'تكاليف الاستيراد على المشتريات، وتواريخ انتهاء صلاحية المخزون، والشحن المباشر إلى الموقع'], ['Book plant to projects and follow maintenance and vehicles', 'حجز المعدات للمشاريع ومتابعة الصيانة والمركبات'], ['Run the workshop: servicing by hour meter, repairs and the parts issued to them', 'إدارة الورشة: الصيانة حسب عداد الساعات والإصلاحات وقطع الغيار المصروفة لها']] },
   { id: 'finance', icon: ChartLineUpIcon, image: shot('portfolio-health', 'Portfolio health: budget, actual cost, forecast and margin warnings by project, with fictional records', 'صحة المحفظة: الميزانية والتكلفة الفعلية والتوقعات وتنبيهات الهامش لكل مشروع، ببيانات خيالية'), workflow: 'cost-control-finance-reporting',
     titles: ['Accountant', 'Project Accountant', 'Accounts Payable Clerk', 'Accounts Receivable Clerk'], titlesAr: ['المحاسب', 'محاسب المشروع', 'موظف حسابات الموردين', 'موظف حسابات العملاء'],
     heading: ['Finance and accounts', 'المالية والحسابات'],
     body: ['Post invoices and bills prepared from approved certificates, record payments and reconcile project cost reports to the ledger.', 'رحّل الفواتير المُعدّة من المستخلصات المعتمدة، وسجّل الدفعات، وطابق تقارير تكلفة المشاريع مع الأستاذ العام.'],
-    tasks: [['Review draft invoices and supplier bills before posting', 'مراجعة مسودات الفواتير وفواتير الموردين قبل الترحيل'], ['Record payments and retention releases', 'تسجيل الدفعات والإفراج عن المحتجزات'], ['Reconcile cost-to-complete reports', 'مطابقة تقارير التكلفة المتبقية للإكمال']] },
+    tasks: [['Review draft invoices and supplier bills before posting', 'مراجعة مسودات الفواتير وفواتير الموردين قبل الترحيل'], ['Record payments and retention releases', 'تسجيل الدفعات والإفراج عن المحتجزات'], ['Reconcile cost-to-complete reports', 'مطابقة تقارير التكلفة المتبقية للإكمال'], ['Sales margin analysis', 'تحليل هامش المبيعات']] },
   { id: 'people', icon: UserCircleIcon,
     titles: ['HR Manager', 'Timekeeper', 'Every employee'], titlesAr: ['مدير الموارد البشرية', 'مسجل الدوام', 'كل موظف'],
-    heading: ['People and self-service', 'الموظفون والخدمة الذاتية'],
-    body: ['Every user, whatever their role, can request leave, record attendance and follow their own tasks and approvals.', 'يستطيع كل مستخدم، أياً كان دوره، طلب الإجازة وتسجيل الحضور ومتابعة مهامه واعتماداته.'],
-    tasks: [['Leave requests and attendance', 'طلبات الإجازة والحضور'], ['Personal task and approval list', 'قائمة المهام والاعتمادات الشخصية'], ['Timesheets by project and WBS item, charged to project cost', 'سجلات الوقت حسب المشروع وبند هيكل تجزئة العمل، وتُحمّل على تكلفة المشروع'], ['My team: a manager’s view of time off, expenses and equipment', '«فريقي»: عرض المدير لإجازات فريقه ومصروفاتهم وعهدهم', 'upcoming'], ['Monthly payroll with English and Arabic payslips', 'رواتب شهرية بقسائم راتب عربية وإنجليزية', 'upcoming']] },
+    heading: ['People, payroll and self-service', 'الموظفون والرواتب والخدمة الذاتية'],
+    body: ['HR keeps contracts, leave and payroll in one place. Every user, whatever their role, can request leave, record attendance and follow their own tasks and approvals.', 'تدير الموارد البشرية العقود والإجازات والرواتب في مكان واحد. ويستطيع كل مستخدم، أياً كان دوره، طلب الإجازة وتسجيل الحضور ومتابعة مهامه واعتماداته.'],
+    tasks: [['Leave requests and attendance', 'طلبات الإجازة والحضور'], ['Personal task and approval list', 'قائمة المهام والاعتمادات الشخصية'], ['Timesheets by project and WBS item, charged to project cost', 'سجلات الوقت حسب المشروع وبند هيكل تجزئة العمل، وتُحمّل على تكلفة المشروع'], ['Employee records with UAE contracts and visa and Emirates ID expiry dates', 'سجلات الموظفين مع عقود العمل الإماراتية وتواريخ انتهاء التأشيرة والهوية الإماراتية'], ['Training courses with scored assessments, skills and certificates', 'دورات تدريبية مع تقييمات بالدرجات، والمهارات والشهادات'], ['My team: a manager’s view of time off, expenses and equipment', '«فريقي»: عرض المدير لإجازات فريقه ومصروفاتهم وعهدهم'], ['Monthly payroll, English and Arabic payslips and the WPS salary file', 'رواتب شهرية وقسائم راتب عربية وإنجليزية وملف الرواتب لنظام حماية الأجور (WPS)']] },
 ];
 
 const OUTSIDE = [
@@ -70,7 +70,7 @@ function RoleGroup({ group, locale }) {
     <div className="role-copy"><Icon size={30} aria-hidden="true"/><h2>{group.heading[ar ? 1 : 0]}</h2>
       <ul className="role-titles" aria-label={word(locale, 'Job titles', 'المسميات الوظيفية')}>{names.map(name => <li key={name}>{name}</li>)}</ul>
       <p>{group.body[ar ? 1 : 0]}</p>
-      <ul className="role-tasks">{group.tasks.map(([en, arabic, next]) => <li key={en}><span>{ar ? arabic : en}</span>{next && <Soon locale={locale} upcoming={next === 'upcoming'}/>}</li>)}</ul>
+      <ul className="role-tasks">{group.tasks.map(([en, arabic, next]) => <li key={en}><span>{ar ? arabic : en}</span>{next && <Soon locale={locale}/>}</li>)}</ul>
       {group.workflow && <a className="text-link" href={url(locale, `workflow.${group.workflow}`)}>{word(locale, 'See the workflow', 'شاهد مسار العمل')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a>}
     </div>
     {group.image && <figure className="product-figure"><img {...screenImage(group.image.name, locale, '(max-width: 900px) 100vw, 50vw')} loading="lazy" decoding="async" alt={group.image.alt[ar ? 1 : 0]}/><figcaption><span>{word(locale, 'Illustrative demo data', 'بيانات تجريبية توضيحية')}</span></figcaption></figure>}
@@ -85,6 +85,7 @@ export function RolesContent({ locale }) {
         <li><strong>{word(locale, 'Pick a job title.', 'اختر المسمى الوظيفي.')}</strong> {word(locale, `${DESIGNATION_PRESET_COUNT} ready-to-use job titles cover the usual contracting roles.`, `${DESIGNATION_PRESET_COUNT} مسمى وظيفياً جاهزاً للاستخدام تغطي أدوار المقاولات المعتادة.`)}</li>
         <li><strong>{word(locale, 'Access follows the role.', 'الصلاحيات تتبع الدور.')}</strong> {word(locale, 'Records stay within the user’s company and projects. Your administrator can adjust any preset.', 'تبقى السجلات ضمن شركة المستخدم ومشاريعه، ويمكن للمسؤول تعديل أي إعداد.')}</li>
         <li><strong>{word(locale, 'A workspace for each role.', 'مساحة عمل لكل دور.')}</strong> {word(locale, 'Each role sees the menus it needs. Hiding a menu reduces clutter; it does not change access rights.', 'يرى كل دور القوائم التي يحتاجها. إخفاء القائمة يقلل التشتت ولا يغيّر ضوابط الصلاحيات.')} <Soon locale={locale}/></li>
+        <li><strong>{word(locale, 'Two-step sign-in.', 'تسجيل دخول بخطوتين.')}</strong> {word(locale, 'Each user can protect their account with a code from an authenticator app.', 'يستطيع كل مستخدم حماية حسابه برمز من تطبيق المصادقة.')}</li>
       </ol>
     </section>
     <nav className="container role-index" aria-label={word(locale, 'Roles on this page', 'الأدوار في هذه الصفحة')}>{ROLE_GROUPS.map(group => <a key={group.id} href={`#${group.id}`}>{group.heading[locale === 'ar' ? 1 : 0]}</a>)}<a href="#outside">{word(locale, 'Outside your company', 'خارج شركتك')}</a></nav>

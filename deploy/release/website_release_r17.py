@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
-"""Website R17: no pricing anywhere, and the prepared ERP releases shown as "Next release".
+"""Website R17: no pricing anywhere; people, payroll and WPS shown where they belong.
 
-Owner, 22 November 2026: "hide pricing from the website fully, not to be mentioned anywhere" and
-"see what's on R47, promote what's missing vs current website".
+Owner, 22 November 2026: "hide pricing from the website fully, not to be mentioned anywhere",
+"see what's on R47, promote what's missing vs current website", then "do not add them as what is
+new ... put everything where it belongs, no new or old category, also, add WPS, even if it's not
+yet live".
 - The Pricing pages, menu item, calculator, price lines, pack teaser, footer price line, terms
-  figures and offer metadata are gone: 66 pages, 140 redirects. The six old pricing addresses
-  forward (308) to the demo request page, so no gateway route is removed.
-- ERP R44 to R47 are prepared but not live (R43 is the last confirmed live ERP), so payroll and
-  payslips, the employee overview, My team, UAE contracts and leave, delegation, vehicle costs,
-  dashboards and Studio appear only under a "Next release" label. No WPS claim.
+  figures and offer metadata are gone. The six old pricing addresses forward (308) to the demo
+  request page, so no gateway route is removed.
+- A Saudi Arabia page (owner: "saudi page is missing, while the ERP supports it"): 68 pages,
+  144 redirects.
+- People, HR and payroll (ERP R44 to R47) are part of the product pages with no release label:
+  a Platform section (#people) and homepage teaser, roles page tasks, vehicle costs on the plant
+  page and the UAE requirements card. Payroll and the WPS salary file are listed at the owner's
+  instruction although they are not on the demo yet.
 - R16's main JS, CSS and vendor chunk are retained for cached pages.
 
 Same guarded website-only controller as R15 and R16 (R16's navigation gate is repeated here) with
-a fresh identity; it accepts only the live R16 image as its parent, never reuses earlier manifests or receipts and never touches the ERP.
+a fresh identity; it accepts only the live R16 image as its parent, never reuses earlier manifests
+or receipts and never touches the ERP.
 """
 import importlib.util
 from pathlib import Path
@@ -26,15 +32,19 @@ PRICE_WORDS = re.compile(r'/pricing/|pricing and hosting|see pricing|\$\s?\d|US\
 NAV_GROUPS = ('platform', 'solutions', 'implementation', 'resources')
 NAV_HTML = 'class="nav-dropdown" id="nav-%s" hidden=""'
 EXPECT_TEXT = {
-    '/en/?r17=next': 'Payroll, payslips and a full view of every employee.',
-    '/ar/?r17=next': 'الرواتب وقسائم الراتب ونظرة كاملة على كل موظف.',
-    '/en/?r17=link': 'href="/en/whats-new/#next"',
-    '/en/whats-new/?r17=next': 'Coming in the next release',
-    '/ar/whats-new/?r17=next': 'قريباً في الإصدار القادم',
-    '/en/whats-new/?r17=honest': 'Built and tested, but not on the demo yet.',
-    '/en/whats-new/?r17=wps': '(WPS) files are not included yet',
-    '/en/roles/?r17=badge': 'class="release-badge"',
-    '/ar/roles/?r17=badge': 'class="release-badge"',
+    '/en/?r17=people': 'HR, payroll and WPS, connected to your projects.',
+    '/ar/?r17=people': 'الموارد البشرية والرواتب ونظام حماية الأجور، مرتبطة بمشاريعك.',
+    '/en/?r17=link': 'href="/en/platform/#people"',
+    '/en/platform/?r17=people': 'id="people"',
+    '/en/platform/?r17=wps': 'The Wage Protection System (WPS) salary file',
+    '/ar/platform/?r17=wps': 'ملف الرواتب لنظام حماية الأجور (WPS)',
+    '/en/roles/?r17=payroll': 'Monthly payroll, English and Arabic payslips and the WPS salary file',
+    '/en/plant-equipment/?r17=fleet': 'Salik and Darb tolls',
+    '/en/gcc-contractors/?r17=wps': 'prepares the WPS salary file',
+    '/en/saudi-arabia/': 'For contracting teams in Saudi Arabia',
+    '/ar/saudi-arabia/': 'لفرق المقاولات في المملكة العربية السعودية',
+    '/en/saudi-arabia/?r17=vat': '15% standard VAT',
+    '/en/?r17=saudi': 'href="/en/saudi-arabia/"',
     '/en/terms/?r17=terms': 'This website does not make a commercial offer.',
     '/en/demo/?r17=demo': 'After the call, explore JAKH yourself.',
 }
@@ -48,7 +58,12 @@ EXPECT_ABSENT = {
     '/en/terms/?r17=price': 'US$',
     '/ar/terms/?r17=price': 'دولار',
     '/en/about/?r17=price': 'pricing',
-    '/en/roles/?r17=payroll': 'JAKH does not run payroll',
+    '/en/roles/?r17=old-payroll': 'JAKH does not run payroll',
+    '/en/gcc-contractors/?r17=old-payroll': 'does not run payroll',
+    # No "new" or "next release" category anywhere (owner, 22 November 2026).
+    '/en/?r17=label': 'Next release',
+    '/en/whats-new/?r17=label': 'Coming in the next release',
+    '/en/platform/?r17=label': 'release-badge',
 }
 
 
@@ -76,10 +91,6 @@ def configure():
                 # Earlier releases' pricing expectations go with the pricing pages.
                 if path.split('?')[0] not in pages or 'pricing' in path:
                     del result[group][path]
-        # R8 expected no badge on the roles page; R17 labels the two R44 to R47 tasks there.
-        for path in ('/en/roles/', '/ar/roles/'):
-            if result['expect_absent'].get(path) == 'release-badge':
-                del result['expect_absent'][path]
         for locale in ('en', 'ar'):   # R16: crawlable navigation, collapsed until opened
             for key in NAV_GROUPS:
                 result['expect_text']['/%s/?r16=%s' % (locale, key)] = NAV_HTML % key

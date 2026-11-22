@@ -1,8 +1,68 @@
 export const buyerContent = {
   "en": {
+    "saudi": {
+      "title": "For contracting teams in Saudi Arabia",
+      "intro": "Run a Saudi company in JAKH in Arabic and English: Saudi riyal, the Saudi chart of accounts, 15% VAT and Saudi employment records. ZATCA e-invoicing and your employer registrations are set up with you during implementation.",
+      "capabilities": [
+        {
+          "title": "Saudi company setup",
+          "status": "Available",
+          "body": "Set the company’s country to Saudi Arabia and JAKH applies the Saudi riyal, the Saudi chart of accounts and 15% standard VAT. Branches follow their legal entity, and a company that is already configured keeps its settings."
+        },
+        {
+          "title": "Arabic and English",
+          "status": "Available",
+          "body": "A bilingual interface with right-to-left layouts, and English and Arabic PDFs of the main JAKH documents, such as client payment certificates and cost reports."
+        },
+        {
+          "title": "Saudi employment records",
+          "status": "Available",
+          "body": "Employment contracts carry Qiwa verification details, Saudi leave defaults and a bilingual summary. HR records Nitaqat assessments for each establishment with their date and scope."
+        },
+        {
+          "title": "UAE and Saudi companies together",
+          "status": "Available",
+          "body": "A group can run its UAE and Saudi companies side by side in one JAKH. Each company keeps its own currency, tax, records and lock dates, and people see only the companies they are given."
+        },
+        {
+          "title": "ZATCA e-invoicing (Fatoora)",
+          "status": "Set up with each taxpayer",
+          "body": "Fatoora onboarding is done for your registered entity during implementation and accepted separately. The demo has no live connection to ZATCA."
+        },
+        {
+          "title": "GOSI, Mudad and wage protection",
+          "status": "Confirm during setup",
+          "body": "JAKH runs payroll with English and Arabic payslips. Your GOSI and Mudad registrations, wage-protection file and payroll policies are confirmed for your establishment during setup. JAKH does not pay salaries itself."
+        },
+        {
+          "title": "Contract records and terms",
+          "status": "Configure for your contract",
+          "body": "Connect estimates, budgets, purchases, certificates, variations, advances and retention. Agree the rules against your contract, whether FIDIC-based or local conditions."
+        },
+        {
+          "title": "Google Cloud hosting",
+          "status": "Sized for each project",
+          "body": "Hosting is on Google Cloud and arranged directly with Google. Confirm production location, backups, recovery and Saudi data-residency requirements before go-live. The current website and demo run in the United States."
+        }
+      ],
+      "sources": [
+        {
+          "title": "ZATCA: e-invoicing phases",
+          "url": "https://zatca.gov.sa/en/E-Invoicing/Introduction/Pages/Roll-out-phases.aspx?lang=en"
+        },
+        {
+          "title": "Saudi HRSD: wage protection file service",
+          "url": "https://www.hrsd.gov.sa/hi/node/5566307"
+        },
+        {
+          "title": "FIDIC: contract data and Particular Conditions",
+          "url": "https://fidic.org/books/construction-contract-2nd-ed-2017-red-book"
+        }
+      ]
+    },
     "regional": {
       "title": "For contracting teams in the UAE",
-      "intro": "Estimate, manage projects and review commercial records in English and Arabic. Built for contractors in the UAE; work in Saudi Arabia or another GCC country is reviewed per project. Confirm tax, e-invoicing and hosting requirements for your entity during implementation.",
+      "intro": "Estimate, manage projects and review commercial records in English and Arabic. Built for contractors in the UAE, with a Saudi company setup as well; another GCC country is reviewed per project. Confirm tax, e-invoicing and hosting requirements for your entity during implementation.",
       "capabilities": [
         {
           "title": "English and Arabic",
@@ -32,17 +92,17 @@ export const buyerContent = {
         {
           "title": "VAT and e-invoicing",
           "status": "Country-specific scope",
-          "body": "Review UAE VAT and e-invoicing requirements for your entity, and Saudi VAT and ZATCA requirements if you also work there. Any connection to a tax authority or e-invoicing provider is validated and accepted separately; the demo has no live connection."
+          "body": "JAKH prepares a UAE VAT summary by return box. Review UAE VAT and e-invoicing requirements for your entity, and Saudi VAT and ZATCA requirements if you also work there. Any connection to a tax authority or e-invoicing provider is validated and accepted separately; the demo has no live connection."
         },
         {
           "title": "Payroll, WPS and planning",
-          "status": "Agreed integration scope",
-          "body": "Payroll with English and Arabic payslips is built for the next release and is not on the demo yet. JAKH does not produce WPS wage files or pay salaries. Labour cost reaches projects through timesheets. Import Primavera P6 or MS Project schedule progress, and labour cost from Jisr, through approved file mappings. These are file imports, not live connections; any live connection is scoped and validated separately."
+          "status": "Confirm during setup",
+          "body": "JAKH runs monthly payroll from employment contracts, with English and Arabic payslips, UAE leave types and end-of-service gratuity, and prepares the WPS salary file for your bank or exchange house. Your WPS agent, worker categories and payroll policies are confirmed during setup. JAKH does not pay salaries itself. Labour cost reaches projects through timesheets. Import Primavera P6 or MS Project schedule progress, and labour cost from Jisr, through approved file mappings. These are file imports, not live connections; any live connection is scoped and validated separately."
         },
         {
           "title": "Google Cloud hosting",
           "status": "Sized for each project",
-          "body": "Hosting is paid directly to Google; requirements and costs are discussed per project. The current website and demo run in the United States. Confirm production location, backups, recovery and data-residency requirements before go-live."
+          "body": "Hosting is arranged directly with Google; requirements are discussed per project. The current website and demo run in the United States. Confirm production location, backups, recovery and data-residency requirements before go-live."
         }
       ],
       "sources": [
@@ -166,7 +226,7 @@ export const buyerContent = {
         {
           "heading": "Country and contract requirements",
           "paragraphs": [
-            "Tax, e-invoicing, contract procedures and data residency need review for your implementation. JAKH does not produce WPS wage files. The website does not establish regulatory approval, FIDIC endorsement or approval of any live connection to another system.",
+            "Tax, e-invoicing, contract procedures and data residency need review for your implementation. The website does not establish regulatory approval, FIDIC endorsement or approval of any live connection to another system.",
             "Articles and demonstrations provide general product and workflow information. They do not determine contractual entitlement or replace legal, tax or financial advice."
           ]
         },
@@ -195,6 +255,66 @@ export const buyerContent = {
     }
   },
   "ar": {
+    "saudi": {
+      "title": "لفرق المقاولات في المملكة العربية السعودية",
+      "intro": "أدر شركتك السعودية في JAKH بالعربية والإنجليزية: الريال السعودي، ودليل الحسابات السعودي، وضريبة القيمة المضافة 15%، وسجلات التوظيف السعودية. ونُعدّ معك أثناء التنفيذ الفوترة الإلكترونية لدى هيئة الزكاة والضريبة والجمارك وتسجيلات منشأتك.",
+      "capabilities": [
+        {
+          "title": "إعداد الشركة السعودية",
+          "status": "متاح",
+          "body": "اختر المملكة العربية السعودية دولةً للشركة فيطبّق JAKH الريال السعودي ودليل الحسابات السعودي وضريبة القيمة المضافة الأساسية 15%. تتبع الفروع منشأتها القانونية، وتحتفظ الشركة المُعدّة مسبقاً بإعداداتها."
+        },
+        {
+          "title": "العربية والإنجليزية",
+          "status": "متاح",
+          "body": "واجهة بلغتين مع تخطيط من اليمين إلى اليسار، وملفات PDF بالعربية والإنجليزية لمستندات JAKH الرئيسية، مثل مستخلصات العميل وتقارير التكلفة."
+        },
+        {
+          "title": "سجلات التوظيف السعودية",
+          "status": "متاح",
+          "body": "تتضمن عقود العمل بيانات التوثيق في منصة قوى، وإعدادات الإجازات السعودية، وملخصاً بلغتين. وتسجّل الموارد البشرية تقييمات نطاقات لكل منشأة مع تاريخها ونطاقها."
+        },
+        {
+          "title": "شركات الإمارات والسعودية معاً",
+          "status": "متاح",
+          "body": "تستطيع المجموعة إدارة شركاتها في الإمارات والسعودية جنباً إلى جنب في نظام JAKH واحد. تحتفظ كل شركة بعملتها وضريبتها وسجلاتها وتواريخ إقفالها، ولا يرى المستخدمون إلا الشركات الممنوحة لهم."
+        },
+        {
+          "title": "الفوترة الإلكترونية (فاتورة)",
+          "status": "تُعدّ لكل مكلّف",
+          "body": "يجري الانضمام إلى منصة فاتورة لمنشأتك المسجّلة أثناء التنفيذ ويُقبل بصورة مستقلة. لا يتضمن العرض التجريبي اتصالاً فعلياً بهيئة الزكاة والضريبة والجمارك."
+        },
+        {
+          "title": "التأمينات الاجتماعية ومُدد وحماية الأجور",
+          "status": "تُحدد أثناء الإعداد",
+          "body": "يُعدّ JAKH الرواتب مع قسائم راتب بالعربية والإنجليزية. تُحدَّد أثناء الإعداد تسجيلات منشأتك في التأمينات الاجتماعية ومُدد وملف حماية الأجور وسياسات الرواتب. لا يصرف JAKH الأجور بنفسه."
+        },
+        {
+          "title": "سجلات العقد وشروطه",
+          "status": "إعداد بحسب عقدك",
+          "body": "اربط الدراسات والميزانيات والمشتريات والمستخلصات وأوامر التغيير والدفعات المقدمة والمحتجزات. واتفق على القواعد وفق عقدك، سواء استند إلى فيديك أو إلى شروط محلية."
+        },
+        {
+          "title": "استضافة Google Cloud",
+          "status": "بحسب احتياجات كل مشروع",
+          "body": "الاستضافة على Google Cloud وتُرتَّب مباشرة مع Google. حدد قبل التشغيل موقع الإنتاج والنسخ الاحتياطية والاستعادة ومتطلبات إقامة البيانات في السعودية. يعمل الموقع والعرض التجريبي الحاليان في الولايات المتحدة."
+        }
+      ],
+      "sources": [
+        {
+          "title": "هيئة الزكاة والضريبة والجمارك: مراحل الفوترة الإلكترونية",
+          "url": "https://zatca.gov.sa/en/E-Invoicing/Introduction/Pages/Roll-out-phases.aspx?lang=en"
+        },
+        {
+          "title": "وزارة الموارد البشرية والتنمية الاجتماعية: ملف حماية الأجور",
+          "url": "https://www.hrsd.gov.sa/hi/node/5566307"
+        },
+        {
+          "title": "فيديك FIDIC: بيانات العقد والشروط الخاصة",
+          "url": "https://fidic.org/books/construction-contract-2nd-ed-2017-red-book"
+        }
+      ]
+    },
     "regional": {
       "title": "لفرق المقاولات في الإمارات",
       "intro": "أنجز الدراسات وأدر المشاريع وراجع السجلات التجارية بالعربية والإنجليزية. مصمم للمقاولين في الإمارات، ويُراجع العمل في السعودية أو أي دولة خليجية أخرى لكل مشروع على حدة. حدد متطلبات الضرائب والفوترة الإلكترونية والاستضافة لمنشأتك أثناء التنفيذ.",
@@ -227,12 +347,12 @@ export const buyerContent = {
         {
           "title": "ضريبة القيمة المضافة والفوترة الإلكترونية",
           "status": "نطاق خاص بكل دولة",
-          "body": "راجع متطلبات ضريبة القيمة المضافة والفوترة الإلكترونية في الإمارات لمنشأتك، ومتطلبات ضريبة السعودية وزاتكا إن كنت تعمل هناك أيضًا. يُتحقق من أي ربط مع الجهة الضريبية أو مزود الفوترة الإلكترونية ويُقبل بشكل مستقل؛ ولا يتضمن العرض التجريبي أي ربط فعلي."
+          "body": "يُعدّ JAKH ملخصاً لضريبة القيمة المضافة في الإمارات حسب خانات الإقرار. راجع متطلبات ضريبة القيمة المضافة والفوترة الإلكترونية في الإمارات لمنشأتك، ومتطلبات ضريبة السعودية وزاتكا إن كنت تعمل هناك أيضًا. يُتحقق من أي ربط مع الجهة الضريبية أو مزود الفوترة الإلكترونية ويُقبل بشكل مستقل؛ ولا يتضمن العرض التجريبي أي ربط فعلي."
         },
         {
           "title": "الرواتب وحماية الأجور والتخطيط",
-          "status": "نطاق ربط متفق عليه",
-          "body": "الرواتب بقسائم راتب عربية وإنجليزية جاهزة للإصدار القادم وليست على العرض التجريبي بعد. لا يُعدّ JAKH ملفات حماية الأجور WPS ولا يصرف الأجور. تصل تكلفة العمالة إلى المشاريع عبر سجلات الوقت. استورد تقدم الجدول الزمني من Primavera P6 أو MS Project، وتكلفة العمالة من جسر، عبر مطابقات ملفات معتمدة. هذه عمليات استيراد ملفات وليست ربطاً مباشراً؛ ويُحدد نطاق أي ربط مباشر ويُتحقق منه بشكل مستقل."
+          "status": "تُحدد أثناء الإعداد",
+          "body": "يُعدّ JAKH الرواتب الشهرية من عقود العمل، مع قسائم راتب عربية وإنجليزية وأنواع الإجازات في الإمارات ومكافأة نهاية الخدمة، ويجهّز ملف الرواتب لنظام حماية الأجور WPS لمصرفك أو شركة الصرافة. يُحدَّد أثناء الإعداد وكيل نظام حماية الأجور وفئات العاملين وسياسات الرواتب. لا يصرف JAKH الأجور بنفسه. تصل تكلفة العمالة إلى المشاريع عبر سجلات الوقت. استورد تقدم الجدول الزمني من Primavera P6 أو MS Project، وتكلفة العمالة من جسر، عبر مطابقات ملفات معتمدة. هذه عمليات استيراد ملفات وليست ربطاً مباشراً؛ ويُحدد نطاق أي ربط مباشر ويُتحقق منه بشكل مستقل."
         },
         {
           "title": "استضافة Google Cloud",
@@ -361,7 +481,7 @@ export const buyerContent = {
         {
           "heading": "متطلبات الدولة والعقد",
           "paragraphs": [
-            "تحتاج الضرائب والفوترة الإلكترونية وإجراءات العقد وإقامة البيانات إلى مراجعة لبيئتك. لا يُعدّ JAKH ملفات حماية الأجور WPS. ولا يثبت الموقع اعتمادًا تنظيميًا أو تأييدًا من FIDIC أو اعتماد أي اتصال فعلي بنظام خارجي.",
+            "تحتاج الضرائب والفوترة الإلكترونية وإجراءات العقد وإقامة البيانات إلى مراجعة لبيئتك. ولا يثبت الموقع اعتمادًا تنظيميًا أو تأييدًا من FIDIC أو اعتماد أي اتصال فعلي بنظام خارجي.",
             "تقدم المقالات والعروض معلومات عامة عن المنتج ومسارات العمل. ولا تقرر الاستحقاق التعاقدي أو تحل محل المشورة القانونية أو الضريبية أو المالية."
           ]
         },

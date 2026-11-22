@@ -12,7 +12,7 @@ import { AboutContent } from './commercial-experience.jsx';
 import { RolesContent } from './roles-experience.jsx';
 import { RebuiltHome, ProductPreview, Ecosystem, FormInvitation, KnowledgeSection } from './erp-experience.jsx';
 import { fullScreen, screenImage } from './screens.js';
-import { AiSection, CompaniesSection, CAPABILITY_PAGES, CapabilityContent, ChangelogContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
+import { AiSection, CompaniesSection, PeopleSection, CAPABILITY_PAGES, CapabilityContent, ChangelogContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
 
 const workflowIds = ['tendering-estimating', 'projects-contracts', 'procurement-site-operations', 'commercial-certificates-variations', 'cost-control-finance-reporting'];
 const workflowIcons = [ClipboardTextIcon, FileTextIcon, ShoppingCartIcon, ClipboardTextIcon, ChartBarIcon];
@@ -40,7 +40,7 @@ function Header({ page, t }) {
     document.addEventListener('pointerdown', outside);return () => document.removeEventListener('pointerdown', outside);
   }, []);
   const groups = [
-    ['platform', t.platform, [['platform', t.platform], ['tour', locale === 'ar' ? 'جولة المنتج' : 'Product tour'], ['roles', locale === 'ar' ? 'لكل دور في فريقك' : 'For every role'], ['portals', locale === 'ar' ? 'البوابات' : 'Portals'], ['plant-equipment', locale === 'ar' ? 'الآليات والمعدات' : 'Plant & equipment'], ['quality-documents', locale === 'ar' ? 'الجودة والسلامة والمستندات' : 'Quality, HSE & documents'], ['gcc', locale === 'ar' ? 'متطلبات الإمارات' : 'UAE requirements'], ['solutions', t.allWorkflows]]],
+    ['platform', t.platform, [['platform', t.platform], ['tour', locale === 'ar' ? 'جولة المنتج' : 'Product tour'], ['roles', locale === 'ar' ? 'لكل دور في فريقك' : 'For every role'], ['portals', locale === 'ar' ? 'البوابات' : 'Portals'], ['plant-equipment', locale === 'ar' ? 'الآليات والمعدات' : 'Plant & equipment'], ['quality-documents', locale === 'ar' ? 'الجودة والسلامة والمستندات' : 'Quality, HSE & documents'], ['gcc', locale === 'ar' ? 'متطلبات الإمارات' : 'UAE requirements'], ['saudi', locale === 'ar' ? 'المملكة العربية السعودية' : 'Saudi Arabia'], ['solutions', t.allWorkflows]]],
     ['solutions', t.solutions, workflowIds.map(id => [`workflow.${id}`, workflowDetails[id][locale].short])],
     ['implementation', t.implementation, [['implementation', t.implementation], ['data-migration', locale === 'ar' ? 'الانتقال من Excel' : 'Move from Excel'], ['demo', t.demo], ['contact', t.contact]]],
     ['resources', t.resources, [['resources', t.allResources], ['whats-new', locale === 'ar' ? 'الجديد في JAKH' : 'What’s new'], ['article.tender-to-project-handover', pageById(`${locale}.article.tender-to-project-handover`).title], ['article.construction-budget-commitment-actual-forecast', pageById(`${locale}.article.construction-budget-commitment-actual-forecast`).title]]],
@@ -116,6 +116,7 @@ function PlatformPage({ page, t }) {
     <Ecosystem locale={locale}/><ProductPreview locale={locale}/><PlatformModules locale={locale} Figure={ProductFigure}/>
     <section className="tools-section"><div className="container tools-inner"><div><p className="eyebrow">{locale === 'ar' ? 'النماذج والتقارير والمتابعة' : 'FORMS, REPORTS AND FOLLOW-UP'}</p><h2>{t.toolsTitle}</h2><p>{t.toolsText}</p><ul className="tools-examples">{t.toolsItems.map(item => <li key={item}>{item}</li>)}</ul><p className="example-note">{t.toolsNote}</p></div><ProductFigure file="report-builder" label={locale === 'ar' ? 'اختيار أعمدة التقرير وعوامل التصفية في منشئ التقارير في JAKH' : 'Choosing report columns and filters in the JAKH Report Builder'} locale={locale}/></div></section>
     <KnowledgeSection locale={locale}/>
+    <PeopleSection locale={locale}/>
     <CompaniesSection locale={locale}/>
     <AiSection locale={locale}/>
     <section className="container language-section"><GlobeIcon size={38}/><div><h2>{t.languagesTitle}</h2><p>{t.languagesText}</p><TextLink href={alternateFor(page).path}>{locale === 'ar' ? 'Explore this page in English' : 'استكشف هذه الصفحة بالعربية'}</TextLink></div></section>
@@ -161,6 +162,7 @@ export function App({ initialPage }) {
   switch (page.kind) {
     case 'tour': content = <><PageIntro page={page} t={t} label={page.locale==='ar'?'جولة المنتج':'PRODUCT TOUR'}/><ProductTour locale={page.locale}/><Cta locale={page.locale} pageKey="tour"/></>;break;
     case 'regional': content = <><PageIntro page={page} t={t} label={page.locale === 'ar' ? 'متطلبات الإمارات' : 'UAE REQUIREMENTS'} title={buyerContent[page.locale].regional.title} intro={buyerContent[page.locale].regional.intro}/><RegionalContent locale={page.locale}/><Cta locale={page.locale} pageKey="regional"/></>;break;
+    case 'saudi': content = <><PageIntro page={page} t={t} label={page.locale === 'ar' ? 'المملكة العربية السعودية' : 'SAUDI ARABIA'} title={buyerContent[page.locale].saudi.title} intro={buyerContent[page.locale].saudi.intro}/><RegionalContent locale={page.locale} region="saudi"/><Cta locale={page.locale} pageKey="saudi"/></>;break;
     case 'privacy': case 'terms': content = <><PageIntro page={page} t={t} label={page.kind === 'privacy' ? (page.locale === 'ar' ? 'الخصوصية' : 'PRIVACY') : (page.locale === 'ar' ? 'شروط الموقع' : 'WEBSITE TERMS')} title={buyerContent[page.locale][page.kind].title} intro={buyerContent[page.locale][page.kind].intro}/><LegalContent locale={page.locale} type={page.kind}/></>;break;
     case 'about': content = <><PageIntro page={page} t={t} label={t.about} title={page.locale === 'ar' ? 'نظام ERP جديد للمقاولين في الإمارات.' : 'A new ERP for UAE contractors.'} intro={page.locale === 'ar' ? 'لماذا بنينا JAKH، وأين يقف اليوم، وما سنفعله وما لن نفعله.' : 'Why we built JAKH, where it stands today and what we will and will not do.'}/><AboutContent locale={page.locale}/><Cta locale={page.locale} pageKey="about"/></>;break;
     case 'roles': content = <><PageIntro page={page} t={t} label={page.locale==='ar'?'لكل دور':'FOR EVERY ROLE'} title={page.locale==='ar'?'كل شخص في فريقك يعمل على السجلات نفسها.':'Everyone on your team works from the same records.'}/><RolesContent locale={page.locale}/><Cta locale={page.locale} pageKey="roles"/></>;break;

@@ -25,7 +25,7 @@ function ownFile(value) {
 
 test('every built page needs nothing the page policy refuses', async () => {
   const pages = (await files(dist, '.html')).filter(path => !relative(dist, path).startsWith('downloads/'));
-  assert.ok(pages.length >= 66, `${pages.length} pages`);
+  assert.ok(pages.length >= 68, `${pages.length} pages`);
   for (const path of pages) {
     const html = await readFile(path, 'utf8');
     const name = relative(dist, path);

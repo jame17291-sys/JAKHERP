@@ -1,50 +1,80 @@
-# Website R17 — no pricing; R44 to R47 shown as "Next release" (22 November 2026)
+# Website R17 — no pricing; people, payroll, WPS and Saudi Arabia where they belong (22 November 2026)
 
 **Prepared and tested, NOT live. Website R16 stays live until the owner runs the command below.**
 Branch `work/website-r17-no-pricing-2026-11-22` (from the live R16 source `e16a8794`), release
 `jakh-website-20261122-r17`, folder `website-20261122-r17`, manifest `deploy/release/website-r17.json`
-(222 files, 66 pages, 140 redirects). Website only: the ERP, OPS, databases and access are untouched.
+(68 pages, 144 redirects). Website only: the ERP, OPS, databases and access are untouched.
 
 ## What the owner asked (22 November 2026)
 
-- "hide pricing from the website fully, not to be mentioned anywhere"
-- "read codex and see what's on R47, promote what's missing vs current website"
+1. "hide pricing from the website fully, not to be mentioned anywhere"
+2. "read codex and see what's on R47, promote what's missing vs current website"
+3. "do not add them as what is new, i don't have any clients yet, put everything where it belongs, no new
+   or old category, also, add WPS, even if it's not yet live, I am working on it and I don't want to do
+   the website again in a day or two for this"
+4. "i think saudi page is missing, while the Erp supports it, make sure nothing else is missing and it's
+   all there, also, have a look again at the pages and see if redesign is required/recommended"
 
 ## What changes on jakh.net
 
-- **Pricing is gone everywhere**: the Pricing pages and menu item, the calculator and questions, the
-  homepage price teaser, the footer price line, the price lines on the demo, contact, guide and tour
-  pages, the figures in the website terms, the two download pages' pricing links and the price data
-  search engines read. The old `/en/pricing/` and `/ar/pricing/` addresses forward to the demo request
-  page. "Price" in guides and product copy still means the contractor's own BOQ and supplier prices.
-- **Next release, clearly labelled** (R44 to R47 are built and tested but not on the demo; R43 is the
-  last confirmed live ERP): a homepage teaser where the price teaser was, a "Coming in the next
-  release" block on What's new, and two labelled tasks on the roles page. It covers payroll and
-  payslips (with a plain "WPS files are not included yet"), the employee overview, My team, UAE
-  contracts and leave types, approval delegation, vehicle fines, tolls, accidents, fuel and cost of
-  ownership, red problem numbers on dashboards, Studio, document history, and margin analysis,
-  expiry dates, landed costs and drop-shipping.
-- "JAKH does not run payroll" now reads that payroll is built for the next release and is not on the
-  demo yet; "does not produce WPS wage files or pay salaries" stays.
+- **Pricing is gone everywhere**: the Pricing pages and menu item, calculator and questions, homepage
+  price teaser, footer price line, price lines on the demo, contact, guide and tour pages, the figures in
+  the website terms, the download pages' pricing links and the price data search engines read. Hosting
+  text no longer mentions cost. Old `/en/pricing/` and `/ar/pricing/` addresses forward to the demo
+  request page. "Price" in guides and product copy still means the contractor's BOQ and supplier prices.
+- **People, HR and payroll** as ordinary product content, with no "new" or "next release" label: a
+  Platform section (`#people`) and a homepage section in the old pricing slot (payroll and the WPS salary
+  file, one record per employee, UAE leave and My team, delegation and document history), roles page
+  tasks, and the UAE requirements card.
+- **Saudi Arabia page** (`/en/saudi-arabia/`, `/ar/saudi-arabia/`, in the Platform menu): Saudi riyal,
+  Saudi chart of accounts, 15% VAT, Qiwa and Nitaqat records, Saudi leave defaults, UAE and Saudi
+  companies together. ZATCA Fatoora, GOSI and Mudad are described as set up with the customer.
+- **Other ERP features the site never mentioned**, each on the page where it belongs: tender register
+  and hit rate; mobilisation and preliminaries recovery; purchase agreements, supplier performance,
+  slow stock and remittances; bank guarantees, claims and change events, subcontractor compliance and
+  statements; project cash flow and the 13-week cash forecast, project limits and alerts, month-end
+  pack, WIP, financial statements, UAE VAT summary, labour charging and manpower histogram; internal
+  plant hire, hired-in equipment, tool custody and equipment requests; vehicle fines, tolls, accidents,
+  fuel and cost of ownership; landed costs, expiry dates, drop-shipping and margin analysis; training;
+  two-step sign-in; scheduled reports. The report count is now "80+" (the catalogue lists 87).
 - OPS keeps its user packs: `website/scripts/commercial-offer.mjs` is unchanged and no page uses it.
+
+## Stated plainly once
+
+The live demo is ERP R43. Payroll, the employee overview, My team and the other R44 to R47 items are
+built and tested but not on the demo, the WPS salary file is still being built, and the Saudi company
+setup passed on test data only. The owner chose to list them now. A lead who asks to see them on the
+demo before R47 is live will not find them.
 
 ## Evidence
 
-- Website tests 70 passed, 0 failed; a new test scans every built page, download, title, description
-  and the sitemap for a price, a pack or a pricing link. Gateway tests 15 passed. OPS pack test 8 passed.
-- Release tests 56 passed, 2 skipped (the R14 and R15 "matches the current build" checks, which are
-  historical now). R17's own tests run every release gate on the built site: 66 pages, 53 expected and
-  20 forbidden texts, no pricing words on any page, the six old pricing addresses forwarding (308),
-  navigation on every page, unknown parent image refused.
+- Website tests 70 passed, 0 failed; one scans every built page, download, title, description and the
+  sitemap for a price, a pack or a pricing link, and key pages for any "next release" label.
+  Gateway tests 15 passed. OPS pack test 8 passed.
+- Release tests 56 passed, 2 skipped (the R14 and R15 "matches the current build" checks, historical
+  now). R17's own tests run every release gate on the built site: 68 pages, expected and forbidden
+  texts, no pricing words on any page, the six old pricing addresses forwarding (308), navigation on
+  every page, unknown parent image refused.
 - Every file R16 served is still shipped byte for byte; R16's main JS, CSS and vendor chunk were fetched
   from jakh.net on 22 November and match `website-r16.json`.
-- Browser (local build): English and Arabic homepage and What's new at desktop and 375 px, no sideways
-  scroll, no console errors, `/en/pricing/` lands on the demo page.
+- The gap list came from a source comparison of the ERP's models, report catalogue and handbook with the
+  website text. An attendance kiosk and UBL e-invoice files were inferred only and are NOT on the site.
+- Browser (local build): homepage, Platform people section, roles, plant and Saudi pages in English and
+  Arabic at desktop and 375 px: no sideways scroll, no console errors.
 
 Not checked: the hosted build in the pinned Node image (the owner command does it and refuses any
-difference from the manifest), and the pages through the live gateway. Older retained script files
-from R14 to R16 still contain the old figures; nothing links to them and they are kept only so cached
-pages keep working.
+difference from the manifest), and the pages through the live gateway. Older retained script files from
+R14 to R16 still contain the old figures; nothing links to them and they are kept only so cached pages
+keep working. No new screenshots were captured for payroll or the employee record (they are not on the
+demo to capture).
+
+## Design review (recommendation, nothing redesigned)
+
+The homepage is short and clear (about 2,700 px). The Platform page is the weak one: about 13,000 px
+and 11 blocks, now including people and payroll. Recommended next: make Platform a short hub and give
+People & payroll its own page with real screenshots once R47 is on the demo; give the UAE and Saudi
+requirement pages icons and a clearer "available / set up with you" split. The hero still says "ERP for
+UAE contractors": the owner decides whether it should name Saudi Arabia too.
 
 ## Publication — owner runs in Google Cloud Shell (one command, about 10 minutes)
 
@@ -67,12 +97,6 @@ Rollback (only if the controller reports a failure after cut-over; run on the VM
 ```bash
 [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 -B "$HOME/.jakh-releases/website-20261122-r17/source/deploy/release/website_release_r17.py" rollback
 ```
-
-## After R47 is confirmed live
-
-Set `UPCOMING_LIVE` to true in `website/src/release-status.js`, move the `UPCOMING` items in
-`website/src/capability-pages.jsx` into `RELEASE_NOTES` with their live dates, and review the UAE
-requirements page. That is a later website release.
 
 ## Note for the coordinating session
 

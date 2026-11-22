@@ -376,6 +376,15 @@
     "description": "What to confirm for a UAE contractor before go-live: VAT and e-invoicing, Arabic documents, currencies, integrations and Google Cloud hosting."
   },
   {
+    "id": "en.saudi",
+    "path": "/en/saudi-arabia/",
+    "locale": "en",
+    "kind": "saudi",
+    "key": "saudi",
+    "title": "Construction ERP for Saudi Arabia: SAR, 15% VAT, Qiwa & ZATCA",
+    "description": "JAKH for Saudi contractors: Saudi riyal, Saudi chart of accounts, 15% VAT, Qiwa and Nitaqat records in Arabic and English, with ZATCA e-invoicing set up for your entity."
+  },
+  {
     "id": "en.privacy",
     "path": "/en/privacy/",
     "locale": "en",
@@ -410,6 +419,15 @@
     "key": "gcc",
     "title": "الإعداد في الإمارات: الضرائب والمستندات العربية والاستضافة",
     "description": "ما يجب تأكيده لشركة مقاولات في الإمارات قبل التشغيل: ضريبة القيمة المضافة والفوترة الإلكترونية والمستندات العربية والعملات والربط واستضافة Google Cloud."
+  },
+  {
+    "id": "ar.saudi",
+    "path": "/ar/saudi-arabia/",
+    "locale": "ar",
+    "kind": "saudi",
+    "key": "saudi",
+    "title": "نظام ERP للمقاولات في السعودية: الريال وضريبة 15% وقوى وفاتورة",
+    "description": "JAKH للمقاولين في السعودية: الريال السعودي ودليل الحسابات السعودي وضريبة القيمة المضافة 15% وسجلات قوى ونطاقات بالعربية والإنجليزية، مع إعداد الفوترة الإلكترونية لمنشأتك."
   },
   {
     "id": "ar.privacy",

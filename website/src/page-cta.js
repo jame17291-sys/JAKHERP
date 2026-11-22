@@ -98,6 +98,24 @@ export const pageCallsToAction = {
       "target": "demo"
     }
   },
+  "saudi": {
+    "en": {
+      "label": "SAUDI SETUP",
+      "title": "Check what your Saudi company needs before go-live.",
+      "body": "ZATCA e-invoicing, GOSI and Mudad, Arabic documents and hosting: we go through each one with you.",
+      "action": "Discuss your setup",
+      "target": "contact",
+      "query": "?topic=implementation"
+    },
+    "ar": {
+      "label": "إعداد السعودية",
+      "title": "تحقق مما تحتاجه شركتك السعودية قبل التشغيل.",
+      "body": "الفوترة الإلكترونية والتأمينات الاجتماعية ومُدد والمستندات العربية والاستضافة: نراجع كل بند معك.",
+      "action": "ناقش إعدادك",
+      "target": "contact",
+      "query": "?topic=implementation"
+    }
+  },
   "regional": {
     "en": {
       "label": "UAE SETUP",
