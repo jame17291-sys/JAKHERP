@@ -16,6 +16,9 @@ Branch `work/website-r17-no-pricing-2026-11-22` (from the live R16 source `e16a8
    all there, also, have a look again at the pages and see if redesign is required/recommended"
 5. On the Platform redesign and a People & payroll page: "Yes, do it"; then "same for AI, WITHIN YOUR
    PERMISSIONS, make it more detailed and invest in it"
+6. "yes name saudi in the hero too, regarding stuff with no available screenshots, just keep them in
+   writing": the homepage hero, the footer line and the homepage description now say "contractors in the
+   UAE and Saudi Arabia"; the People & payroll and AI pages stay text-only by the owner's choice.
 
 ## What changes on jakh.net
 
