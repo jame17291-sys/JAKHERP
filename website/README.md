@@ -8,8 +8,8 @@ sample cost reports, and separate demo/contact forms. The November 2026 rebuild 
 design system, a homepage enquiry form and current workflow coverage. Historical
 concepts are preserved as provenance; see `docs/REDESIGN-2026-11-04.md`.
 
-**No pricing on the website (owner, 22 November 2026).** The source now has 68 pages and 144
-redirects (a Saudi Arabia page was added the same day): the Pricing pages, calculator, price lines, pack teaser and offer metadata are removed,
+**No pricing on the website (owner, 22 November 2026).** The source now has 72 pages and 152
+redirects (Saudi Arabia, People & payroll and AI pages were added the same day): the Pricing pages, calculator, price lines, pack teaser and offer metadata are removed,
 and the old `/en/pricing/` and `/ar/pricing/` addresses forward to the demo request page. Do not
 add a price, a pack or a pricing link anywhere; `tests/subscription.test.mjs` scans every built
 page. `scripts/commercial-offer.mjs` stays only because OPS (`crm/`) checks its packs against it.

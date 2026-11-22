@@ -2,8 +2,8 @@
 
 Website R16 stays live until the owner runs R17. Branch `work/website-r17-no-pricing-2026-11-22` (from the live
 R16 source `e16a8794`), release `jakh-website-20261122-r17`, folder `website-20261122-r17`, manifest
-`deploy/release/website-r17.json` (68 pages, 144 redirects). Owner (22 November): no pricing anywhere; R44 to R47
-features placed where they belong with no "new" label; WPS listed although not live; a Saudi Arabia page; other
+`deploy/release/website-r17.json` (72 pages, 152 redirects). Owner (22 November): no pricing anywhere; R44 to R47
+features placed where they belong with no "new" label; WPS listed although not live; new Saudi Arabia, People & payroll and AI pages; Platform page as a hub; other
 ERP features the site never mentioned added to their pages. `/en/pricing*` and `/ar/pricing*` forward to the demo
 request page (no gateway route removed). Accepts only the live R16 image `sha256:5ffab24e…2fe5`. Owner command
 `deploy/release/run_website_no_pricing.sh`; steps, evidence and the plain caveat (the demo is still R43) in the

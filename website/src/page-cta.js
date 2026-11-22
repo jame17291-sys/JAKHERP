@@ -98,6 +98,38 @@ export const pageCallsToAction = {
       "target": "demo"
     }
   },
+  "people": {
+    "en": {
+      "label": "PEOPLE AND PAYROLL",
+      "title": "Bring one month of payroll. We’ll walk through it.",
+      "body": "Contracts, leave, payslips and the WPS salary file, set up around your company’s policies.",
+      "action": "Request a demo",
+      "target": "demo"
+    },
+    "ar": {
+      "label": "الموظفون والرواتب",
+      "title": "أحضر رواتب شهر واحد، ونستعرضها معك.",
+      "body": "العقود والإجازات وقسائم الراتب وملف الرواتب لنظام حماية الأجور، وفق سياسات شركتك.",
+      "action": "اطلب عرضاً توضيحياً",
+      "target": "demo"
+    }
+  },
+  "ai": {
+    "en": {
+      "label": "SEE IT WORKING",
+      "title": "Ask your own questions in a demo.",
+      "body": "In a 30-minute demo we connect an AI assistant to a sample project and walk through the controls.",
+      "action": "Request a demo",
+      "target": "demo"
+    },
+    "ar": {
+      "label": "شاهده يعمل",
+      "title": "اطرح أسئلتك في عرض توضيحي.",
+      "body": "في عرض مدته 30 دقيقة نربط مساعد ذكاء اصطناعي بمشروع تجريبي ونستعرض الضوابط معك.",
+      "action": "اطلب عرضاً توضيحياً",
+      "target": "demo"
+    }
+  },
   "saudi": {
     "en": {
       "label": "SAUDI SETUP",

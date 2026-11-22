@@ -81,9 +81,15 @@ test('product evidence is present in the built site',async()=>{
     // 22 November 2026: no pricing on the site; the fourth section is People and payroll, shown as
     // part of the product (owner: no "new" or "next release" category; payroll and WPS listed).
     assert.ok(html.includes('class="people-ladder"'));
-    assert.ok(html.includes(`href="/${locale}/platform/#people"`));
-    assert.ok(platform.includes('id="people"')&&platform.includes('(WPS)'));
-    for(const key of ['home','platform','roles','whats-new','plant-equipment','gcc']){
+    assert.ok(html.includes(`href="/${locale}/people-payroll/"`));
+    const people=await built(ROUTES.find(r=>r.id===`${locale}.people`));
+    assert.ok(people.includes('id="people"')&&people.includes('(WPS)'));
+    // The Platform page is a hub: links to its blocks and pages, and the five workflows in one tabbed block.
+    assert.ok(platform.includes('class="container platform-hub"')&&platform.includes(`href="/${locale}/people-payroll/"`));
+    assert.equal((platform.match(/class="platform-module"/g)||[]).length,5);
+    assert.equal((platform.match(/class="platform-module" hidden=""/g)||[]).length,0);
+    assert.equal((platform.match(/class="platform-module"[^>]* hidden=""/g)||[]).length,4);
+    for(const key of ['home','platform','people','roles','whats-new','plant-equipment','gcc']){
       const page=await built(ROUTES.find(r=>r.id===`${locale}.${key}`));
       assert.ok(!/release-badge|Next release|next release|الإصدار القادم|not on the demo yet|not included yet/.test(page),`${locale}.${key}`);
     }
@@ -110,8 +116,8 @@ test('AI review is described as released in checks-only mode, never as in prepar
     assert.ok(platformHtml.includes(locale==='en'?'Released · checks only':'متاحة · فحوص فقط'),`${locale}.platform`);
     // The homepage AI tile (owner wording) links to the Platform page's full AI section.
     const home=await built(ROUTES.find(r=>r.id===`${locale}.home`));
-    assert.ok(home.includes(`href="/${locale}/platform/#ai"`)&&home.includes('MCP'),`${locale}.home`);
-    const platform=await built(ROUTES.find(r=>r.id===`${locale}.platform`));
+    assert.ok(home.includes(`href="/${locale}/ai/"`)&&home.includes('MCP'),`${locale}.home`);
+    const platform=await built(ROUTES.find(r=>r.id===`${locale}.ai`));
     assert.ok(platform.includes(locale==='en'?'no AI model is called':'لا يُستدعى أي نموذج ذكاء اصطناعي'));
   }
 });

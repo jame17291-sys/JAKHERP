@@ -26,9 +26,9 @@ class WebsiteR17(unittest.TestCase):
     def test_reviewed_manifest_has_no_pricing_page_and_keeps_every_parent_asset(self):
         manifest = json.loads((ROOT / 'deploy/release/website-r17.json').read_text())
         parent = json.loads((ROOT / 'deploy/release/website-r16.json').read_text())
-        self.assertEqual((len(manifest['pages']), manifest['redirects']), (68, 144))
+        self.assertEqual((len(manifest['pages']), manifest['redirects']), (72, 152))
         self.assertEqual(sorted(set(parent['pages']) - set(manifest['pages'])), ['/ar/pricing/', '/en/pricing/'])
-        self.assertEqual(set(manifest['pages']) - set(parent['pages']), {'/en/saudi-arabia/', '/ar/saudi-arabia/'})
+        self.assertEqual(set(manifest['pages']) - set(parent['pages']), {'/en/saudi-arabia/', '/ar/saudi-arabia/', '/en/people-payroll/', '/ar/people-payroll/', '/en/ai/', '/ar/ai/'})
         self.assertFalse([name for name in manifest['files'] if 'pricing' in name])
         for path in list(manifest['expect_text']) + list(manifest['expect_absent']):
             self.assertIn(path.split('?')[0], manifest['pages'])
@@ -92,7 +92,7 @@ class WebsiteR17(unittest.TestCase):
             return (200, '') if (DIST / path.lstrip('/')).is_file() else (404, '')
         result = engine.site_checks(get, manifest, [])
         self.assertEqual(result['failures'], [])
-        self.assertEqual(result['pages_ok'], 68)
+        self.assertEqual(result['pages_ok'], 72)
 
 
 if __name__ == '__main__':

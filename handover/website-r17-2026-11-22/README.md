@@ -3,7 +3,7 @@
 **Prepared and tested, NOT live. Website R16 stays live until the owner runs the command below.**
 Branch `work/website-r17-no-pricing-2026-11-22` (from the live R16 source `e16a8794`), release
 `jakh-website-20261122-r17`, folder `website-20261122-r17`, manifest `deploy/release/website-r17.json`
-(68 pages, 144 redirects). Website only: the ERP, OPS, databases and access are untouched.
+(72 pages, 152 redirects). Website only: the ERP, OPS, databases and access are untouched.
 
 ## What the owner asked (22 November 2026)
 
@@ -14,6 +14,8 @@ Branch `work/website-r17-no-pricing-2026-11-22` (from the live R16 source `e16a8
    the website again in a day or two for this"
 4. "i think saudi page is missing, while the Erp supports it, make sure nothing else is missing and it's
    all there, also, have a look again at the pages and see if redesign is required/recommended"
+5. On the Platform redesign and a People & payroll page: "Yes, do it"; then "same for AI, WITHIN YOUR
+   PERMISSIONS, make it more detailed and invest in it"
 
 ## What changes on jakh.net
 
@@ -22,10 +24,15 @@ Branch `work/website-r17-no-pricing-2026-11-22` (from the live R16 source `e16a8
   the website terms, the download pages' pricing links and the price data search engines read. Hosting
   text no longer mentions cost. Old `/en/pricing/` and `/ar/pricing/` addresses forward to the demo
   request page. "Price" in guides and product copy still means the contractor's BOQ and supplier prices.
-- **People, HR and payroll** as ordinary product content, with no "new" or "next release" label: a
-  Platform section (`#people`) and a homepage section in the old pricing slot (payroll and the WPS salary
+- **People, HR and payroll** as ordinary product content, with no "new" or "next release" label: its
+  own page (`/people-payroll/`) and a homepage section in the old pricing slot (payroll and the WPS salary
   file, one record per employee, UAE leave and My team, delegation and document history), roles page
   tasks, and the UAE requirements card.
+- **AI page** (`/ai/`): how AI works within each person's permissions, connecting an assistant in four
+  steps, example questions, what it can read and never sees, drafts through the import check, the
+  review's fixed checks by area, administrator controls and what AI does not do.
+- **Platform page** is now a hub: links to its blocks and to the detailed pages, with the five workflows
+  in one tabbed block (about 8,500 px instead of 13,000).
 - **Saudi Arabia page** (`/en/saudi-arabia/`, `/ar/saudi-arabia/`, in the Platform menu): Saudi riyal,
   Saudi chart of accounts, 15% VAT, Qiwa and Nitaqat records, Saudi leave defaults, UAE and Saudi
   companies together. ZATCA Fatoora, GOSI and Mudad are described as set up with the customer.
@@ -52,15 +59,15 @@ demo before R47 is live will not find them.
   sitemap for a price, a pack or a pricing link, and key pages for any "next release" label.
   Gateway tests 15 passed. OPS pack test 8 passed.
 - Release tests 56 passed, 2 skipped (the R14 and R15 "matches the current build" checks, historical
-  now). R17's own tests run every release gate on the built site: 68 pages, expected and forbidden
+  now). R17's own tests run every release gate on the built site: 72 pages, expected and forbidden
   texts, no pricing words on any page, the six old pricing addresses forwarding (308), navigation on
   every page, unknown parent image refused.
 - Every file R16 served is still shipped byte for byte; R16's main JS, CSS and vendor chunk were fetched
   from jakh.net on 22 November and match `website-r16.json`.
 - The gap list came from a source comparison of the ERP's models, report catalogue and handbook with the
   website text. An attendance kiosk and UBL e-invoice files were inferred only and are NOT on the site.
-- Browser (local build): homepage, Platform people section, roles, plant and Saudi pages in English and
-  Arabic at desktop and 375 px: no sideways scroll, no console errors.
+- Browser (local build): homepage, Platform hub and tabs, People & payroll, AI, roles, plant and Saudi
+  pages in English and Arabic at desktop and 375 px: no sideways scroll, no console errors.
 
 Not checked: the hosted build in the pinned Node image (the owner command does it and refuses any
 difference from the manifest), and the pages through the live gateway. Older retained script files from
@@ -68,13 +75,12 @@ R14 to R16 still contain the old figures; nothing links to them and they are kep
 keep working. No new screenshots were captured for payroll or the employee record (they are not on the
 demo to capture).
 
-## Design review (recommendation, nothing redesigned)
+## Design: done and still open
 
-The homepage is short and clear (about 2,700 px). The Platform page is the weak one: about 13,000 px
-and 11 blocks, now including people and payroll. Recommended next: make Platform a short hub and give
-People & payroll its own page with real screenshots once R47 is on the demo; give the UAE and Saudi
-requirement pages icons and a clearer "available / set up with you" split. The hero still says "ERP for
-UAE contractors": the owner decides whether it should name Saudi Arabia too.
+Done in R17: Platform hub, People & payroll page, AI page. Still open: the UAE and Saudi requirement
+pages are plain text cards; the hero still says "ERP for UAE contractors" (the owner decides whether it
+should name Saudi Arabia); the People & payroll and AI pages have no screenshots yet (payroll is not on
+the demo to capture, and the AI screens were not captured in this session).
 
 ## Publication — owner runs in Google Cloud Shell (one command, about 10 minutes)
 

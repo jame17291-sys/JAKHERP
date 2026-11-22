@@ -8,10 +8,12 @@ yet live".
 - The Pricing pages, menu item, calculator, price lines, pack teaser, footer price line, terms
   figures and offer metadata are gone. The six old pricing addresses forward (308) to the demo
   request page, so no gateway route is removed.
-- A Saudi Arabia page (owner: "saudi page is missing, while the ERP supports it"): 68 pages,
-  144 redirects.
+- New pages: Saudi Arabia (owner: "saudi page is missing, while the ERP supports it"), People &
+  payroll, and AI and MCP (owner: "same for AI ... make it more detailed and invest in it").
+  The Platform page is a shorter hub with the five workflows in one tabbed block.
+  72 pages, 152 redirects.
 - People, HR and payroll (ERP R44 to R47) are part of the product pages with no release label:
-  a Platform section (#people) and homepage teaser, roles page tasks, vehicle costs on the plant
+  the People & payroll page and homepage teaser, roles page tasks, vehicle costs on the plant
   page and the UAE requirements card. Payroll and the WPS salary file are listed at the owner's
   instruction although they are not on the demo yet.
 - R16's main JS, CSS and vendor chunk are retained for cached pages.
@@ -34,10 +36,17 @@ NAV_HTML = 'class="nav-dropdown" id="nav-%s" hidden=""'
 EXPECT_TEXT = {
     '/en/?r17=people': 'HR, payroll and WPS, connected to your projects.',
     '/ar/?r17=people': 'الموارد البشرية والرواتب ونظام حماية الأجور، مرتبطة بمشاريعك.',
-    '/en/?r17=link': 'href="/en/platform/#people"',
-    '/en/platform/?r17=people': 'id="people"',
-    '/en/platform/?r17=wps': 'The Wage Protection System (WPS) salary file',
-    '/ar/platform/?r17=wps': 'ملف الرواتب لنظام حماية الأجور (WPS)',
+    '/en/?r17=link': 'href="/en/people-payroll/"',
+    '/en/people-payroll/': 'Your people and payroll in the same system as your projects.',
+    '/en/people-payroll/?r17=wps': 'The Wage Protection System (WPS) salary file',
+    '/ar/people-payroll/': 'ملف الرواتب لنظام حماية الأجور (WPS)',
+    '/en/ai/': 'Ask your AI assistant about your projects.',
+    '/ar/ai/': 'اسأل مساعد الذكاء الاصطناعي عن مشاريعك.',
+    '/en/ai/?r17=checks': 'no AI model is called',
+    '/en/ai/?r17=never': 'It does not approve, post, pay or delete anything.',
+    '/en/?r17=ai': 'href="/en/ai/"',
+    '/en/platform/?r17=hub': 'class="container platform-hub"',
+    '/en/platform/?r17=tabs': 'class="container platform-module-tabs"',
     '/en/roles/?r17=payroll': 'Monthly payroll, English and Arabic payslips and the WPS salary file',
     '/en/plant-equipment/?r17=fleet': 'Salik and Darb tolls',
     '/en/gcc-contractors/?r17=wps': 'prepares the WPS salary file',

@@ -196,15 +196,29 @@ export const PEOPLE_AREAS = [
 ];
 const PEOPLE_ICONS = { payroll: ListChecksIcon, record: FileTextIcon, leave: HandshakeIcon, approvals: ShieldCheckIcon };
 
-// Platform page section (#people).
+// The People & payroll page body (the page intro carries the heading).
 export function PeopleSection({ locale }) {
-  return <section className="container plant-section people-section" id="people" aria-labelledby="people-title">
-    <div className="plant-heading"><p className="eyebrow">{pick(locale, ['PEOPLE, HR AND PAYROLL', 'الموظفون والموارد البشرية والرواتب'])}</p><h2 id="people-title">{pick(locale, ['Your people and payroll in the same system as your projects.', 'موظفوك ورواتبهم في النظام نفسه الذي يضم مشاريعك.'])}</h2><p>{pick(locale, ['Contracts, leave, expenses and payroll follow UAE practice, in English and Arabic. Your WPS agent, worker categories and payroll policies are confirmed with you during setup.', 'العقود والإجازات والمصروفات والرواتب وفق الممارسات المعمول بها في الإمارات، بالعربية والإنجليزية. ونحدد معك أثناء الإعداد وكيل نظام حماية الأجور وفئات العاملين وسياسات الرواتب.'])}</p></div>
-    <div className="plant-grid">{PEOPLE_AREAS.map(area => { const Icon = PEOPLE_ICONS[area.key]; return <article key={area.key}><Icon size={28} aria-hidden="true"/><h3>{pick(locale, area.title)}</h3><ul className="plant-points">{area.points.map(point => <li key={point[0]}>{pick(locale, point)}</li>)}</ul></article>; })}</div>
+  return <section className="container plant-section people-section" id="people" aria-label={pick(locale, ['People, HR and payroll', 'الموظفون والموارد البشرية والرواتب'])}>
+    <div className="plant-grid">{PEOPLE_AREAS.map(area => { const Icon = PEOPLE_ICONS[area.key]; return <article key={area.key}><Icon size={28} aria-hidden="true"/><h2>{pick(locale, area.title)}</h2><p>{pick(locale, area.short)}</p><ul className="plant-points">{area.points.map(point => <li key={point[0]}>{pick(locale, point)}</li>)}</ul></article>; })}</div>
+    <p className="plant-note">{pick(locale, ['Your WPS agent, worker categories and payroll policies are confirmed with you during setup. JAKH does not pay salaries itself.', 'نحدد معك أثناء الإعداد وكيل نظام حماية الأجور وفئات العاملين وسياسات الرواتب. لا يصرف JAKH الأجور بنفسه.'])}</p>
   </section>;
 }
 
-// Homepage: the same four areas as short cards that open the Platform section.
+// Platform page hub (22 November 2026): the page was about 13,000 px long. A strip of links to its
+// own blocks and to the pages that carry the detail; the five workflows share one tabbed block.
+const HUB = [
+  ['#workflows', ['The five workflows', 'مسارات العمل الخمسة']], ['#designer', ['Forms, reports and follow-up', 'النماذج والتقارير والمتابعة']],
+  ['#documentation', ['Built-in documentation', 'الوثائق داخل النظام']], ['#companies', ['Several companies', 'عدة شركات']],
+];
+const HUB_PAGES = [['ai', ['AI and MCP', 'الذكاء الاصطناعي و MCP']], ['people', ['People & payroll', 'الموظفون والرواتب']], ['roles', ['For every role', 'لكل دور']], ['portals', ['Portals', 'البوابات']], ['plant-equipment', ['Plant & equipment', 'الآليات والمعدات']], ['quality-documents', ['Quality, HSE & documents', 'الجودة والسلامة والمستندات']], ['data-migration', ['Move from Excel', 'الانتقال من Excel']]];
+export function PlatformHub({ locale }) {
+  return <nav className="container platform-hub" aria-label={pick(locale, ['Platform contents', 'محتويات المنصة'])}>
+    <div><p className="eyebrow">{pick(locale, ['ON THIS PAGE', 'في هذه الصفحة'])}</p><ul>{HUB.map(([hash, label]) => <li key={hash}><a href={hash}>{pick(locale, label)}</a></li>)}</ul></div>
+    <div><p className="eyebrow">{pick(locale, ['ON THEIR OWN PAGES', 'في صفحات مستقلة'])}</p><ul>{HUB_PAGES.map(([key, label]) => <li key={key}><a href={url(locale, key)}>{pick(locale, label)}<ArrowRightIcon className="direction-arrow" size={15} aria-hidden="true"/></a></li>)}</ul></div>
+  </nav>;
+}
+
+// Homepage: the same four areas as short cards that open the People & payroll page.
 export function PeopleTeaser({ locale, href }) {
   return <section className="container people-teaser" aria-labelledby="people-teaser-title">
     <div className="people-teaser-copy"><p className="eyebrow">{pick(locale, ['PEOPLE AND PAYROLL', 'الموظفون والرواتب'])}</p><h2 id="people-teaser-title">{pick(locale, ['HR, payroll and WPS, connected to your projects.', 'الموارد البشرية والرواتب ونظام حماية الأجور، مرتبطة بمشاريعك.'])}</h2><p>{pick(locale, ['Employee records, UAE leave and contracts, payslips and the WPS salary file, in English and Arabic.', 'سجلات الموظفين والإجازات والعقود وفق أنظمة الإمارات، وقسائم الراتب وملف الرواتب لنظام حماية الأجور، بالعربية والإنجليزية.'])}</p><a className="text-link" href={href}>{pick(locale, ['See people and payroll', 'اطّلع على الموظفين والرواتب'])}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
@@ -299,9 +313,11 @@ export function CompaniesSection({ locale }) {
   </section>;
 }
 
+// Platform page: a short AI block that opens the AI page (the detail lives in src/ai-experience.jsx).
 export function AiSection({ locale }) {
   return <section className="container plant-section ai-section" id="ai" aria-labelledby="ai-title">
     <div className="plant-heading"><p className="eyebrow">{locale === 'ar' ? 'الذكاء الاصطناعي ضمن صلاحياتك' : 'AI, WITHIN YOUR PERMISSIONS'}</p><h2 id="ai-title">{locale === 'ar' ? 'استخدم مساعد الذكاء الاصطناعي مع JAKH دون أن تمنحه المفاتيح.' : 'Use your AI assistant with JAKH, without handing it the keys.'}</h2><p>{locale === 'ar' ? 'يبقى القرار لفريقك: الذكاء الاصطناعي يقرأ ويقترح، والأشخاص يعتمدون ويرحّلون ويدفعون.' : 'Your team stays in charge: AI reads and suggests, while people approve, post and pay.'}</p></div>
-    <div className="plant-grid">{AI_CARDS.map(card => <article key={card.title[0]}><SparkleIcon size={28} aria-hidden="true"/><p className="eyebrow ai-status">{pick(locale, card.status)}</p><h3>{pick(locale, card.title)}</h3><p>{pick(locale, card.body)}</p><ul className="plant-points">{card.points.map(point => <li key={point[0]}>{pick(locale, point)}</li>)}</ul></article>)}</div>
+    <div className="plant-grid">{AI_CARDS.map(card => <article key={card.title[0]}><SparkleIcon size={28} aria-hidden="true"/><p className="eyebrow ai-status">{pick(locale, card.status)}</p><h3>{pick(locale, card.title)}</h3><p>{pick(locale, card.body)}</p></article>)}</div>
+    <a className="text-link" href={url(locale, 'ai')}>{locale === 'ar' ? 'اطّلع على طريقة عمل الذكاء الاصطناعي في JAKH' : 'See how AI works in JAKH'}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a>
   </section>;
 }

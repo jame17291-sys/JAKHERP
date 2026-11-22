@@ -385,6 +385,24 @@
     "description": "JAKH for Saudi contractors: Saudi riyal, Saudi chart of accounts, 15% VAT, Qiwa and Nitaqat records in Arabic and English, with ZATCA e-invoicing set up for your entity."
   },
   {
+    "id": "en.people",
+    "path": "/en/people-payroll/",
+    "locale": "en",
+    "kind": "people",
+    "key": "people",
+    "title": "HR, Payroll & WPS for UAE Contractors",
+    "description": "Employee records, UAE contracts and leave types, monthly payroll, English and Arabic payslips and the WPS salary file, connected to your projects in JAKH."
+  },
+  {
+    "id": "en.ai",
+    "path": "/en/ai/",
+    "locale": "en",
+    "kind": "ai",
+    "key": "ai",
+    "title": "AI for Construction ERP: MCP Connections & AI Review",
+    "description": "Connect Claude, ChatGPT or another AI assistant to JAKH through MCP, within each person’s permissions. AI reads, drafts and checks; people approve, post and pay."
+  },
+  {
     "id": "en.privacy",
     "path": "/en/privacy/",
     "locale": "en",
@@ -428,6 +446,24 @@
     "key": "saudi",
     "title": "نظام ERP للمقاولات في السعودية: الريال وضريبة 15% وقوى وفاتورة",
     "description": "JAKH للمقاولين في السعودية: الريال السعودي ودليل الحسابات السعودي وضريبة القيمة المضافة 15% وسجلات قوى ونطاقات بالعربية والإنجليزية، مع إعداد الفوترة الإلكترونية لمنشأتك."
+  },
+  {
+    "id": "ar.people",
+    "path": "/ar/people-payroll/",
+    "locale": "ar",
+    "kind": "people",
+    "key": "people",
+    "title": "الموارد البشرية والرواتب ونظام حماية الأجور للمقاولين في الإمارات",
+    "description": "سجلات الموظفين وعقود العمل وأنواع الإجازات في الإمارات والرواتب الشهرية وقسائم الراتب بالعربية والإنجليزية وملف الرواتب لنظام حماية الأجور، مرتبطة بمشاريعك في JAKH."
+  },
+  {
+    "id": "ar.ai",
+    "path": "/ar/ai/",
+    "locale": "ar",
+    "kind": "ai",
+    "key": "ai",
+    "title": "الذكاء الاصطناعي في نظام ERP للمقاولات: اتصالات MCP والمراجعة",
+    "description": "اربط Claude أو ChatGPT أو أي مساعد ذكاء اصطناعي بنظام JAKH عبر MCP ضمن صلاحيات كل شخص. الذكاء الاصطناعي يقرأ ويُعدّ المسودات ويفحص، والأشخاص يعتمدون ويرحّلون ويدفعون."
   },
   {
     "id": "ar.privacy",

@@ -148,14 +148,27 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   WPS, even if it's not yet live, I am working on it and I don't want to do the website again in a day or two".
   So R44 to R47 features are ordinary product content with NO "new", "coming" or "Next release" label, and payroll
   and the WPS salary file are listed although they are not on the demo yet (owner's instruction; do not re-add a
-  label or a "not included yet" line). Where they live: `PEOPLE_AREAS` in `src/capability-pages.jsx` (Platform
-  section `#people` and the homepage "People and payroll" teaser in the old pricing slot), the roles page people,
+  label or a "not included yet" line). Where they live: `PEOPLE_AREAS` in `src/capability-pages.jsx` (the People &
+  payroll page `/people-payroll/` and the homepage "People and payroll" teaser in the old pricing slot), the roles page people,
   supply and finance tasks, vehicle costs on the plant page, and the UAE requirements "Payroll, WPS and planning"
   card. What's new keeps only its dated live notes; do not add a "coming" block there.
 - Saudi Arabia page (owner: "saudi page is missing, while the Erp supports it"): `/en/saudi-arabia/`,
   `/ar/saudi-arabia/` (kind `saudi`, content `buyerContent[locale].saudi`, in the Platform menu): SAR, Saudi chart,
   15% VAT, Qiwa and Nitaqat records, Saudi leave defaults, UAE and Saudi companies together. ZATCA Fatoora, GOSI and
-  Mudad are "set up with you", never claimed as a live connection. 68 pages, 144 redirects.
+  Mudad are "set up with you", never claimed as a live connection.
+- Platform page redesign (owner: "Yes, do it"): a hub. `PlatformHub` links to the page's blocks and to the pages
+  with the detail; the five workflows share one tabbed block (`platform-modules.jsx`: every panel stays in the
+  HTML, collapsed with `hidden`); about 8,500 px instead of 13,000. Keep it a hub: new detail goes on its own page.
+- AI page (owner: "same for AI, WITHIN YOUR PERMISSIONS, make it more detailed and invest in it"): `/ai/`,
+  `src/ai-experience.jsx`, following `docs/MCP.md` and `docs/AI-REVIEW.md`: principles, connecting in four steps,
+  example questions, what it reads and never sees, drafts through the import check, the review's fixed checks,
+  administrator controls and what AI does not do. The Platform page keeps a short `#ai` block; the homepage AI tile
+  opens `/ai/`. Still true: no model call in AI review, the AI summary is optional and later, no accuracy claim,
+  and do not say AI review can be tried on the demo until the owner confirms the demo switch is on.
+- 72 pages, 152 redirects. "Other missing features" (bank guarantees, cash forecast, claims, tender register, plant
+  hire, tool custody, two-step sign-in, scheduled reports and more) were added to their workflow, plant, roles and
+  platform content from a source comparison; an attendance kiosk and UBL e-invoice files were only inferred and
+  are not on the site.
 - Hosting wording no longer mentions cost: "arranged directly with Google".
 - Prepared as website R17 on `work/website-r17-no-pricing-2026-11-22`, built on the live R16 source (R16 is the SEO
   navigation release of 18 November, live from `work/website-seo-2026-11-18`). R16's main JS/CSS and vendor chunk
