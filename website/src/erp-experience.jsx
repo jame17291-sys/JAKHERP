@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ArrowRightIcon, ChartBarIcon, CheckCircleIcon, ClipboardTextIcon, FileXlsIcon, HandshakeIcon, SealCheckIcon, TruckIcon, WrenchIcon } from '@phosphor-icons/react';
 import { DESIGNATION_PRESET_COUNT } from './release-status.js';
 import { pageById } from '../scripts/site-routes.mjs';
-import { PricingTeaser } from './commercial-experience.jsx';
+import { ComingNextTeaser } from './capability-pages.jsx';
 import { fullScreen, screenImage } from './screens.js';
 
 const path = (locale, key) => pageById(`${locale}.${key}`).path;
@@ -19,7 +19,7 @@ export function RebuiltHome({page,t,components}) {
     </div></section>
     <FactTiles locale={locale}/>
     <HomePillars locale={locale}/>
-    <PricingTeaser locale={locale}/>
+    <ComingNextTeaser locale={locale} href={path(locale,'whats-new')+'#next'}/>
     <section className="home-closing" aria-labelledby="home-closing-title"><div className="container home-closing-inner"><div><p className="eyebrow">{ar?'لنتحدث عن شركتك':'LET’S TALK ABOUT YOUR COMPANY'}</p><h2 id="home-closing-title">{ar?'شاهد JAKH على طريقة عمل شركتك.':'See JAKH the way your company works.'}</h2><p>{ar?'أخبرنا بما يهمك، وسنرد خلال يوم واحد.':'Tell us what matters to your team. We reply within one day.'}</p></div><div className="home-closing-actions"><ButtonLink href={demo} light>{t.demo}</ButtonLink><a className="home-closing-link" href={path(locale,'contact')}>{ar?'لديك استفسار مختلف؟':'Have a different question?'}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div></div></section>
   </>;
 }
@@ -108,8 +108,8 @@ const FACTS = [
 
 function FactTiles({ locale }) {
   const ar = locale === 'ar';
-  return <section className="fact-tiles container" aria-label={ar ? 'مشمول في كل اشتراك' : 'Included in every subscription'}>
-    <p className="eyebrow">{ar ? 'مشمول في كل اشتراك' : 'INCLUDED IN EVERY SUBSCRIPTION'}</p>
+  return <section className="fact-tiles container" aria-label={ar ? 'مشمول في JAKH' : 'Included in JAKH'}>
+    <p className="eyebrow">{ar ? 'مشمول في JAKH' : 'INCLUDED IN JAKH'}</p>
     <ul>{FACTS.map(([target, figure, label, hash = '']) => <li key={target} className={hash ? 'fact-wide' : undefined}><a href={path(locale, target) + hash}><strong dir={Array.isArray(figure) ? undefined : 'ltr'}>{Array.isArray(figure) ? figure[ar ? 1 : 0] : figure}</strong><span className="fact-label">{label[ar ? 1 : 0]}</span></a></li>)}</ul>
   </section>;
 }

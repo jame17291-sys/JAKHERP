@@ -1,14 +1,13 @@
 import { ArrowRightIcon, BriefcaseIcon, CalculatorIcon, ChartLineUpIcon, CloudIcon, EyeIcon, HandshakeIcon, HardHatIcon, IdentificationBadgeIcon, PackageIcon, ReceiptIcon, TagIcon, TranslateIcon, UserCircleIcon } from '@phosphor-icons/react';
 import { pageById } from '../scripts/site-routes.mjs';
-import { SOFTWARE_PRICE_USD } from '../scripts/commercial-offer.mjs';
-import { DESIGNATION_PRESET_COUNT, NEXT_RELEASE_LIVE } from './release-status.js';
+import { DESIGNATION_PRESET_COUNT, NEXT_RELEASE_LIVE, UPCOMING_LIVE } from './release-status.js';
 import { screenImage } from './screens.js';
 
 const url = (locale, key) => pageById(`${locale}.${key}`).path;
 const word = (locale, en, ar) => locale === 'ar' ? ar : en;
 
-function Soon({ locale }) {
-  return NEXT_RELEASE_LIVE ? null : <span className="release-badge">{word(locale, 'Next release', 'في الإصدار القادم')}</span>;
+function Soon({ locale, upcoming }) {
+  return (upcoming ? UPCOMING_LIVE : NEXT_RELEASE_LIVE) ? null : <span className="release-badge">{word(locale, 'Next release', 'في الإصدار القادم')}</span>;
 }
 
 // Verifiable product facts only: no customers, certifications or service levels.
@@ -55,7 +54,7 @@ const ROLE_GROUPS = [
     titles: ['HR Manager', 'Timekeeper', 'Every employee'], titlesAr: ['مدير الموارد البشرية', 'مسجل الدوام', 'كل موظف'],
     heading: ['People and self-service', 'الموظفون والخدمة الذاتية'],
     body: ['Every user, whatever their role, can request leave, record attendance and follow their own tasks and approvals.', 'يستطيع كل مستخدم، أياً كان دوره، طلب الإجازة وتسجيل الحضور ومتابعة مهامه واعتماداته.'],
-    tasks: [['Leave requests and attendance', 'طلبات الإجازة والحضور'], ['Personal task and approval list', 'قائمة المهام والاعتمادات الشخصية'], ['Timesheets by project and WBS item, charged to project cost', 'سجلات الوقت حسب المشروع وبند هيكل تجزئة العمل، وتُحمّل على تكلفة المشروع'], ['JAKH does not run payroll; your payroll stays in its current system', 'لا يتولى JAKH معالجة الرواتب؛ تبقى الرواتب في نظامها الحالي']] },
+    tasks: [['Leave requests and attendance', 'طلبات الإجازة والحضور'], ['Personal task and approval list', 'قائمة المهام والاعتمادات الشخصية'], ['Timesheets by project and WBS item, charged to project cost', 'سجلات الوقت حسب المشروع وبند هيكل تجزئة العمل، وتُحمّل على تكلفة المشروع'], ['My team: a manager’s view of time off, expenses and equipment', '«فريقي»: عرض المدير لإجازات فريقه ومصروفاتهم وعهدهم', 'upcoming'], ['Monthly payroll with English and Arabic payslips', 'رواتب شهرية بقسائم راتب عربية وإنجليزية', 'upcoming']] },
 ];
 
 const OUTSIDE = [
@@ -71,7 +70,7 @@ function RoleGroup({ group, locale }) {
     <div className="role-copy"><Icon size={30} aria-hidden="true"/><h2>{group.heading[ar ? 1 : 0]}</h2>
       <ul className="role-titles" aria-label={word(locale, 'Job titles', 'المسميات الوظيفية')}>{names.map(name => <li key={name}>{name}</li>)}</ul>
       <p>{group.body[ar ? 1 : 0]}</p>
-      <ul className="role-tasks">{group.tasks.map(([en, arabic, next]) => <li key={en}><span>{ar ? arabic : en}</span>{next && <Soon locale={locale}/>}</li>)}</ul>
+      <ul className="role-tasks">{group.tasks.map(([en, arabic, next]) => <li key={en}><span>{ar ? arabic : en}</span>{next && <Soon locale={locale} upcoming={next === 'upcoming'}/>}</li>)}</ul>
       {group.workflow && <a className="text-link" href={url(locale, `workflow.${group.workflow}`)}>{word(locale, 'See the workflow', 'شاهد مسار العمل')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a>}
     </div>
     {group.image && <figure className="product-figure"><img {...screenImage(group.image.name, locale, '(max-width: 900px) 100vw, 50vw')} loading="lazy" decoding="async" alt={group.image.alt[ar ? 1 : 0]}/><figcaption><span>{word(locale, 'Illustrative demo data', 'بيانات تجريبية توضيحية')}</span></figcaption></figure>}

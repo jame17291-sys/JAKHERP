@@ -6,7 +6,7 @@
     "kind": "home",
     "key": "home",
     "title": "Construction ERP for UAE Contractors | JAKH",
-    "description": "English and Arabic construction ERP for UAE contractors, from BOQ to final account, with portals. Every app from $12 down to $6 per user per month."
+    "description": "English and Arabic construction ERP for UAE contractors, from BOQ to final account, with portals for your consultant, suppliers, subcontractors and clients."
   },
   {
     "id": "en.platform",
@@ -185,7 +185,7 @@
     "kind": "home",
     "key": "home",
     "title": "برنامج ERP للمقاولات في الإمارات | JAKH",
-    "description": "نظام ERP للمقاولين في الإمارات بالعربية والإنجليزية، من جدول الكميات إلى الحساب الختامي، مع البوابات. كل التطبيقات من 12 إلى 6 دولارات للمستخدم شهرياً."
+    "description": "نظام ERP للمقاولين في الإمارات بالعربية والإنجليزية، من جدول الكميات إلى الحساب الختامي، مع بوابات للاستشاري والموردين ومقاولي الباطن والعملاء."
   },
   {
     "id": "ar.platform",
@@ -390,8 +390,8 @@
     "locale": "en",
     "kind": "terms",
     "key": "terms",
-    "title": "JAKH website and subscription terms",
-    "description": "Terms for this website, subscription pricing, separate Google Cloud hosting, fictional examples and enquiries. Contracts are agreed in writing."
+    "title": "JAKH website terms",
+    "description": "Terms for this website, its fictional examples, Google Cloud hosting and enquiries. Contracts are agreed in writing."
   },
   {
     "id": "ar.tour",
@@ -426,8 +426,8 @@
     "locale": "ar",
     "kind": "terms",
     "key": "terms",
-    "title": "شروط موقع JAKH والاشتراك",
-    "description": "شروط هذا الموقع وأسعار الاشتراك واستضافة Google Cloud المنفصلة والأمثلة الخيالية والاستفسارات. تُبرم العقود كتابياً."
+    "title": "شروط موقع JAKH",
+    "description": "شروط هذا الموقع وأمثلته الخيالية واستضافة Google Cloud والاستفسارات. تُبرم العقود كتابياً."
   },
   {
     "id": "en.article.variation-billing-register",
@@ -518,15 +518,6 @@
     "workflowId": "commercial-certificates-variations"
   },
   {
-    "id": "en.pricing",
-    "path": "/en/pricing/",
-    "locale": "en",
-    "kind": "pricing",
-    "key": "pricing",
-    "title": "JAKH ERP Pricing: User Packs from $12 down to $6 per User",
-    "description": "$12 per user per month for up to 10 users, down to $6 per user in bigger packs. Every app is included. Google Cloud hosting is separate and paid to Google."
-  },
-  {
     "id": "en.about",
     "path": "/en/about/",
     "locale": "en",
@@ -534,15 +525,6 @@
     "key": "about",
     "title": "About JAKH ERP for Contracting Teams",
     "description": "Why JAKH was built, where the product stands today and what we will and will not do for UAE contracting teams."
-  },
-  {
-    "id": "ar.pricing",
-    "path": "/ar/pricing/",
-    "locale": "ar",
-    "kind": "pricing",
-    "key": "pricing",
-    "title": "أسعار JAKH ERP: باقات المستخدمين من 12 إلى 6 دولارات للمستخدم",
-    "description": "12 دولاراً لكل مستخدم شهرياً حتى 10 مستخدمين، وينخفض إلى 6 دولارات للمستخدم في الباقات الأكبر. جميع التطبيقات مشمولة. استضافة Google Cloud منفصلة وتُدفع مباشرة إلى Google."
   },
   {
     "id": "ar.about",

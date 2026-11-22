@@ -61,7 +61,7 @@ export const copy = {
     "demoTitle": "See the workflow your team needs.",
     "demoIntro": "Choose an estimate handover, procurement process, certificate or cost review. We will focus a 30-minute demonstration on the records and decisions that matter to you.",
     "contactTitle": "Let’s talk about your next step.",
-    "contactIntro": "Ask about the product, the subscription or your project requirements.",
+    "contactIntro": "Ask about the product, implementation or your project requirements.",
     "formName": "Your name",
     "formEmail": "Work email",
     "formCompany": "Company",
@@ -96,7 +96,6 @@ export const copy = {
       "Set a rule to create a follow-up task when a date is due, or update an optional field after a record changes."
     ],
     "toolsNote": "Each report and rule works within its owner’s permissions. Rules start disabled; test them before enabling. Financial approval, posting and payment retain their own controls.",
-    "pricing": "Pricing",
     "about": "About JAKH"
   },
   "ar": {
@@ -161,7 +160,7 @@ export const copy = {
     "demoTitle": "شاهد مسار العمل الذي يحتاجه فريقك.",
     "demoIntro": "اختر تسليم دراسة أو عملية شراء أو مستخلصًا أو مراجعة تكلفة. نركز عرضًا توضيحيًا مدته 30 دقيقة على السجلات والقرارات التي تهمك.",
     "contactTitle": "لنتحدث عن خطوتك القادمة.",
-    "contactIntro": "اسأل عن المنتج أو الاشتراك أو متطلبات مشروعك.",
+    "contactIntro": "اسأل عن المنتج أو التنفيذ أو متطلبات مشروعك.",
     "formName": "الاسم",
     "formEmail": "البريد الإلكتروني للعمل",
     "formCompany": "الشركة",
@@ -196,7 +195,6 @@ export const copy = {
       "اضبط قاعدة لإنشاء مهمة متابعة عند حلول تاريخ، أو لتحديث حقل اختياري بعد تغيّر سجل."
     ],
     "toolsNote": "تراعي التقارير والقواعد صلاحيات مالكها. تبدأ القواعد معطّلة؛ اختبرها قبل تفعيلها. وللاعتماد المالي والترحيل والسداد ضوابط مستقلة.",
-    "pricing": "الأسعار",
     "about": "عن JAKH"
   }
 };

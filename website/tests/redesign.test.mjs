@@ -78,8 +78,13 @@ test('product evidence is present in the built site',async()=>{
     assert.ok(html.includes(`product-portfolio${locale==='ar'?'-ar':''}-20261115-1280.webp`));
     assert.ok(platform.includes('id="companies"'));
     assert.ok(html.includes(`href="/${locale}/platform/#companies"`));
-    assert.ok(html.includes('class="pricing-ladder"'));
-    assert.ok(html.includes(locale==='en'?'From $12 down to $6 per user.':'من 12 إلى 6 دولارات للمستخدم.'));
+    // 22 November 2026: no pricing on the site; the fourth section is the labelled next-release teaser.
+    assert.ok(html.includes('class="next-ladder"'));
+    assert.ok(html.includes(`href="/${locale}/whats-new/#next"`));
+    assert.ok(html.includes(locale==='en'?'NEXT RELEASE':'الإصدار القادم'));
+    const news=await built(ROUTES.find(r=>r.id===`${locale}.whats-new`));
+    assert.ok(news.includes('id="next"')&&news.includes(locale==='en'?'not on the demo yet':'ليست على العرض التجريبي بعد'));
+    assert.ok(news.includes(locale==='en'?'(WPS) files are not included yet':'(WPS) غير مشمولة بعد'));
   }
 });
 

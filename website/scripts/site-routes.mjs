@@ -13,8 +13,8 @@ export const ROUTES = Object.freeze(routeData.map(route => Object.freeze({ ...ro
 const byPath = new Map(ROUTES.map(route => [route.path, route]));
 const byId = new Map(ROUTES.map(route => [route.id, route]));
 
-if (ROUTES.length !== 68 || byPath.size !== ROUTES.length || byId.size !== ROUTES.length) {
-  throw new Error('Expected 68 unique canonical marketing pages.');
+if (ROUTES.length !== 66 || byPath.size !== ROUTES.length || byId.size !== ROUTES.length) {
+  throw new Error('Expected 66 unique canonical marketing pages.');
 }
 for (const route of ROUTES) {
   if (!LOCALES.includes(route.locale) || !new RegExp(`^/${route.locale}/(?:[a-z0-9-]+/)*$`).test(route.path)
@@ -34,6 +34,11 @@ const aliases = new Map([['/', '/en/'], ['/index.html', '/en/']]);
 for (const route of ROUTES) {
   aliases.set(route.path.slice(0, -1), route.path);
   aliases.set(`${route.path}index.html`, route.path);
+}
+// Retired pages (owner, 22 November 2026: no pricing on the website). Their old addresses forward
+// to the demo request page so bookmarks and search results keep working.
+for (const locale of LOCALES) {
+  for (const from of [`/${locale}/pricing`, `/${locale}/pricing/`, `/${locale}/pricing/index.html`]) aliases.set(from, `/${locale}/demo/`);
 }
 export const REDIRECTS = Object.freeze([...aliases].map(([from, to]) => Object.freeze({ from, to, status: 308 })));
 export function redirectFor(pathname) { return aliases.get(pathname) ?? null; }

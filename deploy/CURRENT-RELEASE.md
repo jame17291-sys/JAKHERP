@@ -1,3 +1,15 @@
+# 22 November 2026 — Website R17 prepared, NOT live: no pricing; R44 to R47 as "Next release"
+
+Website R16 stays live until the owner runs R17. Branch `work/website-r17-no-pricing-2026-11-22` (from the live
+R16 source `e16a8794`), release `jakh-website-20261122-r17`, folder `website-20261122-r17`, manifest
+`deploy/release/website-r17.json` (222 files, 66 pages, 140 redirects). Owner (22 November): "hide pricing
+from the website fully, not to be mentioned anywhere" and "see what's on R47, promote what's missing". Pricing
+pages, menu item, calculator, price lines and offer metadata removed; `/en/pricing*` and `/ar/pricing*` forward
+to the demo request page (no gateway route removed). Payroll and payslips and the other R44 to R47 features
+appear only under a "Next release" label (they are not on the demo; no WPS claim). Accepts only the live R16
+image `sha256:5ffab24e…2fe5`. Owner command `deploy/release/run_website_no_pricing.sh`; steps and evidence in
+the [R17 handover](../handover/website-r17-2026-11-22/README.md). Website only; no ERP/OPS/data change.
+
 # 18 November 2026 — Website R16 live (14:33:56 UTC): crawlable EN/AR navigation
 
 Owner-run source `1e7078ea193296b0d894451f81d9fc650807d001` on

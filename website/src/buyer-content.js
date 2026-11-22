@@ -37,7 +37,7 @@ export const buyerContent = {
         {
           "title": "Payroll, WPS and planning",
           "status": "Agreed integration scope",
-          "body": "JAKH does not run payroll, produce WPS wage files or pay salaries. Labour cost reaches projects through timesheets. Import Primavera P6 or MS Project schedule progress, and labour cost from Jisr, through approved file mappings. These are file imports, not live connections; any live connection is scoped and validated separately."
+          "body": "Payroll with English and Arabic payslips is built for the next release and is not on the demo yet. JAKH does not produce WPS wage files or pay salaries. Labour cost reaches projects through timesheets. Import Primavera P6 or MS Project schedule progress, and labour cost from Jisr, through approved file mappings. These are file imports, not live connections; any live connection is scoped and validated separately."
         },
         {
           "title": "Google Cloud hosting",
@@ -132,20 +132,20 @@ export const buyerContent = {
       ]
     },
     "terms": {
-      "title": "Website and subscription terms",
-      "intro": "JAKH software is US$12 per user per month, down to US$6 per user with user packs, with all apps included. Google Cloud hosting is separate and paid directly to Google. Your written proposal defines implementation, support and other agreed work.",
+      "title": "Website terms",
+      "intro": "These terms cover this website, its examples and your enquiries. Your written proposal and agreement define the software, hosting, implementation, support and other agreed work.",
       "sections": [
         {
-          "heading": "Software subscription",
+          "heading": "Software and commercial terms",
           "paragraphs": [
-            "The software subscription is priced by user packs: up to 10 users at US$12 per user per month; 25 users for US$250, 100 for US$800 and 250 for US$1,500 per month. Extra users cost the pack’s per-user rate and the cheaper pack total applies. More than 250 users are priced on request. All JAKH apps are included in every pack.",
-            "Billing arrangements, taxes, payment terms and any implementation, migration, integration, training or support charges are confirmed in the written commercial agreement before proceeding."
+            "All JAKH apps are included for every customer. This website does not make a commercial offer.",
+            "Commercial terms, taxes and the scope of implementation, migration, integration, training and support are confirmed in the written commercial agreement before proceeding."
           ]
         },
         {
           "heading": "Separate Google Cloud hosting",
           "paragraphs": [
-            "Hosting is provided on Google Cloud and paid directly to Google, not JAKH. Hosting requirements and cost are discussed for each project and are separate from the software subscription.",
+            "Hosting is provided on Google Cloud and arranged directly with Google, not JAKH. Hosting requirements are discussed for each project.",
             "Confirm production location, capacity, access responsibilities, backups, recovery and any data-residency requirements for your deployment. The current website and demonstration run in the United States."
           ]
         },
@@ -166,7 +166,7 @@ export const buyerContent = {
         {
           "heading": "Country and contract requirements",
           "paragraphs": [
-            "Tax, e-invoicing, contract procedures and data residency need review for your implementation. JAKH does not run payroll. The website does not establish regulatory approval, FIDIC endorsement or approval of any live connection to another system.",
+            "Tax, e-invoicing, contract procedures and data residency need review for your implementation. JAKH does not produce WPS wage files. The website does not establish regulatory approval, FIDIC endorsement or approval of any live connection to another system.",
             "Articles and demonstrations provide general product and workflow information. They do not determine contractual entitlement or replace legal, tax or financial advice."
           ]
         },
@@ -180,7 +180,7 @@ export const buyerContent = {
         {
           "heading": "Questions before you proceed",
           "paragraphs": [
-            "Use the contact form to clarify the subscription, project scope, hosting, support or these terms."
+            "Use the contact form to clarify project scope, hosting, support or these terms."
           ]
         }
       ]
@@ -232,7 +232,7 @@ export const buyerContent = {
         {
           "title": "الرواتب وحماية الأجور والتخطيط",
           "status": "نطاق ربط متفق عليه",
-          "body": "لا يتولى JAKH معالجة الرواتب أو إعداد ملفات حماية الأجور WPS أو صرف الأجور. تصل تكلفة العمالة إلى المشاريع عبر سجلات الوقت. استورد تقدم الجدول الزمني من Primavera P6 أو MS Project، وتكلفة العمالة من جسر، عبر مطابقات ملفات معتمدة. هذه عمليات استيراد ملفات وليست ربطاً مباشراً؛ ويُحدد نطاق أي ربط مباشر ويُتحقق منه بشكل مستقل."
+          "body": "الرواتب بقسائم راتب عربية وإنجليزية جاهزة للإصدار القادم وليست على العرض التجريبي بعد. لا يُعدّ JAKH ملفات حماية الأجور WPS ولا يصرف الأجور. تصل تكلفة العمالة إلى المشاريع عبر سجلات الوقت. استورد تقدم الجدول الزمني من Primavera P6 أو MS Project، وتكلفة العمالة من جسر، عبر مطابقات ملفات معتمدة. هذه عمليات استيراد ملفات وليست ربطاً مباشراً؛ ويُحدد نطاق أي ربط مباشر ويُتحقق منه بشكل مستقل."
         },
         {
           "title": "استضافة Google Cloud",
@@ -327,20 +327,20 @@ export const buyerContent = {
       ]
     },
     "terms": {
-      "title": "شروط الموقع والاشتراك",
-      "intro": "اشتراك JAKH هو 12 دولاراً أمريكياً لكل مستخدم شهريًا، وينخفض إلى 6 دولارات للمستخدم مع باقات المستخدمين، وجميع التطبيقات مشمولة. استضافة Google Cloud مستقلة وتُدفع مباشرة إلى Google. يحدد العرض التجاري المكتوب التنفيذ والدعم والأعمال الأخرى المتفق عليها.",
+      "title": "شروط الموقع",
+      "intro": "تغطي هذه الشروط هذا الموقع وأمثلته واستفساراتك. يحدد العرض والاتفاق المكتوبان البرنامج والاستضافة والتنفيذ والدعم والأعمال الأخرى المتفق عليها.",
       "sections": [
         {
-          "heading": "اشتراك البرنامج",
+          "heading": "البرنامج والشروط التجارية",
           "paragraphs": [
-            "يُسعّر اشتراك البرنامج بباقات المستخدمين: حتى 10 مستخدمين بسعر 12 دولاراً أمريكياً لكل مستخدم شهريًا؛ و25 مستخدمًا بـ 250 دولارًا، و100 بـ 800، و250 بـ 1,500 دولار شهريًا. يُحتسب المستخدم الإضافي بسعر المستخدم في الباقة ويُطبّق الإجمالي الأقل. ويُسعّر ما يزيد على 250 مستخدمًا عند الطلب. وجميع تطبيقات JAKH مشمولة في كل باقة.",
-            "تُحدد ترتيبات الفوترة والضرائب وشروط السداد وأي رسوم للتنفيذ أو الترحيل أو الربط أو التدريب أو الدعم في الاتفاق التجاري المكتوب قبل المتابعة."
+            "جميع تطبيقات JAKH مشمولة لكل عميل. لا يشكّل هذا الموقع عرضاً تجارياً.",
+            "تُحدد الشروط التجارية والضرائب ونطاق التنفيذ والترحيل والربط والتدريب والدعم في الاتفاق التجاري المكتوب قبل المتابعة."
           ]
         },
         {
           "heading": "استضافة Google Cloud المستقلة",
           "paragraphs": [
-            "تُقدم الاستضافة على Google Cloud وتُدفع تكلفتها مباشرة إلى Google، وليس إلى JAKH. تُناقش متطلبات الاستضافة وتكلفتها لكل مشروع بصورة مستقلة عن اشتراك البرنامج.",
+            "تُقدم الاستضافة على Google Cloud وتُرتَّب مباشرة مع Google، وليس مع JAKH. تُناقش متطلبات الاستضافة لكل مشروع.",
             "حدد لبيئتك موقع الإنتاج والسعة ومسؤوليات الوصول والنسخ الاحتياطية والاستعادة وأي متطلبات لإقامة البيانات. يعمل الموقع والعرض التجريبي الحاليان في الولايات المتحدة."
           ]
         },
@@ -361,7 +361,7 @@ export const buyerContent = {
         {
           "heading": "متطلبات الدولة والعقد",
           "paragraphs": [
-            "تحتاج الضرائب والفوترة الإلكترونية وإجراءات العقد وإقامة البيانات إلى مراجعة لبيئتك. لا يتولى JAKH إعداد الرواتب. ولا يثبت الموقع اعتمادًا تنظيميًا أو تأييدًا من FIDIC أو اعتماد أي اتصال فعلي بنظام خارجي.",
+            "تحتاج الضرائب والفوترة الإلكترونية وإجراءات العقد وإقامة البيانات إلى مراجعة لبيئتك. لا يُعدّ JAKH ملفات حماية الأجور WPS. ولا يثبت الموقع اعتمادًا تنظيميًا أو تأييدًا من FIDIC أو اعتماد أي اتصال فعلي بنظام خارجي.",
             "تقدم المقالات والعروض معلومات عامة عن المنتج ومسارات العمل. ولا تقرر الاستحقاق التعاقدي أو تحل محل المشورة القانونية أو الضريبية أو المالية."
           ]
         },
@@ -375,7 +375,7 @@ export const buyerContent = {
         {
           "heading": "أسئلة قبل المتابعة",
           "paragraphs": [
-            "استخدم نموذج التواصل لتوضيح الاشتراك أو نطاق المشروع أو الاستضافة أو الدعم أو هذه الشروط."
+            "استخدم نموذج التواصل لتوضيح نطاق المشروع أو الاستضافة أو الدعم أو هذه الشروط."
           ]
         }
       ]

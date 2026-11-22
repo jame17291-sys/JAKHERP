@@ -1,4 +1,5 @@
 import { ArrowRightIcon, CameraIcon, CheckCircleIcon, ClipboardTextIcon, EyeIcon, FileTextIcon, FileXlsIcon, FirstAidKitIcon, HandshakeIcon, HardHatIcon, ListChecksIcon, LockIcon, PackageIcon, SealCheckIcon, ShieldCheckIcon, SparkleIcon, WarningIcon } from '@phosphor-icons/react';
+import { UPCOMING_LIVE } from './release-status.js';
 import { pageById } from '../scripts/site-routes.mjs';
 import { PlantSection } from './plant-experience.jsx';
 import { fullScreen, screenImage } from './screens.js';
@@ -73,7 +74,7 @@ export const CAPABILITY_PAGES = {
       ['An AI app connected through MCP, if the person allows it, can only prepare drafts that go through this same review.', 'لا يستطيع تطبيق الذكاء الاصطناعي المتصل عبر MCP، إذا سمح له الشخص، إلا إعداد مسودات تمر بالمراجعة نفسها.'],
     ],
     note: ['BOQ workbooks and CRM data have their own review screens in the same library. Schedule progress from Primavera P6 or MS Project, and labour cost from Jisr, come in as files through agreed mappings, not live connections. Where a dataset has no workbook yet, the library says so and points to guided entry.', 'لجداول الكميات وبيانات إدارة العملاء شاشات مراجعة خاصة بها في المكتبة نفسها. ويصل تقدم الجدول الزمني من Primavera P6 أو MS Project، وتكلفة العمالة من جسر، كملفات عبر مطابقات متفق عليها، لا عبر ربط مباشر. وإذا لم يتوفر بعد مصنف لمجموعة بيانات، توضح المكتبة ذلك وتوجّهك إلى الإدخال الموجّه.'],
-    related: [['implementation', 'Implementation process', 'إجراءات التنفيذ'], ['workflow.tendering-estimating', 'Tendering & estimating', 'المناقصات والتقدير'], ['pricing', 'Pricing and hosting', 'الأسعار والاستضافة']],
+    related: [['implementation', 'Implementation process', 'إجراءات التنفيذ'], ['workflow.tendering-estimating', 'Tendering & estimating', 'المناقصات والتقدير'], ['demo', 'Request a demo', 'اطلب عرضاً توضيحياً']],
     demo: '',
   },
   'quality-documents': {
@@ -167,9 +168,56 @@ export const RELEASE_NOTES = [
   ['2026-10-22', ['Client and subcontractor portals, site entry and snags', 'بوابتا العملاء ومقاولي الباطن وإدخال الموقع والملاحظات'], [['Phone-browser site receipts, snag lists, the drawing register, guided project set-up and role workspaces, plus portals for clients and subcontractors.', 'استلامات الموقع من متصفح الهاتف، وقوائم الملاحظات، وسجل المخططات، والإعداد الموجّه للمشروع، ومساحات العمل حسب الدور، إضافة إلى بوابتي العملاء ومقاولي الباطن.']]],
 ];
 
+// Prepared ERP releases R44 to R47 (hand-overs of 18 to 22 November 2026). Not live: shown only as
+// "Next release" while UPCOMING_LIVE is false. No WPS claim: the wage file is not built.
+export const UPCOMING = [
+  { key: 'payroll', title: ['Payroll and payslips', 'الرواتب وقسائم الراتب'], short: ['Monthly payroll with English and Arabic payslips, approved by HR and posted by Finance.', 'رواتب شهرية بقسائم راتب عربية وإنجليزية، يعتمدها مسؤول الموارد البشرية وترحّلها المالية.'], points: [
+    ['Monthly payroll from each employee’s dated contract: basic wage, allowances, part months, unpaid leave and approved deductions.', 'رواتب شهرية من عقد كل موظف وتواريخه: الراتب الأساسي والبدلات وأجزاء الشهر والإجازة غير المدفوعة والخصومات المعتمدة.'],
+    ['HR approves and Finance posts as two separate steps, and a posted payroll can be reversed.', 'تعتمد الموارد البشرية وترحّل المالية في خطوتين منفصلتين، ويمكن عكس الرواتب المرحّلة.'],
+    ['Payslips in English and Arabic, and end-of-service gratuity worked out from the contract.', 'قسائم راتب بالعربية والإنجليزية، واحتساب مكافأة نهاية الخدمة من العقد.'],
+    ['Wage Protection System (WPS) files are not included yet.', 'ملفات نظام حماية الأجور (WPS) غير مشمولة بعد.', false],
+  ] },
+  { key: 'people', title: ['Everything about an employee on one page', 'كل ما يخص الموظف في صفحة واحدة'], short: ['Employee overview, My team for managers, UAE contracts and leave types.', 'نظرة شاملة على الموظف، و«فريقي» للمديرين، وعقود وإجازات وفق أنظمة الإمارات.'], points: [
+    ['Employee overview: contract, visa and Emirates ID expiry, time off, expenses, vehicles, equipment, training and history.', 'نظرة شاملة على الموظف: العقد وانتهاء التأشيرة والهوية الإماراتية والإجازات والمصروفات والمركبات والعهد والتدريب والسجل.'],
+    ['My team: managers see their people’s time off, expenses and equipment, and what is waiting for their approval.', '«فريقي»: يرى المدير إجازات فريقه ومصروفاتهم وعهدهم وما ينتظر اعتماده.'],
+    ['UAE employment contracts printed in English and Arabic, and UAE leave types such as annual, sick, maternity, parental and Hajj leave.', 'عقود عمل إماراتية تُطبع بالعربية والإنجليزية، وأنواع الإجازات في الإمارات مثل السنوية والمرضية والوضع والوالدية والحج.'],
+    ['Approval delegation: hand your approvals to a stand-in while you are away, with separation of duties kept.', 'تفويض الاعتماد: سلّم اعتماداتك إلى من ينوب عنك أثناء غيابك مع بقاء الفصل بين المهام.'],
+  ] },
+  { key: 'vehicles', title: ['What each vehicle really costs', 'التكلفة الحقيقية لكل مركبة'], short: ['Fines, Salik and Darb tolls, accidents, fuel and cost of ownership per vehicle.', 'المخالفات ورسوم سالك ودرب والحوادث والوقود وتكلفة امتلاك كل مركبة.'], points: [
+    ['Traffic fines and Salik and Darb tolls, matched to the driver at the time.', 'المخالفات المرورية ورسوم سالك ودرب، مع ربطها بالسائق وقت وقوعها.'],
+    ['Accidents with the police report, repair cost, insurance claim and the net cost to the company.', 'الحوادث مع تقرير الشرطة وتكلفة الإصلاح ومطالبة التأمين وصافي التكلفة على الشركة.'],
+    ['Fuel fills with km per litre, and a cost-of-ownership view with the running cost per km.', 'تعبئات الوقود مع الكيلومترات لكل لتر، وعرض لتكلفة الامتلاك مع تكلفة التشغيل لكل كيلومتر.'],
+  ] },
+  { key: 'control', title: ['Clearer dashboards and your own screens', 'لوحات أوضح وشاشات من تصميمك'], short: ['Problem numbers in red with the records behind them, plus Studio for your own fields and reports.', 'أرقام المشكلات بالأحمر مع السجلات التي تفسّرها، و«الاستوديو» لحقولك وتقاريرك.'], points: [
+    ['Project dashboards show the problem number in red, and one click opens the records that explain it.', 'تعرض لوحات المشاريع رقم المشكلة بالأحمر، وبنقرة واحدة تفتح السجلات التي تفسّره.'],
+    ['Studio: add your own fields, screens, reports and simple workflows without code. It never changes access rights.', 'الاستوديو: أضف حقولك وشاشاتك وتقاريرك ومسارات عمل بسيطة دون برمجة، ولا يغيّر الصلاحيات أبداً.'],
+    ['Every document keeps its history: who created it and who approved, rejected or returned it.', 'يحتفظ كل مستند بسجله: من أنشأه ومن اعتمده أو رفضه أو أعاده.'],
+    ['Sales margin analysis, expiry dates on stock, landed costs on purchases and drop-shipping.', 'تحليل هامش المبيعات، وتواريخ انتهاء صلاحية المخزون، وتكاليف الاستيراد على المشتريات، والشحن المباشر من المورّد.'],
+  ] },
+];
+const NEXT_LABEL = ['Next release', 'في الإصدار القادم'];
+
+function UpcomingSection({ locale }) {
+  if (UPCOMING_LIVE) return null;
+  return <section className="container upcoming" id="next" aria-labelledby="upcoming-title">
+    <div className="upcoming-head"><h2 id="upcoming-title">{pick(locale, ['Coming in the next release', 'قريباً في الإصدار القادم'])}</h2><span className="release-badge">{pick(locale, NEXT_LABEL)}</span></div>
+    <p>{pick(locale, ['Built and tested, but not on the demo yet. We will move each item to the list below when it is live.', 'جاهزة ومختبرة، لكنها ليست على العرض التجريبي بعد. سننقل كل بند إلى القائمة أدناه عند إتاحته.'])}</p>
+    <ul className="upcoming-grid">{UPCOMING.map(group => <li key={group.key}><h3>{pick(locale, group.title)}</h3><ul>{group.points.map(point => <li key={point[0]} className={point[2] === false ? 'is-not' : undefined}>{point[2] === false ? <WarningIcon size={18} aria-hidden="true"/> : <CheckCircleIcon size={18} aria-hidden="true"/>}<span>{pick(locale, point)}</span></li>)}</ul></li>)}</ul>
+  </section>;
+}
+
+// Homepage teaser for the same list: four short cards that open What's new.
+export function ComingNextTeaser({ locale, href }) {
+  if (UPCOMING_LIVE) return null;
+  return <section className="container next-teaser" aria-labelledby="next-teaser-title">
+    <div className="next-teaser-copy"><p className="eyebrow">{pick(locale, ['NEXT RELEASE', 'الإصدار القادم'])}</p><h2 id="next-teaser-title">{pick(locale, ['Payroll, payslips and a full view of every employee.', 'الرواتب وقسائم الراتب ونظرة كاملة على كل موظف.'])}</h2><p>{pick(locale, ['Built and tested, and arriving on the demo with the next release.', 'جاهزة ومختبرة، وتصل إلى العرض التجريبي مع الإصدار القادم.'])}</p><a className="text-link" href={href}>{pick(locale, ['See what is coming', 'اطّلع على القادم'])}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
+    <ol className="next-ladder">{UPCOMING.map(group => <li key={group.key}><span className="ladder-name">{pick(locale, group.title)}</span><span className="ladder-users">{pick(locale, group.short)}</span></li>)}</ol>
+  </section>;
+}
+
 export function ChangelogContent({ locale }) {
   const format = date => new Intl.DateTimeFormat(locale === 'ar' ? 'ar-AE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
-  return <section className="container release-notes"><p className="release-notes-intro">{locale === 'ar' ? 'نذكر هنا الإصدارات المتاحة فعلياً على العرض التجريبي فقط، الأحدث أولاً. وتُراجع متطلبات كل عميل وتُقبل أثناء التنفيذ.' : 'Only releases that are live on the demo are listed, newest first. Each customer’s requirements are still reviewed and accepted during implementation.'}</p><ol>{RELEASE_NOTES.map(([date, title, items]) => <li key={`${date}-${title[0]}`}><time dateTime={date}>{format(date)}</time><div><h2>{pick(locale, title)}</h2><ul>{items.map(item => <li key={item[0]}><CheckCircleIcon size={18} aria-hidden="true"/><span>{pick(locale, item)}</span></li>)}</ul></div></li>)}</ol></section>;
+  return <><UpcomingSection locale={locale}/><section className="container release-notes"><p className="release-notes-intro">{locale === 'ar' ? 'نذكر هنا الإصدارات المتاحة فعلياً على العرض التجريبي فقط، الأحدث أولاً. وتُراجع متطلبات كل عميل وتُقبل أثناء التنفيذ.' : 'Only releases that are live on the demo are listed, newest first. Each customer’s requirements are still reviewed and accepted during implementation.'}</p><ol>{RELEASE_NOTES.map(([date, title, items]) => <li key={`${date}-${title[0]}`}><time dateTime={date}>{format(date)}</time><div><h2>{pick(locale, title)}</h2><ul>{items.map(item => <li key={item[0]}><CheckCircleIcon size={18} aria-hidden="true"/><span>{pick(locale, item)}</span></li>)}</ul></div></li>)}</ol></section></>;
 }
 
 export const CAPABILITY_ICONS = { portals: HandshakeIcon, 'data-migration': FileXlsIcon, 'quality-documents': SealCheckIcon };
@@ -237,7 +285,7 @@ const AI_CARDS = [
 // test_dashboard_keeps_each_company_currency_and_drilldown_totals_separate,
 // test_cross_company_selection_refused, test_company_limited_admin_cannot_remove_foreign_existing_memberships,
 // test_cfo_administers_accounting_and_sets_company_lock_dates_on_the_audited_screen; the live demo has two
-// companies. Do not claim consolidation, inter-company billing or per-company pricing.
+// companies. Do not claim consolidation, inter-company billing or per-company terms.
 const COMPANY_POINTS = [
   [['Switch company from the top bar, or work in several companies at once when your access allows it.', 'بدّل الشركة من الشريط العلوي، أو اعمل في عدة شركات معاً إذا سمحت صلاحياتك بذلك.']],
   [['Each company keeps its own records, currency and accounting lock dates.', 'تحتفظ كل شركة بسجلاتها وعملتها وتواريخ الإقفال المحاسبي الخاصة بها.']],

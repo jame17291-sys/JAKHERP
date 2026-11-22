@@ -2,17 +2,19 @@
 
 This is the maintained English/Arabic marketing website for JAKH ERP, based on
 published subscription release R6. Website R14 (live since 15 November 2026, 16:03 UTC) contains 68 canonical
-pages, 138 declared redirects, ten practical guides per language, Pricing, About, For every role,
+pages, 138 declared redirects, ten practical guides per language, About, For every role,
 Portals, Data migration, Plant & equipment, Quality, HSE & documents, What's new, a product tour,
 sample cost reports, and separate demo/contact forms. The November 2026 rebuild uses the current ERP product preview, a shared teal/white
 design system, a homepage enquiry form and current workflow coverage. Historical
 concepts are preserved as provenance; see `docs/REDESIGN-2026-11-04.md`.
 
-The confirmed software offer is **$10 USD per user per month, all apps included**.
-Google Cloud hosting is separate and paid directly to Google. Implementation is
-indicatively about three months, depending on scope. Reply within one day and
-30-minute demos were owner-confirmed. Implementation charges and support terms
-must be agreed; do not restore the superseded 30%-of-licence support statement.
+**No pricing on the website (owner, 22 November 2026).** The source now has 66 pages and 140
+redirects: the Pricing pages, calculator, price lines, pack teaser and offer metadata are removed,
+and the old `/en/pricing/` and `/ar/pricing/` addresses forward to the demo request page. Do not
+add a price, a pack or a pricing link anywhere; `tests/subscription.test.mjs` scans every built
+page. `scripts/commercial-offer.mjs` stays only because OPS (`crm/`) checks its packs against it.
+Google Cloud hosting is arranged directly with Google. Implementation is indicatively about three
+months, depending on scope. Reply within one day and 30-minute demos were owner-confirmed.
 Do not invent customers, compliance certification, contact details or SLAs.
 
 ## Local development and validation
@@ -47,8 +49,8 @@ it does not implement email delivery.
 - `src/App.jsx`: page rendering, navigation, language links and route selection.
 - `scripts/site-routes.mjs`: canonical pages and explicitly allowed redirects.
 - `scripts/content/`: localized route/workflow data and substantial guide text.
-- `scripts/commercial-offer.mjs`, `src/commercial-experience.jsx`: current offer,
-  pricing calculator and About content.
+- `src/commercial-experience.jsx`: About content. `scripts/commercial-offer.mjs`: user packs kept
+  for OPS only, not shown on the website.
 - `server/index.mjs`: restricted static routes, redirects, caching and serving.
 - `server/enquiries.mjs`: private email delivery, origin checks, honeypot, bounded
   input/rate limits, and truthful success/failure responses.

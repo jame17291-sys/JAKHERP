@@ -6,7 +6,7 @@ import test from 'node:test';
 import { ROUTES, SIGN_IN_HREFS, resolvePage, pageFile } from '../scripts/site-routes.mjs';
 import { loadPage } from '../scripts/page-content.mjs';
 import { FOUNDER_READY } from '../src/about-founder.js';
-import { NEXT_RELEASE_LIVE } from '../src/release-status.js';
+import { NEXT_RELEASE_LIVE, UPCOMING_LIVE } from '../src/release-status.js';
 
 const dist = fileURLToPath(new URL('../dist/client/', import.meta.url));
 const decode = text => text.replace(/&#x27;|&#39;/g, "'").replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>');
@@ -16,7 +16,7 @@ const downloads = new Set([
   '/downloads/jakh-valuation-checklist-en.html', '/downloads/jakh-valuation-checklist-ar.html',
 ]);
 
-test('all 68 actual built page bodies are substantive with one H1 and matching hydration', async () => {
+test('all 66 actual built page bodies are substantive with one H1 and matching hydration', async () => {
   const bodies = new Set();
   for (const route of ROUTES) {
     const html = await readFile(join(dist, pageFile(route)), 'utf8');
@@ -38,7 +38,7 @@ test('all 68 actual built page bodies are substantive with one H1 and matching h
     for (const href of Object.values(SIGN_IN_HREFS)) assert.ok(html.includes(href), `${route.path} links ${href}`);
     assert.ok(!html.includes('/web/login?login_version='), 'the old ERP sign-in link is gone');
   }
-  assert.equal(bodies.size, 68, 'No repeated homepage presented as a separate page');
+  assert.equal(bodies.size, 66, 'No repeated homepage presented as a separate page');
 });
 
 test('actual page anchors and images resolve to canonical pages, native login, section IDs or real assets', async () => {
@@ -114,6 +114,9 @@ test('About page founder details are supplied by the owner before deployment', {
 test('next-release capabilities stay labelled until the ERP release is live', async () => {
   for (const locale of ['en', 'ar']) {
     const html = await readFile(join(dist, `${locale}/roles/index.html`), 'utf8');
-    assert.equal(html.includes('class="release-badge"'), !NEXT_RELEASE_LIVE, `${locale} roles page release labels`);
+    // R5 capabilities are live; the two R44 to R47 tasks (My team, payroll) carry the badge until UPCOMING_LIVE.
+    const badges = (html.match(/class="release-badge"/g) || []).length;
+    if (NEXT_RELEASE_LIVE) assert.equal(badges, UPCOMING_LIVE ? 0 : 2, `${locale} roles page release labels`);
+    else assert.ok(badges > 2, `${locale} roles page release labels`);
   }
 });
