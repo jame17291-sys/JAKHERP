@@ -111,3 +111,11 @@ Rollback (only if the controller reports a failure after cut-over; run on the VM
 
 `work/demo-readiness-2026-11-14` still carries the R15 website source; R16 and R17 live on their own
 branches. Merge this branch's `website/`, `gateway/` and website release files there when convenient.
+
+## First live attempt (22 November 2026)
+
+The owner ran commit `fdd02d96`. The hosted build matched, then the command stopped at "Candidate route
+map differs from the reviewed one" before touching the VM. Cause: after the hero change the manifest was
+regenerated without first re-running `node build-routes.mjs`, so it recorded the route map of the
+previous build's asset names. Always run `npm run build`, then `node build-routes.mjs` in `gateway/`,
+then the `manifest` command, in that order. Corrected in the next commit; nothing went live.
