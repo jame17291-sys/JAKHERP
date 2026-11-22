@@ -6,13 +6,22 @@ if [[ "$(hostname)" == instance-20261015-185136 ]] || \
   echo 'Run this in Google Cloud Shell, not on the VM or your Mac.' >&2
   exit 1
 fi
+stop() { echo "STOPPED before any change: $1" >&2; exit 1; }
 JAKH_WEB_REF=${1:?Supply the reviewed full commit SHA}
-[[ "$JAKH_WEB_REF" =~ ^[0-9a-f]{40}$ ]] || exit 1
+[[ "$JAKH_WEB_REF" =~ ^[0-9a-f]{40}$ ]] || stop 'the commit id must be the full 40 characters.'
 JAKH_SOURCE=${JAKH_SOURCE:-"$HOME/jakh-publish-dcwaWA/source"}
-test -d "$JAKH_SOURCE/.git"
-test "$(df -Pk "$HOME" | awk 'END {print $4}')" -gt 512000
+test -d "$JAKH_SOURCE/.git" || stop "the source folder $JAKH_SOURCE is missing."
+# Folders left by earlier stopped attempts of this same command hold only a rebuildable copy.
+for JAKH_OLD in "$HOME"/jakh-website-r17-??????; do
+  if [[ -d "$JAKH_OLD" && ! -L "$JAKH_OLD" ]]; then
+    echo "Removing the folder of an earlier stopped attempt: $JAKH_OLD"
+    rm -rf -- "$JAKH_OLD" 2>/dev/null || sudo rm -rf -- "$JAKH_OLD" || stop "could not remove $JAKH_OLD. Return this line."
+  fi
+done
+JAKH_FREE_KB=$(df -Pk "$HOME" | awk 'END {print $4}')
+[[ "$JAKH_FREE_KB" -gt 512000 ]] || stop "Cloud Shell has only $((JAKH_FREE_KB / 1024)) MB free and 500 MB is needed. Return this line."
 git -C "$JAKH_SOURCE" fetch origin work/website-r17-no-pricing-2026-11-22
-git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_WEB_REF" FETCH_HEAD
+git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_WEB_REF" FETCH_HEAD || stop 'that commit id is not on the R17 branch.'
 JAKH_WEB_RUN=$(mktemp -d "$HOME/jakh-website-r17-XXXXXX")
 git clone --quiet --no-checkout "$JAKH_SOURCE" "$JAKH_WEB_RUN/source"
 git -C "$JAKH_WEB_RUN/source" checkout --quiet --detach "$JAKH_WEB_REF"

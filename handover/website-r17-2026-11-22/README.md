@@ -119,3 +119,8 @@ map differs from the reviewed one" before touching the VM. Cause: after the hero
 regenerated without first re-running `node build-routes.mjs`, so it recorded the route map of the
 previous build's asset names. Always run `npm run build`, then `node build-routes.mjs` in `gateway/`,
 then the `manifest` command, in that order. Corrected in the next commit; nothing went live.
+
+The second attempt (`fb0419cd`) printed nothing and returned: one of the opening checks failed silently,
+most likely the 500 MB free-space check, because the stopped first attempt left its build folder in
+Cloud Shell (not confirmed). The owner command now says why it stops and first removes folders left
+by earlier stopped attempts of this same command (`~/jakh-website-r17-??????`).
