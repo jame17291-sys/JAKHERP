@@ -552,7 +552,9 @@ def reset(cfg, release, run_folder):
     stop_app(app)
     try:
         safety = take_copy(cfg, run_folder / 'before')
-    except Stop:
+    except Exception:
+        # Host adapters and local storage can raise their own exception types.
+        # Golden state has not been restored: bring the unchanged service back.
         start_app(cfg, app, release)
         raise
     try:

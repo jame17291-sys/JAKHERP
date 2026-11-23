@@ -1,5 +1,21 @@
 # JAKH: start here on any laptop or with any AI
 
+**23 November owner decision — deploy ordinary R47 on the existing demo host.**
+The owner explicitly separates customer-hosted code protection from this deployment.
+Use the existing E2/Docker setup, preserve the live database, attachments, source
+rollback image and a fresh matched rollback backup. Production WPS stays pending.
+Create no cloud servers and keep experimental paid VMs stopped. Earlier hardware
+protection/live-host proposals below are historical and are not deployment gates
+for this ordinary owner-controlled demo release. Business source is ea6c41f4 (R47 plus the HR-only employee bank-field fix),
+resources20.0.1.36.1. Deployment work is isolated on work/r47-existing-demo-20261123.
+The ordinary image9d58b1ff has passed runtime, Finance public-employee/privacy,
+original attachment bindings, payroll approval/posting/reversal and English/Arabic
+PDF checks against the retained R43 copy. Actual nightly reset, injected backup
+failure recovery, matched R43 rollback and R47 forward recovery all passed. Browser
+login and English/Arabic payroll forms were observed; the final menu-configuration
+recheck and live cutover remain pending because Chrome stopped accepting input.
+LIVE REMAINS R43 until final acceptance and backup-first cutover. Do not start old C3 VMs or use protected-host launchers.
+
 **23 November — company WPS candidate, production pending.**
 Application source `1224e16f`, resources `20.0.1.35.0`; local branch
 `work/r47-wps-company-20261123`. Both synthetic encrypted-code installations
