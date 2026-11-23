@@ -39,6 +39,12 @@ for index in (1, 2):
         'jakh_wps_routing':'000000001','jakh_wps_account':f'{index:012d}'})
     employee.version_id.write({'contract_date_start':date(2026,11,1),'date_version':date(2026,11,1),
                               'wage':6000,'jakh_housing_allowance':1200})
+    # Finance can read public team/leave-manager data without prefetching bank
+    # fields. Explicit bank-field reads remain restricted to HR.
+    employee.invalidate_recordset()
+    assert employee.with_user(users[2]).leave_manager_id == employee.sudo().leave_manager_id
+    refused(lambda: employee.with_user(users[2]).read(['jakh_wps_routing','jakh_wps_account']))
+    assert employee.with_user(users[0]).read(['jakh_wps_account'])[0]['jakh_wps_account'] == f'{index:012d}'
     accounts = env['account.account']
     for number, kind in enumerate(('expense','liability_current','asset_current')):
         accounts |= env['account.account'].create({'name':f'Synthetic WPS account {number}',

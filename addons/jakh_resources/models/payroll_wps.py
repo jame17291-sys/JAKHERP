@@ -25,8 +25,10 @@ def require_payroll(record, finance=False):
 class Employee(models.Model):
     _inherit = 'hr.employee'
 
-    jakh_wps_routing = fields.Char(string='Employee WPS agent routing code', groups=PAY, copy=False)
-    jakh_wps_account = fields.Char(string='WPS salary account or card identifier', groups=PAY, copy=False)
+    # Finance exports use the approved payslip snapshot; employee bank details
+    # stay HR-only, so public employee prefetch never includes private fields.
+    jakh_wps_routing = fields.Char(string='Employee WPS agent routing code', groups='hr.group_hr_manager', copy=False)
+    jakh_wps_account = fields.Char(string='WPS salary account or card identifier', groups='hr.group_hr_manager', copy=False)
 
 
 class Company(models.Model):
