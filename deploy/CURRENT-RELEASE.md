@@ -1,6 +1,8 @@
-# 22 November 2026 — Website R17 prepared, NOT live: no pricing; people, payroll, WPS and Saudi Arabia
+# 23 November 2026 — Website R17 LIVE: no pricing; people, payroll, WPS and Saudi Arabia
 
-Website R16 stays live until the owner runs R17. Branch `work/website-r17-no-pricing-2026-11-22` (from the live
+Website R17 LIVE since 23 November 2026, 06:01 UTC: commit `7fbedfe2`, image `sha256:759db83c9cce4eb682bdcd9327085fb9ffa8590bffe5072300baae75a58e83aa` (parent R16 `5ffab24e`), main JS `index-Bp5ugR_a.js`, CSS `index-DmVIa5xQ.css`, vendor `vendor-DQqx05sg.js`. Cutover: 72 pages OK, R16 assets still served, no failures, ERP login 302. Outside check from the Mac: EN/AR home, Saudi Arabia, AI, People & payroll, Platform, terms, demo and sitemap 200; old pricing addresses 308 to the demo page; hero names Saudi Arabia in EN and AR; no price or pricing link (only the estimate's "pricing basis").
+
+Was prepared on branch `work/website-r17-no-pricing-2026-11-22` (from the live
 R16 source `e16a8794`), release `jakh-website-20261122-r17`, folder `website-20261122-r17`, manifest
 `deploy/release/website-r17.json` (72 pages, 152 redirects). Owner (22 November): no pricing anywhere; R44 to R47
 features placed where they belong with no "new" label; WPS listed although not live; new Saudi Arabia, People & payroll and AI pages; Platform page as a hub; other
