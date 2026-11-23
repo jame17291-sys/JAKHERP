@@ -1,0 +1,26 @@
+{
+  "native-adversarial-v4": {
+    "database_stopped": true,
+    "status_exit_code": 3
+  },
+  "native-adversarial-v3": {
+    "database_stopped": true,
+    "status_exit_code": 3
+  },
+  "native-adversarial-v2": {
+    "database_stopped": true,
+    "status_exit_code": 3
+  },
+  "native-adversarial": {
+    "database_stopped": true,
+    "status_exit_code": 3
+  },
+  "native-adversarial-v7": {
+    "database_stopped": true,
+    "status_exit_code": 3
+  },
+  "native-adversarial-v6": {
+    "database_stopped": true,
+    "status_exit_code": 3
+  }
+}

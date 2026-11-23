@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "status": "NOT_ACCEPTED_FOR_CUSTOMER_HOSTED_SOURCE_PROTECTION",
+  "source_commit": "ea6c41f41738f29331c0fe416fff4900af089e43",
+  "protected_python_files": 475,
+  "selected_installed_modules": 166,
+  "local_regression_tests": 211,
+  "native_runtime_checks": 23,
+  "all_local_checks_passed": true,
+  "actual_hosting_project_owner_authority_isolation_passed": true,
+  "authority_probe_is_full_hardware_extraction_proof": false,
+  "latest_protected_serving_image_hardware_tested": false,
+  "customer_distribution_approved": false,
+  "existing_licences_changed": false,
+  "live_demo_changed": false,
+  "compute_started": false,
+  "latest_reported_combined_usage_usd": 5.3,
+  "budget_usd": 10,
+  "completed_fixes": [
+    "Lean-runtime initialization metadata validated, isolated from serving addon paths.",
+    "Fresh baseline initializes all 166 selected native/JAKH modules.",
+    "Encrypted importer test accepts the canonical jakh_erp namespace and checks every loaded backend submodule.",
+    "Native QWeb wrapped refusal is accepted only when its cause is the specific template guard.",
+    "Adapted recording controller is encrypted in the internal test package; full original and notices retained outside operator inputs.",
+    "Serving preparation rejects readable maintained Python and mismatched backend inventory.",
+    "Safety-backup failure restarts the unchanged stopped service in the isolated source branch."
+  ],
+  "current_blocker": {
+    "type": "browser_file_transfer_and_native_window_capability",
+    "detail": "Automatic file chooser rejects local files because the connected extension reports file-URL access disabled. Native picker fallback returned noWindowsAvailable. Terminal instructions were transferred slowly, but the 56.7 MB payload cannot practically use that path.",
+    "prepared_payload": "work/JAKH-R47-PROTECTION-PREPARED-PAYLOAD-20261124.tgz"
+  },
+  "remaining_hardware_cases": [
+    "Build and audit the exact current serving image with fresh independently controlled author key authority.",
+    "Approved latest-image boot with independent author KMS audit and authenticated result.",
+    "Same-image clone, changed image/argv/env/mount, debug boot and monitoring refusal under a separate hosting Owner.",
+    "Current image/disk/log/cache/core-dump and token/key relay checks across full ERP serving and operations."
+  ],
+  "legal_boundary": "Existing LGPL declarations remain. Internal encryption is not permission to withhold required open-source material or restrict mandatory modification/relinking rights."
+}

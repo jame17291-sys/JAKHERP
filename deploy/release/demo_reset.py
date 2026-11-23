@@ -552,7 +552,9 @@ def reset(cfg, release, run_folder):
     stop_app(app)
     try:
         safety = take_copy(cfg, run_folder / 'before')
-    except Stop:
+    except Exception:
+        # A storage adapter can raise OSError rather than this controller's Stop.
+        # No restore happened: restart the unchanged original service first.
         start_app(cfg, app, release)
         raise
     try:

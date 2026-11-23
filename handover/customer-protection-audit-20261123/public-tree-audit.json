@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "scope": "author-local-public-build-tree",
+  "source_commit": "ea6c41f41738f29331c0fe416fff4900af089e43",
+  "encrypted_python_files": 475,
+  "non_import_only_source_bodies_over_64_bytes_checked": 429,
+  "public_files_checked": 14431,
+  "public_bytes_checked": 165362536,
+  "complete_checked_source_bodies_absent": true,
+  "private_raw_hex_base64_key_forms_absent": true,
+  "licenses_changed": false,
+  "image_layers_checked": false,
+  "hardware_extraction_tested": false,
+  "customer_distribution_approved": false
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "scope": "prepared-public-inputs-for-internal-hardware-test",
+  "source_commit": "ea6c41f41738f29331c0fe416fff4900af089e43",
+  "encrypted_python_files": 475,
+  "archive_sha256": "c7fe3d57285f39e79423924bfc7d1560eaeb8e48cf03a88157748eb7bf102f53",
+  "archive_bytes": 56712069,
+  "archive_files_verified": 14435,
+  "private_raw_hex_base64_key_forms_absent": true,
+  "author_adapted_source_offer_included": false,
+  "cloud_uploaded": false,
+  "serving_image_built": false,
+  "latest_hardware_extraction_tested": false,
+  "customer_distribution_approved": false
+}

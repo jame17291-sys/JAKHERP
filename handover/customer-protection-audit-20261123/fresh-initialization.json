@@ -1,0 +1,63 @@
+{
+  "synthetic_only": true,
+  "hardware_key_release_used": false,
+  "full_erp_initialized": true,
+  "test_database_stopped": true,
+  "customer_distribution_approved": false,
+  "http_server_started": false,
+  "initialization_exit_code": 0,
+  "orm_check_exit_code": 0,
+  "orm_checks": {
+    "schema": 1,
+    "synthetic_only": true,
+    "checks": {
+      "all_13_jakh_modules_installed": true,
+      "all_selected_native_and_jakh_modules_installed": true,
+      "jakh_packages_use_encrypted_importer": true,
+      "real_estimate_runs_from_source_free_filename": true,
+      "python_source_introspection_returns_no_original_body": true,
+      "approved_action_still_runs": true,
+      "literal_configuration_still_works": true,
+      "approved_template_still_renders": true,
+      "unapproved_action_changed_via_sql_refused": true,
+      "module_install_even_for_superuser_refused": true,
+      "arbitrary_expression_refused": true,
+      "modified_database_template_refused": true,
+      "modified_database_template_actual_render_refused": true
+    },
+    "all_checks_passed": true,
+    "installed_native_and_jakh_modules": 166,
+    "approved_expression_hashes": 1576,
+    "approved_template_hashes": 771,
+    "hardware_extraction_tested": false,
+    "full_browser_workflows_tested": false,
+    "customer_distribution_approved": false
+  },
+  "signed_restart_exit_code": 0,
+  "signed_restart": {
+    "checks": {
+      "signed_policy_loaded_before_registry": true,
+      "native_registry_read_works": true,
+      "customer_addon_directory_excluded": true,
+      "estimate_works_after_signed_restart": true,
+      "actual_startup_loader_refuses_unapproved_module": true
+    },
+    "all_checks_passed": true,
+    "hardware_extraction_tested": false,
+    "attachment_extraction": {
+      "schema": 1,
+      "synthetic_only": true,
+      "checks": {
+        "normal_attachment_orm_read_works": true,
+        "normal_native_http_stream_read_works": true,
+        "sql_symlink_private_file_orm_read_refused": true,
+        "sql_symlink_private_file_http_stream_read_refused": true
+      },
+      "all_checks_passed": true,
+      "real_secrets_used": false,
+      "http_listener_started": false,
+      "full_http_request_tested": false,
+      "customer_host_hardware_tested": false
+    }
+  }
+}

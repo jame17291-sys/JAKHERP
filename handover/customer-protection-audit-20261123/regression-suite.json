@@ -1,0 +1,10 @@
+{
+  "scope": "isolated-local-protection-regressions",
+  "tests_run": 211,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "result": "PASS",
+  "hardware_tests": false,
+  "completed_utc": "2026-11-23T20:03:49.669816+00:00"
+}

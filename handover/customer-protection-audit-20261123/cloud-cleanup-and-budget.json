@@ -1,0 +1,35 @@
+{
+  "observed_utc": "2026-11-23T20:05:43.992904+00:00",
+  "scope": "isolated-test-project-only",
+  "project": "jakh-protection-test-261119",
+  "instances": [
+    {
+      "name": "jakh-erp-eval-s4721b-pilot",
+      "id": "7556242752672651460",
+      "status": "TERMINATED"
+    },
+    {
+      "name": "jakh-erp-eval-s4721b-second",
+      "id": "3117228206389483995",
+      "status": "TERMINATED"
+    }
+  ],
+  "compute_started_by_this_audit": false,
+  "new_kms_key_created": false,
+  "live_demo_changed": false,
+  "new_credentials_created": "short-lived impersonated test token; no account key",
+  "owner_probe_accounts_deleted": true,
+  "owner_probe_grants_removed": true,
+  "owner_receipt_cloud_and_local_sha256": "8821e2320eb00c7cf44a3d46ea6da8c12582c2407924224768f0fd8809b6473b",
+  "billing_report_refreshed": true,
+  "billing_period_from": "2025-11-01",
+  "billing_period_to": "2026-11-30",
+  "gross_usage_usd": {
+    "test_project": 4.12,
+    "key_project": 1.18,
+    "combined": 5.3
+  },
+  "existing_total_budget_usd": 10,
+  "billing_may_lag": true,
+  "budget_is_not_a_new_allocation": true
+}

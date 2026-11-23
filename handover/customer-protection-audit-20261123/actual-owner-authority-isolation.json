@@ -1,0 +1,30 @@
+{
+  "scope": "actual-separate-host-project-owner-api-check",
+  "compute_started": false,
+  "author_project_changed": false,
+  "hardware_extraction_tested": false,
+  "customer_distribution_approved": false,
+  "started_utc": "2026-11-23T19:50:52.107059+00:00",
+  "existing_author_key_state": "DISABLED",
+  "owner_role_read_back": true,
+  "token_failure_flags": {
+    "PERMISSION_DENIED": true,
+    "SERVICE_DISABLED": false,
+    "iam.serviceAccounts.getAccessToken": true,
+    "iamcredentials.googleapis.com": false,
+    "NOT_FOUND": false,
+    "INVALID_ARGUMENT": false,
+    "ACCESS_TOKEN_SCOPE_INSUFFICIENT": false
+  },
+  "hosting_owner_permissions_confirmed": true,
+  "author_project_policy_permissions_absent": true,
+  "author_key_permissions_absent": true,
+  "decrypt_request_http_status": 403,
+  "decrypt_denied_for_specific_key_permission": true,
+  "ciphertext_is_synthetic_zero_bytes": true,
+  "positive_unlock_control_run": false,
+  "temporary_owner_grant_removed": true,
+  "temporary_account_deleted": true,
+  "finished_utc": "2026-11-23T19:52:08.410595+00:00",
+  "all_checks_passed": true
+}
