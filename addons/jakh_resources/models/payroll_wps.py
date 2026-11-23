@@ -184,6 +184,21 @@ class WPSExport(models.Model):
         raise AccessError(self.env._(_lt('WPS settings and exports are retained for audit.')))
 
 
+class WPSBinary(models.AbstractModel):
+    _inherit = 'ir.binary'
+
+    def _get_stream_from(self, record, field_name='raw', *args, **kwargs):
+        stream = super()._get_stream_from(record, field_name, *args, **kwargs)
+        if record._name == 'jakh.wps.export' and field_name == 'data':
+            record.check_access('read')
+            # Native extension normalization turns uppercase .SIF into
+            # .SIF.sif. Preserve our immutable, internally generated bank
+            # filename without changing native handling of other downloads.
+            stream.download_name = record.filename
+            stream.mimetype = 'text/plain'
+        return stream
+
+
 class PayrollWPS(models.Model):
     _inherit = 'jakh.payroll'
 

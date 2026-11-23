@@ -22,7 +22,7 @@ def refused(call):
 root = env
 fixtures = []
 for index in (1, 2):
-    company = root['res.company'].create({'name':f'Synthetic WPS Company {index}',
+    company = root['res.company'].with_context(chart_template_load=True).create({'name':f'Synthetic WPS Company {index}',
         'country_id':root.ref('base.ae').id, 'currency_id':root.ref('base.AED').id})
     env = api.Environment(root.cr, 1, {'allowed_company_ids':[company.id]})
     # Complete the normal company chart initialization before referencing journals.
@@ -86,6 +86,16 @@ for index in (1, 2):
     assert rows[0][1] == f'{index:014d}' and rows[0][3] == f'{index:012d}'
     assert rows[0][7:9] == ['6900.00','0.00'] and rows[-1][6:9] == ['1','6900.00','AED']
     assert export.filename.startswith('TEST_NOT_FOR_PAYMENT_') and export.total == 6900
+    binary = env['ir.binary'].with_user(users[0])
+    downloadable = binary._find_record(res_model='jakh.wps.export',res_id=export.id,field='data')
+    stream = binary._get_stream_from(downloadable, field_name='data', filename_field='filename')
+    assert stream.read() == export.data.content and stream.download_name == export.filename
+    refused(lambda: env['ir.binary'].with_user(users[3])._find_record(
+        res_model='jakh.wps.export',res_id=export.id,field='data'))
+    for model, view in [('jakh.wps.company','wps_company_form'), ('jakh.wps.export','wps_export_form')]:
+        architecture = env[model].with_user(users[0]).get_view(
+            view_id=env.ref('jakh_resources.'+view).id, view_type='form')['arch']
+        assert '<form' in architecture
     assert payroll.move_id.state == 'posted' and recharge.amount_deducted == 300
     refused(lambda: export.write({'filename':'forged.SIF'}))
     refused(export.unlink)
@@ -100,11 +110,17 @@ for index in (1, 2):
     assert settings.status == 'accepted' and settings.accepted_by_id == users[2]
     production = env['jakh.wps.export'].browse(payroll.with_user(users[2]).action_wps_production()['res_id'])
     assert production.purpose == 'production' and production.accepted_test_id == export
+    stream = env['ir.binary'].with_user(users[2])._get_stream_from(
+        production.with_user(users[2]), field_name='data', filename_field='filename')
+    assert stream.download_name == production.filename and stream.download_name.endswith('.SIF')
+    assert not stream.download_name.endswith('.SIF.sif')
     assert production.acceptance_reference == 'SYNTHETIC-NOT-REAL-ACCEPTANCE'
     assert payroll.with_user(users[2]).action_wps_production()['res_id'] == production.id
     refused(lambda: payroll.with_user(users[0]).action_wps_production())
     settings.write({'specification':'SYNTHETIC changed mapping; needs another acceptance'})
     assert settings.status == 'pending'
+    if env['res.lang'].search_count([('code','=','ar_001'),('active','=',True)]):
+        assert payroll.with_context(lang='ar_001').wps_status == 'حماية الأجور للإنتاج قيد الانتظار'
     refused(lambda: payroll.with_user(users[2]).action_wps_production())
     # Existing production evidence remains immutable after configuration edits.
     assert production.acceptance_reference == 'SYNTHETIC-NOT-REAL-ACCEPTANCE'
