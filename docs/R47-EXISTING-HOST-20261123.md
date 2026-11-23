@@ -1,9 +1,15 @@
 # R47 on the existing demo host — 23 November 2026
 
-Deployment is authorized by the owner, but **has not started**. The live demo
-remains R43. Do not represent rehearsal acceptance as a completed deployment.
-No new cloud VM, hosting project or hardware-protection service is required.
-Customer-hosted source protection is a separate workstream.
+**R47 is live on <https://demo.jakh.net/> on the original E2 host.**
+The corrected deployment passed at 18:43:21 UTC on 23 November 2026 (22:43 Dubai).
+The retained database, attachments and original website/CRM/PDF services were
+preserved. No new cloud server was created. Production WPS remains pending each
+company's provider acceptance. Customer-hosted source protection is separate and
+is not accepted by this ordinary demo deployment.
+
+[Actual deployment receipt](../handover/r47-existing-live-20261123/deployment-result.json),
+[matched nightly-backup restore proof](../handover/r47-existing-live-20261123/final-golden-restore-proof.json),
+[final CLI/browser observations](../handover/r47-existing-live-20261123/post-verification.json).
 
 ## Release identity
 
@@ -27,7 +33,7 @@ No banking submission or provider acceptance was performed.
 
 - Full R43 → R44 → R45 → R46 → R47 migration, followed by the private-field patch.
 - Original 444 account moves, 1,042 journal lines, 1,079 project-control rows and
-  74 original account records retained; 399 original physical attachment files
+  74 original user accounts retained; 399 original physical attachment files
   retained. The original accounting/account values are checked independently.
 - 1,001 original attachment records audited: 479 unchanged bindings, 455 approved
   initials-placeholder replacements and 67 approved native vehicle-mark updates.
@@ -44,43 +50,60 @@ No banking submission or provider acceptance was performed.
   restore and startup guard. The acceptance receipt was written at 16:09 UTC.
 - Browser login, company selection, posted payroll form and English/Arabic form
   text were observed. English payroll screenshot and both rendered PDF previews
-  are saved in the private author evidence directory. Browser control subsequently
-  detached; final recheck after the menu-label correction remains pending.
+  are saved in the private author evidence directory. The final post-correction
+  browser check passed at 17:23 UTC: posted status, AED 6,900 net, WPS pending and
+  corrected Arabic company-provider menu were observed and captured.
 - The WPS menu now derives its Arabic name from the already installed translated
   WPS action. Native ORM read-back passed. This is an idempotent configuration
   correction, also inserted into the final live migration recipe.
 - 55 focused local release, startup-contract, preservation, attachment-binding,
   payroll/WPS and cutover-gating checks passed.
 
-## Remaining deployment gates and action
+## Accepted live deployment and recovery
 
-1. Restore working Chrome/Cloud Shell input. Do not type behind a stale browser
-   connection. Cancel any incomplete harmless input before the next command.
-2. Complete the post-configuration browser recheck and record an honest
-   `browser-acceptance.json` against the exact image and business commit above.
-   Do not manufacture the receipt or bypass the gate.
-3. Stop the bounded rehearsal browser controller; verify the original services
-   remain unchanged and the two old C3 test VMs remain stopped.
-4. Verify the exact final cutover source hash and run the existing-host cutover.
-   It must obtain the installed reset lock, take a fresh quiesced matched R43
-   database/filestore rollback pair, upload and verify it, migrate the retained
-   live database, run the strict document audit and publish the new app only after
-   its private HTTP and startup checks pass.
-5. Preserve the R43 container/image and original golden. Capture a new matched
-   R47 nightly golden, verify its cloud bytes, restore it into the isolated copy
-   and compare the restored records/files before publishing the golden pointer.
-6. Verify public HTTPS, installed versions, reset timer, rollback receipt and
-   stopped rehearsal resources. Only then mark R47 deployed.
+- All R43 → R44 → R45 → R46 → R47 migrations passed on the retained live
+  database, with the original accounting, project-control rows, user accounts and
+  399 original physical files preserved. The strict 1,001-record attachment
+  binding audit passed before serving changed.
+- The exact accepted image started successfully and passed its actual startup
+  guard before taking the existing gateway's application alias. The final unit
+  `jakh-r47-existing-live-retry1-20261123` exited successfully.
+- A new quiesced matched R47 nightly backup was uploaded and its bytes read back
+  and verified. It was restored into the isolated copy: all accounting, account
+  and module values matched, and all **1,860 physical files** matched. Only then
+  was `/var/lib/jakh-demo-reset/golden.json` updated.
+- The original reset timer remains active at **22:00 UTC / 02:00 Dubai**. The
+  next observed run is 24 November 2026 at 02:00 Dubai. Nightly reset and injected
+  backup-failure recovery had already passed on the same image in rehearsal.
+- Public HTTPS returned HTTP/2 200 with normal certificate validation. Existing
+  owner access and the live English/Arabic Payroll navigation were checked.
+  No acceptance-test payroll or test users were copied into the live database.
+- The original R43 application container/image and original golden are retained.
+  The fresh matched R43 rollback pair is
+  `/var/lib/jakh-r47-live-20261123/rollback-R43`, with verified cloud copies.
+  A rollback must restore the matching database/files and image together.
+- The isolated copy's app, gateway and database are stopped. Both experimental
+  C3 test VMs were independently read back as TERMINATED after deployment.
 
-The latest staged cloud directory is
-`/opt/jakh-r47-existing-demo-20261123/r47-existing-privatefix/`.
-Use its `browser-fixture.py` and `cutover-existing-host-final-audit.py`.
-Earlier `finish`, `checkfix`, protected-host and dummy-test launchers are obsolete.
-The final cutover source currently reconstructs to SHA-256
-`1f97e1c7e68194c7fabbcca90a8f3205962fa698da096ec19473b238cfa539f0`.
-Verify it on the host before execution; do not assume a similarly named file is
-current. The native staged attachment helper is named `attachment-binding-audit.py`;
-its maintained source is `deploy/release/existing_r47_attachment_audit.py`.
+The first attempt failed at the HTTP startup check because the helper's `http`
+function hid the imported `http.client` module. Its recovery restored the matched
+R43 pair and restarted R43. A second incorrect assumption used gateway port 8911;
+the actual gateway publishes 8810. Both were corrected and tested before retry:
+the helper now imports `HTTPConnection` directly, discovers the exact single
+loopback gateway binding and probes the original gateway before quiescing it.
+Original ERP restart is permitted only for the same container ID/image; all other
+service identities/start times remain strict. **32 focused regression tests pass.**
+Actual original-image/database-guard/HTTP-200 recovery was verified before retry.
+The failed attempt and its backup remain under
+`/var/lib/jakh-r47-live-20261123-failed-1758`.
+
+The completed staged helper is
+`/opt/jakh-r47-existing-demo-20261123/r47-existing-privatefix/cutover-existing-host-retry1.py`,
+SHA-256 `dd76b3424d0a3171ecac50368553288d261e4f02fe4bbbf3fd0b315145bc66e9`.
+**Do not rerun it**: the live release and state already exist. Older `final-audit`,
+`httpfix`, protected-host and dummy launchers are superseded. Canonical operator
+source is `deploy/release/cutover_existing_r47.py`; the staged artifact pins its
+reviewed host/package paths and consequently has a different file hash.
 
 The two experimental C3 VMs were last read back as `TERMINATED`; the original
 production project contains only the original running E2 host. Stopped resources
@@ -95,3 +118,24 @@ Maintained operator sources require an explicit `JAKH_R47_PACKAGE` environment
 variable selecting the verified release package on the authorized host. The
 already staged one-host scripts pin that package path directly; their checksum
 above is for the staged artifact, not an environment-configured source file.
+
+## Customer-hosted source protection is not accepted
+
+This ordinary demo image contains readable backend application files. A hosting
+administrator with full server/Docker access can obtain them. Do not supply this
+image to a customer as an accepted source-protected installation.
+
+Earlier confidential-host prototypes ran real encrypted JAKH backend code. Saved
+image audits found no matching protected plaintext source or private keys, and an
+unapproved host using the same image and service account was denied federation.
+Those are bounded checks against earlier exact images; they do not establish that
+every administrator extraction route is blocked, nor qualify this final ordinary
+image. The final protected customer package still needs explicit security
+acceptance covering hosting access, ERP admin/customization execution, backup and
+attachment paths, errors/logs, and release/key-policy tampering. No claim that
+JAKH is impossible to steal is supported. Open-source obligations and public
+browser assets must remain distinct from proprietary backend protection.
+
+The owner explicitly separated this workstream from the existing-host demo
+deployment. No confidential production server or recurring protection cost has
+been authorized by this ordinary-host cutover.

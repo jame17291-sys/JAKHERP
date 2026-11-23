@@ -1,0 +1,13 @@
+{
+  "customer_host_protection_separate": true,
+  "database_and_attachments_preserved": true,
+  "existing_GCP_host_retained": true,
+  "fresh_R43_rollback": "/var/lib/jakh-r47-live-20261123/rollback-R43",
+  "image": "sha256:9d58b1fff714ddc87ec1e3fea7efdb242d9aceb054de1eb2c8816aee86eee26e",
+  "live_url": "https://demo.jakh.net/",
+  "new_golden_restore_verified": true,
+  "new_servers": false,
+  "passed": true,
+  "production_wps_pending": true,
+  "source_commit": "ea6c41f41738f29331c0fe416fff4900af089e43"
+}

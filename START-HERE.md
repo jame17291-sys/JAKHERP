@@ -1,5 +1,19 @@
 # JAKH: start here on any laptop or with any AI
 
+**23 November 2026 — R47 is LIVE on the existing demo host.**
+<https://demo.jakh.net/> passed deployment at 18:43 UTC / 22:43 Dubai. Ordinary
+image `9d58b1fff714` runs business source `ea6c41f4`, resources `20.0.1.36.1`,
+166 modules. Original database/accounts/documents/files and matched R43 rollback
+are retained. New nightly golden independently restored with 1,860 matching files;
+timer remains 02:00 Dubai. Public HTTPS and English/Arabic Payroll navigation pass.
+Both experimental C3 VMs and copy containers are stopped; no new servers.
+Production WPS stays pending each company's provider test acceptance. Customer
+hosting-administrator source protection is a separate **unaccepted** workstream;
+this ordinary demo image is readable to its hosting administrator.
+[Deployment, recovery and evidence](docs/R47-EXISTING-HOST-20261123.md).
+Do not rerun completed deployment or old protected/dummy launchers.
+
+
 **23 November owner decision — deploy ordinary R47 on the existing demo host.**
 The owner explicitly separates customer-hosted code protection from this deployment.
 Use the existing E2/Docker setup, preserve the live database, attachments, source

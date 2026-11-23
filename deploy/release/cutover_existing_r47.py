@@ -4,7 +4,8 @@ Requires real-image serving/reset/rollback AND browser acceptance. Retains the
 original app/image, fresh matched rollback pair and original nightly golden.
 No test fixtures, test credentials or copy databases are restored to live.
 """
-import ast,configparser,fcntl,hashlib,http.client,importlib.util,json,os,shutil,signal,socket,subprocess,sys,time
+import ast,configparser,fcntl,hashlib,importlib.util,json,os,shutil,signal,socket,subprocess,sys,time
+from http.client import HTTPConnection
 from datetime import datetime,timezone
 from pathlib import Path
 BASE=Path('/opt/jakh-r47-existing-demo-20261123');OPS=BASE/'r47-existing-operations';ACCEPT=BASE/'r47-existing-acceptance';REHEARSAL=Path('/var/lib/jakh-r47-existing-demo-20261123');STATE=Path('/var/lib/jakh-r47-live-20261123');APP='jakh-demo-r47-live';OLD='jakh-demo-r43-live';SOURCE='ea6c41f41738f29331c0fe416fff4900af089e43';HOST='instance-20261015-185136'
@@ -19,7 +20,7 @@ def event(stage,**kw):
  with (STATE/'events.jsonl').open('a') as f:f.write(json.dumps(value)+'\n')
  print(json.dumps(value),flush=True)
 def http(port,path='/web/login'):
- c=http.client.HTTPConnection('127.0.0.1',port,timeout=180)
+ c=HTTPConnection('127.0.0.1',port,timeout=180)
  try:c.request('GET',path,headers={'Host':'demo.jakh.net'});r=c.getresponse();return r.status,r.read().decode(errors='replace')
  finally:c.close()
 def wait(port):
@@ -30,10 +31,19 @@ def wait(port):
   except OSError:pass
   time.sleep(2)
  raise m.Stop('R47_signin_not_ready')
+def gateway_port(cfg):
+ ports=m.inspect(cfg['gateway'])['NetworkSettings']['Ports'].get('8080/tcp') or []
+ require(len(ports)==1 and ports[0].get('HostIp')=='127.0.0.1','expected_single_loopback_gateway_binding')
+ port=ports[0].get('HostPort','')
+ require(isinstance(port,str) and port.isdigit() and 1<=int(port)<=65535,'invalid_gateway_port')
+ return int(port)
 def immutable_services(allow_erp_stop=False):
  for name,before in read(REHEARSAL/'unaffected.private.json').items():
-  if name==OLD and allow_erp_stop:continue
-  require(m.ident(m.inspect(name))==before,'unrelated_service_changed:'+name)
+  current=m.ident(m.inspect(name))
+  if name==OLD:
+   require(current['id']==before['id'] and current['image']==before['image'],'original_ERP_identity_changed')
+   require(allow_erp_stop or current['running'],'original_ERP_not_running')
+  else:require(current==before,'unrelated_service_changed:'+name)
 def guard(name,network):
  info=m.inspect(name);args=list(info['Config']['Cmd']);require('serve' in args,'unrecognized_ERP_command');args[args.index('serve')]='check';mounts=[]
  for mt in info['Mounts']:mounts+=['-v',(mt.get('Name') or mt['Source'])+':'+mt['Destination']+':ro']
@@ -66,6 +76,7 @@ def preflight():
  dbnet=[n for n,v in m.inspect(cfg['db_container'])['NetworkSettings']['Networks'].items() if v['IPAddress']==facts['db_ip']];require(len(dbnet)==1,'live_database_network_not_unique');guard(OLD,dbnet[0])
  require(shutil.disk_usage('/').free>3*1024**3,'insufficient_rollback_disk_space')
  image=acceptance['actual_normal_image'];require(m.inspect(image,'image')['Config']['Labels']['org.opencontainers.image.revision']==SOURCE,'wrong_accepted_image')
+ status,body=http(gateway_port(cfg));require(status==200 and 'jakh-login-shell' in body,'original_live_gateway_not_ready')
  return cfg,app,facts,image
 
 def configure_migration(cfg,app,facts,image):
@@ -109,7 +120,7 @@ def create_live(cfg,parent,facts,image,network):
  m.cmd('docker','network','connect','jakh-pdf-net',APP);m.cmd('docker','network','connect',cfg['app_network'],APP);m.cmd('docker','start',APP);wait(28249);guard(APP,network)
  m.cmd('docker','network','disconnect',cfg['app_network'],APP)
  m.cmd('docker','network','connect','--alias',cfg['app_alias'],cfg['app_network'],APP)
- m.cmd('docker','exec',cfg['gateway'],'nginx','-t');m.cmd('docker','exec',cfg['gateway'],'nginx','-s','reload');wait(8911)
+ m.cmd('docker','exec',cfg['gateway'],'nginx','-t');m.cmd('docker','exec',cfg['gateway'],'nginx','-s','reload');wait(gateway_port(cfg))
  return facts
 
 def prove_new_golden_on_isolated_copy(cfg,golden,network):
@@ -165,11 +176,11 @@ def run():
   reset_install=Path('/opt/jakh-demo-reset/demo_reset.py');shutil.copy2(reset_install,STATE/'previous-demo-reset.py');shutil.copy2(OPS/'deploy/release/demo_reset.py',reset_install)
   reset.STATE=Path('/var/lib/jakh-demo-reset');require(reset.demo_app(cfg)==APP,'public_route_does_not_select_R47')
   from types import SimpleNamespace
-  adapter=SimpleNamespace(gateway_port=lambda:8911,http_full=lambda port,path,headers=None:(lambda r:(r[0],{},r[1]))(http(port,path)),restart_check=lambda name:(guard(name,network) is None,''))
+  adapter=SimpleNamespace(gateway_port=lambda:gateway_port(cfg),http_full=lambda port,path,headers=None:(lambda r:(r[0],{},r[1]))(http(port,path)),restart_check=lambda name:(guard(name,network) is None,''))
   warm=reset.warm_assets(cfg,adapter);require(not warm['errors'],'live_asset_warming_failed')
   stamp=datetime.now(timezone.utc).strftime('%Y-%m-%dT%H%M%SZ');golden=reset.STATE/'golden'/stamp;m.cmd('docker','stop','--time','45',APP)
   try:reset.take_copy(cfg,golden)
-  finally:m.cmd('docker','start',APP);wait(8911)
+  finally:m.cmd('docker','start',APP);wait(gateway_port(cfg))
   destination=cfg['bucket'].rstrip('/')+'/demo-golden/'+stamp+'/';cloud_pair(golden,destination)
   # Do not prune the R43 golden or rollback. Publication follows a separate restore proof.
   private(STATE/'proposed-golden.json',{'stamp':stamp,'bucket':destination,'erp':reset.erp_identity(APP)})
@@ -186,7 +197,7 @@ def run():
   if m.inspect(APP) and cfg['app_network'] in m.inspect(APP)['NetworkSettings']['Networks']:m.cmd('docker','network','disconnect',cfg['app_network'],APP)
   if changed:reset.put_back(cfg,rollback,reset.checked_copy(rollback))
   if stopped:m.cmd('docker','start',OLD)
-  m.cmd('docker','exec',cfg['gateway'],'nginx','-t');m.cmd('docker','exec',cfg['gateway'],'nginx','-s','reload');wait(8911)
+  m.cmd('docker','exec',cfg['gateway'],'nginx','-t');m.cmd('docker','exec',cfg['gateway'],'nginx','-s','reload');wait(gateway_port(cfg))
   previous=read(STATE/'original-golden.private.json');private('/var/lib/jakh-demo-reset/golden.json',previous)
   if (STATE/'previous-demo-reset.py').exists():shutil.copy2(STATE/'previous-demo-reset.py','/opt/jakh-demo-reset/demo_reset.py')
   event('R43_matched_rollback_restored',R47_live=False,reason=str(error) if isinstance(error,m.Stop) else type(error).__name__);raise

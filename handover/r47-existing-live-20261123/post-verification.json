@@ -1,0 +1,34 @@
+{
+  "observed_utc": "2026-11-23T18:55:06Z",
+  "evidence_source": "actual Cloud Shell CLI output and native Chrome observations",
+  "deployment_unit": "jakh-r47-existing-live-retry1-20261123",
+  "deployment_unit_exited_successfully": true,
+  "public_https_status": "HTTP/2 200",
+  "TLS_certificate_validation_enabled": true,
+  "nightly_timer_active": true,
+  "next_reset_utc": "2026-11-23T22:00:00Z",
+  "next_reset_Dubai": "2026-11-24T02:00:00+04:00",
+  "R47_application_running": true,
+  "original_R43_rollback_container_stopped_and_retained": true,
+  "rehearsal_app_gateway_database_stopped": true,
+  "test_project": "jakh-protection-test-261119",
+  "test_VMs": [
+    {
+      "name": "jakh-erp-eval-s4721b-pilot",
+      "id": "7556242752672651460",
+      "state": "TERMINATED"
+    },
+    {
+      "name": "jakh-erp-eval-s4721b-second",
+      "id": "3117228206389483995",
+      "state": "TERMINATED"
+    }
+  ],
+  "new_cloud_servers_started": false,
+  "WPS_production_acceptance": "pending company provider acceptance",
+  "customer_host_source_protection_accepted": false,
+  "browser_post_deployment_smoke": "PASS: actual public help and owner Payroll pages loaded; English and Arabic payroll/company-WPS/workforce-localization navigation observed; English restored; no test payroll records inserted",
+  "live_Arabic_WPS_menu_correct": true,
+  "browser_English_restored": true,
+  "browser_console_errors_captured": 0
+}
