@@ -1,3 +1,5 @@
 id,name,model_id,group_id/id,operation,domain
 mcp_grant_own,Own AI connections,jakh.mcp.grant,base.group_user,r,"[('user_id', '=', user.id)]"
 mcp_grant_admin,All AI connections,jakh.mcp.grant,base.group_system,r,
+mcp_implementation_admin_read,Read form draft assignments,jakh.mcp.implementation,base.group_system,r,
+mcp_implementation_admin_create,Create form draft assignments,jakh.mcp.implementation,base.group_system,c,

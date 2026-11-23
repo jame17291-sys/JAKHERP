@@ -30,7 +30,7 @@ class Payroll(models.Model):
     payable_account_id = fields.Many2one('account.account', required=True, check_company=True)
     deduction_account_id = fields.Many2one('account.account', required=True, check_company=True)
     state = fields.Selection([('draft','Draft'),('review','Awaiting approval'),('approved','Approved'),
-                              ('posted','Posted'),('reversed','Reversed')], default='draft', required=True)
+                              ('posted','Posted'),('reversed','Reversed')], string='Status', default='draft', required=True)
     line_ids = fields.One2many('jakh.payroll.slip', 'payroll_id', readonly=True)
     prepared_by_id = fields.Many2one('res.users', readonly=True)
     approved_by_id = fields.Many2one('res.users', readonly=True)
@@ -217,7 +217,7 @@ class Payslip(models.Model):
     employee_id = fields.Many2one('hr.employee',required=True,check_company=True)
     employee_name = fields.Char(required=True)
     month = fields.Date(related='payroll_id.month',store=True)
-    state = fields.Selection(related='payroll_id.state',store=True)
+    state = fields.Selection(related='payroll_id.state',store=True,string='Status')
     basic = fields.Monetary()
     allowances = fields.Monetary()
     gross = fields.Monetary()

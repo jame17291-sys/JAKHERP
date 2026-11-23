@@ -29,6 +29,8 @@ for path in sorted((source/'addons').rglob('*')):
 _, base, _, modules = runner['release_info']()
 candidate = ('R47-WPS-candidate', 'sha256:'+fingerprint.hexdigest(), base[2], base[3],
              (base[4][0], source/'addons'), runner['source_versions'](source/'addons'))
+upgrades = sorted(name for name, version in candidate[5].items() if base[5].get(name) != version)
+assert set(upgrades) <= {'jakh_resources', 'jakh_mcp'}
 results = []
 for tenant in ('quarterly-pilot', 'quarterly-second'):
     # Names come from the accepted receipt, not arbitrary external destinations.
@@ -40,7 +42,7 @@ for tenant in ('quarterly-pilot', 'quarterly-second'):
         instance.start_database()
         marker = instance.seed(base)
         columns, previous = instance.check(base, marker, modules)
-        instance.run('wps-module-upgrade', candidate, '-u', 'jakh_resources', '--stop-after-init')
+        instance.run('wps-module-upgrade', candidate, '-u', ','.join(upgrades), '--stop-after-init')
         _, updated = instance.check(candidate, marker, modules, columns)
         assert previous == updated
         result = instance.run('wps-native-checks', candidate,

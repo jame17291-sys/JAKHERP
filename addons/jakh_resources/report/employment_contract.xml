@@ -25,7 +25,8 @@
     <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
       <t t-set="c" t-value="o._jakh_contract_terms()"/>
       <div class="page" t-att-dir="'rtl' if (o.env.context.get('lang') or '').startswith('ar') else 'ltr'" style="font-size:11px;text-align:start;">
-        <h2>Employment contract</h2>
+        <h2 t-if="c['saudi']">Saudi employment record summary</h2>
+        <h2 t-else="">Employment contract</h2>
         <p t-out="c['header']"/>
 
         <h4>1. The parties</h4>
@@ -37,8 +38,11 @@
             <tr t-if="c['birthday']"><th>Date of birth</th><td t-out="c['birthday']"/></tr>
             <tr t-if="c['qualification']"><th>Qualification</th><td t-out="c['qualification']"/></tr>
             <tr t-if="c['passport']"><th>Passport number</th><td><bdi t-out="c['passport']"/></td></tr>
-            <tr t-if="c['emirates_id']"><th>Emirates ID number</th><td><bdi t-out="c['emirates_id']"/></td></tr>
-            <tr t-if="c['person_id']"><th>Labour ministry person ID</th><td><bdi t-out="c['person_id']"/></td></tr>
+            <tr t-if="c['emirates_id'] and c['saudi']"><th>Saudi national ID or Iqama</th><td><bdi t-out="c['emirates_id']"/></td></tr>
+            <tr t-if="c['emirates_id'] and not c['saudi']"><th>Emirates ID number</th><td><bdi t-out="c['emirates_id']"/></td></tr>
+            <tr t-if="c['person_id'] and not c['saudi']"><th>Labour ministry person ID</th><td><bdi t-out="c['person_id']"/></td></tr>
+            <tr t-if="c['saudi'] and c['qiwa_reference']"><th>Qiwa contract reference</th><td><bdi t-out="c['qiwa_reference']"/></td></tr>
+            <tr t-if="c['saudi'] and c['qiwa_documented_on']"><th>Documented in Qiwa on</th><td t-out="c['qiwa_documented_on']"/></tr>
           </tbody>
         </table>
 
@@ -59,7 +63,7 @@
             <tr t-if="c['start']"><th>Start date</th><td t-out="c['start']"/></tr>
             <tr><th>End date</th><td t-out="c['end']"/></tr>
             <tr><th>Renewal</th><td t-out="c['renewal']"/></tr>
-            <tr><th>Probation</th><td t-out="c['probation']"/></tr>
+            <tr t-if="not c['saudi']"><th>Probation</th><td t-out="c['probation']"/></tr>
             <tr><th>Notice period</th><td t-out="c['notice']"/></tr>
           </tbody>
         </table>
@@ -79,20 +83,25 @@
         <table class="table table-sm">
           <tbody>
             <tr><th>Annual leave</th><td t-out="c['leave']"/></tr>
-            <tr><th>Public holidays and other leave</th><td>The official UAE public holidays, sick leave and the other leave of the Labour Law.</td></tr>
-            <tr><th>End of service</th><td t-out="c['end_of_service']"/></tr>
+            <tr t-if="not c['saudi']"><th>Public holidays and other leave</th><td>The official UAE public holidays, sick leave and the other leave of the Labour Law.</td></tr>
+            <tr t-if="not c['saudi']"><th>End of service</th><td t-out="c['end_of_service']"/></tr>
           </tbody>
         </table>
 
         <h4>6. Visa and work permit</h4>
         <table class="table table-sm">
           <tbody>
-            <tr><th>Sponsor</th><td t-out="c['sponsor']"/></tr>
+            <tr t-if="not c['saudi']"><th>Sponsor</th><td t-out="c['sponsor']"/></tr>
             <tr t-if="c['visa']"><th>Visa</th><td t-out="c['visa']"/></tr>
             <tr t-if="c['permit']"><th>Work permit</th><td t-out="c['permit']"/></tr>
           </tbody>
         </table>
 
+        <t t-if="c['saudi']">
+          <h4>7. Contract documentation</h4>
+          <p>This is an internal employment record summary. Use the documented Qiwa contract for the official employment terms.</p>
+        </t>
+        <t t-else="">
         <h4>7. Ending the contract</h4>
         <p>Either party ends the contract in writing with the notice period above, as Federal Decree-Law No. 33 of 2021 provides; during probation, as its Article 9 provides. On the last day the employer pays the wage, any annual leave not taken and the end-of-service amount due.</p>
 
@@ -105,6 +114,7 @@
             <tr><td>Name, signature and date: ______________________</td><td>Signature and date: ______________________</td></tr>
           </tbody>
         </table>
+        </t>
         <p class="text-muted" t-out="c['printed']"/>
       </div>
     </t></t></t>

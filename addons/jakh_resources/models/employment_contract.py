@@ -25,6 +25,9 @@ contract registered with the Ministry of Human Resources and Emiratisation preva
 """
 from dateutil.relativedelta import relativedelta
 
+from odoo.tools.translate import LazyTranslate
+_lt = LazyTranslate('jakh_resources')
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.misc import format_date, formatLang, get_lang
@@ -37,6 +40,10 @@ REPORT_ACTION = 'jakh_resources.report_employment_contract'
 CONTRACT_FORM = 'hr.hr_contract_template_form_view'
 PROBATION_MONTHS = 6
 NOTICE_DAYS = (30, 90)
+SAUDI_CONTRACT_DEFAULTS = {
+    'jakh_annual_leave_days': 21, 'jakh_probation_months': 0, 'jakh_notice_days': 0,
+    'jakh_leave_plan_id': False, 'jakh_end_of_service': False, 'jakh_visa_sponsor': False,
+}
 # Federal Decree-Law No. 33 of 2021, Article 7(1), and Cabinet Resolution No. 1 of 2022, Article 5(1).
 WORK_PATTERNS = [('full_time', 'Full-time'), ('part_time', 'Part-time'), ('temporary', 'Temporary work'),
                  ('flexible', 'Flexible work'), ('remote', 'Remote work'), ('job_sharing', 'Job sharing')]
@@ -63,6 +70,10 @@ TEMPLATE_FIELDS = ['jakh_work_pattern', 'jakh_staff_category', 'jakh_probation_m
 
 class Version(models.Model):
     _inherit = 'hr.version'
+
+    jakh_contract_country = fields.Char(related='company_id.root_id.country_id.code')
+    jakh_qiwa_reference = fields.Char(string='Qiwa contract reference', groups=HR, tracking=1, copy=False)
+    jakh_qiwa_documented_on = fields.Date(string='Documented in Qiwa on', groups=HR, tracking=1, copy=False)
 
     jakh_work_pattern = fields.Selection(
         WORK_PATTERNS, string='Work pattern', groups=HR, tracking=1, default='full_time',
@@ -109,16 +120,56 @@ class Version(models.Model):
                                         help='The working schedule against the law: at most 8 hours a day and 48 a week '
                                              '(Article 17), and at least one paid rest day a week (Article 21).')
 
+    def _jakh_contract_company(self, values):
+        employee = self.env['hr.employee'].browse(values.get('employee_id', self.env.context.get('default_employee_id')))
+        return employee.company_id or self.env['res.company'].browse(
+            values.get('company_id', self.env.context.get('default_company_id'))) or self.env.company
+
+    @api.model
+    def default_get(self, field_names):
+        values = super().default_get(field_names)
+        if self._jakh_contract_company(values).root_id.country_id.code == 'SA':
+            for name in set(field_names) & SAUDI_CONTRACT_DEFAULTS.keys():
+                if 'default_' + name not in self.env.context:
+                    values[name] = SAUDI_CONTRACT_DEFAULTS[name]
+        return values
+
+    @api.model_create_multi
+    def create(self, values_list):
+        prepared = []
+        for values in values_list:
+            if self._jakh_contract_company(values).root_id.country_id.code == 'SA':
+                values = {**SAUDI_CONTRACT_DEFAULTS, **values}
+            prepared.append(values)
+        return super().create(prepared)
+
     @api.constrains('jakh_probation_months', 'jakh_notice_days', 'jakh_annual_leave_days')
     def _check_jakh_terms(self):
         for version in self:
             if not 0 <= version.jakh_probation_months <= PROBATION_MONTHS:
-                raise ValidationError(self.env._('Probation is at most %(months)s months.', months=PROBATION_MONTHS))
-            if version.jakh_notice_days and not NOTICE_DAYS[0] <= version.jakh_notice_days <= NOTICE_DAYS[1]:
-                raise ValidationError(self.env._('The notice period is between %(low)s and %(high)s days.',
-                                                 low=NOTICE_DAYS[0], high=NOTICE_DAYS[1]))
+                raise ValidationError(self.env._(_lt('Probation is at most %(months)s months.', months=PROBATION_MONTHS)))
+            if version.jakh_contract_country != 'SA' and version.jakh_notice_days and not (
+                    NOTICE_DAYS[0] <= version.jakh_notice_days <= NOTICE_DAYS[1]):
+                raise ValidationError(self.env._(_lt('The notice period is between %(low)s and %(high)s days.', low=NOTICE_DAYS[0], high=NOTICE_DAYS[1])))
             if not 0 <= version.jakh_annual_leave_days <= 365:
-                raise ValidationError(self.env._('Annual leave is a number of days in a year.'))
+                raise ValidationError(self.env._(_lt('Annual leave is a number of days in a year.')))
+
+    @api.constrains('jakh_qiwa_reference', 'jakh_qiwa_documented_on', 'jakh_notice_days')
+    def _check_jakh_saudi_terms(self):
+        for version in self:
+            if version.jakh_contract_country != 'SA':
+                continue
+            if version.jakh_qiwa_documented_on and not (version.jakh_qiwa_reference or '').strip():
+                raise ValidationError(self.env._(_lt('Enter the Qiwa contract reference before recording its documentation date.')))
+            if version.jakh_notice_days < 0:
+                raise ValidationError(self.env._(_lt('Notice days cannot be negative.')))
+
+    @api.constrains('jakh_leave_plan_id')
+    def _check_jakh_saudi_leave_plan(self):
+        for version in self.filtered(lambda row: row.jakh_contract_country == 'SA'):
+            plan_country = version.sudo().jakh_leave_plan_id.work_entry_type_id.country_id.code
+            if plan_country and plan_country != 'SA':
+                raise ValidationError(self.env._(_lt('Choose a Saudi time-off plan for the Saudi company.')))
 
     @api.depends('contract_date_start', 'jakh_probation_months')
     def _compute_jakh_probation_end(self):
@@ -150,10 +201,9 @@ class Version(models.Model):
                 daily[line.dayofweek] = daily.get(line.dayofweek, 0.0) + hours(line)
             problems = []
             if version.jakh_weekly_hours > MAX_WEEKLY_HOURS + 0.01 or any(hours > MAX_DAILY_HOURS + 0.01 for hours in daily.values()):
-                problems.append(self.env._('More than %(day)s hours a day or %(week)s hours a week', day=MAX_DAILY_HOURS,
-                                           week=MAX_WEEKLY_HOURS))
+                problems.append(self.env._(_lt('More than %(day)s hours a day or %(week)s hours a week', day=MAX_DAILY_HOURS, week=MAX_WEEKLY_HOURS)))
             if len(working) >= 7:
-                problems.append(self.env._('No weekly rest day'))
+                problems.append(self.env._(_lt('No weekly rest day')))
             version.jakh_schedule_warning = ' · '.join(problems) or False
 
     @api.onchange('contract_date_start', 'jakh_probation_months')
@@ -184,13 +234,13 @@ class Version(models.Model):
         self.ensure_one()
         self.check_access('read')
         return {'type': 'ir.actions.act_window', 'res_model': 'hr.version', 'res_id': self.id, 'target': 'current',
-                'name': self.env._('Contract · %(name)s', name=self.employee_id.name or self.name or ''),
+                'name': self.env._(_lt('Contract · %(name)s', name=self.employee_id.name or self.name or '')),
                 'views': [[self.env.ref(CONTRACT_FORM).id, 'form']]}
 
     def _jakh_print(self, lang):
         self.ensure_one()
         if not self.env.user.has_group('hr.group_hr_manager'):
-            raise AccessError(self.env._('Only HR managers print employment contracts: they show the pay.'))
+            raise AccessError(self.env._(_lt('Only HR managers print employment contracts: they show the pay.')))
         self.check_access('read')
         report = self.env.ref(REPORT_ACTION).with_context(lang=lang)
         return report.report_action(self)
@@ -200,7 +250,7 @@ class Version(models.Model):
 
     def action_jakh_print_contract_ar(self):
         if not self.env['res.lang']._lang_get('ar_001'):
-            raise UserError(self.env._('Arabic is not installed in this database.'))
+            raise UserError(self.env._(_lt('Arabic is not installed in this database.')))
         return self._jakh_print('ar_001')
 
     # ------------------------------------------------------------ printed contract
@@ -215,7 +265,8 @@ class Version(models.Model):
         selection = lambda record, field: (dict(record._fields[field]._description_selection(self.env)).get(record[field]) or ''
                                            if field in record._fields and record[field] else '')
         date = lambda value: format_date(self.env, value) if value else ''
-        money = self.env['jakh.my.team']._jakh_money
+        def money(amount):
+            return formatLang(self.env, amount or 0.0, currency_obj=company.currency_id)
         number = lambda value: formatLang(self.env, value, digits=0 if value == int(value) else 1)
         hours = ''
         if self.jakh_weekly_hours:
@@ -228,9 +279,11 @@ class Version(models.Model):
             probation = (_('%(months)s, until %(date)s', months=months, date=date(self.jakh_probation_end))
                          if self.jakh_probation_end else months)
         # sudo: the plan's name only, for the printed contract (HR managers without time-off rights print too).
-        plan = self.sudo().jakh_leave_plan_id.name
+        plan = self.sudo().jakh_leave_plan_id
+        if self.jakh_contract_country == 'SA' and plan.work_entry_type_id.country_id.code not in (False, 'SA'):
+            plan = plan.browse()
         days = count_phrase(lang, self.jakh_annual_leave_days, DAYS)
-        leave = _('%(days)s a year (%(plan)s)', days=days, plan=plan) if plan else _('%(days)s a year', days=days)
+        leave = _('%(days)s a year (%(plan)s)', days=days, plan=plan.name) if plan else _('%(days)s a year', days=days)
         valid = lambda number_, expiry: (_('%(number)s, valid until %(date)s', number=number_, date=date(expiry)) if number_ and expiry
                                          else number_ or '')
         # sudo: the site's name only (HR may not read the project itself).
@@ -244,6 +297,9 @@ class Version(models.Model):
             'qualification': ', '.join(filter(None, [selection(employee, 'certificate'), employee.study_field or ''])),
             'passport': employee.passport_id or '', 'emirates_id': employee.identification_id or '',
             'person_id': employee.jakh_wps_person_id or '',
+            'saudi': self.jakh_contract_country == 'SA',
+            'qiwa_reference': self.jakh_qiwa_reference or '',
+            'qiwa_documented_on': date(self.jakh_qiwa_documented_on),
             'position': ' · '.join(filter(None, [job_label(self), self.department_id.name])),
             'pattern': ' · '.join(filter(None, [selection(self, 'jakh_work_pattern'), selection(self, 'jakh_staff_category')])),
             'place': place, 'hours': hours, 'rest_days': self.jakh_rest_days or '',
@@ -274,7 +330,7 @@ class Employee(models.Model):
         """The current contract, in its own form."""
         self.ensure_one()
         if not self.version_id:
-            raise UserError(self.env._('%(name)s has no contract yet.', name=self.name))
+            raise UserError(self.env._(_lt('%(name)s has no contract yet.', name=self.name)))
         return self.version_id.action_jakh_open_contract()
 
     def action_open_versions(self):

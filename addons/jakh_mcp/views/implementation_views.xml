@@ -1,0 +1,52 @@
+<odoo>
+  <record id="view_implementation_list" model="ir.ui.view">
+    <field name="name">jakh.mcp.implementation.list</field>
+    <field name="model">jakh.mcp.implementation</field>
+    <field name="arch" type="xml">
+      <list delete="0" import="0" export_xlsx="0">
+        <field name="implementor_id"/>
+        <field name="grant_id"/>
+        <field name="target_model"/>
+        <field name="expires_at"/>
+        <field name="state"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_implementation_form" model="ir.ui.view">
+    <field name="name">jakh.mcp.implementation.form</field>
+    <field name="model">jakh.mcp.implementation</field>
+    <field name="arch" type="xml">
+      <form delete="0" duplicate="0">
+        <header>
+          <button name="action_stage" type="object" string="Send to Form Designer"
+                  invisible="state != 'submitted'" class="oe_highlight"
+                  confirm="Replace this form's draft in Form Designer with the proposed layout? Publishing is a separate action."/>
+          <button name="action_revoke" type="object" string="Revoke"
+                  invisible="not id or state not in ['open', 'submitted']"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="grant_id" readonly="id" required="not id" domain="[('state', '=', 'active'), ('access', '=', 'drafts')]"
+                   options="{'no_create': True, 'no_open': True}"/>
+            <field name="implementor_id" invisible="not id"/>
+            <field name="target_model" readonly="id"/>
+            <field name="expires_at" readonly="id"/>
+            <field name="base_version" invisible="not id"/>
+          </group>
+          <group string="Review the customer-wide form layout" invisible="state not in ['submitted', 'staged']">
+            <field name="base_layout" string="Starting layout"/>
+            <field name="proposed_layout" string="Proposed layout"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_implementation" model="ir.actions.act_window">
+    <field name="name">Form Draft Assignments</field>
+    <field name="res_model">jakh.mcp.implementation</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_implementation" name="Form Draft Assignments" parent="jakh_core.menu_administration"
+            action="action_implementation" sequence="46" groups="base.group_system"/>
+</odoo>

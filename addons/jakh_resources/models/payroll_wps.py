@@ -44,7 +44,7 @@ class Company(models.Model):
         if not settings:
             settings = self.env['jakh.wps.company'].create({'company_id':self.id})
         return {'type':'ir.actions.act_window', 'res_model':settings._name, 'res_id':settings.id,
-                'view_mode':'form', 'target':'current'}
+                'view_mode':'form', 'views':[(False,'form')], 'target':'current'}
 
 
 class CompanyWPS(models.Model):
@@ -214,7 +214,7 @@ class PayrollWPS(models.Model):
     def action_wps_settings(self):
         settings = self._wps_settings()
         return {'type':'ir.actions.act_window', 'res_model':settings._name, 'res_id':settings.id,
-                'view_mode':'form', 'target':'current'}
+                'view_mode':'form', 'views':[(False,'form')], 'target':'current'}
 
     def action_wps_test(self):
         return self._wps_generate('test')
@@ -226,7 +226,7 @@ class PayrollWPS(models.Model):
         self.ensure_one()
         self.check_access('read')
         require_payroll(self)
-        return {'type':'ir.actions.act_window', 'res_model':'jakh.wps.export', 'view_mode':'list,form',
+        return {'type':'ir.actions.act_window', 'res_model':'jakh.wps.export', 'view_mode':'list,form', 'views':[(False,'list'),(False,'form')],
                 'domain':[('payroll_id','=',self.id)]}
 
     def _wps_generate(self, purpose):
@@ -283,4 +283,4 @@ class PayrollWPS(models.Model):
 
     def _wps_export_action(self, record):
         return {'type':'ir.actions.act_window', 'res_model':record._name, 'res_id':record.id,
-                'view_mode':'form', 'target':'current'}
+                'view_mode':'form', 'views':[(False,'form')], 'target':'current'}

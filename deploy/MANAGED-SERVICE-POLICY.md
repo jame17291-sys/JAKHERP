@@ -119,8 +119,14 @@ customizations, reset their database, or activate subscriptions as a side effect
 
 Per-customer plan, rehearsal, cutover and backup-based recovery exist.
 For a quarterly review, record the approved release and exact image ID for
-each tenant. Collect `release_observation` from `tenant.py status` on each
-authorized host and feed those observations to the read-only fleet plan.
+each tenant. On each authorized customer host, export the quarterly status.
+The observation contains the tenant name, timestamp, recorded and running image,
+recorded release and service availability.
+
+```sh
+umask 077
+sudo python3 deploy/release/tenant.py --tenant customer-a release-observation > /private/customer-a.json
+```
 
 ```sh
 python deploy/release/fleet_release_plan.py \
@@ -131,15 +137,28 @@ python deploy/release/fleet_release_plan.py \
 
 The selection has a `campaign` such as `2027-q1` and a `targets` list. Each
 target contains `tenant`, `release`, `image_id` and numbered `wave`. The
-observations file is a list of the corresponding status objects. Use the
-image ID from the accepted build receipt. Keep both files private and collect
-observations through authenticated customer-approved channels.
+observations can come from one file listing all observations or from repeated
+`--observations` options for individual files. Use the image ID from the
+accepted build receipt. Keep the files private and transfer them through
+authenticated customer-approved channels.
 
 The report identifies the first incomplete wave and holds it when a status is
 missing, stale, unavailable or conflicts with the exact image recorded on the
-host. Eligible customers still need their individual rehearsal, review and
-authorized cutover. Central scheduling, deployment identities and live fleet
-acceptance remain open.
+host. Add `--target-for customer-a` to the same planner command to export only
+that eligible customer's selected target. Share that one file with the
+customer's authorized deployment operator.
+
+```sh
+sudo python3 deploy/release/tenant.py --tenant customer-a --selected-target /private/selected-target.json release-plan
+sudo python3 deploy/release/tenant.py --tenant customer-a --selected-target /private/selected-target.json release-rehearse
+```
+
+Use the same file when running `release-cutover` in the authorized maintenance
+window, after the individual rehearsal passes and its evidence is reviewed. The
+host tool checks that the tenant, release and image match the file and that the
+campaign and wave agree with the previous phase's receipt. Collect a new host
+observation after cutover before advancing to the next wave. Central scheduling,
+deployment identities and a live fleet rehearsal still need their own acceptance.
 
 ## Studio and a common core
 

@@ -510,8 +510,25 @@ class McpTools(models.AbstractModel):
                 'next': 'Saved as your private report definition (preview: the first 20 records). Open it in '
                         'Administration, Report Builder to export it to Excel or CSV, or to print it.'}
 
+    def _tool_list_form_assignments(self, grant):
+        return {
+            'assignments': self.env['jakh.mcp.implementation']._available_drafts(grant),
+            'layout_example': {'schema': 1, 'tabs': [{
+                'id': 'tab_site', 'label': 'Site details', 'sections': [{
+                    'id': 'section_site', 'label': 'Site', 'fields': [
+                        {'id': 'field_crew', 'label': 'Crew size', 'type': 'integer', 'visibility': 'internal'},
+                    ],
+                }],
+            }]},
+            'next': 'Review the whole proposed layout with the person before submitting it. Start from the assignment’s '
+                    'base_layout when provided. A Settings administrator reviews it before sending it to Form Designer.',
+        }
+
+    def _tool_submit_form_proposal(self, assignment_id, layout, *, grant):
+        return self.env['jakh.mcp.implementation']._submit(grant, assignment_id, layout)
+
     @api.model
-    def _run_tool(self, name, arguments):
+    def _run_tool(self, name, arguments, *, grant=None):
         method = getattr(self, '_tool_' + name, None) if name in TOOLS else None
         if method is None:
             raise ToolInputError('Unknown tool %r.' % name)
@@ -521,6 +538,8 @@ class McpTools(models.AbstractModel):
         unknown = set(arguments) - set(allowed)
         if unknown:
             raise ToolInputError('Unknown arguments: ' + ', '.join(sorted(unknown)))
+        if name in IMPLEMENTATION_TOOLS:
+            return method(**arguments, grant=grant)
         return method(**arguments)
 
 
@@ -618,3 +637,13 @@ TOOLS.update([
 # Designer tools also need a Settings administrator and jakh_designer.
 DRAFT_TOOLS = ('list_import_screens', 'preview_import', 'import_drafts')
 DESIGNER_TOOLS = ('list_designer_items', 'describe_report_fields', 'save_form_draft', 'save_report')
+TOOLS.update([
+    _tool('list_form_assignments', 'List assigned form drafts',
+          'List the form drafts assigned to this connection, with the starting layout and expiry.', {}),
+    _tool('submit_form_proposal', 'Submit a form draft for review',
+          'Submit one complete Form Designer layout to the owner for review. It does not change the ERP form.',
+          {'assignment_id': {'type': 'integer'},
+           'layout': {'type': 'object', 'description': 'The complete layout. See list_form_assignments for an example.'}},
+          ['assignment_id', 'layout'], annotations=_DRAFTS),
+])
+IMPLEMENTATION_TOOLS = ('list_form_assignments', 'submit_form_proposal')

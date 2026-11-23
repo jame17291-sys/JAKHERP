@@ -87,8 +87,8 @@ class DemoR44Team(unittest.TestCase):
         for message in re.findall(r"assert [^\n]+?, \\?\s*'([^']+)'", check):
             self.assertTrue(message.startswith('team:'), message)
         manifest = ast.literal_eval((ROOT / 'addons/jakh_resources/__manifest__.py').read_text())
-        # R45 (deploy/release/r45_*_candidate.py) moves jakh_resources on; its release rewrites this check's pin.
-        self.assertIn(manifest['version'], ('20.0.1.22.0', '20.0.1.23.0'))
+        # This check keeps its historical R44 pin; later source must retain at least that version.
+        self.assertGreaterEqual(tuple(map(int, manifest['version'].split('.'))), (20, 0, 1, 22, 0))
 
     def test_page_has_no_menu_and_owns_its_scrolling(self):
         views = (ROOT / 'addons/jakh_resources/views/my_team_views.xml').read_text()

@@ -1350,6 +1350,8 @@ msgstr "اليومية"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -10133,19 +10135,11 @@ msgstr "بند هيكل تجزئة عمل المشروع"
 #: code:addons/jakh_resources/models/expenses.py:145
 #: code:addons/jakh_resources/models/expenses.py:155
 #: code:addons/jakh_resources/models/expenses.py:157
-#: code:addons/jakh_resources/models/expenses.py:128
-#: code:addons/jakh_resources/models/expenses.py:133
-#: code:addons/jakh_resources/models/expenses.py:162
-#: code:addons/jakh_resources/models/expenses.py:123
-#: code:addons/jakh_resources/models/expenses.py:145
-#: code:addons/jakh_resources/models/expenses.py:155
-#: code:addons/jakh_resources/models/expenses.py:157
 msgid "Use a native credit to correct a posted project expense."
 msgstr "استخدم إشعاراً دائناً أصلياً لتصحيح مصروف مشروع مرحل."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/expenses.py:19
 #: code:addons/jakh_resources/models/expenses.py:19
 msgid "The expense and its WBS must belong to the selected company."
 msgstr "يجب أن يتبع المصروف وبند هيكل تجزئة العمل الشركة المحددة."
@@ -10153,13 +10147,11 @@ msgstr "يجب أن يتبع المصروف وبند هيكل تجزئة الع�
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/expenses.py:22
-#: code:addons/jakh_resources/models/expenses.py:22
 msgid "Charge expenses to a released, non-summary WBS line."
 msgstr "حمّل المصروفات على بند تفصيلي معتمد في هيكل تجزئة العمل."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/expenses.py:24
 #: code:addons/jakh_resources/models/expenses.py:24
 msgid ""
 "Project expenses cannot reuse an existing bill. Use its original project-"
@@ -10171,7 +10163,6 @@ msgstr ""
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/expenses.py:45
-#: code:addons/jakh_resources/models/expenses.py:45
 msgid "Posted project expense evidence is retained, including after a credit."
 msgstr ""
 "تُحفظ إثباتات مصروفات المشروع المرحلة، بما في ذلك بعد إصدار إشعار دائن."
@@ -10179,13 +10170,11 @@ msgstr ""
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/expenses.py:52
-#: code:addons/jakh_resources/models/expenses.py:52
 msgid "Attach the receipt before submitting a project expense."
 msgstr "أرفق الإيصال قبل تقديم مصروف المشروع."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/expenses.py:63
 #: code:addons/jakh_resources/models/expenses.py:63
 msgid "Another approver must review your project expense."
 msgstr "يجب أن يراجع معتمد آخر مصروفك الخاص بالمشروع."
@@ -10193,13 +10182,11 @@ msgstr "يجب أن يراجع معتمد آخر مصروفك الخاص بال�
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/expenses.py:65
-#: code:addons/jakh_resources/models/expenses.py:65
 msgid "A project expense needs its supporting receipt."
 msgstr "تحتاج مصروفات المشروع إلى الإيصال المؤيد لها."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/expenses.py:74
 #: code:addons/jakh_resources/models/expenses.py:74
 msgid "Set the project analytic account before approving its expense."
 msgstr "حدد الحساب التحليلي للمشروع قبل اعتماد مصروفاته."
@@ -10207,13 +10194,11 @@ msgstr "حدد الحساب التحليلي للمشروع قبل اعتماد 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/expenses.py:104
-#: code:addons/jakh_resources/models/expenses.py:104
 msgid "The expense journal must match the claim company."
 msgstr "يجب أن يطابق قيد المصروف شركة المطالبة."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/expenses.py:110
 #: code:addons/jakh_resources/models/expenses.py:110
 msgid ""
 "Reverse the original posted expense cost with a traceable native credit."
@@ -10221,7 +10206,6 @@ msgstr "اعكس تكلفة المصروف الأصلي المرحل بإشعا�
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/expenses.py:39
 #: code:addons/jakh_resources/models/expenses.py:39
 msgid ""
 "An approved expense keeps its cost details. Use the native correction and "
@@ -10233,13 +10217,11 @@ msgstr ""
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/expenses.py:95
-#: code:addons/jakh_resources/models/expenses.py:95
 msgid "Post project expenses from their approved native claim."
 msgstr "رحّل مصروفات المشروع من المطالبة الأصلية المعتمدة."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/expenses.py:98
 #: code:addons/jakh_resources/models/expenses.py:98
 msgid ""
 "The posted project expense must match the approved untaxed claim amount."
@@ -10328,7 +10310,6 @@ msgstr "راجع بواسطة"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:186
-#: code:addons/jakh_resources/models/training.py:186
 msgid ""
 "Assigned assessment questions are retained. Duplicate the assessment and "
 "course for a new revision."
@@ -10337,21 +10318,17 @@ msgstr "تُحفظ أسئلة التقييم المسند. انسخ التقيي
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:109
-#: code:addons/jakh_resources/models/training.py:109
 msgid "Make the course available before assigning it."
 msgstr "اجعل الدورة متاحة قبل إسنادها."
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:114
-#: code:addons/jakh_resources/models/training.py:114
 msgid "Training managers assign courses."
 msgstr "يسند مسؤولو التدريب الدورات."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/training.py:116
-#: code:addons/jakh_resources/models/training.py:121
 #: code:addons/jakh_resources/models/training.py:116
 #: code:addons/jakh_resources/models/training.py:121
 msgid ""
@@ -10361,14 +10338,12 @@ msgstr "تأتي تفاصيل التقييم والإكمال من مسار ال
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:123
-#: code:addons/jakh_resources/models/training.py:123
 msgid ""
 "Reviewed training stays as evidence. Create a new assignment for renewal."
 msgstr "يبقى التدريب المراجع محفوظاً كإثبات. أنشئ إسناداً جديداً للتجديد."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/training.py:133
 #: code:addons/jakh_resources/models/training.py:133
 msgid ""
 "Training with an assessment attempt or reviewed completion is retained."
@@ -10377,20 +10352,17 @@ msgstr "يُحفظ التدريب الذي يتضمن محاولة تقييم أ
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:139
-#: code:addons/jakh_resources/models/training.py:139
 msgid "Only the assigned learner can start this assessment."
 msgstr "يمكن للمتدرب المسند إليه فقط بدء هذا التقييم."
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:141
-#: code:addons/jakh_resources/models/training.py:141
 msgid "This training already has a reviewed completion."
 msgstr "تمت مراجعة إكمال هذا التدريب بالفعل."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/training.py:146
 #: code:addons/jakh_resources/models/training.py:146
 msgid ""
 "This course uses reviewed attendance evidence without an online assessment."
@@ -10399,20 +10371,17 @@ msgstr "تعتمد هذه الدورة على إثبات حضور مراجع د�
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:153
-#: code:addons/jakh_resources/models/training.py:153
 msgid "The assessment response must belong to this learner and course."
 msgstr "يجب أن تخص إجابة التقييم هذا المتدرب وهذه الدورة."
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:159
-#: code:addons/jakh_resources/models/training.py:159
 msgid "A training manager reviews completion."
 msgstr "يراجع مسؤول التدريب إكمال الدورة."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/training.py:17
 #: code:addons/jakh_resources/models/training.py:17
 msgid ""
 "Archive the training course before changing its assessment access or scoring"
@@ -10422,13 +10391,11 @@ msgstr "أوقف إتاحة الدورة قبل تغيير صلاحيات الت
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:41
-#: code:addons/jakh_resources/models/training.py:41
 msgid "Training validity must be at least one day."
 msgstr "يجب ألا تقل صلاحية التدريب عن يوم واحد."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/training.py:45
 #: code:addons/jakh_resources/models/training.py:45
 msgid ""
 "Use a scored, invitation-only assessment requiring login in the course "
@@ -10439,7 +10406,6 @@ msgstr ""
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:50
-#: code:addons/jakh_resources/models/training.py:50
 msgid ""
 "Assigned learning material is retained. Duplicate the course for a new "
 "revision."
@@ -10448,13 +10414,11 @@ msgstr "تُحفظ مواد التعلم المسندة. انسخ الدورة �
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:98
-#: code:addons/jakh_resources/models/training.py:98
 msgid "The course and employee must belong to the selected company."
 msgstr "يجب أن تتبع الدورة والموظف الشركة المحددة."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/training.py:126
 #: code:addons/jakh_resources/models/training.py:126
 msgid "Training managers maintain assignments and evidence."
 msgstr "يدير مسؤولو التدريب الإسنادات والإثباتات."
@@ -10462,20 +10426,17 @@ msgstr "يدير مسؤولو التدريب الإسنادات والإثبات
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:128
-#: code:addons/jakh_resources/models/training.py:128
 msgid "An assessment attempt keeps its original course and learner."
 msgstr "تحتفظ محاولة التقييم بالدورة والمتدرب الأصليين."
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:163
-#: code:addons/jakh_resources/models/training.py:163
 msgid "Another training manager must review your completion."
 msgstr "يجب أن يراجع مسؤول تدريب آخر إكمالك للدورة."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/training.py:165
 #: code:addons/jakh_resources/models/training.py:165
 msgid ""
 "Add attendance notes and supporting evidence before reviewing completion."
@@ -10484,7 +10445,6 @@ msgstr "أضف ملاحظات الحضور والإثباتات قبل مراج�
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:171
-#: code:addons/jakh_resources/models/training.py:171
 msgid ""
 "The learner must pass the assigned assessment before completion is reviewed."
 msgstr "يجب أن يجتاز المتدرب التقييم المسند قبل مراجعة الإكمال."
@@ -10492,13 +10452,11 @@ msgstr "يجب أن يجتاز المتدرب التقييم المسند قبل
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/training.py:102
-#: code:addons/jakh_resources/models/training.py:102
 msgid "The induction project must belong to the course company."
 msgstr "يجب أن يتبع مشروع التعريف شركة الدورة."
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/training.py:169
 #: code:addons/jakh_resources/models/training.py:169
 msgid "Upload supporting evidence directly to this training assignment."
 msgstr "ارفع الإثباتات المؤيدة مباشرة إلى إسناد التدريب هذا."
@@ -10806,8 +10764,6 @@ msgstr "إكمال تمت مراجعته"
 #. odoo-python
 #: code:addons/jakh_resources/models/expenses.py:52
 #: code:addons/jakh_resources/models/expenses.py:67
-#: code:addons/jakh_resources/models/expenses.py:52
-#: code:addons/jakh_resources/models/expenses.py:67
 msgid ""
 "Submit a positive project expense. Correct an earlier posted claim with a "
 "native credit."
@@ -10816,7 +10772,6 @@ msgstr ""
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/expenses.py:123
 #: code:addons/jakh_resources/models/expenses.py:123
 msgid ""
 "Credit no more than the remaining posted cost of the original project "
@@ -10841,7 +10796,6 @@ msgstr "الموظفون (مطالباتهم الخاصة) ومعتمدو الم
 
 #. module: jakh_resources
 #. odoo-python
-#: code:addons/jakh_resources/models/training.py:51
 #: code:addons/jakh_resources/models/training.py:51
 msgid "Enter a training validity between 1 and 36500 days."
 msgstr "أدخل صلاحية تدريب بين يوم واحد و36500 يوم."
@@ -14469,8 +14423,6 @@ msgstr ""
 
 #. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
-#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__state
-#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__state
 msgid "State"
 msgstr "الحالة"
 
@@ -15163,3 +15115,208 @@ msgstr "اختر إعداد مزود حماية أجور واحداً لكل ش�
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
 msgid "A production WPS file already exists for this payroll."
 msgstr "يوجد بالفعل ملف حماية أجور للإنتاج لهذه الرواتب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/company_localization.py:44
+#: code:addons/jakh_resources/models/company_localization.py:0
+msgid ""
+"The fiscal country cannot change after local accounting or workforce "
+"assessments have been recorded."
+msgstr ""
+"لا يمكن تغيير البلد الضريبي بعد إعداد المحاسبة المحلية أو تسجيل تقييمات "
+"التوطين."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/company_localization.py:89
+#: code:addons/jakh_resources/models/company_localization.py:0
+msgid "Choose a UAE or Saudi legal entity for this assessment."
+msgstr "اختر كيانًا قانونيًا إماراتيًا أو سعوديًا لهذا التقييم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/company_localization.py:91
+#: code:addons/jakh_resources/models/company_localization.py:0
+msgid "The reported localization rate must be between 0 and 100 percent."
+msgstr "يجب أن تكون نسبة التوطين المبلّغ عنها بين 0 و100 في المئة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:161
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid ""
+"Enter the Qiwa contract reference before recording its documentation date."
+msgstr "أدخل مرجع العقد في قوى قبل تسجيل تاريخ توثيقه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:163
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "Notice days cannot be negative."
+msgstr "لا يمكن أن يكون عدد أيام الإشعار سالبًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/employment_contract.py:170
+#: code:addons/jakh_resources/models/employment_contract.py:0
+msgid "Choose a Saudi time-off plan for the Saudi company."
+msgstr "اختر خطة إجازات سعودية للشركة السعودية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_workforce_program
+msgid "Workforce programme"
+msgstr "برنامج توطين الوظائف"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__res_company__jakh_workforce_program__AE
+msgid "Emiratisation"
+msgstr "التوطين في الإمارات"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__res_company__jakh_workforce_program__SA
+msgid "Saudization (Nitaqat)"
+msgstr "السعودة (نطاقات)"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_workforce_localization
+#: model:ir.ui.menu,name:jakh_resources.menu_workforce_localization
+msgid "Workforce Localization"
+msgstr "توطين الوظائف"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_company_localization
+msgid "Localization"
+msgstr "الإعدادات المحلية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_company_localization
+msgid ""
+"Record MoHRE Emiratisation assessments per establishment. Review Nafis, "
+"pension registration and UAE Wage Protection separately for the employer."
+msgstr ""
+"سجّل تقييمات التوطين الصادرة عن وزارة الموارد البشرية والتوطين لكل منشأة. "
+"راجع متطلبات نافس والتسجيل في المعاشات ونظام حماية الأجور لصاحب العمل على "
+"حدة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.view_company_localization
+msgid ""
+"Record Nitaqat assessments per establishment and economic activity. Review "
+"Qiwa contract documentation, GOSI registration, Mudad Wage Protection and "
+"ZATCA onboarding for the employer."
+msgstr ""
+"سجّل تقييمات نطاقات لكل منشأة ونشاط اقتصادي. راجع توثيق العقود في قوى، "
+"والتسجيل في التأمينات الاجتماعية، وحماية الأجور في مُدد، والربط مع هيئة "
+"الزكاة والضريبة والجمارك لصاحب العمل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__establishment_reference
+msgid "Establishment Reference"
+msgstr "مرجع المنشأة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__assessment_scope
+msgid "Assessment Scope"
+msgstr "نطاق التقييم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__review_date
+msgid "Review Date"
+msgstr "تاريخ التقييم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__authority_reference
+msgid "Authority Reference"
+msgstr "مرجع الجهة المختصة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__reported_target
+msgid "Reported Target"
+msgstr "المستهدف المبلّغ عنه"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__reported_band
+msgid "Reported band or status"
+msgstr "النطاق أو الحالة المبلّغ عنها"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__rate_reported
+msgid "Authority supplied a rate"
+msgstr "أفادت الجهة المختصة بنسبة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__reported_rate
+msgid "Reported localization rate (%)"
+msgstr "نسبة التوطين المبلّغ عنها (%)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_workforce_localization__programme
+msgid "Programme"
+msgstr "البرنامج"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_qiwa_reference
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Qiwa contract reference"
+msgstr "مرجع العقد في قوى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_qiwa_documented_on
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Documented in Qiwa on"
+msgstr "تاريخ التوثيق في قوى"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid "Qiwa contract documentation"
+msgstr "توثيق عقد العمل في قوى"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
+msgid ""
+"Use the documented Qiwa contract to confirm the terms. Review the leave "
+"entitlement after five consecutive years of service."
+msgstr ""
+"اعتمد على العقد الموثّق في قوى للتحقق من الشروط. راجع استحقاق الإجازة بعد "
+"خمس سنوات متتالية من الخدمة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Saudi employment record summary"
+msgstr "ملخّص سجل العمل السعودي"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "Saudi national ID or Iqama"
+msgstr "رقم الهوية الوطنية السعودية أو الإقامة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid "7. Contract documentation"
+msgstr "٧. توثيق عقد العمل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+msgid ""
+"This is an internal employment record summary. Use the documented Qiwa "
+"contract for the official employment terms."
+msgstr ""
+"هذا ملخّص داخلي لسجل العمل. ارجع إلى العقد الموثّق في قوى للاطلاع على شروط "
+"العمل الرسمية."
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,name:jakh_resources.saudi_leave_annual
+msgid "Saudi annual leave"
+msgstr "الإجازة السنوية السعودية"
+
+#. module: jakh_resources
+#: model:hr.work.entry.type,description:jakh_resources.saudi_leave_annual
+msgid ""
+"Saudi Labor Law, Article 109. Review the employee's service and contract "
+"before approving the allocation. The general minimum is 21 days, increasing "
+"to 30 after five consecutive years of service."
+msgstr ""
+"المادة 109 من نظام العمل السعودي. راجع خدمة الموظف وعقده قبل اعتماد رصيد "
+"الإجازة. الحد الأدنى العام 21 يومًا، ويزداد إلى 30 يومًا بعد خمس سنوات "
+"متتالية من الخدمة."

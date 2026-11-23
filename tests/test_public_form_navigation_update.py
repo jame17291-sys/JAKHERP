@@ -25,7 +25,15 @@ class PublicFormUpdate(unittest.TestCase):
             current.update(next(ast.literal_eval(node.value) for node in child.body if isinstance(node, ast.Assign)
                                 and any(isinstance(target, ast.Name) and target.id == 'VERSION_CHANGES' for target in node.targets)))
         for module, version in {**M.P.guard.VERSIONS, **current}.items():
-            manifest = ast.literal_eval((ROOT/'addons'/module/'__manifest__.py').read_text())
+            manifest_path = f'addons/{module}/__manifest__.py'
+            # The historical composite has its own exact Resources and MCP versions.
+            if module == 'jakh_resources':
+                contents = (ROOT / 'tests/fixtures/r45/resources-manifest.py').read_text()
+            elif module == 'jakh_mcp':
+                contents = source_bytes(manifest_path).decode()
+            else:
+                contents = (ROOT / manifest_path).read_text()
+            manifest = ast.literal_eval(contents)
             self.assertEqual(manifest['version'], version, module)
 
     def test_child_guard_preserves_engine_and_security_and_changes_only_release_identity(self):

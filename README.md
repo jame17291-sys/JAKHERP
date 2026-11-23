@@ -155,6 +155,7 @@ or cleanse Git history. Never add runtime state, secret files or a workspace ZIP
 ## Delivery and acceptance records
 
 - [JAKH Designer: forms, reports and automations](docs/JAKH-DESIGNER.md)
+- [UAE and Saudi company localization](docs/COMPANY-LOCALIZATION.md)
 - [Connected demonstration in an existing company](deploy/CONNECTED-DEMO.md)
 - [Website enquiries at jakh.net/enquiries](deploy/ENQUIRIES.md)
 - [Next production release plan](deploy/RELEASE-PLAN-NEXT.md)

@@ -74,12 +74,13 @@
                 </page>
             </xpath>
             <field name="identification_id" position="after">
-                <field name="jakh_emirates_id_expiry"/>
+                <field name="company_country_code" invisible="1" groups="hr.group_hr_user"/>
+                <field name="jakh_emirates_id_expiry" invisible="company_country_code == 'SA'"/>
             </field>
             <xpath expr="//label[@for='permit_no']" position="before">
-                <field name="jakh_wps_person_id" placeholder="14 digits"/>
-                <field name="jakh_wps_routing"/>
-                <field name="jakh_wps_account"/>
+                <field name="jakh_wps_person_id" placeholder="14 digits" invisible="company_country_code == 'SA'"/>
+                <field name="jakh_wps_routing" groups="hr.group_hr_manager" invisible="company_country_code == 'SA'"/>
+                <field name="jakh_wps_account" groups="hr.group_hr_manager" invisible="company_country_code == 'SA'"/>
             </xpath>
             <!-- The UAE salary structure: the engine's wage is the basic wage; allowances beside it (HR managers). -->
             <xpath expr="//label[@for='wage']" position="attributes">

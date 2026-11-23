@@ -11,6 +11,7 @@ import secrets
 from urllib.parse import parse_qs, urlsplit
 
 from odoo import Command, fields
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import HttpCase, tagged
 from odoo.tests.common import new_test_user
 
@@ -543,3 +544,67 @@ class TestMcp(HttpCase):
         operations = self.env['jakh.audit.event'].sudo().search([('actor_id', '=', admin.id), ('operation', '=like', 'mcp.%')]).mapped('operation')
         for operation in ('mcp.list_designer_items', 'mcp.save_form_draft', 'mcp.describe_report_fields', 'mcp.save_report'):
             self.assertIn(operation, operations)
+
+    def test_named_implementor_can_only_submit_the_assigned_form_for_review(self):
+        if 'jakh.designer.design' not in self.env:
+            self.skipTest('jakh_designer is not installed')
+        owner = new_test_user(self.env, login='qa.mcp.setup.owner', groups='base.group_system,jakh_core.group_manager',
+                              company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
+        _client, tokens, _code, _verifier = self.connect(scope='jakh.read jakh.drafts', drafts=True)
+        token = tokens['access_token']
+        grant = self.env['jakh.mcp.grant'].sudo()._jakh_from_access_token(token)
+        scope = {'grant_id': grant.id, 'target_model': 'jakh.wbs',
+                 'expires_at': fields.Datetime.now() + timedelta(hours=1)}
+        Assignment = self.env['jakh.mcp.implementation']
+        with self.assertRaises(AccessError):
+            Assignment.with_user(self.engineer).create(scope)
+        assignments = Assignment.with_user(owner)
+        task = assignments.create(scope)
+        stale = assignments.create(scope)
+        revoked = assignments.create({**scope, 'target_model': 'project.project'})
+        revoked.action_revoke()
+        self.assertIn('submit_form_proposal', self.tool_names(token))
+        self.assertNotIn('save_form_draft', self.tool_names(token))
+        _client, other, _code, _verifier = self.connect(scope='jakh.read jakh.drafts', drafts=True)
+        self.assertNotIn('submit_form_proposal', self.tool_names(other['access_token']))
+        foreign_result, _details = self.tool(other['access_token'], 'list_form_assignments')
+        self.assertTrue(foreign_result['isError'])
+        result, current = self.tool(token, 'list_form_assignments')
+        self.assertFalse(result['isError'], current)
+        self.assertEqual({item['assignment_id'] for item in current['assignments']}, {task.id, stale.id})
+        layout = {'schema': 1, 'tabs': [{'id': 'tab_site', 'label': 'Site details', 'sections': [
+            {'id': 'section_site', 'label': 'Site', 'fields': [
+                {'id': 'field_crew', 'label': 'Crew size', 'type': 'integer', 'visibility': 'internal'}]}]}]}
+        result, _details = self.tool(token, 'submit_form_proposal', assignment_id=revoked.id, layout=layout)
+        self.assertTrue(result['isError'])
+        result, _details = self.tool(token, 'submit_form_proposal', assignment_id=task.id, layout={})
+        self.assertTrue(result['isError'])
+        for assignment in (task, task, stale):
+            result, proposal = self.tool(token, 'submit_form_proposal', assignment_id=assignment.id, layout=layout)
+            self.assertFalse(result['isError'], proposal)
+            self.assertEqual(proposal['proposed_layout'], layout)
+        with self.assertRaises(AccessError):
+            task.with_user(self.engineer).action_stage()
+        Design = self.env['jakh.designer.design'].with_user(owner)
+        design = Design.search([('target_model', '=', 'jakh.wbs')], limit=1)
+        self.assertEqual(design.version or 0, task.base_version)
+        task.action_stage()
+        task.action_stage()
+        design = Design.search([('target_model', '=', 'jakh.wbs')], limit=1)
+        self.assertEqual(design.draft_layout, layout)
+        self.assertFalse(design.published_revision_id)
+        self.assertFalse(self.env['ir.model.fields'].sudo().search_count(
+            [('model', '=', 'jakh.wbs'), ('name', '=like', 'x_jakh_d%')]))
+        with self.assertRaisesRegex(UserError, 'draft changed'):
+            stale.action_stage()
+        # Move the remaining synthetic assignment past its expiry.
+        self.env.cr.execute('UPDATE jakh_mcp_implementation SET expires_at = %s WHERE id = %s',
+                            [fields.Datetime.now() - timedelta(seconds=1), stale.id])
+        stale.invalidate_recordset()
+        self.assertNotIn('submit_form_proposal', self.tool_names(token))
+        audit = self.env['jakh.audit.event'].sudo().search(
+            [('resource_model', '=', Assignment._name), ('resource_id', '=', task.id)])
+        actors = {row.operation: row.actor_id for row in audit}
+        self.assertEqual(actors, {'mcp.implementation.assigned': owner,
+                                  'mcp.implementation.submitted': self.engineer,
+                                  'mcp.implementation.staged': owner})

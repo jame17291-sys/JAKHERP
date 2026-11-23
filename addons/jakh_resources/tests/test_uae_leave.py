@@ -13,6 +13,7 @@ from xml.etree import ElementTree
 
 from freezegun import freeze_time
 
+from odoo.exceptions import ValidationError
 from odoo.modules.module import get_module_path
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
@@ -52,8 +53,10 @@ class TestUaeLeave(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.company = cls.env.company
-        cls.company.country_id = cls.env.ref('base.ae')
+        cls.company = cls.env['res.company'].create({
+            'name': 'QA UAE leave company', 'country_id': cls.env.ref('base.ae').id,
+        })
+        cls.env = cls.env(context={**cls.env.context, 'allowed_company_ids': [cls.company.id]})
         cls.types = {name: cls.env.ref('jakh_resources.' + name) for name in RULES}
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         cls.hr = new_test_user(cls.env, login='qa.uae.leave.hr', groups='base.group_user,hr_holidays.group_hr_holidays_manager',
@@ -205,10 +208,20 @@ class TestUaeLeave(TransactionCase):
             'name': 'QA customer history', 'employee_id': self.employee.id, 'work_entry_type_id': legal.id,
             'number_of_days': 3, 'date_from': date(2026, 1, 1)})
         legal.name = 'QA company annual leave'
-        annual.write({'name': 'QA our annual leave', 'count_days_as': 'working'})
+        # This regression also runs on populated synthetic upgrade copies. A
+        # used type must retain native protection against duration changes.
+        used = self.env['hr.leave'].search_count([('work_entry_type_id', '=', annual.id),
+            ('state', 'in', ('validate', 'validate1', 'confirm'))], limit=1)
+        if used:
+            with self.assertRaises(ValidationError), self.env.cr.savepoint():
+                annual.write({'count_days_as': 'working'})
+            annual.write({'name': 'QA our annual leave'})
+        else:
+            annual.write({'name': 'QA our annual leave', 'count_days_as': 'working'})
+        original_count = annual.count_days_as
         convert_file(self.env, 'jakh_resources', 'data/uae_leave_types.xml', {}, mode='update')
         self.env.invalidate_all()
-        self.assertEqual((legal.name, annual.name, annual.count_days_as), ('QA company annual leave', 'QA our annual leave', 'working'))
+        self.assertEqual((legal.name, annual.name, annual.count_days_as), ('QA company annual leave', 'QA our annual leave', original_count))
         self.assertEqual(leave_on_engine_type.work_entry_type_id, legal)
 
     def test_demo_helpers_on_synthetic_records(self):
@@ -260,6 +273,8 @@ class TestUaeLeave(TransactionCase):
         self.assertFalse(phase_.sick_outside_full_pay(env, self.types['uae_leave_sick_full']))
         # Hidden from the pickers, kept with their records; only the UAE types and compensatory time off offered.
         keep = phase_.offered_set(env)
+        # Exercise a visible legacy picker even if the copied R45 already hid it.
+        legal.time_off_selectable = True
         hidden = phase_.hide(env, keep)
         self.assertTrue(any('016.00' in row for row in hidden))
         self.assertTrue(legal.active and not legal.time_off_selectable and all(keep.mapped('time_off_selectable')))

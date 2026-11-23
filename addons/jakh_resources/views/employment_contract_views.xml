@@ -26,45 +26,51 @@
             </xpath>
             <xpath expr="//notebook/page[@name='information']" position="before">
                 <page name="jakh_terms" string="Contract terms" groups="hr.group_hr_user">
+                    <field name="jakh_contract_country" invisible="1"/>
                     <group>
                         <group name="jakh_work" string="Work">
-                            <field name="jakh_work_pattern"/>
+                            <field name="jakh_work_pattern" invisible="jakh_contract_country == 'SA'"/>
                             <field name="jakh_staff_category"/>
                             <field name="work_location_id"/>
                             <field name="jakh_site_project_id" invisible="jakh_staff_category != 'site'"/>
                             <field name="resource_calendar_id"/>
                             <field name="jakh_weekly_hours" invisible="not resource_calendar_id"/>
                             <field name="jakh_rest_days" invisible="not resource_calendar_id"/>
-                            <field name="jakh_schedule_warning" invisible="not jakh_schedule_warning" class="text-danger"/>
+                            <field name="jakh_schedule_warning" invisible="jakh_contract_country == 'SA' or not jakh_schedule_warning" class="text-danger"/>
                         </group>
                         <group name="jakh_term" string="Term">
                             <field name="contract_date_start" invisible="not employee_id"/>
                             <field name="contract_date_end" invisible="not employee_id"/>
                             <field name="jakh_renewal"/>
-                            <field name="jakh_probation_months"/>
-                            <field name="jakh_probation_end" invisible="not employee_id or not jakh_probation_end"/>
+                            <field name="jakh_probation_months" invisible="jakh_contract_country == 'SA'"/>
+                            <field name="jakh_probation_end" invisible="jakh_contract_country == 'SA' or not employee_id or not jakh_probation_end"/>
                             <field name="trial_date_end" invisible="not employee_id"/>
                             <field name="jakh_notice_days"/>
                         </group>
                         <group name="jakh_leave" string="Leave and end of service">
                             <field name="jakh_annual_leave_days"/>
-                            <field name="jakh_leave_plan_id"/>
-                            <field name="jakh_end_of_service"/>
+                            <field name="jakh_leave_plan_id" domain="[('work_entry_type_id.country_id.code', 'in', [False, jakh_contract_country])]"/>
+                            <field name="jakh_end_of_service" invisible="jakh_contract_country == 'SA'"/>
                         </group>
                         <group name="jakh_visa" string="Visa and work permit">
-                            <field name="jakh_visa_sponsor"/>
+                            <field name="jakh_visa_sponsor" invisible="jakh_contract_country == 'SA'"/>
                             <field name="jakh_visa_no" invisible="not employee_id"/>
                             <field name="jakh_visa_expire" invisible="not employee_id"/>
                             <field name="jakh_permit_no" invisible="not employee_id"/>
                             <field name="jakh_permit_expire" invisible="not employee_id"/>
                         </group>
                     </group>
-                    <p class="text-muted">
+                    <group string="Qiwa contract documentation" invisible="jakh_contract_country != 'SA' or not employee_id">
+                        <field name="jakh_qiwa_reference"/>
+                        <field name="jakh_qiwa_documented_on"/>
+                    </group>
+                    <p class="text-muted" invisible="jakh_contract_country == 'SA'">
                         The terms a UAE employment contract states (Federal Decree-Law No. 33 of 2021 and Cabinet Resolution
                         No. 1 of 2022): the work pattern, place of work, working hours and rest days, probation of at most six
                         months, the term, a notice period of 30 to 90 days, annual leave, the end-of-service basis and the pay.
                         A template passes these terms and the pay on to the contract it is applied to.
                     </p>
+                    <p class="text-muted" invisible="jakh_contract_country != 'SA'">Use the documented Qiwa contract to confirm the terms. Review the leave entitlement after five consecutive years of service.</p>
                 </page>
             </xpath>
         </field>

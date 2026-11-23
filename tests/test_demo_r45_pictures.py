@@ -234,7 +234,7 @@ class NeutralCarMakes(unittest.TestCase):
 
     def test_runs_on_install_and_every_update_after_fleet(self):
         manifest = ast.literal_eval((self.MODULE / '__manifest__.py').read_text())
-        self.assertEqual(manifest['version'], '20.0.1.23.0')
+        self.assertGreaterEqual(tuple(map(int, manifest['version'].split('.'))), (20, 0, 1, 23, 0))
         self.assertIn('fleet', manifest['depends'], "after the fleet app's data")
         self.assertIn('data/fleet_make_data.xml', manifest['data'])
         data = (self.MODULE / 'data/fleet_make_data.xml').read_text()
