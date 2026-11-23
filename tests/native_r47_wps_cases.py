@@ -72,7 +72,7 @@ for index in (1, 2):
     payroll.action_prepare()
     payroll.with_user(users[1]).action_approve()
     payroll.with_user(users[2]).action_post()
-    assert payroll.line_ids.net == 6900 and payroll.move_id.state == 'posted'
+    assert payroll.line_ids.net == 6900 and payroll.with_user(users[2]).move_id.state == 'posted'
     assert recharge.amount_deducted == 300
     refused(lambda: payroll.with_user(users[2]).action_wps_production())
     settings.write({'provider':'other'})
@@ -96,7 +96,7 @@ for index in (1, 2):
         architecture = env[model].with_user(users[0]).get_view(
             view_id=env.ref('jakh_resources.'+view).id, view_type='form')['arch']
         assert '<form' in architecture
-    assert payroll.move_id.state == 'posted' and recharge.amount_deducted == 300
+    assert payroll.with_user(users[2]).move_id.state == 'posted' and recharge.amount_deducted == 300
     refused(lambda: export.write({'filename':'forged.SIF'}))
     refused(export.unlink)
     refused(lambda: env['jakh.wps.export'].with_user(users[0]).create({'filename':'forged'}))

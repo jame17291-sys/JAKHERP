@@ -1,5 +1,15 @@
 # JAKH: start here on any laptop or with any AI
 
+**23 November — company WPS candidate, production pending.**
+Application source `1224e16f`, resources `20.0.1.35.0`; local branch
+`work/r47-wps-company-20261123`. Both synthetic encrypted-code installations
+passed the WPS checks; this is not provider approval or live deployment.
+Read [company WPS setup and limits](docs/R47-WPS.md) and
+[the sanitized verification receipt](docs/R47-WPS-VERIFICATION.json).
+Other providers need their own reviewed adapter. Keep all production WPS pending
+until that company’s provider accepts its test file.
+
+
 Current handover: **14 November 2026**. Canonical private repository:
 [**jame17291-sys/JAKHERP**](https://github.com/jame17291-sys/JAKHERP).
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`
