@@ -1,0 +1,21 @@
+{
+  "regression_tests": 222,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "cloud_hardware_execution_proven": false,
+  "source_commit": "ea6c41f41738f29331c0fe416fff4900af089e43",
+  "encrypted_backend_python_files": 475,
+  "new_native_check_count": 24,
+  "native_check_body_passed": true,
+  "native_database_stopped": true,
+  "live_demo_changed": false,
+  "customer_distribution_approved": false,
+  "reported_gross_cost_before_hardware_setup_usd": 5.32,
+  "total_budget_usd": 10,
+  "uploaded_payload_sha256": "c7fe3d57285f39e79423924bfc7d1560eaeb8e48cf03a88157748eb7bf102f53",
+  "cloud_setup_failure": "public_key_command_output_was_PEM_not_JSON",
+  "cloud_test_vms_started_this_session": false,
+  "helper_transfer_auto_review_blocked": true,
+  "google_sdk_authorization_pending": true
+}

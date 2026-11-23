@@ -1,0 +1,41 @@
+{
+  "synthetic_only": true,
+  "hardware_tested": false,
+  "live_changed": false,
+  "checks_process_exit_code": 0,
+  "native_checks": {
+    "checks": {
+      "166_modules_installed": true,
+      "all_loaded_backend_modules_encrypted": true,
+      "actual_estimate_runs": true,
+      "source_free_code_filename": true,
+      "source_introspection_refused": true,
+      "literal_configuration_works": true,
+      "approved_action_works": true,
+      "sql_changed_action_refused": true,
+      "superuser_module_install_refused": true,
+      "arbitrary_python_expression_refused": true,
+      "approved_template_works": true,
+      "modified_template_actual_render_refused": true,
+      "injected_module_refused": true,
+      "customer_addon_path_excluded": true,
+      "normal_attachment_works": true,
+      "normal_http_stream_works": true,
+      "sql_symlink_orm_read_refused": true,
+      "sql_symlink_http_read_refused": true,
+      "real_token_absolute_mapped_inside_filestore": true,
+      "real_token_absolute_orm_refused": true,
+      "real_token_absolute_http_refused": true,
+      "real_token_traversal_mapped_inside_filestore": true,
+      "real_token_traversal_orm_refused": true,
+      "real_token_traversal_http_refused": true
+    },
+    "all_checks_passed": true,
+    "installed_modules": 166,
+    "synthetic_only": true,
+    "http_listener_started": false,
+    "customer_distribution_approved": false
+  },
+  "database_stopped": true,
+  "all_checks_passed": true
+}

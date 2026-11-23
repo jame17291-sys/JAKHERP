@@ -1,0 +1,27 @@
+{
+  "test_project": "jakh-protection-test-261119",
+  "live_demo_changed": false,
+  "test_servers_started_this_session": false,
+  "test_servers": [
+    {
+      "name": "jakh-erp-eval-s4721b-pilot",
+      "id": "7556242752672651460",
+      "status": "TERMINATED"
+    },
+    {
+      "name": "jakh-erp-eval-s4721b-second",
+      "id": "3117228206389483995",
+      "status": "TERMINATED"
+    }
+  ],
+  "unused_test_key": "projects/jakh-protection-keys-261119/locations/global/keyRings/jakh-erp-host-eval-hw241/cryptoKeys/source-unlock/cryptoKeyVersions/1",
+  "key_state": "DESTROY_SCHEDULED",
+  "key_destroy_time_utc": "2026-11-24T21:28:13.859469Z",
+  "key_disabled_before_scheduling": true,
+  "source_key_wrapped_or_uploaded": false,
+  "hardware_authority_enrolled": false,
+  "new_owner_principal_created": false,
+  "cleanup_readback_observed": true,
+  "residual_storage_and_scheduled_key_costs_may_continue": true,
+  "hardware_extraction_resistance_accepted": false
+}
