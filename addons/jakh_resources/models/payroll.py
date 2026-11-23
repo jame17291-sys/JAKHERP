@@ -40,11 +40,15 @@ class Payroll(models.Model):
     _period_unique = models.Constraint('UNIQUE(company_id, month)', 'A payroll period already exists for this company.')
 
     @api.depends_context('lang')
+    @api.depends('company_id', 'company_id.jakh_wps_settings_ids.provider',
+                 'company_id.jakh_wps_settings_ids.status')
     def _compute_wps_status(self):
-        # No agent/file integration is configured in this release. Translate the
-        # display label without implying that a WPS payment was generated.
+        # Provider acceptance concerns file generation only, never payment.
         for payroll in self:
-            payroll.wps_status = self.env._(_lt('Pending agent selection'))
+            settings = self.env['jakh.wps.company'].search([('company_id', '=', payroll.company_id.id)])
+            payroll.wps_status = (self.env._(_lt('Pending agent selection')) if not settings or settings.provider == 'none'
+                else self.env._(_lt('Provider test acceptance recorded')) if settings.status == 'accepted'
+                else self.env._(_lt('Production WPS pending')))
 
     @api.depends('company_id', 'month')
     def _compute_name(self):
@@ -131,6 +135,11 @@ class Payroll(models.Model):
             super(Payslip,self.env['jakh.payroll.slip']).create({'payroll_id':self.id,'employee_id':employee.id,
                 'employee_name':employee.name,'basic':float(pay.basic),'allowances':float(pay.allowances),
                 'gross':float(pay.gross),'deductions':float(pay.deducted),'net':float(pay.net),
+                'wps_snapshot':json.dumps({'schema':1,'person':employee.jakh_wps_person_id or '',
+                    'routing':employee.jakh_wps_routing or '', 'account':employee.jakh_wps_account or '',
+                    'start':max(self.month,min(v.start for v in segments)).isoformat(),
+                    'end':min(end,max(v.end for v in segments)).isoformat(),
+                    'unpaid':sum(r==0 for r in rates.values()), 'half_pay':any(r==0.5 for r in rates.values())}),
                 'deduction_snapshot':json.dumps([{'id':int(d.reference),'applied':str(d.applied),'before':self.env['jakh.employee.recharge'].browse(int(d.reference)).amount_deducted} for d in pay.deductions])})
         super().write({'state':'review','prepared_by_id':self.env.uid})
         self.env['jakh.audit.event']._append(self.company_id,'payroll.prepared',self,{'slips':len(self.line_ids)})
@@ -215,6 +224,7 @@ class Payslip(models.Model):
     deductions = fields.Monetary()
     net = fields.Monetary()
     deduction_snapshot = fields.Text(groups='hr.group_hr_manager,jakh_core.group_finance')
+    wps_snapshot = fields.Text(groups='hr.group_hr_manager,jakh_core.group_finance', copy=False)
     _employee_unique = models.Constraint('UNIQUE(payroll_id, employee_id)', 'Only one payslip per employee and payroll period.')
 
     def action_print(self):

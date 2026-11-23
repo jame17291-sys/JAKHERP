@@ -5,6 +5,10 @@
  <button name="action_approve" type="object" string="Approve payroll" invisible="state != 'review'" groups="hr.group_hr_manager"/>
  <button name="action_post" type="object" string="Post payroll accrual" invisible="state != 'approved'" groups="jakh_core.group_finance"/>
  <button name="action_reverse" type="object" string="Reverse accrual" invisible="state != 'posted'" groups="jakh_core.group_finance"/>
+ <button name="action_wps_settings" type="object" string="WPS settings"/>
+ <button name="action_wps_test" type="object" string="Generate test WPS file" invisible="state != 'posted'"/>
+ <button name="action_wps_production" type="object" string="Generate production WPS file" invisible="state != 'posted'" groups="jakh_core.group_finance" confirm="Generate a salary file only. Submit it separately through the provider’s approved channel."/>
+ <button name="action_wps_exports" type="object" string="WPS exports"/>
  <field name="state" widget="statusbar"/></header><sheet><group>
  <field name="company_id" readonly="state != 'draft'"/><field name="month" readonly="state != 'draft'"/>
  <field name="journal_id" readonly="state != 'draft'"/><field name="expense_account_id" readonly="state != 'draft'"/>

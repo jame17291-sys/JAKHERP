@@ -1,0 +1,24 @@
+<odoo>
+ <record id="company_form_wps" model="ir.ui.view"><field name="name">res.company.form.wps</field><field name="model">res.company</field><field name="inherit_id" ref="base.view_company_form"/><field name="arch" type="xml"><xpath expr="//sheet" position="inside"><group groups="hr.group_hr_manager,jakh_core.group_finance"><button name="action_jakh_wps_settings" type="object" string="WPS settings"/></group></xpath></field></record>
+ <record id="wps_company_list" model="ir.ui.view"><field name="name">jakh.wps.company.list</field><field name="model">jakh.wps.company</field><field name="arch" type="xml"><list delete="false"><field name="company_id"/><field name="provider"/><field name="status"/></list></field></record>
+ <record id="wps_company_form" model="ir.ui.view"><field name="name">jakh.wps.company.form</field><field name="model">jakh.wps.company</field><field name="arch" type="xml"><form delete="false"><header>
+ <button name="action_accept_test" type="object" string="Record provider test acceptance" groups="jakh_core.group_finance" confirm="Confirm that the provider accepted this exact company test file and the recorded mapping. Local tests do not qualify."/>
+ <field name="status" widget="statusbar"/></header><sheet>
+ <div class="alert alert-warning" role="status">Production WPS stays pending until your provider accepts a test file. This draft creates files only; it does not send payments.</div>
+ <group string="Company and provider"><field name="company_id" readonly="id"/><field name="provider"/><field name="other_provider_name" invisible="provider != 'other'"/><field name="profile" invisible="provider != 'al_ansari'"/></group>
+ <group string="Provider mapping"><field name="employer_id"/><field name="employer_routing"/><field name="specification"/></group>
+ <group string="Provider test acceptance"><field name="test_export_id" domain="[('company_id','=',company_id),('purpose','=','test')]" options="{'no_create': True}"/>
+ <field name="acceptance_reference"/><field name="acceptance_evidence"/>
+ <field name="accepted_test_id"/><field name="accepted_by_id"/><field name="accepted_at"/></group>
+ </sheet></form></field></record>
+ <record id="wps_company_action" model="ir.actions.act_window"><field name="name">Company WPS providers</field><field name="res_model">jakh.wps.company</field><field name="view_mode">list,form</field></record>
+ <menuitem id="menu_wps_company" name="Company WPS providers" parent="jakh_core.menu_area_people" action="wps_company_action" groups="hr.group_hr_manager,jakh_core.group_finance" sequence="47"/>
+ <record id="wps_export_list" model="ir.ui.view"><field name="name">jakh.wps.export.list</field><field name="model">jakh.wps.export</field><field name="arch" type="xml"><list create="false" edit="false" delete="false"><field name="filename"/><field name="company_id"/><field name="payroll_id"/><field name="purpose"/><field name="employee_count"/><field name="currency_id" column_invisible="True"/><field name="total"/><field name="create_date"/></list></field></record>
+ <record id="wps_export_form" model="ir.ui.view"><field name="name">jakh.wps.export.form</field><field name="model">jakh.wps.export</field><field name="arch" type="xml"><form create="false" edit="false" delete="false"><sheet>
+ <div class="alert alert-warning" role="status" invisible="purpose != 'test'">TEST ONLY — not for salary payment. Ask your provider to validate the format and net-pay mapping through its test channel.</div>
+ <div class="alert alert-info" role="status">Downloading a WPS file does not prove payment. Submit and reconcile separately with your provider.</div>
+ <group><field name="company_id"/><field name="payroll_id"/><field name="purpose"/><field name="provider"/><field name="profile"/><field name="filename"/><field name="data" filename="filename"/>
+ <field name="employee_count"/><field name="currency_id" invisible="True"/><field name="total"/><field name="sha256"/><field name="configuration_fingerprint"/>
+ <field name="accepted_test_id"/><field name="acceptance_reference"/><field name="acceptance_evidence"/><field name="accepted_by_id"/><field name="accepted_at"/><field name="create_uid"/><field name="create_date"/></group>
+ </sheet></form></field></record>
+</odoo>

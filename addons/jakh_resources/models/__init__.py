@@ -40,3 +40,5 @@ from . import delete_guard
 from . import fleet_makes
 
 from . import payroll
+
+from . import payroll_wps

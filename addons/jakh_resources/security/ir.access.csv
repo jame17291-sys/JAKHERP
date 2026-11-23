@@ -228,3 +228,10 @@ payroll_slip_employee,Own posted payslips,jakh.payroll.slip,base.group_user,r,"[
 payroll_slip_company,Payroll slip company scope,jakh.payroll.slip,,crud,"[('company_id', 'in', company_ids)]"
 payroll_hr_journal,HR reads payroll journals,account.journal,hr.group_hr_manager,r,"[('company_id', 'in', company_ids), ('type', '=', 'general')]"
 payroll_hr_accounts,HR reads payroll account references,account.account,hr.group_hr_manager,r,"[('company_ids', 'in', company_ids), ('account_type', 'in', ['expense', 'expense_direct_cost', 'liability_current', 'asset_current'])]"
+
+wps_settings_hr,WPS payroll reviewer,jakh.wps.company,hr.group_hr_manager,cru,
+wps_settings_finance,WPS payroll reviewer,jakh.wps.company,jakh_core.group_finance,cru,
+wps_settings_company,WPS company isolation,jakh.wps.company,,crud,"[('company_id', 'in', company_ids)]"
+wps_export_hr,WPS payroll reviewer,jakh.wps.export,hr.group_hr_manager,cru,
+wps_export_finance,WPS payroll reviewer,jakh.wps.export,jakh_core.group_finance,cru,
+wps_export_company,WPS company isolation,jakh.wps.export,,crud,"[('company_id', 'in', company_ids)]"

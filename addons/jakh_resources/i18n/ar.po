@@ -529,6 +529,8 @@ msgstr "آليات محجوزة عليها عطل مفتوح"
 msgid "Equipment hour-meter reading"
 msgstr "قراءة عداد ساعات المعدة"
 
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__company_id
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__company_id
@@ -859,6 +861,7 @@ msgstr "قطعة الإصلاح"
 msgid "Maintenance request"
 msgstr "طلب الصيانة"
 
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__currency_id
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_maintenance_part__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_request__jakh_currency_id
@@ -1017,6 +1020,7 @@ msgstr "إرجاع القطع غير المستخدمة"
 msgid "Repair parts"
 msgstr "قطع الإصلاح"
 
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__total
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_maintenance_part_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fixed_asset_list
@@ -1319,6 +1323,7 @@ msgstr "حساب مصروف الإهلاك"
 msgid "Journal"
 msgstr "اليومية"
 
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__status
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__state
@@ -14294,6 +14299,7 @@ msgstr "يسمح بكشف راتب واحد فقط لكل موظف في فترة
 msgid "Payable Account"
 msgstr "حساب الرواتب المستحقة"
 
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__payroll_id
 #. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.actions.act_window,name:jakh_resources.payroll_action
@@ -14542,3 +14548,618 @@ msgstr "يصدر تأكيد الدفع بشكل مستقل."
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 msgid "Company logo"
 msgstr "شعار الشركة"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"A production file already exists with different settings. Review it with the"
+" provider before any replacement."
+msgstr ""
+"يوجد ملف رواتب للإنتاج بإعدادات مختلفة. راجعه مع المزود قبل إصدار بديل."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_company__provider__al_ansari
+msgid "Al Ansari Exchange — UAE"
+msgstr "الأنصاري للصرافة — الإمارات"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"Choose the UAE Al Ansari draft profile and record the provider "
+"specification. Other providers require their own reviewed mapping."
+msgstr ""
+"اختر مسودة تنسيق الأنصاري للإمارات وسجل مواصفات المزود. يتطلب المزودون "
+"الآخرون تنسيقاً مستقلاً تمت مراجعته."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Company and provider"
+msgstr "الشركة والمزود"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"Confirm that the provider accepted this exact company test file and the "
+"recorded mapping. Local tests do not qualify."
+msgstr ""
+"أكد قبول المزود لملف اختبار هذه الشركة تحديداً وللتنسيق المسجل. الاختبارات "
+"المحلية لا تُعد قبولاً."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__data
+msgid "Download salary file"
+msgstr "تنزيل ملف الرواتب"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"Downloading a WPS file does not prove payment. Submit and reconcile "
+"separately with your provider."
+msgstr ""
+"تنزيل ملف حماية الأجور لا يثبت السداد. أرسل الملف وطابق المدفوعات بشكل منفصل"
+" مع مزودك."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_wps_routing
+msgid "Employee WPS agent routing code"
+msgstr "رمز توجيه وكيل أجور الموظف"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__employer_id
+msgid "Employer WPS ID"
+msgstr "معرّف صاحب العمل لحماية الأجور"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__employer_routing
+msgid "Employer WPS bank routing code"
+msgstr "رمز توجيه بنك صاحب العمل لحماية الأجور"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Generate WPS files from posted payroll."
+msgstr "أنشئ ملفات حماية الأجور من الرواتب المرحّلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"Generate a salary file only. Submit it separately through the provider’s "
+"approved channel."
+msgstr "إنشاء ملف رواتب فقط. أرسله بشكل منفصل عبر القناة المعتمدة لدى المزود."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Generate production WPS file"
+msgstr "إنشاء ملف حماية الأجور للإنتاج"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Generate test WPS file"
+msgstr "إنشاء ملف اختبار حماية الأجور"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Generated WPS files are immutable."
+msgstr "لا يمكن تعديل ملفات حماية الأجور المنشأة."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_company__provider__none
+msgid "Not selected"
+msgstr "لم يتم الاختيار"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_company__provider__other
+msgid "Other provider — mapping pending"
+msgstr "مزود آخر — التنسيق قيد الانتظار"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Payroll reviewer access is required."
+msgstr "تلزم صلاحية مراجع الرواتب."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"Production WPS is pending until this company’s provider accepts its test "
+"file."
+msgstr ""
+"يبقى إنتاج ملفات حماية الأجور معلقاً حتى يقبل مزود هذه الشركة ملف الاختبار."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_company__status__pending
+msgid "Production WPS pending"
+msgstr "حماية الأجور للإنتاج قيد الانتظار"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"Production WPS stays pending until your provider accepts a test file. This "
+"draft creates files only; it does not send payments."
+msgstr ""
+"يبقى إنتاج ملفات حماية الأجور معلقاً حتى يقبل مزودك ملف اختبار. تنشئ هذه "
+"المسودة ملفات فقط ولا ترسل مدفوعات."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_export__purpose__production
+msgid "Production file"
+msgstr "ملف للإنتاج"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__acceptance_evidence
+msgid "Provider acceptance evidence"
+msgstr "دليل قبول المزود"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__acceptance_reference
+msgid "Provider acceptance reference"
+msgstr "مرجع قبول المزود"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Provider mapping"
+msgstr "تنسيق المزود"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__specification
+msgid "Provider specification reference"
+msgstr "مرجع مواصفات المزود"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Provider test acceptance"
+msgstr "قبول اختبار المزود"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_company__status__accepted
+msgid "Provider test acceptance recorded"
+msgstr "تم تسجيل قبول اختبار المزود"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_export__purpose__test
+msgid "Provider test only"
+msgstr "لاختبار المزود فقط"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Record provider test acceptance"
+msgstr "تسجيل قبول اختبار المزود"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_company__specification
+msgid ""
+"Record the provider document/version confirming identifiers, routing and "
+"net-pay mapping."
+msgstr ""
+"سجل مستند المزود وإصداره الذي يؤكد المعرّفات والتوجيه وتنسيق صافي الأجر."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_company__acceptance_evidence
+msgid ""
+"Record the provider response and its date. A locally generated file is not "
+"provider acceptance."
+msgstr "سجل رد المزود وتاريخه. إنشاء ملف محلي لا يعني قبول المزود."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"Review the frozen WPS identifiers, account, dates and net-pay mapping. "
+"Missing legacy inputs and half-pay mappings require review before export."
+msgstr ""
+"راجع معرّفات حماية الأجور والحساب والتواريخ وصافي الأجر المحفوظة. تتطلب "
+"البيانات القديمة الناقصة وحالات نصف الأجر مراجعة قبل التصدير."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Select the company before configuring its WPS provider."
+msgstr "اختر الشركة قبل إعداد مزود حماية الأجور الخاص بها."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"Select this company’s current test export and record the provider’s "
+"acceptance reference and response."
+msgstr "اختر ملف الاختبار الحالي لهذه الشركة وسجل مرجع قبول المزود ورده."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"TEST ONLY — not for salary payment. Ask your provider to validate the format"
+" and net-pay mapping through its test channel."
+msgstr ""
+"للاختبار فقط — ليس لصرف الرواتب. اطلب من المزود التحقق من التنسيق وصافي "
+"الأجر عبر قناة الاختبار."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__test_export_id
+msgid "Test file sent to provider"
+msgstr "ملف الاختبار المرسل إلى المزود"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Use the provider acceptance action."
+msgstr "استخدم إجراء تسجيل قبول المزود."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "WPS exports"
+msgstr "ملفات حماية الأجور"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "WPS exports require posted, unreversed payroll and accounting."
+msgstr "تتطلب ملفات حماية الأجور رواتب وقيوداً مرحّلة وغير معكوسة."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_wps_account
+msgid "WPS salary account or card identifier"
+msgstr "حساب الراتب أو معرّف بطاقة حماية الأجور"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.company_form_wps
+msgid "WPS settings"
+msgstr "إعدادات حماية الأجور"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "WPS settings and exports are retained for audit."
+msgstr "تُحفظ إعدادات وملفات حماية الأجور لأغراض التدقيق."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.actions.act_window,name:jakh_resources.wps_company_action
+msgid "Company WPS providers"
+msgstr "مزودو حماية الأجور للشركات"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Company WPS provider settings"
+msgstr "إعدادات مزود حماية الأجور للشركة"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Immutable WPS export"
+msgstr "ملف حماية أجور غير قابل للتعديل"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__other_provider_name
+msgid "Other Provider Name"
+msgstr "اسم المزود الآخر"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Employer Id"
+msgstr "معرّف صاحب العمل"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__profile
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__profile
+msgid "Profile"
+msgstr "التنسيق"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__provider
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__provider
+msgid "Provider"
+msgstr "المزود"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__purpose
+msgid "Purpose"
+msgstr "الغرض"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__filename
+msgid "Filename"
+msgstr "اسم الملف"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__employee_count
+msgid "Employee Count"
+msgstr "عدد الموظفين"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__accepted_test_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__accepted_test_id
+msgid "Accepted Test"
+msgstr "الاختبار المقبول"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__accepted_by_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__accepted_by_id
+msgid "Accepted By"
+msgstr "تم القبول بواسطة"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__accepted_at
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__accepted_at
+msgid "Accepted At"
+msgstr "تاريخ القبول"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__configuration_fingerprint
+msgid "Configuration Fingerprint"
+msgstr "بصمة الإعدادات"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__sha256
+msgid "Sha256"
+msgstr "بصمة الملف"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Choose one WPS provider configuration per company."
+msgstr "اختر إعداد مزود حماية أجور واحداً لكل شركة."
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_export_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
+#: code:addons/jakh_resources/models/payroll_wps.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "A production WPS file already exists for this payroll."
+msgstr "يوجد بالفعل ملف حماية أجور للإنتاج لهذه الرواتب."

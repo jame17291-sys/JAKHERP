@@ -54,6 +54,19 @@ class PayrollTranslations(unittest.TestCase):
             with self.subTest(message=message):
                 self.translated(message)
 
+    def test_company_wps_validation_and_controls_are_translated(self):
+        source = ROOT/'addons/jakh_resources/models/payroll_wps.py'
+        for node in ast.walk(ast.parse(source.read_text())):
+            if (isinstance(node, ast.Call) and isinstance(node.func, ast.Name)
+                    and node.func.id == '_lt' and node.args):
+                self.translated(node.args[0].value)
+        tree = ElementTree.parse(ROOT/'addons/jakh_resources/views/payroll_wps_views.xml')
+        for element in tree.iter():
+            for attribute in ('string', 'confirm'):
+                if element.get(attribute): self.translated(element.get(attribute))
+            if element.tag in ('div', 'span') and element.text and element.text.strip():
+                self.translated(element.text.strip())
+
 
 if __name__ == '__main__':
     unittest.main()
