@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 from deploy.protected.host_image_settings import LABELS
+from deploy.protected.host_image_settings import ARGV as HARDWARE_ARGV
 from deploy.protected.prepare_serving import ARGV
 from deploy.protected.serving_image_audit import Refused, audit, safe, PUBLIC_ESCAPED_UNITS
 
@@ -33,12 +34,15 @@ class ServingExportAudit(unittest.TestCase):
         self.source = b'def private_business_rule():\n    return "synthetic protected rule never shipped in plaintext"\n'
         self.payload = b'public measured bootstrap'
 
-    def image(self, layers, *, compress=False, bad_diff=False):
+    def image(self, layers, *, compress=False, bad_diff=False, hardware=False):
         raw_layers = [packed(layer) for layer in layers]
         config = {'os': 'linux', 'architecture': 'amd64',
                   'config': {'User': '65532:65532', 'Entrypoint': ARGV, 'WorkingDir': '/opt/jakh-serving',
                              'ExposedPorts': {'8443/tcp': {}}, 'Labels': LABELS, 'Env': ['LANG=C.UTF-8']},
                   'rootfs': {'type': 'layers', 'diff_ids': ['sha256:' + hashlib.sha256(raw).hexdigest() for raw in raw_layers]}}
+        if hardware:
+            config['config'].update(Entrypoint=HARDWARE_ARGV,WorkingDir='/opt/jakh-eval')
+            del config['config']['ExposedPorts']
         if bad_diff:
             config['rootfs']['diff_ids'][0] = 'sha256:' + '0' * 64
         config_raw = json.dumps(config).encode()
@@ -54,7 +58,23 @@ class ServingExportAudit(unittest.TestCase):
         kwargs = dict(expected_digest='sha256:' + hashlib.sha256(registry).hexdigest(), expected_image_id=image_id,
                       expected_files={'opt/jakh-serving/launcher.py': hashlib.sha256(self.payload).hexdigest()},
                       protected_sources={'addons/jakh_example/models/rule.py': self.source}, private_keys=[self.private])
+        if hardware:
+            kwargs['expected_files']={'opt/jakh-eval/launcher.py':hashlib.sha256(self.payload).hexdigest()}
+            kwargs['image_profile']='internal-headless-hardware'
         return path, registry_file, kwargs
+
+    def test_headless_hardware_profile_remains_distinct_from_https_serving(self):
+        path,manifest,args=self.image([[('opt/jakh-eval/launcher.py',self.payload)]],hardware=True)
+        result=audit(path,manifest,**args)
+        self.assertTrue(result['passed'])
+        self.assertFalse(result['hardware_or_commercial_acceptance'])
+        args['image_profile']='serving'
+        with self.assertRaisesRegex(Refused,'exported_serving_configuration_refused'):audit(path,manifest,**args)
+
+    def test_headless_profile_checks_hidden_lower_layer_source_too(self):
+        path,manifest,args=self.image([[('opt/jakh-eval/launcher.py',self.payload),('tmp/renamed',self.source)],
+            [('tmp/.wh.renamed',b'')]],hardware=True)
+        with self.assertRaisesRegex(Refused,'original_protected_source_in_layer'):audit(path,manifest,**args)
 
     def test_all_layers_bound_to_selected_registry_manifest(self):
         for compressed in (False, True):

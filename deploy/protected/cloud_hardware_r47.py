@@ -10,6 +10,7 @@ from datetime import datetime,timedelta,timezone
 import hashlib
 import fcntl
 import json
+import math
 import os
 from pathlib import Path
 import socket
@@ -19,10 +20,10 @@ import urllib.error
 import urllib.request
 
 P='jakh-protection-test-261119';A='jakh-protection-keys-261119';Z='us-central1-c'
-RING='jakh-erp-host-eval-hw241';REPO='jakh-hardware-261124'
+RING='jakh-erp-host-eval-hw242';REPO='jakh-hardware-261124'
 NAMES={'jakh-erp-eval-s4721b-pilot':'7556242752672651460','jakh-erp-eval-s4721b-second':'3117228206389483995'}
 OWNER='jakh-owner-hw241@'+P+'.iam.gserviceaccount.com'
-ROOT=Path.home()/'jakh-hardware-261124'
+ROOT=Path.home()/'jakh-hardware-261124b'
 KEY='projects/'+A+'/locations/global/keyRings/'+RING+'/cryptoKeys/source-unlock/cryptoKeyVersions/1'
 IMAGE='us-central1-docker.pkg.dev/'+P+'/'+REPO+'/erp:current'
 
@@ -37,8 +38,8 @@ def cmd(argv,timeout=80):
     if p.returncode: raise RuntimeError('command_failed:'+':'.join(str(x) for x in argv[:3]))
     return p.stdout
 
-def g(*args):
-    raw=cmd(['gcloud',*args,'--quiet','--format=json'])
+def g(*args,timeout=80):
+    raw=cmd(['gcloud',*args,'--quiet','--format=json'],timeout=timeout)
     return json.loads(raw) if raw.strip() else None
 
 def vm(name):
@@ -137,8 +138,8 @@ def owner_token():
     raise RuntimeError('temporary_owner_token_unavailable') from last
 
 
-def owner_g(*args):
-    return g(*args,'--impersonate-service-account='+OWNER,'--billing-project='+P)
+def owner_g(*args,timeout=240):
+    return g(*args,'--impersonate-service-account='+OWNER,'--billing-project='+P,timeout=timeout)
 
 def stop(name):
     state=vm(name)['status']
@@ -155,7 +156,7 @@ def metadata(name,extra=None):
     image=json.loads((ROOT/'image.json').read_bytes())['reference']
     row=vm(name)
     # Test input only; originals are retained verbatim in owner-only home files.
-    values={'tee-image-reference':image,'tee-restart-policy':'Never','tee-container-log-redirect':'true','tee-nonroot-container':'true'}
+    values={'tee-image-reference':image,'tee-restart-policy':'Never','tee-container-log-redirect':'true','tee-nonroot-container':'true','serial-port-logging-enable':'true'}
     values.update(extra or {})
     path=ROOT/'metadata.json';path.write_text(json.dumps(values));path.chmod(0o600)
     # gcloud metadata-from-file treats values as separate files. Use the Compute
@@ -192,6 +193,19 @@ def logs(name,start):
     return g('logging','read',query,'--project='+P,'--order=desc','--limit=250')
 
 
+def serial(name):
+    if name not in NAMES:raise RuntimeError('unapproved_serial_instance')
+    url='https://compute.googleapis.com/compute/v1/projects/'+P+'/zones/'+Z+'/instances/'+name+'/serialPort?port=1'
+    req=urllib.request.Request(url,headers={'Authorization':'Bearer '+owner_token()})
+    try:
+        with urllib.request.build_opener(NoRedirect()).open(req,timeout=25) as response:
+            value=json.load(response)
+        contents=value.get('contents','')
+        if not isinstance(contents,str) or len(contents)>2*1024*1024:raise RuntimeError('serial_response_refused')
+        return contents
+    except urllib.error.HTTPError:return ''
+
+
 def payloads(rows):
     values=[];decoder=json.JSONDecoder()
     for row in rows:
@@ -209,18 +223,44 @@ def payloads(rows):
     return values
 
 
+def require_verifier_binding(account,expiry):
+    """Refuse paid startup before the required bounded verifier grant exists."""
+    policy=g('projects','get-iam-policy',P)
+    expression='request.time < timestamp("'+expiry+'")'
+    for binding in policy.get('bindings',[]):
+        if (binding.get('role')=='roles/confidentialcomputing.workloadUser'
+            and 'serviceAccount:'+account in binding.get('members',[])
+            and binding.get('condition',{}).get('title')=='bounded-hardware-verifier'
+            and binding['condition'].get('expression')==expression):return
+    raise RuntimeError('bounded_workload_verifier_grant_required_before_start')
+
+
 def run_case(name,label,extra=None,positive=False):
-    expiry=datetime.fromisoformat(json.loads((ROOT/'window.json').read_text())['expires_utc'].replace('Z','+00:00'))
+    expiry_text=json.loads((ROOT/'window.json').read_text())['expires_utc']
+    expiry=datetime.fromisoformat(expiry_text.replace('Z','+00:00'))
     if now()+timedelta(minutes=19 if positive else 6)>=expiry:
         raise RuntimeError('bounded_hardware_window_insufficient')
+    require_verifier_binding(vm(name)['serviceAccounts'][0]['email'],expiry_text)
     metadata(name,extra);started=stamp()
     save('active-case.json',{'name':name,'label':label,'started_utc':started})
-    deadline=time.monotonic()+(1000 if positive else 240)
     result=None;rows=[]
     try:
         owner_g('compute','instances','start',name,'--zone='+Z,'--project='+P)
+        deadline=time.monotonic()+(1000 if positive else 240)
         while time.monotonic()<deadline:
             rows=logs(name,started);events=payloads(rows)
+            if vm(name)['status']=='RUNNING':
+                boot=serial(name)
+                if boot:
+                    private=ROOT/('serial-'+label+'.private');private.write_text(boot);private.chmod(0o600)
+                    # A serial console is operator-controlled. Accept a result
+                    # provisionally only when its signed payload claims a fresh
+                    # boot; the separate author HMAC/audit verifier remains
+                    # mandatory. Unauthenticated old refusal lines never pass.
+                    for value in payloads([{'textPayload':boot}]):
+                        issued=value.get('result',{}).get('attestation_issued_at') if isinstance(value.get('result'),dict) else None
+                        if value.get('event')=='r47_hardware_native_result' and type(issued) is int and issued>=datetime.fromisoformat(started.replace('Z','+00:00')).timestamp():
+                            events.append(value)
             matches=[e for e in events if e.get('event')=='r47_hardware_native_result']
             refusals=[e for e in events if e.get('event')=='r47_hardware_refused']
             if matches:
@@ -265,7 +305,13 @@ def enroll():
     from .cloud_host_policy import condition
     rule=condition(image['config'],digest=image['digest'],instance_name=first,workload_account=account,instance_id=NAMES[first])
     expiry=(now()+timedelta(minutes=85)).strftime('%Y-%m-%dT%H:%M:%SZ')
-    save('window.json',{'started_utc':stamp(),'expires_utc':expiry,'additional_compute_charge_bound_usd':1.0,'total_budget_usd':10,'reported_usage_before_start_usd':5.32})
+    budget=json.loads((ROOT/'budget-preflight.json').read_text())
+    observed=datetime.fromisoformat(budget['observed_utc'].replace('Z','+00:00'))
+    amount=budget.get('reported_total_usd')
+    if (type(amount) not in (int,float) or not math.isfinite(amount) or not 0<=amount<=7.0
+        or not now()-timedelta(hours=2)<=observed<=now() or budget['total_budget_usd']!=10):
+        raise RuntimeError('fresh_budget_headroom_required')
+    save('window.json',{'started_utc':stamp(),'expires_utc':expiry,'additional_compute_charge_bound_usd':1.0,'total_budget_usd':10,'reported_usage_before_start_usd':budget['reported_total_usd']})
     g('iam','service-accounts','create','jakh-owner-hw241','--project='+P)
     g('iam','service-accounts','add-iam-policy-binding',OWNER,'--project='+P,'--member=user:jame17291@gmail.com',
       '--role=roles/iam.serviceAccountTokenCreator','--condition=expression=request.time < timestamp("'+expiry+'"),title=bounded-hardware-owner')
@@ -275,6 +321,8 @@ def enroll():
         account=vm(name)['serviceAccounts'][0]['email']
         g('projects','add-iam-policy-binding',P,'--member=serviceAccount:'+account,'--role=roles/logging.logWriter',
           '--condition=expression=request.time < timestamp("'+expiry+'"),title=bounded-hardware-logging')
+        g('projects','add-iam-policy-binding',P,'--member=serviceAccount:'+account,'--role=roles/confidentialcomputing.workloadUser',
+          '--condition=expression=request.time < timestamp("'+expiry+'"),title=bounded-hardware-verifier')
         g('artifacts','repositories','add-iam-policy-binding',REPO,'--location=us-central1','--project='+P,
           '--member=serviceAccount:'+account,'--role=roles/artifactregistry.reader')
         api_compute(name+'/setScheduling',{'onHostMaintenance':'TERMINATE','automaticRestart':False,
@@ -303,12 +351,15 @@ def enroll():
 
 def owner_probe():
     """Use the actual enabled current key and real wrapped ciphertext."""
+    version=g('kms','keys','versions','describe','1','--key=source-unlock','--keyring='+RING,'--location=global','--project='+A)
+    if version.get('state')!='ENABLED' or version.get('name')!=KEY:
+        raise RuntimeError('owner_probe_requires_current_enabled_key')
     token=owner_token()
     wrapped=json.loads((ROOT/'context/wrapped-key.json').read_bytes())
     url='https://cloudkms.googleapis.com/v1/'+KEY+':asymmetricDecrypt'
     req=urllib.request.Request(url,data=json.dumps({'ciphertext':wrapped['ciphertext']}).encode(),
          headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'})
-    report={'key_version':KEY,'ciphertext_is_actual_wrapped_source_key':True,'source_key_exposed':False}
+    report={'key_version':KEY,'key_state_verified':'ENABLED','ciphertext_is_actual_wrapped_source_key':True,'source_key_exposed':False}
     try:
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=25) as response:
             response.read(32768)

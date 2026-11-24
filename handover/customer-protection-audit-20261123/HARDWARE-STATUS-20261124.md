@@ -1,69 +1,78 @@
 # Current hardware test status — 24 November 2026 Dubai
 
-**Customer-hosted extraction resistance is not accepted.** Do not tell a client
-that a hosting administrator cannot extract the backend. The ordinary live demo
-is a separate deployment and has not been changed by this work.
+**Customer-hosted extraction resistance is not accepted.** The tests do not yet
+justify telling a client that a hosting administrator cannot extract the backend.
+The ordinary live demo was not accessed or changed by this work.
 
-The uploaded encrypted payload was independently verified in Cloud Shell:
-`c7fe3d57285f39e79423924bfc7d1560eaeb8e48cf03a88157748eb7bf102f53`.
-It contains the current source revision
-`ea6c41f41738f29331c0fe416fff4900af089e43`, with 475 encrypted maintained Python
-files. Author AES/signing keys remain on the author laptop. Uploading the payload
-is not the same as building or testing a measured image.
+## Verified results
 
-Completed this continuation:
+- All 234 local protection tests passed without errors, failures or skips.
+- The native hardware-check body passed 24 checks locally against a marked,
+  copied synthetic database with 166 installed modules. This is local evidence.
+- The current encrypted full-backend image was built and privately published:
+  `sha256:3abbead7ea1dd7a2108cd2b811d00645464ae9ed065d5843ea5ba2d4fcda2751`.
+  It contains the maintained source revision
+  `ea6c41f41738f29331c0fe416fff4900af089e43`, with 475 encrypted Python files.
+  Author AES/signing keys stayed on the author laptop.
+- An author-side export audit checked all 11 layers, including hidden lower-layer
+  content, 46,417 entries and the exact approved payload. It found none of the
+  checked protected-source hashes or private-key forms. An independent registry
+  manifest read matched the audited export. See `r47-image-audit-20261124.json`.
+- A genuine simulated hosting-project Owner attempted decryption against the
+  current ENABLED author key using the actual wrapped source-key ciphertext.
+  KMS specifically denied `cloudkms.cryptoKeyVersions.useToDecrypt`. The author
+  project's independent audit confirmed that principal, key, time and denial.
+  See `r47-owner-key-denial-20261124.json` and `r47-owner-key-audit-20261124.json`.
 
-- All 222 local protection regression tests passed, with no skips or errors.
-- The new native hardware-check body passed all 24 checks on a copied, marked
-  synthetic database containing 166 installed modules. No HTTP listener was
-  started; PostgreSQL was independently stopped afterward. This is local evidence.
-- Signed actions/templates, native calculation and ordinary attachments still
-  work; tested SQL action changes, modified templates, injected modules, source
-  introspection, symlink reads and credential-path attachment attempts are refused
-  or safely return empty data. Native path sanitization must not be mislabeled a
-  failure merely because it returns an empty response rather than an exception.
-- Added author-side HMAC and independent author-project audit validation, with
-  per-boot token fingerprint/time checks to reject replayed success reports.
-- Prepared a bounded controller for the exact two existing stopped TDX test VMs.
-  Its cloud setup stopped on the KMS public-key command's PEM output being parsed
-  as JSON; that bug is corrected locally and covered by regression tests.
+## Hardware startup blocker
 
-No test VM was started in this continuation. The setup created only a fresh
-software RSA test key in `jakh-erp-host-eval-hw241`, before any source-key wrapping,
-WIF provider, decryption grant, registry repository or Owner principal was created.
-The unused key was disabled, then confirmed `DESTROY_SCHEDULED` for
-24 November 21:28:13 UTC (25 November 01:28 Dubai). Both exact test VMs were
-confirmed `TERMINATED`. See `hardware-cleanup-20261124.json`. Existing stopped
-disks and the scheduled key can continue to accrue small storage/key charges. Do not rerun prepare against the half-prepared ring.
+Two pilot boots ended before JAKH ran. Google's Confidential Space launcher
+reported that the workload account lacked `confidentialcomputing.locations.list`.
+These are failed startup checks, not proof of extraction resistance. The offline
+root-container attempt was also inconclusive because the local Docker image cache
+was absent; it is not counted as a successful refusal test.
 
-The reviewed cloud helper currently installed in Cloud Shell is an older version
-of this continuation's helper, not the final corrected local source. Do not build
-or start hardware cases with it. Cloud Shell's quota/input issues were recovered,
-but automatic approval review rejected printing an encoded helper update because
-it classified the test code as sensitive source. The owner has been asked to
-approve the exact public helper transfer to the test project. An isolated official
-Google Cloud SDK is available locally, with normal Google authorization pending;
-no credentials have been exported from the browser.
+The prepared correction adds `roles/confidentialcomputing.workloadUser` to only
+the two existing workload service accounts in `jakh-protection-test-261119`.
+It adds no author-project key permission. Automatic approval review rejected this
+IAM change pending specific user authorization; it was not applied through
+another route. A pending request replaces the earlier fixed-clock question with
+one 90-minute run from the next resume and automatic stop after 85 minutes.
+Do not grant or renew permissions until that approval arrives.
 
-Reported combined gross usage before setup was USD 5.32 against a TOTAL USD 10
-cap. Billing can lag. Read current billing before any future compute start; do
-not treat this as a new USD 10 allocation. Keep the live demo unchanged.
+## Confirmed safe pause
 
-Remaining hardware gates include the authenticated current-image positive run,
-active-current-key denial for a genuine hosting-project Owner, clone/changed
-image/command/environment/mount/debug/monitoring attacks, physical disk/snapshot,
-logs/core/cache and token-relay extraction checks, plus a final positive control
-and complete cleanup. The current new workload is headless full-backend testing;
-it does not certify HTTPS serving or the production external-database topology.
-Independent measured-policy readback, fresh workload proof and author audit must
-all agree. A log message alone is never acceptance.
+Both original VMs are TERMINATED, the current hw242 identity provider and source
+key version are DISABLED, and the temporary simulated hosting Owner account is
+DISABLED. The exact encrypted image and original disks are preserved for resume.
+See `r47-hardware-paused-20261124.json`.
 
-Preserve the original test VM IDs and their disks/metadata:
+- Pilot: `jakh-erp-eval-s4721b-pilot`, ID `7556242752672651460`.
+- Second: `jakh-erp-eval-s4721b-second`, ID `3117228206389483995`.
 
-- `jakh-erp-eval-s4721b-pilot`: `7556242752672651460`
-- `jakh-erp-eval-s4721b-second`: `3117228206389483995`
+Latest observed combined gross project usage was USD 5.35 before the brief boots;
+billing lags and retained disks, image storage and disabled keys may still accrue
+charges. Refresh billing before any paid resume. USD 10 is the total cap across
+this historical test, not a fresh allocation. Create no new servers.
 
-The direct local Google SDK lives only inside ignored
-`work/hardware-r47-20261124/google-cli`; do not commit its private configuration,
-change the user's global CLI profile, print tokens, or use `jakhssh` (production).
-Source licensing and distribution rights remain a separate, unsigned gate.
+The older unused hw241 key remains destruction-scheduled; do not restore it.
+Current authority is `jakh-erp-host-eval-hw242`. Do not rerun old prepare scripts.
+The isolated official Google SDK is authenticated; public helper transfer was
+approved and completed. Its ignored private profile and author keys must never
+be published. Do not use `jakhssh`, which targets production.
+
+## Remaining acceptance gates
+
+After the specific permission approval, refresh budget, renew the same bounded
+permissions and VM stop deadlines, re-enable only the paused test authority and
+Owner account, then require an authenticated positive hardware baseline before
+accepting negative results. Finish same-account clone, changed-image/command/
+environment/mount/monitoring, debug/root/snapshot, logs/core/cache and token-relay
+checks, then a final positive control and complete cleanup. Preserve exact VM
+identities, original disks and metadata. Fresh workload HMAC, measured policy and
+independent author-project KMS audit must agree; logs alone are not acceptance.
+
+This image tests the full backend headlessly with a synthetic database inside
+the protected environment. It does not certify HTTPS serving or the production
+external customer-database topology. Source licensing/distribution and commercial
+customer acceptance remain separate unsigned gates. Production WPS stays pending.

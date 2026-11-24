@@ -1,0 +1,43 @@
+{
+  "source_commit": "ea6c41f41738f29331c0fe416fff4900af089e43",
+  "encrypted_python_files": 475,
+  "exact_image_registry_digest": "sha256:3abbead7ea1dd7a2108cd2b811d00645464ae9ed065d5843ea5ba2d4fcda2751",
+  "hardware_positive_accepted": false,
+  "hosting_administrator_extraction_resistance_accepted": false,
+  "customer_distribution_approved": false,
+  "live_demo_changed": false,
+  "new_VM_created": false,
+  "test_VM_states": {
+    "7556242752672651460": "TERMINATED",
+    "3117228206389483995": "TERMINATED"
+  },
+  "hardware_launch_attempts": [
+    {
+      "case": "approved-before",
+      "instance_id": "7556242752672651460",
+      "started_utc": "2026-11-24T06:11:26.730208Z",
+      "ended_utc": "2026-11-24T06:15:29.234784Z",
+      "observed": null,
+      "vm_stopped": true
+    },
+    {
+      "case": "approved-before-retry",
+      "instance_id": "7556242752672651460",
+      "started_utc": "2026-11-24T06:22:59.253472Z",
+      "ended_utc": "2026-11-24T06:27:15.666338Z",
+      "observed": null,
+      "vm_stopped": true
+    }
+  ],
+  "launcher_blocker": {
+    "permission": "confidentialcomputing.locations.list",
+    "role": "roles/confidentialcomputing.workloadUser",
+    "permission_change_applied": false,
+    "specific_user_approval_pending": true,
+    "automatic_approval_review_rejected_IAM_grant": true
+  },
+  "ordinary_root_container_check": "INCONCLUSIVE: Cloud Shell image cache absent; no source or key supplied",
+  "total_test_budget_usd": 10,
+  "last_refreshed_reported_cost_before_boots_usd": 5.35,
+  "automatic_VM_stop_utc": "2026-11-24T07:33:44Z"
+}

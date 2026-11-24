@@ -15,7 +15,7 @@ from .host_proof import fields,verify
 
 AUTHOR='jakh-protection-keys-261119'
 SOURCE='ea6c41f41738f29331c0fe416fff4900af089e43'
-RING='jakh-erp-host-eval-hw241'
+RING='jakh-erp-host-eval-hw242'
 KEY=f'projects/{AUTHOR}/locations/global/keyRings/{RING}/cryptoKeys/source-unlock/cryptoKeyVersions/1'
 PILOT='7556242752672651460'
 SUBJECT=f'principal://iam.googleapis.com/projects/862604638262/locations/global/workloadIdentityPools/{RING}/subject/fixture::973623904233::{PILOT}'

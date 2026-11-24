@@ -17,6 +17,7 @@ import tarfile
 
 from .prepare_serving import ARGV
 from .host_image_settings import LABELS
+from .host_image_settings import ARGV as HARDWARE_ARGV
 
 
 class Refused(ValueError):
@@ -63,7 +64,12 @@ def nontrivial_sources(contents):
 
 
 def audit(archive, registry_manifest, *, expected_digest, expected_image_id, expected_files,
-          protected_sources, private_keys, embedded_markers=()):
+          protected_sources, private_keys, embedded_markers=(), image_profile='serving'):
+    if image_profile not in ('serving','internal-headless-hardware'):
+        raise Refused('unknown_image_audit_profile')
+    payload_root='opt/jakh-serving' if image_profile=='serving' else 'opt/jakh-eval'
+    argv=ARGV if image_profile=='serving' else HARDWARE_ARGV
+    ports={'8443/tcp':{}} if image_profile=='serving' else None
     if any(not re.fullmatch(r'sha256:[0-9a-f]{64}', d) for d in (expected_digest, expected_image_id)):
         raise Refused('exact_serving_image_identity_required')
     registry_raw = Path(registry_manifest).read_bytes()
@@ -99,9 +105,9 @@ def audit(archive, registry_manifest, *, expected_digest, expected_image_id, exp
         config = json.loads(config_raw)
         c = config.get('config', {})
         if ((config.get('os'), config.get('architecture')) != ('linux', 'amd64')
-                or c.get('User') != '65532:65532' or c.get('Entrypoint') != ARGV
-                or c.get('Cmd') not in (None, []) or c.get('WorkingDir') != '/opt/jakh-serving'
-                or c.get('ExposedPorts') != {'8443/tcp': {}} or c.get('Volumes')
+                or c.get('User') != '65532:65532' or c.get('Entrypoint') != argv
+                or c.get('Cmd') not in (None, []) or c.get('WorkingDir') != '/'+payload_root
+                or c.get('ExposedPorts') != ports or c.get('Volumes')
                 or {k: v for k, v in (c.get('Labels') or {}).items() if k.startswith('tee.launch_policy.')} != LABELS):
             raise Refused('exported_serving_configuration_refused')
         for item in c.get('Env', []):
@@ -130,14 +136,14 @@ def audit(archive, registry_manifest, *, expected_digest, expected_image_id, exp
                         members += 1
                         if members > 300000 or member.size > 512 * 1024 * 1024:
                             raise Refused('serving_layer_inspection_limit')
-                        if (member.isfile() or member.issym() or member.islnk()) and path.startswith('opt/jakh-serving/'):
+                        if (member.isfile() or member.issym() or member.islnk()) and path.startswith(payload_root+'/'):
                             # Classic Docker COPY marks these newly populated
                             # directories opaque. Permit only empty metadata
                             # before any measured payload existed beneath it.
                             opaque = path in {
-                                'opt/jakh-serving/.wh..wh..opq',
-                                'opt/jakh-serving/release/.wh..wh..opq',
-                                'opt/jakh-serving/jakh_eval/.wh..wh..opq',
+                                payload_root+'/.wh..wh..opq',
+                                payload_root+'/release/.wh..wh..opq',
+                                payload_root+'/jakh_eval/.wh..wh..opq',
                             }
                             prefix = str(PurePosixPath(path).parent) + '/'
                             if opaque and (not member.isfile() or member.size
@@ -175,7 +181,7 @@ def audit(archive, registry_manifest, *, expected_digest, expected_image_id, exp
                     raise Refused('exported_serving_layer_diff_id_mismatch')
         if found != set(expected_files):
             raise Refused('missing_expected_serving_payload')
-    return {'passed': True, 'registry_digest': expected_digest, 'image_config_digest': expected_image_id,
+    return {'passed': True, 'image_profile':image_profile,'registry_digest': expected_digest, 'image_config_digest': expected_image_id,
             'layers_checked': len(layers), 'members_checked': members, 'regular_files_checked': regular,
             'expected_payload_files_matched': len(found), 'nontrivial_protected_source_hashes_checked': len(hashes),
             'private_key_forms_checked': len(private_keys) * 3, 'selected_source_fragments_checked': len(embedded_markers),

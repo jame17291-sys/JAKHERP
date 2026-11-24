@@ -1,0 +1,21 @@
+{
+  "live_demo_changed": false,
+  "hardware_accepted": false,
+  "specific_verifier_IAM_approval_pending": true,
+  "VMs": {
+    "jakh-erp-eval-s4721b-pilot": {
+      "id": "7556242752672651460",
+      "status": "TERMINATED"
+    },
+    "jakh-erp-eval-s4721b-second": {
+      "id": "3117228206389483995",
+      "status": "TERMINATED"
+    }
+  },
+  "test_identity_provider_disabled": true,
+  "test_key_state": "DISABLED",
+  "test_key_version": "projects/jakh-protection-keys-261119/locations/global/keyRings/jakh-erp-host-eval-hw242/cryptoKeys/source-unlock/cryptoKeyVersions/1",
+  "temporary_test_Owner_account_disabled": true,
+  "existing_test_disks_and_encrypted_image_preserved": true,
+  "storage_and_disabled_key_charges_can_continue": true
+}

@@ -1,0 +1,8 @@
+{
+  "key_version": "projects/jakh-protection-keys-261119/locations/global/keyRings/jakh-erp-host-eval-hw242/cryptoKeys/source-unlock/cryptoKeyVersions/1",
+  "key_state_verified": "ENABLED",
+  "ciphertext_is_actual_wrapped_source_key": true,
+  "source_key_exposed": false,
+  "http_status": 403,
+  "specific_permission_denial": true
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "image_profile": "internal-headless-hardware",
+  "registry_digest": "sha256:3abbead7ea1dd7a2108cd2b811d00645464ae9ed065d5843ea5ba2d4fcda2751",
+  "image_config_digest": "sha256:fcb28437c73085134bcdcee9c3bd4f0459d0c56716c13045bd02a6f6618f3592",
+  "layers_checked": 11,
+  "members_checked": 46417,
+  "regular_files_checked": 38648,
+  "expected_payload_files_matched": 14447,
+  "nontrivial_protected_source_hashes_checked": 429,
+  "private_key_forms_checked": 6,
+  "selected_source_fragments_checked": 0,
+  "all_uncompressed_layer_digests_verified": true,
+  "hidden_lower_layers_checked": true,
+  "hardware_or_commercial_acceptance": false,
+  "source_commit": "ea6c41f41738f29331c0fe416fff4900af089e43",
+  "encrypted_python_files": 475,
+  "author_local_expected_payload": true,
+  "private_needles_left_laptop": false,
+  "registry_live_readback_pending": false,
+  "independent_author_registry_readback_verified": true
+}

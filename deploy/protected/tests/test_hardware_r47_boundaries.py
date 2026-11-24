@@ -11,6 +11,18 @@ from deploy.protected import cloud_hardware_r47 as cloud
 
 
 class HardwareScopeTests(unittest.TestCase):
+    def test_verifier_permission_must_be_explicit_and_match_live_window(self):
+        account='erp-eval-s4721b-pilot@'+cloud.P+'.iam.gserviceaccount.com';expiry='2026-11-24T07:33:44Z'
+        binding={'role':'roles/confidentialcomputing.workloadUser','members':['serviceAccount:'+account],
+            'condition':{'title':'bounded-hardware-verifier','expression':'request.time < timestamp("'+expiry+'")'}}
+        with patch.object(cloud,'g',return_value={'bindings':[binding]}):cloud.require_verifier_binding(account,expiry)
+        for policy in ({'bindings':[]},{'bindings':[dict(binding,role='roles/logging.logWriter')]},
+                       {'bindings':[dict(binding,members=['serviceAccount:another'])]}):
+            with patch.object(cloud,'g',return_value=policy),self.assertRaisesRegex(RuntimeError,'verifier_grant_required'):
+                cloud.require_verifier_binding(account,expiry)
+        with patch.object(cloud,'g',return_value={'bindings':[binding]}),self.assertRaisesRegex(RuntimeError,'verifier_grant_required'):
+            cloud.require_verifier_binding(account,'2026-11-24T08:00:00Z')
+
     def prepare_with_pem(self,temporary,pem):
         def fake_cloud(*args):
             if args[:2]==('projects','get-iam-policy'):

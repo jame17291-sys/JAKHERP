@@ -1,0 +1,15 @@
+[
+  {
+    "timestamp": "2026-11-24T06:29:50.137038733Z",
+    "resource": "projects/jakh-protection-keys-261119/locations/global/keyRings/jakh-erp-host-eval-hw242/cryptoKeys/source-unlock/cryptoKeyVersions/1",
+    "method": "AsymmetricDecrypt",
+    "principal": "jakh-owner-hw241@jakh-protection-test-261119.iam.gserviceaccount.com",
+    "status_code": 7,
+    "permissions": [
+      {
+        "permission": "cloudkms.cryptoKeyVersions.useToDecrypt",
+        "granted": false
+      }
+    ]
+  }
+]

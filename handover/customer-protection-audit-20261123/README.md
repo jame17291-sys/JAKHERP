@@ -1,6 +1,14 @@
 # Customer-hosted source protection audit
 
-Started 23 November; final preparation continued 24 November 2026 Dubai time.
+Started 23 November; continued 24 November 2026 Dubai time.
+
+**Current status:** read [HARDWARE-STATUS-20261124.md](HARDWARE-STATUS-20261124.md)
+for the latest evidence and safe pause. The exact encrypted image is now built,
+published and layer-audited; an actual current-key Owner denial is independently
+audited. Two hardware startups failed before JAKH ran because of a missing Google
+verifier permission. All 234 local tests passed. Both VMs and test authority are
+paused pending the specific IAM approval. The sections below retain the earlier
+23 November audit results and earlier transfer blocker as historical context.
 
 **Decision: not yet accepted for customer hosting.** Actual tests established
 hosting-Owner key-authority separation and current-release software protections.
@@ -14,7 +22,7 @@ Reports showed US$4.12 test-project and US$1.18 key-project gross usage: US$5.30
 combined against the existing total US$10 cap. Reporting can lag. Credits were
 not used to manufacture budget headroom.
 
-## Passed and repaired
+## Initial audit: passed and repaired
 
 The selected business source is `ea6c41f41738f29331c0fe416fff4900af089e43`.
 Protection tooling was imported from the separate continuation repository at
@@ -43,7 +51,7 @@ Protection tooling was imported from the separate continuation repository at
   reopened: all 14,435 members matched their input hashes and contained no checked
   private key forms. This is a payload audit, not a current Docker-layer audit.
 
-## Actual separate Owner test
+## Initial separate Owner test
 
 A new service account received **roles/owner only in the disposable hosting
 project**, and a short-lived impersonated credential was obtained after IAM
@@ -59,7 +67,7 @@ key was modified. Both probe accounts and Owner grants were removed. The first
 attempt's credential failure was inconclusive; only the successful second run
 is labelled passed. The saved receipt checksum matched Cloud Shell exactly.
 
-## Remaining and concrete transfer blocker
+## Initial remaining work and transfer blocker (superseded)
 
 The exact new 475-file serving image has not been hardware-rehearsed. Older
 component/serving/snapshot/clone evidence is historical and does not automatically
