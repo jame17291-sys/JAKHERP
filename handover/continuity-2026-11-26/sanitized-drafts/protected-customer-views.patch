@@ -1,0 +1,34 @@
+diff --git a/addons/jakh_assurance/views/assurance_views.xml b/addons/jakh_assurance/views/assurance_views.xml
+index 6e0ea7c4..4196d9fd 100644
+--- a/addons/jakh_assurance/views/assurance_views.xml
++++ b/addons/jakh_assurance/views/assurance_views.xml
+@@ -6,4 +6,6 @@
+   <record id="view_case_graph" model="ir.ui.view"><field name="name">jakh.assurance.case.graph</field><field name="model">jakh.assurance.case</field><field name="arch" type="xml"><graph string="Quality / HSE Actions" type="bar" stacked="1"><field name="kind"/><field name="state"/></graph></field></record>
+   <record id="action_cases" model="ir.actions.act_window"><field name="name">Quality &amp; HSE Actions</field><field name="res_model">jakh.assurance.case</field><field name="view_mode">list,form,pivot,graph,calendar</field><field name="help" type="html"><p class="o_view_nocontent_smiling_face">No quality or HSE actions yet</p><p>Record a non-conformance, observation or safety action, assign it and track it to closure with evidence.</p></field></record>
++  <record id="action_material_inspection_requests" model="ir.actions.act_window"><field name="name">Material Inspection Requests (MIR)</field><field name="res_model">jakh.assurance.case</field><field name="view_mode">list,form</field><field name="domain">[('kind', '=', 'inspection')]</field><field name="context">{'default_kind': 'inspection', 'search_default_open': 1}</field></record>
++  <record id="action_work_inspection_requests" model="ir.actions.act_window"><field name="name">Work Inspection Requests (WIR)</field><field name="res_model">jakh.assurance.case</field><field name="view_mode">list,form</field><field name="domain">[('kind', '=', 'inspection')]</field><field name="context">{'default_kind': 'inspection', 'search_default_open': 1}</field></record>
+   <record id="view_case_calendar" model="ir.ui.view"><field name="name">jakh.assurance.case.calendar</field><field name="model">jakh.assurance.case</field><field name="arch" type="xml"><calendar string="Inspection / Action Calendar" date_start="due_date" color="kind"><field name="name"/><field name="responsible_id"/><field name="project_id"/></calendar></field></record>
+   <record id="view_document_list" model="ir.ui.view"><field name="name">jakh.document.list</field><field name="model">jakh.document</field><field name="arch" type="xml"><list><field name="code"/><field name="name"/><field name="kind"/><field name="project_id"/><field name="current_revision_id" optional="show"/><field name="jurisdiction"/><field name="authority" optional="show"/><field name="standard_edition" optional="show"/></list></field></record>
+@@ -27,4 +29,6 @@
+   <menuitem id="menu_snags" name="Snags &amp; defects" parent="jakh_core.menu_assurance" action="action_snags" sequence="5"/>
+   <menuitem id="menu_cases" name="Quality &amp; HSE Actions" parent="jakh_core.menu_assurance" action="action_cases" sequence="10"/>
++  <menuitem id="menu_material_inspection_requests" name="Material Inspection Requests (MIR)" parent="jakh_core.menu_assurance" action="action_material_inspection_requests" sequence="8" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_quality,jakh_core.group_technical"/>
++  <menuitem id="menu_work_inspection_requests" name="Work Inspection Requests (WIR)" parent="jakh_core.menu_assurance" action="action_work_inspection_requests" sequence="9" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_quality,jakh_core.group_technical"/>
+   <menuitem id="menu_documents" name="Document Control &amp; Specifications" parent="jakh_core.menu_assurance" action="action_documents" sequence="20"/>
+   <menuitem id="menu_revisions" name="Document revisions" parent="jakh_core.menu_assurance" action="action_revisions" sequence="30"/>
+diff --git a/addons/jakh_operations/views/material_lifecycle_views.xml b/addons/jakh_operations/views/material_lifecycle_views.xml
+index 0e4d0ede..18b1e8c9 100644
+--- a/addons/jakh_operations/views/material_lifecycle_views.xml
++++ b/addons/jakh_operations/views/material_lifecycle_views.xml
+@@ -62,4 +62,11 @@
+   <record id="action_material_plans" model="ir.actions.act_window"><field name="name">Material plans &amp; budget basis</field><field name="res_model">jakh.material.plan</field><field name="view_mode">list,form</field></record>
+   <menuitem id="menu_material_plans" name="Material plans &amp; approvals" parent="jakh_core.menu_area_stores" action="action_material_plans" sequence="8" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_quality,jakh_core.group_technical,jakh_core.group_finance"/>
++  <!-- Familiar construction shortcut to the existing controlled material approval plan. -->
++  <record id="action_material_approval_requests" model="ir.actions.act_window">
++    <field name="name">Material Approval Requests (MAR)</field>
++    <field name="res_model">jakh.material.plan</field><field name="view_mode">list,form</field>
++    <field name="context">{'search_default_waiting': 1}</field>
++  </record>
++  <menuitem id="menu_material_approval_requests" name="Material Approval Requests (MAR)" parent="jakh_core.menu_assurance" action="action_material_approval_requests" sequence="7" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_quality,jakh_core.group_technical,jakh_core.group_finance"/>
+ 
+   <record id="material_batch_release_form" model="ir.ui.view"><field name="name">jakh.material.batch.release.form</field><field name="model">jakh.material.batch.release</field>
