@@ -158,8 +158,9 @@ class JakhPortal(CustomerPortal):
         pdf, _kind = request.env['ir.actions.report'].sudo().with_context(
             lang=request.env.user.lang, force_report_rendering=True)._render_qweb_pdf(
             'jakh_portal.report_client_certificate', certificate.ids)
+        filename = (certificate.name or 'Payment certificate').replace('/', '-').replace('\\', '-')
         return request.make_response(pdf, [('Content-Type', 'application/pdf'), ('Content-Length', len(pdf)),
-                                           ('Content-Disposition', 'inline; filename="certificate-%s.pdf"' % certificate.id)])
+                                           ('Content-Disposition', content_disposition(filename + '.pdf'))])
 
     @http.route('/my/jakh/variations/<int:variation_id>', type='http', auth='user', website=True)
     def jakh_variation(self, variation_id, **kw):

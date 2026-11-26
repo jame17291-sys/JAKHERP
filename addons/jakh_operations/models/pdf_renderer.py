@@ -297,7 +297,8 @@ class IrActionsReport(models.Model):
 
     def report_action(self, docids, data=None, config=True):
         self.ensure_one()
-        if self.report_name in self._jakh_governed_reports() and not data and docids and self._get_pdf_engine(self) == ENGINE:
+        if (self.report_type.startswith('qweb-pdf') and self.report_name in self._jakh_governed_reports()
+                and not data and docids and self._get_pdf_engine(self) == ENGINE):
             # Native frontend caches a single PDF-engine status globally. Keep
             # invoice/default-engine behaviour unchanged and download this
             # governed PDF through its existing permission-checked native route.
@@ -319,6 +320,13 @@ class IrActionsReport(models.Model):
             return 'ok' if _backend_available() else 'install'
         return super().get_pdf_engine_state(engine_name)
 
+    def _jakh_check_pdf_source_access(self, report, source_ids):
+        records = self.env[report.model]
+        if not records.has_access('read'):
+            raise AccessError(_('Your current role cannot read this JAKH report source.'))
+        if source_ids:
+            records.browse(source_ids).check_access('read')
+
     @api.model
     def _run_pdf_engine(self, engine_name, html, report_ref=False, landscape=False, **kwargs):
         if engine_name != ENGINE:
@@ -331,14 +339,11 @@ class IrActionsReport(models.Model):
         # closure, without escalating source-record reads.
         if not self.env.su and report.group_ids and not (report.group_ids & self.env.user.all_group_ids):
             raise AccessError(_('Your current role cannot print this JAKH report.'))
-        if not self.env[report.model].has_access('read'):
-            raise AccessError(_('Your current role cannot read this JAKH report source.'))
         try:
             paper = _paper_spec(report.get_paperformat(), landscape)
             documents, ids = _offline_documents(html, paper, self.env.company.primary_color)
             source_ids = [identity for identity in ids if identity]
-            if source_ids:
-                self.env[report.model].browse(source_ids).check_access('read')
+            self._jakh_check_pdf_source_access(report, source_ids)
             service = _pdf_service()
             if service:
                 return _render_once_more(lambda: _render_service_documents(documents, service)), ids

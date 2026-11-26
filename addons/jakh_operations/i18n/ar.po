@@ -5597,8 +5597,8 @@ msgid ""
 "A subcontract amendment must match the variation project, WBS, supplier and "
 "approved service unit."
 msgstr ""
-"يجب أن يطابق تعديل عقد مقاول الباطن مشروع التغيير وبند هيكل تجزئة العمل والمورد "
-"ووحدة الخدمة المعتمدة."
+"يجب أن يطابق تعديل عقد مقاول الباطن مشروع التغيير وبند هيكل تجزئة العمل "
+"والمورد ووحدة الخدمة المعتمدة."
 
 #. module: jakh_operations
 #. odoo-python
@@ -6009,7 +6009,8 @@ msgstr "اعتماد السياسة المحاسبية"
 #: code:addons/jakh_operations/models/subcontract_workflow.py:0
 msgid ""
 "Approve additional WBS budget before increasing the subcontract commitment."
-msgstr "اعتمد ميزانية إضافية لبند هيكل تجزئة العمل قبل زيادة التزام مقاول الباطن."
+msgstr ""
+"اعتمد ميزانية إضافية لبند هيكل تجزئة العمل قبل زيادة التزام مقاول الباطن."
 
 #. module: jakh_operations
 #. odoo-python
@@ -10113,10 +10114,10 @@ msgid ""
 "quantities and unused WBS budget remain explicitly unallocated. A "
 "replacement preserves previous approved plans for historical reporting."
 msgstr ""
-"وزّع كميات جدول الكميات الأصلية وموازنة هيكل تجزئة العمل الأصلية على مبانٍ أو "
-"طوابق فعلية. لا يغيّر الاعتماد أساس العقد أو هيكل تجزئة العمل. تبقى الكميات "
-"الجزئية والموازنة غير المستخدمة من هيكل تجزئة العمل غير موزعة صراحةً. تحتفظ الخطة "
-"البديلة بالخطط المعتمدة السابقة للتقارير التاريخية."
+"وزّع كميات جدول الكميات الأصلية وموازنة هيكل تجزئة العمل الأصلية على مبانٍ "
+"أو طوابق فعلية. لا يغيّر الاعتماد أساس العقد أو هيكل تجزئة العمل. تبقى "
+"الكميات الجزئية والموازنة غير المستخدمة من هيكل تجزئة العمل غير موزعة "
+"صراحةً. تحتفظ الخطة البديلة بالخطط المعتمدة السابقة للتقارير التاريخية."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_boq_location_budget__allocated_budget
@@ -10354,8 +10355,8 @@ msgid ""
 "Approved building allocations exceed their frozen WBS budget. Review source "
 "allocation evidence."
 msgstr ""
-"تجاوزت توزيعات المباني المعتمدة موازنة هيكل تجزئة العمل الثابتة. راجع أدلة التوزيع"
-" المصدرية."
+"تجاوزت توزيعات المباني المعتمدة موازنة هيكل تجزئة العمل الثابتة. راجع أدلة "
+"التوزيع المصدرية."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_construction_report_line__certified_revenue
@@ -10760,17 +10761,18 @@ msgstr ""
 "يستخدم التقرير عملة الشركة والوقائع المعتمدة والمُرحّلة الموقّعة دون الضريبة"
 " حتى تاريخ التقرير. لا تُضاف تكاليف الاستلام المحتملة إلى التكاليف الفعلية. "
 "تظهر كل واقعة لبند جدول الكميات أو الموقع مرة واحدة؛ وتبقى البيانات "
-"التاريخية الخاصة بهيكل تجزئة العمل فقط غير موزعة. تبقى توقعات هيكل تجزئة العمل ضمن ملخص "
-"المشروع ولا تُقسّم على المباني دون دليل. يعتمد الإنجاز الفعلي على أحدث نسبة "
-"إنجاز مقبولة من الجدول، مرجّحة بالموازنة الأصلية لهيكل العمل؛ ويكون غير محدد"
-" إذا غابت حالة بند ذي موازنة. الإنجاز المالي هو إجمالي المستخلصات المعتمدة "
-"مقسوماً على قيمة العقد المعدّلة؛ والفوترة هي الإجمالي المُرحّل مقسوماً على "
-"القيمة نفسها. قد تكون القيم سالبة أو تتجاوز 100% بعد التعديلات المضبوطة. "
-"المقبوضات المطابقة هي مبالغ مدفوعات أو كشوف بنك مُرحّلة ومطابقة وتشمل "
-"الضريبة والدفعات المقدمة والإفراج عن المحتجزات؛ ولا تشمل الإشعارات الدائنة "
-"أو الشطب ولا تعني اكتمال التسوية البنكية. يشمل غير المفوتر مسودات الفواتير "
-"والإشعارات الدائنة المُرحّلة التي لم يُؤكّد إلغاء قياسها. يبدأ العمر من "
-"الاعتماد، أو من تاريخ المستخلص للاعتمادات التاريخية دون توقيت مسجل."
+"التاريخية الخاصة بهيكل تجزئة العمل فقط غير موزعة. تبقى توقعات هيكل تجزئة "
+"العمل ضمن ملخص المشروع ولا تُقسّم على المباني دون دليل. يعتمد الإنجاز الفعلي"
+" على أحدث نسبة إنجاز مقبولة من الجدول، مرجّحة بالموازنة الأصلية لهيكل العمل؛"
+" ويكون غير محدد إذا غابت حالة بند ذي موازنة. الإنجاز المالي هو إجمالي "
+"المستخلصات المعتمدة مقسوماً على قيمة العقد المعدّلة؛ والفوترة هي الإجمالي "
+"المُرحّل مقسوماً على القيمة نفسها. قد تكون القيم سالبة أو تتجاوز 100% بعد "
+"التعديلات المضبوطة. المقبوضات المطابقة هي مبالغ مدفوعات أو كشوف بنك مُرحّلة "
+"ومطابقة وتشمل الضريبة والدفعات المقدمة والإفراج عن المحتجزات؛ ولا تشمل "
+"الإشعارات الدائنة أو الشطب ولا تعني اكتمال التسوية البنكية. يشمل غير المفوتر"
+" مسودات الفواتير والإشعارات الدائنة المُرحّلة التي لم يُؤكّد إلغاء قياسها. "
+"يبدأ العمر من الاعتماد، أو من تاريخ المستخلص للاعتمادات التاريخية دون توقيت "
+"مسجل."
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.cash_forecast_presentation_form
@@ -11082,7 +11084,8 @@ msgid ""
 "External project and WBS references must be non-empty and at most 160 "
 "characters."
 msgstr ""
-"يجب ألا تكون مراجع المشروع وهيكل تجزئة العمل الخارجية فارغة وألا تتجاوز 160 حرفاً."
+"يجب ألا تكون مراجع المشروع وهيكل تجزئة العمل الخارجية فارغة وألا تتجاوز 160 "
+"حرفاً."
 
 #. module: jakh_operations
 #. odoo-python
@@ -11326,8 +11329,8 @@ msgstr "سبب الإعادة الأخير"
 msgid ""
 "Latest approved building allocations cannot exceed the original WBS budget."
 msgstr ""
-"لا يمكن أن يتجاوز مجموع أحدث توزيعات المباني المعتمدة موازنة هيكل تجزئة العمل "
-"الأصلية."
+"لا يمكن أن يتجاوز مجموع أحدث توزيعات المباني المعتمدة موازنة هيكل تجزئة "
+"العمل الأصلية."
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_threshold_policy__comparison__lt
@@ -12983,8 +12986,8 @@ msgid ""
 "A dated building allocation cannot exceed the original WBS budget at any "
 "reporting date."
 msgstr ""
-"لا يجوز أن يتجاوز التوزيع المؤرّخ على المباني موازنة هيكل تجزئة العمل الأصلية في "
-"أي تاريخ للتقرير."
+"لا يجوز أن يتجاوز التوزيع المؤرّخ على المباني موازنة هيكل تجزئة العمل "
+"الأصلية في أي تاريخ للتقرير."
 
 #. module: jakh_operations
 #. odoo-python
@@ -27505,6 +27508,7 @@ msgstr "التركيب والحالات الاستثنائية"
 #: model:ir.actions.act_window,name:jakh_operations.action_material_plans
 #: model:ir.actions.act_window,name:jakh_operations.action_material_plans
 #: model:ir.actions.act_window,name:jakh_operations.action_material_plans
+#: model:ir.ui.menu,name:jakh_operations.menu_material_plans
 msgid "Material plans & budget basis"
 msgstr "خطط المواد وأساس الميزانية"
 
@@ -27672,7 +27676,6 @@ msgid ""
 msgstr ""
 "ليس لدى %(project)s بعد ميزانية معدلة موجبة أو إنجاز معتمد للحكم عليه."
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
@@ -27682,7 +27685,6 @@ msgid ""
 msgstr ""
 "ليس لدى %(project)s بعد ميزانية معدلة موجبة، وهو متأخر عن الجدول الزمني "
 "(مؤشر أداء الجدول %(spi)s)."
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -27694,7 +27696,6 @@ msgstr ""
 "ليس لدى %(project)s بعد ميزانية معدلة موجبة؛ والجدول الزمني ضمن المسار (مؤشر"
 " أداء الجدول %(spi)s)."
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
@@ -27703,7 +27704,6 @@ msgid ""
 msgstr ""
 "يتجاوز %(project)s الميزانية بمقدار %(amount)s ومتأخر عن الجدول الزمني (مؤشر"
 " أداء الجدول %(spi)s)."
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -27715,7 +27715,6 @@ msgstr ""
 "يتجاوز %(project)s الميزانية بمقدار %(amount)s؛ والجدول الزمني ضمن المسار "
 "(مؤشر أداء الجدول %(spi)s)."
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
@@ -27726,7 +27725,6 @@ msgstr ""
 "يتجاوز %(project)s الميزانية بمقدار %(amount)s؛ ولا تكفي بيانات الإنجاز "
 "للحكم على الجدول الزمني."
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
@@ -27734,7 +27732,6 @@ msgid ""
 "%(project)s is within its revised budget and on schedule (SPI %(spi)s)."
 msgstr ""
 "%(project)s ضمن ميزانيته المعدلة وفي موعده (مؤشر أداء الجدول %(spi)s)."
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -27744,7 +27741,6 @@ msgid ""
 msgstr ""
 "%(project)s ضمن ميزانيته المعدلة لكنه متأخر عن الجدول الزمني (مؤشر أداء "
 "الجدول %(spi)s)."
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -27756,13 +27752,11 @@ msgstr ""
 "%(project)s ضمن ميزانيته المعدلة؛ ولا تكفي بيانات الإنجاز للحكم على الجدول "
 "الزمني."
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
 msgid "%s overdue"
 msgstr "%s متأخرة"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -27770,13 +27764,11 @@ msgstr "%s متأخرة"
 msgid "%s projects are at risk or over budget"
 msgstr "%s مشاريع معرّضة للخطر أو متجاوزة للميزانية"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_overview.xml:0
 msgid "Adding up your projects…"
 msgstr "جارٍ جمع أرقام مشاريعك…"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -27784,13 +27776,11 @@ msgstr "جارٍ جمع أرقام مشاريعك…"
 msgid "Approvals past their deadline"
 msgstr "اعتمادات تجاوزت موعدها"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "Approvals waiting for me"
 msgstr "اعتمادات بانتظاري"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -27798,13 +27788,11 @@ msgstr "اعتمادات بانتظاري"
 msgid "Approved cash-in forecasts"
 msgstr "توقعات التدفق النقدي الداخل المعتمدة"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Approved changes"
 msgstr "التغييرات المعتمدة"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -27812,13 +27800,11 @@ msgstr "التغييرات المعتمدة"
 msgid "Approved variations"
 msgstr "التغييرات المعتمدة على العقد"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_health.py:0
 msgid "At risk"
 msgstr "معرّض للخطر"
-
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__jakh_attention
@@ -27826,13 +27812,11 @@ msgstr "معرّض للخطر"
 msgid "Attention"
 msgstr "تنبيه"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "BOQ"
 msgstr "جدول الكميات"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -27841,13 +27825,11 @@ msgstr "جدول الكميات"
 msgid "CPI %(value)s: less value earned than cost spent"
 msgstr "مؤشر أداء التكلفة %(value)s: قيمة مكتسبة أقل من التكلفة المصروفة"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_health.py:0
 msgid "CPI 0: costs are posted but no value is earned yet"
 msgstr "مؤشر أداء التكلفة 0: رُحّلت تكاليف ولم تُكتسب أي قيمة بعد"
-
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__jakh_problem_cpi
@@ -27855,20 +27837,17 @@ msgstr "مؤشر أداء التكلفة 0: رُحّلت تكاليف ولم ت�
 msgid "CPI is a problem"
 msgstr "مؤشر أداء التكلفة مشكلة"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "CVR"
 msgstr "تقرير التكلفة والقيمة"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "Cash collected (tax-inclusive receipts)"
 msgstr "النقد المحصّل (مقبوضات شاملة للضريبة)"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -27877,13 +27856,11 @@ msgstr "النقد المحصّل (مقبوضات شاملة للضريبة)"
 msgid "Certified progress is %(points)s points behind physical progress"
 msgstr "يتأخر الإنجاز المعتمد عن الإنجاز الفعلي بمقدار %(points)s نقطة"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "Certified to date"
 msgstr "المستخلص حتى تاريخه"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -27891,13 +27868,11 @@ msgstr "المستخلص حتى تاريخه"
 msgid "Certified to date against each line's contract value."
 msgstr "المستخلص حتى تاريخه مقابل قيمة العقد لكل بند."
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "Choose a project and a problem to explore."
 msgstr "اختر مشروعاً ومشكلة لاستكشافها."
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -27905,19 +27880,16 @@ msgstr "اختر مشروعاً ومشكلة لاستكشافها."
 msgid "Committed cost"
 msgstr "التكلفة الملتزم بها"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Current budget"
 msgstr "الميزانية الحالية"
 
-
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_overview_search
 msgid "Delivery projects"
 msgstr "مشاريع التنفيذ"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -27925,20 +27897,17 @@ msgstr "مشاريع التنفيذ"
 msgid "Demonstration only"
 msgstr "للعرض التجريبي فقط"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Earned value and billing"
 msgstr "القيمة المكتسبة والفوترة"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "Estimate"
 msgstr "دراسة التكاليف"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -27950,7 +27919,6 @@ msgstr ""
 "تحتاج الأرقام إلى صلاحية البيانات المالية ودور تقارير المشاريع واختيار شركة "
 "هذا المشروع."
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_health.py:0
@@ -27958,13 +27926,11 @@ msgstr ""
 msgid "Forecast is %(amount)s above budget"
 msgstr "التكلفة المتوقعة أعلى من الميزانية بمقدار %(amount)s"
 
-
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__jakh_problem_forecast
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__jakh_problem_forecast
 msgid "Forecast is a problem"
 msgstr "التكلفة المتوقعة مشكلة"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -27972,7 +27938,6 @@ msgstr "التكلفة المتوقعة مشكلة"
 #, python-format
 msgid "Forecast loss of %(amount)s"
 msgstr "خسارة متوقعة بمقدار %(amount)s"
-
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_project_project__jakh_overview_hidden
@@ -27983,20 +27948,17 @@ msgstr ""
 "مخفي افتراضياً من نظرة المشاريع: قوالب المشاريع والمشروع الداخلي لكل شركة "
 "والمشاريع المسماة \"DEMO ONLY\"."
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "Invoices"
 msgstr "فواتير العملاء"
 
-
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__jakh_problem_margin
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__jakh_problem_margin
 msgid "Margin is a problem"
 msgstr "الهامش مشكلة"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -28005,7 +27967,6 @@ msgstr "الهامش مشكلة"
 msgid "Measured payment certificates · %s"
 msgstr "مستخلصات الدفع القائمة على القياس · %s"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
@@ -28013,13 +27974,11 @@ msgstr "مستخلصات الدفع القائمة على القياس · %s"
 msgid "My Approvals"
 msgstr "اعتماداتي"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "My open activities on this project"
 msgstr "أنشطتي المفتوحة في هذا المشروع"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -28027,13 +27986,11 @@ msgstr "أنشطتي المفتوحة في هذا المشروع"
 msgid "My overdue activities"
 msgstr "أنشطتي المتأخرة"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "No active contract lines yet."
 msgstr "لا توجد بنود عقد نشطة بعد."
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28041,13 +27998,11 @@ msgstr "لا توجد بنود عقد نشطة بعد."
 msgid "No client"
 msgstr "لا يوجد عميل"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "No posted cost yet."
 msgstr "لا توجد تكلفة مرحّلة بعد."
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28055,13 +28010,11 @@ msgstr "لا توجد تكلفة مرحّلة بعد."
 msgid "No project manager"
 msgstr "لا يوجد مدير مشروع"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Nothing on this project is waiting for you."
 msgstr "لا شيء في هذا المشروع بانتظارك."
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -28069,13 +28022,11 @@ msgstr "لا شيء في هذا المشروع بانتظارك."
 msgid "On track"
 msgstr "ضمن المسار"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_overview.js:0
 msgid "Open quality and HSE actions"
 msgstr "إجراءات الجودة والصحة والسلامة والبيئة المفتوحة"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -28083,13 +28034,11 @@ msgstr "إجراءات الجودة والصحة والسلامة والبيئة
 msgid "Open tenders"
 msgstr "المناقصات المفتوحة"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_overview.js:0
 msgid "Physical"
 msgstr "الفعلي"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -28098,13 +28047,11 @@ msgstr "الفعلي"
 msgid "Posted cost is %(amount)s above the forecast final cost"
 msgstr "التكلفة المرحّلة أعلى من التكلفة النهائية المتوقعة بمقدار %(amount)s"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Progress billing by BOQ line"
 msgstr "الفوترة المرحلية حسب بند جدول الكميات"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28113,19 +28060,16 @@ msgstr "الفوترة المرحلية حسب بند جدول الكميات"
 msgid "Project costs by cost type"
 msgstr "تكاليف المشروع حسب نوع التكلفة"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_overview.xml:0
 msgid "Project manager:"
 msgstr "مدير المشروع:"
 
-
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_overview_card
 msgid "Project overview card"
 msgstr "بطاقة نظرة المشروع"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -28134,13 +28078,11 @@ msgstr "بطاقة نظرة المشروع"
 msgid "Projects at risk"
 msgstr "المشاريع المعرّضة للخطر"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/role_centre_outlook.py:0
 msgid "Projects at risk or over budget"
 msgstr "مشاريع معرّضة للخطر أو متجاوزة للميزانية"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28148,20 +28090,17 @@ msgstr "مشاريع معرّضة للخطر أو متجاوزة للميزان�
 msgid "Projects summary"
 msgstr "ملخص المشاريع"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Quick links"
 msgstr "روابط سريعة"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "Remaining to bill"
 msgstr "المتبقي للفوترة"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -28170,13 +28109,11 @@ msgstr "المتبقي للفوترة"
 msgid "SPI %(value)s: behind the planned schedule"
 msgstr "مؤشر أداء الجدول الزمني %(value)s: متأخر عن الجدول المخطط"
 
-
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_control_report_line__jakh_problem_spi
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_portfolio_summary__jakh_problem_spi
 msgid "SPI is a problem"
 msgstr "مؤشر أداء الجدول الزمني مشكلة"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28188,13 +28125,11 @@ msgstr ""
 "نسب من قيمة العقد المعدّلة. يُرجّح الإنجاز الفعلي بالموازنة الأصلية لبنود "
 "هيكل العمل؛ ويحتسب النقد المحصّل المقبوضات المطابقة الشاملة للضريبة."
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
 msgid "Show all %s lines"
 msgstr "عرض البنود كلها (%s)"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28202,25 +28137,21 @@ msgstr "عرض البنود كلها (%s)"
 msgid "Show the top lines"
 msgstr "عرض أهم البنود"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_overview.js:0
 msgid "Template"
 msgstr "القالب"
 
-
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_overview_hidden
 msgid "Template, internal or demonstration only"
 msgstr "قالب أو داخلي أو للعرض التجريبي فقط"
 
-
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_overview_search
 msgid "Templates, internal and demonstration-only"
 msgstr "القوالب والمشاريع الداخلية والتجريبية فقط"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28228,13 +28159,11 @@ msgstr "القوالب والمشاريع الداخلية والتجريبية 
 msgid "The cost analysis is not available for your access."
 msgstr "تحليل التكلفة غير متاح ضمن صلاحياتك."
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "The project search could not be read."
 msgstr "تعذّرت قراءة بحث المشاريع."
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28242,20 +28171,17 @@ msgstr "تعذّرت قراءة بحث المشاريع."
 msgid "The project totals could not be loaded."
 msgstr "تعذّر تحميل إجماليات المشاريع."
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Total posted cost"
 msgstr "إجمالي التكلفة المرحّلة"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Total project costs"
 msgstr "إجمالي تكاليف المشروع"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28267,13 +28193,11 @@ msgstr ""
 "تحتاج الإجماليات والأرقام الحمراء إلى صلاحية البيانات المالية ودور تقارير "
 "المشاريع."
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_overview.xml:0
 msgid "Totals cover the first 500 projects of this search."
 msgstr "تشمل الإجماليات أول 500 مشروع في هذا البحث."
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -28281,13 +28205,11 @@ msgstr "تشمل الإجماليات أول 500 مشروع في هذا البح
 msgid "WBS lines over budget"
 msgstr "بنود هيكل تجزئة العمل المتجاوزة للميزانية"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "WBS lines with CPI below 1"
 msgstr "بنود هيكل تجزئة العمل بمؤشر أداء تكلفة أقل من 1"
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -28295,19 +28217,16 @@ msgstr "بنود هيكل تجزئة العمل بمؤشر أداء تكلفة �
 msgid "WBS lines with SPI below 1"
 msgstr "بنود هيكل تجزئة العمل بمؤشر أداء جدول زمني أقل من 1"
 
-
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
 msgid "WBS lines with posted cost above forecast"
 msgstr "بنود هيكل تجزئة العمل بتكلفة مرحّلة أعلى من المتوقعة"
 
-
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_project_project__jakh_overview_card
 msgid "What the Projects overview card shows, read with your own access."
 msgstr "ما تعرضه بطاقة نظرة المشاريع، مقروءاً بصلاحياتك أنت."
-
 
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_project_portfolio_summary__jakh_attention
@@ -28318,19 +28237,16 @@ msgstr ""
 "سبب ظهور رقم في هذا الصف بالأحمر: قواعد مشكلات المشاريع المشتركة، على "
 "الأرقام المحدّثة."
 
-
 #. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_project_control_report_line__jakh_attention
 msgid "Why a number in this row is red: the shared project problem rules."
 msgstr "سبب ظهور رقم في هذا الصف بالأحمر: قواعد مشكلات المشاريع المشتركة."
-
 
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "Work in progress by WBS"
 msgstr "الأعمال تحت التنفيذ حسب هيكل تجزئة العمل"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28339,13 +28255,11 @@ msgid ""
 "Written from this project's approved and posted figures by fixed rules."
 msgstr "مكتوب من أرقام هذا المشروع المعتمدة والمرحّلة وفق قواعد ثابتة."
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_overview.xml:0
 msgid "open quality and HSE actions"
 msgstr "إجراءات جودة وصحة وسلامة وبيئة مفتوحة"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28353,13 +28267,11 @@ msgstr "إجراءات جودة وصحة وسلامة وبيئة مفتوحة"
 msgid "projects ·"
 msgstr "مشاريع ·"
 
-
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
 msgid "· Review the cost basis and contract changes below."
 msgstr "· راجع أساس التكلفة وتغييرات العقد أدناه."
-
 
 #. module: jakh_operations
 #. odoo-python
@@ -28368,7 +28280,6 @@ msgstr "· راجع أساس التكلفة وتغييرات العقد أدنا
 #: code:addons/jakh_operations/static/src/project_overview.js:0
 msgid "Billed to client"
 msgstr "المفوتر للعميل"
-
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28390,7 +28301,9 @@ msgstr "لوحة المعلومات"
 
 #. module: jakh_operations
 #: model:jakh.report.catalogue,purpose:jakh_operations.report_d7
-msgid "What is bought, from whom, for which project; what is open, late or above budget"
+msgid ""
+"What is bought, from whom, for which project; what is open, late or above "
+"budget"
 msgstr "ما يُشترى ومِن مَن ولأي مشروع، وما هو مفتوح أو متأخر أو فوق الميزانية"
 
 #. module: jakh_operations
@@ -28449,14 +28362,24 @@ msgstr "مشاريع التزاماتها فوق الميزانية"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/procurement_dashboard.py:0
-msgid "%(amount)s ordered in the last 12 months · Suppliers: %(suppliers)s · Open orders: %(open)s · Late deliveries: %(late)s · Projects committed above budget: %(over)s"
-msgstr "قيمة الطلبات خلال آخر 12 شهراً: %(amount)s · الموردون: %(suppliers)s · أوامر مفتوحة: %(open)s · توريدات متأخرة: %(late)s · مشاريع التزاماتها فوق الميزانية: %(over)s"
+msgid ""
+"%(amount)s ordered in the last 12 months · Suppliers: %(suppliers)s · Open "
+"orders: %(open)s · Late deliveries: %(late)s · Projects committed above "
+"budget: %(over)s"
+msgstr ""
+"قيمة الطلبات خلال آخر 12 شهراً: %(amount)s · الموردون: %(suppliers)s · أوامر"
+" مفتوحة: %(open)s · توريدات متأخرة: %(late)s · مشاريع التزاماتها فوق "
+"الميزانية: %(over)s"
 
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/procurement_dashboard.py:0
-msgid "What you buy, from whom and for which project; what is still open, late or above budget."
-msgstr "ما تشتريه ومِن مَن ولأي مشروع، وما لا يزال مفتوحاً أو متأخراً أو فوق الميزانية."
+msgid ""
+"What you buy, from whom and for which project; what is still open, late or "
+"above budget."
+msgstr ""
+"ما تشتريه ومِن مَن ولأي مشروع، وما لا يزال مفتوحاً أو متأخراً أو فوق "
+"الميزانية."
 
 #. module: jakh_operations
 #. odoo-python
@@ -28515,7 +28438,8 @@ msgstr "الميزانية (%s)"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/procurement_dashboard.py:0
-msgid "Purchase figures appear here once your first purchase order is confirmed."
+msgid ""
+"Purchase figures appear here once your first purchase order is confirmed."
 msgstr "تظهر أرقام المشتريات هنا بعد تأكيد أول أمر شراء."
 
 #. module: jakh_operations
@@ -28527,9 +28451,14 @@ msgstr "الموردون: قيمة الطلبات وما لا يزال مفتو�
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/procurement_dashboard.py:0
-msgid "Purchase orders, receipts and requisitions you can open in the selected company. Late: the planned date has passed and not everything is received. On time: received by the planned date (target %s%%)."
-msgstr "أوامر الشراء والاستلامات وطلبات الشراء التي يمكنك فتحها في الشركة المحددة. متأخر: مضى التاريخ المخطط ولم يُستلم كل شيء. في الموعد: استُلم بحلول التاريخ المخطط (الهدف %s%%)."
-
+msgid ""
+"Purchase orders, receipts and requisitions you can open in the selected "
+"company. Late: the planned date has passed and not everything is received. "
+"On time: received by the planned date (target %s%%)."
+msgstr ""
+"أوامر الشراء والاستلامات وطلبات الشراء التي يمكنك فتحها في الشركة المحددة. "
+"متأخر: مضى التاريخ المخطط ولم يُستلم كل شيء. في الموعد: استُلم بحلول التاريخ"
+" المخطط (الهدف %s%%)."
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_budget_revision__cost_type
@@ -28559,7 +28488,8 @@ msgid ""
 "amendments and finance terms."
 msgstr ""
 "اتفاقية المقاولة من الباطن هي أمر الشراء المُصدر لمقاول من الباطن بناءً على "
-"طلب شراء معتمد للمشروع. افتحها لعرض إدخالات الخدمة والتعديلات والشروط المالية."
+"طلب شراء معتمد للمشروع. افتحها لعرض إدخالات الخدمة والتعديلات والشروط "
+"المالية."
 
 #. module: jakh_operations
 #: model:jakh.report.catalogue,audience:jakh_operations.report_d2
@@ -28580,3 +28510,53 @@ msgstr "مدير الإنشاءات، الفريق التجاري، المدير
 #: model:jakh.report.catalogue,audience:jakh_operations.report_d6
 msgid "Director, Quality & HSE team"
 msgstr "مدير الإنشاءات، فريق الجودة والصحة والسلامة والبيئة"
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.mir_form
+msgid ""
+"Select the delivered receipt lot or serial before saving. Submit the "
+"inspection, record the authorised response and release the accepted receipt "
+"from its material plan."
+msgstr ""
+"اختر دفعة الاستلام أو رقمها التسلسلي قبل الحفظ. قدّم طلب الفحص وسجّل الرد "
+"المعتمد، ثم أفرج عن الاستلام المقبول من خطة المواد."
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_mir
+#: model:ir.ui.menu,name:jakh_operations.menu_mir
+msgid "Material Inspection Requests (MIR)"
+msgstr "طلبات فحص المواد (MIR)"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_mir
+msgid ""
+"Create an inspection linked to a delivered receipt lot or serial. Existing "
+"consultant decisions, verification and history remain on the inspection."
+msgstr ""
+"أنشئ طلب فحص مرتبطاً بدفعة استلام أو رقم تسلسلي. تبقى قرارات الاستشاري "
+"والتحقق والسجل محفوظة في طلب الفحص."
+
+#. module: jakh_operations
+#: model_terms:ir.ui.view,arch_db:jakh_operations.wir_form
+msgid "Submit the work inspection and record the authorised response."
+msgstr "قدّم طلب فحص الأعمال وسجّل الرد المعتمد."
+
+#. module: jakh_operations
+#: model:ir.actions.act_window,name:jakh_operations.action_wir
+#: model:ir.ui.menu,name:jakh_operations.menu_wir
+msgid "Work Inspection Requests (WIR)"
+msgstr "طلبات فحص الأعمال (WIR)"
+
+#. module: jakh_operations
+#: model_terms:ir.actions.act_window,help:jakh_operations.action_wir
+msgid ""
+"Create an inspection linked to installed work. Existing consultant "
+"decisions, verification and history remain on the inspection."
+msgstr ""
+"أنشئ طلب فحص مرتبطاً بالأعمال المركّبة. تبقى قرارات الاستشاري والتحقق والسجل"
+" محفوظة في طلب الفحص."
+
+#. module: jakh_operations
+#: model:ir.ui.menu,name:jakh_operations.menu_material_installations
+msgid "Installation records & exceptions"
+msgstr "سجلات التركيب والاستثناءات"

@@ -53,8 +53,10 @@ class Inspection(models.Model):
             party = row.portal_inspection_party_id
             if (row.kind != 'inspection' or row.state not in ('in_progress', 'resolved') or row.portal_inspection_requested_at
                     or party.role != 'engineer' or party.state != 'active' or party.project_id != row.project_id
-                    or bool(row.material_receipt_line_id) == bool(row.material_installation_id)):
-                raise UserError(_('Request an active inspection for exactly one receipt or installation from this project\'s appointed Engineer.'))
+                    or sum(map(bool, (row.material_receipt_line_id, row.material_installation_id, row.work_request))) != 1):
+                raise UserError(_('Request an inspection for one receipt, installation or general work activity from this project\'s appointed Engineer.'))
+            if row.work_request and row.inspection_checkpoint_ids.filtered(lambda check: check.result == 'pending'):
+                raise UserError(_('Complete all checklist results before requesting a consultant inspection.'))
             if row.material_installation_id and (row.material_installation_id.project_id != row.project_id
                     or row.material_installation_id.plan_id.wbs_id != row.wbs_id or row.material_installation_id.location_id != row.location_id):
                 raise UserError(_('Match the installation project, WBS and location.'))
@@ -98,6 +100,8 @@ class Inspection(models.Model):
         response = self.portal_inspection_response_id
         if self.state != 'resolved' or not response or response.decision == 'conditional':
             raise UserError(_('Resolve the inspection and obtain final acceptance or rejection. Conditional approval requires corrective work and resubmission.'))
+        if self.work_request:
+            return self.action_close()
         self.write({'material_result': 'accepted' if response.decision == 'approved' else 'rejected',
                     'consultant_reference': 'Portal response %s' % response.id})
         # Native independent quality closure and evidence gates remain authoritative.
@@ -108,12 +112,17 @@ class Inspection(models.Model):
         self.ensure_one()
         self.check_access('write')
         lock_records(self)
-        if not self.portal_inspection_response_id or self.portal_inspection_response_id.decision not in ('conditional', 'rejected'):
+        decision = self.portal_inspection_response_id.decision
+        blocked_hold_point = self.work_request and decision == 'approved' and self._uncleared_hold_points()
+        if decision not in ('conditional', 'rejected') and not blocked_hold_point:
             raise UserError(_('Resubmit after a conditional approval or rejection.'))
         if self.search_count([('portal_inspection_previous_id', '=', self.id)]):
             raise UserError(_('A resubmission already exists.'))
         follow = self.copy({'name': self.name + ' / resubmission', 'material_result': False, 'consultant_reference': False,
-                            'portal_inspection_file_ids': [Command.clear()], 'resolution': False})
+                            'portal_inspection_file_ids': [Command.clear()], 'resolution': False,
+                            'inspection_checkpoint_ids': [
+                                Command.create({'criterion': check.criterion, 'hold_point': check.hold_point})
+                                for check in self.inspection_checkpoint_ids]})
         super(Inspection, follow).write({'portal_inspection_previous_id': self.id})
         return form_action(follow)
 
@@ -121,9 +130,18 @@ class Inspection(models.Model):
         for row in self.filtered('portal_inspection_requested_at'):
             response = row.portal_inspection_response_id
             result = {'approved': 'accepted', 'rejected': 'rejected'}.get(response.decision)
+            if row.work_request:
+                if not result:
+                    raise UserError(_('Obtain a final consultant decision before closing the work inspection.'))
+                if result == 'accepted' and row._uncleared_hold_points():
+                    raise UserError(_('A work inspection with an uncleared hold point must be corrected and resubmitted.'))
+                continue
             if not result or row.material_result != result or row.consultant_reference != 'Portal response %s' % response.id:
                 raise UserError(_('Apply the final consultant decision before closing this inspection.'))
         return super().action_close()
+
+    def _uncleared_hold_points(self):
+        return self.inspection_checkpoint_ids.filtered(lambda check: check.hold_point and check.result != 'pass')
 
 
 class Submittal(models.Model):

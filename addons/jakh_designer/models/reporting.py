@@ -620,11 +620,11 @@ class JakhDesignerReport(models.Model):
     @api.model
     def print_report(self, report_id, pdf=False):
         row = self._get_definition(report_id)
-        if pdf and self.env['ir.config_parameter'].sudo().get_str('jakh_designer.pdf_accepted') != 'true':
-            raise UserError(self.env._('PDF export requires acceptance of this runtime. HTML print and CSV are available.'))
-        action = self.env.ref('jakh_designer.action_designer_report').report_action(row, config=False)
-        action['report_type'] = 'qweb-pdf' if pdf else 'qweb-html'
-        return action
+        if pdf:
+            if self.env['ir.config_parameter'].sudo().get_str('jakh_designer.pdf_accepted') != 'true':
+                raise UserError(self.env._('PDF export requires acceptance of this runtime. HTML print and CSV are available.'))
+            return {'type': 'ir.actions.act_url', 'target': 'download', 'url': f'/jakh/designer/pdf/{row.id}'}
+        return self.env.ref('jakh_designer.action_designer_report').report_action(row, config=False)
 
     # ------------------------------------------------------------------ shared reports
 
@@ -669,6 +669,19 @@ class JakhReportCatalogueShared(models.Model):
 
 class JakhDesignerReportPdfGate(models.Model):
     _inherit = 'ir.actions.report'
+
+    @api.model
+    def _jakh_governed_reports(self):
+        return super()._jakh_governed_reports() | {'jakh_designer.report_document'}
+
+    def _jakh_check_pdf_source_access(self, report, source_ids):
+        if report.report_name == 'jakh_designer.report_document':
+            # Shared reports authorize their definition by designation. Data
+            # still comes from the caller's own access in get_report_data().
+            for report_id in source_ids:
+                self.env['jakh.designer.report']._get_definition(report_id)
+            return
+        return super()._jakh_check_pdf_source_access(report, source_ids)
 
     def _render_qweb_pdf(self, report_ref, res_ids=None, data=None):
         report = self._get_report(report_ref)

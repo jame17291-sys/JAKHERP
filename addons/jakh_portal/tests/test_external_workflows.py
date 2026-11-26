@@ -3,9 +3,11 @@ from datetime import timedelta
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
+from odoo.tools.safe_eval import safe_eval
 from ..models.external_scope import invoice_ids
 from ..models.supplier import payment_label
 from .common import PortalCase, PDF
+from .construction_pdf import assert_construction_pdf
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -164,6 +166,18 @@ class TestExternalWorkflows(PortalCase):
         self.assertEqual(self.url_open('/my/jakh/remittance/%s' % advice.id).status_code, 404)
 
     def test_conditional_submittal_needs_comments_and_recorded_action(self):
+        menu = self.env.ref('jakh_portal.menu_mar').with_user(self.controller)
+        action = menu.action.sudo()
+        self.assertEqual(menu.parent_id, self.env.ref('jakh_portal.menu_submittals'))
+        self.assertIn(menu.id, self.env['ir.ui.menu'].with_user(self.controller)._visible_menu_ids())
+        self.assertEqual(action.res_model, self.submittal._name)
+        submittal = self.submittal.with_user(self.controller)
+        self.assertEqual(submittal.search([('id', '=', submittal.id), *safe_eval(action.domain)]), submittal)
+        form_id = next(view_id for view_id, view_type in action.views if view_type == 'form')
+        form = submittal.get_view(view_id=form_id, view_type='form')['arch']
+        self.assertIn('name="document_revision_id"', form)
+        self.assertIn('name="action_acknowledge_conditions"', form)
+        self.assertIn('name="action_apply_code"', form)
         self.login(self.engineer_user)
         self.post('/my/jakh/submittals/%s/review' % self.submittal.id, {'code': 'B', 'comment': ''})
         self.assertEqual(self.submittal.state, 'submitted')
@@ -175,6 +189,15 @@ class TestExternalWorkflows(PortalCase):
         self.submittal.with_user(self.controller).action_apply_code()
         self.assertEqual(self.revision.state, 'approved')
         self.assertEqual(self.submittal.conditions_acknowledged_by, self.controller)
+
+    def test_mar_pdf_uses_controlled_revision_and_recorded_decision(self):
+        self.login(self.engineer_user)
+        self.post('/my/jakh/submittals/%s/review' % self.submittal.id, {'code': 'A', 'comment': 'Accepted as submitted.'})
+        self.submittal.with_user(self.controller).action_apply_code()
+        with self.assertRaises(UserError):
+            self.submittal.mar_item_ids.with_user(self.controller).write({'description': 'Changed after issue'})
+        assert_construction_pdf(self, self.submittal, 'mar', self.controller, 'Material Approval Request',
+                                'طلب اعتماد مواد', 'Acoustic chiller')
 
     def test_arabic_supplier_workspace_with_real_portal_signin(self):
         self.supplier_user.lang = 'ar_001'

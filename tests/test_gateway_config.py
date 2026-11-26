@@ -29,6 +29,17 @@ def atlas():
 
 
 class GatewayConfig(unittest.TestCase):
+    def test_fingerprinted_asset_cookie_rule_only_applies_to_demo(self):
+        demo = gateway.server_block(DEMO_RECORD)
+        self.assertIn(gateway.DEMO_IMMUTABLE_BUNDLES, demo)
+        self.assertNotIn('proxy_hide_header Set-Cookie;', gateway.server_block(atlas()))
+        pattern = re.search(r'location ~ "([^"]+)"', gateway.DEMO_IMMUTABLE_BUNDLES)[1]
+        self.assertRegex('/web/assets/a49093e/web.assets_web.min.js', pattern)
+        self.assertRegex('/web/assets/aee9957/web.assets_web.rtl.min.css', pattern)
+        for path in ('/web/login', '/web/assets/debug/web.assets_web.js',
+                     '/web/assets/0/web.assets_web.min.js', '/web/content/a49093e/report.pdf'):
+            self.assertNotRegex(path, pattern)
+
     def test_the_committed_gateway_configuration_is_current_for_its_host(self):
         self.assertEqual(gateway.render(COMMITTED, gateway.host_records('demo')), COMMITTED)
         result = subprocess.run([sys.executable, '-B', str(ROOT / 'deploy/release/gateway_config.py'), '--host-of', 'demo', '--check'],

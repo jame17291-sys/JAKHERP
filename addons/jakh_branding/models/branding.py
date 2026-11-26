@@ -30,6 +30,7 @@ class Http(models.AbstractModel):
         result['support_url'] = '/jakh/help'
         result['product_name'] = 'JAKH ERP'
         result['product_version'] = '2.0'
+        result['jakh_language_codes'] = [code for code, _name in self.env['res.lang'].get_installed()]
         # View as: the banner while switched, and the menu for administrators
         # on demonstration databases. Never exposes the origin account.
         viewing = request.session.get('jakh_view_as') if request else None

@@ -18,6 +18,7 @@
     <field name="model">hr.version</field>
     <field name="report_type">qweb-pdf</field>
     <field name="report_name">jakh_resources.employment_contract_document</field>
+    <field name="print_report_name">'JAKH-employment-contract-%s-%s-%s' % (object.employee_id.name or object.name or 'template', object.date_version, (object.env.lang or 'en')[:2])</field>
     <field name="paperformat_id" ref="paperformat_employment_contract"/>
     <field name="group_ids" eval="[(4, ref('hr.group_hr_manager'))]"/>
   </record>

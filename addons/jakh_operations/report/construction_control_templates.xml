@@ -3,6 +3,7 @@
   <record id="report_construction_control" model="ir.actions.report">
     <field name="name">BOQ &amp; building cost report</field><field name="model">jakh.construction.report</field><field name="report_type">qweb-pdf</field>
     <field name="report_name">jakh_operations.construction_control_document</field>
+    <field name="print_report_name">'JAKH-%s-%s-%s' % ('BOQ-building-cost' if object.report_type == 'cost' else 'unbilled-certificates', object.project_id.id, object.as_of_date)</field>
     <field name="paperformat_id" ref="paperformat_construction_control"/><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/>
   </record>
   <template id="construction_control_document">
@@ -39,7 +40,7 @@
       </div>
     </t></t></t>
   </template>
-  <record id="report_project_cash_forecast" model="ir.actions.report"><field name="name">Project cash flow</field><field name="model">jakh.project.cashflow.report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_operations.project_cash_forecast_document</field><field name="paperformat_id" ref="paperformat_construction_control"/><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
+  <record id="report_project_cash_forecast" model="ir.actions.report"><field name="name">Project cash flow</field><field name="model">jakh.project.cashflow.report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_operations.project_cash_forecast_document</field><field name="print_report_name">'JAKH-project-cash-flow-%s-%s-%s' % (object.project_id.id, object.date_from, object.date_to)</field><field name="paperformat_id" ref="paperformat_construction_control"/><field name="group_ids" eval="[(4,ref('jakh_core.group_financial'))]"/></record>
   <template id="project_cash_forecast_document"><t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout"><t t-set="p" t-value="payloads[o.id]"/>
     <div class="page" t-att-dir="'rtl' if (o.env.context.get('lang') or o.env.user.lang or '').startswith('ar') else 'ltr'" style="text-align:start;font-size:11px;">
       <h2>Project cash flow</h2><p><span t-field="o.project_id"/> · <span t-field="o.company_id"/> · <span t-field="o.currency_id"/></p>
@@ -52,7 +53,7 @@
       <p><strong>Closing forecast cash: </strong><span t-out="p['closing_cash']" t-options="{'widget':'monetary','display_currency':o.currency_id}"/></p>
     </div>
   </t></t></t></template>
-  <record id="report_financial_control" model="ir.actions.report"><field name="name">Financial statements</field><field name="model">jakh.financial.report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_operations.financial_control_document</field><field name="paperformat_id" ref="paperformat_construction_control"/><field name="group_ids" eval="[(4,ref('jakh_core.group_finance')),(4,ref('jakh_core.group_manager'))]"/></record>
+  <record id="report_financial_control" model="ir.actions.report"><field name="name">Financial statements</field><field name="model">jakh.financial.report</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_operations.financial_control_document</field><field name="print_report_name">'JAKH-%s-%s-%s' % (object.report_type.replace('_', '-'), object.company_id.id, object.date_to)</field><field name="paperformat_id" ref="paperformat_construction_control"/><field name="group_ids" eval="[(4,ref('jakh_core.group_finance')),(4,ref('jakh_core.group_manager'))]"/></record>
   <template id="financial_control_document"><t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
     <div class="page" t-att-dir="'rtl' if (o.env.context.get('lang') or o.env.user.lang or '').startswith('ar') else 'ltr'" style="text-align:start;font-size:10px;">
       <h2>Financial statements</h2><h3 t-field="o.name"/><p><span t-field="o.company_id"/> · <span t-field="o.currency_id"/> · <t t-if="o.date_from and o.report_type not in ('balance_sheet','receivable_aging','payable_aging')"><span t-field="o.date_from"/> — </t><span t-field="o.date_to"/></p>

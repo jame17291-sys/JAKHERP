@@ -1,5 +1,7 @@
 # JAKH: start here on any laptop or with any AI
 
+**26 November 2026.** The [new-computer continuity guide](handover/continuity-2026-11-26/README.md) records the current live demo, backup handoff, and repeatable Chrome checks.
+
 **23 November — company WPS candidate, production pending.**
 Application source `1224e16f`, resources `20.0.1.35.0`; local branch
 `work/r47-wps-company-20261123`. Both synthetic encrypted-code installations

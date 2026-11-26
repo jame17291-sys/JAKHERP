@@ -240,6 +240,13 @@ def browser_loader_source(content):
 
 def reviewed_overlays(package):
     """Small explicit contracts that cannot be inferred from dotted names."""
+    menu_service = package / 'addons/web/static/src/webclient/menus/menu_service.js'
+    menu_service.write_text(replace_exact(
+        menu_service.read_text(),
+        'const key = JSON.stringify({ debug: debugMode.isActive() });',
+        'const key = JSON.stringify({ debug: debugMode.isActive(), lang: session.user_context?.lang });',
+        1, 'web client menu cache must follow the signed-in language',
+    ))
     routing = package / 'http/routing_map.py'
     routing.write_text(replace_exact(
         routing.read_text(), "path[:2] == ['odoo', 'addons']",
