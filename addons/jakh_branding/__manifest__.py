@@ -73,6 +73,8 @@
             'jakh_branding/static/src/filter_builder.scss',
             'jakh_branding/static/src/area_crumb.js',
             'jakh_branding/static/src/area_crumb.xml',
+            'jakh_branding/static/src/register_fit.js',
+            'jakh_branding/static/src/register_fit.scss',
         ],
         # The back office, guest meeting pages, attendance kiosk and API doc include the core; the portal
         # and sign-in bundle lists the core files itself (below): no vendor name in any translated text (R40).

@@ -348,7 +348,7 @@ msgstr "يجب أن يكون رمز المستند فريداً داخل الم�
 #. odoo-python
 #: code:addons/jakh_assurance/models/documents.py:0
 msgid "Document, legal entity and WBS must belong to the same project."
-msgstr "يجب أن يتبع المستند والكيان القانوني وهيكل تقسيم العمل المشروع نفسه."
+msgstr "يجب أن يتبع المستند والكيان القانوني وهيكل تجزئة العمل المشروع نفسه."
 
 #. module: jakh_assurance
 #. odoo-python
@@ -983,7 +983,7 @@ msgstr "تحقق وإغلاق"
 #. odoo-python
 #: code:addons/jakh_assurance/models/assurance.py:0
 msgid "WBS must belong to the selected project."
-msgstr "يجب أن يتبع هيكل تقسيم العمل المشروع المحدد."
+msgstr "يجب أن يتبع هيكل تجزئة العمل المشروع المحدد."
 
 #. module: jakh_assurance
 #. odoo-python
@@ -1306,4 +1306,4 @@ msgstr "الجودة والصحة والسلامة، مدير الإنشاءات
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__wbs_id
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document__wbs_id
 msgid "WBS"
-msgstr "هيكل تقسيم العمل"
+msgstr "هيكل تجزئة العمل"

@@ -160,7 +160,7 @@ SHEETS = {
         'editable': [('request_id.state', '=', 'draft')],
     },
     'jakh.wbs.budget.line': {
-        'title': ('WBS budget lines', 'بنود موازنة هيكل العمل'),
+        'title': ('WBS budget lines', 'بنود موازنة هيكل تجزئة العمل'),
         'parent': 'wbs_id',
         'columns': (
             ('wbs_id', {'match': ('code',), 'key': True, 'label': ('WBS code', 'رمز هيكل تجزئة العمل')}),

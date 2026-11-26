@@ -4535,13 +4535,13 @@ msgstr "احتفظ بسجل ردود المورد."
 #. odoo-python
 #: code:addons/jakh_portal/models/inspections.py:0
 msgid "Match a completed receipt of this project and WBS."
-msgstr "اختر استلاماً مكتملاً لهذا المشروع وبند هيكل العمل."
+msgstr "اختر استلاماً مكتملاً لهذا المشروع وبند هيكل تجزئة العمل."
 
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/inspections.py:0
 msgid "Match the installation project, WBS and location."
-msgstr "يجب مطابقة مشروع التركيب وبند هيكل العمل والموقع."
+msgstr "يجب مطابقة مشروع التركيب وبند هيكل تجزئة العمل والموقع."
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__member_id

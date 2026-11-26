@@ -254,7 +254,7 @@ msgid ""
 " remain draft."
 msgstr ""
 "تم تسليم الدراسة المعتمدة إلى مسودة عرض السعر %s والمشروع %s. تبقى ميزانيات "
-"هيكل تقسيم العمل في حالة مسودة."
+"هيكل تجزئة العمل في حالة مسودة."
 
 #. module: jakh_estimate
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_boq_import_batch__message_attachment_count
@@ -1292,7 +1292,7 @@ msgstr "مدير المشروع"
 #. module: jakh_estimate
 #: model:ir.model,name:jakh_estimate.model_jakh_wbs
 msgid "Project Work Breakdown Structure"
-msgstr "هيكل تقسيم أعمال المشروع"
+msgstr "هيكل تجزئة العمل للمشروع"
 
 #. module: jakh_estimate
 #: model:ir.model.constraint,message:jakh_estimate.constraint_jakh_estimate_line_nonnegative_quantity
@@ -1635,14 +1635,14 @@ msgstr "عنوان العطاء أو نطاق العمل"
 #: code:addons/jakh_estimate/models/estimate.py:0
 msgid "The WBS quotation line and source BOQ line must match."
 msgstr ""
-"يجب أن يتطابق بند عرض السعر في هيكل تقسيم العمل مع البند الأصلي لجدول "
+"يجب أن يتطابق بند عرض السعر في هيكل تجزئة العمل مع البند الأصلي لجدول "
 "الكميات."
 
 #. module: jakh_estimate
 #. odoo-python
 #: code:addons/jakh_estimate/models/estimate.py:0
 msgid "The WBS source handover references cannot be reassigned."
-msgstr "لا يمكن إعادة تعيين مراجع التسليم الأصلية لهيكل تقسيم العمل."
+msgstr "لا يمكن إعادة تعيين مراجع التسليم الأصلية لهيكل تجزئة العمل."
 
 #. module: jakh_estimate
 #. odoo-python

@@ -1374,7 +1374,7 @@ msgstr "عرض محفوظات التنفيذ"
 #. odoo-python
 #: code:addons/jakh_designer/models/designer.py:0
 msgid "WBS and budgets"
-msgstr "هيكل العمل والموازنات"
+msgstr "هيكل تجزئة العمل والموازنات"
 
 #. module: jakh_designer
 #. odoo-javascript

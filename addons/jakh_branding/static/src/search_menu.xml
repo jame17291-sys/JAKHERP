@@ -159,7 +159,7 @@
                             </div>
                         </header>
                         <DropdownItem class="'o_menu_item o_add_favorite jakh_sm_save'" onSelected.bind="this.jakhOpenSaveDialog">
-                            <i class="oi" data-icon="bookmark_add" aria-hidden="true"/> <span>Save current view…</span>
+                            <i class="oi" data-icon="bookmark" aria-hidden="true"/> <span>Save current view…</span>
                         </DropdownItem>
                         <t t-set="saved" t-value="this.jakhSavedViews"/>
                         <div t-if="saved.mine.length" class="jakh_sm_group">

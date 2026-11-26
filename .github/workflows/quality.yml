@@ -63,6 +63,7 @@ jobs:
           node tests/test_page_language_frontend.mjs
           node tests/test_date_locale_frontend.mjs
           node tests/test_search_panel_frontend.mjs
+          node tests/test_register_fit_frontend.mjs
       - name: Record scope
         run: echo 'Source checks only. Native database/RTL, container build, data migration, hosting and production acceptance remain separate.'
 
