@@ -14,6 +14,12 @@ cd JAKHERP
 - Website and gateway source are in `website/` and `gateway/`. The public website's repository and release process stay separate from the private ERP repository. See the [website release instructions](../../website/README.md).
 - [R47 confidential runtime proof](evidence/JAKH-R47-final-hardware-verification.md), [protection evidence](evidence/JAKH-R47-protection-evidence.md), and [sustained HTTPS evidence](evidence/JAKH-R47-sustained-HTTPS-verification.md) concern separate synthetic test environments. They are not the live demo release receipt or a final Google Cloud billing statement.
 
+## Development history and sales assets
+
+The R45–R47 design and source histories are preserved on private `work/` branches. The laptop-only [R45 Arabic search and register layout edits](https://github.com/jame17291-sys/JAKHERP/tree/handover/laptop-work/r45-search-arabic-layout-20261126) have a separate branch. These drafts are for source recovery and review.
+
+The private [handover asset release](https://github.com/jame17291-sys/JAKHERP/releases/tag/handover-assets-2026-11-26) contains the English and Arabic capabilities decks and PDF copies. The separate [JAKH CRM repository](https://github.com/jame17291-sys/JAKHCRM) already contains the inspected CRM history. Operate and restore its data separately. The two remaining protection and hardware audit worktree drafts require separate secret review before publication. Unreviewed local media and the older full laptop archive have not been uploaded.
+
 ## Live demo checkpoint
 
 | Item | Verified checkpoint |
