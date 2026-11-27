@@ -46,6 +46,15 @@ class TestDesigner(TransactionCase):
         exported = api.export_design(record.id)
         self.assertIn('ir.model.fields', exported['xml'])
 
+    def test_studio_shortcuts_list_exactly_the_catalog_models(self):
+        """Performance review, 15 November 2026: the shortcuts ask on every page load, so they no
+        longer build the whole catalog, but they still list exactly its models."""
+        api = self.env['jakh.designer.design']
+        catalog = sorted({entry['model'] for entry in api.get_catalog()['models']})
+        self.assertTrue(catalog)
+        self.assertEqual(api.studio_models(), {'forms': catalog, 'reports': catalog})
+        self.assertEqual(api.studio_models()['forms'], sorted(set(api.studio_models()['forms'])))
+
     def test_admin_scope_and_metadata_tampering(self):
         user = self.env['res.users'].create({'name': 'Designer restricted user', 'login': 'designer-restricted-test',
             'group_ids': [Command.set([self.env.ref('base.group_user').id])]})
@@ -132,7 +141,7 @@ class TestDesigner(TransactionCase):
         self.assertIn('0.00', row['_display']['amount_total'])
         self.assertIs(row['is_move_sent'], False)
         self.assertEqual(row['_display']['is_move_sent'], 'No')
-        self.assertEqual(row['_display']['date'], '10/17/2026')
+        self.assertEqual(row['_display']['date'], '17/10/2026', 'English reads day/month/year')
         rows = list(csv.reader(io.StringIO(api.export_csv(report['id'])['csv'].lstrip('\ufeff'))))
         self.assertEqual(len(rows[0]), 7)
         self.assertEqual(rows[1][0], "'=DJR(1)")

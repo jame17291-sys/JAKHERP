@@ -6,16 +6,12 @@
 import { all, get, insert, run, touch, transaction, update } from './db.mjs';
 import { businessSettings, iso, log, need, today } from './common.mjs';
 import * as billing from './billing.mjs';
-import { CYCLE_MONTHS, addDays } from './domain.mjs';
+import { CYCLE_MONTHS, addDays, addMonths, periodEnd } from './domain.mjs';
 import { syncMrr } from './mrr.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
 
-function monthsLater(start, months) {
-  const date = new Date(`${start}T00:00:00Z`);
-  date.setUTCMonth(date.getUTCMonth() + months);
-  date.setUTCDate(date.getUTCDate() - 1);
-  return date.toISOString().slice(0, 10);
-}
+// Terms and periods keep the subscription's day of the month (see domain.addMonths).
+const anchorOf = sub => (sub.start_date ? Number(sub.start_date.slice(8, 10)) : undefined);
 const daysBetween = (from, to) => Math.round((Date.parse(`${to}T00:00:00Z`) - Date.parse(`${from}T00:00:00Z`)) / 86400000);
 
 const step = (key, group, title, extra = {}) => ({ key, group, title, ...extra });
@@ -152,7 +148,7 @@ export function activate(ctx, id, input) {
     const reason = override ? r.text(2000, { required: true })(input.override_reason, 'override_reason', 'Exception reason') : null;
     if (override && reason.length < 15) throw new FieldError('override_reason', 'Explain the exception in at least 15 characters.');
     if (missing.length && !override) throw new HttpError(400, 'Activation requires an accepted order and a fully paid first invoice linked to this subscription. An admin may approve a documented exception.');
-    const termEnd = monthsLater(values.start_date, values.term_months);
+    const termEnd = periodEnd(values.start_date, values.term_months);
     update(ctx.db, 'subscriptions', id, version, { status: 'active', start_date: values.start_date, term_months: values.term_months, term_end: termEnd,
       activated_at: sub.activated_at || iso(ctx) }, iso(ctx));
     log(ctx, 'system', 'Activation review: '+JSON.stringify({schema:1,actor_user_id:ctx.user.id,actor_name:ctx.user.name,actor_role:ctx.user.role,
@@ -172,7 +168,7 @@ export function renew(ctx, id, input) {
     const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', id), 'customer subscription');
     if (!sub.term_end) throw new HttpError(400, 'Activate the subscription first; then it has a term to renew.');
     if (sub.non_renewal_at) throw new HttpError(400, 'Notice of non-renewal was given. Withdraw it first if the customer changed their mind.');
-    const next = monthsLater(addDays(sub.term_end, 1), sub.term_months || 12);
+    const next = periodEnd(addDays(sub.term_end, 1), sub.term_months || 12, anchorOf(sub));
     update(ctx.db, 'subscriptions', id, version, { term_end: next }, iso(ctx));
     log(ctx, 'system', `Renewed: the term now ends ${next}.`, { company_id: sub.company_id, subscription_id: id });
     return { id, term_end: next };
@@ -221,7 +217,10 @@ export function changeUsers(ctx, id, input) {
     const added = values.users - sub.users;
     if (added > 0 && sub.billed_until && values.effective_date <= sub.billed_until) {
       const months = CYCLE_MONTHS[sub.billing_cycle] || 1;
-      const periodStart = addDays(monthsLater(addDays(sub.billed_until, 1), -months), 1);
+      // The invoiced period that is running: its own invoice says where it started.
+      const billed = get(ctx.db, "SELECT period_start FROM invoices WHERE subscription_id = ? AND kind = 'invoice' AND status != 'void' AND period_end = ? AND period_start IS NOT NULL ORDER BY period_start LIMIT 1",
+        id, sub.billed_until);
+      const periodStart = billed?.period_start || addMonths(addDays(sub.billed_until, 1), -months, anchorOf(sub));
       const periodDays = daysBetween(periodStart, sub.billed_until) + 1;
       const remaining = daysBetween(values.effective_date, sub.billed_until) + 1;
       const unit = Math.round((sub.price_cents * months * remaining) / periodDays);

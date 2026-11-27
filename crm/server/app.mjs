@@ -63,7 +63,7 @@ function loadStatic(directory) {
   // never mixes a cached stylesheet or module with a newer page.
   const versioned = (text, names) => names.reduce((out, name) => out.replaceAll(`/${name}"`, `/${name}?v=${files.get(`/${name}`)?.etag.slice(1, 11)}"`)
     .replaceAll(`'./${name}'`, `'./${name}?v=${files.get(`/${name}`)?.etag.slice(1, 11)}'`), text);
-  for (const [path, names] of [['/app.js', ['ui.js']], ['/index.html', ['app.css', 'app.js']]]) {
+  for (const [path, names] of [['/app.js', ['ui.js', 'pricing.js']], ['/index.html', ['app.css', 'app.js']]]) {
     const file = files.get(path);
     if (!file) continue;
     const body = Buffer.from(versioned(file.body.toString('utf8'), names));
@@ -73,7 +73,14 @@ function loadStatic(directory) {
 }
 
 function send(res, status, body, headers = {}) {
-  res.writeHead(status, { ...SECURITY_HEADERS, ...headers });
+  const all = { ...SECURITY_HEADERS, ...headers };
+  // Pages leave the server as written. Cloudflare otherwise adds its analytics script to every
+  // proxied HTML page of the zone (the policy above blocks it, with a console error); no-transform
+  // stops that. Scripts, styles and JSON stay compressible at the edge.
+  if (/^text\/html\b/i.test(all['Content-Type'] || '') && !/\bno-transform\b/.test(all['Cache-Control'] || '')) {
+    all['Cache-Control'] = `${all['Cache-Control'] || 'no-store'}, no-transform`;
+  }
+  res.writeHead(status, all);
   res.end(body);
 }
 

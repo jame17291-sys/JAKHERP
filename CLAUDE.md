@@ -479,7 +479,17 @@ The CI workflow (`.github/workflows/quality.yml`) is the exact, tested recipe:
   invoices/posting/payments → final account. Certificate approval, invoicing,
   posting and payment stay distinct. Keep document links, approvals, company/project
   scoping and least privilege.
-- Website offer: $10 USD/user/month, all apps; Google Cloud hosting is separate.
+- Software price (owner decision, 15 November 2026): user packs, all apps in every pack — up to
+  10 users US$12/user/month; Team 25 users $250, Company 100 users $800, Group 250 users $1,500
+  per month; extra users at the pack's rate, the cheaper pack total is billed; more than 250
+  users on request. Google Cloud hosting is separate. `website/scripts/commercial-offer.mjs`
+  and OPS `crm/public/pricing.js` must stay identical (parity test). OPS (`jakh-crm:5796928e1428`)
+  and jakh.net (website R15 since 16 November 2026) both quote the packs since 15 November 2026.
+  **Owner, 27 November 2026: pricing back on the website** (website R18, live 27 November 2026 from
+  `work/website-r18-pricing-2026-11-27`, see `handover/website-r18-2026-11-27/README.md`); this reverses
+  the 22 November decision. Superseded: **Owner, 22 November 2026: no pricing anywhere on the website** (website R17, live 23 November 2026, prepared on
+  `work/website-r17-no-pricing-2026-11-22`; see
+  `handover/website-r17-2026-11-22/README.md`). OPS keeps the packs; see `website/AGENTS.md`.
   No invented customers, testimonials, addresses, phone numbers or compliance
   claims. Never display the private enquiry recipient or SMTP credentials.
 - Production (re-observe before any remote change): GCP project

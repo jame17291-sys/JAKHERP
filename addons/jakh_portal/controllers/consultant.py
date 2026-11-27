@@ -59,7 +59,7 @@ class JakhConsultantPortal(http.Controller):
 
     # ------------------------------------------------------------------ my court and registers
 
-    @http.route('/my/jakh/court', type='http', auth='user', website=False)
+    @http.route('/my/jakh/court', type='http', auth='user', website=True)
     def jakh_court(self, project=None, overdue=None, **kw):
         members = live_members().filtered(lambda member: member.role in CONSULTANT_ROLES)
         rows = []
@@ -75,9 +75,10 @@ class JakhConsultantPortal(http.Controller):
             counts[row['type']] += 1
         return request.render('jakh_portal.portal_court', {
             'page_name': 'jakh_court', 'rows': rows, 'counts': counts, 'projects': projects,
+            'summary': views.court_summary(request.env, counts, ('rfi', 'submittal', 'ncr', 'inspection')),
             'project': int(project) if project and str(project).isdigit() else 0, 'overdue': bool(overdue)})
 
-    @http.route('/my/jakh/projects/<int:project_id>/<string:register>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/projects/<int:project_id>/<string:register>', type='http', auth='user', website=True)
     def jakh_register(self, project_id, register, **kw):
         tool = ROUTE_NAMES.get(register)
         if not tool:
@@ -91,7 +92,7 @@ class JakhConsultantPortal(http.Controller):
 
     # ------------------------------------------------------------------ RFIs
 
-    @http.route('/my/jakh/rfis/<int:rfi_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/rfis/<int:rfi_id>', type='http', auth='user', website=True)
     def jakh_rfi(self, rfi_id, **kw):
         rfi, member = self._item('jakh.rfi', rfi_id, 'rfi')
         self._receipt(rfi, member)
@@ -118,7 +119,7 @@ class JakhConsultantPortal(http.Controller):
 
     # ------------------------------------------------------------------ submittals
 
-    @http.route('/my/jakh/submittals/<int:submittal_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/submittals/<int:submittal_id>', type='http', auth='user', website=True)
     def jakh_submittal(self, submittal_id, **kw):
         submittal, member = self._item('jakh.submittal', submittal_id, 'submittal')
         self._receipt(submittal, member)
@@ -146,7 +147,7 @@ class JakhConsultantPortal(http.Controller):
 
     # ------------------------------------------------------------------ NCRs
 
-    @http.route('/my/jakh/ncrs/<int:case_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/ncrs/<int:case_id>', type='http', auth='user', website=True)
     def jakh_ncr(self, case_id, **kw):
         case, member = self._item('jakh.assurance.case', case_id, 'ncr')
         self._receipt(case, member)

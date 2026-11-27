@@ -19,7 +19,11 @@ class CustomerProduct(unittest.TestCase):
             and isinstance(n.iter,ast.Call) and isinstance(n.iter.func,ast.Attribute)
             and isinstance(n.iter.func.value,ast.Dict) and n.iter.func.attr=='items'
             and 'quotation_validity_days' in ast.literal_eval(n.iter.func.value))
-        self.assertEqual(product.FEATURE_GROUPS,features)
+        self.assertEqual(product.FEATURE_GROUPS[:len(features)],features)
+        self.assertEqual(set(product.FEATURE_GROUPS) - set(features), set(product.FEATURE_PURPOSES))
+        profile=(ROOT/'scripts/demo_feature_profile.py').read_text()
+        self.assertIn('from customer_product import FEATURE_GROUPS, COMPANY_SETTINGS',profile)
+        self.assertIn('require_exclusive_database(env)',profile)
         self.assertEqual(product.COMPANY_SETTINGS,settings)
 
     def test_customer_init_uses_full_image_inventory_without_demo_and_enables_profile(self):
@@ -49,7 +53,9 @@ class CustomerProduct(unittest.TestCase):
 
     def test_empty_contract_includes_operational_history_and_material_approvals(self):
         for model in ('crm.lead','account.move','project.project','stock.move','hr.employee',
-                      'jakh.document','jakh.assurance.case','jakh.material.installation.decision'):
+                      'jakh.document','jakh.assurance.case','jakh.material.installation.decision',
+                      'jakh.supplier.remittance','jakh.supplier.submission','jakh.training.assignment',
+                      'jakh.project.party.member','jakh.data.import.job','survey.user_input'):
             self.assertIn(model,product.EMPTY_BUSINESS_MODELS)
         self.assertNotIn('res.partner',product.EMPTY_BUSINESS_MODELS)
         self.assertNotIn('res.currency',product.EMPTY_BUSINESS_MODELS)

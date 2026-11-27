@@ -9,6 +9,10 @@ import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
+# Superseded transports keep their accepted bytes (tests/fixtures/r29), e.g. release.py before
+# the PDF service gained --init on 15 November 2026.
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from historical_transport import source_bytes  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'deploy/release'))
@@ -76,7 +80,7 @@ class PublicRecovery(unittest.TestCase):
         pins=re.findall(r'"([a-f0-9]{64})" "\$JAKH_RECOVERY_TOOLS/([^"\n]+)"',transport)
         self.assertEqual({path for _,path in pins},{'deploy/release/rehearse_public_r19_recovery.py','deploy/release/release.py','deploy/release/demo_r19_rehearsal.py'})
         for expected,path in pins:
-            self.assertEqual(hashlib.sha256((ROOT/path).read_bytes()).hexdigest(),expected,path)
+            self.assertEqual(hashlib.sha256(source_bytes(path)).hexdigest(),expected,path)
 
     def test_wrong_host_stops_before_docker_or_service_changes(self):
         with patch.object(sys,'argv',['recovery']),patch.object(M.os,'getuid',return_value=0),patch.object(M.socket,'gethostname',return_value='other'),patch.object(M,'run') as command:

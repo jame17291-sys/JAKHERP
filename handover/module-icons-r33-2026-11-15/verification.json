@@ -1,0 +1,62 @@
+{
+  "candidate": "R33 module icons and top-bar fit (pre-rollout evidence)",
+  "status": "live, owner-run 15 November 2026; see live-result-summary.json",
+  "release_commit": "efc050280f445bc0a6cac204b7aba50c58413d7f",
+  "source_commits": {"module_icons": "bf5b729", "top_bar": "def5472"},
+  "parent": {
+    "app": "jakh-demo-r32-live",
+    "image": "sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4",
+    "source": "e3eb49c41696c723445b196ea2a4fc66345f1498",
+    "receipt_directory": "public-r32-live-838deb5877cd",
+    "release": "jakh-demo-20261114-r32",
+    "evidence": "handover/server-cleanup-2026-11-14/r32-protected-recovery-observed.json"
+  },
+  "overlay": {
+    "changed_files": [
+      "addons/jakh_core/__manifest__.py",
+      "addons/jakh_core/static/src/home.scss",
+      "addons/jakh_ai/static/src/ai_panel.scss",
+      "addons/jakh_branding/static/src/readability.scss",
+      "addons/jakh_branding/static/src/sidebar.scss",
+      "addons/jakh_branding/static/src/view_as.scss"
+    ],
+    "new_module_icon_files": 13,
+    "version_changes": {"jakh_core": "20.0.2.30.2"}
+  },
+  "portable": {"tests": 908, "failures": 0, "errors": 0, "skips": 0},
+  "frontend_suites": {"suites": 20, "failures": 0},
+  "release_tooling": {
+    "configure_resolves_exact_r32_parent_and_rollback": true,
+    "inherited_exact_parent_check": true,
+    "transport_files": 93,
+    "transport_self_sufficient_in_isolated_tree": true,
+    "deployed_r32_transport_files_all_retained": true,
+    "r32_recipe_restored_to_deployed_bytes": true,
+    "module_icons_match_fresh_native_font_render": true
+  },
+  "synthetic_local_target": {
+    "note": "Existing synthetic staging cluster, not live or retained practice data",
+    "upgrade_all_jakh_modules_errors": 0,
+    "r32_inherited_check": {"css_ltr": true, "css_rtl": true, "javascript": true},
+    "r33_check": {"module_icons": 13, "top_bar_fit": true}
+  },
+  "local_browser": {
+    "widths_checked_en": [1440, 1200, 1199, 1055, 900, 899, 768],
+    "widths_checked_ar": [1199, 1055, 900, 768],
+    "page_sideways_overflow_px": 0,
+    "top_bar_buttons_cut_off": 0,
+    "apps_filter_panel_clear_of_sidebar": true,
+    "forced_sideways_scroll_after_focus_px": 0,
+    "phone_gap_menu_to_search_px": {"en": 19, "ar": 12},
+    "activity_menu_jakh_record_icon": "/jakh_portal/static/description/icon.png",
+    "apps_list_jakh_modules_with_new_icon": 13,
+    "apps_list_generic_icons_for_jakh": 0,
+    "search_palette_rows_with_exactly_one_tile_and_glyph": 16,
+    "temporary_test_users_and_activity_removed": true
+  },
+  "not_run": [
+    "Native Odoo business test suite (no Python, data or schema change)",
+    "Hosted rehearsal, rollout and receipt",
+    "Live browser acceptance"
+  ]
+}

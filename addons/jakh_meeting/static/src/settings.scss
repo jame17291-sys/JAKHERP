@@ -1,0 +1,41 @@
+/* Scoped to the native recording setting; preserve the rest of Settings. */
+#jakh_meeting_recording.o_setting_box {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+
+    .o_setting_right_pane { min-width: 0; max-width: 64rem; }
+    .jakh-recording-settings, .o_field_html { min-width: 0; width: 100%; }
+    .jakh-recording-readiness { max-width: 60rem; }
+    .jakh-recording-check {
+        display: grid;
+        grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+        gap: .4rem 1.25rem;
+        padding-block: .55rem;
+        border-bottom: 1px solid var(--border-color, #dce5e7);
+        dt, dd { margin: 0; overflow-wrap: anywhere; white-space: normal; }
+        dt { font-weight: 600; }
+    }
+    .jakh-recording-check-ready { color: #24645b; }
+    .jakh-recording-check-pending { color: #805500; }
+    .jakh-recording-options {
+        display: grid;
+        grid-template-columns: minmax(10rem, 1fr) minmax(0, 3fr);
+        gap: .65rem 1.25rem;
+        align-items: start;
+        max-width: 60rem;
+        .o_form_label { white-space: normal; margin: 0; }
+        .o_field_widget { width: 100%; min-width: 0; }
+    }
+    .jakh-recording-event-option {
+        display: flex;
+        align-items: flex-start;
+        gap: .65rem;
+        .o_field_widget { flex: 0 0 auto; margin: 0; }
+        .o_form_label { white-space: normal; margin: 0; }
+    }
+    summary { cursor: pointer; font-weight: 600; }
+    @media (max-width: 575.98px) {
+        .jakh-recording-check, .jakh-recording-options { grid-template-columns: minmax(0, 1fr); }
+    }
+}

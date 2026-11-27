@@ -1,0 +1,128 @@
+{
+  "evidence_basis": "Owner-provided final Cloud Shell receipt and exact systemd journal; not independent direct host access",
+  "completed_utc": "2026-11-14T12:14:43Z",
+  "unit": "jakh-demo-readiness-20261114T114632.service",
+  "systemd_result": "success",
+  "exit_status": 0,
+  "stage": "public-form-navigation-update",
+  "passed": true,
+  "release": "jakh-demo-20261114-r30",
+  "image": "sha256:948df81fd23f49178d44c747f6af4bdd5c24fa18007b76142d0569681e5b44fb",
+  "source": "47a7c9edef7e3bbf359be5c18308b2a7182ad304",
+  "receipt_directory_name": "public-r30-live-0fc79938e308",
+  "customer_product_probe": {
+    "business_records_seeded": false,
+    "company_settings": 3,
+    "demo_markers_absent": true,
+    "feature_flags": 15,
+    "generated_placeholder_records_disabled": true,
+    "languages": [
+      "ar_001",
+      "en_US"
+    ],
+    "modules": 160,
+    "normal_owner_bilingual_forms": true,
+    "runtime_manifest_sha256": "0f37193db56f8c6a6fffc0d682e7febd230d56f701b51a092cf3d793d951480c",
+    "matched_restore_verified": true,
+    "isolated_only": true,
+    "browser_acceptance_completed": false
+  },
+  "live_binding_checks": {
+    "browser_bindings": {
+      "browser_acceptance_completed": false,
+      "business_buttons_executed": false,
+      "business_records_written": false,
+      "button_instances": 2874,
+      "compiled_views": 2136,
+      "search_fields_and_button_bindings_valid": true,
+      "settings_initial_choices_valid": true,
+      "timesheet_wbs_sql_read_valid": true,
+      "unique_button_bindings": 959,
+      "visible_menu_window_actions": 416
+    },
+    "interior": {
+      "browser_acceptance_completed": false,
+      "business_writes_tested": false,
+      "client_and_server_actions_inventoried_not_executed": 48,
+      "controls_and_modifiers_retained": true,
+      "interior_forms_compiled": 18,
+      "native_jakh_models_compiled_bilingually": 192,
+      "native_rtl_asset_transform_verified": true,
+      "visible_window_actions_compiled_bilingually": 416
+    }
+  },
+  "demo_phases": [
+    {
+      "stage": "demo-readiness-extension",
+      "record_groups": 45,
+      "original_financial_facts_preserved": true
+    },
+    {
+      "stage": "demo-portal-walkthrough",
+      "record_groups": 19,
+      "original_financial_facts_preserved": true
+    },
+    {
+      "stage": "demo-presentation-examples",
+      "record_groups": 26,
+      "original_financial_facts_preserved": true
+    },
+    {
+      "stage": "demo-supporting-examples",
+      "record_groups": 17,
+      "original_financial_facts_preserved": true
+    },
+    {
+      "stage": "demo-finance-examples",
+      "record_groups": 12,
+      "original_financial_facts_preserved": true
+    },
+    {
+      "stage": "demo-operational-examples",
+      "record_groups": 12,
+      "original_financial_facts_preserved": true
+    },
+    {
+      "stage": "demo-review-examples",
+      "record_groups": 10,
+      "original_financial_facts_preserved": true
+    }
+  ],
+  "demo_replay": {
+    "browser_acceptance_completed": false,
+    "business_values_printed": false,
+    "financial_facts_unchanged": true,
+    "models_checked": 68,
+    "new_rows_created": 0,
+    "phases": 7,
+    "read_only_transaction": true,
+    "record_groups": 141,
+    "stage": "demo-readiness-replay-verification"
+  },
+  "governed_pdfs": {
+    "en_US": {
+      "pdf": true,
+      "bytes": 70931
+    },
+    "ar_001": {
+      "pdf": true,
+      "bytes": 99603
+    }
+  },
+  "native_performance_guard": {
+    "passed": true,
+    "public_median_ms": 205.58,
+    "candidate_median_ms": 224.21,
+    "limit_ms": 455.58000000000004,
+    "basis": "median of three warm shared-process ORM reads; budget is base\nline plus greater of 250ms or 50%; not browser/SLA evidence"
+  },
+  "studio_and_original_financial_facts_preserved": true,
+  "explicit_demo_enrichment_applied": true,
+  "nightly_golden": "2026-11-14T121145Z",
+  "nightly_restore_verified": true,
+  "daily_backup_restore_verified": true,
+  "timers_active": true,
+  "website_ops_unchanged": true,
+  "previous_release_rollback_retained": true,
+  "browser_acceptance_completed": false
+}

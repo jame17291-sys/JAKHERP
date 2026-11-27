@@ -6,33 +6,33 @@
     <field name="arch" type="xml">
       <xpath expr="//block[@id='discuss']" position="inside">
         <setting id="jakh_meeting_recording" string="Meeting recording"
-                 help="Record video calls on the recording server (SFU). Only people in &quot;Record meetings&quot; who organise or own the meeting, or recording administrators, can start a recording, and every participant is asked for consent first. Off until every readiness check passes.">
+                 help="Record calls with participant consent after your administrator completes recording setup.">
           <field name="jakh_meeting_recording_enabled"/>
-          <div class="content-group mt-2">
+          <div class="content-group mt-2 jakh-recording-settings">
             <field name="jakh_meeting_readiness" readonly="1" nolabel="1"/>
-          </div>
-          <div class="content-group mt-2">
-            <div class="row mt-2">
-              <label for="jakh_meeting_upload_base_url" class="col-lg-5 o_light_label"/>
-              <field name="jakh_meeting_upload_base_url" placeholder="http://jakh-recording-gateway:8082"/>
-            </div>
-            <div class="row mt-2">
-              <label for="jakh_meeting_retention_days" class="col-lg-5 o_light_label"/>
+            <div class="jakh-recording-options mt-3">
+              <label for="jakh_meeting_retention_days"/>
               <field name="jakh_meeting_retention_days"/>
-            </div>
-            <div class="row mt-2">
-              <label for="jakh_meeting_max_upload_mb" class="col-lg-5 o_light_label"/>
+              <label for="jakh_meeting_max_upload_mb"/>
               <field name="jakh_meeting_max_upload_mb"/>
             </div>
-            <div class="row mt-2">
-              <label for="jakh_meeting_require_event_flag" class="col-lg-5 o_light_label"/>
+            <div class="jakh-recording-event-option mt-3">
               <field name="jakh_meeting_require_event_flag"/>
+              <label for="jakh_meeting_require_event_flag"/>
             </div>
-          </div>
-          <div class="mt-2 d-flex flex-wrap gap-2">
-            <button name="%(jakh_meeting.action_recording_notice)d" type="action" string="Recording notice" icon="oi-arrow-right" class="btn-link"/>
-            <button name="%(jakh_meeting.action_recording_consents)d" type="action" string="Recording consents" icon="oi-arrow-right" class="btn-link"/>
-            <button name="%(jakh_meeting.action_recording_events)d" type="action" string="Recording events" icon="oi-arrow-right" class="btn-link"/>
+            <details class="mt-3" groups="base.group_system">
+              <summary>Hosting configuration</summary>
+              <p class="text-muted mt-2">Your hosting administrator supplies the recording server address and environment key. No key is entered or shown here.</p>
+              <div class="jakh-recording-options">
+                <label for="jakh_meeting_upload_base_url"/>
+                <field name="jakh_meeting_upload_base_url" placeholder="http://jakh-recording-gateway:8082"/>
+              </div>
+            </details>
+            <div class="mt-3 d-flex flex-wrap gap-3">
+              <button name="%(jakh_meeting.action_recording_notice)d" type="action" string="Recording notice" class="btn-link"/>
+              <button name="%(jakh_meeting.action_recording_consents)d" type="action" string="Recording consents" class="btn-link"/>
+              <button name="%(jakh_meeting.action_recording_events)d" type="action" string="Recording events" class="btn-link"/>
+            </div>
           </div>
         </setting>
       </xpath>

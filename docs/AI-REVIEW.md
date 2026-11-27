@@ -2,8 +2,14 @@
 
 Addon `jakh_ai` ("JAKH AI Review"). The owner asked on 31 October 2026 for an AI button on every
 screen that summarises the page and highlights the risks that need attention. This document is
-the user, administrator and privacy guide. It describes what is built on branch `ai-review`; it
-is not released, not live and not accepted on any customer system.
+the user, administrator and privacy guide.
+
+**Status (15 November 2026).** `jakh_ai` is installed on the live demo (R34, `20.0.1.4.0`) with
+its switch off, so nobody sees it. The first visible step is **checks-only mode** (the switch on,
+the provider "Off (checks only)", no key, no SDK): JAKH's fixed checks only, no AI and no data
+leaving the system. It needs the guarded release R38 (`20.0.1.4.1`, after R35–R37) and then the
+switch in Settings: [checks-only handover](../handover/ai-review-checks-only-2026-11-15/README.md).
+The AI part is not released, not set up anywhere and not accepted on any customer system.
 
 ## What it does
 
@@ -35,8 +41,12 @@ is not released, not live and not accepted on any customer system.
    measured, the threshold and where the threshold comes from (contract terms, an approved
    project threshold policy, a company setting, a JAKH system rule or a JAKH default), and what
    to do. Evidence chips highlight the field on the open record, or open the linked record.
-3. The first time, a notice explains what is sent and to whom. "I understand" records it;
-   "Not now" keeps the checks only.
+3. The first time the AI part can run (provider on, a key and the SDK), a notice explains what
+   is sent and to whom. "I understand" records it; "Not now" keeps the checks only. In
+   checks-only mode nothing is sent and no notice is shown (since `20.0.1.4.1`): the status line
+   says "The AI part is not set up on this system: these are JAKH checks only, no data left the
+   system." and the footer and copied text say "JAKH's fixed checks"; only an AI answer is called
+   AI-generated.
 4. The AI summary arrives a few seconds to a few minutes later. Findings show a severity,
    category, title, evidence, why it matters, the next step, the role that should act, a date when
    the data has one, and "Needs verification" when a number in the text was not found in the data.
@@ -119,7 +129,7 @@ Claude for its own findings; the fixed checks use their own thresholds.
 | AI review on every screen | off | Independent of the AI connections (MCP) switch; uses the same entitlement: internal users, on the demo leads with valid demo access, elsewhere an active JAKH subscription. |
 | This company | on | Switch one company off. |
 | Designations allowed | all | Empty means every internal designation. |
-| AI provider | Off (checks only) | Off: nothing leaves the system. Claude API (Anthropic): see Privacy. There is no Google Cloud (Vertex) option in this version. |
+| AI provider | Off (checks only) | Off: nothing leaves the system and nobody is asked to accept the notice. Claude API (Anthropic): see Privacy. There is no Google Cloud (Vertex) option in this version. |
 | Model | Claude Opus 5.5 (`claude-opus-5-5`) | Claude Sonnet 5.5 (`claude-sonnet-5-5`) costs about half. |
 | Where Claude runs | Global | "United States only" (`inference_geo=us`) is priced about 10% higher. |
 | AI reviews per person per day | 10 | Saved answers and checks-only reviews do not count. In View As on the demo it counts against the lead. |
@@ -222,6 +232,9 @@ run one at a time and share the worker with mail and reminders; measure before a
 
 ## View As on the demo
 
+Only leads with valid demo access see AI review on the demo; administrators, support and staff
+accounts do not (reason `demo_access_required`), so the owner checks it with a lead account.
+
 In View As the session user is a shared demonstration user, which is not a lead. The
 entitlement, the consent, the daily cap, the saved-answer cache and who may read an answer use
 the lead who started View As (`request.session['jakh_view_as']`), stored on each review as
@@ -265,7 +278,7 @@ that is roughly **$0.10–0.30 per review**, more at high effort and when the ca
 (traffic gaps over 5 minutes pay the cache write). Claude Sonnet 5.5 is about half. The panel
 records tokens and an estimated cost per review (AI reviews menu). With the defaults, one company
 spends at most 2,000,000 tokens a month (roughly 80–150 reviews, about $15–30) and one person at
-most 10 reviews a day. Against the $7 per user per month offer, these limits are the owner's
+most 10 reviews a day. Against the $10 per user per month offer, these limits are the owner's
 decision, as are a shared JAKH key's rate limits (one customer's burst affects the others).
 
 ## Owner decisions (defaults chosen here, none assumed final)
@@ -298,10 +311,13 @@ decision, as are a shared JAKH key's rate limits (one customer's burst affects t
   costs money.
 - No accuracy, recall or false-alarm figures; no claim that the review finds every issue.
 - No data-residency, compliance or legal statement; the disclosure needs legal review.
-- Not released, not on the demo, not on any customer system. Browser-checked once on a local
-  synthetic database in checks-only mode (31 October 2026: the button, Ctrl+Shift+A on a Mac,
-  the panel on a claim at desktop width and at 375 px, names instead of pseudonyms, no module
-  loading errors including the lazily loaded graph, pivot, activity and hierarchy patches).
-  Arabic RTL was not checked in a browser (Arabic was not installed on that database); it is
-  covered by the static and node tests only. The AI part has never run end to end.
+- Installed on the demo with the switch off; not visible there, not on any customer system.
+  Browser-checked on local synthetic databases in checks-only mode: 31 October 2026 (the button,
+  Ctrl+Shift+A on a Mac, the panel on a claim at desktop width and at 375 px, names instead of
+  pseudonyms, no module loading errors including the lazily loaded graph, pivot, activity and
+  hierarchy patches) and 15 November 2026 (as a demo lead: a payment certificate, a requisition
+  and a project, in English and **Arabic RTL**, at 1440 px and 375 px; the Settings switch;
+  [evidence](../handover/ai-review-checks-only-2026-11-15/README.md)). In Arabic, ten
+  measured-value labels and some native field labels in "At a glance" are still English. The AI
+  part has never run end to end.
 - Vertex, MCP exposure of the review and a settings-screen family are not built.

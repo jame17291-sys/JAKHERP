@@ -1,0 +1,95 @@
+{
+  "observed": "2026-11-16, owner-run Cloud Shell output pasted in chat; outside checks from the Mac",
+  "result": "Server cleanup passed; old OPS ERP removed; Cloud Shell cleaned",
+  "ops_erp_removed": {
+    "at_utc": "2026-11-16T10:28:50Z",
+    "command": "tenant.py --tenant ops retire-remove --confirm ops (checkout 0d36dd1)",
+    "final_backup": "gs://jakh-erp-backups-312916931539/ops/daily/2026-10-23T163059Z/",
+    "containers": [
+      "jakh-ops-live",
+      "jakh-pdf-ops",
+      "jakh-ops-db"
+    ],
+    "volumes": [
+      "jakh-ops-pg",
+      "jakh-ops-data"
+    ],
+    "receipts_kept": "~/.jakh-tenants/retired/ops-20261116T102850Z",
+    "left_named_jakh_ops": "none"
+  },
+  "cloud_shell": {
+    "removed_items": 71,
+    "free_before": "491M",
+    "free_after": "3.3G",
+    "kept": [
+      "jakh-publish-dcwaWA",
+      "odoo_20.0.20261012.tar.gz",
+      "jakh-demo-r19-c95dc714",
+      "jakherp-r6"
+    ]
+  },
+  "server_cleanup": {
+    "tool_commit": "8aced5ff1bbd36557f414ec23d14d1bea0410f4f",
+    "plan": "e7b58999c97e80111cb71aa86b8f21b0dc7ce7f606f2144ef20203090a4df801",
+    "unit": "jakh-server-cleanup-20261116T103554",
+    "planned_mb": 10397,
+    "archives_streamed_and_read_back": 37,
+    "bucket_prefix": "gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261116/",
+    "containers_removed": 18,
+    "paths_removed": 208,
+    "images_removed": "14 of 14",
+    "kept_still_named": [
+      "~/.jakh-releases/maintenance-20261030-r14 (and image c27f8cbb186e): /opt/jakh-demo-reset/release.py",
+      "one open user journal file"
+    ],
+    "free_mb_before": 5873,
+    "free_mb_after": 16538,
+    "df_after": "/dev/root 38G 22G 17G 58%",
+    "receipt": "~/.jakh-releases/server-cleanup-15a9ed608031/cleanup.receipt.json"
+  },
+  "outside_checks_after": {
+    "at_utc": "2026-11-16T10:56Z",
+    "jakh.net/en": 200,
+    "jakh.net/ar": 200,
+    "website_asset": "index-DMIeF8x9.js (R15)",
+    "demo.jakh.net/web/login": 200,
+    "ops.jakh.net": 200,
+    "my.jakh.net/portal": 200
+  },
+  "log_noise": {
+    "cause": "Ops Agent 2.72.0 (default config) refused by Cloud Logging: the VM account had no project roles; each refusal logged with a stack trace",
+    "before": {
+      "otelopscol_share_of_syslog": "81%",
+      "syslog_growth": "about 150 MB a day (1.1 GB per weekly rotation)",
+      "ops_agent_own_logs_mb": [
+        399,
+        210
+      ]
+    },
+    "fix_owner_decision": "Grant the permission",
+    "granted_utc": "2026-11-16T11:32:31Z",
+    "account": "312916931539-compute@developer.gserviceaccount.com",
+    "roles_before": [],
+    "roles_after": [
+      "roles/logging.logWriter",
+      "roles/monitoring.metricWriter"
+    ],
+    "verified_utc": "2026-11-16T11:43:38Z",
+    "verified": {
+      "syslog_entries_in_cloud_logging": "yes (11:42 UTC)",
+      "collector_export_failures_last_5_min": 0,
+      "agent_latest": "queued chunks flushed at 11:33 UTC, no errors since"
+    },
+    "undo": "gcloud projects remove-iam-policy-binding for the two roles",
+    "cost_note": "Cloud Logging free up to 50 GiB a month per project; metric volume not measured, check Billing",
+    "after_one_night": {
+      "checked_utc": "2026-11-17T07:06:17Z",
+      "syslog": "195M (191 MB at 11:40 UTC on 16 Nov: about 4 MB in 20 hours)",
+      "journal": "104.0M"
+    }
+  },
+  "not_checked": [
+    "a listing of the bucket archives from Cloud Shell (each was read back by the tool)"
+  ],
+  "first_nightly_reset_after_cleanup": "passed 2026-11-16T22:02:58Z on R41 (see the R41 live result)"
+}

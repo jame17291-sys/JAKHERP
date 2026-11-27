@@ -175,3 +175,38 @@ class TestJakhPortals(PortalCase):
         with self.assertRaises(AccessError):
             self.env['jakh.subcontract.application'].with_user(self.manager).create({
                 'agreement_id': agreement.id, 'period_start': '2026-10-01', 'period_end': '2026-10-31'})
+
+    def test_viewer_subcontractor_reads_but_cannot_apply_and_file_errors_are_explained(self):
+        """Give portal access tells staff a viewer "reads only": a viewer-level subcontractor contact sees the
+        subcontract but never submits a payment application. A refused file gets the file message."""
+        order = self._order()
+        agreement = self._agreement(order)
+        line = order.order_line
+        viewer = self.user('portal.sub.viewer', 'base.group_portal', self.vendor)
+        self.grant(self.subcontractor_party, viewer, level='viewer')
+        claim = {'period_start': '2026-09-01', 'period_end': '2026-09-30', 'qty_%s' % line.id: '4'}
+        self.login(viewer)
+        self.assertIn(agreement.name, self.url_open('/my/jakh/subcontracts').text)
+        page = self.url_open('/my/jakh/subcontracts/%s' % agreement.id)
+        self.assertEqual(page.status_code, 200)
+        self.assertNotIn('/my/jakh/subcontracts/%s/apply' % agreement.id, page.text, 'no application form for a viewer')
+        self.assertIn('reviewer-level contact', page.text)
+        self.assertEqual(self.post('/my/jakh/subcontracts/%s/apply' % agreement.id, claim).status_code, 404)
+        self.assertFalse(self.env['jakh.subcontract.application'].search([('agreement_id', '=', agreement.id)]),
+                         'a viewer never creates a payment application')
+        self.login(self.sub_user)
+        page = self.url_open('/my/jakh/subcontracts/%s' % agreement.id)
+        self.assertIn('/my/jakh/subcontracts/%s/apply' % agreement.id, page.text, 'the reviewer applies')
+        self.assertNotIn('xlsx', page.text, 'the form offers only the file types the portal accepts')
+        refused = self.url_open('/my/jakh/subcontracts/%s/apply' % agreement.id, data={**claim, 'csrf_token': self.csrf_token()},
+                                files={'documents': ('claim.xlsx', b'PK\x03\x04 not a pdf', 'application/octet-stream')},
+                                allow_redirects=False)
+        self.assertEqual(refused.headers['Location'].split('?')[1], 'error=files')
+        self.assertFalse(self.env['jakh.subcontract.application'].search([('agreement_id', '=', agreement.id)]))
+        explained = self.url_open('/my/jakh/subcontracts/%s?error=files' % agreement.id).text
+        self.assertIn('The files were not accepted', explained)
+        self.assertNotIn('Check the period and claim', explained)
+        self.sub_user.lang = 'ar_001'
+        self.login(self.sub_user)
+        arabic = self.url_open('/my/jakh/subcontracts/%s?error=files' % agreement.id).text
+        self.assertIn('لم تُقبل الملفات', arabic)

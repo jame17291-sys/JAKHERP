@@ -1,0 +1,54 @@
+{
+  "observed": "2026-11-15, owner-run read-only VM check pasted in chat; live portal version checked by the agent with a read-only query at 08:23 UTC",
+  "result": "R37 live",
+  "release_commit": "4a2cea09d03ac756a34f158ae9caa7200692e77c",
+  "branch": "work/r36-r37-compact-2026-11-15",
+  "run": {
+    "unit": "jakh-portals-20261115T075243",
+    "started_utc": "2026-11-15T07:52:43+00:00",
+    "finished_utc": "2026-11-15T08:21:07+00:00",
+    "systemd": "Deactivated successfully"
+  },
+  "receipt_folder": "public-r37-live-dd7625a20cf5",
+  "state_private_json": {
+    "release": "jakh-demo-20261115-r37",
+    "source": "4a2cea09d03ac756a34f158ae9caa7200692e77c",
+    "committed": true,
+    "original_stopped": true,
+    "parent_app": "jakh-demo-r36-live",
+    "passed": true
+  },
+  "receipt_tail": {
+    "native_performance_guard": {
+      "passed": true,
+      "public_median_ms": 214.2,
+      "candidate_median_ms": 203.23,
+      "limit_ms": 464.2,
+      "basis": "median of three warm shared-process ORM reads; not browser/SLA evidence"
+    },
+    "studio_and_original_financial_facts_preserved": true,
+    "explicit_demo_enrichment_applied": true,
+    "nightly_golden": "2026-11-15T081815Z",
+    "nightly_restore_verified": true,
+    "daily_backup_restore_verified": true,
+    "timers_active": true,
+    "website_ops_unchanged": true,
+    "previous_release_rollback_retained": true,
+    "browser_acceptance_completed": false
+  },
+  "containers": {
+    "jakh-demo-r37-live": "Up",
+    "jakh-demo-r36-live": "Exited (0), retained as rollback parent"
+  },
+  "live_read_only_checks": {
+    "jakh_portal": "20.0.3.0.3",
+    "jakh_branding": "20.0.1.20.0",
+    "public_login": "HTTP 200 at 08:23 and 08:43 UTC"
+  },
+  "not_observed": [
+    "Image sha256 and layer count",
+    "Signed-in portal pages at phone width (View as Supplier/Consultant) in EN/AR"
+  ],
+  "owner_decisions_still_open": "View-as Subcontractor grant, Rania end date, demo consultant records (see README)",
+  "next": "Optional R38 (37d2e7b) accepts exactly this R37; do not rerun R37"
+}

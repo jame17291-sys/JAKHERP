@@ -97,6 +97,27 @@ export function iconForMenu(menu) {
     return menu?.childrenTree?.length ? "folder" : "description";
 }
 
+/**
+ * App rows of the native menu search (Ctrl+K, "/") with the home screen's icons. Natively a row
+ * shows the app's uploaded image, or the same placeholder box for every app without one. Rows
+ * match apps by label; a label two apps share keeps its native image.
+ */
+export function withAppIcons(commands, apps) {
+    const byLabel = new Map();
+    for (const app of apps) {
+        byLabel.set(app.name, byLabel.has(app.name) ? null : app);
+    }
+    return commands.map((command) => {
+        const app = command.category === "apps" && byLabel.get(command.name);
+        if (!app) return command;
+        return {
+            ...command,
+            className: [command.className, "jakh-command-app"].filter(Boolean).join(" "),
+            props: { webIcon: { icon: iconForMenu(app), color: "inherit" } },
+        };
+    });
+}
+
 /** Every app (root menu) the user can open, as native trees, in home-screen order. */
 export function getModuleEntries(menuService) {
     const entries = [];

@@ -71,6 +71,8 @@ body.o_web_client.jakh-sidebar-enabled {
 @media (min-width: 1450px) { body.o_web_client.jakh-sidebar-enabled .jakh-role-centre .jakh-kpi-grid { grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); } }
 @media (max-width: 767px) {
     body.o_web_client.jakh-sidebar-enabled {
+        // Keep the top bar clear of the fixed mobile menu button (sidebar.scss).
+        .o_main_navbar { padding-inline: 60px 8px; }
         .o_control_panel { padding: 12px 14px; }
         .o_content .o_list_renderer { padding: 10px; }
         .o_form_view .o_form_sheet_bg { padding: 10px; }

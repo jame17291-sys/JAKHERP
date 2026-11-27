@@ -35,6 +35,65 @@ def walk(schema):
                     yield from walk(item)
 
 
+def literal_dict(tree, name):
+    """The keys of a module-level ``NAME = {...}`` literal."""
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and [getattr(target, 'id', None) for target in node.targets] == [name]:
+            return {key.value for key in node.value.keys}
+    raise AssertionError(name)
+
+
+def constants(node, assigned):
+    """Fixed strings an expression can take: literals, both sides of ``a if c else b``, and names
+    assigned only such expressions; None when it is computed from data."""
+    if isinstance(node, ast.Constant):
+        return {node.value} if isinstance(node.value, str) else set()
+    if isinstance(node, ast.IfExp):
+        body, other = constants(node.body, assigned), constants(node.orelse, assigned)
+        return None if body is None or other is None else body | other
+    if isinstance(node, ast.Name) and assigned.get(node.id):
+        found = [constants(value, assigned) for value in assigned[node.id]]
+        return None if None in found else set().union(*found)
+    return None
+
+
+def measured_keys_and_codes(path):
+    """Every key a check's ``measured=`` can carry in a source file, the fixed codes among its values,
+    and the expressions that could not be read (anything but a dict literal or a name assigned one)."""
+    keys, codes, unread = set(), set(), []
+    for function in ast.walk(ast.parse(path.read_text())):
+        if not isinstance(function, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        assigned = {}
+        for node in ast.walk(function):
+            if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
+                assigned.setdefault(node.targets[0].id, []).append(node.value)
+        for call in ast.walk(function):
+            for keyword in getattr(call, 'keywords', []) if isinstance(call, ast.Call) else []:
+                if keyword.arg != 'measured':
+                    continue
+                values = assigned.get(keyword.value.id, []) if isinstance(keyword.value, ast.Name) else [keyword.value]
+                for value in values or [keyword.value]:
+                    if not isinstance(value, ast.Dict):
+                        unread.append(ast.unparse(value))
+                        continue
+                    for literal in (node for node in ast.walk(value) if isinstance(node, ast.Dict)):
+                        for key, item in zip(literal.keys, literal.values):
+                            if key is not None:
+                                keys.add(key.value)
+                                codes |= constants(item, assigned) or set()
+    return keys, codes, unread
+
+
+def selection_codes(path, field):
+    """The codes of ``field = fields.Selection([...])`` in a model file."""
+    for node in ast.walk(ast.parse(path.read_text())):
+        if (isinstance(node, ast.Assign) and [getattr(target, 'id', None) for target in node.targets] == [field]
+                and isinstance(node.value, ast.Call) and node.value.args and isinstance(node.value.args[0], ast.List)):
+            return {item.elts[0].value for item in node.value.args[0].elts}
+    raise AssertionError(field)
+
+
 class AiReviewStatic(unittest.TestCase):
     def test_output_schema_stays_within_structured_output_limits(self):
         schema = json.loads((PROMPTS / 'schema.json').read_text())
@@ -163,6 +222,38 @@ class AiReviewStatic(unittest.TestCase):
         self.assertEqual(languages, {'en', 'ar'})
         harness = (ROOT / 'scripts/ai_eval.py').read_text()
         self.assertIn("parser.add_argument('--live'", harness, 'A live run is never the default')
+
+    def test_every_measured_key_and_code_is_written_out_for_the_person(self):
+        """A measured key without a label read in English in Arabic ("Index: 0.75 · Red below: 0.9",
+        15 November 2026): every key the checks can emit has a label, and every fixed code a value."""
+        checks = ast.parse((ADDON / 'lib/checks.py').read_text())
+        labels, values = literal_dict(checks, 'MEASURED_LABELS'), literal_dict(checks, 'MEASURED_VALUES')
+        catalogue = literal_dict(checks, 'CATALOGUE')
+        keys, codes, unread = measured_keys_and_codes(ADDON / 'lib/checks.py')
+        more_keys, more_codes, more_unread = measured_keys_and_codes(ADDON / 'models/collect.py')
+        # The only measured values not written as a dict: the certificate dry run's amounts and a
+        # re-evaluated check's own measured values.
+        self.assertEqual(unread + more_unread, ["dry.get('amounts', {})", "item['measured']"])
+        services = ast.parse((ROOT / 'addons/jakh_operations/services.py').read_text())
+        amounts = next(node for node in ast.walk(services) if isinstance(node, ast.FunctionDef) and node.name == 'certificate_amounts')
+        returned = [node.value for node in ast.walk(amounts) if isinstance(node, ast.Return) and isinstance(node.value, ast.Dict)]
+        self.assertEqual(len(returned), 1)
+        keys |= more_keys | {key.value for key in returned[0].keys}
+        self.assertIn('red_below', keys)
+        self.assertIn('net_before_tax', keys)
+        self.assertEqual(sorted(keys - labels), [], 'Measured keys without a label')
+        self.assertEqual(sorted(labels - keys), [], 'Labels for keys no check emits')
+        self.assertEqual(sorted((codes | more_codes) - values - catalogue), [], 'Fixed codes without a value text')
+        # Codes that come from the record: the claim party and next step, and the company budget check.
+        collect = (ADDON / 'models/collect.py').read_text()
+        step = re.search(r"step = ('notice_due' if .*)", collect)
+        self.assertIsNotNone(step)
+        record_codes = constants(ast.parse(step.group(1), mode='eval').body, {}) - {None}
+        record_codes |= selection_codes(ROOT / 'addons/jakh_operations/models/change_control.py', 'party')
+        record_codes |= selection_codes(ROOT / 'addons/jakh_operations/models/cost_control.py', 'jakh_budget_check')
+        self.assertEqual(sorted(record_codes - values), [], 'Record codes without a value text')
+        selections = (ADDON / 'lib/checks.py').read_text()
+        self.assertIn("MEASURED_SELECTIONS = {'state': 'state', 'stage': 'review_stage'}", selections)
 
     def test_data_files_use_odoo_20_access_letters(self):
         for line in (ADDON / 'security/ir.access.csv').read_text().splitlines()[1:]:

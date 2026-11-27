@@ -448,6 +448,15 @@ def rehearsal_script(paths, header_paths):
             'console.log(JSON.stringify({pages,headers}));' % (json.dumps(paths), json.dumps(header_paths)))
 
 
+def checked_paths(manifest, live_assets):
+    """Every path site_checks reads, once each: the rehearsal fetches them all in one go.
+    (Website R14's first owner build, 15 November 2026, stopped on a KeyError: its
+    expect_absent-only paths such as /ar/?r14=ai were never fetched.)"""
+    paths = manifest['pages'] + list(live_assets) + ['/en/roles', '/ar/roles'] + list(manifest['expect_text']) \
+        + list(manifest.get('expect_absent', {}))
+    return list(dict.fromkeys(paths))
+
+
 def stage_build(_args):
     facts = read_receipt('facts')
     require(inspect(WEBSITE)['Image'] == facts['website_image'], 'The live website image changed since facts; rerun facts')
@@ -474,7 +483,7 @@ def stage_build(_args):
         '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', image)
     try:
         time.sleep(3)
-        paths = manifest['pages'] + facts['live_assets'] + ['/en/roles', '/ar/roles'] + list(manifest['expect_text'])
+        paths = checked_paths(manifest, facts['live_assets'])
         fetched = json.loads(out('docker', 'exec', '-i', REHEARSAL, 'node', '--input-type=module', '-',
                                  input=rehearsal_script(paths, list(manifest.get('expect_headers', {}))).encode()))
         results = site_checks(lambda path: tuple(fetched['pages'][path]), manifest, facts['live_assets'])

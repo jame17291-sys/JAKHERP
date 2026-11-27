@@ -4,8 +4,9 @@
 // supplier and customer details are frozen into it when it is issued.
 import { all, get, insert, run, touch, transaction, update } from './db.mjs';
 import { activities, businessSettings, iso, log, need, nextNumber, today } from './common.mjs';
-import { CURRENCIES, CYCLE_MONTHS, INVOICE_KINDS, LANGUAGES, PAYMENT_METHODS, addDays } from './domain.mjs';
+import { CURRENCIES, CYCLE_MONTHS, INVOICE_KINDS, LANGUAGES, PAYMENT_METHODS, addDays, dubaiDate, periodEnd } from './domain.mjs';
 import { FieldError, HttpError, requireVersion, rules as r, validate } from './validate.mjs';
+import { packName, packOf } from '../public/pricing.js';
 
 const SERIES = { invoice: 'INV', proforma: 'PF', credit_note: 'CN' };
 const LETTERHEAD_KEYS = ['legal_name', 'business_address', 'business_email', 'business_phone', 'business_website', 'tax_number',
@@ -194,13 +195,6 @@ function periodText(start, end, language) {
   return `${format(start)} – ${format(end)}`;
 }
 
-function periodEnd(start, months) {
-  const date = new Date(`${start}T00:00:00Z`);
-  date.setUTCMonth(date.getUTCMonth() + months);
-  date.setUTCDate(date.getUTCDate() - 1);
-  return date.toISOString().slice(0, 10);
-}
-
 /** From a sent or accepted quotation: the first billing period of every monthly line, and the one-off lines. */
 export function invoiceFromQuote(ctx, quoteId, input) {
   const kind = r.choice({ proforma: 1, invoice: 1 }, { required: true })(input.kind, 'kind', 'Type');
@@ -229,9 +223,11 @@ export function invoiceFromSubscription(ctx, subscriptionId) {
     const sub = need(get(ctx.db, 'SELECT * FROM subscriptions WHERE id = ?', subscriptionId), 'customer subscription');
     const months = CYCLE_MONTHS[sub.billing_cycle] || 1;
     const start = sub.billed_until ? addDays(sub.billed_until, 1) : sub.start_date || today(ctx);
-    const end = periodEnd(start, months);
+    const end = periodEnd(start, months, Number((sub.start_date || start).slice(8, 10)));
     const language = get(ctx.db, 'SELECT language FROM contacts WHERE company_id = ? ORDER BY id LIMIT 1', sub.company_id)?.language || 'en';
-    const description = language === 'ar' ? `اشتراك JAKH ERP، جميع التطبيقات: ${periodText(start, end, 'ar')}` : `JAKH ERP subscription, all apps: ${periodText(start, end, 'en')}`;
+    const pack = packOf(sub.users, sub.price_cents, sub.currency);
+    const named = pack ? `${packName(pack, language)}: ` : '';
+    const description = language === 'ar' ? `${named}اشتراك JAKH ERP، جميع التطبيقات: ${periodText(start, end, 'ar')}` : `${named}JAKH ERP subscription, all apps: ${periodText(start, end, 'en')}`;
     const id = createDraft(ctx, { kind: 'invoice', companyId: sub.company_id, subscriptionId, header: { language, currency: sub.currency, period_start: start, period_end: end },
       items: [{ description, quantity: sub.users, unit_cents: sub.price_cents * months }] });
     log(ctx, 'system', `Invoice drafted for ${periodText(start, end, 'en')}.`, { company_id: sub.company_id, subscription_id: subscriptionId });
@@ -352,8 +348,15 @@ export function issueInvoice(ctx, id, input) {
       const done = settled(ctx, source.id);
       if (totals.total_cents > source.amount_cents - done.credited_cents) throw new HttpError(400, 'The credit note is more than what is left to credit on the invoice.');
     }
-    const number = nextNumber(ctx, 'invoices', SERIES[invoice.kind]);
-    update(ctx.db, 'invoices', id, version, { number, status: 'sent', issued_at: iso(ctx), amount_cents: totals.total_cents, description: items[0].description,
+    // A draft nobody re-dated is dated the day it is issued (its payment term kept); a date chosen
+    // on the draft, such as an invoice issued earlier elsewhere, is kept. The number's year is the date's.
+    const dates = {};
+    if (invoice.issue_date < today(ctx) && invoice.issue_date === dubaiDate(Date.parse(invoice.created_at))) {
+      dates.issue_date = today(ctx);
+      if (invoice.due_date) dates.due_date = addDays(today(ctx), Math.max(0, Math.round((Date.parse(invoice.due_date) - Date.parse(invoice.issue_date)) / 86400000)));
+    }
+    const number = nextNumber(ctx, 'invoices', SERIES[invoice.kind], (dates.issue_date || invoice.issue_date).slice(0, 4));
+    update(ctx.db, 'invoices', id, version, { ...dates, number, status: 'sent', issued_at: iso(ctx), amount_cents: totals.total_cents, description: items[0].description,
       snapshot: JSON.stringify({ head, company, contact }) }, iso(ctx));
     if (invoice.kind === 'invoice' && invoice.subscription_id && invoice.period_end) {
       const sub = get(ctx.db, 'SELECT billed_until FROM subscriptions WHERE id = ?', invoice.subscription_id);
@@ -393,6 +396,7 @@ export function recordPayment(ctx, input) {
         if (cents > invoice.balance_cents) throw new FieldError('allocations', `That is more than the balance of ${invoice.number}.`);
         if (cents > left) throw new FieldError('allocations', 'The amounts applied are more than the payment.');
         if (cents) allocations.push({ invoice, cents });
+        invoice.balance_cents -= cents;   // the same invoice listed twice is checked against what is still open
         left -= cents;
       }
     } else {
@@ -496,7 +500,13 @@ export function vatReport(ctx, { from, to }) {
 }
 
 export function vatCsv(report) {
-  const cell = value => { const text = value === null || value === undefined ? '' : String(value); return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text; };
+  const cell = value => {
+    let text = value === null || value === undefined ? '' : String(value);
+    // A customer name like "=HYPERLINK(…)" (website form, CSV import) must not run in a spreadsheet;
+    // amounts such as -12.50 (credit notes) stay numbers.
+    if (/^[=+\-@\t\r]/.test(text) && !/^-\d+(\.\d+)?$/.test(text)) text = `'${text}`;
+    return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+  };
   const header = ['number', 'type', 'issue_date', 'customer', 'customer_trn', 'currency', 'net', 'vat', 'total', 'net_aed', 'vat_aed'];
   const rows = report.rows.map(row => [row.number, row.kind, row.issue_date, row.company, row.customer_trn, row.currency, (row.net_cents / 100).toFixed(2),
     (row.vat_cents / 100).toFixed(2), (row.total_cents / 100).toFixed(2), (row.net_aed_fils / 100).toFixed(2), (row.vat_aed_fils / 100).toFixed(2)]);

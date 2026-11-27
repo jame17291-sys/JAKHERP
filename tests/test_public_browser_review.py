@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from historical_transport import source_bytes
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,7 +18,7 @@ import update_public_browser_review as release
 class BrowserReviewRelease(unittest.TestCase):
     def test_overlay_is_complete_exact_delta_from_accepted_r28(self):
         paths = subprocess.check_output(['git', 'diff', '--name-only',
-            release.PARENT_SOURCE, '--', 'addons'], cwd=ROOT, text=True).splitlines()
+            release.PARENT_SOURCE, '9f571e7ec0cbecdcdff913309d14bc224881892e', '--', 'addons'], cwd=ROOT, text=True).splitlines()
         self.assertEqual({path for path in paths if '/tests/' not in path}, set(release.FILES))
 
     def test_shell_transports_archive_on_stdin_without_running_gcloud(self):
@@ -65,7 +66,7 @@ print(json.dumps({'app':u.APP,'parent':r.I.M.PARENT_APP,'source':r.I.M.PARENT_SO
         hashes = dict((path, sha) for sha, path in re.findall(r'"([a-f0-9]{64})" "\$JAKH_FORM_TOOLS/([^\"]+)"', script))
         self.assertEqual(paths, set(hashes))
         for path, sha in hashes.items():
-            self.assertEqual(hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), sha, path)
+            self.assertEqual(hashlib.sha256(source_bytes(path, release='r29')).hexdigest(), sha, path)
         self.assertTrue(set(release.FILES) <= paths)
         self.assertIn('scripts/verify_browser_bindings.py', paths)
         with tempfile.TemporaryDirectory() as directory:
@@ -73,7 +74,7 @@ print(json.dumps({'app':u.APP,'parent':r.I.M.PARENT_APP,'source':r.I.M.PARENT_SO
             for path in paths:
                 destination = target / path
                 destination.parent.mkdir(parents=True, exist_ok=True)
-                destination.write_bytes((ROOT / path).read_bytes())
+                destination.write_bytes(source_bytes(path, release='r29'))
             run = subprocess.run([sys.executable, '-B', str(target / 'deploy/release/update_public_browser_review.py'), '--help'], capture_output=True, text=True)
             self.assertEqual(run.returncode, 0, run.stderr)
             self.assertIn('R29', run.stdout)

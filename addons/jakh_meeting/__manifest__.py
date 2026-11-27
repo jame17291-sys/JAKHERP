@@ -1,8 +1,8 @@
 {
     'name': 'JAKH Meetings and Recording',
-    'version': '20.0.1.0.1',
+    'version': '20.0.1.0.3',
     'category': 'Construction',
-    'summary': 'Video-meeting recording through the Odoo SFU: who may record, consent from every participant, '
+    'summary': 'Video-meeting recording through the built-in media server: who may record, consent from every participant, '
                'project and company scope, retention and legal hold',
     'author': 'JAKH', 'license': 'LGPL-3',
     'depends': ['jakh_core', 'jakh_branding', 'mail', 'calendar', 'project'],

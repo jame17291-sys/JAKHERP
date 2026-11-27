@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "release": "jakh-demo-20261114-r32",
+  "image": "sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4",
+  "source": "e3eb49c41696c723445b196ea2a4fc66345f1498",
+  "receipt_directory": "/home/jame17291/.jakh-releases/public-r32-live-838deb5877cd",
+  "nightly_golden": "2026-11-14T202015Z",
+  "nightly_restore_verified": true,
+  "daily_backup_restore_verified": true,
+  "timers_active": true,
+  "website_ops_unchanged": true,
+  "previous_release_rollback_retained": true,
+  "browser_acceptance_completed": false,
+  "evidence_basis": "Owner Cloud Shell output supplied 2026-11-15; R32 running, both timers active.",
+  "observed_free_space": "11G available / 38G usable, 72% used",
+  "governed_pdfs": {
+    "en_US": {
+      "pdf": true,
+      "bytes": 70927
+    },
+    "ar_001": {
+      "pdf": true,
+      "bytes": 99597
+    }
+  },
+  "native_performance_guard": {
+    "passed": true,
+    "public_median_ms": 265.42,
+    "candidate_median_ms": 222.15,
+    "limit_ms": 515.4200000000001,
+    "basis": "median of three warm shared-process ORM reads; budget is baseline plus greater of 250ms or 50%; not browser/SLA evidence"
+  }
+}

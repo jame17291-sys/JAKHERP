@@ -1,0 +1,98 @@
+{
+  "stage": "owner-confirmed-r31-rehearsal-cleanup",
+  "service": "jakh-retired-cleanup-20261114T191433.service",
+  "passed": true,
+  "reported_exit_status": 0,
+  "reported_runtime_seconds": 275.775,
+  "removed_rehearsal_copies": 10,
+  "free_bytes_before": 7318450176,
+  "free_bytes_after": 12023721984,
+  "recovered_bytes": 4705271808,
+  "all_cloud_readbacks_verified": true,
+  "archives": [
+    {
+      "attempt": "public-r28-live-09a6c4d3c6d5",
+      "copy": "sandbox",
+      "archive_uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-09a6c4d3c6d5/retired-after-r31/public-r28-live-09a6c4d3c6d5-sandbox-6a6a6fa4.tar.gz",
+      "archive_bytes": 86127276,
+      "sha256": "9c239f07e761f0be1d8f6180d8ee5ffdc4cc5f1465ac914adc33e42bbe76d81f",
+      "cloud_readback_verified": true
+    },
+    {
+      "attempt": "public-r28-live-09a6c4d3c6d5",
+      "copy": "preflight-before",
+      "archive_uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-09a6c4d3c6d5/retired-after-r31/public-r28-live-09a6c4d3c6d5-preflight-before-d7492acc.tar.gz",
+      "archive_bytes": 86244159,
+      "sha256": "5fd7137686c024fc6f09b1f552a674a1f9731e57b640c6807153c38b94f5133c",
+      "cloud_readback_verified": true
+    },
+    {
+      "attempt": "public-r30-live-75e7f1a2bc31",
+      "copy": "sandbox",
+      "archive_uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-75e7f1a2bc31/retired-after-r31/public-r30-live-75e7f1a2bc31-sandbox-18480ffa.tar.gz",
+      "archive_bytes": 91782917,
+      "sha256": "4aed99ef985f9f7de9dcc05e618e88370912d0d1aff002bb0c27d2b738d2630f",
+      "cloud_readback_verified": true
+    },
+    {
+      "attempt": "public-r30-live-75e7f1a2bc31",
+      "copy": "preflight-before",
+      "archive_uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-75e7f1a2bc31/retired-after-r31/public-r30-live-75e7f1a2bc31-preflight-before-6e473ca5.tar.gz",
+      "archive_bytes": 87996133,
+      "sha256": "1e964ff5c765bdf01b163af976cc0f5255640d07acebea8ff174caa6cb7c7dd2",
+      "cloud_readback_verified": true
+    },
+    {
+      "attempt": "public-r30-live-05deb0c32637",
+      "copy": "sandbox",
+      "archive_uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-05deb0c32637/retired-after-r31/public-r30-live-05deb0c32637-sandbox-07cc8338.tar.gz",
+      "archive_bytes": 154856474,
+      "sha256": "21d29a90e8fd417303cafc5c5efbc13b4ac2003563110e45f059af54df998813",
+      "cloud_readback_verified": true
+    },
+    {
+      "attempt": "public-r30-live-05deb0c32637",
+      "copy": "preflight-before",
+      "archive_uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-05deb0c32637/retired-after-r31/public-r30-live-05deb0c32637-preflight-before-9b49196c.tar.gz",
+      "archive_bytes": 88194247,
+      "sha256": "9d60fd17f5f7823b21cfb5c9e756059788d5779c25ee9c0497436dd9b039cc62",
+      "cloud_readback_verified": true
+    },
+    {
+      "attempt": "public-r30-live-5caaab3d37a2",
+      "copy": "sandbox",
+      "archive_uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-5caaab3d37a2/retired-after-r31/public-r30-live-5caaab3d37a2-sandbox-9cd301ee.tar.gz",
+      "archive_bytes": 148862087,
+      "sha256": "a3baff2b6762d89c6c1c9b51b84d692fb2f26dd8c5b7c25b2e18ae2a0b52df41",
+      "cloud_readback_verified": true
+    },
+    {
+      "attempt": "public-r30-live-5caaab3d37a2",
+      "copy": "preflight-before",
+      "archive_uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-5caaab3d37a2/retired-after-r31/public-r30-live-5caaab3d37a2-preflight-before-9ad108fa.tar.gz",
+      "archive_bytes": 88103378,
+      "sha256": "863a2f5d4e2325ae6d6c32c898d7fc66386d062f79a26e4691002f8a0c786953",
+      "cloud_readback_verified": true
+    },
+    {
+      "attempt": "public-r30-live-9da1539df6ce",
+      "copy": "sandbox",
+      "archive_uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-9da1539df6ce/retired-after-r31/public-r30-live-9da1539df6ce-sandbox-c5602513.tar.gz",
+      "archive_bytes": 152686772,
+      "sha256": "a065832c33def48df32c592a8a0582c43074c1a976082feeec8f8c51fba9a40b",
+      "cloud_readback_verified": true
+    },
+    {
+      "attempt": "public-r30-live-9da1539df6ce",
+      "copy": "preflight-before",
+      "archive_uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-9da1539df6ce/retired-after-r31/public-r30-live-9da1539df6ce-preflight-before-90cd8dff.tar.gz",
+      "archive_bytes": 88049689,
+      "sha256": "14a475cc0c01cf042795e33dd2f5e2d03003923672f52432d912e55492640c66",
+      "cloud_readback_verified": true
+    }
+  ],
+  "offsite_archive_bytes": 1072903132,
+  "offsite_retirement_completed": false,
+  "service_preservation_basis": "Successful pinned tool rechecked container identities and active backup/reset timers; supplied tail omits its leading preservation flags.",
+  "evidence": "Owner-provided final journal/result; no fresh direct agent SSH."
+}

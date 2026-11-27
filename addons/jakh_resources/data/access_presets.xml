@@ -3,7 +3,7 @@
        keep an administrator's reviewed changes. -->
   <data noupdate="1">
     <record id="jakh_core.access_preset_hr_manager" model="jakh.access.preset">
-      <field name="description">Manages employee records, time off, attendance and all timesheets with native Employees, Time Off and Attendance administrator rights. Upstream Odoo also makes HR officers Maintenance equipment managers, for equipment issued to employees. Payroll, WPS and Settings administration are not included.</field>
+      <field name="description">Manages employee records, time off, attendance and all timesheets with native Employees, Time Off and Attendance administrator rights. These native rights also make HR officers Maintenance equipment managers, for equipment issued to employees. Payroll, WPS and Settings administration are not included.</field>
       <field name="group_ids" eval="[(6, 0, [ref('hr.group_hr_manager'), ref('hr_holidays.group_hr_holidays_manager'), ref('hr_attendance.group_hr_attendance_manager'), ref('hr_timesheet.group_hr_timesheet_approver')])]"/>
       <field name="required_module" eval="False"/>
     </record>
@@ -46,7 +46,7 @@
     <record id="access_preset_fleet_coordinator" model="jakh.access.preset">
       <field name="name">Fleet Coordinator</field>
       <field name="code">fleet_coordinator</field>
-      <field name="description">Keeps vehicle records, registration, insurance and lease contracts, odometer readings and driver assignments with native Fleet officer rights, which upstream Odoo pairs with Maintenance equipment manager rights so vehicles can be serviced as equipment. Fleet service records are read-only; recording service costs, fleet settings and the cost report remain with the Plant &amp; Equipment Manager.</field>
+      <field name="description">Keeps vehicle records, registration, insurance and lease contracts, odometer readings and driver assignments with native Fleet officer rights, which come with Maintenance equipment manager rights so vehicles can be serviced as equipment. Fleet service records are read-only; recording service costs, fleet settings and the cost report remain with the Plant &amp; Equipment Manager.</field>
       <field name="scope_default">company</field>
       <field name="finance_scope">all</field>
       <field name="group_ids" eval="[(6, 0, [ref('fleet.fleet_group_user'), ref('hr_holidays.group_hr_holidays_employee'), ref('hr_attendance.group_hr_attendance_own')])]"/>

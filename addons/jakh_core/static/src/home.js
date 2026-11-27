@@ -8,7 +8,8 @@ import { patch } from "@web/core/utils/patch";
 import { _t } from "@web/core/l10n/translation";
 import { WebClient } from "@web/webclient/webclient";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
-import { filterCatalogue, getFirstActionMenu, getModuleEntries, iconForMenu, normalizeSearch, searchMenus } from "@jakh_core/navigation";
+import "@web/webclient/menus/menu_providers";
+import { filterCatalogue, getFirstActionMenu, getModuleEntries, iconForMenu, normalizeSearch, searchMenus, withAppIcons } from "@jakh_core/navigation";
 
 export function recordAction(record) {
     return { type: "ir.actions.act_window", res_model: record.model, res_id: record.id, views: [[false, "form"]], target: "current" };
@@ -195,6 +196,13 @@ registry.category("command_setup").add("/", {
     name: _t("menus and documents"),
     placeholder: _t("Search menus and documents (e.g. po: 00012)..."),
 }, { force: true });
+// Its app rows show the same icons as the home screen.
+patch(registry.category("command_provider").get("menu"), {
+    provide() {
+        const menuService = useService("menu");
+        return withAppIcons(super.provide(...arguments), getModuleEntries(menuService));
+    },
+});
 registry.category("command_provider").add("jakh_records", {
     namespace: "/",
     async provide(options) {

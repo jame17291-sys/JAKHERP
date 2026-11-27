@@ -101,6 +101,21 @@ class TestViewAs(HttpCase):
         self.assertEqual(back.status_code, 303)
         self.assertEqual(self.session_info()['uid'], self.admin_user.id)
 
+    def test_supplier_persona_has_portal_rights_only_and_lands_on_supply(self):
+        self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)
+        ViewAs = self.env['jakh.view.as'].with_user(self.admin_user)
+        supplier = self.env['res.partner'].create({'name': 'QA supplier demonstration contact'})
+        persona = ViewAs._prepare_portal_persona('portal.supplier', supplier)
+        self.assertTrue(persona.share)
+        self.assertTrue(persona.has_group('base.group_portal'))
+        self.assertFalse(persona.has_group('base.group_user'))
+        self.assertFalse(persona.has_group('jakh_core.group_platform_owner'))
+        self.assertEqual(ViewAs._portal_labels()['portal.supplier'], 'Supplier portal')
+        self.authenticate('qa.viewas.admin', 'qa.viewas.admin.pass')
+        result = self.make_jsonrpc_request('/jakh/view_as/start', {'code': 'portal.supplier'})
+        self.assertEqual(result['redirect'], '/my/jakh/supply')
+        self.assertEqual(self.session_info()['uid'], persona.id)
+
     def test_consultant_persona_lands_on_my_court_without_the_admin_identity_check(self):
         self.env['ir.config_parameter'].sudo().set_bool(DEMONSTRATION_PARAMETER, True)
         ViewAs = self.env['jakh.view.as'].with_user(self.admin_user)

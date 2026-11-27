@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- A project name takes its own direction on the card (R40 browser check, 16 November 2026): a long
+       English name on an Arabic screen is shortened at its end ("Crescent Tower — 20-floor gl…") instead
+       of losing its start, and an Arabic name on an English screen keeps reading right to left. -->
+  <record id="project_card_name_direction" model="ir.ui.view">
+    <field name="name">project.project.card.jakh.name.direction</field>
+    <field name="model">project.project</field>
+    <field name="inherit_id" ref="project.view_project_card"/>
+    <field name="arch" type="xml">
+      <xpath expr="//span[field[@name='display_name']]" position="attributes">
+        <attribute name="dir">auto</attribute>
+      </xpath>
+    </field>
+  </record>
+</odoo>

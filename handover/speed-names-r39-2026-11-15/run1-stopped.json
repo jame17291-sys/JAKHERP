@@ -1,0 +1,83 @@
+{
+  "observed": "2026-11-15, owner-run R39 step 2 and private log tail, relayed by the coordinating session",
+  "release_commit": "14d71b0bb8989cf263cb27b2e0ad02b02517c32a",
+  "run": {
+    "unit": "jakh-speed-names-20261115T181902",
+    "receipt_folder": "public-r39-live-a77275e9ff5b",
+    "duration_minutes": 16,
+    "stopped_in": "rehearsal on the private copy, after R31's replay (last progress line: prepare additive demo phase run_reviews); R32-R37 acceptance passed",
+    "error": "AssertionError: jakh_ai 20.0.1.4.1 not installed (composed acceptance line 363, R38's inherited check)",
+    "state": {
+      "public_stop_started": false,
+      "rolled_back": true,
+      "database_changed": false,
+      "original_stopped": false
+    },
+    "before": {
+      "company_names": {
+        "main_company": "My Company",
+        "sales_demo": "Sandstone Contracting LLC"
+      },
+      "free": "4.3G"
+    },
+    "after": {
+      "jakh-demo-r38-live": "up",
+      "active_jakh_jobs": 0,
+      "free": "3.2G at 18:39 UTC"
+    }
+  },
+  "not_reached": [
+    "R38 AI check (rest)",
+    "R39 speed check",
+    "R39 demo company names step",
+    "public cutover"
+  ],
+  "cause": "R38 (update_public_ai_checks.AI_CHECK) pins the jakh_ai version it installed; R39 installs 20.0.1.4.2 and reused the inherited acceptance unchanged. R39's local evidence ran only R39's SPEED_CHECK natively with stand-ins for the inherited part.",
+  "fix": {
+    "commit": "a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0",
+    "branch": "work/r39-speed-names-2026-11-15",
+    "changes": [
+      "update_public_speed_names.configure rewrites R38_AI_PIN to R39's jakh_ai version (exactly one occurrence required)",
+      "require_current_pins: every addon version literal in the composed acceptance must be a version R39 installs, a named one must be that addon's",
+      "run_public_speed_names.sh: only the updater's SHA-256 changed; the 17 runtime files are byte-identical to 14d71b0"
+    ],
+    "other_version_literals_in_composed_acceptance": [
+      "R39's own r39_expected (matches R39's versions)"
+    ]
+  },
+  "cleanup_command": {
+    "tool": "deploy/release/cleanup_failed_r38_r39.py",
+    "runner": "deploy/release/run_failed_attempt_cleanup.sh",
+    "pinned_files": 6,
+    "attempts": {
+      "public-r38-live-4baba456fd38": "R38 run 1, speed guard after the cutover had started; rolled back (checkpoint already cloud-verified): sandbox, preflight-before, before",
+      "public-r38-live-1c1f1c183299": "R38 run 2, rehearsal (PDF 422): sandbox, preflight-before",
+      "public-r39-live-a77275e9ff5b": "R39 run 1, rehearsal (inherited pin): sandbox, preflight-before"
+    },
+    "kept": [
+      "jakh-demo-r38-live",
+      "jakh-demo-r37-live",
+      "public-r38-live-69bfccb5b8a1 (R37 rollback checkpoint)",
+      "state/receipts/logs of every folder",
+      "golden, backups, volumes, images"
+    ],
+    "ran_on_vm": false
+  },
+  "evidence": {
+    "portable": "1,025 OK, 2 skipped (wt-r39b at the fix)",
+    "release_tests_on_committed_bytes": "test_public_speed_names 8 OK, test_cleanup_failed_r38_r39 9 OK",
+    "composed_version_test": "every module-version statement of the full composed acceptance runs against R39's versions; the unfixed composition fails with 'jakh_ai 20.0.1.4.1 not installed'",
+    "native": "new synthetic cluster (port 18781, full runtime, fix tree): R38's inherited AI check then R39's check, as composed, with every top-level import of the R31-R37 part: passed (jakh_ai 20.0.1.4.2, checks-only, Arabic text; Reports hub 78 entries in 25 queries; 88 Arabic AI labels; PDF reaper present)",
+    "local_mappings": [
+      "jakh_erp.addons -> odoo.addons (vendor engine)",
+      "/opt/jakh-runtime/addons -> worktree addons"
+    ],
+    "native_suite_on_fix": "962 tests, 0 failures, 0 errors, 0 skip notices; all 13 JAKH test packages (new synthetic cluster, port 18791, tree a4aac1d)"
+  },
+  "not_claimed": [
+    "passed hosted rehearsal",
+    "live run",
+    "cleanup run on the VM or its duration",
+    "browser check"
+  ]
+}

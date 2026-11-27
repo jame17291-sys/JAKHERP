@@ -61,7 +61,8 @@ function emailHtml(message, documentPage) {
   const note = String(html`<div style="font:14px/1.6 Arial,sans-serif;color:#14242f;white-space:pre-wrap;max-width:640px">${message}</div>`);
   if (!documentPage) return `<!doctype html><html><body>${note}</body></html>`;
   // Without a PDF the document itself is the email: the note above it.
-  return documentPage.replace('<div class="page">', `<div class="page">${note}<hr style="border:0;border-top:1px solid #e1e7e8;margin:18px 0">`);
+  // A function, so "$&" or "$'" typed in the message is text, not a replacement pattern.
+  return documentPage.replace('<div class="page">', () => `<div class="page">${note}<hr style="border:0;border-top:1px solid #e1e7e8;margin:18px 0">`);
 }
 
 export async function sendDocument(ctx, input, { mailer, renderPdf, portal = null }) {
@@ -99,7 +100,7 @@ export async function sendDocument(ctx, input, { mailer, renderPdf, portal = nul
   let text = message;
   const contact = portal && document.companyId ? get(ctx.db, 'SELECT id FROM contacts WHERE company_id = ? AND email = ?', document.companyId, to) : null;
   if (contact) {
-    const user = ensurePortalUser(ctx.db, contact.id, iso(ctx));
+    const user = ensurePortalUser(ctx.db, contact.id, iso(ctx), { reactivate: false });
     const target = { quote: `/portal/quotes/${id}`, invoice: `/portal/invoices/${id}`, receipt: `/portal/payments/${id}`, statement: '/portal/invoices' }[type];
     if (user && target) {
       const arabic = document.language === 'ar';

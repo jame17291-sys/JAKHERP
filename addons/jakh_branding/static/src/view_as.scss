@@ -36,10 +36,13 @@
         &:hover { background: #fef3c7 !important; }
     }
 }
+// Beside the sidebar on narrower windows the button keeps its icon and title.
+@media (max-width: 1199.98px) {
+    .o_main_navbar .jakh_view_as_label { display: none; }
+    .o_main_navbar .jakh_view_as_button span { display: none; }
+}
 // Phones: the banner keeps only its return button, tight enough that the
 // bar still fits beside the language switch (no sideways page scroll).
 @media (max-width: 767px) {
-    .o_main_navbar .jakh_view_as_label { display: none; }
-    .o_main_navbar .jakh_view_as_button span { display: none; }
     .o_main_navbar .jakh_view_as_active { padding: 3px; .btn { margin-inline-start: 0 !important; padding-inline: 8px; } }
 }

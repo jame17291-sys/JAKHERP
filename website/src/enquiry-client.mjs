@@ -1,8 +1,9 @@
 // Keep the existing mail/API contract while making the demo note optional.
-export function prepareDemoMessage(message, workflow = '', contact = false) {
+export function prepareDemoMessage(message, workflow = '', contact = false, country = '') {
   const note = typeof message === 'string' ? message.trim() : '';
   if (contact) return note;
-  const context = workflow ? `Workflow: ${workflow}\n\n` : '';
+  const lines = [workflow && `Workflow: ${workflow}`, country && `Country: ${country}`].filter(Boolean);
+  const context = lines.length ? `${lines.join('\n')}\n\n` : '';
   return `Request for a JAKH product demonstration.\n\n${context}${note}`.trim();
 }
 

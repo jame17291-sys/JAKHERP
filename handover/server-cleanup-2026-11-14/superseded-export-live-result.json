@@ -1,0 +1,294 @@
+{
+  "stage": "superseded-export-retirement-after-r32",
+  "apply": true,
+  "protected_recovery_objects": 25,
+  "current_release": "R33",
+  "immediate_rollback": "R32",
+  "candidate_bytes": 8256817607,
+  "already_absent": 0,
+  "removed_live_generations": [
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/runtime-7e30bbb9a47a.tar.gz",
+      "generation": "1794316185045495",
+      "bytes": 468779602
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/before/data.tar",
+      "generation": "1794316541055632",
+      "bytes": 149585920
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/before/pg.tar",
+      "generation": "1794316530507626",
+      "bytes": 252303360
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/preflight-before/data.tar",
+      "generation": "1794316270537453",
+      "bytes": 149585920
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r23-live-350f59b9a7f5/preflight-before/pg.tar",
+      "generation": "1794316259942523",
+      "bytes": 252303360
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/runtime-6fc3254a438a.tar.gz",
+      "generation": "1794386110052540",
+      "bytes": 470187477
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/before/data.tar",
+      "generation": "1794386451580649",
+      "bytes": 149278720
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/before/pg.tar",
+      "generation": "1794386441969053",
+      "bytes": 247552000
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/preflight-before/data.tar",
+      "generation": "1794386188919240",
+      "bytes": 149278720
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r24-live-a14dde2933bd/preflight-before/pg.tar",
+      "generation": "1794386178951459",
+      "bytes": 247552000
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/runtime-8378898b3326.tar.gz",
+      "generation": "1794396005659152",
+      "bytes": 471132632
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/before/data.tar",
+      "generation": "1794396426502645",
+      "bytes": 106567680
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/before/pg.tar",
+      "generation": "1794396416581556",
+      "bytes": 252385280
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/preflight-before/data.tar",
+      "generation": "1794396107223825",
+      "bytes": 106567680
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r25-live-fa9dde4515a2/preflight-before/pg.tar",
+      "generation": "1794396094801807",
+      "bytes": 252385280
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/runtime-a77ef04db8d2.tar.gz",
+      "generation": "1794592721276729",
+      "bytes": 472467889
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/before/data.tar",
+      "generation": "1794593071641746",
+      "bytes": 92528640
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/before/pg.tar",
+      "generation": "1794593061772632",
+      "bytes": 258846720
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/preflight-before/data.tar",
+      "generation": "1794592803986946",
+      "bytes": 92528640
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-d58d8dc10816/preflight-before/pg.tar",
+      "generation": "1794592791167762",
+      "bytes": 258846720
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/runtime-72220e724abf.tar.gz",
+      "generation": "1794601101020784",
+      "bytes": 473202063
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/before/data.tar",
+      "generation": "1794601442176810",
+      "bytes": 107079680
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/before/pg.tar",
+      "generation": "1794601431392365",
+      "bytes": 266946560
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/preflight-before/data.tar",
+      "generation": "1794601149534798",
+      "bytes": 107079680
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r29-live-138663fff911/preflight-before/pg.tar",
+      "generation": "1794601136893520",
+      "bytes": 266946560
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/runtime-948df81fd23f.tar.gz",
+      "generation": "1794656923716944",
+      "bytes": 474313913
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/before/data.tar",
+      "generation": "1794657806252760",
+      "bytes": 93030400
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/before/pg.tar",
+      "generation": "1794657796811297",
+      "bytes": 276664320
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/preflight-before/data.tar",
+      "generation": "1794656977187273",
+      "bytes": 93030400
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-0fc79938e308/preflight-before/pg.tar",
+      "generation": "1794656964347188",
+      "bytes": 276664320
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261021-r2-703aa196.tar.gz",
+      "generation": "1794299684151309",
+      "bytes": 36217488
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261022-r3-e2a05ad5.tar.gz",
+      "generation": "1794299723076461",
+      "bytes": 85646360
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261022-r4-ab065157.tar.gz",
+      "generation": "1794299744992970",
+      "bytes": 78435430
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261022-r5-4e3ff69c.tar.gz",
+      "generation": "1794299767960258",
+      "bytes": 82156874
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261023-r6-948d864f.tar.gz",
+      "generation": "1794299791920890",
+      "bytes": 98157282
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261023-r7-6ed959cc.tar.gz",
+      "generation": "1794299808835299",
+      "bytes": 54352939
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261024-r8-bd775f2f.tar.gz",
+      "generation": "1794299825103908",
+      "bytes": 46867008
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261025-r9-62be00e5.tar.gz",
+      "generation": "1794299840789498",
+      "bytes": 47494553
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261026-r10-381615d0.tar.gz",
+      "generation": "1794299858522927",
+      "bytes": 61670891
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261026-r11-8f96a9ef.tar.gz",
+      "generation": "1794299875816200",
+      "bytes": 54370029
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261026-r12-f1b2da6a.tar.gz",
+      "generation": "1794299892555653",
+      "bytes": 49282935
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/maintenance-20261026-r13-2319d9f9.tar.gz",
+      "generation": "1794299910527123",
+      "bytes": 54254685
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/website-20261016-r2-729cabce.tar.gz",
+      "generation": "1794299918834635",
+      "bytes": 2686258
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/website-20261023-r7-0a67372d.tar.gz",
+      "generation": "1794299930688168",
+      "bytes": 22145714
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/website-20261023-r8-58756d5b.tar.gz",
+      "generation": "1794299943288285",
+      "bytes": 24026269
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/website-20261023-r9-a5a2a9ae.tar.gz",
+      "generation": "1794299957782966",
+      "bytes": 28596345
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/website-20261024-r10-3e6192fd.tar.gz",
+      "generation": "1794299973532192",
+      "bytes": 29347739
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/website-20261024-r11-c175534e.tar.gz",
+      "generation": "1794299990346928",
+      "bytes": 29502468
+    },
+    {
+      "uri": "gs://jakh-erp-backups-312916931539/release-history/public-r19-live-1ecde7de5a73/website-20261030-r12-da1ba21a.tar.gz",
+      "generation": "1794300008645518",
+      "bytes": 35984204
+    }
+  ],
+  "bucket_policy_changed": false,
+  "superseded_successful_release_sets_targeted": 6,
+  "current_and_previous_sets_targeted": false,
+  "soft_delete_retention_days": 7,
+  "permanent_erasure_confirmed": false,
+  "scope": "Six superseded release checkpoints plus 19 receipt-verified obsolete maintenance/website exports; controls and original historical datasets retained.",
+  "passed": true,
+  "removed_live_bytes": 8256817607,
+  "remaining_live_storage": {
+    "available": true,
+    "objects": 361,
+    "bytes": 10457349052,
+    "groups": {
+      "other": {
+        "objects": 117,
+        "bytes": 1776682512
+      },
+      "daily": {
+        "objects": 105,
+        "bytes": 1091817296
+      },
+      "historical-20261022": {
+        "objects": 68,
+        "bytes": 1216280087
+      },
+      "release-history": {
+        "objects": 8,
+        "bytes": 893553556
+      },
+      "release-recovery": {
+        "objects": 63,
+        "bytes": 5479015601
+      }
+    },
+    "includes_soft_deleted_objects": false,
+    "includes_noncurrent_versions": false
+  },
+  "evidence_basis": "Owner-supplied Cloud Shell result recorded 2026-11-15; no cloud operation performed by agent."
+}

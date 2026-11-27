@@ -30,7 +30,7 @@ async function setup({accepted=true,price}={}) {
 
 test('accepted order plus full allocated bank payment activates and leaves immutable API audit evidence',async()=>{
   const c=await setup();try {
-    assert.equal((await c.record()).subscription.price_cents,1000);
+    assert.equal((await c.record()).subscription.price_cents,1200,'20 users: Starter pack rate');
     assert.equal((await c.activate()).status,400);
     const id=await c.invoice();await c.pay(id,10000);
     assert.equal((await c.activate()).status,400,'partial payment does not unlock service');
@@ -80,10 +80,10 @@ test('a linked paid invoice still needs its accepted order; a later paid invoice
  const d=await setup();try{await d.invoice();const second=await d.invoice();await d.pay(second);assert.equal((await d.activate()).status,400);}finally{await d.stop();}
 });
 
-test('new pricing defaults are USD 10; negotiated quotations and saved settings survive restart',async()=>{
+test('new prices follow the user packs; negotiated quotations and an old saved default price survive restart',async()=>{
  const c=await setup({price:700});try{
    const settings=(await c.request('GET','/api/settings')).data;
-   assert.equal(Number(settings.default_price_cents),1000);
+   assert.equal(settings.default_price_cents,undefined,'one flat default price is no longer a setting');
    const quote=(await c.request('GET',`/api/quotes/${c.q}`)).data;
    assert.equal(quote.lines[0].unit_cents,700);
    setSetting(c.db,'default_price_cents','1200');const again=openDatabase(join(c.folder,'crm.sqlite'));again.close();

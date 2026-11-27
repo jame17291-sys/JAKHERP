@@ -428,6 +428,25 @@ class TestConstructionReporting(TransactionCase):
         with self.assertRaises(AccessError):
             control._unbilled_rows(self.project, fields.Date.today())
 
+    def test_expense_approver_does_not_mistake_model_acl_for_customer_invoice_access(self):
+        actor = new_test_user(self.env, login='construction.reporting.expense.pm',
+            groups='jakh_core.group_project_manager,hr_expense.group_hr_expense_team_approver')
+        certificate = self._certificate()
+        certificate.action_create_invoice()
+        invoice = certificate.invoice_id
+        self.assertTrue(self.env['account.move'].with_user(actor).has_access('read'))
+        self.assertFalse(invoice.with_user(actor).has_access('read'))
+        control = self.env['jakh.construction.control'].with_user(actor)
+        summary = control._summary(self.project, fields.Date.today())
+        self.assertEqual(summary['revised_budget'], 1000)
+        self.assertIsNone(summary['unbilled_amount'])
+        self.assertIsNone(summary['unbilled_days'])
+        with self.assertRaises(AccessError):
+            control._unbilled_rows(self.project, fields.Date.today())
+        report = self.env['jakh.construction.report'].with_user(actor).create({'project_id': self.project.id})
+        report.action_generate()
+        self.assertEqual(report._payload()['unbilled'], [])
+
     def test_matched_receipts_use_native_posted_payment_allocation_not_credit_settlement(self):
         certificate = self._certificate(); certificate.action_create_invoice(); certificate.invoice_id.action_post()
         bank_account = self.env['account.account'].create({'code': 'JCR9003', 'name': 'Construction report cash',

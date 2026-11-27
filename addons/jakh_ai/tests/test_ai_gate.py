@@ -48,23 +48,25 @@ class TestAiGate(AiCase):
         lead = new_test_user(self.env, login='qa.ai.lead', groups='base.group_user', context=CONTEXT)
         lead.sudo().write({'jakh_demo_lead': True, 'jakh_demo_expires_at': fields.Datetime.now() + timedelta(days=2)})
         self.assertEqual(entitlement(self.env, lead), (True, 'demo'))
-        self.assertEqual(self.state(lead), ('checks_only', 'consent_required'))
+        # The demo in checks-only mode (no key): the lead gets the checks and is not asked to accept the notice.
+        self.assertEqual(self.state(lead), ('checks_only', 'provider_off'))
         lead.sudo().jakh_demo_expires_at = fields.Datetime.now() - timedelta(days=1)
         self.assertEqual(self.state(lead), ('off', 'demo_access_required'))
         self.assertEqual(self.state(self.manager), ('off', 'demo_access_required'))
 
     def test_consent_provider_sdk_daily_limit_and_budget(self):
-        self.assertEqual(self.state(self.manager), ('checks_only', 'consent_required'))
-        self.consent(self.manager)
+        # While the AI part cannot run, nothing is sent: nobody is asked to accept the notice.
         self.assertEqual(self.state(self.manager), ('checks_only', 'provider_off'), 'No key yet')
         self.set_key()
         with patch(SDK, return_value=False):
             self.assertEqual(self.state(self.manager), ('checks_only', 'provider_off'), 'SDK not installed')
         with patch(SDK, return_value=True):
-            self.assertEqual(self.state(self.manager), ('full', ''))
             self.parameters.set_str(A.PROVIDER, 'off')
-            self.assertEqual(self.state(self.manager), ('checks_only', 'provider_off'))
+            self.assertEqual(self.state(self.manager), ('checks_only', 'provider_off'), 'Provider off')
             self.parameters.set_str(A.PROVIDER, 'anthropic')
+            self.assertEqual(self.state(self.manager), ('checks_only', 'consent_required'), 'The AI part can run: notice first')
+            self.consent(self.manager)
+            self.assertEqual(self.state(self.manager), ('full', ''))
             self.parameters.set_int(A.DAILY_LIMIT, 1)
             Review = self.env['jakh.ai.review'].sudo()
             review = Review.create({'user_id': self.manager.id, 'origin_user_id': self.manager.id, 'company_id': self.company.id,
@@ -98,10 +100,11 @@ class TestAiGate(AiCase):
         self.assertEqual(origin, lead)
         # The shared demonstration user is not a lead: on its own it would be refused.
         self.assertEqual(self.state(demo), ('off', 'demo_access_required'))
-        self.assertEqual(self.state(demo, origin=origin), ('checks_only', 'consent_required'))
-        self.consent(lead)
+        self.assertEqual(self.state(demo, origin=origin), ('checks_only', 'provider_off'))
         self.set_key()
         with patch(SDK, return_value=True):
+            self.assertEqual(self.state(demo, origin=origin), ('checks_only', 'consent_required'))
+            self.consent(lead)
             self.assertEqual(self.state(demo, origin=origin), ('full', ''))
             self.parameters.set_int(A.DAILY_LIMIT, 1)
             self.env['jakh.ai.review'].sudo().create({'user_id': demo.id, 'origin_user_id': lead.id, 'company_id': self.company.id,
@@ -117,16 +120,40 @@ class TestAiGate(AiCase):
 
     def test_disclosure_consent_is_recorded_and_audited(self):
         Review = self.env['jakh.ai.review'].with_user(self.manager)
-        ui = Review.ui_state()
-        self.assertTrue(ui['consent_required'])
-        self.assertIn('Anthropic', ui['disclosure']['text'])
-        self.assertNotIn('train', ui['disclosure']['text'].lower(), 'Nothing about Anthropic\'s training policy')
-        with self.assertRaises(Exception):
-            Review.accept_disclosure('1999-01-01')
-        ui = Review.accept_disclosure(A.DISCLOSURE_VERSION)
-        self.assertFalse(ui['consent_required'])
+        self.set_key()
+        with patch(SDK, return_value=True):
+            ui = Review.ui_state()
+            self.assertTrue(ui['consent_required'])
+            self.assertIn('Anthropic', ui['disclosure']['text'])
+            self.assertNotIn('train', ui['disclosure']['text'].lower(), 'Nothing about Anthropic\'s training policy')
+            with self.assertRaises(Exception):
+                Review.accept_disclosure('1999-01-01')
+            ui = Review.accept_disclosure(A.DISCLOSURE_VERSION)
+            self.assertFalse(ui['consent_required'])
         event = self.env['jakh.audit.event'].sudo().search([('operation', '=', 'ai.consent'), ('actor_id', '=', self.manager.id)])
         self.assertEqual(len(event), 1)
+
+    def test_checks_only_never_asks_for_the_notice_and_sends_nothing(self):
+        """Checks-only mode (switch on, provider off, no key): the demo's first step. The panel shows the
+        checks with the honest reason and never the Anthropic notice; nothing is queued for the AI."""
+        self.demo_on()
+        lead = new_test_user(self.env, login='qa.ai.checks', groups='jakh_core.group_manager', context=CONTEXT,
+                             company_id=self.company.id, company_ids=[(6, 0, self.company.ids)])
+        lead.sudo().write({'jakh_demo_lead': True, 'jakh_demo_expires_at': fields.Datetime.now() + timedelta(days=2)})
+        self.parameters.set_str(A.PROVIDER, 'off')
+        for sdk in (False, True):
+            with patch(SDK, return_value=sdk):
+                ui = self.env['jakh.ai.review'].with_user(lead).ui_state()
+                self.assertEqual((ui['mode'], ui['reason']), ('checks_only', 'provider_off'))
+                self.assertFalse(ui['consent_required'], 'No notice while nothing is sent')
+                self.assertIn('no data left the system', ui['reason_text'])
+        result = self.env['jakh.ai.review'].with_user(lead).request_review(self.form_screen(self.project))
+        self.assertEqual((result['state'], result['finished']), ('checks_only', True))
+        self.assertIn('no data left the system', result['reason_text'])
+        review = self.env['jakh.ai.review'].sudo().browse(result['review_id'])
+        self.assertEqual((review.state, review.error_code, review.model_name), ('checks_only', 'provider_off', ''))
+        self.assertFalse(review._content().pack, 'No pack is kept for an AI call that will not happen')
+        self.assertFalse(lead.sudo().jakh_ai_consent_version, 'Nothing was accepted on the lead\'s behalf')
 
     def test_request_review_refuses_people_without_access(self):
         self.parameters.set_bool(A.ENABLED, False)

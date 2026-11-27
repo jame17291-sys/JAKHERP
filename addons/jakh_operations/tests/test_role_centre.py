@@ -169,6 +169,35 @@ class TestRoleCentre(TransactionCase):
         self.assertEqual(start.month % 3, 1)
         self.assertEqual(previous_start, start - relativedelta(months=3))
 
+    def test_cash_projection_places_open_invoices_in_their_due_week(self):
+        """Performance review, 15 November 2026: two grouped reads replace 26 weekly sums. Week n
+        holds documents due from today + 7n; overdue ones fall in the first week, and documents due
+        after the thirteenth week are left out."""
+        today = fields.Date.context_today(self.env['jakh.dashboard'])
+
+        def projection():
+            chart = self.centre(self.controller)['chart']
+            self.assertEqual(chart['key'], 'cash_projection')
+            points = chart['series'][0]['points']
+            self.assertEqual([point['label'] for point in points],
+                             [fields.Date.to_string(today + relativedelta(days=7 * week)) for week in range(13)])
+            return [point['value'] for point in points]
+
+        before = projection()
+        for days, amount in ((-3, 100.0), (7, 7.0), (15, 40.0), (7 * 13 + 5, 5000.0)):
+            move = self.env['account.move'].create({
+                'move_type': 'out_invoice', 'company_id': self.env.company.id, 'journal_id': self.journal.id,
+                'partner_id': self.customer.id, 'invoice_date': today, 'date': today,
+                'invoice_date_due': today + relativedelta(days=days),
+                'invoice_line_ids': [Command.create({'name': 'Certified work', 'quantity': 1, 'price_unit': amount,
+                                                    'account_id': self.income.id, 'tax_ids': [Command.clear()]})]})
+            move.action_post()
+            self.assertEqual(move.invoice_date_due, today + relativedelta(days=days))
+        added = [after - previous for after, previous in zip(projection(), before)]
+        for week, expected in enumerate([100.0, 107.0] + [147.0] * 11):
+            with self.subTest(week=week):
+                self.assertAlmostEqual(added[week], expected, places=2)
+
     def test_users_save_only_known_layouts_for_themselves(self):
         Dashboard = self.env['jakh.dashboard'].with_user(self.controller)
         Dashboard.set_role_centre_layout('finance_exec', {'order': ['reminders', 'kpis'], 'hidden': ['chart']})

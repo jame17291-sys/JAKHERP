@@ -1,0 +1,189 @@
+{
+ "branch": "work/demo-readiness-2026-11-14",
+ "code_commit": "478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7",
+ "date": "2026-11-15",
+ "delivery_helper": {
+  "checks": [
+   "healthy",
+   "settings identical except Init",
+   "PID 1 docker-init",
+   "pdf resolves to the new container in the app",
+   "health through pdf",
+   "403 without token",
+   "3 x English and Arabic synthetic renders from the app with its own token",
+   "zero zombies",
+   "demo sign-in 200"
+  ],
+  "helper": "deploy/release/pdf_service_init.py",
+  "idempotent": "already on --init and on the app image: checks only, nothing changed",
+  "on_failure_exit_1": "new container removed, previous renamed back, restart policy restored, started, health checked",
+  "pinned_files": [
+   "deploy/pdf/chromium-seccomp.json",
+   "deploy/release/pdf_service_init.py",
+   "deploy/release/release.py"
+  ],
+  "refuses_exit_2": [
+   "another jakh-* service unit active",
+   "21:50-22:40 UTC (nightly reset)",
+   "not exactly one running jakh-demo-r<N>-live as app on deploy_private and on jakh-pdf-net",
+   "jakh-pdf-r19 not running or not the reviewed container",
+   "tokens differ or are not private UID 101 files",
+   "demo sign-in does not answer",
+   "probe settings differ beyond --init"
+  ],
+  "result": "PDF_INIT_JSON line and ~/.jakh-releases/pdf-init-<UTC time>/result.json (0600)",
+  "swap": "restart no, stop, rename to jakh-pdf-r19-before-init-<id> (kept, stopped), docker run jakh-pdf-r19 from the app image with release.pdf_run_args (+ --init)",
+  "transport": "deploy/release/run_pdf_service_init.sh",
+  "unit": "jakh-pdf-init-<UTC time> (systemd-run --wait --collect)"
+ },
+ "evidence_owner_read_only_2026_11_15": {
+  "after_hours": 40,
+  "after_restart": {
+   "ar_kb": 95,
+   "en_kb": 67,
+   "tasks": 1
+  },
+  "container": "jakh-pdf-r19",
+  "effect": "every new Chromium start failed: HTTP 422 (ValueError in render_parts), every governed PDF failed in English and Arabic",
+  "erp_log": "JAKH PDF could not be rendered: HTTPError: HTTP Error 422",
+  "hardening": [
+   "--read-only",
+   "tmpfs /tmp 256m",
+   "--pids-limit 256",
+   "--memory 1g",
+   "--shm-size 256m"
+  ],
+  "headroom_prints": "about 20",
+  "leaked_tasks_per_print": "5-8",
+  "owner_restart_utc": "2026-11-15T11:37",
+  "pid1": "python -B /opt/jakh-runtime/addons/jakh_operations/pdf_service.py",
+  "pids_limit": 256,
+  "started_by": "deploy/release/release.py start_pdf (R19), no --init",
+  "successful_prints_before_failure": 29,
+  "tasks": 164,
+  "zombies": 161,
+  "zombies_chrome_crashpad": 56,
+  "zombies_chromium": 105
+ },
+ "first_owner_plan": {
+  "app": "jakh-demo-r38-live",
+  "at_utc": "2026-11-15T13:46:49Z",
+  "cause": "publish_public_r19.py added --log-opt max-size=10m --log-opt max-file=3 to release.PDF_HARDENING",
+  "changed": false,
+  "exit": 2,
+  "fix": "helper a9fcf59 keeps the running json-file rotation options (max-size, max-file, compress) on the new container",
+  "refused": "jakh-pdf-r19 is not the reviewed PDF container (release.py start_pdf): HostConfig.LogConfig",
+  "source": "478a8a66888bd1eefd2df9721fc2d5ef4e2e81d7",
+  "unit": "jakh-pdf-init-20261115T134649"
+ },
+ "fix": {
+  "files_sha256_at_code_commit": {
+   ".github/workflows/quality.yml": "45154b13ebdbc21645c70453e660b0fe52c3fcdbf78b78c41d719c5a06fa2536",
+   "addons/jakh_operations/pdf_browser.py": "fa4cbe28955db782dfb3466aff5627ac58fe859970f2f4a18a7098428c39bb0f",
+   "addons/jakh_operations/pdf_service.py": "662396824fd1cb6c0cf4c8281aa1755b83bb09720bfe0a381a5473b099118167",
+   "deploy/pdf/README.md": "ce67cca1c76aff156120d7d7dd8a8830fab2a2733d253a14d03387c8d99f3855",
+   "deploy/release/pdf_service_init.py": "6d2492c7c8f6ca31b155d634a3c1aa602fca9d8de67a81a80732c00b10090889",
+   "deploy/release/release.py": "73bfe053a83f60afa2b28b8104cc3eb487114a7281110d3424b58bbc9d95519e",
+   "deploy/release/run_pdf_service_init.sh": "38680140d3d5def673c9061f0765f8b0417831b5d2f2a36378960337f5f90789",
+   "tests/fixtures/r29/deploy/release/release.py": "4389feca8d4f903f75ed69a3c433ee70648e87fd7175a0caa1eadda874327ca5",
+   "tests/test_pdf_process_cleanup.py": "12e52900bf0f913bb70be3ee5ad1df9d55a45a6289140da65c635bdc4c0ceb7e",
+   "tests/test_pdf_service.py": "0eb935fb41676b03083005d4196d4b300deaebc707337ea009346cdff219f87c",
+   "tests/test_pdf_service_init.py": "22a204a6449f7f9c62b2ae76e49dc3771ed0e90da4823ad4dcda969b8f5afd67",
+   "tests/test_public_r19_candidate.py": "d3a7d19a5e836ebe917008f33601d24b80580ac1f21c153102d6325194303aeb",
+   "tests/test_public_r19_publish.py": "f2bb608fe6f91da68309bf3a81447ab3b74db0dcd560bb32e2d7beea9fabe951",
+   "tests/test_public_r19_records.py": "174112cc6266a8d9943d0f87a668b342be3718c5da45d8dfe3845eb1188c7504",
+   "tests/test_public_r19_recovery.py": "e406b2caaf25741ac6223989ac019d25bc9328edb6c3ec8a4e8020ae7d7ccb0c",
+   "tests/test_release_controller.py": "5414416a9971982ff8ab5e94bb8632ee1bc8d224a190fdccf56f4035a76c5f97"
+  },
+  "pdf_browser.py": "stop_browser: SIGTERM to the process group, up to 5 s, SIGKILL to the group, then reap; group signalled before the browser is reaped (waitid WNOWAIT on Linux); BROWSERS registry",
+  "pdf_service.py": "as PID 1: reap_orphans every second from /proc, skipping browsers a render owns; 422 logs \"render refused 422: <code> (processes n, zombies n)\" and replies with the same code; no content, paths or messages",
+  "quality.yml": "pdf-service job: production-like container with --init plus zero-zombie check after 3 prints; a second container without --init must also have zero zombies",
+  "release.py": "PDF_INIT=['--init']; pdf_run_args shared by start_pdf and the helper; PDF_HARDENING, name, alias pdf, token mount, seccomp, AppArmor, restart unchanged"
+ },
+ "follow_ups": [
+  "jakh-pdf-crm (OPS) has the same leak: crm_release.ensure_pdf without --init; coordinate with the pending OPS update d870054",
+  "ERP client log could include the service's 422 reason code (models/pdf_renderer.py)"
+ ],
+ "good_result": {
+  "changed": true,
+  "checks.after_renders.zombies": 0,
+  "checks.pid1": "/sbin/docker-init",
+  "checks.renders": "en about 67 KB x3, ar about 95 KB x3",
+  "checks.sign_in_200": true,
+  "current.image": "the running app's image",
+  "current.init": true,
+  "exit": 0,
+  "kept": "jakh-pdf-r19-before-init-<id>",
+  "passed": true
+ },
+ "helper_commit": "a9fcf597e55e4aea500d97e4d56c0eaca4378aaf",
+ "live_result": {
+  "at_utc": "2026-11-15T14:34:39Z",
+  "passed": true,
+  "summary": "live-result-summary.json",
+  "unit": "jakh-pdf-init-20261115T143404"
+ },
+ "not_part_of": {
+  "changed": false,
+  "commit": "37d2e7b520b16fbd819258d19304c846a02e683b",
+  "release": "R38"
+ },
+ "owner_command_apply": "git -C \"$HOME/jakh-publish-dcwaWA/source\" show a9fcf597e55e4aea500d97e4d56c0eaca4378aaf:deploy/release/run_pdf_service_init.sh | bash -s -- a9fcf597e55e4aea500d97e4d56c0eaca4378aaf",
+ "owner_command_plan": "git -C \"$HOME/jakh-publish-dcwaWA/source\" show a9fcf597e55e4aea500d97e4d56c0eaca4378aaf:deploy/release/run_pdf_service_init.sh | bash -s -- a9fcf597e55e4aea500d97e4d56c0eaca4378aaf --plan",
+ "release_queue": {
+  "code_fix_reaches_container": "a later ERP release overlays pdf_browser.py and pdf_service.py, then this helper is run again",
+  "next_erp_release": "R38 is live (37d2e7b, 12:09 UTC); next is R39, not prepared",
+  "recommended_order": [
+   "pdf helper (done 14:34 UTC)",
+   "OPS update d870054",
+   "website R14"
+  ]
+ },
+ "root_cause": [
+  "render_parts started Chromium with start_new_session=True but terminated only the main process; its process group survived or was orphaned",
+  "chrome_crashpad_handler double-forks into its own session: parent PID 1 from the start, exits once the browser is gone",
+  "PID 1 in the container was the service, which never waits: every exited orphan stayed a zombie and kept a task under --pids-limit 256"
+ ],
+ "schema": 1,
+ "status": "source fix and owner-run delivery helper prepared; nothing run on the VM; live demo unchanged",
+ "stopgap_option_not_implemented": "restart jakh-pdf-r19 in the nightly 02:00 UAE reset (demo_reset.py reset + reinstall): standing config change, owner approval needed; not needed once --init is in place",
+ "tests": {
+  "native": {
+   "after_load_language_ar_001": {
+    "classes": [
+     "TestInterior",
+     "TestLabourCosting",
+     "TestJakhOfflinePdf"
+    ],
+    "errors": 0,
+    "failures": 0,
+    "tests": 15
+   },
+   "cluster": "new synthetic wt-pdf-zombies/work/pz, PostgreSQL 18857, default module set, never seeded",
+   "jakh_operations_full": {
+    "errors": 2,
+    "errors_cause": "Invalid language code: ar_001 (Arabic not loaded on the fresh database)",
+    "failures": 0,
+    "tests": 543
+   },
+   "pdf_tests": "TestJakhOfflinePdf 6 tests passed in both runs with real Chrome (native QWeb report PDF, service mode, bilingual landscape)"
+  },
+  "not_run_here": [
+   "Linux-only end-to-end subreaper test (skipped on macOS; runs in CI)",
+   "CI pdf-service job (Docker, Debian Chromium, --init with --read-only)",
+   "the helper against a real Docker daemon (its probe and checks guard this on the VM)",
+   "frontend suites (no frontend file changed)"
+  ],
+  "old_code_check": "tests/test_pdf_process_cleanup.py BrowserGroupCleanup against the previous pdf_browser.py: 2 failures, zygote and renderer still running",
+  "portable_suite": "1008 tests OK, 3 skipped (verified engine source odoo-20.0.post20261012, reviewed rtlcss); one skip is the Linux-only end-to-end subreaper test",
+  "real_browser_mac": {
+   "ar_bytes": 28320,
+   "binary": "Google Chrome (macOS)",
+   "chrome_processes_left": 0,
+   "en_bytes": 26386,
+   "registry_left": 0,
+   "rounds": 3,
+   "seconds_per_round": "1.6-2.7"
+  }
+ }
+}

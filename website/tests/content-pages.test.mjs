@@ -16,7 +16,7 @@ const downloads = new Set([
   '/downloads/jakh-valuation-checklist-en.html', '/downloads/jakh-valuation-checklist-ar.html',
 ]);
 
-test('all58 actual built page bodies are substantive with one H1 and matching hydration', async () => {
+test('all 74 actual built page bodies are substantive with one H1 and matching hydration', async () => {
   const bodies = new Set();
   for (const route of ROUTES) {
     const html = await readFile(join(dist, pageFile(route)), 'utf8');
@@ -38,7 +38,7 @@ test('all58 actual built page bodies are substantive with one H1 and matching hy
     for (const href of Object.values(SIGN_IN_HREFS)) assert.ok(html.includes(href), `${route.path} links ${href}`);
     assert.ok(!html.includes('/web/login?login_version='), 'the old ERP sign-in link is gone');
   }
-  assert.equal(bodies.size, 58, 'No repeated homepage presented as a separate page');
+  assert.equal(bodies.size, 74, 'No repeated homepage presented as a separate page');
 });
 
 test('actual page anchors and images resolve to canonical pages, native login, section IDs or real assets', async () => {
@@ -58,6 +58,30 @@ test('actual page anchors and images resolve to canonical pages, native login, s
       await access(join(dist, match[1].slice(1)));
       assert.match(match[0], /\bwidth="\d+"/);assert.match(match[0], /\bheight="\d+"/);
     }
+  }
+});
+
+test('every canonical page is reachable from the home HTML without clicking to create links', async () => {
+  const links = new Map();
+  for (const route of ROUTES) {
+    const html = await readFile(join(dist, pageFile(route)), 'utf8');
+    links.set(route.path, [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)]
+      .map(match => new URL(decode(match[1]), 'https://jakh.net' + route.path))
+      .filter(url => url.origin === 'https://jakh.net').map(url => url.pathname));
+    // Disclosure targets must exist even when collapsed. The native hidden
+    // attribute keeps their links out of keyboard and assistive navigation.
+    for (const key of ['platform', 'solutions', 'implementation', 'resources']) {
+      assert.match(html, new RegExp(`<div class="nav-dropdown" id="nav-${key}" hidden="">`), route.path);
+    }
+  }
+  for (const locale of ['en', 'ar']) {
+    const seen = new Set(), pending = [`/${locale}/`];
+    while (pending.length) {
+      const path = pending.pop();
+      if (seen.has(path) || !links.has(path)) continue;
+      seen.add(path); pending.push(...links.get(path));
+    }
+    assert.deepEqual(ROUTES.filter(route => !seen.has(route.path)).map(route => route.path), [], locale);
   }
 });
 

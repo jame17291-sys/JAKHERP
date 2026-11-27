@@ -6,6 +6,375 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 27 November 2026 — Cloud Shell tidied: 373 MB → 2.1 GB free
+
+Owner request "help me tidy the cloud shell disk". Ten items from earlier ERP work (21 Nov build folder `jakh-quarterly-q261121a`, two evidence bundles, `jakh-r47-live-copy-261121`, 20 Nov test folders and packages) were streamed to `gs://jakh-erp-backups-312916931539/release-recovery/cloud-shell-20261127/<name>.tgz`, read back and SHA-256-matched before removal (`sudo tar`; one socket in the live-copy folder skipped by tar). `~/.cache` and `~/gopath` removed (rebuildable caches). Kept: `jakh-publish-dcwaWA`, `odoo_20.0.20261012.tar.gz`, `jakh-demo-r19-c95dc714`, `jakherp-r6`, R47 hardware/protection/serving folders and the three R47 final packages, `.gemini`. Cloud Shell's active gcloud configuration had a blank account; fixed with `gcloud config set account` (the owner's account).
+
+# 27 November 2026 — Website R19 LIVE: clearer menu, plain headings, Why JAKH
+
+Website R19 LIVE since 27 November 2026, 06:46 UTC: commit `f8cad7a7`, image `sha256:ef43b8796eb35ffd6b2a30819fbeb6f97d43a9e2d1534e57fb8c1616dcc56902` (parent R18 `4a2c09dd`), main JS `index-CdrJC-2m.js`, CSS `index-CkP2PsRe.css`, vendor `vendor-DQqx05sg.js`. Cutover: 74 pages OK, R18 assets still served, no failures, ERP login 302; VM disk 5.0 GB free at facts. Outside check: Why JAKH block EN/AR, Product/Countries menu headings EN/AR, plain Solutions and Product tour headings, pricing teaser and pages, all pages 200.
+
+Branch `work/website-r19-clarity-2026-11-27`, release `jakh-website-20261127-r19`, manifest `deploy/release/website-r19.json` (74 pages, 150 redirects), parent R18 `4a2c09dd`. [R19 handover](../handover/website-r19-2026-11-27/README.md). Website only.
+
+# 27 November 2026 — Website R18 LIVE: pricing back
+
+Website R18 LIVE since 27 November 2026, 06:13 UTC: commit `2daba446`, image `sha256:4a2c09ddcd4a96a6fc128cf507539e9ec61087cc2c10002385502d55059582fc` (parent R17 `759db83c`), main JS `index-kcTEqmeS.js`, CSS `index-CF7UjLxU.css`, vendor `vendor-DQqx05sg.js`. Cutover: 74 pages OK, R17 assets still served, no failures, ERP login 302; VM disk 5.7 GB free at facts. Outside check: EN/AR pricing pages 200, old pricing short addresses 308 to the pricing pages, homepage pack teaser and Pricing menu, terms quote US$12, offer metadata on the pricing page, all R17 pages 200. Two later reruns by the owner stopped safely (SSH closed; the existing release folder refused a second copy).
+
+Owner: "i changed my mind, return the pricing to the website". Branch `work/website-r18-pricing-2026-11-27`, release `jakh-website-20261127-r18`, manifest `deploy/release/website-r18.json` (74 pages, 150 redirects), parent image R17 `759db83c`. [R18 handover](../handover/website-r18-2026-11-27/README.md). Website only.
+
+# 23 November 2026 — Website R17 LIVE: no pricing; people, payroll, WPS and Saudi Arabia
+
+Website R17 LIVE since 23 November 2026, 06:01 UTC: commit `7fbedfe2`, image `sha256:759db83c9cce4eb682bdcd9327085fb9ffa8590bffe5072300baae75a58e83aa` (parent R16 `5ffab24e`), main JS `index-Bp5ugR_a.js`, CSS `index-DmVIa5xQ.css`, vendor `vendor-DQqx05sg.js`. Cutover: 72 pages OK, R16 assets still served, no failures, ERP login 302. Outside check from the Mac: EN/AR home, Saudi Arabia, AI, People & payroll, Platform, terms, demo and sitemap 200; old pricing addresses 308 to the demo page; hero names Saudi Arabia in EN and AR; no price or pricing link (only the estimate's "pricing basis").
+
+Was prepared on branch `work/website-r17-no-pricing-2026-11-22` (from the live
+R16 source `e16a8794`), release `jakh-website-20261122-r17`, folder `website-20261122-r17`, manifest
+`deploy/release/website-r17.json` (72 pages, 152 redirects). Owner (22 November): no pricing anywhere; R44 to R47
+features placed where they belong with no "new" label; WPS listed although not live; new Saudi Arabia, People & payroll and AI pages; Platform page as a hub; other
+ERP features the site never mentioned added to their pages. `/en/pricing*` and `/ar/pricing*` forward to the demo
+request page (no gateway route removed). Accepts only the live R16 image `sha256:5ffab24e…2fe5`. Owner command
+`deploy/release/run_website_no_pricing.sh`; steps, evidence and the plain caveat (the demo is still R43) in the
+[R17 handover](../handover/website-r17-2026-11-22/README.md). Website only; no ERP/OPS/data change.
+
+# 18 November 2026 — Website R16 live (14:33:56 UTC): crawlable EN/AR navigation
+
+Owner-run source `1e7078ea193296b0d894451f81d9fc650807d001` on
+`work/website-seo-2026-11-18` passed build and cutover: image
+`sha256:5ffab24e7fa957622fef57d1c82545a1b45b45ad12d25154425cab8e80d22fe5`, release
+`jakh-website-20261118-r16`, folder `website-20261118-r16`. R15 parent image
+`sha256:cd41c6fa588bb2b169032146bb4d4cc047df94e04f2c3976119dd927dee6b714` retained.
+68 pages checked in rehearsal and through the gateway; zero failures; retained R15 JS/CSS/vendor
+served; new JS `index-B0GVp4EO.js`, CSS/vendor unchanged. One gateway asset route added, none removed.
+ERP sign-in remained 302. Initial incomplete transfer was refused before cutover; completed
+transfer matched the reviewed build before the owner resumed. No ERP/OPS/data release.
+[R16 handover](../handover/website-seo-2026-11-18/README.md). **Do not rerun R16.**
+
+# 17 November 2026 — R42 live (about 08:20 UTC): browser-check fixes and English day-first dates
+
+Owner run of `41b7ccd300143a0777cb1c79aceb266a9f39bcfd` passed (unit `jakh-ui-fixes-20261117T074913`, 07:49–about 08:20
+UTC): release `jakh-demo-20261117-r42`, app `jakh-demo-r42-live`, image
+`sha256:4c56fc8bfeb0757c258b6caf6b486aaacb8c7313d72666fcc73cf81f8c56bcc9` (3 layers: R41 plus the two-layer build),
+receipt `public-r42-live-f378214334b9`, `passed: true`. Acceptance on the live data: 16 count phrases on 4 portal
+templates, card name direction, `<html lang>`, English `%d/%m/%Y` (example 17/11/2026; governed PDF
+`jakh_operations.cost_snapshot_document` period end 31/07/2026; purchase mail date 17/10/2026; readable-date
+bundles in web, frontend and public mail assets); task label filled on 13 of 13 projects
+(`{"en_US": "Tasks", "ar_001": "مهام"}`, other project columns compared strictly). 39 users' menus, demo phases,
+company names, portal grants preserved; native dashboard 205.75 ms vs R41 200.39 ms (limit 450.39); nightly golden
+`2026-11-17T081708Z` restore verified; daily backup verified; timers active. R41 kept stopped as rollback parent; R40
+and R39 stopped; `jakh-pdf-r19` still on the R39 image. 12 GB free. Seen in the browser at about 08:22 UTC: `<html
+lang="en-US">` and English project dates "3 Mar"; portal counts, Arabic stage names, a date picker and a PDF not yet
+looked at by eye (browser pane hidden).
+**Do not rerun R42.** The next release chains on R42.
+
+As prepared: release commit `41b7ccd300143a0777cb1c79aceb266a9f39bcfd`, branch `work/r42-ui-fixes-2026-11-17`: `update_public_ui_fixes.py` and the
+owner command `run_public_ui_fixes.sh` (app `jakh-demo-r42-live`, release `jakh-demo-20261117-r42`, receipt folder
+`public-r42-live-<id>`, unit `jakh-ui-fixes-<UTC>`). Accepts only the exact live R41 (image `sha256:60e93816…`, 1 layer,
+receipt `public-r41-live-e072c5b93d87`, source `907f5b8`); R40 and R39 must be stopped; refused 21:00–22:40 UTC.
+Ships jakh_core 20.0.2.31.0, jakh_portal 20.0.3.0.5, jakh_branding 20.0.1.20.2 (18 files): portal count plurals EN/AR,
+Arabic task label and default stages, card name direction, `<html lang>`, English dates 17/11/2026 and "13 Nov".
+R41's recipe and gates unchanged; two-layer build restored (3 layers); inherited R39/R40/R41 pins rewritten; one
+checked exception to the strict business comparison (`project_project.label_tasks` default wording only). Native
+rehearsal of the upgrade and the full composed acceptance passed on a new synthetic cluster.
+[R42 handover](../handover/ui-fixes-r42-2026-11-17/README.md).
+
+# 16 November 2026 — R41 live (19:33 UTC): the ERP runs from a one-layer image identical to R40
+
+Owner run of `907f5b8721954d150a52fd616da1e6acc309a8be` passed (unit `jakh-flat-base-20261116T185908`, 18:59–19:33 UTC,
+runtime 33.5 min): release `jakh-demo-20261116-r41`, app `jakh-demo-r41-live`, one-layer image
+`sha256:60e93816ced8453fb2cdc99553b73a8fc40e5a4f314d7efef287bfdd8b00b823` (tag `jakh-flat-base:907f5b872195`), receipt
+`public-r41-live-e072c5b93d87`, `passed: true`. Proof before anything stopped: 465 layers merged to 1 (49,325 entries,
+3,547 shadowed, 12 whiteouts), configuration identical, 49,322 paths identical (41,618 files, 1.61 GB; 4 modification
+times differ, not compared), R40's own start guard passed on the copy (check mode, read-only). Then R40's recipe: 39
+users' menus preserved, demo phases unchanged, company names, portal grants (court 2 RFIs, 1 submittal, 1 NCR),
+Studio and financial facts preserved, PDFs EN 70,674 / AR 99,300 bytes, native dashboard 214.2 ms vs R40 212.1 ms
+(limit 462.1), nightly golden `2026-11-16T192905Z` on R41 with restore verified, daily backup verified, timers
+active, website/OPS unchanged. R40 kept stopped as rollback parent; R39 stopped and untouched; `jakh-pdf-r19` still on
+the R39 image. 13 GB free (was 17). Outside checks 19:34 UTC: demo sign-in, jakh.net, OPS, portal 200; sign-in EN/AR,
+Home and portal home EN/AR with no visible "Odoo"; Settings not re-rendered (browser pane hidden).
+**Do not rerun R41.** The next release (R42) chains on R41 and restores the two-layer build
+(`U.build_overlay = R41.COMPACT_BUILD`). First nightly reset on R41 passed at 22:02:58 UTC (golden `2026-11-16T192905Z`, 44 accounts kept, nothing refused);
+the system log grew about 4 MB overnight (log noise fix holds).
+
+As prepared: Release commit `907f5b8721954d150a52fd616da1e6acc309a8be` (branch `work/r41-flat-base-2026-11-16`, from `work/demo-readiness-2026-11-14`
+at `fbc7b08`): R40's runtime, file for file, in one image layer, so further ERP releases can be built again
+(R40 has 465 layers; compact builds refuse above 470, hosted builds fail near 485). Accepts only the exact live
+R40 (app `jakh-demo-r40-live`, image `sha256:0b0533b9f3a5e706f1ee1cdea59e2feef254702d7112d73b3b2d6f80a8f218fd`,
+receipt `public-r40-live-0fbf4490dff7`, source `f777eca`). No addon file, version, setting or record of its own
+changes. New `deploy/release/flatten_image.py` (save, digest-checked top-down OCI merge copying exact tar bytes,
+one-layer docker load with R40's configuration; proof by identical configuration, identical in-container file
+lists of both images and R40's own start guard on the copy, all before anything stops) and
+`update_public_flat_base.py` (R40's recipe and gates unchanged; refused 21:00–22:40 UTC; disk guards). Owner
+command `run_public_flat_base.sh` (unit `jakh-flat-base-<UTC>`, app `jakh-demo-r41-live`). Local only: flatten
+tests incl. 250 randomized layer stacks, controller tests with Docker stubbed, portable suite; real-Docker CI
+job under the classic and containerd image stores. [R41 handover](../handover/flat-base-r41-2026-11-16/README.md).
+
+# 16 November 2026 — Server cleanup done (10:35 UTC): 17 GB free, old OPS ERP removed
+
+Owner-approved archive-first cleanup after website R15. Old OPS ERP (stopped since 23 October) removed for good at
+10:28 UTC with its runbook step (`tenant.py --tenant ops retire-remove`, final backup
+`gs://…/ops/daily/2026-10-23T163059Z/` checked first; it expires about 27 November). Cloud Shell: 71 old items
+removed (491 MB → 3.3 GB free). Server tool `deploy/cleanup/server_cleanup_20261116.py` (`8aced5f`, plan
+`e7b58999…`): 37 archives streamed to the bucket and read back before anything was removed; then 18 stopped
+containers (R19, R23–R38 ERPs, old R14 runtime and PDF, older stopped PDF), 208 paths (superseded release folders
+and checkpoints, stopped runs, old tools, archived journal files, `syslog.1` emptied) and 14 unused trial images.
+VM free 5.9 GB → 17 GB. Kept: R40 and its R39 checkpoint, stopped R39, the live database and volume, website R15
+and R14, gateway, CRM and its previous version, both PDF services and `jakh-pdf-r19-before-init-960430233c3a`,
+golden copy, reset runs, backups, `maintenance-20261030-r14` (named in the reset tool). All public sites 200 at
+10:56 UTC. Log noise fixed at 11:32 UTC (owner: "Grant the permission"): the Ops Agent could not write to Cloud
+Logging because the VM account `312916931539-compute@developer.gserviceaccount.com` had no project roles; every
+refusal was logged with a stack trace (81% of syslog, about 150 MB a day, plus 0.6 GB of agent logs). Granted
+`roles/logging.logWriter` and `roles/monitoring.metricWriter` (project only; undo with `remove-iam-policy-binding`).
+At 11:43 UTC server logs reached Cloud Logging and the collector had 0 export failures.
+[Cleanup record](../handover/server-cleanup-2026-11-16/README.md).
+
+# 16 November 2026 — Website R15 live (09:42 UTC): five-section homepage, sharp screenshots, AI review released, multi-company
+
+Owner-run website R15 cut-over (`jakh-website-20261115-r15`, shipped `b1074fe28fa1c07d3f982d40cadd4534c2008d83`,
+content `8926d3e`) passed at 09:42:14 UTC: website image `sha256:cd41c6fa588bb2b169032146bb4d4cc047df94e04f2c3976119dd927dee6b714`
+built FROM the R14 image `sha256:271d592d…`, route map with 55 added routes (none removed), 68 pages, three
+retained R14 assets and three new ones (`index-DMIeF8x9.js`, `index-BbpcCcL_.css`, `vendor-CMOCQTWn.js`), headers
+and ERP sign-in (302) through the gateway: 0 failures. The first Cloud Shell run (07:58 UTC) built and packed but
+never reached the VM; a resume (08:12) sent the package but stopped before facts; at 09:39 every file's path and
+size on the VM matched the package (4,688 files) before facts and build. Outside checks (68 pages, 39 expected
+and 14 removed texts, assets, no "Odoo") and EN/AR desktop and 375 px views passed. ERP R40, OPS and pricing
+unchanged. Rollback: `website_release_r15.py rollback` (R14 Compose folder and saved route map); not used.
+[Website R15 live result](../handover/website-r15-2026-11-15/live-result-summary.json). **Do not rerun R15.**
+
+# 16 November 2026 — R40 live (about 06:47 UTC): no "Odoo" in what people see, Sandstone warehouse, portal grants
+
+Owner run of `f777eca5cdcb3076399e9e612b22463ed102044c` passed: release `jakh-demo-20261115-r40`, app
+`jakh-demo-r40-live`, image `sha256:0b0533b9f3a5e706f1ee1cdea59e2feef254702d7112d73b3b2d6f80a8f218fd`,
+receipt `public-r40-live-0fbf4490dff7`, `passed: true`, nightly golden `2026-11-16T064509Z` (pointer names
+R40; includes AI review switched on, provider off), nightly and daily-backup restores verified, timers
+active, website/OPS unchanged, R39 kept stopped as rollback parent. Companies unchanged (Sandstone);
+warehouse 1 renamed "Sandstone Fit-Out LLC" (codes unchanged; no contact or warehouse left with an old
+name). Portal grants: consultant court 2 RFIs, 1 submittal, 1 NCR; 1 subcontract order listed. Native
+dashboard 232.86 ms vs R39 210.69 ms (limit 460.69; not browser/SLA evidence). PDF service stays on the R39
+image (R40 does not change it). Outside and signed-in checks: sign-in EN/AR, Home, Settings and `/my` show
+no "Odoo" (footer "Copyright © Sandstone Fit-Out LLC … JAKH ERP"). 5.8G free. Browser acceptance not
+completed. [R40 live result](../handover/brand-grants-r40-2026-11-15/live-result-summary.json).
+**Do not rerun R40. The next ERP release must be the flattened base image** (465 of 470 layers).
+**Extend the demo portal grants before 12 February 2027.**
+
+# 16 November 2026 — R39 live (04:23 UTC), PDF service on R39, stopped-run copies retired
+
+Owner run of `a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0` passed: release `jakh-demo-20261115-r39`, app
+`jakh-demo-r39-live`, image `sha256:49d260382a4f26428264d8341dadd8009bf05b883a57d4ba5093bf4ab1710034`,
+receipt `public-r39-live-700a17a1c1d6`, `passed: true`, nightly golden `2026-11-16T042140Z` (pointer names
+R39), nightly and daily-backup restores verified, timers active, website/OPS unchanged, R38 kept stopped as
+rollback parent (checkpoint in the R39 folder). Companies: 1 **Sandstone Fit-Out LLC**, 2 **Sandstone
+Contracting LLC**. Native dashboard median 214.14 ms vs 220.12 ms (not browser/SLA evidence). Governed PDFs
+EN 70,668 / AR 99,298 bytes. A duplicate run at 06:00 UTC refused before starting; nothing changed.
+PDF helper `a9fcf59` then recreated `jakh-pdf-r19` from the R39 image with `--init` at 06:09 UTC (id
+`31391448a8f8`; PID 1 docker-init, zero zombies after 3 EN/AR render rounds, token refusal and sign-in
+200; `jakh-pdf-r19-before-init-960430233c3a` kept stopped). Before R39, cleanup `94a834a` archived to the
+bucket, read back and removed 8 copies of the stopped R38/R39 runs (3.1G → 6.9G free; 6.3G after R39).
+Browser acceptance not completed. [R39 live result](../handover/speed-names-r39-2026-11-15/live-result-summary.json).
+**Do not rerun R39, the cleanup or the PDF helper.** Next: R40 (`f777eca`).
+AI review switched on at ~06:12 UTC (owner decision; provider "Off (checks only)"): on the demo it shows
+only for visitor accounts with valid demo access (none at 06:14 UTC). It survives the 22:00 UTC reset only once
+R40 (or a new golden copy) captures it.
+
+# 15 November 2026 — R40 re-chained on the R39 retry (not deployed)
+
+Release commit `f777eca5cdcb3076399e9e612b22463ed102044c` (branch `work/r40-brand-grants-2026-11-15`; first prepared as
+`af071fa`): accepts only R39 `a4aac1d`; R39's inherited version table (`jakh_core 20.0.2.30.3`) follows
+R40's versions and stale inherited pins are refused. Runtime files unchanged. Known issue logged: the
+report-coverage seed tool fails on a fresh synthetic seed (duplicate serial `GN-024`); live replays find
+their record and change nothing. [R40 handover](../handover/brand-grants-r40-2026-11-15/README.md).
+
+# 15 November 2026 — R39 run 1 stopped safely; retry `a4aac1d` prepared (not deployed)
+
+Owner run of `14d71b0` (unit `jakh-speed-names-20261115T181902`, folder `public-r39-live-a77275e9ff5b`)
+stopped in the rehearsal on the private copy: R38's inherited acceptance pinned `jakh_ai 20.0.1.4.1`, R39
+installs `20.0.1.4.2`. `rolled_back` true, `database_changed` and `original_stopped` false; live R38
+unchanged; 3.2G free afterwards. Retry commit `a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0` (same branch): the inherited pin follows
+R39's version and `configure()` refuses any stale addon version in the composed acceptance; runtime files
+unchanged. New optional owner step `run_failed_attempt_cleanup.sh` (unit `jakh-attempt-cleanup-<UTC>`):
+archive-first retirement of the copies of the two failed R38 runs and R39 run 1. R40 is re-chained on it
+(`f777eca`, entry above).
+[R39 handover](../handover/speed-names-r39-2026-11-15/README.md).
+
+# 15 November 2026 — R40 prepared (not deployed)
+
+Release commit `af071fa7c3c1ce9efe5b80fb658f437bed8aafc9` (branch `work/r40-brand-grants-2026-11-15`, merged
+into `work/demo-readiness-2026-11-14`), chained on R39 `14d71b0` (image and receipt adopted from the
+running `jakh-demo-r39-live`, compared exactly). 22 runtime files: `jakh_branding 20.0.1.20.1`,
+`jakh_resources 20.0.1.21.1`, `jakh_core 20.0.2.30.4`, `jakh_meeting 20.0.1.0.3`, `jakh_portal 20.0.3.0.4`
+(no vendor name in what people see), plus the demo phase: warehouse names in R39's names step and
+`scripts/demo_portal_grants.py`. Owner command `run_public_brand_grants.sh` (unit
+`jakh-brand-grants-<UTC>`, app `jakh-demo-r40-live`). 465 of 470 layers: next is a flattened base image.
+Local synthetic only: native 973 tests 0 failures/errors, portable 1,023 OK (2 skipped), 22 frontend
+suites, headless EN/AR page check. [R40 handover](../handover/brand-grants-r40-2026-11-15/README.md).
+Not live until the owner's receipt.
+
+# 15 November 2026 — R39 prepared (not deployed)
+
+Release commit `14d71b0bb8989cf263cb27b2e0ad02b02517c32a` (branch `work/r39-speed-names-2026-11-15`,
+merged into `work/demo-readiness-2026-11-14`), chained on the exact live R38 (`37d2e7b`, app
+`jakh-demo-r38-live`, image `sha256:e928ad9f2857c8296ddbf58215a64288055632b61823e4f47b726646675b1591`,
+receipt `public-r38-live-69bfccb5b8a1`). Overlays 17 runtime files: speed review `3838e10`
+(`jakh_core 20.0.2.30.3`, `jakh_designer 20.0.1.2.1`, `jakh_operations 20.0.6.25.1`), AI review Arabic
+labels `05de186` (`jakh_ai 20.0.1.4.2`) and the PDF service code from `478a8a6`. Demo phase: the
+permanent demo company names (Sandstone Contracting LLC, Sandstone Fit-Out LLC) through
+`scripts/demo_company_names.py`, and the new app's facts name the renamed legal entity. Owner command
+`run_public_speed_names.sh` (unit `jakh-speed-names-<UTC>`, app `jakh-demo-r39-live`), then
+`run_pdf_service_init.sh` (`a9fcf59`) to move `jakh-pdf-r19` onto the R39 image. Local synthetic only:
+native 962 tests 0 failures/errors, portable 1,015 OK (2 skipped), 21 frontend suites.
+[R39 handover](../handover/speed-names-r39-2026-11-15/README.md). Not live until the owner's receipt.
+
+# 15 November 2026 — Website R14 live
+
+Owner-run website R14 cut-over (`jakh-website-20261115-r14`, shipped `e108cfcb704cefa946ad31ed10b1a6dbd38750b8`,
+content `4db34ff`) passed at 16:03:53 UTC: website image `sha256:271d592d2a969c1a97e2d208fa556eca5bcc83c1b8c3644f77ebd3dcc2e7e92b`
+built FROM the R13 image `sha256:d4469b71…`, route map with 50 added routes (none removed), 68 pages, three
+retained R13 assets and three new ones, headers and ERP sign-in (302) through the gateway: 0 failures.
+The first build (15:42 UTC, `4db34ff`) stopped in its isolated rehearsal on a release-tool KeyError and
+changed nothing; fixed in `e108cfc`. Public checks (87 paths, headers) and EN/AR browser views passed.
+jakh.net and OPS now quote the same user packs. Rollback: `website_release_r14.py rollback` (R13 Compose
+folder and saved route map). [Website R14 live result](../handover/website-r14-2026-11-15/live-result-summary.json).
+
+# 15 November 2026 — OPS user packs live; PDF service on --init
+
+Owner-run OPS update from `d8700541b06225de03e9e3928daaf9e5f0732f72` passed at 15:09 UTC: plan, update
+(backup `gs://jakh-erp-backups-312916931539/crm/daily/2026-11-15T150849Z/` first, offline candidate on a copy
+of it healthy, then `jakh-crm:5796928e1428` / `sha256:67e23293…` in place of `jakh-crm:7a651a90cca8` on the same
+volume; previous kept stopped as `jakh-crm-previous`), status healthy (schema 12, integrity ok, same records),
+backup `2026-11-15T150925Z` and its restore test (integrity ok, 0 foreign-key problems, JSON same records).
+ops.jakh.net serves `app.js?v=nUOekDNmER` with `no-store, no-transform`; Settings shows the four user packs.
+The 14:38 UTC first attempt stopped before any stage (SSH closed) and changed nothing.
+[OPS live result](../handover/ops-review-2026-11-15/live-result-summary.json). Website R14 is next.
+Earlier at 14:34 UTC `jakh-pdf-r19` moved to `--init` (see the R38 entry below).
+
+# 15 November 2026 — R38 live (AI review checks-only mode, switched off)
+
+Owner-run R38 completed from `37d2e7b520b16fbd819258d19304c846a02e683b` on its third run:
+unit `jakh-ai-checks-20261115T114006` ran 11:40:06–12:09:03 UTC and deactivated
+successfully; receipt folder `public-r38-live-69bfccb5b8a1` reports committed and
+`passed: true` (dashboard 211.88/204.89/222.93 ms vs 218.52/219.24/209.83 ms baseline),
+Studio/financial facts preserved, nightly golden `2026-11-15T120539Z` and daily backup
+restores verified, timers active, website/OPS unchanged; R37 retained for rollback.
+Earlier runs rolled back cleanly: the first at the speed guard (CPU contention), the second
+in rehearsal when the shared PDF service refused renders (161 zombie Chromium processes at
+its 256-task limit). The owner restarted `jakh-pdf-r19` at 11:37 UTC as a stopgap; the lasting
+fix (helper `a9fcf59`, [PDF handover](../handover/pdf-service-zombies-2026-11-15/README.md))
+passed live at 14:34 UTC: `jakh-pdf-r19` now runs the R38 image with `--init` (container
+`960430233c3a`), the previous one is kept stopped as `jakh-pdf-r19-before-init-742517b423f2`. AI review stays off until the owner switches it on in Settings.
+[R38 live result](../handover/ai-review-checks-only-2026-11-15/live-result-summary.json).
+**Do not rerun R38.** Image layers about 461 of the 470 budget.
+
+## Earlier the same day — R37 live (portal corrections)
+
+Owner-run R37 completed from `4a2cea09d03ac756a34f158ae9caa7200692e77c`: unit
+`jakh-portals-20261115T075243` ran 07:52:43–08:21:07 UTC and deactivated successfully;
+receipt folder `public-r37-live-dd7625a20cf5` reports release `jakh-demo-20261115-r37`,
+committed, `passed: true`, parent `jakh-demo-r36-live` (stopped, retained for rollback).
+Performance guard passed (median 203.23 ms vs 214.2 ms, limit 464.2 ms; not SLA evidence),
+Studio/financial facts preserved, nightly golden `2026-11-15T081815Z` and daily backup
+restores verified, timers active, website/OPS unchanged; browser acceptance not completed.
+Live read-only check: `jakh_portal 20.0.3.0.3`. [R37 live result](../handover/portals-review-2026-11-15/live-result-summary.json).
+**Do not rerun R37.** Next (optional): R38 `37d2e7b` (AI review checks-only, branch
+`work/r38-ai-checks-2026-11-15`). Image layers now about 459 of the 470 budget.
+
+## Earlier the same day — R36 live (read-only Apps page)
+
+Owner-run R36 completed from `283fb20d96e7ca2abe9f812ac0ea535e9bf03b20`: unit
+`jakh-apps-page-20261115T065508` ran 06:55:08–07:23:43 UTC and deactivated successfully;
+receipt folder `public-r36-live-10b2d5ed7835` reports release `jakh-demo-20261115-r36`,
+committed, `passed: true`, parent `jakh-demo-r35-live` (stopped, retained for rollback).
+Performance guard passed (median 215.48 ms vs 208.54 ms, limit 458.54 ms; not SLA evidence),
+Studio/financial facts preserved, nightly golden `2026-11-15T072046Z` and daily backup
+restores verified, timers active, website/OPS unchanged; browser acceptance not completed.
+Live read-only checks: `jakh_branding 20.0.1.20.0`, 20 paid placeholders hidden, no module
+Upgrade/Uninstall or vendor links. [R36 live result](../handover/apps-cleanup-r36-2026-11-15/live-result-summary.json).
+**Do not rerun R36.** Next: R37 `4a2cea0`, then (optional) R38 `37d2e7b`.
+
+## Earlier the same day — R35 live (recording settings)
+
+Owner-run R35 completed from `b3e8bd03e3bfa35414591414588dafa4b0d7f56b` (two-layer build):
+unit `jakh-recording-settings-20261115T060539` started 06:05:39 UTC and deactivated
+successfully at 06:34:09 UTC; receipt folder `public-r35-live-c9a74c247ba7` state reports
+release `jakh-demo-20261115-r35`, committed, `passed: true`, parent `jakh-demo-r34-live`
+(stopped, retained for rollback). `jakh-demo-r35-live` is up; public login answers 200.
+A later repeat run (06:49 UTC) was refused at once by the existing-release guard with
+nothing changed. Image digest, backup/restore lines and a signed-in Settings check were not
+observed. [R35 live result](../handover/recording-settings-r35-2026-11-15/live-result-summary.json).
+**Do not rerun R35.** Next: R36 `283fb20`, then R37 `4a2cea0`, then (optional) R38 `37d2e7b`.
+
+## Earlier the same day — R34 live; R35, R36, R37, R38 prepared (two-layer builds)
+
+Owner-run R34 completed from `1f44955818ba21a70afeee5123b52171a2691c46` (JAKH icons
+replace vendor app artwork for every addon): unit `jakh-app-icons-20261114T214902.service`
+deactivated successfully, receipt `public-r34-live-b2878fd6fc45` reports `passed: true`,
+image `sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c`, release
+`jakh-demo-20261115-r34`; nightly and daily backup restores verified, timers active, R33
+rollback retained. Read-only live rechecks passed (Apps list 38/38 JAKH icons, activity
+menu JAKH tiles, live bundle carries the Discuss swap).
+[R34 handover](../handover/app-icons-r34-2026-11-15/README.md). Do not rerun R34.
+Next, in this order and one at a time (never with a cleanup): the first R35 run (`3ec454b`)
+stopped at the image build with nothing live changed, because R34 has 453 image layers and a
+file-by-file build passed the overlay mount limit. All three now build in two layers
+(`deploy/release/compact_overlay.py`; R35 455, R36 457, R37 459 layers; refused above 470).
+- R35 recording settings (`jakh_meeting 20.0.1.0.2`): release commit
+  `b3e8bd03e3bfa35414591414588dafa4b0d7f56b`, branch `work/r35-compact-build-2026-11-15`.
+  [Owner command and evidence](../handover/recording-settings-r35-2026-11-15/README.md).
+- R36 read-only Apps page (`jakh_branding 20.0.1.20.0`): release commit
+  `283fb20d96e7ca2abe9f812ac0ea535e9bf03b20`, branch `work/r36-r37-compact-2026-11-15`, exact R35
+  `b3e8bd0` only. [R36 handover](../handover/apps-cleanup-r36-2026-11-15/README.md).
+- R37 portal corrections (`jakh_portal 20.0.3.0.3`): release commit
+  `4a2cea09d03ac756a34f158ae9caa7200692e77c`, same branch, exact R36 `283fb20` only.
+  [Portals review](../handover/portals-review-2026-11-15/README.md).
+- R38 AI review checks-only mode (`jakh_ai 20.0.1.4.1`): release commit
+  `37d2e7b520b16fbd819258d19304c846a02e683b`, branch `work/r38-ai-checks-2026-11-15`, exact R37
+  `4a2cea0` only (461 layers); merged as `4f2fa36`. It does not switch AI review on; the owner
+  does that in Settings afterwards. The performance review `3838e10` is not in R38 (needs R39).
+  [Checks-only handover](../handover/ai-review-checks-only-2026-11-15/README.md).
+Superseded, never run: `9de4148`, `3ec454b` (R35), `cdb9e2e` (R36), `7c41fd5` (R37).
+
+## 15 November 2026 — R33 live (module icons and top-bar fit)
+
+Owner-run R33 completed from `efc050280f445bc0a6cac204b7aba50c58413d7f`: unit
+`jakh-module-icons-20261114T204907.service` success in 29 min 41 s, receipt
+`public-r33-live-5b913aafe806`; backup/reset restores, timers, PDFs, timing and
+preservation passed; R32 rollback retained. The full image ID was not in the pasted
+tail. [R33 handover](../handover/module-icons-r33-2026-11-15/README.md). Do not rerun R33.
+
+## 15 November 2026 — R32 live (menu search icons)
+
+Owner-confirmed R32 is live from `e3eb49c41696c723445b196ea2a4fc66345f1498`: image
+`sha256:0b2ca326f227397b77c5ba41e4e48858a0c8af5c88619ebebd37190daa5ec6c4`, receipt
+`public-r32-live-838deb5877cd`; backup/restore gates passed, timers active, R31 rollback
+retained. [R32 handover](../handover/search-icons-r32-2026-11-14/README.md). Do not
+rerun R32. The never-run candidate `bf5b729` is superseded.
+
+## 14 November 2026 — R31 live; sixteen report rechecks passed
+
+Owner journal confirms successful `jakh-demo-coverage-20261114T135119.service`
+and running `jakh-demo-r31-live`; receipt `public-r31-live-ac172f816a9a`.
+All sixteen corrected report entries now show data in the live browser without
+observed error dialogs. Consultant Arabic pending/responded labels also passed.
+[Host evidence and live rechecks](../handover/demo-report-coverage-2026-11-14/README.md).
+Do not rerun the rollout. Full image ID was not included in the supplied tail.
+Main remains R29 pending deliberate promotion; exhaustive transaction acceptance
+remains incomplete. Earlier release observations below retain their dated context.
+
+## R30 host rollout passed — 14 November 2026, live browser acceptance pending
+
+Owner-provided final receipt reports `passed: true` for
+`jakh-demo-20261114-r30`, source `47a7c9edef7e3bbf359be5c18308b2a7182ad304`,
+image `sha256:948df81fd23f49178d44c747f6af4bdd5c24fa18007b76142d0569681e5b44fb`.
+Unit `jakh-demo-readiness-20261114T114632.service` completed at 12:14:43 UTC
+with success/status 0. Receipt: `public-r30-live-0fc79938e308`. Do not redeploy.
+
+Seven enrichment phases and read-only replay passed (141 record groups across
+68 models). Fresh isolated customer initialization/restoration verified the full
+160-module shared product, feature defaults and bilingual owner forms without
+fictional business records or generated sample placeholders. Original financial
+facts/Studio, PDFs, timing, nightly/daily restore, timers, website/OPS and rollback
+guards passed. Browser acceptance and arbitrary business-button execution remain
+explicitly incomplete. Live browser sign-in expired; owner sign-in is requested.
+Main promotion awaits the remaining live checks. See the
+[R30 handover](../handover/demo-readiness-2026-11-14/README.md) and sanitized receipt.
+
 ## R29 browser audit — 14 November 2026 Dubai / 13 November UTC, source tested; rollout pending
 
 The owner supplied the successful exact R28 receipt (source `36e156ac`, image
@@ -2659,3 +3028,18 @@ migration reconciliation, independent security assessment, representative load,
 recovery/monitoring, identity/MFA, residency and localization evidence exists.
 P6/Jisr intake is not live vendor transport, payroll/WPS or bank integration.
 Country modules or currency selection do not prove UAE/KSA statutory acceptance.
+## R29 owner-confirmed completion — 14 November 2026 Dubai
+
+The owner supplied the completed journal for
+`jakh-browser-review-20261113T201618.service`: deactivated successfully, receipt
+`public-r29-live-138663fff911`, nightly golden `2026-11-13T202951Z`.
+The receipt reports 2,102 compiled bilingual views, 938 unique button bindings,
+410 visible menu window actions, valid Settings initial choices and timesheet
+WBS SQL reads. Original financial/Designer facts and action scopes for 38 internal
+users were preserved. Governed English/Arabic PDFs, performance and daily/nightly
+backup restores passed; timers were active and website/OPS unchanged.
+
+This supersedes the pending rollout status below. The output explicitly leaves
+browser acceptance and business-button execution incomplete. No demo enrichment
+was applied. The next demo-readiness work uses a separate new synthetic rehearsal
+and must preserve existing owner practice and financial history. Do not rerun R29.

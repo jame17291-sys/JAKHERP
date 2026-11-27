@@ -17,7 +17,7 @@ from . import views
 from .access import (CERTIFICATE_STATES, FILE_TYPES, PHOTO_TYPES, VARIATION_STATES, in_view_as, live_members,
                      member_for, member_of)
 
-from ..models.external_scope import supplier_orders
+from ..models.external_scope import order_project, supplier_orders
 from .access import read_uploads, UploadRefused
 ERRORS = ('comment', 'files', 'values', 'state')
 
@@ -34,11 +34,19 @@ class JakhPortal(CustomerPortal):
     def _partner(self):
         return portal_partner(request.env)
 
-    def _subcontract(self, agreement_id):
+    def _subcontract(self, agreement_id, level='viewer'):
+        """The agreement and the user's live Subcontractor membership on its project at ``level``, or 404.
+
+        A viewer reads the subcontract; only a reviewer (or approved signatory) submits payment
+        applications, as the Give portal access preview tells staff ("Reads only: cannot answer")."""
         agreement = request.env['jakh.subcontract.finance.agreement'].sudo().browse(agreement_id).exists()
         if not agreement or agreement.purchase_order_id not in supplier_orders(request.env, tool='subcontract'):
             raise request.not_found()
-        return agreement
+        member = live_members(order_project(agreement.purchase_order_id)).filtered(
+            lambda row: row._jakh_can('subcontract', level))[:1]
+        if not member:
+            raise request.not_found()
+        return agreement, member
 
     def _member_projects(self):
         return live_members().filtered(lambda m: m._jakh_can('overview')).project_id
@@ -61,12 +69,12 @@ class JakhPortal(CustomerPortal):
 
     # ------------------------------------------------------------------ projects
 
-    @http.route('/my/jakh/projects', type='http', auth='user', website=False)
+    @http.route('/my/jakh/projects', type='http', auth='user', website=True)
     def jakh_projects(self, **kw):
         return request.render('jakh_portal.portal_projects', {'page_name': 'jakh_projects',
                                                               'projects': views.project_rows(request.env, live_members().filtered(lambda m: m._jakh_can('overview')))})
 
-    @http.route('/my/jakh/projects/<int:project_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/projects/<int:project_id>', type='http', auth='user', website=True)
     def jakh_project(self, project_id, **kw):
         project, member = member_for(project_id, 'overview')
         env = request.env
@@ -76,7 +84,7 @@ class JakhPortal(CustomerPortal):
             values = views.owner_overview(env, member)
         return request.render('jakh_portal.portal_project', {'page_name': 'jakh_project', 'view': values})
 
-    @http.route('/my/jakh/projects/<int:project_id>/photos', type='http', auth='user', website=False)
+    @http.route('/my/jakh/projects/<int:project_id>/photos', type='http', auth='user', website=True)
     def jakh_photos(self, project_id, month=None, page=1, **kw):
         project, member = member_for(project_id, 'photos')
         try:
@@ -122,7 +130,7 @@ class JakhPortal(CustomerPortal):
             raise request.not_found()
         return variation, member
 
-    @http.route('/my/jakh/certificates/<int:certificate_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/certificates/<int:certificate_id>', type='http', auth='user', website=True)
     def jakh_certificate(self, certificate_id, **kw):
         certificate, member = self._certificate(certificate_id)
         return request.render('jakh_portal.portal_certificate', {
@@ -153,7 +161,7 @@ class JakhPortal(CustomerPortal):
         return request.make_response(pdf, [('Content-Type', 'application/pdf'), ('Content-Length', len(pdf)),
                                            ('Content-Disposition', 'inline; filename="certificate-%s.pdf"' % certificate.id)])
 
-    @http.route('/my/jakh/variations/<int:variation_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/variations/<int:variation_id>', type='http', auth='user', website=True)
     def jakh_variation(self, variation_id, **kw):
         variation, member = self._variation(variation_id)
         return request.render('jakh_portal.portal_variation', {
@@ -223,15 +231,15 @@ class JakhPortal(CustomerPortal):
 
     # ------------------------------------------------------------------ subcontractor
 
-    @http.route('/my/jakh/subcontracts', type='http', auth='user', website=False)
+    @http.route('/my/jakh/subcontracts', type='http', auth='user', website=True)
     def jakh_subcontracts(self, **kw):
         agreements = request.env['jakh.subcontract.finance.agreement'].sudo().search(
             [('purchase_order_id', 'in', supplier_orders(request.env, tool='subcontract').ids)], order='id desc')
         return request.render('jakh_portal.portal_subcontracts', {'page_name': 'jakh_subcontracts', 'agreements': agreements})
 
-    @http.route('/my/jakh/subcontracts/<int:agreement_id>', type='http', auth='user', website=False)
+    @http.route('/my/jakh/subcontracts/<int:agreement_id>', type='http', auth='user', website=True)
     def jakh_subcontract(self, agreement_id, **kw):
-        agreement = self._subcontract(agreement_id)
+        agreement, member = self._subcontract(agreement_id)
         lines = agreement.purchase_order_id.order_line.filtered(lambda line: not line.display_type)
         entries = request.env['jakh.subcontract.service.entry'].sudo().search(
             [('purchase_line_id', 'in', lines.ids)], order='service_date desc, id desc')
@@ -243,11 +251,12 @@ class JakhPortal(CustomerPortal):
         return request.render('jakh_portal.portal_subcontract', {
             'page_name': 'jakh_subcontract', 'agreement': agreement, 'lines': lines, 'accepted': accepted,
             'entries': entries, 'certificates': certificates, 'applications': applications,
-            'error': kw.get('error'), 'today': fields.Date.context_today(request.env.user)})
+            'can_apply': agreement.state == 'active' and member._jakh_can('subcontract', 'reviewer'),
+            'error': self._error(kw), 'today': fields.Date.context_today(request.env.user)})
 
     @http.route('/my/jakh/subcontracts/<int:agreement_id>/apply', type='http', auth='user', methods=['POST'], website=False)
     def jakh_subcontract_apply(self, agreement_id, period_start=None, period_end=None, comment=None, **kw):
-        agreement = self._subcontract(agreement_id)
+        agreement, _member = self._subcontract(agreement_id, 'reviewer')
         if agreement.state != 'active':
             raise request.not_found()
         lines = agreement.purchase_order_id.order_line.filtered(lambda line: not line.display_type)

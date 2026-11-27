@@ -47,6 +47,7 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         demand, incoming, release = self._receipt(plan)
         case, file = self._external_case(receipt=incoming.move_line_ids[:1])
         self.authenticate(self.engineer.login, self.engineer.login)
+        self.assertIn('Awaiting your decision', self.url_open('/my/jakh/inspections').text)
         page = self.url_open('/my/jakh/inspections/%s' % case.id)
         self.assertEqual(page.status_code, 200)
         self.assertIn(incoming.move_line_ids[:1].lot_id.name, page.text)
@@ -56,6 +57,7 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         arabic = self.url_open('/my/jakh/inspections/%s' % case.id)
         self.assertEqual(arabic.status_code, 200)
         self.assertIn('تسجيل القرار', arabic.text)
+        self.assertIn('بانتظار قرارك', self.url_open('/my/jakh/inspections').text)
         self.assertIn('rtl', arabic.text)
         self.engineer.lang = 'en_US'
         self.authenticate(self.engineer.login, self.engineer.login)
@@ -63,6 +65,7 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         self.assertFalse(case.portal_inspection_response_id)
         self._respond(case, 'conditional', 'Provide the missing test certificate and resubmit.')
         self.assertEqual(case.portal_inspection_response_id.decision, 'conditional')
+        self.assertIn('Response recorded', self.url_open('/my/jakh/inspections').text)
         with self.assertRaises(UserError):
             case.action_apply_portal_inspection()
         action = case.action_resubmit_portal_inspection()
@@ -95,6 +98,7 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         self.authenticate(self.engineer.login, self.engineer.login)
         self.assertEqual(self.url_open('/my/jakh/inspections/%s' % case.id).status_code, 200)
         self._respond(case, 'rejected', 'Sealant joint is outside the approved tolerance.')
+        self.assertFalse(case.portal_inspection_response_id.recorded_in_view_as, 'the Engineer signed in themselves')
         case.action_apply_portal_inspection()
         ncr = self.env['jakh.assurance.case'].with_user(self.quality).create({
             'name': 'Sealant rejection correction', 'kind': 'ncr', 'project_id': self.project.id,
@@ -107,3 +111,19 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         self.assertEqual(len(item.decision_ids), 1)
         self.assertEqual(item.decision_ids.result, 'rejected')
         self.assertEqual(issue.state, 'done', 'consultant response does not reverse posted stock movements')
+
+    def test_view_as_inspection_decision_is_marked_in_the_audit(self):
+        """A decision recorded while an administrator views as the demonstration Engineer is never presented
+        as the party's own answer (as for RFI, submittal and NCR answers)."""
+        plan = self._approve(self._plan())
+        demand, incoming, release = self._receipt(plan)
+        case, file = self._external_case(receipt=incoming.move_line_ids[:1])
+        self.authenticate(self.engineer.login, self.engineer.login,
+                          session_extra={'jakh_view_as': {'origin_uid': self.manager.id, 'demo_uid': self.engineer.id}})
+        from lxml import html
+        page = html.fromstring(self.url_open('/my/jakh/inspections/%s' % case.id).text)
+        self.assertEqual(page.xpath('string(//h3/following-sibling::p[1])').strip(), self.project.name,
+                         'a receipt inspection without a location shows no dangling separator')
+        self._respond(case, 'approved', 'Checked during a demonstration.')
+        response = case.portal_inspection_response_id
+        self.assertEqual((response.decision, response.user_id, response.recorded_in_view_as), ('approved', self.engineer, True))

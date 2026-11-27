@@ -1,0 +1,23 @@
+{
+  "evidence": "Owner Cloud Shell bucket describe output, 14 November 2026",
+  "bucket": "jakh-erp-backups-312916931539",
+  "metageneration": 4,
+  "lifecycle_config": {
+    "rule": [
+      {
+        "action": {
+          "type": "Delete"
+        },
+        "condition": {
+          "age": 35
+        }
+      }
+    ]
+  },
+  "soft_delete_retention_seconds": 604800,
+  "public_access_prevention": "enforced",
+  "uniform_bucket_level_access": true,
+  "default_storage_class": "STANDARD",
+  "location": "US-EAST1",
+  "policy_changed": false
+}

@@ -2,165 +2,303 @@
 export const pageCallsToAction = {
   "home": {
     "en": {
-      "label": "START WITH YOUR COMMERCIAL REVIEW",
-      "title": "See the costs and payments behind one project.",
-      "body": "Choose a BOQ, variation or subcontract certificate to review in a 30-minute demo. Software is US$10 per user per month with all apps included; Google Cloud hosting is separate.",
-      "action": "Request a contractor demo",
+      "label": "SEE IT ON YOUR OWN PROJECT",
+      "title": "Bring one project. We’ll show it in JAKH.",
+      "body": "In 30 minutes we walk through a BOQ, a certificate or a cost overrun you care about. From $12 down to $6 per user per month, every app included.",
+      "action": "Request a 30-minute demo",
       "target": "demo"
     },
     "ar": {
-      "label": "ابدأ بمراجعة مشروعك التجارية",
-      "title": "راجع تكاليف مشروع واحد ومدفوعاته.",
-      "body": "اختر جدول كميات أو تغييرًا أو مستخلص باطن لمراجعته في عرض مدته 30 دقيقة. الاشتراك 10 دولارات أمريكية لكل مستخدم شهريًا وجميع التطبيقات مشمولة؛ واستضافة Google Cloud مستقلة.",
-      "action": "اطلب عرضاً لإجراءات المقاولات",
+      "label": "شاهده على مشروعك",
+      "title": "أحضر مشروعاً واحداً، ونعرضه لك في JAKH.",
+      "body": "خلال 30 دقيقة نستعرض جدول كميات أو مستخلصاً أو تجاوز تكلفة يهمك. من 12 إلى 6 دولارات أمريكية لكل مستخدم شهرياً، وجميع التطبيقات مشمولة.",
+      "action": "اطلب عرضاً توضيحياً لمدة 30 دقيقة",
       "target": "demo"
     }
   },
   "platform": {
     "en": {
-      "label": "EXPLORE THE ACTUAL SCREENS",
-      "title": "Follow a BOQ through award, valuation and cost review.",
-      "body": "Choose a stage in the six-screen tour. Inspect the estimate, sales order, material issue, certificate, forecast and report using fictional demonstration records.",
-      "action": "Start the six-stage product tour",
+      "label": "TAKE THE TOUR",
+      "title": "Click through six real screens.",
+      "body": "No sign-up needed. See the estimate, order, materials, certificate, forecast and help library.",
+      "action": "Take the product tour",
       "target": "tour"
     },
     "ar": {
-      "label": "استكشف الشاشات الفعلية",
-      "title": "تابع جدول الكميات من الترسية إلى المستخلص ومراجعة التكلفة.",
-      "body": "اختر مرحلة في جولة من ست شاشات. راجع الدراسة وأمر البيع وصرف المواد والمستخلص والتكلفة المتوقعة والتقرير بسجلات تجريبية خيالية.",
-      "action": "ابدأ جولة المنتج ذات المراحل الست",
+      "label": "ابدأ الجولة",
+      "title": "تصفّح ست شاشات حقيقية.",
+      "body": "دون تسجيل. شاهد الدراسة وأمر البيع والمواد والمستخلص والتوقعات ومكتبة المساعدة.",
+      "action": "ابدأ جولة المنتج",
       "target": "tour"
     }
   },
   "implementation": {
     "en": {
-      "label": "PLAN THE MOVE FROM EXCEL",
-      "title": "Define the migration and training your team needs.",
-      "body": "Tell us which BOQs, budgets, open certificates and retention balances you need to bring across. We will discuss scope, data checks and the indicative three-month implementation plan.",
-      "action": "Discuss migration and implementation",
+      "label": "MOVING FROM EXCEL?",
+      "title": "Tell us what you need to bring across.",
+      "body": "BOQs, budgets, open certificates and retention balances: we plan the data, training and checks with you.",
+      "action": "Talk to us about implementation",
       "target": "contact",
       "query": "?topic=implementation"
     },
     "ar": {
-      "label": "خطّط للانتقال من EXCEL",
-      "title": "حدّد ترحيل البيانات والتدريب اللازم لفريقك.",
-      "body": "أخبرنا بجداول الكميات والميزانيات والمستخلصات المفتوحة وأرصدة المحتجزات المطلوب نقلها. نناقش النطاق والتحقق من البيانات وخطة التنفيذ الاسترشادية لنحو ثلاثة أشهر.",
-      "action": "ناقش ترحيل البيانات والتنفيذ",
+      "label": "تنتقل من Excel؟",
+      "title": "أخبرنا بما تحتاج إلى نقله.",
+      "body": "جداول كميات وميزانيات ومستخلصات مفتوحة وأرصدة محتجزات: نخطط معك للبيانات والتدريب والفحوص.",
+      "action": "تحدث معنا عن التنفيذ",
       "target": "contact",
       "query": "?topic=implementation"
     }
   },
   "solutions": {
     "en": {
-      "label": "CHOOSE THE PROCESS TO REVIEW",
-      "title": "Start where your project loses control.",
-      "body": "Pick estimating, site materials, progress billing or cost forecasting. We will demonstrate the relevant records, approvals and output for that process.",
-      "action": "Choose a workflow for your demo",
+      "label": "PICK YOUR STARTING POINT",
+      "title": "Start with the process that costs you most.",
+      "body": "Estimating, site materials, progress billing or cost forecasting: we demo that one first.",
+      "action": "Request a focused demo",
       "target": "demo"
     },
     "ar": {
-      "label": "اختر العملية المطلوب مراجعتها",
-      "title": "ابدأ من موضع تعثّر الرقابة على مشروعك.",
-      "body": "اختر التقدير أو مواد الموقع أو فوترة المستخلصات أو توقع التكلفة. نعرض السجلات والاعتمادات والمخرجات المتعلقة بهذه العملية.",
-      "action": "اختر مساراً لعرضك التوضيحي",
+      "label": "اختر نقطة البداية",
+      "title": "ابدأ بالإجراء الأعلى كلفة عليك.",
+      "body": "التقدير أو مواد الموقع أو الفوترة المرحلية أو توقع التكلفة: نبدأ العرض به.",
+      "action": "اطلب عرضاً توضيحياً مركّزاً",
       "target": "demo"
     }
   },
   "resources": {
     "en": {
-      "label": "PUT THE GUIDE INTO PRACTICE",
-      "title": "Review the same control in the product.",
-      "body": "After the worked example, explore the actual screens for BOQ handover, certificates, site materials and cost-to-complete.",
-      "action": "See the controls in the product tour",
+      "label": "SEE IT IN THE PRODUCT",
+      "title": "Now see how JAKH does it.",
+      "body": "The product tour shows these steps on real JAKH screens with fictional sample data.",
+      "action": "Take the product tour",
       "target": "tour"
     },
     "ar": {
-      "label": "حوّل الدليل إلى مراجعة عملية",
-      "title": "راجع الضابط نفسه داخل المنتج.",
-      "body": "بعد المثال التفصيلي، استكشف الشاشات الفعلية لتسليم جدول الكميات والمستخلصات ومواد الموقع والتكلفة المتبقية للإكمال.",
-      "action": "شاهد الضوابط في جولة المنتج",
+      "label": "شاهده في المنتج",
+      "title": "والآن شاهد كيف يطبّقه JAKH.",
+      "body": "تعرض جولة المنتج هذه الخطوات على شاشات JAKH حقيقية ببيانات نموذجية خيالية.",
+      "action": "ابدأ جولة المنتج",
       "target": "tour"
     }
   },
   "tour": {
     "en": {
-      "label": "CONTINUE WITH A GUIDED REVIEW",
-      "title": "See how these screens fit your commercial process.",
-      "body": "Choose one process from the tour and tell us which records and outputs your team needs to review in a 30-minute demonstration.",
-      "action": "Request a guided workflow demo",
+      "label": "LIKE WHAT YOU SEE?",
+      "title": "Get a 30-minute demo of your own process.",
+      "body": "Tell us which screens matter to your team and we go through them live.",
+      "action": "Request a demo",
       "target": "demo"
     },
     "ar": {
-      "label": "تابع بمراجعة موجّهة",
-      "title": "شاهد كيف تناسب هذه الشاشات إجراءاتك التجارية.",
-      "body": "اختر عملية من الجولة وحدّد السجلات والمخرجات التي يحتاج فريقك إلى مراجعتها في عرض توضيحي مدته 30 دقيقة.",
-      "action": "اطلب عرضاً موجّهاً لمسار العمل",
+      "label": "أعجبك ما رأيت؟",
+      "title": "احصل على عرض لمدة 30 دقيقة لإجراءاتك.",
+      "body": "أخبرنا بالشاشات التي تهم فريقك، وسنستعرضها مباشرة.",
+      "action": "اطلب عرضاً توضيحياً",
       "target": "demo"
     }
   },
-  "regional": {
+  "people": {
     "en": {
-      "label": "CHECK YOUR COUNTRY REQUIREMENTS",
-      "title": "Scope the UAE or Saudi setup your company needs.",
-      "body": "Review the invoice outputs, Arabic documents, currencies and external connections you need. Discuss Google Cloud requirements, location and cost for your project.",
-      "action": "Discuss your regional requirements",
+      "label": "PEOPLE AND PAYROLL",
+      "title": "Bring one month of payroll. We’ll walk through it.",
+      "body": "Contracts, leave, payslips and the WPS salary file, set up around your company’s policies.",
+      "action": "Request a demo",
+      "target": "demo"
+    },
+    "ar": {
+      "label": "الموظفون والرواتب",
+      "title": "أحضر رواتب شهر واحد، ونستعرضها معك.",
+      "body": "العقود والإجازات وقسائم الراتب وملف الرواتب لنظام حماية الأجور، وفق سياسات شركتك.",
+      "action": "اطلب عرضاً توضيحياً",
+      "target": "demo"
+    }
+  },
+  "ai": {
+    "en": {
+      "label": "SEE IT WORKING",
+      "title": "Ask your own questions in a demo.",
+      "body": "In a 30-minute demo we connect an AI assistant to a sample project and walk through the controls.",
+      "action": "Request a demo",
+      "target": "demo"
+    },
+    "ar": {
+      "label": "شاهده يعمل",
+      "title": "اطرح أسئلتك في عرض توضيحي.",
+      "body": "في عرض مدته 30 دقيقة نربط مساعد ذكاء اصطناعي بمشروع تجريبي ونستعرض الضوابط معك.",
+      "action": "اطلب عرضاً توضيحياً",
+      "target": "demo"
+    }
+  },
+  "saudi": {
+    "en": {
+      "label": "SAUDI SETUP",
+      "title": "Check what your Saudi company needs before go-live.",
+      "body": "ZATCA e-invoicing, GOSI and Mudad, Arabic documents and hosting: we go through each one with you.",
+      "action": "Discuss your setup",
       "target": "contact",
       "query": "?topic=implementation"
     },
     "ar": {
-      "label": "راجع متطلبات الدولة",
-      "title": "حدّد إعدادات الإمارات أو السعودية اللازمة لشركتك.",
-      "body": "راجع مخرجات الفواتير والمستندات العربية والعملات والربط الخارجي المطلوب. ناقش متطلبات Google Cloud وموقع الاستضافة وتكلفتها لمشروعك.",
-      "action": "ناقش متطلباتك الإقليمية",
+      "label": "إعداد السعودية",
+      "title": "تحقق مما تحتاجه شركتك السعودية قبل التشغيل.",
+      "body": "الفوترة الإلكترونية والتأمينات الاجتماعية ومُدد والمستندات العربية والاستضافة: نراجع كل بند معك.",
+      "action": "ناقش إعدادك",
+      "target": "contact",
+      "query": "?topic=implementation"
+    }
+  },
+  "regional": {
+    "en": {
+      "label": "UAE SETUP",
+      "title": "Check what your company needs before go-live.",
+      "body": "Invoices, Arabic documents, currencies, connections and Google Cloud hosting: we go through each one with you.",
+      "action": "Discuss your setup",
+      "target": "contact",
+      "query": "?topic=implementation"
+    },
+    "ar": {
+      "label": "إعداد الإمارات",
+      "title": "تحقق مما تحتاجه شركتك قبل التشغيل.",
+      "body": "الفواتير والمستندات العربية والعملات والربط واستضافة Google Cloud: نراجع كل بند معك.",
+      "action": "ناقش إعدادك",
       "target": "contact",
       "query": "?topic=implementation"
     }
   },
   "pricing": {
     "en": {
-      "label": "SEE WHAT THE SUBSCRIPTION INCLUDES",
-      "title": "Explore the apps before planning your setup.",
-      "body": "Follow six connected stages in the product tour, then discuss your project’s implementation and Google Cloud requirements.",
-      "action": "View the product tour",
+      "label": "ONE PRICE, EVERY APP",
+      "title": "Every app, from $12 down to $6 a user.",
+      "body": "Click through real screens in the product tour, then talk to us about hosting and setup.",
+      "action": "Take the product tour",
       "target": "tour"
     },
     "ar": {
-      "label": "شاهد ما يشمله الاشتراك",
-      "title": "استكشف التطبيقات قبل تحديد الإعداد.",
-      "body": "تتبع ست مراحل مترابطة في جولة المنتج، ثم ناقش احتياجات مشروعك للتنفيذ واستضافة Google Cloud.",
-      "action": "شاهد جولة المنتج",
+      "label": "سعر واحد لكل التطبيقات",
+      "title": "كل التطبيقات، من 12 إلى 6 دولارات للمستخدم.",
+      "body": "تصفّح شاشات حقيقية في جولة المنتج، ثم تحدث معنا عن الاستضافة والإعداد.",
+      "action": "ابدأ جولة المنتج",
       "target": "tour"
     }
   },
   "about": {
     "en": {
-      "label": "JUDGE THE PRODUCT FOR YOURSELF",
-      "title": "See how the records connect.",
-      "body": "Explore actual JAKH screens with clearly labelled fictional project data. Start with the workflow that matters to your team.",
-      "action": "Explore the product tour",
+      "label": "JUDGE IT YOURSELF",
+      "title": "See the product, not a slide deck.",
+      "body": "Click through six real screens with fictional data. No form needed.",
+      "action": "Take the product tour",
       "target": "tour"
     },
     "ar": {
-      "label": "قيّم المنتج بنفسك",
-      "title": "شاهد ترابط السجلات.",
-      "body": "استكشف شاشات JAKH الفعلية ببيانات مشاريع خيالية موضحة. ابدأ بمسار العمل الذي يهم فريقك.",
-      "action": "استكشف جولة المنتج",
+      "label": "احكم بنفسك",
+      "title": "شاهد المنتج نفسه، لا عرضاً تقديمياً.",
+      "body": "تصفّح ست شاشات حقيقية ببيانات خيالية، دون تسجيل.",
+      "action": "ابدأ جولة المنتج",
       "target": "tour"
     }
   },
   "roles": {
     "en": {
-      "label": "SEE IT FOR YOUR TEAM",
-      "title": "Walk through JAKH as the roles in your company.",
-      "body": "Tell us which roles will use JAKH first. The 30-minute demo follows their screens and the records they hand to each other.",
+      "label": "SEE IT AS YOUR TEAM",
+      "title": "Walk through JAKH as your own job titles.",
+      "body": "Tell us who will use JAKH first. The demo follows their screens and hand-offs.",
       "action": "Request a role-based demo",
       "target": "demo"
     },
     "ar": {
-      "label": "شاهده لفريقك",
-      "title": "تجوّل في JAKH بأدوار فريقك.",
-      "body": "أخبرنا بالأدوار التي ستستخدم JAKH أولاً. يتابع العرض التوضيحي لمدة 30 دقيقة شاشاتهم والسجلات التي يتبادلونها.",
-      "action": "اطلب عرضاً حسب الأدوار",
+      "label": "شاهده من منظور فريقك",
+      "title": "تجوّل في JAKH بمسميات فريقك الوظيفية.",
+      "body": "أخبرنا بمن سيستخدم JAKH أولاً، ويتابع العرض شاشاتهم وتسليماتهم.",
+      "action": "اطلب عرضاً توضيحياً حسب الأدوار",
+      "target": "demo"
+    }
+  },
+  "portals": {
+    "en": {
+      "label": "SEE THE PORTALS",
+      "title": "Watch a supplier bill or a consultant inspection arrive.",
+      "body": "In 30 minutes, switch to the supplier or consultant view and see their answer land on your record.",
+      "action": "Request a portals demo",
+      "target": "demo",
+      "query": "?workflow=commercial-certificates-variations"
+    },
+    "ar": {
+      "label": "شاهد البوابات",
+      "title": "شاهد وصول فاتورة مورد أو فحص استشاري.",
+      "body": "خلال 30 دقيقة، انتقل إلى واجهة المورد أو الاستشاري وشاهد رده يصل إلى سجلك.",
+      "action": "اطلب عرضاً توضيحياً للبوابات",
+      "target": "demo",
+      "query": "?workflow=commercial-certificates-variations"
+    }
+  },
+  "data-migration": {
+    "en": {
+      "label": "YOUR SPREADSHEETS",
+      "title": "Tell us which spreadsheets you use today.",
+      "body": "BOQs, suppliers, cost codes, open orders or plant lists: we map them to JAKH workbooks with you.",
+      "action": "Plan your data move",
+      "target": "contact",
+      "query": "?topic=implementation"
+    },
+    "ar": {
+      "label": "جداولك الحالية",
+      "title": "أخبرنا بالجداول التي تستخدمها اليوم.",
+      "body": "جداول كميات أو موردون أو رموز تكلفة أو أوامر مفتوحة أو قوائم آليات: نطابقها مع مصنفات JAKH معك.",
+      "action": "خطط لنقل بياناتك",
+      "target": "contact",
+      "query": "?topic=implementation"
+    }
+  },
+  "quality-documents": {
+    "en": {
+      "label": "SEE THE EVIDENCE",
+      "title": "Follow one inspection from delivery to sign-off.",
+      "body": "In 30 minutes: a conditional inspection, its resubmission and the related NCRs on one project.",
+      "action": "Request a quality demo",
+      "target": "demo",
+      "query": "?workflow=projects-contracts"
+    },
+    "ar": {
+      "label": "شاهد الأدلة",
+      "title": "تابع فحصاً واحداً من التوريد حتى الاعتماد.",
+      "body": "خلال 30 دقيقة: فحص مشروط وإعادة تقديمه وتقارير عدم المطابقة المرتبطة على مشروع واحد.",
+      "action": "اطلب عرضاً توضيحياً للجودة",
+      "target": "demo",
+      "query": "?workflow=projects-contracts"
+    }
+  },
+  "plant-equipment": {
+    "en": {
+      "label": "KNOW WHAT EACH MACHINE COSTS",
+      "title": "Follow one machine from booking to cost.",
+      "body": "Book it to a WBS item, record the hours, log a breakdown and see the cost reach the project.",
+      "action": "Request a plant demo",
+      "target": "demo",
+      "query": "?workflow=procurement-site-operations"
+    },
+    "ar": {
+      "label": "اعرف تكلفة كل آلية",
+      "title": "تابع آلية واحدة من الحجز حتى التكلفة.",
+      "body": "احجزها على بند في هيكل تجزئة العمل، وسجّل الساعات والعطل، وشاهد التكلفة تصل إلى المشروع.",
+      "action": "اطلب عرضاً توضيحياً للآليات",
+      "target": "demo",
+      "query": "?workflow=procurement-site-operations"
+    }
+  },
+  "whats-new": {
+    "en": {
+      "label": "SEE THE LATEST VERSION",
+      "title": "Every demo runs on the latest release.",
+      "body": "Request a 30-minute demo and see the newest features in the sample company.",
+      "action": "Request a demo",
+      "target": "demo"
+    },
+    "ar": {
+      "label": "شاهد أحدث إصدار",
+      "title": "كل عرض يعمل على أحدث إصدار.",
+      "body": "اطلب عرضاً توضيحياً لمدة 30 دقيقة وشاهد أحدث الميزات في الشركة التجريبية.",
+      "action": "اطلب عرضاً توضيحياً",
       "target": "demo"
     }
   }
@@ -169,72 +307,72 @@ export const pageCallsToAction = {
 export const workflowCallsToAction = {
   "tendering-estimating": {
     "en": {
-      "label": "REVIEW YOUR ESTIMATING BASIS",
-      "title": "Follow a BOQ item from quantity to selling rate.",
-      "body": "See the source row, material and labour rates, indirect allowances and approved estimate version before the award handover.",
-      "action": "Request a BOQ estimating demo"
+      "label": "SEE A REAL ESTIMATE",
+      "title": "See how a BOQ rate is built, line by line.",
+      "body": "Materials, labour, plant, overheads and markup, then the approved estimate handed to the project.",
+      "action": "Request an estimating demo"
     },
     "ar": {
-      "label": "راجع أساس دراستك",
-      "title": "تابع بند جدول الكميات من الكمية إلى سعر البيع.",
-      "body": "شاهد صف المصدر وأسعار المواد والعمالة والبدلات غير المباشرة وإصدار الدراسة المعتمد قبل تسليم الترسية.",
-      "action": "اطلب عرضاً لتقدير جدول الكميات"
+      "label": "شاهد تقديراً حقيقياً",
+      "title": "شاهد كيف يُبنى سعر بند الكميات خطوة بخطوة.",
+      "body": "المواد والعمالة والآليات والمصاريف العامة ونسبة الإضافة، ثم تسليم الدراسة المعتمدة إلى المشروع.",
+      "action": "اطلب عرضاً توضيحياً للتقدير"
     }
   },
   "projects-contracts": {
     "en": {
-      "label": "REVIEW THE AWARD HANDOVER",
-      "title": "Turn the approved estimate into a reviewed execution budget.",
-      "body": "Follow the draft quotation, contract, project and WBS. Check the cost allowance separately from the contract selling value before releasing the budget.",
-      "action": "Request an estimate-to-budget demo"
+      "label": "FROM AWARD TO BUDGET",
+      "title": "Turn a won tender into a budget your team can use.",
+      "body": "See the contract, project and WBS budget created from the approved estimate, with the selling price kept separate.",
+      "action": "Request a handover demo"
     },
     "ar": {
-      "label": "راجع تسليم الترسية",
-      "title": "حوّل الدراسة المعتمدة إلى ميزانية تنفيذ مُراجعة.",
-      "body": "تابع مسودة عرض السعر والعقد والمشروع وهيكل العمل. راجع مخصص التكلفة مستقلاً عن قيمة بيع العقد قبل إطلاق الميزانية.",
-      "action": "اطلب عرضاً من الدراسة إلى الميزانية"
+      "label": "من الترسية إلى الميزانية",
+      "title": "حوّل المناقصة الفائزة إلى ميزانية يستخدمها فريقك.",
+      "body": "شاهد العقد والمشروع وميزانية هيكل تجزئة العمل المنشأة من الدراسة المعتمدة، مع فصل سعر البيع.",
+      "action": "اطلب عرضاً توضيحياً للتسليم"
     }
   },
   "procurement-site-operations": {
     "en": {
-      "label": "RECONCILE MATERIALS AND COMMITMENTS",
-      "title": "Explain what was ordered, delivered, used and returned.",
-      "body": "Follow a project requisition through purchase, receipt, site issue and supplier billing. Review partial quantities and the records behind the remaining balance.",
-      "action": "Request a procurement and site demo"
+      "label": "MATERIALS UNDER CONTROL",
+      "title": "Know what was ordered, delivered, used and returned.",
+      "body": "Follow one requisition through purchase, delivery, site use and the supplier’s bill.",
+      "action": "Request a procurement demo"
     },
     "ar": {
-      "label": "طابق المواد والالتزامات",
-      "title": "فسّر ما طُلب ووُرّد واستُخدم وأُعيد.",
-      "body": "تابع طلب المشروع عبر الشراء والاستلام والصرف للموقع وفاتورة المورد. راجع الكميات الجزئية والسجلات التي تفسّر الرصيد المتبقي.",
-      "action": "اطلب عرضاً للمشتريات والموقع"
+      "label": "المواد تحت السيطرة",
+      "title": "اعرف ما طُلب وما وُرّد وما استُخدم وما أُرجع.",
+      "body": "تابع طلب شراء واحداً عبر الشراء والتوريد والاستخدام في الموقع وفاتورة المورد.",
+      "action": "اطلب عرضاً توضيحياً للمشتريات"
     }
   },
   "commercial-certificates-variations": {
     "en": {
-      "label": "FOLLOW WORK THROUGH TO PAYMENT",
-      "title": "Review one interim certificate and its deductions.",
-      "body": "Check measured work, approved variation orders, retention and advance recovery. Then follow the invoice or subcontractor bill to its payment records.",
-      "action": "Request a certificates and payments demo"
+      "label": "GET PAID FOR YOUR WORK",
+      "title": "Follow one certificate from measurement to payment.",
+      "body": "Measured work, variations, retention and advance recovery, then the invoice and the payment.",
+      "action": "Request a certificates demo"
     },
     "ar": {
-      "label": "تابع الأعمال حتى السداد",
-      "title": "راجع مستخلصاً دورياً واحداً واستقطاعاته.",
-      "body": "تحقق من الأعمال المقاسة وأوامر التغيير المعتمدة والمحتجزات واسترداد المقدّم. ثم تابع فاتورة العميل أو مقاول الباطن إلى سجلات السداد.",
-      "action": "اطلب عرضاً للمستخلصات والمدفوعات"
+      "label": "احصل على مستحقاتك",
+      "title": "تابع مستخلصاً واحداً من القياس حتى الدفع.",
+      "body": "الأعمال المقاسة والتغييرات والمحتجزات واسترداد الدفعة المقدمة، ثم الفاتورة والدفع.",
+      "action": "اطلب عرضاً توضيحياً للمستخلصات"
     }
   },
   "cost-control-finance-reporting": {
     "en": {
-      "label": "EXPLAIN THE EXPECTED FINAL COST",
-      "title": "Review the cost-to-complete behind your forecast.",
-      "body": "Compare the execution budget, outstanding commitments, posted actuals and remaining uncommitted work. Follow each contribution without counting supplier costs twice.",
-      "action": "Request a project cost-control demo"
+      "label": "NO SURPRISES AT THE END",
+      "title": "Know your final cost before it’s too late.",
+      "body": "Budget, commitments, actual cost and what is left to spend, side by side and without double counting.",
+      "action": "Request a cost-control demo"
     },
     "ar": {
-      "label": "فسّر التكلفة النهائية المتوقعة",
-      "title": "راجع التكلفة المتبقية للإكمال وراء التوقع.",
-      "body": "قارن ميزانية التنفيذ والالتزامات القائمة والتكاليف المرحلة والأعمال المتبقية غير الملتزم بها. تتبع كل مساهمة دون تكرار تكلفة المورد.",
-      "action": "اطلب عرضاً لضبط تكلفة المشروع"
+      "label": "لا مفاجآت في النهاية",
+      "title": "اعرف تكلفتك النهائية قبل فوات الأوان.",
+      "body": "الميزانية والالتزامات والتكلفة الفعلية وما تبقى للصرف، جنباً إلى جنب ودون احتساب مزدوج.",
+      "action": "اطلب عرضاً توضيحياً لرقابة التكلفة"
     }
   }
 };

@@ -32,6 +32,11 @@ risks to pay attention to. Addon `jakh_ai`, documented in `docs/AI-REVIEW.md`:
 - **Off by default; checks only until set up.** The AI part needs a new base-image release
   (the `anthropic` SDK cannot come in an overlay), the platform key file mount, the owner's
   decisions on provider, disclosure (legal review), limits and cost, and a live evaluation run.
+- **Checks-only mode on the demo (prepared 15 November 2026, not deployed):** installed on the
+  live demo with the switch off. Guarded release R38 (`jakh_ai 20.0.1.4.1`, after R35–R37) stops
+  checks-only mode from showing the draft Anthropic notice and calling fixed checks
+  "AI-generated"; then the owner switches it on in Settings. Leads see it; administrators do not.
+  [Handover](handover/ai-review-checks-only-2026-11-15/README.md).
 - **Not built:** Vertex, the review over MCP (S5), feedback analytics beyond the usage pivot (S4).
 
 ## Released 21 October 2026

@@ -23,7 +23,7 @@ const PLANT_AREAS = [
   { icon: WrenchIcon, title: ['Maintenance', 'الصيانة'],
     body: ['Keep an equipment register and record planned servicing and breakdowns against each machine.', 'احتفظ بسجل للمعدات، وسجّل الصيانة المخطط لها والأعطال لكل معدة.'],
     points: [
-      ['Equipment by category, with serial number and cost. Load your current list from the implementation workbook.', 'المعدات حسب الفئة مع الرقم التسلسلي والتكلفة، ويمكنك تحميل قائمتك الحالية من ملف التطبيق.'],
+      ['Equipment by category, with serial number and cost. Load your current list from the implementation workbook.', 'المعدات حسب الفئة مع الرقم التسلسلي والتكلفة، ويمكنك تحميل قائمتك الحالية من مصنف مركز التهيئة والبيانات.'],
       ['Preventive and breakdown requests, each with a scheduled date and the date the problem was reported.', 'طلبات صيانة وقائية وطلبات أعطال، لكل منها موعد مجدول وتاريخ الإبلاغ عن المشكلة.'],
       ['Hour-meter readings, also taken from the hours of completed bookings. A reading cannot be changed; a correction needs a reason.', 'قراءات عداد الساعات، وتؤخذ أيضاً من ساعات الحجوزات المكتملة. لا تُعدَّل القراءة، والتصحيح يتطلب ذكر السبب.'],
       ['Servicing every set number of hours: when a machine is due, JAKH raises the preventive request itself.', 'صيانة كل عدد محدد من الساعات: عند استحقاق الصيانة يُنشئ JAKH طلب الصيانة الوقائية تلقائياً.'],
@@ -31,12 +31,23 @@ const PLANT_AREAS = [
       ['Lists of overdue maintenance and open breakdowns to follow up, and a maintenance analysis report.', 'قوائم بالصيانة المتأخرة والأعطال المفتوحة للمتابعة، وتقرير تحليل الصيانة.'],
     ] },
   { icon: TruckIcon, title: ['Vehicles', 'المركبات'],
-    body: ['Keep each vehicle with its contracts and service history.', 'احتفظ بكل مركبة مع عقودها وسجل خدماتها.'],
+    body: ['Keep each vehicle with its contracts, service history and what it really costs.', 'احتفظ بكل مركبة مع عقودها وسجل خدماتها وتكلفتها الحقيقية.'],
     points: [
       ['Record services and their cost against each vehicle.', 'سجّل الخدمات وتكلفتها لكل مركبة.'],
       ['See contracts that have expired or end within 30 days.', 'اعرض العقود المنتهية أو التي تنتهي خلال 30 يوماً.'],
       ['Follow services that are still to be completed.', 'تابع الخدمات التي لم تكتمل بعد.'],
-      ['A fleet cost report.', 'تقرير تكاليف الأسطول.'],
+      ['Traffic fines and Salik and Darb tolls, matched to the driver at the time.', 'المخالفات المرورية ورسوم سالك ودرب، مع ربطها بالسائق وقت وقوعها.'],
+      ['Accidents with the police report, repair cost, insurance claim and the net cost to the company.', 'الحوادث مع تقرير الشرطة وتكلفة الإصلاح ومطالبة التأمين وصافي التكلفة على الشركة.'],
+      ['Fuel fills with km per litre.', 'تعبئات الوقود مع الكيلومترات لكل لتر.'],
+      ['Cost of ownership per vehicle, the running cost per km and a fleet cost report.', 'تكلفة امتلاك كل مركبة وتكلفة التشغيل لكل كيلومتر وتقرير تكاليف الأسطول.'],
+    ] },
+  { icon: GaugeIcon, title: ['Hire, tools and charging', 'الاستئجار والعدد والتحميل'],
+    body: ['Charge projects for the plant they use, and know where every tool is.', 'حمّل المشاريع تكلفة المعدات التي تستخدمها، واعرف مكان كل عدّة.'],
+    points: [
+      ['Internal hire charged to projects from rate cards, with idle time shown and recovery compared with ownership cost.', 'تأجير داخلي يُحمَّل على المشاريع من بطاقات الأسعار، مع إظهار وقت التوقف ومقارنة الاسترداد بتكلفة الملكية.'],
+      ['Hired-in equipment from receipt to off-hire, with a list of rentals you could avoid.', 'المعدات المستأجرة من الاستلام إلى إنهاء الاستئجار، مع قائمة بالإيجارات التي يمكن تجنبها.'],
+      ['Returnable tools signed out to a person or site, transfers between yard and sites, and damage charged or written down.', 'العدد المرتجعة تُسلَّم لشخص أو موقع، مع التحويل بين الساحة والمواقع، وتحميل التلف أو شطبه.'],
+      ['Site requests for equipment matched to machines by what they can do.', 'طلبات الموقع للمعدات تُطابَق مع الآليات بحسب قدراتها.'],
     ] },
   { icon: CoinsIcon, title: ['Asset value', 'قيمة الأصول'],
     body: ['Keep a fixed asset register for finance, linked to the machines it covers.', 'احتفظ بسجل للأصول الثابتة لدى المالية، مرتبط بالمعدات التي يشملها.'],
@@ -60,7 +71,7 @@ export const PLANT_SECTION_ID = 'plant';
 export function PlantSection({ locale }) {
   const ar = locale === 'ar';
   return <section className="container plant-section" id={PLANT_SECTION_ID}>
-    <div className="plant-heading"><p className="eyebrow">{word(locale, 'PLANT, EQUIPMENT AND FLEET', 'الآليات والمعدات والأسطول')}</p>
+    <div className="plant-heading"><p className="eyebrow">{word(locale, 'FROM BOOKING TO COST', 'من الحجز إلى التكلفة')}</p>
       <h2>{word(locale, 'Book plant to the job, keep it working and see what it costs.', 'احجز المعدات للمشروع، وحافظ على جاهزيتها، واعرف تكلفتها.')}</h2>
       <p>{word(locale, 'Machines, crews and vehicles sit in the same system as your projects and budgets. Plant time reaches project cost only after review, and the plant team follows breakdowns, servicing and vehicle contracts in one place.', 'تُدار المعدات وفرق العمل والمركبات في النظام نفسه الذي يضم مشاريعك وميزانياتك. لا يدخل وقت المعدات في تكلفة المشروع إلا بعد المراجعة، ويتابع فريق المعدات الأعطال والصيانة وعقود المركبات في مكان واحد.')}</p></div>
     <div className="plant-grid">{PLANT_AREAS.map(({ icon: Icon, title, body, points }) => <article key={title[0]}><Icon size={28} aria-hidden="true"/><h3>{title[ar ? 1 : 0]}</h3><p>{body[ar ? 1 : 0]}</p>

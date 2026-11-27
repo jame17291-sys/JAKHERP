@@ -288,6 +288,18 @@ msgid "AI-generated from what your role can see. Check before you decide. AI nev
 msgstr "أنشأه الذكاء الاصطناعي مما يراه دورك. تحقق قبل أن تقرر. لا يعتمد الذكاء الاصطناعي أي شيء ولا يرحّله ولا يدفعه ولا يغيّره."
 
 #. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "JAKH's fixed checks, from what your role can see. Check before you decide."
+msgstr "فحوص JAKH الثابتة، مما يراه دورك. تحقق قبل أن تقرر."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "JAKH's fixed checks, from what your role can see. Check before you decide. AI review never approves, posts, pays or changes anything."
+msgstr "فحوص JAKH الثابتة، مما يراه دورك. تحقق قبل أن تقرر. لا تعتمد مراجعة الذكاء الاصطناعي أي شيء ولا ترحّله ولا تدفعه ولا تغيّره."
+
+#. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Accept or reject the progress update."
@@ -2969,6 +2981,114 @@ msgstr "بنود هيكل تجزئة العمل المتجاوزة للميزا�
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
+msgid "Amber below"
+msgstr "كهرماني إذا كان دون"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days to decide"
+msgstr "أيام اتخاذ القرار"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Due"
+msgstr "تاريخ الاستحقاق"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Forecast margin (%)"
+msgstr "الهامش المتوقع (%)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Index"
+msgstr "المؤشر"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Claim party"
+msgstr "طرف المطالبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Red below"
+msgstr "أحمر إذا كان دون"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Budget remaining before this request"
+msgstr "الميزانية المتبقية قبل هذا الطلب"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Requested amount"
+msgstr "المبلغ المطلوب"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approval step"
+msgstr "خطوة الاعتماد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Waiting since"
+msgstr "بانتظار القرار منذ"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Cumulative gross"
+msgstr "الإجمالي التراكمي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Previously approved gross"
+msgstr "الإجمالي المعتمد سابقًا"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Gross this period"
+msgstr "إجمالي هذه الفترة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Retention"
+msgstr "المحتجزات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Advance recovery"
+msgstr "استرداد الدفعة المقدمة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Other deductions"
+msgstr "استقطاعات أخرى"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Net before tax"
+msgstr "الصافي قبل الضريبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
 msgid "Independent review required"
 msgstr "المراجعة المستقلة مطلوبة"
 
@@ -3025,3 +3145,51 @@ msgstr "%(stage)s: %(decision)s بواسطة %(person)s"
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "The lines under it"
 msgstr "البنود التي تحته"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approved forecast"
+msgstr "توقع معتمد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Budget (no approved forecast)"
+msgstr "الميزانية (لا يوجد توقع معتمد)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Notice of the claim"
+msgstr "إخطار المطالبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Fully detailed claim"
+msgstr "المطالبة المفصلة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Contractor (us)"
+msgstr "المقاول (نحن)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Employer"
+msgstr "صاحب العمل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Block over-budget commitments"
+msgstr "منع الالتزامات المتجاوزة للميزانية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Warn in the document history"
+msgstr "التنبيه في سجل المستند"

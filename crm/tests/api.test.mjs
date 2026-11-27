@@ -134,8 +134,8 @@ describe('selling: enquiry → deal → customer → invoice', () => {
     let deal = (await crm.request('GET', `/api/deals/${dealId}`)).data;
     assert.equal(deal.deal.stage, 'demo');
     assert.equal(deal.deal.source, 'website_demo');
-    assert.equal(deal.deal.price_cents, 1000);
-    assert.equal(deal.deal.monthly_cents, 20000);
+    assert.equal(deal.deal.price_cents, 1200, '20 users: the Starter pack rate, as on the website');
+    assert.equal(deal.deal.monthly_cents, 24000);
     assert.equal(deal.contact.email, 'flow@example.com');
     assert.ok(deal.activities.some(item => item.body.includes('synthetic demo request')), 'the enquiry message is in the deal history');
     assert.equal((await crm.request('GET', `/api/enquiries/${enquiryId}`)).data.enquiry.status, 'converted');
@@ -156,13 +156,13 @@ describe('selling: enquiry → deal → customer → invoice', () => {
     assert.equal(won.status, 200, JSON.stringify(won.data));
     const customer = (await crm.request('GET', `/api/customers/${won.data.subscriptionId}`)).data;
     assert.equal(customer.subscription.status, 'onboarding');
-    assert.equal(customer.subscription.monthly_cents, 22 * 1000);
+    assert.equal(customer.subscription.monthly_cents, 22 * 1200, 'won with more users: the deal\'s saved price per user is kept, never repriced silently');
     assert.equal((await crm.request('GET', `/api/deals/${dealId}`)).data.deal.stage, 'won');
 
     const summary = (await crm.request('GET', '/api/summary')).data;
     assert.equal(summary.customers.count, 1);
-    assert.equal(summary.customers.monthly_usd_cents, 22000);
-    assert.equal(summary.customers.annual_usd_cents, 22000 * 12);
+    assert.equal(summary.customers.monthly_usd_cents, 26400);
+    assert.equal(summary.customers.annual_usd_cents, 26400 * 12);
 
     const invoice = await crm.request('POST', '/api/invoices', { company_id: customer.company.id, subscription_id: customer.subscription.id, description: 'Subscription',
       issue_date: '2026-01-01', due_date: '2026-01-15', amount_cents: 22000, currency: 'USD' });
@@ -317,9 +317,9 @@ describe('quotations for the JAKH ERP subscription', () => {
     assert.match(d.quote.intro, /JAKH ERP/);
     assert.match(d.quote.terms, /اتفاقية اشتراك JAKH/);
     assert.match(d.terms, /الإصدار 1/, 'the agreement version is filled in');
-    assert.match(d.lines[0].description, /^اشتراك JAKH ERP/);
+    assert.equal(d.lines[0].description, 'باقة الفريق: اشتراك JAKH ERP، جميع التطبيقات (لكل مستخدم شهرياً)', '25 users at $10: the Team pack, named in Arabic');
     d = (await crm.request('PATCH', `/api/quotes/${id}`, { version: d.quote.version, language: 'en' })).data;
-    assert.match(d.lines[0].description, /^JAKH ERP subscription/);
+    assert.equal(d.lines[0].description, 'Team pack: JAKH ERP subscription, all apps (per user, per month)');
     assert.match(d.lines[1].description, /^Implementation/);
   });
 

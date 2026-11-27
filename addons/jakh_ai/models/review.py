@@ -197,11 +197,13 @@ class AiReview(models.Model):
         rows = []
         for check in checks:
             label, action, category, owner = self._jakh_ai_check_labels(check)
+            # The record the check is about, for its selection labels (form fields and list rows carry it).
+            model = next((index[eid]['model'] for eid in check.get('evidence_ids', []) if index.get(eid, {}).get('model')), None)
             measured = {}
             for key, value in (check.get('measured') or {}).items():
                 value = value.get('value') if isinstance(value, dict) else value
                 shown_key = self.env._(C.MEASURED_LABELS[key]) if key in C.MEASURED_LABELS else key.replace('_', ' ').capitalize()
-                measured[shown_key] = self._jakh_ai_measured_value(key, value, names)
+                measured[shown_key] = self._jakh_ai_measured_value(key, value, names, model)
             source = self.env._(C.SOURCES[check['source']]) if check.get('source') in C.SOURCES else ''
             if check.get('policy'):
                 source = '%s: %s' % (source, check['policy'])
@@ -216,11 +218,11 @@ class AiReview(models.Model):
         return rows
 
     @api.model
-    def _jakh_ai_measured_value(self, key, value, names):
+    def _jakh_ai_measured_value(self, key, value, names, model=None):
         """A measured value as the person reads it: names instead of pseudonyms, codes in words,
         and certificate review steps ("technical:accepted:person_2") written out."""
         if isinstance(value, (list, tuple)):
-            return [self._jakh_ai_measured_value(key, item, names) for item in value]
+            return [self._jakh_ai_measured_value(key, item, names, model) for item in value]
         if isinstance(value, bool):
             return self.env._('Yes') if value else self.env._('No')
         if not isinstance(value, str):
@@ -232,6 +234,11 @@ class AiReview(models.Model):
             decisions = dict(Review._fields['decision']._description_selection(self.env))
             return self.env._('%(stage)s: %(decision)s by %(person)s', stage=stages.get(stage, stage),
                               decision=decisions.get(decision, decision), person=map_people(person, names))
+        field = self.env[model]._fields.get(C.MEASURED_SELECTIONS.get(key)) if model and model in self.env else None
+        if field is not None and field.type == 'selection':
+            selection = dict(field._description_selection(self.env))
+            if value in selection:
+                return selection[value]
         if value in C.MEASURED_VALUES:
             return self.env._(C.MEASURED_VALUES[value])
         if value in C.CATALOGUE:

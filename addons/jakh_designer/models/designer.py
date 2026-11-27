@@ -115,24 +115,32 @@ class JakhDesign(models.Model):
         Studio shortcuts on forms and lists. Settings administrators only."""
         self._guard()
         # Report Builder offers the same models as Form Designer (its catalog builds on this one).
-        models_ = sorted({entry['model'] for entry in self.get_catalog()['models']})
+        # Every page load asks this for administrators: the model check only, not the whole
+        # catalog's states, designs and link targets (performance review, 15 November 2026).
+        models_ = sorted({model for model, _label, _xmlid, _is_screen in self._catalog_entries()})
         return {'forms': models_, 'reports': models_}
+
+    def _catalog_entries(self):
+        """(model, label, base XML ID, is a custom screen) of the forms the user may design: the
+        supported business forms, then the published custom screens (Screen Builder)."""
+        entries = [(model, self.env._(label), xmlid, False) for model, (label, xmlid) in TARGETS.items()]
+        entries += [(screen.model_id.model, screen.name, False, True) for screen in
+                    self.env['jakh.designer.screen'].sudo().search([('model_id', '!=', False)])]
+        allowed = []
+        for entry in entries:
+            try:
+                self._target(entry[0])
+            except AccessError:
+                continue
+            allowed.append(entry)
+        return allowed
 
     @api.model
     def get_catalog(self):
         self._guard()
-        models_ = []
-        # The supported business forms, then the published custom screens (Screen Builder).
-        entries = [(model, self.env._(label), xmlid, False) for model, (label, xmlid) in TARGETS.items()]
-        entries += [(screen.model_id.model, screen.name, False, True) for screen in
-                    self.env['jakh.designer.screen'].sudo().search([('model_id', '!=', False)])]
-        for model, label, xmlid, is_screen in entries:
-            try:
-                self._target(model)
-            except AccessError:
-                continue
-            models_.append({'model': model, 'label': label, 'base_xmlid': xmlid, 'screen': is_screen,
-                            'amounts': bool(self._currency_field(model)), 'states': self._states(model)})
+        models_ = [{'model': model, 'label': label, 'base_xmlid': xmlid, 'screen': is_screen,
+                    'amounts': bool(self._currency_field(model)), 'states': self._states(model)}
+                   for model, label, xmlid, is_screen in self._catalog_entries()]
         return {'models': models_, 'designs': [self._payload(row) for row in self.search([('target_model', 'in', [entry['model'] for entry in models_])])],
                 'link_targets': self._link_targets(),
                 'scope': 'customer_database', 'company': self.env.company.display_name}

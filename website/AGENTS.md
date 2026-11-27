@@ -9,7 +9,7 @@ When implementing from a selected generated mock, treat that image as the source
 Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts/prepare-sites-build.mjs`, and `tests/sites-worker.test.mjs` intact so the same local prototype can be handed to Sites. Before a Sites handoff, run `npm run build` and `npm run test:sites`; the build must leave `dist/client/index.html`, `dist/server/index.js`, and `dist/.openai/hosting.json`.
 
 ## Selected JAKH ERP target
-- User selected the SECOND displayed Option 2 image: /Users/jameelkhabaze/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-ab051e9b-5334-420a-91b9-164369eebbfa.png.
+- User selected the SECOND displayed Option 2 image: ~/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-ab051e9b-5334-420a-91b9-164369eebbfa.png.
 - Faithful white/teal centered hero, illustrative project dashboard, lifecycle row. English/Arabic with RTL.
 - Keep site lean; no invented pricing, testimonials, customer counts, compliance or installs. Dashboard uses labelled sample data.
 - Since R9, Sign in links to the customer portal https://my.jakh.net/portal/ (see "Sign-in links" below); the former https://jakh.net/web/login?login_version=20261016-csrf2 link is gone. Contact/demo enquiries require private server-side SMTP; do not expose recipient address in public assets and do not claim sent unless SMTP accepts it.
@@ -26,14 +26,14 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Preserve existing source as the starting point until a new visual target and page architecture are selected. The earlier Option 2 mock describes the existing design, not an accepted future redesign.
 
 ## Selected replacement concept (2026-10-17)
-- The user selected the FIRST DISPLAYED new concept, Connected Contractor: /Users/jameelkhabaze/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-bda6ccd6-6598-4a5f-9c3c-9edc8aa68486.png.
+- The user selected the FIRST DISPLAYED new concept, Connected Contractor: ~/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/exec-bda6ccd6-6598-4a5f-9c3c-9edc8aa68486.png.
 - This exact image is the visual source for the replacement: asymmetric white/teal construction-photo hero with a real dashboard on the right, five genuinely linked workflow pages, sales-order evidence, practical guides, dark CTA and restrained footer.
 - Use genuine separate locale-prefixed pages, equivalent-page language links and per-route SSR/hydration; the earlier Option 2 remains historical only.
 - Keep the existing private enquiry API contract and exact native login. Use authentic fictional-data product screenshots, no invented customers, results, pricing or editorial identities. Record actual article publication dates when the articles are launched.
 
 ## New website concepts (2026-10-17)
 - Three fresh concepts were displayed independently. The user selected the first displayed new concept (Connected Contractor), explicitly superseding the earlier historical Option 2.
-- Displayed order: 1 = exec-bda6ccd6-6598-4a5f-9c3c-9edc8aa68486.png; 2 = exec-8be34806-ed22-4195-80f0-3489ac160137.png; 3 = exec-5a6dc5cf-b6c7-4915-a64d-65d367727fef.png, under /Users/jameelkhabaze/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/.
+- Displayed order: 1 = exec-bda6ccd6-6598-4a5f-9c3c-9edc8aa68486.png; 2 = exec-8be34806-ed22-4195-80f0-3489ac160137.png; 3 = exec-5a6dc5cf-b6c7-4915-a64d-65d367727fef.png, under ~/.codex/generated_images/01a145dd-6e93-7c53-978c-da33d663306e/.
 - Concepts use actual fictional live ERP dashboard and sales-order evidence. Generated UI is a visual reference; implementation must embed the real screenshots and preserve truthful copy.
 - Article cards need distinct covers relevant to each topic. Choose covers by article identity, preserving the same cover across English/Arabic and related-guide lists; do not rotate two generic photographs by card position.
 - Desktop top navigation opens its dropdown when the mouse enters the label or arrow. Keep the dropdown usable while moving into it; retain touch click controls, keyboard disclosure/Escape and focus handling in English and Arabic.
@@ -101,3 +101,81 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Preserve the existing header Sign in button and the exact portal, OPS and DEMO destinations in SIGN_IN_HREFS. Keep Sign in visible on mobile too.
 - Make “Fill in the form” / “عبّئ النموذج” prominent. The homepage has the existing enquiry form; dedicated demo/contact pages remain. Preserve the existing same-origin API and private OPS CRM intake, not a new browser redirect to an OPS login.
 - Use versioned optimized images of fictional records from the current product preview. Do not overwrite immutable prior public assets or imply the hosted ERP was upgraded by a website release.
+
+## Website R14: follow the live R34 ERP (owner, 15 November 2026; live since 16:03 UTC, see handover/website-r14-2026-11-15/live-result-summary.json)
+- Source: `handover/website-value-review-2026-11-15/README.md`. The owner chose all fixes plus new pages, UAE-first positioning, the reworded About line and fresh screenshots from the live demo (the owner signs in; agents never type passwords).
+- Ten new EN/AR routes (68 pages, 138 redirects): `/portals/`, `/data-migration/`, `/plant-equipment/`, `/quality-documents/`, `/whats-new/`. Content lives in `src/capability-pages.jsx`. The plant section moved from the Procurement & site page to `/plant-equipment/`; that page now has a material-lifecycle section instead.
+- Removed claims: "consent-based AI reviews" (AI review is not released on the demo and has never run a model) and the "Payroll Officer" job title (a placeholder preset; JAKH does not run payroll). `DESIGNATION_PRESET_COUNT` is 28 (selectable presets).
+- Positioning: titles, hero and About say UAE; Saudi Arabia and other GCC countries are "reviewed per project" on the regional page. About says "We are choosing our first contracting teams."
+- What's new (`RELEASE_NOTES`) lists only owner-confirmed live releases with their UAE dates. Never add a prepared, rehearsed or pending release (for example R35) before its owner receipt.
+- Demo page describes the post-call demo access from `docs/DEMO-ACCESS.md` (own sign-in for up to two weeks, View as job titles and portal users, nightly reset, no outgoing e-mail). The demo form adds optional Country (added to the message text) and Company size (the server's existing `companySize`).
+- After any ERP release that changes visible screens, review the website screenshots and re-capture any that no longer match. Retain the currently served main JS/CSS (R13: `index-q6Iic1z3.js`, `index-QhAqBmuo.css`, `vendor-DWz1WngH.js`) before the next client change, as done here.
+
+## No personal information about the owner (owner, 15 November 2026)
+- The owner said: "i don't want personal info to be shared about me". Never add the owner's name, photo, e-mail, phone, LinkedIn or other social links, or a personal biography anywhere on the website, including meta/Open Graph tags, structured data, alt text and footers. The About page founder stays anonymous ("JAKH — Founder & CEO"). Do not suggest a named founder again.
+- The private enquiry recipient and SMTP settings stay out of the source and the pages, as before.
+- Website R14 scan (15 November 2026): source, the built EN/AR pages and the live R13 pages had no owner name, handle, personal e-mail, phone, photo or social link. Matches were only code (a "founder-photo-placeholder" class, a `tel` input type) and synthetic test values in `server/enquiries.test.mjs`. Old laptop image paths in this file were shortened to `~/`.
+- AI and MCP (owner requests, 15 November 2026): the Platform page's "AI, within your permissions" section (`AiSection` in `src/capability-pages.jsx`) labels AI connections (MCP) "Available · set up with you" and, since website R15, AI review "Released · checks only" (ERP R38, live 15 November 2026 12:09 UTC: fixed checks, no model call, nothing leaves the system, read-only, off until a company administrator switches it on). The AI summary from a connected provider is not live: describe it only as optional, set up later with the customer. Do not say AI review can be tried on the demo until the owner confirms the demo switch is on. The homepage shows AI only as one fact tile (owner wording: value plus MCP) linking to `/platform/#ai`; the owner removed the homepage AI box.
+- Screenshots (website R15, owner: "the screenshots used in the website are very low quality, fix them"): every product image is named in `src/screens.js` and rendered through `screenImage(name, locale)` (1x 1280 px and 2x 2560 px WebP in `srcset`, `sizes`, intrinsic 1280x800, Arabic twin on Arabic pages). CSS never shows a screenshot wider than 1280 CSS px. Capture with `scripts/capture-demo-screens.mjs` (Chrome DevTools, 1280x800 at device scale 2; the owner signs in to the capture window) and encode with `scripts/encode-screens.py`; the in-app browser caps captures at 800 px and must not be used for finals. The R14 (800 px) and 4 November images are retained files only. Since ERP R39 (16 November 2026) company 1 is "Sandstone Fit-Out LLC" and company 2 "Sandstone Contracting LLC", pinned by the ERP startup guard and kept by the nightly golden copy: never rename the demo companies by hand. Never capture the company switcher list.
+- User packs (owner decisions, 15 November 2026; supersede the flat $10 offer): four rates, $12, $10, $8, $6: up to 10 users at $12 per user; Team 25 users $250 ($10); Company 100 users $800 ($8); Group 250 users $1,500 ($6) per month; more than 250 users priced on request. Every app in every pack; extra users cost the pack's per-user rate and the cheaper total applies. Logic and tests: `scripts/commercial-offer.mjs`, `tests/subscription.test.mjs`. Do not add annual discounts, free portal users or price locks without the owner's decision.
+- OPS (JAKH CRM at ops.jakh.net) mirrors these packs from `scripts/commercial-offer.mjs` at `4db34ff`, and a test compares the two. Do not change the pack figures or rules without telling the coordinating session and updating OPS in the same change. Publish website R14 only after the OPS pack-pricing update is live.
+
+## Website R15 (owner requests, 15 November 2026; live since 16 November 2026 09:42 UTC, see handover/website-r15-2026-11-15/live-result-summary.json)
+- Homepage: five short sections (owner: "too long, redesign it based on best practice for ERP softwares"): hero with
+  "Request a demo" and "See pricing" plus one product visual; a strip of checkable facts (28 pre-made user access
+  rights, 70+ reports, the four portals, easy migration with row-by-row checks, AI + MCP); four outcome pillars that
+  link to the solution pages with an "Also included" line; the user-pack pricing teaser (figures only from
+  `scripts/commercial-offer.mjs`); one closing call to action. No form on the homepage: the buttons open the demo form.
+  Keep it short; move detail to subpages instead of adding sections.
+- Multi-company (owner request): `CompaniesSection` on the Platform page (`#companies`), linked from the homepage.
+  Claims follow the native multi-company tests only; no consolidation, inter-company billing or per-company pricing.
+- Footer: only About, Privacy and Website terms; every other page is in the top menus (owner request).
+- Retain R15's main JS/CSS and vendor chunk (`index-DMIeF8x9.js`, `index-BbpcCcL_.css`, `vendor-CMOCQTWn.js`, live since 16 November) before the next client change, as R15 retained R14's
+  (`index-Xl8FRfep.js`, `index-DHP8PjBN.css`, `vendor-DTvA2nfd.js`, fetched from jakh.net with their .gz).
+
+## No pricing; people, payroll, WPS and Saudi where they belong (owner, 22 November 2026; website R17, not live)
+- The owner said: "hide pricing from the website fully, not to be mentioned anywhere". This supersedes every earlier
+  pricing note in this file for the website (the $12 to $6 packs, "See pricing", the pricing teaser, the footer price
+  line, the pricing schema). Removed: the Pricing pages and menu item, calculator, FAQ, price lines on the demo,
+  contact, article and tour pages, the footer line, the homepage teaser, the terms figures and the offer metadata.
+  `/en/pricing*` and `/ar/pricing*` forward to the demo request page, so no gateway route is removed. "Price" in guides and product copy means the contractor's BOQ and supplier prices and stays.
+- `scripts/commercial-offer.mjs` is kept unchanged: OPS (`crm/tests/pricing.test.mjs`) checks its packs against it.
+  Nothing in `src/` may import it. `tests/subscription.test.mjs` fails if any built page, download or metadata shows
+  a price, a pack or a pricing link. Older retained bundles in `public/assets` still contain the old figures; they
+  are unlinked and kept only for cached pages.
+- The owner asked to promote what the prepared ERP R47 has that the website lacks, then (same day): "do not add them
+  as what is new, i don't have any clients yet, put everything where it belongs, no new or old category, also, add
+  WPS, even if it's not yet live, I am working on it and I don't want to do the website again in a day or two".
+  So R44 to R47 features are ordinary product content with NO "new", "coming" or "Next release" label, and payroll
+  and the WPS salary file are listed although they are not on the demo yet (owner's instruction; do not re-add a
+  label or a "not included yet" line). Where they live: `PEOPLE_AREAS` in `src/capability-pages.jsx` (the People &
+  payroll page `/people-payroll/` and the homepage "People and payroll" teaser in the old pricing slot), the roles page people,
+  supply and finance tasks, vehicle costs on the plant page, and the UAE requirements "Payroll, WPS and planning"
+  card. What's new keeps only its dated live notes; do not add a "coming" block there.
+- Saudi Arabia page (owner: "saudi page is missing, while the Erp supports it"): `/en/saudi-arabia/`,
+  `/ar/saudi-arabia/` (kind `saudi`, content `buyerContent[locale].saudi`, in the Platform menu): SAR, Saudi chart,
+  15% VAT, Qiwa and Nitaqat records, Saudi leave defaults, UAE and Saudi companies together. ZATCA Fatoora, GOSI and
+  Mudad are "set up with you", never claimed as a live connection.
+- Platform page redesign (owner: "Yes, do it"): a hub. `PlatformHub` links to the page's blocks and to the pages
+  with the detail; the five workflows share one tabbed block (`platform-modules.jsx`: every panel stays in the
+  HTML, collapsed with `hidden`); about 8,500 px instead of 13,000. Keep it a hub: new detail goes on its own page.
+- AI page (owner: "same for AI, WITHIN YOUR PERMISSIONS, make it more detailed and invest in it"): `/ai/`,
+  `src/ai-experience.jsx`, following `docs/MCP.md` and `docs/AI-REVIEW.md`: principles, connecting in four steps,
+  example questions, what it reads and never sees, drafts through the import check, the review's fixed checks,
+  administrator controls and what AI does not do. The Platform page keeps a short `#ai` block; the homepage AI tile
+  opens `/ai/`. Still true: no model call in AI review, the AI summary is optional and later, no accuracy claim,
+  and do not say AI review can be tried on the demo until the owner confirms the demo switch is on.
+- 72 pages, 152 redirects. "Other missing features" (bank guarantees, cash forecast, claims, tender register, plant
+  hire, tool custody, two-step sign-in, scheduled reports and more) were added to their workflow, plant, roles and
+  platform content from a source comparison; an attendance kiosk and UBL e-invoice files were only inferred and
+  are not on the site.
+- Hosting wording no longer mentions cost: "arranged directly with Google".
+- Prepared as website R17 on `work/website-r17-no-pricing-2026-11-22`, built on the live R16 source (R16 is the SEO
+  navigation release of 18 November, live from `work/website-seo-2026-11-18`). R16's main JS/CSS and vendor chunk
+  (`index-B0GVp4EO.js`, `index-BbpcCcL_.css`, `vendor-CMOCQTWn.js`) are retained. Owner steps:
+  `handover/website-r17-2026-11-22/README.md`. Before the next client change after R17, retain R17's main JS/CSS.
+
+
+## Pricing is back (owner, 27 November 2026)
+
+"i changed my mind, return the pricing to the website" reverses the 22 November no-pricing decision. Website R18 restores the R16 pricing (pages, menu, homepage teaser, footer line, demo/contact/guide/tour price lines, subscription terms, offer metadata) and keeps all R17 pages. Packs come only from `scripts/commercial-offer.mjs`. A demo library is planned by the owner (not yet built): place it beside the Product tour. See `handover/website-r18-2026-11-27/README.md`.

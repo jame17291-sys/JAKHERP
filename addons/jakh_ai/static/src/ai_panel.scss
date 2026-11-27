@@ -113,7 +113,10 @@
     transition: outline-color .3s;
 }
 
-@media (max-width: 767.98px) {
+// Beside the sidebar on narrower windows the trigger keeps its icon and title.
+@media (max-width: 1199.98px) {
     .o_main_navbar .jakh_ai_button .jakh_ai_trigger_text { display: none; }
+}
+@media (max-width: 767.98px) {
     .jakh-ai-panel { top: 0; width: 100vw; border: 0; box-shadow: none; }
 }

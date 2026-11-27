@@ -11,6 +11,8 @@ shows (critique 63). Entries not built yet stay in the catalogue for the plan an
 Soft integrations, such as My Dashboard from the ``board`` module, name their action by XML ID
 only: while the module is not installed the action does not resolve and the entry stays hidden.
 """
+from collections import defaultdict
+
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, ValidationError
 
@@ -59,7 +61,7 @@ class ReportCatalogue(models.Model):
                               default='standard', required=True, index=True,
                               help='Only available entries are shown in the Reports hub.')
     plan_status = fields.Selection(PLAN_STATUSES, string='Plan', help='What the reports plan of 31 October 2026 decided for it.')
-    native = fields.Boolean(help='An Odoo report the hub links to.')
+    native = fields.Boolean(help='A built-in report the hub links to.')
     sequence = fields.Integer(default=10)
 
     _code_unique = models.Constraint('UNIQUE(code)', 'A catalogue code is used once.')
@@ -120,7 +122,9 @@ class ReportCatalogue(models.Model):
         menu, with every menu above it, is in ``visible``: (entry, action, menu), lazily."""
         user = self.env.user
         # Entries are reference metadata; each one is checked against the user's own rights below.
-        for entry in self.sudo().search([('status', '=', 'standard')]):
+        entries = self.sudo().search([('status', '=', 'standard')])
+        self._jakh_prefetch_actions(entries)
+        for entry in entries:
             if entry.group_ids and not (entry.group_ids & user.all_group_ids):
                 continue
             action = entry._jakh_action()
@@ -130,6 +134,23 @@ class ReportCatalogue(models.Model):
             if not menu or not all(ancestor.id in visible for ancestor in self._jakh_menu_chain(menu)):
                 continue
             yield entry, action, menu
+
+    @api.model
+    def _jakh_prefetch_actions(self, entries):
+        """Read the menu actions of ``entries`` with one query per action model (15 November 2026).
+
+        A menu's action is a reference, so every entry's action used to be a record of its own:
+        reading its groups and model cost two queries per entry, about 150 per hub load. This only
+        fills the record cache; the checks in ``_jakh_available`` still read the same values."""
+        actions_by_model = defaultdict(set)
+        for menu in entries.filtered(lambda entry: not entry.action_ref).home_menu_id:
+            if menu.action:
+                actions_by_model[menu.action._name].add(menu.action.id)
+        for model, ids in actions_by_model.items():
+            actions = self.env[model].sudo().browse(sorted(ids)).exists()
+            names = [name for name in ('group_ids', 'res_model', 'model') if name in actions._fields]
+            if actions and names:
+                actions.fetch(names)
 
     @staticmethod
     def _jakh_menu_chain(menu):

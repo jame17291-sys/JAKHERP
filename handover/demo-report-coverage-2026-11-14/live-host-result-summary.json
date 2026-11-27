@@ -1,0 +1,33 @@
+{
+  "evidence": "Owner-provided journal tail and docker status, 14 November 2026; not a fresh direct agent host inspection",
+  "unit": "jakh-demo-coverage-20261114T135119.service",
+  "unit_completed_successfully": true,
+  "container": "jakh-demo-r31-live",
+  "container_running": true,
+  "observed_uptime": "2 hours",
+  "receipt_directory": "public-r31-live-ac172f816a9a",
+  "full_image_id_not_in_supplied_tail": true,
+  "report_default_action_checks_passed": 16,
+  "read_only_replay_new_rows": 0,
+  "original_accounting_and_project_facts_unchanged": true,
+  "old_labels_changed": false,
+  "old_snapshots_reapproved": false,
+  "mail_queued": false,
+  "customer_database_seeded": false,
+  "pdf_languages": [
+    "en_US",
+    "ar_001"
+  ],
+  "native_performance_guard_passed": true,
+  "candidate_median_ms": 219.27,
+  "limit_ms": 473.18,
+  "performance_basis": "Warm ORM reads, not browser latency or SLA",
+  "nightly_golden": "2026-11-14T141733Z",
+  "nightly_restore_verified": true,
+  "daily_backup_restore_verified": true,
+  "timers_active": true,
+  "website_ops_unchanged": true,
+  "previous_release_rollback_retained": true,
+  "controller_browser_acceptance_completed": false,
+  "targeted_live_browser_rechecks": "r31-live-rechecks.json"
+}

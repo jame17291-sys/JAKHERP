@@ -241,12 +241,28 @@ MEASURED_LABELS = {
     'scope': _lt('Scope'), 'spent_percent': _lt('Spent (% of budget)'), 'stage': _lt('Stage'), 'state': _lt('Status'),
     'total_float_days': _lt('Total float (days)'), 'unpriced_lines': _lt('Unpriced lines'), 'variance': _lt('Variance'),
     'waiting': _lt('Waiting'), 'wbs_lines': _lt('WBS lines'), 'wbs_lines_over': _lt('WBS lines over budget'),
+    # Keys without a label read in English in Arabic ("Index: 0.75 · Red below: 0.9", 15 November 2026).
+    'amber_below': _lt('Amber below'), 'days_to_decide': _lt('Days to decide'), 'due': _lt('Due'),
+    'forecast_margin_percent': _lt('Forecast margin (%)'), 'index': _lt('Index'), 'party': _lt('Claim party'),
+    'red_below': _lt('Red below'), 'remaining_without_this': _lt('Budget remaining before this request'),
+    'requested': _lt('Requested amount'), 'step': _lt('Approval step'), 'waiting_since': _lt('Waiting since'),
+    # What approving the certificate would record (ipc.dry_run: services.certificate_amounts keys).
+    'cumulative_gross': _lt('Cumulative gross'), 'previous_gross': _lt('Previously approved gross'),
+    'period_gross': _lt('Gross this period'), 'retention_amount': _lt('Retention'),
+    'recovery_amount': _lt('Advance recovery'), 'other_deductions': _lt('Other deductions'),
+    'net_before_tax': _lt('Net before tax'),
 }
 MEASURED_VALUES = {
     'required': _lt('Independent review required'), 'not_required': _lt('Independent review not required'),
     'addition': _lt('Addition'), 'omission': _lt('Omission'), 'none': _lt('None'), 'linked': _lt('Linked'),
     'sub_lines': _lt('The lines under it'),
+    'approved_forecast': _lt('Approved forecast'), 'budget_fallback': _lt('Budget (no approved forecast)'),
+    'notice_due': _lt('Notice of the claim'), 'detailed_due': _lt('Fully detailed claim'),
+    'contractor': _lt('Contractor (us)'), 'employer': _lt('Employer'),
+    'block': _lt('Block over-budget commitments'), 'warn': _lt('Warn in the document history'),
 }
+# Measured selection codes shown with the record's own selection label: measured key -> field.
+MEASURED_SELECTIONS = {'state': 'state', 'stage': 'review_stage'}
 
 
 class Context:
@@ -312,11 +328,6 @@ def as_date(value):
 
 def ev(facts, *names):
     return [facts.get('ev', {}).get(name) for name in names]
-
-
-def threshold_kwargs(ctx, check_id):
-    value, source, policy = ctx.threshold(check_id)
-    return {'threshold': value, 'source': source, 'policy': policy}
 
 
 # ---------------------------------------------------------------------- generic
@@ -1128,8 +1139,3 @@ def summarize(results):
     for item in results:
         counts[item['result']] += 1
     return counts
-
-
-def rank_key(item):
-    return (SEVERITIES.index(item['severity']), -(item.get('amount') or 0),
-            item['days_left'] if item.get('days_left') is not None else 10 ** 6)

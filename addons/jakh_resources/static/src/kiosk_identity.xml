@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Attendance kiosk device: no vendor logo under the check-in buttons (owner decision, 15 November 2026). -->
+<templates xml:space="preserve">
+    <t t-inherit="hr_attendance.public_kiosk_app" t-inherit-mode="extension">
+        <xpath expr="//span[img[@src='/web/static/img/logo.png']]" position="replace">
+            <span class="fw-bold">JAKH ERP</span>
+        </xpath>
+        <xpath expr="//div[hasclass('o_hr_kiosk_mode_bottom')][img[@src='/web/static/img/logo.png']]" position="replace">
+            <div class="o_hr_kiosk_mode_bottom mx-auto fw-bold">JAKH ERP</div>
+        </xpath>
+    </t>
+</templates>

@@ -142,6 +142,8 @@ msgid "Approve notice for use"
 msgstr "اعتماد الإشعار للاستخدام"
 
 #. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
 #: model:ir.model.fields.selection,name:jakh_meeting.selection__jakh_meeting_recording_notice__state__approved
 msgid "Approved"
 msgstr "معتمد"
@@ -1272,6 +1274,8 @@ msgid "Recording media type"
 msgstr "نوع وسائط التسجيل"
 
 #. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
 #: model:ir.actions.act_window,name:jakh_meeting.action_recording_notice
 #: model:ir.ui.menu,name:jakh_meeting.menu_recording_notice
 #: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
@@ -1825,10 +1829,11 @@ msgstr "تسجيل فيديو"
 #. module: jakh_meeting
 #: model:ir.module.module,summary:base.module_jakh_meeting
 msgid ""
-"Video-meeting recording through the Odoo SFU: who may record, consent from "
-"every participant, project and company scope, retention and legal hold"
+"Video-meeting recording through the built-in media server: who may record, "
+"consent from every participant, project and company scope, retention and "
+"legal hold"
 msgstr ""
-"تسجيل اجتماعات الفيديو عبر خادم Odoo SFU: من يحق له التسجيل، وموافقة كل "
+"تسجيل اجتماعات الفيديو عبر خادم الوسائط المدمج: من يحق له التسجيل، وموافقة كل "
 "مشارك، ونطاق المشروع والشركة، ومدة الاحتفاظ، والحجز القانوني"
 
 #. module: jakh_meeting
@@ -1959,3 +1964,169 @@ msgstr "اجتماعك جاهز"
 #: code:addons/jakh_meeting/models/call_artifact.py:0
 msgid "Your meeting recording is available in JAKH ERP."
 msgstr "تسجيل اجتماعك متاح في JAKH ERP."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Recording server"
+msgstr "خادم التسجيل"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Configured"
+msgstr "تم الإعداد"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Hosting setup required: configure the recording server address."
+msgstr "مطلوب إعداد الاستضافة: اضبط عنوان خادم التسجيل."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Server authentication"
+msgstr "مصادقة الخادم"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Provided by the hosting environment"
+msgstr "متوفر من بيئة الاستضافة"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid ""
+"Hosting setup required: provide the server key through the environment."
+msgstr "مطلوب إعداد الاستضافة: وفّر مفتاح الخادم عبر متغيرات البيئة."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Key storage"
+msgstr "تخزين المفتاح"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "No server key stored in the database"
+msgstr "لا يُخزَّن مفتاح الخادم في قاعدة البيانات"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Remove the database-stored server key and use the hosting environment."
+msgstr "احذف مفتاح الخادم المخزّن في قاعدة البيانات واستخدم بيئة الاستضافة."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Review and approve the recording notice."
+msgstr "راجع إشعار التسجيل واعتمده."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Recording uploads"
+msgstr "رفع التسجيلات"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Internal upload address configured"
+msgstr "تم إعداد عنوان الرفع الداخلي"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Hosting setup required: configure the internal upload address."
+msgstr "مطلوب إعداد الاستضافة: اضبط عنوان الرفع الداخلي."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Recording storage"
+msgstr "تخزين التسجيلات"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "File store enabled"
+msgstr "تخزين الملفات مفعّل"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Hosting setup required: enable file-store attachment storage."
+msgstr "مطلوب إعداد الاستضافة: فعّل تخزين المرفقات في مخزن الملفات."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Live recording is disabled in this demo"
+msgstr "التسجيل الفعلي معطّل في هذا العرض التجريبي"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid ""
+"This public demo does not capture or upload recordings. Use the sample "
+"notices, consents and recording events below to explore the workflow."
+msgstr ""
+"هذا العرض التجريبي العام لا يسجّل الاجتماعات ولا يرفع التسجيلات. استخدم "
+"نماذج الإشعارات والموافقات وأحداث التسجيل أدناه لاستعراض سير العمل."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Recording setup is ready"
+msgstr "إعداد التسجيل جاهز"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid ""
+"Recording can be enabled. Only authorised meeting organisers and recording "
+"administrators can start it, after participant consent."
+msgstr ""
+"يمكن تفعيل التسجيل. ولا يبدأه إلا منظمو الاجتماعات المخوّلون ومسؤولو التسجيل"
+" بعد موافقة المشاركين."
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid "Recording setup is incomplete"
+msgstr "إعداد التسجيل غير مكتمل"
+
+#. module: jakh_meeting
+#. odoo-python
+#: code:addons/jakh_meeting/models/res_config_settings.py:0
+msgid ""
+"Complete the setup tasks below before enabling live recording. Hosting tasks"
+" are handled by your system administrator."
+msgstr ""
+"أكمل مهام الإعداد أدناه قبل تفعيل التسجيل الفعلي. يتولى مسؤول النظام مهام "
+"الاستضافة."
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
+msgid ""
+"Record calls with participant consent after your administrator completes "
+"recording setup."
+msgstr "سجّل المكالمات بموافقة المشاركين بعد أن يكمل المسؤول إعداد التسجيل."
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
+msgid "Hosting configuration"
+msgstr "إعداد الاستضافة"
+
+#. module: jakh_meeting
+#: model_terms:ir.ui.view,arch_db:jakh_meeting.settings_meeting_recording
+msgid ""
+"Your hosting administrator supplies the recording server address and "
+"environment key. No key is entered or shown here."
+msgstr ""
+"يوفّر مسؤول الاستضافة عنوان خادم التسجيل ومفتاح البيئة. لا يُدخل أي مفتاح "
+"ولا يُعرض هنا."

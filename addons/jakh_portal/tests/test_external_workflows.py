@@ -54,9 +54,15 @@ class TestExternalWorkflows(PortalCase):
             record.with_user(self.supplier_user).action_accept()
         record.with_user(self.manager).write({'review_note': 'Confirm delivery and revise the price.'})
         record.with_user(self.manager).action_reject()
+        from lxml import html
+        page = html.fromstring(self.url_open('/my/jakh/supply/%s' % self.rfq.id).text)
+        self.assertEqual(page.xpath('//select[@name="previous_id"]/option[@value="%s"]/@data-kind' % record.id), ['quote'])
         self.quote('Q-002', previous_id=str(record.id))
         follow = self.env['jakh.supplier.submission'].search([('previous_id', '=', record.id)])
         self.assertEqual(len(follow), 1)
+        page = html.fromstring(self.url_open('/my/jakh/supply/%s' % self.rfq.id).text)
+        self.assertFalse(page.xpath('//select[@name="previous_id"]/option[@value="%s"]' % record.id),
+                         'an already corrected rejection must not invite another resubmission')
         follow.with_user(self.manager).write({'review_note': 'Accepted for RFQ review.'})
         follow.with_user(self.manager).action_accept()
         follow.with_user(self.manager).action_apply_quote()
@@ -181,6 +187,16 @@ class TestExternalWorkflows(PortalCase):
         self.assertIn('إرسال للمراجعة', detail.text)
         self.assertIn('rtl', detail.text)
 
+    def test_supplier_footer_language_switch_keeps_scope_and_changes_language(self):
+        self.supplier_user.lang = 'en_US'
+        self.login(self.supplier_user)
+        page = self.url_open('/ar/my/jakh/supply/%s' % self.rfq.id)
+        self.assertEqual(page.status_code, 200)
+        self.assertIn('إرسال للمراجعة', page.text)
+        self.assertIn('rtl', page.text)
+        self.assertNotIn('OTHER-PROJECT-SECRET', page.text)
+        self.assertEqual(self.url_open('/ar/my/jakh/supply/%s' % self.foreign_rfq.id).status_code, 404)
+
     def test_native_binding_actions_require_project_signatory(self):
         from ..models.external_scope import check_document
         for user in (self.viewer_user, self.client_user):
@@ -207,3 +223,18 @@ class TestExternalWorkflows(PortalCase):
         refund.action_post()
         self.assertFalse(self.env['account.move'].with_user(owner_contact).search([('id', '=', refund.id)]))
         self.assertNotEqual(self.url_open('/my/invoices/%s?access_token=%s' % (refund.id, refund._portal_ensure_token()), allow_redirects=False).status_code, 200)
+
+    def test_portal_tables_keep_whole_words_on_a_phone_in_both_directions(self):
+        """At 375 px the supplier line table squeezed each word into one letter per line: cells wrap only
+        between words, the responsive wrapper scrolls, and entry fields keep a typing width (LTR and RTL)."""
+        import re
+        for rtl in (False, True):
+            css = ''.join(attachment.raw.decode() for attachment in
+                          self.env['ir.qweb']._get_asset_bundle('web.assets_frontend', js=False, rtl=rtl).css())
+            with self.subTest(rtl=rtl):
+                self.assertNotIn('A css error occurred', css)
+                cells = re.search(r'\.o_jakh_portal \.table td\s*\{([^}]*)\}', css)
+                self.assertTrue(cells, 'portal table cell rule compiled')
+                self.assertIn('break-word', cells.group(1))
+                self.assertNotIn('anywhere', cells.group(1))
+                self.assertRegex(css, r'\.o_jakh_supplier_response \.table \.form-control\s*\{[^}]*min-width:\s*6\.5rem')

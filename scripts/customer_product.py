@@ -17,7 +17,26 @@ FEATURE_GROUPS = (
     'project.group_project_stages', 'sale.group_discount_per_so_line',
     'sale.group_proforma_sales', 'stock.group_production_lot',
     'stock.group_tracking_lot', 'stock.group_warning_stock',
+    'uom.group_uom', 'product.group_product_variant',
+    'product.group_product_pricelist', 'sale.group_warning_sale',
+    'purchase.group_warning_purchase', 'stock.group_stock_multi_locations',
+    'stock.group_adv_location', 'stock.group_lot_on_delivery_slip',
+    'stock.group_stock_sign_delivery',
 )
+# Reviewed native capability flags, not security roles or external integrations.
+# The same profile is used by the explicit offline demo extension. Existing
+# customers are never silently reconfigured by an ordinary upgrade.
+FEATURE_PURPOSES = {
+    'uom.group_uom': 'Purchase, stock and consume quantities in explicit compatible units.',
+    'product.group_product_variant': 'Distinguish window sizes, finishes and other product variants.',
+    'product.group_product_pricelist': 'Show customer-specific price policies on quotations.',
+    'sale.group_warning_sale': 'Display customer/product cautions before sales confirmation.',
+    'purchase.group_warning_purchase': 'Display supplier/product cautions before purchase confirmation.',
+    'stock.group_stock_multi_locations': 'Trace stores, quarantine and site storage locations.',
+    'stock.group_adv_location': 'Support reviewed receipt, quality and delivery routes.',
+    'stock.group_lot_on_delivery_slip': 'Retain lot/serial identification on delivery paperwork.',
+    'stock.group_stock_sign_delivery': 'Capture delivery acknowledgement when used by the operator.',
+}
 COMPANY_SETTINGS = {
     'quotation_validity_days': 30,
     'display_product_images_on_so': True,
@@ -26,18 +45,25 @@ COMPANY_SETTINGS = {
 # Infrastructure users/companies, countries, currencies, roles, sequences, workflow
 # and report templates are required reference data, not fictitious business facts.
 EMPTY_BUSINESS_MODELS = (
-    'crm.lead', 'sale.order', 'purchase.order', 'account.move', 'account.payment',
+    'rating.rating', 'gamification.goal', 'crm.lead', 'sale.order', 'purchase.order', 'account.move', 'account.payment',
     'project.project', 'project.task', 'hr.employee', 'hr.leave', 'hr.attendance',
     'hr.expense', 'account.analytic.line', 'stock.quant', 'stock.move', 'stock.lot', 'maintenance.equipment', 'fleet.vehicle',
     'jakh.estimate', 'jakh.project.contract', 'jakh.wbs', 'jakh.payment.certificate',
     'jakh.assurance.case', 'jakh.document', 'jakh.cost.snapshot', 'jakh.project.control.entry',
     'jakh.material.plan', 'jakh.material.plan.allocation', 'jakh.material.batch.release',
     'jakh.material.installation', 'jakh.material.installation.decision',
+    'jakh.supplier.submission', 'jakh.supplier.submission.line', 'jakh.supplier.remittance',
+    'jakh.project.party', 'jakh.project.party.member', 'jakh.client.response',
+    'jakh.data.import.job', 'jakh.training.course', 'jakh.training.assignment',
+    'survey.survey', 'survey.user_input', 'maintenance.request', 'stock.picking',
 )
 DEMO_PARAMETERS = (
     'jakh_branding.demonstration_database', 'jakh_branding.demo_accounts',
     'jakh.demo_access_key_sha256', 'jakh.sales_demo.manifest',
     'jakh.sales_demo.showcase.v1',
+    'jakh.sales_demo.feature_profile.v2', 'jakh.sales_demo.readiness.v2',
+    'jakh.sales_demo.portal_walkthrough.v1', 'jakh.sales_demo.presentation_examples.v1',
+    'jakh.sales_demo.supporting_examples.v1', 'jakh.sales_demo.finance_examples.v1', 'jakh.sales_demo.operational_examples.v1', 'jakh.sales_demo.review_examples.v1',
 )
 
 

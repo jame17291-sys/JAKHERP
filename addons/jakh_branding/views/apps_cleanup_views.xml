@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- The Apps page (/jakh/apps, already hidden from navigation) is read-only module
+       information. Modules change only through guarded releases, so the page offers no
+       install/upgrade/uninstall buttons, no vendor store or pricing links, and no paid
+       vendor placeholders. The module methods themselves are unchanged (Settings and
+       command-line updates keep working). -->
+  <record id="base.open_module_tree" model="ir.actions.act_window">
+    <field name="domain">[('to_buy', '=', False)]</field>
+  </record>
+
+  <record id="module_view_kanban_jakh_read_only" model="ir.ui.view">
+    <field name="name">ir.module.module.kanban.jakh.read.only</field>
+    <field name="model">ir.module.module</field>
+    <field name="inherit_id" ref="base.module_view_kanban"/>
+    <field name="arch" type="xml">
+      <xpath expr="//t[@t-name='menu']/a[@t-att-href='record.website.raw_value']" position="replace"/>
+      <xpath expr="//t[@t-name='menu']/a[@name='button_immediate_upgrade']" position="replace"/>
+      <xpath expr="//t[@t-name='menu']/a[@name='button_uninstall_wizard']" position="replace"/>
+      <xpath expr="//footer/button[@name='button_immediate_install']" position="replace"/>
+      <xpath expr="//footer/a[@t-att-href='record.website.raw_value']" position="replace"/>
+      <xpath expr="//footer/a[contains(@href, 'odoo.com')]" position="replace"/>
+      <xpath expr="//footer/a[@id='module_info']" position="attributes">
+        <attribute name="invisible"></attribute>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="module_tree_jakh_read_only" model="ir.ui.view">
+    <field name="name">ir.module.module.list.jakh.read.only</field>
+    <field name="model">ir.module.module</field>
+    <field name="inherit_id" ref="base.module_tree"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="replace"/>
+      <field name="website" position="replace"/>
+    </field>
+  </record>
+
+  <record id="module_form_jakh_read_only" model="ir.ui.view">
+    <field name="name">ir.module.module.form.jakh.read.only</field>
+    <field name="model">ir.module.module</field>
+    <field name="inherit_id" ref="base.module_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//small[field[@name='website']]" position="replace"/>
+      <xpath expr="//button[@name='button_immediate_install']" position="replace"/>
+      <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace"/>
+      <xpath expr="//button[@name='button_immediate_upgrade']" position="replace"/>
+      <xpath expr="//button[@name='button_uninstall_wizard']" position="replace"/>
+      <!-- Vendor marketing copy with store links; the author line keeps attribution. -->
+      <xpath expr="//field[@name='description_html']" position="replace"/>
+    </field>
+  </record>
+</odoo>

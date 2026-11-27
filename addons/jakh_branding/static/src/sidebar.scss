@@ -23,6 +23,13 @@ body.o_web_client.jakh-sidebar-enabled {
         height: 48px;
         min-height: 48px;
         padding-inline: 20px;
+        // Natively the bar is never narrower than its buttons. Beside the fixed
+        // sidebar that widened the page, which could then scroll sideways under
+        // the sidebar. Each button compacts at narrower widths instead (home.scss,
+        // view_as.scss, ai_panel.scss); menus open in the overlay, never clipped.
+        min-width: 0;
+        overflow-x: clip;
+        .o_switch_company_menu .oe_topbar_name { max-width: 180px; }
         .o_navbar_apps_menu, .o_menu_toggle, .o_menu_brand, .o_menu_sections { display: none !important; }
         .o_menu_systray { color: var(--jakh-ink); background: #fff !important; }
         .o_menu_systray > button {

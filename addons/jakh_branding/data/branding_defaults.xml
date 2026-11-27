@@ -1,5 +1,6 @@
 <odoo>
   <function model="res.users" name="_jakh_apply_brand_defaults"/>
+  <function model="jakh.vendor.name" name="_jakh_remove"/>
   <record id="mail.group_mail_notification_type_inbox" model="res.groups"><field name="name">Receive notifications in JAKH ERP</field></record>
   <record id="auth_signup.set_password_email" model="mail.template">
     <field name="subject">{{ object.create_uid.name }} from {{ object.company_id.name }} invites you to JAKH ERP</field>

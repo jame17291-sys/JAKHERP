@@ -79,3 +79,26 @@ Live service credentials, call/consent history, customer ratings, public share
 links, AI access grants and production-readiness acceptance are not fabricated.
 Optional policy/configuration screens may remain unconfigured. The coverage
 receipt distinguishes those screens from the operational examples.
+
+## Hosted report coverage correction (14 November 2026, R31 live)
+
+R30's live browser audit found sixteen default operational reports without useful
+examples. The local expanded fixture was broader than the hosted seed; its counts
+were not evidence of live population. The separate
+`scripts/complete_demo_report_coverage.py` completes those observed gaps without
+rerunning `expand_sales_demo.run`, changing existing titles or reapproving saved
+snapshots. It requires the retained marked company, normal owner, exclusive
+connection and completed R30 phases. It defaults to rollback and refuses missing
+saved examples rather than recreating them. Verification is read-only and checks
+actual menu default domains, then zero-write replay.
+
+Use the guarded R31 release, not an ad hoc live shell call. See
+[the current report audit and rollout handover](../handover/demo-report-coverage-2026-11-14/README.md).
+Every new customer continues to initialize without fictional business data.
+Consultant status wording belongs to the shared application; illustrative plant,
+finance and mobilisation records belong only to the demo. Technical credentials,
+provider connections, audit events and pending approval queues must not be forged
+merely to make an administrator's menu nonempty.
+
+The owner-confirmed R31 rollout and all sixteen targeted live browser rechecks
+passed. See the linked handover for exact scope and remaining acceptance limits.

@@ -4,17 +4,17 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { ROUTES, REDIRECTS, SIGN_IN_HREFS, resolvePage, redirectFor, pageFile, alternateFor, publicRouteManifest } from './site-routes.mjs';
-import { SOFTWARE_PRICE_USD, SOFTWARE_PRICE_UNIT } from './commercial-offer.mjs';
+import { LOWEST_PACK_RATE_USD, SOFTWARE_PRICE_USD, USER_PACKS } from './commercial-offer.mjs';
 import { loadPage } from './page-content.mjs';
 import { pageHead, sitemapXml, structuredData, escapeHtml } from './page-seo.mjs';
 import { prerenderAll, renderDocument } from './prerender.mjs';
 
 const template = '<!doctype html><html lang="en" dir="ltr"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width"/><title>Old</title><meta name="description" content="Old"/><link rel="canonical" href="https://jakh.net/"/><link rel="alternate" hreflang="ar" href="https://jakh.net/ar/"/><script type="module" src="/assets/app-Abcd1234.js"></script><link rel="stylesheet" href="/assets/app-Abcd1234.css"/></head><body><div id="root"></div></body></html>';
 
-test('58 real paired routes, only equivalent aliases and exact native login', () => {
-  assert.equal(ROUTES.length, 58);
+test('74 real paired routes, only equivalent aliases and exact native login', () => {
+  assert.equal(ROUTES.length, 74);
   for (const locale of ['en', 'ar']) {
-    assert.equal(ROUTES.filter(route => route.locale === locale).length, 29);
+    assert.equal(ROUTES.filter(route => route.locale === locale).length, 37);
     assert.equal(ROUTES.filter(route => route.locale === locale && route.kind === 'workflow').length, 5);
     assert.equal(ROUTES.filter(route => route.locale === locale && route.kind === 'article').length, 10);
   }
@@ -24,7 +24,7 @@ test('58 real paired routes, only equivalent aliases and exact native login', ()
     assert.equal(alternateFor(route).key, route.key);
     assert.ok(route.description && route.title && !route.path.includes('#'));
   }
-  assert.equal(REDIRECTS.length, 118);
+  assert.equal(REDIRECTS.length, 150);
   for (const alias of REDIRECTS) {
     assert.ok(resolvePage(alias.to));
     assert.equal(alias.status, 308);
@@ -37,8 +37,8 @@ test('58 real paired routes, only equivalent aliases and exact native login', ()
   }
   assert.deepEqual({ ...SIGN_IN_HREFS }, { portal: 'https://my.jakh.net/portal/', ops: 'https://ops.jakh.net/', demo: 'https://demo.jakh.net/web/login' });
   const manifest = publicRouteManifest();
-  assert.equal(manifest.pages.length, 58);
-  assert.equal(manifest.redirects.length, 118);
+  assert.equal(manifest.pages.length, 74);
+  assert.equal(manifest.redirects.length, 150);
   assert.deepEqual(manifest.pages, ROUTES.map(route => ({ id: route.id, path: route.path, locale: route.locale, file: pageFile(route) })));
 });
 
@@ -58,17 +58,17 @@ test('pricing and about have genuine paired routes, aliases and route-specific m
       assert.equal(page.workflow, null);
       assert.equal(page.id, route.id);
       if (key === 'pricing') {
-        assert.match(route.title, /10/);
+        assert.match(route.title, /12/);
         assert.match(route.description, /Google/);
-        assert.match(route.description, locale === 'en' ? /all apps included/ : /جميع التطبيقات مشمولة/);
+        assert.match(route.description, locale === 'en' ? /Every app is included/ : /جميع التطبيقات مشمولة/);
       } else {
         assert.match(route.title, /JAKH/);
         assert.notEqual(route.description, resolvePage(`/${locale}/`).description);
       }
     }
   }
-  assert.equal(new Set(ROUTES.map(route => route.title)).size, 58);
-  assert.equal(new Set(ROUTES.map(route => route.description)).size, 58);
+  assert.equal(new Set(ROUTES.map(route => route.title)).size, 74);
+  assert.equal(new Set(ROUTES.map(route => route.description)).size, 74);
 });
 
 test('article pairs contain substantive source-linked content without invented editorial identity', async () => {
@@ -99,7 +99,7 @@ test('article pairs contain substantive source-linked content without invented e
 
 test('each head has one clean self-canonical, reciprocal language versions and truthful schema', () => {
   const sitemap = sitemapXml();
-  assert.equal((sitemap.match(/<url>/g) || []).length, 58);
+  assert.equal((sitemap.match(/<url>/g) || []).length, 74);
   assert.ok(!sitemap.includes('<lastmod>'));
   assert.ok(!sitemap.includes('/web/login'));
   assert.ok(!sitemap.includes('/downloads/'));
@@ -126,15 +126,14 @@ test('pricing schema describes only the confirmed software unit price and separa
       assert.equal(software.offers, undefined);
       continue;
     }
-    assert.equal(software.offers['@type'], 'Offer');
+    assert.equal(software.offers['@type'], 'AggregateOffer');
     assert.equal(software.offers.url, `https://jakh.net${route.path}`);
-    assert.equal(software.offers.price, SOFTWARE_PRICE_USD);
-    assert.equal(software.offers.price, 10);
+    assert.equal(software.offers.highPrice, SOFTWARE_PRICE_USD);
+    assert.equal(software.offers.highPrice, 12);
+    assert.equal(software.offers.lowPrice, LOWEST_PACK_RATE_USD);
+    assert.equal(software.offers.lowPrice, 6);
+    assert.equal(software.offers.offerCount, USER_PACKS.length);
     assert.equal(software.offers.priceCurrency, 'USD');
-    assert.deepEqual(software.offers.priceSpecification, {
-      '@type': 'UnitPriceSpecification', price: SOFTWARE_PRICE_USD,
-      priceCurrency: 'USD', unitText: SOFTWARE_PRICE_UNIT,
-    });
     assert.match(software.offers.name, route.locale === 'en' ? /all apps included/ : /جميع التطبيقات مشمولة/);
     assert.match(software.offers.description, /Google Cloud/);
     assert.match(software.offers.description, route.locale === 'en' ? /paid directly to Google/ : /تُدفع مباشرة إلى Google/);
@@ -146,11 +145,11 @@ test('pricing schema describes only the confirmed software unit price and separa
   }
 });
 
-test('prerender emits all 58 distinct documents with route-specific hydration data and keeps Sites scaffold entry', async t => {
+test('prerender emits all 74 distinct documents with route-specific hydration data and keeps Sites scaffold entry', async t => {
   const outDir = await mkdtemp(join(tmpdir(), 'jakh-prerender-'));
   t.after(() => rm(outDir, { recursive: true, force: true }));
   const result = await prerenderAll({ template, outDir, renderPage: page => `<main><h1>${escapeHtml(page.title)}</h1>${page.article ? `<p>${escapeHtml(page.article.lead)}</p>` : ''}</main>` });
-  assert.equal(result.canonicalPages, 58);
+  assert.equal(result.canonicalPages, 74);
   for (const route of ROUTES) {
     const html = await readFile(join(outDir, pageFile(route)), 'utf8');
     assert.ok(html.includes(`<html lang="${route.locale}" dir="${route.locale === 'ar' ? 'rtl' : 'ltr'}">`));
@@ -163,8 +162,8 @@ test('prerender emits all 58 distinct documents with route-specific hydration da
     else assert.equal(page.article, null);
   }
   const manifest = JSON.parse(await readFile(join(outDir, 'site-routes.json'), 'utf8'));
-  assert.equal(manifest.pages.length, 58);
-  assert.equal(manifest.redirects.length, 118);
+  assert.equal(manifest.pages.length, 74);
+  assert.equal(manifest.redirects.length, 150);
   assert.ok((await readFile(join(outDir, 'index.html'), 'utf8')).includes('noindex, follow'));
   assert.ok((await readFile(join(outDir, 'robots.txt'), 'utf8')).includes('Disallow: /web'));
 });

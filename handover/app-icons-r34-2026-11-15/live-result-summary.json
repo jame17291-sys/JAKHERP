@@ -1,0 +1,44 @@
+{
+  "release": "jakh-demo-20261115-r34",
+  "status": "live, owner-run 15 November 2026 (Dubai)",
+  "evidence": "Owner-pasted read-only Cloud Shell output (unit status, journal tail, selected receipt fields); sanitized. Not a direct agent host session.",
+  "service": "jakh-app-icons-20261114T214902.service",
+  "service_result": "Deactivated successfully",
+  "started_utc": "2026-11-14T21:49:02Z",
+  "receipt_directory": "public-r34-live-b2878fd6fc45",
+  "receipt": {
+    "passed": true,
+    "release": "jakh-demo-20261115-r34",
+    "image": "sha256:fe01e989a59ce0e047201a9e8f9188a42440c9b2ca9b85a650acfa1dd384579c",
+    "source": "1f44955818ba21a70afeee5123b52171a2691c46",
+    "nightly_restore_verified": true,
+    "daily_backup_restore_verified": true,
+    "timers_active": true,
+    "website_ops_unchanged": true,
+    "previous_release_rollback_retained": true,
+    "browser_acceptance_completed": false
+  },
+  "observed_progress_utc": {
+    "rollback_checkpoint": "about 22:07-22:09",
+    "live_upgrade_menus_preserved_39_users": "22:10:47",
+    "demo_replay_all_already_present": "22:11-22:15",
+    "nightly_golden_and_restore_rehearsal": "22:16:20",
+    "public_site_back_and_r34_tile_served": "22:19:17"
+  },
+  "observed_free_space": "8.4G available / 38G (during the job)",
+  "cloud_shell_note": "The owner's streaming tab stopped updating after the rollback-checkpoint line; the VM job continued and completed.",
+  "live_browser_rechecks": {
+    "checked": "2026-11-15, owner signed in; read-only, no settings or records changed",
+    "apps_list_icons": 38,
+    "apps_list_jakh_icons": 38,
+    "apps_list_vendor_icons": 0,
+    "apps_list_broken_images": 0,
+    "activity_menu": {
+      "Lead": "/jakh_branding/static/img/app_icons/handshake.png",
+      "Sales Order": "/jakh_branding/static/img/app_icons/sell.png",
+      "JAKH groups": "their own JAKH module icons"
+    },
+    "discuss_notifications": "none present for the owner; the live web.assets_web bundle contains jakhModuleIcon and the JAKH tile folder",
+    "not_checked_live": ["Arabic (switching language would change the owner's account)", "phone width"]
+  }
+}

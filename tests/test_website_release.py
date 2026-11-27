@@ -176,6 +176,23 @@ class WebsiteRelease(unittest.TestCase):
                          release.security_headers(release.DOWNLOAD_POLICY))
 
     @unittest.skipUnless(shutil.which('node'), 'Node runs the rehearsal script inside the website image')
+    def test_the_rehearsal_fetches_every_path_the_site_checks_read(self):
+        assets = ['/assets/index-old.css', '/assets/index-old.js']
+        for name in ('website-r13.json', 'website-r14.json', 'website-r15.json'):
+            with self.subTest(manifest=name):
+                manifest = json.loads((ROOT / 'deploy/release' / name).read_text())
+                fetched = release.checked_paths(manifest, assets)
+                self.assertEqual(len(fetched), len(set(fetched)))
+                read = []
+
+                def get(path):
+                    read.append(path)
+                    return 200, ''
+                release.site_checks(get, manifest, assets)
+                self.assertEqual(sorted(set(read) - set(fetched)), [], 'read but never fetched')
+        r14 = json.loads((ROOT / 'deploy/release/website-r14.json').read_text())
+        self.assertIn('/ar/?r14=ai', release.checked_paths(r14, assets))
+
     def test_the_rehearsal_script_returns_pages_and_header_pairs(self):
         import http.server
         import threading
@@ -201,12 +218,15 @@ class WebsiteRelease(unittest.TestCase):
         self.assertIn(['content-security-policy', release.PAGE_POLICY], fetched['headers']['/en/'])
 
     def test_reviewed_manifest_matches_the_route_registry(self):
-        manifest = json.loads((ROOT / release.MANIFEST).read_text())
+        # The newest reviewed manifest (website R19) must match the current route registry;
+        # the R12/R13 manifests stay as historical records of 58 pages, R14 to R16's of 68, R17's of 72, R18's of 74.
+        manifest = json.loads((ROOT / 'deploy/release/website-r19.json').read_text())
         routes = json.loads((ROOT / 'website/scripts/content/route-data.json').read_text())
-        self.assertEqual(manifest['release'], release.RELEASE)
+        self.assertEqual(manifest['release'], 'jakh-website-20261127-r19')
         self.assertEqual(sorted(manifest['pages']), sorted(route['path'] for route in routes))
+        # R14/R15 check some pages twice through a query-string variant of the same document.
         for path in manifest['expect_text']:
-            self.assertIn(path, manifest['pages'])
+            self.assertIn(path.split('?')[0], manifest['pages'])
 
 
 if __name__ == '__main__':

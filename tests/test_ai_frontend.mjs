@@ -196,6 +196,16 @@ const doneResult = { verdict: 'hold', headline: 'Give the notice by 2026-11-05.'
     const { panel } = loadPanel({ responses: { request_review: [] }, lang: 'ar_001' });
     check(() => assert.equal(panel.dir, 'rtl'));
 }
+{
+    // Copied text: checks only is not called AI-generated; an AI answer is.
+    const { panel } = loadPanel({ responses: { request_review: [] } });
+    panel.state.payload = { review_id: 5, state: 'checks_only', finished: true, title: 'QA', checks: [] };
+    check(() => assert.match(panel.plainText(), /JAKH's fixed checks, from what your role can see\./));
+    check(() => assert.doesNotMatch(panel.plainText(), /AI-generated/));
+    panel.state.payload = { review_id: 6, state: 'done', finished: true, title: 'QA', checks: [],
+                            result: { headline: 'H', summary: [], findings: [], unknowns: [] } };
+    check(() => assert.match(panel.plainText(), /AI-generated from what your role can see\./));
+}
 
 // ---------------------------------------------------------------- templates and styles
 const panelXml = read('ai_panel.xml');
@@ -207,6 +217,9 @@ check(() => assert.ok((panelXml.match(/dir="auto"/g) || []).length >= 15, 'Free 
 check(() => assert.ok((panelXml.match(/<bdi /g) || []).length >= 8, 'Numbers, codes and amounts are isolated'));
 check(() => assert.match(panelXml, /This review uses the saved record\. Your unsaved changes are not included\./));
 check(() => assert.match(panelXml, /AI never approves, posts, pays or changes anything\./));
+// Checks-only mode (no AI answer) is never labelled AI-generated, in the panel or in the copied text.
+check(() => assert.match(panelXml, /<footer t-if="this\.result" class="jakh-ai-foot" dir="auto">AI-generated/));
+check(() => assert.match(panelXml, /<footer t-else="" class="jakh-ai-foot" dir="auto">JAKH's fixed checks, from what your role can see\./));
 check(() => assert.match(panelXml, /role="dialog"/));
 check(() => assert.match(buttonXml, /t-att-aria-keyshortcuts="this\.keys\.aria"/));
 check(() => assert.match(panelXml, /t-att-role="this\.isNarrow \? 'dialog' : 'complementary'"/));

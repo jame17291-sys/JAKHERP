@@ -14,6 +14,7 @@ import * as store from './store.mjs';
 import * as tickets from './tickets.mjs';
 import * as attachments from './files.mjs';
 import { HttpError } from './validate.mjs';
+import { packName, packOf } from '../public/pricing.js';
 import * as announcements from './announcements.mjs';
 
 const LINK_MINUTES = 20;
@@ -31,7 +32,7 @@ export const WORDS = {
     signInText: 'Enter the email address JAKH has for you. We will email you a sign-in link.', email: 'Email address', sendLink: 'Email me a sign-in link',
     linkSent: 'If this address has access, a sign-in link is on its way. It works once, for 20 minutes.', confirmTitle: 'Sign in', confirmText: 'Continue to your JAKH portal.',
     linkInvalid: 'This sign-in link has expired or was already used. Ask for a new one below.', welcome: name => `Welcome, ${name}`,
-    yourSystem: 'Your JAKH ERP', users: 'Users', perMonth: 'per month', billing: 'Billing', status: 'Status', implementation: 'Implementation', renews: 'Current term ends',
+    yourSystem: 'Your JAKH ERP', users: 'Users', price: 'Price', perUser: 'per user', perMonth: 'per month', billing: 'Billing', status: 'Status', implementation: 'Implementation', renews: 'Current term ends',
     balance: 'Balance due', toDo: 'Waiting for you', nothing: 'Nothing is waiting for you.', acceptQuote: number => `Quotation ${number} to review`, payInvoice: number => `Invoice ${number} to pay`,
     open: 'Open', number: 'Number', date: 'Date', due: 'Due', total: 'Total', validUntil: 'Valid until', none: 'Nothing here yet.',
     statuses: { sent: 'Waiting for your answer', accepted: 'Accepted', declined: 'Declined', draft: 'Draft', paid: 'Paid', converted: 'Invoiced' }, unpaid: 'Unpaid', overdue: 'Overdue',
@@ -59,7 +60,7 @@ export const WORDS = {
     signInText: 'أدخل بريدك الإلكتروني المسجل لدى JAKH وسنرسل إليك رابط دخول.', email: 'البريد الإلكتروني', sendLink: 'أرسل لي رابط الدخول',
     linkSent: 'إذا كان لهذا البريد صلاحية الدخول فقد أُرسل إليه رابط دخول صالح لمرة واحدة خلال 20 دقيقة.', confirmTitle: 'الدخول', confirmText: 'المتابعة إلى بوابة JAKH.',
     linkInvalid: 'انتهت صلاحية رابط الدخول أو استُخدم من قبل. اطلب رابطاً جديداً أدناه.', welcome: name => `أهلاً ${name}`,
-    yourSystem: 'نظام JAKH ERP الخاص بكم', users: 'المستخدمون', perMonth: 'شهرياً', billing: 'الفوترة', status: 'الحالة', implementation: 'التنفيذ', renews: 'تنتهي المدة الحالية في',
+    yourSystem: 'نظام JAKH ERP الخاص بكم', users: 'المستخدمون', price: 'السعر', perUser: 'لكل مستخدم', perMonth: 'شهرياً', billing: 'الفوترة', status: 'الحالة', implementation: 'التنفيذ', renews: 'تنتهي المدة الحالية في',
     balance: 'الرصيد المستحق', toDo: 'بانتظاركم', nothing: 'لا يوجد ما ينتظركم.', acceptQuote: number => `عرض السعر ${number} للمراجعة`, payInvoice: number => `الفاتورة ${number} للسداد`,
     open: 'فتح', number: 'الرقم', date: 'التاريخ', due: 'الاستحقاق', total: 'الإجمالي', validUntil: 'صالح حتى', none: 'لا يوجد شيء بعد.',
     statuses: { sent: 'بانتظار ردكم', accepted: 'مقبول', declined: 'مرفوض', draft: 'مسودة', paid: 'مدفوعة', converted: 'صدرت فاتورتها' }, unpaid: 'غير مدفوعة', overdue: 'متأخرة',
@@ -86,14 +87,18 @@ const AR_CATEGORIES = { question: 'استفسار', problem: 'مشكلة في ا
 const AR_PRIORITIES = { normal: 'عادية', high: 'عالية', urgent: 'عاجلة: العمل متوقف' };
 const AR_TICKET = { new: 'جديدة', open: 'قيد المعالجة', waiting: 'بانتظار ردكم', resolved: 'تم الحل', closed: 'مغلقة' };
 
-/** The portal account of a company contact (created when first needed; email from the contact). */
-export function ensurePortalUser(db, contactId, at) {
+/** The portal account of a company contact (created when first needed; email from the contact).
+ *  Only a deliberate invitation turns removed access back on: emailing a document passes
+ *  { reactivate: false } and gets null for a removed account. */
+export function ensurePortalUser(db, contactId, at, { reactivate = true } = {}) {
   const contact = get(db, 'SELECT * FROM contacts WHERE id = ?', contactId);
   if (!contact?.company_id || !isEmail(contact.email || '')) return null;
   const existing = get(db, 'SELECT * FROM portal_users WHERE contact_id = ?', contactId);
   if (existing) {
-    if (existing.email.toLowerCase() !== contact.email.toLowerCase() || !existing.active) {
-      run(db, 'UPDATE portal_users SET email = ?, name = ?, active = 1 WHERE id = ?', contact.email, contact.name, existing.id);
+    const moved = existing.company_id !== contact.company_id;
+    if ((!existing.active || moved) && !reactivate) return null;
+    if (existing.email.toLowerCase() !== contact.email.toLowerCase() || !existing.active || moved) {
+      run(db, 'UPDATE portal_users SET email = ?, name = ?, company_id = ?, active = 1 WHERE id = ?', contact.email, contact.name, contact.company_id, existing.id);
     }
     return get(db, 'SELECT * FROM portal_users WHERE id = ?', existing.id);
   }
@@ -190,6 +195,11 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers, 
   // ---- Pages ------------------------------------------------------------------------------
 
   const money = (cents, currency) => html`<span dir="ltr" class="nowrap">${docs.money(cents, currency)}</span>`;
+  // The user pack (as on the website) when the saved price is one; older prices show the rate alone.
+  const priceFact = (sub, words, lang) => {
+    const pack = packOf(sub.users, sub.price_cents, sub.currency);
+    return html`<dt>${words.price}</dt><dd>${pack ? `${packName(pack, lang)} · ` : ''}${money(sub.price_cents, sub.currency)} ${words.perUser}</dd>`;
+  };
   const day = (date, lang) => docs.docDate(date, docs.WORDS[lang]);
   const csrfField = user => html`<input type="hidden" name="csrf" value="${user.csrf}">`;
 
@@ -227,7 +237,7 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers, 
     page(res, 200, { lang, user, active: 'home', title: words.home, body: html`<h1>${words.welcome(user.name.split(' ')[0])}</h1>
       <div class="grid">${subs.map(sub => html`<section class="card"><h2>${words.yourSystem}</h2>
         ${sub.system_address ? html`<p><a class="button primary" href="https://${sub.system_address}" rel="noopener">${sub.system_address}</a></p>` : ''}
-        <dl class="facts"><dt>${words.users}</dt><dd>${sub.users}</dd><dt>${words.perMonth}</dt><dd>${money(monthlyCents(sub.users, sub.price_cents), sub.currency)}</dd>
+        <dl class="facts"><dt>${words.users}</dt><dd>${sub.users}</dd>${priceFact(sub, words, lang)}<dt>${words.perMonth}</dt><dd>${money(monthlyCents(sub.users, sub.price_cents), sub.currency)}</dd>
           <dt>${words.status}</dt><dd>${lang === 'ar' ? { onboarding: 'قيد التجهيز', active: 'فعّال', paused: 'متوقف مؤقتاً' }[sub.status] : SUBSCRIPTION_STATUSES[sub.status]}</dd>
           <dt>${words.implementation}</dt><dd>${lang === 'ar' ? { kickoff: 'الانطلاق', configuration: 'الإعداد', migration: 'ترحيل البيانات', training: 'التدريب', golive: 'التشغيل', complete: 'مكتمل' }[sub.implementation_stage] : IMPLEMENTATION_STAGES[sub.implementation_stage]}</dd>
           ${sub.term_end ? html`<dt>${words.renews}</dt><dd>${day(sub.term_end, lang)}</dd>` : ''}</dl></section>`)}
@@ -324,7 +334,7 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers, 
     page(res, 200, { lang, user, active: 'subscription', title: words.subscription, body: html`<h1>${words.subscription}</h1>
       ${done ? html`<p class="notice good">${words.requestSent}</p>` : ''}
       ${subs.length ? subs.map(sub => html`<section class="card"><dl class="facts"><dt>${words.users}</dt><dd>${sub.users}</dd>
-        <dt>${words.perMonth}</dt><dd>${money(monthlyCents(sub.users, sub.price_cents), sub.currency)}</dd>
+        ${priceFact(sub, words, lang)}<dt>${words.perMonth}</dt><dd>${money(monthlyCents(sub.users, sub.price_cents), sub.currency)}</dd>
         <dt>${words.billing}</dt><dd>${lang === 'ar' ? { monthly: 'شهرياً', quarterly: 'كل ثلاثة أشهر', annual: 'سنوياً' }[sub.billing_cycle] : sub.billing_cycle}</dd>
         ${sub.term_end ? html`<dt>${words.renews}</dt><dd>${day(sub.term_end, lang)}</dd>` : ''}</dl></section>
       <form class="card stack" method="post" action="/portal/subscription/${sub.id}/request">${csrfField(user)}<h2>${words.changeTitle}</h2>
@@ -477,12 +487,9 @@ export function createPortal({ db, env, now, mailer, renderPdf, files, helpers, 
     if (user && mailer) {
       const link = issueLink(user.id);
       const words = WORDS[user.language] || WORDS.en;
-      try {
-        await mailer({ to: user.email, subject: words.signInTitle, fromName: businessSettings(db).legal_name, replyTo: businessSettings(db).business_email || undefined,
-          text: `${words.confirmText}\n\n${link}\n\n${words.linkSent}` });
-      } catch {
-        console.warn(JSON.stringify({ event: 'crm_portal_link_failure' }));
-      }
+      // Not awaited: the answer must take as long for an address without access as for one with it.
+      Promise.resolve().then(() => mailer({ to: user.email, subject: words.signInTitle, fromName: businessSettings(db).legal_name, replyTo: businessSettings(db).business_email || undefined,
+        text: `${words.confirmText}\n\n${link}\n\n${words.linkSent}` })).catch(() => console.warn(JSON.stringify({ event: 'crm_portal_link_failure' })));
     }
     return signInPage(res, lang, WORDS[lang].linkSent);   // the same answer whether or not the address has access
   }

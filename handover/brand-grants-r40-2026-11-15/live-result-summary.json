@@ -1,0 +1,119 @@
+{
+  "observed": "2026-11-16T07:11:46Z, owner-run read-only VM check pasted in chat; outside and signed-in browser checks by the assistant at about 07:15 UTC",
+  "result": "R40 live and passed (first owner run)",
+  "release_commit": "f777eca5cdcb3076399e9e612b22463ed102044c",
+  "branch": "work/r40-brand-grants-2026-11-15",
+  "release": "jakh-demo-20261115-r40",
+  "app": "jakh-demo-r40-live",
+  "image": "sha256:0b0533b9f3a5e706f1ee1cdea59e2feef254702d7112d73b3b2d6f80a8f218fd",
+  "receipt_folder": "public-r40-live-0fbf4490dff7",
+  "run": {
+    "unit": "jakh-brand-grants-<UTC> (name not observed; no unit left running at 07:11 UTC)",
+    "nightly_golden": "2026-11-16T064509Z",
+    "app_up_at_07_11_utc": "24 minutes (started about 06:47 UTC)",
+    "parent_stopped": "jakh-demo-r39-live exited about 06:34 UTC, retained as rollback parent"
+  },
+  "state_private_json": {
+    "source": "f777eca5cdcb3076399e9e612b22463ed102044c",
+    "committed": true,
+    "original_stopped": true,
+    "database_changed": true
+  },
+  "public_result_private_json": {
+    "passed": true,
+    "studio_and_original_financial_facts_preserved": true,
+    "explicit_demo_enrichment_applied": true,
+    "nightly_restore_verified": true,
+    "daily_backup_restore_verified": true,
+    "timers_active": true,
+    "website_ops_unchanged": true,
+    "previous_release_rollback_retained": true,
+    "browser_acceptance_completed": false
+  },
+  "company_names_verification": {
+    "names": {
+      "main_company": "Sandstone Fit-Out LLC",
+      "sales_demo": "Sandstone Contracting LLC"
+    },
+    "left_unchanged": {
+      "contacts": 0,
+      "warehouses": 0
+    }
+  },
+  "warehouses": [
+    "1: Sandstone Fit-Out LLC (WH)",
+    "2: Central store (JSD)",
+    "3: Palm Crest Villas — 24 villas store (PAL)"
+  ],
+  "portal_grants_verification": {
+    "consultant_court": {
+      "ncr": 1,
+      "rfi": 2,
+      "submittal": 1
+    },
+    "subcontract_orders_listed": 1
+  },
+  "native_performance_guard": {
+    "passed": true,
+    "public_median_ms": 210.69,
+    "candidate_median_ms": 232.86,
+    "limit_ms": 460.69,
+    "basis": "median of three warm shared-process ORM reads; not browser/SLA evidence"
+  },
+  "nightly_golden_pointer": {
+    "stamp": "2026-11-16T064509Z",
+    "app": "jakh-demo-r40-live",
+    "release": "jakh-demo-20261115-r40"
+  },
+  "ai_review_setting_in_live_db": "jakh_ai.enabled=True, jakh_ai.provider=off (switched on 06:12 UTC, before R40's golden at 06:45 UTC, so the nightly reset keeps it)",
+  "timers": {
+    "jakh-demo-reset.timer": "active",
+    "jakh-backup.timer": "active",
+    "jakh-backup-verify.timer": "active"
+  },
+  "pdf_service": "jakh-pdf-r19 on the R39 image 49d26038 with --init (R40 does not change PDF service code; no rerun needed)",
+  "no_odoo_checks": {
+    "sign_in_page_outside": "demo.jakh.net/web/login EN and AR: 0 in visible text and title/alt/placeholder/aria attributes (page source still has internal code names such as the 'odoo' JavaScript object and asset ids)",
+    "home_signed_in": "0 in visible text (Administrator, English, mobile viewport)",
+    "settings_signed_in": "0 in visible and hidden text and attributes (7,121 visible characters)",
+    "portal_home_my": "0; footer 'Copyright © Sandstone Fit-Out LLC … JAKH ERP'"
+  },
+  "disk_free_after": "5.8G (38G root, 85% used)",
+  "not_observed": [
+    "brand counts (native_data_naming_vendor) inside live_forms",
+    "Image layer count (expected 465 of 470)",
+    "Tonight's 22:00 UTC reset with the R40 golden copy"
+  ],
+  "browser_checks_20261116": {
+    "at_utc": "2026-11-16T11:45Z to 11:57Z",
+    "how": "in-app browser, owner already signed in at demo.jakh.net; View as (audited, reset nightly); the demo Project Manager persona switched to Arabic for the check and back to English; the owner's own language not changed",
+    "subcontractor_portal": {
+      "en": "lists \"Subcontract terms — Marina Gate Residences G+4\", project Marina Gate Residences G+4, order P00021",
+      "ar": "same row; RTL, Arabic labels, banner and footer"
+    },
+    "consultant_court": {
+      "en": "2 RFIs · 1 submittals · 1 NCRs to verify · 1 inspections (Crescent Tower: RFI-0001, RFI-0002, NCR level 9 sealant, SUB-0001, W01 inspection)",
+      "ar": "same five items, RTL"
+    },
+    "arabic_staff_screens_project_manager": {
+      "home": "all Arabic, RTL",
+      "projects_area": "Arabic (only \"MS Project\" as a product name)",
+      "project_board": "Arabic UI; demo data in English",
+      "reports_hub": "all Arabic, every card; only \"XLSX\""
+    },
+    "visible_odoo": 0,
+    "horizontal_overflow": false,
+    "findings_for_a_later_release": [
+      "portal summary counts use fixed plurals in both languages (\"1 submittals\", \"1 NCRs\", Arabic \"1 طلبات اعتماد\"): addons/jakh_portal/views/portal_consultant_templates.xml:22 (and portal_templates.xml:174)",
+      "project cards show \"3 Tasks\" in English on Arabic screens (the per-project task label value has no Arabic)",
+      "demo task stages \"New\", \"In Progress\", \"Done\", \"Cancelled\" have no Arabic names",
+      "long English project names in RTL cards are cut at the start (for example \"…er — 20-floor glazing walkthrough\")",
+      "English portal dates are US month/day (11/17/2026); Arabic shows day/month",
+      "the html lang attribute is empty on portal and staff pages"
+    ],
+    "still_not_checked": [
+      "AI review panel (needs a demo visitor account)",
+      "brand counts inside live_forms (server side)"
+    ]
+  }
+}

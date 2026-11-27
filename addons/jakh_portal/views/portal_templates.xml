@@ -81,7 +81,7 @@
         <td><span class="text-muted me-1" t-out="row['code']"/><t t-out="row['name']"/>
           <span t-if="row['milestone']" class="badge text-bg-light border ms-1">Milestone</span><span t-if="row['critical']" class="badge text-bg-warning ms-1">Critical</span></td>
         <td t-out="row['planned']"/><td t-out="row['forecast']"/>
-        <td><t t-out="row['status']"/><span t-if="row['late']" class="text-danger ms-1"><t t-out="row['late']"/> days late</span></td>
+        <td><t t-out="row['status']"/><span t-if="row['late']" class="text-danger ms-1" t-out="row['late_text']"/></td>
       </tr></tbody>
     </table></div>
   </template>
@@ -171,7 +171,7 @@
       </t>
       <t t-else="">
         <h5 class="mt-2">In the Engineer's court</h5>
-        <p class="small text-muted"><t t-out="view['counts']['rfi']"/> RFIs · <t t-out="view['counts']['submittal']"/> submittals · <t t-out="view['counts']['ncr']"/> NCRs to verify<t t-if="view['late']"> · <span class="text-danger"><t t-out="view['late']"/> overdue</span></t></p>
+        <p class="small text-muted"><t t-foreach="view['summary']" t-as="part"><t t-out="part"/><t t-if="not part_last"> · </t></t><t t-if="view['late']"> · <span class="text-danger" t-out="view['late_text']"/></t></p>
         <t t-set="rows" t-value="view['court']"/>
         <t t-call="jakh_portal.portal_court_table"/>
         <t t-call="jakh_portal.portal_progress"/>
@@ -256,7 +256,7 @@
   <template id="portal_subcontracts" name="JAKH subcontracts">
     <t t-call="portal.portal_layout">
       <h3 class="mt-3">Subcontracts</h3>
-      <p t-if="not agreements" class="text-muted">No subcontracts are shared with your company yet.</p>
+      <p t-if="not agreements" class="text-muted">No subcontracts are available under your current project access.</p>
       <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
         <thead><tr><th>Subcontract</th><th>Project</th><th>Order</th></tr></thead>
         <tbody><tr t-foreach="agreements" t-as="agreement">
@@ -276,7 +276,7 @@
       <div t-else="" class="table-responsive"><table class="table table-sm align-middle">
         <thead><tr><th>Certificate</th><th>Date</th><th class="text-end">Gross</th><th class="text-end">Retention</th><th>Status</th></tr></thead>
         <tbody><tr t-foreach="certificates" t-as="certificate">
-          <td t-out="certificate.name"/><td t-out="certificate.date"/>
+          <td t-out="certificate.name"/><td><span t-field="certificate.date"/></td>
           <td class="text-end"><span t-field="certificate.gross_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
           <td class="text-end"><span t-field="certificate.retention_amount" t-options="{'widget': 'monetary', 'display_currency': certificate.currency_id}"/></td>
           <td><t t-if="certificate.state == 'billed' and certificate.invoice_id.payment_state == 'paid'">Paid</t><t t-elif="certificate.state == 'billed' and certificate.invoice_id.payment_state == 'in_payment'">Payment in progress</t>
@@ -284,10 +284,12 @@
         </tr></tbody>
       </table></div>
       <h5 class="mt-4">Payment applications</h5>
-      <ul class="list-unstyled"><li t-foreach="applications" t-as="application"><span t-out="application.name"/> · <span t-out="application.period_start"/> – <span t-out="application.period_end"/> · <span t-field="application.state"/><div t-if="application.review_note and application.state == 'rejected'" class="text-muted" t-out="application.review_note"/></li></ul>
-      <h5 class="mt-4">New monthly payment application</h5>
-      <div t-if="error" class="alert alert-warning" role="alert">Check the period and claim at least one quantity, no more than the ordered quantity.</div>
-      <form method="post" t-att-action="'/my/jakh/subcontracts/%s/apply' % agreement.id" enctype="multipart/form-data">
+      <ul class="list-unstyled"><li t-foreach="applications" t-as="application"><span t-out="application.name"/> · <span t-field="application.period_start"/> – <span t-field="application.period_end"/> · <span t-field="application.state"/><div t-if="application.review_note and application.state == 'rejected'" class="text-muted" t-out="application.review_note"/></li></ul>
+      <p t-if="not can_apply" class="text-muted mt-4">Payment applications are submitted by a reviewer-level contact while the subcontract is active.</p>
+      <h5 t-if="can_apply" class="mt-4">New monthly payment application</h5>
+      <div t-if="error == 'files'" class="alert alert-warning" role="alert">The files were not accepted. Attach PDF or image files only, up to 10 files of 20 MB each.</div>
+      <div t-elif="error" class="alert alert-warning" role="alert">Check the period and claim at least one quantity, no more than the ordered quantity.</div>
+      <form t-if="can_apply" method="post" t-att-action="'/my/jakh/subcontracts/%s/apply' % agreement.id" enctype="multipart/form-data">
         <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
         <div class="row g-2 mb-2">
           <div class="col-6 col-md-3"><label class="form-label" for="period_start">Period from</label><input id="period_start" type="date" name="period_start" class="form-control" required="1"/></div>
@@ -302,8 +304,8 @@
         </table></div>
         <label class="form-label" for="comment">Comment</label>
         <textarea id="comment" name="comment" class="form-control mb-2" rows="2" maxlength="4000"/>
-        <label class="form-label" for="documents">Supporting documents (up to 5 files)</label>
-        <input id="documents" type="file" name="documents" multiple="1" class="form-control mb-3" accept="image/*,.pdf,.xlsx"/>
+        <label class="form-label" for="documents">Supporting documents: PDF or images, up to 10 files of 20 MB</label>
+        <input id="documents" type="file" name="documents" multiple="1" class="form-control mb-3" accept="application/pdf,image/png,image/jpeg,image/webp,image/gif"/>
         <button type="submit" class="btn btn-primary">Submit application</button>
       </form>
     </t>

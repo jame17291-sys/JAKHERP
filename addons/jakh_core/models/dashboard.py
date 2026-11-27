@@ -1,3 +1,5 @@
+from collections import defaultdict
+
 from dateutil.relativedelta import relativedelta
 
 from odoo import api, fields, models
@@ -60,6 +62,7 @@ class Dashboard(models.AbstractModel):
             (self.env._('Documents awaiting approval'), 'jakh.document.revision', [('state', '=', 'submitted')], 'jakh_assurance.action_revisions'),
         ]
         cards = []
+        targets = self._jakh_refs(action for _label, _model, _domain, action in candidates)
         for label, model, domain, action in candidates:
             if model not in self.env:
                 continue
@@ -68,7 +71,7 @@ class Dashboard(models.AbstractModel):
                 continue
             if 'company_id' in Model._fields:
                 domain = domain + [('company_id', 'in', self.env.companies.ids)]
-            target = self.env.ref(action, raise_if_not_found=False)
+            target = targets.get(action)
             if not target:
                 continue
             # Native /web/action/load also reads action metadata with sudo.
@@ -229,8 +232,9 @@ class Dashboard(models.AbstractModel):
     def _jakh_reminders(self, rows, scope=()):
         """[(label, model, domain, action)] -> counted reminders the user may open."""
         reminders = []
+        actions = self._jakh_refs(action for _label, _model, _domain, action in rows)
         for label, model, domain, action in rows:
-            if not self._jakh_readable(model) or not self.env.ref(action, raise_if_not_found=False):
+            if not self._jakh_readable(model) or action not in actions:
                 continue
             Model = self.env[model]
             full = list(domain) + (list(scope) if 'company_id' in Model._fields else [])
@@ -239,8 +243,28 @@ class Dashboard(models.AbstractModel):
 
     @api.model
     def _jakh_reports(self, rows):
-        return [{'label': label, 'action': action} for label, action in rows
-                if self.env.ref(action, raise_if_not_found=False)]
+        actions = self._jakh_refs(action for _label, action in rows)
+        return [{'label': label, 'action': action} for label, action in rows if action in actions]
+
+    @api.model
+    def _jakh_refs(self, xml_ids):
+        """{xml_id: record} for the XML IDs that name an existing record (15 November 2026).
+
+        The same answer as ``env.ref(xml_id, raise_if_not_found=False)`` for each one, with at
+        most one existence query per model instead of one per XML ID (window actions answer from
+        a registry cache), and the records of a model sharing one prefetch set, so reading their
+        groups afterwards is one query, not one per action."""
+        IrModelData = self.env['ir.model.data']
+        wanted = defaultdict(dict)
+        for xml_id in dict.fromkeys(xml_ids):
+            res_model, res_id = IrModelData._xmlid_to_res_model_res_id(xml_id, raise_if_not_found=False)
+            if res_model and res_id and res_model in self.env:
+                wanted[res_model][xml_id] = res_id
+        found = {}
+        for model, ids in wanted.items():
+            existing = {record.id: record for record in self.env[model].browse(sorted(set(ids.values()))).exists()}
+            found.update({xml_id: existing[res_id] for xml_id, res_id in ids.items() if res_id in existing})
+        return found
 
 
 class CrmLead(models.Model):

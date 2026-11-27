@@ -3,6 +3,7 @@ import {
   addDays, ago, api, centsToInput, confirmDialog, dayChip, dayState, fmtDate, fmtDateTime, fmtLongToday, html, icon, inputToCents, isoToUaeInput,
   money, openForm, plural, raw, replyChip, session, toast, todayUae, uaeInputToIso, workday,
 } from './ui.js';
+import { LIST_RATE_USD, PACK_CURRENCY, PACK_MAX_USERS, USER_PACKS, packName, packOf, packTerms } from './pricing.js';
 
 const state = { user: null, meta: null, settings: null, version: '', services: {}, team: [] };
 const isAdmin = () => state.user?.role === 'admin';
@@ -16,6 +17,53 @@ const label = (group, key) => (state.meta[group] && state.meta[group][key]) || k
 const stageLabel = id => state.meta.stages.find(stage => stage.id === id)?.label || id;
 const openStages = () => state.meta.stages.filter(stage => stage.open);
 const choices = group => Object.entries(state.meta[group]);
+
+// ---- Software prices: the website's user packs (pricing.js) -----------------------------------------
+// New deals, customers and quotation lines take the pack price for their users. Saved records keep
+// their price; their forms say what the pack would be.
+const packSummary = () => USER_PACKS.map(pack => (pack.price === null ? `${pack.name[0]} ${usd(pack.rate * 100)} per user`
+  : `${pack.name[0]} ${pack.users} users for ${usd(pack.price * 100)}, then ${usd(pack.rate * 100)} per user`)).join(' · ');
+function packHint(users, currency, priceCents, auto) {
+  if (currency !== PACK_CURRENCY) return 'User packs are priced in US dollars. Enter the agreed price per user.';
+  const terms = packTerms(users);
+  if (!terms) return `Without users: the list price, ${usd(LIST_RATE_USD * 100)} per user. Packs a month: ${packSummary()}.`;
+  if (terms.contact) return `More than ${PACK_MAX_USERS} users is priced on request. Enter the agreed price per user.`;
+  const bigger = terms.users > users ? ` ${users} users cost less as this pack of ${terms.users}${auto ? ', so its users are filled in' : ''}.` : '';
+  const saved = !auto && !(terms.users === users && terms.price_cents === priceCents) ? ' The saved price stays unless you change it.' : '';
+  return `${packName(terms.pack)}: ${terms.users} users at ${usd(terms.price_cents)} per user, ${usd(terms.monthly_cents)} a month.${bigger}${saved}`;
+}
+const priceField = ({ name = 'price_cents', label = 'Price per user per month', users = null, currency = PACK_CURRENCY, price = null, auto = false, required = true } = {}) =>
+  ({ name, label, type: 'money', required, help: packHint(users, currency, price, auto) });
+/** Keeps a form's price in step with its users: new records take the pack, saved ones get the hint. */
+function packPricing(name, data, form, { auto, users = 'users', price = 'price_cents', currency = 'currency' }) {
+  const field = form.elements[price];
+  if (!field) return;
+  if (name === price) field.dataset.touched = '1';
+  if (![users, price, currency].includes(name)) return;
+  const count = data[users] ?? null;
+  const code = data[currency] || state.settings.default_currency;
+  if (auto && !field.dataset.touched && name !== price) {
+    const terms = code === PACK_CURRENCY ? packTerms(count) : null;
+    if (terms && !terms.contact) {
+      form.elements[users].value = terms.users;
+      field.value = centsToInput(terms.price_cents);
+    } else field.value = code === PACK_CURRENCY && count === null ? centsToInput(LIST_RATE_USD * 100) : '';
+  }
+  const help = form.querySelector(`[data-field="${price}"] .help`);
+  if (help) help.textContent = packHint(count, code, data[price] ?? null, auto);
+}
+/** Changing users keeps the saved price per user; the hint says what the pack would be. */
+function usersHint(sub, users) {
+  const keep = `The price stays ${money(sub.price_cents, sub.currency, { exact: true })} per user unless you change it with Edit.`;
+  const terms = sub.currency === PACK_CURRENCY ? packTerms(users) : null;
+  if (!terms) return keep;
+  if (terms.contact) return `${keep} More than ${PACK_MAX_USERS} users is priced on request.`;
+  return `${keep} The user pack for ${users}: ${packName(terms.pack)}, ${terms.users} users at ${usd(terms.price_cents)} per user (${usd(terms.monthly_cents)} a month).`;
+}
+const packLabel = (users, priceCents, currency) => {
+  const pack = packOf(users, priceCents, currency);
+  return pack ? html` · ${packName(pack)}` : '';
+};
 const firstName = name => String(name || '').trim().split(/\s+/)[0];
 const usd = cents => money(cents, 'USD');
 function badge(text, tone = '') {
@@ -464,6 +512,7 @@ async function convertEnquiry() {
       company_id: match?.id || '', company_name: e.company || '', company_size: e.company_size, contact_name: e.name, contact_email: e.email,
       contact_phone: e.phone, contact_role: e.role, deal_title: `${e.company || e.name} — JAKH ERP`, deal_stage: demo ? 'demo' : 'qualified',
       deal_next_step: demo ? 'Confirm the 30-minute demo time' : 'Reply and qualify: users, current system, timeline', deal_next_step_date: workday(1),
+      deal_price_cents: state.settings.default_currency === PACK_CURRENCY ? LIST_RATE_USD * 100 : null,
     },
     fields: [
       { section: 'Company', name: 'company_id', label: 'Company', type: 'select', numeric: true, blank: 'Create a new company', options: companies.map(item => [item.id, item.name]), wide: true },
@@ -479,11 +528,13 @@ async function convertEnquiry() {
       { section: 'Deal', name: 'deal_title', label: 'Deal name', required: true, max: 160, wide: true },
       { name: 'deal_stage', label: 'Stage', type: 'select', required: true, options: openStages().map(stage => [stage.id, stage.label]) },
       { name: 'deal_users', label: 'Users (estimate)', type: 'number', min: 1, max: 100000 },
+      priceField({ name: 'deal_price_cents', currency: state.settings.default_currency, auto: true, required: false }),
       { name: 'deal_demo_at', label: 'Demo (UAE time)', type: 'datetime' },
       { name: 'deal_expected_close', label: 'Expected close', type: 'date' },
       { name: 'deal_next_step', label: 'Next step', type: 'textarea', rows: 2, max: 2000 },
       { name: 'deal_next_step_date', label: 'Next step date', type: 'date' },
     ],
+    onChange: (name, data, form) => packPricing(name, { ...data, currency: state.settings.default_currency }, form, { auto: true, users: 'deal_users', price: 'deal_price_cents' }),
     submitLabel: 'Create deal',
     onSubmit: async values => {
       const pick = prefix => Object.fromEntries(Object.entries(values).filter(([key]) => key.startsWith(`${prefix}_`)).map(([key, value]) => [key.slice(prefix.length + 1), value]));
@@ -617,7 +668,7 @@ async function viewDeal({ id }) {
       </div>
       <aside class="record-side">
         <section class="card"><header class="card-head"><h3>Deal</h3></header>${details([
-          ['Users', deal.users ?? 'Not set'], ['Price per user', html`${money(deal.price_cents, deal.currency, { exact: true })}<span class="per">/mo</span>`],
+          ['Users', deal.users ?? 'Not set'], ['Price per user', html`${money(deal.price_cents, deal.currency, { exact: true })}<span class="per">/mo</span>${packLabel(deal.users, deal.price_cents, deal.currency)}`],
           ['Monthly', deal.monthly_cents ? money(deal.monthly_cents, deal.currency) : null], ['Yearly', deal.monthly_cents ? money(deal.monthly_cents * 12, deal.currency) : null],
           ['Implementation fee', deal.implementation_cents !== null ? money(deal.implementation_cents, deal.currency) : null],
           ['Demo', deal.demo_at ? fmtDateTime(deal.demo_at) : null], ['Expected close', deal.expected_close ? fmtDate(deal.expected_close) : null],
@@ -691,7 +742,7 @@ const dealFields = deal => [
   { name: 'source', label: 'Source', type: 'select', required: true, options: state.meta.sources },
   ...(openStages().some(stage => stage.id === deal.stage) ? [
     { name: 'users', label: 'Users', type: 'number', min: 1, max: 100000 },
-    { name: 'price_cents', label: 'Price per user per month', type: 'money', required: true },
+    priceField({ users: deal.users, currency: deal.currency, price: deal.price_cents }),
     { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
   ] : []),
   { name: 'implementation_cents', label: 'Implementation fee (one-off)', type: 'money', help: 'Leave empty until agreed.' },
@@ -922,7 +973,7 @@ async function viewCustomer({ id }) {
       </div>
       <aside class="record-side">
         <section class="card"><header class="card-head"><h3>Subscription</h3></header>${details([
-          ['Users', sub.users], ['Price per user', html`${money(sub.price_cents, sub.currency, { exact: true })}<span class="per">/mo</span>`],
+          ['Users', sub.users], ['Price per user', html`${money(sub.price_cents, sub.currency, { exact: true })}<span class="per">/mo</span>${packLabel(sub.users, sub.price_cents, sub.currency)}`],
           ['Monthly', money(sub.monthly_cents, sub.currency)], ['Yearly', money(sub.monthly_cents * 12, sub.currency)],
           ['Billing', label('billingCycles', sub.billing_cycle)], ['Per invoice', money(sub.monthly_cents * state.meta.cycleMonths[sub.billing_cycle], sub.currency)],
           ['Started', sub.start_date ? fmtDate(sub.start_date) : null], ['Invoiced up to', sub.billed_until ? fmtDate(sub.billed_until) : 'Nothing invoiced yet'],
@@ -938,11 +989,11 @@ async function viewCustomer({ id }) {
   return { title: c.company.name, body, after: setBars };
 }
 
-const subscriptionFields = ({ withStatus = true } = {}) => [
+const subscriptionFields = ({ withStatus = true, values = {}, auto = false } = {}) => [
   ...(withStatus ? [{ name: 'status', label: 'Status', type: 'select', required: true, options: Object.entries(state.meta.subscriptionStatuses).filter(([key]) => key !== 'active' || current?.subscription?.status === 'active') }] : []),
   { name: 'implementation_stage', label: 'Implementation', type: 'select', required: true, options: state.meta.implementationStages },
   { name: 'users', label: 'Users', type: 'number', required: true, min: 1, max: 100000 },
-  { name: 'price_cents', label: 'Price per user per month', type: 'money', required: true },
+  priceField({ users: values.users ?? null, currency: values.currency || state.settings.default_currency, price: values.price_cents ?? null, auto }),
   { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
   { name: 'billing_cycle', label: 'Billing', type: 'select', required: true, options: state.meta.billingCycles },
   { name: 'start_date', label: 'Subscription start', type: 'date' },
@@ -1291,7 +1342,7 @@ async function viewQuote({ id }) {
         <button class="button button-quiet" data-action="quote-duplicate">Duplicate</button>
         ${draft ? html`<button class="button button-quiet" data-action="quote-status" data-status="sent">Mark sent without email</button>` : ''}
         ${quote.status === 'sent' ? html`<button class="button button-quiet" data-action="quote-status" data-status="draft">Back to draft</button>` : ''}
-        ${['accepted', 'declined'].includes(quote.status) ? html`<button class="button button-quiet" data-action="quote-status" data-status="sent">Undo: back to sent</button>` : ''}
+        ${quote.status === 'declined' || (quote.status === 'accepted' && !quote.accepted_sha256) ? html`<button class="button button-quiet" data-action="quote-status" data-status="sent">Undo: back to sent</button>` : ''}
         ${draft ? html`<button class="button button-quiet" data-action="quote-delete">Delete draft</button>` : ''}
       </div>
       ${unpublished && draft ? html`<p class="notice">The subscription agreement these terms refer to is still a draft. Have it reviewed, then publish it in Settings → Agreement before sending quotations.</p>` : ''}
@@ -1342,15 +1393,25 @@ function lineForm(d, line = null) {
       { name: 'description', label: 'Description', required: true, max: 200, wide: true },
       { name: 'frequency', label: 'Charged', type: 'select', required: true, options: state.meta.lineFrequencies },
       { name: 'quantity', label: 'Quantity (users for the subscription)', type: 'number', required: true, min: 1, max: 100000 },
-      { name: 'unit_cents', label: `Unit price (${d.quote.currency})`, type: 'money', required: true },
+      { name: 'unit_cents', label: `Unit price (${d.quote.currency})`, type: 'money', required: true,
+        help: line ? '' : `A new subscription line takes the user pack for its users, as on the website: ${packSummary()} a month.` },
       { name: 'discount_bp', label: 'Discount (%)', type: 'money' },
     ],
     onChange: (name, data, form) => {
-      if (name !== 'template' || !data.template) return;
-      const template = state.meta.lineTemplates[data.template];
-      form.elements.description.value = template[d.quote.language] || template.en;
-      form.elements.frequency.value = template.frequency;
-      if (data.template === 'subscription' && !form.elements.unit_cents.value) form.elements.unit_cents.value = centsToInput(state.settings.default_price_cents);
+      if (['unit_cents', 'description'].includes(name)) form.elements[name].dataset.touched = '1';
+      if (name === 'template' && data.template) {
+        const template = state.meta.lineTemplates[data.template];
+        form.elements.description.value = template[d.quote.language] || template.en;
+        form.elements.frequency.value = template.frequency;
+      }
+      // A new subscription line is priced as the website's user pack for its quantity (users).
+      if (line || data.template !== 'subscription' || !['template', 'quantity'].includes(name) || form.elements.unit_cents.dataset.touched || d.quote.currency !== PACK_CURRENCY) return;
+      const terms = packTerms(data.quantity);
+      const text = state.meta.lineTemplates.subscription[d.quote.language] || state.meta.lineTemplates.subscription.en;
+      const pack = terms && !terms.contact ? terms : null;
+      if (pack) form.elements.quantity.value = pack.users;
+      form.elements.unit_cents.value = pack ? centsToInput(pack.price_cents) : '';
+      if (!form.elements.description.dataset.touched) form.elements.description.value = pack ? `${packName(pack.pack, d.quote.language)}: ${text}` : text;
     },
     submitLabel: line ? 'Save line' : 'Add line',
     onSubmit: async values => {
@@ -1657,15 +1718,19 @@ async function viewSettings() {
     <section class="card"><header class="card-head"><h3>Website enquiries</h3></header>
       ${settings.intake_configured ? html`<p class="notice notice-good">Connected. Forms on jakh.net are saved here${settings.last_enquiry_at ? html`; the last one arrived ${ago(settings.last_enquiry_at)}` : ''}.</p>`
         : html`<p class="notice">Not connected yet: the website's intake key has not been set on this server. Until it is, website forms are delivered by email instead.</p>`}
-      <p class="muted small">Replies are due within one working day (UAE weekend: Saturday and Sunday; public holidays are not counted).</p>
+      <p class="muted small">Replies are due within one working day (UAE weekend: Saturday and Sunday; UAE public holidays as announced by MoHRE are skipped).</p>
     </section>
     <form class="card form-grid" data-form="settings">
       <header class="card-head wide"><h3>Business defaults</h3></header>
       <div class="field"><label for="s-name">Business name</label><input id="s-name" name="business_name" value="${settings.business_name}" maxlength="80" required></div>
       <div class="field"><label for="s-prefix">Invoice number prefix</label><input id="s-prefix" name="invoice_prefix" value="${settings.invoice_prefix}" maxlength="12" required></div>
-      <div class="field"><label for="s-price">Price per user per month</label><input id="s-price" name="default_price" value="${(settings.default_price_cents / 100).toFixed(2).replace(/\.00$/, '')}" inputmode="decimal" required></div>
       <div class="field"><label for="s-currency">Currency</label><select id="s-currency" name="default_currency">${Object.keys(state.meta.currencies).map(code => html`<option ${code === settings.default_currency ? raw('selected') : ''}>${code}</option>`)}</select></div>
-      <p class="help wide">New deals start with this price. Existing deals and customers keep theirs.</p>
+      <div class="wide"><h4>Software prices: the website's user packs</h4>
+        <div class="table-wrap"><table class="table"><thead><tr><th>Pack</th><th class="num">Users</th><th class="num">Per month</th><th class="num">Per user</th></tr></thead>
+          <tbody>${USER_PACKS.map(pack => html`<tr><td>${packName(pack)}</td><td class="num">${pack.price === null ? `Up to ${pack.users}` : pack.users}</td>
+            <td class="num">${pack.price === null ? '' : usd(pack.price * 100)}</td><td class="num">${usd(pack.rate * 100)}</td></tr>`)}</tbody></table></div>
+        <p class="help">Every app is in every pack. Extra users cost the pack's per-user rate, and the cheaper pack total applies. More than ${PACK_MAX_USERS} users is priced on request: enter the agreed price.
+          Google Cloud hosting is separate and paid to Google. New deals, quotations and customers start from the pack for their users; existing ones keep their saved prices. Packs are in US dollars and change only with the website's offer.</p></div>
       <div class="wide"><button class="button button-primary" type="submit">Save defaults</button></div>
     </form>
     <form class="card form-grid quote-settings" data-form="quote-settings">
@@ -1699,12 +1764,12 @@ async function viewSettings() {
     </form>
     <form class="card form-grid" data-form="automation-settings">
       <header class="card-head wide"><h3>Automation</h3><button type="button" class="link-button" data-action="automation-run">Run the daily round now</button></header>
-      <p class="help wide">Every morning after 07:00 UAE time: next-period invoices for active subscriptions, and payment reminders 3 days before the due date, on it, 7 and 14 days late, then the notice before suspension the agreement requires. You get an email with what happened and what needs you.</p>
+      <p class="help wide">Every morning after 07:00 UAE time: auto-renewing terms that ended are renewed, next-period invoices for active subscriptions (not after the term of one that does not renew), and payment reminders 3 days before the due date, on it, 7 and 14 days late, then the notice before suspension the agreement requires. You get an email with what happened and what needs you.</p>
       <div class="field wide"><label for="au-mode">Subscription invoices</label><select id="au-mode" name="auto_invoice">${Object.entries(state.meta.autoInvoice).map(([key, text]) => html`<option value="${key}" ${settings.auto_invoice === key ? raw('selected') : ''}>${text}</option>`)}</select></div>
       <div class="field"><label for="au-days">Days before the period starts</label><input id="au-days" type="number" name="auto_invoice_days" min="0" max="31" value="${settings.auto_invoice_days}" required></div>
       <div class="field"><label for="au-rem">Payment reminders</label><select id="au-rem" name="reminders_enabled"><option value="1" ${settings.reminders_enabled ? raw('selected') : ''}>On</option><option value="0" ${settings.reminders_enabled ? '' : raw('selected')}>Off</option></select></div>
       ${automation.runs.length ? html`<div class="wide items">${automation.runs.slice(0, 5).map(run => html`<div class="item"><span class="item-main"><strong>${fmtDate(run.day)}</strong>
-        <span class="muted">${run.result.invoices_drafted} drafted · ${run.result.invoices_sent} emailed · ${run.result.reminders} reminders · ${run.result.suspension_notices} suspension notices${run.result.needs_you.length ? ` · ${run.result.needs_you.length} need you` : ''}</span></span></div>`)}</div>` : html`<p class="muted small wide">Not run yet.</p>`}
+        <span class="muted">${run.result.renewed ? `${run.result.renewed} renewed · ` : ''}${run.result.invoices_drafted} drafted · ${run.result.invoices_sent} emailed · ${run.result.reminders} reminders · ${run.result.suspension_notices} suspension notices${run.result.needs_you.length ? ` · ${run.result.needs_you.length} need you` : ''}</span></span></div>`)}</div>` : html`<p class="muted small wide">Not run yet.</p>`}
       <div class="wide"><button class="button button-primary" type="submit">Save automation</button></div>
     </form>
     <form class="card form-grid" data-form="inbound-settings">
@@ -1790,7 +1855,7 @@ async function newDeal(companyId = null) {
   const { companies } = await api('GET', '/api/options');
   openForm({
     title: 'New deal',
-    values: { company_id: companyId, stage: 'new', source: 'outbound', price_cents: state.settings.default_price_cents, currency: state.settings.default_currency, next_step_date: workday(1),
+    values: { company_id: companyId, stage: 'new', source: 'outbound', price_cents: state.settings.default_currency === PACK_CURRENCY ? LIST_RATE_USD * 100 : null, currency: state.settings.default_currency, next_step_date: workday(1),
       title: companyId ? `${companies.find(item => item.id === companyId)?.name} — JAKH ERP` : '' },
     fields: [
       { name: 'company_id', label: 'Company', type: 'select', numeric: true, blank: 'Create a new company', options: companies.map(item => [item.id, item.name]), wide: true },
@@ -1799,7 +1864,7 @@ async function newDeal(companyId = null) {
       { name: 'stage', label: 'Stage', type: 'select', required: true, options: openStages().map(stage => [stage.id, stage.label]) },
       { name: 'source', label: 'Source', type: 'select', required: true, options: state.meta.sources },
       { name: 'users', label: 'Users (estimate)', type: 'number', min: 1, max: 100000 },
-      { name: 'price_cents', label: 'Price per user per month', type: 'money', required: true },
+      priceField({ currency: state.settings.default_currency, auto: true }),
       { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
       { name: 'expected_close', label: 'Expected close', type: 'date' },
       { name: 'next_step', label: 'Next step', type: 'textarea', rows: 2, max: 2000 },
@@ -1811,6 +1876,7 @@ async function newDeal(companyId = null) {
         if (company) form.elements.title.value = `${company} — JAKH ERP`;
       }
       if (name === 'title') form.elements.title.dataset.touched = '1';
+      packPricing(name, data, form, { auto: true });
     },
     submitLabel: 'Create deal',
     onSubmit: async values => {
@@ -1838,8 +1904,9 @@ async function newCustomer(companyId) {
   openForm({
     title: 'Add a customer subscription',
     intro: 'For a customer who did not come through a deal here. Won deals create their subscription themselves.',
-    values: { company_id: companyId, status: 'onboarding', implementation_stage: 'kickoff', billing_cycle: 'monthly', price_cents: state.settings.default_price_cents, currency: state.settings.default_currency, start_date: todayUae() },
-    fields: [{ name: 'company_id', label: 'Company', type: 'select', numeric: true, required: true, blank: 'Choose…', options: companies.map(item => [item.id, item.name]), wide: true }, ...subscriptionFields()],
+    values: { company_id: companyId, status: 'onboarding', implementation_stage: 'kickoff', billing_cycle: 'monthly', price_cents: null, currency: state.settings.default_currency, start_date: todayUae() },
+    fields: [{ name: 'company_id', label: 'Company', type: 'select', numeric: true, required: true, blank: 'Choose…', options: companies.map(item => [item.id, item.name]), wide: true }, ...subscriptionFields({ auto: true })],
+    onChange: (name, data, form) => packPricing(name, data, form, { auto: true }),
     submitLabel: 'Add customer',
     onSubmit: async values => {
       const result = await api('POST', '/api/customers', values);
@@ -1850,11 +1917,13 @@ async function newCustomer(companyId) {
 }
 
 function wonForm(deal, overrides = {}, lead = '') {
+  const values = { users: deal.users, price_cents: deal.price_cents, currency: deal.currency, billing_cycle: 'monthly', start_date: todayUae(), go_live_target: addDays(todayUae(), 90),
+    implementation_stage: 'kickoff', next_step: 'Kick-off meeting: scope, data to migrate, users and roles', next_step_date: workday(3), ...overrides };
   openForm({
     title: 'Deal won', intro: `${lead}This starts the customer subscription and its implementation. You can change everything later.`,
-    values: { users: deal.users, price_cents: deal.price_cents, currency: deal.currency, billing_cycle: 'monthly', start_date: todayUae(), go_live_target: addDays(todayUae(), 90),
-      implementation_stage: 'kickoff', next_step: 'Kick-off meeting: scope, data to migrate, users and roles', next_step_date: workday(3), ...overrides },
-    fields: [...subscriptionFields({ withStatus: false }).filter(field => field.name !== 'notes'),
+    values,
+    onChange: (name, data, form) => packPricing(name, data, form, { auto: false }),
+    fields: [...subscriptionFields({ withStatus: false, values }).filter(field => field.name !== 'notes'),
       { name: 'next_step', label: 'First step', type: 'textarea', rows: 2, max: 2000 }, { name: 'next_step_date', label: 'Date', type: 'date' }],
     submitLabel: 'Mark won',
     onSubmit: async values => {
@@ -2093,6 +2162,7 @@ const actions = {
   },
   'deal-edit': () => openForm({
     title: 'Edit deal', fields: dealFields(current.deal), values: current.deal,
+    onChange: (name, data, form) => packPricing(name, data, form, { auto: false }),
     onSubmit: async values => { await api('PATCH', `/api/deals/${current.deal.id}`, { ...values, version: current.deal.version }); toast('Deal saved.'); rerender(); },
   }),
   'deal-step-done': () => stepForm({ title: 'Next step done', done: true, record: current.deal, method: 'POST', path: `/api/deals/${current.deal.id}/step` }),
@@ -2223,7 +2293,8 @@ ${state.settings.legal_name}` });
   'customer-new': () => newCustomer(current.company.id),
   'customer-new-any': () => newCustomer(null),
   'customer-edit': () => openForm({
-    title: 'Edit customer subscription', fields: subscriptionFields(), values: current.subscription,
+    title: 'Edit customer subscription', fields: subscriptionFields({ values: current.subscription }), values: current.subscription,
+    onChange: (name, data, form) => packPricing(name, data, form, { auto: false }),
     onSubmit: async values => { await api('PATCH', `/api/customers/${current.subscription.id}`, { ...values, version: current.subscription.version }); toast('Saved.'); rerender(); },
   }),
   'impl-stage': async button => {
@@ -2277,7 +2348,9 @@ ${state.settings.legal_name}` });
   'customer-users': () => openForm({
     title: 'Change users', intro: 'An increase within a period that is already invoiced gets a pro rata invoice draft for the rest of that period. The agreement lets the customer reduce users from the next renewal.',
     values: { users: current.subscription.users, effective_date: todayUae() },
-    fields: [{ name: 'users', label: 'Users in total', type: 'number', required: true, min: 1, max: 100000 }, { name: 'effective_date', label: 'From', type: 'date', required: true }],
+    fields: [{ name: 'users', label: 'Users in total', type: 'number', required: true, min: 1, max: 100000, help: usersHint(current.subscription, current.subscription.users) },
+      { name: 'effective_date', label: 'From', type: 'date', required: true }],
+    onChange: (name, data, form) => { if (name === 'users') form.querySelector('[data-field="users"] .help').textContent = usersHint(current.subscription, data.users); },
     submitLabel: 'Change',
     onSubmit: async values => {
       const result = await api('POST', `/api/customers/${current.subscription.id}/users`, { ...values, version: current.subscription.version });
@@ -2362,7 +2435,7 @@ ${state.settings.legal_name}` });
   }),
   'automation-run': async () => {
     const result = await api('POST', '/api/automation/run', {});
-    toast(`Done: ${result.invoices_drafted} drafted, ${result.invoices_sent} emailed, ${result.reminders} reminders${result.needs_you.length ? `; ${result.needs_you.length} need you` : ''}.`);
+    toast(`Done: ${result.renewed ? `${result.renewed} renewed, ` : ''}${result.invoices_drafted} drafted, ${result.invoices_sent} emailed, ${result.reminders} reminders${result.needs_you.length ? `; ${result.needs_you.length} need you` : ''}.`);
     rerender();
   },
   'quote-scope': () => {
@@ -2532,10 +2605,8 @@ const forms = {
     rerender();
   },
   settings: async form => {
-    const price = Math.round(Number(String(form.elements.default_price.value).replace(/,/g, '')) * 100);
-    if (!Number.isInteger(price) || price < 0) throw new Error('Enter a price such as 7.');
     state.settings = await api('PATCH', '/api/settings', { business_name: form.elements.business_name.value, invoice_prefix: form.elements.invoice_prefix.value,
-      default_price_cents: price, default_currency: form.elements.default_currency.value });
+      default_currency: form.elements.default_currency.value });
     toast('Defaults saved.');
   },
   'quote-settings': async form => {

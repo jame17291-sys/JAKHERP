@@ -29,12 +29,41 @@ class Settings(models.TransientModel):
 
     @api.depends('jakh_meeting_recording_enabled')
     def _compute_jakh_meeting_readiness(self):
-        lines = readiness(self.env)
-        ready, missing = self.env._('Ready'), self.env._('Missing')
-        html = Markup('<ul class="list-unstyled mb-0">%s</ul>') % Markup('').join(
-            Markup('<li><span class="%s">%s</span> %s</li>') % (
-                'text-success' if line['ok'] else 'text-danger', ready if line['ok'] else missing, escape(line['label']))
-            for line in lines)
+        checks = {line['key']: line['ok'] for line in readiness(self.env)}
+        # Describe the actual state, never "Missing" followed by a success claim.
+        rows = (
+            ('sfu_url', self.env._('Recording server'), self.env._('Configured'),
+             self.env._('Hosting setup required: configure the recording server address.')),
+            ('sfu_key', self.env._('Server authentication'), self.env._('Provided by the hosting environment'),
+             self.env._('Hosting setup required: provide the server key through the environment.')),
+            ('sfu_key_database', self.env._('Key storage'), self.env._('No server key stored in the database'),
+             self.env._('Remove the database-stored server key and use the hosting environment.')),
+            ('notice', self.env._('Recording notice'), self.env._('Approved'),
+             self.env._('Review and approve the recording notice.')),
+            ('upload_base', self.env._('Recording uploads'), self.env._('Internal upload address configured'),
+             self.env._('Hosting setup required: configure the internal upload address.')),
+            ('filestore', self.env._('Recording storage'), self.env._('File store enabled'),
+             self.env._('Hosting setup required: enable file-store attachment storage.')),
+        )
+        demo = not checks['not_demonstration']
+        ready = all(checks.values())
+        if demo:
+            title = self.env._('Live recording is disabled in this demo')
+            summary = self.env._('This public demo does not capture or upload recordings. Use the sample notices, consents and recording events below to explore the workflow.')
+        elif ready:
+            title = self.env._('Recording setup is ready')
+            summary = self.env._('Recording can be enabled. Only authorised meeting organisers and recording administrators can start it, after participant consent.')
+        else:
+            title = self.env._('Recording setup is incomplete')
+            summary = self.env._('Complete the setup tasks below before enabling live recording. Hosting tasks are handled by your system administrator.')
+        entries = Markup('').join(
+            Markup('<div class="jakh-recording-check"><dt>%s</dt><dd class="%s">%s</dd></div>') % (
+                escape(label), 'jakh-recording-check-ready' if checks[key] else 'jakh-recording-check-pending',
+                escape(done if checks[key] else pending))
+            for key, label, done, pending in rows)
+        html = Markup('<section class="jakh-recording-readiness"><p class="fw-bold mb-1">%s</p>'
+                      '<p class="mb-3">%s</p><dl class="mb-0">%s</dl></section>') % (
+                          escape(title), escape(summary), entries)
         for settings in self:
             settings.jakh_meeting_readiness = html
 

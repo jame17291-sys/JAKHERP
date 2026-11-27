@@ -25,7 +25,7 @@ function ownFile(value) {
 
 test('every built page needs nothing the page policy refuses', async () => {
   const pages = (await files(dist, '.html')).filter(path => !relative(dist, path).startsWith('downloads/'));
-  assert.ok(pages.length >= 58, `${pages.length} pages`);
+  assert.ok(pages.length >= 74, `${pages.length} pages`);
   for (const path of pages) {
     const html = await readFile(path, 'utf8');
     const name = relative(dist, path);
@@ -39,15 +39,19 @@ test('every built page needs nothing the page policy refuses', async () => {
       if (source) assert.ok(ownFile(source[1]), `${name}: ${script.slice(0, 80)}`);
       else assert.match(attributes, /\stype="application\/(?:ld\+)?json"/, `${name}: an inline script ${body.slice(0, 40)}`);
     }
+    // A srcset lists "file width" pairs (website R15 screenshots); every file must be our own.
+    const ownSet = value => value.split(',').every(item => ownFile(item.trim().split(/\s+/)[0]));
     for (const [tag, attributes] of html.matchAll(/<(?:img|source|video|audio|track|input)([^>]*)>/gi)) {
-      for (const [, value] of attributes.matchAll(/\s(?:src|srcset|poster)="([^"]*)"/g)) {
-        assert.ok(value.split(',').every(item => ownFile(item.trim())), `${name}: ${tag.slice(0, 80)}`);
+      for (const [, value] of attributes.matchAll(/\s(?:src|srcset|poster)="([^"]*)"/gi)) {
+        assert.ok(ownSet(value), `${name}: ${tag.slice(0, 80)}`);
       }
     }
     for (const [tag, attributes] of html.matchAll(/<link([^>]*)>/gi)) {
       const rel = (attributes.match(/\srel="([^"]*)"/) || [])[1];
       if (['canonical', 'alternate'].includes(rel)) continue;   // addresses, not loaded by the page
-      assert.ok(ownFile((attributes.match(/\shref="([^"]*)"/) || [, ''])[1]), `${name}: ${tag.slice(0, 80)}`);
+      // React preloads an eager srcset image with imagesrcset and no href.
+      const href = attributes.match(/\shref="([^"]*)"/), imageSet = attributes.match(/\simagesrcset="([^"]*)"/i);
+      assert.ok(href ? ownFile(href[1]) : rel === 'preload' && imageSet && ownSet(imageSet[1]), `${name}: ${tag.slice(0, 80)}`);
     }
     for (const [form, attributes] of html.matchAll(/<form([^>]*)>/gi)) {
       const action = attributes.match(/\saction="([^"]*)"/);

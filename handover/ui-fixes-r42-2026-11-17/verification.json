@@ -1,0 +1,87 @@
+{
+  "status": "prepared and tested, NOT deployed; R41 is live",
+  "prepared_utc": "2026-11-17",
+  "branch": "work/r42-ui-fixes-2026-11-17",
+  "base": "work/demo-readiness-2026-11-14 at 6407632 (R41 live, first nightly reset passed) with work/r40-ui-findings-2026-11-16 at eaad2db merged (0b3d0df)",
+  "release_commit": "41b7ccd300143a0777cb1c79aceb266a9f39bcfd",
+  "release": {
+    "controller": "deploy/release/update_public_ui_fixes.py",
+    "owner_command": "deploy/release/run_public_ui_fixes.sh (87 files, each SHA-256 checked on the VM; 68 byte-identical to R41's transport)",
+    "app": "jakh-demo-r42-live",
+    "release": "jakh-demo-20261117-r42",
+    "receipt_folder_prefix": "public-r42-live-",
+    "unit_prefix": "jakh-ui-fixes-",
+    "refused_utc_window": "21:00-22:40",
+    "parent": {
+      "app": "jakh-demo-r41-live",
+      "image": "sha256:60e93816ced8453fb2cdc99553b73a8fc40e5a4f314d7efef287bfdd8b00b823",
+      "layers": 1,
+      "receipt": "public-r41-live-e072c5b93d87",
+      "source": "907f5b8721954d150a52fd616da1e6acc309a8be",
+      "release": "jakh-demo-20261116-r41"
+    },
+    "must_be_stopped": ["jakh-demo-r40-live (R41's rollback parent, image 0b0533b9...)", "jakh-demo-r39-live (image 49d26038...)"],
+    "rollback_parent": "jakh-demo-r41-live",
+    "build": "two layers on the one-layer R41 image (U.build_overlay = R41.COMPACT_BUILD); expected 3 layers",
+    "versions": {"jakh_branding": "20.0.1.20.2", "jakh_core": "20.0.2.31.0", "jakh_portal": "20.0.3.0.5"},
+    "files": 18,
+    "new_files": 6
+  },
+  "inherited_acceptance_rewrites": {
+    "r39_expected": "jakh_core 20.0.2.30.4 -> 20.0.2.31.0",
+    "r40_expected": "jakh_branding 20.0.1.20.2, jakh_core 20.0.2.31.0, jakh_portal 20.0.3.0.5",
+    "r41_runtime_check": "sourceOverlays[-2] is R40's runtime (R42's overlay on top); tool manifest from R42's own commit",
+    "guard": "R39.require_current_pins on the composed acceptance in configure()"
+  },
+  "business_comparison_exception": {
+    "why": "the jakh_core 20.0.2.31.0 upgrade step writes project_project.label_tasks (and that row's write_uid/write_date); project_project is a protected table compared column by column before and after the upgrade, so the unchanged comparison stops the release",
+    "proved": "native rehearsal: the unchanged strict comparison reports project_project changed",
+    "allowed": "a label whose values are all default wording ('Tasks', 'مهام', 'المهام') may become exactly that label plus {en_US: 'Tasks', ar_001: 'مهام'}, written by the upgrade superuser (uid 1) at a later write_date",
+    "everything_else": "every other project keeps label, write_uid and write_date; no project added or removed; every other column of project_project and of every protected table still compared exactly"
+  },
+  "r42_acceptance": [
+    "versions installed; R42's overlay on R40's runtime of the R41 image with exactly the 18 files",
+    "16 portal count phrases EN/AR (one, two, few, many, zero); 4 portal templates use them in EN and AR, no fixed plurals left",
+    "Arabic task label and stage words in the catalogue; every default-wording project label and task stage carries both languages",
+    "project card name dir=auto; web.layout sets <html lang>",
+    "English and Arabic date format %d/%m/%Y; 17/11/2026 via format_date and the report/portal date converter; en-AE readable-date mapping in web.assets_web, web.assets_frontend, mail.assets_public",
+    "governed PDF: jakh_operations.cost_snapshot_document of an existing cost snapshot prints the period end day first and not month first",
+    "mail date: purchase.email_template_edi_purchase_done rendered in English for an existing confirmed order prints the receipt date day first",
+    "read-only: no write/create/commit; env.cr.rollback() before the result"
+  ],
+  "tests": {
+    "native_upgrade_rehearsal": {
+      "tool": "tests/native_r42_rehearsal.py (seed, upgrade, acceptance)",
+      "cluster": "new synthetic cluster wt-r42-base/work/u1, full 160-module runtime installed from the LIVE R41 addons (detached 6407632); never live or retained data",
+      "seed": "projects: English 'Tasks' (3 incl. archived and the default Internal), one created in Arabic ('المهام'), one typed 'Activities'; default, personal and typed stages; WBS + month-end cost snapshot 2026-10-31; confirmed purchase order (receipt 2026-11-23 08:00); an opportunity; demonstration-database marker; English date format before the upgrade %m/%d/%Y",
+      "upgrade": "-u all 13 JAKH addons --i18n-overwrite with the R42 addons; jakh_core post-migrate 20.0.2.30.4 -> 20.0.2.31.0 ran; 0 ERROR lines",
+      "task_label_upgrade": {"projects": 5, "labels_filled": 4, "unchanged": 1},
+      "strict_comparison_without_exception": "project_project differs (refuses)",
+      "with_exception": "all other protected business values unchanged; Studio fields/views and users unchanged; native audit stamps of res_users, res_company, res_partner, account_move, purchase_order_line unchanged; menus of 2 internal users preserved; FORM_CHECK (8 bilingual owner forms) passed",
+      "composed_acceptance": "full R31..R42 as composed (jakh_erp mapped to odoo, /opt paths to the tree and synthetic runtime/tool manifests): passed",
+      "r42_result": {
+        "count_phrases": 16,
+        "portal_templates": 4,
+        "project_labels": {"records": 5, "default_wording": 4, "both_languages": 4, "typed": 1},
+        "task_stages": {"records": 40, "default_wording": 23, "both_languages": 23, "typed": 17},
+        "governed_pdf_period_end": "31/10/2026",
+        "mail_date": "23/11/2026",
+        "readable_locale_bundles": ["web.assets_web", "web.assets_frontend", "mail.assets_public"],
+        "inherited_versions_r39": {"jakh_ai": "20.0.1.4.2", "jakh_core": "20.0.2.31.0", "jakh_designer": "20.0.1.2.1", "jakh_operations": "20.0.6.25.1"},
+        "inherited_versions_r40": {"jakh_branding": "20.0.1.20.2", "jakh_core": "20.0.2.31.0", "jakh_meeting": "20.0.1.0.3", "jakh_portal": "20.0.3.0.5", "jakh_resources": "20.0.1.21.1"}
+      }
+    },
+    "native_module_tests": "second new synthetic cluster wt-r42-fixes/work/t1 (full 160-module runtime, R42 code): native_staging test -u jakh_core,jakh_portal,jakh_branding --test-tags jakh: 989 JAKH tests, 0 failed, 0 errors",
+    "portable": "1,112 tests OK, 4 skipped (Linux-only or website-build checks), JAKH_NATIVE_SOURCE and JAKH_RTLCSS set; the document-reading and release tests rerun after the hand-over edits: OK; test_public_ui_fixes rerun on the committed bytes of 41b7ccd: OK",
+    "portable_new": "tests/test_public_ui_fixes.py (10 tests): exact R41 pins vs the live result, minimal delta equal to the fixes' source candidate, two-layer build stubbed, window/stopped apps/layer count/company names, composed version pins (unrewritten R39 and R40 tables fail; guard refuses), R41 runtime check under R42's overlay, R42 check read-only with only defined names, task-label exception cases, comparison wrappers, demo phase, transport. Mutation check: dropping the two-layer restore, the wrappers, the label rule or the R40 rewrite each fails the suite",
+    "portable_guards_updated": "tests/test_public_form_navigation_update.py child list ends with update_public_ui_fixes.py (replaces r40_ui_findings_candidate.py)",
+    "frontend": "24 of 24 node suites pass"
+  },
+  "not_done": [
+    "No deployment, no VM or Cloud Shell step, no live data touched",
+    "No real Docker on this laptop: the first two-layer build FROM the one-layer R41 image runs only on the VM",
+    "Demo phase replays (R31 replay, customer probe, company names, portal grants) were not run natively: the synthetic demo cannot be seeded from scratch (known issue in the R40 hand-over); the tools are byte-identical to R41's",
+    "CI: GitHub Actions jobs do not start for billing reasons (R41 note, 16 November 2026)",
+    "Browser recheck after release"
+  ]
+}
