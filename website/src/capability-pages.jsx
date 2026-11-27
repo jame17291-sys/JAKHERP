@@ -1,4 +1,4 @@
-import { ArrowRightIcon, CameraIcon, CheckCircleIcon, ClipboardTextIcon, EyeIcon, FileTextIcon, FileXlsIcon, FirstAidKitIcon, HandshakeIcon, HardHatIcon, ListChecksIcon, LockIcon, PackageIcon, SealCheckIcon, ShieldCheckIcon, SparkleIcon, WarningIcon } from '@phosphor-icons/react';
+import { ArrowRightIcon, CameraIcon, CheckCircleIcon, ClipboardTextIcon, EnvelopeSimpleIcon, EyeIcon, FileTextIcon, FileXlsIcon, FirstAidKitIcon, HandshakeIcon, HardHatIcon, ListChecksIcon, LockIcon, PackageIcon, PaperPlaneTiltIcon, SealCheckIcon, ShieldCheckIcon, SparkleIcon, WarningIcon } from '@phosphor-icons/react';
 import { pageById } from '../scripts/site-routes.mjs';
 import { PlantSection } from './plant-experience.jsx';
 import { fullScreen, screenImage } from './screens.js';
@@ -81,11 +81,6 @@ export const CAPABILITY_PAGES = {
     title: ['Quality, safety and documents on the same project record.', 'الجودة والسلامة والمستندات على سجل المشروع نفسه.'],
     intro: ['Drawings, inspections, permits and site records sit with the project, its WBS and the consultant’s response, so the evidence is there when you certify, close out or answer a question.', 'تبقى المخططات والفحوصات والتصاريح وسجلات الموقع مع المشروع وهيكل تجزئة العمل ورد الاستشاري، فتجد الأدلة حاضرة عند إصدار المستخلص أو الإقفال أو الرد على أي استفسار.'],
     groups: [
-      { icon: FileTextIcon, title: ['Drawings and controlled documents', 'المخططات والمستندات المضبوطة'], body: ['Know which revision is current.', 'اعرف أي إصدار هو الساري.'], points: [
-        ['Controlled documents with their revisions.', 'مستندات مضبوطة مع إصداراتها.'],
-        ['A drawing register showing current, superseded and issued-for-construction sheets, tagged to BOQ items.', 'سجل مخططات يبيّن اللوحات السارية والمستبدلة والصادرة للتنفيذ، مرتبطة ببنود جدول الكميات.'],
-        ['A warning when a superseded revision is used.', 'تنبيه عند استخدام إصدار مستبدل.'],
-      ] },
       { icon: ClipboardTextIcon, title: ['RFIs and submittals', 'طلبات الاستيضاح والمستندات المقدَّمة'], body: ['See whose turn it is.', 'اعرف على من يقع الدور.'], points: [
         ['RFI and submittal registers that show who must act next.', 'سجلات لطلبات الاستيضاح والمستندات المقدَّمة تبيّن من عليه التصرف التالي.'],
         ['The consultant answers and codes them through the portal.', 'يرد الاستشاري عليها ويمنحها رموز الاعتماد عبر البوابة.'],
@@ -118,6 +113,39 @@ export const CAPABILITY_PAGES = {
   },
 };
 
+const DOCUMENT_CONTROL_FEATURES = [
+  [FileTextIcon, ['Revision tracking', 'تتبّع الإصدارات'], [
+    'See which drawings and documents are current, superseded or issued for construction. Link drawings to BOQ items and get a warning when a superseded revision is used.',
+    'اعرف أي المخططات والمستندات سارية أو مستبدلة أو صادرة للتنفيذ. اربط المخططات ببنود جدول الكميات وتلقَّ تنبيهاً عند استخدام إصدار مستبدل.',
+  ]],
+  [EnvelopeSimpleIcon, ['Automatic email capture', 'التقاط البريد الإلكتروني تلقائياً'], [
+    'Automatically capture incoming messages from a configured project mailbox. The correspondence register keeps the original email and its attachments with the project.',
+    'التقط الرسائل الواردة تلقائياً من صندوق البريد المهيّأ للمشروع. يحتفظ سجل المراسلات بالرسالة الأصلية ومرفقاتها ضمن المشروع.',
+  ]],
+  [ListChecksIcon, ['Configurable multi-step approvals', 'اعتمادات متعددة المراحل قابلة للتهيئة'], [
+    'Set the order of review steps and assign the approvers for each step. See who needs to act and review the recorded decisions and comments before issuing documents.',
+    'حدّد ترتيب مراحل المراجعة وعيّن المعتمدين لكل مرحلة. تابع من عليه اتخاذ الإجراء وراجع القرارات والتعليقات المسجّلة قبل إصدار المستندات.',
+  ]],
+  [PaperPlaneTiltIcon, ['Portal transmittals with acknowledgements', 'إرسال المستندات عبر البوابة مع إقرارات الاستلام'], [
+    'Issue specific document revisions to authorised recipients in the JAKH portal. Recipients can download the issued files and acknowledge receipt, which JAKH records against the transmittal.',
+    'أرسل إصدارات محددة من المستندات إلى المستلمين المخوّلين عبر بوابة JAKH. يمكنهم تنزيل الملفات الصادرة والإقرار باستلامها، ويُحفظ الإقرار في سجل الإرسال.',
+  ]],
+];
+
+function DocumentControlSection({ locale }) {
+  return <section className="container plant-section capability-groups" id="document-management" aria-labelledby="document-management-title">
+    <div className="plant-heading">
+      <h2 id="document-management-title">{pick(locale, ['Document Management & Control', 'إدارة المستندات وضبطها'])}</h2>
+      <p>{pick(locale, ['JAKH ERP includes a built-in document management system (DMS) for construction projects. Track drawings, controlled documents and project correspondence from receipt through approval, issue and acknowledgement.', 'يتضمّن JAKH ERP نظاماً مدمجاً لإدارة مستندات مشاريع المقاولات (DMS). تابع المخططات والمستندات المضبوطة ومراسلات المشروع من ورودها إلى اعتمادها وإصدارها وتأكيد استلامها.'])}</p>
+    </div>
+    <div className="plant-grid">{DOCUMENT_CONTROL_FEATURES.map(([Icon, title, body]) => <article key={title[0]}>
+      <Icon size={28} aria-hidden="true"/>
+      <h3>{pick(locale, title)}</h3>
+      <p>{pick(locale, body)}</p>
+    </article>)}</div>
+  </section>;
+}
+
 function Arrow() { return <ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/>; }
 function Figure({ locale, figure, labels }) {
   return <figure className="product-figure capability-figure"><img {...screenImage(figure.name, locale)} loading="eager" decoding="async" alt={pick(locale, figure.alt)}/><figcaption><span>{labels.demoData}</span><a href={fullScreen(figure.name, locale)} target="_blank" rel="noopener noreferrer">{labels.viewFull}</a></figcaption></figure>;
@@ -126,6 +154,7 @@ function Figure({ locale, figure, labels }) {
 export function CapabilityContent({ page, labels }) {
   const locale = page.locale, content = CAPABILITY_PAGES[page.key];
   return <>
+    {page.key === 'quality-documents' && <DocumentControlSection locale={locale}/>}
     {content.figure && <section className="container capability-hero-figure"><Figure locale={locale} figure={content.figure} labels={labels}/></section>}
     {content.steps && <section className="process-section"><div className="container"><ol className="capability-steps">{content.steps.map(([title, body], index) => <li key={title[0]}><span className="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p></li>)}</ol></div></section>}
     {content.groups && <section className="container plant-section capability-groups"><div className="plant-grid">{content.groups.map(({ icon: Icon, title, body, points }) => <article key={title[0]}><Icon size={28} aria-hidden="true"/><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p><ul className="plant-points">{points.map(point => <li key={point[0]}>{pick(locale, point)}</li>)}</ul></article>)}</div></section>}
@@ -210,11 +239,11 @@ const HUB = [
   ['#workflows', ['The five workflows', 'مسارات العمل الخمسة']], ['#designer', ['Forms, reports and follow-up', 'النماذج والتقارير والمتابعة']],
   ['#documentation', ['Built-in documentation', 'الوثائق داخل النظام']], ['#companies', ['Several companies', 'عدة شركات']],
 ];
-const HUB_PAGES = [['ai', ['AI and MCP', 'الذكاء الاصطناعي و MCP']], ['people', ['People & payroll', 'الموظفون والرواتب']], ['roles', ['For every role', 'لكل دور']], ['portals', ['Portals', 'البوابات']], ['plant-equipment', ['Plant & equipment', 'الآليات والمعدات']], ['quality-documents', ['Quality, HSE & documents', 'الجودة والسلامة والمستندات']], ['data-migration', ['Move from Excel', 'الانتقال من Excel']]];
+const HUB_PAGES = [['ai', ['AI and MCP', 'الذكاء الاصطناعي و MCP']], ['people', ['People & payroll', 'الموظفون والرواتب']], ['roles', ['For every role', 'لكل دور']], ['portals', ['Portals', 'البوابات']], ['plant-equipment', ['Plant & equipment', 'الآليات والمعدات']], ['quality-documents', ['Document Management & Control', 'إدارة المستندات وضبطها'], '#document-management'], ['data-migration', ['Move from Excel', 'الانتقال من Excel']]];
 export function PlatformHub({ locale }) {
   return <nav className="container platform-hub" aria-label={pick(locale, ['Platform contents', 'محتويات المنصة'])}>
     <div><p className="eyebrow">{pick(locale, ['ON THIS PAGE', 'في هذه الصفحة'])}</p><ul>{HUB.map(([hash, label]) => <li key={hash}><a href={hash}>{pick(locale, label)}</a></li>)}</ul></div>
-    <div><p className="eyebrow">{pick(locale, ['ON THEIR OWN PAGES', 'في صفحات مستقلة'])}</p><ul>{HUB_PAGES.map(([key, label]) => <li key={key}><a href={url(locale, key)}>{pick(locale, label)}<ArrowRightIcon className="direction-arrow" size={15} aria-hidden="true"/></a></li>)}</ul></div>
+    <div><p className="eyebrow">{pick(locale, ['ON THEIR OWN PAGES', 'في صفحات مستقلة'])}</p><ul>{HUB_PAGES.map(([key, label, hash = '']) => <li key={key}><a href={url(locale, key) + hash}>{pick(locale, label)}<ArrowRightIcon className="direction-arrow" size={15} aria-hidden="true"/></a></li>)}</ul></div>
   </nav>;
 }
 
