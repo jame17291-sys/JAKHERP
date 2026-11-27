@@ -1,4 +1,6 @@
-# 27 November 2026 — Server clean-up prepared (website-owned part), NOT run
+# 27 November 2026 — Server clean-up done (website-owned part): 934 MB → 1.7 GB free
+
+Run by the owner at about 19:50 UTC (systemd unit `jakh-clean-20261127`, success): website release folders R14–R18 archived to the bucket, read back and removed; eight unused website image tags removed; journal vacuum freed 0 B (the 1.1 GB in /var/log is not archived journal files). jakh.net and the demo sign-in answered afterwards. The ERP images (about 10 GB, R47 chain) remain the main use of space and need the R47 release owner's agreement.
 
 VM disk 934 MB free (38 GB, 98%). Owner: "Yes, clean the server". `deploy/cleanup/server_cleanup_20261127.sh` (SHA-256 `ec5104f9…093b45`, run through systemd-run): streams website release folders R14–R18 to `gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261127/`, reads each back and hash-matches before removal (bucket lifecycle about 35 days); removes website image tags R15–R18 that no container uses; trims the journal to 200 MB. Refuses unless the live website is R20; keeps any folder a container, service or timer uses. Not touched: ERP images (about 10 GB in all, mostly R47 work), stopped ERP containers, volumes, ERP release folders (public-r39…r43, maintenance-20261030-r14 named by the reset tool), website R19, the DMS release (R20's rollback) and R20.
 
