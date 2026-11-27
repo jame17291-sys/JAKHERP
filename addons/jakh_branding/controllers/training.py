@@ -22,6 +22,11 @@ GROUPS = (
          'Send the request to the engineer, record the reply, and verify the closed record.',
          'أحل الطلب إلى المهندس، وسجّل الرد، وتحقق من إغلاق الطلب.'),
     )),
+    ('stores', 'Stores and inventory', 'المخازن والمخزون', (
+        ('material-request', 'Create a multi-item site material request', 'إنشاء طلب مواد لعدة بنود', '2:00',
+         'Enter the cost references and stock locations, submit the batch, and verify both linked product requests.',
+         'حدد بنود التكلفة ومواقع المخزون، وأرسل الطلب، وتحقق من الطلب المرتبط بكل صنف.'),
+    )),
     ('equipment', 'Plant and equipment', 'الآليات والمعدات', (
         ('maintenance-create', 'Create and schedule maintenance requests', 'إنشاء طلبات الصيانة وجدولتها', '3:00',
          'Log a fault and schedule preventive service for the same asset.',

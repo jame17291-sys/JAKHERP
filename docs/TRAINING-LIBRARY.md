@@ -16,6 +16,7 @@ jakh-training/
     ar.vtt
     en.vtt
   contract-rfi/
+  material-request/
   maintenance-create/
   maintenance-close/
   site-diary/
