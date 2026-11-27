@@ -1,3 +1,7 @@
+# 27 November 2026 — Cloud Shell tidied: 373 MB → 2.1 GB free
+
+Owner request "help me tidy the cloud shell disk". Ten items from earlier ERP work (21 Nov build folder `jakh-quarterly-q261121a`, two evidence bundles, `jakh-r47-live-copy-261121`, 20 Nov test folders and packages) were streamed to `gs://jakh-erp-backups-312916931539/release-recovery/cloud-shell-20261127/<name>.tgz`, read back and SHA-256-matched before removal (`sudo tar`; one socket in the live-copy folder skipped by tar). `~/.cache` and `~/gopath` removed (rebuildable caches). Kept: `jakh-publish-dcwaWA`, `odoo_20.0.20261012.tar.gz`, `jakh-demo-r19-c95dc714`, `jakherp-r6`, R47 hardware/protection/serving folders and the three R47 final packages, `.gemini`. Cloud Shell's active gcloud configuration had a blank account; fixed with `gcloud config set account` (the owner's account).
+
 # 27 November 2026 — Website R19 LIVE: clearer menu, plain headings, Why JAKH
 
 Website R19 LIVE since 27 November 2026, 06:46 UTC: commit `f8cad7a7`, image `sha256:ef43b8796eb35ffd6b2a30819fbeb6f97d43a9e2d1534e57fb8c1616dcc56902` (parent R18 `4a2c09dd`), main JS `index-CdrJC-2m.js`, CSS `index-CkP2PsRe.css`, vendor `vendor-DQqx05sg.js`. Cutover: 74 pages OK, R18 assets still served, no failures, ERP login 302; VM disk 5.0 GB free at facts. Outside check: Why JAKH block EN/AR, Product/Countries menu headings EN/AR, plain Solutions and Product tour headings, pricing teaser and pages, all pages 200.
