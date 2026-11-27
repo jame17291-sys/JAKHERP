@@ -16,7 +16,7 @@ const downloads = new Set([
   '/downloads/jakh-valuation-checklist-en.html', '/downloads/jakh-valuation-checklist-ar.html',
 ]);
 
-test('all 74 actual built page bodies are substantive with one H1 and matching hydration', async () => {
+test('all 72 actual built page bodies are substantive with one H1 and matching hydration', async () => {
   const bodies = new Set();
   for (const route of ROUTES) {
     const html = await readFile(join(dist, pageFile(route)), 'utf8');
@@ -38,7 +38,7 @@ test('all 74 actual built page bodies are substantive with one H1 and matching h
     for (const href of Object.values(SIGN_IN_HREFS)) assert.ok(html.includes(href), `${route.path} links ${href}`);
     assert.ok(!html.includes('/web/login?login_version='), 'the old ERP sign-in link is gone');
   }
-  assert.equal(bodies.size, 74, 'No repeated homepage presented as a separate page');
+  assert.equal(bodies.size, 72, 'No repeated homepage presented as a separate page');
 });
 
 test('actual page anchors and images resolve to canonical pages, native login, section IDs or real assets', async () => {

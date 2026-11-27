@@ -1,3 +1,10 @@
+## Demo releases must not fill the server — 28 November 2026
+
+Before preparing or running any demo (ERP) release, read `handover/demo-retention-2026-11-28/README.md`.
+Keep only the newest two golden copies and `/var/lib/jakh-<release>` folders (archive-first), fix the
+name-sorted `prune()` in `deploy/release/demo_reset.py`, confirm which golden the 02:00 reset restores, refuse
+to release below 5 GB free, and send website changes through Git and the website release tooling.
+
 ## Current cross-device handover — 13 November 2026
 
 Read `START-HERE.md` first, then the instructions below. It is the current navigation

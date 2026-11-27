@@ -35,7 +35,7 @@ const PILLARS = [
   [TruckIcon,'workflow.procurement-site-operations',['Run site, stores and plant','أدر الموقع والمخازن والآليات'],['Requisitions, deliveries released by quality, materials traced to the BOQ, and plant booked to the job.','طلبات الشراء والتوريدات المُفرج عنها من الجودة، والمواد المرتبطة بجدول الكميات، والآليات المحجوزة للمشروع.']],
   [CheckCircleIcon,'workflow.commercial-certificates-variations',['Get certified and paid','احصل على الاعتماد والدفع'],['Measurement, certificates, variations and retention, with the consultant answering in their own portal.','القياس والمستخلصات والتغييرات والمحتجزات، مع رد الاستشاري عبر بوابته الخاصة.']],
 ];
-const ALSO = [['platform',['Multi-company','تعدد الشركات'],'#companies'],['plant-equipment',['Plant & fleet','الآليات والأسطول']],['quality-documents',['Quality & documents','الجودة والمستندات']],['portals',['Portals','البوابات']],['data-migration',['Move from Excel','الانتقال من Excel']],['solutions',['All workflows','جميع مسارات العمل']]];
+const ALSO = [['platform',['Multi-company','تعدد الشركات'],'#companies'],['plant-equipment',['Plant & fleet','الآليات والأسطول']],['quality-documents',['Document Management & Control','إدارة المستندات وضبطها'],'#document-management'],['portals',['Portals','البوابات']],['data-migration',['Move from Excel','الانتقال من Excel']],['solutions',['All workflows','جميع مسارات العمل']]];
 
 function HomePillars({locale}) {
   const i=locale==='ar'?1:0;
@@ -84,7 +84,7 @@ const capabilities = [
   [TruckIcon,'workflow.procurement-site-operations','Procurement & site','المشتريات والموقع','Requisitions, receipts with quality release, issues, returns and lot or serial installation, traced to the BOQ.','طلبات الشراء والاستلام مع الإفراج من الجودة والصرف والمرتجعات والتركيب برقم الدفعة أو الرقم التسلسلي، مع ربطها بجدول الكميات.'],
   [WrenchIcon,'plant-equipment','Plant, equipment & fleet','الآليات والمعدات والأسطول','Bookings to the WBS, servicing by hour meter, repair parts, vehicles, hired-in plant and fixed-asset depreciation.','الحجز على هيكل تجزئة العمل والصيانة حسب عداد الساعات وقطع الإصلاح والمركبات والآليات المستأجرة واستهلاك الأصول الثابتة.'],
   [CheckCircleIcon,'workflow.commercial-certificates-variations','Certificates & variations','المستخلصات والتغييرات','Measurement, certificates, variations, claims, retention, advance recovery and subcontract payments.','القياس والمستخلصات والتغييرات والمطالبات والمحتجزات واسترداد الدفعات المقدمة ودفعات مقاولي الباطن.'],
-  [SealCheckIcon,'quality-documents','Quality, HSE & documents','الجودة والسلامة والمستندات','Drawings, RFIs, submittals, inspections, NCRs, permits, site diaries and snags on the project record.','المخططات وطلبات الاستيضاح والمستندات المقدَّمة والفحوصات وتقارير عدم المطابقة والتصاريح ويوميات الموقع والملاحظات على سجل المشروع.'],
+  [SealCheckIcon,'quality-documents','Document Management, Quality & HSE','إدارة المستندات والجودة والسلامة','A built-in DMS for revisions, email capture, approvals and portal transmittals. Keep RFIs, submittals, inspections and safety records on the same project.','نظام مدمج لإدارة الإصدارات والتقاط البريد والاعتمادات وإرسال المستندات عبر البوابة. احتفظ بطلبات الاستيضاح والمستندات المقدَّمة والفحوصات وسجلات السلامة ضمن المشروع نفسه.'],
   [HandshakeIcon,'portals','Portals','البوابات','The consultant, suppliers, subcontractors and clients respond in their own portal, limited to what you grant.','يرد الاستشاري والموردون ومقاولو الباطن والعملاء عبر بوابات خاصة بهم، ضمن ما تمنحه لهم فقط.'],
   [FileXlsIcon,'data-migration','Move from Excel','الانتقال من Excel','Bilingual workbooks, row checks, review and all-or-nothing import, with permissions and history.','مصنفات ثنائية اللغة وفحص للصفوف ومراجعة واستيراد كامل أو لا شيء، مع الصلاحيات والسجل.'],
 ];
@@ -101,12 +101,12 @@ export function FormInvitation({locale,home=false}) {
 // use plain words; R15: compact strip, owner wording). Numbers: selectable designation presets; report
 // catalogue entries opened live in the R30 audit; the four portal parties; Data Centre import; AI
 // connections (MCP, read-only as the signed-in person) and AI review (checks-only, R38).
+// Owner, 27 November 2026: four equal tiles, each led by a fact a buyer can check.
 const FACTS = [
-  ['roles', `${DESIGNATION_PRESET_COUNT}`, ['pre-made user access rights', 'مجموعة صلاحيات جاهزة للمستخدمين']],
+  ['roles', `${DESIGNATION_PRESET_COUNT}`, ['job roles ready to use, each with the right access', 'دوراً وظيفياً جاهزاً، لكلٍّ منها صلاحياته']],
   ['workflow.cost-control-finance-reporting', '80+', ['ready-made reports', 'تقريراً جاهزاً']],
-  ['portals', ['Portals', 'بوابات'], ['for the consultant, suppliers, subcontractors and clients', 'للاستشاري والموردين ومقاولي الباطن والعملاء']],
-  ['data-migration', ['Easy migration', 'انتقال سهل'], ['import, checked row by row', 'استيراد مع فحص كل صف']],
-  ['ai', 'AI + MCP', ['Ask your AI assistant about your projects. AI review flags issues on every screen.', 'اسأل مساعد الذكاء الاصطناعي عن مشاريعك، وتنبّهك المراجعة إلى المشكلات في كل شاشة.'], 'wide'],
+  ['portals', '4', ['portals: consultant, suppliers, subcontractors and clients', 'بوابات: للاستشاري والموردين ومقاولي الباطن والعملاء']],
+  ['platform', '2', ['languages on every screen, Arabic and English', 'لغتان على كل شاشة: العربية والإنجليزية']],
 ];
 
 // Owner, 27 November 2026: "has a good pitch". Four honest reasons in one place; no customers or results claimed.
@@ -114,6 +114,7 @@ const WHY = [
   ['Built for contractors', 'مصمم للمقاولين', 'BOQs, certificates, variations, retention and the final account are the core of JAKH, not add-ons to a general ERP.', 'جداول الكميات والمستخلصات والتغييرات والمحتجزات والحساب الختامي هي جوهر JAKH، لا إضافات على نظام ERP عام.'],
   ['Arabic and English, fully', 'بالعربية والإنجليزية بالكامل', 'Every screen, document and report in both languages, with proper right-to-left layout.', 'كل شاشة ومستند وتقرير باللغتين، مع تخطيط صحيح من اليمين إلى اليسار.'],
   ['Everyone on the same records', 'الجميع على السجلات نفسها', 'Your consultant, suppliers, subcontractors and clients work in their own portals, on the same records as your team.', 'يعمل الاستشاري والموردون ومقاولو الباطن والعملاء في بواباتهم، على السجلات نفسها التي يعمل عليها فريقك.'],
+  ['AI within your permissions', 'ذكاء اصطناعي ضمن صلاحياتك', 'Ask your AI assistant about your projects. It sees only what each person is allowed to see, and every question is recorded.', 'اسأل مساعد الذكاء الاصطناعي عن مشاريعك. لا يرى إلا ما يحق لكل شخص رؤيته، ويُسجَّل كل سؤال.'],
   ['One price, every app', 'سعر واحد، كل التطبيقات', 'No modules to buy. Payroll, plant, quality, portals and the AI review are in every pack.', 'لا وحدات إضافية للشراء. الرواتب والآليات والجودة والبوابات ومراجعة الذكاء الاصطناعي مشمولة في كل باقة.'],
 ];
 

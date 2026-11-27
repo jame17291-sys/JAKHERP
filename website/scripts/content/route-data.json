@@ -685,8 +685,8 @@
     "locale": "en",
     "kind": "quality",
     "key": "quality-documents",
-    "title": "Construction Quality, HSE & Document Control",
-    "description": "Keep drawings, controlled documents, RFIs, submittals, inspections, NCRs, permits to work, site diaries and snags on the same project record in JAKH."
+    "title": "Construction Document Management & Control, Quality and HSE",
+    "description": "JAKH ERP includes a built-in construction DMS for revision tracking, automatic email capture, multi-step approvals and portal transmittals with acknowledgements."
   },
   {
     "id": "ar.quality-documents",
@@ -694,25 +694,7 @@
     "locale": "ar",
     "kind": "quality",
     "key": "quality-documents",
-    "title": "الجودة والسلامة وضبط المستندات في المقاولات",
-    "description": "احتفظ بالمخططات والمستندات المضبوطة وطلبات الاستيضاح والمستندات المقدَّمة والفحوصات وتقارير عدم المطابقة وتصاريح العمل ويوميات الموقع وقوائم الملاحظات على سجل المشروع نفسه في JAKH."
-  },
-  {
-    "id": "en.whats-new",
-    "path": "/en/whats-new/",
-    "locale": "en",
-    "kind": "changelog",
-    "key": "whats-new",
-    "title": "What's New in JAKH ERP: Release Notes",
-    "description": "Dated notes on what changed in JAKH ERP on the demo, newest first: AI review checks, portals, material tracking, plant, reports and Excel."
-  },
-  {
-    "id": "ar.whats-new",
-    "path": "/ar/whats-new/",
-    "locale": "ar",
-    "kind": "changelog",
-    "key": "whats-new",
-    "title": "الجديد في JAKH ERP: ملاحظات الإصدارات",
-    "description": "ملاحظات مؤرخة عما تغيّر في JAKH ERP على العرض التجريبي، الأحدث أولاً: فحوص المراجعة بالذكاء الاصطناعي والبوابات وتتبع المواد والآليات والتقارير وExcel."
+    "title": "إدارة المستندات وضبطها والجودة والسلامة في المقاولات",
+    "description": "يوفّر JAKH ERP نظاماً مدمجاً لإدارة المستندات، مع تتبّع الإصدارات والتقاط البريد تلقائياً والاعتمادات متعددة المراحل والإرسال عبر البوابة مع إقرارات الاستلام."
   }
 ]
