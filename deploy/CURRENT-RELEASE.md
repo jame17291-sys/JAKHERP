@@ -1,3 +1,7 @@
+# 27 November 2026 — ERP image clean-up prepared, NOT run
+
+Owner: "Yes, prepare it". `deploy/cleanup/server_cleanup_erp_20261127.sh` (SHA-256 `e7a78b3cf31b6617e235d89db0f8750290724be54e65aa6ae2286e0539b74281`): removes 22 STOPPED superseded ERP containers (R47 attempts of 23–26 Nov, failed R47 first-install attempts, R40–R42 demos), each only if still stopped and on the image observed on 27 Nov and not named by a service or timer, then the images no remaining container uses. Refuses unless the live demo is `jakh-demo-r47-document-control-live` on image `e91d4725ef6a`. Keeps the live demo, its rollbacks onboarding (`285686f952ef`) and project-company (`7082bb4d5702`), the stopped R43 demo and image, the fresh-* test runs, PDF/CRM/access-presets services, all volumes and all release folders. Images are not archived (rebuildable from Git).
+
 # 27 November 2026 — Server clean-up done (website-owned part): 934 MB → 1.7 GB free
 
 Run by the owner at about 19:50 UTC (systemd unit `jakh-clean-20261127`, success): website release folders R14–R18 archived to the bucket, read back and removed; eight unused website image tags removed; journal vacuum freed 0 B (the 1.1 GB in /var/log is not archived journal files). jakh.net and the demo sign-in answered afterwards. The ERP images (about 10 GB, R47 chain) remain the main use of space and need the R47 release owner's agreement.
