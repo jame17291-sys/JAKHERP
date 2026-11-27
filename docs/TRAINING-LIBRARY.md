@@ -10,6 +10,9 @@ Training media belongs in the ERP application's private data directory under `ja
 
 ```text
 jakh-training/
+  tender-course-intake/
+  tender-course-estimate/
+  tender-course-approval/
   project-task/
     video.mp4
     poster.jpg

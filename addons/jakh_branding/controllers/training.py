@@ -12,6 +12,17 @@ MEDIA_TYPES = {
 
 # Files live in the deployment's private data directory, outside the web asset tree.
 GROUPS = (
+    ('tender-course', 'Arabic course · Tender to Handover', 'الدورة العربية · من المناقصة إلى التسليم', (
+        ('tender-course-intake', 'Register a tender and decide to bid', 'تسجيل دعوة المناقصة واتخاذ قرار التقدم', '2:32',
+         'Enter the client, deadline and estimator, record the decision, and reopen the tender to verify its status.',
+         'سجّل العميل والموعد ومهندس التكاليف، ثم وثّق القرار وتحقق منه بعد إعادة فتح المناقصة.'),
+        ('tender-course-estimate', 'Build and submit the linked BOQ estimate', 'إعداد دراسة جدول الكميات وإرسالها للمراجعة', '2:29',
+         'Price the window line, verify the cost and selling amount, and send the study for review.',
+         'سعّر بند النافذة، وراجع التكلفة ومبلغ البيع، ثم أرسل الدراسة للمراجعة.'),
+        ('tender-course-approval', 'Review and lock the estimate', 'مراجعة دراسة المناقصة واعتماد نسخة مقفلة', '1:50',
+         'Review the BOQ and verify the locked approved version.',
+         'راجع جدول الكميات وتحقق من النسخة المعتمدة المقفلة.'),
+    )),
     ('projects', 'Projects', 'المشاريع', (
         ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',
          'Assign the follow-up, check the drawing reference, and verify completion.',
