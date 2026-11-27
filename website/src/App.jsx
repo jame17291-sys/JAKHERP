@@ -9,11 +9,11 @@ import { PlatformModules } from './platform-modules.jsx';
 import { AiPage } from './ai-experience.jsx';
 import { OutcomeExample, ProductTour, RegionalContent, PracticalImplementation, LegalContent, EnquiryExperience, ResourceSignup } from './buyer-experience.jsx';
 import { safeArticleLink } from './enquiry-client.mjs';
-import { AboutContent, PriceRange, PricingContent, SubscriptionSummary } from './commercial-experience.jsx';
+import { AboutContent, PriceRange, PricingContent } from './commercial-experience.jsx';
 import { RolesContent } from './roles-experience.jsx';
 import { RebuiltHome, ProductPreview, Ecosystem, FormInvitation, KnowledgeSection } from './erp-experience.jsx';
 import { fullScreen, screenImage } from './screens.js';
-import { AiSection, CompaniesSection, PeopleSection, PlatformHub, CAPABILITY_PAGES, CapabilityContent, ChangelogContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
+import { AiSection, CompaniesSection, PeopleSection, PlatformHub, CAPABILITY_PAGES, CapabilityContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
 
 const workflowIds = ['tendering-estimating', 'projects-contracts', 'procurement-site-operations', 'commercial-certificates-variations', 'cost-control-finance-reporting'];
 const workflowIcons = [ClipboardTextIcon, FileTextIcon, ShoppingCartIcon, ClipboardTextIcon, ChartBarIcon];
@@ -45,7 +45,7 @@ function Header({ page, t }) {
     ['solutions', t.solutions, workflowIds.map(id => [`workflow.${id}`, workflowDetails[id][locale].short])],
     ['pricing', t.pricing, []],
     ['implementation', t.implementation, [['implementation', t.implementation], ['data-migration', locale === 'ar' ? 'الانتقال من Excel' : 'Move from Excel'], ['demo', t.demo], ['contact', t.contact]]],
-    ['resources', t.resources, [['resources', t.allResources], ['whats-new', locale === 'ar' ? 'الجديد في JAKH' : 'What’s new'], ['article.tender-to-project-handover', pageById(`${locale}.article.tender-to-project-handover`).title], ['article.construction-budget-commitment-actual-forecast', pageById(`${locale}.article.construction-budget-commitment-actual-forecast`).title]]],
+    ['resources', t.resources, [['resources', t.allResources], ['article.tender-to-project-handover', pageById(`${locale}.article.tender-to-project-handover`).title], ['article.construction-budget-commitment-actual-forecast', pageById(`${locale}.article.construction-budget-commitment-actual-forecast`).title]]],
   ];
   return <header className="site-header" ref={header} onKeyDown={event => { if (event.key === 'Escape' && !open && mobile) { setMobile(false);header.current?.querySelector('.mobile-toggle')?.focus(); } }}><Brand locale={locale}/>
     <nav id="primary-navigation" className={`primary-nav${mobile ? ' is-open' : ''}`} aria-label={locale === 'ar' ? 'التصفح الرئيسي' : 'Main navigation'}>
@@ -80,7 +80,7 @@ function Cta({ locale, workflow, pageKey }) {
   const t = copy[locale];
   const message = (workflow ? workflowCallsToAction[workflow] : pageCallsToAction[pageKey])?.[locale];
   const href = workflow ? demoHref(locale, workflow) : message ? pathFor(locale, message.target) + (message.query || '') : demoHref(locale);
-  return <><SubscriptionSummary locale={locale}/><section className="cta-band"><div className="container cta-inner"><div><p className="eyebrow">{message?.label || t.ctaLabel}</p><h2>{message?.title || t.ctaTitle}</h2><p>{message?.body || t.ctaText}</p></div><ButtonLink href={href} light>{message?.action || t.demo}</ButtonLink></div></section></>;
+  return <><section className="cta-band"><div className="container cta-inner"><div><p className="eyebrow">{message?.label || t.ctaLabel}</p><h2>{message?.title || t.ctaTitle}</h2><p>{message?.body || t.ctaText}</p></div><ButtonLink href={href} light>{message?.action || t.demo}</ButtonLink></div></section></>;
 }
 
 function Home({page,t}) {
@@ -121,7 +121,7 @@ function PlatformPage({ page, t }) {
     <KnowledgeSection locale={locale}/>
     <CompaniesSection locale={locale}/>
     <AiSection locale={locale}/>
-    <section className="container language-section"><GlobeIcon size={38}/><div><h2>{t.languagesTitle}</h2><p>{t.languagesText}</p><TextLink href={alternateFor(page).path}>{locale === 'ar' ? 'Explore this page in English' : 'استكشف هذه الصفحة بالعربية'}</TextLink></div></section>
+    <section className="container language-section"><GlobeIcon size={38}/><div><h2>{t.languagesTitle}</h2><p>{t.languagesText}</p><TextLink href={alternateFor(page).path}>{locale === 'ar' ? 'اقرأ هذه الصفحة بالإنجليزية · English' : 'Read this page in Arabic · العربية'}</TextLink></div></section>
     <Cta locale={locale} pageKey="platform"/>
   </>;
 }
@@ -154,7 +154,7 @@ function EnquiryPage({page,t}) {
 
 function Footer({ page, t }) {
  const locale=page.locale;
- const extra = locale==='ar' ? {about:'عن JAKH',roles:'لكل دور',pricing:'الأسعار',tour:'جولة المنتج',gcc:'متطلبات الإمارات',privacy:'الخصوصية',terms:'شروط الموقع',portals:'البوابات','plant-equipment':'الآليات والمعدات','quality-documents':'الجودة والمستندات','data-migration':'الانتقال من Excel','whats-new':'الجديد في JAKH'} : {about:'About JAKH',roles:'For every role',pricing:'Pricing',tour:'Product tour',gcc:'UAE requirements',privacy:'Privacy',terms:'Website terms',portals:'Portals','plant-equipment':'Plant & equipment','quality-documents':'Quality & documents','data-migration':'Move from Excel','whats-new':'What’s new'};
+ const extra = locale==='ar' ? {about:'عن JAKH',roles:'لكل دور',pricing:'الأسعار',tour:'جولة المنتج',gcc:'متطلبات الإمارات',privacy:'الخصوصية',terms:'شروط الموقع',portals:'البوابات','plant-equipment':'الآليات والمعدات','quality-documents':'الجودة والمستندات','data-migration':'الانتقال من Excel'} : {about:'About JAKH',roles:'For every role',pricing:'Pricing',tour:'Product tour',gcc:'UAE requirements',privacy:'Privacy',terms:'Website terms',portals:'Portals','plant-equipment':'Plant & equipment','quality-documents':'Quality & documents','data-migration':'Move from Excel'};
  return <footer className="site-footer container"><div className="footer-top"><Brand locale={locale}/><p>{locale==='ar'?'نظام ERP واحد للمقاولين في الإمارات والسعودية، من جدول الكميات إلى الحساب الختامي.':'One ERP for contractors in the UAE and Saudi Arabia, from BOQ to final account.'}</p><a className="footer-language" href={alternateFor(page).path}><GlobeIcon size={16}/>{locale==='ar'?'English':'العربية'}</a></div><p className="footer-offer"><a href={pathFor(locale,'pricing')}><PriceRange locale={locale}/> · {locale==='ar'?'جميع التطبيقات مشمولة':'All apps included'}</a></p><nav aria-label={locale==='ar'?'روابط التذييل':'Footer navigation'}>{['about','privacy','terms'].map(key=><a href={pathFor(locale,key)} key={key}>{extra[key]||t[key]}</a>)}</nav><div className="footer-bottom"><p>© 2026 JAKH. {locale==='ar'?'جميع الحقوق محفوظة.':'All rights reserved.'}</p><p>{locale==='ar'?'الرد على الاستفسارات خلال يوم واحد.':'Enquiries answered within one day.'}</p><span className="footer-sign-in"><a href={SIGN_IN_HREFS.ops}>{locale==='ar'?'تسجيل دخول OPS':'OPS sign in'}</a><a href={SIGN_IN_HREFS.demo}>{locale==='ar'?'تسجيل دخول DEMO':'DEMO sign in'}</a></span></div></footer>;
 }
 
@@ -174,7 +174,6 @@ export function App({ initialPage }) {
     case 'portals': case 'data-migration': case 'quality': { const c = CAPABILITY_PAGES[page.key], ar = page.locale === 'ar';
       content = <><PageIntro page={page} t={t} label={c.label[ar ? 1 : 0]} title={c.title[ar ? 1 : 0]} intro={c.intro[ar ? 1 : 0]}><ButtonLink href={demoHref(page.locale, c.demo)}>{t.demo}</ButtonLink></PageIntro><CapabilityContent page={page} labels={t}/><Cta locale={page.locale} pageKey={page.key}/></>;break; }
     case 'plant': content = <><PageIntro page={page} t={t} label={page.locale === 'ar' ? 'الآليات والمعدات والأسطول' : 'PLANT, EQUIPMENT AND FLEET'} title={page.locale === 'ar' ? 'الآليات والمعدات والمركبات في النظام نفسه مع مشاريعك.' : 'Plant, equipment and vehicles in the same system as your projects.'} intro={page.description}><ButtonLink href={demoHref(page.locale, 'procurement-site-operations')}>{t.demo}</ButtonLink></PageIntro><PlantPage page={page} labels={t}/><Cta locale={page.locale} pageKey="plant-equipment"/></>;break;
-    case 'changelog': content = <><PageIntro page={page} t={t} label={page.locale === 'ar' ? 'الجديد' : 'WHAT’S NEW'} title={page.locale === 'ar' ? 'ما الذي تغيّر في JAKH، إصداراً بعد إصدار.' : 'What changed in JAKH, release by release.'} intro={page.description}/><ChangelogContent locale={page.locale}/><Cta locale={page.locale} pageKey="whats-new"/></>;break;
     case 'home': content = <Home page={page} t={t}/>;break;
     case 'workflow': content = <WorkflowPage page={page} t={t}/>;break;
     case 'platform': content = <PlatformPage page={page} t={t}/>;break;
@@ -190,7 +189,7 @@ export function App({ initialPage }) {
 
 // A page whose closing band already goes to the demo form does not repeat it with the form
 // invitation (R15 page review): workflow pages always close with a demo; other pages by their CTA.
-const CLOSING_CTA_KEY = { tour: 'tour', roles: 'roles', plant: 'plant-equipment', changelog: 'whats-new', 'workflow-hub': 'solutions' };
+const CLOSING_CTA_KEY = { tour: 'tour', roles: 'roles', plant: 'plant-equipment', 'workflow-hub': 'solutions' };
 function closesWithDemo(page) {
   if (page.kind === 'workflow') return true;
   const key = CLOSING_CTA_KEY[page.kind] || (['portals', 'data-migration', 'quality'].includes(page.kind) ? page.key : undefined);

@@ -89,7 +89,7 @@ test('product evidence is present in the built site',async()=>{
     assert.equal((platform.match(/class="platform-module"/g)||[]).length,5);
     assert.equal((platform.match(/class="platform-module" hidden=""/g)||[]).length,0);
     assert.equal((platform.match(/class="platform-module"[^>]* hidden=""/g)||[]).length,4);
-    for(const key of ['home','platform','people','roles','whats-new','plant-equipment','gcc']){
+    for(const key of ['home','platform','people','roles','plant-equipment','gcc']){
       const page=await built(ROUTES.find(r=>r.id===`${locale}.${key}`));
       assert.ok(!/release-badge|Next release|next release|الإصدار القادم|not on the demo yet|not included yet/.test(page),`${locale}.${key}`);
     }

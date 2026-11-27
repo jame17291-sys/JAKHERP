@@ -22,9 +22,6 @@ export function PriceRange({ locale }) {
   return <span>{word(locale, `From $${SOFTWARE_PRICE_USD} down to $${LOWEST_PACK_RATE_USD} per user per month`, `من ${money(locale, SOFTWARE_PRICE_USD)} إلى ${money(locale, LOWEST_PACK_RATE_USD)} دولارات للمستخدم شهرياً`)}</span>;
 }
 
-export function SubscriptionSummary({ locale }) {
-  return <section className="subscription-summary container" aria-label={word(locale, 'Software subscription and hosting', 'اشتراك البرنامج والاستضافة')}><div><p className="eyebrow">{word(locale, 'ALL APPS INCLUDED', 'جميع التطبيقات مشمولة')}</p><h2>{word(locale, `Every app, from $${SOFTWARE_PRICE_USD} down to $${LOWEST_PACK_RATE_USD} per user a month.`, `كل التطبيقات، من ${money(locale, SOFTWARE_PRICE_USD)} إلى ${money(locale, LOWEST_PACK_RATE_USD)} ${arDollarWord(LOWEST_PACK_RATE_USD)} للمستخدم شهرياً.`)}</h2><p>{word(locale, 'The bigger your team, the less each user costs. Google Cloud hosting is separate and paid directly to Google.', 'كلما كبر فريقك، قلّت تكلفة كل مستخدم. استضافة Google Cloud منفصلة وتُدفع مباشرة إلى Google.')}</p></div><a className="text-link" href={url(locale, 'pricing')}>{word(locale, 'See pricing and hosting', 'اطّلع على الأسعار والاستضافة')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></section>;
-}
 
 // One price line for the demo and contact pages, built from commercial-offer.mjs (western digits).
 export function PriceLine({ locale }) {
@@ -109,11 +106,11 @@ export function AboutContent({ locale }) {
   const today = locale === 'ar' ? [
     ['المنتج متاح الآن.', 'يمكنك استكشاف شاشات فعلية وجولة المنتج وتقارير نموذجية ببيانات شركة تجريبية خيالية.'],
     ['نختار أوائل فرق المقاولات.', 'تعمل الفرق الأولى مباشرة مع من يبنون JAKH، وتؤثر ملاحظاتها في الإصدارات القادمة.'],
-    ['مصمم للمقاولين في الإمارات.', 'العربية والإنجليزية، مع شاشات من اليمين إلى اليسار، في أنحاء المنتج. نرحب بالفرق في بقية دول الخليج، وتُراجع متطلبات كل دولة لكل مشروع. لا يتولى JAKH معالجة الرواتب.']
+    ['مصمم للمقاولين في الإمارات والسعودية.', 'العربية والإنجليزية، مع شاشات من اليمين إلى اليسار، في أنحاء المنتج، من جدول الكميات إلى الرواتب. نرحب بالفرق في بقية دول الخليج، وتُراجع متطلبات كل دولة لكل مشروع.']
   ] : [
     ['The product is live.', 'Explore actual screens, the product tour and sample reports built on a fictional demo company.'],
     ['We are choosing our first contracting teams.', 'Early teams work directly with the people who build JAKH, and their feedback shapes the next releases.'],
-    ['Built for UAE contractors.', 'English and Arabic, with right-to-left screens, across the product. Teams elsewhere in the GCC are welcome; each country’s requirements are reviewed per project. JAKH does not run payroll.']
+    ['Built for contractors in the UAE and Saudi Arabia.', 'English and Arabic, with right-to-left screens, across the product, from the BOQ to payroll. Teams elsewhere in the GCC are welcome; each country’s requirements are reviewed per project.']
   ];
   const promises = locale === 'ar' ? [
     [true, 'نعرض شاشات فعلية', 'كل لقطة على هذا الموقع من JAKH نفسه، ببيانات تجريبية موضّحة.'],

@@ -696,23 +696,5 @@
     "key": "quality-documents",
     "title": "إدارة المستندات وضبطها والجودة والسلامة في المقاولات",
     "description": "يوفّر JAKH ERP نظاماً مدمجاً لإدارة المستندات، مع تتبّع الإصدارات والتقاط البريد تلقائياً والاعتمادات متعددة المراحل والإرسال عبر البوابة مع إقرارات الاستلام."
-  },
-  {
-    "id": "en.whats-new",
-    "path": "/en/whats-new/",
-    "locale": "en",
-    "kind": "changelog",
-    "key": "whats-new",
-    "title": "What's New in JAKH ERP: Release Notes",
-    "description": "Dated notes on what changed in JAKH ERP on the demo, newest first: AI review checks, portals, material tracking, plant, reports and Excel."
-  },
-  {
-    "id": "ar.whats-new",
-    "path": "/ar/whats-new/",
-    "locale": "ar",
-    "kind": "changelog",
-    "key": "whats-new",
-    "title": "الجديد في JAKH ERP: ملاحظات الإصدارات",
-    "description": "ملاحظات مؤرخة عما تغيّر في JAKH ERP على العرض التجريبي، الأحدث أولاً: فحوص المراجعة بالذكاء الاصطناعي والبوابات وتتبع المواد والآليات والتقارير وExcel."
   }
 ]

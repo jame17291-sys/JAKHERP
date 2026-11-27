@@ -285,22 +285,6 @@ export const pageCallsToAction = {
       "target": "demo",
       "query": "?workflow=procurement-site-operations"
     }
-  },
-  "whats-new": {
-    "en": {
-      "label": "SEE THE LATEST VERSION",
-      "title": "Every demo runs on the latest release.",
-      "body": "Request a 30-minute demo and see the newest features in the sample company.",
-      "action": "Request a demo",
-      "target": "demo"
-    },
-    "ar": {
-      "label": "شاهد أحدث إصدار",
-      "title": "كل عرض يعمل على أحدث إصدار.",
-      "body": "اطلب عرضاً توضيحياً لمدة 30 دقيقة وشاهد أحدث الميزات في الشركة التجريبية.",
-      "action": "اطلب عرضاً توضيحياً",
-      "target": "demo"
-    }
   }
 };
 

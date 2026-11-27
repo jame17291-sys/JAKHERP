@@ -173,28 +173,6 @@ export function PlantPage({ page, labels }) {
   </>;
 }
 
-// Owner-confirmed live releases only (deploy/CURRENT-RELEASE.md and START-HERE.md). Never list a
-// prepared, rehearsed or pending release here. Dates are UAE dates of the owner's confirmation.
-export const RELEASE_NOTES = [
-  ['2026-11-15', ['AI review on every screen, checks only', 'مراجعة بالذكاء الاصطناعي في كل شاشة، فحوص فقط'], [
-    ['A review button on every screen runs JAKH’s fixed checks on what you can see and lists what needs attention. No AI model is called and nothing leaves the system.', 'زر مراجعة في كل شاشة يشغّل فحوص JAKH الثابتة على ما تراه ويعرض ما يحتاج إلى انتباه، دون استدعاء أي نموذج ذكاء اصطناعي ودون أن يخرج شيء من النظام.'],
-    ['Read-only, and off until a company administrator switches it on in Settings.', 'للقراءة فقط، ومتوقفة حتى يشغّلها مسؤول الشركة من الإعدادات.'],
-  ]],
-  ['2026-11-15', ['New icons and a top bar for smaller screens', 'أيقونات جديدة وشريط علوي يناسب الشاشات الأصغر'], [['Every app has a JAKH icon in the Apps list, module pages, activity menu and notifications. Navigation and menu search results show module icons, and the top bar fits smaller screens.', 'لكل تطبيق رمز JAKH في قائمة التطبيقات وصفحات الوحدات وقائمة الأنشطة والإشعارات. وتظهر رموز الوحدات في التنقل ونتائج البحث في القوائم، ويناسب الشريط العلوي الشاشات الأصغر.']]],
-  ['2026-11-14', ['A fuller demo company', 'شركة تجريبية أكثر اكتمالاً'], [['The demo company gained connected examples for material plans, portals, finance and reviews, and its plant, mobilisation, fixed-asset, overhead, landed-cost and expense reports now show sample data. A new customer installation still starts empty.', 'أضيفت إلى الشركة التجريبية أمثلة مترابطة لخطط المواد والبوابات والمالية والمراجعات، وأصبحت تقارير الآليات والتجهيز والأصول الثابتة والمصاريف العامة وتكاليف الاستيراد والمصروفات فيها تعرض بيانات نموذجية. ويظل نظام العميل الجديد يبدأ فارغاً.']]],
-  ['2026-11-14', ['Timesheet analysis by WBS', 'تحليل سجلات الوقت حسب هيكل تجزئة العمل'], [['Timesheet analysis can be grouped by WBS item.', 'يمكن تجميع تحليل سجلات الوقت حسب بند هيكل تجزئة العمل.']]],
-  ['2026-11-13', ['Portals, material lifecycle and the Data Centre', 'البوابات ودورة حياة المواد ومركز البيانات'], [
-    ['Supplier and consultant portals: quotations, availability, draft bills, RFIs, submittals and inspections.', 'بوابتا الموردين والاستشاري: عروض الأسعار والتوفر ومسودات الفواتير وطلبات الاستيضاح والمستندات المقدَّمة والفحوصات.'],
-    ['Material lifecycle: approved quantity plans by location, quality release, lot or serial installation and inspection history.', 'دورة حياة المواد: خطط كميات معتمدة حسب الموقع، والإفراج من الجودة، والتركيب برقم الدفعة أو الرقم التسلسلي، وسجل الفحص.'],
-    ['Implementation & Data Centre: workbooks, row checks, review and all-or-nothing import.', 'مركز التهيئة والبيانات: مصنفات وفحص للصفوف ومراجعة واستيراد كامل أو لا شيء.'],
-  ]],
-  ['2026-11-11', ['Clearer forms and tables', 'نماذج وجداول أوضح'], [['Forms use the full width with readable labels and exact amounts, and large tables scroll instead of cutting values short, in English and Arabic.', 'تستخدم النماذج العرض الكامل مع تسميات مقروءة ومبالغ دقيقة، وتُمرَّر الجداول الكبيرة بدلاً من اقتطاع القيم، بالعربية والإنجليزية.']]],
-  ['2026-10-30', ['Plant servicing and fixed assets', 'صيانة الآليات والأصول الثابتة'], [['Hour-meter servicing, repair parts from stores, a fixed asset register with depreciation, and plant job titles.', 'صيانة حسب عداد الساعات، وقطع إصلاح من المخازن، وسجل أصول ثابتة مع الإهلاك، ومسميات وظيفية للآليات.']]],
-  ['2026-10-26', ['AI connections (MCP)', 'اتصالات الذكاء الاصطناعي (MCP)'], [['AI apps that support MCP can read JAKH as the signed-in person, within that person’s permissions. Read-only by default; if allowed, they can prepare draft imports for review. Every call is recorded, and the connection is set up with you.', 'تستطيع تطبيقات الذكاء الاصطناعي التي تدعم MCP قراءة JAKH بصفة المستخدم المسجّل وضمن صلاحياته. القراءة فقط هي الوضع الافتراضي، وإذا سُمح لها يمكنها إعداد مسودات استيراد للمراجعة. يُسجَّل كل طلب، ويُعدّ الربط معك.']]],
-  ['2026-10-25', ['Excel templates and imports', 'قوالب Excel والاستيراد'], [['Download Excel templates and import reviewed rows.', 'تنزيل قوالب Excel واستيراد الصفوف بعد مراجعتها.']]],
-  ['2026-10-24', ['Excel export for every user', 'التصدير إلى Excel لكل مستخدم'], [['Every user can export the lists they can see to Excel, and each export is recorded.', 'يستطيع كل مستخدم تصدير القوائم التي يراها إلى Excel، ويُسجَّل كل تصدير.']]],
-  ['2026-10-22', ['Client and subcontractor portals, site entry and snags', 'بوابتا العملاء ومقاولي الباطن وإدخال الموقع والملاحظات'], [['Phone-browser site receipts, snag lists, the drawing register, guided project set-up and role workspaces, plus portals for clients and subcontractors.', 'استلامات الموقع من متصفح الهاتف، وقوائم الملاحظات، وسجل المخططات، والإعداد الموجّه للمشروع، ومساحات العمل حسب الدور، إضافة إلى بوابتي العملاء ومقاولي الباطن.']]],
-];
 
 // People, HR and payroll (owner, 22 November 2026): shown as part of the product, where it belongs,
 // with no "new" or "next release" label. The owner asked for payroll and WPS to be listed although
@@ -253,11 +231,6 @@ export function PeopleTeaser({ locale, href }) {
     <div className="people-teaser-copy"><p className="eyebrow">{pick(locale, ['PEOPLE AND PAYROLL', 'الموظفون والرواتب'])}</p><h2 id="people-teaser-title">{pick(locale, ['HR, payroll and WPS, connected to your projects.', 'الموارد البشرية والرواتب ونظام حماية الأجور، مرتبطة بمشاريعك.'])}</h2><p>{pick(locale, ['Employee records, UAE leave and contracts, payslips and the WPS salary file, in English and Arabic.', 'سجلات الموظفين والإجازات والعقود وفق أنظمة الإمارات، وقسائم الراتب وملف الرواتب لنظام حماية الأجور، بالعربية والإنجليزية.'])}</p><a className="text-link" href={href}>{pick(locale, ['See people and payroll', 'اطّلع على الموظفين والرواتب'])}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
     <ol className="people-ladder">{PEOPLE_AREAS.map(area => <li key={area.key}><span className="ladder-name">{pick(locale, area.title)}</span><span className="ladder-users">{pick(locale, area.short)}</span></li>)}</ol>
   </section>;
-}
-
-export function ChangelogContent({ locale }) {
-  const format = date => new Intl.DateTimeFormat(locale === 'ar' ? 'ar-AE' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T00:00:00Z`));
-  return <section className="container release-notes"><p className="release-notes-intro">{locale === 'ar' ? 'نذكر هنا الإصدارات المتاحة فعلياً على العرض التجريبي فقط، الأحدث أولاً. وتُراجع متطلبات كل عميل وتُقبل أثناء التنفيذ.' : 'Only releases that are live on the demo are listed, newest first. Each customer’s requirements are still reviewed and accepted during implementation.'}</p><ol>{RELEASE_NOTES.map(([date, title, items]) => <li key={`${date}-${title[0]}`}><time dateTime={date}>{format(date)}</time><div><h2>{pick(locale, title)}</h2><ul>{items.map(item => <li key={item[0]}><CheckCircleIcon size={18} aria-hidden="true"/><span>{pick(locale, item)}</span></li>)}</ul></div></li>)}</ol></section>;
 }
 
 export const CAPABILITY_ICONS = { portals: HandshakeIcon, 'data-migration': FileXlsIcon, 'quality-documents': SealCheckIcon };
