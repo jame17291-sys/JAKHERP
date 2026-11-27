@@ -22,6 +22,12 @@ GROUPS = (
         ('tender-course-approval', 'Review and lock the estimate', 'مراجعة دراسة المناقصة واعتماد نسخة مقفلة', '1:50',
          'Review the BOQ and verify the locked approved version.',
          'راجع جدول الكميات وتحقق من النسخة المعتمدة المقفلة.'),
+        ('tender-course-handover', 'Create the draft quotation and project', 'إنشاء مسودة عرض السعر والمشروع', '2:11',
+         'Verify the draft quotation, linked project and matching work-breakdown budget.',
+         'تحقق من مسودة عرض السعر والمشروع المرتبط وموازنة بند هيكل الأعمال.'),
+        ('tender-course-award', 'Record submission and a simulated award', 'توثيق تقديم المناقصة ونتيجة الترسية', '1:47',
+         'Save the submission and simulated award references and verify the tender status.',
+         'احفظ مرجعي التقديم والترسية التدريبية وتحقق من حالة المناقصة.'),
     )),
     ('projects', 'Projects', 'المشاريع', (
         ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',

@@ -13,6 +13,8 @@ jakh-training/
   tender-course-intake/
   tender-course-estimate/
   tender-course-approval/
+  tender-course-handover/
+  tender-course-award/
   project-task/
     video.mp4
     poster.jpg
