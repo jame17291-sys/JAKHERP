@@ -19,6 +19,7 @@ export function RebuiltHome({page,t,components}) {
       <figure className="new-hero-figure"><div className="preview-caption"><span>{ar?'داخل JAKH':'INSIDE JAKH'}</span><span>{ar?'المشاريع · التكلفة · التوقعات':'Projects · Cost · Forecast'}</span></div><a href={path(locale,'tour')}><img {...screenImage('portfolio', locale, '(max-width: 900px) 100vw, 55vw')} alt={ar?'لوحة محفظة المشاريع الحالية في JAKH ببيانات توضيحية':'Current JAKH executive portfolio dashboard with fictional project records'} fetchPriority="high" decoding="async"/></a><figcaption>{ar?'معاينة المنتج · سجلات توضيحية':'Product preview · Illustrative records'}</figcaption></figure>
     </div></section>
     <FactTiles locale={locale}/>
+    <WhyJakh locale={locale}/>
     <HomePillars locale={locale}/>
     <PeopleTeaser locale={locale} href={path(locale,'people')}/>
     <PricingTeaser locale={locale}/>
@@ -107,6 +108,23 @@ const FACTS = [
   ['data-migration', ['Easy migration', 'انتقال سهل'], ['import, checked row by row', 'استيراد مع فحص كل صف']],
   ['ai', 'AI + MCP', ['Ask your AI assistant about your projects. AI review flags issues on every screen.', 'اسأل مساعد الذكاء الاصطناعي عن مشاريعك، وتنبّهك المراجعة إلى المشكلات في كل شاشة.'], 'wide'],
 ];
+
+// Owner, 27 November 2026: "has a good pitch". Four honest reasons in one place; no customers or results claimed.
+const WHY = [
+  ['Built for contractors', 'مصمم للمقاولين', 'BOQs, certificates, variations, retention and the final account are the core of JAKH, not add-ons to a general ERP.', 'جداول الكميات والمستخلصات والتغييرات والمحتجزات والحساب الختامي هي جوهر JAKH، لا إضافات على نظام ERP عام.'],
+  ['Arabic and English, fully', 'بالعربية والإنجليزية بالكامل', 'Every screen, document and report in both languages, with proper right-to-left layout.', 'كل شاشة ومستند وتقرير باللغتين، مع تخطيط صحيح من اليمين إلى اليسار.'],
+  ['Everyone on the same records', 'الجميع على السجلات نفسها', 'Your consultant, suppliers, subcontractors and clients work in their own portals, on the same records as your team.', 'يعمل الاستشاري والموردون ومقاولو الباطن والعملاء في بواباتهم، على السجلات نفسها التي يعمل عليها فريقك.'],
+  ['One price, every app', 'سعر واحد، كل التطبيقات', 'No modules to buy. Payroll, plant, quality, portals and the AI review are in every pack.', 'لا وحدات إضافية للشراء. الرواتب والآليات والجودة والبوابات ومراجعة الذكاء الاصطناعي مشمولة في كل باقة.'],
+];
+
+function WhyJakh({ locale }) {
+  const ar = locale === 'ar';
+  return <section className="why-jakh container" aria-labelledby="why-jakh-title">
+    <p className="eyebrow">{ar ? 'لماذا JAKH' : 'WHY JAKH'}</p>
+    <h2 id="why-jakh-title">{ar ? 'نظام ERP بُني حول طريقة عمل المقاولين.' : 'An ERP built around how contractors work.'}</h2>
+    <ul>{WHY.map(([en, arTitle, body, arBody]) => <li key={en}><CheckCircleIcon size={22} aria-hidden="true"/><div><h3>{ar ? arTitle : en}</h3><p>{ar ? arBody : body}</p></div></li>)}</ul>
+  </section>;
+}
 
 function FactTiles({ locale }) {
   const ar = locale === 'ar';

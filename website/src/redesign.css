@@ -262,3 +262,17 @@ img[srcset]{max-width:min(100%,1280px);height:auto}
 .pricing-ladder .ladder-total{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
 @media(max-width:1100px){.pricing-teaser{grid-template-columns:1fr;gap:26px}}
 @media(max-width:640px){.pricing-teaser{padding-bottom:48px}.pricing-ladder{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pricing-ladder li{padding:16px 13px}.pricing-ladder strong bdi{font-size:28px}}
+/* Menu section headings (27 November 2026): Product and Countries in the Platform menu. */
+.nav-dropdown .nav-heading{margin:0;padding:12px 15px 4px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.nav-dropdown .nav-heading:not(:first-child){margin-top:6px;border-top:1px solid var(--line);padding-top:14px}
+html[dir=rtl] .nav-dropdown .nav-heading{letter-spacing:0}
+/* Why JAKH (27 November 2026) */
+.why-jakh{padding-block:10px 64px}
+.why-jakh h2{font-size:clamp(26px,2.5vw,36px);line-height:1.25;margin:0 0 24px;max-width:760px}
+.why-jakh ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.why-jakh li{display:flex;gap:12px;align-items:flex-start;padding:22px 20px;border:1px solid #d9e4dc;border-radius:12px;background:#fff}
+.why-jakh li svg{flex:none;margin-top:2px;color:var(--teal)}
+.why-jakh h3{font-size:17px;line-height:1.35;margin:0 0 8px}
+.why-jakh p{font-size:15px;line-height:1.65;margin:0}
+@media(max-width:1100px){.why-jakh ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.why-jakh{padding-bottom:44px}.why-jakh ul{grid-template-columns:1fr;gap:10px}.why-jakh li{padding:18px 16px}}

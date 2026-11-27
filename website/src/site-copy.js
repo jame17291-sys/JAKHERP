@@ -87,7 +87,6 @@ export const copy = {
     ],
     "contactAsideTitle": "Open the ERP",
     "contactAside": "Use the sign-in link if you have authorised access to JAKH.",
-    "allWorkflows": "Explore all workflows",
     "notFound": "This page could not be found.",
     "backHome": "Back to JAKH",
     "toolsItems": [
@@ -188,7 +187,6 @@ export const copy = {
     ],
     "contactAsideTitle": "افتح نظام ERP",
     "contactAside": "استخدم رابط تسجيل الدخول إذا كانت لديك صلاحية وصول إلى JAKH.",
-    "allWorkflows": "استكشف جميع مسارات العمل",
     "notFound": "لم نعثر على هذه الصفحة.",
     "backHome": "العودة إلى JAKH",
     "toolsItems": [

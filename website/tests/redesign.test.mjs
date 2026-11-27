@@ -96,11 +96,11 @@ test('product evidence is present in the built site',async()=>{
   }
 });
 
-test('the R15 homepage stays short: six sections, one product visual, one form link, no embedded form',async()=>{
+test('the R15 homepage stays short: seven sections, one product visual, one form link, no embedded form',async()=>{
   for(const locale of ['en','ar']){
     const html=await built(ROUTES.find(r=>r.id===`${locale}.home`));
     const main=html.slice(html.indexOf('<main'),html.indexOf('</main>'));
-    assert.equal((main.match(/<section\b/g)||[]).length,6,locale);
+    assert.equal((main.match(/<section\b/g)||[]).length,7,locale);
     assert.equal((main.match(/<img\b/g)||[]).length,1,locale);
     assert.equal((main.match(/<form\b/g)||[]).length,0,locale);
   }
