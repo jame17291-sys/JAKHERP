@@ -17,7 +17,7 @@ and read, has a good pitch", then "Yes, after R18" to the recommended changes.
 
 ## State
 
-**Prepared and tested, NOT live. Website R18 stays live until the owner runs the command below.**
+**Website R19 LIVE since 27 November 2026, 06:46 UTC: commit `f8cad7a7`, image `sha256:ef43b8796eb35ffd6b2a30819fbeb6f97d43a9e2d1534e57fb8c1616dcc56902` (parent R18 `4a2c09dd`), main JS `index-CdrJC-2m.js`, CSS `index-CkP2PsRe.css`, vendor `vendor-DQqx05sg.js`. Cutover: 74 pages OK, R18 assets still served, no failures, ERP login 302; VM disk 5.0 GB free at facts. Outside check: Why JAKH block EN/AR, Product/Countries menu headings EN/AR, plain Solutions and Product tour headings, pricing teaser and pages, all pages 200.**
 Release `jakh-website-20261127-r19`, folder `website-20261127-r19`, manifest `deploy/release/website-r19.json`
 (74 pages, 150 redirects), parent R18 image `4a2c09dd`. R18 main JS/CSS retained (hashes match `website-r18.json`).
 Website tests 69 passed; gateway 15; release tests OK (5 historical build matches skipped); browser EN/AR desktop

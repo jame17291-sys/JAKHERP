@@ -22,7 +22,7 @@ JAKH_FREE_KB=$(df -Pk "$HOME" | awk 'END {print $4}')
 [[ "$JAKH_FREE_KB" -gt 512000 ]] || stop "Cloud Shell has only $((JAKH_FREE_KB / 1024)) MB free and 500 MB is needed. Return this line."
 git -C "$JAKH_SOURCE" fetch origin work/website-r19-clarity-2026-11-27
 git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_WEB_REF" FETCH_HEAD || stop 'that commit id is not on the R19 branch.'
-JAKH_WEB_RUN=$(mktemp -d "$HOME/jakh-website-r18-XXXXXX")
+JAKH_WEB_RUN=$(mktemp -d "$HOME/jakh-website-r19-XXXXXX")
 git clone --quiet --no-checkout "$JAKH_SOURCE" "$JAKH_WEB_RUN/source"
 git -C "$JAKH_WEB_RUN/source" checkout --quiet --detach "$JAKH_WEB_REF"
 python3 -B "$JAKH_WEB_RUN/source/deploy/release/website_release_r19.py" ship \

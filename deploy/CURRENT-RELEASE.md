@@ -1,6 +1,8 @@
-# 27 November 2026 — Website R19 prepared, NOT live: clearer menu, plain headings, Why JAKH
+# 27 November 2026 — Website R19 LIVE: clearer menu, plain headings, Why JAKH
 
-R18 stays live until the owner runs R19. Branch `work/website-r19-clarity-2026-11-27`, release `jakh-website-20261127-r19`, manifest `deploy/release/website-r19.json` (74 pages, 150 redirects), parent R18 `4a2c09dd`. [R19 handover](../handover/website-r19-2026-11-27/README.md). Website only.
+Website R19 LIVE since 27 November 2026, 06:46 UTC: commit `f8cad7a7`, image `sha256:ef43b8796eb35ffd6b2a30819fbeb6f97d43a9e2d1534e57fb8c1616dcc56902` (parent R18 `4a2c09dd`), main JS `index-CdrJC-2m.js`, CSS `index-CkP2PsRe.css`, vendor `vendor-DQqx05sg.js`. Cutover: 74 pages OK, R18 assets still served, no failures, ERP login 302; VM disk 5.0 GB free at facts. Outside check: Why JAKH block EN/AR, Product/Countries menu headings EN/AR, plain Solutions and Product tour headings, pricing teaser and pages, all pages 200.
+
+Branch `work/website-r19-clarity-2026-11-27`, release `jakh-website-20261127-r19`, manifest `deploy/release/website-r19.json` (74 pages, 150 redirects), parent R18 `4a2c09dd`. [R19 handover](../handover/website-r19-2026-11-27/README.md). Website only.
 
 # 27 November 2026 — Website R18 LIVE: pricing back
 
