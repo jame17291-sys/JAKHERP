@@ -1,4 +1,6 @@
-# 27 November 2026 — ERP image clean-up prepared, NOT run
+# 27 November 2026 — ERP image clean-up done: 1.7 GB → 2.3 GB free
+
+Run by the owner (unit `jakh-clean-erp-20261127`, success, 15 s): 22 stopped containers and 15 image IDs removed; gateway image kept (in use). Only 0.6 GB freed: the removed R47 images share most layers with the kept live document-control image and its two rollbacks, so those layers stay. Demo sign-in, jakh.net, portal and OPS answered afterwards. Further space would need a disk resize or retiring a rollback point; not done.
 
 Owner: "Yes, prepare it". `deploy/cleanup/server_cleanup_erp_20261127.sh` (SHA-256 `e7a78b3cf31b6617e235d89db0f8750290724be54e65aa6ae2286e0539b74281`): removes 22 STOPPED superseded ERP containers (R47 attempts of 23–26 Nov, failed R47 first-install attempts, R40–R42 demos), each only if still stopped and on the image observed on 27 Nov and not named by a service or timer, then the images no remaining container uses. Refuses unless the live demo is `jakh-demo-r47-document-control-live` on image `e91d4725ef6a`. Keeps the live demo, its rollbacks onboarding (`285686f952ef`) and project-company (`7082bb4d5702`), the stopped R43 demo and image, the fresh-* test runs, PDF/CRM/access-presets services, all volumes and all release folders. Images are not archived (rebuildable from Git).
 
