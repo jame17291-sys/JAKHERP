@@ -1,6 +1,8 @@
-# 27 November 2026 — Website R18 prepared, NOT live: pricing back
+# 27 November 2026 — Website R18 LIVE: pricing back
 
-Owner: "i changed my mind, return the pricing to the website". R17 stays live until the owner runs R18. Branch `work/website-r18-pricing-2026-11-27`, release `jakh-website-20261127-r18`, manifest `deploy/release/website-r18.json` (74 pages, 150 redirects), parent image R17 `759db83c`. [R18 handover](../handover/website-r18-2026-11-27/README.md). Website only.
+Website R18 LIVE since 27 November 2026, 06:13 UTC: commit `2daba446`, image `sha256:4a2c09ddcd4a96a6fc128cf507539e9ec61087cc2c10002385502d55059582fc` (parent R17 `759db83c`), main JS `index-kcTEqmeS.js`, CSS `index-CF7UjLxU.css`, vendor `vendor-DQqx05sg.js`. Cutover: 74 pages OK, R17 assets still served, no failures, ERP login 302; VM disk 5.7 GB free at facts. Outside check: EN/AR pricing pages 200, old pricing short addresses 308 to the pricing pages, homepage pack teaser and Pricing menu, terms quote US$12, offer metadata on the pricing page, all R17 pages 200. Two later reruns by the owner stopped safely (SSH closed; the existing release folder refused a second copy).
+
+Owner: "i changed my mind, return the pricing to the website". Branch `work/website-r18-pricing-2026-11-27`, release `jakh-website-20261127-r18`, manifest `deploy/release/website-r18.json` (74 pages, 150 redirects), parent image R17 `759db83c`. [R18 handover](../handover/website-r18-2026-11-27/README.md). Website only.
 
 # 23 November 2026 — Website R17 LIVE: no pricing; people, payroll, WPS and Saudi Arabia
 

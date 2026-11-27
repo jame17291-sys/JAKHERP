@@ -485,7 +485,7 @@ The CI workflow (`.github/workflows/quality.yml`) is the exact, tested recipe:
   users on request. Google Cloud hosting is separate. `website/scripts/commercial-offer.mjs`
   and OPS `crm/public/pricing.js` must stay identical (parity test). OPS (`jakh-crm:5796928e1428`)
   and jakh.net (website R15 since 16 November 2026) both quote the packs since 15 November 2026.
-  **Owner, 27 November 2026: pricing back on the website** (website R18, prepared on
+  **Owner, 27 November 2026: pricing back on the website** (website R18, live 27 November 2026 from
   `work/website-r18-pricing-2026-11-27`, see `handover/website-r18-2026-11-27/README.md`); this reverses
   the 22 November decision. Superseded: **Owner, 22 November 2026: no pricing anywhere on the website** (website R17, live 23 November 2026, prepared on
   `work/website-r17-no-pricing-2026-11-22`; see
