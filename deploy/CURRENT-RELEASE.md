@@ -1,3 +1,7 @@
+# 27 November 2026 — Website R20 prepared, NOT live: review fixes on the live document-management build
+
+The live site was changed outside the release tooling (Cloudflare build, document-management section). R20 carries those edits and accepts only R19 or that exact build as parent. Branch `work/website-r20-review-2026-11-27`, manifest `deploy/release/website-r20.json` (72 pages, 152 redirects). [R20 handover](../handover/website-r20-2026-11-27/README.md).
+
 # 27 November 2026 — Cloud Shell tidied: 373 MB → 2.1 GB free
 
 Owner request "help me tidy the cloud shell disk". Ten items from earlier ERP work (21 Nov build folder `jakh-quarterly-q261121a`, two evidence bundles, `jakh-r47-live-copy-261121`, 20 Nov test folders and packages) were streamed to `gs://jakh-erp-backups-312916931539/release-recovery/cloud-shell-20261127/<name>.tgz`, read back and SHA-256-matched before removal (`sudo tar`; one socket in the live-copy folder skipped by tar). `~/.cache` and `~/gopath` removed (rebuildable caches). Kept: `jakh-publish-dcwaWA`, `odoo_20.0.20261012.tar.gz`, `jakh-demo-r19-c95dc714`, `jakherp-r6`, R47 hardware/protection/serving folders and the three R47 final packages, `.gemini`. Cloud Shell's active gcloud configuration had a blank account; fixed with `gcloud config set account` (the owner's account).
