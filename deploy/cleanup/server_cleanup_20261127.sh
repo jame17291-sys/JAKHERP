@@ -7,7 +7,7 @@ set -uo pipefail
 stop() { echo "STOPPED before any change: $1"; exit 1; }
 [[ "$(hostname)" == instance-20261015-185136 ]] || stop 'this runs only on the JAKH server.'
 [[ $EUID -eq 0 ]] || stop 'it needs sudo.'
-R=${JAKH_RELEASES:-/home/jame17291/.jakh-releases}
+R=${JAKH_RELEASES:-$(getent passwd jame17291 | cut -d: -f6)/.jakh-releases}
 D=gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261127
 LIVE_WEB=sha256:c6901667e9a154b50e1dced37a646bbdca24369eb7f5999606a528b64cab5fc6   # website R20
 FOLDERS=(website-20261115-r14 website-20261115-r15 website-20261118-r16 website-20261122-r17 website-20261127-r18)
