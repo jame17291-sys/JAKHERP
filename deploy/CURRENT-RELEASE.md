@@ -1,4 +1,6 @@
-# 27 November 2026 — Retiring the older R47 rollback point prepared, NOT run
+# 27 November 2026 — Older R47 rollback point retired: freed nothing (2.3 GB free)
+
+Run by the owner (unit `jakh-retire-20261127`, success). The project-company container and image tags were removed, but the image's unique size was only 25.9 kB: its layers are shared with the onboarding rollback and the live image. The earlier estimate of up to about 1 GB was wrong. Only the onboarding rollback remains. Demo sign-in and jakh.net answered afterwards. Lasting fix recommended to the owner: resize the boot disk.
 
 Owner chose "option 2". `deploy/cleanup/retire_r47_project_company_20261127.sh` (SHA-256 `affcecba…5bde06`) removes the stopped `jakh-demo-r47-project-company-live` container and image `7082bb4d5702` tags, only if the live demo is document-control on `e91d4725ef6a`, the onboarding rollback is stopped on `285686f952ef`, and no service or timer names it. Stated once to the owner: the live demo had run about 8 hours, and afterwards only one rollback point remains.
 
