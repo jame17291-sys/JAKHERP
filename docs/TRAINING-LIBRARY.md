@@ -23,4 +23,4 @@ jakh-training/
 
 Each lesson needs the same four files. The catalog displays complete lessons. Internal ERP sign-in is required for playback, captions, and posters. During a rehearsal, verify the Help link in both languages, play each video and seek within it, switch both caption tracks, and test that a signed-out request cannot fetch the video.
 
-Future lessons add a translated catalog entry in `jakh_branding/controllers/training.py` and use the same four-file layout. Keep the media directory in the release and recovery plan so a database refresh leaves the lesson catalog available.
+Future lessons add a translated catalog entry in `jakh_branding/controllers/training.py` and use the same four-file layout. On a demo with a nightly database restore, include the addon upgrade in the reset baseline and keep the private media directory outside the database and filestore that the reset replaces. Verify the Help route and video playback after a reset.
