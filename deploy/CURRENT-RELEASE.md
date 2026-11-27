@@ -1,3 +1,7 @@
+# 27 November 2026 — Website R18 prepared, NOT live: pricing back
+
+Owner: "i changed my mind, return the pricing to the website". R17 stays live until the owner runs R18. Branch `work/website-r18-pricing-2026-11-27`, release `jakh-website-20261127-r18`, manifest `deploy/release/website-r18.json` (74 pages, 150 redirects), parent image R17 `759db83c`. [R18 handover](../handover/website-r18-2026-11-27/README.md). Website only.
+
 # 23 November 2026 — Website R17 LIVE: no pricing; people, payroll, WPS and Saudi Arabia
 
 Website R17 LIVE since 23 November 2026, 06:01 UTC: commit `7fbedfe2`, image `sha256:759db83c9cce4eb682bdcd9327085fb9ffa8590bffe5072300baae75a58e83aa` (parent R16 `5ffab24e`), main JS `index-Bp5ugR_a.js`, CSS `index-DmVIa5xQ.css`, vendor `vendor-DQqx05sg.js`. Cutover: 72 pages OK, R16 assets still served, no failures, ERP login 302. Outside check from the Mac: EN/AR home, Saudi Arabia, AI, People & payroll, Platform, terms, demo and sitemap 200; old pricing addresses 308 to the demo page; hero names Saudi Arabia in EN and AR; no price or pricing link (only the estimate's "pricing basis").

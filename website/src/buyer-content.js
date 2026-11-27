@@ -102,7 +102,7 @@ export const buyerContent = {
         {
           "title": "Google Cloud hosting",
           "status": "Sized for each project",
-          "body": "Hosting is arranged directly with Google; requirements are discussed per project. The current website and demo run in the United States. Confirm production location, backups, recovery and data-residency requirements before go-live."
+          "body": "Hosting is paid directly to Google; requirements and costs are discussed per project. The current website and demo run in the United States. Confirm production location, backups, recovery and data-residency requirements before go-live."
         }
       ],
       "sources": [
@@ -192,20 +192,20 @@ export const buyerContent = {
       ]
     },
     "terms": {
-      "title": "Website terms",
-      "intro": "These terms cover this website, its examples and your enquiries. Your written proposal and agreement define the software, hosting, implementation, support and other agreed work.",
+      "title": "Website and subscription terms",
+      "intro": "JAKH software is US$12 per user per month, down to US$6 per user with user packs, with all apps included. Google Cloud hosting is separate and paid directly to Google. Your written proposal defines implementation, support and other agreed work.",
       "sections": [
         {
-          "heading": "Software and commercial terms",
+          "heading": "Software subscription",
           "paragraphs": [
-            "All JAKH apps are included for every customer. This website does not make a commercial offer.",
-            "Commercial terms, taxes and the scope of implementation, migration, integration, training and support are confirmed in the written commercial agreement before proceeding."
+            "The software subscription is priced by user packs: up to 10 users at US$12 per user per month; 25 users for US$250, 100 for US$800 and 250 for US$1,500 per month. Extra users cost the pack’s per-user rate and the cheaper pack total applies. More than 250 users are priced on request. All JAKH apps are included in every pack.",
+            "Billing arrangements, taxes, payment terms and any implementation, migration, integration, training or support charges are confirmed in the written commercial agreement before proceeding."
           ]
         },
         {
           "heading": "Separate Google Cloud hosting",
           "paragraphs": [
-            "Hosting is provided on Google Cloud and arranged directly with Google, not JAKH. Hosting requirements are discussed for each project.",
+            "Hosting is provided on Google Cloud and paid directly to Google, not JAKH. Hosting requirements and cost are discussed for each project and are separate from the software subscription.",
             "Confirm production location, capacity, access responsibilities, backups, recovery and any data-residency requirements for your deployment. The current website and demonstration run in the United States."
           ]
         },
@@ -240,7 +240,7 @@ export const buyerContent = {
         {
           "heading": "Questions before you proceed",
           "paragraphs": [
-            "Use the contact form to clarify project scope, hosting, support or these terms."
+            "Use the contact form to clarify the subscription, project scope, hosting, support or these terms."
           ]
         }
       ]
@@ -447,20 +447,20 @@ export const buyerContent = {
       ]
     },
     "terms": {
-      "title": "شروط الموقع",
-      "intro": "تغطي هذه الشروط هذا الموقع وأمثلته واستفساراتك. يحدد العرض والاتفاق المكتوبان البرنامج والاستضافة والتنفيذ والدعم والأعمال الأخرى المتفق عليها.",
+      "title": "شروط الموقع والاشتراك",
+      "intro": "اشتراك JAKH هو 12 دولاراً أمريكياً لكل مستخدم شهريًا، وينخفض إلى 6 دولارات للمستخدم مع باقات المستخدمين، وجميع التطبيقات مشمولة. استضافة Google Cloud مستقلة وتُدفع مباشرة إلى Google. يحدد العرض التجاري المكتوب التنفيذ والدعم والأعمال الأخرى المتفق عليها.",
       "sections": [
         {
-          "heading": "البرنامج والشروط التجارية",
+          "heading": "اشتراك البرنامج",
           "paragraphs": [
-            "جميع تطبيقات JAKH مشمولة لكل عميل. لا يشكّل هذا الموقع عرضاً تجارياً.",
-            "تُحدد الشروط التجارية والضرائب ونطاق التنفيذ والترحيل والربط والتدريب والدعم في الاتفاق التجاري المكتوب قبل المتابعة."
+            "يُسعّر اشتراك البرنامج بباقات المستخدمين: حتى 10 مستخدمين بسعر 12 دولاراً أمريكياً لكل مستخدم شهريًا؛ و25 مستخدمًا بـ 250 دولارًا، و100 بـ 800، و250 بـ 1,500 دولار شهريًا. يُحتسب المستخدم الإضافي بسعر المستخدم في الباقة ويُطبّق الإجمالي الأقل. ويُسعّر ما يزيد على 250 مستخدمًا عند الطلب. وجميع تطبيقات JAKH مشمولة في كل باقة.",
+            "تُحدد ترتيبات الفوترة والضرائب وشروط السداد وأي رسوم للتنفيذ أو الترحيل أو الربط أو التدريب أو الدعم في الاتفاق التجاري المكتوب قبل المتابعة."
           ]
         },
         {
           "heading": "استضافة Google Cloud المستقلة",
           "paragraphs": [
-            "تُقدم الاستضافة على Google Cloud وتُرتَّب مباشرة مع Google، وليس مع JAKH. تُناقش متطلبات الاستضافة لكل مشروع.",
+            "تُقدم الاستضافة على Google Cloud وتُدفع تكلفتها مباشرة إلى Google، وليس إلى JAKH. تُناقش متطلبات الاستضافة وتكلفتها لكل مشروع بصورة مستقلة عن اشتراك البرنامج.",
             "حدد لبيئتك موقع الإنتاج والسعة ومسؤوليات الوصول والنسخ الاحتياطية والاستعادة وأي متطلبات لإقامة البيانات. يعمل الموقع والعرض التجريبي الحاليان في الولايات المتحدة."
           ]
         },
@@ -495,7 +495,7 @@ export const buyerContent = {
         {
           "heading": "أسئلة قبل المتابعة",
           "paragraphs": [
-            "استخدم نموذج التواصل لتوضيح نطاق المشروع أو الاستضافة أو الدعم أو هذه الشروط."
+            "استخدم نموذج التواصل لتوضيح الاشتراك أو نطاق المشروع أو الاستضافة أو الدعم أو هذه الشروط."
           ]
         }
       ]

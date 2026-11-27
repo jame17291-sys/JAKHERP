@@ -21,7 +21,7 @@ async function fixture(t) {
   return { root, base: `http://127.0.0.1:${server.address().port}` };
 }
 
-test('GET and HEAD resolve all 72 real pages and queries do not select another document', async t => {
+test('GET and HEAD resolve all 74 real pages and queries do not select another document', async t => {
   const { base } = await fixture(t);
   for (const route of ROUTES) {
     const response = await fetch(base + route.path + '?source=review');

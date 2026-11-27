@@ -224,3 +224,41 @@ img[srcset]{max-width:min(100%,1280px);height:auto}
 @media(max-width:1000px){.ai-principles ul,.ai-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.ai-principles ul,.ai-steps,.ai-questions ul,.ai-two{grid-template-columns:1fr}}
 
+
+/* Pricing (restored 27 November 2026, owner: "return the pricing to the website") */
+.subscription-layout{padding-block:65px 75px;gap:8%}
+.subscription-plan{padding-top:12px}.subscription-amount>bdi{font-size:108px;letter-spacing:-.07em;color:var(--teal-dark)}
+.subscription-calculator{background:#eef3e8;border:1px solid #d5dfce;border-radius:14px;padding:35px}
+.subscription-calculator h2{font-size:27px;line-height:1.3}.subscription-calculator input{border:1px solid #b9cdb9;border-radius:6px;font-size:22px}
+.subscription-total{border-color:#cbd9c5}.pricing-faq details{border-color:var(--line)}.pricing-faq summary{line-height:1.5}
+.subscription-summary{padding-block:45px}.subscription-summary h2{font-size:28px;line-height:1.4}
+/* R14 user packs (owner decision, 15 November 2026) */
+.user-packs{padding-block:55px 10px}
+.pack-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.pack-grid li{display:flex;flex-direction:column;gap:6px;padding:22px 18px;border:1px solid #d9e4dc;border-radius:12px;background:#fff;box-shadow:0 6px 18px #193b3e0d}
+.pack-grid li.is-current{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal) inset,0 10px 24px #193b3e1a}
+.pack-grid .pack-name{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.pack-grid .pack-users{font-size:14px;font-weight:600;color:var(--ink)}
+.pack-grid .pack-price{display:flex;flex-direction:column;margin-top:8px}
+.pack-grid .pack-price bdi{font-size:32px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:var(--teal-dark)}
+.pack-grid .pack-price span{font-size:12.5px;color:var(--muted)}
+.pack-grid .pack-rate{font-size:13px;font-weight:600;color:var(--ink);margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
+.pack-grid .pack-contact{background:#f4f8f5}
+.pack-grid .pack-contact .pack-price bdi{font-size:24px}
+.pack-grid .pack-contact .text-link{margin-top:auto;font-size:13px}
+.subscription-total .pack-per-user{display:block;margin-top:6px;font-size:14px;font-weight:600;color:var(--teal-dark)}
+@media(max-width:1100px){.pack-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.pack-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pack-grid li{padding:16px 13px}.pack-grid .pack-price bdi{font-size:26px}}
+.pricing-teaser{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:center;padding-block:10px 72px}
+.pricing-teaser h2{font-size:clamp(28px,2.7vw,38px);line-height:1.2;margin:0 0 16px}
+.pricing-teaser-copy p:not(.eyebrow){font-size:16px;line-height:1.75;margin:0 0 20px}
+.pricing-ladder{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pricing-ladder li{display:flex;flex-direction:column;gap:4px;padding:20px 16px;border:1px solid #d9e4dc;border-radius:12px;background:#fff}
+.pricing-ladder .ladder-name{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
+.pricing-ladder .ladder-users{font-size:13.5px;font-weight:600;color:var(--ink)}
+.pricing-ladder strong{display:flex;flex-direction:column;margin-top:10px}
+.pricing-ladder strong bdi{font-size:34px;line-height:1.05;font-weight:700;letter-spacing:-.03em;color:var(--teal-dark)}
+.pricing-ladder strong small{font-size:12px;font-weight:500;color:var(--muted)}
+.pricing-ladder .ladder-total{margin-top:auto;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink)}
+@media(max-width:1100px){.pricing-teaser{grid-template-columns:1fr;gap:26px}}
+@media(max-width:640px){.pricing-teaser{padding-bottom:48px}.pricing-ladder{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pricing-ladder li{padding:16px 13px}.pricing-ladder strong bdi{font-size:28px}}

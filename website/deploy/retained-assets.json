@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R13 main assets. R12 public bytes reverified 4 November 2026 before the R13 release; R13 main JS/CSS and vendor chunk fetched from jakh.net on 15 November 2026 before the R14 release. These intentionally retained files are not dead source code. R14 main JS/CSS fetched from jakh.net on 15 November 2026 before the R15 release with its vendor chunk; the R14 (800 px) and 4 November product screenshots are retained for cached pages after R15 moved to 2x captures. R15 main JavaScript fetched from the live site and verified against the R15 manifest on 18 November 2026 before R16; its gzip sidecar is regenerated losslessly. R16 main JS/CSS and vendor chunk (index-B0GVp4EO.js, index-BbpcCcL_.css, vendor-CMOCQTWn.js) fetched from jakh.net on 22 November 2026 with gzip sidecars for website R17; their hashes match deploy/release/website-r16.json.",
+  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R13 main assets. R12 public bytes reverified 4 November 2026 before the R13 release; R13 main JS/CSS and vendor chunk fetched from jakh.net on 15 November 2026 before the R14 release. These intentionally retained files are not dead source code. R14 main JS/CSS fetched from jakh.net on 15 November 2026 before the R15 release with its vendor chunk; the R14 (800 px) and 4 November product screenshots are retained for cached pages after R15 moved to 2x captures. R15 main JavaScript fetched from the live site and verified against the R15 manifest on 18 November 2026 before R16; its gzip sidecar is regenerated losslessly. R16 main JS/CSS and vendor chunk (index-B0GVp4EO.js, index-BbpcCcL_.css, vendor-CMOCQTWn.js) fetched from jakh.net on 22 November 2026 with gzip sidecars for website R17; their hashes match deploy/release/website-r16.json. R17 main JS and CSS (index-Bp5ugR_a.js, index-DmVIa5xQ.css) fetched from jakh.net on 27 November 2026 with gzip sidecars for website R18; their hashes match deploy/release/website-r17.json (the R17 vendor chunk is rebuilt unchanged).",
   "original_archive_sha256": "43eb3bc1636fb2f60d3d425bd60d1e9b2e4ee690ac48127f81882b95326b1a0a",
   "files": [
     {
@@ -624,6 +624,26 @@
       "path": "assets/vendor-CMOCQTWn.js.gz",
       "bytes": 90729,
       "sha256": "ad046215fb564f17bf8fd2824bf46674e68d572dda9ada025bdd0a9146d3f6d0"
+    },
+    {
+      "path": "assets/index-Bp5ugR_a.js",
+      "bytes": 302938,
+      "sha256": "5dd34513c276e4c4d0be603be70cdb474e55cf4c13824f6f1fd885de35364da8"
+    },
+    {
+      "path": "assets/index-Bp5ugR_a.js.gz",
+      "bytes": 86116,
+      "sha256": "7d647162b296c16529e949748682f1e6d50ae3210358d3cf3f41d707b54e0def"
+    },
+    {
+      "path": "assets/index-DmVIa5xQ.css",
+      "bytes": 85666,
+      "sha256": "3f1ee955f10b87f3500f1a1ea140b3193ebe5a8770224183882a1f9bc9ce5389"
+    },
+    {
+      "path": "assets/index-DmVIa5xQ.css.gz",
+      "bytes": 15757,
+      "sha256": "67cc9be787d20bc098d3700d4fa84a9c4e752874941e9bc6a93c4307a255d529"
     }
   ],
   "additional_source_packet_sha256": "acef3fd911de5be930bc3f67338eb255398804a808481bab9a7bb2188a4a088a"

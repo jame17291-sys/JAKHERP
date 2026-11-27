@@ -175,3 +175,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   (`index-B0GVp4EO.js`, `index-BbpcCcL_.css`, `vendor-CMOCQTWn.js`) are retained. Owner steps:
   `handover/website-r17-2026-11-22/README.md`. Before the next client change after R17, retain R17's main JS/CSS.
 
+
+## Pricing is back (owner, 27 November 2026)
+
+"i changed my mind, return the pricing to the website" reverses the 22 November no-pricing decision. Website R18 restores the R16 pricing (pages, menu, homepage teaser, footer line, demo/contact/guide/tour price lines, subscription terms, offer metadata) and keeps all R17 pages. Packs come only from `scripts/commercial-offer.mjs`. A demo library is planned by the owner (not yet built): place it beside the Product tour. See `handover/website-r18-2026-11-27/README.md`.
