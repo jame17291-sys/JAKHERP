@@ -267,3 +267,10 @@ html[dir=rtl] .nav-dropdown .nav-heading{letter-spacing:0}
 .why-jakh p{font-size:15px;line-height:1.65;margin:0}
 @media(max-width:1100px){.why-jakh ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.why-jakh{padding-bottom:44px}.why-jakh ul{grid-template-columns:1fr;gap:10px}.why-jakh li{padding:18px 16px}}
+/* Fact tiles (27 November 2026): four equal, number-led tiles. Why JAKH: five reasons. */
+.fact-tiles ul{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:1100px){.fact-tiles ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why-jakh ul{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:1280px){.why-jakh ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){.why-jakh ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.why-jakh ul{grid-template-columns:1fr}}

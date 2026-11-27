@@ -101,12 +101,12 @@ export function FormInvitation({locale,home=false}) {
 // use plain words; R15: compact strip, owner wording). Numbers: selectable designation presets; report
 // catalogue entries opened live in the R30 audit; the four portal parties; Data Centre import; AI
 // connections (MCP, read-only as the signed-in person) and AI review (checks-only, R38).
+// Owner, 27 November 2026: four equal tiles, each led by a fact a buyer can check.
 const FACTS = [
-  ['roles', `${DESIGNATION_PRESET_COUNT}`, ['pre-made user access rights', 'مجموعة صلاحيات جاهزة للمستخدمين']],
+  ['roles', `${DESIGNATION_PRESET_COUNT}`, ['job roles ready to use, each with the right access', 'دوراً وظيفياً جاهزاً، لكلٍّ منها صلاحياته']],
   ['workflow.cost-control-finance-reporting', '80+', ['ready-made reports', 'تقريراً جاهزاً']],
-  ['portals', ['Portals', 'بوابات'], ['for the consultant, suppliers, subcontractors and clients', 'للاستشاري والموردين ومقاولي الباطن والعملاء']],
-  ['data-migration', ['Easy migration', 'انتقال سهل'], ['import, checked row by row', 'استيراد مع فحص كل صف']],
-  ['ai', 'AI + MCP', ['Ask your AI assistant about your projects. AI review flags issues on every screen.', 'اسأل مساعد الذكاء الاصطناعي عن مشاريعك، وتنبّهك المراجعة إلى المشكلات في كل شاشة.'], 'wide'],
+  ['portals', '4', ['portals: consultant, suppliers, subcontractors and clients', 'بوابات: للاستشاري والموردين ومقاولي الباطن والعملاء']],
+  ['platform', '2', ['languages on every screen, Arabic and English', 'لغتان على كل شاشة: العربية والإنجليزية']],
 ];
 
 // Owner, 27 November 2026: "has a good pitch". Four honest reasons in one place; no customers or results claimed.
@@ -114,6 +114,7 @@ const WHY = [
   ['Built for contractors', 'مصمم للمقاولين', 'BOQs, certificates, variations, retention and the final account are the core of JAKH, not add-ons to a general ERP.', 'جداول الكميات والمستخلصات والتغييرات والمحتجزات والحساب الختامي هي جوهر JAKH، لا إضافات على نظام ERP عام.'],
   ['Arabic and English, fully', 'بالعربية والإنجليزية بالكامل', 'Every screen, document and report in both languages, with proper right-to-left layout.', 'كل شاشة ومستند وتقرير باللغتين، مع تخطيط صحيح من اليمين إلى اليسار.'],
   ['Everyone on the same records', 'الجميع على السجلات نفسها', 'Your consultant, suppliers, subcontractors and clients work in their own portals, on the same records as your team.', 'يعمل الاستشاري والموردون ومقاولو الباطن والعملاء في بواباتهم، على السجلات نفسها التي يعمل عليها فريقك.'],
+  ['AI within your permissions', 'ذكاء اصطناعي ضمن صلاحياتك', 'Ask your AI assistant about your projects. It sees only what each person is allowed to see, and every question is recorded.', 'اسأل مساعد الذكاء الاصطناعي عن مشاريعك. لا يرى إلا ما يحق لكل شخص رؤيته، ويُسجَّل كل سؤال.'],
   ['One price, every app', 'سعر واحد، كل التطبيقات', 'No modules to buy. Payroll, plant, quality, portals and the AI review are in every pack.', 'لا وحدات إضافية للشراء. الرواتب والآليات والجودة والبوابات ومراجعة الذكاء الاصطناعي مشمولة في كل باقة.'],
 ];
 
