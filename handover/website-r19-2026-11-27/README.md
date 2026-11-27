@@ -16,7 +16,16 @@ and read, has a good pitch", then "Yes, after R18" to the recommended changes.
 - Demo library (owner: planned, not yet): goes under Product beside Product tour.
 
 ## State
-Website tests 69 passed; browser EN/AR desktop and 375 px, no sideways scroll, no console errors.
-`test_the_built_site_passes_every_r18_gate` fails on this branch by design: the build is no longer R18's.
-**Next step after the owner's R18 receipt:** add `website_release_r19.py` with the R18 image as parent,
-a manifest, tests, retained R18 main JS/CSS and an owner command; then that test skips like R17's.
+
+**Prepared and tested, NOT live. Website R18 stays live until the owner runs the command below.**
+Release `jakh-website-20261127-r19`, folder `website-20261127-r19`, manifest `deploy/release/website-r19.json`
+(74 pages, 150 redirects), parent R18 image `4a2c09dd`. R18 main JS/CSS retained (hashes match `website-r18.json`).
+Website tests 69 passed; gateway 15; release tests OK (5 historical build matches skipped); browser EN/AR desktop
+and 375 px, no sideways scroll, no console errors. Not verified: hosted build and live gateway (the command checks both).
+
+## To put it live (Google Cloud Shell)
+
+    JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
+    git -C "$JAKH_SOURCE" fetch origin work/website-r19-clarity-2026-11-27
+    git -C "$JAKH_SOURCE" show FETCH_HEAD:deploy/release/run_website_clarity.sh > /tmp/jakh-website-r19.sh
+    bash /tmp/jakh-website-r19.sh <full commit id>
