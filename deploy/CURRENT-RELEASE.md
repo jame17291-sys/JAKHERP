@@ -1,3 +1,7 @@
+# 27 November 2026 — Retiring the older R47 rollback point prepared, NOT run
+
+Owner chose "option 2". `deploy/cleanup/retire_r47_project_company_20261127.sh` (SHA-256 `affcecba…5bde06`) removes the stopped `jakh-demo-r47-project-company-live` container and image `7082bb4d5702` tags, only if the live demo is document-control on `e91d4725ef6a`, the onboarding rollback is stopped on `285686f952ef`, and no service or timer names it. Stated once to the owner: the live demo had run about 8 hours, and afterwards only one rollback point remains.
+
 # 27 November 2026 — ERP image clean-up done: 1.7 GB → 2.3 GB free
 
 Run by the owner (unit `jakh-clean-erp-20261127`, success, 15 s): 22 stopped containers and 15 image IDs removed; gateway image kept (in use). Only 0.6 GB freed: the removed R47 images share most layers with the kept live document-control image and its two rollbacks, so those layers stay. Demo sign-in, jakh.net, portal and OPS answered afterwards. Further space would need a disk resize or retiring a rollback point; not done.
