@@ -13,6 +13,9 @@ MEDIA_TYPES = {
 # Files live in the deployment's private data directory, outside the web asset tree.
 GROUPS = (
     ('tender-course', 'Arabic course · Tender to Handover', 'الدورة العربية · من المناقصة إلى التسليم', (
+        ('tender-course-part-one', 'Part 1 · Tender, contract and site setup', 'من المناقصة إلى التسليم · الجزء الأول', '20:23',
+         'Play the first ten linked exercises as one chaptered walkthrough, from tender intake to the site store.',
+         'شاهد التمارين العشرة المترابطة في فيديو واحد بفصول، من تسجيل المناقصة إلى تجهيز مخزن الموقع.'),
         ('tender-course-intake', 'Register a tender and decide to bid', 'تسجيل دعوة المناقصة واتخاذ قرار التقدم', '2:32',
          'Enter the client, deadline and estimator, record the decision, and reopen the tender to verify its status.',
          'سجّل العميل والموعد ومهندس التكاليف، ثم وثّق القرار وتحقق منه بعد إعادة فتح المناقصة.'),
@@ -28,6 +31,21 @@ GROUPS = (
         ('tender-course-award', 'Record submission and a simulated award', 'توثيق تقديم المناقصة ونتيجة الترسية', '1:47',
          'Save the submission and simulated award references and verify the tender status.',
          'احفظ مرجعي التقديم والترسية التدريبية وتحقق من حالة المناقصة.'),
+        ('tender-course-budget', 'Check and release the project budget', 'مراجعة موازنة بند المشروع واعتمادها', '1:47',
+         'Map the budget product and verify the released quantity and amount.',
+         'اربط المنتج بالموازنة وتحقق من الكمية والمبلغ بعد الاعتماد.'),
+        ('tender-course-task', 'Assign and complete a quantity review task', 'إنشاء مهمة مطابقة الكمية وتنفيذها وإغلاقها', '2:54',
+         'Compare the real quotation and budget records, record the result, and close the task.',
+         'قارن سجلي العرض والموازنة وسجّل النتيجة ثم أغلق المهمة.'),
+        ('tender-course-locations', 'Set up the building and work zone', 'إعداد المبنى ومنطقة العمل', '1:40',
+         'Create a building and child zone and check the project and company links.',
+         'أنشئ المبنى والمنطقة التابعة له، وتحقق من ربطهما بالمشروع والشركة.'),
+        ('tender-course-contract', 'Configure and activate the training contract', 'ضبط العقد التدريبي واعتماده', '2:02',
+         'Review the linked contract BOQ, enter the approved journal and income account, and verify the active contract.',
+         'راجع جدول كميات العقد وحدد دفتر اليومية وحساب الإيرادات وتحقق من سريان العقد.'),
+        ('tender-course-site-store', 'Create and check a project site store', 'إنشاء مخزن الموقع والتحقق من ربطه بالمشروع', '1:11',
+         'Create the site warehouse and verify the attached returnable-materials location.',
+         'أنشئ مخزن المشروع وتحقق من موقع المواد القابلة للإرجاع المرتبط به.'),
     )),
     ('projects', 'Projects', 'المشاريع', (
         ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',

@@ -10,11 +10,17 @@ Training media belongs in the ERP application's private data directory under `ja
 
 ```text
 jakh-training/
+  tender-course-part-one/
   tender-course-intake/
   tender-course-estimate/
   tender-course-approval/
   tender-course-handover/
   tender-course-award/
+  tender-course-budget/
+  tender-course-task/
+  tender-course-locations/
+  tender-course-contract/
+  tender-course-site-store/
   project-task/
     video.mp4
     poster.jpg
@@ -26,6 +32,8 @@ jakh-training/
   maintenance-close/
   site-diary/
 ```
+
+The continuous Tender to Handover Part 1 video combines the first ten new exercises with ten Arabic chapter markers. It covers tender intake through site-store setup. The individual lessons remain selectable by task.
 
 Each lesson needs the same four files. The catalog displays complete lessons. Internal ERP sign-in is required for playback, captions, and posters. During a rehearsal, verify the Help link in both languages, play each video and seek within it, switch both caption tracks, and test that a signed-out request cannot fetch the video.
 
