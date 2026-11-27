@@ -15,7 +15,7 @@ G=$V/jakh-demo-reset/golden
 D=gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261128
 [[ "$(docker inspect -f '{{.State.Running}} {{.Image}}' jakh-demo-r47-document-control-live 2>/dev/null)" == "true sha256:e91d4725ef6a"* ]] \
   || stop 'the live demo is not R47 document-control; return this line.'
-systemctl list-units --no-legend --state=active,activating 'jakh*' 2>/dev/null | grep -qi reset \
+systemctl list-units --no-legend --type=service --state=active,activating 'jakh*' 2>/dev/null | grep -qi reset \
   && stop 'a demo reset is running now; try again in 30 minutes.'
 [[ -d "$G" ]] || stop "no golden folder at $G; return this line."
 RELEASES=(jakh-r47-existing-demo-20261123 jakh-r47-live-20261123 jakh-r47-live-20261123-failed-1758
