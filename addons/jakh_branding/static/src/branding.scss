@@ -167,6 +167,20 @@ body.bg-100:has(.jakh-login-shell) {
 
 .jakh-help { max-width: 880px; margin: auto; padding: 40px 24px; color: #20333b; }
 .jakh-help h1, .jakh-help h2 { color: #172e39; }
+.jakh-training { max-width: 1120px; }
+.jakh-training-back { display: inline-block; margin-block-end: 16px; }
+.jakh-training-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-block: 24px; }
+.jakh-training-section { margin-block: 28px; scroll-margin-block-start: 20px; }
+.jakh-training-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 800px) {
+    .jakh-training-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.jakh-training-lesson { width: 100%; max-width: 540px; overflow: hidden; border: 1px solid #dbe5e3; border-radius: 10px; background: #fff; }
+.jakh-training-lesson video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #172e39; }
+.jakh-training-lesson-copy { padding: 16px; }
+.jakh-training-lesson-copy h3 { font-size: 1.125rem; margin-block-end: 6px; }
+.jakh-training-lesson-copy p { margin-block-end: 6px; }
+.jakh-training-runtime { color: #4d6067; font-size: .875rem; }
 .jakh-demo { max-width: 960px; }
 .jakh-demo-label { margin-block: 28px 8px; color: #146e65; font-size: 12px; font-weight: 700; letter-spacing: .05em; }
 .jakh-demo-intro { margin-block: 24px; padding: 20px 24px; border-inline-start: 4px solid #146e65; background: #f3f8f7; border-radius: 4px; }

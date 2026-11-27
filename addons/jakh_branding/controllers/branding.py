@@ -1,9 +1,11 @@
 from odoo import http
 from odoo.http import request
+from odoo.http.stream import Stream
 from odoo.addons.web.controllers.webmanifest import WebManifest
 
 from ..brand_assets import icon_png
 from .demo import demo_available
+from .training import MEDIA_TYPES, catalog, media_path
 
 
 class JakhBranding(http.Controller):
@@ -19,8 +21,36 @@ class JakhBranding(http.Controller):
     def help_page(self):
         response = request.render('jakh_branding.help_page', {
             'demo_available': demo_available(request.env, request.httprequest.cookies.get('cids')),
+            'training_access': request.env.user._is_internal(),
+            'training_ar': (request.env.user.lang or '').startswith('ar'),
         })
         response.headers['Cache-Control'] = 'no-store'
+        return response
+
+    @http.route('/jakh/help/training', type='http', auth='user', methods=['GET'], readonly=True)
+    def training_library(self):
+        if not request.env.user._is_internal():
+            raise request.not_found()
+        arabic = (request.env.user.lang or '').startswith('ar')
+        response = request.render('jakh_branding.training_library', {
+            'training_ar': arabic,
+            'training_groups': catalog(arabic),
+        })
+        response.headers['Cache-Control'] = 'private, no-store'
+        return response
+
+    @http.route('/jakh/help/training/media/<string:lesson>/<string:asset>',
+                type='http', auth='user', methods=['GET'], readonly=True)
+    def training_media(self, lesson, asset):
+        if not request.env.user._is_internal():
+            raise request.not_found()
+        path = media_path(lesson, asset)
+        if path is None:
+            raise request.not_found()
+        stream = Stream(type='path', path=str(path), mimetype=MEDIA_TYPES[asset],
+                        download_name=asset, public=False)
+        response = stream.get_response()
+        response.headers['Cache-Control'] = 'private, no-store'
         return response
 
 

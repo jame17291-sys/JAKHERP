@@ -1,0 +1,26 @@
+# Training Library
+
+ERP users open the library from **Help & Product Information**. OPS links to the same page on the hosted demo. The public website can continue to show product previews.
+
+## Deploying the catalog
+
+Use the target ERP's current release and backup process. Upgrade the `jakh_branding` addon to load the Help link and catalog page. The OPS staff link is a change to the CRM frontend. Publish it after the ERP route and media have passed verification.
+
+Training media belongs in the ERP application's private data directory under `jakh-training/`. Use the application user's existing data-directory permissions. Keep the finished videos and subtitles in the private release artifact or approved media store.
+
+```text
+jakh-training/
+  project-task/
+    video.mp4
+    poster.jpg
+    ar.vtt
+    en.vtt
+  contract-rfi/
+  maintenance-create/
+  maintenance-close/
+  site-diary/
+```
+
+Each lesson needs the same four files. The catalog displays complete lessons. Internal ERP sign-in is required for playback, captions, and posters. During a rehearsal, verify the Help link in both languages, play each video and seek within it, switch both caption tracks, and test that a signed-out request cannot fetch the video.
+
+Future lessons add a translated catalog entry in `jakh_branding/controllers/training.py` and use the same four-file layout. Keep the media directory in the release and recovery plan so a database refresh leaves the lesson catalog available.

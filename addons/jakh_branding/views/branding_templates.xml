@@ -111,6 +111,11 @@
         <h1>JAKH ERP Help</h1>
         <p>Use the single Modules column or the dashboard to open your work. CRM, estimating, projects, commercial, procurement, finance, Quality/HSE and document control are available together according to your permissions. Reports and My Approvals are always in the same navigation.</p>
         <p>Contact your platform owner for access, process configuration, training or support. Do not send passwords or private invitation links.</p>
+        <section t-if="training_access" class="jakh-demo-intro" aria-labelledby="training-help-title">
+          <h2 id="training-help-title" t-out="'مكتبة التدريب' if training_ar else 'Training Library'"/>
+          <p t-out="'تعلّم خطوات العمل في جاك من خلال دروس تطبيقية مسجّلة.' if training_ar else 'Learn JAKH ERP workflows through recorded, hands-on lessons.'"/>
+          <a href="/jakh/help/training" class="btn btn-primary" t-out="'افتح مكتبة التدريب' if training_ar else 'Open the Training Library'"/>
+        </section>
         <section t-if="demo_available" class="jakh-demo-intro" aria-labelledby="demo-help-title">
           <h2 id="demo-help-title">Retained construction demo</h2>
           <p>Explore the synthetic construction journey and open the demo records your role can access. Changes remain available for your next visit.</p>
@@ -126,6 +131,41 @@
         <h2 id="crm-probability">Opportunity probability</h2>
         <p>Probability estimates use recorded lead outcomes and configured attributes. They are estimates, not promises. Review the available history and adjust a manual probability when justified.</p>
         <a href="/jakh" class="btn btn-primary">Return to JAKH ERP</a>
+      </main>
+    </t>
+  </template>
+  <template id="training_library" name="JAKH ERP Training Library">
+    <t t-call="web.frontend_layout" title="'مكتبة تدريب جاك' if training_ar else 'JAKH ERP Training Library'"
+       no_header="True" no_footer="True">
+      <main class="jakh-help jakh-training" t-att-lang="'ar' if training_ar else 'en'" t-att-dir="'rtl' if training_ar else 'ltr'">
+        <a href="/jakh/help" class="jakh-training-back" t-out="'المساعدة ومعلومات المنتج' if training_ar else 'Help &amp; Product Information'"/>
+        <h1 t-out="'مكتبة التدريب' if training_ar else 'Training Library'"/>
+        <p t-out="'دروس تطبيقية من جاك بصوت عربي وترجمة عربية وإنجليزية قابلة للاختيار.' if training_ar else 'Hands-on lessons from JAKH ERP with Arabic narration and selectable Arabic and English captions.'"/>
+        <p t-if="not training_groups" t-out="'ستظهر الدروس هنا عند إتاحتها.' if training_ar else 'Lessons will appear here when they are available.'"/>
+        <nav t-if="training_groups" class="jakh-training-nav" t-att-aria-label="'أقسام التدريب' if training_ar else 'Training sections'">
+          <a t-foreach="training_groups" t-as="group" t-att-href="'#' + group['id']" t-out="group['title']"/>
+        </nav>
+        <section t-foreach="training_groups" t-as="group" class="jakh-training-section" t-att-id="group['id']"
+                 t-att-aria-labelledby="group['id'] + '-heading'">
+          <h2 t-att-id="group['id'] + '-heading'" t-out="group['title']"/>
+          <div class="jakh-training-grid">
+            <article t-foreach="group['lessons']" t-as="lesson" class="jakh-training-lesson" t-att-id="lesson['id']">
+              <video controls="controls" preload="none" playsinline="playsinline" t-att-poster="lesson['media'] + '/poster.jpg'"
+                     t-att-aria-labelledby="lesson['id'] + '-heading'">
+                <source t-att-src="lesson['media'] + '/video.mp4'" type="video/mp4"/>
+                <track kind="captions" srclang="ar" label="العربية" t-att-src="lesson['media'] + '/ar.vtt'"
+                       t-att-default="'default' if training_ar else None"/>
+                <track kind="captions" srclang="en" label="English" t-att-src="lesson['media'] + '/en.vtt'"
+                       t-att-default="None if training_ar else 'default'"/>
+              </video>
+              <div class="jakh-training-lesson-copy">
+                <h3 t-att-id="lesson['id'] + '-heading'" t-out="lesson['title']"/>
+                <p t-out="lesson['description']"/>
+                <span class="jakh-training-runtime" dir="ltr" t-out="lesson['duration']"/>
+              </div>
+            </article>
+          </div>
+        </section>
       </main>
     </t>
   </template>

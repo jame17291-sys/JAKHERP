@@ -144,7 +144,9 @@ function renderShell() {
   app.innerHTML = String(html`<div class="shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#/today"><span class="brand-mark" aria-hidden="true">J</span><span>JAKH <b>CRM</b></span></a>
-      <nav class="nav" aria-label="Main">${NAV.map(([id, text, glyph]) => html`<a href="#/${id}" data-nav="${id}">${raw(icon(glyph))}<span>${text}</span>${id === 'enquiries' ? raw('<span class="nav-count" data-badge hidden></span>') : ''}</a>`)}</nav>
+      <nav class="nav" aria-label="Main">${NAV.map(([id, text, glyph]) => html`<a href="#/${id}" data-nav="${id}">${raw(icon(glyph))}<span>${text}</span>${id === 'enquiries' ? raw('<span class="nav-count" data-badge hidden></span>') : ''}</a>`)}
+        <a href="https://demo.jakh.net/jakh/help/training" target="_blank" rel="noopener">${raw(icon('quote'))}<span>ERP Training Library</span></a>
+      </nav>
       <div class="side-foot"><span class="who" title="${state.user.email}">${state.user.name}</span>
         <button class="button button-quiet" data-action="sign-out">${raw(icon('logout'))}<span>Sign out</span></button></div>
     </aside>

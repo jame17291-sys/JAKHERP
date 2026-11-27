@@ -1,0 +1,67 @@
+from pathlib import Path
+
+from odoo.tools import config
+
+
+MEDIA_TYPES = {
+    'video.mp4': 'video/mp4',
+    'ar.vtt': 'text/vtt; charset=utf-8',
+    'en.vtt': 'text/vtt; charset=utf-8',
+    'poster.jpg': 'image/jpeg',
+}
+
+# Files live in the deployment's private data directory, outside the web asset tree.
+GROUPS = (
+    ('projects', 'Projects', 'المشاريع', (
+        ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',
+         'Assign the follow-up, check the drawing reference, and verify completion.',
+         'أسند مهمة المتابعة، وتحقق من مرجع الرسم، وراجع اكتمال المهمة.'),
+    )),
+    ('contracts', 'Contract administration', 'إدارة العقود', (
+        ('contract-rfi', 'Create, answer, and close an RFI', 'إنشاء طلب استيضاح وتسجيل الرد وإغلاقه', '3:00',
+         'Send the request to the engineer, record the reply, and verify the closed record.',
+         'أحل الطلب إلى المهندس، وسجّل الرد، وتحقق من إغلاق الطلب.'),
+    )),
+    ('equipment', 'Plant and equipment', 'الآليات والمعدات', (
+        ('maintenance-create', 'Create and schedule maintenance requests', 'إنشاء طلبات الصيانة وجدولتها', '3:00',
+         'Log a fault and schedule preventive service for the same asset.',
+         'سجّل عطلًا، وجدول صيانة وقائية للمعدة نفسها.'),
+        ('maintenance-close', 'Carry out and close a maintenance request', 'تنفيذ طلب صيانة وإغلاقه', '2:00',
+         'Start the work, record the result, and check asset availability after closing the request.',
+         'ابدأ العمل، وسجّل النتيجة، وتحقق من إتاحة المعدة بعد إغلاق الطلب.'),
+    )),
+    ('site', 'Site, quality and safety', 'الموقع والجودة والسلامة', (
+        ('site-diary', 'Create and submit a daily site diary', 'إنشاء يومية الموقع وإرسالها للمراجعة', '1:50',
+         'Enter the day’s crew, equipment, work and delays, then verify the submitted diary.',
+         'سجّل العمالة والمعدات والأعمال والتأخير، ثم تحقق من إرسال اليومية للمراجعة.'),
+    )),
+)
+LESSON_IDS = {lesson[0] for _, _, _, lessons in GROUPS for lesson in lessons}
+
+
+def media_path(lesson, asset):
+    if lesson not in LESSON_IDS or asset not in MEDIA_TYPES:
+        return None
+    base = Path(config['data_dir']).resolve()
+    try:
+        path = (base / 'jakh-training' / lesson / asset).resolve(strict=True)
+        if path.is_relative_to(base / 'jakh-training') and path.is_file() and path.stat().st_size:
+            return path
+    except (OSError, RuntimeError):
+        pass
+    return None
+
+
+def catalog(arabic):
+    groups = []
+    for key, en, ar, lessons in GROUPS:
+        entries = [
+            {'id': slug, 'title': title_ar if arabic else title_en, 'duration': duration,
+             'description': desc_ar if arabic else desc_en,
+             'media': '/jakh/help/training/media/' + slug}
+            for slug, title_en, title_ar, duration, desc_en, desc_ar in lessons
+            if all(media_path(slug, asset) for asset in MEDIA_TYPES)
+        ]
+        if entries:
+            groups.append({'id': key, 'title': ar if arabic else en, 'lessons': entries})
+    return groups
