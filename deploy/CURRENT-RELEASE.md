@@ -1,4 +1,6 @@
-# 27 November 2026 — Website R20 prepared, NOT live: review fixes on the live document-management build
+# 27 November 2026 — Website R20 LIVE: review fixes on the live document-management build
+
+Website R20 LIVE since 27 November 2026, 19:22 UTC: commit `0441b3e3`, image `sha256:c6901667e9a154b50e1dced37a646bbdca24369eb7f5999606a528b64cab5fc6`, parent `sha256:386735e676bf481997cf766a12b36d42c51bb94234131fadb1e0bfe0f9cea913` (the off-tooling document-management release, Compose folder `website-20261127-dms`, serving the accepted live-build files). Main JS `index-oKxDbi29.js`, CSS `index-DYNbQW_8.css`, vendor `vendor-vf9zdaai.js`. Cutover: 72 pages OK, earlier assets still served, no failures, ERP login 302. **VM disk only 1.0 GB free at facts** (5.0 GB at R19 the same morning). Outside check (through Cloudflare): new tiles, AI reason, About wording, Arabic link label, Document Management section, pricing teaser; /en|ar/whats-new 308 to Platform; R19 and live-build main JS still 200. Two extra owner reruns stopped safely (SSH closed; existing release folder refused a second copy).
 
 The live site was changed outside the release tooling (Cloudflare build, document-management section). R20 carries those edits and accepts only R19 or that exact build as parent. Branch `work/website-r20-review-2026-11-27`, manifest `deploy/release/website-r20.json` (72 pages, 152 redirects). [R20 handover](../handover/website-r20-2026-11-27/README.md).
 
