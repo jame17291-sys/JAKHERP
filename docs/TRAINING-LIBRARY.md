@@ -21,6 +21,13 @@ jakh-training/
   tender-course-locations/
   tender-course-contract/
   tender-course-site-store/
+  tender-course-demand/
+  tender-course-requisition/
+  tender-course-pricing/
+  tender-course-confirm/
+  tender-course-receipt/
+  cost-recovery-cvr/
+  cost-recovery-threshold/
   project-task/
     video.mp4
     poster.jpg
