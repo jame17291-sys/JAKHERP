@@ -79,6 +79,9 @@ GROUPS = (
         ('tender-course-vendor-payment', 'Record and verify the supplier payment', 'تسجيل دفعة المورد والتحقق منها', '1:16',
          'Use the manual payment journal, confirm the zero balance, and reopen the linked payment.',
          'سجّل الدفع اليدوي وتحقق من تصفير الرصيد ثم أعد فتح الدفعة المرتبطة.'),
+        ('tender-course-quality-check', 'Verify and close the site inspection', 'تسجيل فحص الموقع والتحقق منه وإغلاقه', '2:04',
+         'Create the general site inspection, record the result, attach the approved diary and verify closure.',
+         'أنشئ فحص الموقع العام وسجّل النتيجة وأرفق اليومية المعتمدة وتحقق من الإغلاق.'),
     )),
     ('cost-recovery-course', 'Arabic course · Cost Overrun to Recovery', 'الدورة العربية · من تجاوز التكلفة إلى التعافي', (
         ('cost-recovery-cvr', 'Read the cost and forecast report', 'قراءة تقرير تكلفة المشروع وتوقعاته', '1:33',
@@ -97,6 +100,11 @@ GROUPS = (
          'Recheck the same alert, verify its closure and reconcile the updated cost forecast.',
          'أعد تقييم الاستثناء نفسه وتحقق من إغلاقه وطابق التوقع المحدّث.'),
     )),
+    ('quality-course', 'Arabic course · Rejected Inspection to Acceptance', 'الدورة العربية · من رفض الفحص إلى قبوله', (
+        ('quality-course-trace', 'Trace MAR, MIR and WIR', 'تتبّع اعتماد المواد وفحصها وفحص الأعمال', '2:10',
+         'Open the three dedicated registers and find the material approval, receipt and rejected installation inspection.',
+         'افتح السجلات الثلاثة وتتبّع اعتماد المادة وفحص الاستلام وفحص التركيب المرفوض.'),
+    )),
     ('subcontract-course', 'Arabic course · Subcontract Award to Final Payment', 'الدورة العربية · من ترسية عقد الباطن إلى السداد', (
         ('subcontract-course-award-intake', 'Prepare a subcontract package requisition', 'إعداد طلب حزمة أعمال مقاول الباطن', '1:44',
          'Build a service requisition against the released work package and submit its quantities.',
@@ -114,6 +122,9 @@ GROUPS = (
         ('plant-course-parts', 'Start the repair and issue the spare part', 'بدء الإصلاح وصرف قطعة الغيار', '1:41',
          'Start the corrective job, issue one training part, and verify the recorded cost.',
          'ابدأ طلب الإصلاح واصرف قطعة التدريب وتحقق من التكلفة المسجّلة.'),
+        ('plant-course-release', 'Complete the repair and verify availability', 'إقفال طلب الإصلاح والتحقق من إتاحة المعدة', '2:53',
+         'Record the simulated repair result, verify the operational status, and release the excavator.',
+         'سجّل نتيجة الإصلاح في المحاكاة وأقفل الطلب وتحقق من إتاحة الحفارة.'),
     )),
     ('projects', 'Projects', 'المشاريع', (
         ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',
