@@ -104,6 +104,9 @@ GROUPS = (
         ('quality-course-trace', 'Trace MAR, MIR and WIR', 'تتبّع اعتماد المواد وفحصها وفحص الأعمال', '2:10',
          'Open the three dedicated registers and find the material approval, receipt and rejected installation inspection.',
          'افتح السجلات الثلاثة وتتبّع اعتماد المادة وفحص الاستلام وفحص التركيب المرفوض.'),
+        ('quality-course-reinspection', 'Create and verify the work reinspection', 'إنشاء إعادة فحص الأعمال والتحقق منها', '2:06',
+         'Create the same-opening reinspection, record the simulated decision and attach verification evidence.',
+         'أنشئ إعادة الفحص لنفس الفتحة وسجّل نتيجة المحاكاة وأرفق الدليل.'),
     )),
     ('subcontract-course', 'Arabic course · Subcontract Award to Final Payment', 'الدورة العربية · من ترسية عقد الباطن إلى السداد', (
         ('subcontract-course-award-intake', 'Prepare a subcontract package requisition', 'إعداد طلب حزمة أعمال مقاول الباطن', '1:44',
@@ -125,6 +128,9 @@ GROUPS = (
         ('plant-course-release', 'Complete the repair and verify availability', 'إقفال طلب الإصلاح والتحقق من إتاحة المعدة', '2:53',
          'Record the simulated repair result, verify the operational status, and release the excavator.',
          'سجّل نتيجة الإصلاح في المحاكاة وأقفل الطلب وتحقق من إتاحة الحفارة.'),
+        ('plant-course-execute-preventive-service', 'Complete the preventive service and verify availability', 'تنفيذ الخدمة الوقائية والتحقق من إتاحة الآلية', '1:22',
+         'Record the planned work checklist, finish the simulated service and verify availability in the equipment register.',
+         'سجّل قائمة تحقق الخدمة، وأقفل التمرين، وتحقق من إتاحة الآلية في سجلها.'),
     )),
     ('projects', 'Projects', 'المشاريع', (
         ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',
