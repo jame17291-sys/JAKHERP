@@ -61,6 +61,12 @@ GROUPS = (
         ('tender-course-receipt', 'Receive and verify serial-tracked materials', 'استلام المواد المتتبعة بالأرقام التسلسلية والتحقق منها', '1:52',
          'Resolve a missing serial error, validate 12 windows, and reopen the receipt to verify the moves.',
          'عالج خطأ الأرقام التسلسلية وأكّد استلام ١٢ نافذة، ثم أعد فتح الحركة للتحقق.'),
+        ('tender-course-issue', 'Reserve and complete the project stock issue', 'حجز مواد المشروع وإتمام الصرف', '1:19',
+         'Verify available stock, issue the reserved serials, and reopen the approved demand.',
+         'تحقق من المخزون المتاح واصرف الأرقام المحجوزة ثم أعد فتح الطلب.'),
+        ('tender-course-issue-cost', 'Verify the posted window issue cost', 'التحقق من تكلفة صرف النوافذ المرحّلة', '1:18',
+         'Generate the project cost report and reconcile the AED 14,400 actual cost to the issued material.',
+         'أنشئ تقرير التكلفة وطابق مبلغ ١٤٬٤٠٠ درهم مع صرف النوافذ.'),
     )),
     ('cost-recovery-course', 'Arabic course · Cost Overrun to Recovery', 'الدورة العربية · من تجاوز التكلفة إلى التعافي', (
         ('cost-recovery-cvr', 'Read the cost and forecast report', 'قراءة تقرير تكلفة المشروع وتوقعاته', '1:33',
@@ -69,6 +75,9 @@ GROUPS = (
         ('cost-recovery-threshold', 'Approve and evaluate the cost threshold', 'اعتماد حد تجاوز التكلفة وتقييمه', '1:28',
          'Assign a rule owner, approve the threshold, and verify the generated project exception.',
          'عيّن مالك القاعدة واعتمد الحد وتحقق من الاستثناء الناتج.'),
+        ('cost-recovery-investigate', 'Trace the cost exception and record a recovery plan', 'تتبّع استثناء التكلفة وتوثيق خطة التعافي', '2:01',
+         'Follow the owner’s activity, drill into source costs, and record the proposed action.',
+         'تابع النشاط المسند، وافتح الوقائع المصدرية، وسجّل إجراء التعافي المقترح.'),
     )),
     ('projects', 'Projects', 'المشاريع', (
         ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',
