@@ -67,6 +67,9 @@ GROUPS = (
         ('tender-course-issue-cost', 'Verify the posted window issue cost', 'التحقق من تكلفة صرف النوافذ المرحّلة', '1:18',
          'Generate the project cost report and reconcile the AED 14,400 actual cost to the issued material.',
          'أنشئ تقرير التكلفة وطابق مبلغ ١٤٬٤٠٠ درهم مع صرف النوافذ.'),
+        ('tender-course-diary', 'Record and approve the site diary', 'تسجيل يومية الموقع واعتمادها', '1:51',
+         'Enter crew, equipment and delays, then approve the diary tied to the issued windows.',
+         'سجّل العمالة والمعدات والتأخير واعتمد اليومية المرتبطة بالنوافذ المصروفة.'),
     )),
     ('cost-recovery-course', 'Arabic course · Cost Overrun to Recovery', 'الدورة العربية · من تجاوز التكلفة إلى التعافي', (
         ('cost-recovery-cvr', 'Read the cost and forecast report', 'قراءة تقرير تكلفة المشروع وتوقعاته', '1:33',
@@ -81,6 +84,9 @@ GROUPS = (
         ('cost-recovery-forecast', 'Build and approve the reconciled forecast', 'إعداد توقع التكلفة المصالَح واعتماده', '2:03',
          'Reconcile posted actuals, remaining commitments, open work and risk, then approve the new forecast.',
          'طابق الفعلي والالتزامات والأعمال المتبقية والمخاطر، ثم اعتمد التوقع الجديد.'),
+        ('cost-recovery-closure', 'Recheck and close the cost exception', 'إعادة تقييم استثناء التكلفة والتحقق من إغلاقه', '1:18',
+         'Recheck the same alert, verify its closure and reconcile the updated cost forecast.',
+         'أعد تقييم الاستثناء نفسه وتحقق من إغلاقه وطابق التوقع المحدّث.'),
     )),
     ('subcontract-course', 'Arabic course · Subcontract Award to Final Payment', 'الدورة العربية · من ترسية عقد الباطن إلى السداد', (
         ('subcontract-course-award-intake', 'Prepare a subcontract package requisition', 'إعداد طلب حزمة أعمال مقاول الباطن', '1:44',
@@ -93,6 +99,9 @@ GROUPS = (
          'سجّل أربع ساعات لموظفٍ واحد وتحقق من المهمة وبند العمل المعتمد.'),
     )),
     ('plant-course', 'Arabic course · Plant Breakdown to Return to Service', 'الدورة العربية · من عطل المعدة إلى العودة للخدمة', (
+        ('plant-course-request-intake', 'Raise corrective and preventive requests', 'إنشاء طلبي الصيانة التصحيحية والوقائية', '2:57',
+         'Create and verify separate breakdown and scheduled maintenance requests for the same excavator.',
+         'أنشئ طلبي صيانة منفصلين للعطل وللخدمة المجدولة للحفارة نفسها.'),
         ('plant-course-parts', 'Start the repair and issue the spare part', 'بدء الإصلاح وصرف قطعة الغيار', '1:41',
          'Start the corrective job, issue one training part, and verify the recorded cost.',
          'ابدأ طلب الإصلاح واصرف قطعة التدريب وتحقق من التكلفة المسجّلة.'),
