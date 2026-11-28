@@ -142,6 +142,9 @@ GROUPS = (
         ('subcontract-course-award-order', 'Price and confirm the subcontract order', 'تسعير أمر مقاول الباطن وتأكيده', '1:31',
          'Price two service units, reserve AED 5,000 and confirm the linked purchase order.',
          'سعّر وحدتي خدمة واحجز خمسة آلاف درهم ثم أكد أمر الشراء المرتبط.'),
+        ('subcontract-course-finance-terms', 'Set and approve subcontract finance terms', 'إعداد الشروط المالية لمقاول الباطن واعتمادها', '1:22',
+         'Tie the retention rule to the purchase order and approve the agreement before certification.',
+         'اربط قاعدة المحتجزات بأمر الشراء واعتمد الاتفاقية قبل إعداد المستخلص.'),
     )),
     ('payroll-course', 'Arabic course · Site Timesheet to Payslip and Project Cost', 'الدورة العربية · من ساعات الموقع إلى الراتب وتكلفة المشروع', (
         ('payroll-course-timesheet', 'Enter and verify the project timesheet', 'إدخال ساعات الموقع والتحقق من حفظها', '1:32',
@@ -162,6 +165,12 @@ GROUPS = (
         ('payroll-course-labour-charge', 'Prepare the site labour allocation', 'إعداد تحميل ساعات الموقع على المشروع', '1:16',
          'Limit the cost run to the project and cutoff, and verify the AED 200 allocation.',
          'احصر التحميل في المشروع وتاريخ القطع وتحقق من مبلغ مئتي درهم.'),
+        ('payroll-course-post-labour', 'Post and verify the AED 200 project cost', 'ترحيل تكلفة عمالة المشروع والتحقق من مئتي درهم', '1:02',
+         'Accept the linked feed and verify the posted debit and offset against the four hours.',
+         'اقبل التغذية المرتبطة وتحقق من القيد المدين والمقابل للساعات الأربع.'),
+        ('payroll-course-new-fitout-employee', 'Create and verify an employee in the selected company', 'إنشاء موظف والتحقق من شركته', '1:10',
+         'Switch to Fit-Out, create a fictional employee and verify the saved company before archiving the example.',
+         'انتقل إلى شركة التشطيبات وأنشئ موظفًا تدريبيًا وتحقق من شركته ثم أرشف مثال التمرين.'),
     )),
     ('plant-course', 'Arabic course · Plant Breakdown to Return to Service', 'الدورة العربية · من عطل المعدة إلى العودة للخدمة', (
         ('plant-course-request-intake', 'Raise corrective and preventive requests', 'إنشاء طلبي الصيانة التصحيحية والوقائية', '2:57',
@@ -176,6 +185,11 @@ GROUPS = (
         ('plant-course-execute-preventive-service', 'Complete the preventive service and verify availability', 'تنفيذ الخدمة الوقائية والتحقق من إتاحة الآلية', '1:22',
          'Record the planned work checklist, finish the simulated service and verify availability in the equipment register.',
          'سجّل قائمة تحقق الخدمة، وأقفل التمرين، وتحقق من إتاحة الآلية في سجلها.'),
+    )),
+    ('materials-shortage-course', 'Arabic course · Site Material Shortage to Supplier Payment', 'الدورة العربية · من عجز مواد الموقع إلى سداد المورد', (
+        ('material-course-tile-product', 'Create a Stocked Tile Product Measured in Square Metres', 'إنشاء صنف بلاط مخزني بوحدة المتر المربع', '1:04',
+         'Create the tile for Palm Crest and verify the unit, company and costing setup.',
+         'أنشئ بلاط بالم كريست وتحقق من وحدة القياس والشركة وإعداد التكلفة.'),
     )),
     ('projects', 'Projects', 'المشاريع', (
         ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',
