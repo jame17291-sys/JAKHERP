@@ -78,6 +78,24 @@ GROUPS = (
         ('cost-recovery-investigate', 'Trace the cost exception and record a recovery plan', 'تتبّع استثناء التكلفة وتوثيق خطة التعافي', '2:01',
          'Follow the owner’s activity, drill into source costs, and record the proposed action.',
          'تابع النشاط المسند، وافتح الوقائع المصدرية، وسجّل إجراء التعافي المقترح.'),
+        ('cost-recovery-forecast', 'Build and approve the reconciled forecast', 'إعداد توقع التكلفة المصالَح واعتماده', '2:03',
+         'Reconcile posted actuals, remaining commitments, open work and risk, then approve the new forecast.',
+         'طابق الفعلي والالتزامات والأعمال المتبقية والمخاطر، ثم اعتمد التوقع الجديد.'),
+    )),
+    ('subcontract-course', 'Arabic course · Subcontract Award to Final Payment', 'الدورة العربية · من ترسية عقد الباطن إلى السداد', (
+        ('subcontract-course-award-intake', 'Prepare a subcontract package requisition', 'إعداد طلب حزمة أعمال مقاول الباطن', '1:44',
+         'Build a service requisition against the released work package and submit its quantities.',
+         'أنشئ طلب حزمة الخدمات على بند هيكل العمل المعتمد وأرسل كمياته.'),
+    )),
+    ('payroll-course', 'Arabic course · Site Timesheet to Payslip and Project Cost', 'الدورة العربية · من ساعات الموقع إلى الراتب وتكلفة المشروع', (
+        ('payroll-course-timesheet', 'Enter and verify the project timesheet', 'إدخال ساعات الموقع والتحقق من حفظها', '1:32',
+         'Enter four hours for one employee and verify the task and released work package.',
+         'سجّل أربع ساعات لموظفٍ واحد وتحقق من المهمة وبند العمل المعتمد.'),
+    )),
+    ('plant-course', 'Arabic course · Plant Breakdown to Return to Service', 'الدورة العربية · من عطل المعدة إلى العودة للخدمة', (
+        ('plant-course-parts', 'Start the repair and issue the spare part', 'بدء الإصلاح وصرف قطعة الغيار', '1:41',
+         'Start the corrective job, issue one training part, and verify the recorded cost.',
+         'ابدأ طلب الإصلاح واصرف قطعة التدريب وتحقق من التكلفة المسجّلة.'),
     )),
     ('projects', 'Projects', 'المشاريع', (
         ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',
