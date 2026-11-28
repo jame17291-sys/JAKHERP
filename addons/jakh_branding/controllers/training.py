@@ -171,6 +171,9 @@ GROUPS = (
         ('payroll-course-new-fitout-employee', 'Create and verify an employee in the selected company', 'إنشاء موظف والتحقق من شركته', '1:10',
          'Switch to Fit-Out, create a fictional employee and verify the saved company before archiving the example.',
          'انتقل إلى شركة التشطيبات وأنشئ موظفًا تدريبيًا وتحقق من شركته ثم أرشف مثال التمرين.'),
+        ('payroll-course-create-site-travel-expense', 'Submit an Employee Travel Expense', 'تقديم مطالبة بمصروف تنقل', '1:26',
+         'Enter, document and submit a fictional employee-paid project expense.',
+         'سجّل مصروف تنقل دفعه موظف من ماله، وأرفق الدليل وقدّم المطالبة.'),
     )),
     ('plant-course', 'Arabic course · Plant Breakdown to Return to Service', 'الدورة العربية · من عطل المعدة إلى العودة للخدمة', (
         ('plant-course-request-intake', 'Raise corrective and preventive requests', 'إنشاء طلبي الصيانة التصحيحية والوقائية', '2:57',
@@ -190,6 +193,12 @@ GROUPS = (
         ('material-course-tile-product', 'Create a Stocked Tile Product Measured in Square Metres', 'إنشاء صنف بلاط مخزني بوحدة المتر المربع', '1:04',
          'Create the tile for Palm Crest and verify the unit, company and costing setup.',
          'أنشئ بلاط بالم كريست وتحقق من وحدة القياس والشركة وإعداد التكلفة.'),
+        ('material-course-tile-demand', 'Raise and Approve a 24-Square-Metre Material Demand', 'إنشاء طلب أربعة وعشرين مترًا مربعًا واعتماده', '1:21',
+         'Tie the tile demand to the project, work package, BOQ, location and site stock.',
+         'اربط طلب البلاط بالمشروع وحزمة العمل وبند الكميات والموقع والمخزن.'),
+        ('material-course-tile-requisition', 'Convert the Tile Shortage to a Purchase Requisition', 'تحويل عجز البلاط إلى طلب شراء', '1:01',
+         'Create and submit a requisition from the approved Palm Crest shortage without duplicating demand.',
+         'أنشئ طلب شراء من عجز بالم كريست المعتمد وأرسله مع حفظ الرابط إلى الطلب الأصلي.'),
     )),
     ('projects', 'Projects', 'المشاريع', (
         ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',
