@@ -100,6 +100,9 @@ GROUPS = (
         ('tender-course-closeout', 'Close the final account, contract and project', 'إغلاق الحساب الختامي والعقد والمشروع', '1:43',
          'Record the settlement basis, approve closure and reopen the contract and archived project.',
          'سجّل أساس التسوية واعتمد الإقفال ثم أعد فتح العقد والمشروع المؤرشف.'),
+        ('tender-course-record-no-bid', 'Record and verify a no-bid decision', 'تسجيل قرار عدم التقديم والتحقق منه', '1:33',
+         'Log the deadline, assign an estimator and verify the documented capacity decision without opening a cost estimate.',
+         'سجّل الموعد، وأسند المسؤولية إلى مقدّر التكاليف، وتحقق من قرار عدم التقديم بسبب عدم توفر فريق العمل.'),
     )),
     ('cost-recovery-course', 'Arabic course · Cost Overrun to Recovery', 'الدورة العربية · من تجاوز التكلفة إلى التعافي', (
         ('cost-recovery-cvr', 'Read the cost and forecast report', 'قراءة تقرير تكلفة المشروع وتوقعاته', '1:33',
@@ -134,6 +137,9 @@ GROUPS = (
         ('quality-course-submit-material-spec', 'Attach and Submit the Controlled Material Revision', 'إرفاق إصدار المادة المضبوط وإرساله للمراجعة', '1:00',
          'Add revision A, attach the training material data and freeze the file for review.',
          'أضف الإصدار أ وأرفق بيانات المادة التدريبية ثم أرسل الملف للمراجعة.'),
+        ('quality-course-create-material-approval', 'Raise the MAR Against the Submitted Revision', 'إنشاء طلب اعتماد المواد وربطه بالإصدار المقدّم', '0:48',
+         'Create the actual MAR through its dedicated Contract Administration menu and submit it.',
+         'أنشئ طلب اعتماد المواد من قائمته المخصصة في إدارة العقود وقدّمه.'),
     )),
     ('subcontract-course', 'Arabic course · Subcontract Award to Final Payment', 'الدورة العربية · من ترسية عقد الباطن إلى السداد', (
         ('subcontract-course-award-intake', 'Prepare a subcontract package requisition', 'إعداد طلب حزمة أعمال مقاول الباطن', '1:44',
@@ -217,6 +223,9 @@ GROUPS = (
         ('material-course-tile-pricing', 'Price the Shortage and Release the Purchase Order Draft', 'تسعير العجز وإعداد مسودة أمر الشراء', '0:56',
          'Compare the approved demand to the supplier quote and reserve AED 2,112 before releasing the draft.',
          'طابق العجز مع عرض المورد واحجز ألفين ومئة واثني عشر درهمًا قبل تجهيز المسودة.'),
+        ('material-course-confirm-tile-order', 'Confirm the Tile Order and Open Its Receipt', 'تأكيد أمر شراء البلاط وفتح مستند الاستلام', '0:54',
+         'Check the quote reference and confirm the purchase order before receiving stock into Palm Crest.',
+         'راجع مرجع العرض وأكد الأمر قبل استلام المخزون في بالم كريست.'),
     )),
     ('projects', 'Projects', 'المشاريع', (
         ('project-task', 'Create and complete a project task', 'إنشاء مهمة مشروع وإكمالها', '1:50',
