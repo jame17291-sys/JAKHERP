@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!erp-overlay.py
+!erp-training.patch
+!training_library.py
+!media-manifest.json
+!parent.json
