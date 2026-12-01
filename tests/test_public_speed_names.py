@@ -92,11 +92,15 @@ class PublicSpeedNames(unittest.TestCase):
             self.assertFalse(path.endswith('.csv') or '/migrations/' in path or '/security/' in path or '/views/' in path or '/data/' in path,
                              'R39 changes no view, access rule, data file or migration: ' + path)
         # The speed review, the Arabic labels and the PDF fix are byte-for-byte their reviewed commits.
+        # The Arabic labels were reviewed as 05de186 on work/ai-arabic-labels-2026-11-15, which main
+        # never merged; main carries them as its cherry-pick 4d8648d (same patch, same file bytes;
+        # handover/speed-names-r39-2026-11-15/verification.json). Comparing with the commit on main
+        # keeps this check independent of that side branch.
         for commit, files in (('3838e10', ('addons/jakh_ai/lib/provider.py', 'addons/jakh_core/models/dashboard.py',
                                            'addons/jakh_core/models/report_catalogue.py', 'addons/jakh_core/static/src/home.scss',
                                            'addons/jakh_designer/models/designer.py', 'addons/jakh_operations/models/role_centre.py',
                                            'addons/jakh_operations/static/src/project_workspace.scss')),
-                              ('05de186', ('addons/jakh_ai/__manifest__.py', 'addons/jakh_ai/i18n/ar.po', 'addons/jakh_ai/lib/checks.py',
+                              ('4d8648d', ('addons/jakh_ai/__manifest__.py', 'addons/jakh_ai/i18n/ar.po', 'addons/jakh_ai/lib/checks.py',
                                            'addons/jakh_ai/models/collect.py', 'addons/jakh_ai/models/review.py')),
                               ('a9fcf59', ('addons/jakh_operations/pdf_browser.py', 'addons/jakh_operations/pdf_service.py',
                                            'deploy/release/release.py', 'deploy/release/pdf_service_init.py'))):

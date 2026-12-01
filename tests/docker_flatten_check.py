@@ -7,6 +7,13 @@ extended attributes, a file capability, long and Arabic names, a volume, one fil
 many layers) and the image configuration fields (environment, working directory, user, port,
 volume, label, health check, stop signal, entrypoint, command). Then it makes the one-layer copy
 exactly as R41 does (save, merge, load) and proves it with the same proof R41 uses on the VM.
+
+Docker's layer tars carry only the security.capability attribute, so the user.jakh attribute
+never reaches flatten_image (observed on Docker 28.0.4 and 29.9.3, 1 December 2026). On the
+containerd store (the live VM's) it is already gone from the many-layer parent, the two images
+agree and the proof must pass. The classic store keeps building on the parent's own overlay
+directories, which still hold the attribute, and writes the tar only when the image is saved: the
+proof must then refuse the copy, and every difference it reports must be such an unsaved attribute.
 """
 import argparse
 import hashlib
@@ -62,6 +69,20 @@ def run(args, input=None, timeout=900):
     return result.stdout
 
 
+def classic_export(row):
+    """A file-list row as the classic store saves it: only the security.capability attribute survives."""
+    return row[:6] + (tuple(x for x in row[6] if x[0] == 'security.capability'),)
+
+
+def only_unexported_attributes(refusal):
+    """The proof refused for differences that are all, and only, attributes the classic save drops."""
+    differences = refusal['differences']
+    return (bool(differences) and refusal['refused'] == '%d paths differ between the parent and the copy' % len(differences)
+            and '/opt/x/attr' in [path for path, _, _ in differences]
+            and all(parent is not None and copy is not None and parent != copy and classic_export(parent) == copy
+                    for _, parent, copy in differences))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--store', required=True, choices=('classic', 'containerd'))
@@ -82,14 +103,21 @@ def main():
         config = F.flat_config(merged['parent_config'], merged['diff_id'], parent)
         F.load(work / 'layer.tar', config, merged['diff_id'], 'jakh-flatten-ci:flat', work / 'load.log')
         image = run(['docker', 'image', 'inspect', '--format', '{{.Id}}', 'jakh-flatten-ci:flat']).decode().strip()
-        evidence = F.prove(run, parent, image, merged['diff_id'])
+        reported = {}
+        try:
+            evidence = F.prove(run, parent, image, merged['diff_id'], report=reported.__setitem__)
+        except F.Refused as error:
+            if args.store != 'classic':
+                raise
+            evidence = {'refused': str(error), 'differences': reported.get('differences', [])}
         rows, _, _ = F.parse_manifest(run(F.walker_args(image), input=F.WALKER.encode(), timeout=1800))
 
     def sha(text):
         return hashlib.sha256(text.encode()).hexdigest()
     checks = {
         'many layers': parent_layers >= 50,
-        'one layer': evidence['layers'] == 1 and int(run(['docker', 'image', 'inspect', '--format', '{{len .RootFS.Layers}}', image])) == 1,
+        'one layer': evidence.get('layers', 1) == 1 and int(run(['docker', 'image', 'inspect', '--format', '{{len .RootFS.Layers}}', image])) == 1,
+        'identical, or refused only for attributes the classic save drops': 'refused' not in evidence or only_unexported_attributes(evidence),
         'deleted directory and file': '/opt/x/gone' not in rows and '/etc/issue.net' not in rows,
         'replaced directory': '/opt/x/replace/c' not in rows and rows['/opt/x/replace/d'][5] == sha('d\n'),
         'directory to file and back': rows['/opt/x/dir2file'][0] == 'f' and '/opt/x/dir2file/e' not in rows

@@ -27,14 +27,19 @@ ERP's own address: jakh.net serves the website only (`WEBSITE_ONLY` in
   Since 24 October 2026 every generated system address also answers 404 for the ERP's external
   API (`gateway_config.EXTERNAL_API_HIDDEN`: XML-RPC, JSON-RPC, JSON-2, `/json`, `/doc`, sign-in
   by API, `/web/version`); the web client's own calls are not affected.
-- `marketing-routes.conf`: the R8 map, SHA256
-  `5ebf2a3b4ae7450e43cb3daec053a2933ef13000c279abbfe6e4cc79bd0f270d`. It adds R8's
-  main JS to the live R7 map (SHA256
-  `e0534abf3e320e77164332542c36d603397f0dbdf5dbd54415c82f9adfc60a88`, which added
-  the two "For every role" pages with aliases and the R7 main JS/CSS to the R6 map
-  `046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7`). It goes live
-  with `deploy/release/website_release.py cutover`; CI requires it to equal the
-  generated candidate.
+- `marketing-routes.conf`: a preserved, historical copy, **not** the live map: website
+  R13's map, SHA256
+  `c1a08b4482939064843fecd100cfd12ee63708b5b1e120830797da762cf25dbf`
+  (`deploy/release/website-r13.json`); releases R14–R21 shipped freshly generated maps
+  while CI was not running and did not refresh it. Earlier copies were R8
+  (`5ebf2a3b4ae7450e43cb3daec053a2933ef13000c279abbfe6e4cc79bd0f270d`), R7
+  (`e0534abf3e320e77164332542c36d603397f0dbdf5dbd54415c82f9adfc60a88`) and R6
+  (`046e4d53a7491d270a9ef1bde57804315c75ccec3b1251e24fe99e15a3fd8ec7`). Each release
+  installs its generated `marketing-routes.candidate.conf` with
+  `deploy/release/website_release.py cutover`, whose SHA-256 its manifest records as
+  `gateway_map_sha256`. Owner decision, 1 December 2026: CI no longer compares this copy;
+  `check-release-map.mjs` requires the generated candidate to equal the map the newest
+  `deploy/release/website-rN.json` records, the same comparison the release makes.
 - `compose.reference.yaml`: nonsecret reference to the existing two-service
   topology, updated for this folder layout and requiring an explicitly verified
   website image. It is not an instruction to replace running services. Live
@@ -53,8 +58,13 @@ Build `../website` first, then run:
 
 ```sh
 node build-routes.mjs
-node --test build-routes.test.mjs
+node --test build-routes.test.mjs check-release-map.test.mjs
+node check-release-map.mjs
 ```
+
+The last command (also in CI) fails while the website build's routes differ from the newest
+release manifest: a website change that alters routes or packaged assets needs its reviewed
+`website-rN.json` (`website_release.py manifest` through that release's controller).
 
 The generator reads the shared source route registry and the exact built
 `../website/dist/client/site-routes.json`, verifies canonical files, SEO files,
