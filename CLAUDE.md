@@ -466,7 +466,10 @@ The CI workflow (`.github/workflows/quality.yml`) is the exact, tested recipe:
    `scripts/native_staging.py prepare/install/test` (see CI). Never use live or
    retained practice data.
 5. Website: `cd website && npm ci && npm run build && node --test tests/*.test.mjs scripts/*.test.mjs server/*.test.mjs`;
-   then `cd ../gateway && node build-routes.mjs && node --test build-routes.test.mjs`.
+   then `cd ../gateway && node build-routes.mjs && node --test build-routes.test.mjs check-release-map.test.mjs && node check-release-map.mjs`
+   (the generated map must equal the newest `deploy/release/website-rN.json` map; `marketing-routes.conf` is a preserved R13 copy).
+6. Release-controller tests read historical commits: use a full clone, never `--depth`
+   (CI checks out with `fetch-depth: 0`).
 
 ## Product and safety rules (summary of the handover)
 
