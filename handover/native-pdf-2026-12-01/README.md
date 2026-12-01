@@ -2,6 +2,9 @@
 
 **Status:** source fix and owner-run release controls prepared on branch `work/native-pdf-2026-12-01`.
 **Not deployed.** demo.jakh.net is unchanged until the owner runs the steps below.
+**Independently re-checked on the exact pinned Odoo nightly (1 December 2026):** every standard document printed
+through the separate PDF service, portal and Download button give PDFs, 0 failures in 701 native tests — see
+[independent-check-2026-12-01.md](independent-check-2026-12-01.md).
 
 ## What the owner saw
 
