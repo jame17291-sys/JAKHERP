@@ -1,6 +1,8 @@
 # Website R21 — search and sharing fixes (1 December 2026)
 
-**Prepared, NOT live.** Branch `work/website-r21-seo-2026-12-01`, release `jakh-website-20261201-r21`, folder
+**Website R21 LIVE since 1 December 2026, 12:22 UTC: commit `5836e9d0`, image `sha256:0c8338e834958288ac5e3b1e592e6c7e2725b7b78e27b58d2bd497a87bb19869`, parent R20 `c6901667`. Main JS `index-D_ucrk4_.js`, CSS `index-D-gwW7X9.css`, vendor `vendor-vf9zdaai.js`. Owner run in Cloud Shell: build matched the manifest; facts (VM disk 7.5 GB free, ERP login 302), isolated rehearsal 72 pages and cutover 72 pages with no failures, 15 routes added, R20 assets still served. The first attempt stopped before any upload because Cloud Shell had no active gcloud account; `gcloud auth login` fixed it. Outside check (12:23–12:30 UTC, through Cloudflare): all 72 sitemap pages 200 and byte-identical to the reviewed build (the English homepage first came from Cloudflare's 5-minute cache, then matched), sitemap identical, site icon on every page, icon and all 10 guide share images 200, R20 main JS/CSS still 200, redirects 308, ERP sign-in 302; the SEO audit found no heading, canonical, language-pair, duplicate or metadata issue.**
+
+Branch `work/website-r21-seo-2026-12-01`, release `jakh-website-20261201-r21`, folder
 `website-20261201-r21`, manifest `deploy/release/website-r21.json` (72 pages, 152 redirects), parent: the live R20
 image `sha256:c6901667e9a154b50e1dced37a646bbdca24369eb7f5999606a528b64cab5fc6` only. Website only; no ERP, OPS,
 database, credential or gateway-rule change (new files under `/assets/` get their exact routes from the generated map,

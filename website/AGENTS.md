@@ -180,7 +180,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 
 "i changed my mind, return the pricing to the website" reverses the 22 November no-pricing decision. Website R18 restores the R16 pricing (pages, menu, homepage teaser, footer line, demo/contact/guide/tour price lines, subscription terms, offer metadata) and keeps all R17 pages. Packs come only from `scripts/commercial-offer.mjs`. A demo library is planned by the owner (not yet built): place it beside the Product tour. See `handover/website-r18-2026-11-27/README.md`.
 
-## Search and sharing (website R21, 1 December 2026; prepared, not live)
+## Search and sharing (website R21, live since 1 December 2026 12:22 UTC)
 - Every page declares the site icon (`SITE_ICONS` in `scripts/page-seo.mjs`: `/assets/jakh-icon.svg`, 192 px PNG, 180 px Apple icon). Keep it; `tests/seo-r21.test.mjs` checks it.
 - Each guide shares its own 1200 x 630 PNG (`/assets/share-<guide>.png`). A new guide needs its cover in `src/guide-covers.js` and `node scripts/render-site-images.mjs` (needs a local Playwright), then commit the PNG.
 - Breadcrumb data uses the visible labels (Home, Resources, Solutions), not page titles. Every guide must be linked from a solution page (`articleSlugs` in `scripts/content/workflows.json`), and no page may skip a heading level; use a `visually-hidden` H2 where a section has no visible one.
