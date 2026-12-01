@@ -1,6 +1,6 @@
 # Quotation, pro forma, order and invoice PDFs on the live R47 runtime — 1 December 2026
 
-**Status:** corrected release prepared on branch `work/native-pdf-live-2026-12-01`, release files pinned to
+**Status:** corrected release prepared and checked on branch `work/native-pdf-live-2026-12-01`, release files pinned to
 `50161defd701c9621d3abb8ce74923e8acebf47a`. **Not deployed.** demo.jakh.net is unchanged until the owner runs the steps below.
 
 ## Why a second preparation
@@ -36,7 +36,7 @@ the governed download. Replacing it with `main`'s file would have broken Designe
 | Live source + fix: runtime build, all 166 modules installed | no error |
 | Documents through the separate PDF service (token, sandbox on) | quotation EN/AR, English quotation for an Arabic-named client, 46-line quotation (4 pages), pro forma EN/AR, two quotations together, posted invoices EN/AR, delivery slip, purchase order: valid PDFs; Arabic right-to-left |
 | "Send PRO FORMA Invoice" and "Send" (mail composer) | `PRO FORMA - S….pdf` and `Quotation - S….pdf` attached |
-| Native tests `jakh_operations,jakh_portal,jakh_designer` (845 tests, with dependent addons) | with the fix: 9 failed, 8 errors, none in PDF tests (role-centre menu names, report catalogue, demo pictures, "demo phase" helpers); the same run without the fix is in progress |
+| Native tests `jakh_operations,jakh_portal,jakh_designer` (845 tests, with dependent addons) | with the fix: 9 failed, 8 errors, none in PDF tests (role-centre menu names, report catalogue, demo pictures, "demo phase" helpers); the same 845-test run without the fix (live file restored): the identical 9 failed, 8 errors of 840 tests. None is caused by the fix; it adds 5 passing PDF tests |
 | `TestJakhOfflinePdf` (11 tests, real sandboxed browser) | all pass |
 
 The same fix on Git `main` (first preparation, re-checked on the exact nightly): 0 failed of 701 native tests, portal
