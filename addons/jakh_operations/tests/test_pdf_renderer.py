@@ -7,8 +7,10 @@ from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 from odoo.tools.pdf import PdfReader
 
-from ..models.pdf_renderer import (ENGINE, _chromium_binary, _offline_documents, _paper_spec, _pdf_service,
-                                   _render_chromium_documents, _render_once_more, _render_service_documents)
+from ..models.pdf_renderer import (ENGINE, FONT_FALLBACK, NATIVE_MARGIN_CSS, PHONE_PREVIEW_CSS, _backend_available,
+                                   _chromium_binary, _native_pdf_bytes, _offline_documents, _offline_stylesheet,
+                                   _paper_spec, _pdf_service, _render_chromium_documents, _render_once_more,
+                                   _render_service_documents)
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -57,16 +59,140 @@ class TestJakhOfflinePdf(TransactionCase):
         self.assertIn('dir="rtl"', result)
         self.assertIn('size:297mm 210mm', result)
 
-    def test_only_jakh_reports_select_fallback_and_invoice_engine_is_unchanged(self):
+    def test_every_pdf_prints_through_the_sandboxed_browser_when_wkhtmltopdf_is_missing(self):
+        """1 December 2026: quotations from CRM and the customer portal failed with
+        "Unable to find the pdf engine" because only governed reports had an engine."""
         engine = self.env['ir.actions.report']
         report = self.env.ref('jakh_operations.report_construction_control')
+        invoice = self.env.ref('account.account_invoices')
+        quotation = self.env.ref('sale.action_report_saleorder')
         from odoo.addons.base_report_wkhtmltox.models.ir_actions_report import IrActionsReport as NativeEngine
-        with patch.object(NativeEngine, 'get_pdf_engine_state', return_value='install'), patch('odoo.addons.jakh_operations.models.pdf_renderer._chromium_binary', return_value='/approved/chromium'):
-            self.assertEqual(engine._get_pdf_engine(report), ENGINE)
-            invoice = self.env.ref('account.account_invoices')
-            self.assertNotEqual(engine._get_pdf_engine(invoice), ENGINE)
+        browser = patch('odoo.addons.jakh_operations.models.pdf_renderer._chromium_binary', return_value='/approved/chromium')
+        with patch.object(NativeEngine, 'get_pdf_engine_state', return_value='install'), browser:
+            for printed in (report, invoice, quotation):
+                self.assertEqual(engine._get_pdf_engine(printed), ENGINE, printed.report_name)
+            # The web client's global status: Print downloads a PDF instead of the HTML preview.
+            self.assertEqual(engine._get_pdf_engine(), ENGINE)
+            self.assertEqual(engine.get_pdf_engine_state(engine._get_pdf_engine()), 'ok')
             with self.assertRaises(AccessError):
-                engine._run_pdf_engine(ENGINE, '<html/>', 'account.account_invoices')
+                engine._run_pdf_engine_without_processing(ENGINE, ['<html/>'], 'jakh_operations.report_construction_control')
+        with patch.object(NativeEngine, 'get_pdf_engine_state', return_value='ok'), browser:
+            self.assertEqual(engine._get_pdf_engine(invoice), 'wkhtmltopdf', 'an installed wkhtmltopdf is kept')
+        with patch.object(NativeEngine, 'get_pdf_engine_state', return_value='install'), \
+                patch('odoo.addons.jakh_operations.models.pdf_renderer._chromium_binary', return_value=None), \
+                patch.dict('os.environ', {'JAKH_PDF_SERVICE_URL': ''}):
+            self.assertEqual(engine._get_pdf_engine(quotation), 'wkhtmltopdf', 'no browser: the native message stays')
+
+    def test_native_report_stylesheet_is_made_resource_free(self):
+        css = _offline_stylesheet('''@import url("https://outside.invalid/a.css");
+            @font-face { font-family: Lato; src: url(/web/static/fonts/lato.woff2) format("woff2"); }
+            /* url(https://outside.invalid/comment) */
+            .a { color: #123456; background: url(https://outside.invalid/x.png); }
+            .b { background-image: url("data:image/svg+xml;charset=utf8,%3csvg%3e"); }
+            .c { background: u\\72l(https://outside.invalid/escaped); content: "\\f00c"; }
+            .d { font-family: Lato; } .e { font-family: Roboto, sans-serif; } .f { font-family: 'Tajawal' !important; }''')
+        self.assertNotIn('outside.invalid', css)
+        self.assertNotIn('@import', css); self.assertNotIn('@font-face', css); self.assertNotIn('\\', css)
+        self.assertIn('color: #123456', css)
+        self.assertIn('data:image/svg+xml', css)
+        self.assertIn('font-family: Lato,%s' % FONT_FALLBACK, css)
+        self.assertIn('font-family: Roboto, sans-serif;', css, 'an existing generic family is left alone')
+        self.assertIn("font-family: 'Tajawal',%s!important" % FONT_FALLBACK, css)
+
+    def test_native_documents_take_direction_from_the_record_language(self):
+        calls = []
+
+        def stylesheet(rtl):
+            calls.append(rtl)
+            return '.o_main_table { color: #010203; }'
+        source = '''<html lang="en-US"><head><link rel="stylesheet" href="/web/assets/abc1234/web.report_assets_common.min.css"/></head>
+            <body><main><div class="header"><address>Synthetic company</address></div>
+            <div class="article" data-oe-model="sale.order" data-oe-id="7" data-oe-lang="en_US"><h2>Quotation</h2>
+            <span dir="rtl">عميل تجريبي</span><table class="o_main_table"><tr><td>Service</td></tr></table></div>
+            <div class="footer">Footer <span class="page"/> / <span class="topage"/></div>
+            <div class="header"><address>Synthetic company</address></div>
+            <div class="article" data-oe-model="sale.order" data-oe-id="8" data-oe-lang="ar_001"><h2>عرض سعر</h2></div>
+            <div class="footer">تذييل</div></main></body></html>'''
+        paper = _paper_spec(SimpleNamespace(format='A4', orientation='Portrait', page_width=0, page_height=0,
+            margin_top=52, margin_bottom=32, margin_left=11, margin_right=11))
+        documents, ids = _offline_documents(source, paper, native={'stylesheet': stylesheet, 'rtl_languages': {'ar_001'}})
+        self.assertEqual(ids, [7, 8])
+        english, arabic = (document.decode() for document in documents)
+        self.assertIn('dir="ltr"', english, 'an Arabic customer name keeps an English quotation left-to-right')
+        self.assertIn('dir="rtl"', arabic)
+        self.assertEqual(calls, [False, True])
+        self.assertIn('.o_main_table { color: #010203; }', english)
+        self.assertNotIn('font:11px Arial', english, 'native documents keep their own report styles')
+        self.assertIn(NATIVE_MARGIN_CSS, english, 'the margin header/footer get their letterhead styles')
+        self.assertNotIn('/web/assets/', english)
+        governed, _ids = _offline_documents(source, paper)
+        self.assertIn('font:11px Arial', governed[0].decode(), 'governed JAKH reports are unchanged')
+        many = '<html><body>%s</body></html>' % ''.join(
+            '<div class="article" data-oe-id="%s" data-oe-lang="en_US">%s</div>' % (n, n) for n in range(1, 31))
+        self.assertEqual(len(_offline_documents(many, paper, native={'stylesheet': stylesheet, 'rtl_languages': set()})[0]), 30)
+        with self.assertRaises(ValueError):
+            _offline_documents(many, paper)
+
+    def test_merged_native_pdf_marks_each_record_like_wkhtmltopdf(self):
+        from reportlab.pdfgen import canvas
+
+        def pdf(pages):
+            output = io.BytesIO(); drawing = canvas.Canvas(output)
+            for page in range(pages):
+                drawing.drawString(72, 720, 'Synthetic page %s' % page); drawing.showPage()
+            drawing.save()
+            return output.getvalue()
+        reader = PdfReader(io.BytesIO(_native_pdf_bytes([pdf(2), pdf(1), pdf(3)])), strict=False)
+        self.assertEqual(len(reader.pages), 6)
+        root = reader.trailer['/Root']
+        node, starts = root['/Outlines']['/First'], []
+        while True:  # exactly how the native engine finds each record's first page
+            starts.append(root['/Dests'][node['/Dest']][0])
+            if '/Next' not in node:
+                break
+            node = node['/Next']
+        self.assertEqual(starts, [0, 2, 3])
+        single = PdfReader(io.BytesIO(_native_pdf_bytes([pdf(2)])), strict=False)
+        self.assertNotIn('/Outlines', single.trailer['/Root'])
+
+    def test_quotation_and_invoice_print_through_the_sandboxed_browser(self):
+        if not _backend_available():
+            self.skipTest('Neither the PDF service nor an approved Chromium binary is configured on this test host.')
+        partner = self.env['res.partner'].create({'name': 'Synthetic Quote Client'})
+        product = self.env['product.product'].create({'name': 'Synthetic repainting', 'type': 'service', 'list_price': 4000})
+        description = ('Service flat needs full repainting of all walls and ceilings, two coats, with surface '
+                       'preparation and protection of floors')
+        orders = self.env['sale.order'].create([{'partner_id': partner.id, 'order_line': [(0, 0, {
+            'product_id': product.id, 'name': description, 'product_uom_qty': quantity, 'price_unit': 4000})]}
+            for quantity in (10, 3)])
+        orders[1].write({'order_line': [(0, 0, {'product_id': product.id, 'name': 'Extra line %s' % line,
+                                               'product_uom_qty': 1, 'price_unit': 10}) for line in range(60)]})
+        printer = self.env['ir.actions.report'].with_context(force_report_rendering=True)
+        data, output_format = printer._render_qweb_pdf('sale.action_report_saleorder', orders[0].ids)
+        self.assertEqual(output_format, 'pdf'); self.assertTrue(data.startswith(b'%PDF-'))
+        text = ' '.join(PdfReader(io.BytesIO(data), strict=False).pages[0].extract_text().split())
+        self.assertIn(orders[0].name, text)
+        self.assertIn('two coats', text, 'the description is printed in words, not one letter per line')
+        self.assertIn('40,000.00', text)
+        # Two records, one of several pages: the engine splits them back into one PDF each.
+        streams = printer._render_qweb_pdf_prepare_streams('sale.action_report_saleorder', {}, res_ids=orders.ids)
+        self.assertEqual(set(streams), set(orders.ids))
+        self.assertGreater(len(PdfReader(streams[orders[1].id]['stream'], strict=False).pages), 1)
+        orders[0].action_confirm()
+        invoice = orders[0]._create_invoices()
+        invoice.action_post()
+        data, _format = printer._render_qweb_pdf('account.account_invoices', invoice.ids)
+        self.assertIn(invoice.name, PdfReader(io.BytesIO(data), strict=False).pages[0].extract_text())
+
+    def test_phone_preview_scrolls_the_line_table_instead_of_breaking_words(self):
+        order = self.env['sale.order'].create({'partner_id': self.env['res.partner'].create({'name': 'Synthetic preview'}).id})
+        printer = self.env['ir.actions.report']
+        preview = str(printer._render_qweb_html('sale.action_report_saleorder', order.ids)[0])
+        self.assertIn(PHONE_PREVIEW_CSS, preview)
+        self.assertLess(preview.index(PHONE_PREVIEW_CSS), preview.index('</head>'))
+        self.assertIn('@media screen', PHONE_PREVIEW_CSS, 'printing is never affected')
+        for_pdf = str(printer._render_qweb_html('sale.action_report_saleorder', order.ids, data={'report_type': 'pdf'})[0])
+        self.assertNotIn(PHONE_PREVIEW_CSS, for_pdf)
 
     def test_static_bilingual_real_browser_produces_valid_landscape_pdf(self):
         binary = _chromium_binary()

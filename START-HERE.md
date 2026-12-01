@@ -1,5 +1,15 @@
 # JAKH: start here on any laptop or with any AI
 
+## Quotation and invoice PDFs — 1 December 2026 (prepared, not deployed)
+
+Printing a quotation from CRM showed "Unable to find the PDF engine" and the customer-portal download
+returned 422: only the governed JAKH reports used the sandboxed PDF service. Branch
+`work/native-pdf-2026-12-01` prints every native document (quotations, orders, invoices) through it, with a
+readable phone preview. One file changes (`addons/jakh_operations/models/pdf_renderer.py`); no module upgrade,
+no database change. Read [the handover](handover/native-pdf-2026-12-01/README.md): owner-run steps inspect,
+backup, prepare, promote on top of the live learning-library release. The 30 November training-library
+branch (`work/training-library-live-2026-11-30`) is not merged into main; this branch starts from main.
+
 ## Demo releases must not fill the server — 28 November 2026
 
 Before preparing or running any demo (ERP) release, read `handover/demo-retention-2026-11-28/README.md`.
