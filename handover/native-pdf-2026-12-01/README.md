@@ -82,29 +82,102 @@ checked before anything changes. It refuses unless the live app is `jakh-demo-r4
 | `pdf_renderer.py` (identical to the addon file) | `3e0ad3853b7dac99e97266dfc492c359ea39616c503935e74ae76f33de96a8cd` |
 | `media-manifest.json` (the live 30 November manifest) | `997687143fcdaaad81341265b52c8ce6fe96372b8bffacf1821a1ec7b9e34ee3` |
 
-```
-# Cloud Shell
-git clone --depth 1 --branch work/native-pdf-2026-12-01 https://github.com/jame17291-sys/JAKHERP jakherp-native-pdf
-cd jakherp-native-pdf/handover/native-pdf-2026-12-01/release-controls && sha256sum .dockerignore Dockerfile *.py *.json
-tar czf ~/native-pdf-20261201.tgz .dockerignore Dockerfile erp-overlay.py erp-rollout.py pdf_renderer.py media-manifest.json
-gcloud compute scp ~/native-pdf-20261201.tgz instance-20261015-185136:/tmp/ --zone us-central1-a
-gcloud compute ssh instance-20261015-185136 --zone us-central1-a
+All blocks run in **Google Cloud Shell** (prompt `jame17291@cloudshell`), one at a time, as for R42. Type `exit` first
+if still logged in to the VM. **Not between 21:00 and 22:40 UTC.** After each block, paste the last lines back and
+wait for them to be read before the next block. If Cloud Shell disconnects, the step keeps running on the VM: check
+it with the status block at the end; do not start it again.
 
-# VM
-sudo install -d -m 700 /opt/jakh-native-pdf-20261201
-sudo tar xzf /tmp/native-pdf-20261201.tgz -C /opt/jakh-native-pdf-20261201
-for step in inspect backup prepare promote; do
-  sudo systemd-run --unit=jakh-native-pdf-$step --collect --wait --working-directory=/opt/jakh-native-pdf-20261201 \
-    /usr/bin/python3 -B erp-rollout.py $step || break
-  sudo journalctl -u jakh-native-pdf-$step --no-pager | grep JAKH_NATIVE_PDF_ | tail -3
-done
+### Step 1 — copy the reviewed files to the VM and run the read-only check (about 2 minutes, changes nothing)
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && (
+  set -euo pipefail
+  REF=ae3e4f486c952433227cff063749e4ae455acc76
+  SRC="$HOME/jakh-publish-dcwaWA/source"
+  git -C "$SRC" fetch origin work/native-pdf-2026-12-01
+  git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
+  git -C "$SRC" archive --format=tar.gz -o "$HOME/native-pdf-20261201.tgz" "$REF:handover/native-pdf-2026-12-01/release-controls"
+  gcloud compute scp "$HOME/native-pdf-20261201.tgz" jame17291@instance-20261015-185136:/tmp/native-pdf-20261201.tgz \
+    --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+  gcloud compute ssh jame17291@instance-20261015-185136 \
+  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+    set -e
+    D=/opt/jakh-native-pdf-20261201
+    sudo install -d -m 700 $D
+    sudo test -e $D/erp-rollout.py || sudo tar xzf /tmp/native-pdf-20261201.tgz -C $D
+    printf "%s\n" \
+      "7234806c2d4a93fdc7082bedf611a533ee60f08c6adb387fe88d66d77aeb7f62  .dockerignore" \
+      "97945007d42fd8b5cd358e750cae84ac6428f7b42b6e345f3c9add55f88b598c  Dockerfile" \
+      "66bdf2e16193adf2d030b14abb5aa1fb7e25fa74f8965b56259ead89b12d2e7e  erp-overlay.py" \
+      "39e99ff5ae9c272b6d412186e46ae72d45978582b474d49d03ee9fc906f8df93  erp-rollout.py" \
+      "3e0ad3853b7dac99e97266dfc492c359ea39616c503935e74ae76f33de96a8cd  pdf_renderer.py" \
+      "997687143fcdaaad81341265b52c8ce6fe96372b8bffacf1821a1ec7b9e34ee3  media-manifest.json" \
+      | sudo sh -c "cd $D && sha256sum -c"
+    sudo systemd-run --unit=jakh-native-pdf-inspect --collect --wait --working-directory=$D \
+      /usr/bin/python3 -B erp-rollout.py inspect || true
+    sudo journalctl -u jakh-native-pdf-inspect --no-pager -n 25 -o cat; df -h / | tail -1; date -u
+  '
+)
 ```
 
-Run the loop one step at a time if preferred; stop at the first failure and send the journal lines. Expected
-markers: `JAKH_NATIVE_PDF_PREFLIGHT`, `JAKH_NATIVE_PDF_BACKUP_VERIFIED`, `JAKH_NATIVE_PDF_REHEARSAL`,
-`JAKH_NATIVE_PDF_LIVE`. A failed `promote` restores the learning-library app and golden pointer by itself.
-After a successful promotion, `erp-rollout.py rollback` returns to the kept learning-library app (the database
-is not changed by this release).
+Good: six `: OK` lines, then `JAKH_NATIVE_PDF_PREFLIGHT {...}` with `"pdf_service": {"ok": true, "browser": true}` and
+`free_bytes` above `minimum_bytes`, and no `Traceback`. Anything else (for example `AssertionError`, or
+`Insufficient free disk`): stop and paste it.
+
+### Step 2 — fresh off-VM backup with a restore check (about 10–20 minutes, the demo keeps running)
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
+  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+    sudo systemd-run --unit=jakh-native-pdf-backup --collect --wait --working-directory=/opt/jakh-native-pdf-20261201 \
+      /usr/bin/python3 -B erp-rollout.py backup || true
+    sudo journalctl -u jakh-native-pdf-backup --no-pager -n 25 -o cat; date -u
+  '
+```
+
+Good: `JAKH_NATIVE_PDF_BACKUP_VERIFIED {...}` and no `Traceback`.
+
+### Step 3 — build and rehearse on an isolated copy (about 15–30 minutes, the live demo is not changed)
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
+  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+    sudo systemd-run --unit=jakh-native-pdf-prepare --collect --wait --working-directory=/opt/jakh-native-pdf-20261201 \
+      /usr/bin/python3 -B erp-rollout.py prepare || true
+    sudo journalctl -u jakh-native-pdf-prepare --no-pager -n 25 -o cat; date -u
+  '
+```
+
+Good: `JAKH_NATIVE_PDF_REHEARSAL {"quotation": "S…", "document_bytes": …, "css_bytes": …}` and no `Traceback`. This builds the new image (one file changed), lays out a real demo quotation on the copy and saves a new nightly golden for the new image.
+
+### Step 4 — go live (about 3–5 minutes; the demo is unavailable for about 1–2 minutes)
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
+  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+    sudo systemd-run --unit=jakh-native-pdf-promote --collect --wait --working-directory=/opt/jakh-native-pdf-20261201 \
+      /usr/bin/python3 -B erp-rollout.py promote || true
+    sudo journalctl -u jakh-native-pdf-promote --no-pager -n 25 -o cat; date -u
+  '
+```
+
+Good: `JAKH_NATIVE_PDF_LIVE {"release": "jakh-demo-20261201-native-pdf", "app": "jakh-demo-r47-native-pdf-live", "pdf_service": {"ok": true, "browser": true}}`. If it fails, it puts the learning-library app and the nightly pointer back by itself; paste the lines.
+
+### Only if needed — return to the previous version (about 2 minutes)
+
+After a successful Step 4, if printing or anything else misbehaves: run the Step 4 block with each `promote` replaced by
+`rollback` (three places). It brings back `jakh-demo-r47-learning-library-live`; the database is unchanged by this
+release, so nothing else needs restoring.
+
+### Status, if Cloud Shell disconnected (read-only)
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
+  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+    systemctl list-units --all --no-legend "jakh-native-pdf-*"
+    sudo journalctl -u "jakh-native-pdf-*" --no-pager -n 20 -o cat; date -u
+  '
+```
 
 ## After the release
 
