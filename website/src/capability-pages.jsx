@@ -18,6 +18,7 @@ export const CAPABILITY_PAGES = {
     label: ['PORTALS', 'البوابات'],
     title: ['Bring the consultant, suppliers, subcontractors and clients into the same records.', 'أشرك الاستشاري والموردين ومقاولي الباطن والعملاء في السجلات نفسها.'],
     intro: ['Outside parties work in their own JAKH portal, in English or Arabic. Each one sees only the projects and records you grant, and every response lands on the record your team already uses.', 'تعمل الأطراف الخارجية في بوابة JAKH خاصة بها، بالعربية أو الإنجليزية. لا يرى كل طرف إلا المشاريع والسجلات التي تمنحه إياها، وتصل كل إجابة إلى السجل الذي يستخدمه فريقك أصلاً.'],
+    groupsTitle: ['Who works in each portal', 'من يعمل في كل بوابة'],
     figure: { name: 'consultant', alt: ['Consultant portal: an installation inspection with its evidence and decision, using fictional records', 'بوابة الاستشاري: فحص تركيب مع أدلته وقراره، ببيانات توضيحية'] },
     groups: [
       { icon: EyeIcon, title: ['The consultant (the Engineer)', 'الاستشاري (المهندس)'], body: ['Technical approvals without long email chains.', 'اعتمادات فنية دون سلاسل بريد طويلة.'], points: [
@@ -55,6 +56,7 @@ export const CAPABILITY_PAGES = {
     label: ['IMPLEMENTATION & DATA CENTRE', 'مركز التهيئة والبيانات'],
     title: ['Move from Excel without retyping.', 'انتقل من Excel دون إعادة الإدخال.'],
     intro: ['The Implementation & Data Centre brings your existing spreadsheets into JAKH through one controlled path: download the workbook, fill it in, check every row, review and import. Ordinary data entry stays available.', 'ينقل مركز التهيئة والبيانات جداولك الحالية إلى JAKH عبر مسار واحد مضبوط: نزّل المصنف، واملأه، وتحقق من كل صف، وراجع، ثم استورد. ويبقى الإدخال العادي متاحاً.'],
+    stepsTitle: ['How an import works, step by step', 'كيف يتم الاستيراد خطوة بخطوة'],
     figure: { name: 'data-centre', alt: ['Implementation & Data Centre library with workbooks by area, using fictional records', 'مكتبة مركز التهيئة والبيانات مع المصنفات حسب المجال، ببيانات توضيحية'] },
     steps: [
       [['Choose the dataset', 'اختر مجموعة البيانات'], ['Pick an area and dataset from the library. What you see follows your permissions.', 'اختر المجال ومجموعة البيانات من المكتبة، ويتبع ما تراه صلاحياتك.']],
@@ -156,8 +158,8 @@ export function CapabilityContent({ page, labels }) {
   return <>
     {page.key === 'quality-documents' && <DocumentControlSection locale={locale}/>}
     {content.figure && <section className="container capability-hero-figure"><Figure locale={locale} figure={content.figure} labels={labels}/></section>}
-    {content.steps && <section className="process-section"><div className="container"><ol className="capability-steps">{content.steps.map(([title, body], index) => <li key={title[0]}><span className="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p></li>)}</ol></div></section>}
-    {content.groups && <section className="container plant-section capability-groups"><div className="plant-grid">{content.groups.map(({ icon: Icon, title, body, points }) => <article key={title[0]}><Icon size={28} aria-hidden="true"/><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p><ul className="plant-points">{points.map(point => <li key={point[0]}>{pick(locale, point)}</li>)}</ul></article>)}</div></section>}
+    {content.steps && <section className="process-section"><div className="container">{content.stepsTitle && <h2 className="visually-hidden">{pick(locale, content.stepsTitle)}</h2>}<ol className="capability-steps">{content.steps.map(([title, body], index) => <li key={title[0]}><span className="step-number">{String(index + 1).padStart(2, '0')}</span><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p></li>)}</ol></div></section>}
+    {content.groups && <section className="container plant-section capability-groups">{content.groupsTitle && <h2 className="visually-hidden">{pick(locale, content.groupsTitle)}</h2>}<div className="plant-grid">{content.groups.map(({ icon: Icon, title, body, points }) => <article key={title[0]}><Icon size={28} aria-hidden="true"/><h3>{pick(locale, title)}</h3><p>{pick(locale, body)}</p><ul className="plant-points">{points.map(point => <li key={point[0]}>{pick(locale, point)}</li>)}</ul></article>)}</div></section>}
     {content.controls && <section className="container capability-section"><div><p className="eyebrow">{locale === 'ar' ? 'الضوابط' : 'CONTROLS'}</p><h2>{pick(locale, content.controlTitle)}</h2></div><ul className="capability-list">{content.controls.map(item => <li key={item[0]}>{locale === 'ar' ? <LockIcon size={24}/> : <ShieldCheckIcon size={24}/>}<span>{pick(locale, item)}</span></li>)}</ul></section>}
     {content.note && <section className="container"><p className="plant-note capability-note"><WarningIcon size={20} aria-hidden="true"/> {pick(locale, content.note)}</p></section>}
     <section className="container connected-pages"><h2>{locale === 'ar' ? 'صفحات مرتبطة' : 'Related pages'}</h2><div>{content.related.map(([key, en, ar]) => <a className="text-link" key={key} href={url(locale, key)}>{locale === 'ar' ? ar : en}<Arrow/></a>)}</div></section>

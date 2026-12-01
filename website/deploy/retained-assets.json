@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R13 main assets. R12 public bytes reverified 4 November 2026 before the R13 release; R13 main JS/CSS and vendor chunk fetched from jakh.net on 15 November 2026 before the R14 release. These intentionally retained files are not dead source code. R14 main JS/CSS fetched from jakh.net on 15 November 2026 before the R15 release with its vendor chunk; the R14 (800 px) and 4 November product screenshots are retained for cached pages after R15 moved to 2x captures. R15 main JavaScript fetched from the live site and verified against the R15 manifest on 18 November 2026 before R16; its gzip sidecar is regenerated losslessly. R16 main JS/CSS and vendor chunk (index-B0GVp4EO.js, index-BbpcCcL_.css, vendor-CMOCQTWn.js) fetched from jakh.net on 22 November 2026 with gzip sidecars for website R17; their hashes match deploy/release/website-r16.json. R17 main JS and CSS (index-Bp5ugR_a.js, index-DmVIa5xQ.css) fetched from jakh.net on 27 November 2026 with gzip sidecars for website R18; their hashes match deploy/release/website-r17.json (the R17 vendor chunk is rebuilt unchanged). R18 main JS and CSS (index-kcTEqmeS.js, index-CF7UjLxU.css) fetched from jakh.net on 27 November 2026 with gzip sidecars for website R19; their hashes match deploy/release/website-r18.json. For website R20 (27 November 2026): R19 main JS/CSS and vendor chunk (index-CdrJC-2m.js, index-CkP2PsRe.css, vendor-DQqx05sg.js; hashes match website-r19.json) and the live Cloudflare build main JS (index-BzuKmr2p.js, reproduced byte for byte from commit 80a010d8), fetched from jakh.net with gzip sidecars.",
+  "reason": "Preserve compatible assets for cached public website HTML, including the published R6-R13 main assets. R12 public bytes reverified 4 November 2026 before the R13 release; R13 main JS/CSS and vendor chunk fetched from jakh.net on 15 November 2026 before the R14 release. These intentionally retained files are not dead source code. R14 main JS/CSS fetched from jakh.net on 15 November 2026 before the R15 release with its vendor chunk; the R14 (800 px) and 4 November product screenshots are retained for cached pages after R15 moved to 2x captures. R15 main JavaScript fetched from the live site and verified against the R15 manifest on 18 November 2026 before R16; its gzip sidecar is regenerated losslessly. R16 main JS/CSS and vendor chunk (index-B0GVp4EO.js, index-BbpcCcL_.css, vendor-CMOCQTWn.js) fetched from jakh.net on 22 November 2026 with gzip sidecars for website R17; their hashes match deploy/release/website-r16.json. R17 main JS and CSS (index-Bp5ugR_a.js, index-DmVIa5xQ.css) fetched from jakh.net on 27 November 2026 with gzip sidecars for website R18; their hashes match deploy/release/website-r17.json (the R17 vendor chunk is rebuilt unchanged). R18 main JS and CSS (index-kcTEqmeS.js, index-CF7UjLxU.css) fetched from jakh.net on 27 November 2026 with gzip sidecars for website R19; their hashes match deploy/release/website-r18.json. For website R20 (27 November 2026): R19 main JS/CSS and vendor chunk (index-CdrJC-2m.js, index-CkP2PsRe.css, vendor-DQqx05sg.js; hashes match website-r19.json) and the live Cloudflare build main JS (index-BzuKmr2p.js, reproduced byte for byte from commit 80a010d8), fetched from jakh.net with gzip sidecars. For website R21 (1 December 2026): R20 main JS and CSS (index-oKxDbi29.js, index-DYNbQW_8.css; hashes match website-r20.json) fetched from jakh.net with gzip sidecars; the R20 vendor chunk vendor-vf9zdaai.js is rebuilt unchanged.",
   "original_archive_sha256": "43eb3bc1636fb2f60d3d425bd60d1e9b2e4ee690ac48127f81882b95326b1a0a",
   "files": [
     {
@@ -704,6 +704,26 @@
       "path": "assets/vendor-DQqx05sg.js.gz",
       "bytes": 90730,
       "sha256": "39631b34a5c8666a60e491b0c79879b66e5d33ba34d568c982ef2d95c06c08ec"
+    },
+    {
+      "path": "assets/index-oKxDbi29.js",
+      "bytes": 316086,
+      "sha256": "341ddd93a5cc50f6e054077f8af0ecab56cace122bd6f1f324e4962b79d49501"
+    },
+    {
+      "path": "assets/index-oKxDbi29.js.gz",
+      "bytes": 90041,
+      "sha256": "c57538ddcf07d0bd8e984b3947e6ded94dd7ee24167a469f0de686363230b0ef"
+    },
+    {
+      "path": "assets/index-DYNbQW_8.css",
+      "bytes": 90042,
+      "sha256": "01f4118e99ce281ae0d6f8cbf99abaa429548d4baca008e5cb93c9d4be75bb0e"
+    },
+    {
+      "path": "assets/index-DYNbQW_8.css.gz",
+      "bytes": 16283,
+      "sha256": "9b145128de50cea87e391444343802051054df1381ae96391911ace15d85a1e5"
     }
   ],
   "additional_source_packet_sha256": "acef3fd911de5be930bc3f67338eb255398804a808481bab9a7bb2188a4a088a"

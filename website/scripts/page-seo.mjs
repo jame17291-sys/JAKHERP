@@ -1,17 +1,39 @@
 import { ORIGIN, alternateFor, pageById, ROUTES } from './site-routes.mjs';
 import { LOWEST_PACK_RATE_USD, SOFTWARE_PRICE_USD, SOFTWARE_PRICE_UNIT, USER_PACKS } from './commercial-offer.mjs';
+import { copy } from '../src/site-copy.js';
+import { guideCovers } from '../src/guide-covers.js';
 
 export const escapeHtml = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 export const jsonForHtml = value => JSON.stringify(value).replace(/</g, '\\u003c').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
 export const canonicalFor = route => ORIGIN + route.path;
 
+// R21 (1 December 2026): the site icon, declared on every page so search results and browser tabs
+// show JAKH's own mark. Files live under /assets/, which the gateway already routes to the website.
+export const SITE_ICONS = Object.freeze({ svg: '/assets/jakh-icon.svg', png: '/assets/jakh-icon-192.png', apple: '/assets/jakh-icon-180.png' });
+export const iconLinks = () => `<link rel="icon" href="${SITE_ICONS.svg}" type="image/svg+xml"/>`
+  + `<link rel="icon" href="${SITE_ICONS.png}" type="image/png" sizes="192x192"/>`
+  + `<link rel="apple-touch-icon" href="${SITE_ICONS.apple}"/>`;
+
+// Social previews: each guide shares its own cover (1200 x 630 PNG made from the guide's SVG cover);
+// every other page shares the general product preview.
+const DEFAULT_SHARE = Object.freeze({ path: '/assets/jakh-construction-erp-preview.png',
+  alt: { en: 'JAKH construction ERP: costs, certificates and variations', ar: 'JAKH ERP \u0644\u0644\u0645\u0642\u0627\u0648\u0644\u0627\u062a: \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0648\u0627\u0644\u0645\u0633\u062a\u062e\u0644\u0635\u0627\u062a \u0648\u0627\u0644\u062a\u063a\u064a\u064a\u0631\u0627\u062a' } });
+export const shareImagePath = slug => `/assets/share-${slug}.png`;
+export function shareImage(route) {
+  const cover = route.kind === 'article' ? guideCovers[route.key] : null;
+  return cover ? { url: ORIGIN + shareImagePath(route.articleSlug), alt: cover.alt[route.locale] }
+    : { url: ORIGIN + DEFAULT_SHARE.path, alt: DEFAULT_SHARE.alt[route.locale] };
+}
+
+// The breadcrumb trail uses the same short labels as the visible breadcrumbs (Home, Resources,
+// Solutions), not each parent page's full search title.
 function breadcrumbs(route) {
-  const home = pageById(`${route.locale}.home`);
-  const parents = [home];
-  if (route.kind === 'article') parents.push(pageById(`${route.locale}.resources`));
-  if (route.kind === 'workflow') parents.push(pageById(`${route.locale}.solutions`));
-  if (route.key !== 'home') parents.push(route);
-  return parents.map((page, i) => ({ '@type': 'ListItem', position: i + 1, name: page.title, item: canonicalFor(page) }));
+  const labels = copy[route.locale];
+  const trail = [{ name: labels.home, item: canonicalFor(pageById(`${route.locale}.home`)) }];
+  if (route.kind === 'article') trail.push({ name: labels.resources, item: canonicalFor(pageById(`${route.locale}.resources`)) });
+  if (route.kind === 'workflow') trail.push({ name: labels.solutions, item: canonicalFor(pageById(`${route.locale}.solutions`)) });
+  if (route.key !== 'home') trail.push({ name: route.title, item: canonicalFor(route) });
+  return trail.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb }));
 }
 
 export function structuredData(route) {
@@ -41,24 +63,25 @@ export function structuredData(route) {
   }
   if (route.kind === 'article') {
     graph.push({ '@type': 'BlogPosting', '@id': `${canonical}#article`, headline: route.title,
-      description: route.description, inLanguage: route.locale, mainEntityOfPage: { '@id': `${canonical}#webpage` }, publisher: { '@id': organization } });
+      description: route.description, inLanguage: route.locale, image: shareImage(route).url,
+      mainEntityOfPage: { '@id': `${canonical}#webpage` }, publisher: { '@id': organization } });
   }
   // No invented author/reviewer, publish date, reviews, customers or legal identity.
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 
 export function pageHead(route) {
-  const url = canonicalFor(route), title = /JAKH/i.test(route.title) ? route.title : `${route.title} | JAKH ERP`;
+  const url = canonicalFor(route), title = /JAKH/i.test(route.title) ? route.title : `${route.title} | JAKH ERP`, share = shareImage(route);
   const links = ['en', 'ar'].map(locale => `<link rel="alternate" hreflang="${locale}" href="${canonicalFor(alternateFor(route, locale))}"/>`);
   links.push(`<link rel="alternate" hreflang="x-default" href="${canonicalFor(alternateFor(route, 'en'))}"/>`);
-  return `<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(route.description)}"/>`
+  return `<title>${escapeHtml(title)}</title><meta name="description" content="${escapeHtml(route.description)}"/>${iconLinks()}`
     + `<meta name="robots" content="index, follow"/><link rel="canonical" href="${url}"/>${links.join('')}`
     + `<meta property="og:url" content="${url}"/><meta property="og:type" content="${route.kind === 'article' ? 'article' : 'website'}"/>`
     + `<meta property="og:title" content="${escapeHtml(title)}"/><meta property="og:description" content="${escapeHtml(route.description)}"/>`
     + '<meta property="og:site_name" content="JAKH ERP"/>'
     + `<meta property="og:locale" content="${route.locale === 'ar' ? 'ar_AE' : 'en_GB'}"/><meta property="og:locale:alternate" content="${route.locale === 'ar' ? 'en_GB' : 'ar_AE'}"/>`
-    + `<meta property="og:image" content="${ORIGIN}/assets/jakh-construction-erp-preview.png"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${escapeHtml(route.locale === 'ar' ? 'JAKH ERP للمقاولات: التكلفة والمستخلصات والتغييرات' : 'JAKH construction ERP: costs, certificates and variations')}"/>`
-    + `<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escapeHtml(title)}"/><meta name="twitter:description" content="${escapeHtml(route.description)}"/><meta name="twitter:image" content="${ORIGIN}/assets/jakh-construction-erp-preview.png"/>`
+    + `<meta property="og:image" content="${share.url}"/><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:alt" content="${escapeHtml(share.alt)}"/>`
+    + `<meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="${escapeHtml(title)}"/><meta name="twitter:description" content="${escapeHtml(route.description)}"/><meta name="twitter:image" content="${share.url}"/>`
     + `<script type="application/ld+json">${jsonForHtml(structuredData(route))}</script>`;
 }
 

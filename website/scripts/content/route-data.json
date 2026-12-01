@@ -193,7 +193,7 @@
     "locale": "ar",
     "kind": "platform",
     "key": "platform",
-    "title": "تطبيقات ERP للمقاولات: من جدول الكميات إلى رقابة التكلفة",
+    "title": "تطبيقات ERP للمقاولات: جدول الكميات ورقابة التكلفة",
     "description": "استكشف تطبيقات JAKH للتقدير وميزانيات المشاريع والمشتريات والمستخلصات والمحتجزات والتكلفة المتبقية للإكمال، بشاشات فعلية وبيانات توضيحية."
   },
   {
@@ -220,7 +220,7 @@
     "locale": "ar",
     "kind": "resource-index",
     "key": "resources",
-    "title": "أدلة ERP للمقاولات: جداول الكميات والتكاليف والمستخلصات",
+    "title": "أدلة المقاولات: جداول الكميات والتكاليف والمستخلصات",
     "description": "اقرأ أدلة عملية عن التقدير وتسليم المشروع والميزانية والمواد والمستخلصات والتغييرات والمحتجزات، مع أمثلة خيالية موضحة."
   },
   {
@@ -381,7 +381,7 @@
     "locale": "en",
     "kind": "saudi",
     "key": "saudi",
-    "title": "Construction ERP for Saudi Arabia: SAR, 15% VAT, Qiwa & ZATCA",
+    "title": "Saudi Construction ERP: SAR, VAT, Qiwa & ZATCA",
     "description": "JAKH for Saudi contractors: Saudi riyal, Saudi chart of accounts, 15% VAT, Qiwa and Nitaqat records in Arabic and English, with ZATCA e-invoicing set up for your entity."
   },
   {
@@ -435,7 +435,7 @@
     "locale": "ar",
     "kind": "regional",
     "key": "gcc",
-    "title": "الإعداد في الإمارات: الضرائب والمستندات العربية والاستضافة",
+    "title": "الإعداد في الإمارات: الضريبة والمستندات والاستضافة",
     "description": "ما يجب تأكيده لشركة مقاولات في الإمارات قبل التشغيل: ضريبة القيمة المضافة والفوترة الإلكترونية والمستندات العربية والعملات والربط واستضافة Google Cloud."
   },
   {
@@ -444,7 +444,7 @@
     "locale": "ar",
     "kind": "saudi",
     "key": "saudi",
-    "title": "نظام ERP للمقاولات في السعودية: الريال وضريبة 15% وقوى وفاتورة",
+    "title": "نظام ERP للمقاولات في السعودية: الضريبة وقوى وفاتورة",
     "description": "JAKH للمقاولين في السعودية: الريال السعودي ودليل الحسابات السعودي وضريبة القيمة المضافة 15% وسجلات قوى ونطاقات بالعربية والإنجليزية، مع إعداد الفوترة الإلكترونية لمنشأتك."
   },
   {
@@ -453,7 +453,7 @@
     "locale": "ar",
     "kind": "people",
     "key": "people",
-    "title": "الموارد البشرية والرواتب ونظام حماية الأجور للمقاولين في الإمارات",
+    "title": "الموارد البشرية والرواتب وحماية الأجور لمقاولي الإمارات",
     "description": "سجلات الموظفين وعقود العمل وأنواع الإجازات في الإمارات والرواتب الشهرية وقسائم الراتب بالعربية والإنجليزية وملف الرواتب لنظام حماية الأجور، مرتبطة بمشاريعك في JAKH."
   },
   {
@@ -462,7 +462,7 @@
     "locale": "ar",
     "kind": "ai",
     "key": "ai",
-    "title": "الذكاء الاصطناعي في نظام ERP للمقاولات: اتصالات MCP والمراجعة",
+    "title": "الذكاء الاصطناعي للمقاولين: اتصالات MCP والمراجعة",
     "description": "اربط Claude أو ChatGPT أو أي مساعد ذكاء اصطناعي بنظام JAKH عبر MCP ضمن صلاحيات كل شخص. الذكاء الاصطناعي يقرأ ويُعدّ المسودات ويفحص، والأشخاص يعتمدون ويرحّلون ويدفعون."
   },
   {
@@ -685,7 +685,7 @@
     "locale": "en",
     "kind": "quality",
     "key": "quality-documents",
-    "title": "Construction Document Management & Control, Quality and HSE",
+    "title": "Construction Document Management, Quality & HSE",
     "description": "JAKH ERP includes a built-in construction DMS for revision tracking, automatic email capture, multi-step approvals and portal transmittals with acknowledgements."
   },
   {
