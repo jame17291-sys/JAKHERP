@@ -6,6 +6,10 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 1 December 2026 — Website R21 prepared (not live): search and sharing fixes
+
+From the owner's SEO check of jakh.net ("Check JAKH ERP SEO is set up perfectly", then "Yes"): site icon on every page, each guide shares its own 1200 x 630 image, breadcrumb data uses Home/Resources/Solutions, all six commercial guides linked from their solution page, no skipped heading levels, Pricing breadcrumb contrast, eight shorter titles (owner-approved). Branch `work/website-r21-seo-2026-12-01`, release `jakh-website-20261201-r21`, folder `website-20261201-r21`, manifest `deploy/release/website-r21.json` (72 pages, 152 redirects), parent only the live R20 image `c6901667`. Owner command `deploy/release/run_website_search_fixes.sh`. R20 main JS/CSS retained. Website only; nothing deployed. [R21 handover](../handover/website-r21-2026-12-01/README.md).
+
 # 28 November 2026 — Demo-data clean-up done: 2.3 GB → 8.8 GB free (77%)
 
 Second run (unit `jakh-clean-demo2-20261128`, success, 11 min 23 s). Archived to `gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261128/` with read-back hash, then removed: old golden copies back to 26 October (the newest two kept; 17 Nov 13:36 and 30 Oct 15:04 kept because reset files name them) and 15 replaced R47 release folders. Kept because containers still mount them: `jakh-r47-existing-demo-20261123`, `jakh-r47-live-20261123`. Active timers seen: `jakh-demo-reset.timer` (02:00 UAE) and `jakh-sandstone-onboarding-20261127.timer` (runs from the kept post-reset folder). Demo sign-in, jakh.net, portal and OPS answered afterwards. Archives expire with the bucket lifecycle (about 35 days). The first run stopped safely on a check that mistook the always-active reset timer for a running reset.

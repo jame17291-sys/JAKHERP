@@ -142,8 +142,12 @@
       "cost-control-finance-reporting"
     ],
     "articleSlugs": [
+      "progress-payment-certificates",
+      "variation-billing-register",
+      "owner-variations-final-account",
+      "subcontract-valuation-evidence",
       "subcontract-certificates-retention",
-      "owner-variations-final-account"
+      "retention-release-checklist"
     ],
     "buyer": {
       "en": "Quantity surveyors, commercial managers and finance teams following earned work and deductions to settlement",
