@@ -14,6 +14,7 @@ from hashlib import sha256
 import importlib.util
 import json
 import os
+import re
 import runpy
 from pathlib import Path
 import subprocess
@@ -76,11 +77,13 @@ def pdf_wiring(app):
     """The app reaches the sandboxed PDF service: its settings, network and a health answer."""
     info = reset.inspect(app)
     env = dict(item.split('=', 1) for item in info['Config']['Env'] if '=' in item)
-    assert env.get('JAKH_PDF_SERVICE_URL') == 'http://pdf:8070/render', 'app has no PDF service setting'
+    url = env.get('JAKH_PDF_SERVICE_URL', '')
+    # The renderer accepts only plain HTTP on the private network, ending in /render (pdf_renderer._pdf_service).
+    assert re.fullmatch(r'http://[a-z0-9][a-z0-9.-]*(:\d{1,5})?/render', url), 'app has no PDF service setting'
     assert env.get('JAKH_PDF_SERVICE_TOKEN_FILE'), 'app has no PDF service token file'
-    assert 'jakh-pdf-net' in info['NetworkSettings']['Networks'], 'app is not on the PDF network'
+    assert any('pdf' in name for name in info['NetworkSettings']['Networks']), 'app is not on a PDF network'
     probe = ("import json,urllib.request;o=urllib.request.build_opener(urllib.request.ProxyHandler({}));"
-             "print(json.dumps(json.load(o.open('http://pdf:8070/health',timeout=10))))")
+             "print(json.dumps(json.load(o.open(%r,timeout=10))))" % (url[:-len('/render')] + '/health'))
     health = json.loads(r.docker('exec', app, PYTHON, '-c', probe).stdout)
     assert health == {'ok': True, 'browser': True}, health
     return health

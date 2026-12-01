@@ -78,7 +78,7 @@ checked before anything changes. It refuses unless the live app is `jakh-demo-r4
 | `.dockerignore` | `7234806c2d4a93fdc7082bedf611a533ee60f08c6adb387fe88d66d77aeb7f62` |
 | `Dockerfile` | `97945007d42fd8b5cd358e750cae84ac6428f7b42b6e345f3c9add55f88b598c` |
 | `erp-overlay.py` | `66bdf2e16193adf2d030b14abb5aa1fb7e25fa74f8965b56259ead89b12d2e7e` |
-| `erp-rollout.py` | `93f61ed33f4bdc088460e4c6eb346d1086cb50e440c169345d43dffdb97851d0` |
+| `erp-rollout.py` | `39e99ff5ae9c272b6d412186e46ae72d45978582b474d49d03ee9fc906f8df93` |
 | `pdf_renderer.py` (identical to the addon file) | `3e0ad3853b7dac99e97266dfc492c359ea39616c503935e74ae76f33de96a8cd` |
 | `media-manifest.json` (the live 30 November manifest) | `997687143fcdaaad81341265b52c8ce6fe96372b8bffacf1821a1ec7b9e34ee3` |
 
