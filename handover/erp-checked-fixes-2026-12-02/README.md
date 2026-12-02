@@ -201,7 +201,7 @@ before the upgrade and restarts `jakh-demo-r47-native-pdf-live`. Anything entere
 2. As an HR manager: a payroll period shows its history in the chatter.
 3. Quotation Download still gives a PDF (the native-PDF fix stays).
 4. Record the receipt in `deploy/CURRENT-RELEASE.md` and `START-HERE.md`.
-5. Retention (28 November brief): this release adds one golden copy and a rollback copy. Keep the newest two goldens
+5. Done 2 December 16:29 UTC (`handover/server-cleanup-2026-12-02/README.md`): retention (28 November brief): this release adds one golden copy and a rollback copy. Keep the newest two goldens
    and the newest two release folders (this one and native-PDF), archive-first; the learning-library app and folders
    can be retired then, as can the first native-PDF attempt's `/opt/jakh-native-pdf-20261201` and
    `/var/lib/jakh-native-pdf-20261201`.

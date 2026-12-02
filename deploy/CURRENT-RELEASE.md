@@ -23,6 +23,10 @@ nightly golden saved. Step 4 11:31–11:35 UTC: rollback copy, live upgrade, the
 the live database, app switched, PDF service healthy. Browser check by the owner: pending.
 Record: `handover/erp-checked-fixes-2026-12-02/README.md`.
 
+Server clean-up afterwards (owner-run, archive-first, 15:44–16:29 UTC): free disk 6.7 GB → 16 GB of 38 GB; retired
+release apps, folders, volumes, twelve golden copies and the build cache removed; live, rollback, CRM, website, gateway,
+PDF services and every image kept. Record: `handover/server-cleanup-2026-12-02/README.md`.
+
 # 2 December 2026 — Demo ERP: quotation, pro forma and invoice PDFs LIVE
 
 **Live since 2 December 2026, about 06:00 UTC:** release `jakh-demo-20261201-native-pdf`, app
