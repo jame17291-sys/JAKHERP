@@ -46,7 +46,8 @@ Not checked: the live VM itself beyond Steps 1–2 of the first attempt, the liv
 
 **LIVE since 2 December 2026, about 06:00 UTC:** release `jakh-demo-20261201-native-pdf`, app
 `jakh-demo-r47-native-pdf-live`, PDF service healthy at promotion. Rollback app `jakh-demo-r47-learning-library-live`
-kept. Browser checks on demo.jakh.net (Download EN/AR, Send PRO FORMA, portal on a phone) are the owner's next step.
+kept. **Owner browser check, 2 December 2026: "it's working"** (Download, Send PRO FORMA, portal on a phone).
+Recorded on `main` in `deploy/CURRENT-RELEASE.md` and `START-HERE.md` (`cbfc45b`).
 
 ## Owner run so far (2 December 2026)
 
