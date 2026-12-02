@@ -1,7 +1,7 @@
 # Demo ERP release: the checked fixes — prepared 2 December 2026
 
 **Status:** prepared and rehearsed locally on branch `work/erp-checked-fixes-2026-12-02`, release files pinned to
-`{{REF}}`. **Not deployed.** demo.jakh.net is unchanged until the owner runs the steps below.
+`7741c7e8683df95ea5ed69f3d4d3e82eb36a25b5`. **Not deployed.** demo.jakh.net is unchanged until the owner runs the steps below.
 
 Release `jakh-demo-20261202-checked-fixes`, app `jakh-demo-r47-checked-fixes-live`, on top of the live native-PDF
 release (`jakh-demo-20261201-native-pdf`, app `jakh-demo-r47-native-pdf-live`, image `sha256:fadc7ded…bde2b9`), which
@@ -41,9 +41,28 @@ The fixes recorded in `handover/main-live-sync-2026-12-02/README.md` ("Fixes aft
 
 ## Checked locally (2 December 2026, synthetic data, the exact pinned engine)
 
-{{LOCAL}}
+Live-baseline database: the runtime built from `cf1ea42e` (proved byte-identical to live), all 166 modules installed
+on a fresh synthetic cluster. Then the release steps with the real files (`erp-overlay.py`, and the snapshot, upgrade,
+comparison and fix checks of `erp-rollout.py` run through a local stand-in for the VM-only controller):
 
-Not checked: the VM itself, the live demo data, and the browser. Those are the owner steps below and the checks after.
+| Check | Result |
+| --- | --- |
+| Pre-check of the 32 target files (`parent_runtime`) | 31 match the reviewed parent, the new upgrade step is absent |
+| Launcher version anchors (`launcher_replacements`) | release, images, source and the six versions replaced once each |
+| Overlay as in the image build | accepted; afterwards the runtime equals the `83954829` build except the 9 test files and 3 build-metadata files it deliberately does not ship; a second run refuses |
+| Upgrade `-u jakh_assurance,jakh_core,jakh_migration,jakh_operations,jakh_portal,jakh_resources` | 47 seconds, no error; the H03 step ran (`jakh_assurance 20.0.2.5.0 → 20.0.2.5.1`) |
+| Before/after snapshot | identical: 728 menus, 4 users and 41 group links, 171 group inheritances, 2,617 access rules, 188 server actions, 67 scheduled actions, 36 system parameters, 270 table counts; only the six module versions changed |
+| Fix checks (`FEATURE`) | all pass: six versions, payroll chatter and tracked status, 12 Excel decisions, H03 in English and Arabic, role-centre labels in Arabic, portal Arabic strings (325), correspondence "Status"/"الحالة", mail icon, menu names |
+| Same check without the H03 step (first rehearsal) | failed on H03's Arabic name, as it should: that is why `83954829` adds the step |
+| JAKH database tests on the upgraded database | 1212 tests, 0 failed, 0 errors (all 13 JAKH modules, with the fixed test files) |
+| JAKH database tests on a fresh install of the fixes (`ec2310e1`) | 1212 tests, 0 failed, 0 errors (main/live sync record) |
+| No-database tests on this branch | 1327 run; all pass except the full-history check (shallow local clone; CI uses full history) |
+| Step 1 archive and checksum lines, run from the pinned commit | six `: OK` |
+
+Not checked: the VM itself, the live demo data, and the browser. The VM-only helpers of the reviewed controller
+(isolated copy, running the engine in a container, golden copy and cloud read-back, app switch, gateway) could not
+run here; this release calls them exactly as the learning-library and native-PDF releases did. Those are the owner
+steps below and the checks after.
 
 ## Release (owner-run, Google Cloud Shell → VM)
 
@@ -54,16 +73,22 @@ not start it again.
 
 | File | SHA-256 |
 | --- | --- |
-{{TABLE}}
+| `.dockerignore` | `78ec55ada2a4a3dabb45e24c4937b5a56b1b9f7c24099b8264f2c8de534d694a` |
+| `Dockerfile` | `91ad60895ab35ac75c4c9eb2ce423f79a44b893db2ee2f094908e014a9c80240` |
+| `erp-overlay.py` | `4d33b6537ca1f0a7bd3f44b54d7f4262f91218493317b676d0eeb9081c7e61bb` |
+| `erp-rollout.py` | `d9997724643cee4c6ef4c3a52c29d60c835d5d8c2bea87851cc0489c8dc60c1f` |
+| `payload.json` | `41f537bc28f4fb17b883554b95bbbbf1a96e9634f7a60a08765899196c9f8f74` |
+| `media-manifest.json` | `997687143fcdaaad81341265b52c8ce6fe96372b8bffacf1821a1ec7b9e34ee3` |
 
-The 32 files under `payload/` are checked by the image build itself against `payload.json`.
+The 32 files under `payload/` (named by their SHA-256, `.py`/`.po`/`.xml`) are checked by the image build itself
+against `payload.json`.
 
 ### Step 1 — copy the release files to the VM and run the read-only check (about 2 minutes, changes nothing)
 
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  REF={{REF}}
+  REF=7741c7e8683df95ea5ed69f3d4d3e82eb36a25b5
   SRC="$HOME/jakh-publish-dcwaWA/source"
   git -C "$SRC" fetch origin work/erp-checked-fixes-2026-12-02
   git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
@@ -77,7 +102,12 @@ The 32 files under `payload/` are checked by the image build itself against `pay
     sudo install -d -m 700 $D
     sudo test -e $D/erp-rollout.py || sudo tar xzf /tmp/checked-fixes-20261202.tgz -C $D
     printf "%s\n" \
-{{CHECKS}}
+      "78ec55ada2a4a3dabb45e24c4937b5a56b1b9f7c24099b8264f2c8de534d694a  .dockerignore" \
+      "91ad60895ab35ac75c4c9eb2ce423f79a44b893db2ee2f094908e014a9c80240  Dockerfile" \
+      "4d33b6537ca1f0a7bd3f44b54d7f4262f91218493317b676d0eeb9081c7e61bb  erp-overlay.py" \
+      "d9997724643cee4c6ef4c3a52c29d60c835d5d8c2bea87851cc0489c8dc60c1f  erp-rollout.py" \
+      "41f537bc28f4fb17b883554b95bbbbf1a96e9634f7a60a08765899196c9f8f74  payload.json" \
+      "997687143fcdaaad81341265b52c8ce6fe96372b8bffacf1821a1ec7b9e34ee3  media-manifest.json" \
       | sudo sh -c "cd $D && sha256sum -c"
     sudo systemd-run --unit=jakh-checked-fixes-inspect --collect --wait --working-directory=$D \
       /usr/bin/python3 -B erp-rollout.py inspect || true

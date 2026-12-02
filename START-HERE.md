@@ -7,6 +7,10 @@ Start any ERP change from `main`. Commit `cf1ea42e` (on `main`) rebuilds byte fo
 the repository's own tests found in that live code; they reach the demo only with the next ERP release. Read
 `handover/main-live-sync-2026-12-02/README.md`.
 
+**Next ERP release prepared, not deployed (2 December 2026):** `jakh-demo-20261202-checked-fixes` brings those
+fixes to the demo (module upgrade, checked rollback copy). Owner-run steps and local rehearsal:
+`handover/erp-checked-fixes-2026-12-02/README.md`.
+
 ## Arabic Training Library live — 30 November 2026
 
 Live ERP is `jakh-demo-20261130-learning-library` (Codex's R47 overlays, not a Git build). Read
