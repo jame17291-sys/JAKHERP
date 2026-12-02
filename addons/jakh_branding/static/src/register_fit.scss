@@ -1,0 +1,15 @@
+// Registers beside a status panel (R45 fix 4, owner decision 19 November 2026: "Fold the side panel"): tighter column
+// minimums than interior.scss so the list fits beside the panel at laptop widths. Text and link columns keep 120 px and
+// wrap; figures keep their nowrap rule (a money amount is never cut, only its minimum is smaller). register_fit.js folds
+// the panel below 1,280 px and hides the columns that still do not fit (the column picker brings them back).
+body.o_web_client.jakh-sidebar-enabled .o_component_with_search_panel .o_list_renderer .o_list_table {
+    th { min-width: 72px; }
+    // The row checkbox and the row actions hold no heading: their own width.
+    th.o_list_record_selector, th.o_list_actions_header { min-width: 0; }
+    td.o_data_cell:where(:not(.o_list_number):not(.o_list_button)) { min-width: 96px; }
+    td.o_data_cell.o_list_char,
+    td.o_data_cell.o_list_many2one,
+    td.o_data_cell.o_list_text,
+    td[name="name"], td[name="product_id"], td[name="project_id"], td[name="wbs_id"] { min-width: 120px; }
+    td.o_list_number, tfoot td.o_list_number { min-width: 96px; }
+}

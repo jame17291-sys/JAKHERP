@@ -7,12 +7,28 @@ Demonstration users are ordinary internal accounts created and updated only
 through the reviewed Manage Employee Access path (same permissions, record
 rules and audit as real staff). They have no password, so nobody can sign in
 as them directly. The switch itself lives in controllers/view_as.py.
+
+Named colleagues (18 November 2026): the public demo's work is assigned to
+fictional people (Omar Farouk, project manager; Yousef Hamdan, tendering
+manager...), never to the View-as accounts, so a View-as account had no tasks,
+tenders or estimates of its own. When the demonstration data records a
+designation's colleague (COLLEAGUES_PARAMETER, written by the platform owner's
+demo phase), View as opens that colleague's account instead: the same kind of
+account (internal, that designation, no password, no email), and the person
+viewing sees the designation's own work. The colleague also opens on its own
+default company, where the demonstration data is.
 """
+import json
+
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools import SQL
 
 DEMONSTRATION_PARAMETER = 'jakh_branding.demonstration_database'
 LOGIN_PREFIX = 'view-as.'
+# {designation code: user id} of the named colleagues View as opens instead of the View-as accounts.
+COLLEAGUES_PARAMETER = 'jakh_branding.view_as_colleagues'
+COLLEAGUE_PREFIX = 'staff.'
 # Portal personas: a demonstration owner (client), consultant or subcontractor contact with portal
 # access only. What the owner and consultant see follows their project memberships (jakh_portal).
 # code -> (login, landing page)
@@ -54,8 +70,35 @@ class ViewAs(models.AbstractModel):
         return bool(user.jakh_demo_lead and user._jakh_demo_valid())
 
     @api.model
+    def _colleague(self, preset):
+        """The named colleague recorded for this designation, if it is still an account View as may open:
+        active, internal, not an administrator, a View-as or a lead account, login staff.<code>, this
+        designation, no email and no password (nobody can sign in as it directly)."""
+        Users = self.env['res.users'].sudo()
+        try:
+            recorded = json.loads(self.env['ir.config_parameter'].sudo().get_str(COLLEAGUES_PARAMETER) or '{}')
+        except ValueError:
+            return Users
+        user_id = recorded.get(preset.code) if isinstance(recorded, dict) else None
+        if not isinstance(user_id, int) or isinstance(user_id, bool):
+            return Users
+        user = Users.with_context(active_test=False).browse(user_id).exists()
+        if (not user or not user.active or user.share or user.login != COLLEAGUE_PREFIX + preset.code
+                or user.jakh_access_preset_id != preset or user.jakh_view_as_demo or user.jakh_demo_lead
+                or user.email or user._is_admin()):
+            return Users
+        self.env.cr.execute(SQL("SELECT coalesce(password, '') <> '' FROM res_users WHERE id = %s", user.id))
+        if self.env.cr.fetchone()[0]:
+            return Users
+        return user
+
+    @api.model
     def _prepared_user(self, preset):
-        """The demonstration user already prepared for this preset's current version, if any."""
+        """The demonstration user already prepared for this preset's current version, if any: the
+        designation's named colleague when one is recorded, else its View-as user."""
+        colleague = self._colleague(preset)
+        if colleague:
+            return colleague if colleague.jakh_access_preset_version == preset.version else self.env['res.users']
         user = self.env['res.users'].sudo().search([('login', '=', LOGIN_PREFIX + preset.code)], limit=1)
         if (user.jakh_view_as_demo and user.jakh_access_preset_id == preset
                 and user.jakh_access_preset_version == preset.version):
@@ -125,7 +168,8 @@ class ViewAs(models.AbstractModel):
 
     @api.model
     def _demonstration_user(self, preset):
-        """The demonstration user for a preset, created or refreshed through the access review."""
+        """The demonstration user for a preset, created or refreshed through the access review: the
+        designation's named colleague when one is recorded, else its View-as user."""
         if not self._allowed():
             raise AccessError(self.env._('View as is available to administrators on demonstration databases only.'))
         if not self.env.user.has_group('base.group_system'):
@@ -133,6 +177,13 @@ class ViewAs(models.AbstractModel):
             if not user:
                 raise UserError(self.env._('This designation is not prepared for demo visitors yet.'))
             return user
+        colleague = self._colleague(preset)
+        if colleague:
+            if colleague.jakh_access_preset_version != preset.version:
+                # The designation changed: the colleague gets its current access, keeping name, login and companies.
+                self._apply_access(colleague, preset, colleague.name, colleague.login, colleague.lang,
+                                   self.env._('View as named colleague for %s', preset.name))
+            return colleague
         login = LOGIN_PREFIX + preset.code
         user = self.env['res.users'].with_context(active_test=False).search([('login', '=', login)], limit=1)
         if user and not user.jakh_view_as_demo:
@@ -142,16 +193,42 @@ class ViewAs(models.AbstractModel):
             return user
         if user and not user.active:
             user.active = True
-        setup = self.env['jakh.access.setup'].create({
-            'target_user_id': user.id or False,
-            'name': self.env._('Demo · %s', preset.name), 'login': login, 'email': False,
-            'designation': preset.name, 'preset_id': preset.id, 'lang': self.env.user.lang or 'en_US',
-            'project_scope': 'company', 'project_ids': [Command.clear()],
-            'company_ids': [Command.set(self.env.user.company_ids.ids)], 'company_id': self.env.company.id,
-            'extra_group_ids': [Command.clear()],
-            'reason': self.env._('View as demonstration user for %s', preset.name)})
-        setup.action_preview()
-        setup.action_apply()
-        user = setup.target_user_id
+        user = self._apply_access(user, preset, self.env._('Demo · %s', preset.name), login, self.env.user.lang or 'en_US',
+                                  self.env._('View as demonstration user for %s', preset.name))
         user.jakh_view_as_demo = True
         return user
+
+    @api.model
+    def _apply_access(self, user, preset, name, login, lang, reason):
+        """Create or refresh a demonstration account through the access review. An existing account keeps its
+        companies and default company where the administrator has them (18 November 2026: refreshing an account
+        while the administrator worked in another company moved its default company away from the demonstration
+        data, and its dashboard opened empty)."""
+        companies = self.env.user.company_ids
+        if user and user.company_ids & companies:
+            companies = user.company_ids & companies
+        company = (user.company_id if user and user.company_id in companies
+                   else self.env.company if self.env.company in companies else companies[:1])
+        setup = self.env['jakh.access.setup'].create({
+            'target_user_id': user.id or False,
+            'name': name, 'login': login, 'email': False,
+            'designation': preset.name, 'preset_id': preset.id, 'lang': lang,
+            'project_scope': 'company', 'project_ids': [Command.clear()],
+            'company_ids': [Command.set(companies.ids)], 'company_id': company.id,
+            'extra_group_ids': [Command.clear()], 'reason': reason})
+        setup.action_preview()
+        setup.action_apply()
+        return setup.target_user_id
+
+
+class Dashboard(models.AbstractModel):
+    _inherit = 'jakh.dashboard'
+
+    @api.model
+    def _jakh_default_period(self):
+        """A demonstration database's history is sample data fixed on the days it was written for: the role
+        centre opens on the last twelve months, where that history is, not on the month to date
+        (18 November 2026). The period buttons still switch to the month, quarter or year."""
+        if self.env['ir.config_parameter'].sudo().get_bool(DEMONSTRATION_PARAMETER):
+            return 'twelve_months'
+        return super()._jakh_default_period()

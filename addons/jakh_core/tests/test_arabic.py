@@ -1,7 +1,8 @@
 """Verify catalogs through the native loader, not a custom translation table."""
 import re
 
-from odoo.tests import TransactionCase, tagged
+from odoo.exceptions import AccessError
+from odoo.tests import TransactionCase, new_test_user, tagged
 from odoo.tools.translate import code_translations
 
 
@@ -60,3 +61,30 @@ class TestJakhArabic(TransactionCase):
             for message in messages:
                 self.assertIn(message, translated)
                 self.assertArabic(translated[message])
+
+    def test_field_access_refusal_reads_in_arabic(self):
+        """R44 fix: the engine's refusal to read a field ("You do not have enough rights to access the field ...")
+        showed in English on Arabic screens: its catalogue has no Arabic for it. The same message now comes in Arabic;
+        English keeps the engine's text; the check is unchanged."""
+        partner = self.env['res.partner'].create({'name': 'Fictional contact for a field refusal'})
+        field = partner._fields['is_in_call']   # the engine's own field for administrators only
+        for login, groups in (('jakh.arabic.refusal', 'base.group_user'), ('jakh.arabic.refusal.debug', 'base.group_user,base.group_no_one')):
+            user = new_test_user(self.env, login=login, groups=groups)
+            with self.subTest(user=login):
+                self.assertFalse(partner.with_user(user).has_field_access(field, 'read'))
+                with self.assertRaises(AccessError) as arabic:
+                    partner.with_user(user).with_context(lang='ar_001').is_in_call
+                message = arabic.exception.args[0]
+                self.assertTrue(message.startswith('ليست لديك صلاحيات كافية للوصول إلى الحقل "is_in_call" في '), message)
+                self.assertIn('العملية: القراءة', message)
+                kind = self.env['ir.model'].with_context(lang='ar_001')._get('res.partner').name
+                rest = message.replace(kind, '').replace('is_in_call', '').replace('res.partner', '')
+                if 'no_one' in groups:
+                    self.assertIn('\nالمستخدم: %s\nالمجموعات: مسموح للمجموعات ' % user.id, message)
+                    rest = rest.split('\nالمجموعات:')[0]
+                self.assertIsNone(re.search('[A-Za-z]', rest), message)
+                with self.assertRaises(AccessError) as english:
+                    partner.with_user(user).with_context(lang='en_US').is_in_call
+                self.assertTrue(english.exception.args[0].startswith(
+                    'You do not have enough rights to access the field "is_in_call" on Contact (res.partner). '
+                    'Please contact your system administrator.\n\nOperation: read'), english.exception.args[0])

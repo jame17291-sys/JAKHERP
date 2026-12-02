@@ -1,0 +1,98 @@
+// The shared interior standard: exact figures, readable descriptions and task-first spacing.
+body.o_web_client.jakh-sidebar-enabled {
+    .o_form_view {
+        .o_form_sheet { max-width: none; width: 100%; margin-inline: 0; padding: 22px 26px; }
+        .o_form_sheet_bg { padding: 14px 18px 22px; }
+        .o_inner_group { row-gap: 6px; margin-bottom: 16px; }
+        .o_field_widget, .o_form_label { font-size: 15px; line-height: 1.5; }
+        .o_form_sheet h1 { font-size: 27px; margin-bottom: 12px; }
+        .oe_title { margin-bottom: 14px; }
+        .o_form_statusbar { padding-block: 9px; min-height: 48px; height: auto !important; flex: 0 0 auto; flex-wrap: wrap; gap: 8px; }
+        // Long state routes and wrapped action buttons must enlarge the header
+        // instead of overlapping the record title beneath a fixed-height bar.
+        .o_form_statusbar .o_statusbar_buttons { height: auto !important; min-height: 32px; align-content: center !important; }
+        .o_form_statusbar .o_statusbar_status { max-width: 100%; }
+        .o_form_statusbar:not(:has(button, .o_field_widget, input)) { display: none !important; }
+        .o_form_statusbar .o_statusbar_buttons .btn { font-size: 14px; }
+        .o_notebook .nav-tabs { margin-block: 8px 16px; flex-wrap: wrap; row-gap: 0; }
+        .o_notebook .nav-link { font-size: 15px; padding: 10px 12px; }
+    }
+    .o_list_renderer {
+        overflow-x: auto; min-width: 0;
+        // The native renderer writes table-layout:fixed inline. Override that
+        // sizing mode so minimum column widths actually protect the values.
+        .o_list_table { table-layout: auto !important; width: 100% !important; min-width: 100%; overflow: visible; }
+        .o_list_table th { min-width: 90px; white-space: normal; font-size: 14px; color: #415d66; }
+        .o_list_table th .text-truncate { white-space: normal !important; overflow-wrap: anywhere; text-overflow: clip !important; }
+        .o_list_table td.o_data_cell { font-size: 15px; line-height: 1.5; padding-block: 9px; }
+        // Native unselected char/selection/many2one cells force nowrap with a
+        // more specific selector. Wrap all descriptive cells, not just fields
+        // named "name", so long tasks, evidence and responsibility labels cannot
+        // paint over the adjacent column. Do not constrain editable dropdowns.
+        .o_list_table td.o_data_cell:where(:not(.o_list_number):not(.o_list_button)) {
+            min-width: 140px;
+            max-width: 420px;
+            white-space: normal !important;
+            overflow-wrap: anywhere;
+            word-break: normal;
+            vertical-align: top;
+            .o_field_widget:not(.o_field_boolean):not(.o_field_handle),
+            .o_field_widget:not(.o_field_boolean):not(.o_field_handle) span:not(.o_m2o_avatar),
+            .o_field_widget a {
+                white-space: normal !important;
+                overflow-wrap: anywhere;
+                text-overflow: clip !important;
+            }
+            .o_field_widget:not(.o_field_boolean):not(.o_field_handle) {
+                min-width: 0 !important;
+                max-width: 100% !important;
+            }
+        }
+        .o_list_table td.o_data_cell.o_list_char,
+        .o_list_table td.o_data_cell.o_list_many2one,
+        .o_list_table td.o_data_cell.o_list_text { min-width: 220px; }
+        .o_list_table td.o_data_cell:has(.o-checkbox, .o_field_boolean) { min-width: 90px; }
+        .o_list_table td.o_data_cell.o_list_text,
+        .o_list_table td.o_data_cell .o_field_text { white-space: pre-wrap !important; }
+        // A total or money amount must never be replaced by an ellipsis.
+        .o_list_table td.o_list_number, .o_list_table tfoot td.o_list_number {
+            min-width: 155px; white-space: nowrap; overflow: visible !important; text-overflow: clip !important;
+            font-variant-numeric: tabular-nums;
+            .o_field_widget { overflow: visible !important; max-width: none !important; white-space: nowrap; text-overflow: clip !important; }
+        }
+        .o_list_table td[name="name"], .o_list_table td[name="product_id"],
+        .o_list_table td[name="product_and_description"], .o_list_table td[name="invoice_label"],
+        .o_list_table td[name="project_id"], .o_list_table td[name="wbs_id"] {
+            min-width: 240px; max-width: 420px; white-space: normal; overflow-wrap: anywhere;
+            .o_field_widget, .o_field_text, .o_field_many2one { white-space: normal; text-overflow: clip; }
+        }
+        .o_list_table td[name="quantity"], .o_list_table td[name="product_uom_qty"],
+        .o_list_table td[name="qty"], .o_list_table td[name="sol_qty"] { min-width: 90px; }
+        .o_list_table td[name="sequence"], .o_list_table .o_list_record_selector, .o_list_table .o_handle_cell,
+        .o_list_table .o_list_record_remove, .o_list_table .o_list_controller,
+        .o_list_table th:empty, .o_list_table tfoot td:empty { min-width: 32px; width: 32px; }
+    }
+    .jakh-work-summary { background: #f0f7f4; border: 1px solid #cde0d8; border-radius: 12px; padding: 16px 20px; margin-block: 12px 18px; }
+    .jakh-work-summary .o_group { margin-bottom: 8px; }
+    .jakh-work-summary .o_field_widget { font-size: 18px; font-weight: 600; }
+    .jakh-next-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .jakh-guidance { border: 1px solid #dce7e5; border-radius: 8px; padding: 10px 14px; margin-block: 8px 14px; color: #49646c; }
+    .jakh-guidance summary, .jakh-corrections summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+    .jakh-guidance p { margin: 10px 0 2px; max-width: 90ch; line-height: 1.6; }
+    .jakh-corrections { position: relative; align-self: center; padding: 8px 12px; border: 1px solid #cbd8dc; border-radius: 8px; }
+    .jakh-corrections[open] > div { position: absolute; inset-inline-end: 0; top: 100%; z-index: 20; background: white; padding: 12px; min-width: 220px; border: 1px solid #cbd8dc; border-radius: 8px; box-shadow: 0 6px 18px #24454d20; display: grid; gap: 8px; }
+    .jakh-employee-avatar { width: 100%; height: 100%; min-width: 72px; min-height: 100px; display: grid; place-items: center; background: #e8f3ee; color: #1d6258; border-radius: 8px; overflow: hidden; }
+    .jakh-employee-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .jakh-employee-avatar span { font-size: 30px; font-weight: 600; }
+    // Keep the audit trail in the form flow instead of reserving a permanent side column.
+    .o_form_view:has(.jakh-interior-form), .o_form_view.jakh-interior-form {
+        .o_form_renderer { flex-direction: column !important; }
+        .o-mail-Form-chatter.o-aside { width: 100% !important; max-width: none !important; flex: 0 0 auto !important; border-inline-start: 0; border-block-start: 1px solid #dce7e5; }
+    }
+    @media (max-width: 767px) {
+        .o_form_view .o_form_sheet { padding: 16px; }
+        .o_form_view .o_form_sheet_bg { padding: 8px; }
+        .jakh-work-summary { padding: 12px; }
+        .jakh-next-actions .btn { flex: 1 1 auto; }
+    }
+}

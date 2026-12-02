@@ -11,7 +11,9 @@ from . import brevo_mail
 from . import view_as
 from . import demo_access
 from . import demo_reset
+from . import demo_calendar
 from . import onboarding
 from . import dashboard_sharing
 from . import module_icons
+from . import activity_clock
 from . import vendor_name

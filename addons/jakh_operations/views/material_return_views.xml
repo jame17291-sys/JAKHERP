@@ -12,7 +12,7 @@
       <button name="action_reject_salvage" type="object" string="Reject salvage credit" groups="jakh_core.group_finance"
               invisible="state != 'approved' or salvage_status != 'to_approve'" confirm="Reject this return? A new one is raised at issue cost or assessed again."/>
       <field name="state" widget="statusbar"/>
-    </header><sheet><div class="alert alert-info" role="status">An approved return reverses physical site consumption through native stock valuation. The original issue and posted journal stay unchanged; a separate negative job-cost fact preserves the same BOQ and location.</div>
+    </header><sheet><div class="alert alert-info" role="status">An approved return reverses physical site consumption through stock valuation. The original issue and posted journal stay unchanged; a separate negative job-cost fact preserves the same BOQ and location.</div>
       <div class="alert alert-warning" role="status" invisible="salvage_status != 'to_approve' or state != 'approved'">Returned at assessed value: Finance approves the salvage credit before the items are taken back into the store and the project is credited.</div>
       <group><group><field name="name" readonly="state != 'draft'"/><field name="issue_move_id" readonly="state != 'draft'" domain="[('state','=','done'),('jakh_material_request_id','!=',False),('jakh_material_return_id','=',False)]"/><field name="material_request_id"/><field name="project_id"/><field name="company_id"/></group><group><field name="contract_line_id"/><field name="wbs_id"/><field name="location_id"/><field name="product_id"/><field name="uom_id"/><field name="quantity" readonly="state != 'draft'"/><field name="approved_by"/><field name="approved_at"/></group></group>
       <group string="Credit to the project" name="salvage">
@@ -32,7 +32,7 @@
         <field name="assessment_note" readonly="state != 'draft'" invisible="valuation != 'assessed'" colspan="2"/>
       </group>
       <field name="reason" readonly="state != 'draft'"/><field name="evidence_attachment_ids" widget="many2many_binary" readonly="state != 'draft'"/>
-      <group string="Native return transfers"><field name="picking_ids" readonly="1"><list create="false" edit="false" delete="false"><field name="name"/><field name="state"/><field name="date_done"/></list></field></group>
+      <group string="Return transfers"><field name="picking_ids" readonly="1"><list create="false" edit="false" delete="false"><field name="name"/><field name="state"/><field name="date_done"/></list></field></group>
     </sheet><chatter/></form></field>
   </record>
   <record id="action_material_returns" model="ir.actions.act_window"><field name="name">Material returns</field><field name="res_model">jakh.material.return</field><field name="view_mode">list,form</field><field name="help" type="html"><p class="o_view_nocontent_smiling_face">No material returns yet</p><p>Return unused material from a project to the store with evidence. Approval reverses its cost on the project.</p></field></record>

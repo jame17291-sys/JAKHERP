@@ -3,7 +3,11 @@
     <t t-name="jakh_branding.ViewAs">
         <div t-if="this.info.active" class="jakh_view_as jakh_view_as_active d-flex align-items-center" role="status">
             <span class="jakh_view_as_label">Viewing as <strong t-out="this.info.preset"/></span>
-            <button type="button" class="btn btn-sm btn-light ms-2" t-on-click="() => this.back()" t-att-disabled="this.state.busy"><t t-if="this.info.lead">Return to my account</t><t t-else="">Return to admin</t></button>
+            <!-- On a phone the return button keeps only its icon (R44), so the language switch and the phone menu stay on screen. -->
+            <button t-if="this.info.lead" type="button" class="btn btn-sm btn-light ms-2 jakh_view_as_return" t-on-click="() => this.back()" t-att-disabled="this.state.busy"
+                title="Return to my account" aria-label="Return to my account"><i class="oi" data-icon="logout" aria-hidden="true"/><span class="jakh_view_as_return_label">Return to my account</span></button>
+            <button t-else="" type="button" class="btn btn-sm btn-light ms-2 jakh_view_as_return" t-on-click="() => this.back()" t-att-disabled="this.state.busy"
+                title="Return to admin" aria-label="Return to admin"><i class="oi" data-icon="logout" aria-hidden="true"/><span class="jakh_view_as_return_label">Return to admin</span></button>
         </div>
         <div t-elif="this.info.enabled" class="jakh_view_as d-flex align-items-center">
             <Dropdown onOpened="() => this.loadPresets()">

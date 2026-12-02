@@ -1457,11 +1457,6 @@ msgid "Start recording"
 msgstr "بدء التسجيل"
 
 #. module: jakh_meeting
-#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_meeting
 #. odoo-javascript
 #: code:addons/jakh_meeting/static/src/recording.xml:0
 msgid "Stay without microphone and camera"
@@ -2130,3 +2125,9 @@ msgid ""
 msgstr ""
 "يوفّر مسؤول الاستضافة عنوان خادم التسجيل ومفتاح البيئة. لا يُدخل أي مفتاح "
 "ولا يُعرض هنا."
+
+
+#. module: jakh_meeting
+#: model:ir.model.fields,field_description:jakh_meeting.field_jakh_meeting_recording_notice__state
+msgid "Status"
+msgstr "الحالة"

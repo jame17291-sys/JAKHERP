@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="paperformat_construction_form" model="report.paperformat">
+    <field name="name">JAKH Construction Forms A4</field>
+    <field name="format">A4</field>
+    <field name="orientation">Portrait</field>
+    <field name="margin_top">12</field>
+    <field name="margin_bottom">12</field>
+    <field name="margin_left">10</field>
+    <field name="margin_right">10</field>
+    <field name="dpi">96</field>
+  </record>
+  <record id="action_print_mar" model="ir.actions.report">
+    <field name="name">Material Approval Request (MAR)</field>
+    <field name="model">jakh.submittal</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">jakh_portal.construction_mar_document</field>
+    <field name="print_report_name">object._mar_pdf_name()</field>
+    <field name="paperformat_id" ref="paperformat_construction_form"/>
+    <field name="group_ids" eval="[(4, ref('base.group_user'))]"/>
+  </record>
+  <record id="action_print_mir" model="ir.actions.report">
+    <field name="name">Material Inspection Request (MIR)</field>
+    <field name="model">jakh.assurance.case</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">jakh_portal.construction_mir_document</field>
+    <field name="print_report_name">object._inspection_request_number('mir')</field>
+    <field name="paperformat_id" ref="paperformat_construction_form"/>
+    <field name="group_ids" eval="[(4, ref('base.group_user'))]"/>
+  </record>
+  <record id="action_print_wir" model="ir.actions.report">
+    <field name="name">Work Inspection Request (WIR)</field>
+    <field name="model">jakh.assurance.case</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">jakh_portal.construction_wir_document</field>
+    <field name="print_report_name">object._inspection_request_number('wir')</field>
+    <field name="paperformat_id" ref="paperformat_construction_form"/>
+    <field name="group_ids" eval="[(4, ref('base.group_user'))]"/>
+  </record>
+
+  <template id="construction_form_layout">
+    <div class="article" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id">
+      <div class="page jakh-form">
+        <div class="jakh-form-banner">
+          <div><strong>JAKH</strong><span class="jakh-form-company" t-out="o.company_id.name"/></div>
+          <div><strong t-out="short_code"/><span t-out="reference"/></div>
+        </div>
+        <h1><t t-out="title"/><span lang="ar" class="jakh-form-ar" t-out="title_ar"/></h1>
+        <table class="jakh-form-meta">
+          <tbody>
+            <tr>
+              <th>Project<span lang="ar" class="jakh-form-ar">المشروع</span></th>
+              <td><bdi t-out="o.project_id.display_name"/></td>
+              <th>Reference<span lang="ar" class="jakh-form-ar">الرقم المرجعي</span></th>
+              <td><bdi t-out="reference"/></td>
+            </tr>
+            <tr>
+              <th>Owner<span lang="ar" class="jakh-form-ar">المالك</span></th>
+              <td><bdi t-out="o.project_id.partner_id.name or '—'"/></td>
+              <th>Status<span lang="ar" class="jakh-form-ar">الحالة</span></th>
+              <td><span t-field="o.state"/></td>
+            </tr>
+            <tr>
+              <th>Contractor<span lang="ar" class="jakh-form-ar">المقاول</span></th>
+              <td><bdi t-out="o.company_id.name"/></td>
+              <th>Submitted<span lang="ar" class="jakh-form-ar">تاريخ التقديم</span></th>
+              <td><span t-if="o.submitted_at" t-field="o.submitted_at"/><t t-else="">—</t></td>
+            </tr>
+            <tr t-if="contract_reference">
+              <th>Contract<span lang="ar" class="jakh-form-ar">العقد</span></th>
+              <td colspan="3"><bdi t-out="contract_reference"/></td>
+            </tr>
+          </tbody>
+        </table>
+        <p t-if="o.state == 'draft'" class="jakh-form-status">Draft <span lang="ar" class="jakh-form-ar">مسودة</span></p>
+        <t t-out="0"/>
+      </div>
+    </div>
+  </template>
+
+  <template id="construction_form_page">
+    <html lang="en" dir="ltr">
+      <head>
+        <meta charset="utf-8"/>
+        <title>JAKH Construction Form</title>
+        <style>
+          .jakh-form { font-family: Arial, "Noto Sans Arabic", "Geeza Pro", sans-serif; text-align:left; }
+          .jakh-form-banner { display:flex; justify-content:space-between; background:#12463f; color:white; padding:12px 14px; margin-bottom:12px; }
+          .jakh-form-banner strong { display:block; font-size:20px; line-height:1.15; }
+          .jakh-form-company { display:block; margin-top:3px; }
+          .jakh-form h1 { margin:0 0 10px; }
+          .jakh-form h2 { margin:15px 0 4px; font-size:13px; border-bottom:2px solid #237c70; padding-bottom:3px; }
+          .jakh-form-ar { display:inline-block; direction:rtl; unicode-bidi:isolate; margin-left:7px; }
+          .jakh-form h1 .jakh-form-ar { display:block; width:max-content; margin:2px 0 0; font-size:15px; }
+          .jakh-form th .jakh-form-ar { display:block; text-align:left; margin:1px 0 0; font-weight:normal; font-size:10px; }
+          .jakh-form th, .jakh-form td { padding:5px 6px; border:1px solid #d9e5e0; font-size:11px; }
+          .jakh-form-meta { table-layout:fixed; }
+          .jakh-form-meta th { width:18%; }
+          .jakh-form-meta td { width:32%; }
+          .jakh-form-notes { white-space:pre-wrap; overflow-wrap:anywhere; }
+          .jakh-form-status { margin-top:7px; font-weight:bold; color:#7b4b1b; }
+          .jakh-form p { margin:5px 0; }
+        </style>
+      </head>
+      <body><main><t t-out="0"/></main></body>
+    </html>
+  </template>
+
+  <template id="construction_form_response">
+    <h2>Consultant decision <span lang="ar" class="jakh-form-ar">قرار الاستشاري</span></h2>
+    <t t-if="response">
+      <table class="jakh-form-meta">
+        <tbody>
+          <tr>
+            <th>Result<span lang="ar" class="jakh-form-ar">النتيجة</span></th>
+            <td><span t-if="response.review_code" t-field="response.review_code"/><span t-else="" t-field="response.decision"/></td>
+            <th>Consultant<span lang="ar" class="jakh-form-ar">الاستشاري</span></th>
+            <td><bdi t-out="response.partner_id.name"/></td>
+          </tr>
+          <tr>
+            <th>Recorded by<span lang="ar" class="jakh-form-ar">سجله</span></th>
+            <td><bdi t-out="response.user_id.name"/></td>
+            <th>Recorded on<span lang="ar" class="jakh-form-ar">تاريخ التسجيل</span></th>
+            <td><span t-field="response.create_date"/></td>
+          </tr>
+        </tbody>
+      </table>
+      <p t-if="response.recorded_in_view_as">Recorded in a demo View as session <span lang="ar" class="jakh-form-ar">مسجل في جلسة عرض تجريبية</span></p>
+      <p t-if="response.recorded_on_behalf">Recorded by the contractor from external evidence <span lang="ar" class="jakh-form-ar">مسجل بواسطة المقاول من مستند خارجي</span>
+        <bdi t-if="response.source_reference" t-out="response.source_reference"/></p>
+      <p t-if="response.comment" class="jakh-form-notes" dir="auto" t-out="response.comment"/>
+    </t>
+    <p t-else="">No consultant decision recorded <span lang="ar" class="jakh-form-ar">لم يسجل قرار الاستشاري</span></p>
+  </template>
+
+  <template id="construction_form_checklist">
+    <t t-if="case.inspection_checkpoint_ids">
+      <h2>Inspection checklist <span lang="ar" class="jakh-form-ar">قائمة الفحص</span></h2>
+      <table>
+        <thead><tr>
+          <th>Criterion<span lang="ar" class="jakh-form-ar">معيار الفحص</span></th>
+          <th>Observation<span lang="ar" class="jakh-form-ar">الملاحظة</span></th>
+          <th>Hold point<span lang="ar" class="jakh-form-ar">نقطة توقف</span></th>
+          <th>Result<span lang="ar" class="jakh-form-ar">النتيجة</span></th>
+          <th>Remarks<span lang="ar" class="jakh-form-ar">ملاحظات</span></th>
+        </tr></thead>
+        <tbody><tr t-foreach="case.inspection_checkpoint_ids" t-as="check">
+          <td><bdi t-out="check.criterion"/></td><td><bdi t-out="check.measured"/></td>
+          <td><span t-if="check.hold_point">Yes <span lang="ar" class="jakh-form-ar">نعم</span></span><t t-else="">—</t></td>
+          <td><span t-field="check.result"/></td><td><bdi t-out="check.note"/></td>
+        </tr></tbody>
+      </table>
+    </t>
+  </template>
+
+  <template id="construction_form_inspection_details">
+    <h2>Inspection details <span lang="ar" class="jakh-form-ar">تفاصيل الفحص</span></h2>
+    <table class="jakh-form-meta">
+      <tbody>
+        <tr>
+          <th>Location<span lang="ar" class="jakh-form-ar">الموقع</span></th><td><bdi t-out="o.location_id.display_name or '—'"/></td>
+          <th>Requested for<span lang="ar" class="jakh-form-ar">موعد الفحص المطلوب</span></th><td><span t-if="o.inspection_appointment" t-field="o.inspection_appointment"/><t t-else="">—</t></td>
+        </tr>
+        <tr>
+          <th>Work package<span lang="ar" class="jakh-form-ar">حزمة الأعمال</span></th><td><bdi t-out="o.wbs_id.display_name or '—'"/></td>
+          <th>Test reference<span lang="ar" class="jakh-form-ar">مرجع الاختبار</span></th><td><bdi t-out="o.inspection_test_reference or '—'"/></td>
+        </tr>
+        <tr>
+          <th>Consultant<span lang="ar" class="jakh-form-ar">الاستشاري</span></th><td><bdi t-out="o.portal_inspection_party_id.partner_id.name or '—'"/></td>
+          <th>Requested by / contact<span lang="ar" class="jakh-form-ar">مسؤول الطلب</span></th><td><bdi t-out="o.responsible_id.name or '—'"/></td>
+        </tr>
+      </tbody>
+    </table>
+    <p t-if="o.portal_inspection_previous_id">Previous inspection <span lang="ar" class="jakh-form-ar">الفحص السابق</span>
+      <bdi t-out="o.portal_inspection_previous_id.name"/></p>
+    <div class="jakh-form-notes" t-field="o.description"/>
+  </template>
+
+  <template id="construction_form_inspection_close">
+    <t t-call="jakh_portal.construction_form_response" response="case.portal_inspection_response_id"/>
+    <p t-if="case.consultant_reference and not case.portal_inspection_response_id">Recorded response reference
+      <span lang="ar" class="jakh-form-ar">مرجع الرد المسجل</span> <bdi t-out="case.consultant_reference"/></p>
+    <p t-if="case.state == 'closed' and case.material_result">Quality result <span lang="ar" class="jakh-form-ar">نتيجة الجودة</span>
+      <span t-field="case.material_result"/></p>
+    <p t-if="case.verified_by_id">Verified in JAKH by <span lang="ar" class="jakh-form-ar">تم التحقق بواسطة</span>
+      <bdi t-out="case.verified_by_id.name"/> · <span t-field="case.closed_at"/></p>
+    <div t-if="case.resolution" class="jakh-form-notes" t-field="case.resolution"/>
+    <p t-if="case.portal_inspection_file_ids">Shared evidence <span lang="ar" class="jakh-form-ar">أدلة الفحص المرفقة</span>
+      <bdi t-out="', '.join(case.portal_inspection_file_ids.mapped('name'))"/></p>
+  </template>
+
+  <template id="construction_mar_document">
+    <t t-call="jakh_portal.construction_form_page">
+      <t t-foreach="docs" t-as="o">
+        <t t-set="permission" t-value="o._check_mar_printable()"/>
+        <t t-call="jakh_portal.construction_form_layout" short_code="'MAR'" title="'Material Approval Request'"
+           title_ar="'طلب اعتماد مواد'" reference="o.name" contract_reference="o.mar_contract_reference">
+          <h2>Submittal details <span lang="ar" class="jakh-form-ar">تفاصيل التقديم</span></h2>
+          <p><strong><bdi t-out="o.subject"/></strong></p>
+          <table class="jakh-form-meta"><tbody>
+            <tr><th>Revision<span lang="ar" class="jakh-form-ar">المراجعة</span></th><td><bdi t-out="o.document_revision_id.display_name or '—'"/></td>
+              <th>Discipline<span lang="ar" class="jakh-form-ar">التخصص</span></th><td><bdi t-out="o.discipline_id.display_name or '—'"/></td></tr>
+            <tr><th>Specification<span lang="ar" class="jakh-form-ar">المواصفة</span></th><td><bdi t-out="o.mar_specification or '—'"/></td>
+              <th>BOQ reference<span lang="ar" class="jakh-form-ar">بند جدول الكميات</span></th><td><bdi t-out="o.mar_boq_reference or '—'"/></td></tr>
+            <tr><th>Location of use<span lang="ar" class="jakh-form-ar">موقع الاستخدام</span></th><td><bdi t-out="o.mar_location_id.display_name or '—'"/></td>
+              <th>Required on site<span lang="ar" class="jakh-form-ar">مطلوب في الموقع</span></th><td><span t-if="o.mar_required_on_site" t-field="o.mar_required_on_site"/><t t-else="">—</t></td></tr>
+          </tbody></table>
+          <p t-if="o.mar_drawing_ids">Drawings <span lang="ar" class="jakh-form-ar">المخططات</span> <bdi t-out="', '.join(o.mar_drawing_ids.mapped('display_name'))"/></p>
+          <p t-if="o.previous_id">Previous submission <span lang="ar" class="jakh-form-ar">التقديم السابق</span> <bdi t-out="o.previous_id.name"/></p>
+          <h2>Proposed materials <span lang="ar" class="jakh-form-ar">المواد المقترحة</span></h2>
+          <table t-if="o.mar_item_ids">
+            <thead><tr><th>Material<span lang="ar" class="jakh-form-ar">المادة</span></th>
+              <th>Manufacturer / model<span lang="ar" class="jakh-form-ar">المصنع والطراز</span></th>
+              <th>Supplier / origin<span lang="ar" class="jakh-form-ar">المورد والمنشأ</span></th>
+              <th>Standard / deviation<span lang="ar" class="jakh-form-ar">المواصفة والانحراف</span></th>
+              <th>Evidence<span lang="ar" class="jakh-form-ar">المستندات الداعمة</span></th></tr></thead>
+            <tbody><tr t-foreach="o.mar_item_ids" t-as="line">
+              <td><bdi t-out="line.description"/></td>
+              <td><bdi t-out="line.manufacturer"/><br t-if="line.model_reference"/><bdi t-out="line.model_reference"/></td>
+              <td><bdi t-out="line.supplier"/><br t-if="line.origin"/><bdi t-out="line.origin"/></td>
+              <td><bdi t-out="line.standard"/><p t-if="line.deviation" dir="auto" class="jakh-form-notes" t-out="line.deviation"/></td>
+              <td><bdi t-out="line.evidence_reference"/></td>
+            </tr></tbody>
+          </table>
+          <p t-else="">See controlled submittal revision <span lang="ar" class="jakh-form-ar">راجع الإصدار الخاضع للرقابة</span></p>
+          <p t-if="o.document_revision_id.attachment_ids">Controlled attachments <span lang="ar" class="jakh-form-ar">مرفقات الإصدار</span>
+            <bdi t-out="', '.join(o.document_revision_id.attachment_ids.mapped('name'))"/></p>
+          <p t-if="o.mar_compliance" class="jakh-form-notes" dir="auto" t-out="o.mar_compliance"/>
+          <t t-call="jakh_portal.construction_form_response" response="o.response_ids.filtered(lambda row: row.kind == 'review')[:1]"/>
+          <p t-if="o.conditions_acknowledged_by">Conditions addressed by <span lang="ar" class="jakh-form-ar">معالجة الشروط بواسطة</span>
+            <bdi t-out="o.conditions_acknowledged_by.name"/> · <span t-field="o.conditions_acknowledged_at"/></p>
+          <p t-if="o.conditions_action" class="jakh-form-notes" dir="auto" t-out="o.conditions_action"/>
+        </t>
+      </t>
+    </t>
+  </template>
+
+  <template id="construction_mir_document">
+    <t t-call="jakh_portal.construction_form_page">
+      <t t-foreach="docs" t-as="o">
+        <t t-set="rows" t-value="o._mir_pdf_rows()"/>
+        <t t-call="jakh_portal.construction_form_layout" short_code="'MIR'" title="'Material Inspection Request'"
+           title_ar="'طلب فحص مواد'" reference="o._inspection_request_number('mir')" contract_reference="o.inspection_contract_reference">
+          <t t-call="jakh_portal.construction_form_inspection_details"/>
+          <t t-set="delivery" t-value="rows[0]"/>
+          <p>Goods receipt <span lang="ar" class="jakh-form-ar">سند الاستلام</span> <bdi t-out="delivery['receipt_reference']"/>
+            · Supplier <span lang="ar" class="jakh-form-ar">المورد</span> <bdi t-out="delivery['supplier']"/></p>
+          <p>Purchase order <span lang="ar" class="jakh-form-ar">أمر الشراء</span> <bdi t-out="delivery['purchase_order'] or '—'"/>
+            · Storage <span lang="ar" class="jakh-form-ar">التخزين</span> <bdi t-out="delivery['storage']"/></p>
+          <p t-if="o.mir_delivery_note">Supplier delivery note <span lang="ar" class="jakh-form-ar">سند تسليم المورد</span>
+            <bdi t-out="o.mir_delivery_note"/></p>
+          <h2>Delivered materials <span lang="ar" class="jakh-form-ar">المواد الموردة</span></h2>
+          <table>
+            <thead><tr>
+              <th>Material / lot<span lang="ar" class="jakh-form-ar">المادة والتشغيلة</span></th>
+              <th>Unit<span lang="ar" class="jakh-form-ar">الوحدة</span></th>
+              <th>Delivered<span lang="ar" class="jakh-form-ar">المورد</span></th>
+              <th>QC accepted<span lang="ar" class="jakh-form-ar">مقبول بالفحص</span></th>
+              <th>Rejected<span lang="ar" class="jakh-form-ar">مرفوض</span></th>
+              <th>Awaiting release<span lang="ar" class="jakh-form-ar">بانتظار السماح بالاستخدام</span></th>
+            </tr></thead>
+            <tbody><tr t-foreach="rows" t-as="entry">
+              <t t-set="lot" t-value="entry['receipt']"/>
+              <td><bdi t-out="lot.product_id.display_name"/> · <bdi t-out="entry['lot'] or '—'"/></td>
+              <td><bdi t-out="lot.uom_id.name"/></td><td><span t-field="lot.quantity"/></td>
+              <td t-out="entry['accepted']"/><td t-out="entry['rejected']"/><td t-out="entry['held']"/>
+            </tr></tbody>
+          </table>
+          <t t-foreach="rows" t-as="entry">
+            <t t-set="case" t-value="entry['case']"/>
+            <h2><bdi t-out="'MIR-%s · %s' % (case.id, case.name)"/></h2>
+            <t t-set="release" t-value="entry['release']"/>
+            <p t-if="release">Approved material revision <span lang="ar" class="jakh-form-ar">إصدار اعتماد المواد</span>
+              <bdi t-out="release.plan_id.submittal_revision_id.display_name"/></p>
+            <t t-call="jakh_portal.construction_form_checklist"/>
+            <t t-call="jakh_portal.construction_form_inspection_close"/>
+          </t>
+        </t>
+      </t>
+    </t>
+  </template>
+
+  <template id="construction_wir_document">
+    <t t-call="jakh_portal.construction_form_page">
+      <t t-foreach="docs" t-as="o">
+        <t t-set="permission" t-value="o._check_inspection_printable('wir')"/>
+        <t t-call="jakh_portal.construction_form_layout" short_code="'WIR'" title="'Work Inspection Request'"
+           title_ar="'طلب فحص أعمال'" reference="o._inspection_request_number('wir')" contract_reference="o.inspection_contract_reference">
+          <t t-call="jakh_portal.construction_form_inspection_details"/>
+          <p>Work activity <span lang="ar" class="jakh-form-ar">نشاط العمل</span> <bdi t-out="o.inspection_activity or o.name"/></p>
+          <p t-if="o.material_installation_id">Installation <span lang="ar" class="jakh-form-ar">أعمال التركيب</span>
+            <bdi t-out="o.material_installation_id.display_name"/> · <span t-field="o.material_installation_id.quantity"/>
+            <bdi t-out="o.material_installation_id.plan_id.uom_id.name"/></p>
+          <p t-if="o.inspection_drawing_ids">Drawings <span lang="ar" class="jakh-form-ar">المخططات</span> <bdi t-out="', '.join(o.inspection_drawing_ids.mapped('display_name'))"/></p>
+          <p t-if="o.inspection_itp_id or o.material_installation_id.plan_id.itp_revision_id">Inspection and test plan
+            <span lang="ar" class="jakh-form-ar">خطة الفحص والاختبار</span> <bdi t-out="(o.inspection_itp_id or o.material_installation_id.plan_id.itp_revision_id).display_name"/></p>
+          <p t-if="o.inspection_method_id or o.material_installation_id.plan_id.method_revision_id">Method statement
+            <span lang="ar" class="jakh-form-ar">بيان طريقة التنفيذ</span> <bdi t-out="(o.inspection_method_id or o.material_installation_id.plan_id.method_revision_id).display_name"/></p>
+          <t t-set="case" t-value="o"/>
+          <t t-call="jakh_portal.construction_form_checklist"/>
+          <t t-call="jakh_portal.construction_form_inspection_close"/>
+        </t>
+      </t>
+    </t>
+  </template>
+</odoo>

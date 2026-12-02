@@ -21,10 +21,51 @@
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Decide who approves what</p><p>Route documents by type, amount band and project through ordered steps, with separation of duties. Use Load recommended rules to start from best practice.</p></field></record>
   <record id="action_approval_load_recommended" model="ir.actions.server"><field name="name">Load recommended rules</field><field name="model_id" ref="model_jakh_approval_rule"/><field name="binding_model_id" ref="model_jakh_approval_rule"/><field name="binding_view_types">list</field><field name="group_ids" eval="[(4, ref('jakh_core.group_manager'))]"/><field name="state">code</field><field name="code">action = model.action_load_recommended()</field></record>
 
+  <!-- Delegations (R44, 18 November 2026): every row's status, ended rows hidden by default, the always-visible
+       explanation above the list (jakh_delegation_list, generated from the engine's bindings) and a form that warns
+       when the stand-in lacks the rights for the final approval. -->
   <record id="view_approval_delegation_list" model="ir.ui.view"><field name="name">jakh.approval.delegation.list</field><field name="model">jakh.approval.delegation</field><field name="arch" type="xml">
-    <list editable="bottom"><field name="user_id"/><field name="delegate_id"/><field name="date_from"/><field name="date_to"/><field name="note"/></list></field></record>
-  <record id="action_approval_delegations" model="ir.actions.act_window"><field name="name">Delegations</field><field name="res_model">jakh.approval.delegation</field><field name="view_mode">list</field>
+    <list js_class="jakh_delegation_list" decoration-muted="status == 'ended'" decoration-warning="rights_warning and status != 'ended'">
+      <field name="user_id" widget="many2one_avatar_user"/>
+      <field name="delegate_id" widget="many2one_avatar_user"/>
+      <field name="date_from"/>
+      <field name="date_to"/>
+      <field name="status" widget="badge" decoration-success="status == 'active'" decoration-info="status == 'upcoming'"/>
+      <field name="note"/>
+      <field name="rights_warning" optional="hide"/>
+    </list></field></record>
+  <record id="view_approval_delegation_form" model="ir.ui.view"><field name="name">jakh.approval.delegation.form</field><field name="model">jakh.approval.delegation</field><field name="arch" type="xml">
+    <form>
+      <sheet>
+        <widget name="web_ribbon" title="Ended" bg_color="text-bg-secondary" invisible="status != 'ended'"/>
+        <div class="alert alert-warning" role="alert" invisible="not rights_warning"><field name="rights_warning" readonly="1"/></div>
+        <group>
+          <group><field name="user_id" widget="many2one_avatar_user"/><field name="delegate_id" widget="many2one_avatar_user"/><field name="status" widget="badge" decoration-success="status == 'active'" decoration-info="status == 'upcoming'"/></group>
+          <group><field name="date_from"/><field name="date_to"/><field name="active" invisible="1"/></group>
+        </group>
+        <group><field name="note" placeholder="For example: annual leave, reachable by phone for urgent approvals."/></group>
+        <widget name="jakh_delegation_guide"/>
+      </sheet>
+      <chatter/>
+    </form></field></record>
+  <record id="view_approval_delegation_search" model="ir.ui.view"><field name="name">jakh.approval.delegation.search</field><field name="model">jakh.approval.delegation</field><field name="arch" type="xml">
+    <search>
+      <field name="user_id"/><field name="delegate_id"/><field name="note"/>
+      <filter name="current" string="Active now or upcoming" domain="[('status', 'in', ['active', 'upcoming'])]"/>
+      <filter name="active_now" string="Active now" domain="[('status', '=', 'active')]"/>
+      <filter name="ended" string="Ended" domain="[('status', '=', 'ended')]"/>
+      <separator/>
+      <filter name="mine" string="I am away" domain="[('user_id', '=', uid)]"/>
+      <separator/>
+      <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+      <group><filter name="group_user" string="Away" context="{'group_by': 'user_id'}"/><filter name="group_delegate" string="Approves instead" context="{'group_by': 'delegate_id'}"/></group>
+    </search></field></record>
+  <record id="action_approval_delegations" model="ir.actions.act_window"><field name="name">Delegations</field><field name="res_model">jakh.approval.delegation</field><field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_approval_delegation_search"/>
+    <field name="context">{'search_default_current': 1}</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">Going away?</p><p>Name who approves instead of you, and for which days. They approve on your behalf, and the history says so.</p></field></record>
+  <!-- Stand-ins get the to-dos of the steps waiting for the away person once a delegation starts, and lose them once it ends. -->
+  <record id="cron_approval_delegation_todos" model="ir.cron"><field name="name">JAKH: approval delegation to-dos</field><field name="model_id" ref="model_jakh_approval_delegation"/><field name="state">code</field><field name="code">model._cron_keep_todos()</field><field name="interval_number">1</field><field name="interval_type">hours</field></record>
 
   <record id="view_approval_request_list" model="ir.ui.view"><field name="name">jakh.approval.request.list</field><field name="model">jakh.approval.request</field><field name="arch" type="xml">
     <list create="0" edit="0" delete="0"><field name="submitted_at"/><field name="name"/><field name="res_model" optional="hide"/><field name="project_id"/><field name="amount"/><field name="rule_id"/><field name="step_id"/><field name="state" widget="badge" decoration-success="state == 'approved'" decoration-danger="state == 'rejected'" decoration-warning="state == 'pending'"/><field name="submitted_by_id"/><field name="currency_id" column_invisible="1"/></list></field></record>

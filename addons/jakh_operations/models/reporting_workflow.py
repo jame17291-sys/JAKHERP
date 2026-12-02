@@ -11,7 +11,7 @@ from uuid import uuid4
 import xlsxwriter
 from dateutil.relativedelta import relativedelta
 
-from odoo import api, fields, models, _
+from odoo import Command, api, fields, models, _
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
 
@@ -60,8 +60,47 @@ class ProjectControlReport(models.TransientModel):
             earned = sum(report.line_ids.mapped('earned_value'))
             report.total_cost_performance_index = earned / actual if actual > 0 else 0
             report.total_schedule_performance_index = earned / planned if planned > 0 else 0
-            report.total_cpi_display = '%.4f' % (earned / actual) if actual > 0 else self.env._('Undefined')
-            report.total_spi_display = '%.4f' % (earned / planned) if planned > 0 else self.env._('Undefined')
+            report.total_cpi_display = '%.4f' % (earned / actual) if actual > 0 else self.env._('Not enough data')
+            report.total_spi_display = '%.4f' % (earned / planned) if planned > 0 else self.env._('Not enough data')
+
+    # The CVR opens on a project with figures (demo walkthrough, 17 November 2026): the project the report
+    # was opened from, else the readable project with the most recent cost-control facts. A new report
+    # previews its lines as soon as it has a project; Generate CVR saves them (and the audit event) as before.
+    @api.model
+    def default_get(self, fields_list):
+        values = super().default_get(fields_list)
+        if 'project_id' in fields_list and not values.get('project_id'):
+            project = self._jakh_default_project()
+            if project:
+                values['project_id'] = project.id
+        return values
+
+    @api.model
+    def _jakh_default_project(self):
+        Project = self.env['project.project']
+        if not any(self.env.user.has_group('jakh_core.' + role) for role in REPORT_READ_ROLES):
+            return Project
+        context = self.env.context
+        if context.get('active_model') == 'project.project' and context.get('active_id'):
+            project = Project.browse(context['active_id']).exists()
+            if project and project.has_access('read') and project.company_id in self.env.companies:
+                return project
+        latest = self.env['jakh.project.control.entry']._read_group(
+            [('project_id.company_id', 'in', self.env.companies.ids)], ['project_id'], ['date:max', '__count'])
+        latest = [(date, count, project) for project, date, count in latest if project and project.has_access('read')]
+        return max(latest, key=lambda row: (row[0], row[1], row[2].id))[2] if latest else Project
+
+    @api.onchange('project_id', 'as_of_date')
+    def _onchange_jakh_preview(self):
+        if self._origin.id:
+            return  # a saved report keeps its generated lines until Generate CVR runs again
+        rows = []
+        if self.project_id and self.as_of_date:
+            try:
+                rows = self._calculation_rows(self.project_id, self.as_of_date)
+            except AccessError:
+                rows = []
+        self.line_ids = [Command.clear()] + [Command.create(row) for row in rows]
 
     @api.model
     def _calculation_rows(self, project, as_of):
@@ -150,7 +189,7 @@ class ProjectControlReport(models.TransientModel):
 
     @api.model
     def _basis_note(self):
-        return _('Company-currency project control as of the selected date. Actual costs are posted accounting costs, including approved labour/plant journals. Received exposure is separate. Forecast final cost uses the latest approved WBS forecast, or revised budget. Planned and earned values use the latest accepted cumulative schedule status per WBS on or before the report date. Project CPI and SPI are ratios of total earned value to total actual cost and total planned value. An index is undefined where its denominator is not positive. Cash values use current approved forecasts due on or before that date.')
+        return _('Company-currency project control as of the selected date. Actual costs are posted accounting costs, including approved labour/plant journals. Received exposure is separate. Forecast final cost uses the latest approved WBS forecast, or revised budget. Planned and earned values use the latest accepted cumulative schedule status per WBS on or before the report date. Project CPI and SPI are ratios of total earned value to total actual cost and total planned value. An index shows "Not enough data" where its denominator is not positive. Cash values use current approved forecasts due on or before that date.')
 
     def action_generate(self):
         self.ensure_one()
@@ -182,8 +221,8 @@ class ProjectControlReportLine(models.TransientModel):
     @api.depends('actual_cost', 'planned_value', 'earned_value')
     def _compute_index_display(self):
         for line in self:
-            line.cost_performance_display = '%.4f' % (line.earned_value / line.actual_cost) if line.actual_cost > 0 else self.env._('Undefined')
-            line.schedule_performance_display = '%.4f' % (line.earned_value / line.planned_value) if line.planned_value > 0 else self.env._('Undefined')
+            line.cost_performance_display = '%.4f' % (line.earned_value / line.actual_cost) if line.actual_cost > 0 else self.env._('Not enough data')
+            line.schedule_performance_display = '%.4f' % (line.earned_value / line.planned_value) if line.planned_value > 0 else self.env._('Not enough data')
 
 
 class ProjectCashForecast(models.Model):
@@ -475,12 +514,12 @@ class ReportDelivery(models.Model):
             [self.env._('Generated at'), str(self.generated_at)],
             [self.env._('Calculation basis'), snapshot['basis']],
         ]
-        table = [headers] + [[row.get(key, '') if row.get(key) is not None else self.env._('Undefined') for key in columns] for row in snapshot['rows']]
+        table = [headers] + [[row.get(key, '') if row.get(key) is not None else self.env._('Not enough data') for key in columns] for row in snapshot['rows']]
         if snapshot['report_type'] == 'cvr':
             for row, source in zip(table[1:], snapshot['rows']):
                 row[1] = forecast_labels.get(source.get('forecast_basis'), '')
                 row[2] = source.get('forecast_date') or ''
-            table.append([self.env._('Project total'), '', ''] + [snapshot['totals'].get(key) if snapshot['totals'].get(key) is not None else self.env._('Undefined') for key in columns[3:]])
+            table.append([self.env._('Project total'), '', ''] + [snapshot['totals'].get(key) if snapshot['totals'].get(key) is not None else self.env._('Not enough data') for key in columns[3:]])
         else:
             table.append([self.env._('Period total'), snapshot['cash_in_forecast'], snapshot['cash_out_forecast'],
                           snapshot['cash_in_forecast'] - snapshot['cash_out_forecast'], snapshot['closing_cash']])
@@ -561,17 +600,20 @@ class ReportDelivery(models.Model):
 class CashflowPolicy(models.Model):
     _name = 'jakh.cashflow.policy'
     _description = 'Approved company cash-flow classification policy'
+    # Who created and approved a policy, and when, stays in its history (R44 product sweep, 18 November 2026).
+    _inherit = ['mail.thread']
     _check_company_auto = True
     _order = 'effective_from desc, id desc'
 
-    name = fields.Char(required=True, string='Policy')
+    name = fields.Char(required=True, string='Policy', tracking=True)
     company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company, string='Company')
-    effective_from = fields.Date(required=True, default=fields.Date.context_today, string='Effective from')
-    effective_to = fields.Date(string='Effective to')
+    effective_from = fields.Date(required=True, default=fields.Date.context_today, string='Effective from', tracking=True)
+    effective_to = fields.Date(string='Effective to', tracking=True)
     cash_account_ids = fields.Many2many('account.account', 'jakh_cashflow_policy_cash_account_rel', 'policy_id', 'account_id', string='Cash and cash-equivalent accounts', required=True)
     line_ids = fields.One2many('jakh.cashflow.policy.line', 'policy_id', string='Counterpart account classification')
     basis = fields.Text(required=True, string='Accounting policy and evidence reference')
-    state = fields.Selection([('draft', 'Draft'), ('approved', 'Approved'), ('retired', 'Retired')], default='draft', readonly=True, required=True)
+    state = fields.Selection([('draft', 'Draft'), ('approved', 'Approved'), ('retired', 'Retired')], default='draft', readonly=True, required=True,
+                             tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True, string='Approved by')
     approved_at = fields.Datetime(readonly=True, string='Approved at')
 

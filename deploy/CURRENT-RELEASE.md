@@ -107,6 +107,29 @@ ERP sign-in remained 302. Initial incomplete transfer was refused before cutover
 transfer matched the reviewed build before the owner resumed. No ERP/OPS/data release.
 [R16 handover](../handover/website-seo-2026-11-18/README.md). **Do not rerun R16.**
 
+# 18 November 2026 — R44 prepared, NOT deployed: every View-as position shows its data on its dashboard, on the live R43
+
+R43 is the live release (17 November 2026, about 13:40 UTC, passed: app `jakh-demo-r43-live`, image `sha256:28b6ac06…`, 5 layers,
+receipt `public-r43-live-5f788cf5b093`, release `jakh-demo-20261117-r43`; recorded by the release session on
+`work/demo-readiness-2026-11-14`) until the owner runs R44. Release commit `9c4813c0c93a5bfebc0662dd0597fd3fa81dafd5`, branch
+`work/r44-view-as-dashboards-2026-11-18`: `update_public_view_as_dashboards.py` and the owner command
+`run_public_view_as_dashboards.sh` (app `jakh-demo-r44-live`, release `jakh-demo-20261118-r44`, receipt folder `public-r44-live-<id>`,
+unit `jakh-view-as-dashboards-<UTC>`). Accepts only the exact live R43 (source `213a396`); R42, R41, R40 and R39 must be stopped;
+refused 21:00–22:40 UTC; 7 layers expected. Commercial dashboards load; View as opens the designation's named colleague on its own
+company; dashboards get "12 months" and the demo opens on it; portal cards per persona; Arabic CVR tab; default task stages in
+both languages (upgrade step jakh_core 20.0.2.33.0). Owner steps: `handover/view-as-dashboards-r44-2026-11-18/README.md`.
+
+# 17 November 2026 — R43 prepared, NOT deployed: the demo walkthrough fixes, on the live R42
+
+R42 stays the live release until the owner runs R43. Release commit `213a3960bb338705d7cac0815c340190ee105593`, branch
+`work/r43-demo-fixes-2026-11-17`: `update_public_walkthrough_fixes.py` and the owner command
+`run_public_walkthrough_fixes.sh` (app `jakh-demo-r43-live`, release `jakh-demo-20261117-r43`, receipt folder
+`public-r43-live-<id>`, unit `jakh-walkthrough-fixes-<UTC>`). Accepts only the exact live R42 (image `sha256:4c56fc8b…`,
+3 layers, receipt `public-r42-live-f378214334b9`, source `41b7ccd`); R41, R40 and R39 must be stopped; refused 21:00–22:40
+UTC. Fixes findings 1–12 and 14 of `handover/demo-walkthrough-2026-11-17` in source and in a demo phase (named
+colleagues instead of View-as accounts, purchase VAT, supplier name, no SHOW- codes, a demonstration calendar the
+nightly reset keeps current). Owner steps: `handover/walkthrough-fixes-r43-2026-11-17/README.md`.
+
 # 17 November 2026 — R42 live (about 08:20 UTC): browser-check fixes and English day-first dates
 
 Owner run of `41b7ccd300143a0777cb1c79aceb266a9f39bcfd` passed (unit `jakh-ui-fixes-20261117T074913`, 07:49–about 08:20

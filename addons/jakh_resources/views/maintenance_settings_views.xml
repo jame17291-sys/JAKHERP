@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Maintenance settings (R44; owner, 18 November 2026: "there is nothing displayed in the maintenance setting? why?
+     follow best practices"). The engine's only maintenance setting offers a paid add-on, which JAKH hides, so the tab
+     was a heading with nothing under it. Like the other apps' settings, the tab now leads to the lists that shape
+     maintenance: teams, equipment and plant categories, and request stages. Buttons to the existing list actions
+     only: no new menu, field or access. The app keeps its native group (maintenance managers). -->
+<odoo>
+  <record id="maintenance_settings_setup" model="ir.ui.view">
+    <field name="name">res.config.settings.maintenance.jakh.setup</field>
+    <field name="model">res.config.settings</field>
+    <field name="inherit_id" ref="maintenance.res_config_settings_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//app[@name='maintenance']" position="inside">
+        <block title="Plant and maintenance setup" name="jakh_maintenance_setup"
+               help="The lists behind every maintenance request and piece of plant. Open one to add or change its entries.">
+          <setting id="jakh_maintenance_teams" string="Maintenance teams"
+                   help="Who handles maintenance requests: each team, its members and the equipment it looks after.">
+            <button name="%(maintenance.maintenance_team_action_settings)d" type="action" string="Open teams" icon="east" class="btn-link"/>
+          </setting>
+          <setting id="jakh_equipment_categories" string="Equipment categories"
+                   help="Every category and type of plant and equipment, with the technician responsible for it.">
+            <button name="%(maintenance.hr_equipment_category_action)d" type="action" string="Open equipment categories" icon="east" class="btn-link"/>
+          </setting>
+          <setting id="jakh_plant_categories" string="Plant categories"
+                   help="The main plant categories, such as earthmoving or lifting, with their types, capabilities, site tracking and cost type.">
+            <button name="%(maintenance.hr_equipment_category_action)d" type="action" string="Open plant categories" icon="east" class="btn-link"
+                    context="{'search_default_jakh_categories': 1}"/>
+          </setting>
+          <setting id="jakh_maintenance_stages" string="Maintenance stages"
+                   help="The steps a maintenance request moves through, from a new request to repaired or scrapped.">
+            <button name="%(maintenance.hr_equipment_stage_action)d" type="action" string="Open stages" icon="east" class="btn-link"/>
+          </setting>
+        </block>
+      </xpath>
+    </field>
+  </record>
+</odoo>

@@ -23,7 +23,7 @@
             </t>
             <div t-if="drafts_offered and not blocked" class="form-check small mb-3">
               <input type="checkbox" class="form-check-input" name="drafts" value="1" id="jakh_mcp_drafts" checked="checked"/>
-              <label class="form-check-label" for="jakh_mcp_drafts">Also let it prepare drafts: new records and changes to drafts through the Excel import (each import previewed first, all rows or none) and, for Settings administrators, Designer form drafts and private report definitions. A person still publishes, submits and approves.</label>
+              <label class="form-check-label" for="jakh_mcp_drafts">Also let it prepare drafts through the reviewed Excel import and submit assigned form proposals for review. For Settings administrators, this also allows Designer drafts and private report definitions. Publishing and approvals stay with people.</label>
             </div>
             <div class="d-flex gap-2">
               <button t-if="not blocked" type="submit" name="decision" value="allow" class="btn btn-primary">

@@ -54,10 +54,15 @@ class ProjectContractCash(models.Model):
 
     @api.depends('cash_document_ids.invoice_id.state', 'cash_document_ids.invoice_id.amount_residual', 'cash_document_ids.amount', 'cash_document_ids.state')
     def _compute_cash_balances(self):
+        # The balances are facts of the contract, not of the person reading it: they come from all of its
+        # documents and certificates and their invoices' states. Commercial readers may see these fields but not
+        # journal entries; reading the invoice states as the reader refused their dashboards and the contract's
+        # Cash and closeout tab (18 November 2026). Only these three figures are computed this way.
+        Certificate = self.env['jakh.payment.certificate'].sudo()
         for contract in self:
-            documents = contract.cash_document_ids.filtered(lambda row: row.state == 'invoiced')
+            documents = contract.sudo().cash_document_ids.filtered(lambda row: row.state == 'invoiced')
             contract.settled_advance = sum(documents.filtered(lambda row: row.kind == 'advance' and _settled(row.invoice_id)).mapped('amount'))
-            certificates = self.env['jakh.payment.certificate'].search([('contract_id', '=', contract.id), ('state', '=', 'invoiced'), ('invoice_id.state', '=', 'posted')])
+            certificates = Certificate.search([('contract_id', '=', contract.id), ('state', '=', 'invoiced'), ('invoice_id.state', '=', 'posted')])
             contract.retention_held = sum(certificates.mapped('retention_amount'))
             contract.retention_released = sum(documents.filtered(lambda row: row.kind == 'retention' and row.invoice_id.state == 'posted').mapped('amount'))
 
@@ -102,7 +107,7 @@ class ContractCashDocument(models.Model):
     date = fields.Date(required=True, default=fields.Date.context_today)
     amount = fields.Monetary(required=True, groups=FINANCIAL, tracking=True)
     reason = fields.Text(required=True, tracking=True)
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('invoiced', 'Invoice created'), ('cancelled', 'Cancelled')], required=True, default='draft', readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('invoiced', 'Invoice created'), ('cancelled', 'Cancelled')], required=True, default='draft', readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     invoice_id = fields.Many2one('account.move', readonly=True, copy=False, check_company=True)
@@ -407,7 +412,7 @@ class ProjectFinalAccount(models.Model):
     currency_id = fields.Many2one(related='company_id.currency_id')
     reason = fields.Text(required=True, tracking=True)
     reopen_reason = fields.Text(tracking=True)
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('closed', 'Closed'), ('reopened', 'Reopened')], required=True, default='draft', readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('closed', 'Closed'), ('reopened', 'Reopened')], required=True, default='draft', readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     closed_by = fields.Many2one('res.users', readonly=True)
@@ -604,7 +609,7 @@ class CertificatePaymentNavigation(models.Model):
             if certificate.state == 'cancelled':
                 continue
             if certificate.contract_id.state != 'active' or certificate.state != 'invoiced' or not _reversal_reconciled(certificate.invoice_id):
-                raise UserError(_('Reconcile a full native credit against the invoice before acknowledging the certificate reversal.'))
+                raise UserError(_('Reconcile a full credit note against the invoice before acknowledging the certificate reversal.'))
             later = self.search_count([('contract_id', '=', certificate.contract_id.id), ('state', 'in', ['approved', 'invoiced']), ('approval_sequence', '>', certificate.approval_sequence)])
             if later:
                 raise UserError(_('Reverse and acknowledge later certificates before correcting an earlier cumulative measurement.'))
@@ -616,7 +621,7 @@ class CertificatePaymentNavigation(models.Model):
                               source_key='account.move:%s:reversed_certified:%s' % (reversal.id, fact.id), entry_date=reversal.date,
                               partner=certificate.contract_id.partner_id, contract=certificate.contract_id, contract_line=fact.contract_line_id,
                               location=fact.location_id, discipline=fact.discipline_id,
-                              notes=_('Verified native credit reverses approved measurement'))
+                              notes=_('Verified credit note reverses approved measurement'))
             for variation in certificate.variation_line_ids.variation_id.filtered(lambda row: row.state == 'certified'):
                 variation._transition(state='approved')
             certificate._transition(state='cancelled')

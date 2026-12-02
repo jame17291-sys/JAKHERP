@@ -21,12 +21,21 @@
     </t>
 
     <t t-name="jakh_branding.SettingsTabIcons" t-inherit="web.SettingsPage.SidePanel.Regular" t-inherit-mode="extension">
-        <!-- Font icons have a short line box; center it beside the native 40px label row. -->
+        <!-- Font icons have a short line box; center it beside the native 40px label row.
+             An app with nothing to show for this viewer is not listed (R44). -->
         <xpath expr="//a[hasclass('tab')]" position="attributes">
             <attribute name="class" add="align-items-center" separator=" "/>
+            <attribute name="t-if">!module.isVisible and this.jakhShowsModule(module)</attribute>
         </xpath>
         <xpath expr="//span[hasclass('icon')]" position="replace">
             <i class="icon oi fs-5 text-primary d-none d-md-block" t-att-data-icon="this.jakhSettingsIcon(module.key)" aria-hidden="true"/>
+        </xpath>
+        <xpath expr="//div[hasclass('settings_tab')]" position="attributes">
+            <attribute name="role">tablist</attribute>
+            <attribute name="aria-label">Settings by app</attribute>
+        </xpath>
+        <xpath expr="//div[hasclass('settings_tab')]/t[@t-foreach]" position="before">
+            <p class="jakh-settings-nav-label" aria-hidden="true">Settings by app</p>
         </xpath>
     </t>
 
@@ -37,11 +46,59 @@
         <xpath expr="//span[@t-attf-style]" position="replace">
             <i class="oi fs-5 text-primary flex-shrink-0 me-2" t-att-data-icon="this.jakhSettingsIcon(module.key)" aria-hidden="true"/>
         </xpath>
+        <xpath expr="//DropdownItem" position="attributes">
+            <attribute name="t-if">!module.isVisible and this.jakhShowsModule(module)</attribute>
+        </xpath>
     </t>
 
     <t t-name="jakh_branding.SettingsSearchIcons" t-inherit="web.SettingsApp" t-inherit-mode="extension">
         <xpath expr="//img[hasclass('icon')]" position="replace">
             <i class="icon oi fs-5 text-primary" t-att-data-icon="this.jakhSettingsIcon" aria-hidden="true"/>
+        </xpath>
+    </t>
+
+    <!-- Settings in JAKH's own style (owner, 18 November 2026: "setting page is not creative, it looks
+         like Odoo"). A page heading names the app being configured; every block is a card. Native
+         components, fields, search and save logic are unchanged; styles are in settings_page.scss. -->
+    <t t-name="jakh_branding.SettingsPageHeading" t-inherit="web.SettingsPage" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('settings')]" position="attributes">
+            <attribute name="class" add="jakh-settings-page" remove="border border-bottom-0 rounded-4 rounded-bottom-0 mx-3" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('settings')]/t[@t-call-slot='NoContentHelper']" position="before">
+            <header t-if="this.state.search.value" class="jakh-settings-heading">
+                <span class="jakh-settings-heading-icon" aria-hidden="true"><i class="oi" data-icon="search"/></span>
+                <div class="jakh-settings-heading-text">
+                    <p class="jakh-settings-eyebrow">Settings</p>
+                    <h1>Search results</h1>
+                    <p class="jakh-settings-lead">Settings of every app that match your search.</p>
+                </div>
+            </header>
+            <header t-elif="this.selectedModule()" class="jakh-settings-heading">
+                <span class="jakh-settings-heading-icon" aria-hidden="true"><i class="oi" t-att-data-icon="this.jakhSettingsIcon(this.selectedModule().key)"/></span>
+                <div class="jakh-settings-heading-text">
+                    <p class="jakh-settings-eyebrow">Settings</p>
+                    <h1 t-out="this.selectedModule().string"/>
+                    <p class="jakh-settings-lead" t-out="this.jakhSettingsLead"/>
+                </div>
+            </header>
+        </xpath>
+    </t>
+
+    <t t-name="jakh_branding.SettingsBlockCard" t-inherit="web.SettingsBlock" t-inherit-mode="extension">
+        <!-- Wrap the block's title, description and settings in one card (same refs, same search toggles). -->
+        <xpath expr="//div[hasclass('o_settings_container')]" position="replace">
+            <section class="jakh-settings-card">$0</section>
+        </xpath>
+        <xpath expr="//div[hasclass('o_settings_container')]" position="before">
+            <xpath expr="//h2" position="move"/>
+            <xpath expr="//h3" position="move"/>
+        </xpath>
+    </t>
+
+    <t t-name="jakh_branding.SettingsSearchField" t-inherit="web.SettingsFormView" t-inherit-mode="extension">
+        <xpath expr="//input[hasclass('o_searchview_input')]" position="attributes">
+            <attribute name="placeholder">Search settings</attribute>
+            <attribute name="aria-label">Search settings</attribute>
         </xpath>
     </t>
 

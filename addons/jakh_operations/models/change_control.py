@@ -61,7 +61,7 @@ class ChangeEvent(models.Model):
     variation_ids = fields.One2many('jakh.project.variation', 'change_event_id', string='Variations')
     claim_ids = fields.One2many('jakh.claim', 'change_event_id', string='Claims')
     state = fields.Selection([('open', 'Open'), ('priced', 'Priced'), ('submitted', 'Submitted to client'), ('approved', 'Approved'),
-                              ('rejected', 'Rejected'), ('closed', 'Closed')], default='open', required=True, tracking=True)
+                              ('rejected', 'Rejected'), ('closed', 'Closed')], default='open', required=True, tracking=True, string='Status')
     client_value = fields.Monetary(string='Client value', compute='_compute_totals', groups=FINANCIAL,
                                    help='Owner variations, approved and pending; omissions count negative.')
     client_value_approved = fields.Monetary(string='Client value approved', compute='_compute_totals', groups=FINANCIAL)
@@ -239,7 +239,7 @@ class Claim(models.Model):
     determination_date = fields.Date(string='Agreed or determined on', help='Agreement or determination under 3.7.', tracking=True)
     state = fields.Selection([('draft', 'Draft'), ('notified', 'Notice given'), ('submitted', 'Detailed claim given'),
                               ('agreed', 'Agreed'), ('determined', 'Determined'), ('rejected', 'Rejected'), ('withdrawn', 'Withdrawn')],
-                             default='draft', required=True, tracking=True)
+                             default='draft', required=True, tracking=True, string='Status')
     deadline_status = fields.Selection([('ok', 'On time'), ('soon', 'Due within 7 days'), ('late', 'Time bar passed')],
                                        compute='_compute_deadline_status', string='Time bar')
     note = fields.Text()

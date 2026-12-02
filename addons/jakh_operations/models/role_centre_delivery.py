@@ -153,6 +153,7 @@ class Dashboard(models.AbstractModel):
                 (self.env._('Tender pipeline'), 'jakh_core.action_crm'),
                 (self.env._('Final accounts & closeout'), 'jakh_operations.action_project_final_accounts')]),
             'notice': self.env._('Active company only, in its currency. CPI and SPI use accepted earned value, planned value and posted actual cost to date.'),
+            **self._jakh_project_sections(),
         }
 
     @api.model
@@ -187,6 +188,7 @@ class Dashboard(models.AbstractModel):
                 (self.env._('Project exceptions'), 'jakh_operations.action_project_threshold_alerts'),
                 (self.env._('WBS & Budgets'), 'jakh_core.action_wbs')]),
             'notice': self.env._('Projects you can access in the active company. Earned value and progress come from accepted progress updates only.'),
+            **self._jakh_project_sections(),
         }
 
     @api.model

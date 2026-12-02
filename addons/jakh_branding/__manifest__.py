@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Platform Branding',
-    'version': '20.0.1.20.2',
+    'version': '20.0.1.22.0',
     'category': 'Construction',
     'summary': 'JAKH identity across sign-in, platform UI, portal and notifications',
     'author': 'JAKH',
@@ -27,7 +27,9 @@
         'web.assets_backend': [
             'jakh_branding/static/src/backend_branding.js',
             'jakh_branding/static/src/backend_branding.xml',
+            'jakh_branding/static/src/form_visibility_guard.js',
             'jakh_branding/static/src/frontend_cleanup.js',
+            'jakh_branding/static/src/list_alignment.js',
             'jakh_branding/static/src/frontend_cleanup.xml',
             'jakh_branding/static/src/app_icons.js',
             'jakh_branding/static/src/module_icons.js',
@@ -40,6 +42,10 @@
             'jakh_branding/static/src/sidebar.scss',
             'jakh_branding/static/src/readability.scss',
             'jakh_branding/static/src/interior.scss',
+            # Settings in JAKH's own style (R44): heading, cards, tiles, switches and save bar.
+            'jakh_branding/static/src/settings_page.scss',
+            # Icon names the engine's icon font cannot draw, drawn with the closest icon it carries (R44).
+            'jakh_branding/static/src/icon_names.scss',
             'jakh_branding/static/src/language_switch.js',
             'jakh_branding/static/src/language_switch.xml',
             'jakh_branding/static/src/language_switch.scss',
@@ -54,6 +60,21 @@
             'jakh_branding/static/src/ui_identity.scss',
             'jakh_branding/static/src/admin_identity.js',
             'jakh_branding/static/src/admin_identity.xml',
+            'jakh_branding/static/src/activity_clock.js',
+            'jakh_branding/static/src/activity_clock.xml',
+            'jakh_branding/static/src/activity_clock.scss',
+            'jakh_branding/static/src/search_menu_logic.js',
+            'jakh_branding/static/src/search_menu.js',
+            'jakh_branding/static/src/search_menu.xml',
+            'jakh_branding/static/src/search_menu.scss',
+            'jakh_branding/static/src/filter_builder_logic.js',
+            'jakh_branding/static/src/filter_builder.js',
+            'jakh_branding/static/src/filter_builder.xml',
+            'jakh_branding/static/src/filter_builder.scss',
+            'jakh_branding/static/src/area_crumb.js',
+            'jakh_branding/static/src/area_crumb.xml',
+            'jakh_branding/static/src/register_fit.js',
+            'jakh_branding/static/src/register_fit.scss',
         ],
         # The back office, guest meeting pages, attendance kiosk and API doc include the core; the portal
         # and sign-in bundle lists the core files itself (below): no vendor name in any translated text (R40).

@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- The employment contract (R45), printed from a contract or a contract template in English or Arabic through the
+       governed JAKH PDF renderer. HR managers only: it shows the pay. Its sentences come from the contract
+       (_jakh_contract_terms), whole and translated, so the Arabic reads naturally. -->
+  <record id="paperformat_employment_contract" model="report.paperformat">
+    <field name="name">JAKH Employment Contract</field>
+    <field name="format">A4</field>
+    <field name="orientation">Portrait</field>
+    <field name="margin_top">30</field>
+    <field name="margin_bottom">20</field>
+    <field name="margin_left">14</field>
+    <field name="margin_right">14</field>
+    <field name="header_spacing">18</field>
+  </record>
+  <record id="report_employment_contract" model="ir.actions.report">
+    <field name="name">Employment contract</field>
+    <field name="model">hr.version</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">jakh_resources.employment_contract_document</field>
+    <field name="print_report_name">'JAKH-employment-contract-%s-%s-%s' % (object.employee_id.name or object.name or 'template', object.date_version, (object.env.lang or 'en')[:2])</field>
+    <field name="paperformat_id" ref="paperformat_employment_contract"/>
+    <field name="group_ids" eval="[(4, ref('hr.group_hr_manager'))]"/>
+  </record>
+  <template id="employment_contract_document">
+    <t t-call="web.html_container"><t t-foreach="docs" t-as="o"><t t-call="web.external_layout">
+      <t t-set="c" t-value="o._jakh_contract_terms()"/>
+      <div class="page" t-att-dir="'rtl' if (o.env.context.get('lang') or '').startswith('ar') else 'ltr'" style="font-size:11px;text-align:start;">
+        <h2 t-if="c['saudi']">Saudi employment record summary</h2>
+        <h2 t-else="">Employment contract</h2>
+        <p t-out="c['header']"/>
+
+        <h4>1. The parties</h4>
+        <table class="table table-sm">
+          <tbody>
+            <tr><th>Employer</th><td t-out="c['employer']"/></tr>
+            <tr><th>Employee</th><td t-out="c['employee']"/></tr>
+            <tr t-if="c['nationality']"><th>Nationality</th><td t-out="c['nationality']"/></tr>
+            <tr t-if="c['birthday']"><th>Date of birth</th><td t-out="c['birthday']"/></tr>
+            <tr t-if="c['qualification']"><th>Qualification</th><td t-out="c['qualification']"/></tr>
+            <tr t-if="c['passport']"><th>Passport number</th><td><bdi t-out="c['passport']"/></td></tr>
+            <tr t-if="c['emirates_id'] and c['saudi']"><th>Saudi national ID or Iqama</th><td><bdi t-out="c['emirates_id']"/></td></tr>
+            <tr t-if="c['emirates_id'] and not c['saudi']"><th>Emirates ID number</th><td><bdi t-out="c['emirates_id']"/></td></tr>
+            <tr t-if="c['person_id'] and not c['saudi']"><th>Labour ministry person ID</th><td><bdi t-out="c['person_id']"/></td></tr>
+            <tr t-if="c['saudi'] and c['qiwa_reference']"><th>Qiwa contract reference</th><td><bdi t-out="c['qiwa_reference']"/></td></tr>
+            <tr t-if="c['saudi'] and c['qiwa_documented_on']"><th>Documented in Qiwa on</th><td t-out="c['qiwa_documented_on']"/></tr>
+          </tbody>
+        </table>
+
+        <h4>2. The work</h4>
+        <table class="table table-sm">
+          <tbody>
+            <tr t-if="c['position']"><th>Position</th><td t-out="c['position']"/></tr>
+            <tr><th>Work pattern</th><td t-out="c['pattern']"/></tr>
+            <tr t-if="c['place']"><th>Place of work</th><td t-out="c['place']"/></tr>
+            <tr t-if="c['hours']"><th>Working hours</th><td t-out="c['hours']"/></tr>
+            <tr t-if="c['rest_days']"><th>Rest days</th><td t-out="c['rest_days']"/></tr>
+          </tbody>
+        </table>
+
+        <h4>3. Term</h4>
+        <table class="table table-sm">
+          <tbody>
+            <tr t-if="c['start']"><th>Start date</th><td t-out="c['start']"/></tr>
+            <tr><th>End date</th><td t-out="c['end']"/></tr>
+            <tr><th>Renewal</th><td t-out="c['renewal']"/></tr>
+            <tr t-if="not c['saudi']"><th>Probation</th><td t-out="c['probation']"/></tr>
+            <tr><th>Notice period</th><td t-out="c['notice']"/></tr>
+          </tbody>
+        </table>
+
+        <h4>4. Pay (monthly, through the Wage Protection System)</h4>
+        <table class="table table-sm">
+          <tbody>
+            <tr><th>Basic wage</th><td class="text-end"><bdi t-out="c['basic']"/></td></tr>
+            <tr><th>Housing allowance</th><td class="text-end"><bdi t-out="c['housing']"/></td></tr>
+            <tr><th>Transport allowance</th><td class="text-end"><bdi t-out="c['transport']"/></td></tr>
+            <tr><th>Other allowances</th><td class="text-end"><bdi t-out="c['other']"/></td></tr>
+            <tr><th>Total monthly wage</th><td class="text-end"><strong><bdi t-out="c['total']"/></strong></td></tr>
+          </tbody>
+        </table>
+
+        <h4>5. Leave and end of service</h4>
+        <table class="table table-sm">
+          <tbody>
+            <tr><th>Annual leave</th><td t-out="c['leave']"/></tr>
+            <tr t-if="not c['saudi']"><th>Public holidays and other leave</th><td>The official UAE public holidays, sick leave and the other leave of the Labour Law.</td></tr>
+            <tr t-if="not c['saudi']"><th>End of service</th><td t-out="c['end_of_service']"/></tr>
+          </tbody>
+        </table>
+
+        <h4>6. Visa and work permit</h4>
+        <table class="table table-sm">
+          <tbody>
+            <tr t-if="not c['saudi']"><th>Sponsor</th><td t-out="c['sponsor']"/></tr>
+            <tr t-if="c['visa']"><th>Visa</th><td t-out="c['visa']"/></tr>
+            <tr t-if="c['permit']"><th>Work permit</th><td t-out="c['permit']"/></tr>
+          </tbody>
+        </table>
+
+        <t t-if="c['saudi']">
+          <h4>7. Contract documentation</h4>
+          <p>This is an internal employment record summary. Use the documented Qiwa contract for the official employment terms.</p>
+        </t>
+        <t t-else="">
+        <h4>7. Ending the contract</h4>
+        <p>Either party ends the contract in writing with the notice period above, as Federal Decree-Law No. 33 of 2021 provides; during probation, as its Article 9 provides. On the last day the employer pays the wage, any annual leave not taken and the end-of-service amount due.</p>
+
+        <h4>8. Law</h4>
+        <p>Federal Decree-Law No. 33 of 2021 on the regulation of labour relations and its implementing regulation govern this contract. The employment contract registered with the Ministry of Human Resources and Emiratisation prevails over this document.</p>
+
+        <table class="table table-borderless mt-4">
+          <tbody>
+            <tr><th>For the employer</th><th>The employee</th></tr>
+            <tr><td>Name, signature and date: ______________________</td><td>Signature and date: ______________________</td></tr>
+          </tbody>
+        </table>
+        </t>
+        <p class="text-muted" t-out="c['printed']"/>
+      </div>
+    </t></t></t>
+  </template>
+</odoo>

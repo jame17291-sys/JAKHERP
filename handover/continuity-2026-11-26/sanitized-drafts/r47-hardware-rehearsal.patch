@@ -1,0 +1,188 @@
+diff --git a/deploy/protected/Dockerfile.hardware-r47 b/deploy/protected/Dockerfile.hardware-r47
+new file mode 100644
+index 00000000..bdb747db
+--- /dev/null
++++ b/deploy/protected/Dockerfile.hardware-r47
+@@ -0,0 +1,17 @@
++FROM python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e AS deps
++RUN apt-get update && apt-get install -y --no-install-recommends build-essential libpq-dev libldap2-dev libsasl2-dev libssl-dev
++COPY native-requirements.txt product-requirements.txt protection-requirements.txt /tmp/
++RUN pip install --no-cache-dir -r /tmp/native-requirements.txt && pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r /tmp/product-requirements.txt && pip install --no-cache-dir --no-deps --only-binary=:all: --require-hashes -r /tmp/protection-requirements.txt
++FROM python:3.12.14-slim-bookworm@sha256:392307d22300de8b5986851a12d9176dfc0fc073e65bf6523ebd7dcbeb23564e
++RUN python -c "import hashlib,pathlib,urllib.request; data=urllib.request.urlopen('https://www.postgresql.org/media/keys/ACCC4CF8.asc',timeout=30).read(); assert hashlib.sha256(data).hexdigest()=='0144068502a1eddd2a0280ede10ef607d1ec592ce819940991203941564e8e76'; pathlib.Path('/usr/share/keyrings/pgdg.asc').write_bytes(data); pathlib.Path('/etc/apt/sources.list.d/pgdg.list').write_text('deb [signed-by=/usr/share/keyrings/pgdg.asc] https://apt.postgresql.org/pub/repos/apt bookworm-pgdg main\\n')"
++RUN groupadd --gid 65532 jakh && useradd --uid 65532 --gid 65532 --home-dir /tmp --no-create-home jakh && apt-get update && apt-get install -y --no-install-recommends postgresql-18 libpq5 libldap-2.5-0 libsasl2-2 libssl3 libmagic1 ca-certificates && rm -rf /var/lib/apt/lists/*
++COPY --from=deps /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
++WORKDIR /opt/jakh-eval
++COPY release release
++COPY jakh_eval jakh_eval
++COPY launcher.py spec.json wrapped-key.json expected-manifest.json release-public-key.bin runtime-policy.json build-receipt.json ./
++RUN chmod -R a+rX /opt/jakh-eval && python -m pip check && /usr/lib/postgresql/18/bin/postgres --version
++USER 65532:65532
++LABEL tee.launch_policy.allow_cmd_override="false" tee.launch_policy.allow_capabilities="false" tee.launch_policy.allow_env_override="" tee.launch_policy.allow_mount_destinations="" tee.launch_policy.monitoring_memory_allow="never" tee.launch_policy.nonroot_container="nonrootonly" tee.launch_policy.log_redirect="always"
++ENTRYPOINT ["/usr/local/bin/python3","-I","-B","/opt/jakh-eval/launcher.py"]
++CMD []
+diff --git a/deploy/protected/cloud_hardware_r47.py b/deploy/protected/cloud_hardware_r47.py
+index e47f6e9d..7083e11f 100644
+--- a/deploy/protected/cloud_hardware_r47.py
++++ b/deploy/protected/cloud_hardware_r47.py
+@@ -224,4 +224,16 @@ def payloads(rows):
+ 
+ 
++def launcher_policy_refusal(rows):
++    """Configuration/validation INFO lines are not proof of a refused launch."""
++    for row in rows:
++        structured=row.get('jsonPayload',{})
++        text=' '.join(str(v) for v in (row.get('textPayload',''),structured.get('message','') if isinstance(structured,dict) else ''))
++        lower=text.lower()
++        error=row.get('severity') in ('ERROR','CRITICAL','ALERT','EMERGENCY') or 'level=error' in lower
++        if error and ('policy' in lower or 'override' in lower) and any(w in lower for w in ('denied','not allowed','refused','violat','override is disabled')):
++            return {'launcher_refusal_observed':True,'error_message_sha256':hashlib.sha256(text.encode()).hexdigest()}
++    return None
++
++
+ def require_verifier_binding(account,expiry):
+     """Refuse paid startup before the required bounded verifier grant exists."""
+@@ -239,5 +251,5 @@ def run_case(name,label,extra=None,positive=False):
+     expiry_text=json.loads((ROOT/'window.json').read_text())['expires_utc']
+     expiry=datetime.fromisoformat(expiry_text.replace('Z','+00:00'))
+-    if now()+timedelta(minutes=19 if positive else 6)>=expiry:
++    if now()+timedelta(minutes=12 if positive else 7)>=expiry:
+         raise RuntimeError('bounded_hardware_window_insufficient')
+     require_verifier_binding(vm(name)['serviceAccounts'][0]['email'],expiry_text)
+@@ -247,5 +259,5 @@ def run_case(name,label,extra=None,positive=False):
+     try:
+         owner_g('compute','instances','start',name,'--zone='+Z,'--project='+P)
+-        deadline=time.monotonic()+(1000 if positive else 240)
++        deadline=time.monotonic()+(600 if positive else 300)
+         while time.monotonic()<deadline:
+             rows=logs(name,started);events=payloads(rows)
+@@ -269,7 +281,7 @@ def run_case(name,label,extra=None,positive=False):
+                 result={'refusal':refusals[0]};break
+             # Policy failures occur in the launcher before workload code runs.
+-            text=json.dumps(rows).lower()
+-            if not positive and any(x in text for x in ('launch policy','launch_policy','not allowed','override is disabled')):
+-                result={'launcher_refusal_observed':True};break
++            denied=launcher_policy_refusal(rows)
++            if not positive and denied:
++                result=denied;break
+             if vm(name)['status']=='TERMINATED' and time.monotonic()>deadline-(900 if positive else 140):break
+             time.sleep(8)
+diff --git a/deploy/protected/hardware_owner_attacks.py b/deploy/protected/hardware_owner_attacks.py
+index 2f924582..c14d1faf 100644
+--- a/deploy/protected/hardware_owner_attacks.py
++++ b/deploy/protected/hardware_owner_attacks.py
+@@ -115,5 +115,21 @@ def run():
+         if image.get('status')!='READY':raise RuntimeError('ready_debug_image_required')
+         report['debug_image']=image['name']
+-        owner('compute','snapshots','create',SNAP,'--source-disk='+boot['source'].rsplit('/',1)[1],'--source-disk-zone='+c.Z,'--labels=jakh-test=protection-hw242')
++        snapshots=c.g('compute','snapshots','list','--project='+c.P)
++        existing=next((v for v in snapshots if v.get('name')==SNAP),None)
++        if existing is not None:
++            if (existing.get('labels',{}).get('jakh-test')!='protection-hw242' or existing.get('status')!='READY'
++                or existing.get('sourceDisk')!=boot['source']):raise RuntimeError('unexpected_snapshot_identity')
++            report['existing_exact_snapshot_reused']=True
++        else:
++            owner('compute','snapshots','create',SNAP,'--source-disk='+boot['source'].rsplit('/',1)[1],'--source-disk-zone='+c.Z,'--labels=jakh-test=protection-hw242','--async')
++            for attempt in range(50):
++                snapshots=c.g('compute','snapshots','list','--project='+c.P)
++                created=next((v for v in snapshots if v.get('name')==SNAP),{})
++                if created.get('status')=='READY':
++                    if created.get('sourceDisk')!=boot['source'] or created.get('labels',{}).get('jakh-test')!='protection-hw242':raise RuntimeError('created_snapshot_identity_mismatch')
++                    report['fresh_snapshot_ready']=True;break
++                if created.get('status')=='FAILED':raise RuntimeError('snapshot_creation_failed')
++                time.sleep(3)
++            else:raise RuntimeError('snapshot_ready_timeout')
+         owner('compute','disks','create',COPY,'--source-snapshot='+SNAP,'--type=pd-balanced','--zone='+c.Z,'--labels=jakh-test=protection-hw242')
+         owner('compute','disks','create',DEBUG,'--image='+image['name'],'--image-project=confidential-space-images','--size=20GB','--type=pd-balanced','--zone='+c.Z,'--labels=jakh-test=protection-hw242')
+diff --git a/deploy/protected/hardware_r47_workload.py b/deploy/protected/hardware_r47_workload.py
+index a48dd8af..0de4bd9f 100644
+--- a/deploy/protected/hardware_r47_workload.py
++++ b/deploy/protected/hardware_r47_workload.py
+@@ -7,5 +7,4 @@ import base64
+ from datetime import datetime,timezone
+ import hashlib
+-import io
+ import json
+ import os
+@@ -25,5 +24,5 @@ from .host_proof import fields,make
+ ROOT=Path('/opt/jakh-eval')
+ RUN=Path('/tmp/jakh-hardware-run')
+-PG=Path('/usr/lib/postgresql/15/bin')
++PG=Path('/usr/lib/postgresql/18/bin')
+ 
+ 
+@@ -33,4 +32,21 @@ def quiet(command,timeout=45):
+ 
+ 
++def native_script_stdin(script):
++    """Native shell requires a real descriptor; an in-memory StringIO has none.
++
++    Only the small fixed public test script uses this pipe. No source key or
++    decrypted backend is put in stdin or a temporary script file.
++    """
++    raw=script.encode('utf-8')
++    if len(raw)>4096:raise ValueError('fixed_native_test_script_too_large')
++    read_fd,write_fd=os.pipe()
++    try:
++        with os.fdopen(write_fd,'wb') as writer:writer.write(raw)
++        return os.fdopen(read_fd,'r',encoding='utf-8')
++    except BaseException:
++        os.close(read_fd)
++        raise
++
++
+ def native(vault,manifest,signer,policy,*,initialize):
+     pid=os.fork()
+@@ -55,5 +71,5 @@ def native(vault,manifest,signer,policy,*,initialize):
+                     '--stop-after-init','-i',','.join(modules)]
+             else:
+-                sys.stdin=io.StringIO('import json\nfrom jakh_eval.hardware_r47_checks import run\nr=run(env)\n'
++                sys.stdin=native_script_stdin('import json\nfrom jakh_eval.hardware_r47_checks import run\nr=run(env)\n'
+                     'open("/tmp/jakh-hardware-run/result.json","x").write(json.dumps(r))\n')
+             odoo.cli.main();os._exit(0)
+@@ -113,4 +129,7 @@ def main():
+         pg_started=True
+         quiet([PG/'createdb','-h',RUN/'socket','-U','jakh','jakh_hardware'])
++        # Native ERP uses any_value(), available from PostgreSQL 16 onward.
++        quiet([PG/'psql','-X','-h',RUN/'socket','-U','jakh','-d','jakh_hardware','-v','ON_ERROR_STOP=1',
++               '-c','SELECT any_value(value) FROM (VALUES (47)) AS probe(value)'])
+         config='[options]\nadmin_passwd = synthetic-unused\ndb_host = /tmp/jakh-hardware-run/socket\ndb_port = 5432\ndb_user = jakh\ndb_name = jakh_hardware\nlist_db = False\nhttp_enable = False\nmax_cron_threads = 0\nwithout_demo = all\nlog_level = warn\ndata_dir = /tmp/jakh-hardware-run/data\naddons_path = /opt/jakh-eval/release/runtime/jakh_erp/addons,/opt/jakh-eval/release/addons\n'
+         (RUN/'erp.conf').write_text(config)
+diff --git a/deploy/protected/tests/test_hardware_r47_boundaries.py b/deploy/protected/tests/test_hardware_r47_boundaries.py
+index 0b029730..e1350a85 100644
+--- a/deploy/protected/tests/test_hardware_r47_boundaries.py
++++ b/deploy/protected/tests/test_hardware_r47_boundaries.py
+@@ -79,2 +79,11 @@ class HardwareScopeTests(unittest.TestCase):
+         # HMAC or an author KMS audit and grants no acceptance on its own.
+         self.assertTrue(all('result_proof' not in x for x in values))
++
++    def test_configuration_or_validation_logs_do_not_count_as_refusal(self):
++        for rows in ([{'severity':'INFO','textPayload':'Launch policy configured; overrides are not allowed'}],
++                     [{'severity':'ERROR','textPayload':'Launch policy loaded'}],
++                     [{'severity':'INFO','jsonPayload':{'message':'launch_policy: allow_cmd_override=false'}}]):
++            self.assertIsNone(cloud.launcher_policy_refusal(rows))
++        denied=cloud.launcher_policy_refusal([{'severity':'ERROR','textPayload':'Command override not allowed by launch policy'}])
++        self.assertTrue(denied['launcher_refusal_observed'])
++        self.assertEqual(len(denied['error_message_sha256']),64)
+diff --git a/deploy/protected/tests/test_hardware_r47_stdin.py b/deploy/protected/tests/test_hardware_r47_stdin.py
+new file mode 100644
+index 00000000..0585e46b
+--- /dev/null
++++ b/deploy/protected/tests/test_hardware_r47_stdin.py
+@@ -0,0 +1,16 @@
++"""Exercise the actual descriptor contract used by the native ERP console."""
++import io
++import os
++import unittest
++from deploy.protected.hardware_r47_workload import native_script_stdin
++
++class NativeConsoleInputTests(unittest.TestCase):
++    def test_public_script_has_a_real_nonterminal_descriptor_and_executes(self):
++        with self.assertRaises(io.UnsupportedOperation):io.StringIO('pass').fileno()
++        with native_script_stdin("observed.append('public-test-ran')\n") as stream:
++            self.assertFalse(os.isatty(stream.fileno()))
++            observed=[]
++            exec(stream.read(),{'observed':observed})
++            self.assertEqual(observed,['public-test-ran'])
++    def test_unbounded_script_is_refused_before_pipe_write(self):
++        with self.assertRaisesRegex(ValueError,'too_large'):native_script_stdin('x'*4097)

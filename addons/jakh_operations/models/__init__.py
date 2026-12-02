@@ -50,7 +50,13 @@ from . import prelims_recovery
 from . import report_distribution
 from . import construction_overview
 from . import project_workspace
+from . import project_overview
+from . import role_centre_outlook
 from . import wip_close
 
 from . import interior
 from . import material_lifecycle
+
+from . import purchase_report
+from . import procurement_dashboard
+from . import purchase_dashboard

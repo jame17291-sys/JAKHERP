@@ -588,11 +588,6 @@ msgid "Start date"
 msgstr "تاريخ البدء"
 
 #. module: jakh_migration
-#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_migration
 #. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "The company has no warehouse."
@@ -942,3 +937,9 @@ msgstr "طريقة الاستيراد"
 msgid ""
 "Your role cannot export existing records. Download a blank template instead."
 msgstr "لا يسمح دورك بتصدير السجلات الحالية. نزّل قالباً فارغاً بدلاً من ذلك."
+
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__state
+msgid "Status"
+msgstr "الحالة"

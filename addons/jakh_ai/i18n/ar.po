@@ -2046,11 +2046,6 @@ msgid "Started"
 msgstr "بدأت"
 
 #. module: jakh_ai
-#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_ai
 #. odoo-javascript
 #: code:addons/jakh_ai/static/src/ai_panel.js:0
 msgid "Storekeeper"
@@ -2939,6 +2934,7 @@ msgstr "المرحلة"
 #. module: jakh_ai
 #. odoo-python
 #: code:addons/jakh_ai/lib/checks.py:0
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__state
 msgid "Status"
 msgstr "الحالة"
 

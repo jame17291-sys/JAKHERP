@@ -343,7 +343,7 @@ class ScheduleImport(models.Model):
     create_progress = fields.Boolean(string='Prepare progress updates', default=True,
                                      help='One draft progress update per released WBS line, for validation and acceptance.')
     state = fields.Selection([('draft', 'Draft'), ('checked', 'Checked'), ('applied', 'Applied')], default='draft', required=True,
-                             readonly=True, tracking=True)
+                             readonly=True, tracking=True, string='Status')
     summary = fields.Text(readonly=True)
     activity_count = fields.Integer(compute='_compute_counts')
     progress_ids = fields.One2many('jakh.project.schedule.progress', 'schedule_import_id', string='Progress updates', readonly=True)

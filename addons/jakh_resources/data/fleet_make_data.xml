@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <!-- No car makers' trademarks (owner, 19 November 2026): on install and on every update of this module, after the
+       fleet app's data, every car make still showing the logo the fleet app loaded shows the neutral badge. -->
+  <function model="fleet.vehicle.model.brand" name="_jakh_neutral_makes"/>
+</odoo>

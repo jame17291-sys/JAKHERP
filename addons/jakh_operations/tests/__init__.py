@@ -27,6 +27,7 @@ from . import test_site_controls
 from . import test_site_entry
 from . import test_excel_operations
 from . import test_approvals
+from . import test_approval_delegation
 from . import test_cost_control
 from . import test_change_control
 from . import test_cost_snapshot
@@ -51,3 +52,10 @@ from . import test_wip_close
 from . import test_interior
 
 from . import test_material_lifecycle
+from . import test_demo_walkthrough_r43
+from . import test_history_r44
+from . import test_project_health
+from . import test_purchase_report
+from . import test_procurement_dashboard
+from . import test_subcontract_agreements
+from . import test_purchase_dashboard

@@ -1,0 +1,59 @@
+{
+  "source_commit": "1224e16f9ac13912e7292fdd5f7ae4edbdf67a28",
+  "synthetic_only": true,
+  "author_local_keys_only": true,
+  "hardware_attestation_retested": false,
+  "container_image_built": false,
+  "cloud_changed": false,
+  "live_demo_contacted": false,
+  "provider_contacted": false,
+  "production_wps_accepted": false,
+  "business_test_changes_rolled_back": true,
+  "test_processes_stopped": true,
+  "installations": [
+    {
+      "installation": "quarterly-pilot",
+      "encrypted_code_and_signed_policy_passed": true,
+      "database_and_attachment_preserved": true
+    },
+    {
+      "installation": "quarterly-second",
+      "encrypted_code_and_signed_policy_passed": true,
+      "database_and_attachment_preserved": true
+    }
+  ],
+  "schema": 1,
+  "resources_version": "20.0.1.35.0",
+  "provider_profile": "al-ansari-uae-reference-1",
+  "portable_r47_tests_passed": 13,
+  "encrypted_python_files": 471,
+  "public_tree_private_source_hashes_absent": true,
+  "raw_encryption_key_in_public_tree": false,
+  "raw_signing_key_in_public_tree": false,
+  "encrypted_bundle_sha256": "08c8f798d8bae2de3d51a8186f3e88abcb47060dfd3895223428034e49d1f91d",
+  "native_test_case_sha256": "663f02af400e29be4052f7bdb0f33a5144379b6e19c1d170a42d68a1dd86b3fc",
+  "each_installation_tested_with_two_companies": true,
+  "provider_selection_company_scoped": true,
+  "other_provider_export_blocked_until_adapter": true,
+  "posted_payroll_and_net_reconciliation_required": true,
+  "frozen_employee_account_snapshot_verified": true,
+  "employee_and_cross_company_download_denied": true,
+  "finance_provider_acceptance_required": true,
+  "direct_and_context_default_acceptance_forgery_refused": true,
+  "repeated_production_export_idempotent": true,
+  "acceptance_invalidated_on_configuration_edit": true,
+  "canonical_sif_download_filename_preserved": true,
+  "native_company_export_forms_checked": true,
+  "native_arabic_pending_status_checked": true,
+  "missing_legacy_inputs_refused": true,
+  "reversed_payroll_export_refused": true,
+  "template_pins_unchanged_from_reviewed_v34": true,
+  "policy_extensions_only_two_exact_company_scoped_model_domains": true,
+  "live_deployment_performed": false,
+  "github_push_performed": false,
+  "runtime_policy_sha256_by_installation": {
+    "quarterly-pilot": "854c15f624a0d605a44a9e722632b1f148675546a5c02685acff92a8f09bf274",
+    "quarterly-second": "854c15f624a0d605a44a9e722632b1f148675546a5c02685acff92a8f09bf274"
+  },
+  "arabic_language_active_confirmed_both_installations": true
+}

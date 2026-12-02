@@ -67,13 +67,13 @@ class SubcontractServiceEntry(models.Model):
     company_id = fields.Many2one(related='purchase_line_id.jakh_request_line_id.request_id.company_id', store=True, readonly=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     partner_id = fields.Many2one(related='purchase_line_id.order_id.partner_id', store=True, readonly=True)
-    quantity = fields.Float(required=True, default=1, digits=(16, 6), tracking=True)
+    quantity = fields.Float(required=True, default=1, digits=(16, 6), min_display_digits=2, tracking=True)
     uom_id = fields.Many2one(related='purchase_line_id.uom_id', readonly=True)
     service_date = fields.Date(required=True, default=fields.Date.context_today, tracking=True)
     notes = fields.Text(required=True, tracking=True)
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected'),
-    ], default='draft', required=True, readonly=True, tracking=True)
+    ], default='draft', required=True, readonly=True, tracking=True, string='Status')
     accepted_by = fields.Many2one('res.users', readonly=True)
     accepted_at = fields.Datetime(readonly=True)
     accepted_amount = fields.Monetary(readonly=True, groups=FINANCIAL)
@@ -237,15 +237,15 @@ class ProjectActualFeed(models.Model):
     project_id = fields.Many2one('project.project', required=True, tracking=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, tracking=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True, tracking=True)
     work_date = fields.Date(required=True, default=fields.Date.context_today, tracking=True)
     resource_reference = fields.Char(required=True, tracking=True)
-    quantity = fields.Float(required=True, default=1, digits=(16, 6), tracking=True)
+    quantity = fields.Float(required=True, default=1, digits=(16, 6), min_display_digits=2, tracking=True)
     unit_label = fields.Char(required=True, default='hours', tracking=True)
     amount = fields.Monetary(required=True, tracking=True, groups=FINANCIAL)
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Validated'), ('accepted', 'Accepted'), ('rejected', 'Rejected'),
-    ], default='draft', required=True, readonly=True, tracking=True)
+    ], default='draft', required=True, readonly=True, tracking=True, string='Status')
     accepted_by = fields.Many2one('res.users', readonly=True)
     accepted_at = fields.Datetime(readonly=True)
 
@@ -362,7 +362,7 @@ class ProjectScheduleProgress(models.Model):
     project_id = fields.Many2one('project.project', required=True, tracking=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, tracking=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True, tracking=True)
     as_of_date = fields.Date(required=True, default=fields.Date.context_today, tracking=True)
     planned_value = fields.Monetary(required=True, tracking=True, groups=FINANCIAL)
     earned_value = fields.Monetary(required=True, tracking=True, groups=FINANCIAL)
@@ -370,7 +370,7 @@ class ProjectScheduleProgress(models.Model):
     forecast_finish = fields.Date(tracking=True)
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Validated'), ('accepted', 'Accepted'), ('rejected', 'Rejected'),
-    ], default='draft', required=True, readonly=True, tracking=True)
+    ], default='draft', required=True, readonly=True, tracking=True, string='Status')
     accepted_by = fields.Many2one('res.users', readonly=True)
     accepted_at = fields.Datetime(readonly=True)
 
@@ -474,7 +474,7 @@ class ProjectCashForecast(models.Model):
     project_id = fields.Many2one('project.project', required=True, tracking=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, tracking=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True, tracking=True)
     cash_direction = fields.Selection([('in', 'Cash in'), ('out', 'Cash out')], required=True, default='out', tracking=True)
     expected_date = fields.Date(required=True, default=fields.Date.context_today, tracking=True)
     amount = fields.Monetary(required=True, tracking=True, groups=FINANCIAL)
@@ -482,7 +482,7 @@ class ProjectCashForecast(models.Model):
     source_reference = fields.Char(required=True, tracking=True)
     state = fields.Selection([
         ('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected'),
-    ], default='draft', required=True, readonly=True, tracking=True)
+    ], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
 
@@ -678,7 +678,7 @@ class ReportSchedule(models.Model):
     owner_id = fields.Many2one('res.users', required=True, default=lambda self: self.env.user)
     frequency = fields.Selection([('daily', 'Daily'), ('weekly', 'Weekly'), ('monthly', 'Monthly')], required=True, default='weekly')
     next_run_on = fields.Date(required=True, default=fields.Date.context_today)
-    state = fields.Selection([('active', 'Active'), ('paused', 'Paused')], required=True, default='active')
+    state = fields.Selection([('active', 'Active'), ('paused', 'Paused')], required=True, default='active', string='Status')
     last_run_at = fields.Datetime(readonly=True)
     delivery_ids = fields.One2many('jakh.report.delivery', 'schedule_id', readonly=True)
 
@@ -771,7 +771,7 @@ class ReportDelivery(models.Model):
     report_type = fields.Selection(related='schedule_id.report_type', store=True, readonly=True)
     generated_at = fields.Datetime(required=True, readonly=True)
     snapshot = fields.Text(required=True, readonly=True)
-    state = fields.Selection([('generated', 'Generated')], default='generated', required=True, readonly=True)
+    state = fields.Selection([('generated', 'Generated')], default='generated', required=True, readonly=True, string='Status')
 
     @api.model_create_multi
     def create(self, values_list):
@@ -813,7 +813,7 @@ class ProductionReadiness(models.Model):
     zero_critical_high_defects = fields.Boolean(string='No open critical or high defects')
     rpo_minutes = fields.Integer(required=True, default=60, string='Measured RPO (minutes)')
     rto_minutes = fields.Integer(required=True, default=480, string='Measured RTO (minutes)')
-    state = fields.Selection([('draft', 'Draft'), ('ready', 'Evidence complete'), ('accepted', 'Production accepted'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('ready', 'Evidence complete'), ('accepted', 'Production accepted'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     accepted_by = fields.Many2one('res.users', readonly=True)
     accepted_at = fields.Datetime(readonly=True)
 

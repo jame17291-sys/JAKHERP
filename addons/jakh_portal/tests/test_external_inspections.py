@@ -1,10 +1,12 @@
 """Receipt and installation portal decisions against actual synthetic stock movements."""
 from odoo import Command, fields
-from odoo.exceptions import UserError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import HttpCase, tagged
 from odoo.tests.common import new_test_user
+from odoo.tools.safe_eval import safe_eval
 from odoo.addons.jakh_operations.tests.test_material_lifecycle import TestMaterialLifecycle
 from .common import PDF
+from .construction_pdf import assert_construction_pdf
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -12,6 +14,7 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        cls.env['ir.module.module']._load_module_terms(['jakh_portal'], ['ar_001'], overwrite=True)
         firm = cls.env['res.partner'].create({'name': 'Synthetic inspecting engineer', 'is_company': True})
         cls.engineer = new_test_user(cls.env, login='inspection.external.engineer', groups='base.group_portal',
             context={'no_reset_password': True, 'mail_create_nolog': True}, company_id=cls.company.id, company_ids=[Command.set(cls.company.ids)])
@@ -42,10 +45,26 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         return self.url_open('/my/jakh/inspections/%s/respond' % case.id,
             data={'csrf_token': self.csrf_token(), 'decision': decision, 'comment': comment}, allow_redirects=False)
 
+    def _assert_inspection_menu(self, shortcut, case, link_field):
+        menu = self.env.ref(f'jakh_operations.menu_{shortcut}').with_user(self.quality)
+        action = menu.action.sudo()
+        self.assertEqual(menu.parent_id, self.env.ref('jakh_assurance.menu_quality_control'))
+        self.assertIn(menu.id, self.env['ir.ui.menu'].with_user(self.quality)._visible_menu_ids())
+        self.assertEqual(action.res_model, case._name)
+        self.assertEqual(safe_eval(action.context)['default_kind'], 'inspection')
+        self.assertEqual(case.search([('id', '=', case.id), *safe_eval(action.domain)]), case)
+        form_id = next(view_id for view_id, view_type in action.views if view_type == 'form')
+        form = case.get_view(view_id=form_id, view_type='form')['arch']
+        self.assertIn(f'name="{link_field}"', form)
+        self.assertIn('name="action_request_portal_inspection"', form)
+        self.assertIn('name="action_apply_portal_inspection"', form)
+
     def test_external_receipt_conditional_resubmission_final_release(self):
         plan = self._approve(self._plan())
         demand, incoming, release = self._receipt(plan)
         case, file = self._external_case(receipt=incoming.move_line_ids[:1])
+        self._assert_inspection_menu('mir', case, 'material_receipt_line_id')
+        self.assertFalse(case.filtered_domain(safe_eval(self.env.ref('jakh_operations.action_wir').domain)))
         self.authenticate(self.engineer.login, self.engineer.login)
         self.assertIn('Awaiting your decision', self.url_open('/my/jakh/inspections').text)
         page = self.url_open('/my/jakh/inspections/%s' % case.id)
@@ -95,6 +114,8 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         item = self._installation(plan, issue, release)
         item.action_install()
         case, file = self._external_case(installation=item)
+        self._assert_inspection_menu('wir', case, 'material_installation_id')
+        self.assertFalse(case.filtered_domain(safe_eval(self.env.ref('jakh_operations.action_mir').domain)))
         self.authenticate(self.engineer.login, self.engineer.login)
         self.assertEqual(self.url_open('/my/jakh/inspections/%s' % case.id).status_code, 200)
         self._respond(case, 'rejected', 'Sealant joint is outside the approved tolerance.')
@@ -111,6 +132,56 @@ class TestExternalInspections(TestMaterialLifecycle, HttpCase):
         self.assertEqual(len(item.decision_ids), 1)
         self.assertEqual(item.decision_ids.result, 'rejected')
         self.assertEqual(issue.state, 'done', 'consultant response does not reverse posted stock movements')
+
+    def test_mir_pdf_groups_distinct_receipts_without_releasing_stock(self):
+        self.product.tracking = 'serial'
+        plan = self._approve(self._plan())
+        _demand, incoming, releases = self._receipt(plan)
+        lines = incoming.move_line_ids[:2]
+        companion = releases.filtered(lambda release: release.receipt_line_id == lines[1]).inspection_id
+        case = self.env['jakh.assurance.case'].with_user(self.quality).create({
+            'name': 'MIR-0009', 'project_id': self.project.id, 'wbs_id': self.wbs.id,
+            'due_date': fields.Date.today(), 'description': '<p>Check the delivery.</p>',
+            'material_receipt_line_id': lines[0].id, 'mir_companion_ids': [Command.set(companion.ids)],
+        })
+        with self.assertRaises(ValidationError), self.env.cr.savepoint():
+            case.mir_companion_ids = [Command.set(case.ids)]
+        self.assertEqual(case._mir_pdf_receipt()['held'], 1)
+        assert_construction_pdf(self, case, 'mir', self.quality, 'Material Inspection Request',
+                                'طلب فحص مواد', lines[1].lot_id.name, reference='MIR-0009')
+        self.assertFalse(releases.filtered(lambda release: release.state == 'released'))
+
+    def test_wir_pdf_uses_general_work_checklist_and_engineer_decision(self):
+        case = self.env['jakh.assurance.case'].with_user(self.quality).create({
+            'name': 'Level 12 pre-pour inspection', 'project_id': self.project.id, 'wbs_id': self.wbs.id,
+            'location_id': self.location.id, 'due_date': fields.Date.today(), 'work_request': True,
+            'description': '<p>Inspect the slab reinforcement.</p>', 'resolution': '<p>Checked before concrete pour.</p>',
+            'inspection_activity': 'Pre-pour reinforcement', 'inspection_appointment': fields.Datetime.now(),
+            'inspection_itp_id': self.revisions['itp'].id, 'inspection_drawing_ids': [Command.set(self.revisions['drawing'].ids)],
+            'portal_inspection_party_id': self.party.id, 'inspection_checkpoint_ids': [Command.create({
+                'criterion': 'Concrete cover at least 25 mm', 'measured': '27 mm', 'result': 'pass', 'hold_point': True,
+            })],
+        })
+        self.assertEqual(case._inspection_request_number('wir'), f'WIR-{case.id}')
+        case.name = 'WIR-0012-R1'
+        evidence = self.env['ir.attachment'].create({
+            'name': 'reinforcement.pdf', 'raw': PDF, 'mimetype': 'application/pdf',
+            'res_model': case._name, 'res_id': case.id,
+        })
+        case.portal_inspection_file_ids = [Command.set(evidence.ids)]
+        case.action_submit()
+        case.action_start()
+        case.action_resolve()
+        case.action_request_portal_inspection()
+        self._assert_inspection_menu('wir', case, 'inspection_activity')
+        self.authenticate(self.engineer.login, self.engineer.login)
+        self.assertIn('Concrete cover at least 25 mm', self.url_open('/my/jakh/inspections/%s' % case.id).text)
+        self._respond(case, 'approved', 'Ready for concrete pour.')
+        case.action_apply_portal_inspection()
+        self.assertEqual(case.state, 'closed')
+        self.assertFalse(case.material_result)
+        assert_construction_pdf(self, case, 'wir', self.quality, 'Work Inspection Request',
+                                'طلب فحص أعمال', 'Concrete cover at least 25 mm', reference='WIR-0012-R1')
 
     def test_view_as_inspection_decision_is_marked_in_the_audit(self):
         """A decision recorded while an administrator views as the demonstration Engineer is never presented

@@ -1,5 +1,6 @@
 """Owner (client) and subcontractor portals: memberships, real certificate figures, responses; synthetic DB only."""
 from odoo.exceptions import AccessError
+from odoo.http.stream import content_disposition
 from odoo.tests import tagged
 
 from odoo.addons.jakh_operations.tests.test_subcontract_workflow import TestSubcontractWorkflow
@@ -37,6 +38,7 @@ class TestJakhPortals(PortalCase):
         if _backend_available():
             pdf = self.url_open('/my/jakh/certificates/%s/pdf' % self.certificate.id)
             self.assertEqual((pdf.status_code, pdf.content[:5]), (200, b'%PDF-'), 'client PDF through the sandboxed renderer')
+            self.assertEqual(pdf.headers['Content-Disposition'], content_disposition('IPC 7.pdf'))
         response = self.post('/my/jakh/certificates/%s/respond' % self.certificate.id, {'decision': 'disputed', 'comment': ''})
         self.assertEqual((response.status_code, response.headers['Location'].split('?')[1]), (303, 'error=comment'))
         self.assertFalse(self.certificate.client_response_ids, 'a dispute needs a comment')

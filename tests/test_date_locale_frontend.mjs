@@ -12,7 +12,7 @@ const source = fs.readFileSync(new URL('../addons/jakh_branding/static/src/date_
 const moduleCode = source.replace(/^export /gm, '');
 
 // The mapping alone.
-const plain = vm.createContext({ luxon: { Settings: class {} } });
+const plain = vm.createContext({ luxon: { Settings: class {}, DateTime: class { toLocaleString() {} } } });
 vm.runInContext(moduleCode + '\nglobalThis.dateLocale = dateLocale;', plain);
 for (const [given, expected] of [['en-US', 'en-AE'], ['en', 'en-AE'], ['EN-us', 'en-AE'], ['ar-001', 'ar-001'], ['en-GB', 'en-GB'], [null, null], [undefined, undefined]]) {
     assert.equal(plain.dateLocale(given), expected, String(given));
@@ -39,6 +39,16 @@ if (process.env.JAKH_NATIVE_SOURCE) {
     assert.equal(run('ar-001', 'luxon.Settings.defaultLocale'), 'ar-001');
     assert.equal(run('ar-001', `${day}.toLocaleString({ month: 'short', day: 'numeric' })`),
         new Intl.DateTimeFormat('ar-001', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(2026, 10, 13, 19, 29))));
+    // The message history names the locale itself ({ locale: user.lang }); R43 maps that too.
+    const chatter = (locale) => run(locale, `${day}.toLocaleString({ ...luxon.DateTime.DATETIME_MED, year: undefined }, { locale: ${JSON.stringify(locale)} })`);
+    assert.match(chatter('en-US'), /^13 Nov, 7:29\s?(PM|pm)$/, 'chatter time day first');
+    assert.equal(chatter('ar-001'), new Intl.DateTimeFormat('ar-001', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'UTC' })
+        .format(new Date(Date.UTC(2026, 10, 13, 19, 29))), 'Arabic chatter time unchanged');
+    assert.equal(run('en-US', `${day}.setLocale('en-US').toLocaleString(luxon.DateTime.DATE_MED)`), '13 Nov 2026');
+    assert.equal(run('en-US', `${day}.reconfigure({ locale: 'en' }).locale`), 'en-AE');
+    assert.equal(run('en-US', `${day}.toLocaleString(luxon.DateTime.DATE_MED, { locale: 'en-GB' })`), '13 Nov 2026');
+    assert.equal(run('en-US', `${day}.setLocale('fr').locale`), 'fr', 'other locales pass through');
+    assert.equal(vm.runInContext('luxon.DateTime.prototype.toLocaleString.jakhDateLocale', context), true);
     const wrapped = vm.runInContext("Object.getOwnPropertyDescriptor(luxon.Settings, 'defaultLocale').set.jakhDateLocale", context);
     assert.equal(wrapped, true);
     engineChecked = true;

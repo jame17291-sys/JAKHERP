@@ -132,10 +132,20 @@ class Dashboard(models.AbstractModel):
         }
 
     @api.model
+    def _jakh_plant_equipment(self):
+        """Plant and equipment: the equipment register without personal devices (laptops, phones, tablets and radios
+        issued to people, R44), which are not plant."""
+        if not self._jakh_readable('maintenance.equipment.category'):
+            return []
+        devices = self.env['maintenance.equipment.category']._jakh_device_categories()
+        return [('category_id', 'not in', devices.ids)] if devices else []
+
+    @api.model
     def _jakh_role_centre_plant(self, period):
         scope = self._jakh_scope()
         requests = self._jakh_readable('maintenance.request')
-        kpis = [self._jakh_count_balance('equipment', self.env._('Plant and equipment'), 'maintenance.equipment', [],
+        plant = self._jakh_plant_equipment()
+        kpis = [self._jakh_count_balance('equipment', self.env._('Plant and equipment'), 'maintenance.equipment', plant,
                                          'maintenance.hr_equipment_action')]
         if requests:
             kpis += [self._jakh_flow('breakdowns', self.env._('Breakdowns reported'), 'maintenance.request',
@@ -152,13 +162,14 @@ class Dashboard(models.AbstractModel):
                                         'fleet.fleet_vehicle_log_services_action', period))
         gauges, chart = [], False
         if requests and self._jakh_readable('maintenance.equipment'):
-            equipment = self._jakh_total('maintenance.equipment', scope)
+            equipment = self._jakh_total('maintenance.equipment', scope + plant)
             down = len(self.env['maintenance.request']._read_group(
-                scope + OPEN_REQUEST + [('maintenance_type', '=', 'corrective'), ('equipment_id', '!=', False)],
+                scope + OPEN_REQUEST + [('maintenance_type', '=', 'corrective'), ('equipment_id', '!=', False)]
+                + [('equipment_id.' + name, operator, value) for name, operator, value in plant],
                 groupby=['equipment_id']))
             gauges.append(self._jakh_gauge('availability', self.env._('Plant available (no open breakdown)'),
                                            self._jakh_ratio((equipment - down) * 100, equipment), 95, 100, 'percent', 'high',
-                                           'maintenance.hr_equipment_action', scope))
+                                           'maintenance.hr_equipment_action', scope + plant))
         utilisation = self._jakh_plant_utilisation_gauge()
         if utilisation:
             gauges.append(utilisation)

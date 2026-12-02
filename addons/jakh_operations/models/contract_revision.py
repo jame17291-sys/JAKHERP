@@ -27,7 +27,7 @@ def _finite(values, names):
 class ContractBaselineCost(models.Model):
     _inherit = 'jakh.project.contract.line'
 
-    original_direct_unit_cost = fields.Float(digits=(16, 6), groups=FINANCIAL, string='Award direct unit cost')
+    original_direct_unit_cost = fields.Float(digits=(16, 6), min_display_digits=2, groups=FINANCIAL, string='Award direct unit cost')
     original_cost_total = fields.Monetary(groups=FINANCIAL, string='Award direct cost')
     original_budget_total = fields.Monetary(groups=FINANCIAL, string='Award cost budget',
         help='Frozen direct cost plus allocated indirect cost (an indirect cost pool), or direct cost only with itemised '
@@ -137,7 +137,7 @@ class ContractBOQRevision(models.Model):
     reason = fields.Text(required=True, tracking=True)
     line_ids = fields.One2many('jakh.contract.boq.revision.line', 'revision_id')
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')],
-                            readonly=True, required=True, default='draft', tracking=True)
+                            readonly=True, required=True, default='draft', tracking=True, string='Status')
     basis_revision = fields.Integer(readonly=True, copy=False)
     approved_number = fields.Integer(readonly=True, copy=False)
     approved_by = fields.Many2one('res.users', readonly=True, copy=False)
@@ -290,13 +290,13 @@ class ContractBOQRevisionLine(models.Model):
     code = fields.Char(required=True)
     name = fields.Char(required=True)
     effect = fields.Selection([('addition', 'Addition'), ('omission', 'Unperformed scope omission')], default='addition', required=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True)
     location_id = fields.Many2one('jakh.project.location', check_company=True)
     discipline_id = fields.Many2one('jakh.discipline', check_company=True)
     uom_id = fields.Many2one('uom.uom', required=True)
-    quantity = fields.Float(required=True, digits=(16, 6), default=1)
-    unit_price = fields.Float(required=True, digits=(16, 6), groups=FINANCIAL)
-    direct_unit_cost = fields.Float(required=True, digits=(16, 6), groups=FINANCIAL)
+    quantity = fields.Float(required=True, digits=(16, 6), min_display_digits=2, default=1)
+    unit_price = fields.Float(required=True, digits=(16, 6), min_display_digits=2, groups=FINANCIAL)
+    direct_unit_cost = fields.Float(required=True, digits=(16, 6), min_display_digits=2, groups=FINANCIAL)
     budget_delta = fields.Monetary(compute='_compute_delta', groups=FINANCIAL)
     variation_id = fields.Many2one('jakh.project.variation', readonly=True, copy=False, check_company=True)
 
@@ -441,13 +441,13 @@ class ContractBOQReportLine(models.TransientModel):
     variation_id = fields.Many2one('jakh.project.variation', check_company=True)
     code = fields.Char()
     name = fields.Char()
-    wbs_id = fields.Many2one('jakh.wbs', check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', check_company=True)
     location_id = fields.Many2one('jakh.project.location', check_company=True)
     discipline_id = fields.Many2one('jakh.discipline', check_company=True)
     uom_id = fields.Many2one('uom.uom')
-    original_quantity = fields.Float(digits=(16, 6))
-    current_quantity = fields.Float(digits=(16, 6))
-    unit_price = fields.Float(digits=(16, 6), groups=FINANCIAL)
+    original_quantity = fields.Float(digits=(16, 6), min_display_digits=2)
+    current_quantity = fields.Float(digits=(16, 6), min_display_digits=2)
+    unit_price = fields.Float(digits=(16, 6), min_display_digits=2, groups=FINANCIAL)
     selling_value = fields.Monetary(groups=FINANCIAL)
 
     @api.model_create_multi

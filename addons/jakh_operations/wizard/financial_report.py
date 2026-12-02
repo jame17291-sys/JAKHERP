@@ -73,7 +73,7 @@ class FinancialReport(models.TransientModel):
                     'move_line_id': item.id, 'date': item.date, 'due_date': item.date_maturity,
                     'label': item.name or item.move_id.name, 'balance': float(residual),
                     'bucket': aging_bucket(item.date_maturity or None, self.date_to)})
-            note += _(' Aging uses native due dates; missing dates stay Undated. Partial settlements after cutoff do not reduce historical balances. Advance control accounts outside AR/AP are not included.')
+            note += _(' Aging uses invoice due dates; missing dates stay Undated. Partial settlements after cutoff do not reduce historical balances. Advance control accounts outside AR/AP are not included.')
         elif self.report_type == 'general_ledger':
             for item in items.filtered(lambda rec: rec.date >= self.date_from):
                 values.append({'account_id': item.account_id.id, 'partner_id': item.partner_id.id, 'move_id': item.move_id.id,
@@ -93,7 +93,7 @@ class FinancialReport(models.TransientModel):
                     'opening': float(row['opening']), 'debit': float(row['debit']), 'credit': float(row['credit']),
                     'balance': float(row['opening'] + row['debit'] - row['credit'])})
             if self.report_type == 'balance_sheet':
-                note += _(' Account balances as of cutoff; unclosed earnings are not automatically moved to equity. Use configured native closing entries and the statutory reporting package for a full balance-sheet statement.')
+                note += _(' Account balances as of cutoff; unclosed earnings are not automatically moved to equity. Use configured closing entries and the statutory reporting package for a full balance-sheet statement.')
             elif self.report_type == 'profit_loss':
                 note += _(' Income and expense account movements for the selected period; income credits appear negative.')
             else:

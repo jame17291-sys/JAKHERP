@@ -19,6 +19,10 @@ ARABIC = re.compile('[؀-ۿ]')
 NATIVE_SOURCE = Path(os.environ['JAKH_NATIVE_SOURCE']) if os.environ.get('JAKH_NATIVE_SOURCE') else None
 
 
+def version_key(version):
+    return tuple(int(part) for part in version.split('.'))
+
+
 def load(path, name):
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
@@ -131,9 +135,9 @@ class TestTaskWording(unittest.TestCase):
                 self.assertIn(('code:addons/jakh_core/models/project_language.py', '0'), entry.occurrences)
 
     def test_upgrade_step_and_versions(self):
-        self.assertEqual(manifest('jakh_core')['version'], '20.0.2.31.0')
-        self.assertEqual(manifest('jakh_branding')['version'], '20.0.1.20.2')
-        self.assertEqual(manifest('jakh_portal')['version'], '20.0.3.0.5')
+        # R42 installed these versions; later releases (R43) may only move them forward.
+        for module, version in (('jakh_core', '20.0.2.31.0'), ('jakh_branding', '20.0.1.20.2'), ('jakh_portal', '20.0.3.0.5')):
+            self.assertGreaterEqual(version_key(manifest(module)['version']), version_key(version), module)
         script = (ADDONS / 'jakh_core/migrations/20.0.2.31.0/post-migrate.py').read_text()
         self.assertIn('fill_all(', script)
         self.assertIn('views/project_language_views.xml', manifest('jakh_core')['data'])
@@ -182,7 +186,7 @@ class TestSourceCandidate(unittest.TestCase):
 
     def test_versions_files_and_new_files(self):
         for module, version in self.candidate.VERSION_CHANGES.items():
-            self.assertEqual(manifest(module)['version'], version, module)
+            self.assertGreaterEqual(version_key(manifest(module)['version']), version_key(version), module)
         self.assertEqual(len(self.candidate.FILES), len(set(self.candidate.FILES)))
         self.assertLessEqual(set(self.candidate.NEW_FILES), set(self.candidate.FILES))
         if self.git('cat-file', '-e', self.candidate.PARENT_SOURCE + '^{commit}').returncode:

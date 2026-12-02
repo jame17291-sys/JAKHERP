@@ -1,0 +1,14 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_designer.AutomationHistory">
+    <section t-if="this.state.rows.length" class="jd-record-history mt-3" aria-labelledby="jd-record-history-title">
+      <h3 id="jd-record-history-title" class="h6">Automation history</h3>
+      <ul class="list-unstyled mb-0">
+        <li t-foreach="this.state.rows" t-as="row" t-key="row_index" class="jd-record-history-row">
+          <strong t-out="row.rule"/> · <span t-out="row.event"/> · <span t-out="row.at"/>
+          <t t-if="row.by"> · <span t-out="row.by"/></t>
+          <div t-att-class="row.status === 'blocked' ? 'text-danger' : 'text-muted'"><span t-out="row.status_label"/>: <span t-out="row.text"/></div>
+        </li>
+      </ul>
+    </section>
+  </t>
+</templates>

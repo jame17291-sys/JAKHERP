@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 const source = fs.readFileSync(new URL('../addons/jakh_core/static/src/navigation.js', import.meta.url), 'utf8');
-const { filterCatalogue, getModuleEntries, getSectionEntries, getFirstActionMenu, hasUniqueBranchAction, iconForMenu, normalizeSearch, searchMenus, withAppIcons } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const { filterCatalogue, getAreaLinkHints, getAreaLinks, getModuleEntries, getSectionEntries, getFirstActionMenu, hasUniqueBranchAction, iconForMenu, normalizeSearch, searchMenus, withAppIcons } = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 const leaf = (id, actionID, name = `Menu ${id}`, xmlid = '') => ({ id, actionID, name, xmlid, childrenTree: [] });
 // Since 30 October 2026 every area is an app (root menu) of its own.
 const dashboard = leaf(2, 604, 'Dashboard', 'jakh_core.menu_dashboard');
@@ -103,3 +103,28 @@ assert.deepEqual(filterCatalogue(catalogue, 'المعتمده').map(({ key }) =>
 assert.deepEqual(filterCatalogue(catalogue, 'finance margin'), [], 'Every word must match the same entry');
 assert.equal(catalogue[0].entries.length, 2, 'Filtering does not change the loaded catalogue');
 console.log('Area navigation: 59 assertions passed.');
+
+// Area landing pages flatten sub-headings (demo walkthrough, 17 November 2026): one page reached under two
+// sub-headings is listed once; two different pages with one name keep their sub-heading as a hint.
+{
+    const customers = leaf(101, 7001, 'Customers');
+    const customersAgain = leaf(102, 7001, 'Customers');
+    const products = leaf(103, 7002, 'Products');
+    const productsAgain = leaf(104, 7002, 'Products');
+    const salesSettings = leaf(105, 7003, 'Settings');
+    const crmSettings = leaf(106, 7004, 'Settings');
+    const quotations = leaf(107, 7005, 'Quotations');
+    const orders = { id: 110, name: 'Orders', childrenTree: [quotations, customers] };
+    const catalogue = { id: 111, name: 'Products', childrenTree: [products, customersAgain] };
+    const salesConfig = { id: 112, name: 'Sales', childrenTree: [salesSettings, productsAgain] };
+    const crmConfig = { id: 113, name: 'CRM', childrenTree: [crmSettings] };
+    const section = { id: 100, name: 'Sales & Quotations', childrenTree: [orders, catalogue, salesConfig, crmConfig] };
+    const links = getAreaLinks(section);
+    assert.deepEqual(links.map(({ id }) => id), [107, 101, 103, 105, 106], 'each page once, in menu order');
+    assert.deepEqual(links.map(({ name }) => name), ['Quotations', 'Customers', 'Products', 'Settings', 'Settings']);
+    assert.deepEqual([...getAreaLinkHints(section, links)], [[106, 'CRM']], 'same name, different pages: the later one shows its sub-heading');
+    assert.deepEqual(getAreaLinks({ id: 1, name: 'Empty', childrenTree: [] }), []);
+    assert.deepEqual(getAreaLinks({ id: 2, name: 'Flat', childrenTree: [leaf(3, 9, 'Only'), { id: 4, name: 'No action', childrenTree: [] }] }).map(({ id }) => id), [3]);
+}
+console.log('Area page links passed');
+

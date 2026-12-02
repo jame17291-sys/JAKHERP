@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="mar_form" model="ir.ui.view">
+    <field name="name">jakh.submittal.mar.form</field>
+    <field name="model">jakh.submittal</field>
+    <field name="inherit_id" ref="submittal_form"/>
+    <field name="mode">primary</field>
+    <field name="priority">100</field>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='document_revision_id']" position="attributes">
+        <attribute name="required">1</attribute>
+        <attribute name="domain">[('project_id', '=', project_id), ('document_id.kind', '=', 'submittal')]</attribute>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <p class="text-muted">Select the controlled document revision before saving. Submit the revision in Document Control, send this request to the Engineer and apply the returned review code to the same revision.</p>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_mar" model="ir.actions.act_window">
+    <field name="name">Material Approval Requests (MAR)</field>
+    <field name="res_model">jakh.submittal</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('document_kind', '=', 'submittal')]</field>
+    <field name="context">{}</field>
+    <field name="help" type="html">
+      <p>Send the controlled revision to the Engineer and follow its review code, conditions and resubmissions.</p>
+    </field>
+  </record>
+  <record id="action_mar_list" model="ir.actions.act_window.view">
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="act_window_id" ref="action_mar"/>
+  </record>
+  <record id="action_mar_form" model="ir.actions.act_window.view">
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="mar_form"/>
+    <field name="act_window_id" ref="action_mar"/>
+  </record>
+  <menuitem id="menu_mar" name="Material Approval Requests (MAR)" parent="menu_submittals" sequence="10" action="action_mar" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_document_controller,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
+  <record id="method_submissions_form" model="ir.ui.view">
+    <field name="name">jakh.submittal.method_submissions.form</field>
+    <field name="model">jakh.submittal</field>
+    <field name="inherit_id" ref="submittal_form"/>
+    <field name="mode">primary</field>
+    <field name="priority">100</field>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='document_revision_id']" position="attributes">
+        <attribute name="required">1</attribute>
+        <attribute name="domain">[('project_id', '=', project_id), ('document_id.kind', '=', 'method')]</attribute>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <p class="text-muted">Select the controlled document revision before saving. Submit the revision in Document Control, send this request to the Engineer and apply the returned review code to the same revision.</p>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_method_submissions" model="ir.actions.act_window">
+    <field name="name">Method statement submissions</field>
+    <field name="res_model">jakh.submittal</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('document_kind', '=', 'method')]</field>
+    <field name="context">{}</field>
+    <field name="help" type="html">
+      <p>Send the controlled revision to the Engineer and follow its review code, conditions and resubmissions.</p>
+    </field>
+  </record>
+  <record id="action_method_submissions_list" model="ir.actions.act_window.view">
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="act_window_id" ref="action_method_submissions"/>
+  </record>
+  <record id="action_method_submissions_form" model="ir.actions.act_window.view">
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="method_submissions_form"/>
+    <field name="act_window_id" ref="action_method_submissions"/>
+  </record>
+  <menuitem id="menu_method_submissions" name="Method statement submissions" parent="menu_submittals" sequence="20" action="action_method_submissions" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_document_controller,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
+  <record id="itp_submissions_form" model="ir.ui.view">
+    <field name="name">jakh.submittal.itp_submissions.form</field>
+    <field name="model">jakh.submittal</field>
+    <field name="inherit_id" ref="submittal_form"/>
+    <field name="mode">primary</field>
+    <field name="priority">100</field>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='document_revision_id']" position="attributes">
+        <attribute name="required">1</attribute>
+        <attribute name="domain">[('project_id', '=', project_id), ('document_id.kind', '=', 'itp')]</attribute>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <p class="text-muted">Select the controlled document revision before saving. Submit the revision in Document Control, send this request to the Engineer and apply the returned review code to the same revision.</p>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_itp_submissions" model="ir.actions.act_window">
+    <field name="name">ITP submissions</field>
+    <field name="res_model">jakh.submittal</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('document_kind', '=', 'itp')]</field>
+    <field name="context">{}</field>
+    <field name="help" type="html">
+      <p>Send the controlled revision to the Engineer and follow its review code, conditions and resubmissions.</p>
+    </field>
+  </record>
+  <record id="action_itp_submissions_list" model="ir.actions.act_window.view">
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="act_window_id" ref="action_itp_submissions"/>
+  </record>
+  <record id="action_itp_submissions_form" model="ir.actions.act_window.view">
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="itp_submissions_form"/>
+    <field name="act_window_id" ref="action_itp_submissions"/>
+  </record>
+  <menuitem id="menu_itp_submissions" name="ITP submissions" parent="menu_submittals" sequence="30" action="action_itp_submissions" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_document_controller,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
+  <record id="menu_rfis" model="ir.ui.menu">
+    <field name="name">Requests for Information (RFI)</field>
+  </record>
+  <record id="jakh_assurance.menu_documents" model="ir.ui.menu">
+    <field name="parent_id" ref="menu_area_contract_administration"/>
+    <field name="sequence">25</field>
+  </record>
+  <record id="supplier_submission_menu" model="ir.ui.menu">
+    <field name="parent_id" ref="jakh_core.menu_area_procurement"/>
+    <field name="sequence">30</field>
+  </record>
+  <record id="supplier_remittance_menu" model="ir.ui.menu">
+    <field name="parent_id" ref="account.menu_finance_payables"/>
+    <field name="sequence">80</field>
+  </record>
+</odoo>

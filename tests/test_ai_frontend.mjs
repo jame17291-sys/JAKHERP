@@ -73,14 +73,23 @@ const formController = (dirty = true) => ({
 {
     const events = [];
     const hotkeys = [];
-    const starts = [];
+    const mounts = [];
     const aiEvents = { dispatchEvent: (event) => events.push(event.type) };
     for (const mode of ['off', 'checks_only', 'full']) {
+        const orm = { silent: {} };
+        let reads = 0;
+        let releaseUiState;
         const context = vm.createContext({
-            Component: class { env = {}; }, proxy: (value) => value, onWillStart: (fn) => starts.push(fn), isMacOS: () => false,
-            useHotkey: (key, fn) => hotkeys.push([key, fn]), useService: () => ({}),
+            Component: class { env = {}; }, proxy: (value) => value, onMounted: (fn) => mounts.push(fn), isMacOS: () => false,
+            useHotkey: (key, fn) => hotkeys.push([key, fn]), useService: () => orm,
             _t: (text, values) => (values ? text.replace(/%\((\w+)\)s/g, (_m, key) => values[key]) : text),
-            registry: { category: () => ({ add() {} }) }, aiEvents, loadUiState: async () => ({ mode }), CustomEvent: class { constructor(type) { this.type = type; } },
+            registry: { category: () => ({ add() {} }) }, aiEvents,
+            loadUiState: (service) => {
+                assert.equal(service, orm.silent);
+                reads++;
+                return new Promise((resolve) => { releaseUiState = () => resolve({ mode }); });
+            },
+            CustomEvent: class { constructor(type) { this.type = type; } },
         });
         vm.runInContext(strip(read('ai_button.js')) + '\nglobalThis.Button = JakhAiButton; globalThis.labels = hotkeyLabels;', context);
         if (mode === 'off') {
@@ -90,7 +99,11 @@ const formController = (dirty = true) => ({
         }
         const button = new context.Button();
         button.setup();
-        await starts.at(-1)();
+        check(() => assert.equal(reads, 0, 'Startup never waits for the optional AI request'));
+        const loading = mounts.at(-1)();
+        check(() => assert.equal(button.visible, false, 'AI stays hidden while its request is pending'));
+        releaseUiState();
+        await loading;
         check(() => assert.equal(button.visible, mode !== 'off', `Button visible in ${mode}`));
         check(() => assert.match(button.hint, /\(Alt\+Shift\+A\)$/));
         button.open();

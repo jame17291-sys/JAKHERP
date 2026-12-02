@@ -88,7 +88,7 @@ class SubcontractFinanceAgreement(models.Model):
     cash_document_ids = fields.One2many('jakh.subcontract.cash.document', 'agreement_id', readonly=True)
     retention_balance = fields.Monetary(compute='_compute_balances')
     advance_balance = fields.Monetary(compute='_compute_balances')
-    state = fields.Selection([('draft', 'Finance configuration'), ('active', 'Active'), ('closed', 'Closed')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Finance configuration'), ('active', 'Active'), ('closed', 'Closed')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     _server_fields = {'state', 'approved_by', 'approved_at', 'retention_balance', 'advance_balance'}
@@ -264,14 +264,14 @@ class SubcontractPaymentCertificate(models.Model):
     company_id = fields.Many2one(related='agreement_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     date = fields.Date(required=True, default=fields.Date.context_today)
-    available_quantity = fields.Float(related='service_entry_id.net_accepted_quantity', digits=(16, 6))
-    quantity = fields.Float(readonly=True, digits=(16, 6))
+    available_quantity = fields.Float(related='service_entry_id.net_accepted_quantity', digits=(16, 6), min_display_digits=2)
+    quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2)
     gross_amount = fields.Monetary(readonly=True)
     retention_amount = fields.Monetary(readonly=True)
     recovery_amount = fields.Monetary(readonly=True)
     net_before_tax = fields.Monetary(readonly=True)
     invoice_id = fields.Many2one('account.move', readonly=True, copy=False, check_company=True)
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('billed', 'Supplier bill created'), ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('billed', 'Supplier bill created'), ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     _server_fields = {'state', 'quantity', 'gross_amount', 'retention_amount', 'recovery_amount', 'net_before_tax', 'invoice_id', 'approved_by'}
     _scope_fields = {'agreement_id', 'service_entry_id'}
@@ -389,7 +389,7 @@ class SubcontractCashDocument(models.Model):
     amount = fields.Monetary(required=True)
     reason = fields.Text(required=True)
     invoice_id = fields.Many2one('account.move', readonly=True, copy=False, check_company=True)
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('billed', 'Supplier bill created'), ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('billed', 'Supplier bill created'), ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     _server_fields = {'state', 'invoice_id', 'approved_by'}
     _scope_fields = {'agreement_id', 'document_type'}

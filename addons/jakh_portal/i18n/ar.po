@@ -1302,11 +1302,11 @@ msgstr "صاحب العمل / المالك"
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_project_party_member__show_amounts
 msgid ""
-"Employer contacts always see their own invoices in the standard portal pages,"
-" so amounts stay shown for them."
+"Employer contacts always see their own invoices in the standard portal "
+"pages, so amounts stay shown for them."
 msgstr ""
-"ترى جهات اتصال صاحب العمل فواتيرها دائماً في صفحات البوابة القياسية، لذا تبقى "
-"المبالغ ظاهرة لها."
+"ترى جهات اتصال صاحب العمل فواتيرها دائماً في صفحات البوابة القياسية، لذا "
+"تبقى المبالغ ظاهرة لها."
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.party_search
@@ -3225,17 +3225,6 @@ msgid "Start"
 msgstr "البداية"
 
 #. module: jakh_portal
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party_member__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_search
 #: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_changes
@@ -3247,6 +3236,13 @@ msgstr "الحالة"
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_submittals
 #: model_terms:ir.ui.view,arch_db:jakh_portal.rfi_search
 #: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_home
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party_member__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -3458,7 +3454,8 @@ msgstr "المستندات الداعمة"
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
 msgid "Supporting documents: PDF or images, up to 10 files of 20 MB"
-msgstr "المستندات الداعمة: PDF أو صور، بحد أقصى 10 ملفات حجم كل منها 20 ميغابايت"
+msgstr ""
+"المستندات الداعمة: PDF أو صور، بحد أقصى 10 ملفات حجم كل منها 20 ميغابايت"
 
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_change_event__share_with_parties
@@ -4440,8 +4437,8 @@ msgstr "وضح الشروط أو سبب الرفض والأعمال التصحي
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_purchase_order__jakh_portal_project_id
 msgid ""
-"Explicit project for native RFQs without a JAKH requisition. Give the "
-"supplier a dated project party membership too."
+"Explicit project for requests for quotation without a JAKH requisition. Give"
+" the supplier a dated project party membership too."
 msgstr ""
 "المشروع المحدد لطلبات عروض الأسعار غير المرتبطة بطلب شراء JAKH. يجب منح "
 "المورد عضوية طرف مشروع محددة المدة أيضاً."
@@ -4539,13 +4536,13 @@ msgstr "احتفظ بسجل ردود المورد."
 #. odoo-python
 #: code:addons/jakh_portal/models/inspections.py:0
 msgid "Match a completed receipt of this project and WBS."
-msgstr "اختر استلاماً مكتملاً لهذا المشروع وبند هيكل العمل."
+msgstr "اختر استلاماً مكتملاً لهذا المشروع وبند هيكل تجزئة العمل."
 
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/inspections.py:0
 msgid "Match the installation project, WBS and location."
-msgstr "يجب مطابقة مشروع التركيب وبند هيكل العمل والموقع."
+msgstr "يجب مطابقة مشروع التركيب وبند هيكل تجزئة العمل والموقع."
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__member_id
@@ -4611,8 +4608,8 @@ msgstr "ملاحظة"
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_member_revoke__archive_user
 msgid ""
-"Only when the contact has no other project. Revocation also ends native "
-"document access for this project; other active project grants remain."
+"Only when the contact has no other project. Revocation also ends document "
+"access for this project; other active project grants remain."
 msgstr ""
 "فقط إذا لم يكن لجهة الاتصال مشروع آخر. يؤدي إلغاء الصلاحية أيضاً إلى إنهاء "
 "الوصول إلى مستندات هذا المشروع، مع بقاء منح المشاريع الأخرى السارية."
@@ -4914,9 +4911,8 @@ msgstr "تعديل وإعادة تقديم"
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.party_form
 msgid ""
-"Revoking or expiring access removes this project and its scoped native "
-"invoices, orders and downloads. Other active project grants remain "
-"available."
+"Revoking or expiring access removes this project and its project invoices, "
+"orders and downloads. Other active project grants remain available."
 msgstr ""
 "يؤدي إلغاء الصلاحية أو انتهاؤها إلى حجب هذا المشروع وفواتيره وأوامره "
 "وتنزيلاته المشمولة. تظل منح المشاريع الأخرى السارية متاحة."
@@ -5305,5 +5301,216 @@ msgid ""
 "The files were not accepted. Attach PDF or image files only, up to 10 files "
 "of 20 MB each."
 msgstr ""
-"لم تُقبل الملفات. أرفق ملفات PDF أو صورًا فقط، بحد أقصى 10 ملفات حجم كل منها "
-"20 ميغابايت."
+"لم تُقبل الملفات. أرفق ملفات PDF أو صورًا فقط، بحد أقصى 10 ملفات حجم كل منها"
+" 20 ميغابايت."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.mar_form
+#: model_terms:ir.ui.view,arch_db:jakh_portal.method_submissions_form
+#: model_terms:ir.ui.view,arch_db:jakh_portal.itp_submissions_form
+msgid ""
+"Select the controlled document revision before saving. Submit the revision "
+"in Document Control, send this request to the Engineer and apply the "
+"returned review code to the same revision."
+msgstr ""
+"اختر مراجعة المستند المضبوط قبل الحفظ. قدّم المراجعة في ضبط المستندات، وأرسل"
+" هذا الطلب إلى المهندس، ثم طبّق رمز المراجعة الوارد على المراجعة نفسها."
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_mar
+#: model:ir.ui.menu,name:jakh_portal.menu_mar
+msgid "Material Approval Requests (MAR)"
+msgstr "طلبات اعتماد المواد (MAR)"
+
+#. module: jakh_portal
+#: model_terms:ir.actions.act_window,help:jakh_portal.action_mar
+#: model_terms:ir.actions.act_window,help:jakh_portal.action_method_submissions
+#: model_terms:ir.actions.act_window,help:jakh_portal.action_itp_submissions
+msgid ""
+"Send the controlled revision to the Engineer and follow its review code, "
+"conditions and resubmissions."
+msgstr ""
+"أرسل المراجعة المضبوطة إلى المهندس وتابع رمز المراجعة والشروط وإعادة "
+"التقديم."
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_method_submissions
+#: model:ir.ui.menu,name:jakh_portal.menu_method_submissions
+msgid "Method statement submissions"
+msgstr "طلبات اعتماد منهجيات التنفيذ"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_itp_submissions
+#: model:ir.ui.menu,name:jakh_portal.menu_itp_submissions
+msgid "ITP submissions"
+msgstr "طلبات اعتماد خطط الفحص والاختبار"
+
+#. module: jakh_portal
+#: model:ir.ui.menu,name:jakh_portal.menu_rfis
+msgid "Requests for Information (RFI)"
+msgstr "طلبات الاستفسار (RFI)"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.mar_form_export
+msgid "Print MAR PDF"
+msgstr "طباعة طلب اعتماد المواد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.mir_form_export
+msgid "Print MIR PDF"
+msgstr "طباعة طلب فحص المواد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.wir_form_export
+msgid "Print WIR PDF"
+msgstr "طباعة طلب فحص الأعمال"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.mar_form_export
+msgid "Material approval details"
+msgstr "تفاصيل اعتماد المواد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_form_checklist
+msgid "Inspection form details"
+msgstr "تفاصيل نموذج الفحص"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_item_ids
+msgid "Proposed materials"
+msgstr "المواد المقترحة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_specification
+msgid "Specification section"
+msgstr "بند المواصفات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_boq_reference
+msgid "BOQ reference"
+msgstr "مرجع بند جدول الكميات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_contract_reference
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_contract_reference
+msgid "Contract reference"
+msgstr "مرجع العقد"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_drawing_ids
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_drawing_ids
+msgid "Drawing revisions"
+msgstr "إصدارات المخططات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_location_id
+msgid "Location of use"
+msgstr "موقع الاستخدام"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_required_on_site
+msgid "Required on site"
+msgstr "مطلوب في الموقع"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_compliance
+msgid "Contractor compliance statement"
+msgstr "إقرار المقاول بالمطابقة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__model_reference
+msgid "Brand / model"
+msgstr "العلامة التجارية والطراز"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__origin
+msgid "Country of origin"
+msgstr "بلد المنشأ"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__standard
+msgid "Standard / specification clause"
+msgstr "المعيار أو بند المواصفات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__deviation
+msgid "Deviation / substitution"
+msgstr "الانحراف أو الاستبدال"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__evidence_reference
+msgid "Evidence reference"
+msgstr "مرجع المستند الداعم"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__work_request
+msgid "General work inspection"
+msgstr "فحص أعمال عام"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_appointment
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Requested inspection time"
+msgstr "موعد الفحص المطلوب"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_activity
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Work activity"
+msgstr "نشاط العمل"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_test_reference
+msgid "Test / certificate reference"
+msgstr "مرجع الاختبار أو الشهادة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_itp_id
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Inspection and test plan"
+msgstr "خطة الفحص والاختبار"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_method_id
+msgid "Method statement"
+msgstr "بيان طريقة التنفيذ"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_checkpoint_ids
+msgid "Inspection checklist"
+msgstr "قائمة الفحص"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__mir_companion_ids
+msgid "Other inspected lots on this delivery"
+msgstr "دفعات أخرى مفحوصة في هذه الشحنة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__criterion
+msgid "Check / acceptance criterion"
+msgstr "الفحص أو معيار القبول"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__measured
+msgid "Measurement / observation"
+msgstr "القياس أو الملاحظة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__hold_point
+msgid "Hold Point"
+msgstr "نقطة توقف"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__manufacturer
+msgid "Manufacturer"
+msgstr "المصنّع"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
+msgid "Inspections assigned to your appointed project role."
+msgstr "الفحوص المسندة إلى دورك المعتمد في المشروع."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__mir_delivery_note
+msgid "Supplier delivery note"
+msgstr "سند تسليم المورد"

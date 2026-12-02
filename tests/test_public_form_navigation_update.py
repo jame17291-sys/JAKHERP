@@ -20,12 +20,20 @@ class PublicFormUpdate(unittest.TestCase):
         tree = ast.parse((ROOT/'deploy/release/update_public_erp_review.py').read_text())
         current = next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
                        and any(isinstance(target, ast.Name) and target.id == 'VERSIONS' for target in node.targets))
-        for child_name in ('update_public_interior.py', 'update_public_table_visibility.py', 'material_lifecycle_candidate.py', 'portal_workflow_candidate.py', 'data_centre_candidate.py', 'update_public_browser_review.py', 'demo_readiness_candidate.py', 'update_public_demo_coverage.py', 'update_public_search_icons.py', 'update_public_module_icons.py', 'update_public_app_icons.py', 'update_public_recording_settings.py', 'update_public_apps_cleanup.py', 'update_public_portals_review.py', 'update_public_ai_checks.py', 'update_public_speed_names.py', 'update_public_brand_grants.py', 'update_public_ui_fixes.py'):
+        for child_name in ('update_public_interior.py', 'update_public_table_visibility.py', 'material_lifecycle_candidate.py', 'portal_workflow_candidate.py', 'data_centre_candidate.py', 'update_public_browser_review.py', 'demo_readiness_candidate.py', 'update_public_demo_coverage.py', 'update_public_search_icons.py', 'update_public_module_icons.py', 'update_public_app_icons.py', 'update_public_recording_settings.py', 'update_public_apps_cleanup.py', 'update_public_portals_review.py', 'update_public_ai_checks.py', 'update_public_speed_names.py', 'update_public_brand_grants.py', 'update_public_ui_fixes.py', 'update_public_walkthrough_fixes.py', 'update_public_view_as_dashboards.py', 'demo_data_r45_candidate.py', 'r45_employee_candidate.py', 'r45_pictures_candidate.py'):
             child = ast.parse((ROOT/'deploy/release'/child_name).read_text())
             current.update(next(ast.literal_eval(node.value) for node in child.body if isinstance(node, ast.Assign)
                                 and any(isinstance(target, ast.Name) and target.id == 'VERSION_CHANGES' for target in node.targets)))
         for module, version in {**M.P.guard.VERSIONS, **current}.items():
-            manifest = ast.literal_eval((ROOT/'addons'/module/'__manifest__.py').read_text())
+            manifest_path = f'addons/{module}/__manifest__.py'
+            # The historical composite has its own exact Resources and MCP versions.
+            if module == 'jakh_resources':
+                contents = (ROOT / 'tests/fixtures/r45/resources-manifest.py').read_text()
+            elif module == 'jakh_mcp':
+                contents = source_bytes(manifest_path).decode()
+            else:
+                contents = (ROOT / manifest_path).read_text()
+            manifest = ast.literal_eval(contents)
             self.assertEqual(manifest['version'], version, module)
 
     def test_child_guard_preserves_engine_and_security_and_changes_only_release_identity(self):

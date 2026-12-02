@@ -92,6 +92,40 @@ class TestApprovalEngine(TransactionCase):
         with self.assertRaises(AccessError):
             delegation.with_user(self.deputy).write({'note': 'not mine'})
 
+    def test_a_stand_in_never_decides_two_steps(self):
+        # R44 (owner, 18 November 2026: "close it"): a stand-in who decided step 1 for one away approver could
+        # decide step 2 for another away approver, so one person decided two steps of one route. Stand-ins are now
+        # held to the same rule as everyone else; the away approver of step 2 still decides it.
+        reviewer = new_test_user(self.env, login='jakh.approval.reviewer', groups='jakh_core.group_project_manager',
+                                 context={'no_reset_password': True, 'mail_create_nolog': True})
+        self.env['jakh.approval.rule'].with_user(self.manager).create({
+            'name': 'Large revisions, two named reviews', 'sequence': 1, 'document_model': 'jakh.project.budget.revision',
+            'amount_min': 1300, 'step_ids': [
+                Command.create({'name': 'First review', 'sequence': 1, 'approver_kind': 'users', 'user_ids': [Command.set(self.pm_two.ids)]}),
+                Command.create({'name': 'Second review', 'sequence': 2, 'approver_kind': 'users', 'user_ids': [Command.set(reviewer.ids)]}),
+                Command.create({'name': 'Finance approval', 'sequence': 3, 'approver_kind': 'group',
+                                'group_id': self.env.ref('jakh_core.group_finance').id})]})
+        until = fields.Date.today() + timedelta(days=3)
+        for away in (self.pm_two, reviewer):
+            self.env['jakh.approval.delegation'].with_user(away).create({'user_id': away.id, 'delegate_id': self.deputy.id, 'date_to': until})
+        revision = self.revision(1350)
+        request = self.request(revision)
+        self.assertEqual(request.step_id.name, 'First review')
+        self.assertEqual(request._current_approvers()[self.deputy], self.pm_two)
+        revision.with_user(self.deputy).action_approve()
+        self.assertEqual(request.step_id.name, 'Second review')
+        approvers = request._current_approvers()
+        self.assertNotIn(self.deputy, approvers, 'The stand-in decided step 1, so it does not stand in at step 2')
+        self.assertIn(reviewer, approvers, 'The away approver of step 2 still decides it')
+        with self.assertRaises(AccessError):
+            revision.with_user(self.deputy).action_approve()
+        self.assertEqual(request.step_id.name, 'Second review', 'The refused decision changed nothing')
+        revision.with_user(reviewer).action_approve()
+        self.assertEqual(request.step_id.name, 'Finance approval')
+        revision.with_user(self.finance).action_approve()
+        self.assertEqual(revision.state, 'approved')
+        self.assertEqual(request.decision_ids.mapped('user_id'), self.deputy | reviewer | self.finance)
+
     def test_rejection_closes_the_route(self):
         revision = self.revision(1400)
         revision.with_user(self.pm_two).action_approve()

@@ -212,7 +212,7 @@ class TestReportingWorkflow(TransactionCase):
             'project_id': self.project.id, 'as_of_date': '2026-01-20',
         })
         report.action_generate()
-        undefined = report.env._('Undefined')
+        undefined = report.env._('Not enough data')
         self.assertEqual(report.total_cpi_display, undefined)
         self.assertEqual(report.total_spi_display, undefined)
         self.assertEqual(report.line_ids.cost_performance_display, undefined)

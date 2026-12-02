@@ -136,6 +136,13 @@ class SupplierPortal(JakhPortal):
         installation = case.material_installation_id
         return request.render('jakh_portal.inspection_detail', {'view': {
             'id': case.id, 'name': case.name, 'project': case.project_id.name, 'location': case.location_id.display_name or '',
+            'work_request': case.work_request,
+            'activity': case.inspection_activity,
+            'appointment': moment(request.env, case.inspection_appointment),
+            'itp': case.inspection_itp_id.display_name or '',
+            'checkpoints': [{'criterion': check.criterion, 'measured': check.measured or '',
+                             'result': label(check, 'result'), 'note': check.note or ''}
+                            for check in case.inspection_checkpoint_ids],
             'product': (receipt.product_id if receipt else installation.product_id).display_name,
             'quantity': receipt.quantity if receipt else installation.quantity,
             'unit': (receipt.uom_id if receipt else installation.plan_id.uom_id).display_name,

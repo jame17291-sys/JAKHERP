@@ -1,6 +1,6 @@
 <templates xml:space="preserve">
   <t t-name="jakh_core.DataCentre">
-    <main class="jakh-data-centre o_action" tabindex="-1">
+    <main class="jakh-data-centre jakh-scroll-root o_action" tabindex="-1">
       <header><div><h1>Implementation &amp; Data Centre</h1><p t-out="this.state.company"/></div><div class="d-flex gap-2"><button class="btn btn-secondary" t-on-click="() => this.history()">My imports &amp; progress</button><button class="btn btn-outline-primary" t-on-click="() => this.load()" t-att-disabled="this.state.loading">Refresh</button></div></header>
       <p class="jakh-data-rules" t-out="this.state.rules"/>
       <div class="alert alert-danger" role="alert" t-if="this.state.error" t-out="this.state.error"/>

@@ -64,12 +64,18 @@ export class ConstructionOverview extends Component {
     get showEmpty() { return !this.state.data?.rows.length; }
 
     isProjectRow(row) { return Number(row.key) > 0; }
+    /** A problem figure: flagged by the server, or (the original rule) overdue actions above zero. */
+    isDanger(kpi) { return Boolean(kpi.danger) || (kpi.key === "overdue" && kpi.value > 0); }
+    sectionMax(section) {
+        return Math.max(1, ...section.rows.flatMap(row => [Math.abs(row.value || 0), Math.abs(row.secondary || 0)]));
+    }
     number(value, compact = false) {
+        if (value === null || value === undefined) return "—";
         const locale = (localization.code || "en_US").replace("_", "-");
         return new Intl.NumberFormat(locale, {
             notation: compact && Math.abs(value) >= 10000 ? "compact" : "standard",
             maximumFractionDigits: compact ? 2 : this.state.data?.monetary ? 2 : 2,
-        }).format(value ?? 0);
+        }).format(value);
     }
     updatedTime() {
         const raw = this.state.data?.generated_at;
@@ -93,11 +99,11 @@ export class ConstructionOverview extends Component {
             name: _t("Project overview"), params: { project_id: projectId },
             context: { active_id: projectId, active_model: "project.project" } });
     }
-    openKpi(kpi) { return this.openSource({ domain: kpi.domain || this.state.data.domain }); }
+    openKpi(kpi) { return this.openSource({ domain: kpi.domain || this.state.data.domain, model: kpi.model, title: kpi.label }); }
     openSource(row = null) {
         if (this.state.loading) return;
         const data = this.state.data;
-        return this.action.doAction({ type: "ir.actions.act_window", name: data.name, res_model: data.model,
+        return this.action.doAction({ type: "ir.actions.act_window", name: row?.title || data.name, res_model: row?.model || data.model,
             views: [[false, "list"], [false, "form"]], domain: row?.domain || data.domain, target: "current" });
     }
     openSpreadsheet() {

@@ -2,6 +2,7 @@ from datetime import timedelta
 from odoo import Command, fields
 from odoo.exceptions import AccessError
 from odoo.tests import tagged, TransactionCase, new_test_user
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged('post_install', '-at_install', 'jakh')
@@ -59,3 +60,45 @@ class TestProjectWorkspace(TransactionCase):
         project = self.env['project.project'].create({'name': 'Other company work', 'company_id': other.id})
         with self.assertRaises(AccessError):
             project.with_user(self.manager).get_jakh_project_workspace()
+
+    def _form_spec(self, model, view_id):
+        """The fields the web client asks the server for when it opens this form for this user."""
+        fields_ = model.get_views([(view_id, 'form')])['models'][model._name]['fields']
+        return {name: ({'fields': {'display_name': {}}} if description['type'] == 'many2one' else
+                       {'fields': {}} if description['type'] in ('one2many', 'many2many') else {})
+                for name, description in fields_.items()}
+
+    def test_project_manager_without_sales_rights_opens_new_project_and_template(self):
+        """R44 fix: View as Project Manager, Project register > Configuration > Projects (and Project Templates) > New
+        stopped with "You do not have enough rights to access the field reinvoiced_sale_order_id". The form opens; the
+        field stays out of reach; a salesperson's form still fills it from the sales order item."""
+        company = self.env.company
+        values = {'company_id': company.id, 'company_ids': [Command.set(company.ids)],
+                  'context': {'no_reset_password': True, 'tracking_disable': True}}
+        pm = new_test_user(self.env, login='workspace.pm', groups='jakh_core.group_project_manager', **values)
+        self.assertFalse(pm.has_group('sales_team.group_sale_salesman'))
+        Project = self.env['project.project'].with_user(pm)
+        reinvoiced = Project._fields['reinvoiced_sale_order_id']
+        self.assertFalse(Project.has_field_access(reinvoiced, 'read'))
+        for xmlid in ('project.open_view_project_all_config_group_stage', 'project.open_view_project_template'):
+            with self.subTest(action=xmlid):
+                action = self.env.ref(xmlid)
+                model = Project.with_context(**safe_eval(action.context or '{}', {'uid': pm.id}))
+                spec = self._form_spec(model, dict((kind, view) for view, kind in action.views).get('form') or False)
+                self.assertIn('sale_line_id', spec)
+                self.assertNotIn('reinvoiced_sale_order_id', spec)
+                result = model.onchange({}, [], spec)
+                self.assertNotIn('reinvoiced_sale_order_id', result['value'])
+        with self.assertRaises(AccessError):
+            self.project.with_user(pm).read(['reinvoiced_sale_order_id'])
+
+        seller = new_test_user(self.env, login='workspace.seller',
+                               groups='jakh_core.group_project_manager,sales_team.group_sale_salesman', **values)
+        partner = self.env['res.partner'].create({'name': 'Fictional client for an order item'})
+        product = self.env['product.product'].create({'name': 'Fictional fit-out service', 'type': 'service', 'list_price': 100})
+        order = self.env['sale.order'].create({'partner_id': partner.id, 'user_id': seller.id, 'company_id': company.id,
+                                               'order_line': [Command.create({'product_id': product.id, 'product_uom_qty': 1})]})
+        project = self.env['project.project'].with_user(seller).new({
+            'name': 'Billable fit-out', 'partner_id': partner.id, 'allow_billable': True, 'sale_line_id': order.order_line.id})
+        project._onchange_sale_line_id()
+        self.assertEqual(project.reinvoiced_sale_order_id, order)

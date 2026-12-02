@@ -25,7 +25,7 @@ from odoo.modules.module import get_manifest
 from odoo.addons.jakh_branding.models.demo_access import demo_accounts_on
 
 from ..access import DISABLED_PARAMETER, DRAFTS_DISABLED_PARAMETER, access_state, mcp_url, public_base, refusal
-from ..models.tools import DESIGNER_TOOLS, DRAFT_TOOLS, TOOLS, ToolInputError
+from ..models.tools import DESIGNER_TOOLS, DRAFT_TOOLS, IMPLEMENTATION_TOOLS, TOOLS, ToolInputError
 
 _logger = logging.getLogger(__name__)
 
@@ -193,14 +193,18 @@ class JakhMcp(http.Controller):
         if name == 'ping':
             return _respond({'jsonrpc': '2.0', 'id': message_id, 'result': {}})
         if name == 'tools/list':
+            can_implement = can_draft and bool(env['jakh.mcp.implementation']._assignments(grant))
             return _respond({'jsonrpc': '2.0', 'id': message_id, 'result': {
                 'tools': [tool for tool in TOOLS.values() if (can_draft or tool['name'] not in DRAFT_TOOLS)
-                          and (can_design or tool['name'] not in DESIGNER_TOOLS)]}})
+                          and (can_design or tool['name'] not in DESIGNER_TOOLS)
+                          and (can_implement or tool['name'] not in IMPLEMENTATION_TOOLS)]}})
         if name != 'tools/call':
             return _rpc_error(message_id, -32601, 'Method not found')
-        tool, arguments = params.get('name'), params.get('arguments') or {}
-        if tool not in TOOLS:
+        tool, arguments = params.get('name'), params.get('arguments', {})
+        if not isinstance(tool, str) or tool not in TOOLS:
             return _rpc_error(message_id, -32602, 'Unknown tool')
+        if not isinstance(arguments, dict):
+            return _rpc_error(message_id, -32602, 'arguments must be an object')
         if grant:
             grant._jakh_touch()
         allowed, reason = access_state(env, user)
@@ -213,9 +217,13 @@ class JakhMcp(http.Controller):
             return self._tool_result(message_id, 'This connection can only read. To prepare drafts, the person connects the app '
                                                  'again and leaves "Also let it prepare drafts" ticked (if Settings allows AI drafts).',
                                      error=True)
+        if tool in IMPLEMENTATION_TOOLS and (
+                not can_draft or not env['jakh.mcp.implementation']._assignments(grant)):
+            return self._tool_result(message_id, env._('No active form draft assignment for this AI connection.'),
+                                     error=True)
         try:
             with env.cr.savepoint():
-                result = env['jakh.mcp.tools']._run_tool(tool, arguments)
+                result = env['jakh.mcp.tools']._run_tool(tool, arguments, grant=grant)
         except (ToolInputError, AccessError, UserError, ValidationError) as error:
             text = error.args[0] if error.args else str(error)
             self._record(env, grant, user, tool, arguments, None, error=type(error).__name__)

@@ -1,0 +1,26 @@
+// Report Builder and Automation Builder (R44): typed pickers, totals, rule cards; RTL-safe (logical properties).
+.jd-builder {
+ .jd-picker {position:relative; display:inline-flex; flex-wrap:wrap; align-items:center; gap:6px; min-width:220px; .form-control {min-width:200px; width:auto;} }
+ .jd-picker-options {display:flex; flex-wrap:wrap; gap:6px; margin-block:6px; max-width:100%;}
+ .jd-share {display:grid; grid-template-columns:repeat(auto-fill, minmax(200px, 1fr)); gap:6px 16px; margin-block:8px 16px; input {margin-inline-end:6px;} }
+ .jd-check {display:flex; align-items:center; gap:8px;}
+ .jd-subtotal td {font-style:italic; color:#53736b; border-top:1px solid #dae5e2;}
+ .jd-total th {border-top:2px solid #9db8ae;}
+ .jd-rule h3 .badge {font-size:12px; vertical-align:middle; margin-inline-start:8px;}
+ .jd-dry, .jd-run-log {margin-top:12px; padding:14px; background:#f8fbfa; border:1px solid #e0e9e5; border-radius:6px; overflow-x:auto;}
+ .jd-dry-result h4, .jd-run-log h4 {font-size:16px;}
+ textarea.form-control {min-width:260px; min-height:70px;}
+ label {max-width:100%;}
+}
+// Phones (390 px, both directions): every control fits the screen; nothing scrolls sideways.
+.jakh-designer.jd-builder {
+ max-width:100%; overflow-x:hidden;
+ .form-select, .form-control {max-width:100%;}
+ .jd-share {grid-template-columns:repeat(auto-fill, minmax(160px, 1fr));}
+ @media (max-width: 600px) {
+  .jd-toolbar .form-select, .jd-toolbar .form-control, .jd-picker {min-width:0; width:100%;}
+  .jd-toolbar label, .jd-toolbar > button {width:100%;}
+  .jd-canvas, .jd-publish {padding:14px;}
+ }
+}
+.jd-record-history {border-top:1px solid #dae5e2; padding-top:12px; .jd-record-history-row {padding:6px 0; border-bottom:1px solid #f0f4f2; font-size:13px;} }

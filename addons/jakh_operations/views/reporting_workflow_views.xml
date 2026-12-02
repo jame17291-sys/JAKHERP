@@ -12,8 +12,8 @@
         <button name="action_export_xlsx" type="object" string="Export XLSX"/>
         <button name="action_print_pdf" type="object" string="Print PDF"/>
       </xpath>
-      <xpath expr="//field[@name='cost_performance_index']" position="replace"><field name="cost_performance_display"/></xpath>
-      <xpath expr="//field[@name='schedule_performance_index']" position="replace"><field name="schedule_performance_display"/></xpath>
+      <xpath expr="//field[@name='cost_performance_index']" position="replace"><field name="cost_performance_display" class="o_list_number"/></xpath>
+      <xpath expr="//field[@name='schedule_performance_index']" position="replace"><field name="schedule_performance_display" class="o_list_number"/></xpath>
     </field>
   </record>
   <record id="control_report_workflow_list" model="ir.ui.view">
@@ -21,8 +21,8 @@
     <field name="model">jakh.project.control.report.line</field>
     <field name="inherit_id" ref="control_report_line_list"/>
     <field name="arch" type="xml">
-      <xpath expr="//field[@name='cost_performance_index']" position="replace"><field name="cost_performance_display"/></xpath>
-      <xpath expr="//field[@name='schedule_performance_index']" position="replace"><field name="schedule_performance_display"/></xpath>
+      <xpath expr="//field[@name='cost_performance_index']" position="replace"><field name="cost_performance_display" class="o_list_number"/></xpath>
+      <xpath expr="//field[@name='schedule_performance_index']" position="replace"><field name="schedule_performance_display" class="o_list_number"/></xpath>
     </field>
   </record>
   <record id="control_report_workflow_pivot" model="ir.ui.view">
@@ -107,7 +107,7 @@
           <group><field name="cash_account_ids" widget="many2many_tags" domain="[('company_ids','in',[company_id])]" readonly="state != 'draft'"/><field name="basis" readonly="state != 'draft'"/></group>
           <field name="line_ids" readonly="state != 'draft'"><list editable="bottom"><field name="account_id" domain="[('company_ids','in',[parent.company_id])]"/><field name="category"/><field name="rationale"/></list></field>
           <div class="alert alert-info" role="status">Finance must approve which accounts represent cash and which counterpart accounts represent operating, investing and financing activity. Mixed, noncash and unmapped cash journals remain exceptions for review.</div>
-        </sheet>
+        </sheet><chatter/>
       </form>
     </field>
   </record>

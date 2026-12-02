@@ -87,7 +87,7 @@ class ExcelTransfer(models.TransientModel):
     upload = fields.Binary(string='Filled workbook', attachment=False)
     filename = fields.Char()
     state = fields.Selection([('draft', 'Draft'), ('previewed', 'Previewed'), ('done', 'Imported')],
-                             default='draft', required=True, readonly=True)
+                             default='draft', required=True, readonly=True, string='Status')
     reviewed = fields.Boolean(string='I reviewed the preview')
     can_import = fields.Boolean(readonly=True)
     result = fields.Text(readonly=True)

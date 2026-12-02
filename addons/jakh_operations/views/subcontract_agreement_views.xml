@@ -1,0 +1,17 @@
+<odoo>
+  <!-- Subcontracts › Agreements (R45; walkthrough finding 13, owner 19 November 2026: "Yes, add in R45 (Recommended)").
+       The subcontract agreements are the purchase orders placed with subcontractors through project requisitions:
+       a line raised from a requisition for subcontracted work (a service, or a line that needs service entries),
+       never hire, lease or borrowing. Shown to the groups that see the Subcontracts area and may read purchase orders;
+       no access rule changes. -->
+  <record id="action_subcontract_agreements" model="ir.actions.act_window">
+    <field name="name">Subcontract agreements</field>
+    <field name="res_model">purchase.order</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('order_line', 'any', [('jakh_request_line_id', '!=', False), ('jakh_request_line_id.jakh_acquisition', 'not in', ['hire', 'lease', 'borrow']), '|', ('jakh_requires_ses', '=', True), ('product_id.type', '=', 'service')])]</field>
+    <field name="context">{'create': False}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No subcontract agreements yet</p><p>A subcontract agreement is the purchase order placed with a subcontractor from an approved project requisition. Open one to see its service entries, amendments and finance terms.</p></field>
+  </record>
+  <menuitem id="menu_subcontract_agreements" name="Agreements" parent="menu_area_subcontracts" action="action_subcontract_agreements"
+            sequence="5" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_procurement"/>
+</odoo>

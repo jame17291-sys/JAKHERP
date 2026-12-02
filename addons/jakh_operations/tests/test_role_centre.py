@@ -85,7 +85,7 @@ class TestRoleCentre(TransactionCase):
 
     def test_period_switch_returns_the_same_role_centre_without_the_full_dashboard(self):
         Dashboard = self.env['jakh.dashboard'].with_user(self.controller)
-        for period in ('month', 'quarter', 'year'):
+        for period in ('month', 'quarter', 'year', 'twelve_months'):
             # Frozen clock: some gauges filter on "now minus a period".
             with self.subTest(period=period), freeze_time(fields.Datetime.now()):
                 self.assertEqual(Dashboard.get_role_centre(period=period), self.centre(self.controller, period))
@@ -100,7 +100,7 @@ class TestRoleCentre(TransactionCase):
         self.assertGreaterEqual(len(presets), 20)
         for preset in presets:
             user = self.controller if preset.code == 'cfo' else self.designated(preset)
-            for period in ('month', 'quarter', 'year'):
+            for period in ('month', 'quarter', 'year', 'twelve_months'):
                 with self.subTest(designation=preset.code, period=period):
                     centre = self.centre(user, period)
                     self.assertTrue(centre, 'Every designation has its own dashboard')
@@ -168,6 +168,31 @@ class TestRoleCentre(TransactionCase):
         _today, (start, _end), (previous_start, _previous_end) = Dashboard._jakh_periods('quarter')
         self.assertEqual(start.month % 3, 1)
         self.assertEqual(previous_start, start - relativedelta(months=3))
+
+    def test_twelve_months_compare_with_the_twelve_before_and_month_to_date_stays_the_default(self):
+        """18 November 2026: the last twelve months to today against the twelve months before them; a database
+        that is not a demonstration database still opens on the month to date."""
+        Dashboard = self.env['jakh.dashboard']
+        for today, start, previous_start, previous_end in (
+                ('2026-11-18', '2025-11-19', '2024-11-19', '2025-11-18'),
+                ('2028-02-29', '2027-03-01', '2026-03-01', '2027-02-28')):
+            with self.subTest(today=today), freeze_time(today + ' 12:00:00'):
+                _today, (first, last), (before_first, before_last) = Dashboard._jakh_periods('twelve_months')
+                self.assertEqual(tuple(map(fields.Date.to_string, (first, last, before_first, before_last))),
+                                 (start, today, previous_start, previous_end))
+        self.env['ir.config_parameter'].sudo().set_bool('jakh_branding.demonstration_database', False)
+        self.assertEqual(Dashboard._jakh_default_period(), 'month')
+        for missing in (None, False, 'week'):
+            with self.subTest(period=missing):
+                centre = self.env['jakh.dashboard'].with_user(self.controller).get_data(period=missing)['role_centre']
+                self.assertEqual(centre['period']['key'], 'month')
+        today = fields.Date.context_today(Dashboard)
+        self.invoice(today - relativedelta(months=11), 700)
+        centre = self.centre(self.controller, 'twelve_months')
+        before = self.centre(self.controller, 'month')
+        self.assertEqual(len(self.kpi(centre, 'invoiced')['trend']), 12)
+        self.assertGreaterEqual(self.kpi(centre, 'invoiced')['value'] - self.kpi(before, 'invoiced')['value'], 700,
+                                'an invoice eleven months ago counts in the last twelve months')
 
     def test_cash_projection_places_open_invoices_in_their_due_week(self):
         """Performance review, 15 November 2026: two grouped reads replace 26 weekly sums. Week n

@@ -15,6 +15,9 @@ keys and switches below, so a key set after the golden copy survives, and the AI
 start again each night. An account the golden copy does not have (a lead,
 a new staff member) is created again; its user ID, and so any open session, changes.
 
+After the accounts, the golden copy's open dates are brought up to the day of the reset
+(jakh.demo.calendar, 17 November 2026): the result's 'calendar' says what moved.
+
 Access policies set through Users & Access (designation, project and finance scope) are not
 written here: jakh_core allows that only through its reviewed setup. They come from the golden
 copy, which is therefore taken after every designation's View as user is prepared. Each account
@@ -165,7 +168,10 @@ class DemoReset(models.AbstractModel):
                 parameters.set_str(key, value)
         self.env.invalidate_all()
         self.env.transaction.invalidate_ormcache()   # session tokens and access caches see the new values
-        return {'users': len(state['users']), 'created': len(created), 'updated': len(updated), 'unmatched': unmatched}
+        # The golden copy's open dates are brought up to today (jakh.demo.calendar); never stops the reset.
+        calendar = self.env['jakh.demo.calendar']._after_restore()
+        return {'users': len(state['users']), 'created': len(created), 'updated': len(updated), 'unmatched': unmatched,
+                'calendar': calendar}
 
     @api.model
     def _apply_secrets(self, user, entry, secret_columns, tables):

@@ -1,0 +1,7 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_core.ProblemNumber">
+    <button t-if="this.props.problem" type="button" class="jakh-problem-number oe_kanban_action" t-att-title="this.props.problem.reason" t-att-aria-label="this.label" t-on-click="(ev) => this.open(ev)"><i class="oi" data-icon="warning" aria-hidden="true"/><bdi t-out="this.props.text"/></button>
+    <bdi t-elif="this.props.muted" class="jakh-figure-muted" t-out="this.props.text"/>
+    <bdi t-else="" t-out="this.props.text"/>
+  </t>
+</templates>

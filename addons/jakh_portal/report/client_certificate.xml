@@ -5,6 +5,7 @@
   <record id="report_client_certificate" model="ir.actions.report">
     <field name="name">Client payment certificate</field><field name="model">jakh.payment.certificate</field><field name="report_type">qweb-pdf</field>
     <field name="report_name">jakh_portal.client_certificate_document</field>
+    <field name="print_report_name">(object.name or 'Payment certificate').replace('/', '-').replace('\\', '-')</field>
     <field name="paperformat_id" ref="jakh_operations.paperformat_construction_control"/>
     <field name="group_ids" eval="[(4, ref('jakh_core.group_financial'))]"/>
   </record>

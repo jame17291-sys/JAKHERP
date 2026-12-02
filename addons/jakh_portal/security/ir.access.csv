@@ -86,3 +86,14 @@ native_invoice_line_membership_scope,Invoice line membership,account.move.line,,
 native_purchase_line_membership_scope,Purchase line membership,purchase.order.line,,r,"[('order_id', 'access', 'read')] if user.share else []"
 native_sale_membership_scope,Native sale membership,sale.order,,r,"[('jakh_external_scope', '=', True)]"
 native_sale_line_membership_scope,Sale line membership,sale.order.line,,r,"[('order_id', 'access', 'read')] if user.share else []"
+mar_item_read,Material approval lines read,jakh.mar.item,base.group_user,r,
+mar_item_manager,Material approval lines manager,jakh.mar.item,jakh_core.group_manager,crud,
+mar_item_pm,Material approval lines project manager,jakh.mar.item,jakh_core.group_project_manager,crud,
+mar_item_technical,Material approval lines technical,jakh.mar.item,jakh_core.group_technical,crud,
+mar_item_document_control,Material approval lines document control,jakh.mar.item,jakh_core.group_document_controller,crud,
+mar_item_scope,Material approval lines scope,jakh.mar.item,,crud,"[('submittal_id', 'access', 'read')]"
+inspection_checkpoint_read,Inspection checklist read,jakh.inspection.checkpoint,base.group_user,r,
+inspection_checkpoint_manager,Inspection checklist manager,jakh.inspection.checkpoint,jakh_core.group_manager,crud,
+inspection_checkpoint_quality,Inspection checklist quality,jakh.inspection.checkpoint,jakh_core.group_quality,crud,
+inspection_checkpoint_technical,Inspection checklist technical,jakh.inspection.checkpoint,jakh_core.group_technical,crud,
+inspection_checkpoint_scope,Inspection checklist scope,jakh.inspection.checkpoint,,crud,"[('case_id', 'access', 'read')]"

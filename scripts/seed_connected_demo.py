@@ -24,7 +24,7 @@ import smtplib
 import socket
 from unittest.mock import patch
 
-from seed_construction_demo import CONTEXT, Demo, RecoveryRejected
+from seed_construction_demo import CONTEXT, Demo, RecoveryRejected, quiet_chatter
 
 
 VERSION = 'jakh-connected-demo-v2'
@@ -537,7 +537,7 @@ def run_seed(env, target, *, commit=False, allow_fill_stock_defaults=False):
             def no_early_commit(*args, **kwargs):
                 raise RecoveryRejected('The connected demo must remain in one transaction.')
 
-            with patch.object(type(env.cr), 'commit', no_early_commit):
+            with patch.object(type(env.cr), 'commit', no_early_commit), quiet_chatter(env):
                 manifest = ConnectedDemo(env, target, allow_fill_stock_defaults=allow_fill_stock_defaults).run()
                 if set(env['mail.mail'].search([]).ids) != before_mail:
                     raise RecoveryRejected('The scenario queued mail; the complete transaction was rejected.')

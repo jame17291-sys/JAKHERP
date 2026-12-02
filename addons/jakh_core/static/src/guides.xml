@@ -1,6 +1,6 @@
 <templates xml:space="preserve">
   <t t-name="jakh_core.Guides">
-    <main class="jakh-documentation o_action" tabindex="-1">
+    <main class="jakh-documentation jakh-scroll-root o_action" tabindex="-1">
       <header class="jakh-doc-heading"><span class="jakh-home-icon"><i class="oi" data-icon="menu_book" aria-hidden="true"/></span><div><h1 t-out="this.labels.title"/><p t-out="this.labels.subtitle"/></div></header>
       <div t-if="this.state.indexFailed" class="alert alert-warning" role="alert"><p t-out="this.labels.failed"/><button class="btn btn-primary" t-on-click="this.loadIndex" t-out="this.labels.retry"/></div>
       <t t-if="this.state.index">

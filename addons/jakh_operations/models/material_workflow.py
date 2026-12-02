@@ -69,7 +69,7 @@ class MaterialRequest(models.Model):
     name = fields.Char(required=True, tracking=True)
     project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, ondelete='restrict')
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True, ondelete='restrict')
     # Site-wide preliminaries (cabins, hoarding, temporary services) belong to no BOQ item and no building:
     # on a preliminaries WBS line both are optional (1 November 2026, critique 54 of the plant plan), except
     # the BOQ item of a line that carries one (a client's priced preliminaries item), which is filled in when
@@ -80,22 +80,22 @@ class MaterialRequest(models.Model):
     discipline_id = fields.Many2one('jakh.discipline', check_company=True, ondelete='restrict')
     product_id = fields.Many2one('product.product', required=True, check_company=True, ondelete='restrict')
     uom_id = fields.Many2one(related='product_id.uom_id', readonly=True)
-    quantity = fields.Float(required=True, digits=(16, 6), default=1)
+    quantity = fields.Float(required=True, digits=(16, 6), min_display_digits=2, default=1)
     required_date = fields.Date(required=True, default=fields.Date.context_today)
     source_location_id = fields.Many2one('stock.location', required=True, check_company=True, ondelete='restrict')
     picking_type_id = fields.Many2one('stock.picking.type', string='Issue operation', check_company=True, ondelete='restrict',
         help='Optional dedicated active internal operation for this store. Otherwise the source warehouse internal operation is used.')
     consumption_location_id = fields.Many2one('stock.location', required=True, check_company=True, ondelete='restrict',
         help='Finance-configured project consumption location with a cost valuation account.')
-    issue_quantity = fields.Float(digits=(16, 6), help='Quantity for the next partial issue. Zero uses remaining demand.')
-    available_quantity = fields.Float(compute='_compute_quantities', digits=(16, 6))
-    issued_quantity = fields.Float(compute='_compute_quantities', digits=(16, 6))
-    remaining_quantity = fields.Float(compute='_compute_quantities', digits=(16, 6))
-    shortage_quantity = fields.Float(compute='_compute_quantities', digits=(16, 6))
+    issue_quantity = fields.Float(digits=(16, 6), min_display_digits=2, help='Quantity for the next partial issue. Zero uses remaining demand.')
+    available_quantity = fields.Float(compute='_compute_quantities', digits=(16, 6), min_display_digits=2)
+    issued_quantity = fields.Float(compute='_compute_quantities', digits=(16, 6), min_display_digits=2)
+    remaining_quantity = fields.Float(compute='_compute_quantities', digits=(16, 6), min_display_digits=2)
+    shortage_quantity = fields.Float(compute='_compute_quantities', digits=(16, 6), min_display_digits=2)
     request_id = fields.Many2one('jakh.purchase.request', readonly=True, copy=False, check_company=True)
     picking_ids = fields.One2many('stock.picking', 'jakh_material_request_id', readonly=True)
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'),
-        ('done', 'Fully issued'), ('cancelled', 'Cancelled')], readonly=True, required=True, default='draft', tracking=True)
+        ('done', 'Fully issued'), ('cancelled', 'Cancelled')], readonly=True, required=True, default='draft', tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     reason = fields.Text(required=True)
     _jakh_audit_fields = ('name', 'quantity', 'required_date', 'reason', 'issue_quantity')
@@ -541,13 +541,13 @@ class MaterialReturn(models.Model):
     wbs_id = fields.Many2one(related='material_request_id.wbs_id', readonly=True)
     product_id = fields.Many2one(related='issue_move_id.product_id', readonly=True)
     uom_id = fields.Many2one(related='issue_move_id.uom_id', readonly=True)
-    quantity = fields.Float(required=True, digits=(16, 6), default=1)
+    quantity = fields.Float(required=True, digits=(16, 6), min_display_digits=2, default=1)
     reason = fields.Text(required=True, tracking=True)
     evidence_attachment_ids = fields.Many2many('ir.attachment', 'jakh_material_return_evidence_rel',
         'material_return_id', 'attachment_id', check_company=True, string='Return evidence')
     picking_ids = fields.One2many('stock.picking', 'jakh_material_return_id', readonly=True)
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'),
-                              ('done', 'Returned'), ('rejected', 'Rejected')], default='draft', readonly=True, required=True, tracking=True)
+                              ('done', 'Returned'), ('rejected', 'Rejected')], default='draft', readonly=True, required=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     # Salvage credit (plan M4, decision 9): the share of the issue cost the project is credited with, as assessed and

@@ -7,7 +7,7 @@ import { useBus, useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
 import { WebClient } from "@web/webclient/webclient";
 import { _t } from "@web/core/l10n/translation";
-import { getSectionEntries, hasUniqueBranchAction, iconForMenu } from "@jakh_core/navigation";
+import { accordionExpanded, chooseActionMenu, getSectionEntries, hasUniqueBranchAction, iconForMenu, rememberLastScreen } from "@jakh_core/navigation";
 import { employeeShortcuts } from "@jakh_branding/interior_navigation";
 const COLLAPSED_STORAGE_KEY = "jakh.sidebar.collapsed.v1";
 
@@ -133,6 +133,17 @@ export class JakhSidebar extends Component {
         // never an invisible app root. Retain the selected leaf when a native
         // action legitimately appears under more than one menu.
         const visibleMatches = matches.filter((menu) => this.findPath(menu.id).length > 0);
+        if (!visibleMatches.length && matches.length && !this.onHome && this.menuService.setCurrentMenu) {
+            // R45: a screen reached by link, search, breadcrumb or browser Back shows its own area, not the one
+            // the person was in before (the owner found Invoices listed under Productivity).
+            const visibleApps = new Set(this.menuService.getApps().map((app) => app.id));
+            const target = chooseActionMenu(matches, visibleApps,
+                (menu) => !this.menuService.getMenuAsTree(menu.id).childrenTree?.length);
+            if (target && target.appID !== this.menuService.getCurrentApp()?.id) {
+                this.menuService.setCurrentMenu(target); // MENUS:APP-CHANGED syncs the sidebar again
+                return;
+            }
+        }
         const active = visibleMatches.find((menu) => menu.xmlid === "jakh_core.menu_dashboard") ||
             visibleMatches.find((menu) => menu.id === this.state.activeMenuId) ||
             visibleMatches.find((menu) => !this.menuService.getMenuAsTree(menu.id).childrenTree.length) ||
@@ -141,12 +152,18 @@ export class JakhSidebar extends Component {
             this.state.activeMenuId = null;
             return;
         }
+        if (!this.onHome && !this.currentApp && active.appID && this.menuService.setCurrentMenu) {
+            // A page loaded straight from its address: show its area (MENUS:APP-CHANGED syncs again).
+            this.menuService.setCurrentMenu(active);
+            return;
+        }
         if (this.state.activeMenuId !== active.id) {
             this.state.activeMenuId = active.id;
-            for (const ancestor of this.findPath(active.id).slice(0, -1)) {
-                this.state.expanded[ancestor] = true;
-            }
+            // R45 accordion: arriving on a screen opens its group only; groups opened elsewhere close.
+            this.state.expanded = accordionExpanded([], this.findPath(active.id));
         }
+        // Each area remembers its last screen (written only when it changes).
+        rememberLastScreen(browser.localStorage, this.currentApp?.xmlid, active.xmlid);
     }
 
     isActive(menu) {
@@ -173,7 +190,64 @@ export class JakhSidebar extends Component {
         if (this.state.collapsed && !this.state.isMobile) {
             this.setCollapsed(false);
         }
-        this.state.expanded[menu.id] = !this.state.expanded[menu.id];
+        if (this.state.expanded[menu.id]) {
+            this.state.expanded[menu.id] = false;
+        } else {
+            // Accordion: the group opened, its parents and the current screen's group stay open; the rest close.
+            this.state.expanded = accordionExpanded(this.findPath(menu.id), this.findPath(this.state.activeMenuId));
+        }
+    }
+
+    /** The area's own page (its overview of sections), from the area name at the top of the sidebar. */
+    get onAreaPage() {
+        this.state.revision;
+        const action = this.actionService.currentController?.action;
+        return action?.tag === "jakh_area" && action?.params?.menu_xmlid === this.currentApp?.xmlid;
+    }
+
+    async openArea() {
+        const area = this.currentApp;
+        if (!area?.actionID || this.state.navigating) {
+            return;
+        }
+        await this.selectMenu(area);
+    }
+
+    /** Keyboard: Up/Down move between entries, Home/End jump, Right opens a group and Left closes it (mirrored in
+     * Arabic); Enter and Space press the entry as any button. */
+    onNavKeydown(event) {
+        const keys = ["ArrowDown", "ArrowUp", "Home", "End", "ArrowLeft", "ArrowRight"];
+        if (!keys.includes(event.key) || event.altKey || event.ctrlKey || event.metaKey) {
+            return;
+        }
+        const items = [...this.root().querySelectorAll(".jakh_sidebar_navigation button:not([disabled])")]
+            .filter((element) => element.getClientRects().length);
+        const index = items.indexOf(document.activeElement);
+        if (index < 0) {
+            return;
+        }
+        const current = items[index];
+        const rtl = document.documentElement.dir === "rtl" || document.body.classList.contains("o_rtl");
+        const open = event.key === (rtl ? "ArrowLeft" : "ArrowRight");
+        const close = event.key === (rtl ? "ArrowRight" : "ArrowLeft");
+        let next = null;
+        if (event.key === "ArrowDown") next = items[index + 1];
+        else if (event.key === "ArrowUp") next = items[index - 1];
+        else if (event.key === "Home") next = items[0];
+        else if (event.key === "End") next = items.at(-1);
+        else if (open || close) {
+            const expanded = current.getAttribute("aria-expanded");
+            const id = Number(current.closest("li")?.dataset.menuId);
+            if (open && expanded === "false" && id) {
+                this.toggleBranch({ id });
+            } else if (close && expanded === "true" && id) {
+                this.state.expanded[id] = false;
+            } else if (close) {
+                next = current.closest(".jakh_sidebar_children")?.closest("li")?.querySelector(":scope > button");
+            }
+        }
+        event.preventDefault();
+        next?.focus();
     }
 
     async selectMenu(menu) {

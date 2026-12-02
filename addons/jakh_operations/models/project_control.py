@@ -44,7 +44,7 @@ class ProjectControlEntry(models.Model):
     company_id = fields.Many2one('res.company', required=True, readonly=True, index=True)
     currency_id = fields.Many2one(related='company_id.currency_id', readonly=True)
     project_id = fields.Many2one('project.project', required=True, readonly=True, check_company=True, index=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, readonly=True, check_company=True, index=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, readonly=True, check_company=True, index=True)
     cost_code_id = fields.Many2one(related='wbs_id.cost_code_id', readonly=True, store=True)
     partner_id = fields.Many2one('res.partner', readonly=True, check_company=True)
     contract_id = fields.Many2one('jakh.project.contract', readonly=True, check_company=True)
@@ -56,7 +56,7 @@ class ProjectControlEntry(models.Model):
                                    help='Where the cost comes from: internal plant hire, hired in, issued from stock, purchased and so on. '
                                         'Recorded from 31 October 2026; earlier facts are left empty, and reports read their source document.')
     amount = fields.Monetary(required=True, readonly=True, groups='jakh_core.group_financial', help='Signed company-currency amount. Reversals are separate entries.')
-    quantity = fields.Float(readonly=True, digits=(16, 6))
+    quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2)
     date = fields.Date(required=True, readonly=True, index=True)
     source_model = fields.Char(required=True, readonly=True, index=True)
     source_id = fields.Integer(required=True, readonly=True, index=True)
@@ -400,14 +400,14 @@ class ProjectBudgetRevision(models.Model):
     _order = 'date desc, id desc'
 
     name = fields.Char(required=True, default=lambda self: self.env._('New budget revision'), tracking=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True)
     project_id = fields.Many2one(related='wbs_id.project_id', store=True)
     company_id = fields.Many2one(related='wbs_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     date = fields.Date(required=True, default=fields.Date.context_today)
     proposed_budget = fields.Monetary(required=True, groups=FINANCIAL)
     reason = fields.Text(required=True)
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     approved_delta = fields.Monetary(readonly=True, groups=FINANCIAL)
@@ -497,14 +497,14 @@ class ProjectForecast(models.Model):
     _order = 'as_of_date desc, id desc'
 
     name = fields.Char(required=True, default=lambda self: self.env._('New cost forecast'), tracking=True)
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True)
     project_id = fields.Many2one(related='wbs_id.project_id', store=True)
     company_id = fields.Many2one(related='wbs_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     as_of_date = fields.Date(required=True, default=fields.Date.context_today)
     forecast_final_cost = fields.Monetary(required=True, groups=FINANCIAL)
     basis = fields.Text(required=True, help='State the committed, actual, progress and risk basis used for this forecast.')
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     # Forecasts are revisions: adding them up counts a WBS line once per revision. Analyses read
@@ -618,16 +618,16 @@ class ProjectVariation(models.Model):
     project_id = fields.Many2one('project.project', required=True)
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True)
     contract_id = fields.Many2one('jakh.project.contract', check_company=True)
     partner_id = fields.Many2one('res.partner', check_company=True)
     date = fields.Date(required=True, default=fields.Date.context_today)
     description = fields.Text(required=True)
-    quantity = fields.Float(required=True, default=1, digits=(16, 6))
+    quantity = fields.Float(required=True, default=1, digits=(16, 6), min_display_digits=2)
     uom_id = fields.Many2one('uom.uom', required=True)
-    unit_price = fields.Float(required=True, digits=(16, 6), groups=FINANCIAL)
+    unit_price = fields.Float(required=True, digits=(16, 6), min_display_digits=2, groups=FINANCIAL)
     amount = fields.Monetary(compute='_compute_amount', store=True, readonly=True, groups=FINANCIAL)
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('priced', 'Priced'), ('approved', 'Approved'), ('certified', 'Fully certified'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('priced', 'Priced'), ('approved', 'Approved'), ('certified', 'Fully certified'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     priced_by = fields.Many2one('res.users', readonly=True)
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
@@ -751,7 +751,7 @@ class CertificateVariationLine(models.Model):
     certificate_id = fields.Many2one('jakh.payment.certificate', required=True, ondelete='cascade', check_company=True)
     company_id = fields.Many2one(related='certificate_id.company_id', store=True)
     variation_id = fields.Many2one('jakh.project.variation', required=True, check_company=True)
-    cumulative_quantity = fields.Float(required=True, digits=(16, 6))
+    cumulative_quantity = fields.Float(required=True, digits=(16, 6), min_display_digits=2)
     _one_variation = models.Constraint('UNIQUE(certificate_id,variation_id)', 'Measure each variation once per certificate.')
     _nonnegative = models.Constraint('CHECK(cumulative_quantity >= 0)', 'Variation measurements cannot be negative.')
 
@@ -804,7 +804,8 @@ class ProjectControlReport(models.TransientModel):
     @api.depends('project_id')
     def _compute_name(self):
         for row in self:
-            row.name = self.env._('Project cost & forecast · %s') % (row.project_id.name or '')
+            row.name = (self.env._('Project cost & forecast · %s') % row.project_id.name if row.project_id
+                        else self.env._('Project cost & forecast'))
 
     @api.model_create_multi
     def create(self, values_list):
@@ -869,7 +870,7 @@ class ProjectControlReport(models.TransientModel):
             })
         self.line_ids._clear_report()
         self.env['jakh.project.control.report.line']._create_report(values)
-        note = self.env._('Company-currency project control as of the selected date. Budget revisions, commitments, approved variations and forecasts are controlled operational facts; actual costs and billing are created only from posted native accounting documents or accepted verified labour/plant feeds. Received cost exposure, including approved subcontract service entries, is shown separately and is not added to actual cost. CPI equals earned value divided by actual cost; SPI equals earned value divided by planned value. Forecast final cost is the latest approved forecast, or the revised budget where no forecast is approved.')
+        note = self.env._('Company-currency project control as of the selected date. Budget revisions, commitments, approved variations and forecasts are controlled operational facts; actual costs and billing are created only from posted accounting documents or accepted verified labour/plant feeds. Received cost exposure, including approved subcontract service entries, is shown separately and is not added to actual cost. CPI equals earned value divided by actual cost; SPI equals earned value divided by planned value. Forecast final cost is the latest approved forecast, or the revised budget where no forecast is approved.')
         super().write({'scope_note': note})
         self.env['jakh.audit.event']._append(self.company_id, 'project_control.report_generated', self, {'project': self.project_id.id, 'rows': len(values), 'as_of': str(self.as_of_date)})
         return form_action(self)

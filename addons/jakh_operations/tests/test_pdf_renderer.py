@@ -1,9 +1,11 @@
 import io
 from types import SimpleNamespace
 from unittest.mock import patch
+from urllib.parse import urlencode
 
 from odoo.exceptions import AccessError
-from odoo.tests import TransactionCase, tagged
+from odoo.http.stream import content_disposition
+from odoo.tests import HttpCase, tagged
 from odoo.tests.common import new_test_user
 from odoo.tools.pdf import PdfReader
 
@@ -12,7 +14,7 @@ from ..models.pdf_renderer import (ENGINE, _chromium_binary, _offline_documents,
 
 
 @tagged('post_install', '-at_install', 'jakh')
-class TestJakhOfflinePdf(TransactionCase):
+class TestJakhOfflinePdf(HttpCase):
     def _paper(self):
         return _paper_spec(SimpleNamespace(format='A4', orientation='Landscape', page_width=0, page_height=0,
             margin_top=32, margin_bottom=20, margin_left=8, margin_right=8))
@@ -144,5 +146,12 @@ class TestJakhOfflinePdf(TransactionCase):
         data, output_format = printer._render_qweb_pdf('jakh_operations.report_construction_control', report.ids)
         self.assertEqual(output_format, 'pdf'); self.assertTrue(data.startswith(b'%PDF-'))
         self.assertIn('Synthetic PDF project', PdfReader(io.BytesIO(data), strict=False).pages[0].extract_text())
+        self.authenticate(manager.login, manager.login)
+        query = urlencode({'context': '{"force_report_rendering": true}'})
+        pdf = self.url_open(f'/report/pdf/jakh_operations.construction_control_document/{report.id}?{query}')
+        self.assertEqual(pdf.status_code, 200)
+        self.assertTrue(pdf.content.startswith(b'%PDF-'))
+        self.assertEqual(pdf.headers['Content-Disposition'],
+                         content_disposition(f'JAKH-BOQ-building-cost-{project.id}-{report.as_of_date}.pdf'))
         with self.assertRaises(AccessError):
             printer.with_user(technical)._render_qweb_pdf('jakh_operations.report_construction_control', report.ids)

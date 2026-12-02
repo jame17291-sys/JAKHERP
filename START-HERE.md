@@ -17,6 +17,18 @@ any ERP change from those branches, or first bring them into `main`. Record: `de
 links now exist in the initial HTML in both languages; content/pricing unchanged. R15 retained
 for rollback. [R16 record](handover/website-seo-2026-11-18/README.md). **Do not rerun R16.**
 
+**26 November 2026.** The [new-computer continuity guide](handover/continuity-2026-11-26/README.md) records the current live demo, backup handoff, and repeatable Chrome checks.
+
+**23 November — company WPS candidate, production pending.**
+Application source `1224e16f`, resources `20.0.1.35.0`; local branch
+`work/r47-wps-company-20261123`. Both synthetic encrypted-code installations
+passed the WPS checks; this is not provider approval or live deployment.
+Read [company WPS setup and limits](docs/R47-WPS.md) and
+[the sanitized verification receipt](docs/R47-WPS-VERIFICATION.json).
+Other providers need their own reviewed adapter. Keep all production WPS pending
+until that company’s provider accepts its test file.
+
+
 Current handover: **14 November 2026**. Canonical private repository:
 [**jame17291-sys/JAKHERP**](https://github.com/jame17291-sys/JAKHERP).
 The old `JameelKhab/JAKH` repository is a historical fallback. The public `jakh.net`
@@ -28,6 +40,15 @@ The owner confirmed successful rollout and a running R31 container; all sixteen
 previously empty report entries passed targeted live browser rechecks. Do not rerun
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
+
+**R44 prepared, NOT deployed (18 November 2026):** every View-as position shows its data on its dashboard, on the live R43 —
+owner steps in [the R44 handover](handover/view-as-dashboards-r44-2026-11-18/README.md) (release commit
+`9c4813c0c93a5bfebc0662dd0597fd3fa81dafd5`, branch `work/r44-view-as-dashboards-2026-11-18`). R43 (live since 17 November, about
+13:40 UTC) stays live until it runs.
+
+**R43 prepared, NOT deployed (17 November 2026):** the demo walkthrough fixes on the live R42 — owner steps in
+[the R43 handover](handover/walkthrough-fixes-r43-2026-11-17/README.md) (release commit `213a3960bb338705d7cac0815c340190ee105593`, branch
+`work/r43-demo-fixes-2026-11-17`). R42 (live since 17 November, 08:20 UTC) stays live until it runs.
 
 **OPS user packs live (15 November 2026, 15:09 UTC):** owner-run OPS update from `d870054` passed all
 five stages (`jakh-crm:5796928e1428`, schema 12, same records, fresh backup restore-tested; previous

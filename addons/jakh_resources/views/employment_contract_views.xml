@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Employment contracts (R45): the contract form (templates and employee contract versions) with the UAE terms,
+         the salary structure and printing in English or Arabic. -->
+    <record id="hr_contract_form_jakh_terms" model="ir.ui.view">
+        <field name="name">hr.version.contract.form.jakh.terms</field>
+        <field name="model">hr.version</field>
+        <field name="inherit_id" ref="hr.hr_contract_template_form_view"/>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <sheet position="before">
+                <header>
+                    <button name="action_jakh_print_contract_en" type="object" string="Print in English" class="btn-primary"
+                            groups="hr.group_hr_manager"/>
+                    <button name="action_jakh_print_contract_ar" type="object" string="Print in Arabic" groups="hr.group_hr_manager"/>
+                </header>
+            </sheet>
+            <xpath expr="//label[@for='wage']" position="attributes">
+                <attribute name="string">Basic wage</attribute>
+            </xpath>
+            <xpath expr="//div[@name='wage']" position="after">
+                <field name="jakh_housing_allowance"/>
+                <field name="jakh_transport_allowance"/>
+                <field name="jakh_other_allowance"/>
+                <field name="jakh_total_wage" class="fw-bold"/>
+            </xpath>
+            <xpath expr="//notebook/page[@name='information']" position="before">
+                <page name="jakh_terms" string="Contract terms" groups="hr.group_hr_user">
+                    <field name="jakh_contract_country" invisible="1"/>
+                    <group>
+                        <group name="jakh_work" string="Work">
+                            <field name="jakh_work_pattern" invisible="jakh_contract_country == 'SA'"/>
+                            <field name="jakh_staff_category"/>
+                            <field name="work_location_id"/>
+                            <field name="jakh_site_project_id" invisible="jakh_staff_category != 'site'"/>
+                            <field name="resource_calendar_id"/>
+                            <field name="jakh_weekly_hours" invisible="not resource_calendar_id"/>
+                            <field name="jakh_rest_days" invisible="not resource_calendar_id"/>
+                            <field name="jakh_schedule_warning" invisible="jakh_contract_country == 'SA' or not jakh_schedule_warning" class="text-danger"/>
+                        </group>
+                        <group name="jakh_term" string="Term">
+                            <field name="contract_date_start" invisible="not employee_id"/>
+                            <field name="contract_date_end" invisible="not employee_id"/>
+                            <field name="jakh_renewal"/>
+                            <field name="jakh_probation_months" invisible="jakh_contract_country == 'SA'"/>
+                            <field name="jakh_probation_end" invisible="jakh_contract_country == 'SA' or not employee_id or not jakh_probation_end"/>
+                            <field name="trial_date_end" invisible="not employee_id"/>
+                            <field name="jakh_notice_days"/>
+                        </group>
+                        <group name="jakh_leave" string="Leave and end of service">
+                            <field name="jakh_annual_leave_days"/>
+                            <field name="jakh_leave_plan_id" domain="[('work_entry_type_id.country_id.code', 'in', [False, jakh_contract_country])]"/>
+                            <field name="jakh_end_of_service" invisible="jakh_contract_country == 'SA'"/>
+                        </group>
+                        <group name="jakh_visa" string="Visa and work permit">
+                            <field name="jakh_visa_sponsor" invisible="jakh_contract_country == 'SA'"/>
+                            <field name="jakh_visa_no" invisible="not employee_id"/>
+                            <field name="jakh_visa_expire" invisible="not employee_id"/>
+                            <field name="jakh_permit_no" invisible="not employee_id"/>
+                            <field name="jakh_permit_expire" invisible="not employee_id"/>
+                        </group>
+                    </group>
+                    <group string="Qiwa contract documentation" invisible="jakh_contract_country != 'SA' or not employee_id">
+                        <field name="jakh_qiwa_reference"/>
+                        <field name="jakh_qiwa_documented_on"/>
+                    </group>
+                    <p class="text-muted" invisible="jakh_contract_country == 'SA'">
+                        The terms a UAE employment contract states (Federal Decree-Law No. 33 of 2021 and Cabinet Resolution
+                        No. 1 of 2022): the work pattern, place of work, working hours and rest days, probation of at most six
+                        months, the term, a notice period of 30 to 90 days, annual leave, the end-of-service basis and the pay.
+                        A template passes these terms and the pay on to the contract it is applied to.
+                    </p>
+                    <p class="text-muted" invisible="jakh_contract_country != 'SA'">Use the documented Qiwa contract to confirm the terms. Review the leave entitlement after five consecutive years of service.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="hr_contract_list_jakh_terms" model="ir.ui.view">
+        <field name="name">hr.version.contract.list.jakh.terms</field>
+        <field name="model">hr.version</field>
+        <field name="inherit_id" ref="hr.hr_contract_template_list_view"/>
+        <field name="arch" type="xml">
+            <field name="department_id" position="after">
+                <field name="jakh_work_pattern" optional="show"/>
+                <field name="jakh_staff_category" optional="show"/>
+                <field name="jakh_notice_days" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- The employee's current contract, one click from the employee. -->
+    <record id="view_employee_form_jakh_contract" model="ir.ui.view">
+        <field name="name">hr.employee.form.jakh.contract</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="priority">91</field>
+        <field name="arch" type="xml">
+            <button name="action_open_versions" position="before">
+                <button name="action_jakh_open_contract" type="object" class="oe_stat_button" icon="article"
+                        groups="hr.group_hr_user" invisible="not id">
+                    <div class="o_stat_info"><span class="o_stat_text">Contract</span></div>
+                </button>
+            </button>
+        </field>
+    </record>
+</odoo>
