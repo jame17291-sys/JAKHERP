@@ -5,6 +5,35 @@ from odoo.tests.common import new_test_user
 
 @tagged('post_install', '-at_install', 'jakh')
 class TestConstructionSetup(TransactionCase):
+    def test_new_project_and_cost_centre_follow_current_company(self):
+        if 'allow_timesheets' not in self.env['project.project']._fields:
+            self.skipTest('Native timesheets are required for automatic cost centre creation')
+        first = self.env.company
+        second = self.env['res.company'].create({'name': 'Synthetic project company'})
+        companies = first | second
+        admin = new_test_user(self.env, login='construction.scope.admin', groups='jakh_core.group_platform_owner',
+                              company_id=first.id, company_ids=[(6, 0, companies.ids)])
+        for company in companies:
+            with self.subTest(company=company.name):
+                ordered = company | (companies - company)
+                Project = self.env['project.project'].with_user(admin).with_context(allowed_company_ids=ordered.ids)
+                project = Project.create({'name': 'Synthetic new project', 'allow_timesheets': True})
+                self.assertEqual(project.company_id, company)
+                self.assertEqual(project.account_id.company_id, company)
+                project.name = 'Synthetic edited project'
+                account = project.account_id
+                project.unlink()
+                self.assertFalse(project.exists())
+                self.assertFalse(account.exists())
+        Project = self.env['project.project'].with_user(admin).with_context(allowed_company_ids=companies.ids)
+        project = Project.with_context(default_company_id=second.id).create({
+            'name': 'Synthetic explicit default', 'allow_timesheets': True})
+        self.assertEqual(project.company_id, second)
+        self.assertEqual(project.account_id.company_id, second)
+        shared = Project.create({'name': 'Synthetic shared project', 'allow_timesheets': True, 'company_id': False})
+        self.assertFalse(shared.company_id)
+        self.assertFalse(shared.account_id.company_id)
+
     def test_wbs_state_defaults_cannot_bypass_release_action(self):
         manager = new_test_user(self.env, login='construction.state.manager', groups='jakh_core.group_manager')
         project = self.env['project.project'].with_user(manager).create({

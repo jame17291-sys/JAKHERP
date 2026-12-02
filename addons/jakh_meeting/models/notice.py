@@ -27,7 +27,7 @@ class RecordingNotice(models.Model):
     text_ar = fields.Text(string='Notice in Arabic', required=True)
     version = fields.Integer(default=1, readonly=True, copy=False)
     state = fields.Selection([('review', 'Waiting for approval'), ('approved', 'Approved')],
-                             default='review', required=True, readonly=True, copy=False)
+                             default='review', required=True, readonly=True, copy=False, string='Status')
     edited_by_id = fields.Many2one('res.users', string='Last edited by', readonly=True, copy=False, ondelete='restrict')
     edited_on = fields.Datetime(string='Last edited on', readonly=True, copy=False)
     approved_version_id = fields.Many2one('jakh.meeting.recording.notice.version', string='Approved version',

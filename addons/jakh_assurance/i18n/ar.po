@@ -267,6 +267,8 @@ msgstr "إجراء تصحيحي"
 
 #. module: jakh_assurance
 #: model:ir.model.fields.selection,name:jakh_assurance.selection__jakh_document__kind__correspondence
+#: model:ir.actions.act_window,name:jakh_assurance.action_correspondence
+#: model:ir.ui.menu,name:jakh_assurance.menu_correspondence
 msgid "Correspondence"
 msgstr "المراسلات"
 
@@ -330,11 +332,6 @@ msgid "Document"
 msgstr "المستند"
 
 #. module: jakh_assurance
-#: model:ir.ui.menu,name:jakh_assurance.menu_documents
-msgid "Document Control & Specifications"
-msgstr "ضبط المستندات والمواصفات"
-
-#. module: jakh_assurance
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_pivot
 msgid "Document Turnaround"
 msgstr "مدة إنجاز المستندات"
@@ -348,7 +345,7 @@ msgstr "يجب أن يكون رمز المستند فريداً داخل الم�
 #. odoo-python
 #: code:addons/jakh_assurance/models/documents.py:0
 msgid "Document, legal entity and WBS must belong to the same project."
-msgstr "يجب أن يتبع المستند والكيان القانوني وهيكل تقسيم العمل المشروع نفسه."
+msgstr "يجب أن يتبع المستند والكيان القانوني وهيكل تجزئة العمل المشروع نفسه."
 
 #. module: jakh_assurance
 #. odoo-python
@@ -700,8 +697,6 @@ msgstr "مرجع جهة أو كود معتمد للمشروع؛ وليس شها�
 
 #. module: jakh_assurance
 #: model:ir.actions.act_window,name:jakh_assurance.action_cases
-#: model:ir.ui.menu,name:jakh_assurance.menu_cases
-#: model:jakh.report.catalogue,name:jakh_assurance.report_h03
 msgid "Quality & HSE Actions"
 msgstr "إجراءات الجودة والصحة والسلامة والبيئة"
 
@@ -838,13 +833,9 @@ msgid "Standard Edition"
 msgstr "إصدار المعيار"
 
 #. module: jakh_assurance
+#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_case_search
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__state
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document_revision__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_assurance
-#: model_terms:ir.ui.view,arch_db:jakh_assurance.view_case_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -987,13 +978,7 @@ msgstr "تحقق وإغلاق"
 #. odoo-python
 #: code:addons/jakh_assurance/models/assurance.py:0
 msgid "WBS must belong to the selected project."
-msgstr "يجب أن يتبع هيكل تقسيم العمل المشروع المحدد."
-
-#. module: jakh_assurance
-#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__wbs_id
-#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document__wbs_id
-msgid "Wbs"
-msgstr "هيكل تقسيم العمل"
+msgstr "يجب أن يتبع هيكل تجزئة العمل المشروع المحدد."
 
 #. module: jakh_assurance
 #. odoo-python
@@ -1225,8 +1210,12 @@ msgstr "لا توجد إجراءات جودة أو سلامة بعد"
 
 #. module: jakh_assurance
 #: model_terms:ir.actions.act_window,help:jakh_assurance.action_cases
-msgid "Record a non-conformance, observation or safety action, assign it and track it to closure with evidence."
-msgstr "سجّل حالة عدم مطابقة أو ملاحظة أو إجراء سلامة، وأسنده وتابعه حتى الإغلاق بالأدلة."
+msgid ""
+"Record a non-conformance, observation or safety action, assign it and track "
+"it to closure with evidence."
+msgstr ""
+"سجّل حالة عدم مطابقة أو ملاحظة أو إجراء سلامة، وأسنده وتابعه حتى الإغلاق "
+"بالأدلة."
 
 #. module: jakh_assurance
 #: model_terms:ir.actions.act_window,help:jakh_assurance.action_documents
@@ -1235,13 +1224,21 @@ msgstr "لا توجد مستندات مضبوطة بعد"
 
 #. module: jakh_assurance
 #: model_terms:ir.actions.act_window,help:jakh_assurance.action_documents
-msgid "Register drawings, specifications and method statements, and keep their revisions and approvals in one place."
-msgstr "سجّل المخططات والمواصفات وبيانات الطرق، واحتفظ بمراجعاتها واعتماداتها في مكان واحد."
+msgid ""
+"Register drawings, specifications and method statements, and keep their "
+"revisions and approvals in one place."
+msgstr ""
+"سجّل المخططات والمواصفات وبيانات الطرق، واحتفظ بمراجعاتها واعتماداتها في "
+"مكان واحد."
 
 #. module: jakh_assurance
 #: model_terms:ir.actions.act_window,help:jakh_assurance.action_case_analysis
-msgid "Actions, observations and snags by type, status and project, including closed ones."
-msgstr "الإجراءات والملاحظات وعيوب التشطيب حسب النوع والحالة والمشروع، بما فيها المغلقة."
+msgid ""
+"Actions, observations and snags by type, status and project, including "
+"closed ones."
+msgstr ""
+"الإجراءات والملاحظات وعيوب التشطيب حسب النوع والحالة والمشروع، بما فيها "
+"المغلقة."
 
 #. module: jakh_assurance
 #: model:ir.ui.menu,name:jakh_assurance.menu_site_analysis
@@ -1305,9 +1302,198 @@ msgstr "إحصاءات الصحة والسلامة والبيئة"
 #. module: jakh_assurance
 #: model:jakh.report.catalogue,purpose:jakh_assurance.report_h06
 msgid "Man-hours, lost-time injuries and incident rates on a stated base."
-msgstr "ساعات العمل وإصابات العمل المضيعة للوقت ومعدلات الحوادث على أساس معلن."
+msgstr ""
+"ساعات العمل وإصابات العمل المضيعة للوقت ومعدلات الحوادث على أساس معلن."
 
 #. module: jakh_assurance
 #: model:jakh.report.catalogue,audience:jakh_assurance.report_h06
 msgid "Quality & HSE, Director"
 msgstr "الجودة والصحة والسلامة، مدير الإنشاءات"
+
+#. module: jakh_assurance
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__wbs_id
+#: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document__wbs_id
+msgid "WBS"
+msgstr "هيكل تجزئة العمل"
+
+#. module: jakh_assurance
+#: model:ir.ui.menu,name:jakh_assurance.menu_documents
+msgid "Document Control"
+msgstr "ضبط المستندات"
+
+#. module: jakh_assurance
+#: model:ir.ui.menu,name:jakh_assurance.menu_cases
+#: model:jakh.report.catalogue,name:jakh_assurance.report_h03
+msgid "All quality & HSE actions"
+msgstr "جميع إجراءات الجودة والصحة والسلامة والبيئة"
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_general_inspections
+#: model:ir.ui.menu,name:jakh_assurance.menu_general_inspections
+msgid "All inspections"
+msgstr "جميع الفحوصات"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_general_inspections
+msgid ""
+"Record and follow all inspections, assign responsibility and retain the "
+"existing verification history."
+msgstr "سجّل وتابع جميع الفحوصات، وحدّد المسؤولية واحتفظ بسجل التحقق القائم."
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_ncrs
+#: model:ir.ui.menu,name:jakh_assurance.menu_ncrs
+msgid "Non-Conformance Reports (NCR)"
+msgstr "تقارير عدم المطابقة (NCR)"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_ncrs
+msgid ""
+"Record and follow non-conformance reports (ncr), assign responsibility and "
+"retain the existing verification history."
+msgstr ""
+"سجّل وتابع تقارير عدم المطابقة (NCR)، وحدّد المسؤولية واحتفظ بسجل التحقق "
+"القائم."
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_corrective_actions
+#: model:ir.ui.menu,name:jakh_assurance.menu_corrective_actions
+msgid "Corrective actions"
+msgstr "الإجراءات التصحيحية"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_corrective_actions
+msgid ""
+"Record and follow corrective actions, assign responsibility and retain the "
+"existing verification history."
+msgstr ""
+"سجّل وتابع الإجراءات التصحيحية، وحدّد المسؤولية واحتفظ بسجل التحقق القائم."
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_permits
+#: model:ir.ui.menu,name:jakh_assurance.menu_permits
+msgid "Permits to Work (PTW)"
+msgstr "تصاريح العمل (PTW)"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_permits
+msgid ""
+"Record and follow permits to work (ptw), assign responsibility and retain "
+"the existing verification history."
+msgstr ""
+"سجّل وتابع تصاريح العمل (PTW)، وحدّد المسؤولية واحتفظ بسجل التحقق القائم."
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_incidents
+#: model:ir.ui.menu,name:jakh_assurance.menu_incidents
+msgid "HSE incidents"
+msgstr "حوادث الصحة والسلامة والبيئة"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_incidents
+msgid ""
+"Record and follow hse incidents, assign responsibility and retain the "
+"existing verification history."
+msgstr ""
+"سجّل وتابع حوادث الصحة والسلامة والبيئة، وحدّد المسؤولية واحتفظ بسجل التحقق "
+"القائم."
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_risk_assessments
+#: model:ir.ui.menu,name:jakh_assurance.menu_risk_assessments
+msgid "Risk assessments"
+msgstr "تقييمات المخاطر"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_risk_assessments
+msgid ""
+"Record and follow risk assessments, assign responsibility and retain the "
+"existing verification history."
+msgstr ""
+"سجّل وتابع تقييمات المخاطر، وحدّد المسؤولية واحتفظ بسجل التحقق القائم."
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_drawings
+#: model:ir.ui.menu,name:jakh_assurance.menu_drawings
+msgid "Drawings"
+msgstr "المخططات"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_drawings
+msgid ""
+"Register drawings and manage their controlled revisions, files and review "
+"history."
+msgstr "سجّل المخططات وأدر مراجعاتها المضبوطة وملفاتها وسجل المراجعة."
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_specifications
+#: model:ir.ui.menu,name:jakh_assurance.menu_specifications
+msgid "Specifications"
+msgstr "المواصفات"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_specifications
+msgid ""
+"Register specifications and manage their controlled revisions, files and "
+"review history."
+msgstr "سجّل المواصفات وأدر مراجعاتها المضبوطة وملفاتها وسجل المراجعة."
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_material_documents
+#: model:ir.ui.menu,name:jakh_assurance.menu_material_documents
+msgid "Material submittal documents"
+msgstr "مستندات تقديم المواد"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_material_documents
+msgid ""
+"Register material submittal documents and manage their controlled revisions,"
+" files and review history."
+msgstr ""
+"سجّل مستندات تقديم المواد وأدر مراجعاتها المضبوطة وملفاتها وسجل المراجعة."
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_method_documents
+#: model:ir.ui.menu,name:jakh_assurance.menu_method_documents
+msgid "Method statements"
+msgstr "منهجيات تنفيذ الأعمال"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_method_documents
+msgid ""
+"Register method statements and manage their controlled revisions, files and "
+"review history."
+msgstr ""
+"سجّل منهجيات تنفيذ الأعمال وأدر مراجعاتها المضبوطة وملفاتها وسجل المراجعة."
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_itp_documents
+#: model:ir.ui.menu,name:jakh_assurance.menu_itp_documents
+msgid "Inspection & Test Plans (ITP)"
+msgstr "خطط الفحص والاختبار (ITP)"
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_itp_documents
+msgid ""
+"Register inspection & test plans (itp) and manage their controlled "
+"revisions, files and review history."
+msgstr ""
+"سجّل خطط الفحص والاختبار (ITP) وأدر مراجعاتها المضبوطة وملفاتها وسجل "
+"المراجعة."
+
+#. module: jakh_assurance
+#: model_terms:ir.actions.act_window,help:jakh_assurance.action_correspondence
+msgid ""
+"Register correspondence and manage their controlled revisions, files and "
+"review history."
+msgstr "سجّل المراسلات وأدر مراجعاتها المضبوطة وملفاتها وسجل المراجعة."
+
+#. module: jakh_assurance
+#: model:ir.ui.menu,name:jakh_assurance.menu_quality_control
+msgid "Quality control"
+msgstr "ضبط الجودة"
+
+#. module: jakh_assurance
+#: model:ir.ui.menu,name:jakh_assurance.menu_hse
+msgid "Health, Safety & Environment (HSE)"
+msgstr "الصحة والسلامة والبيئة (HSE)"

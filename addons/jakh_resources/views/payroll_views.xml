@@ -1,0 +1,25 @@
+<odoo>
+ <record id="payroll_list" model="ir.ui.view"><field name="name">jakh.payroll.list</field><field name="model">jakh.payroll</field><field name="arch" type="xml"><list><field name="name"/><field name="company_id"/><field name="month"/><field name="state"/><field name="wps_status"/></list></field></record>
+ <record id="payroll_form" model="ir.ui.view"><field name="name">jakh.payroll.form</field><field name="model">jakh.payroll</field><field name="arch" type="xml"><form><header>
+ <button name="action_prepare" type="object" string="Prepare payslips" invisible="state != 'draft'" groups="hr.group_hr_manager"/>
+ <button name="action_approve" type="object" string="Approve payroll" invisible="state != 'review'" groups="hr.group_hr_manager"/>
+ <button name="action_post" type="object" string="Post payroll accrual" invisible="state != 'approved'" groups="jakh_core.group_finance"/>
+ <button name="action_reverse" type="object" string="Reverse accrual" invisible="state != 'posted'" groups="jakh_core.group_finance"/>
+ <button name="action_wps_settings" type="object" string="WPS settings"/>
+ <button name="action_wps_test" type="object" string="Generate test WPS file" invisible="state != 'posted'"/>
+ <button name="action_wps_production" type="object" string="Generate production WPS file" invisible="state != 'posted'" groups="jakh_core.group_finance" confirm="Generate a salary file only. Submit it separately through the provider’s approved channel."/>
+ <button name="action_wps_exports" type="object" string="WPS exports"/>
+ <field name="state" widget="statusbar"/></header><sheet><group>
+ <field name="company_id" readonly="state != 'draft'"/><field name="month" readonly="state != 'draft'"/>
+ <field name="journal_id" readonly="state != 'draft'"/><field name="expense_account_id" readonly="state != 'draft'"/>
+ <field name="payable_account_id" readonly="state != 'draft'"/><field name="deduction_account_id" readonly="state != 'draft'"/>
+ <field name="prepared_by_id"/><field name="approved_by_id"/><field name="move_id"/><field name="reversal_id"/><field name="wps_status"/>
+ </group><field name="line_ids"><list><field name="employee_name"/><field name="currency_id" column_invisible="True"/><field name="basic"/><field name="allowances"/><field name="gross"/><field name="deductions"/><field name="net"/></list></field></sheet><chatter/></form></field></record>
+ <record id="payroll_action" model="ir.actions.act_window"><field name="name">Payroll</field><field name="res_model">jakh.payroll</field><field name="view_mode">list,form</field></record>
+ <menuitem id="menu_payroll" name="Payroll" parent="jakh_core.menu_area_people" action="payroll_action" groups="hr.group_hr_manager,jakh_core.group_finance" sequence="45"/>
+ <record id="payslip_list" model="ir.ui.view"><field name="name">jakh.payroll.slip.list</field><field name="model">jakh.payroll.slip</field><field name="arch" type="xml"><list create="false" edit="false" delete="false"><field name="employee_name"/><field name="month"/><field name="company_id"/><field name="currency_id" column_invisible="True"/><field name="gross"/><field name="deductions"/><field name="net"/><field name="state"/></list></field></record>
+ <record id="payslip_form" model="ir.ui.view"><field name="name">jakh.payroll.slip.form</field><field name="model">jakh.payroll.slip</field><field name="arch" type="xml"><form create="false" edit="false" delete="false"><header><button name="action_print" type="object" string="Print payslip" class="btn-primary"/><button name="action_project_timesheets" type="object" string="Project timesheets" groups="hr_timesheet.group_hr_timesheet_user"/></header><sheet><group><field name="employee_name"/><field name="month"/><field name="company_id"/><field name="currency_id" invisible="True"/><field name="basic"/><field name="allowances"/><field name="gross"/><field name="deductions"/><field name="net"/><field name="state"/></group></sheet></form></field></record>
+ <record id="payslip_action" model="ir.actions.act_window"><field name="name">My payslips</field><field name="res_model">jakh.payroll.slip</field><field name="view_mode">list,form</field></record>
+ <menuitem id="menu_my_payslips" name="My payslips" parent="jakh_core.menu_area_people" action="payslip_action" sequence="46"/>
+ <record id="payslip_report" model="ir.actions.report"><field name="name">Payslip</field><field name="model">jakh.payroll.slip</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_resources.payslip_document</field><field name="print_report_name">'JAKH-payslip-%s-%s' % (object.employee_name, str(object.month)[:7])</field><field name="paperformat_id" ref="paperformat_payslip"/><field name="binding_model_id" eval="False"/><field name="binding_type">report</field></record>
+</odoo>

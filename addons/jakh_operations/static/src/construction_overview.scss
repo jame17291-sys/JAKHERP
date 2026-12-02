@@ -70,10 +70,14 @@
 .jakh-overview-table-search { position: relative; margin: 0; .oi { position: absolute; inset-inline-start: 12px; top: 11px; color: #7b949a; font-size: 18px; } input { padding-inline-start: 38px; font-size: 12px; border: 1px solid #e1e9eb; border-radius: 10px; min-height: 38px; width: 245px; background: #f7f9fa; } }
 .jakh-overview-table-wrap { overflow-x: auto;
     table { width: 100%; border-collapse: collapse; min-width: 620px; }
-    th, td { padding: 16px 25px; text-align: start; border-bottom: 1px solid #edf1f3; font-size: 12px; vertical-align: middle; }
+    // Every cell of a row starts on the same line, as in every list (owner, 18 November 2026: "numbers are floating
+    // instead of being in a straight line"): on a phone the names wrap, and middle-aligned figures floated below them.
+    th, td { padding: 16px 25px; text-align: start; border-bottom: 1px solid #edf1f3; font-size: 12px; vertical-align: top; }
     thead { background: #f7f9fa; color: #6e858c; th { font-weight: 550; font-size: 11px; padding-block: 12px; } }
     tbody th { font-weight: 550; min-width: 220px; max-width: 360px; line-height: 1.5; }
-    .jakh-number { text-align: end; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    // Figures share one right edge in English and Arabic alike, as the native lists keep them: a number reads left to
+    // right, so its units line up only on the right ("end" put them on the left in Arabic, ragged by magnitude).
+    .jakh-number { white-space: nowrap; font-variant-numeric: tabular-nums; /*rtl:ignore*/ text-align: right; }
     small { display: block; font-size: 10px; color: #7b9299; font-weight: 400; margin-top: 3px; }
     tbody tr:hover { background: #f8fbfa; }
     tfoot th, tfoot td { font-weight: 650; background: #f1f7f5; border-bottom: 0; color: #2c6b5d; }
@@ -128,3 +132,19 @@
     .jakh-overview-kpi.is-danger::before { background: #ba2424; }
     .jakh-overview-kpi.is-danger strong, .jakh-overview-kpi.is-danger .jakh-overview-kpi-label { color: #9e2020; }
 }
+
+// Procurement (R45): a headline sentence from the figures, extra sections and red problem figures in rows.
+.jakh-overview {
+    .jakh-overview-headline { margin: 10px 0 0; color: #233c44; font-size: 15px; font-weight: 550; line-height: 1.5; max-width: 900px; }
+    .jakh-overview-section .jakh-comparison-row { grid-template-columns: minmax(110px, 40%) minmax(60px, 1fr) minmax(64px, auto) 30px; }
+    .jakh-comparison-row.is-danger .jakh-comparison-value { color: #9e2020; font-weight: 650; }
+    .jakh-comparison-row.is-danger .jakh-comparison-bars meter::-webkit-meter-optimum-value { background: #ba2424; }
+    .jakh-comparison-row.is-danger .jakh-comparison-bars meter::-moz-meter-bar { background: #ba2424; }
+    .jakh-overview-table-wrap td.is-danger { color: #9e2020; font-weight: 650; }
+}
+@media (max-width: 600px) {
+    .jakh-overview .jakh-overview-section .jakh-comparison-row { grid-template-columns: minmax(80px, 36%) minmax(30px, 1fr) minmax(52px, auto) 30px; gap: 8px; }
+}
+// Every construction dashboard (R45 phone check): the table's screen-reader label is absolutely positioned; without a
+// positioned scroll box it escaped the box and stretched the page sideways at phone width.
+.jakh-overview .jakh-overview-table-wrap { position: relative; }

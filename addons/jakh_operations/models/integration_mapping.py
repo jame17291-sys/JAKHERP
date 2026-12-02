@@ -18,14 +18,15 @@ class IntegrationBinding(models.Model):
     kind = fields.Selection([('p6', 'P6'), ('jisr', 'Jisr'), ('plant', 'Plant')], required=True)
     company_id = fields.Many2one('res.company', required=True, default=lambda self: self.env.company)
     source_project_ref = fields.Char(required=True, index=True)
-    source_wbs_ref = fields.Char(required=True, index=True)
+    source_wbs_ref = fields.Char(string='Source WBS reference', required=True, index=True)
     revision = fields.Integer(required=True, default=1, readonly=True)
     project_id = fields.Many2one('project.project', required=True, check_company=True, ondelete='restrict')
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, ondelete='restrict')
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True, ondelete='restrict')
     contract_line_id = fields.Many2one('jakh.project.contract.line', check_company=True, ondelete='restrict')
     location_id = fields.Many2one('jakh.project.location', check_company=True, ondelete='restrict')
     discipline_id = fields.Many2one('jakh.discipline', check_company=True, ondelete='restrict')
-    state = fields.Selection([('draft', 'Draft'), ('approved', 'Approved'), ('retired', 'Retired')], default='draft', readonly=True, required=True)
+    state = fields.Selection([('draft', 'Draft'), ('approved', 'Approved'), ('retired', 'Retired')], default='draft', readonly=True, required=True,
+                             tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     _unique_source = models.Constraint('UNIQUE(company_id,kind,source_project_ref,source_wbs_ref,revision)',
         'A source mapping revision must be unique.')

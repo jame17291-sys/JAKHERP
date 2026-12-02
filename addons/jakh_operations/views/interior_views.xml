@@ -182,7 +182,7 @@
       <xpath expr="//sheet/div[@role='status']" position="replace">
         <details class="jakh-guidance">
           <summary>How budget reservation works</summary>
-          <p>Approved company-currency, tax-exclusive prices reserve the released WBS budget. Reference the approved planning demand; native PO receipts and bills retain their standard workflow.</p>
+          <p>Approved company-currency, tax-exclusive prices reserve the released WBS budget. Reference the approved planning demand; purchase order receipts and bills keep their standard workflow.</p>
         </details>
       </xpath>
       <xpath expr="//sheet/group[1]" position="attributes">

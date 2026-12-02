@@ -2,10 +2,14 @@ import { Component, onWillStart, proxy, useProps } from '@odoo/owl';
 import { registry } from '@web/core/registry';
 import { useService } from '@web/core/utils/hooks';
 import { _t } from '@web/core/l10n/translation';
+import { ConfirmationDialog } from '@web/core/confirmation_dialog/confirmation_dialog';
+import { useSetupAction } from '@web/search/action_hook';
 import { standardActionServiceProps } from '@web/webclient/actions/action_plugin';
+import { nextStageValue } from '@jakh_designer/layout';
 
 // A custom screen is a new record type with its own list, form and menu (models/screens.py). Its
-// form fields are added in Form Designer; here: its name, menu, who can use it and its list columns.
+// form fields are added in Form Designer; here: its name, menu, who can use it, its list columns,
+// statuses, numbers and calendar.
 export class JakhScreenBuilder extends Component {
     static template = 'jakh_designer.ScreenBuilder';
     props = useProps(standardActionServiceProps);
@@ -15,7 +19,23 @@ export class JakhScreenBuilder extends Component {
     setup() {
         this.orm = useService('orm');
         this.action = useService('action');
+        this.dialog = useService('dialog');
+        useSetupAction({
+            beforeLeave: () => this.confirmLeave(),
+            beforeUnload: (event) => { if (this.state.dirty) { event.preventDefault(); event.returnValue = ''; } },
+        });
         onWillStart(() => this.load());
+    }
+    confirmLeave() {
+        if (!this.state.dirty) { return true; }
+        return new Promise(resolve => {
+            this.dialog.add(ConfirmationDialog, {
+                title: _t('Unsaved changes'),
+                body: _t('This screen has changes that are not saved. Leave without saving them?'),
+                confirmLabel: _t('Leave without saving'), cancelLabel: _t('Stay'),
+                confirm: () => resolve(true), cancel: () => resolve(false),
+            }, {onClose: () => resolve(false)});
+        });
     }
 
     async run(callback) {
@@ -37,13 +57,19 @@ export class JakhScreenBuilder extends Component {
         this.state.screen = JSON.parse(JSON.stringify(screen));
         this.state.selectedId = String(screen.id); this.state.dirty = false; this.state.scope = false;
     }
-    choose(id) {
+    async choose(id) {
+        if (!(await this.confirmLeave())) { return; }
         const screen = this.state.catalog.screens.find(item => item.id === Number(id));
-        if (screen) { this.accept(screen); } else { this.state.screen = null; this.state.selectedId = ''; }
+        if (screen) { this.accept(screen); } else { this.state.screen = null; this.state.selectedId = ''; this.state.dirty = false; }
     }
     isSelected(screen) { return this.state.selectedId === String(screen.id); }
     get definition() { return this.state.screen?.definition; }
+    get arabic() { return Boolean(this.state.catalog.arabic); }
     markDirty() { this.state.dirty = true; this.state.message = ''; }
+    setText(key, value) {
+        if (value.trim()) { this.definition[key] = value; } else { delete this.definition[key]; }
+        this.markDirty();
+    }
     group(key) { return this.state.catalog.groups.find(item => item.key === key); }
     canOpen(key) { return this.definition.readers.includes(key); }
     canEdit(key) { return this.definition.editors.includes(key); }
@@ -70,6 +96,7 @@ export class JakhScreenBuilder extends Component {
         this.markDirty();
     }
     get fields() { return this.state.screen?.fields || []; }
+    get dateFields() { return this.fields.filter(item => ['date', 'datetime'].includes(item.type)); }
     fieldLabel(id) { return this.fields.find(item => item.id === id)?.label || id; }
     toggleColumn(id) {
         const columns = this.definition.columns;
@@ -84,13 +111,48 @@ export class JakhScreenBuilder extends Component {
         if (target < 0 || target >= columns.length) { return; }
         columns.splice(target, 0, columns.splice(index, 1)[0]); this.markDirty();
     }
+    // Statuses (R44): a status bar on the form, a badge in the list and kanban columns.
+    get stages() { return this.definition.stages || []; }
+    isPublishedStage(stage) { return (this.state.screen.published_stages || []).includes(stage.value); }
+    addStage() {
+        if (this.stages.length >= 12) { return; }
+        this.definition.stages = [...this.stages, {value: nextStageValue(this.stages), label: _t('New status')}];
+        this.markDirty();
+    }
+    removeStage(stage) {
+        if (this.isPublishedStage(stage)) { return; }
+        this.definition.stages = this.stages.filter(item => item.value !== stage.value);
+        if (!this.definition.stages.length) { delete this.definition.stages; }
+        this.markDirty();
+    }
+    moveStage(stage, delta) {
+        const items = this.definition.stages;
+        const index = items.findIndex(item => item.value === stage.value);
+        const target = index + delta;
+        if (index < 0 || target < 0 || target >= items.length) { return; }
+        items.splice(target, 0, items.splice(index, 1)[0]); this.markDirty();
+    }
+    setStageText(stage, key, value) {
+        if (value.trim() || key === 'label') { stage[key] = value; } else { delete stage[key]; }
+        this.markDirty();
+    }
+    setNumbering(enabled) {
+        if (enabled) { this.definition.numbering = {prefix: this.definition.numbering?.prefix || 'REC-'}; }
+        else { delete this.definition.numbering; }
+        this.markDirty();
+    }
+    setPrefix(value) { this.definition.numbering = {prefix: value.toUpperCase()}; this.markDirty(); }
+    setCalendar(value) {
+        if (value) { this.definition.calendar = value; } else { delete this.definition.calendar; }
+        this.markDirty();
+    }
     operationLabel(operation) {
         return {publish: _t('Published'), hide: _t('Menu hidden'), show: _t('Menu shown')}[operation] || operation;
     }
 
     async createScreen() {
         const label = this.state.newLabel.trim();
-        if (!label) { return; }
+        if (!label || !(await this.confirmLeave())) { return; }
         return this.run(async () => {
             this.accept(await this.orm.call('jakh.designer.screen', 'create_screen', [label]));
             this.state.newLabel = '';
@@ -122,9 +184,9 @@ export class JakhScreenBuilder extends Component {
     designForm() {
         return this.action.doAction('jakh_designer.action_designer', {additionalContext: {jakh_designer_model: this.state.screen.model}});
     }
+    // The screen's own action: its context sets the new record's company, so it can be saved (bug 4).
     openRecords() {
-        return this.action.doAction({type: 'ir.actions.act_window', name: this.state.screen.name,
-            res_model: this.state.screen.model, views: [[false, 'list'], [false, 'form']]});
+        return this.action.doAction(this.state.screen.action_id);
     }
 }
 

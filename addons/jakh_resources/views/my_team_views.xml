@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- My team (R44): reached from the "My team" tile of a manager's role centre; no menu. -->
+    <record id="action_my_team" model="ir.actions.client">
+        <field name="name">My team</field>
+        <field name="tag">jakh_my_team</field>
+        <field name="path">my-team</field>
+    </record>
+
+    <!-- An employee's expense claims, counted and opened with the reader's own access (hidden at 0). -->
+    <record id="view_employee_form_jakh_expenses" model="ir.ui.view">
+        <field name="name">hr.employee.form.jakh.expenses</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_jakh_open_expenses" type="object" class="oe_stat_button" icon="payments"
+                        invisible="not jakh_expense_count" groups="base.group_user">
+                    <field name="jakh_expense_count" string="Expenses" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_employee_public_form_jakh_expenses" model="ir.ui.view">
+        <field name="name">hr.employee.public.form.jakh.expenses</field>
+        <field name="model">hr.employee.public</field>
+        <field name="inherit_id" ref="hr.hr_employee_public_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_jakh_open_expenses" type="object" class="oe_stat_button" icon="payments"
+                        invisible="not jakh_expense_count" groups="base.group_user">
+                    <field name="jakh_expense_count" string="Expenses" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Personal devices are not plant (the plant role centre leaves them out). -->
+    <record id="view_equipment_category_form_jakh_device" model="ir.ui.view">
+        <field name="name">maintenance.equipment.category.form.jakh.device</field>
+        <field name="model">maintenance.equipment.category</field>
+        <field name="inherit_id" ref="jakh_resources.view_equipment_category_form_jakh_plant"/>
+        <field name="arch" type="xml">
+            <field name="jakh_lifting" position="after">
+                <field name="jakh_device"/>
+            </field>
+        </field>
+    </record>
+</odoo>

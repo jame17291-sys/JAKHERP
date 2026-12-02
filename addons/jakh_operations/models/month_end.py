@@ -71,7 +71,7 @@ def _choices(env, model, field):
 def _cell(env, currency, value, kind):
     """One table cell of a PDF, in the reader's language."""
     if value is None:
-        return env._('Undefined') if kind in XLSX_FORMATS else ''
+        return env._('Not enough data') if kind in XLSX_FORMATS else ''
     if value is False:
         return ''
     if kind == 'money':

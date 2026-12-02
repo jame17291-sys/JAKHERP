@@ -35,7 +35,7 @@ class WipPolicy(models.Model):
     name = fields.Char(required=True)
     company_id = fields.Many2one('res.company', string='Company', required=True, index=True, default=lambda self: self.env.company)
     currency_id = fields.Many2one(related='company_id.currency_id', string='Currency')
-    state = fields.Selection([('draft', 'Configuration'), ('active', 'Approved by Finance'), ('retired', 'Retired')], default='draft', readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Configuration'), ('active', 'Approved by Finance'), ('retired', 'Retired')], default='draft', readonly=True, tracking=True, string='Status')
     basis = fields.Text(required=True, help='Finance-approved accounting basis, assumptions and permitted use of the approved WIP snapshot. This configuration does not determine statutory revenue-recognition policy.')
     journal_id = fields.Many2one('account.journal', string='Journal', required=True, check_company=True, domain="[('type', '=', 'general')]")
     under_account_id = fields.Many2one('account.account', required=True, check_company=True, string='Under-billing asset account')

@@ -15,7 +15,7 @@ msgstr ""
 #: code:addons/jakh_core/models/construction_setup.py:0
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "A construction manager must release the WBS."
-msgstr "يجب أن يعتمد مدير الإنشاءات هيكل تقسيم العمل."
+msgstr "يجب أن يعتمد مدير الإنشاءات هيكل تجزئة العمل."
 
 #. module: jakh_core
 #. odoo-python
@@ -24,10 +24,11 @@ msgid ""
 "A released WBS is locked. Budget changes require a later controlled "
 "revision."
 msgstr ""
-"هيكل تقسيم العمل المعتمد مقفل. تتطلب تغييرات الميزانية إصدار مراجعة لاحقة "
+"هيكل تجزئة العمل المعتمد مقفل. تتطلب تغييرات الميزانية إصدار مراجعة لاحقة "
 "خاضعة للرقابة."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_needaction
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_needaction
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_needaction
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_needaction
@@ -52,26 +53,31 @@ msgid "Active projects"
 msgstr "المشاريع النشطة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_plans_ids
 msgid "Activity Plans"
 msgstr "خطط النشاط"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_state
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
@@ -98,6 +104,7 @@ msgstr ""
 "دون منح بيانات دخول نظام التشغيل."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_attachment_count
@@ -264,7 +271,7 @@ msgstr "لا يمكن أن يتضمن تسلسل رموز التكلفة حلق�
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Create a draft WBS and release it through its action."
-msgstr "أنشئ مسودة لهيكل تقسيم العمل ثم اعتمدها من خلال الإجراء المخصص."
+msgstr "أنشئ مسودة لهيكل تجزئة العمل ثم اعتمدها من خلال الإجراء المخصص."
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__create_uid
@@ -416,6 +423,7 @@ msgid "Finance"
 msgstr "المالية"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_follower_ids
@@ -424,6 +432,7 @@ msgid "Followers"
 msgstr "المتابعين"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_partner_ids
@@ -443,6 +452,7 @@ msgid "Generated"
 msgstr "تم التحديث في"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__has_message
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__has_message
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__has_message
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__has_message
@@ -489,16 +499,19 @@ msgid "ID"
 msgstr "المُعرف"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__activity_exception_icon
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "الأيقونة للإشارة إلى النشاط المستثنى."
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__message_needaction
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_needaction
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_needaction
 #: model:ir.model.fields,help:jakh_core.field_jakh_project_location__message_needaction
@@ -507,6 +520,8 @@ msgid "If checked, new messages require your attention."
 msgstr "إذا كان محددًا، فهناك رسائل جديدة عليك رؤيتها."
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__message_has_error
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__message_has_sms_error
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_has_error
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_has_sms_error
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_has_error
@@ -524,6 +539,7 @@ msgid "Immutable JAKH Business Event"
 msgstr "حدث أعمال JAKH غير قابل للتعديل"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_is_follower
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_is_follower
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_is_follower
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_is_follower
@@ -628,6 +644,7 @@ msgid "Material"
 msgstr "المواد"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__activity_type_icon
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة من مكتبة الرموز، مثل قائمة التحقق"
@@ -638,6 +655,7 @@ msgid "Menu"
 msgstr "القائمة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_has_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_has_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_has_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_has_error
@@ -646,6 +664,7 @@ msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسائل"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_ids
@@ -671,6 +690,7 @@ msgid "My Activities & Approvals"
 msgstr "أنشطتي واعتماداتي"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
@@ -695,21 +715,25 @@ msgid "Name"
 msgstr "الاسم"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "الفعالية التالية في تقويم الأنشطة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_summary
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_type_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
@@ -735,6 +759,7 @@ msgid "No records match this indicator for your selected companies."
 msgstr "لا توجد سجلات تطابق هذا المؤشر للشركات المحددة."
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_needaction_counter
@@ -743,6 +768,7 @@ msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_has_error_counter
@@ -751,6 +777,7 @@ msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__message_needaction_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_needaction_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_needaction_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_project_location__message_needaction_counter
@@ -759,6 +786,7 @@ msgid "Number of messages requiring action"
 msgstr "عدد الرسائل التي تتطلب اتخاذ إجراء"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__message_has_error_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_approval_rule__message_has_error_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_cost_code__message_has_error_counter
 #: model:ir.model.fields,help:jakh_core.field_jakh_project_location__message_has_error_counter
@@ -830,7 +858,7 @@ msgstr "العنصر الرئيسي"
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Parent WBS must belong to the same project."
-msgstr "يجب أن يتبع العنصر الأب في هيكل تقسيم العمل المشروع نفسه."
+msgstr "يجب أن يتبع العنصر الأب في هيكل تجزئة العمل المشروع نفسه."
 
 #. module: jakh_core
 #. odoo-python
@@ -883,9 +911,11 @@ msgstr "مدير المشروع"
 #. module: jakh_core
 #: model:ir.model,name:jakh_core.model_jakh_wbs
 msgid "Project Work Breakdown Structure"
-msgstr "هيكل تقسيم أعمال المشروع"
+msgstr "هيكل تجزئة العمل للمشروع"
 
 #. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
 #: model:ir.actions.act_window,name:jakh_core.action_projects
 #: model:ir.actions.client,name:jakh_core.action_area_projects
 #: model:ir.ui.menu,name:jakh_core.menu_area_projects
@@ -915,6 +945,7 @@ msgid "Quality, HSE & Specifications"
 msgstr "الجودة والصحة والسلامة والبيئة والمواصفات"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__rating_ids
@@ -954,7 +985,7 @@ msgstr "تحديث"
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_form
 msgid "Release WBS"
-msgstr "اعتماد هيكل تقسيم العمل"
+msgstr "اعتماد هيكل تجزئة العمل"
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs__state__released
@@ -966,7 +997,7 @@ msgstr "مُفرج عنه"
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Released WBS records cannot be deleted."
-msgstr "لا يمكن حذف سجلات هيكل تقسيم العمل المعتمدة للتنفيذ."
+msgstr "لا يمكن حذف سجلات هيكل تجزئة العمل المعتمدة للتنفيذ."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -999,11 +1030,13 @@ msgid "Resource Type"
 msgstr "نوع المورد"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__activity_user_id
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_project_location__message_has_sms_error
@@ -1037,15 +1070,7 @@ msgid "Sequence"
 msgstr "تسلسل"
 
 #. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__state
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__state
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__state
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__state
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__activity_state
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__activity_state
 msgid ""
 "Status based on activities\n"
@@ -1081,6 +1106,7 @@ msgid "Technical Office — No Prices"
 msgstr "المكتب الفني — دون أسعار"
 
 #. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_core.field_jakh_wbs__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط المستثنى في السجل."
@@ -1096,7 +1122,7 @@ msgstr "بالتوقيت العالمي · الشركات المحددة"
 msgid ""
 "Unified contracting ERP, typed WBS and cost codes, shared module navigation"
 msgstr ""
-"نظام موحّد لإدارة موارد شركات المقاولات، مع هيكل تقسيم العمل ورموز التكلفة "
+"نظام موحّد لإدارة موارد شركات المقاولات، مع هيكل تجزئة العمل ورموز التكلفة "
 "والتنقل الموحّد بين الوحدات"
 
 #. module: jakh_core
@@ -1114,29 +1140,29 @@ msgstr "جارٍ تحديث الملخص…"
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Use the WBS release action to change its state."
-msgstr "استخدم إجراء اعتماد هيكل تقسيم العمل لتغيير حالته."
+msgstr "استخدم إجراء اعتماد هيكل تجزئة العمل لتغيير حالته."
 
 #. module: jakh_core
 #: model:ir.actions.act_window,name:jakh_core.action_wbs
 #: model:ir.ui.menu,name:jakh_core.menu_wbs
 msgid "WBS & Budgets"
-msgstr "هيكل تقسيم العمل والميزانيات"
+msgstr "هيكل تجزئة العمل والميزانيات"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_wbs_ids
 msgid "WBS / Cost Control"
-msgstr "هيكل تقسيم العمل وضبط التكاليف"
+msgstr "هيكل تجزئة العمل وضبط التكاليف"
 
 #. module: jakh_core
 #: model:ir.model.constraint,message:jakh_core.constraint_jakh_wbs_code_unique
 msgid "WBS code must be unique within its project."
-msgstr "يجب أن يكون رمز هيكل تقسيم العمل فريداً داخل المشروع."
+msgstr "يجب أن يكون رمز هيكل تجزئة العمل فريداً داخل المشروع."
 
 #. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "WBS hierarchy cannot contain a cycle."
-msgstr "لا يمكن أن يتضمن هيكل تقسيم العمل حلقة دائرية."
+msgstr "لا يمكن أن يتضمن هيكل تجزئة العمل حلقة دائرية."
 
 #. module: jakh_core
 #. odoo-javascript
@@ -1446,7 +1472,7 @@ msgstr "غير محدد"
 #. odoo-python
 #: code:addons/jakh_core/models/construction_setup.py:0
 msgid "WBS accounting and legal-entity links are derived from the project."
-msgstr "تُستمد روابط هيكل العمل بالمحاسبة والكيان القانوني من المشروع."
+msgstr "تُستمد روابط هيكل تجزئة العمل بالمحاسبة والكيان القانوني من المشروع."
 
 #. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_project_location__kind__zone
@@ -1578,7 +1604,7 @@ msgstr "المشاريع المسندة"
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 msgid ""
-"Assigned-project scope restricts project and linked JAKH records. Native "
+"Assigned-project scope restricts project and linked JAKH records. Standard "
 "accounting, purchasing and stock permissions can still expose company-wide "
 "records. The review shows inherited rights; a designation does not replace "
 "workflow approvals."
@@ -1781,8 +1807,8 @@ msgstr "إدارة المستخدمين"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:jakh_core.menu_access_native_users
-msgid "Advanced Native User Settings"
-msgstr "إعدادات المستخدم المتقدمة في النظام"
+msgid "Advanced User Settings"
+msgstr "إعدادات المستخدم المتقدمة"
 
 #. module: jakh_core
 #: model:jakh.access.preset,description:jakh_core.access_preset_director
@@ -1791,7 +1817,7 @@ msgid ""
 "operational approvals and native finance management. No Settings or Platform"
 " Owner rights."
 msgstr ""
-"إشراف إنشائي شامل، واعتماد التقديرات وتسليمها، وإصدار هيكل تقسيم العمل، "
+"إشراف إنشائي شامل، واعتماد التقديرات وتسليمها، وإصدار هيكل تجزئة العمل، "
 "والاعتمادات التشغيلية، وإدارة المالية في النظام. لا يشمل صلاحيات الإعدادات "
 "أو مسؤول النظام."
 
@@ -2153,7 +2179,7 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
 msgid ""
 "This setup does not set a password or send an invitation. Manage passwords "
-"through the native user security controls separately."
+"through the standard user security controls separately."
 msgstr ""
 "لا يضبط هذا الإعداد كلمة مرور ولا يرسل دعوة. أدِر كلمات المرور بشكل منفصل من"
 " خلال ضوابط أمان المستخدم في النظام."
@@ -2445,10 +2471,10 @@ msgstr "اسم الدخول هذا مستخدم بالفعل لمستخدم آخ
 #: code:addons/jakh_core/models/access_setup.py:0
 msgid ""
 "Existing permissions include administration or an external-user role. Review"
-" them in Advanced Native User Settings first."
+" them in Advanced User Settings first."
 msgstr ""
 "تتضمن الصلاحيات الحالية إدارة النظام أو دور مستخدم خارجي. راجعها أولاً في "
-"إعدادات المستخدم المتقدمة في النظام."
+"إعدادات المستخدم المتقدمة."
 
 #. module: jakh_core
 #. odoo-python
@@ -2561,11 +2587,9 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_core/models/access_setup.py:0
 msgid ""
-"Use Advanced Native User Settings for your own account or a system "
-"administrator."
+"Use Advanced User Settings for your own account or a system administrator."
 msgstr ""
-"استخدم إعدادات المستخدم المتقدمة في النظام لحسابك الخاص أو لحساب مسؤول "
-"الإعدادات."
+"استخدم إعدادات المستخدم المتقدمة لحسابك الخاص أو لحساب مسؤول الإعدادات."
 
 #. module: jakh_core
 #. odoo-python
@@ -2584,10 +2608,10 @@ msgstr "أدخل سبباً عند تغيير صلاحيات مستخدم حال
 #: code:addons/jakh_core/models/access_setup.py:0
 msgid ""
 "Read-only presets require a clean business-role assignment. Remove unrelated"
-" legacy groups in Advanced Native User Settings, then review again."
+" legacy groups in Advanced User Settings, then review again."
 msgstr ""
 "تتطلب قوالب القراءة فقط تعيين أدوار عمل خالياً من التعارضات. أزل المجموعات "
-"القديمة غير المرتبطة من إعدادات المستخدم المتقدمة في النظام ثم أعد المراجعة."
+"القديمة غير المرتبطة من إعدادات المستخدم المتقدمة ثم أعد المراجعة."
 
 #. module: jakh_core
 #. odoo-python
@@ -2960,6 +2984,12 @@ msgstr "الربع"
 #: code:addons/jakh_core/static/src/dashboard.js:0
 msgid "Year"
 msgstr "السنة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "12 months"
+msgstr "12 شهرًا"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -4023,10 +4053,16 @@ msgid "Cost code"
 msgstr "رمز التكلفة"
 
 #. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__status
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_report_catalogue__status
 #: model_terms:ir.ui.view,arch_db:jakh_core.report_catalogue_search
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_request_search
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_wbs_search
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_request__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_data_import_job__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_excel_transfer__state
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -4852,11 +4888,13 @@ msgstr "تُرسل التذكيرات إلى المعتمدين عندما تن�
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__user_id
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
 msgid "Away"
 msgstr "الغائب"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__delegate_id
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
 msgid "Approves instead"
 msgstr "يعتمد بدلاً منه"
 
@@ -4958,16 +4996,6 @@ msgid "Comment"
 msgstr "تعليق"
 
 #. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__date_from
-msgid "Date From"
-msgstr "من تاريخ"
-
-#. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__date_to
-msgid "Date To"
-msgstr "إلى تاريخ"
-
-#. module: jakh_core
 #: model:ir.model,name:jakh_core.model_jakh_approval_rule
 msgid "Approval rule"
 msgstr "قاعدة اعتماد"
@@ -5024,6 +5052,7 @@ msgid "Why this rule exists, for the people who maintain it."
 msgstr "سبب وجود هذه القاعدة، لمن يتولى صيانتها."
 
 #. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_form
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_rule_search
 msgid "Archived"
@@ -7149,7 +7178,7 @@ msgid ""
 "project WBS, for the selected projects. Does not grant employee "
 "administration, time-off approval or payroll."
 msgstr ""
-"يسجل الحضور والجداول الزمنية للمشاريع ويصححها مع تحميلها على هيكل تقسيم "
+"يسجل الحضور والجداول الزمنية للمشاريع ويصححها مع تحميلها على هيكل تجزئة "
 "العمل للمشروع، وذلك للمشاريع المحددة. لا يمنح إدارة الموظفين أو اعتماد "
 "الإجازات أو الرواتب."
 
@@ -7428,3 +7457,877 @@ msgstr "بانتظار التخطيط"
 #: code:addons/jakh_core/models/project_language.py:0
 msgid "In progress"
 msgstr "قيد التنفيذ"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_open_task_text
+msgid "Open tasks"
+msgstr "المهام المفتوحة"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__date_from
+msgid "From"
+msgstr "من"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__date_to
+msgid "To"
+msgstr "إلى"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__rights_warning
+msgid "Check"
+msgstr "تحقق"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__notice_activity_id
+msgid "Stand-in to-do"
+msgstr "مهمة البديل"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_delegation__status__active
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
+msgid "Active now"
+msgstr "سارٍ الآن"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_delegation__status__upcoming
+msgid "Upcoming"
+msgstr "قادم"
+
+#. module: jakh_core
+#: model:ir.model.fields.selection,name:jakh_core.selection__jakh_approval_delegation__status__ended
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_form
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
+msgid "Ended"
+msgstr "منتهٍ"
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__user_id
+msgid "The person who is away. Their waiting approval steps go to the stand-in on these days."
+msgstr "الشخص الغائب. تنتقل خطوات الاعتماد المنتظرة لديه إلى البديل في هذه الأيام."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__delegate_id
+msgid "The stand-in: decides the approval steps waiting for the away person, in My Approvals, on these days. They get no other permission."
+msgstr "البديل: يحسم خطوات الاعتماد المنتظرة للغائب من «اعتماداتي» في هذه الأيام، ولا يحصل على أي صلاحية أخرى."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__date_from
+msgid "First day of the delegation (included)."
+msgstr "أول يوم في التفويض (مشمول)."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__date_to
+msgid "Last day of the delegation (included)."
+msgstr "آخر يوم في التفويض (مشمول)."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__note
+msgid "For the stand-in: for example why you are away and how to reach you."
+msgstr "للبديل: مثلاً سبب غيابك وكيفية التواصل معك."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__status
+msgid "Active now: the stand-in decides today. Upcoming: from the first day. Ended: after the last day, or archived."
+msgstr "سارٍ الآن: يحسم البديل اليوم. قادم: من أول يوم. منتهٍ: بعد آخر يوم أو عند الأرشفة."
+
+#. module: jakh_core
+#: model:ir.model.fields,help:jakh_core.field_jakh_approval_delegation__rights_warning
+msgid "What the stand-in cannot do for the away person. A warning only: the delegation is saved."
+msgstr "ما لا يستطيع البديل فعله نيابةً عن الغائب. هذا تنبيه فقط: يُحفظ التفويض."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_form
+msgid "For example: annual leave, reachable by phone for urgent approvals."
+msgstr "مثلاً: إجازة سنوية، ويمكن الاتصال هاتفياً للاعتمادات العاجلة."
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
+msgid "Active now or upcoming"
+msgstr "سارٍ الآن أو قادم"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_approval_delegation_search
+msgid "I am away"
+msgstr "أنا الغائب"
+
+#. module: jakh_core
+#: model:ir.actions.server,name:jakh_core.cron_approval_delegation_todos_ir_actions_server
+msgid "JAKH: approval delegation to-dos"
+msgstr "JAKH: مهام تفويض الاعتماد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(delegate)s for %(away)s"
+msgstr "%(delegate)s نيابةً عن %(away)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "New delegation"
+msgstr "تفويض جديد"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(person)s cannot give the final approval of: %(kinds)s. Those final steps wait for someone else who may approve them (the away person can still decide them)."
+msgstr "%(person)s لا يملك صلاحية الاعتماد النهائي لـ: %(kinds)s. تنتظر هذه الخطوات النهائية شخصاً آخر يحق له اعتمادها (ويبقى للغائب أن يحسمها)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(person)s cannot open: %(kinds)s. Those steps will not appear in their My Approvals."
+msgstr "%(person)s لا يستطيع فتح: %(kinds)s. لن تظهر هذه الخطوات في صفحة «اعتماداتي» لديه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(person)s is not in %(companies)s. Documents of that company will not appear in their My Approvals."
+msgstr "%(person)s ليس عضواً في %(companies)s. لن تظهر مستندات تلك الشركة في صفحة «اعتماداتي» لديه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Check the stand-in’s rights"
+msgstr "تحقق من صلاحيات البديل"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(away)s named you to decide their waiting approval steps from %(start)s to %(end)s. They appear in your My Approvals marked “For %(away)s”, and the approval history records your decisions as on their behalf."
+msgstr "%(away)s سمّاك لتحسم خطوات الاعتماد المنتظرة لديه من %(start)s إلى %(end)s. تظهر في صفحة «اعتماداتي» لديك موسومة «نيابةً عن %(away)s»، ويسجل سجل الاعتماد قراراتك نيابةً عنه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "It covers documents routed through approval rules only, and gives you no other permission. The final approval still needs the document’s own approval rights."
+msgstr "يشمل فقط المستندات التي تمر عبر قواعد الاعتماد، ولا يمنحك أي صلاحية أخرى. ويبقى الاعتماد النهائي مشروطاً بصلاحية اعتماد المستند نفسه."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Approve instead of %s"
+msgstr "اعتمد بدلاً من %s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Approve for %(away)s: %(step)s"
+msgstr "للاعتماد نيابةً عن %(away)s: %(step)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "%(document)s waits for the decision of %(away)s (%(step)s), which you take while they are away. Open My Approvals to approve, return or reject it."
+msgstr "%(document)s بانتظار قرار %(away)s (%(step)s)، وتتخذه أنت أثناء غيابه. افتح «اعتماداتي» لاعتماده أو إعادته أو رفضه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "Time off"
+msgstr "الإجازات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "Expenses"
+msgstr "المصروفات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "Purchase order confirmation"
+msgstr "تأكيد أوامر الشراء"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "Posting"
+msgstr "الترحيل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "%s (keeps its own approval route)"
+msgstr "%s (يحتفظ بمسار اعتماده الخاص)"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "You will approve instead of %(away)s from %(start)s to %(end)s."
+msgstr "ستعتمد بدلاً من %(away)s من %(start)s إلى %(end)s."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.js:0
+msgid "You approve instead of %(away)s until %(end)s (since %(start)s)."
+msgstr "تعتمد بدلاً من %(away)s حتى %(end)s (منذ %(start)s)."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "How delegation works"
+msgstr "كيف يعمل التفويض"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "What it does"
+msgstr "ماذا يفعل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "While you are away, the person you name decides the approval steps waiting for you, in their My Approvals, from the first to the last day you set. The approval history and the document's messages record each decision as on your behalf."
+msgstr "أثناء غيابك يحسم الشخص الذي تسمّيه خطوات الاعتماد المنتظرة لديك، من صفحة «اعتماداتي» لديه، من أول يوم إلى آخر يوم تحددهما. ويسجل سجل الاعتماد ورسائل المستند كل قرار على أنه نيابةً عنك."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "They get a to-do when you save the delegation, and a to-do for each step waiting for you while it runs; those close when it ends."
+msgstr "يتلقى البديل مهمة عند حفظ التفويض، ومهمة لكل خطوة تنتظرك أثناء سريانه؛ وتُغلق هذه المهام عند انتهائه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "The rules still apply"
+msgstr "القواعد تبقى سارية"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "One hop only: if your stand-in is away too, their own stand-in does not decide for you."
+msgstr "خطوة واحدة فقط: إذا غاب بديلك أيضاً فلا يحسم بديلُه نيابةً عنك."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "You can still decide your waiting steps yourself."
+msgstr "يبقى بإمكانك أن تحسم خطواتك المنتظرة بنفسك."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid ""
+"Nobody approves what they submitted or raised: a stand-in never decides a "
+"document they submitted or raised either."
+msgstr "لا أحد يعتمد ما قدّمه أو أنشأه: ولا يحسم البديل أيضاً مستنداً قدّمه أو أنشأه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "The final approval needs the document's own approval rights. A stand-in without them cannot give it, and that step waits for someone who can; the delegation warns you when you choose such a stand-in."
+msgstr "يتطلب الاعتماد النهائي صلاحية اعتماد المستند نفسه. البديل الذي لا يملكها لا يستطيع منحه، فتنتظر تلك الخطوة من يملكها؛ وينبهك التفويض عند اختيار بديل كهذا."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "What it covers"
+msgstr "ماذا يشمل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "Documents routed through approval rules:"
+msgstr "المستندات التي تمر عبر قواعد الاعتماد:"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "The list of documents could not be loaded."
+msgstr "تعذر تحميل قائمة المستندات."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "What it does not cover"
+msgstr "ما لا يشمله"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "A delegation gives no other permission: the stand-in opens only the documents they may already open."
+msgstr "لا يمنح التفويض أي صلاحية أخرى: يفتح البديل فقط المستندات التي يحق له فتحها أصلاً."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/delegations.xml:0
+msgid "Read more:"
+msgstr "اقرأ المزيد:"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Submitted by %s."
+msgstr "قدّمه %s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Approved by %s."
+msgstr "اعتمده %s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Rejected by %s."
+msgstr "رفضه %s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Returned for revision by %s."
+msgstr "أعاده %s للمراجعة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Cancelled by %s."
+msgstr "ألغاه %s."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/problem_number.js:0
+msgid "%(value)s. %(reason)s. Open the explanation."
+msgstr "%(value)s. %(reason)s. افتح التفسير."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid ""
+"A red figure is a problem: forecast above the revised budget, posted cost "
+"above the forecast, a forecast loss, CPI or SPI below 1, or certified "
+"progress more than 10 points behind physical progress. Select it to open "
+"what explains it. Not enough data is never red."
+msgstr ""
+"الرقم الأحمر مشكلة: تكلفة متوقعة أعلى من الميزانية المعدلة، أو تكلفة مرحّلة "
+"أعلى من التكلفة المتوقعة، أو خسارة متوقعة، أو مؤشر أداء التكلفة أو الجدول "
+"الزمني أقل من 1، أو تأخر الإنجاز المعتمد عن الإنجاز الفعلي بأكثر من 10 نقاط."
+" اختره لفتح ما يفسّره. لا تظهر «البيانات غير كافية» بالأحمر أبداً."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Approved cash-in forecast"
+msgstr "توقع التدفق النقدي الداخل المعتمد"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Approved cash-in forecasts, next 6 months"
+msgstr "توقعات التدفق النقدي الداخل المعتمدة، الأشهر الستة القادمة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Bid pipeline by stage"
+msgstr "خط العطاءات حسب المرحلة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Certified revenue"
+msgstr "الإيراد المستخلص"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid ""
+"Certified revenue is approved certification to date; the forecast is the "
+"approved cash-in forecasts by expected date. No other forecast is made."
+msgstr ""
+"الإيراد المستخلص هو المستخلصات المعتمدة حتى تاريخه؛ والتوقع هو توقعات التدفق"
+" النقدي الداخل المعتمدة حسب التاريخ المتوقع. لا يُجرى أي توقع آخر."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Certified, last 6 months"
+msgstr "المستخلص، آخر 6 أشهر"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Client"
+msgstr "العميل"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Contract health"
+msgstr "سلامة العقود"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Contract outlook"
+msgstr "آفاق العقود"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Deadline"
+msgstr "الموعد النهائي"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Needs attention today"
+msgstr "يحتاج إلى متابعة اليوم"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "No open tenders in your pipeline."
+msgstr "لا توجد مناقصات مفتوحة في خط عطاءاتك."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "No open tenders."
+msgstr "لا توجد مناقصات مفتوحة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "No outlook is available for your current access."
+msgstr "لا تتوفر آفاق ضمن صلاحياتك الحالية."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "No project figures are available for your current access."
+msgstr "لا تتوفر أرقام مشاريع ضمن صلاحياتك الحالية."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Open bids"
+msgstr "العطاءات المفتوحة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Open bids value"
+msgstr "قيمة العطاءات المفتوحة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Open pipeline"
+msgstr "الخط المفتوح"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Past its closing date"
+msgstr "تجاوز تاريخ الإغلاق"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid ""
+"Physical progress is weighted by original WBS budget; a project without "
+"approved progress on every funded WBS line shows Not enough data. Financial "
+"progress is certified gross divided by revised contract value. CPI/SPI use "
+"earned value, not billing. Each company and currency remains separate."
+msgstr ""
+"يُرجّح الإنجاز الفعلي بالموازنة الأصلية لبنود هيكل العمل؛ ويُعرض «البيانات "
+"غير كافية» للمشروع الذي ينقصه إنجاز معتمد على أي بند ممول في هيكل تجزئة العمل. "
+"الإنجاز المالي هو إجمالي المستخلصات المعتمدة مقسوماً على قيمة العقد "
+"المعدّلة. يُحسب مؤشرا أداء التكلفة والجدول بالقيمة المكتسبة، وليس بالفوترة. "
+"تُعرض كل شركة وعملتها بصورة مستقلة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Probability 50% or more"
+msgstr "احتمال 50% أو أكثر"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Projects at risk"
+msgstr "المشاريع المعرّضة للخطر"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Tender"
+msgstr "المناقصة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Tenders are not available for your current access."
+msgstr "المناقصات غير متاحة ضمن صلاحياتك الحالية."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Value"
+msgstr "القيمة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Win rate, last 12 months"
+msgstr "نسبة الفوز، آخر 12 شهراً"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "open tenders"
+msgstr "مناقصات مفتوحة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Your to-do"
+msgstr "مهامك"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"An activity can't be deleted or cancelled. Mark it done with a note on what "
+"happened, or reschedule it; only an administrator can delete it."
+msgstr ""
+"لا يمكن حذف النشاط أو إلغاؤه. علّمه منجزاً مع ملاحظة بما حدث، أو أعد جدولته؛ "
+"ولا يحذفه إلا المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"Messages, notes and email history are kept and can't be deleted. Post a new "
+"note to correct or add information, or ask an administrator."
+msgstr ""
+"تُحفظ الرسائل والملاحظات وسجل البريد الإلكتروني ولا يمكن حذفها. انشر ملاحظة "
+"جديدة لتصحيح المعلومات أو إضافتها، أو اطلب ذلك من المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"Attachments are kept and can't be deleted. Upload the corrected file as a new "
+"attachment, or ask an administrator."
+msgstr ""
+"تُحفظ المرفقات ولا يمكن حذفها. ارفع الملف المصحح كمرفق جديد، أو اطلب ذلك من "
+"المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"“%(document)s” is no longer a draft, so its lines can't be removed. Record a "
+"correction instead, or ask an administrator."
+msgstr ""
+"لم يعد «%(document)s» مسودة، لذا لا يمكن إزالة بنوده. سجّل تصحيحاً بدلاً من "
+"ذلك، أو اطلب ذلك من المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"“%(record)s” can't be deleted: records are kept as history. Cancel or archive "
+"it, or ask an administrator."
+msgstr ""
+"لا يمكن حذف «%(record)s»: تُحفظ السجلات كسجل تاريخي. ألغِه أو أرشفه، أو اطلب "
+"ذلك من المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"A posted message or note can't be changed. Post a new note with the "
+"correction, or ask an administrator."
+msgstr ""
+"لا يمكن تغيير رسالة أو ملاحظة منشورة. انشر ملاحظة جديدة بالتصحيح، أو اطلب ذلك "
+"من المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"“%(document)s” is no longer a draft, so its lines can't be removed. Set the "
+"quantity to 0, or ask an administrator."
+msgstr ""
+"لم يعد «%(document)s» مسودة، لذا لا يمكن إزالة بنوده. اجعل الكمية صفراً، أو "
+"اطلب ذلك من المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"Transfer lines can't be removed. Set the quantity to 0, or ask an "
+"administrator."
+msgstr "لا يمكن إزالة بنود التحويل. اجعل الكمية صفراً، أو اطلب ذلك من المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"“%(record)s” can't be deleted: records are kept as history. Cancel it, or ask "
+"an administrator."
+msgstr ""
+"لا يمكن حذف «%(record)s»: تُحفظ السجلات كسجل تاريخي. ألغِه، أو اطلب ذلك من "
+"المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"“%(record)s” can't be deleted: records are kept as history. Archive it, or "
+"ask an administrator."
+msgstr ""
+"لا يمكن حذف «%(record)s»: تُحفظ السجلات كسجل تاريخي. أرشفه، أو اطلب ذلك من "
+"المسؤول."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/delete_guard.py:0
+msgid ""
+"“%(record)s” can't be deleted: records are kept as history. Ask an "
+"administrator to remove it."
+msgstr ""
+"لا يمكن حذف «%(record)s»: تُحفظ السجلات كسجل تاريخي. اطلب من المسؤول "
+"إزالته."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/language.py:0
+msgid ""
+"You do not have enough rights to access the field \"%(field)s\" on "
+"%(document_kind)s (%(document_model)s). Please contact your system "
+"administrator.\n"
+"\n"
+"Operation: %(operation)s"
+msgstr ""
+"ليست لديك صلاحيات كافية للوصول إلى الحقل \"%(field)s\" في %(document_kind)s "
+"(%(document_model)s). يُرجى التواصل مع مسؤول النظام.\n"
+"\n"
+"العملية: %(operation)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/language.py:0
+msgid "read"
+msgstr "القراءة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/language.py:0
+msgid "write"
+msgstr "التعديل"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/language.py:0
+msgid "always forbidden"
+msgstr "ممنوع دائمًا"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/language.py:0
+msgid "custom field access rules"
+msgstr "قواعد وصول مخصصة للحقل"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/language.py:0
+msgid "allowed for groups %s"
+msgstr "مسموح للمجموعات %s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/language.py:0
+msgid ""
+"\n"
+"User: %(user)s\n"
+"Groups: %(allowed_groups_msg)s"
+msgstr ""
+"\n"
+"المستخدم: %(user)s\n"
+"المجموعات: %(allowed_groups_msg)s"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Continue:"
+msgstr "متابعة:"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "You are not allowed to access '%(document_kind)s' (%(document_model)s) records."
+msgstr "لا يُسمح لك بالوصول إلى سجلات '%(document_kind)s' (%(document_model)s)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "You are not allowed to modify '%(document_kind)s' (%(document_model)s) records."
+msgstr "لا يُسمح لك بتعديل سجلات '%(document_kind)s' (%(document_model)s)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "You are not allowed to create '%(document_kind)s' (%(document_model)s) records."
+msgstr "لا يُسمح لك بإنشاء سجلات '%(document_kind)s' (%(document_model)s)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "You are not allowed to delete '%(document_kind)s' (%(document_model)s) records."
+msgstr "لا يُسمح لك بحذف سجلات '%(document_kind)s' (%(document_model)s)."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid ""
+"This operation is allowed for the following groups:\n"
+"%(groups_list)s"
+msgstr ""
+"هذه العملية مسموح بها للمجموعات التالية:\n"
+"%(groups_list)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "No group currently allows this operation."
+msgstr "لا توجد حاليًا مجموعة تسمح بهذه العملية."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "Contact your administrator to request access if necessary."
+msgstr "تواصل مع المسؤول لطلب الصلاحية إذا لزم الأمر."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid ""
+"Uh-oh! Looks like you have stumbled upon some top-secret records.\n"
+"\n"
+"Sorry, %(user)s doesn't have '%(operation)s' access to:"
+msgstr ""
+"لا يمكنك الوصول إلى هذه السجلات.\n"
+"\n"
+"عذرًا، لا يملك %(user)s صلاحية '%(operation)s' على:"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "- %(description)s (%(model)s)"
+msgstr "- %(description)s (%(model)s)"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "If you really, really need access, perhaps you can win over your friendly administrator with a batch of freshly baked cookies."
+msgstr "إذا كنت تحتاج إلى هذه الصلاحية فعلًا، فتواصل مع مسؤول النظام."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "Note: this might be a multi-company issue. Switching company may help."
+msgstr "ملاحظة: قد يتعلق هذا بتعدد الشركات. قد يساعد التبديل إلى شركة أخرى."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "This seems to be a multi-company issue, you might be able to access the record by switching to the company: %s."
+msgstr "يبدو أن هذا يتعلق بتعدد الشركات، وقد تتمكن من الوصول إلى السجل بالتبديل إلى الشركة: %s."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "This seems to be a multi-company issue, but you do not have access to the proper company to access the record anyhow."
+msgstr "يبدو أن هذا يتعلق بتعدد الشركات، لكنك لا تملك صلاحية الوصول إلى الشركة الصحيحة للوصول إلى السجل."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid ""
+"Blame the following accesses:\n"
+"%s"
+msgstr ""
+"صلاحيات الوصول المعنية:\n"
+"%s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid ""
+"Sorry, you are not allowed to access this document. Please contact your system administrator.\n"
+"\n"
+"(Operation: %(operation)s)\n"
+"\n"
+"Records: %(records)s, User: %(user)s"
+msgstr ""
+"عذرًا، لا يُسمح لك بالوصول إلى هذا المستند. يرجى التواصل مع مسؤول النظام.\n"
+"\n"
+"(العملية: %(operation)s)\n"
+"\n"
+"السجلات: %(records)s، المستخدم: %(user)s"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "Sorry, you are not allowed to access this document."
+msgstr "عذرًا، لا يُسمح لك بالوصول إلى هذا المستند."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "create"
+msgstr "إنشاء"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/engine_messages.py:0
+msgid "delete"
+msgstr "حذف"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "1. User details"
+msgstr "١. بيانات المستخدم"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "2. Access and scope"
+msgstr "٢. الصلاحيات ونطاقها"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "3. Effective access review"
+msgstr "٣. مراجعة الصلاحيات الفعلية"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Advanced access"
+msgstr "الصلاحيات المتقدمة"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "Download filled example"
+msgstr "تنزيل مثال معبأ"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "filled example"
+msgstr "مثال معبأ"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Fictional example. Replace the sample data and references before importing. Create any referenced project, tender, client, product or WBS first."
+msgstr "هذا مثال افتراضي. استبدل البيانات والمراجع قبل الاستيراد. أنشئ أولاً أي مشروع أو مناقصة أو عميل أو منتج أو هيكل تجزئة عمل مشار إليه."

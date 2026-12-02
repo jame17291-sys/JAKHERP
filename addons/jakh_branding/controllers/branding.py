@@ -1,9 +1,12 @@
 from odoo import http
 from odoo.http import request
+from odoo.http.stream import Stream
 from odoo.addons.web.controllers.webmanifest import WebManifest
 
 from ..brand_assets import icon_png
 from .demo import demo_available
+from .training import MEDIA_TYPES, media_path
+from .training_library import course, library
 
 
 class JakhBranding(http.Controller):
@@ -19,8 +22,50 @@ class JakhBranding(http.Controller):
     def help_page(self):
         response = request.render('jakh_branding.help_page', {
             'demo_available': demo_available(request.env, request.httprequest.cookies.get('cids')),
+            'training_access': request.env.user._is_internal(),
+            'training_ar': (request.env.user.lang or '').startswith('ar'),
         })
         response.headers['Cache-Control'] = 'no-store'
+        return response
+
+    @http.route('/jakh/help/training', type='http', auth='user', methods=['GET'], readonly=True)
+    def training_library(self, topic='', q='', page='1', **kwargs):
+        if not request.env.user._is_internal():
+            raise request.not_found()
+        arabic = (request.env.user.lang or '').startswith('ar')
+        page = int(page) if isinstance(page, str) and page.isascii() and page.isdigit() and len(page) < 6 else 1
+        context = library(arabic, topic, q.strip()[:100], page)
+        if context is None:
+            raise request.not_found()
+        response = request.render('jakh_branding.training_library', context)
+        response.headers['Cache-Control'] = 'private, no-store'
+        return response
+
+    @http.route('/jakh/help/training/course/<string:slug>', type='http', auth='user',
+                methods=['GET'], readonly=True)
+    def training_course(self, slug, lesson='', **kwargs):
+        if not request.env.user._is_internal():
+            raise request.not_found()
+        arabic = (request.env.user.lang or '').startswith('ar')
+        context = course(arabic, slug, lesson)
+        if context is None:
+            raise request.not_found()
+        response = request.render('jakh_branding.training_course', context)
+        response.headers['Cache-Control'] = 'private, no-store'
+        return response
+
+    @http.route('/jakh/help/training/media/<string:lesson>/<string:asset>',
+                type='http', auth='user', methods=['GET'], readonly=True)
+    def training_media(self, lesson, asset):
+        if not request.env.user._is_internal():
+            raise request.not_found()
+        path = media_path(lesson, asset)
+        if path is None:
+            raise request.not_found()
+        stream = Stream(type='path', path=str(path), mimetype=MEDIA_TYPES[asset],
+                        download_name=asset, public=False)
+        response = stream.get_response()
+        response.headers['Cache-Control'] = 'private, no-store'
         return response
 
 

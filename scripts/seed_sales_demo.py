@@ -33,7 +33,7 @@ try:
 except ImportError:  # Odoo's requirements normally provide it; fall back to Odoo's own clocks.
     freeze_time = None
 
-from seed_construction_demo import CONTEXT, Demo, RecoveryRejected, offline_only
+from seed_construction_demo import CONTEXT, Demo, RecoveryRejected, offline_only, quiet_chatter
 import seed_sales_demo_field as field_demo
 from uae_calendar import require_covered, working_day
 
@@ -893,7 +893,7 @@ def run(env, commit=False):
         raise RecoveryRejected('Install first: %s' % ', '.join(sorted(REQUIRED_MODULES - installed)))
     owner = env.ref('base.user_admin')
     owner_env = env(user=owner, su=False, context=dict(CONTEXT))
-    with offline_only():
+    with offline_only(), quiet_chatter(owner_env):
         try:
             manifest = SalesDemo(owner_env).run()
         except Exception:

@@ -41,7 +41,7 @@ class LandedCost(models.Model):
     journal_id = fields.Many2one('account.journal', check_company=True, domain="[('type', '=', 'general')]", groups=FINANCIAL)
     line_ids = fields.One2many('jakh.landed.cost.line', 'landed_cost_id', string='Allocation', readonly=True)
     state = fields.Selection([('draft', 'Draft'), ('done', 'Posted'), ('cancelled', 'Cancelled')], default='draft', required=True,
-                             readonly=True, tracking=True)
+                             readonly=True, tracking=True, string='Status')
     move_id = fields.Many2one('account.move', string='Journal entry', readonly=True, copy=False, check_company=True, groups=FINANCIAL)
 
     _server_fields = {'state', 'move_id', 'line_ids'}
@@ -212,9 +212,9 @@ class LandedCostLine(models.Model):
     order_id = fields.Many2one(related='purchase_line_id.order_id', string='Purchase order')
     product_id = fields.Many2one(related='purchase_line_id.product_id')
     wbs_id = fields.Many2one(related='purchase_line_id.jakh_wbs_id', string='WBS line')
-    quantity = fields.Float(string='Received', readonly=True, digits=(16, 6))
+    quantity = fields.Float(string='Received', readonly=True, digits=(16, 6), min_display_digits=2)
     base_value = fields.Monetary(string='Received value', readonly=True, groups=FINANCIAL)
-    weight = fields.Float(readonly=True, digits=(16, 6))
+    weight = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2)
     amount = fields.Monetary(string='Share', readonly=True, groups=FINANCIAL)
     treatment = fields.Selection([('stock', 'Added to stock value'), ('cost', 'Charged to project cost')], required=True, readonly=True)
     move_ids = fields.Many2many('stock.move', 'jakh_landed_cost_line_move_rel', 'line_id', 'move_id', string='Receipts', readonly=True)

@@ -1,0 +1,121 @@
+// Project set-up checklist (R44): a summary, then one card per step with the same alignment for every step.
+// Logical properties only, so Arabic mirrors it; one column of cards from 576 px down (390 px phones).
+$jakh-setup-ink: #20333b;
+$jakh-setup-teal: #146e65;
+$jakh-setup-line: #e0e7e6;
+$jakh-setup-muted: #748891;
+$jakh-setup-width: 980px;
+
+// The interior standard lets every form sheet use the whole width; a checklist reads better at a set width.
+body.o_web_client .o_action_manager .o_form_view.jakh-setup-form {
+    .o_form_sheet { max-width: $jakh-setup-width; margin-inline: auto; }
+    .o-mail-Form-chatter { max-width: $jakh-setup-width !important; margin-inline: auto; }
+    // The team table sits in its card like a notebook's table: no grey frame of its own.
+    .jakh-setup-team .o_list_renderer { padding: 0; background: transparent; border: 0; }
+    @media (max-width: 575.98px) {
+        // Role and person fit beside each other at 390 px instead of scrolling the delete column away.
+        .jakh-setup-team .o_list_renderer .o_list_table td.o_data_cell,
+        .jakh-setup-team .o_list_renderer .o_list_table th { min-width: 0; max-width: none; }
+    }
+}
+
+.o_form_view.jakh-setup-form {
+    .jakh-setup-summary {
+        display: grid;
+        gap: 10px;
+        margin-block: 4px 18px;
+        padding: 16px 20px;
+        background: #f0f7f4;
+        border: 1px solid #cde0d8;
+        border-radius: 12px;
+    }
+    .jakh-setup-count { font-size: 18px; font-weight: 700; line-height: 1.4; color: #173f45; }
+    .jakh-setup-bar { display: block; width: 100%; }
+    .jakh-setup-bar .o_progressbar {
+        --ProgressBarField-width: 100%;
+        --ProgressBarField-height: 10px;
+        padding-inline: 0;
+        .progress { flex: 1 1 auto; border-radius: 999px; background: #dbe7e3; }
+        .progress-bar { background: $jakh-setup-teal; border-radius: 999px; }
+        .o_progressbar_value { min-width: 48px; justify-content: flex-end; font-weight: 600; color: #173f45; font-variant-numeric: tabular-nums; }
+    }
+    .jakh-setup-facts { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 24px; color: #45616a; }
+    .jakh-setup-start { font-weight: 600; color: $jakh-setup-ink; }
+    .jakh-setup-fact {
+        display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px; min-width: 0;
+        .o_form_label { margin: 0; font-weight: 400; color: #45616a; }
+        .o_field_widget { width: auto; min-width: 0; overflow-wrap: anywhere; }
+        .o_field_many2one:not(.o_readonly_modifier) { min-width: 200px; }
+    }
+    .jakh-setup-start-edit { margin-block: 0 8px; }
+
+    .jakh-setup-steps { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: jakh-setup-step; }
+    .jakh-setup-step {
+        counter-increment: jakh-setup-step;
+        display: grid;
+        grid-template-columns: 36px minmax(0, 1fr) auto;
+        align-items: start;
+        gap: 12px 16px;
+        padding: 16px 20px;
+        background: #fff;
+        border: 1px solid $jakh-setup-line;
+        border-radius: 12px;
+        &::before {
+            content: counter(jakh-setup-step);
+            grid-row: 1;
+            grid-column: 1;
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #e8f3ef;
+            color: $jakh-setup-teal;
+            font-size: 16px;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+        }
+    }
+    .jakh-setup-step-main { grid-row: 1; grid-column: 2; display: grid; gap: 4px; min-width: 0; }
+    .jakh-setup-step-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; min-height: 36px; }
+    // Size and colour are the interior's form heading (readability.scss).
+    .jakh-setup-step-title { margin: 0; line-height: 1.3; overflow-wrap: anywhere; }
+    .jakh-setup-step-head .o_field_badge .badge { padding: 4px 10px; font-size: 12.5px; font-weight: 600; }
+    .jakh-setup-step-note { display: block; color: #4f666e; overflow-wrap: anywhere; }
+    .jakh-setup-step-actions {
+        grid-row: 1;
+        grid-column: 3;
+        align-self: center;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 8px;
+        &:empty { display: none; }
+        .btn { white-space: nowrap; }
+    }
+    // The team table uses the whole card under its step's header, status and button.
+    .jakh-setup-team { grid-column: 1 / -1; display: block; width: 100%; min-width: 0; }
+
+    // Status colours the step number too: done teal, to do amber, not applicable muted.
+    .jakh-setup-step:has(.text-bg-success)::before { background: $jakh-setup-teal; color: #fff; }
+    .jakh-setup-step:has(.text-bg-warning)::before { background: #fff3dc; color: #8a5300; }
+    .jakh-setup-step:has(.text-bg-300) {
+        background: #f6f8f7;
+        border-style: dashed;
+        &::before { background: #eef1f0; color: $jakh-setup-muted; }
+        .jakh-setup-step-note { color: $jakh-setup-muted; }
+        .jakh-setup-step-head .jakh-setup-step-title { color: $jakh-setup-muted; }
+    }
+
+    @media (max-width: 575.98px) {
+        .jakh-setup-summary { padding: 14px; }
+        .jakh-setup-count { font-size: 17px; }
+        .jakh-setup-step {
+            grid-template-columns: 32px minmax(0, 1fr);
+            gap: 10px 12px;
+            padding: 14px;
+            &::before { width: 32px; height: 32px; font-size: 15px; }
+        }
+        .jakh-setup-step-actions { grid-row: auto; grid-column: 2; justify-content: flex-start; .btn { white-space: normal; text-align: start; } }
+    }
+}

@@ -24,8 +24,9 @@ Owner run: off-VM backup restore-verified 05:40 UTC (78 users, 2 companies, 166 
 service healthy; 7.49 GB free before the switch. The failed rehearsal's private copy is kept (moved, not deleted)
 under `/var/lib/jakh-native-pdf-20261201b/failed-20261202T0543/`.
 
-**`main` does not contain the live ERP source.** Bring `handover/2026-11-26-laptop-continuity` and
-`work/native-pdf-live-2026-12-01` into `main` before the next ERP change. Retention (28 November brief): the
+**`main` now contains the live ERP source** (main/live sync, 2 December 2026,
+`handover/main-live-sync-2026-12-02/README.md`): commit `cf1ea42e` rebuilds byte-identical to the live image; the
+fixes committed after it are in `main` but not live until the next ERP release. Retention (28 November brief): the
 rehearsal added a golden copy; keep the newest two, archive-first; the first attempt's `/opt/jakh-native-pdf-20261201`
 and `/var/lib/jakh-native-pdf-20261201` folders can go then.
 
@@ -34,6 +35,12 @@ and `/var/lib/jakh-native-pdf-20261201` folders can go then.
 **Website R21 LIVE since 1 December 2026, 12:22 UTC: commit `5836e9d0`, image `sha256:0c8338e834958288ac5e3b1e592e6c7e2725b7b78e27b58d2bd497a87bb19869`, parent R20 `c6901667`. Main JS `index-D_ucrk4_.js`, CSS `index-D-gwW7X9.css`, vendor `vendor-vf9zdaai.js`. Owner run in Cloud Shell: build matched the manifest; facts (VM disk 7.5 GB free, ERP login 302), isolated rehearsal 72 pages and cutover 72 pages with no failures, 15 routes added, R20 assets still served. The first attempt stopped before any upload because Cloud Shell had no active gcloud account; `gcloud auth login` fixed it. Outside check (12:23–12:30 UTC, through Cloudflare): all 72 sitemap pages 200 and byte-identical to the reviewed build (the English homepage first came from Cloudflare's 5-minute cache, then matched), sitemap identical, site icon on every page, icon and all 10 guide share images 200, R20 main JS/CSS still 200, redirects 308, ERP sign-in 302; the SEO audit found no heading, canonical, language-pair, duplicate or metadata issue.**
 
 Prepared: From the owner's SEO check of jakh.net ("Check JAKH ERP SEO is set up perfectly", then "Yes"): site icon on every page, each guide shares its own 1200 x 630 image, breadcrumb data uses Home/Resources/Solutions, all six commercial guides linked from their solution page, no skipped heading levels, Pricing breadcrumb contrast, eight shorter titles (owner-approved). Branch `work/website-r21-seo-2026-12-01`, release `jakh-website-20261201-r21`, folder `website-20261201-r21`, manifest `deploy/release/website-r21.json` (72 pages, 152 redirects), parent only the live R20 image `c6901667`. Owner command `deploy/release/run_website_search_fixes.sh`. R20 main JS/CSS retained. Website only; nothing deployed. [R21 handover](../handover/website-r21-2026-12-01/README.md).
+
+# 30 November 2026 — Arabic Training Library LIVE (Codex release; recorded, not redeployed)
+
+ERP release `jakh-demo-20261130-learning-library`, container `jakh-demo-r47-learning-library-live`, `jakh_branding` 20.0.1.22.2, built by Codex as two overlays on the R47 document-control release (`e91d4725ef6a` → `jakh-demo-20261130-arabic-training`, image `2ee26286e389` → learning library). ERP → Help & Product Information → Training Library: 10 learning paths, 102 courses, 1,050 catalogue entries, 871 unique Arabic lessons (12:02:10), Dashboards last. Media on the attached 20 GiB disk `jakh-arabic-training-media`. OPS has an "ERP Training Library" link (`jakh-crm-live`, image `e6779999afed…`, previous `67e23293d0d1…` kept stopped). Scheduled rule 2 ("Plan the handover before a project ends") fixed in live data: delegated server action 1034 given `base.group_system`, captured in the nightly golden. ERP backups `daily/2026-11-30T090925Z`, `T112346Z`, `T114419Z` and OPS `crm/daily/2026-11-30T100051Z` passed isolated restores before each change.
+
+Recorded by Claude from Codex's handover: deployed patches, scripts, media manifest and evidence in [handover/training-library-live-2026-11-30](../handover/training-library-live-2026-11-30/README.md). Checked at recording (30 Nov about 12:30 UTC): sign-in 200, `/jakh/help/training` 303 to sign-in, OPS 200, archive hashes match. **Open:** post-reset check after the 1 Dec 02:00 Dubai reset (rule 2 running on its own, signed-in library and OPS link); the live R47 source since 23 Nov exists only as overlays on the laptop, not in Git; other scheduled Designer rules can hit the same permission error; no rehearsed media-disk restore. Do not redeploy or rerun these overlays.
 
 # 28 November 2026 — Demo-data clean-up done: 2.3 GB → 8.8 GB free (77%)
 
@@ -106,6 +113,29 @@ served; new JS `index-B0GVp4EO.js`, CSS/vendor unchanged. One gateway asset rout
 ERP sign-in remained 302. Initial incomplete transfer was refused before cutover; completed
 transfer matched the reviewed build before the owner resumed. No ERP/OPS/data release.
 [R16 handover](../handover/website-seo-2026-11-18/README.md). **Do not rerun R16.**
+
+# 18 November 2026 — R44 prepared, NOT deployed: every View-as position shows its data on its dashboard, on the live R43
+
+R43 is the live release (17 November 2026, about 13:40 UTC, passed: app `jakh-demo-r43-live`, image `sha256:28b6ac06…`, 5 layers,
+receipt `public-r43-live-5f788cf5b093`, release `jakh-demo-20261117-r43`; recorded by the release session on
+`work/demo-readiness-2026-11-14`) until the owner runs R44. Release commit `9c4813c0c93a5bfebc0662dd0597fd3fa81dafd5`, branch
+`work/r44-view-as-dashboards-2026-11-18`: `update_public_view_as_dashboards.py` and the owner command
+`run_public_view_as_dashboards.sh` (app `jakh-demo-r44-live`, release `jakh-demo-20261118-r44`, receipt folder `public-r44-live-<id>`,
+unit `jakh-view-as-dashboards-<UTC>`). Accepts only the exact live R43 (source `213a396`); R42, R41, R40 and R39 must be stopped;
+refused 21:00–22:40 UTC; 7 layers expected. Commercial dashboards load; View as opens the designation's named colleague on its own
+company; dashboards get "12 months" and the demo opens on it; portal cards per persona; Arabic CVR tab; default task stages in
+both languages (upgrade step jakh_core 20.0.2.33.0). Owner steps: `handover/view-as-dashboards-r44-2026-11-18/README.md`.
+
+# 17 November 2026 — R43 prepared, NOT deployed: the demo walkthrough fixes, on the live R42
+
+R42 stays the live release until the owner runs R43. Release commit `213a3960bb338705d7cac0815c340190ee105593`, branch
+`work/r43-demo-fixes-2026-11-17`: `update_public_walkthrough_fixes.py` and the owner command
+`run_public_walkthrough_fixes.sh` (app `jakh-demo-r43-live`, release `jakh-demo-20261117-r43`, receipt folder
+`public-r43-live-<id>`, unit `jakh-walkthrough-fixes-<UTC>`). Accepts only the exact live R42 (image `sha256:4c56fc8b…`,
+3 layers, receipt `public-r42-live-f378214334b9`, source `41b7ccd`); R41, R40 and R39 must be stopped; refused 21:00–22:40
+UTC. Fixes findings 1–12 and 14 of `handover/demo-walkthrough-2026-11-17` in source and in a demo phase (named
+colleagues instead of View-as accounts, purchase VAT, supplier name, no SHOW- codes, a demonstration calendar the
+nightly reset keeps current). Owner steps: `handover/walkthrough-fixes-r43-2026-11-17/README.md`.
 
 # 17 November 2026 — R42 live (about 08:20 UTC): browser-check fixes and English day-first dates
 

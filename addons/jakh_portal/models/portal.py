@@ -186,7 +186,7 @@ class SubcontractApplication(models.Model):
                                       'attachment_id', string='Supporting documents', readonly=True)
     submitted_by = fields.Many2one('res.users', readonly=True)
     state = fields.Selection([('submitted', 'Submitted'), ('accepted', 'Accepted'), ('rejected', 'Rejected')],
-                             default='submitted', required=True, readonly=True, tracking=True)
+                             default='submitted', required=True, readonly=True, tracking=True, string='Status')
     service_entry_ids = fields.Many2many('jakh.subcontract.service.entry', string='Service entries', readonly=True)
     review_note = fields.Text(string='Review note')
 
@@ -252,7 +252,7 @@ class SubcontractApplicationLine(models.Model):
     application_id = fields.Many2one('jakh.subcontract.application', required=True, ondelete='cascade', index=True)
     company_id = fields.Many2one(related='application_id.company_id', store=True)
     purchase_line_id = fields.Many2one('purchase.order.line', string='Order line', required=True, readonly=True)
-    claimed_quantity = fields.Float(string='Claimed this period', readonly=True, digits=(16, 6))
+    claimed_quantity = fields.Float(string='Claimed this period', readonly=True, digits=(16, 6), min_display_digits=2)
 
 
 class SiteDiary(models.Model):

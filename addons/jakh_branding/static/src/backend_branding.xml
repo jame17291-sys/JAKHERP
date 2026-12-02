@@ -21,6 +21,14 @@
         </xpath>
     </t>
 
+    <!-- The error box speaks the person's language (demo walkthrough, 17 November 2026): the engine's body
+         text has no Arabic, so an Arabic screen showed it in English. Title, details and Close are unchanged. -->
+    <t t-name="jakh_branding.ErrorDialogBody" t-inherit="web.ErrorDialog" t-inherit-mode="extension">
+        <xpath expr="//div[@role='alert']/p" position="replace">
+            <p>Something went wrong. Try again; if it happens again, send this report to your JAKH ERP support contact.</p>
+        </xpath>
+    </t>
+
     <t t-name="jakh_branding.OptionalFeature" t-inherit="web.UpgradeDialog" t-inherit-mode="extension">
         <xpath expr="//Dialog" position="replace">
             <Dialog title.translate="Optional feature not included">

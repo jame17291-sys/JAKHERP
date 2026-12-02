@@ -20,8 +20,11 @@ ROLE_FAMILIES = {
     'auditor': 'audit', 'hr_manager': 'hr', 'timekeeper': 'hr', 'plant_manager': 'plant',
     'workshop_supervisor': 'plant', 'maintenance_technician': 'plant', 'fleet_coordinator': 'plant',
 }
-PERIODS = ('month', 'quarter', 'year')
-SECTIONS = ('kpis', 'gauges', 'chart', 'reminders', 'reports')
+# Period to date (month, quarter, year), or the last twelve months to today compared with the twelve before
+# (18 November 2026: a demonstration database's history is fixed, so its month to date reads 0).
+PERIODS = ('month', 'quarter', 'year', 'twelve_months')
+# R44: the project manager's and director's dashboards add attention, health, outlook, bids and pipeline.
+SECTIONS = ('kpis', 'gauges', 'chart', 'reminders', 'reports', 'attention', 'health', 'outlook', 'bids', 'pipeline')
 LAYOUT_LIMIT = 80
 
 
@@ -37,7 +40,7 @@ class Dashboard(models.AbstractModel):
     _description = 'Permission-aware JAKH Dashboard'
 
     @api.model
-    def get_data(self, project_offsets=None, project_limit=20, period='month'):
+    def get_data(self, project_offsets=None, project_limit=20, period=None):
         if not self.env.user.has_group('base.group_user'):
             raise AccessError(self.env._('An internal account is required.'))
         today = fields.Date.to_string(fields.Date.context_today(self))
@@ -99,9 +102,10 @@ class Dashboard(models.AbstractModel):
         }
 
     @api.model
-    def get_role_centre(self, period='month'):
-        """Only the role centre depends on the period: switching month, quarter or
-        year reloads it alone, never the record cards or the project portfolio."""
+    def get_role_centre(self, period=None):
+        """Only the role centre depends on the period: switching month, quarter, year or
+        twelve months reloads it alone, never the record cards or the project portfolio.
+        Without a period, the database's default period (_jakh_default_period)."""
         if not self.env.user.has_group('base.group_user'):
             raise AccessError(self.env._('An internal account is required.'))
         return self._jakh_role_centre(period)
@@ -109,10 +113,10 @@ class Dashboard(models.AbstractModel):
     # ------------------------------------------------------------ role centres
 
     @api.model
-    def _jakh_role_centre(self, period='month'):
+    def _jakh_role_centre(self, period=None):
         """Role-specific KPIs, gauges, chart, reminders and reports for the user's designation."""
         if period not in PERIODS:
-            period = 'month'
+            period = self._jakh_default_period()
         preset = self.env.user.jakh_access_preset_id
         family = ROLE_FAMILIES.get(preset.code)
         provider = family and getattr(self, '_jakh_role_centre_%s' % family, None)
@@ -127,6 +131,12 @@ class Dashboard(models.AbstractModel):
                 'company': company.name, 'currency': company.currency_id.name,
                 'period': self._jakh_period_info(period), 'kpis': [], 'gauges': [], 'chart': False,
                 'reminders': [], 'reports': [], 'layout': layout, **data}
+
+    @api.model
+    def _jakh_default_period(self):
+        """The period the role centre opens on: month to date. jakh_branding opens a demonstration database
+        on the last twelve months, whose fixed sample history would otherwise read 0 for the month."""
+        return 'month'
 
     @api.model
     def set_role_centre_layout(self, family, layout):
@@ -151,8 +161,12 @@ class Dashboard(models.AbstractModel):
 
     @api.model
     def _jakh_periods(self, period='month'):
-        """(today, (start, end), (previous_start, previous_end)) for period-to-date."""
+        """(today, (start, end), (previous_start, previous_end)) for period-to-date, or for the last twelve
+        months to today against the twelve months before them."""
         today = fields.Date.context_today(self)
+        if period == 'twelve_months':
+            start = today - relativedelta(years=1, days=-1)
+            return today, (start, today), (start - relativedelta(years=1), start - relativedelta(days=1))
         if period == 'year':
             start, step = today.replace(month=1, day=1), relativedelta(years=1)
         elif period == 'quarter':

@@ -19,6 +19,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.addons.jakh_core.workflow import has_server_defaults
 from odoo.tools.misc import format_date, formatLang
 
+from . import project_health
 from .procurement import REPORT_READ_ROLES, form_action, lock_records, require_role
 from .reporting_workflow import REPORT_ROLES, OriginalDelivery, _totals
 
@@ -186,7 +187,7 @@ class ConstructionControl(models.AbstractModel):
 
     @api.model
     def _collections(self, project, as_of):
-        """Signed company-currency allocations of posted native payments.
+        """Signed company-currency allocations of posted payments.
 
         Credits, exchange differences and write-offs are not cash receipts.
         Tax-inclusive payment allocations remain separate from tax-exclusive
@@ -401,7 +402,7 @@ class ConstructionControl(models.AbstractModel):
 
     @api.model
     def _basis(self):
-        return _('Company currency, tax-exclusive signed approved and posted facts as of the report date. Received exposure is not added to actual costs. Each BOQ/location fact appears once; historical WBS-only data remains unallocated. WBS forecasts remain at project summary level, never silently split by building. Physical progress uses the latest accepted schedule percentage, weighted by original WBS budget; it is undefined if a funded WBS lacks status. Financial progress is approved certified gross divided by revised contract value; billing is posted gross divided by that same value. Values can be negative or exceed 100% after controlled adjustments. Matched receipts are tax-inclusive allocations of posted native payments or bank statements, including advances and retention releases; credits and write-offs are excluded and bank clearance is not asserted. Unbilled includes draft invoices and posted credits not yet acknowledged as cancelled measurements; age starts at approval, or certificate date for historical approvals without a timestamp.') + '\n\n' + self._forecast_basis_note()
+        return _('Company currency, tax-exclusive signed approved and posted facts as of the report date. Received exposure is not added to actual costs. Each BOQ/location fact appears once; historical WBS-only data remains unallocated. WBS forecasts remain at project summary level, never silently split by building. Physical progress uses the latest accepted schedule percentage, weighted by original WBS budget; it is undefined if a funded WBS lacks status. Financial progress is approved certified gross divided by revised contract value; billing is posted gross divided by that same value. Values can be negative or exceed 100% after controlled adjustments. Matched receipts are tax-inclusive allocations of posted payments or bank statements, including advances and retention releases; credits and write-offs are excluded and bank clearance is not asserted. Unbilled includes draft invoices and posted credits not yet acknowledged as cancelled measurements; age starts at approval, or certificate date for historical approvals without a timestamp.') + '\n\n' + self._forecast_basis_note()
 
     @api.model
     def _forecast_basis_note(self):
@@ -430,9 +431,12 @@ class ConstructionControl(models.AbstractModel):
             summaries = self._summaries(self._scope_many(projects), as_of)
             for project in projects:
                 summary = summaries[project.id]
+                # R44: which of these numbers are problems, why and where to look (project_health.py, shared).
                 overview.append({'id': project.id, 'name': project.display_name,
                                  **{key: summary[key] for key in ('revised_budget', 'forecast_final_cost', 'forecast_margin',
-                                                                 'physical_percent', 'financial_percent', 'cost_performance_index', 'schedule_performance_index')}})
+                                                                 'physical_percent', 'financial_percent', 'cost_performance_index', 'schedule_performance_index',
+                                                                 'revised_revenue', 'actual_cost')},
+                                 'health': project_health.describe(self.env, summary, company.currency_id)})
             # Totals cover the entire permitted active portfolio, not just the
             # visible page. Native grouped queries retain record/field rules
             # and avoid materializing every historical fact in Python.
@@ -471,7 +475,7 @@ class ConstructionReport(models.TransientModel):
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     as_of_date = fields.Date(required=True, default=fields.Date.context_today)
-    wbs_id = fields.Many2one('jakh.wbs', check_company=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', check_company=True)
     contract_line_id = fields.Many2one('jakh.project.contract.line', string='BOQ item', check_company=True)
     location_id = fields.Many2one('jakh.project.location', check_company=True)
     discipline_id = fields.Many2one('jakh.discipline', check_company=True)
@@ -612,7 +616,7 @@ class ConstructionReport(models.TransientModel):
         }
 
     def _display_percent(self, value):
-        return self.env._('Undefined') if value is None else ('%.2f%%' % value)
+        return self.env._('Not enough data') if value is None else ('%.2f%%' % value)
 
     def _forecast_presentation(self, summary):
         """Explain existing totals without substituting a new forecast method."""
@@ -754,7 +758,7 @@ class ConstructionReport(models.TransientModel):
                 summary_sheet.write_string(index, 0, label)
                 value = payload['summary'][key]
                 if value is None:
-                    summary_sheet.write_string(index, 1, self.env._('Undefined'))
+                    summary_sheet.write_string(index, 1, self.env._('Not enough data'))
                 else:
                     summary_sheet.write_number(index, 1, value, money)
             summary_sheet.write_string(len(labels) + 1, 0, self.env._('Project totals are unfiltered; the detail table uses the selected BOQ/location filters.'))
@@ -845,7 +849,7 @@ class ConstructionReportLine(models.TransientModel):
     report_id = fields.Many2one('jakh.construction.report', required=True, ondelete='cascade')
     company_id = fields.Many2one(related='report_id.company_id', store=True)
     currency_id = fields.Many2one(related='report_id.currency_id')
-    wbs_id = fields.Many2one('jakh.wbs', required=True)
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True)
     contract_line_id = fields.Many2one('jakh.project.contract.line', string='BOQ item')
     building_id = fields.Many2one('jakh.project.location', string='Building')
     location_id = fields.Many2one('jakh.project.location', string='Location')
@@ -988,7 +992,7 @@ def _sections_workbook(env, company, metadata, sections):
     (the sheet name, else the title), ``columns`` [(key, label, kind)], ``rows`` (dicts by key, or
     lists by position), optional ``total`` (one more row) and ``note``. Kinds: text, date, money,
     number, percent, index; a row's ``_kinds`` overrides a column's kind for that row. Numbers stay
-    numbers, so totals can be checked in the spreadsheet; None reads "Undefined"."""
+    numbers, so totals can be checked in the spreadsheet; None reads "Not enough data"."""
     output = io.BytesIO()
     workbook = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False})
     rtl = (env.context.get('lang') or env.user.lang or '').startswith('ar')
@@ -1025,7 +1029,7 @@ def _sections_workbook(env, company, metadata, sections):
                 elif isinstance(value, (int, float)) and not isinstance(value, bool):
                     sheet.write_number(index, column, value, (bold if total else formats)['money'])
                 elif value is None and kind in XLSX_FORMATS:
-                    sheet.write_string(index, column, env._('Undefined'))
+                    sheet.write_string(index, column, env._('Not enough data'))
                 else:
                     sheet.write_string(index, column, '' if value is None or value is False else str(value), strong if total else None)
         sheet.freeze_panes(start + 1, 1)
@@ -1118,7 +1122,7 @@ class ProjectThresholdPolicy(models.Model):
     comparison = fields.Selection([('gt', 'Greater than'), ('lt', 'Less than')], required=True, default='gt')
     threshold = fields.Float(required=True, digits=(16, 4))
     escalation_days = fields.Integer(required=True, default=3)
-    state = fields.Selection([('draft', 'Draft'), ('active', 'Approved / active'), ('retired', 'Retired')], required=True, default='draft', readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('active', 'Approved / active'), ('retired', 'Retired')], required=True, default='draft', readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     approved_at = fields.Datetime(readonly=True)
     alert_ids = fields.One2many('jakh.project.threshold.alert', 'policy_id', readonly=True)
@@ -1209,7 +1213,7 @@ class ProjectThresholdPolicy(models.Model):
         lock_records(self)
         value = self._metric_value()
         now = fields.Datetime.now()
-        super(ProjectThresholdPolicy, self).write({'last_checked_at': now, 'evaluation_note': self.env._('Undefined measure; existing alerts remain open.') if value is None else False})
+        super(ProjectThresholdPolicy, self).write({'last_checked_at': now, 'evaluation_note': self.env._('Not enough data to measure; existing alerts remain open.') if value is None else False})
         Alert = self.env['jakh.project.threshold.alert']
         alert = Alert.search([('policy_id', '=', self.id)], limit=1)
         if value is None:
@@ -1271,7 +1275,7 @@ class ProjectThresholdAlert(models.Model):
     escalation_at = fields.Datetime(readonly=True)
     resolved_at = fields.Datetime(readonly=True)
     occurrence_count = fields.Integer(readonly=True, default=1)
-    state = fields.Selection([('open', 'Open'), ('escalated', 'Escalated'), ('resolved', 'Resolved')], readonly=True, required=True, default='open', tracking=True)
+    state = fields.Selection([('open', 'Open'), ('escalated', 'Escalated'), ('resolved', 'Resolved')], readonly=True, required=True, default='open', tracking=True, string='Status')
     resolution_note = fields.Text(readonly=True)
     _policy_once = models.Constraint('UNIQUE(policy_id)', 'A policy has one deduplicated exception history.')
 

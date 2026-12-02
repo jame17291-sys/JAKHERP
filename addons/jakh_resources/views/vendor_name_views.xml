@@ -73,12 +73,12 @@
 
   <!-- Expense emails to approvers and to employees without an account. -->
   <template id="vendor_name_expense_submitted" inherit_id="hr_expense.hr_expense_template_submitted_expenses" name="JAKH expense approval email">
-    <xpath expr="//p[contains(., 'waiting for your approval in')]" position="replace">
+    <xpath expr="//p[following-sibling::p[1]/strong[@t-out='expenses_count']]" position="replace">
       <p>A new expense is waiting for your approval in JAKH ERP.</p>
     </xpath>
     <xpath expr="//a[contains(@href, 'odoo.com')]/.." position="replace"/>
   </template>
   <template id="vendor_name_expense_no_user" inherit_id="hr_expense.hr_expense_template_register_no_user" name="JAKH expense email without account">
-    <xpath expr="//p[contains(., 'Powered by')]" position="replace"/>
+    <xpath expr="//p[a[@href='https://www.odoo.com']]" position="replace"/>
   </template>
 </odoo>

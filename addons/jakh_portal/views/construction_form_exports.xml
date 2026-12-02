@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <record id="mar_form_export" model="ir.ui.view">
+    <field name="name">jakh.submittal.mar.export</field>
+    <field name="model">jakh.submittal</field>
+    <field name="inherit_id" ref="mar_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_print_mar" type="object" string="Print MAR PDF" invisible="not id"/>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <group string="Material approval details">
+          <group>
+            <field name="mar_specification" readonly="state != 'draft'"/>
+            <field name="mar_contract_reference" readonly="state != 'draft'"/>
+            <field name="mar_boq_reference" readonly="state != 'draft'"/>
+            <field name="mar_location_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+          </group>
+          <group>
+            <field name="mar_required_on_site" readonly="state != 'draft'"/>
+            <field name="mar_drawing_ids" readonly="state != 'draft'" widget="many2many_tags" options="{'no_create': True}"/>
+          </group>
+          <field name="mar_compliance" readonly="state != 'draft'"/>
+        </group>
+        <field name="mar_item_ids" readonly="state != 'draft'">
+          <list editable="bottom">
+            <field name="description"/><field name="manufacturer"/><field name="model_reference"/>
+            <field name="supplier"/><field name="origin" optional="hide"/><field name="standard"/>
+            <field name="deviation"/><field name="evidence_reference"/>
+          </list>
+        </field>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="jakh_operations.action_wir" model="ir.actions.act_window">
+    <field name="domain">[('kind', '=', 'inspection'), '|', ('material_installation_id', '!=', False), ('work_request', '=', True)]</field>
+    <field name="context">{'default_kind': 'inspection', 'default_work_request': True}</field>
+  </record>
+  <record id="inspection_form_checklist" model="ir.ui.view">
+    <field name="name">jakh.assurance.case.inspection.checklist</field>
+    <field name="model">jakh.assurance.case</field>
+    <field name="inherit_id" ref="inspection_portal_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet" position="inside">
+        <group string="Inspection form details" invisible="kind != 'inspection' or not (material_receipt_line_id or material_installation_id or work_request)">
+          <field name="work_request" invisible="1" force_save="1"/>
+          <field name="inspection_appointment" readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')"/>
+          <field name="inspection_contract_reference" readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')"/>
+          <field name="inspection_test_reference" readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')"/>
+          <field name="inspection_checkpoint_ids" readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')">
+            <list editable="bottom">
+              <field name="criterion"/><field name="measured"/><field name="hold_point"/><field name="result"/><field name="note"/>
+            </list>
+          </field>
+        </group>
+      </xpath>
+    </field>
+  </record>
+  <record id="mir_form_export" model="ir.ui.view">
+    <field name="name">jakh.inspection.mir.export</field>
+    <field name="model">jakh.assurance.case</field>
+    <field name="inherit_id" ref="jakh_operations.mir_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_print_mir" type="object" string="Print MIR PDF" invisible="not id"/>
+      </xpath>
+      <xpath expr="//field[@name='material_receipt_line_id']" position="after">
+        <field name="mir_delivery_note" readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')"/>
+        <field name="mir_companion_ids" widget="many2many_tags" invisible="not material_receipt_line_id"
+               readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')"
+               domain="[('id', '!=', id), ('project_id', '=', project_id), ('kind', '=', 'inspection'), ('material_receipt_line_id', '!=', False)]"
+               options="{'no_create': True, 'no_open': True}"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="wir_form_export" model="ir.ui.view">
+    <field name="name">jakh.inspection.wir.export</field>
+    <field name="model">jakh.assurance.case</field>
+    <field name="inherit_id" ref="jakh_operations.wir_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_print_wir" type="object" string="Print WIR PDF" invisible="not id"/>
+      </xpath>
+      <xpath expr="//field[@name='material_result']" position="attributes">
+        <attribute name="invisible" add="work_request" separator=" or "/>
+      </xpath>
+      <xpath expr="//field[@name='material_installation_id']" position="attributes">
+        <attribute name="invisible">work_request</attribute>
+        <attribute name="required">not work_request</attribute>
+      </xpath>
+      <xpath expr="//field[@name='material_installation_id']" position="after">
+        <field name="work_request" readonly="state != 'draft' or material_installation_id" force_save="1"/>
+        <field name="inspection_activity" required="work_request" readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')"/>
+        <field name="inspection_drawing_ids" widget="many2many_tags" options="{'no_create': True}"
+               readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')"/>
+        <field name="inspection_itp_id" required="work_request" options="{'no_create': True}"
+               readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')"/>
+        <field name="inspection_method_id" options="{'no_create': True}"
+               readonly="portal_inspection_requested_at or state in ('closed', 'cancelled')"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

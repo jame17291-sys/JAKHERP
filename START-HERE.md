@@ -1,5 +1,18 @@
 # JAKH: start here on any laptop or with any AI
 
+## `main` now holds the live ERP source — 2 December 2026
+
+Start any ERP change from `main`. Commit `cf1ea42e` (on `main`) rebuilds byte for byte into the live demo's JAKH code
+(checked against the running image `jakh-demo-r47-native-pdf-live`). `main` also carries checked fixes for problems
+the repository's own tests found in that live code; they reach the demo only with the next ERP release. Read
+`handover/main-live-sync-2026-12-02/README.md`.
+
+## Arabic Training Library live — 30 November 2026
+
+Live ERP is `jakh-demo-20261130-learning-library` (Codex's R47 overlays, not a Git build). Read
+`handover/training-library-live-2026-11-30/README.md` before any ERP release or rollback: it lists the live
+identities, the deployed patches and what is still open, including that the live R47 source is not yet in Git.
+
 ## Demo releases must not fill the server — 28 November 2026
 
 Before preparing or running any demo (ERP) release, read `handover/demo-retention-2026-11-28/README.md`.
@@ -9,13 +22,25 @@ to release below 5 GB free, and send website changes through Git and the website
 
 **Demo ERP PDFs live (2 December 2026, about 06:00 UTC):** quotations, pro formas, invoices and other standard
 documents print as PDFs (release `jakh-demo-20261201-native-pdf`; owner confirmed in the browser). The live ERP is
-built from `handover/2026-11-26-laptop-continuity` plus `work/native-pdf-live-2026-12-01`, **not from `main`**: start
-any ERP change from those branches, or first bring them into `main`. Record: `deploy/CURRENT-RELEASE.md` (2 December).
+built from `handover/2026-11-26-laptop-continuity` plus `work/native-pdf-live-2026-12-01`; both are now in `main`
+(main/live sync above). Record: `deploy/CURRENT-RELEASE.md` (2 December).
 
 **Website R16 live (18 November 2026, 14:33:56 UTC):** owner-run source `1e7078e` passed
 68-page rehearsal and gateway checks; external crawl also passed all 68 pages. Navigation
 links now exist in the initial HTML in both languages; content/pricing unchanged. R15 retained
 for rollback. [R16 record](handover/website-seo-2026-11-18/README.md). **Do not rerun R16.**
+
+**26 November 2026.** The [new-computer continuity guide](handover/continuity-2026-11-26/README.md) records the current live demo, backup handoff, and repeatable Chrome checks.
+
+**23 November — company WPS candidate, production pending.**
+Application source `1224e16f`, resources `20.0.1.35.0`; local branch
+`work/r47-wps-company-20261123`. Both synthetic encrypted-code installations
+passed the WPS checks; this is not provider approval or live deployment.
+Read [company WPS setup and limits](docs/R47-WPS.md) and
+[the sanitized verification receipt](docs/R47-WPS-VERIFICATION.json).
+Other providers need their own reviewed adapter. Keep all production WPS pending
+until that company’s provider accepts its test file.
+
 
 Current handover: **14 November 2026**. Canonical private repository:
 [**jame17291-sys/JAKHERP**](https://github.com/jame17291-sys/JAKHERP).
@@ -28,6 +53,15 @@ The owner confirmed successful rollout and a running R31 container; all sixteen
 previously empty report entries passed targeted live browser rechecks. Do not rerun
 R30 or R31. Main remains R29 pending deliberate combined release promotion;
 exhaustive business-state acceptance remains incomplete.
+
+**R44 prepared, NOT deployed (18 November 2026):** every View-as position shows its data on its dashboard, on the live R43 —
+owner steps in [the R44 handover](handover/view-as-dashboards-r44-2026-11-18/README.md) (release commit
+`9c4813c0c93a5bfebc0662dd0597fd3fa81dafd5`, branch `work/r44-view-as-dashboards-2026-11-18`). R43 (live since 17 November, about
+13:40 UTC) stays live until it runs.
+
+**R43 prepared, NOT deployed (17 November 2026):** the demo walkthrough fixes on the live R42 — owner steps in
+[the R43 handover](handover/walkthrough-fixes-r43-2026-11-17/README.md) (release commit `213a3960bb338705d7cac0815c340190ee105593`, branch
+`work/r43-demo-fixes-2026-11-17`). R42 (live since 17 November, 08:20 UTC) stays live until it runs.
 
 **OPS user packs live (15 November 2026, 15:09 UTC):** owner-run OPS update from `d870054` passed all
 five stages (`jakh-crm:5796928e1428`, schema 12, same records, fresh backup restore-tested; previous

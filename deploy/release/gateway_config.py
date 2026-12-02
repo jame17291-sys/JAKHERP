@@ -40,6 +40,12 @@ CACHE_MAP = """    map $uri $jakh_tenant_cache {
         ~^/[^/]+/static/ '';
     }
 """
+DEMO_IMMUTABLE_BUNDLES = r'''        # Public, fingerprinted bundles do not need to establish a browser session.
+        location ~ "^/web/assets/[a-f0-9]{7}/web\.assets_[a-z0-9_]+(\.rtl)?\.min\.(css|js)$" {
+            proxy_hide_header Set-Cookie;
+            proxy_pass http://jakh_erp_demo;
+        }
+'''
 # The ERP's external API is not offered at a system's address: XML-RPC, JSON-RPC, JSON-2, /json
 # and their documentation pages, sign-in by API and the version page. The web client uses none of
 # them, and they took password and key attempts outside the sign-in page and answered anonymous
@@ -99,7 +105,7 @@ SERVER = """    upstream {upstream} {{
         location ^~ /jakh-intake/ {{
             return 404;
         }}
-{external_api}        location = /websocket {{
+{external_api}{immutable_bundles}        location = /websocket {{
             proxy_read_timeout 3600s;
             proxy_pass http://{upstream}_websocket;
         }}
@@ -132,7 +138,8 @@ def server_block(record, api_open=False):
     upstream = 'jakh_erp_' + record['name'].replace('-', '_')
     purpose = ' '.join(record['purpose'].split()).split('. ')[0][:100]   # its first sentence
     return SERVER.format(upstream=upstream, alias=record['app_alias'], server_names=' '.join(served_names(record)),
-                         name=record['name'], purpose_line=purpose, external_api='' if api_open else EXTERNAL_API_HIDDEN)
+                         name=record['name'], purpose_line=purpose, external_api='' if api_open else EXTERNAL_API_HIDDEN,
+                         immutable_bundles=DEMO_IMMUTABLE_BUNDLES if record['name'] == 'demo' else '')
 
 
 LISTENER = '        listen 8081;\n'   # the base's internal enquiry listener (jakh.net's server)

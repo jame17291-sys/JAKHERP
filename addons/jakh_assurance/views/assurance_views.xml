@@ -24,10 +24,12 @@
   <record id="action_snags_list" model="ir.actions.act_window.view"><field name="sequence">1</field><field name="view_mode">list</field><field name="view_id" ref="view_snag_list"/><field name="act_window_id" ref="action_snags"/></record>
   <record id="action_snags_kanban" model="ir.actions.act_window.view"><field name="sequence">2</field><field name="view_mode">kanban</field><field name="view_id" ref="view_snag_kanban"/><field name="act_window_id" ref="action_snags"/></record>
   <record id="action_snags_form" model="ir.actions.act_window.view"><field name="sequence">3</field><field name="view_mode">form</field><field name="view_id" ref="view_snag_form"/><field name="act_window_id" ref="action_snags"/></record>
-  <menuitem id="menu_snags" name="Snags &amp; defects" parent="jakh_core.menu_assurance" action="action_snags" sequence="5"/>
-  <menuitem id="menu_cases" name="Quality &amp; HSE Actions" parent="jakh_core.menu_assurance" action="action_cases" sequence="10"/>
-  <menuitem id="menu_documents" name="Document Control &amp; Specifications" parent="jakh_core.menu_assurance" action="action_documents" sequence="20"/>
-  <menuitem id="menu_revisions" name="Document revisions" parent="jakh_core.menu_assurance" action="action_revisions" sequence="30"/>
+  <menuitem id="menu_quality_control" name="Quality control" parent="jakh_core.menu_assurance" sequence="10"/>
+  <menuitem id="menu_hse" name="Health, Safety &amp; Environment (HSE)" parent="jakh_core.menu_assurance" sequence="30"/>
+  <menuitem id="menu_snags" name="Snags &amp; defects" parent="menu_quality_control" action="action_snags" sequence="50"/>
+  <menuitem id="menu_cases" name="All quality &amp; HSE actions" parent="jakh_core.menu_assurance" action="action_cases" sequence="80"/>
+  <menuitem id="menu_documents" name="Document Control" parent="jakh_core.menu_assurance" action="action_documents" sequence="40"/>
+  <menuitem id="menu_revisions" name="Document revisions" parent="menu_documents" action="action_revisions" sequence="90"/>
   <!-- Analysis of this area's documents (31 October 2026). It replaced two Reports entries that
        repeated the actions above; jakh_operations adds the site diary analysis here. -->
   <record id="action_case_analysis" model="ir.actions.act_window"><field name="name">Quality &amp; HSE analysis</field><field name="res_model">jakh.assurance.case</field><field name="view_mode">graph,pivot,list,form</field>

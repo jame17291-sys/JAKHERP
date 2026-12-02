@@ -16,7 +16,7 @@ class Document(models.Model):
     code = fields.Char(required=True, index=True)
     project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True, readonly=True, index=True)
-    wbs_id = fields.Many2one('jakh.wbs', check_company=True, ondelete='restrict')
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', check_company=True, ondelete='restrict')
     kind = fields.Selection([
         ('drawing', 'Drawing'), ('submittal', 'Submittal'), ('specification', 'Specification'),
         ('method', 'Method Statement'), ('itp', 'Inspection / Test Plan'), ('correspondence', 'Correspondence'),
@@ -70,7 +70,7 @@ class DocumentRevision(models.Model):
     submitted_at = fields.Datetime(readonly=True, copy=False)
     completed_at = fields.Datetime(readonly=True, copy=False)
     approved_by_id = fields.Many2one('res.users', readonly=True, copy=False)
-    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Awaiting Review'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, copy=False)
+    state = fields.Selection([('draft', 'Draft'), ('submitted', 'Awaiting Review'), ('approved', 'Approved'), ('rejected', 'Rejected')], default='draft', required=True, readonly=True, tracking=True, copy=False, string='Status')
     attachment_ids = fields.One2many('ir.attachment', 'res_id', domain=[('res_model', '=', 'jakh.document.revision')], string='Files')
     cycle_days = fields.Float(compute='_compute_cycle', store=True, aggregator='avg')
     pending_days = fields.Float(compute='_compute_pending_days', string='Pending review age (days)')
@@ -227,6 +227,29 @@ class Attachment(models.Model):
 
     def _jakh_check_attachment_lock(self):
         self._jakh_check_attachment_targets([(row.res_model, row.res_id) for row in self])
+
+    def _jakh_locked_attachment_ids(self):
+        """The files among these that the lock refuses to change: their controlled record is past its editable
+        states, gone, or not readable by this user. Read only (no row lock), for the screens."""
+        states = self._jakh_controlled_attachment_states()
+        locked = set()
+        for model, rows in self.grouped('res_model').items():
+            if model not in states:
+                continue
+            records = self.env[model].browse({row.res_id for row in rows if row.res_id}).exists()._filtered_access('read')
+            editable = set(records.filtered(lambda record: record.state in states[model]).ids)
+            locked.update(row.id for row in rows if row.res_id not in editable)
+        return locked
+
+    def _store_attachment_fields(self, res, **kwargs):
+        # R44 fix (18 November 2026): opening a submitted revision or an approved material return showed "Files on locked
+        # controlled records are immutable". The chatter draws a PDF's first page (or a video frame) and saves it on the
+        # file the first time someone who may edit the record opens it; on a locked record that save is a change to a
+        # locked file, which the lock above refuses. The chatter is told which files are locked and does not try
+        # (jakh_assurance/static/src/locked_files.js); every change to them, a preview included, is still refused here.
+        super()._store_attachment_fields(res, **kwargs)
+        locked = self._jakh_locked_attachment_ids()
+        res.attr('jakh_locked', lambda attachment: attachment.id in locked)
 
     @api.model_create_multi
     def create(self, vals_list):

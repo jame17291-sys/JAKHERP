@@ -237,14 +237,18 @@ class FieldDemo:
     def onboarding(self, job):
         """The completed five-step checklist of an awarded project."""
         from odoo import Command
+        from demo_walkthrough_fixes import staff_for
         demo = self.demo
         pm = demo.actor_env('project_manager')
+        team = [('project_manager', 'project_manager'), ('quantity_surveyor', 'quantity_surveyor'), ('site_engineer', 'site_engineer'),
+                ('storekeeper', 'storekeeper'), ('planner', 'planner'), ('quality', 'quality_hse')]
+        # The team names the people who do the work, never the View-as accounts (R44 refuses them): each
+        # designation's named colleague (login staff.<designation>), made once as R43's walkthrough fixes make it.
+        people = {code: staff_for(demo.env, demo.people[code], demo.company)[0] for _role, code in team}
         with demo.at(job['start']):
             action = job['project'].with_env(pm).action_jakh_onboarding()
             onboarding = pm['jakh.project.onboarding'].browse(action['res_id'])
-            team = [('project_manager', 'project_manager'), ('quantity_surveyor', 'quantity_surveyor'), ('site_engineer', 'site_engineer'),
-                    ('storekeeper', 'storekeeper'), ('planner', 'planner'), ('quality', 'quality_hse')]
-            onboarding.write({'team_line_ids': [Command.create({'role': role, 'user_id': demo.people[code].id}) for role, code in team]})
+            onboarding.write({'team_line_ids': [Command.create({'role': role, 'user_id': people[code].id}) for role, code in team]})
             onboarding.action_apply_team()
         demo.save(job['prefix'] + 'onboarding', onboarding)
 

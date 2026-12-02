@@ -588,11 +588,6 @@ msgid "Start date"
 msgstr "تاريخ البدء"
 
 #. module: jakh_migration
-#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_migration
 #. odoo-python
 #: code:addons/jakh_migration/implementation.py:0
 msgid "The company has no warehouse."
@@ -942,3 +937,20 @@ msgstr "طريقة الاستيراد"
 msgid ""
 "Your role cannot export existing records. Download a blank template instead."
 msgstr "لا يسمح دورك بتصدير السجلات الحالية. نزّل قالباً فارغاً بدلاً من ذلك."
+
+
+#. module: jakh_migration
+#: model:ir.model.fields,field_description:jakh_migration.field_jakh_implementation_import__state
+msgid "Status"
+msgstr "الحالة"
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "filled example"
+msgstr "مثال معبأ"
+
+#. module: jakh_migration
+#. odoo-python
+#: code:addons/jakh_migration/implementation.py:0
+msgid "Fictional example. Replace the sample values before importing. Match linked codes across sheets. In the complete workbook, users and opening stock start empty and require their own reviewed inputs."
+msgstr "هذا مثال افتراضي. استبدل القيم قبل الاستيراد وطابق الرموز المرتبطة بين الأوراق. في المصنف الكامل، تبقى أوراق المستخدمين والمخزون الافتتاحي فارغة إلى أن تضاف بياناتها المراجعة."

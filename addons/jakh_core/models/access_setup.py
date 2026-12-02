@@ -218,7 +218,8 @@ class Users(models.Model):
         self.check_access('read')
         wizard = self.env['jakh.access.setup'].create({'target_user_id': self.id})
         return {'type': 'ir.actions.act_window', 'name': self.env._('Manage Employee Access'),
-                'res_model': wizard._name, 'res_id': wizard.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
+                'res_model': wizard._name, 'res_id': wizard.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new',
+                'context': {'jakh_manage_user': True}}
 
 
 class AccessGroups(models.Model):
@@ -280,7 +281,7 @@ class AccessSetup(models.TransientModel):
     reason = fields.Text(string='Reason for access change')
     preview = fields.Text(string='Effective access review', readonly=True)
     review_token = fields.Char(readonly=True)
-    state = fields.Selection([('draft', 'Draft'), ('review', 'Review'), ('done', 'Applied')], default='draft', readonly=True, required=True)
+    state = fields.Selection([('draft', 'Draft'), ('review', 'Review'), ('done', 'Applied')], default='draft', readonly=True, required=True, string='Status')
 
     def _target_defaults(self, target):
         return {'name': target.name, 'login': target.login, 'email': target.email,
@@ -358,7 +359,7 @@ class AccessSetup(models.TransientModel):
             forbidden = self.env['res.groups'].union((self.env.ref(xid) for xid in (
                 'base.group_system', 'base.group_erp_manager', 'jakh_core.group_platform_owner')))
             if target == self.env.user or target.all_group_ids & forbidden:
-                raise AccessError(self.env._('Use Advanced Native User Settings for your own account or a system administrator.'))
+                raise AccessError(self.env._('Use Advanced User Settings for your own account or a system administrator.'))
             if target.share or not target.active:
                 raise ValidationError(self.env._('Select an active internal user.'))
             if not (self.reason or '').strip():
@@ -372,14 +373,14 @@ class AccessSetup(models.TransientModel):
         forbidden = self.env['res.groups'].union((self.env.ref(xid) for xid in (
             'base.group_system', 'base.group_erp_manager', 'jakh_core.group_platform_owner', 'base.group_portal', 'base.group_public')))
         if closure & forbidden:
-            raise ValidationError(self.env._('Existing permissions include administration or an external-user role. Review them in Advanced Native User Settings first.'))
+            raise ValidationError(self.env._('Existing permissions include administration or an external-user role. Review them in Advanced User Settings first.'))
         auditor = self.env.ref('jakh_core.group_auditor') in closure
         readonly = self.preset_id.readonly_business or auditor
         if readonly:
             neutral = self.env['res.groups'].union((self.env.ref(xid) for xid in (
                 'base.group_user', 'base.group_multi_company')))
             if retained - neutral:
-                raise ValidationError(self.env._('Read-only presets require a clean business-role assignment. Remove unrelated legacy groups in Advanced Native User Settings, then review again.'))
+                raise ValidationError(self.env._('Read-only presets require a clean business-role assignment. Remove unrelated legacy groups in Advanced User Settings, then review again.'))
             if groups - self.env.ref('jakh_core.group_auditor'):
                 raise ValidationError(self.env._('Do not combine a read-only preset with business preparation or approval capabilities.'))
         ap = self.env.ref('jakh_core.group_ap_clerk') in closure
@@ -448,8 +449,10 @@ class AccessSetup(models.TransientModel):
         return self._reopen()
 
     def _reopen(self):
+        mode = {key: True for key in ('jakh_add_user', 'jakh_manage_user') if self.env.context.get(key)}
         return {'type': 'ir.actions.act_window', 'name': self.env._('Manage Employee Access'),
-                'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new'}
+                'res_model': self._name, 'res_id': self.id, 'view_mode': 'form', 'views': [(False, 'form')],
+                'target': 'new', 'context': mode}
 
     def action_apply(self):
         self.ensure_one()

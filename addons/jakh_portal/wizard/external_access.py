@@ -186,7 +186,7 @@ class MemberRevoke(models.TransientModel):
     member_id = fields.Many2one('jakh.project.party.member', string='Portal contact', required=True, readonly=True)
     reason = fields.Text(required=True)
     archive_user = fields.Boolean(string='Also remove the portal sign-in',
-                                  help="Only when the contact has no other project. Revocation also ends native "
+                                  help="Only when the contact has no other project. Revocation also ends "
                                        "document access for this project; other active project grants remain.")
 
     def action_apply(self):

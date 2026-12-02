@@ -29,7 +29,9 @@ class BrandingModelTests(TransactionCase):
         self.assertFalse(self.env.ref('account.menu_finance').parent_id, 'Finance & Accounting is an app of its own')
         documents = self.env.ref('jakh_assurance.menu_documents', raise_if_not_found=False)
         if documents:
-            self.assertEqual(documents.parent_id, assurance)
+            # R47 construction navigation: with the portal, Document Control lives in Contract administration.
+            contract_administration = self.env.ref('jakh_portal.menu_area_contract_administration', raise_if_not_found=False)
+            self.assertEqual(documents.parent_id, contract_administration or assurance)
 
     def test_apps_navigation_branch_removed_without_uninstall_or_permission_changes(self):
         owner = new_test_user(self.env, 'jakh_menu_test_owner', groups='jakh_core.group_platform_owner')
@@ -89,6 +91,15 @@ class BrandingModelTests(TransactionCase):
         self.assertEqual(arch.xpath("//div[@id='iap_portal']")[0].get('invisible'), '1')
         self.assertTrue(arch.xpath("//setting[@id='auth_totp_policy']"))
         self.assertTrue(arch.xpath("//setting[@id='email_servers_setting']"))
+
+    def test_the_european_vat_check_shows_only_where_it_applies(self):
+        # R44: a UAE company does not see the European VIES service; a company in the EU, Switzerland or the UK, or
+        # one that switched it on, still does. The field stays on the form.
+        arch = self.env.ref('base.res_config_settings_view_form')._get_combined_arch()
+        setting = arch.xpath("//setting[@id='vies_service_setting']")[0]
+        self.assertTrue(setting.xpath(".//field[@name='vat_check_vies']"))
+        self.assertEqual(setting.get('invisible'), "not ('EU' in company_country_group_codes or company_country_code in "
+                                                   "('CH', 'UK')) and not vat_check_vies")
 
     def test_reports_and_purchase_portal_keep_business_links_without_vendor_promotion(self):
         for xmlid in ('account.report_invoice_document', 'account.report_invoice_qr_code_preview'):

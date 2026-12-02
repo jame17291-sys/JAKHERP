@@ -176,6 +176,8 @@ def prepare(args):
 def environment(cfg):
     env = os.environ.copy()
     env['PYTHONPATH'] = cfg['source']
+    # Demo-phase native tests import the repository's demo helpers (the clean runtime has no scripts/).
+    env['JAKH_SOURCE_SCRIPTS'] = str(PACKAGE / 'scripts')
     env['PYTHONDONTWRITEBYTECODE'] = '1'
     if cfg.get('rtlcssBin'):
         compiler = Path(cfg['rtlcssBin']) / 'rtlcss'

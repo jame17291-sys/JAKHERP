@@ -173,8 +173,11 @@ class TestContractMeasurement(TransactionCase):
         self._confirm(third, date(2026, 10, 25))
         third.with_user(self.pm).action_reopen()
         self.assertEqual((third.state, third.achieved_by), ('planned', self.env['res.users']))
-        third.evidence_ids.with_user(self.pm).unlink()
-        self.assertFalse(third.evidence_ids)
+        # R44: evidence files are kept (attachments are deleted by the ERP administrator only); a correction is a
+        # new upload.
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            third.evidence_ids.with_user(self.pm).unlink()
+        self.assertTrue(third.evidence_ids)
         # The next certificate proposes what was achieved; where the QS certifies less (the Engineer has not accepted
         # its evidence), the milestone it leaves out stays achieved.
         later = self._certificate(contract, date(2026, 11, 1))

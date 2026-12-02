@@ -33,6 +33,8 @@ class OAuthError(Exception):
 class McpGrant(models.Model):
     _name = 'jakh.mcp.grant'
     _description = 'AI connection'
+    _rec_name = 'client_name'
+    _rec_names_search = ['user_id.name', 'client_name']
     _order = 'last_used_at desc, id desc'
 
     user_id = fields.Many2one('res.users', string='User', required=True, readonly=True, index=True, ondelete='cascade')
@@ -42,7 +44,7 @@ class McpGrant(models.Model):
     access = fields.Selection([('read', 'Read only'), ('drafts', 'Read and prepare drafts')], string='Access',
                               required=True, readonly=True, default='read')
     state = fields.Selection([('pending', 'Waiting for the app'), ('active', 'Connected'), ('ended', 'Disconnected')],
-                             required=True, readonly=True, default='pending')
+                             required=True, readonly=True, default='pending', string='Status')
     connected_at = fields.Datetime(readonly=True)
     last_used_at = fields.Datetime(string='Last used', readonly=True)
     ended_at = fields.Datetime(string='Disconnected on', readonly=True)
@@ -56,6 +58,12 @@ class McpGrant(models.Model):
     access_expires_at = fields.Datetime(readonly=True, groups='base.group_system')
     refresh_hash = fields.Char(readonly=True, index=True, groups='base.group_system')
     refresh_expires_at = fields.Datetime(readonly=True, groups='base.group_system')
+
+    @api.depends('user_id.name', 'client_name', 'connected_at')
+    def _compute_display_name(self):
+        for grant in self:
+            grant.display_name = ' · '.join(filter(None, (grant.user_id.name, grant.client_name,
+                                                          fields.Datetime.to_string(grant.connected_at))))
 
     @api.model_create_multi
     def create(self, vals_list):

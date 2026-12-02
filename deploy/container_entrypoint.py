@@ -99,7 +99,7 @@ def main():
         subprocess.run([sys.executable, '-m', 'jakh_erp', '-c', str(CONFIG), '--addons-path',
             ','.join(str(path) for path in startup_addons), '-i',
             ','.join(initialization_modules()),
-            '--without-demo', '--no-http', '--stop-after-init'], check=True)
+            '--without-demo', '--load-language=en_US,ar_001', '--no-http', '--stop-after-init'], check=True)
         subprocess.run([sys.executable, '/opt/jakh/scripts/bootstrap_owner.py', '--config', str(CONFIG),
             '--database', database, '--login', login, '--password-file', str(owner_file), '--product-defaults'], check=True)
         (DATA / '.owner-enrolled').write_text(database + '\n')

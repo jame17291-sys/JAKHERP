@@ -258,10 +258,10 @@ class CertificateCompletion(models.Model):
 class CertificateQuantitySnapshot(models.Model):
     _inherit = 'jakh.payment.certificate.line'
 
-    previous_quantity = fields.Float(readonly=True, digits=(16, 6), string='Previously certified quantity')
-    current_quantity = fields.Float(readonly=True, digits=(16, 6), string='Current period quantity')
-    remaining_quantity = fields.Float(readonly=True, digits=(16, 6), string='Remaining quantity')
-    approved_contract_quantity = fields.Float(readonly=True, digits=(16, 6), string='Approved scope quantity')
+    previous_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2, string='Previously certified quantity')
+    current_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2, string='Current period quantity')
+    remaining_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2, string='Remaining quantity')
+    approved_contract_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2, string='Approved scope quantity')
     measurement_frozen = fields.Boolean(readonly=True)
 
     @api.model_create_multi
@@ -279,10 +279,10 @@ class CertificateQuantitySnapshot(models.Model):
 class CertificateVariationQuantitySnapshot(models.Model):
     _inherit = 'jakh.payment.certificate.variation.line'
 
-    previous_quantity = fields.Float(readonly=True, digits=(16, 6), string='Previously certified quantity')
-    current_quantity = fields.Float(readonly=True, digits=(16, 6), string='Current period quantity')
-    remaining_quantity = fields.Float(readonly=True, digits=(16, 6), string='Remaining quantity')
-    approved_contract_quantity = fields.Float(readonly=True, digits=(16, 6), string='Approved scope quantity')
+    previous_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2, string='Previously certified quantity')
+    current_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2, string='Current period quantity')
+    remaining_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2, string='Remaining quantity')
+    approved_contract_quantity = fields.Float(readonly=True, digits=(16, 6), min_display_digits=2, string='Approved scope quantity')
     measurement_frozen = fields.Boolean(readonly=True)
 
     @api.model_create_multi

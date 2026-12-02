@@ -1,0 +1,202 @@
+<odoo>
+  <record id="project_correspondence_list" model="ir.ui.view">
+    <field name="name">jakh.project.correspondence.list</field>
+    <field name="model">jakh.project.correspondence</field>
+    <field name="arch" type="xml">
+      <list decoration-danger="due_date and due_date &lt; current_date and state == 'registered' and not answered">
+        <field name="number"/>
+        <field name="subject"/>
+        <field name="project_id"/>
+        <field name="kind"/>
+        <field name="direction"/>
+        <field name="source_reference" optional="show"/>
+        <field name="sent_received_at" optional="show"/>
+        <field name="responsible_id" optional="show"/>
+        <field name="due_date"/>
+        <field name="answered"/>
+        <field name="portal_ack_count" optional="hide"/>
+        <field name="approval_state" optional="hide"/>
+        <field name="state" widget="badge"/>
+      </list>
+    </field>
+  </record>
+  <record id="project_correspondence_search" model="ir.ui.view">
+    <field name="name">jakh.project.correspondence.search</field>
+    <field name="model">jakh.project.correspondence</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="subject" filter_domain="['|','|','|',('subject','ilike',self),('number','ilike',self),('source_reference','ilike',self),('sample_reference','ilike',self)]"/>
+        <field name="project_id"/>
+        <field name="task_id"/>
+        <field name="responsible_id"/>
+        <filter name="incoming" string="Incoming" domain="[('direction','=','incoming')]"/>
+        <filter name="outgoing" string="Outgoing" domain="[('direction','=','outgoing')]"/>
+        <separator/>
+        <filter name="mailbox_drafts" string="Mailbox Drafts" domain="[('captured_at','!=',False),('state','=','draft')]"/>
+        <filter name="my_approvals" string="My Pending Approvals"
+                domain="[('approval_step_ids','any',[('user_id','=',uid),('state','=','pending')])]"/>
+        <separator/>
+        <filter name="my_actions" string="My Open Responses" domain="[('responsible_id','=',uid),('state','=','registered'),('due_date','!=',False),('answered','=',False)]"/>
+        <filter name="overdue" string="Overdue Responses" domain="[('state','=','registered'),('answered','=',False),('due_date','&lt;',context_today())]"/>
+        <group>
+          <filter name="by_project" string="Project" context="{'group_by':'project_id'}"/>
+          <filter name="by_kind" string="Record Type" context="{'group_by':'kind'}"/>
+          <filter name="by_owner" string="Action Owner" context="{'group_by':'responsible_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="project_correspondence_form" model="ir.ui.view">
+    <field name="name">jakh.project.correspondence.form</field>
+    <field name="model">jakh.project.correspondence</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <field name="approval_state" invisible="1"/>
+          <field name="captured_at" invisible="1"/>
+          <button name="action_register" type="object" string="Register" class="oe_highlight" invisible="state != 'draft' or approval_state in ('pending','rejected')"
+                  groups="jakh_core.group_manager,jakh_core.group_document_controller"/>
+          <button name="action_read_email_evidence" type="object" string="Read Attached Email"
+                  invisible="state != 'draft' or channel != 'email' or not id or captured_at or approval_state in ('pending', 'approved')"
+                  groups="jakh_core.group_manager,jakh_core.group_document_controller"/>
+          <button name="action_new_reply" type="object" string="Record Reply" invisible="state != 'registered' or kind == 'reply'"
+                  groups="jakh_core.group_manager,jakh_core.group_document_controller"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status" invisible="state != 'draft'">
+            Attach the original email, letter or delivery evidence in the chatter before registering.
+          </div>
+          <group>
+            <group>
+              <field name="number" invisible="not number"/>
+              <field name="subject" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+              <field name="kind" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+              <field name="direction" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+              <field name="channel" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+              <field name="email_message_id" invisible="not email_message_id"/>
+              <field name="source_reference" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+              <field name="sent_received_at" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+            </group>
+            <group>
+              <field name="project_id" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+              <field name="company_id" invisible="1"/>
+              <field name="party_id" invisible="direction != 'incoming'" readonly="state != 'draft' or approval_state in ('pending', 'approved')"
+                     domain="[('project_id','=',project_id)]" options="{'no_create': True}"/>
+              <field name="recipient_ids" widget="many2many_tags" invisible="direction != 'outgoing'" readonly="state != 'draft' or approval_state in ('pending', 'approved')"
+                     domain="[('project_id','=',project_id)]" options="{'no_create': True}"/>
+              <field name="cc_party_ids" widget="many2many_tags" invisible="direction != 'outgoing'" readonly="state != 'draft' or approval_state in ('pending', 'approved')"
+                     domain="[('project_id','=',project_id)]" options="{'no_create': True}"/>
+              <field name="due_date" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+              <field name="responsible_id" readonly="state != 'draft' or approval_state in ('pending', 'approved')" domain="[('share','=',False),('company_ids','in',[company_id])]"/>
+              <field name="answered" invisible="state != 'registered' or not due_date"/>
+              <field name="registered_by_id" invisible="state != 'registered'"/>
+              <field name="registered_at" invisible="state != 'registered'"/>
+            </group>
+          </group>
+          <group string="Related Records">
+            <field name="task_id" readonly="state != 'draft' or approval_state in ('pending', 'approved')" domain="[('project_id','=',project_id)]" options="{'no_create': True}"/>
+            <field name="rfi_id" readonly="state != 'draft' or approval_state in ('pending', 'approved')" domain="[('project_id','=',project_id)]" options="{'no_create': True}"/>
+            <field name="submittal_id" readonly="state != 'draft' or approval_state in ('pending', 'approved')" domain="[('project_id','=',project_id)]" options="{'no_create': True}"/>
+            <field name="change_event_id" readonly="state != 'draft' or approval_state in ('pending', 'approved')" domain="[('project_id','=',project_id)]" options="{'no_create': True}"/>
+            <field name="reply_to_id" invisible="kind != 'reply'" readonly="state != 'draft' or approval_state in ('pending', 'approved')"
+                   domain="[('project_id','=',project_id),('state','=','registered'),('kind','!=','reply')]" options="{'no_create': True}"/>
+            <field name="supersedes_id" invisible="kind != 'sample'" readonly="state != 'draft' or approval_state in ('pending', 'approved')"
+                   domain="[('project_id','=',project_id),('state','=','registered'),('kind','=','sample')]" options="{'no_create': True}"/>
+          </group>
+          <group string="Transmitted Revisions" invisible="kind != 'transmittal'">
+            <field name="revision_ids" widget="many2many_tags" readonly="state != 'draft' or approval_state in ('pending', 'approved')"
+                   domain="[('project_id','=',project_id),('state','!=','draft')]" options="{'no_create': True}"/>
+            <field name="revision_register" invisible="state != 'registered'"/>
+          </group>
+          <field name="reply_to_kind" invisible="1"/>
+          <group string="Physical Sample" invisible="kind != 'sample' and reply_to_kind != 'sample'">
+            <field name="sample_reference" invisible="kind != 'sample'" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+            <field name="sample_description" invisible="kind != 'sample'" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+            <field name="sample_delivered_on" invisible="kind != 'reply'" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+            <field name="sample_decision" invisible="kind != 'reply'" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/>
+          </group>
+          <group><field name="body" readonly="state != 'draft' or approval_state in ('pending', 'approved')"/></group>
+          <group string="Replies" invisible="not reply_ids">
+            <field name="reply_ids" nolabel="1">
+              <list>
+                <field name="number"/><field name="subject"/><field name="sent_received_at"/>
+                <field name="sample_decision"/><field name="state"/>
+              </list>
+            </field>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_project_correspondence" model="ir.actions.act_window">
+    <field name="name">Project Correspondence</field>
+    <field name="res_model">jakh.project.correspondence</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="project_correspondence_search"/>
+  </record>
+  <record id="action_project_transmittals" model="ir.actions.act_window">
+    <field name="name">Transmittals</field>
+    <field name="res_model">jakh.project.correspondence</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind','=','transmittal')]</field>
+    <field name="context">{'default_kind':'transmittal','default_direction':'outgoing'}</field>
+  </record>
+  <record id="action_project_samples" model="ir.actions.act_window">
+    <field name="name">Sample Requests</field>
+    <field name="res_model">jakh.project.correspondence</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind','=','sample')]</field>
+    <field name="context">{'default_kind':'sample','default_direction':'outgoing'}</field>
+  </record>
+  <menuitem id="menu_project_correspondence" name="Project Correspondence" parent="menu_area_contract_administration" action="action_project_correspondence" sequence="51"/>
+  <menuitem id="menu_project_transmittals" name="Transmittals" parent="menu_area_contract_administration" action="action_project_transmittals" sequence="52"/>
+  <menuitem id="menu_project_samples" name="Sample Requests" parent="menu_area_contract_administration" action="action_project_samples" sequence="53"/>
+
+  <record id="project_task_correspondence" model="ir.ui.view">
+    <field name="name">project.task.jakh.correspondence</field>
+    <field name="model">project.task</field>
+    <field name="inherit_id" ref="project.view_task_form2"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_project_correspondence" type="object" string="Correspondence"
+                icon="mail" class="oe_stat_button" invisible="not project_id or not id"
+                groups="jakh_core.group_manager,jakh_core.group_document_controller,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_auditor"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="project_rfi_correspondence" model="ir.ui.view">
+    <field name="name">jakh.rfi.jakh.correspondence</field>
+    <field name="model">jakh.rfi</field>
+    <field name="inherit_id" ref="rfi_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_open_project_correspondence" type="object" string="Correspondence" icon="mail"
+                invisible="not id" groups="jakh_core.group_manager,jakh_core.group_document_controller,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_auditor"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="project_submittal_correspondence" model="ir.ui.view">
+    <field name="name">jakh.submittal.jakh.correspondence</field>
+    <field name="model">jakh.submittal</field>
+    <field name="inherit_id" ref="submittal_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_open_project_correspondence" type="object" string="Correspondence" icon="mail"
+                invisible="not id" groups="jakh_core.group_manager,jakh_core.group_document_controller,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_auditor"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="project_change_correspondence" model="ir.ui.view">
+    <field name="name">jakh.change.event.jakh.correspondence</field>
+    <field name="model">jakh.change.event</field>
+    <field name="inherit_id" ref="jakh_operations.change_event_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//div[@name='button_box']" position="inside">
+        <button name="action_open_project_correspondence" type="object" string="Correspondence" icon="mail" class="oe_stat_button"
+                invisible="not id" groups="jakh_core.group_manager,jakh_core.group_document_controller,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_auditor"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

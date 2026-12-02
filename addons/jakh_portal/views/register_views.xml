@@ -44,6 +44,11 @@
             <field name="attachment_ids" widget="many2many_binary" readonly="state != 'draft'"/>
           </group>
           <group string="Official answer" invisible="not answer"><field name="answer" nolabel="1" colspan="2"/><field name="answered_at"/></group>
+          <group string="Drawing and work release" invisible="state not in ('answered', 'closed')">
+            <field name="released_drawing_id" options="{'no_create': True}"/>
+            <field name="transmittal_revision_id" options="{'no_create': True}"/>
+            <field name="release_diary_id" options="{'no_create': True}"/>
+          </group>
           <group string="Closing"><field name="closing_note" nolabel="1" colspan="2" placeholder="Why no change event is needed, or why the RFI is void"/></group>
           <field name="response_ids" invisible="not response_ids">
             <list><field name="create_date" string="Date"/><field name="partner_id"/><field name="kind"/><field name="decision"/><field name="recorded_on_behalf"/><field name="comment"/></list>

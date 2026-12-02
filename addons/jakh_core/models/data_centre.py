@@ -133,7 +133,7 @@ class DataImportJob(models.Model):
     upload = fields.Binary(attachment=True, string='Completed workbook')
     filename = fields.Char()
     state = fields.Selection([('draft', 'Draft'), ('attention', 'Needs correction'), ('previewed', 'Ready for review'),
-                              ('done', 'Imported')], default='draft', readonly=True, required=True)
+                              ('done', 'Imported')], default='draft', readonly=True, required=True, string='Status')
     reviewed = fields.Boolean(string='I reviewed this preview')
     result = fields.Text(readonly=True)
     issues = fields.Json(readonly=True)
@@ -220,6 +220,10 @@ class DataImportJob(models.Model):
     def action_download(self):
         self.ensure_one()
         return self._engine_record().action_download()
+
+    def action_download_example(self):
+        self.ensure_one()
+        return self._engine_record()._download_workbook(example=True)
 
     def action_preview(self):
         self._lock()

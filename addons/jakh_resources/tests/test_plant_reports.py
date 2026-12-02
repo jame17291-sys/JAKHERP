@@ -364,7 +364,10 @@ class TestPlantReports(TransactionCase):
                                                         'location_id': self.project.jakh_warehouse_id.lot_stock_id.id})
         with self.assertRaisesRegex(UserError, 'site store'), self.cr.savepoint():
             from_site.with_user(self.stores).action_jakh_issue()
-        (not_fuel | from_site).with_user(self.stores).unlink()
+        # R44: a draft issue is a record of its own; only the ERP administrator deletes it.
+        with self.assertRaisesRegex(AccessError, 'Ask an administrator to remove it'), self.cr.savepoint():
+            (not_fuel | from_site).with_user(self.stores).unlink()
+        (not_fuel | from_site).sudo().unlink()
         issue.with_user(self.stores).action_jakh_issue()
         self.assertEqual((issue.state, issue.project_id, issue.sudo().cost, issue.issued_by), ('issued', self.project, 600, self.stores))
         self.assertEqual(self.Entry.search_count([]), facts_before)

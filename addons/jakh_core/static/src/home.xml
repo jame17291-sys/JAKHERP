@@ -32,7 +32,7 @@
         <button t-foreach="this.apps" t-as="entry" t-key="entry.app.id" type="button" class="jakh-home-app"
           t-att-data-menu-xmlid="entry.app.xmlid" t-on-click="() => this.openApp(entry)">
           <span class="jakh-home-icon"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/></span>
-          <span class="jakh-home-label" t-out="entry.app.name"/>
+          <span class="jakh-home-label"><t t-out="entry.app.name"/><small t-if="entry.lastScreen" class="jakh-home-continue">Continue: <t t-out="entry.lastScreen.name"/></small></span>
           <i class="oi jakh-home-card-arrow" data-icon="arrow_forward" aria-hidden="true"/>
         </button>
       </nav>
@@ -57,7 +57,7 @@
             </button>
             <h2 t-else="" class="jakh-area-title"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/><span t-out="entry.section.name"/></h2>
             <ul>
-              <li t-foreach="entry.links" t-as="link" t-key="link.id"><button type="button" t-on-click="() => this.open(link)" t-out="link.name"/></li>
+              <li t-foreach="entry.links" t-as="link" t-key="link.id"><button type="button" t-on-click="() => this.open(link)"><t t-out="link.name"/><small t-if="entry.hints.get(link.id)" class="text-muted"> · <t t-out="entry.hints.get(link.id)"/></small></button></li>
             </ul>
           </t>
         </section>

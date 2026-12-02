@@ -10,7 +10,7 @@ once a second internal person approves the appointment letter.
 Portal pages follow live memberships only. The values that grant access (portal user, level,
 amounts, dates, revocation) are written by the external-access wizard under sudo, never by a
 form or a remote call, and every change is audited with its before and after values. Revoking a
-member also cuts off scoped native invoices, orders and downloads. Another current project
+member also cuts off project invoices, orders and downloads. Another current project
 grant may remain; archiving the sign-in ends the whole account.
 """
 from dateutil.relativedelta import relativedelta
@@ -81,7 +81,7 @@ class ProjectParty(models.Model):
     date_from = fields.Date(string='Appointed from')
     date_to = fields.Date(string='Appointed until')
     state = fields.Selection([('draft', 'Draft'), ('active', 'Active'), ('ended', 'Ended')], default='draft',
-                             required=True, readonly=True, tracking=True)
+                             required=True, readonly=True, tracking=True, string='Status')
     origin = fields.Selection([('manual', 'Set up by the contractor'), ('migration', 'Migrated from the client portal')],
                               default='manual', required=True, readonly=True)
     member_ids = fields.One2many('jakh.project.party.member', 'party_id', string='Portal contacts', readonly=True)
@@ -285,7 +285,7 @@ class PartyMember(models.Model):
     revoke_reason = fields.Text(readonly=True)
     expiry_warned = fields.Boolean(readonly=True)
     state = fields.Selection([('active', 'Active'), ('expired', 'Expired'), ('revoked', 'Revoked')], default='active',
-                             required=True, readonly=True)
+                             required=True, readonly=True, string='Status')
     last_seen = fields.Datetime(related='user_id.login_date', string='Last sign-in')
 
     _server_fields = {'party_id', 'partner_id', 'user_id', 'level', 'show_amounts', 'date_from', 'date_to', 'invited_by',

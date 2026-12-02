@@ -1,0 +1,91 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="mir_form" model="ir.ui.view">
+    <field name="name">jakh.inspection.mir.form</field>
+    <field name="model">jakh.assurance.case</field>
+    <field name="inherit_id" ref="case_material_result"/>
+    <field name="mode">primary</field>
+    <field name="priority">100</field>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='kind']" position="attributes">
+        <attribute name="readonly">1</attribute>
+      </xpath>
+      <xpath expr="//field[@name='material_receipt_line_id']" position="attributes">
+        <attribute name="invisible">0</attribute>
+        <attribute name="required">1</attribute>
+      </xpath>
+      <xpath expr="//field[@name='material_installation_id']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <p class="text-muted">Select the delivered receipt lot or serial before saving. Submit the inspection, record the authorised response and release the accepted receipt from its material plan.</p>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_mir" model="ir.actions.act_window">
+    <field name="name">Material Inspection Requests (MIR)</field>
+    <field name="res_model">jakh.assurance.case</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'inspection'), ('material_receipt_line_id', '!=', False)]</field>
+    <field name="context">{'default_kind': 'inspection'}</field>
+    <field name="help" type="html">
+      <p>Create an inspection linked to a delivered receipt lot or serial. Existing consultant decisions, verification and history remain on the inspection.</p>
+    </field>
+  </record>
+  <record id="action_mir_list" model="ir.actions.act_window.view">
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="act_window_id" ref="action_mir"/>
+  </record>
+  <record id="action_mir_form" model="ir.actions.act_window.view">
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="mir_form"/>
+    <field name="act_window_id" ref="action_mir"/>
+  </record>
+  <menuitem id="menu_mir" name="Material Inspection Requests (MIR)" parent="jakh_assurance.menu_quality_control" sequence="10" action="action_mir" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_auditor"/>
+  <record id="wir_form" model="ir.ui.view">
+    <field name="name">jakh.inspection.wir.form</field>
+    <field name="model">jakh.assurance.case</field>
+    <field name="inherit_id" ref="case_material_result"/>
+    <field name="mode">primary</field>
+    <field name="priority">100</field>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='kind']" position="attributes">
+        <attribute name="readonly">1</attribute>
+      </xpath>
+      <xpath expr="//field[@name='material_installation_id']" position="attributes">
+        <attribute name="invisible">0</attribute>
+        <attribute name="required">1</attribute>
+      </xpath>
+      <xpath expr="//field[@name='material_receipt_line_id']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
+      <xpath expr="//sheet" position="inside">
+        <p class="text-muted">Submit the work inspection and record the authorised response.</p>
+      </xpath>
+    </field>
+  </record>
+  <record id="action_wir" model="ir.actions.act_window">
+    <field name="name">Work Inspection Requests (WIR)</field>
+    <field name="res_model">jakh.assurance.case</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'inspection'), ('material_installation_id', '!=', False)]</field>
+    <field name="context">{'default_kind': 'inspection'}</field>
+    <field name="help" type="html">
+      <p>Create an inspection linked to installed work. Existing consultant decisions, verification and history remain on the inspection.</p>
+    </field>
+  </record>
+  <record id="action_wir_list" model="ir.actions.act_window.view">
+    <field name="sequence">1</field>
+    <field name="view_mode">list</field>
+    <field name="act_window_id" ref="action_wir"/>
+  </record>
+  <record id="action_wir_form" model="ir.actions.act_window.view">
+    <field name="sequence">2</field>
+    <field name="view_mode">form</field>
+    <field name="view_id" ref="wir_form"/>
+    <field name="act_window_id" ref="action_wir"/>
+  </record>
+  <menuitem id="menu_wir" name="Work Inspection Requests (WIR)" parent="jakh_assurance.menu_quality_control" sequence="20" action="action_wir" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_auditor"/>
+</odoo>

@@ -207,6 +207,8 @@ class PortalCase(HttpCase):
         cls.revision.action_submit()
         cls.submittal = cls.env['jakh.submittal'].with_user(cls.technical).create({
             'subject': 'Chillers', 'project_id': cls.project.id, 'document_revision_id': cls.revision.id,
+            'mar_item_ids': [Command.create({'description': 'Acoustic chiller', 'manufacturer': 'Demo manufacturer',
+                                              'standard': '23 64 00', 'evidence_reference': 'chiller.pdf'})],
             'discipline_id': cls.mep.id, 'manager_id': cls.manager.id})
         cls.submittal.action_submit()
         cls.ncr = cls.env['jakh.assurance.case'].with_user(cls.quality).create({

@@ -113,7 +113,7 @@ class AiReview(models.Model):
     record_count = fields.Integer(string='Records', readonly=True)
     records_checked = fields.Integer(string='Records checked', readonly=True)
     lang = fields.Char(string='Language', readonly=True)
-    state = fields.Selection(STATES, required=True, default='queued', readonly=True, index=True)
+    state = fields.Selection(STATES, required=True, default='queued', readonly=True, index=True, string='Status')
     error_code = fields.Char(string='Error', readonly=True)
     fingerprint = fields.Char(string='Fingerprint', readonly=True, index=True)
     cached = fields.Boolean(string='Saved answer', readonly=True)

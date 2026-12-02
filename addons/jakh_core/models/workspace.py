@@ -97,12 +97,27 @@ REPORTS_MOVED_OUT = (
 _PROCUREMENT = ('jakh_operations.menu_purchase_requests', 'purchase.menu_purchase_root',
                 'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns',
                 'jakh_operations.menu_subcontract_amendments', 'jakh_operations.menu_ses', 'jakh_operations.menu_landed_costs', 'contacts.menu_contacts',
+                'jakh_portal.supplier_submission_menu', 'jakh_operations.menu_material_plans',
                 PROCUREMENT_ANALYSIS, HIRE_INS)
 # Contract administration (jakh_portal): the registers shared with the Engineer and the Employer.
 _CONTRACT_ADMIN = ('jakh_portal.menu_rfis', 'jakh_portal.menu_submittals', 'jakh_portal.menu_ball_in_court')
 _STORES = ('stock.menu_stock_root', 'jakh_operations.menu_site_receipts', 'jakh_operations.menu_material_batches',
            'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_returns', 'jakh_operations.menu_material_use',
            STORES_ANALYSIS)
+
+# A relocated register keeps the visible scope of an existing workspace. Resolve
+# successors at menu-load time so customer selections are neither rewritten nor
+# widened to an entire new area. Normal menu groups, ACLs and record rules apply.
+WORKFLOW_MENU_SUCCESSORS = {
+    'jakh_core.menu_assurance': ('jakh_assurance.menu_documents',),
+    'jakh_assurance.menu_cases': ('jakh_assurance.menu_quality_control', 'jakh_assurance.menu_hse'),
+    'jakh_core.menu_area_stores': ('jakh_operations.menu_material_installations',),
+    'jakh_portal.menu_area_contract_administration': (
+        'jakh_portal.supplier_submission_menu', 'jakh_portal.supplier_remittance_menu'),
+    # A user selecting All submittals also needs the controlled files it sends.
+    'jakh_portal.menu_submittals': ('jakh_assurance.menu_documents',),
+}
+
 
 # Reviewed default workspace per designation code (a menu brings its sub-menus). Designations not
 # listed (director, CFO, accountant, auditor) keep every menu their rights
@@ -149,6 +164,7 @@ DEFAULT_WORKSPACES = {
                         'jakh_operations.menu_variations', 'jakh_operations.menu_change_events', 'jakh_operations.menu_claims',
                         'jakh_operations.menu_payment_certificates', 'jakh_operations.menu_purchase_requests',
                         'jakh_operations.menu_material_batches', 'jakh_operations.menu_material_requests', 'jakh_operations.menu_material_use',
+                        'jakh_operations.menu_material_plans',
                         'jakh_operations.menu_site_diaries', 'jakh_operations.menu_resource_assignments', 'jakh_operations.menu_actual_feeds',
                         'jakh_resources.menu_labour_charge', WHERE_IS, 'jakh_operations.menu_site_resources', RATE_CARDS,
                         HIRE_CHARGES, DIARY_PLANT_HOURS, TRANSFERS, RETURNABLES_ON_SITE, WRITE_OFFS, EQUIPMENT_REQUESTS, HIRE_INS,
@@ -219,8 +235,17 @@ class AccessPreset(models.Model):
         """The menus that define this designation's workspace; empty means every menu."""
         self.ensure_one()
         if self.workspace_customized:
-            return self.sudo().workspace_menu_ids
-        return _menus(self.env, DEFAULT_WORKSPACES.get(self.code, ()))
+            selected = self.sudo().workspace_menu_ids
+        else:
+            selected = _menus(self.env, DEFAULT_WORKSPACES.get(self.code, ()))
+        # Empty remains the explicit full-workspace convention.
+        if not selected:
+            return selected
+        original = selected
+        for source, successors in WORKFLOW_MENU_SUCCESSORS.items():
+            if _menus(self.env, (source,)) & original:
+                selected |= _menus(self.env, successors)
+        return selected
 
     @api.model
     def _jakh_keep_moved_reports(self):

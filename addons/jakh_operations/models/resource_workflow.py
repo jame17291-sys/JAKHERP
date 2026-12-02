@@ -162,7 +162,7 @@ class ResourceAssignment(models.Model):
     name = fields.Char(required=True)
     resource_id = fields.Many2one('jakh.site.resource', required=True, check_company=True, ondelete='restrict')
     project_id = fields.Many2one('project.project', required=True, ondelete='restrict')
-    wbs_id = fields.Many2one('jakh.wbs', required=True, check_company=True, ondelete='restrict')
+    wbs_id = fields.Many2one('jakh.wbs', string='WBS', required=True, check_company=True, ondelete='restrict')
     company_id = fields.Many2one(related='project_id.company_id', store=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     start_at = fields.Datetime(required=True)
@@ -175,7 +175,7 @@ class ResourceAssignment(models.Model):
                                        'or the booked period (day, week and month rates), at least the minimum quantity. '
                                        'Only Finance changes it, with a reason.')
     completion_reference = fields.Char()
-    state = fields.Selection([('draft', 'Draft'), ('approved', 'Allocated'), ('completed', 'Actuals prepared'), ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('approved', 'Allocated'), ('completed', 'Actuals prepared'), ('cancelled', 'Cancelled')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     actual_feed_id = fields.Many2one('jakh.project.actual.feed', readonly=True, copy=False, check_company=True, groups=FINANCIAL)
     # Frozen when the booking is allocated (plan E2). Quantities are for everyone who reads bookings;

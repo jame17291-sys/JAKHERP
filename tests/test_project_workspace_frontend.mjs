@@ -6,6 +6,7 @@ const registrations = new Map();
 const context = { Component: class {}, onWillStart() {}, proxy: x => x, useProps: () => ({}),
     registry: { category: () => ({ add: (key, value) => registrations.set(key, value) }) },
     useService() {}, standardActionServiceProps: {}, localization: { code: "en_US" },
+    JakhProblemNumber: class {}, JakhChart: class {}, JAKH_COLORS: { teal: "#146e65", orange: "#d97706", red: "#b42318", slate: "#64748b" },
     _t: (text, ...args) => args.reduce((value, arg) => value.replace("%s", arg), text), Intl };
 vm.createContext(context);
 const source = fs.readFileSync(new URL("../addons/jakh_operations/static/src/project_workspace.js", import.meta.url), "utf8");

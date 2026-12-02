@@ -456,6 +456,7 @@ msgstr ""
 "مهل الرد: قيم افتراضية متعارف عليها، تحقق منها مقابل العقد (أيام تقويمية)"
 
 #. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__answered
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__answered
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_rfi__state__answered
 msgid "Answered"
@@ -560,6 +561,7 @@ msgstr "اعتماد كمفوَّض بالتوقيع"
 
 #. module: jakh_portal
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__approved
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__approval_state__approved
 #: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
 msgid "Approved"
 msgstr "معتمد"
@@ -1259,6 +1261,7 @@ msgstr "تنزيل PDF"
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/registers.py:0
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__state__draft
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_party__state__draft
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_rfi__state__draft
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_submittal__state__draft
@@ -1302,11 +1305,11 @@ msgstr "صاحب العمل / المالك"
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_project_party_member__show_amounts
 msgid ""
-"Employer contacts always see their own invoices in the standard portal pages,"
-" so amounts stay shown for them."
+"Employer contacts always see their own invoices in the standard portal "
+"pages, so amounts stay shown for them."
 msgstr ""
-"ترى جهات اتصال صاحب العمل فواتيرها دائماً في صفحات البوابة القياسية، لذا تبقى "
-"المبالغ ظاهرة لها."
+"ترى جهات اتصال صاحب العمل فواتيرها دائماً في صفحات البوابة القياسية، لذا "
+"تبقى المبالغ ظاهرة لها."
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.party_search
@@ -1735,6 +1738,7 @@ msgstr "المسمى الوظيفي"
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_client_response__kind
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__kind
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_response_record__kind
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__kind
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_project
@@ -2139,6 +2143,7 @@ msgstr "لا يوجد ما هو مفتوح"
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_ball_in_court__name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_portal_item__name
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__number
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__name
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__name
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_changes
@@ -2868,6 +2873,7 @@ msgstr "الرقم المرجعي"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_ball_in_court__item_type
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_response_record__res_model
 #: model_terms:ir.ui.view,arch_db:jakh_portal.ball_in_court_search
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
 msgid "Register"
 msgstr "السجل"
 
@@ -2991,6 +2997,7 @@ msgid "Retention released"
 msgstr "المحتجزات المُفرج عنها"
 
 #. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_delivery_and_approval
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_submittal
 msgid "Review"
 msgstr "مراجعة"
@@ -3225,17 +3232,6 @@ msgid "Start"
 msgstr "البداية"
 
 #. module: jakh_portal
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party_member__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__state
-#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__state
-msgid "State"
-msgstr "الحالة"
-
-#. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.application_search
 #: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_changes
@@ -3247,6 +3243,15 @@ msgstr "الحالة"
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_submittals
 #: model_terms:ir.ui.view,arch_db:jakh_portal.rfi_search
 #: model_terms:ir.ui.view,arch_db:jakh_portal.supplier_home
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_party_member__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_subcontract_application__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -3334,6 +3339,7 @@ msgstr "عقود الباطن"
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_ball_in_court__subject
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_portal_item__subject
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__subject
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__subject
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__subject
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_court_table
@@ -3458,7 +3464,8 @@ msgstr "المستندات الداعمة"
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.portal_subcontract
 msgid "Supporting documents: PDF or images, up to 10 files of 20 MB"
-msgstr "المستندات الداعمة: PDF أو صور، بحد أقصى 10 ملفات حجم كل منها 20 ميغابايت"
+msgstr ""
+"المستندات الداعمة: PDF أو صور، بحد أقصى 10 ملفات حجم كل منها 20 ميغابايت"
 
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_change_event__share_with_parties
@@ -4309,6 +4316,7 @@ msgstr "متابعة ملاحظات الاعتماد"
 
 #. module: jakh_portal
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_client_response__decision__conditional
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__sample_decision__conditional
 msgid "Approved with comments"
 msgstr "معتمد مع ملاحظات"
 
@@ -4440,8 +4448,8 @@ msgstr "وضح الشروط أو سبب الرفض والأعمال التصحي
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_purchase_order__jakh_portal_project_id
 msgid ""
-"Explicit project for native RFQs without a JAKH requisition. Give the "
-"supplier a dated project party membership too."
+"Explicit project for requests for quotation without a JAKH requisition. Give"
+" the supplier a dated project party membership too."
 msgstr ""
 "المشروع المحدد لطلبات عروض الأسعار غير المرتبطة بطلب شراء JAKH. يجب منح "
 "المورد عضوية طرف مشروع محددة المدة أيضاً."
@@ -4539,13 +4547,13 @@ msgstr "احتفظ بسجل ردود المورد."
 #. odoo-python
 #: code:addons/jakh_portal/models/inspections.py:0
 msgid "Match a completed receipt of this project and WBS."
-msgstr "اختر استلاماً مكتملاً لهذا المشروع وبند هيكل العمل."
+msgstr "اختر استلاماً مكتملاً لهذا المشروع وبند هيكل تجزئة العمل."
 
 #. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/inspections.py:0
 msgid "Match the installation project, WBS and location."
-msgstr "يجب مطابقة مشروع التركيب وبند هيكل العمل والموقع."
+msgstr "يجب مطابقة مشروع التركيب وبند هيكل تجزئة العمل والموقع."
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__member_id
@@ -4611,8 +4619,8 @@ msgstr "ملاحظة"
 #. module: jakh_portal
 #: model:ir.model.fields,help:jakh_portal.field_jakh_member_revoke__archive_user
 msgid ""
-"Only when the contact has no other project. Revocation also ends native "
-"document access for this project; other active project grants remain."
+"Only when the contact has no other project. Revocation also ends document "
+"access for this project; other active project grants remain."
 msgstr ""
 "فقط إذا لم يكن لجهة الاتصال مشروع آخر. يؤدي إلغاء الصلاحية أيضاً إلى إنهاء "
 "الوصول إلى مستندات هذا المشروع، مع بقاء منح المشاريع الأخرى السارية."
@@ -4907,6 +4915,7 @@ msgid "Reviewed By"
 msgstr "راجعه"
 
 #. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__sample_decision__revise
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_supplier_submission__state__rejected
 msgid "Revise and resubmit"
 msgstr "تعديل وإعادة تقديم"
@@ -4914,9 +4923,8 @@ msgstr "تعديل وإعادة تقديم"
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.party_form
 msgid ""
-"Revoking or expiring access removes this project and its scoped native "
-"invoices, orders and downloads. Other active project grants remain "
-"available."
+"Revoking or expiring access removes this project and its project invoices, "
+"orders and downloads. Other active project grants remain available."
 msgstr ""
 "يؤدي إلغاء الصلاحية أو انتهاؤها إلى حجب هذا المشروع وفواتيره وأوامره "
 "وتنزيلاته المشمولة. تظل منح المشاريع الأخرى السارية متاحة."
@@ -5305,5 +5313,1116 @@ msgid ""
 "The files were not accepted. Attach PDF or image files only, up to 10 files "
 "of 20 MB each."
 msgstr ""
-"لم تُقبل الملفات. أرفق ملفات PDF أو صورًا فقط، بحد أقصى 10 ملفات حجم كل منها "
-"20 ميغابايت."
+"لم تُقبل الملفات. أرفق ملفات PDF أو صورًا فقط، بحد أقصى 10 ملفات حجم كل منها"
+" 20 ميغابايت."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.mar_form
+#: model_terms:ir.ui.view,arch_db:jakh_portal.method_submissions_form
+#: model_terms:ir.ui.view,arch_db:jakh_portal.itp_submissions_form
+msgid ""
+"Select the controlled document revision before saving. Submit the revision "
+"in Document Control, send this request to the Engineer and apply the "
+"returned review code to the same revision."
+msgstr ""
+"اختر مراجعة المستند المضبوط قبل الحفظ. قدّم المراجعة في ضبط المستندات، وأرسل"
+" هذا الطلب إلى المهندس، ثم طبّق رمز المراجعة الوارد على المراجعة نفسها."
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_mar
+#: model:ir.ui.menu,name:jakh_portal.menu_mar
+msgid "Material Approval Requests (MAR)"
+msgstr "طلبات اعتماد المواد (MAR)"
+
+#. module: jakh_portal
+#: model_terms:ir.actions.act_window,help:jakh_portal.action_mar
+#: model_terms:ir.actions.act_window,help:jakh_portal.action_method_submissions
+#: model_terms:ir.actions.act_window,help:jakh_portal.action_itp_submissions
+msgid ""
+"Send the controlled revision to the Engineer and follow its review code, "
+"conditions and resubmissions."
+msgstr ""
+"أرسل المراجعة المضبوطة إلى المهندس وتابع رمز المراجعة والشروط وإعادة "
+"التقديم."
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_method_submissions
+#: model:ir.ui.menu,name:jakh_portal.menu_method_submissions
+msgid "Method statement submissions"
+msgstr "طلبات اعتماد منهجيات التنفيذ"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_itp_submissions
+#: model:ir.ui.menu,name:jakh_portal.menu_itp_submissions
+msgid "ITP submissions"
+msgstr "طلبات اعتماد خطط الفحص والاختبار"
+
+#. module: jakh_portal
+#: model:ir.ui.menu,name:jakh_portal.menu_rfis
+msgid "Requests for Information (RFI)"
+msgstr "طلبات الاستفسار (RFI)"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.mar_form_export
+msgid "Print MAR PDF"
+msgstr "طباعة طلب اعتماد المواد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.mir_form_export
+msgid "Print MIR PDF"
+msgstr "طباعة طلب فحص المواد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.wir_form_export
+msgid "Print WIR PDF"
+msgstr "طباعة طلب فحص الأعمال"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.mar_form_export
+msgid "Material approval details"
+msgstr "تفاصيل اعتماد المواد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_form_checklist
+msgid "Inspection form details"
+msgstr "تفاصيل نموذج الفحص"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_item_ids
+msgid "Proposed materials"
+msgstr "المواد المقترحة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_specification
+msgid "Specification section"
+msgstr "بند المواصفات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_boq_reference
+msgid "BOQ reference"
+msgstr "مرجع بند جدول الكميات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_contract_reference
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_contract_reference
+msgid "Contract reference"
+msgstr "مرجع العقد"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_drawing_ids
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_drawing_ids
+msgid "Drawing revisions"
+msgstr "إصدارات المخططات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_location_id
+msgid "Location of use"
+msgstr "موقع الاستخدام"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_required_on_site
+msgid "Required on site"
+msgstr "مطلوب في الموقع"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__mar_compliance
+msgid "Contractor compliance statement"
+msgstr "إقرار المقاول بالمطابقة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__model_reference
+msgid "Brand / model"
+msgstr "العلامة التجارية والطراز"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__origin
+msgid "Country of origin"
+msgstr "بلد المنشأ"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__standard
+msgid "Standard / specification clause"
+msgstr "المعيار أو بند المواصفات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__deviation
+msgid "Deviation / substitution"
+msgstr "الانحراف أو الاستبدال"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__evidence_reference
+msgid "Evidence reference"
+msgstr "مرجع المستند الداعم"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__work_request
+msgid "General work inspection"
+msgstr "فحص أعمال عام"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_appointment
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Requested inspection time"
+msgstr "موعد الفحص المطلوب"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_activity
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Work activity"
+msgstr "نشاط العمل"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_test_reference
+msgid "Test / certificate reference"
+msgstr "مرجع الاختبار أو الشهادة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_itp_id
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_detail
+msgid "Inspection and test plan"
+msgstr "خطة الفحص والاختبار"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_method_id
+msgid "Method statement"
+msgstr "بيان طريقة التنفيذ"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__inspection_checkpoint_ids
+msgid "Inspection checklist"
+msgstr "قائمة الفحص"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__mir_companion_ids
+msgid "Other inspected lots on this delivery"
+msgstr "دفعات أخرى مفحوصة في هذه الشحنة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__criterion
+msgid "Check / acceptance criterion"
+msgstr "الفحص أو معيار القبول"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__measured
+msgid "Measurement / observation"
+msgstr "القياس أو الملاحظة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_inspection_checkpoint__hold_point
+msgid "Hold Point"
+msgstr "نقطة توقف"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_mar_item__manufacturer
+msgid "Manufacturer"
+msgstr "المصنّع"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.inspection_home
+msgid "Inspections assigned to your appointed project role."
+msgstr "الفحوص المسندة إلى دورك المعتمد في المشروع."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_assurance_case__mir_delivery_note
+msgid "Supplier delivery note"
+msgstr "سند تسليم المورد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.rfi_form
+msgid "Drawing and work release"
+msgstr "المخطط والسماح بالتنفيذ"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__released_drawing_id
+msgid "Approved construction drawing"
+msgstr "المخطط المعتمد للتنفيذ"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__transmittal_revision_id
+msgid "Drawing transmittal"
+msgstr "خطاب إرسال المخطط"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_rfi__release_diary_id
+msgid "Site work release record"
+msgstr "سجل السماح بتنفيذ أعمال الموقع"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_project_correspondence
+#: model:ir.ui.menu,name:jakh_portal.menu_project_correspondence
+msgid "Project Correspondence"
+msgstr "مراسلات المشروع"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_project_transmittals
+#: model:ir.ui.menu,name:jakh_portal.menu_project_transmittals
+msgid "Transmittals"
+msgstr "إرساليات المستندات"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_project_samples
+#: model:ir.ui.menu,name:jakh_portal.menu_project_samples
+msgid "Sample Requests"
+msgstr "طلبات اعتماد العينات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__direction
+msgid "Direction"
+msgstr "الاتجاه"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__channel
+msgid "Channel"
+msgstr "قناة المراسلة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__source_reference
+msgid "Original reference"
+msgstr "المرجع الأصلي"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__body
+msgid "Message or notes"
+msgstr "الرسالة أو الملاحظات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__email_message_id
+msgid "Email Message-ID"
+msgstr "معرّف رسالة البريد الإلكتروني"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__sent_received_at
+msgid "Sent or received at"
+msgstr "تاريخ ووقت الإرسال أو الاستلام"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__party_id
+msgid "Sender or reviewer"
+msgstr "المرسل أو المراجع"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__revision_ids
+msgid "Exact revisions issued"
+msgstr "إصدارات المستندات المرسلة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__revision_register
+msgid "Issued revision register"
+msgstr "سجل الإصدارات المرسلة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__responsible_id
+msgid "Action owner"
+msgstr "المسؤول عن الإجراء"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__due_date
+msgid "Response due"
+msgstr "موعد الرد"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__supersedes_id
+msgid "Previous sample request"
+msgstr "طلب العينة السابق"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__sample_reference
+msgid "Physical sample ID"
+msgstr "معرّف العينة المادية"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__sample_description
+msgid "Sample description"
+msgstr "وصف العينة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__sample_delivered_on
+msgid "Sample delivered on"
+msgstr "تاريخ تسليم العينة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__sample_decision
+msgid "Sample Decision"
+msgstr "قرار العينة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__registered_by_id
+msgid "Registered By"
+msgstr "سجّله"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__registered_at
+msgid "Registered At"
+msgstr "تاريخ التسجيل"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__direction__incoming
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_search
+msgid "Incoming"
+msgstr "وارد"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__direction__outgoing
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_search
+msgid "Outgoing"
+msgstr "صادر"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__kind__letter
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_change_correspondence
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_rfi_correspondence
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_submittal_correspondence
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_task_correspondence
+msgid "Correspondence"
+msgstr "المراسلات"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__kind__transmittal
+msgid "Transmittal"
+msgstr "إرسالية مستندات"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__kind__sample
+msgid "Sample request"
+msgstr "طلب اعتماد عينة"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__kind__reply
+msgid "Reply"
+msgstr "رد"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__state__registered
+msgid "Registered"
+msgstr "مسجّل"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__channel__hand
+msgid "Hand delivery"
+msgstr "تسليم يدوي"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__channel__portal
+msgid "Project portal"
+msgstr "بوابة المشروع"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
+msgid "Record Reply"
+msgstr "تسجيل رد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
+msgid "Read Attached Email"
+msgstr "قراءة البريد الإلكتروني المرفق"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
+msgid "Related Records"
+msgstr "السجلات المرتبطة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
+msgid "Transmitted Revisions"
+msgstr "الإصدارات المرسلة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
+msgid "Physical Sample"
+msgstr "العينة المادية"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_form
+msgid "Replies"
+msgstr "الردود"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_search
+msgid "My Open Responses"
+msgstr "الردود المفتوحة المسندة إليّ"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_search
+msgid "Overdue Responses"
+msgstr "الردود المتأخرة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_search
+msgid "Record Type"
+msgstr "نوع السجل"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_search
+msgid "Action Owner"
+msgstr "المسؤول عن الإجراء"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_transmittal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_transmittals
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_transmittals_link
+msgid "Document Transmittals"
+msgstr "إرساليات المستندات"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_transmittals
+msgid "There are no transmittals addressed to your organization."
+msgstr "لا توجد إرساليات موجّهة إلى مؤسستك."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_transmittal
+msgid "Issued Revisions"
+msgstr "الإصدارات المرسلة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_transmittal
+msgid "Sent to your organization for information."
+msgstr "أُرسلت إلى مؤسستك للعلم."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_transmittal
+msgid "An authorized reviewer from your organization can acknowledge receipt."
+msgstr "يمكن لمراجع مخوّل من مؤسستك تأكيد الاستلام."
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_transmittal
+msgid "Acknowledge Receipt"
+msgstr "تأكيد الاستلام"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.portal_transmittal
+msgid "Receipt acknowledged on"
+msgstr "تم تأكيد الاستلام بتاريخ"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_delivery_and_approval
+msgid "Request Approval"
+msgstr "طلب الموافقة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_delivery_and_approval
+msgid "Withdraw Approval"
+msgstr "سحب طلب الموافقة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_delivery_and_approval
+msgid "Send to Portal"
+msgstr "إرسال إلى البوابة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_delivery_and_approval
+msgid "Portal Acknowledgements"
+msgstr "تأكيدات الاستلام عبر البوابة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_delivery_and_approval
+msgid "Approval History"
+msgstr "سجل الموافقات"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_delivery_and_approval
+msgid "Withdraw this approval and return the draft for editing?"
+msgstr "هل تريد سحب الموافقة وإعادة المسودة للتعديل؟"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_delivery_and_approval
+msgid ""
+"Send the files on these revisions to the To and Cc parties through their "
+"portal?"
+msgstr ""
+"هل تريد إرسال ملفات هذه الإصدارات إلى المستلمين الأساسيين والمنسوخين عبر "
+"البوابة؟"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_decision
+msgid "Record Approval Decision"
+msgstr "تسجيل قرار الموافقة"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.form_correspondence_decision
+msgid "Record Decision"
+msgstr "تسجيل القرار"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_search
+msgid "Mailbox Drafts"
+msgstr "مسودات البريد الوارد"
+
+#. module: jakh_portal
+#: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_search
+msgid "My Pending Approvals"
+msgstr "الموافقات المسندة إليّ"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_correspondence_policy
+#: model:ir.ui.menu,name:jakh_portal.menu_correspondence_policy
+msgid "Correspondence Approval Steps"
+msgstr "خطوات الموافقة على المراسلات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_fetchmail_server__jakh_correspondence_project_id
+msgid "Correspondence project"
+msgstr "مشروع المراسلات"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__published_at
+msgid "Published to portal"
+msgstr "تاريخ النشر في البوابة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__captured_at
+msgid "Captured from mailbox at"
+msgstr "تاريخ الاستيراد من صندوق البريد"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__captured_from
+msgid "Email sender header"
+msgstr "بيانات المرسل في رأس الرسالة"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__portal_ack_count
+msgid "Acknowledged parties"
+msgstr "الأطراف التي أكّدت الاستلام"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__contact_id
+msgid "Acknowledged by"
+msgstr "أكّد الاستلام"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_transmittal_ack__acknowledged_at
+msgid "Acknowledged At"
+msgstr "تاريخ تأكيد الاستلام"
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__user_id
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_policy__user_id
+msgid "Approver"
+msgstr "المعتمد"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__approval_state__none
+msgid "Not started"
+msgstr "لم تبدأ"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__approval_state__pending
+msgid "In approval"
+msgstr "قيد الموافقة"
+
+#. module: jakh_portal
+#: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__approval_state__rejected
+msgid "Returned for changes"
+msgstr "أُعيد للتعديل"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select controlled revisions from this project."
+msgstr "اختر المراجعات الخاضعة للرقابة من هذا المشروع."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "A general work inspection cannot also be a material receipt or installation inspection."
+msgstr "لا يمكن أن يكون فحص الأعمال العامة فحصًا لاستلام مواد أو لتركيبها في الوقت نفسه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "A party cannot appear in both To and Cc."
+msgstr "لا يمكن أن يظهر الطرف نفسه في «إلى» و«نسخة إلى» معًا."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "A reply must reference the registered correspondence it answers."
+msgstr "يجب أن يشير الرد إلى المراسلة المسجّلة التي يجيب عنها."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "A sample request needs a sample ID, description, due date and one engineer as recipient."
+msgstr "يحتاج طلب العينة إلى رقم العينة ووصفها وتاريخ الاستحقاق ومهندس واحد مستلِمًا."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "A work inspection with an uncleared hold point must be corrected and resubmitted."
+msgstr "يجب تصحيح فحص الأعمال الذي توجد فيه نقطة توقف لم تُرفع، ثم إعادة تقديمه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "All linked records must belong to the same project."
+msgstr "يجب أن تنتمي جميع السجلات المرتبطة إلى المشروع نفسه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Assign an action owner when a response is due."
+msgstr "عيّن المسؤول عن الإجراء عند تحديد موعد للرد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Attach one original .eml file of at most 10 MB."
+msgstr "أرفق ملف .eml أصليًا واحدًا لا يتجاوز 10 ميجابايت."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Attach the original email used to prefill this draft."
+msgstr "أرفق البريد الإلكتروني الأصلي الذي استُخدم لتعبئة هذه المسودة مسبقًا."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Attach the original email, letter, issue receipt or other evidence before registering."
+msgstr "أرفق البريد الإلكتروني الأصلي أو الخطاب أو إيصال الإصدار أو أي دليل آخر قبل التسجيل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Checklist items cannot move between inspections."
+msgstr "لا يمكن نقل بنود قائمة التحقق بين عمليات الفحص."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Choose an active internal approver from this company."
+msgstr "اختر معتمِدًا داخليًا نشطًا من هذه الشركة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Complete all checklist results before requesting a consultant inspection."
+msgstr "أكمل جميع نتائج قائمة التحقق قبل طلب فحص الاستشاري."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Complete the required approval steps before registering or publishing."
+msgstr "أكمل خطوات الاعتماد المطلوبة قبل التسجيل أو النشر."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Configure approval steps for this project and record type first."
+msgstr "اضبط أولًا خطوات الاعتماد لهذا المشروع ونوع السجل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "Correspondence capture is available to configured mailboxes."
+msgstr "التقاط المراسلات متاح لصناديق البريد المهيّأة فقط."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "Email without subject"
+msgstr "بريد إلكتروني بلا موضوع"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Enter a reason when returning an item for changes."
+msgstr "أدخل سببًا عند إعادة بند لإجراء تغييرات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Enter the activity, location, inspection time, ITP and checklist before submitting a work inspection."
+msgstr "أدخل النشاط والموقع ووقت الفحص وخطة الفحص والاختبار وقائمة التحقق قبل تقديم فحص الأعمال."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Every approver must have access to this correspondence record."
+msgstr "يجب أن يكون لكل معتمِد صلاحية الوصول إلى سجل المراسلات هذا."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+msgid "Every transmitted revision needs a controlled file."
+msgstr "تحتاج كل مراجعة مرسَلة إلى ملف خاضع للرقابة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Inspection type is fixed on submission."
+msgstr "يُثبَّت نوع الفحص عند التقديم."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Internal access is required to print this construction form."
+msgstr "يلزم وصول داخلي لطباعة هذا النموذج الإنشائي."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Keep submitted material details with the issued revision. Change them on a resubmission."
+msgstr "تبقى تفاصيل المواد المقدّمة مرتبطة بالمراجعة الصادرة. عدّلها عند إعادة التقديم."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Link the approved drawing and its controlled transmittal."
+msgstr "اربط المخطط المعتمد وإرسالية المستندات الخاضعة للرقابة الخاصة به."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Link the drawing transmittal before selecting an approved site record."
+msgstr "اربط خطاب إرسال المخطط قبل اختيار سجل موقع معتمد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Material approval details belong to a material submittal."
+msgstr "تخص تفاصيل اعتماد المواد طلب اعتماد مواد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Material items cannot move between approvals."
+msgstr "لا يمكن نقل بنود المواد بين طلبات الاعتماد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Obtain a final consultant decision before closing the work inspection."
+msgstr "احصل على القرار النهائي للاستشاري قبل إغلاق فحص الأعمال."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Only a draft can be registered."
+msgstr "لا يمكن تسجيل إلا المسودة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Only an active draft approval can be withdrawn."
+msgstr "لا يمكن سحب إلا الاعتماد الجاري على مسودة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Only an editable draft can enter approval."
+msgstr "لا تدخل مرحلة الاعتماد إلا مسودة قابلة للتعديل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Open a registered request or correspondence record to add a reply."
+msgstr "افتح طلبًا مسجّلًا أو سجل مراسلة لإضافة رد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Open an email draft to read its original message."
+msgstr "افتح مسودة بريد إلكتروني لقراءة رسالتها الأصلية."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+#, python-format
+msgid "Re: %s"
+msgstr "رد: %s"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Record a sample decision as a reply to its sample request."
+msgstr "سجّل قرار العينة ردًا على طلب العينة الخاص بها."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Record the Engineer’s answer before linking work release evidence."
+msgstr "سجّل إجابة المهندس قبل ربط أدلة الإذن ببدء العمل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Record the engineer’s decision, comments and the sample delivery date."
+msgstr "سجّل قرار المهندس وملاحظاته وتاريخ تسليم العينة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Record the original reference and when it was sent or received."
+msgstr "سجّل المرجع الأصلي وموعد إرساله أو استلامه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Register correspondence using its action."
+msgstr "سجّل المراسلة باستخدام الإجراء المخصص لها."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Registered correspondence is locked. File a linked reply or correction."
+msgstr "المراسلة المسجّلة مقفلة. قدّم ردًا أو تصحيحًا مرتبطًا بها."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Registered, reviewed or mailbox correspondence cannot be deleted."
+msgstr "لا يمكن حذف المراسلات المسجّلة أو المراجَعة أو الواردة من صندوق البريد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Request an inspection for one receipt, installation or general work activity from this project's appointed Engineer."
+msgstr "اطلب من المهندس المعيّن لهذا المشروع فحص استلام واحد أو تركيب واحد أو نشاط أعمال عامة واحد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+msgid "Select a draft outgoing transmittal."
+msgstr "اختر إرسالية مستندات صادرة في حالة مسودة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select a location from this project."
+msgstr "اختر موقعًا من هذا المشروع."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select a material approval request."
+msgstr "اختر طلب اعتماد مواد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Select a project with a legal entity."
+msgstr "اختر مشروعًا مرتبطًا بكيان قانوني."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+msgid "Select active project parties and use either To or Cc for each party."
+msgstr "اختر أطراف المشروع النشطة، واستخدم لكل طرف إما «إلى» أو «نسخة إلى»."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Select an approved drawing issued for construction."
+msgstr "اختر مخططًا معتمدًا صادرًا للتنفيذ."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Select an existing registered record to reply to."
+msgstr "اختر سجلًا مسجّلًا موجودًا للرد عليه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select an inspection of the matching form type."
+msgstr "اختر فحصًا من نوع النموذج المطابق."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "Select both Project Correspondence and its destination project."
+msgstr "اختر «مراسلات المشروع» والمشروع الذي تُوجَّه إليه معًا."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select drawing revisions."
+msgstr "اختر مراجعات المخططات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select one inspection per distinct lot or serial on the same project receipt."
+msgstr "اختر فحصًا واحدًا لكل دفعة أو رقم تسلسلي مختلف في استلام المشروع نفسه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Select only one revision of each document per transmittal."
+msgstr "اختر مراجعة واحدة فقط لكل مستند في إرسالية المستندات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select revisions of the required document type."
+msgstr "اختر مراجعات من نوع المستند المطلوب."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+msgid "Select submitted or approved document revisions."
+msgstr "اختر مراجعات مستندات مقدّمة أو معتمدة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Select the controlled revisions issued, all past draft."
+msgstr "اختر المراجعات الخاضعة للرقابة التي صدرت، على أن تكون جميعها قد تجاوزت مرحلة المسودة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Select the sender or the primary recipients."
+msgstr "اختر المرسِل أو المستلمين الرئيسيين."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Sent or closed inspection details are retained. Use a new inspection for changes."
+msgstr "تُحفظ تفاصيل الفحص المرسَل أو المغلق. استخدم فحصًا جديدًا لإجراء أي تغييرات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The action owner must be an internal user of this company."
+msgstr "يجب أن يكون المسؤول عن الإجراء مستخدمًا داخليًا في هذه الشركة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The attached email could not be read."
+msgstr "تعذّرت قراءة البريد الإلكتروني المرفق."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "The original email must be 25 MB or less."
+msgstr "يجب ألا يتجاوز حجم البريد الإلكتروني الأصلي 25 ميجابايت."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The original email must include a Message-ID and a timezone in its date."
+msgstr "يجب أن يتضمن البريد الإلكتروني الأصلي معرّف الرسالة (Message-ID) ومنطقة زمنية في تاريخه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The original mailbox evidence has changed."
+msgstr "تغيّر الدليل الأصلي الوارد من صندوق البريد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The original mailbox evidence is immutable."
+msgstr "لا يمكن تغيير الدليل الأصلي الوارد من صندوق البريد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "The person preparing or submitting this record cannot approve it."
+msgstr "لا يجوز لمن أعدّ هذا السجل أو قدّمه أن يعتمده."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The previous sample request must have a registered decision."
+msgstr "يجب أن يكون لطلب العينة السابق قرار مسجّل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "The receipt does not belong to this inspection project and work package."
+msgstr "لا ينتمي الاستلام إلى مشروع هذا الفحص وحزمة العمل الخاصة به."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The reply must follow the original record and address its sender or primary recipient."
+msgstr "يجب أن يأتي الرد بعد السجل الأصلي وأن يُوجَّه إلى مرسِله أو مستلمه الرئيسي."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The transmission date cannot be in the future."
+msgstr "لا يمكن أن يكون تاريخ الإرسال في المستقبل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "This account cannot record approvals."
+msgstr "لا يمكن لهذا الحساب تسجيل الاعتمادات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+msgid "This contact cannot acknowledge this transmittal."
+msgstr "لا يمكن لجهة الاتصال هذه الإقرار باستلام إرسالية المستندات هذه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "This mailbox is not configured for correspondence capture."
+msgstr "صندوق البريد هذا غير مهيّأ لالتقاط المراسلات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "This review step is no longer assigned to you."
+msgstr "لم تعد خطوة المراجعة هذه مسندة إليك."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "This sample already has a decision. Register a new sample request for resubmission."
+msgstr "لهذه العينة قرار بالفعل. سجّل طلب عينة جديدًا لإعادة التقديم."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "Use a dedicated IMAP mailbox with SSL/TLS and a project with a legal entity."
+msgstr "استخدم صندوق بريد IMAP مخصصًا مع SSL/TLS ومشروعًا مرتبطًا بكيان قانوني."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "Use a project mailbox to capture mail."
+msgstr "استخدم صندوق بريد المشروع لالتقاط الرسائل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Use a transmittal to register an issue of exact document revisions."
+msgstr "استخدم إرسالية مستندات لتسجيل إصدار مراجعات محددة من المستندات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Use the register or reply actions."
+msgstr "استخدم إجراء التسجيل أو الرد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Withdraw the approval before changing its evidence."
+msgstr "اسحب الاعتماد قبل تغيير أدلته."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Withdraw the approval before editing this draft."
+msgstr "اسحب الاعتماد قبل تعديل هذه المسودة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Work release evidence must belong to the RFI project."
+msgstr "يجب أن تنتمي أدلة الإذن ببدء العمل إلى مشروع طلب الاستيضاح."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "You are not the current approver."
+msgstr "لست المعتمِد الحالي."

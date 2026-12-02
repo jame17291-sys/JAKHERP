@@ -8,6 +8,14 @@
         <button name="action_jakh_tender_submitted" type="object" string="Tender submitted" invisible="not jakh_is_tender or jakh_tender_status not in ('invitation', 'estimating')"/>
         <button name="action_jakh_tender_won" type="object" string="Tender won" invisible="not jakh_is_tender or jakh_tender_status != 'submitted'"/>
         <button name="action_jakh_tender_lost" type="object" string="Tender lost" invisible="not jakh_is_tender or jakh_tender_status != 'submitted'"/>
+        <!-- A tender shows one status at the top: where the tender stands (demo walkthrough, 17 November 2026: the
+             pipeline stage said "New" while the tender was being estimated). The pipeline stage stays on the
+             board and in the Tender tab's register; other opportunities keep the pipeline stage here. -->
+        <field name="jakh_tender_status" widget="statusbar" statusbar_visible="invitation,estimating,submitted,won"
+               invisible="type == 'lead' or not jakh_is_tender"/>
+      </xpath>
+      <xpath expr="//header/field[@name='stage_id']" position="attributes">
+        <attribute name="invisible">type == 'lead' or jakh_is_tender</attribute>
       </xpath>
       <xpath expr="//notebook" position="inside">
         <page string="Workflow" name="jakh_workflow" invisible="type != 'opportunity'">
@@ -15,7 +23,7 @@
         </page>
         <page string="Tender" name="jakh_tender" invisible="type != 'opportunity'">
           <group>
-            <group string="Tender"><field name="jakh_is_tender"/><field name="jakh_tender_reference"/><field name="jakh_submission_deadline"/><field name="jakh_estimator_id"/><field name="jakh_tender_status"/></group>
+            <group string="Tender"><field name="jakh_is_tender"/><field name="jakh_tender_reference"/><field name="jakh_submission_deadline"/><field name="jakh_estimator_id"/><field name="jakh_tender_status"/><field name="stage_id" string="Pipeline stage" readonly="1" invisible="not jakh_is_tender"/></group>
             <group string="Bid decision"><field name="jakh_bid_decision"/><field name="jakh_bid_reason" placeholder="Fit, capacity, risk, client, expected margin."/><field name="jakh_bid_decided_by"/><field name="jakh_bid_decided_at"/></group>
           </group>
           <group string="Bid bond"><group><field name="jakh_bid_validity_days"/><field name="jakh_bond_required"/><field name="jakh_bond_amount" invisible="not jakh_bond_required"/></group>

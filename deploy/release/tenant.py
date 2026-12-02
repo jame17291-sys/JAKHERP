@@ -44,6 +44,7 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           served and checked the same way. Add and route one system at a time.
           The address also needs its Cloudflare hostname (the owner adds it).
   status  read-only: this system's containers and receipts
+  release-observation  read-only: only the fields the quarterly fleet planner needs
   discard  irreversible, --confirm NAME: only for a system never served (set-up stopped
           before serve: no users, no business records): removes what plan, create and
           init made (database container, volumes, networks, serving configuration and
@@ -796,13 +797,32 @@ def stage_website_only_rollback(_args):
     require(all(value is True for value in results.values()), 'The ERP paths are back but a check failed; inspect the gateway')
 
 
-def stage_status(_args):
+def observe_release():
     current = state() if (ROOT / 'state.json').is_file() else {'app': app_name(), 'pdf': pdf_name()}
     names = [RECORD['db_container'], current['app'], current['pdf']]
+    containers = {name: ('running' if release.running(name) else 'present' if release.exists(name) else 'absent')
+                  for name in names}
+    image = release.inspect(current['app']).get('Image') if containers[current['app']] == 'running' else None
+    return containers, {
+        'tenant': RECORD['name'],
+        'observed_at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        'release': current.get('release'),
+        'recorded_image_id': current.get('image'),
+        'running_image_id': image,
+        'services_running': all(value == 'running' for value in containers.values()),
+    }
+
+
+def stage_release_observation(_args):
+    new_system()
+    _containers, observation = observe_release()
+    release.report(observation)
+
+
+def stage_status(_args):
+    containers, observation = observe_release()
     release.report({'tenant': RECORD['name'], 'adopted': RECORD['adopted'], 'hostname': RECORD['hostname'],
-                    'release': current.get('release'),
-                    'containers': {name: ('running' if release.running(name) else 'present' if release.exists(name) else 'absent')
-                                   for name in names},
+                    'release': observation['release'], 'containers': containers, 'release_observation': observation,
                     'receipts': sorted(str(path.relative_to(ROOT)) for path in ROOT.rglob('*.receipt.json')) if ROOT.exists() else []})
 
 
@@ -974,16 +994,31 @@ env.cr.rollback()
 '''
 
 
-def release_context():
+def release_context(args):
     """What this system runs now (state.json), the release on this host (its image-level facts;
     this checkout's launcher must belong to it) and this release's folder for the system."""
     new_system()
     current = state()
     target, _launcher = base_release()
+    selection = None
+    if getattr(args, 'selected_target', None):
+        fleet_plan = load('jakh_fleet_release_plan_for_tenant', HERE / 'fleet_release_plan.py')
+        try:
+            selection = fleet_plan.read_selected_target(args.selected_target)
+        except (OSError, ValueError):
+            raise Stop('The selected quarterly target cannot be read or is invalid') from None
+        require((selection['tenant'], selection['release'], selection['image_id'])
+                == (RECORD['name'], target['release'], target['candidate_image_id']),
+                'The selected quarterly target differs from this tenant or the pinned host release')
     root = ROOT / 'releases' / release.RELEASE_FOLDER
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     release.RELEASE_ROOT = root   # receipts, logs, backups, facts and the PDF token of this release
-    return current, target, root
+    return current, target, root, selection
+
+
+def require_selected_target(previous, selection):
+    require(previous.get('fleet_target') == selection,
+            'The quarterly target changed or is missing; repeat the prior release stage with the same target')
 
 
 def release_names():
@@ -1101,8 +1136,8 @@ def require_running_as_recorded(current):
             '%s is not running as state.json records; inspect it first' % current['app'])
 
 
-def stage_release_plan(_args):
-    current, target, _root = release_context()
+def stage_release_plan(args):
+    current, target, _root, selection = release_context(args)
     image = target['candidate_image_id']
     require(target['release'] != current['release'], '%s already runs %s' % (RECORD['name'], current['release']))
     require_running_as_recorded(current)
@@ -1124,13 +1159,15 @@ def stage_release_plan(_args):
     require(free >= needed, 'Not enough free disk: %.1f GB free, %.1f GB needed' % (free, needed))
     release.report(receipt('release-plan', {'from_release': current['release'], 'from_facts_sha256': current['facts_sha256'],
                                             'to_release': target['release'], 'to_image': image, 'update': update,
-                                            'install': install, 'database_gb': round(database / 1e9, 2),
+                                            'install': install, **({'fleet_target': selection} if selection else {}),
+                                            'database_gb': round(database / 1e9, 2),
                                             'files_gb': round(files / 1e9, 2), 'free_gb': round(free, 2)}))
 
 
-def stage_release_rehearse(_args):
-    current, target, root = release_context()
+def stage_release_rehearse(args):
+    current, target, root, selection = release_context(args)
     plan = read_receipt('release-plan')
+    require_selected_target(plan, selection)
     image = target['candidate_image_id']
     require((plan['from_facts_sha256'], plan['to_image']) == (current['facts_sha256'], image),
             'The system or the release changed since release-plan; run it again')
@@ -1170,6 +1207,7 @@ def stage_release_rehearse(_args):
     release.report(receipt('release-rehearse', {
         'passed': passed, 'from_release': current['release'], 'from_facts_sha256': current['facts_sha256'],
         'to_release': target['release'], 'to_image': image, 'update': update, 'install': install, 'results': results,
+        **({'fleet_target': selection} if selection else {}),
         'versions': versions, 'blocking': blocking, 'business_counts_changed_after_review': changes,
         'disposable_copies_removed': passed}))
     require(passed, 'Rehearsal checks did not all pass; the live system was not touched')
@@ -1191,9 +1229,10 @@ def prune(current, keep):
     return removed
 
 
-def stage_release_cutover(_args):
-    current, target, root = release_context()
+def stage_release_cutover(args):
+    current, target, root, selection = release_context(args)
     rehearsed = read_receipt('release-rehearse')
+    require_selected_target(rehearsed, selection)
     image = target['candidate_image_id']
     require(rehearsed['passed'], 'The rehearsal did not pass')
     require((rehearsed['from_facts_sha256'], rehearsed['to_image']) == (current['facts_sha256'], image),
@@ -1244,6 +1283,7 @@ def stage_release_cutover(_args):
                  'workers': release.WORKERS, 'previous': previous})
     release.report(receipt('release-cutover', {'from_release': current['release'], 'to_release': target['release'], 'app': app,
                                                'pdf': pdf, 'image': image, 'results': results, 'versions': versions,
+                                               **({'fleet_target': selection} if selection else {}),
                                                'previous_kept_stopped': [previous['app'], previous['pdf']],
                                                'rollback_point': str(final), 'removed': removed}))
 
@@ -1475,6 +1515,7 @@ def stage_retire_remove(args):
 
 STAGES = {'plan': stage_plan, 'create': stage_create, 'init': stage_init, 'facts': stage_facts, 'serve': stage_serve,
           'route': stage_route, 'route-rollback': stage_route_rollback, 'status': stage_status, 'restart-check': stage_restart_check,
+          'release-observation': stage_release_observation,
           'release-plan': stage_release_plan, 'release-rehearse': stage_release_rehearse, 'release-cutover': stage_release_cutover,
           'release-rollback': stage_release_rollback, 'retire-export': stage_retire_export, 'retire-undo': stage_retire_undo,
           'retire-remove': stage_retire_remove, 'discard': stage_discard, 'mail': stage_mail, 'usage-key': stage_usage_key,
@@ -1487,7 +1528,10 @@ def main():
     parser.add_argument('stage', choices=sorted(STAGES))
     parser.add_argument('--tenant', required=True, help='the customer system, deploy/tenants/<name>.json')
     parser.add_argument('--confirm', help='retire-remove, discard: the system name, typed to confirm an irreversible removal')
+    parser.add_argument('--selected-target', type=Path, help='Quarterly target for release-plan, release-rehearse or release-cutover')
     args = parser.parse_args()
+    if args.selected_target is not None and args.stage not in ('release-plan', 'release-rehearse', 'release-cutover'):
+        parser.error('--selected-target applies only to planning, rehearsing or cutting over a release')
     if os.geteuid() != 0 or not os.environ.get('SUDO_USER'):
         sys.exit('Run with sudo from the operator account')
     try:

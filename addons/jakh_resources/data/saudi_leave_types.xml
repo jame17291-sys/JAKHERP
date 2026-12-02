@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <data noupdate="1">
+    <record id="saudi_leave_annual" model="hr.work.entry.type">
+      <field name="name">Saudi annual leave</field>
+      <field name="code">SA-ANNUAL</field>
+      <field name="country_id" ref="base.sa"/>
+      <field name="count_as">absence</field>
+      <field name="amount_rate">1.0</field>
+      <field name="requires_allocation" eval="True"/>
+      <field name="employee_requests" eval="False"/>
+      <field name="leave_validation_type">both</field>
+      <field name="allocation_validation_type">hr</field>
+      <field name="request_unit">day</field>
+      <field name="unit_of_measure">day</field>
+      <field name="count_days_as">calendar</field>
+      <field name="leave_notif_subtype_id" ref="hr_holidays.mt_leave"/>
+      <field name="allocation_notif_subtype_id" ref="hr_holidays.mt_leave_allocation"/>
+      <field name="description">Saudi Labor Law, Article 109. Review the employee's service and contract before approving the allocation. The general minimum is 21 days, increasing to 30 after five consecutive years of service.</field>
+    </record>
+  </data>
+</odoo>

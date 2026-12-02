@@ -36,7 +36,15 @@ body.o_web_client > .o_action_manager > .jakh-dashboard.o_action {
 .jakh-portfolio-heading { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
 .jakh-project-control-table { overflow-x: auto; margin-block: 20px 12px; background: #fff; border: 1px solid #e0e7e6; border-radius: 12px; padding: 8px; }
 .jakh-project-control-table table { min-width: 980px; margin: 0; }
-.jakh-project-control-table th, .jakh-project-control-table td { text-align: start; padding: 14px; }
+.jakh-project-control-table th, .jakh-project-control-table td { text-align: start; vertical-align: top !important; padding: 14px; }
+// Figures (revised budget to SPI) on the row's first line, right-aligned under their headings in both languages, like
+// every list (owner, 18 November 2026: "numbers are floating instead of being in a straight line"). A red problem
+// number keeps its figure on that edge; its hover shading is drawn outside the text.
+.jakh-project-control-table :is(th, td):not(:first-child):not(:last-child) {
+    /*rtl:ignore*/
+    text-align: right;
+}
+.jakh-project-control-table td .jakh-problem-number { padding-inline: 0; margin-inline: 0; &:hover { box-shadow: 0 0 0 5px #fdeceb; } }
 .jakh-project-control-table button { white-space: nowrap; }
 .jakh-portfolio .jakh-kpi strong { font-size: clamp(19px, 2.2vw, 28px); }
 @media(max-width: 540px) { .jakh-dashboard-heading { align-items: flex-start; gap: 12px; } .jakh-kpi-grid, .jakh-module-grid { grid-template-columns: 1fr; } }
@@ -82,3 +90,52 @@ li:first-child > .jakh-reminder { border-top: 0; }
 .jakh-series-2 { fill: #475569; stroke: #475569; i { background: #475569; } }
 polyline.jakh-series-0, polyline.jakh-series-1, polyline.jakh-series-2 { fill: none; }
 @media(max-width: 860px) { .jakh-role-grid { grid-template-columns: 1fr; } .jakh-role-section-reminders, .jakh-role-section-reports { grid-column: 1 / -1; } }
+
+// R44 (18 November 2026): a problem is a red number with a warning icon that opens its explanation; the project
+// name stays normal. "Not enough data" is muted, never red. Cards share one style for every position.
+$jakh-red: #b42318;
+$jakh-orange: #d97706;
+.jakh-role-panel { border-radius: 16px; padding: 20px 22px; box-shadow: 0 2px 10px rgba(32, 51, 59, .04); }
+.jakh-kpi, .jakh-gauge { border-radius: 16px; box-shadow: 0 2px 10px rgba(32, 51, 59, .04); }
+.jakh-problem-number {
+    display: inline-flex; align-items: center; gap: 4px; padding: 1px 6px; margin-inline-start: -6px; border: 1px solid transparent;
+    border-radius: 6px; background: transparent; color: $jakh-red; font-weight: 700; font-variant-numeric: tabular-nums;
+    text-decoration: underline dotted; text-underline-offset: 3px; white-space: nowrap; cursor: pointer;
+    i { font-size: 15px; text-decoration: none; }
+    &:hover { background: #fdeceb; border-color: #f2b8b3; }
+    &:focus-visible { outline: 3px solid $jakh-red; outline-offset: 2px; }
+}
+.jakh-figure-muted { color: #84939a; }
+.jakh-problem-text { color: $jakh-red; font-weight: 600; }
+.jakh-status { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.jakh-status-on_track { background: #e3f1ed; color: #0f5a52; }
+.jakh-status-at_risk { background: #fff1dc; color: #8a4b05; }
+.jakh-status-over_budget { background: #fdeceb; color: $jakh-red; }
+.jakh-status-not_enough_data { background: #eef1f2; color: #5c6b71; }
+.jakh-reminder-alert strong { color: $jakh-red; }
+.jakh-attention-projects { margin-top: 12px !important; display: grid; gap: 8px; }
+.jakh-attention-project {
+    width: 100%; text-align: start; display: grid; gap: 4px; justify-items: start; padding: 10px 12px; border: 1px solid #f0d5d2;
+    border-radius: 12px; background: #fffafa; color: inherit; min-width: 0; overflow-wrap: anywhere;
+    small { color: #7c2d26; } &:hover { border-color: $jakh-red; } &:focus-visible { outline: 3px solid $jakh-teal; outline-offset: 2px; }
+}
+.jakh-mini-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.jakh-mini-tile {
+    display: grid; gap: 4px; text-align: start; background: #f6f8f7; border: 1px solid #e6ecea; border-radius: 12px; padding: 12px 14px; color: inherit; min-width: 0;
+    span { font-size: 12px; color: #5c6b71; font-weight: 600; } strong { font-size: 20px; font-variant-numeric: tabular-nums; overflow-wrap: break-word; } small { color: #5c6b71; }
+}
+button.jakh-mini-tile:hover { border-color: $jakh-teal; }
+button.jakh-mini-tile:focus-visible { outline: 3px solid $jakh-teal; outline-offset: 2px; }
+.jakh-health-list { display: grid; gap: 4px; margin-top: 10px !important; }
+.jakh-health-row {
+    width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 6px 4px; background: none; border: 0;
+    border-bottom: 1px solid #eef2f1; color: inherit; text-align: start; min-width: 0; > span:first-child { overflow-wrap: anywhere; }
+    &:disabled { opacity: .7; } &:not(:disabled):hover strong, &:not(:disabled):hover bdi { text-decoration: underline; }
+}
+.jakh-table-scroll { overflow-x: auto; max-width: 100%; }
+.jakh-chart-canvas { position: relative; width: 100%; min-width: 0; margin-block: 4px 8px; }
+.jakh-role-section-attention, .jakh-role-section-health, .jakh-role-section-pipeline { grid-column: auto; }
+@media(max-width: 860px) { .jakh-role-section-attention, .jakh-role-section-health, .jakh-role-section-pipeline { grid-column: 1 / -1; } }
+// Delegations (R44): the guide sits above the list, so the "Going away?" message of an empty list follows the guide
+// instead of being drawn over it (the engine places that message over the whole content area).
+.o_jakh_delegation_list_view .o_list_renderer .o_view_nocontent { position: static; padding-block: 24px; }

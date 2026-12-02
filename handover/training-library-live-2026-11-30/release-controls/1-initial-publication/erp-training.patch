@@ -1,0 +1,138 @@
+diff --git a/addons/jakh_branding/controllers/branding.py b/addons/jakh_branding/controllers/branding.py
+index c25d4d82..b3e610a3 100644
+--- a/addons/jakh_branding/controllers/branding.py
++++ b/addons/jakh_branding/controllers/branding.py
+@@ -1,9 +1,11 @@
+ from odoo import http
+ from odoo.http import request
++from odoo.http.stream import Stream
+ from odoo.addons.web.controllers.webmanifest import WebManifest
+ 
+ from ..brand_assets import icon_png
+ from .demo import demo_available
++from .training import MEDIA_TYPES, catalog, media_path
+ 
+ 
+ class JakhBranding(http.Controller):
+@@ -19,10 +21,38 @@ class JakhBranding(http.Controller):
+     def help_page(self):
+         response = request.render('jakh_branding.help_page', {
+             'demo_available': demo_available(request.env, request.httprequest.cookies.get('cids')),
++            'training_access': request.env.user._is_internal(),
++            'training_ar': (request.env.user.lang or '').startswith('ar'),
+         })
+         response.headers['Cache-Control'] = 'no-store'
+         return response
+ 
++    @http.route('/jakh/help/training', type='http', auth='user', methods=['GET'], readonly=True)
++    def training_library(self):
++        if not request.env.user._is_internal():
++            raise request.not_found()
++        arabic = (request.env.user.lang or '').startswith('ar')
++        response = request.render('jakh_branding.training_library', {
++            'training_ar': arabic,
++            'training_groups': catalog(arabic),
++        })
++        response.headers['Cache-Control'] = 'private, no-store'
++        return response
++
++    @http.route('/jakh/help/training/media/<string:lesson>/<string:asset>',
++                type='http', auth='user', methods=['GET'], readonly=True)
++    def training_media(self, lesson, asset):
++        if not request.env.user._is_internal():
++            raise request.not_found()
++        path = media_path(lesson, asset)
++        if path is None:
++            raise request.not_found()
++        stream = Stream(type='path', path=str(path), mimetype=MEDIA_TYPES[asset],
++                        download_name=asset, public=False)
++        response = stream.get_response()
++        response.headers['Cache-Control'] = 'private, no-store'
++        return response
++
+ 
+ class JakhWebManifest(WebManifest):
+     def _get_webmanifest(self):
+diff --git a/addons/jakh_branding/static/src/branding.scss b/addons/jakh_branding/static/src/branding.scss
+index 470f422e..c6497a89 100644
+--- a/addons/jakh_branding/static/src/branding.scss
++++ b/addons/jakh_branding/static/src/branding.scss
+@@ -167,6 +167,20 @@ body.bg-100:has(.jakh-login-shell) {
+ 
+ .jakh-help { max-width: 880px; margin: auto; padding: 40px 24px; color: #20333b; }
+ .jakh-help h1, .jakh-help h2 { color: #172e39; }
++.jakh-training { max-width: 1120px; }
++.jakh-training-back { display: inline-block; margin-block-end: 16px; }
++.jakh-training-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-block: 24px; }
++.jakh-training-section { margin-block: 28px; scroll-margin-block-start: 20px; }
++.jakh-training-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
++@media (min-width: 800px) {
++    .jakh-training-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
++}
++.jakh-training-lesson { width: 100%; max-width: 540px; overflow: hidden; border: 1px solid #dbe5e3; border-radius: 10px; background: #fff; }
++.jakh-training-lesson video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #172e39; }
++.jakh-training-lesson-copy { padding: 16px; }
++.jakh-training-lesson-copy h3 { font-size: 1.125rem; margin-block-end: 6px; }
++.jakh-training-lesson-copy p { margin-block-end: 6px; }
++.jakh-training-runtime { color: #4d6067; font-size: .875rem; }
+ .jakh-demo { max-width: 960px; }
+ .jakh-demo-label { margin-block: 28px 8px; color: #146e65; font-size: 12px; font-weight: 700; letter-spacing: .05em; }
+ .jakh-demo-intro { margin-block: 24px; padding: 20px 24px; border-inline-start: 4px solid #146e65; background: #f3f8f7; border-radius: 4px; }
+diff --git a/addons/jakh_branding/views/branding_templates.xml b/addons/jakh_branding/views/branding_templates.xml
+index ee4c4873..fd3ae311 100644
+--- a/addons/jakh_branding/views/branding_templates.xml
++++ b/addons/jakh_branding/views/branding_templates.xml
+@@ -111,6 +111,11 @@
+         <h1>JAKH ERP Help</h1>
+         <p>Use the single Modules column or the dashboard to open your work. CRM, estimating, projects, commercial, procurement, finance, Quality/HSE and document control are available together according to your permissions. Reports and My Approvals are always in the same navigation.</p>
+         <p>Contact your platform owner for access, process configuration, training or support. Do not send passwords or private invitation links.</p>
++        <section t-if="training_access" class="jakh-demo-intro" aria-labelledby="training-help-title">
++          <h2 id="training-help-title" t-out="'مكتبة التدريب' if training_ar else 'Training Library'"/>
++          <p t-out="'تعلّم خطوات العمل في جاك من خلال دروس تطبيقية مسجّلة.' if training_ar else 'Learn JAKH ERP workflows through recorded, hands-on lessons.'"/>
++          <a href="/jakh/help/training" class="btn btn-primary" t-out="'افتح مكتبة التدريب' if training_ar else 'Open the Training Library'"/>
++        </section>
+         <section t-if="demo_available" class="jakh-demo-intro" aria-labelledby="demo-help-title">
+           <h2 id="demo-help-title">Retained construction demo</h2>
+           <p>Explore the synthetic construction journey and open the demo records your role can access. Changes remain available for your next visit.</p>
+@@ -129,6 +134,41 @@
+       </main>
+     </t>
+   </template>
++  <template id="training_library" name="JAKH ERP Training Library">
++    <t t-call="web.frontend_layout" title="'مكتبة تدريب جاك' if training_ar else 'JAKH ERP Training Library'"
++       no_header="True" no_footer="True">
++      <main class="jakh-help jakh-training" t-att-lang="'ar' if training_ar else 'en'" t-att-dir="'rtl' if training_ar else 'ltr'">
++        <a href="/jakh/help" class="jakh-training-back" t-out="'المساعدة ومعلومات المنتج' if training_ar else 'Help &amp; Product Information'"/>
++        <h1 t-out="'مكتبة التدريب' if training_ar else 'Training Library'"/>
++        <p t-out="'دروس تطبيقية من جاك بصوت عربي وترجمة عربية وإنجليزية قابلة للاختيار.' if training_ar else 'Hands-on lessons from JAKH ERP with Arabic narration and selectable Arabic and English captions.'"/>
++        <p t-if="not training_groups" t-out="'ستظهر الدروس هنا عند إتاحتها.' if training_ar else 'Lessons will appear here when they are available.'"/>
++        <nav t-if="training_groups" class="jakh-training-nav" t-att-aria-label="'أقسام التدريب' if training_ar else 'Training sections'">
++          <a t-foreach="training_groups" t-as="group" t-att-href="'#' + group['id']" t-out="group['title']"/>
++        </nav>
++        <section t-foreach="training_groups" t-as="group" class="jakh-training-section" t-att-id="group['id']"
++                 t-att-aria-labelledby="group['id'] + '-heading'">
++          <h2 t-att-id="group['id'] + '-heading'" t-out="group['title']"/>
++          <div class="jakh-training-grid">
++            <article t-foreach="group['lessons']" t-as="lesson" class="jakh-training-lesson" t-att-id="lesson['id']">
++              <video controls="controls" preload="none" playsinline="playsinline" t-att-poster="lesson['media'] + '/poster.jpg'"
++                     t-att-aria-labelledby="lesson['id'] + '-heading'">
++                <source t-att-src="lesson['media'] + '/video.mp4'" type="video/mp4"/>
++                <track kind="captions" srclang="ar" label="العربية" t-att-src="lesson['media'] + '/ar.vtt'"
++                       t-att-default="'default' if training_ar else None"/>
++                <track kind="captions" srclang="en" label="English" t-att-src="lesson['media'] + '/en.vtt'"
++                       t-att-default="None if training_ar else 'default'"/>
++              </video>
++              <div class="jakh-training-lesson-copy">
++                <h3 t-att-id="lesson['id'] + '-heading'" t-out="lesson['title']"/>
++                <p t-out="lesson['description']"/>
++                <span class="jakh-training-runtime" dir="ltr" t-out="lesson['duration']"/>
++              </div>
++            </article>
++          </div>
++        </section>
++      </main>
++    </t>
++  </template>
+   <template id="demo_page" name="JAKH retained construction demo">
+     <t t-call="web.frontend_layout" title="'JAKH ERP Demo'" no_header="True" no_footer="True">
+       <main class="jakh-help jakh-demo">

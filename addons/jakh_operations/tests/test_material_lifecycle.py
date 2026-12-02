@@ -122,7 +122,8 @@ class TestMaterialLifecycle(TransactionCase):
         lot = self.env['stock.lot'].create({'name': 'ML-BATCH-01', 'product_id': self.product.id, 'company_id': self.company.id})
         incoming.write({'quantity': 4, 'picked': True})
         if self.product.tracking == 'serial':
-            incoming.move_line_ids.unlink()
+            # R44: removing detailed operations of a confirmed receipt is the ERP administrator's.
+            incoming.move_line_ids.sudo().unlink()
             for i in range(4):
                 serial = self.env['stock.lot'].create({'name': 'ML-SERIAL-' + str(i), 'product_id': self.product.id, 'company_id': self.company.id})
                 self.env['stock.move.line'].create({'move_id': incoming.id, 'product_id': self.product.id,

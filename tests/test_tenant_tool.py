@@ -12,6 +12,7 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 from types import SimpleNamespace
@@ -19,6 +20,7 @@ import unittest
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'deploy/release'))
 spec = importlib.util.spec_from_file_location('jakh_tenant_tool', ROOT / 'deploy/release/tenant.py')
 tenant = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tenant)
@@ -97,6 +99,22 @@ class TenantTool(unittest.TestCase):
                        docker_subnets=lambda: {DEMO['db_subnet']: DEMO['db_network']})
         patches.update(changes)
         return patches
+
+    def test_release_observation_reports_running_image_independently_of_saved_state(self):
+        self.select()
+        tenant.ROOT.mkdir(parents=True)
+        tenant.write_state({'app': 'qa-app', 'pdf': 'qa-pdf', 'image': OLD, 'release': 'r44'})
+        with mock.patch.multiple(release, **self.plan_patches()), mock.patch.object(release, 'report') as report:
+            tenant.stage_status(None)
+        row = report.call_args.args[0]['release_observation']
+        self.assertEqual((row['tenant'], row['release'], row['recorded_image_id'], row['running_image_id']),
+                         ('atlas', 'r44', OLD, self.image))
+        self.assertTrue(row['services_running'])
+        with mock.patch.multiple(release, **self.plan_patches()), mock.patch.object(release, 'report') as report:
+            tenant.stage_release_observation(None)
+        exported = report.call_args.args[0]
+        self.assertEqual(set(exported), set(row))
+        self.assertEqual(exported['running_image_id'], self.image)
 
     def test_an_adopted_system_like_jakh_net_is_never_created_or_changed(self):
         self.select('demo')
@@ -751,17 +769,23 @@ class TenantTool(unittest.TestCase):
         common = dict(run=mock.Mock(return_value=OK), db_sql=lambda query, database=None: '2000000000',
                       out=lambda *args, **kwargs: '1000000000\t/data')
 
-        def plan(free=40e9):
+        def plan(free=40e9, args=None):
             with mock.patch.multiple(release, **patches), mock.patch.multiple(tenant, **common), \
                     mock.patch.object(tenant.shutil, 'disk_usage', return_value=SimpleNamespace(free=free)), \
                     redirect_stdout(io.StringIO()):
-                tenant.stage_release_plan(None)
+                tenant.stage_release_plan(args)
         plan()
         done = release.read_receipt('release-plan')
         self.assertEqual(release.RELEASE_ROOT, self.home / '.jakh-tenants/atlas/releases' / release.RELEASE_FOLDER)
         self.assertEqual((done['from_release'], done['to_release'], done['to_image']),
                          ('jakh-maintenance-20261022-r5', launcher.EXPECTED_RELEASE, self.image))
         self.assertEqual((done['update'], done['install']), (['jakh_core'], ['jakh_portal']))
+        selection = self.home / 'approved.json'
+        selected = {'campaign': '2026-q4', 'tenant': 'atlas', 'release': launcher.EXPECTED_RELEASE,
+                    'image_id': self.image, 'wave': 1}
+        selection.write_text(json.dumps(selected))
+        plan(args=SimpleNamespace(selected_target=selection))
+        self.assertEqual(release.read_receipt('release-plan')['fleet_target'], selected)
         with self.assertRaisesRegex(release.Stop, 'Not enough free disk: 12.0 GB free, 14.0 GB needed'):
             plan(free=12e9)
         tenant.write_state(dict(current, release=launcher.EXPECTED_RELEASE))
@@ -771,10 +795,45 @@ class TenantTool(unittest.TestCase):
         with self.assertRaisesRegex(release.Stop, 'changes addons_paths'):
             plan()
 
+    def test_quarterly_scope_must_match_this_host_and_carry_through_the_receipts(self):
+        current, target = self.served()
+        selected = {'campaign': '2026-q4', 'tenant': 'atlas', 'release': target['release'],
+                    'image_id': self.image, 'wave': 1}
+        selection = self.home / 'selected-target.json'
+        args = SimpleNamespace(selected_target=selection)
+        for mismatch in ({'tenant': 'another'}, {'image_id': OLD}, {'release': 'wrong'}):
+            selection.write_text(json.dumps({**selected, **mismatch}))
+            with self.assertRaisesRegex(release.Stop, 'differs from this tenant or the pinned host release'):
+                tenant.stage_release_plan(args)
+            self.assertFalse((tenant.ROOT / 'releases').exists())
+        selection.write_text(json.dumps(selected))
+        root = self.release_root()
+        old_receipt = {'from_facts_sha256': current['facts_sha256'], 'to_image': self.image}
+        for previous, stage in (('release-plan', tenant.stage_release_rehearse),
+                                ('release-rehearse', tenant.stage_release_cutover)):
+            with self.subTest(stage=stage.__name__), mock.patch.object(tenant, 'run') as docker:
+                release.receipt(previous, old_receipt)
+                with self.assertRaisesRegex(release.Stop, 'quarterly target changed or is missing'):
+                    stage(args)
+                release.receipt(previous, {**old_receipt, 'fleet_target': selected})
+                with self.assertRaisesRegex(release.Stop, 'quarterly target changed or is missing'):
+                    stage(None)
+                selection.write_text(json.dumps({**selected, 'campaign': '2027-q1'}))
+                with self.assertRaisesRegex(release.Stop, 'quarterly target changed or is missing'):
+                    stage(args)
+                selection.write_text(json.dumps(selected))
+                docker.assert_not_called()
+        self.assertFalse((root / 'release-cutover-intent.receipt.json').exists())
+
     def test_release_rehearsal_upgrades_a_restored_copy_on_the_rehearsal_ranges_and_removes_it_when_it_passes(self):
         current, target = self.served()
         root = self.release_root()
-        release.receipt('release-plan', {'from_facts_sha256': current['facts_sha256'], 'to_image': self.image})
+        selection = self.home / 'approved.json'
+        selected = {'campaign': '2026-q4', 'tenant': 'atlas', 'release': target['release'],
+                    'image_id': self.image, 'wave': 1}
+        selection.write_text(json.dumps(selected))
+        release.receipt('release-plan', {'from_facts_sha256': current['facts_sha256'], 'to_image': self.image,
+                                         'fleet_target': selected})
         steps = mock.Mock()
         steps.backup_into.side_effect = lambda directory, image=None: directory.mkdir() or {'counts': {'project_project': 2}}
         steps.table_counts.return_value = {'project_project': 2}
@@ -790,7 +849,7 @@ class TenantTool(unittest.TestCase):
                     mock.patch.multiple(tenant, run=lambda *args, **kwargs: commands.append(list(args)) or OK, upgrade=steps.upgrade,
                                         module_plan=steps.module_plan, release_checks=steps.release_checks), \
                     redirect_stdout(io.StringIO()):
-                tenant.stage_release_rehearse(None)
+                tenant.stage_release_rehearse(SimpleNamespace(selected_target=selection))
         rehearse({'login': True, 'arabic_login_rtl': True})
         copy = root / 'rehearsal-backup'
         self.assertEqual(steps.backup_into.call_args, mock.call(copy, image=OLD))
@@ -813,6 +872,7 @@ class TenantTool(unittest.TestCase):
         touched = {arg for command in commands for arg in command if arg.startswith('jakh-atlas')}
         self.assertTrue(all(name.startswith('jakh-atlas-rehearsal-') for name in touched), touched)
         self.assertTrue(release.read_receipt('release-rehearse')['passed'])
+        self.assertEqual(release.read_receipt('release-rehearse')['fleet_target'], selected)
         commands.clear()
         with self.assertRaisesRegex(release.Stop, 'did not all pass; the live system was not touched'):
             rehearse({'login': True, 'arabic_login_rtl': False})
@@ -865,11 +925,17 @@ class TenantTool(unittest.TestCase):
         self.assertEqual(commands[-4:], [['docker', 'update', '--restart', 'unless-stopped', 'jakh-pdf-atlas'], ['docker', 'start', 'jakh-pdf-atlas'],
                                          ['docker', 'update', '--restart', 'unless-stopped', 'jakh-atlas-live'], ['docker', 'start', 'jakh-atlas-live']])
 
-    def cut_over(self, results, previous=None, backup=None, commands=None):
+    def cut_over(self, results, previous=None, backup=None, commands=None, selected=None):
         current, target = self.served(previous=previous)
         root = self.release_root()
         release.receipt('release-rehearse', {'passed': True, 'from_facts_sha256': current['facts_sha256'], 'to_image': self.image,
-                                             'update': ['jakh_core'], 'install': []})
+                                             'update': ['jakh_core'], 'install': [],
+                                             **({'fleet_target': selected} if selected else {})})
+        args = None
+        if selected:
+            selection = self.home / 'approved.json'
+            selection.write_text(json.dumps(selected))
+            args = SimpleNamespace(selected_target=selection)
         (self.home / '.jakh-tenants/atlas/route.receipt.json').write_text('{}')
         older = self.home / '.jakh-tenants/atlas/releases/maintenance-20261022-r5/final-backup-20261101T000000Z'
         older.mkdir(parents=True)
@@ -888,12 +954,15 @@ class TenantTool(unittest.TestCase):
                 mock.patch.multiple(tenant, run=lambda *args, **kwargs: commands.append(list(args)) or OK, upgrade=steps.upgrade,
                                     module_plan=steps.module_plan, release_checks=steps.release_checks), \
                 redirect_stdout(io.StringIO()):
-            tenant.stage_release_cutover(None)
+            tenant.stage_release_cutover(args)
         return current, root, older, steps, commands
 
     def test_release_cutover_keeps_the_previous_containers_stopped_and_one_rollback_point(self):
         older_state = {'app': 'jakh-atlas-old', 'pdf': 'jakh-pdf-atlas-old'}
-        current, root, older, steps, commands = self.cut_over({'login': True}, previous=older_state)
+        selected = {'campaign': '2026-q4', 'tenant': 'atlas', 'release': launcher.EXPECTED_RELEASE,
+                    'image_id': self.image, 'wave': 1}
+        current, root, older, steps, commands = self.cut_over({'login': True}, previous=older_state, selected=selected)
+        self.assertEqual(release.read_receipt('release-cutover')['fleet_target'], selected)
         app, pdf = 'jakh-atlas-' + release.RELEASE_FOLDER, 'jakh-pdf-atlas-' + release.RELEASE_FOLDER
         order = [call[0] for call in steps.mock_calls if call[0] in ('restart_check', 'stop_app', 'backup_into', 'upgrade',
                                                                       'start_pdf', 'run_app', 'release_checks')]

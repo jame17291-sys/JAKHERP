@@ -38,7 +38,7 @@ class SiteReceipt(models.Model):
                                  string='Delivery note photos')
     notes = fields.Text(string='Remarks (damage, shortages)')
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Waiting for stores'), ('validated', 'Received in stock')],
-                             required=True, default='draft', readonly=True, tracking=True)
+                             required=True, default='draft', readonly=True, tracking=True, string='Status')
     submitted_by = fields.Many2one('res.users', readonly=True, copy=False)
     submitted_at = fields.Datetime(readonly=True, copy=False)
     validated_by = fields.Many2one('res.users', readonly=True, copy=False)

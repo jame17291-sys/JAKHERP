@@ -5,7 +5,7 @@ Missing evidence stays explicit; source actions retain ordinary record rules.
 """
 from datetime import timedelta
 
-from odoo import fields, models
+from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 
 from .procurement import FINANCIAL
@@ -138,6 +138,7 @@ class ProjectWorkspace(models.Model):
                 tasks.insert(0, {'label': self.env._('%s WBS lines need an approved forecast', fallback),
                                 'count': fallback, 'action': target['action']})
 
+        page = self._jakh_project_page(today)
         snapshot = self.env['jakh.cost.snapshot']
         approved = (snapshot.search(company_domain + scope + [('state', '=', 'approved'), ('period', '<=', today)],
                                     order='period desc, id desc', limit=1)
@@ -156,8 +157,10 @@ class ProjectWorkspace(models.Model):
             value = totals[key] if rows and (has_contract_basis or key not in ('revised_revenue', 'forecast_margin')) else None
             if key == 'forecast_margin' and value is not None and value < 0:
                 label = self.env._('Forecast loss')
-            cards.append({'key': key, 'label': label, 'value': value})
-        return {'project_id': self.id, 'project': self.display_name, 'company': self.company_id.display_name,
+            # R44: a card's number is red when the shared project problem rules say so (project_health.py).
+            problem = page['health']['problems'].get(key) if value is not None else None
+            cards.append({'key': key, 'label': label, 'value': value, 'problem': problem})
+        return {'project_id': self.id, 'project': self.display_name, 'company': self.company_id.display_name, 'page': page,
                 'currency': self.company_id.currency_id.name, 'currency_digits': self.company_id.currency_id.decimal_places,
                 'as_of': fields.Date.to_string(today),
                 'generated_at': fields.Datetime.to_string(fields.Datetime.now()),
@@ -189,3 +192,18 @@ class ProjectWorkspace(models.Model):
                     source('jakh.cost.snapshot', self.env._('WIP and month-end evidence'), scope),
                     source('jakh.wip.policy', self.env._('Finance WIP policy'), [], configure=True),
                 ] if item]}
+
+
+class ProjectSalesOrderItem(models.Model):
+    _inherit = 'project.project'
+
+    @api.onchange('sale_line_id')
+    def _onchange_sale_line_id(self):
+        # R44 fix (18 November 2026): a project manager without sales rights could not open a new project or project
+        # template ("You do not have enough rights to access the field reinvoiced_sale_order_id"). The engine fills
+        # "Sales Order" (reinvoiced_sale_order_id, salespeople only) from the chosen sales order item, and reads it to
+        # do so whenever the form opens. That field is not on the form of someone who may not read it, so there is
+        # nothing to fill for them; their access stays as it is.
+        if not self.has_field_access(self._fields['reinvoiced_sale_order_id'], 'read'):
+            return None
+        return super()._onchange_sale_line_id()

@@ -56,3 +56,17 @@
         border-inline-start: 3px solid $danger;
     }
 }
+
+// Every cell of a row starts on the same line (owner, 18 November 2026: figures in a straight line): when a project
+// name or subject wraps on a phone, dates, codes and amounts stay on its first line instead of floating to the middle
+// of the row. On every portal page, JAKH's and the engine's own (subcontracts, supplier pages, orders, invoices), so
+// the rule sits on the portal's own wrapper rather than on the client and consultant frame only.
+.o_portal_wrap .table > tbody > tr > * {
+    vertical-align: top !important;
+}
+// Amounts, quantities and days stay on the right in both languages, as in the back office: Arabic would turn the
+// "text-end" figure cells and their headings to the left edge. A cell with buttons keeps the end of the row.
+.o_portal_wrap .table td.text-end:not(:has(.btn)), .o_portal_wrap .table th.text-end:not(:has(.btn)) {
+    /*rtl:ignore*/
+    text-align: right !important;
+}

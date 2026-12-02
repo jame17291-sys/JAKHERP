@@ -225,7 +225,7 @@ class MaterialRequestBatch(models.Model):
     line_ids = fields.One2many('jakh.material.request.batch.line', 'batch_id', string='Materials', copy=True)
     request_ids = fields.One2many('jakh.material.request', 'batch_id', string='Material requests', readonly=True)
     state = fields.Selection([('draft', 'Draft'), ('submitted', 'Submitted'), ('done', 'Fully issued'), ('cancelled', 'Cancelled')],
-                             compute='_compute_state', store=True)
+                             compute='_compute_state', store=True, tracking=True, string='Status')
 
     @api.depends('request_ids.state')
     def _compute_state(self):

@@ -3,9 +3,16 @@
 Independent LGPL-3 Community addon. No Enterprise Studio code or assets are used.
 This is a deliberately bounded customization tool, not full Studio equivalence.
 
-Settings administrators open **Administration → Form Designer / Report Builder /
-Automation Builder / Screen Builder**. Native model, record, field and company permissions remain
-authoritative. Being a Settings administrator does not grant financial access.
+Settings administrators open **Studio → Form Designer / Report Builder /
+Automation Builder / Screen Builder**; Studio's landing page explains each tool in one line. Native
+model, record, field and company permissions remain authoritative. Being a Settings administrator
+does not grant financial access.
+
+R44 (18 November 2026) adds English/Arabic labels, help and defaults, files, placement inside original
+tabs or after original fields, "show in lists" and "add to search filters", renaming/hiding/limiting
+original fields a business rule does not need, a read-only preview on a real record, a leave warning,
+and screen statuses, numbers, kanban and calendar views and search on every field. See
+docs/JAKH-DESIGNER.md for the full behaviour and what is protected.
 
 ## Forms
 

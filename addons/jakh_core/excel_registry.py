@@ -160,7 +160,7 @@ SHEETS = {
         'editable': [('request_id.state', '=', 'draft')],
     },
     'jakh.wbs.budget.line': {
-        'title': ('WBS budget lines', 'بنود موازنة هيكل العمل'),
+        'title': ('WBS budget lines', 'بنود موازنة هيكل تجزئة العمل'),
         'parent': 'wbs_id',
         'columns': (
             ('wbs_id', {'match': ('code',), 'key': True, 'label': ('WBS code', 'رمز هيكل تجزئة العمل')}),
@@ -202,7 +202,8 @@ SHEETS = {
             ('name', {'key': True, 'info': True, 'label': ('Number', 'الرقم')}),
             ('title', {'label': ('Title', 'العنوان')}),
             ('contract_id', {'match': ('name',), 'within': ('project_id', 'project_id'), 'label': ('Contract', 'العقد')}),
-            ('change_event_id', {'match': ('name',), 'within': ('project_id', 'project_id'), 'label': ('Change event', 'حدث التغيير')}),
+            ('change_event_id', {'match': ('name', 'reference'), 'within': ('project_id', 'project_id'),
+                                  'label': ('Change event', 'حدث التغيير')}),
             ('party', {'label': ('Party', 'الطرف')}),
             ('user_id', {'match': ('login', 'name'), 'label': ('Responsible (login)', 'المسؤول (اسم الدخول)')}),
             ('awareness_date', {'label': ('Aware since', 'تاريخ العلم')}),
@@ -241,6 +242,8 @@ OTHER_IMPORTERS = {
 
 # Not data entry here: what the reason says.
 EXCLUDED = {
+    'jakh.employee.recharge': 'HR: each deduction from salary is approved on its own, after the employee is informed; fleet raises recharges from fines and accidents',
+    'jakh.fleet.accident': 'Fleet: an accident is recorded on its own with its police report, insurance claim and evidence',
     'jakh.data.import.job': 'Implementation: reviewed import execution and immutable result history',
     'jakh.supplier.submission': 'Authenticated supplier submissions, immutable portal evidence',
     'jakh.supplier.submission.line': 'Immutable supplier submission lines',
@@ -328,10 +331,24 @@ EXCLUDED = {
     'jakh.subcontract.application': "Subcontractors' payment applications from the subcontractor portal",
     'jakh.subcontract.application.line': "Lines of subcontractors' portal applications",
     'jakh.website.enquiry': 'Website enquiries, received from the website',
+    'jakh.project.correspondence': 'Correspondence: each letter, transmittal or reply is registered on its own with its evidence and approvals',
+    'jakh.correspondence.policy': 'Correspondence approval steps, set per project on their screen with approver checks',
+    'jakh.correspondence.approval': 'Correspondence approval decisions, created when approval is requested and recorded by each approver',
+    'jakh.transmittal.ack': 'Transmittal acknowledgements, recorded by external parties through the portal',
+    'jakh.mar.item': 'Materials of a material approval request, entered on its form while it is editable',
+    'jakh.inspection.checkpoint': 'Checklist items of an inspection request, entered on its form while it is editable',
+    'jakh.mcp.implementation': 'AI form draft assignments, made by a Settings administrator',
+    'jakh.payroll': 'Payroll periods, prepared from employee contracts and approved on screen',
+    'jakh.payroll.slip': 'Payslips, calculated by payroll preparation',
+    'jakh.wps.company': 'Company WPS provider settings, configured on their screen',
+    'jakh.wps.export': 'Immutable WPS salary files, generated from approved payroll',
+    'jakh.workforce.localization': 'Workforce localization assessments, recorded from the authority portal on their screen',
 }
 
 # Data entry that still waits for its sheet: area and the slice it belongs to.
 PLANNED = {
+    'jakh.fleet.fine': 'Fleet: traffic fines and Salik or Darb toll statements',
+    'jakh.fleet.fuel': 'Fleet: fuel card statements',
     'jakh.material.plan': 'Materials: approved quantity and budget provenance plans',
     'jakh.material.plan.allocation': 'Materials: quantities by floor and zone',
     'jakh.material.batch.release': 'Materials: draft receipt inspection evidence; approval stays on screen',

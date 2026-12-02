@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <templates xml:space="preserve">
   <t t-name="jakh_operations.ProjectWorkspace">
-    <main class="jakh-project-workspace" aria-label="Project overview">
+    <main class="jakh-project-workspace jakh-scroll-root o_action" aria-label="Project overview">
       <div t-if="this.state.loading" class="jakh-project-message" role="status">Preparing your project overview…</div>
       <div t-elif="this.state.error" class="jakh-project-message" role="alert">
         <p t-out="this.state.error"/><button class="btn btn-primary" t-on-click="() => this.load()">Try again</button>
@@ -17,6 +17,82 @@
         </header>
         <div t-if="!d.has_basis" class="jakh-project-notice">The project has no WBS calculation basis yet. Missing figures are shown as unavailable.</div>
         <div t-elif="!d.has_contract_basis" class="jakh-project-notice">Contract value and profit need an active or closed contract basis. Project cost remains available.</div>
+        <div t-if="this.page" class="jakh-page-grid">
+          <t t-set="pg" t-value="this.page"/>
+          <section class="jakh-page-card jakh-page-status" aria-labelledby="jakh-page-status-heading">
+            <header class="jakh-page-card-head"><h2 id="jakh-page-status-heading">Project status</h2><span t-att-class="'jakh-status jakh-status-' + pg.health.status" t-out="pg.health.status_label"/></header>
+            <p class="jakh-page-headline" t-out="this.headline"/>
+            <ul t-if="this.otherProblems.length" class="jakh-page-reasons list-unstyled">
+              <li t-foreach="this.otherProblems" t-as="problem" t-key="problem.figure"><button type="button" class="jakh-page-reason" t-att-aria-label="problem.reason" t-on-click="() => this.openProblem(problem)"><i class="oi" data-icon="warning" aria-hidden="true"/><span t-out="problem.reason"/></button></li>
+            </ul>
+            <small class="jakh-page-note">Written from this project's approved and posted figures by fixed rules.</small>
+            <div class="jakh-page-tiles">
+              <div t-foreach="pg.status_tiles" t-as="tile" t-key="tile.key" class="jakh-page-tile"><span t-out="tile.label"/><strong t-att-title="this.money(tile.value)"><bdi t-out="this.compact(tile.value)"/></strong></div>
+            </div>
+          </section>
+          <section class="jakh-page-card jakh-page-todo" aria-labelledby="jakh-page-todo-heading">
+            <h2 id="jakh-page-todo-heading">Your to-do</h2>
+            <ul t-if="pg.todo.length" class="list-unstyled m-0 jakh-page-list">
+              <li t-foreach="pg.todo" t-as="item" t-key="item.key"><button type="button" class="jakh-page-todo-item" t-on-click="() => this.open(item)"><strong t-out="item.count"/><span t-out="item.label"/><small t-if="item.overdue" class="jakh-problem-text"><i class="oi" data-icon="warning" aria-hidden="true"/> <t t-out="this.overdueText(item)"/></small></button></li>
+            </ul>
+            <p t-else="" class="jakh-project-muted m-0">Nothing on this project is waiting for you.</p>
+          </section>
+          <section class="jakh-page-card jakh-page-costs" aria-labelledby="jakh-page-costs-heading">
+            <h2 id="jakh-page-costs-heading">Project costs by cost type</h2>
+            <t t-if="pg.cost_types and pg.cost_types.rows.length">
+              <p class="jakh-page-total"><strong><bdi t-out="this.money(pg.cost_types.total)"/></strong><span>Total posted cost</span></p>
+              <JakhChart spec="this.costSpec()" label="this.costChartLabel" height="180"/>
+              <table class="jakh-page-table"><thead><tr><th>Cost type</th><th class="text-end">Amount</th></tr></thead>
+                <tbody><tr t-foreach="pg.cost_types.rows" t-as="row" t-key="row.key"><td><i class="jakh-swatch" aria-hidden="true" t-att-style="'background: ' + this.costColor(row)"/><t t-out="row.label"/></td><td class="text-end jakh-project-number"><bdi t-out="this.money(row.amount)"/></td></tr></tbody>
+                <tfoot><tr><th>Total project costs</th><th class="text-end jakh-project-number"><bdi t-out="this.money(pg.cost_types.total)"/></th></tr></tfoot></table>
+            </t>
+            <p t-elif="pg.cost_types" class="jakh-project-muted m-0">No posted cost yet.</p>
+            <p t-else="" class="jakh-project-muted m-0">The cost analysis is not available for your access.</p>
+          </section>
+          <section class="jakh-page-card jakh-page-billing" aria-labelledby="jakh-page-billing-heading">
+            <h2 id="jakh-page-billing-heading">Earned value and billing</h2>
+            <div class="jakh-page-tiles">
+              <div t-foreach="pg.billing_tiles" t-as="tile" t-key="tile.key" class="jakh-page-tile"><span t-out="tile.label"/><strong t-att-title="this.money(tile.value)"><bdi t-out="this.compact(tile.value)"/></strong></div>
+            </div>
+            <div class="jakh-page-bars">
+              <div t-foreach="pg.bars" t-as="bar" t-key="bar.key" class="jakh-page-bar">
+                <span class="jakh-page-bar-label" t-out="bar.label"/>
+                <span class="jakh-page-bar-track" aria-hidden="true"><span class="jakh-page-bar-fill" t-att-class="{'jakh-page-bar-problem': bar.problem}" t-att-style="'width: ' + this.barWidth(bar.value) + '%'"/></span>
+                <span class="jakh-page-bar-value"><JakhProblemNumber text="this.percent(bar.value)" muted="bar.value === null" problem="bar.problem or null" onOpen="(problem) => this.openProblem(problem)"/></span>
+              </div>
+            </div>
+            <small class="jakh-page-note">Shares of the revised contract value. Physical progress is weighted by original WBS budget; cash collected counts tax-inclusive matched receipts.</small>
+          </section>
+          <section class="jakh-page-card jakh-page-lines" aria-labelledby="jakh-page-lines-heading">
+            <h2 id="jakh-page-lines-heading">Progress billing by BOQ line</h2>
+            <p class="jakh-project-muted">Certified to date against each line's contract value.</p>
+            <div t-if="pg.progress_billing.length" class="jakh-page-bars">
+              <div t-foreach="this.billingLines" t-as="line" t-key="line.id" class="jakh-page-bar jakh-page-line">
+                <span class="jakh-page-bar-label" t-att-title="line.name"><t t-out="line.code"/> · <t t-out="line.name"/></span>
+                <span class="jakh-page-bar-track" aria-hidden="true"><span class="jakh-page-bar-fill" t-att-style="'width: ' + this.barWidth(line.percent) + '%'"/></span>
+                <span class="jakh-page-bar-value"><bdi t-att-class="line.percent === null ? 'jakh-figure-muted' : ''" t-out="this.percent(line.percent)"/></span>
+              </div>
+              <button t-if="this.moreBillingLines" type="button" class="btn btn-link px-0" t-on-click="() => this.toggleLines()" t-out="this.linesToggleLabel"/>
+            </div>
+            <p t-else="" class="jakh-project-muted m-0">No active contract lines yet.</p>
+          </section>
+          <section class="jakh-page-card jakh-page-links" aria-labelledby="jakh-page-links-heading">
+            <h2 id="jakh-page-links-heading">Quick links</h2>
+            <ul class="list-unstyled m-0 jakh-page-list"><li t-foreach="pg.links" t-as="link" t-key="link.key"><button type="button" class="btn btn-link px-0 text-start" t-on-click="() => this.openLink(link)" t-out="link.label"/></li></ul>
+          </section>
+          <section class="jakh-page-card jakh-page-wip" aria-labelledby="jakh-page-wip-heading">
+            <h2 id="jakh-page-wip-heading">Work in progress by WBS</h2>
+            <div class="jakh-project-table" tabindex="0" role="region" aria-labelledby="jakh-page-wip-heading"><table>
+              <thead><tr><th>WBS</th><th>Original budget</th><th>Approved changes</th><th>Current budget</th><th>Committed</th><th>Actual cost</th><th>Forecast final cost</th></tr></thead>
+              <tbody><tr t-foreach="pg.wip" t-as="row" t-key="row.id"><td t-out="row.name"/>
+                <td class="jakh-project-number"><bdi t-out="this.amount(row.original_budget)"/></td><td class="jakh-project-number"><bdi t-out="this.amount(row.approved_changes)"/></td>
+                <td class="jakh-project-number"><bdi t-out="this.amount(row.revised_budget)"/></td><td class="jakh-project-number"><bdi t-out="this.amount(row.commitments)"/></td>
+                <td class="jakh-project-number"><bdi t-out="this.amount(row.actual_cost)"/></td>
+                <td class="jakh-project-number"><JakhProblemNumber text="this.amount(row.forecast_final_cost)" problem="row.problems.forecast_final_cost or null" onOpen="(problem) => this.openProblem(problem)"/></td></tr></tbody>
+              <tfoot><tr><th>Total</th><th class="jakh-project-number"><bdi t-out="this.amount(this.wipTotal('original_budget'))"/></th><th class="jakh-project-number"><bdi t-out="this.amount(this.wipTotal('approved_changes'))"/></th><th class="jakh-project-number"><bdi t-out="this.amount(this.wipTotal('revised_budget'))"/></th><th class="jakh-project-number"><bdi t-out="this.amount(this.wipTotal('commitments'))"/></th><th class="jakh-project-number"><bdi t-out="this.amount(this.wipTotal('actual_cost'))"/></th><th class="jakh-project-number"><bdi t-out="this.amount(this.wipTotal('forecast_final_cost'))"/></th></tr></tfoot>
+            </table></div>
+          </section>
+        </div>
         <section t-if="this.needsAttention" class="jakh-project-attention" aria-label="Needs attention">
           <header><span class="jakh-project-alert-icon" aria-hidden="true">!</span><div><h2>Needs attention</h2><p>Review these items, then follow the normal approval steps.</p></div></header>
           <p t-if="d.cards.some(card => card.key === 'forecast_margin' and card.value !== null and card.value &lt; 0)" class="jakh-project-loss-note"><strong>Forecast loss</strong> · Review the cost basis and contract changes below.</p>
@@ -30,7 +106,7 @@
         <section t-else="" class="jakh-project-clear" role="status"><strong>No pending decisions</strong><span>No pending items were found in the queues you can access.</span></section>
         <section class="jakh-project-cards" aria-label="Project figures">
           <article t-foreach="d.cards" t-as="card" t-key="card.key" t-att-class="'jakh-project-card ' + (card.key === 'forecast_margin' ? (card.value !== null and card.value &lt; 0 ? 'jakh-project-card-loss' : 'jakh-project-card-featured') : '')">
-            <span class="jakh-project-card-label" t-out="card.label"/><small class="jakh-project-currency" t-if="card.value !== null" t-out="d.currency"/><strong><bdi t-out="this.amount(card.value)"/></strong>
+            <span class="jakh-project-card-label" t-out="card.label"/><small class="jakh-project-currency" t-if="card.value !== null" t-out="d.currency"/><strong><JakhProblemNumber text="this.amount(card.value)" muted="card.value === null" problem="card.problem or null" onOpen="(problem) => this.openProblem(problem)"/></strong>
           </article>
         </section>
         <div class="jakh-project-explanations">

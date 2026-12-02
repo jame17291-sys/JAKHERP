@@ -57,7 +57,7 @@ class CostSnapshot(models.Model):
     company_id = fields.Many2one(related='project_id.company_id', store=True, index=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
     period = fields.Date(string='Period end', required=True, readonly=True, index=True)
-    state = fields.Selection([('draft', 'Draft'), ('approved', 'Approved')], default='draft', required=True, readonly=True, tracking=True)
+    state = fields.Selection([('draft', 'Draft'), ('approved', 'Approved')], default='draft', required=True, readonly=True, tracking=True, string='Status')
     approved_by = fields.Many2one('res.users', readonly=True)
     previous_id = fields.Many2one('jakh.cost.snapshot', string='Compared with', readonly=True)
     line_ids = fields.One2many('jakh.cost.snapshot.line', 'snapshot_id', readonly=True)
@@ -328,7 +328,7 @@ class CostSnapshotLine(models.Model):
     company_id = fields.Many2one(related='snapshot_id.company_id', store=True)
     currency_id = fields.Many2one(related='snapshot_id.currency_id')
     period = fields.Date(related='snapshot_id.period', store=True)
-    state = fields.Selection(related='snapshot_id.state', store=True)
+    state = fields.Selection(related='snapshot_id.state', store=True, string='Status')
     wbs_id = fields.Many2one('jakh.wbs', string='WBS line', required=True)
     cost_code_id = fields.Many2one('jakh.cost.code')
     original = fields.Monetary(string='Original budget', groups=FINANCIAL)
@@ -375,7 +375,7 @@ class CostSnapshotType(models.Model):
     company_id = fields.Many2one(related='snapshot_id.company_id', store=True, index=True)
     currency_id = fields.Many2one(related='snapshot_id.currency_id')
     period = fields.Date(related='snapshot_id.period', store=True)
-    state = fields.Selection(related='snapshot_id.state', store=True)
+    state = fields.Selection(related='snapshot_id.state', store=True, string='Status')
     trend_start = fields.Boolean(related='snapshot_id.trend_start', store=True)
     cost_type = fields.Selection(COST_TYPES + [NOT_BY_TYPE], string='Cost type', required=True, readonly=True,
                                  help='Not by cost type: budget its budget lines do not break down, revisions and costs without '

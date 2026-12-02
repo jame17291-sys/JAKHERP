@@ -42,6 +42,27 @@ The consent page shows the name the app gave itself and where the browser return
 Preferences, AI connections lists each connection with Disconnect; administrators see all
 of them under Administration, AI connections.
 
+### Customer implementors
+
+The customer owner creates a named internal account on that customer's ERP and
+assigns the companies and existing roles needed for the agreed work. The
+implementor signs in to that system's `/jakh/mcp` from a compatible client on
+their laptop. The ERP uses its private database connection. The implementor's
+account needs neither a hosting login nor a database or source credential.
+
+Start with reads. If the customer approves draft import, enable and consent to
+it for that connection, preview the rows, and have the customer review the
+drafts through their usual workflow. The customer owner handles setup that
+requires Settings access. This includes publishing Designer layouts and
+configuring finance, security and specialist integrations. Use customer-approved
+data and connection settings for the AI client.
+
+At handoff, the implementor revokes any personal API keys used for the work.
+The owner disconnects the account's AI grants and archives the implementation
+account when its assignment ends. Capture the scope and completion in the
+customer's implementation record. A dedicated setup-only role, automatic
+assignment expiry and a hosted external-client acceptance test remain open.
+
 ## Tools
 
 The read tools, all annotated read-only. Records come through the normal ORM as the person: record rules,
@@ -99,6 +120,26 @@ system with `jakh_designer`, four more tools go through the Designer's controlle
 
 Other people, read-only connections and API keys do not see these tools. Automations are not
 offered: enabling one acts on records, which is not a draft.
+
+### Assigned form proposals
+
+This development branch adds a customer setup workflow for WBS and Projects forms. The
+implementor connects to the customer's ERP MCP address with a named account and allows
+drafts. A Settings administrator opens **Administration → Form Draft Assignments** and
+selects the implementor's exact AI connection, the form and an expiry. The account needs
+read permission for that form. Each assignment covers a customer-wide form layout.
+
+The implementor uses `list_form_assignments` to see the approved starting layout and
+`submit_form_proposal` to send one complete proposed layout. The server validates its
+structure and saves it for review. An identical retry returns the existing proposal.
+The administrator compares the layouts and selects **Send to Form Designer** if approved.
+The action refuses to replace a newer Designer draft. Publishing still requires a person
+to open Form Designer and confirm the customer-wide change.
+
+Expiry or disconnect removes the implementor's access to the assignment. An administrator
+can review a proposal that was already submitted, or revoke its assignment to close it.
+Assignments and review actions are recorded in Business Audit. Hosted acceptance with
+two isolated customer deployments is pending.
 
 ## Audit
 
