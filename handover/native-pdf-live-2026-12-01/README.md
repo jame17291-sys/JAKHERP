@@ -44,6 +44,16 @@ download and the web client's Download button give PDFs — `handover/native-pdf
 
 Not checked: the live VM itself beyond Steps 1–2 of the first attempt, the live demo data and company layout.
 
+## Owner run so far (2 December 2026)
+
+- Step 1 at 05:35 UTC passed: six `: OK`, live file `35b49afa…`, PDF service healthy, 7.9 GB free.
+- Step 2 passed twice (05:38 and 05:40 UTC): off-VM backup restored, 78 users, 2 companies, 166 modules.
+- Step 3 at 05:43 UTC: **the image built**; the rehearsal's feature check then stopped (`rehearsal-feature failed`).
+  Cause, reproduced locally on the live source: the check required a `.o_main_table` stylesheet rule that the pinned
+  Odoo 20.0 nightly does not have. Commit `9309c83` corrects only `erp-rollout.py`
+  (sha256 `ce6a57fb59833ca1b8091e61bcbbb8101ac986ec81eb5a94d1560581c92ccc94`); it passes locally. Step 3a below puts it
+  in place on the VM; then run Step 3 again. Live demo unchanged throughout.
+
 ## Release (owner-run, Google Cloud Shell → VM)
 
 Same controller as the first attempt (`erp-rollout.py`: inspect, backup, prepare, promote, rollback). **Not between
@@ -56,7 +66,7 @@ keeps running on the VM: check it with the status block at the end; do not start
 | `.dockerignore` | `7234806c2d4a93fdc7082bedf611a533ee60f08c6adb387fe88d66d77aeb7f62` |
 | `Dockerfile` | `97945007d42fd8b5cd358e750cae84ac6428f7b42b6e345f3c9add55f88b598c` |
 | `erp-overlay.py` | `bdc6847ef661c83e9e0846bedf036bf19ebc446a6ad0b018e276f87cd9c1fb59` |
-| `erp-rollout.py` | `b8f115728ce6164ea67161bb23b37b00b3b0b4f049950eb3e873d83cfc1ddcde` |
+| `erp-rollout.py` | `b8f115728ce6164ea67161bb23b37b00b3b0b4f049950eb3e873d83cfc1ddcde` (Step 1); `ce6a57fb59833ca1b8091e61bcbbb8101ac986ec81eb5a94d1560581c92ccc94` after Step 3a |
 | `pdf_renderer.py` (identical to the addon file on this branch) | `0a883e1c51d5a3fe01b805f65b919b261ac05154e6b143aeac96505a8f0d4bfc` |
 | `media-manifest.json` (the live 30 November manifest) | `997687143fcdaaad81341265b52c8ce6fe96372b8bffacf1821a1ec7b9e34ee3` |
 
@@ -111,6 +121,42 @@ checksum is anything else, stop and paste it: the live server runs yet another v
 ```
 
 Good: `JAKH_NATIVE_PDF_BACKUP_VERIFIED {...}` and no `Traceback`.
+
+### Step 3a — replace the rehearsal check with commit 9309c83 (about 1 minute, changes no service)
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && (
+  set -euo pipefail
+  REF=9309c83ee9e67b3dfd2c638911f5742b19ce0cc1
+  SRC="$HOME/jakh-publish-dcwaWA/source"
+  git -C "$SRC" fetch origin work/native-pdf-live-2026-12-01
+  git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
+  git -C "$SRC" show "$REF:handover/native-pdf-live-2026-12-01/release-controls/erp-rollout.py" > "$HOME/erp-rollout-20261202.py"
+  gcloud compute scp "$HOME/erp-rollout-20261202.py" jame17291@instance-20261015-185136:/tmp/erp-rollout-20261202.py \
+    --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+  gcloud compute ssh jame17291@instance-20261015-185136 \
+  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+    set -e
+    D=/opt/jakh-native-pdf-20261201b
+    echo "ce6a57fb59833ca1b8091e61bcbbb8101ac986ec81eb5a94d1560581c92ccc94  /tmp/erp-rollout-20261202.py" | sha256sum -c
+    sudo install -m 644 -o root -g root /tmp/erp-rollout-20261202.py $D/erp-rollout.py
+    printf "%s\n" \
+      "7234806c2d4a93fdc7082bedf611a533ee60f08c6adb387fe88d66d77aeb7f62  .dockerignore" \
+      "97945007d42fd8b5cd358e750cae84ac6428f7b42b6e345f3c9add55f88b598c  Dockerfile" \
+      "bdc6847ef661c83e9e0846bedf036bf19ebc446a6ad0b018e276f87cd9c1fb59  erp-overlay.py" \
+      "ce6a57fb59833ca1b8091e61bcbbb8101ac986ec81eb5a94d1560581c92ccc94  erp-rollout.py" \
+      "0a883e1c51d5a3fe01b805f65b919b261ac05154e6b143aeac96505a8f0d4bfc  pdf_renderer.py" \
+      "997687143fcdaaad81341265b52c8ce6fe96372b8bffacf1821a1ec7b9e34ee3  media-manifest.json" \
+      | sudo sh -c "cd $D && sha256sum -c"
+    echo "== leftovers"; sudo docker ps -a --format "{{.Names}} {{.Status}}" | grep -i native-pdf || true
+    sudo docker network ls --format "{{.Name}}" | grep -i native-pdf || true
+    sudo ls -la /var/lib/jakh-native-pdf-20261201b; date -u
+  '
+)
+```
+
+Good: seven `OK` lines (the new file, then all six), no container or network named `native-pdf`, and the state folder
+without `prepared.json`. Paste the end before running Step 3 again.
 
 ### Step 3 — build and rehearse on an isolated copy (about 15–30 minutes, the live demo is not changed)
 
