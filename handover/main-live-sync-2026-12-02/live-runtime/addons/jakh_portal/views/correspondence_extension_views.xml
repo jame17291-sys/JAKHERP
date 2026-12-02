@@ -1,0 +1,87 @@
+<odoo>
+  <record id="fetchmail_correspondence_project" model="ir.ui.view">
+    <field name="name">fetchmail.server.jakh.correspondence</field>
+    <field name="model">fetchmail.server</field>
+    <field name="inherit_id" ref="mail.view_email_server_form"/>
+    <field name="arch" type="xml">
+      <field name="object_id" position="after">
+        <field name="jakh_correspondence_project_id" options="{'no_create': True}"/>
+      </field>
+    </field>
+  </record>
+  <record id="list_correspondence_policy" model="ir.ui.view">
+    <field name="name">correspondence.approval.policy.list</field>
+    <field name="model">jakh.correspondence.policy</field>
+    <field name="arch" type="xml">
+      <list editable="bottom">
+        <field name="project_id"/><field name="kind"/><field name="sequence"/>
+        <field name="name"/><field name="user_id" domain="[('share','=',False)]"/><field name="active"/>
+      </list>
+    </field>
+  </record>
+  <record id="action_correspondence_policy" model="ir.actions.act_window">
+    <field name="name">Correspondence Approval Steps</field>
+    <field name="res_model">jakh.correspondence.policy</field>
+    <field name="view_mode">list</field>
+  </record>
+  <menuitem id="menu_correspondence_policy" name="Correspondence Approval Steps" sequence="54"
+            parent="menu_area_contract_administration" action="action_correspondence_policy"
+            groups="jakh_core.group_manager"/>
+  <record id="form_correspondence_decision" model="ir.ui.view">
+    <field name="name">correspondence.approval.decision.form</field>
+    <field name="model">jakh.correspondence.decision</field>
+    <field name="arch" type="xml">
+      <form string="Record Approval Decision">
+        <group><field name="record_id"/><field name="round" invisible="1"/>
+          <field name="decision"/><field name="comment" required="decision == 'rejected'"/>
+        </group>
+        <footer><button name="action_apply" type="object" string="Record Decision" class="btn-primary"/>
+          <button string="Cancel" special="cancel" class="btn-secondary"/></footer>
+      </form>
+    </field>
+  </record>
+  <record id="form_correspondence_delivery_and_approval" model="ir.ui.view">
+    <field name="name">correspondence.delivery.and.approval.form</field>
+    <field name="model">jakh.project.correspondence</field>
+    <field name="inherit_id" ref="project_correspondence_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header/field[@name='state']" position="before">
+        <field name="can_review" invisible="1"/>
+        <field name="published_at" invisible="1"/>
+        <button name="action_request_approval" type="object" string="Request Approval"
+                invisible="state != 'draft' or approval_state not in ('none', 'rejected')"
+                groups="jakh_core.group_manager,jakh_core.group_document_controller"/>
+        <button name="action_open_approval_decision" type="object" string="Review" invisible="not can_review"/>
+        <button name="action_withdraw_approval" type="object" string="Withdraw Approval"
+                confirm="Withdraw this approval and return the draft for editing?"
+                invisible="state != 'draft' or approval_state not in ('pending', 'approved')"
+                groups="jakh_core.group_manager,jakh_core.group_document_controller"/>
+        <button name="action_publish_transmittal" type="object" string="Send to Portal" class="btn-primary"
+                confirm="Send the files on these revisions to the To and Cc parties through their portal?"
+                invisible="state != 'draft' or kind != 'transmittal' or direction != 'outgoing' or approval_state in ('pending','rejected')"
+                groups="jakh_core.group_manager,jakh_core.group_document_controller"/>
+      </xpath>
+      <field name="email_message_id" position="after">
+        <field name="captured_from" invisible="not captured_from"/>
+        <field name="captured_at" invisible="not captured_at"/>
+      </field>
+      <xpath expr="//sheet" position="inside">
+        <group string="Portal Acknowledgements" invisible="not published_at">
+          <field name="portal_ack_count"/>
+          <field name="acknowledgement_ids" nolabel="1" readonly="1">
+            <list><field name="party_id"/><field name="contact_id"/><field name="acknowledged_at"/></list>
+          </field>
+        </group>
+        <group string="Approval History" invisible="not approval_round">
+          <field name="approval_round"/>
+          <field name="approval_state"/>
+          <field name="approval_step_ids" nolabel="1" readonly="1">
+            <list><field name="round"/><field name="sequence"/><field name="name"/><field name="user_id"/>
+              <field name="state"/><field name="decided_at"/><field name="comment"/>
+            </list>
+          </field>
+        </group>
+      </xpath>
+    </field>
+  </record>
+</odoo>

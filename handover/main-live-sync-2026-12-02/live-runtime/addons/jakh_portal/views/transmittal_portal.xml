@@ -1,0 +1,47 @@
+<odoo>
+  <template id="portal_transmittals_link" inherit_id="portal.portal_my_home" name="Portal transmittals link">
+    <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+      <div class="my-3" t-if="request.env['jakh.project.party.member']._jakh_live()">
+        <a class="btn btn-outline-primary" href="/my/jakh/transmittals">Document Transmittals</a>
+      </div>
+    </xpath>
+  </template>
+  <template id="portal_transmittals" name="Portal transmittals">
+    <t t-call="portal.portal_layout">
+      <h1>Document Transmittals</h1>
+      <p t-if="not deliveries">There are no transmittals addressed to your organization.</p>
+      <div class="list-group" t-if="deliveries">
+        <a t-foreach="deliveries" t-as="item" class="list-group-item list-group-item-action"
+           t-att-href="'/my/jakh/transmittals/%s' % item.id">
+          <strong t-out="item.number"/> <span t-out="item.subject"/>
+          <div class="text-muted" t-out="item.project_id.name"/>
+        </a>
+      </div>
+    </t>
+  </template>
+  <template id="portal_transmittal" name="Portal transmittal">
+    <t t-call="portal.portal_layout">
+      <a href="/my/jakh/transmittals">Document Transmittals</a>
+      <h1 t-out="delivery.subject"/>
+      <p><strong t-out="delivery.number"/> · <span t-out="delivery.project_id.name"/> ·
+        <span t-field="delivery.published_at"/></p>
+      <p class="text-wrap" style="white-space: pre-wrap" t-out="delivery.body"/>
+      <h2>Issued Revisions</h2>
+      <pre class="text-wrap" t-out="delivery.revision_register"/>
+      <ul>
+        <li t-foreach="delivery.portal_file_ids" t-as="file">
+          <a t-att-href="'/my/jakh/transmittals/%s/file/%s' % (delivery.id, file.id)" t-out="file.name"/>
+        </li>
+      </ul>
+      <p t-if="acknowledgement" class="alert alert-success">
+        Receipt acknowledged on <span t-field="acknowledgement.acknowledged_at"/>.
+      </p>
+      <p t-elif="not addressed">Sent to your organization for information.</p>
+      <p t-elif="not can_acknowledge">An authorized reviewer from your organization can acknowledge receipt.</p>
+      <form t-if="can_acknowledge" method="post" t-att-action="'/my/jakh/transmittals/%s/acknowledge' % delivery.id">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <button type="submit" class="btn btn-primary">Acknowledge Receipt</button>
+      </form>
+    </t>
+  </template>
+</odoo>

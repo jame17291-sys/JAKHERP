@@ -1,0 +1,119 @@
+id,name,model_id,group_id/id,operation,domain
+client_response_internal,Client responses read,jakh.client.response,base.group_user,r,"[('company_id', 'in', company_ids)]"
+client_response_project,Responses project scope,jakh.client.response,,crud,"['|', ('project_id', '=', False), ('project_id', 'access', 'read')]"
+auditor_read_jakh_client_response,auditor read jakh client response,jakh.client.response,jakh_core.group_auditor,r,
+application_manager,Director applications,jakh.subcontract.application,jakh_core.group_manager,ru,
+application_commercial,QS applications,jakh.subcontract.application,jakh_core.group_commercial,ru,
+application_pm,PM applications,jakh.subcontract.application,jakh_core.group_project_manager,ru,
+application_finance,Finance applications,jakh.subcontract.application,jakh_core.group_finance,r,
+application_company,Application company scope,jakh.subcontract.application,,crud,"[('company_id', 'in', company_ids)]"
+application_project,Application project scope,jakh.subcontract.application,,crud,"[('project_id', 'access', 'read')]"
+auditor_read_jakh_subcontract_application,auditor read jakh subcontract application,jakh.subcontract.application,jakh_core.group_auditor,r,
+application_line_internal,Application lines read,jakh.subcontract.application.line,jakh_core.group_manager,r,
+application_line_commercial,QS application lines,jakh.subcontract.application.line,jakh_core.group_commercial,r,
+application_line_pm,PM application lines,jakh.subcontract.application.line,jakh_core.group_project_manager,r,
+application_line_finance,Finance application lines,jakh.subcontract.application.line,jakh_core.group_finance,r,
+application_line_scope,Application line scope,jakh.subcontract.application.line,,crud,"[('application_id', 'access', 'read')]"
+party_reader,Project party readers,jakh.project.party,base.group_user,r,
+party_manager,Director project parties,jakh.project.party,jakh_core.group_manager,crud,
+party_pm,PM project parties,jakh.project.party,jakh_core.group_project_manager,cru,
+party_document_control,Document control project parties,jakh.project.party,jakh_core.group_document_controller,cru,
+party_company,Project party company scope,jakh.project.party,,crud,"[('company_id', 'in', company_ids)]"
+party_project,Project party project scope,jakh.project.party,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_project_party,managed readonly jakh project party,jakh.project.party,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_party,auditor read jakh project party,jakh.project.party,jakh_core.group_auditor,r,
+member_reader,Portal contact readers,jakh.project.party.member,base.group_user,r,
+member_manager,Director portal contacts,jakh.project.party.member,jakh_core.group_manager,ru,
+member_pm,PM portal contacts,jakh.project.party.member,jakh_core.group_project_manager,ru,
+member_document_control,Document control portal contacts,jakh.project.party.member,jakh_core.group_document_controller,ru,
+member_company,Portal contact company scope,jakh.project.party.member,,crud,"[('company_id', 'in', company_ids)]"
+member_project,Portal contact project scope,jakh.project.party.member,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_project_party_member,managed readonly jakh project party member,jakh.project.party.member,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_project_party_member,auditor read jakh project party member,jakh.project.party.member,jakh_core.group_auditor,r,
+rfi_reader,RFI readers,jakh.rfi,base.group_user,r,
+rfi_manager,Director RFIs,jakh.rfi,jakh_core.group_manager,crud,
+rfi_pm,PM RFIs,jakh.rfi,jakh_core.group_project_manager,crud,
+rfi_technical,Technical office RFIs,jakh.rfi,jakh_core.group_technical,crud,
+rfi_document_control,Document control RFIs,jakh.rfi,jakh_core.group_document_controller,crud,
+rfi_company,RFI company scope,jakh.rfi,,crud,"[('company_id', 'in', company_ids)]"
+rfi_project,RFI project scope,jakh.rfi,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_rfi,managed readonly jakh rfi,jakh.rfi,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_rfi,auditor read jakh rfi,jakh.rfi,jakh_core.group_auditor,r,
+submittal_reader,Submittal readers,jakh.submittal,base.group_user,r,
+submittal_manager,Director submittals,jakh.submittal,jakh_core.group_manager,crud,
+submittal_pm,PM submittals,jakh.submittal,jakh_core.group_project_manager,crud,
+submittal_technical,Technical office submittals,jakh.submittal,jakh_core.group_technical,crud,
+submittal_document_control,Document control submittals,jakh.submittal,jakh_core.group_document_controller,crud,
+submittal_company,Submittal company scope,jakh.submittal,,crud,"[('company_id', 'in', company_ids)]"
+submittal_project,Submittal project scope,jakh.submittal,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_submittal,managed readonly jakh submittal,jakh.submittal,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_submittal,auditor read jakh submittal,jakh.submittal,jakh_core.group_auditor,r,
+ball_in_court_reader,Ball in court readers,jakh.ball.in.court,base.group_user,r,
+ball_in_court_company,Ball in court company scope,jakh.ball.in.court,,crud,"[('company_id', 'in', company_ids)]"
+ball_in_court_project,Ball in court project scope,jakh.ball.in.court,,crud,"[('project_id', 'access', 'read')]"
+auditor_read_jakh_ball_in_court,auditor read jakh ball in court,jakh.ball.in.court,jakh_core.group_auditor,r,
+external_access_manager,Director external access,jakh.external.access,jakh_core.group_manager,crud,
+external_access_pm,PM external access,jakh.external.access,jakh_core.group_project_manager,crud,
+external_access_document_control,Document control external access,jakh.external.access,jakh_core.group_document_controller,crud,
+member_revoke_manager,Director revoke access,jakh.member.revoke,jakh_core.group_manager,crud,
+member_revoke_pm,PM revoke access,jakh.member.revoke,jakh_core.group_project_manager,crud,
+member_revoke_document_control,Document control revoke access,jakh.member.revoke,jakh_core.group_document_controller,crud,
+response_record_manager,Director responses on behalf,jakh.response.record,jakh_core.group_manager,crud,
+response_record_document_control,Document control responses on behalf,jakh.response.record,jakh_core.group_document_controller,crud,
+jakh_supplier_submission_manager,jakh.supplier.submission manager,jakh.supplier.submission,jakh_core.group_manager,ru,
+jakh_supplier_submission_procurement,jakh.supplier.submission procurement,jakh.supplier.submission,jakh_core.group_procurement,ru,
+jakh_supplier_submission_financial,jakh.supplier.submission financial,jakh.supplier.submission,jakh_core.group_financial,ru,
+jakh_supplier_submission_company,jakh.supplier.submission company,jakh.supplier.submission,,crud,"[('company_id', 'in', company_ids)]"
+jakh_supplier_submission_project,jakh.supplier.submission project,jakh.supplier.submission,,crud,"[('project_id', 'access', 'read')]"
+managed_readonly_jakh_supplier_submission,managed readonly jakh.supplier.submission,jakh.supplier.submission,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_supplier_submission,auditor read jakh.supplier.submission,jakh.supplier.submission,jakh_core.group_auditor,r,
+jakh_supplier_submission_line_manager,jakh.supplier.submission.line manager,jakh.supplier.submission.line,jakh_core.group_manager,r,
+jakh_supplier_submission_line_procurement,jakh.supplier.submission.line procurement,jakh.supplier.submission.line,jakh_core.group_procurement,r,
+jakh_supplier_submission_line_financial,jakh.supplier.submission.line financial,jakh.supplier.submission.line,jakh_core.group_financial,r,
+jakh_supplier_submission_line_company,jakh.supplier.submission.line company,jakh.supplier.submission.line,,crud,"[('company_id', 'in', company_ids)]"
+jakh_supplier_submission_line_project,jakh.supplier.submission.line project,jakh.supplier.submission.line,,crud,"[('submission_id', 'access', 'read')]"
+managed_readonly_jakh_supplier_submission_line,managed readonly jakh.supplier.submission.line,jakh.supplier.submission.line,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_supplier_submission_line,auditor read jakh.supplier.submission.line,jakh.supplier.submission.line,jakh_core.group_auditor,r,
+jakh_supplier_remittance_manager,jakh.supplier.remittance manager,jakh.supplier.remittance,jakh_core.group_manager,cru,
+jakh_supplier_remittance_procurement,jakh.supplier.remittance procurement,jakh.supplier.remittance,jakh_core.group_procurement,r,
+jakh_supplier_remittance_financial,jakh.supplier.remittance financial,jakh.supplier.remittance,jakh_core.group_financial,cru,
+jakh_supplier_remittance_company,jakh.supplier.remittance company,jakh.supplier.remittance,,crud,"[('company_id', 'in', company_ids)]"
+managed_readonly_jakh_supplier_remittance,managed readonly jakh.supplier.remittance,jakh.supplier.remittance,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+auditor_read_jakh_supplier_remittance,auditor read jakh.supplier.remittance,jakh.supplier.remittance,jakh_core.group_auditor,r,
+native_invoice_membership_scope,Native invoice membership,account.move,,r,"[('jakh_external_scope', '=', True)]"
+native_purchase_membership_scope,Native purchase membership,purchase.order,,r,"[('jakh_external_scope', '=', True)]"
+native_invoice_line_membership_scope,Invoice line membership,account.move.line,,r,"[('move_id', 'access', 'read')] if user.share else []"
+native_purchase_line_membership_scope,Purchase line membership,purchase.order.line,,r,"[('order_id', 'access', 'read')] if user.share else []"
+native_sale_membership_scope,Native sale membership,sale.order,,r,"[('jakh_external_scope', '=', True)]"
+native_sale_line_membership_scope,Sale line membership,sale.order.line,,r,"[('order_id', 'access', 'read')] if user.share else []"
+mar_item_read,Material approval lines read,jakh.mar.item,base.group_user,r,
+mar_item_manager,Material approval lines manager,jakh.mar.item,jakh_core.group_manager,crud,
+mar_item_pm,Material approval lines project manager,jakh.mar.item,jakh_core.group_project_manager,crud,
+mar_item_technical,Material approval lines technical,jakh.mar.item,jakh_core.group_technical,crud,
+mar_item_document_control,Material approval lines document control,jakh.mar.item,jakh_core.group_document_controller,crud,
+mar_item_scope,Material approval lines scope,jakh.mar.item,,crud,"[('submittal_id', 'access', 'read')]"
+inspection_checkpoint_read,Inspection checklist read,jakh.inspection.checkpoint,base.group_user,r,
+inspection_checkpoint_manager,Inspection checklist manager,jakh.inspection.checkpoint,jakh_core.group_manager,crud,
+inspection_checkpoint_quality,Inspection checklist quality,jakh.inspection.checkpoint,jakh_core.group_quality,crud,
+inspection_checkpoint_technical,Inspection checklist technical,jakh.inspection.checkpoint,jakh_core.group_technical,crud,
+inspection_checkpoint_scope,Inspection checklist scope,jakh.inspection.checkpoint,,crud,"[('case_id', 'access', 'read')]"
+correspondence_manager,Manage project correspondence,jakh.project.correspondence,jakh_core.group_manager,crud,
+correspondence_controller,Control project correspondence,jakh.project.correspondence,jakh_core.group_document_controller,crud,
+correspondence_pm,Read project correspondence,jakh.project.correspondence,jakh_core.group_project_manager,r,
+correspondence_technical,Read technical project correspondence,jakh.project.correspondence,jakh_core.group_technical,r,
+correspondence_quality,Read quality project correspondence,jakh.project.correspondence,jakh_core.group_quality,r,
+correspondence_commercial,Read commercial project correspondence,jakh.project.correspondence,jakh_core.group_commercial,r,
+correspondence_auditor,Audit project correspondence,jakh.project.correspondence,jakh_core.group_auditor,r,
+correspondence_company,Correspondence company scope,jakh.project.correspondence,,crud,"[('company_id', 'in', company_ids)]"
+correspondence_project,Correspondence project scope,jakh.project.correspondence,,crud,"[('project_id', 'access', 'read')]"
+correspondence_task,Correspondence task scope,jakh.project.correspondence,,crud,"['|', ('task_id', '=', False), ('task_id', 'access', 'read')]"
+correspondence_managed_readonly,Managed read-only correspondence,jakh.project.correspondence,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+correspondence_policy_manager,Manage correspondence approval policy,jakh.correspondence.policy,jakh_core.group_manager,crud,
+correspondence_policy_company,Approval policy company scope,jakh.correspondence.policy,,crud,"[('company_id', 'in', company_ids)]"
+correspondence_policy_project,Approval policy project scope,jakh.correspondence.policy,,crud,"[('project_id', 'access', 'read')]"
+correspondence_policy_managed_readonly,Managed read-only approval policy,jakh.correspondence.policy,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+correspondence_approval_staff,Read accessible approval history,jakh.correspondence.approval,base.group_user,r,
+correspondence_approval_scope,Approval correspondence scope,jakh.correspondence.approval,,crud,"[('record_id', 'access', 'read')]"
+correspondence_decision_staff,Record assigned approval decision,jakh.correspondence.decision,base.group_user,crud,
+correspondence_ack_staff,Read accessible acknowledgements,jakh.transmittal.ack,base.group_user,r,
+correspondence_ack_scope,Acknowledgement correspondence scope,jakh.transmittal.ack,,crud,"[('correspondence_id', 'access', 'read')]"

@@ -1,0 +1,346 @@
+// Authentication is deliberately a product-facing experience, while the form
+// remains the native Odoo login form. Keeping its markup and actions intact
+// preserves CSRF, passkey, reset-password, user-switch and accessibility behavior.
+// One design at every width: side-by-side from 1024px, a branded band above a
+// raised white card below that, never a bare form.
+$jakh-login-navy: #0b1b29;
+$jakh-login-ink: #182d3b;
+$jakh-login-muted: #6d7e88;
+$jakh-login-teal: #146e65;
+$jakh-login-teal-dark: #0f5952;
+$jakh-login-gold: #f1b23d;
+$jakh-login-canvas: #eef3f5;
+
+body.bg-100:has(.jakh-login-shell) {
+    min-height: 100vh;
+    background: #fff;
+}
+
+.jakh-login-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(440px, .85fr);
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    background: #fff;
+}
+
+.jakh-login-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-height: 100%;
+    color: #fff;
+    background:
+        linear-gradient(90deg, rgba(8, 25, 40, .97) 0%, rgba(8, 25, 40, .82) 46%, rgba(8, 25, 40, .22) 100%),
+        url('/jakh_branding/static/img/login-project-command-centre.webp') center / cover no-repeat,
+        $jakh-login-navy;
+}
+
+.jakh-login-visual::before {
+    position: absolute;
+    inset: 0;
+    content: "";
+    opacity: .48;
+    background-image:
+        linear-gradient(rgba(255, 255, 255, .08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, .08) 1px, transparent 1px),
+        linear-gradient(126deg, transparent 44%, rgba(239, 174, 49, .65) 44.2%, rgba(239, 174, 49, .65) 44.45%, transparent 44.65%);
+    background-size: 72px 72px, 72px 72px, 100% 100%;
+    transform: scale(1.1);
+}
+
+.jakh-login-visual__scrim { position: absolute; inset: 0; background: radial-gradient(circle at 72% 29%, rgba(62, 113, 132, .55), transparent 37%); }
+.jakh-login-visual__content { position: relative; z-index: 1; max-width: 610px; margin: 0 12%; padding: 72px 0; }
+.jakh-login-visual__eyebrow { margin: 0 0 22px; color: $jakh-login-gold; font-size: 12px; font-weight: 700; letter-spacing: .22em; }
+.jakh-login-visual h1 { max-width: 570px; margin: 0; color: #fff; font-size: clamp(48px, 5vw, 76px); font-weight: 700; line-height: .98; letter-spacing: -.05em; }
+.jakh-login-visual h1 span { color: $jakh-login-gold; }
+.jakh-login-visual__summary { max-width: 520px; margin: 30px 0 56px; color: rgba(255, 255, 255, .84); font-size: 18px; line-height: 1.55; }
+.jakh-login-visual__pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.jakh-login-visual__pillars > div { min-height: 76px; padding-inline-start: 14px; border-inline-start: 1px solid rgba(255, 255, 255, .35); }
+.jakh-login-visual__pillars strong, .jakh-login-visual__pillars span { display: block; }
+.jakh-login-visual__pillars strong { margin-bottom: 7px; color: #fff; font-size: 14px; }
+.jakh-login-visual__pillars span { color: rgba(255, 255, 255, .72); font-size: 12px; line-height: 1.4; }
+
+.jakh-login-card {
+    align-self: center;
+    justify-self: center;
+    width: 100% !important;
+    max-width: 460px;
+    margin: 0 auto !important;
+    padding: 48px 40px 28px;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+}
+.jakh-login-card .card-body { padding: 0; }
+.jakh-login-brand { margin: 0 0 36px; text-align: start; }
+.jakh-auth-brand { display: block; width: 184px; max-width: 100%; height: auto; }
+.jakh-login-brand p { margin: 14px 0 0; color: $jakh-login-muted; font-size: 13px; letter-spacing: .04em; }
+.jakh-login-company-logo { display: block; max-width: 100%; max-height: 44px; width: auto; margin-top: 20px; }
+.jakh-login-card .form-label { margin-bottom: 8px; color: $jakh-login-ink; font-size: 14px; font-weight: 650; }
+.jakh-login-card .form-control, .jakh-login-card .input-group .btn { min-height: 48px; border-color: #cbd5db; background-color: #fff; box-shadow: none; }
+.jakh-login-card .form-control { border-radius: 6px; color: $jakh-login-ink; font-size: 15px; }
+.jakh-login-card .input-group .form-control { border-start-end-radius: 0; border-end-end-radius: 0; }
+.jakh-login-card .input-group .btn { border-start-end-radius: 6px; border-end-end-radius: 6px; color: $jakh-login-muted; }
+.jakh-login-card .form-control:focus { border-color: $jakh-login-teal; box-shadow: 0 0 0 .2rem rgba(20, 110, 101, .14); }
+.jakh-login-card .btn-primary {
+    --btn-bg: #{$jakh-login-teal};
+    --btn-border-color: #{$jakh-login-teal};
+    --btn-hover-bg: #{$jakh-login-teal-dark};
+    --btn-hover-border-color: #{$jakh-login-teal-dark};
+    --btn-active-bg: #{$jakh-login-teal-dark};
+    --btn-active-border-color: #{$jakh-login-teal-dark};
+    min-height: 50px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 650;
+}
+.jakh-login-card a, .jakh-login-card .btn-link { color: $jakh-login-teal; font-weight: 600; }
+.jakh-login-card .o_login_auth .list-group-item { min-height: 48px; border-color: #cbd5db; border-radius: 6px; color: $jakh-login-teal; font-weight: 600; }
+.jakh-login-card .o_user_switch .list-group-item { min-height: 52px; }
+.jakh-login-card .alert { border-radius: 6px; font-size: 14px; }
+.jakh-login-card .text-center.small.mt-4 { margin-top: 32px !important; padding-top: 18px !important; border-color: #e3e9ec !important; color: #72818a; }
+.jakh-login-footer { color: #72818a; font-size: 12px; }
+.jakh-login-languages { display: flex; justify-content: center; gap: 4px; margin-top: 10px; }
+.jakh-login-languages a { padding: 4px 10px; border-radius: 999px; color: $jakh-login-muted !important; font-size: 13px; font-weight: 600; text-decoration: none; }
+.jakh-login-languages a:hover, .jakh-login-languages a:focus-visible { background: #eef3f5; color: $jakh-login-ink !important; }
+.jakh-login-languages a[aria-current='true'] { background: rgba(20, 110, 101, .1); color: $jakh-login-teal !important; }
+
+:dir(rtl) .jakh-login-visual {
+    // The text starts on the right in Arabic, so the dark side must follow it.
+    background:
+        linear-gradient(270deg, rgba(8, 25, 40, .97) 0%, rgba(8, 25, 40, .82) 46%, rgba(8, 25, 40, .22) 100%),
+        url('/jakh_branding/static/img/login-project-command-centre.webp') center / cover no-repeat,
+        $jakh-login-navy;
+}
+:dir(rtl) .jakh-login-visual h1 { line-height: 1.3; letter-spacing: 0; }
+:dir(rtl) .jakh-login-visual__eyebrow, :dir(rtl) .jakh-login-brand p { letter-spacing: 0; }
+
+// Tablets and narrow windows: branded band with the sign-in card raised over it.
+@media (max-width: 1023.98px) {
+    body.bg-100:has(.jakh-login-shell) { background: $jakh-login-canvas; }
+    .jakh-login-shell { display: block; padding: 0 0 40px; background: $jakh-login-canvas; }
+    .jakh-login-visual,
+    :dir(rtl) .jakh-login-visual {
+        display: block;
+        min-height: 0;
+        background:
+            linear-gradient(180deg, rgba(8, 25, 40, .93) 0%, rgba(8, 25, 40, .8) 100%),
+            url('/jakh_branding/static/img/login-project-command-centre.webp') center 40% / cover no-repeat,
+            $jakh-login-navy;
+    }
+    .jakh-login-visual__content { max-width: 640px; margin: 0 auto; padding: 56px 40px 128px; }
+    .jakh-login-visual__eyebrow { margin-bottom: 16px; }
+    .jakh-login-visual h1 { font-size: 44px; line-height: 1.02; }
+    .jakh-login-visual__summary { margin: 20px 0 32px; font-size: 16px; }
+    .jakh-login-visual__pillars > div { min-height: 0; }
+    .jakh-login-card {
+        position: relative;
+        z-index: 1;
+        // Stacked layout: grid self-alignment would shrink-wrap the card.
+        justify-self: stretch;
+        align-self: auto;
+        max-width: 480px;
+        margin: -88px auto 0 !important;
+        padding: 40px 36px 24px;
+        border-radius: 12px !important;
+        box-shadow: 0 24px 60px rgba(8, 25, 40, .18), 0 2px 6px rgba(8, 25, 40, .06) !important;
+    }
+}
+
+// Phones: compact band so the form starts within the first screen.
+@media (max-width: 639.98px) {
+    .jakh-login-shell { padding-bottom: 24px; }
+    .jakh-login-visual__content { padding: 32px 22px 84px; }
+    .jakh-login-visual__eyebrow { margin-bottom: 12px; font-size: 11px; }
+    .jakh-login-visual h1 { font-size: 34px; }
+    .jakh-login-visual__summary { margin: 14px 0 0; font-size: 14px; line-height: 1.5; }
+    .jakh-login-visual__pillars { display: none; }
+    .jakh-login-card { width: auto !important; margin: -56px 14px 0 !important; padding: 28px 22px 18px; }
+    .jakh-login-brand { margin-bottom: 28px; }
+    .jakh-auth-brand { width: 156px; }
+}
+
+.jakh-help { max-width: 880px; margin: auto; padding: 40px 24px; color: #20333b; }
+.jakh-help h1, .jakh-help h2 { color: #172e39; }
+.jakh-learning {
+  --learning-ink: #17343a;
+  --learning-muted: #51696d;
+  --learning-accent: #10675e;
+  --learning-border: #dce8e5;
+  box-sizing: border-box;
+  color: var(--learning-ink);
+  max-width: 1240px;
+  margin-inline: auto;
+  padding: 24px clamp(16px, 4vw, 44px) 64px;
+  a { color: var(--learning-accent); }
+  :is(a, button, input, video):focus-visible { outline: 3px solid #268a7d; outline-offset: 3px; }
+  h1, h2, h3 { color: inherit; line-height: 1.35; }
+  h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); letter-spacing: -.02em; }
+  h2 { font-size: clamp(1.4rem, 2.7vw, 2rem); }
+  h3 { font-size: 1.12rem; margin: 0; }
+  p { margin-block-end: 12px; }
+  &[dir="rtl"] h1 { letter-spacing: normal; }
+  &[dir="rtl"] .jakh-learning-arrow { transform: scaleX(-1); }
+}
+.jakh-learning-crumbs { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-block-end: 18px; font-size: .9rem; }
+.jakh-learning-hero {
+  border-radius: 22px;
+  background: linear-gradient(125deg, #103c3a, #165a51);
+  color: #fff;
+  padding: clamp(24px, 5vw, 54px);
+  p { color: #deefeb; max-width: 61ch; }
+}
+.jakh-learning-search {
+  display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 22px; max-width: 630px;
+  input { flex: 1 1 200px; min-width: 0; padding: 12px 15px; border: 1px solid transparent; border-radius: 9px; background: #fff; color: #17343a; }
+  button { padding: 12px 21px; border: 1px solid #afe9de; border-radius: 9px; background: #afe9de; color: #103c3a; font-weight: 700; }
+  button:hover { background: #d4f5ed; }
+}
+.jakh-learning-featured {
+  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); align-items: center;
+  gap: clamp(14px, 3.5vw, 40px); border: 1px solid var(--learning-border); background: #f3f8f7;
+  border-radius: 18px; margin-block: 28px; padding: clamp(14px, 3vw, 24px);
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; border: 1px solid var(--learning-border); border-radius: 10px; }
+}
+.jakh-learning-kicker { color: var(--learning-accent); font-weight: 700; }
+.jakh-learning a.jakh-learning-button {
+  display: inline-block; background: #10675e; color: #fff !important; padding: 9px 16px; border-radius: 8px; text-decoration: none;
+  &:hover { background: #0e4e49; }
+}
+.jakh-learning-browse { margin-block-start: 30px; }
+.jakh-learning-paths, .jakh-learning-courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; }
+.jakh-learning a.jakh-learning-path, .jakh-learning a.jakh-learning-course-card {
+  display: flex; flex-direction: column; position: relative; gap: 8px; background: #fff;
+  color: var(--learning-ink); border: 1px solid var(--learning-border); border-radius: 12px; text-decoration: none;
+  &:hover { border-color: #50978e; background: #f3f8f7; }
+}
+.jakh-learning-path {
+  min-height: 155px; padding: 18px;
+  p { flex: 1; color: var(--learning-muted); margin: 0; }
+}
+.jakh-learning-path-title, .jakh-learning-results-title, .jakh-learning-playlist-head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+}
+.jakh-learning-arrow { display: inline-block; color: var(--learning-accent); font-size: 1.25rem; }
+.jakh-learning-meta { color: var(--learning-muted); font-size: .88rem; }
+.jakh-learning-course-card {
+  overflow: hidden; min-width: 0;
+  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #f3f8f7; border-bottom: 1px solid var(--learning-border); }
+  div { padding: 8px 38px 16px 14px; padding-inline: 14px 38px; }
+  p { margin: 0 0 5px; }
+  .jakh-learning-arrow { position: absolute; inset-inline-end: 14px; inset-block-end: 14px; }
+}
+.jakh-learning-course-head { margin-block: 26px 20px; }
+.jakh-learning-course { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px); gap: 20px; align-items: start; }
+.jakh-learning-player, .jakh-learning-playlist { background: #fff; border: 1px solid var(--learning-border); border-radius: 13px; overflow: hidden; }
+.jakh-learning-player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #152f35; }
+.jakh-learning-lesson-info { padding: clamp(14px, 3vw, 24px); }
+.jakh-learning-playlist-head { padding: 14px; background: #f3f8f7; }
+.jakh-learning-playlist-head h2 { font-size: 1.13rem; margin: 0; }
+.jakh-learning-playlist ol { margin: 0; list-style: none; padding: 0; max-height: 595px; overflow-y: auto; }
+.jakh-learning-playlist li + li { border-block-start: 1px solid var(--learning-border); }
+.jakh-learning-playlist a {
+  display: flex; justify-content: space-between; align-items: start; gap: 9px; padding: 11px 14px; color: var(--learning-ink); text-decoration: none; font-size: .94rem;
+  &[aria-current], &:hover { background: #e8f5f1; color: #0e5650; }
+  &[aria-current] { box-shadow: inset 0 -2px #10675e; font-weight: 700; }
+}
+.jakh-learning-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-block-start: 18px; }
+.jakh-learning-pagination a { border: 1px solid var(--learning-border); border-radius: 7px; padding: 7px 12px; text-decoration: none; }
+@media (max-width: 760px) {
+  .jakh-learning-featured, .jakh-learning-course { grid-template-columns: minmax(0, 1fr); }
+  .jakh-learning-playlist ol { max-height: 390px; }
+}
+@media (max-width: 350px) {
+  .jakh-learning-paths, .jakh-learning-courses { grid-template-columns: minmax(0, 1fr); }
+}
+.jakh-demo { max-width: 960px; }
+.jakh-demo-label { margin-block: 28px 8px; color: #146e65; font-size: 12px; font-weight: 700; letter-spacing: .05em; }
+.jakh-demo-intro { margin-block: 24px; padding: 20px 24px; border-inline-start: 4px solid #146e65; background: #f3f8f7; border-radius: 4px; }
+.jakh-demo-intro h2 { font-size: 20px; }
+.jakh-demo-intro p:last-child { margin-bottom: 0; }
+.jakh-demo-index, .jakh-demo-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.jakh-demo-index { margin-block: 28px; gap: 10px 20px; }
+.jakh-demo-index a { color: #146e65; }
+.jakh-demo-stage { padding-block: 24px; border-top: 1px solid #dbe5e3; scroll-margin-top: 24px; }
+.jakh-demo-stage h2 { margin-bottom: 20px; font-size: 24px; }
+.jakh-demo-stage h3 { color: #47606a; font-size: 14px; font-weight: 700; margin-block: 18px 6px; }
+.jakh-demo-links { margin-top: 16px; }
+.jakh-demo .btn-primary, .jakh-demo-intro .btn-primary { background: #146e65; border-color: #146e65; }
+.jakh-demo .btn-outline-primary { border-color: #146e65; color: #146e65; }
+.jakh-demo .btn-outline-primary:hover { background: #146e65; color: #fff; }
+@media (max-width: 575.98px) {
+    .jakh-demo-intro { padding: 16px; }
+    .jakh-demo-links .btn { width: 100%; text-align: start; }
+}
+
+// Administrator enquiries page at jakh.net/enquiries (outside the ERP app).
+body.jakh-enquiries-body { background: $jakh-login-canvas; }
+.jakh-enquiries { min-height: 100vh; color: $jakh-login-ink; }
+.jakh-enquiries__bar { display: flex; align-items: center; gap: 16px; padding: 14px 24px; background: $jakh-login-navy; color: #fff; }
+.jakh-enquiries__brand img { display: block; width: 110px; height: auto; filter: brightness(0) invert(1); }
+.jakh-enquiries__title { font-weight: 650; }
+.jakh-enquiries__app { margin-inline-start: auto; color: #fff !important; font-size: 14px; font-weight: 600; }
+.jakh-enquiries__main { max-width: 1100px; margin: 0 auto; padding: 24px 20px 48px; }
+.jakh-enquiries__tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.jakh-enquiries__tabs a { padding: 6px 12px; border-radius: 999px; background: #fff; color: $jakh-login-ink !important; font-size: 14px; font-weight: 600; text-decoration: none; }
+.jakh-enquiries__tabs a span { margin-inline-start: 4px; color: $jakh-login-muted; }
+.jakh-enquiries__tabs a[aria-current='page'] { background: $jakh-login-teal; color: #fff !important; }
+.jakh-enquiries__tabs a[aria-current='page'] span { color: rgba(255, 255, 255, .8); }
+.jakh-enquiries__filters { display: grid; grid-template-columns: minmax(0, 1fr) 200px auto; gap: 8px; margin-bottom: 16px; }
+.jakh-enquiries__empty { padding: 40px; border-radius: 12px; background: #fff; color: $jakh-login-muted; text-align: center; }
+.jakh-enquiries__list { margin: 0; padding: 0; list-style: none; border-radius: 12px; background: #fff; overflow: hidden; }
+.jakh-enquiries__list li + li { border-top: 1px solid #e3e9ec; }
+.jakh-enquiry-row { display: grid; grid-template-columns: minmax(0, 2fr) 1fr 1fr 1.2fr; gap: 12px; align-items: center; padding: 14px 18px; color: $jakh-login-ink !important; text-decoration: none; }
+.jakh-enquiry-row:hover, .jakh-enquiry-row:focus-visible { background: #f6f9fa; }
+.jakh-enquiry-row__who strong, .jakh-enquiry-row__who small, .jakh-enquiry-row__date small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jakh-enquiry-row__who small, .jakh-enquiry-row__date small, .jakh-enquiry-row__kind { color: $jakh-login-muted; font-size: 13px; }
+.jakh-enquiry-row__state { justify-self: start; padding: 2px 10px; border-radius: 999px; background: #eef3f5; font-size: 13px; font-weight: 600; }
+.jakh-enquiry-row--new { box-shadow: inset 3px 0 0 $jakh-login-gold; }
+.jakh-enquiry-row--new .jakh-enquiry-row__state { background: rgba(241, 178, 61, .2); color: #7a5300; }
+.jakh-enquiry-row--won .jakh-enquiry-row__state { background: rgba(20, 110, 101, .12); color: $jakh-login-teal; }
+.jakh-enquiry-row__date { font-size: 13px; }
+.jakh-overdue { color: #b42318 !important; font-weight: 600; }
+.jakh-enquiries__pages { display: flex; justify-content: center; gap: 16px; margin-top: 16px; }
+.jakh-enquiries__back { display: inline-block; margin-bottom: 12px; color: $jakh-login-teal; font-weight: 600; }
+.jakh-enquiry { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); gap: 16px; align-items: start; }
+.jakh-enquiry__card { padding: 24px; border-radius: 12px; background: #fff; }
+.jakh-enquiry__card h1 { margin: 4px 0 16px; font-size: 26px; }
+.jakh-enquiry__card h2 { margin: 20px 0 8px; font-size: 16px; }
+.jakh-enquiry__kind { margin: 0; color: $jakh-login-muted; font-size: 13px; }
+.jakh-enquiry__card dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 16px; margin: 0; }
+.jakh-enquiry__card dt { color: $jakh-login-muted; font-weight: 500; }
+.jakh-enquiry__card dd { margin: 0; overflow-wrap: anywhere; }
+.jakh-enquiry__message { white-space: pre-wrap; overflow-wrap: anywhere; }
+.jakh-enquiry__repeat { margin-top: 14px; padding: 8px 12px; border-radius: 8px; background: rgba(241, 178, 61, .15); font-size: 14px; }
+.jakh-enquiry__manage { display: grid; gap: 8px; }
+.jakh-enquiry__manage h2 { margin-top: 0; }
+.jakh-enquiry__manage .btn { margin-top: 8px; }
+.jakh-enquiries .btn-primary { --btn-bg: #{$jakh-login-teal}; --btn-border-color: #{$jakh-login-teal}; --btn-hover-bg: #{$jakh-login-teal-dark}; --btn-hover-border-color: #{$jakh-login-teal-dark}; }
+:dir(rtl) .jakh-enquiry-row--new { box-shadow: inset -3px 0 0 $jakh-login-gold; }
+
+@media (max-width: 767.98px) {
+    .jakh-enquiries__bar { padding: 12px 16px; }
+    .jakh-enquiries__title { display: none; }
+    .jakh-enquiries__main { padding: 16px 12px 32px; }
+    .jakh-enquiries__filters { grid-template-columns: minmax(0, 1fr) auto; }
+    .jakh-enquiries__filters select { grid-column: 1 / -1; grid-row: 2; }
+    .jakh-enquiry-row { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; }
+    .jakh-enquiry-row__kind, .jakh-enquiry-row__date { grid-column: 1; }
+    .jakh-enquiry-row__state { grid-column: 2; grid-row: 1; }
+    .jakh-enquiry { grid-template-columns: minmax(0, 1fr); }
+}
+
+// Demo accounts for leads: the sign-in page says how to get one.
+.jakh-login-demo-note {
+    margin: 1rem 0 0;
+    color: #52606d;
+    font-size: .875rem;
+    line-height: 1.5;
+    text-align: center;
+    a { font-weight: 600; white-space: nowrap; }
+}
