@@ -1,0 +1,122 @@
+<odoo>
+  <record id="material_plan_list" model="ir.ui.view">
+    <field name="name">jakh.material.plan.list</field><field name="model">jakh.material.plan</field>
+    <field name="arch" type="xml"><list decoration-muted="state == 'superseded'">
+      <field name="name"/><field name="project_id"/><field name="product_id"/><field name="net_quantity" options="{'hide_trailing_zeros': True}"/>
+      <field name="gross_quantity" options="{'hide_trailing_zeros': True}"/><field name="uom_id"/><field name="state" widget="badge" decoration-success="state == 'approved'" decoration-warning="state == 'review'"/>
+    </list></field>
+  </record>
+  <record id="material_plan_form" model="ir.ui.view">
+    <field name="name">jakh.material.plan.form</field><field name="model">jakh.material.plan</field>
+    <field name="arch" type="xml"><form class="jakh_material_plan_form">
+      <header><button name="action_submit" string="Send for approval" type="object" class="btn-primary" invisible="state != 'draft'"/>
+        <button name="action_approve" string="Approve budget basis" type="object" class="btn-primary" invisible="state != 'review'" groups="jakh_core.group_manager,jakh_core.group_finance"/>
+        <field name="state" widget="statusbar" statusbar_visible="draft,review,approved"/>
+      </header>
+      <sheet><div name="button_box" class="oe_button_box"><button name="action_open_installations" type="object" class="oe_stat_button" icon="fa-building" string="Installation history"/></div>
+        <div class="oe_title"><h1><field name="name" readonly="state != 'draft'" placeholder="For example: Tower A — W01 windows"/></h1></div>
+        <group><group><field name="budget_line_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="project_id"/></group><group><field name="wbs_id"/><field name="product_id"/><field name="uom_id"/></group><field name="company_id" invisible="1"/></group><div class="jakh-material-summary"><div class="jakh-material-summary-card"><label for="net_quantity" string="Required for installation"/><field name="net_quantity" options="{'hide_trailing_zeros': True}"/></div><div class="jakh-material-summary-card"><label for="waste_quantity" string="Allowance quantity"/><field name="waste_quantity" options="{'hide_trailing_zeros': True}"/></div><div class="jakh-material-summary-card"><label for="spare_quantity" string="Maintenance spares"/><field name="spare_quantity" readonly="state != 'draft'" options="{'hide_trailing_zeros': True}"/></div><div class="jakh-material-summary-card"><label for="gross_quantity" string="Total planned purchase"/><field name="gross_quantity" options="{'hide_trailing_zeros': True}"/></div></div><notebook>
+          <page string="Plan &amp; budget" name="basis">
+            <group><group string="Where the quantity came from"><field name="study_revision_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="study_approved_by"/><field name="study_approved_at"/>
+              <field name="waste_percent" readonly="state != 'draft'" options="{'hide_trailing_zeros': True}"/><field name="allowance_reason" readonly="state != 'draft'"/>
+            </group><group string="Rate and revision"><field name="rate_reference" readonly="state != 'draft'"/><field name="rate_date" readonly="state != 'draft'"/>
+              <field name="unit_rate" readonly="state != 'draft'" groups="jakh_core.group_financial" options="{'hide_trailing_zeros': True}"/>
+              <field name="planned_amount" groups="jakh_core.group_financial"/><field name="currency_id" invisible="1"/>
+              <field name="replaces_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="revision_reason" readonly="state != 'draft'"/>
+            </group></group>
+            <field name="allocation_ids" readonly="state != 'draft'"><list editable="bottom">
+              <field name="location_id" options="{'no_create': True}"/><field name="quantity" options="{'hide_trailing_zeros': True}"/><field name="takeoff_reference"/>
+            </list></field>
+            <group string="Approval history" invisible="state == 'draft'"><field name="submitted_by"/><field name="submitted_at"/><field name="approved_by"/><field name="approved_at"/></group>
+          </page>
+          <page string="Material approval" name="technical">
+            <group><group><field name="specification_revision_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="submittal_revision_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="manufacturer_reference" readonly="state != 'draft'"/>
+            </group><group><field name="method_revision_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+              <field name="itp_revision_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+            </group></group><field name="compliance_note" readonly="state != 'draft'"/>
+            <p class="text-muted">Use the attached authorised responses on controlled document revisions. This screen does not grant consultant approval or change the released budget.</p>
+          </page>
+          <page string="Receipt inspections" name="receipts">
+            <field name="release_ids" context="{'default_plan_id': id}"><list><field name="receipt_reference"/><field name="receipt_line_id"/><field name="lot_id"/><field name="manufacturer_batch"/><field name="inspection_id"/><field name="state" widget="badge" decoration-danger="state == 'draft'" decoration-success="state == 'released'"/></list></field>
+          </page>
+          <page string="Stock &amp; installation" name="installations">
+            <field name="installation_ids" context="{'default_plan_id': id}"><list decoration-danger="state == 'rejected'">
+              <field name="location_id"/><field name="opening"/><field name="lot_id"/><field name="quantity" options="{'hide_trailing_zeros': True}"/>
+              <field name="state" widget="badge" decoration-danger="state == 'rejected'" decoration-success="state == 'accepted'"/>
+            </list></field>
+          </page>
+        </notebook>
+      </sheet><chatter/>
+    </form></field>
+  </record>
+  <record id="material_plan_search" model="ir.ui.view"><field name="name">jakh.material.plan.search</field><field name="model">jakh.material.plan</field>
+    <field name="arch" type="xml"><search><field name="name"/><field name="project_id"/><field name="product_id"/><field name="wbs_id"/>
+      <filter name="waiting" string="Waiting for approval" domain="[('state', '=', 'review')]"/>
+      <filter name="approved" string="Current approved plans" domain="[('state', '=', 'approved')]"/>
+      <group><filter name="project" string="Project" context="{'group_by': 'project_id'}"/></group>
+    </search></field>
+  </record>
+  <record id="action_material_plans" model="ir.actions.act_window"><field name="name">Material plans &amp; budget basis</field><field name="res_model">jakh.material.plan</field><field name="view_mode">list,form</field></record>
+  <menuitem id="menu_material_plans" name="Material plans &amp; budget basis" parent="jakh_core.menu_area_stores" action="action_material_plans" sequence="8" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_quality,jakh_core.group_technical,jakh_core.group_finance"/>
+
+  <record id="material_batch_release_form" model="ir.ui.view"><field name="name">jakh.material.batch.release.form</field><field name="model">jakh.material.batch.release</field>
+    <field name="arch" type="xml"><form><header><button name="action_release" type="object" string="Release inspected receipt" class="btn-primary" invisible="state != 'draft'" groups="jakh_core.group_manager,jakh_core.group_quality"/><field name="state" widget="statusbar"/></header><sheet>
+      <div class="alert alert-danger" role="alert" invisible="state != 'draft'">Quality hold: this receipt cannot be issued under its material plan until its inspection is accepted and released.</div>
+      <group><group><field name="plan_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="project_id"/><field name="company_id" invisible="1"/>
+        <field name="receipt_line_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="lot_id"/><field name="receipt_reference"/>
+      </group><group><field name="inspection_id" readonly="state != 'draft'"/><field name="manufacturer_batch" readonly="state != 'draft'"/>
+        <field name="released_by"/><field name="released_at"/>
+      </group></group>
+    </sheet><chatter/></form></field>
+  </record>
+  <record id="material_installation_list" model="ir.ui.view"><field name="name">jakh.material.installation.list</field><field name="model">jakh.material.installation</field>
+    <field name="arch" type="xml"><list decoration-danger="state == 'rejected'" decoration-muted="state == 'removed'">
+      <field name="project_id"/><field name="location_id"/><field name="opening"/><field name="product_id"/><field name="lot_id"/>
+      <field name="quantity" options="{'hide_trailing_zeros': True}"/><field name="state" widget="badge" decoration-danger="state == 'rejected'" decoration-success="state == 'accepted'"/>
+    </list></field>
+  </record>
+  <record id="material_installation_form" model="ir.ui.view"><field name="name">jakh.material.installation.form</field><field name="model">jakh.material.installation</field>
+    <field name="arch" type="xml"><form>
+      <header><button name="action_install" type="object" string="Record installation" class="btn-primary" invisible="state != 'draft'"/>
+        <button name="action_record_inspection" type="object" string="Record inspection result" invisible="state not in ['installed', 'rejected']" groups="jakh_core.group_manager,jakh_core.group_quality"/>
+        <button name="action_remove" type="object" string="Record removal" invisible="state not in ['installed', 'accepted', 'rejected']" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_quality"/>
+        <button name="action_record_scrap_cost" type="object" string="Reconcile posted scrap cost" invisible="not loss_review_pending" groups="jakh_core.group_manager,jakh_core.group_finance"/><field name="state" widget="statusbar" statusbar_visible="draft,installed,accepted"/>
+      </header><sheet>
+        <div class="alert alert-danger" role="alert" invisible="state != 'rejected'">Installation rejected. Review the inspection and defect, then rework and reinspect or record removal and replacement. Rejection does not automatically scrap the material.</div>
+        <div class="alert alert-danger" role="alert" invisible="not loss_review_pending">Finance review required: reconcile the posted scrap expense so the project cost includes the material loss.</div><field name="loss_review_pending" invisible="1"/><div class="oe_title"><h1><field name="opening" readonly="state != 'draft'" placeholder="For example: F12-East-W023"/></h1></div>
+        <group><group><field name="plan_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="project_id"/><field name="company_id" invisible="1"/>
+          <field name="location_id" readonly="state != 'draft'" domain="[('project_id', '=', project_id)]" options="{'no_create': True}"/><field name="product_id"/>
+        </group><group><field name="quantity" readonly="state != 'draft'" options="{'hide_trailing_zeros': True}"/><field name="lot_id"/><field name="replaces_id" readonly="state != 'draft'" options="{'no_create': True}"/></group></group>
+        <notebook><page string="Stock evidence" name="stock"><group>
+          <field name="issue_reference"/><field name="issue_line_id" readonly="state != 'draft'" options="{'no_create': True}"/>
+          <field name="batch_release_id" readonly="state != 'draft'" options="{'no_create': True}"/><field name="receipt_reference"/><field name="receipt_line_id"/>
+          <field name="installed_by"/><field name="installed_at"/>
+        </group></page>
+        <page string="Inspection &amp; exceptions" name="inspection"><group>
+          <group><field name="inspection_id" readonly="state == 'removed'"/><field name="ncr_id" readonly="state == 'removed'"/><field name="decided_by"/><field name="decided_at"/></group>
+          <group><field name="removal_reason" readonly="state == 'removed'"/><field name="disposition" readonly="state == 'removed'"/><field name="disposition_line_id" invisible="not disposition or disposition == 'rework'" readonly="state == 'removed'" options="{'no_create': True}"/><field name="removed_by"/><field name="removed_at"/><field name="loss_cost_entry_id" groups="jakh_core.group_financial"/></group>
+        </group><field name="decision_ids" readonly="1"><list create="0" delete="0"><field name="inspection_id"/><field name="result"/><field name="decided_by"/><field name="decided_at"/></list></field>
+        </page></notebook>
+      </sheet><chatter/>
+    </form></field>
+  </record>
+  <record id="material_installation_search" model="ir.ui.view"><field name="name">jakh.material.installation.search</field><field name="model">jakh.material.installation</field>
+    <field name="arch" type="xml"><search><field name="opening"/><field name="project_id"/><field name="location_id"/><field name="lot_id"/>
+      <filter name="rejected" string="Rejected / action required" domain="[('state', '=', 'rejected')]"/>
+      <filter name="waiting" string="Awaiting inspection" domain="[('state', '=', 'installed')]"/>
+      <group><filter name="floor" string="Floor / zone" context="{'group_by': 'location_id'}"/></group>
+    </search></field>
+  </record>
+  <record id="action_material_installations" model="ir.actions.act_window"><field name="name">Material installation &amp; exceptions</field><field name="res_model">jakh.material.installation</field><field name="view_mode">list,form</field></record>
+  <menuitem id="menu_material_installations" name="Installation records &amp; exceptions" parent="jakh_assurance.menu_quality_control" action="action_material_installations" sequence="70" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_quality,jakh_core.group_technical"/>
+  <record id="wbs_material_basis" model="ir.ui.view"><field name="name">jakh.wbs.material.basis</field><field name="model">jakh.wbs</field><field name="inherit_id" ref="jakh_core.view_wbs_form"/>
+    <field name="arch" type="xml"><xpath expr="//field[@name='budget_line_ids']/list" position="inside"><field name="active_material_plan_id" optional="hide"/><field name="plan_waste_percent" optional="hide" invisible="not active_material_plan_id" options="{'hide_trailing_zeros': True}"/><button name="action_open_material_plans" type="object" string="Budget basis" icon="fa-file-text-o" invisible="cost_type != 'material'"/></xpath></field>
+  </record>
+  <record id="case_material_result" model="ir.ui.view"><field name="name">jakh.assurance.case.material.result</field><field name="model">jakh.assurance.case</field><field name="inherit_id" ref="jakh_assurance.view_case_form"/>
+    <field name="arch" type="xml"><xpath expr="//field[@name='authority_reference']" position="after"><field name="material_result" invisible="kind != 'inspection'" readonly="state in ['closed', 'cancelled']"/><field name="consultant_reference" invisible="not material_result" readonly="state in ['closed', 'cancelled']"/><field name="material_receipt_line_id" invisible="kind != 'inspection' or material_installation_id" readonly="state in ['closed', 'cancelled']" options="{'no_create': True}"/><field name="material_installation_id" invisible="kind != 'inspection' or material_receipt_line_id" readonly="state in ['closed', 'cancelled']" options="{'no_create': True}"/></xpath></field>
+  </record>
+  <record id="wbs_material_legacy_allowance" model="ir.ui.view"><field name="name">jakh.wbs.material.legacy.allowance</field><field name="model">jakh.wbs</field><field name="inherit_id" ref="wbs_form_material_use"/><field name="arch" type="xml"><xpath expr="//field[@name='wastage_percent']" position="attributes"><attribute name="invisible">active_material_plan_id</attribute></xpath></field></record>
+</odoo>

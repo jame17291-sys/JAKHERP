@@ -1,0 +1,34 @@
+<odoo>
+  <!-- Report catalogue entries of this module (plant, mobilisation and reports plan, 31 October 2026).
+       Quality, HSE and document control reports.
+       Entries not built yet (status "later") are listed for the plan and never shown in the Reports hub.
+       Names equal the menu or native action they open: one name per report. -->
+  <record id="report_h03" model="jakh.report.catalogue">
+    <field name="code">H03</field><field name="name">All quality &amp; HSE actions</field><field name="section">site_quality</field>
+    <field name="purpose">Inspections, non-conformances, incidents and their corrective actions.</field>
+    <field name="audience">Quality &amp; HSE</field>
+    <field name="home_menu_id" ref="menu_cases"/><field name="display">list,pivot,graph,calendar</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_h04" model="jakh.report.catalogue">
+    <field name="code">H04</field><field name="name">Review turnaround</field><field name="section">site_quality</field>
+    <field name="purpose">How long document reviews take, by document type and reviewer.</field>
+    <field name="audience">Document control</field>
+    <field name="home_menu_id" ref="menu_document_reports"/><field name="display">pivot,graph</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_h05" model="jakh.report.catalogue">
+    <field name="code">H05</field><field name="name">Snags &amp; defects</field><field name="section">site_quality</field>
+    <field name="purpose">Open snags and defects by project, location and trade.</field>
+    <field name="audience">Quality, project managers</field>
+    <field name="home_menu_id" ref="menu_snags"/><field name="display">list</field>
+    <field name="level">project</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field>
+  </record>
+  <record id="report_h06" model="jakh.report.catalogue">
+    <field name="code">H06</field><field name="name">HSE statistics</field><field name="section">site_quality</field>
+    <field name="purpose">Man-hours, lost-time injuries and incident rates on a stated base.</field>
+    <field name="audience">Quality &amp; HSE, Director</field>
+    <field name="display">graph</field>
+    <field name="level">both</field><field name="frequency">live</field><field name="status">later</field><field name="plan_status">later</field>
+  </record>
+</odoo>

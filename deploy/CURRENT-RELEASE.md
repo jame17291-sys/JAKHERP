@@ -6,6 +6,15 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 2 December 2026 — Prepared, NOT deployed: demo ERP checked fixes
+
+Release `jakh-demo-20261202-checked-fixes` (app `jakh-demo-r47-checked-fixes-live`) on top of the live native-PDF release
+below, which stays the rollback. It ships the fixes of `handover/main-live-sync-2026-12-02/README.md` and upgrades six
+modules; the controller requires menus, users and groups, access rules, server and scheduled actions, system
+parameters and record counts to be identical before and after the upgrade. Release files `7741c7e8` on
+`work/erp-checked-fixes-2026-12-02`; owner-run steps and the local rehearsal in
+`handover/erp-checked-fixes-2026-12-02/README.md`. **Live demo unchanged until the owner runs Steps 1–4.**
+
 # 2 December 2026 — Demo ERP: quotation, pro forma and invoice PDFs LIVE
 
 **Live since 2 December 2026, about 06:00 UTC:** release `jakh-demo-20261201-native-pdf`, app
