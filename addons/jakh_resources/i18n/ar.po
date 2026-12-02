@@ -1920,6 +1920,8 @@ msgstr "حساب مقاصة الرواتب"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_project_actual_feed__source_system__timesheet
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_form
+#: code:addons/jakh_resources/models/payroll.py:0
 msgid "Project timesheets"
 msgstr "الجداول الزمنية للمشاريع"
 

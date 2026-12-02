@@ -84,6 +84,33 @@ CHOICES = {
 }
 
 
+# Fictional inputs for the initial setup example. The workbook shows user and
+# stock columns, but leaves these rows empty so they need an explicit choice.
+SETUP_EXAMPLES = {
+    'partners': {'code': 'EXAMPLE-CLIENT', 'name': 'Example Crescent Properties', 'kind': 'client'},
+    'cost_codes': {'code': 'EXAMPLE-MAT', 'name': 'Façade materials'},
+    'products': {'code': 'EXAMPLE-BRACKET', 'name': 'Galvanized support bracket',
+                 'kind': 'material', 'unit': 'Units', 'cost': 35},
+    'projects': {'name': 'EXAMPLE Crescent Tower', 'client': 'EXAMPLE-CLIENT'},
+    'wbs': {'project': 'EXAMPLE Crescent Tower', 'code': 'EXAMPLE-FACADE',
+            'name': 'Façade bracket installation', 'cost_code': 'EXAMPLE-MAT', 'budget': 840, 'release': 'no'},
+    'contract_boq': {'project': 'EXAMPLE Crescent Tower', 'code': 'EXAMPLE-FAC-010',
+                     'name': 'Supply and install support brackets', 'wbs': 'EXAMPLE-FACADE',
+                     'unit': 'Units', 'quantity': 24, 'rate': 52},
+    'employees': {'name': 'Example Site Engineer', 'job': 'Site Engineer',
+                  'email': 'site.engineer@example.invalid'},
+    'equipment': {'name': 'Example Scissor Lift', 'serial': 'EXAMPLE-LIFT-01'},
+}
+
+
+SEPARATE_SETUP_EXAMPLES = {
+    'users': {'name': 'Example Site Engineer', 'login': 'site.engineer@example.invalid',
+              'designation': 'site_engineer', 'lang': 'en_US', 'scope': 'assigned',
+              'projects': 'EXAMPLE Crescent Tower'},
+    'opening_stock': {'product': 'EXAMPLE-BRACKET', 'quantity': 24},
+}
+
+
 class RowError(Exception):
     """One row could not be applied; the message is shown with its sheet and row."""
 
@@ -152,19 +179,24 @@ class ImplementationImport(models.Model):
     # ------------------------------------------------------------------ template
 
     def action_download_template(self):
+        return self._download_workbook()
+
+    def _download_workbook(self, example=False):
         self.ensure_one()
         self._require_director()
-        if self.include_existing and not self.env.user.has_group('base.group_allow_export'):
+        if not example and self.include_existing and not self.env.user.has_group('base.group_allow_export'):
             raise AccessError(_('Your role cannot export existing records. Download a blank template instead.'))
-        data = self._template_bytes()
+        data = self._template_bytes(example=example)
         attachment = self.env['ir.attachment'].create({
-            'name': 'JAKH implementation workbook.xlsx', 'raw': data, 'res_model': self._name, 'res_id': self.id,
+            'name': ('JAKH implementation workbook - %s.xlsx' % _('filled example') if example
+                     else 'JAKH implementation workbook.xlsx'), 'raw': data, 'res_model': self._name, 'res_id': self.id,
             'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
         self.env['jakh.audit.event']._append(self.company_id, 'export.xlsx', self, {
-            'source': 'implementation workbook', 'existing_records': self.include_existing})
+            'source': 'implementation example' if example else 'implementation workbook',
+            'existing_records': self.include_existing and not example})
         return {'type': 'ir.actions.act_url', 'url': '/web/content/%s?download=true' % attachment.id, 'target': 'self'}
 
-    def _template_bytes(self):
+    def _template_bytes(self, example=False):
         output = io.BytesIO()
         book = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False, 'strings_to_urls': False})
         rtl = (self.env.lang or '').startswith('ar')
@@ -175,16 +207,22 @@ class ImplementationImport(models.Model):
         if rtl:
             instructions.right_to_left()
         instructions.set_column(0, 0, 110, info)
-        for row, line in enumerate(self._instructions()):
+        directions = self._instructions()
+        if example:
+            directions.insert(1, _(
+                'Fictional example. Replace the sample values before importing. Match linked codes across sheets. '
+                'In the complete workbook, users and opening stock start empty and require their own reviewed inputs.'))
+        for row, line in enumerate(directions):
             instructions.write(row, 0, line)
         lists = book.add_worksheet('Lists')
         lists.hide()
-        named = self._list_values()
+        named = {} if example else self._list_values()
         for column, (key, values) in enumerate(sorted(named.items())):
             lists.write(0, column, key)
             for row, value in enumerate(values, 1):
                 lists.write(row, column, value)
             named[key] = '=Lists!$%s$2:$%s$%d' % (xl_col_to_name(column), xl_col_to_name(column), max(len(values), 1) + 1)
+        selected = self.env.context.get('jakh_setup_sheet', 'all')
         for key, title, title_ar, columns, _model in self._sheets():
             sheet = book.add_worksheet(title)
             if rtl:
@@ -197,10 +235,16 @@ class ImplementationImport(models.Model):
                 if source:
                     sheet.data_validation(2, position, MAX_ROWS, position, {'validate': 'list', 'source': source})
             sheet.freeze_panes(2, 0)
-            if self.include_existing:
-                for row, values in enumerate(self._existing_rows(key), 2):
-                    for position, (column, *_rest) in enumerate(columns):
-                        sheet.write(row, position, values.get(column, ''))
+            rows = ()
+            if example:
+                sample = SETUP_EXAMPLES.get(key) or (
+                    SEPARATE_SETUP_EXAMPLES.get(key) if selected == key else None)
+                rows = (sample,) if sample else ()
+            elif self.include_existing:
+                rows = self._existing_rows(key)
+            for row, values in enumerate(rows, 2):
+                for position, (column, *_rest) in enumerate(columns):
+                    sheet.write(row, position, values.get(column, ''))
         book.close()
         return output.getvalue()
 

@@ -26,6 +26,7 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools import float_compare
 from odoo.tools.sql import escape_like_value
 
+from ..excel_examples import EXAMPLES
 from ..excel_registry import GROUPS, MAX_ROWS, SHEETS
 
 MAX_UPLOAD = 20 * 1024 * 1024
@@ -181,19 +182,22 @@ class ExcelTransfer(models.TransientModel):
     # ------------------------------------------------------------------ template
 
     def action_download(self):
+        return self._download_workbook()
+
+    def _download_workbook(self, example=False):
         transfer = self._scoped()
-        if self.include_existing and not self.env.user.has_group('base.group_allow_export'):
+        if not example and self.include_existing and not self.env.user.has_group('base.group_allow_export'):
             raise AccessError(self.env._('Your role cannot export existing records. Download a blank template instead.'))
-        data, exported = transfer._workbook()
+        data, exported = transfer._workbook(example=example)
         title = self._title(GROUPS[self.group_key]['title'])
         attachment = self.env['ir.attachment'].create({
-            'name': 'JAKH %s.xlsx' % title, 'raw': data, 'res_model': self._name, 'res_id': self.id,
+            'name': 'JAKH %s%s.xlsx' % (title, ' - ' + self.env._('filled example') if example else ''), 'raw': data, 'res_model': self._name, 'res_id': self.id,
             'mimetype': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
         self.env['jakh.audit.event']._append(self.company_id, 'export.xlsx', self.env['ir.model']._get(GROUPS[self.group_key]['sheets'][0]), {
-            'source': 'excel template', 'group': self.group_key, 'records': exported})
+            'source': 'excel example' if example else 'excel template', 'group': self.group_key, 'records': exported})
         return {'type': 'ir.actions.act_url', 'url': '/web/content/%s?download=true' % attachment.id, 'target': 'self'}
 
-    def _workbook(self):
+    def _workbook(self, example=False):
         output = io.BytesIO()
         book = xlsxwriter.Workbook(output, {'in_memory': True, 'strings_to_formulas': False,
                                             'strings_to_urls': False, 'strings_to_numbers': False})
@@ -208,13 +212,19 @@ class ExcelTransfer(models.TransientModel):
         if rtl:
             instructions.right_to_left()
         instructions.set_column(0, 0, 110, info)
-        for row, line in enumerate(self._instructions()):
+        directions = self._instructions()
+        if example:
+            directions.insert(1, self.env._(
+                'Fictional example. Replace the sample data and references before importing. '
+                'Create any referenced project, tender, client, product or WBS first.'))
+        for row, line in enumerate(directions):
             instructions.write_string(row, 0, line)
         lists = book.add_worksheet('Lists')
         lists.hide()
         list_column = 0
         sheets = self._sheets()
-        records = self._export_records(sheets) if self.include_existing else {}
+        records = self._export_records(sheets) if self.include_existing and not example else {}
+        examples = EXAMPLES[self.group_key] if example else {}
         repeated = {}   # (linked model, column) -> link texts used by more than one exported header
         for model, spec, columns in sheets:
             sheet = book.add_worksheet(spec['title'][0][:31])
@@ -228,7 +238,7 @@ class ExcelTransfer(models.TransientModel):
                 sheet.write_string(1, position, column.label_ar, hint)
                 sheet.set_column(position, position, max(14, len(column.label) + 4),
                                  as_text if column.kind in ('char', 'text', 'many2one') else None)
-                values = self._choices(column)
+                values = self._choices(column) if not example or column.kind != 'many2one' else None
                 if values:
                     for row, value in enumerate(values, 1):
                         lists.write_string(row, list_column, value)
@@ -238,6 +248,10 @@ class ExcelTransfer(models.TransientModel):
                         'error_type': 'warning'})
                     list_column += 1
             sheet.freeze_panes(2, 1)
+            for row, values in enumerate(examples.get(model, ()), 2):
+                for position, column in enumerate(columns, 1):
+                    if column.name in values:
+                        sheet.write(row, position, values[column.name])
             for row, record in enumerate(records.get(model, []), 2):
                 sheet.write_number(row, 0, record.id)
                 for position, column in enumerate(columns, 1):

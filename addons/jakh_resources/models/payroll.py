@@ -232,6 +232,26 @@ class Payslip(models.Model):
         self.check_access('read')
         return self.env.ref('jakh_resources.payslip_report').report_action(self)
 
+    def action_project_timesheets(self):
+        """Trace this employee's project hours without widening timesheet access."""
+        self.ensure_one()
+        self.check_access('read')
+        Timesheet = self.env['account.analytic.line']
+        Timesheet.check_access('read')
+        end = self.month.replace(day=monthrange(self.month.year, self.month.month)[1])
+        return {
+            'type': 'ir.actions.act_window', 'name': self.env._('Project timesheets'),
+            'res_model': Timesheet._name, 'view_mode': 'list,form',
+            'views': [(self.env.ref('hr_timesheet.timesheet_view_tree_user').id, 'list'),
+                      (self.env.ref('hr_timesheet.timesheet_view_form_user').id, 'form')],
+            'search_view_id': self.env.ref('hr_timesheet.hr_timesheet_line_search').id,
+            'domain': [('employee_id', '=', self.employee_id.id),
+                       ('company_id', '=', self.company_id.id),
+                       ('project_id', '!=', False),
+                       ('date', '>=', self.month), ('date', '<=', end)],
+            'context': {'is_timesheet': True, 'create': False, 'edit': False, 'delete': False},
+        }
+
     @api.model_create_multi
     def create(self, values):
         raise AccessError(self.env._(_lt('Prepare payslips through the payroll period.')))

@@ -97,3 +97,23 @@ inspection_checkpoint_manager,Inspection checklist manager,jakh.inspection.check
 inspection_checkpoint_quality,Inspection checklist quality,jakh.inspection.checkpoint,jakh_core.group_quality,crud,
 inspection_checkpoint_technical,Inspection checklist technical,jakh.inspection.checkpoint,jakh_core.group_technical,crud,
 inspection_checkpoint_scope,Inspection checklist scope,jakh.inspection.checkpoint,,crud,"[('case_id', 'access', 'read')]"
+correspondence_manager,Manage project correspondence,jakh.project.correspondence,jakh_core.group_manager,crud,
+correspondence_controller,Control project correspondence,jakh.project.correspondence,jakh_core.group_document_controller,crud,
+correspondence_pm,Read project correspondence,jakh.project.correspondence,jakh_core.group_project_manager,r,
+correspondence_technical,Read technical project correspondence,jakh.project.correspondence,jakh_core.group_technical,r,
+correspondence_quality,Read quality project correspondence,jakh.project.correspondence,jakh_core.group_quality,r,
+correspondence_commercial,Read commercial project correspondence,jakh.project.correspondence,jakh_core.group_commercial,r,
+correspondence_auditor,Audit project correspondence,jakh.project.correspondence,jakh_core.group_auditor,r,
+correspondence_company,Correspondence company scope,jakh.project.correspondence,,crud,"[('company_id', 'in', company_ids)]"
+correspondence_project,Correspondence project scope,jakh.project.correspondence,,crud,"[('project_id', 'access', 'read')]"
+correspondence_task,Correspondence task scope,jakh.project.correspondence,,crud,"['|', ('task_id', '=', False), ('task_id', 'access', 'read')]"
+correspondence_managed_readonly,Managed read-only correspondence,jakh.project.correspondence,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+correspondence_policy_manager,Manage correspondence approval policy,jakh.correspondence.policy,jakh_core.group_manager,crud,
+correspondence_policy_company,Approval policy company scope,jakh.correspondence.policy,,crud,"[('company_id', 'in', company_ids)]"
+correspondence_policy_project,Approval policy project scope,jakh.correspondence.policy,,crud,"[('project_id', 'access', 'read')]"
+correspondence_policy_managed_readonly,Managed read-only approval policy,jakh.correspondence.policy,,cud,"[('id', '=', 0)] if user.jakh_access_managed and user.jakh_access_readonly else []"
+correspondence_approval_staff,Read accessible approval history,jakh.correspondence.approval,base.group_user,r,
+correspondence_approval_scope,Approval correspondence scope,jakh.correspondence.approval,,crud,"[('record_id', 'access', 'read')]"
+correspondence_decision_staff,Record assigned approval decision,jakh.correspondence.decision,base.group_user,crud,
+correspondence_ack_staff,Read accessible acknowledgements,jakh.transmittal.ack,base.group_user,r,
+correspondence_ack_scope,Acknowledgement correspondence scope,jakh.transmittal.ack,,crud,"[('correspondence_id', 'access', 'read')]"

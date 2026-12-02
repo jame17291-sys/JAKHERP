@@ -221,6 +221,10 @@ class DataImportJob(models.Model):
         self.ensure_one()
         return self._engine_record().action_download()
 
+    def action_download_example(self):
+        self.ensure_one()
+        return self._engine_record()._download_workbook(example=True)
+
     def action_preview(self):
         self._lock()
         if not self.can_import:

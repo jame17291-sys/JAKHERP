@@ -36,3 +36,21 @@ were applied as overlays inside the image from laptop folders. The newest source
 `scripts/build_clean_runtime.py` (checked locally: the comparison code reproduces all 957). `compare_live_runtime.py`
 hashes the same files in the running demo image (throwaway container, no network) and lists what differs; it keeps the
 live versions of the differing files in `/root/jakh-live-diff-20261202.tgz` on the VM for the next step.
+
+## Result of the live comparison (owner run, 2 December 2026, 06:26 UTC)
+
+Live image `sha256:fadc7ded…` (app `jakh-demo-r47-native-pdf-live`): 968 JAKH files; 924 identical to this branch,
+32 different, 12 only in live, 1 only in this branch. The owner pushed the 44 live files unchanged (archive
+SHA-256 `93fdc070…`, checked) to `work/live-runtime-files-2026-12-02` (`20d21b78`).
+
+## Live code brought into source (this commit)
+
+- The 29 live Python files were turned back into source form (`jakh_erp` → `odoo`, the reverse of
+  `scripts/build_framework_fork.transform_python`); each re-transforms to the exact live bytes. Other files are
+  copied by the build unchanged and were taken as they are.
+- Every code and data difference went one way: live is newer (higher module versions; Training Library, project
+  correspondence and transmittals, Excel examples, access-setup wizard, payroll). All 38 non-test files are live's.
+- The 6 differing test files are kept from the 26 November snapshot: they are newer than live's (for example the
+  live project-company fix's test, and the PDF tests of the live PDF release), and `tests/construction_pdf.py` stays.
+- Proof: this branch's runtime, rebuilt with `scripts/build_clean_runtime.py`, is byte-identical to live for all 962
+  non-test files; only those 6 test files differ and the one helper is extra.

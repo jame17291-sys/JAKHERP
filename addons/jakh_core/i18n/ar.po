@@ -8294,3 +8294,38 @@ msgstr "إنشاء"
 #: code:addons/jakh_core/models/engine_messages.py:0
 msgid "delete"
 msgstr "حذف"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "1. User details"
+msgstr "١. بيانات المستخدم"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "2. Access and scope"
+msgstr "٢. الصلاحيات ونطاقها"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "3. Effective access review"
+msgstr "٣. مراجعة الصلاحيات الفعلية"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
+msgid "Advanced access"
+msgstr "الصلاحيات المتقدمة"
+
+#. module: jakh_core
+#: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
+msgid "Download filled example"
+msgstr "تنزيل مثال معبأ"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "filled example"
+msgstr "مثال معبأ"
+
+#. module: jakh_core
+#: code:addons/jakh_core/models/excel_transfer.py:0
+msgid "Fictional example. Replace the sample data and references before importing. Create any referenced project, tender, client, product or WBS first."
+msgstr "هذا مثال افتراضي. استبدل البيانات والمراجع قبل الاستيراد. أنشئ أولاً أي مشروع أو مناقصة أو عميل أو منتج أو هيكل تجزئة عمل مشار إليه."

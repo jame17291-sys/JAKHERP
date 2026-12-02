@@ -222,6 +222,36 @@ class Rfi(models.Model):
     answered_at = fields.Datetime(readonly=True, copy=False)
     change_event_id = fields.Many2one('jakh.change.event', readonly=True, copy=False)
     response_ids = fields.One2many('jakh.client.response', 'rfi_id', string='Responses', readonly=True)
+    released_drawing_id = fields.Many2one(
+        'jakh.document.revision', string='Approved construction drawing', copy=False, ondelete='restrict',
+        domain="[('project_id', '=', project_id), ('document_id.kind', '=', 'drawing'), "
+               "('state', '=', 'approved'), ('issued_for_construction', '=', True)]")
+    transmittal_revision_id = fields.Many2one(
+        'jakh.document.revision', string='Drawing transmittal', copy=False, ondelete='restrict',
+        domain="[('project_id', '=', project_id), ('document_id.kind', '=', 'correspondence'), "
+               "('state', '=', 'approved')]")
+    release_diary_id = fields.Many2one(
+        'jakh.site.diary', string='Site work release record', copy=False, ondelete='restrict',
+        domain="[('project_id', '=', project_id), ('state', '=', 'approved')]")
+
+    @api.constrains('project_id', 'released_drawing_id', 'transmittal_revision_id', 'release_diary_id')
+    def _check_release_evidence(self):
+        for row in self:
+            drawing, transmittal = row.released_drawing_id, row.transmittal_revision_id
+            diary = row.release_diary_id
+            if (drawing or transmittal or diary) and row.state not in ('answered', 'closed'):
+                raise ValidationError(_('Record the Engineer’s answer before linking work release evidence.'))
+            if any(link.project_id != row.project_id for link in (drawing, transmittal, diary) if link):
+                raise ValidationError(_('Work release evidence must belong to the RFI project.'))
+            if drawing and (drawing.document_id.kind != 'drawing' or drawing.state != 'approved'
+                            or not drawing.issued_for_construction):
+                raise ValidationError(_('Select an approved drawing issued for construction.'))
+            if transmittal and (not drawing or transmittal.document_id.kind != 'correspondence'
+                                or transmittal.state != 'approved'):
+                raise ValidationError(_('Link the approved drawing and its controlled transmittal.'))
+            if diary and (not transmittal or diary.state != 'approved'):
+                raise ValidationError(_('Link the drawing transmittal before selecting an approved site record.'))
+
 
     _server_fields = {'name', 'state', 'court', 'court_since', 'submitted_at', 'due_date', 'answered_days_late', 'answer',
                       'answered_at', 'change_event_id', 'response_ids'}
