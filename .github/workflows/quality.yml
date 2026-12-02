@@ -31,6 +31,9 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4, verified official tag
         with:
           persist-credentials: false
+          # Full history: the release-controller tests compare files with the exact commits each
+          # historical release pinned (git show/diff/log); a one-commit checkout fails them all.
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5, verified official tag
         with:
@@ -85,10 +88,12 @@ jobs:
           node --test tests/*.test.mjs scripts/*.test.mjs server/*.test.mjs
       - name: Regenerate and check the gateway route map
         working-directory: gateway
+        # The generated map must be the one the newest deploy/release/website-rN.json records
+        # (owner decision, 1 December 2026); marketing-routes.conf is the preserved R13 copy.
         run: |
           node build-routes.mjs
-          node --test build-routes.test.mjs
-          cmp marketing-routes.conf marketing-routes.candidate.conf
+          node --test build-routes.test.mjs check-release-map.test.mjs
+          node check-release-map.mjs
       - name: Record scope
         run: echo 'Website/gateway source checks only. Tests use injected mail; no enquiry is sent and nothing is deployed.'
 
@@ -273,6 +278,8 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+          # Full history for the release-controller tests, as in source-checks.
+          fetch-depth: 0
       - name: Set up Python
         uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:

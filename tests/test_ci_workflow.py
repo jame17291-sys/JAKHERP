@@ -89,6 +89,24 @@ class WorkflowShapeTests(unittest.TestCase):
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(result.stdout, '')
 
+    def test_jobs_that_run_the_release_controller_tests_check_out_full_history(self):
+        # actions/checkout fetches one commit by default; the release tests then fail with git
+        # exit status 128 (the first run after the November 2026 billing pause failed 45 of them).
+        jobs = dict(re.findall(r'^  ([a-z-]+):\n((?:(?:    .*)?\n)*)', WORKFLOW.split('\njobs:\n', 1)[1], re.M))
+        running = [name for name, block in jobs.items() if "python -B -m unittest discover -s tests -p 'test_*.py'" in block]
+        self.assertEqual(sorted(running), ['native-regression', 'source-checks'])
+        for name in running:
+            checkout = jobs[name].split('      - name: Check out exact source\n', 1)[1].split('\n      - name: ', 1)[0]
+            self.assertIn('\n          fetch-depth: 0', checkout, name)
+
+    def test_this_checkout_has_the_history_the_release_controller_tests_read(self):
+        shallow = subprocess.run(['git', 'rev-parse', '--is-shallow-repository'], cwd=ROOT, capture_output=True, text=True)
+        if shallow.returncode:
+            self.skipTest('Not a Git checkout')
+        self.assertEqual(shallow.stdout.strip(), 'false',
+                         'Shallow checkout: release-controller tests compare with historical commits and fail with '
+                         'git exit status 128. Run git fetch --unshallow (CI: fetch-depth: 0).')
+
 
 class VendorDownloadTests(unittest.TestCase):
     """Run the workflow's own download/verify script against a synthetic pin and a stand-in curl."""

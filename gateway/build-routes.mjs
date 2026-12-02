@@ -121,7 +121,7 @@ export async function buildMarketingRoutes({ dist = defaultDist } = {}) {
 export async function writeMarketingRoutes(options = {}) {
   const result = await buildMarketingRoutes(options);
   const output = resolve(options.output ?? defaultOutput);
-  if (output === publishedMap) throw new Error('Published R6 route map is a preserved reference; write a separate candidate map');
+  if (output === publishedMap) throw new Error('The published website R13 route map is a preserved reference; write a separate candidate map');
   const temporary = join(dirname(output), `.marketing-routes-${process.pid}-${Date.now()}.tmp`);
   try {
     await writeFile(temporary, result.configuration, { flag: 'wx', mode: 0o644 });
