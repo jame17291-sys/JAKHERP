@@ -1,0 +1,7 @@
+*
+!Dockerfile
+!erp-overlay.py
+!payload.json
+!parent.json
+!payload
+!payload/**

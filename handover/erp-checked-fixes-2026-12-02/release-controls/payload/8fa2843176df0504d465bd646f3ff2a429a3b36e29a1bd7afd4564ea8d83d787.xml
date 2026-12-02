@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="action_general_inspections" model="ir.actions.act_window">
+    <field name="name">All inspections</field>
+    <field name="res_model">jakh.assurance.case</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'inspection')]</field>
+    <field name="context">{'default_kind': 'inspection'}</field>
+    <field name="help" type="html">
+      <p>Record and follow all inspections, assign responsibility and retain the existing verification history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_general_inspections" name="All inspections" parent="menu_quality_control" sequence="30" action="action_general_inspections"/>
+  <record id="action_ncrs" model="ir.actions.act_window">
+    <field name="name">Non-Conformance Reports (NCR)</field>
+    <field name="res_model">jakh.assurance.case</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'ncr')]</field>
+    <field name="context">{'default_kind': 'ncr'}</field>
+    <field name="help" type="html">
+      <p>Record and follow non-conformance reports (ncr), assign responsibility and retain the existing verification history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_ncrs" name="Non-Conformance Reports (NCR)" parent="menu_quality_control" sequence="40" action="action_ncrs"/>
+  <record id="action_corrective_actions" model="ir.actions.act_window">
+    <field name="name">Corrective actions</field>
+    <field name="res_model">jakh.assurance.case</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'corrective')]</field>
+    <field name="context">{'default_kind': 'corrective'}</field>
+    <field name="help" type="html">
+      <p>Record and follow corrective actions, assign responsibility and retain the existing verification history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_corrective_actions" name="Corrective actions" parent="menu_quality_control" sequence="60" action="action_corrective_actions"/>
+  <record id="action_permits" model="ir.actions.act_window">
+    <field name="name">Permits to Work (PTW)</field>
+    <field name="res_model">jakh.assurance.case</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'permit')]</field>
+    <field name="context">{'default_kind': 'permit'}</field>
+    <field name="help" type="html">
+      <p>Record and follow permits to work (ptw), assign responsibility and retain the existing verification history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_permits" name="Permits to Work (PTW)" parent="menu_hse" sequence="10" action="action_permits"/>
+  <record id="action_incidents" model="ir.actions.act_window">
+    <field name="name">HSE incidents</field>
+    <field name="res_model">jakh.assurance.case</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'incident')]</field>
+    <field name="context">{'default_kind': 'incident'}</field>
+    <field name="help" type="html">
+      <p>Record and follow hse incidents, assign responsibility and retain the existing verification history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_incidents" name="HSE incidents" parent="menu_hse" sequence="20" action="action_incidents"/>
+  <record id="action_risk_assessments" model="ir.actions.act_window">
+    <field name="name">Risk assessments</field>
+    <field name="res_model">jakh.assurance.case</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'risk')]</field>
+    <field name="context">{'default_kind': 'risk'}</field>
+    <field name="help" type="html">
+      <p>Record and follow risk assessments, assign responsibility and retain the existing verification history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_risk_assessments" name="Risk assessments" parent="menu_hse" sequence="30" action="action_risk_assessments"/>
+  <record id="action_drawings" model="ir.actions.act_window">
+    <field name="name">Drawings</field>
+    <field name="res_model">jakh.document</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'drawing')]</field>
+    <field name="context">{'default_kind': 'drawing'}</field>
+    <field name="help" type="html">
+      <p>Register drawings and manage their controlled revisions, files and review history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_drawings" name="Drawings" parent="menu_documents" sequence="10" action="action_drawings"/>
+  <record id="action_specifications" model="ir.actions.act_window">
+    <field name="name">Specifications</field>
+    <field name="res_model">jakh.document</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'specification')]</field>
+    <field name="context">{'default_kind': 'specification'}</field>
+    <field name="help" type="html">
+      <p>Register specifications and manage their controlled revisions, files and review history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_specifications" name="Specifications" parent="menu_documents" sequence="20" action="action_specifications"/>
+  <record id="action_material_documents" model="ir.actions.act_window">
+    <field name="name">Material submittal documents</field>
+    <field name="res_model">jakh.document</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'submittal')]</field>
+    <field name="context">{'default_kind': 'submittal'}</field>
+    <field name="help" type="html">
+      <p>Register material submittal documents and manage their controlled revisions, files and review history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_material_documents" name="Material submittal documents" parent="menu_documents" sequence="30" action="action_material_documents"/>
+  <record id="action_method_documents" model="ir.actions.act_window">
+    <field name="name">Method statements</field>
+    <field name="res_model">jakh.document</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'method')]</field>
+    <field name="context">{'default_kind': 'method'}</field>
+    <field name="help" type="html">
+      <p>Register method statements and manage their controlled revisions, files and review history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_method_documents" name="Method statements" parent="menu_documents" sequence="40" action="action_method_documents"/>
+  <record id="action_itp_documents" model="ir.actions.act_window">
+    <field name="name">Inspection &amp; Test Plans (ITP)</field>
+    <field name="res_model">jakh.document</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'itp')]</field>
+    <field name="context">{'default_kind': 'itp'}</field>
+    <field name="help" type="html">
+      <p>Register inspection &amp; test plans (itp) and manage their controlled revisions, files and review history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_itp_documents" name="Inspection &amp; Test Plans (ITP)" parent="menu_documents" sequence="50" action="action_itp_documents"/>
+  <record id="action_correspondence" model="ir.actions.act_window">
+    <field name="name">Correspondence</field>
+    <field name="res_model">jakh.document</field>
+    <field name="view_mode">list,form</field>
+    <field name="domain">[('kind', '=', 'correspondence')]</field>
+    <field name="context">{'default_kind': 'correspondence'}</field>
+    <field name="help" type="html">
+      <p>Register correspondence and manage their controlled revisions, files and review history.</p>
+    </field>
+  </record>
+  <menuitem id="menu_correspondence" name="Correspondence" parent="menu_documents" sequence="60" action="action_correspondence"/>
+</odoo>
