@@ -49,7 +49,7 @@ class ApprovalRunStep(models.Model):
     requested_by = fields.Many2one('res.users', required=True, ondelete='restrict')
     state = fields.Selection([('waiting', 'Waiting'), ('pending', 'To review'), ('approved', 'Approved'),
                               ('rejected', 'Returned for changes'), ('cancelled', 'Cancelled')],
-                             required=True, default='waiting', index=True)
+                             string='Status', required=True, default='waiting', index=True)
     decided_at = fields.Datetime()
     comment = fields.Text()
 
@@ -133,7 +133,7 @@ class CorrespondenceApproval(models.Model):
         if not self.can_review:
             raise AccessError(self.env._('You are not the current approver.'))
         return {'type': 'ir.actions.act_window', 'res_model': 'jakh.correspondence.decision',
-                'view_mode': 'form', 'target': 'new', 'context': {'default_record_id': self.id,
+                'view_mode': 'form', 'views': [(False, 'form')], 'target': 'new', 'context': {'default_record_id': self.id,
                 'default_round': self.approval_round}}
 
     def _record_approval_decision(self, round_number, decision, comment):

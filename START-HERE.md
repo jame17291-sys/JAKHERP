@@ -1,5 +1,12 @@
 # JAKH: start here on any laptop or with any AI
 
+## `main` now holds the live ERP source — 2 December 2026
+
+Start any ERP change from `main`. Commit `cf1ea42e` (on `main`) rebuilds byte for byte into the live demo's JAKH code
+(checked against the running image `jakh-demo-r47-native-pdf-live`). `main` also carries checked fixes for problems
+the repository's own tests found in that live code; they reach the demo only with the next ERP release. Read
+`handover/main-live-sync-2026-12-02/README.md`.
+
 ## Arabic Training Library live — 30 November 2026
 
 Live ERP is `jakh-demo-20261130-learning-library` (Codex's R47 overlays, not a Git build). Read
@@ -15,8 +22,8 @@ to release below 5 GB free, and send website changes through Git and the website
 
 **Demo ERP PDFs live (2 December 2026, about 06:00 UTC):** quotations, pro formas, invoices and other standard
 documents print as PDFs (release `jakh-demo-20261201-native-pdf`; owner confirmed in the browser). The live ERP is
-built from `handover/2026-11-26-laptop-continuity` plus `work/native-pdf-live-2026-12-01`, **not from `main`**: start
-any ERP change from those branches, or first bring them into `main`. Record: `deploy/CURRENT-RELEASE.md` (2 December).
+built from `handover/2026-11-26-laptop-continuity` plus `work/native-pdf-live-2026-12-01`; both are now in `main`
+(main/live sync above). Record: `deploy/CURRENT-RELEASE.md` (2 December).
 
 **Website R16 live (18 November 2026, 14:33:56 UTC):** owner-run source `1e7078e` passed
 68-page rehearsal and gateway checks; external crawl also passed all 68 pages. Navigation

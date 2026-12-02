@@ -5,6 +5,7 @@ their English/Arabic names, the annual leave accrual plans, the sick-leave pay s
 (never renames or remaps a database's own types) and the demo phase's helpers (scripts/demo_r44_leave.py) on
 synthetic records. Fresh synthetic database only.
 """
+import os
 from datetime import date
 import importlib
 from pathlib import Path
@@ -22,7 +23,9 @@ from odoo.tools.translate import PoFileReader
 
 from ..models.time_off import service_year_start, sick_leave_stages
 
-SCRIPTS = Path(__file__).resolve().parents[3] / 'scripts'
+# Native tests run from the clean runtime, which has no scripts/ folder: native_staging.py names the
+# repository's scripts in JAKH_SOURCE_SCRIPTS; a source checkout still finds them beside addons/.
+SCRIPTS = Path(os.environ.get('JAKH_SOURCE_SCRIPTS') or Path(__file__).resolve().parents[3] / 'scripts')
 RULES = {
     # xmlid: (code, count days as, requires an allocation, employees request it, pay rate, unpaid, time off approval)
     'uae_leave_annual': ('AE-ANNUAL', 'calendar', True, False, 1.0, False, 'both'),

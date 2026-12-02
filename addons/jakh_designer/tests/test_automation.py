@@ -1,5 +1,6 @@
 """Automation Builder R44 (18 November 2026): review bugs and risks, SuiteFlow-style triggers, conditions and actions,
 lifecycle, dry run and history."""
+import os
 import importlib
 import importlib.util
 import sys
@@ -13,7 +14,9 @@ from odoo.tests import TransactionCase, tagged
 
 from ..models import automation as automation_module
 
-SCRIPTS = Path(__file__).resolve().parents[3] / 'scripts'
+# Native tests run from the clean runtime, which has no scripts/ folder: native_staging.py names the
+# repository's scripts in JAKH_SOURCE_SCRIPTS; a source checkout still finds them beside addons/.
+SCRIPTS = Path(os.environ.get('JAKH_SOURCE_SCRIPTS') or Path(__file__).resolve().parents[3] / 'scripts')
 
 
 def demo_phase():

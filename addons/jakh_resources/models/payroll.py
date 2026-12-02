@@ -18,6 +18,8 @@ from .payroll_inputs import matching_contracts, approved_reduced_pay_days, appro
 class Payroll(models.Model):
     _name = 'jakh.payroll'
     _description = 'Payroll period'
+    # Approved through preparation, approval, posting and reversal: its history stays in the chatter (R44 rule).
+    _inherit = ['mail.thread']
     _check_company_auto = True
     _order = 'month desc, id desc'
 
@@ -30,7 +32,7 @@ class Payroll(models.Model):
     payable_account_id = fields.Many2one('account.account', required=True, check_company=True)
     deduction_account_id = fields.Many2one('account.account', required=True, check_company=True)
     state = fields.Selection([('draft','Draft'),('review','Awaiting approval'),('approved','Approved'),
-                              ('posted','Posted'),('reversed','Reversed')], string='Status', default='draft', required=True)
+                              ('posted','Posted'),('reversed','Reversed')], string='Status', default='draft', required=True, tracking=True)
     line_ids = fields.One2many('jakh.payroll.slip', 'payroll_id', readonly=True)
     prepared_by_id = fields.Many2one('res.users', readonly=True)
     approved_by_id = fields.Many2one('res.users', readonly=True)
@@ -240,7 +242,7 @@ class Payslip(models.Model):
         Timesheet.check_access('read')
         end = self.month.replace(day=monthrange(self.month.year, self.month.month)[1])
         return {
-            'type': 'ir.actions.act_window', 'name': self.env._('Project timesheets'),
+            'type': 'ir.actions.act_window', 'name': self.env._(_lt('Project timesheets')),
             'res_model': Timesheet._name, 'view_mode': 'list,form',
             'views': [(self.env.ref('hr_timesheet.timesheet_view_tree_user').id, 'list'),
                       (self.env.ref('hr_timesheet.timesheet_view_form_user').id, 'form')],

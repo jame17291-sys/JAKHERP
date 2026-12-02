@@ -331,6 +331,18 @@ EXCLUDED = {
     'jakh.subcontract.application': "Subcontractors' payment applications from the subcontractor portal",
     'jakh.subcontract.application.line': "Lines of subcontractors' portal applications",
     'jakh.website.enquiry': 'Website enquiries, received from the website',
+    'jakh.project.correspondence': 'Correspondence: each letter, transmittal or reply is registered on its own with its evidence and approvals',
+    'jakh.correspondence.policy': 'Correspondence approval steps, set per project on their screen with approver checks',
+    'jakh.correspondence.approval': 'Correspondence approval decisions, created when approval is requested and recorded by each approver',
+    'jakh.transmittal.ack': 'Transmittal acknowledgements, recorded by external parties through the portal',
+    'jakh.mar.item': 'Materials of a material approval request, entered on its form while it is editable',
+    'jakh.inspection.checkpoint': 'Checklist items of an inspection request, entered on its form while it is editable',
+    'jakh.mcp.implementation': 'AI form draft assignments, made by a Settings administrator',
+    'jakh.payroll': 'Payroll periods, prepared from employee contracts and approved on screen',
+    'jakh.payroll.slip': 'Payslips, calculated by payroll preparation',
+    'jakh.wps.company': 'Company WPS provider settings, configured on their screen',
+    'jakh.wps.export': 'Immutable WPS salary files, generated from approved payroll',
+    'jakh.workforce.localization': 'Workforce localization assessments, recorded from the authority portal on their screen',
 }
 
 # Data entry that still waits for its sheet: area and the slice it belongs to.

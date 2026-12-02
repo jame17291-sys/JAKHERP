@@ -6,6 +6,7 @@ project team: the picker does not offer one, a team line refuses one, and Apply 
 names one (on the public demo it would have made "Demo · Project Manager" the project's manager again). The demo
 phase's helpers (scripts/demo_r44_setup.py) run here on synthetic records.
 """
+import os
 import importlib
 import json
 from pathlib import Path
@@ -19,7 +20,9 @@ from odoo.exceptions import UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
-SCRIPTS = Path(__file__).resolve().parents[3] / 'scripts'
+# Native tests run from the clean runtime, which has no scripts/ folder: native_staging.py names the
+# repository's scripts in JAKH_SOURCE_SCRIPTS; a source checkout still finds them beside addons/.
+SCRIPTS = Path(os.environ.get('JAKH_SOURCE_SCRIPTS') or Path(__file__).resolve().parents[3] / 'scripts')
 BUTTONS = {'action_step_project', 'action_step_boq', 'action_step_budget', 'action_apply_team', 'action_step_activate',
            'action_step_mobilise', 'action_mobilisation_not_needed'}
 FIELDS = {'name', 'progress', 'progress_summary', 'start_summary', 'path', 'estimate_id', 'new_project_name', 'client_id',

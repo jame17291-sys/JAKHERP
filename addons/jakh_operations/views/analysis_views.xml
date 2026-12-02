@@ -9,6 +9,8 @@
   <menuitem id="menu_procurement_analysis" name="Analysis" parent="jakh_core.menu_area_procurement" sequence="90"/>
   <menuitem id="menu_subcontracts_analysis" name="Analysis" parent="menu_area_subcontracts" sequence="90"/>
   <menuitem id="menu_stores_analysis" name="Analysis" parent="jakh_core.menu_area_stores" sequence="90"/>
+  <menuitem id="menu_material_use" name="Material budget against issues" parent="menu_stores_analysis" action="action_material_use" sequence="20"
+            groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_procurement,jakh_core.group_storekeeper"/>
   <menuitem id="menu_plant_analysis" name="Analysis" parent="menu_area_plant" sequence="90"/>
 
   <!-- Projects & Budgets. A forecast is a revision: only the latest approved one of each WBS line

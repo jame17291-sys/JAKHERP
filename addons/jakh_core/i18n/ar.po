@@ -8321,11 +8321,13 @@ msgid "Download filled example"
 msgstr "تنزيل مثال معبأ"
 
 #. module: jakh_core
+#. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "filled example"
 msgstr "مثال معبأ"
 
 #. module: jakh_core
+#. odoo-python
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "Fictional example. Replace the sample data and references before importing. Create any referenced project, tender, client, product or WBS first."
 msgstr "هذا مثال افتراضي. استبدل البيانات والمراجع قبل الاستيراد. أنشئ أولاً أي مشروع أو مناقصة أو عميل أو منتج أو هيكل تجزئة عمل مشار إليه."

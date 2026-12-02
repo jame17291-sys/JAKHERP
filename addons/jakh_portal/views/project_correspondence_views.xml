@@ -161,7 +161,7 @@
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
         <button name="action_open_project_correspondence" type="object" string="Correspondence"
-                icon="fa-envelope" class="oe_stat_button" invisible="not project_id or not id"
+                icon="mail" class="oe_stat_button" invisible="not project_id or not id"
                 groups="jakh_core.group_manager,jakh_core.group_document_controller,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_auditor"/>
       </xpath>
     </field>
@@ -172,7 +172,7 @@
     <field name="inherit_id" ref="rfi_form"/>
     <field name="arch" type="xml">
       <xpath expr="//header" position="inside">
-        <button name="action_open_project_correspondence" type="object" string="Correspondence" icon="fa-envelope"
+        <button name="action_open_project_correspondence" type="object" string="Correspondence" icon="mail"
                 invisible="not id" groups="jakh_core.group_manager,jakh_core.group_document_controller,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_auditor"/>
       </xpath>
     </field>
@@ -183,7 +183,7 @@
     <field name="inherit_id" ref="submittal_form"/>
     <field name="arch" type="xml">
       <xpath expr="//header" position="inside">
-        <button name="action_open_project_correspondence" type="object" string="Correspondence" icon="fa-envelope"
+        <button name="action_open_project_correspondence" type="object" string="Correspondence" icon="mail"
                 invisible="not id" groups="jakh_core.group_manager,jakh_core.group_document_controller,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_auditor"/>
       </xpath>
     </field>
@@ -194,7 +194,7 @@
     <field name="inherit_id" ref="jakh_operations.change_event_form"/>
     <field name="arch" type="xml">
       <xpath expr="//div[@name='button_box']" position="inside">
-        <button name="action_open_project_correspondence" type="object" string="Correspondence" icon="fa-envelope" class="oe_stat_button"
+        <button name="action_open_project_correspondence" type="object" string="Correspondence" icon="mail" class="oe_stat_button"
                 invisible="not id" groups="jakh_core.group_manager,jakh_core.group_document_controller,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_auditor"/>
       </xpath>
     </field>

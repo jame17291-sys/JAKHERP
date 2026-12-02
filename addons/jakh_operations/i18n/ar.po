@@ -19774,8 +19774,8 @@ msgstr "تفاصيل دفتر التكاليف"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
-msgid "Document Control & Specifications"
-msgstr "ضبط المستندات والمواصفات"
+msgid "Document Control"
+msgstr "ضبط المستندات"
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_forecast_analysis
@@ -19866,8 +19866,8 @@ msgstr "التدفق النقدي للمشروع · %s"
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
-msgid "Quality & HSE Actions"
-msgstr "إجراءات الجودة والصحة والسلامة والبيئة"
+msgid "All quality & HSE actions"
+msgstr "جميع إجراءات الجودة والصحة والسلامة والبيئة"
 
 #. module: jakh_operations
 #: model_terms:ir.actions.act_window,help:jakh_operations.action_material_request_analysis

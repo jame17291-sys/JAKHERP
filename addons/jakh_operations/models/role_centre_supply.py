@@ -201,8 +201,8 @@ class Dashboard(models.AbstractModel):
                 (self.env._('Site diaries'), 'jakh_operations.action_site_diaries'),
                 (self.env._('Site materials & issues'), 'jakh_operations.action_material_requests'),
                 (self.env._('Stores & Receipts'), 'jakh_core.action_stock'),
-                (self.env._('Quality & HSE Actions'), 'jakh_assurance.action_cases'),
-                (self.env._('Document Control & Specifications'), 'jakh_assurance.action_documents'),
+                (self.env._('All quality & HSE actions'), 'jakh_assurance.action_cases'),
+                (self.env._('Document Control'), 'jakh_assurance.action_documents'),
                 (self.env._('Schedule progress'), 'jakh_operations.action_schedule_progress')]),
             'notice': self.env._('Projects you can access in the active company.'),
         }
@@ -263,8 +263,8 @@ class Dashboard(models.AbstractModel):
             'kpis': [kpi for kpi in kpis if kpi], 'gauges': [gauge for gauge in gauges if gauge], 'chart': chart,
             'reminders': self._jakh_reminders(self._jakh_supply_pick(reminder_keys), scope),
             'reports': self._jakh_reports([
-                (self.env._('Quality & HSE Actions'), 'jakh_assurance.action_cases'),
-                (self.env._('Document Control & Specifications'), 'jakh_assurance.action_documents'),
+                (self.env._('All quality & HSE actions'), 'jakh_assurance.action_cases'),
+                (self.env._('Document Control'), 'jakh_assurance.action_documents'),
                 (self.env._('Document revisions'), 'jakh_assurance.action_revisions'),
                 (self.env._('Review turnaround'), 'jakh_assurance.action_document_turnaround')]),
             'notice': self.env._('Projects you can access in the active company.'),

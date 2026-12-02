@@ -24,8 +24,9 @@ Owner run: off-VM backup restore-verified 05:40 UTC (78 users, 2 companies, 166 
 service healthy; 7.49 GB free before the switch. The failed rehearsal's private copy is kept (moved, not deleted)
 under `/var/lib/jakh-native-pdf-20261201b/failed-20261202T0543/`.
 
-**`main` does not contain the live ERP source.** Bring `handover/2026-11-26-laptop-continuity` and
-`work/native-pdf-live-2026-12-01` into `main` before the next ERP change. Retention (28 November brief): the
+**`main` now contains the live ERP source** (main/live sync, 2 December 2026,
+`handover/main-live-sync-2026-12-02/README.md`): commit `cf1ea42e` rebuilds byte-identical to the live image; the
+fixes committed after it are in `main` but not live until the next ERP release. Retention (28 November brief): the
 rehearsal added a golden copy; keep the newest two, archive-first; the first attempt's `/opt/jakh-native-pdf-20261201`
 and `/var/lib/jakh-native-pdf-20261201` folders can go then.
 

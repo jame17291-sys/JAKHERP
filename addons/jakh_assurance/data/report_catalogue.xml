@@ -4,7 +4,7 @@
        Entries not built yet (status "later") are listed for the plan and never shown in the Reports hub.
        Names equal the menu or native action they open: one name per report. -->
   <record id="report_h03" model="jakh.report.catalogue">
-    <field name="code">H03</field><field name="name">Quality &amp; HSE Actions</field><field name="section">site_quality</field>
+    <field name="code">H03</field><field name="name">All quality &amp; HSE actions</field><field name="section">site_quality</field>
     <field name="purpose">Inspections, non-conformances, incidents and their corrective actions.</field>
     <field name="audience">Quality &amp; HSE</field>
     <field name="home_menu_id" ref="menu_cases"/><field name="display">list,pivot,graph,calendar</field>

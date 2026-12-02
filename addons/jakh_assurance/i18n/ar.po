@@ -332,11 +332,6 @@ msgid "Document"
 msgstr "المستند"
 
 #. module: jakh_assurance
-#: model:ir.ui.menu,name:jakh_assurance.menu_documents
-msgid "Document Control & Specifications"
-msgstr "ضبط المستندات والمواصفات"
-
-#. module: jakh_assurance
 #: model_terms:ir.ui.view,arch_db:jakh_assurance.view_revision_pivot
 msgid "Document Turnaround"
 msgstr "مدة إنجاز المستندات"
@@ -702,8 +697,6 @@ msgstr "مرجع جهة أو كود معتمد للمشروع؛ وليس شها�
 
 #. module: jakh_assurance
 #: model:ir.actions.act_window,name:jakh_assurance.action_cases
-#: model:ir.ui.menu,name:jakh_assurance.menu_cases
-#: model:jakh.report.catalogue,name:jakh_assurance.report_h03
 msgid "Quality & HSE Actions"
 msgstr "إجراءات الجودة والصحة والسلامة والبيئة"
 
@@ -1330,6 +1323,7 @@ msgstr "ضبط المستندات"
 
 #. module: jakh_assurance
 #: model:ir.ui.menu,name:jakh_assurance.menu_cases
+#: model:jakh.report.catalogue,name:jakh_assurance.report_h03
 msgid "All quality & HSE actions"
 msgstr "جميع إجراءات الجودة والصحة والسلامة والبيئة"
 

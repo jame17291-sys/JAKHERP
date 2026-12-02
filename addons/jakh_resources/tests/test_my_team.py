@@ -4,6 +4,7 @@ Fresh synthetic database only. Designations are applied through Manage Employee 
 demo phase's helpers (scripts/demo_r44_team.py) run here on synthetic records; the whole phase runs in the
 release's demo phase on the copy of the live data.
 """
+import os
 import importlib
 import json
 from pathlib import Path
@@ -16,7 +17,9 @@ from odoo import Command, fields
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
-SCRIPTS = Path(__file__).resolve().parents[3] / 'scripts'
+# Native tests run from the clean runtime, which has no scripts/ folder: native_staging.py names the
+# repository's scripts in JAKH_SOURCE_SCRIPTS; a source checkout still finds them beside addons/.
+SCRIPTS = Path(os.environ.get('JAKH_SOURCE_SCRIPTS') or Path(__file__).resolve().parents[3] / 'scripts')
 
 
 def phase():

@@ -5,6 +5,7 @@ read, both in every company I have; every activity counts; a record I may not re
 part; names are the screens' own, in English and Arabic. The demo phase's helpers (scripts/demo_r44_clock.py)
 run here on synthetic records.
 """
+import os
 from datetime import timedelta
 import importlib
 import json
@@ -18,7 +19,9 @@ from odoo.tests.common import new_test_user
 
 from ..models.view_as import COLLEAGUES_PARAMETER, DEMONSTRATION_PARAMETER
 
-SCRIPTS = Path(__file__).resolve().parents[3] / 'scripts'
+# Native tests run from the clean runtime, which has no scripts/ folder: native_staging.py names the
+# repository's scripts in JAKH_SOURCE_SCRIPTS; a source checkout still finds them beside addons/.
+SCRIPTS = Path(os.environ.get('JAKH_SOURCE_SCRIPTS') or Path(__file__).resolve().parents[3] / 'scripts')
 ARABIC = re.compile('[؀-ۿ]')
 
 

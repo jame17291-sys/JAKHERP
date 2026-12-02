@@ -29,7 +29,9 @@ class BrandingModelTests(TransactionCase):
         self.assertFalse(self.env.ref('account.menu_finance').parent_id, 'Finance & Accounting is an app of its own')
         documents = self.env.ref('jakh_assurance.menu_documents', raise_if_not_found=False)
         if documents:
-            self.assertEqual(documents.parent_id, assurance)
+            # R47 construction navigation: with the portal, Document Control lives in Contract administration.
+            contract_administration = self.env.ref('jakh_portal.menu_area_contract_administration', raise_if_not_found=False)
+            self.assertEqual(documents.parent_id, contract_administration or assurance)
 
     def test_apps_navigation_branch_removed_without_uninstall_or_permission_changes(self):
         owner = new_test_user(self.env, 'jakh_menu_test_owner', groups='jakh_core.group_platform_owner')

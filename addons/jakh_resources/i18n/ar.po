@@ -1919,6 +1919,7 @@ msgid "Payroll clearing account"
 msgstr "حساب مقاصة الرواتب"
 
 #. module: jakh_resources
+#. odoo-python
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_project_actual_feed__source_system__timesheet
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_form
 #: code:addons/jakh_resources/models/payroll.py:0
@@ -6671,6 +6672,7 @@ msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشار
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_needaction
@@ -6787,6 +6789,7 @@ msgstr "على الأقل"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_attachment_count
@@ -7092,6 +7095,7 @@ msgstr "التكلفة الخارجية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_follower_ids
@@ -7106,6 +7110,7 @@ msgstr "المتابعون"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_partner_ids
@@ -7197,6 +7202,7 @@ msgstr "التنفيذ"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__has_message
@@ -7313,6 +7319,7 @@ msgstr "الاستئجار الداخلي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_is_follower
@@ -7428,6 +7435,7 @@ msgstr "أيقونة Material Symbols مثل checklist"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_has_error
@@ -7442,6 +7450,7 @@ msgstr "خطأ في تسليم الرسالة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_ids
@@ -7581,6 +7590,7 @@ msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآلي�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_needaction_counter
@@ -7595,6 +7605,7 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_has_error_counter
@@ -7782,6 +7793,7 @@ msgstr "أُنشئ من يومية الموقع بتاريخ %s."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__rating_ids
@@ -7860,6 +7872,7 @@ msgstr "إعادة لإجراء تغييرات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_has_sms_error

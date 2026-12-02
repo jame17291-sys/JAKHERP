@@ -64,7 +64,7 @@ class ProjectCorrespondence(models.Model):
         ('approved', 'Approved'), ('conditional', 'Approved with comments'),
         ('revise', 'Revise and resubmit'), ('rejected', 'Rejected'),
     ])
-    state = fields.Selection([('draft', 'Draft'), ('registered', 'Registered')],
+    state = fields.Selection([('draft', 'Draft'), ('registered', 'Registered')], string='Status',
                              required=True, default='draft', readonly=True, copy=False)
     registered_at = fields.Datetime(readonly=True, copy=False)
     registered_by_id = fields.Many2one('res.users', readonly=True, copy=False)
@@ -305,7 +305,7 @@ class ProjectCorrespondence(models.Model):
             defaults['party_id'] = self.recipient_ids.id
         elif defaults['direction'] == 'outgoing':
             defaults['recipient_ids'] = self.party_id.ids
-        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'view_mode': 'form',
+        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'view_mode': 'form', 'views': [(False, 'form')],
                 'target': 'current', 'context': {'default_' + key: value for key, value in defaults.items()}}
 
 

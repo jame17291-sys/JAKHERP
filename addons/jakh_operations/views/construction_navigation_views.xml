@@ -88,20 +88,4 @@
     <field name="act_window_id" ref="action_wir"/>
   </record>
   <menuitem id="menu_wir" name="Work Inspection Requests (WIR)" parent="jakh_assurance.menu_quality_control" sequence="20" action="action_wir" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_auditor"/>
-  <record id="menu_material_plans" model="ir.ui.menu">
-    <field name="name">Material plans &amp; budget basis</field>
-  </record>
-  <record id="menu_material_installations" model="ir.ui.menu">
-    <field name="name">Installation records &amp; exceptions</field>
-    <field name="parent_id" ref="jakh_assurance.menu_quality_control"/>
-    <field name="sequence">70</field>
-  </record>
-  <record id="menu_material_use" model="ir.ui.menu">
-    <field name="parent_id" ref="menu_stores_analysis"/>
-    <field name="sequence">20</field>
-  </record>
-  <record id="menu_wip_policies" model="ir.ui.menu">
-    <field name="parent_id" ref="menu_finance_setup"/>
-    <field name="sequence">20</field>
-  </record>
 </odoo>

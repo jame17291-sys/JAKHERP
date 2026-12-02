@@ -3250,6 +3250,8 @@ msgstr "البداية"
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_submittal__state
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_remittance__state
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_supplier_submission__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_correspondence_approval__state
+#: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -5911,3 +5913,516 @@ msgstr "قيد الموافقة"
 #: model:ir.model.fields.selection,name:jakh_portal.selection__jakh_project_correspondence__approval_state__rejected
 msgid "Returned for changes"
 msgstr "أُعيد للتعديل"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select controlled revisions from this project."
+msgstr "اختر المراجعات الخاضعة للرقابة من هذا المشروع."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "A general work inspection cannot also be a material receipt or installation inspection."
+msgstr "لا يمكن أن يكون فحص الأعمال العامة فحصًا لاستلام مواد أو لتركيبها في الوقت نفسه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "A party cannot appear in both To and Cc."
+msgstr "لا يمكن أن يظهر الطرف نفسه في «إلى» و«نسخة إلى» معًا."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "A reply must reference the registered correspondence it answers."
+msgstr "يجب أن يشير الرد إلى المراسلة المسجّلة التي يجيب عنها."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "A sample request needs a sample ID, description, due date and one engineer as recipient."
+msgstr "يحتاج طلب العينة إلى رقم العينة ووصفها وتاريخ الاستحقاق ومهندس واحد مستلِمًا."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "A work inspection with an uncleared hold point must be corrected and resubmitted."
+msgstr "يجب تصحيح فحص الأعمال الذي توجد فيه نقطة توقف لم تُرفع، ثم إعادة تقديمه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "All linked records must belong to the same project."
+msgstr "يجب أن تنتمي جميع السجلات المرتبطة إلى المشروع نفسه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Assign an action owner when a response is due."
+msgstr "عيّن المسؤول عن الإجراء عند تحديد موعد للرد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Attach one original .eml file of at most 10 MB."
+msgstr "أرفق ملف .eml أصليًا واحدًا لا يتجاوز 10 ميجابايت."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Attach the original email used to prefill this draft."
+msgstr "أرفق البريد الإلكتروني الأصلي الذي استُخدم لتعبئة هذه المسودة مسبقًا."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Attach the original email, letter, issue receipt or other evidence before registering."
+msgstr "أرفق البريد الإلكتروني الأصلي أو الخطاب أو إيصال الإصدار أو أي دليل آخر قبل التسجيل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Checklist items cannot move between inspections."
+msgstr "لا يمكن نقل بنود قائمة التحقق بين عمليات الفحص."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Choose an active internal approver from this company."
+msgstr "اختر معتمِدًا داخليًا نشطًا من هذه الشركة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Complete all checklist results before requesting a consultant inspection."
+msgstr "أكمل جميع نتائج قائمة التحقق قبل طلب فحص الاستشاري."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Complete the required approval steps before registering or publishing."
+msgstr "أكمل خطوات الاعتماد المطلوبة قبل التسجيل أو النشر."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Configure approval steps for this project and record type first."
+msgstr "اضبط أولًا خطوات الاعتماد لهذا المشروع ونوع السجل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "Correspondence capture is available to configured mailboxes."
+msgstr "التقاط المراسلات متاح لصناديق البريد المهيّأة فقط."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "Email without subject"
+msgstr "بريد إلكتروني بلا موضوع"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Enter a reason when returning an item for changes."
+msgstr "أدخل سببًا عند إعادة بند لإجراء تغييرات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Enter the activity, location, inspection time, ITP and checklist before submitting a work inspection."
+msgstr "أدخل النشاط والموقع ووقت الفحص وخطة الفحص والاختبار وقائمة التحقق قبل تقديم فحص الأعمال."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Every approver must have access to this correspondence record."
+msgstr "يجب أن يكون لكل معتمِد صلاحية الوصول إلى سجل المراسلات هذا."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+msgid "Every transmitted revision needs a controlled file."
+msgstr "تحتاج كل مراجعة مرسَلة إلى ملف خاضع للرقابة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Inspection type is fixed on submission."
+msgstr "يُثبَّت نوع الفحص عند التقديم."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Internal access is required to print this construction form."
+msgstr "يلزم وصول داخلي لطباعة هذا النموذج الإنشائي."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Keep submitted material details with the issued revision. Change them on a resubmission."
+msgstr "تبقى تفاصيل المواد المقدّمة مرتبطة بالمراجعة الصادرة. عدّلها عند إعادة التقديم."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Link the approved drawing and its controlled transmittal."
+msgstr "اربط المخطط المعتمد وإرسالية المستندات الخاضعة للرقابة الخاصة به."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Link the drawing transmittal before selecting an approved site record."
+msgstr "اربط خطاب إرسال المخطط قبل اختيار سجل موقع معتمد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Material approval details belong to a material submittal."
+msgstr "تخص تفاصيل اعتماد المواد طلب اعتماد مواد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Material items cannot move between approvals."
+msgstr "لا يمكن نقل بنود المواد بين طلبات الاعتماد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Obtain a final consultant decision before closing the work inspection."
+msgstr "احصل على القرار النهائي للاستشاري قبل إغلاق فحص الأعمال."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Only a draft can be registered."
+msgstr "لا يمكن تسجيل إلا المسودة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Only an active draft approval can be withdrawn."
+msgstr "لا يمكن سحب إلا الاعتماد الجاري على مسودة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "Only an editable draft can enter approval."
+msgstr "لا تدخل مرحلة الاعتماد إلا مسودة قابلة للتعديل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Open a registered request or correspondence record to add a reply."
+msgstr "افتح طلبًا مسجّلًا أو سجل مراسلة لإضافة رد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Open an email draft to read its original message."
+msgstr "افتح مسودة بريد إلكتروني لقراءة رسالتها الأصلية."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+#, python-format
+msgid "Re: %s"
+msgstr "رد: %s"
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Record a sample decision as a reply to its sample request."
+msgstr "سجّل قرار العينة ردًا على طلب العينة الخاص بها."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Record the Engineer’s answer before linking work release evidence."
+msgstr "سجّل إجابة المهندس قبل ربط أدلة الإذن ببدء العمل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Record the engineer’s decision, comments and the sample delivery date."
+msgstr "سجّل قرار المهندس وملاحظاته وتاريخ تسليم العينة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Record the original reference and when it was sent or received."
+msgstr "سجّل المرجع الأصلي وموعد إرساله أو استلامه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Register correspondence using its action."
+msgstr "سجّل المراسلة باستخدام الإجراء المخصص لها."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Registered correspondence is locked. File a linked reply or correction."
+msgstr "المراسلة المسجّلة مقفلة. قدّم ردًا أو تصحيحًا مرتبطًا بها."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Registered, reviewed or mailbox correspondence cannot be deleted."
+msgstr "لا يمكن حذف المراسلات المسجّلة أو المراجَعة أو الواردة من صندوق البريد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/inspections.py:0
+msgid "Request an inspection for one receipt, installation or general work activity from this project's appointed Engineer."
+msgstr "اطلب من المهندس المعيّن لهذا المشروع فحص استلام واحد أو تركيب واحد أو نشاط أعمال عامة واحد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+msgid "Select a draft outgoing transmittal."
+msgstr "اختر إرسالية مستندات صادرة في حالة مسودة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select a location from this project."
+msgstr "اختر موقعًا من هذا المشروع."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select a material approval request."
+msgstr "اختر طلب اعتماد مواد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Select a project with a legal entity."
+msgstr "اختر مشروعًا مرتبطًا بكيان قانوني."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+msgid "Select active project parties and use either To or Cc for each party."
+msgstr "اختر أطراف المشروع النشطة، واستخدم لكل طرف إما «إلى» أو «نسخة إلى»."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Select an approved drawing issued for construction."
+msgstr "اختر مخططًا معتمدًا صادرًا للتنفيذ."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Select an existing registered record to reply to."
+msgstr "اختر سجلًا مسجّلًا موجودًا للرد عليه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select an inspection of the matching form type."
+msgstr "اختر فحصًا من نوع النموذج المطابق."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "Select both Project Correspondence and its destination project."
+msgstr "اختر «مراسلات المشروع» والمشروع الذي تُوجَّه إليه معًا."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select drawing revisions."
+msgstr "اختر مراجعات المخططات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select one inspection per distinct lot or serial on the same project receipt."
+msgstr "اختر فحصًا واحدًا لكل دفعة أو رقم تسلسلي مختلف في استلام المشروع نفسه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Select only one revision of each document per transmittal."
+msgstr "اختر مراجعة واحدة فقط لكل مستند في إرسالية المستندات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Select revisions of the required document type."
+msgstr "اختر مراجعات من نوع المستند المطلوب."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+msgid "Select submitted or approved document revisions."
+msgstr "اختر مراجعات مستندات مقدّمة أو معتمدة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Select the controlled revisions issued, all past draft."
+msgstr "اختر المراجعات الخاضعة للرقابة التي صدرت، على أن تكون جميعها قد تجاوزت مرحلة المسودة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Select the sender or the primary recipients."
+msgstr "اختر المرسِل أو المستلمين الرئيسيين."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "Sent or closed inspection details are retained. Use a new inspection for changes."
+msgstr "تُحفظ تفاصيل الفحص المرسَل أو المغلق. استخدم فحصًا جديدًا لإجراء أي تغييرات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The action owner must be an internal user of this company."
+msgstr "يجب أن يكون المسؤول عن الإجراء مستخدمًا داخليًا في هذه الشركة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The attached email could not be read."
+msgstr "تعذّرت قراءة البريد الإلكتروني المرفق."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "The original email must be 25 MB or less."
+msgstr "يجب ألا يتجاوز حجم البريد الإلكتروني الأصلي 25 ميجابايت."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The original email must include a Message-ID and a timezone in its date."
+msgstr "يجب أن يتضمن البريد الإلكتروني الأصلي معرّف الرسالة (Message-ID) ومنطقة زمنية في تاريخه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The original mailbox evidence has changed."
+msgstr "تغيّر الدليل الأصلي الوارد من صندوق البريد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The original mailbox evidence is immutable."
+msgstr "لا يمكن تغيير الدليل الأصلي الوارد من صندوق البريد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "The person preparing or submitting this record cannot approve it."
+msgstr "لا يجوز لمن أعدّ هذا السجل أو قدّمه أن يعتمده."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The previous sample request must have a registered decision."
+msgstr "يجب أن يكون لطلب العينة السابق قرار مسجّل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/construction_forms.py:0
+msgid "The receipt does not belong to this inspection project and work package."
+msgstr "لا ينتمي الاستلام إلى مشروع هذا الفحص وحزمة العمل الخاصة به."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The reply must follow the original record and address its sender or primary recipient."
+msgstr "يجب أن يأتي الرد بعد السجل الأصلي وأن يُوجَّه إلى مرسِله أو مستلمه الرئيسي."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "The transmission date cannot be in the future."
+msgstr "لا يمكن أن يكون تاريخ الإرسال في المستقبل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "This account cannot record approvals."
+msgstr "لا يمكن لهذا الحساب تسجيل الاعتمادات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_delivery.py:0
+msgid "This contact cannot acknowledge this transmittal."
+msgstr "لا يمكن لجهة الاتصال هذه الإقرار باستلام إرسالية المستندات هذه."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "This mailbox is not configured for correspondence capture."
+msgstr "صندوق البريد هذا غير مهيّأ لالتقاط المراسلات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "This review step is no longer assigned to you."
+msgstr "لم تعد خطوة المراجعة هذه مسندة إليك."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "This sample already has a decision. Register a new sample request for resubmission."
+msgstr "لهذه العينة قرار بالفعل. سجّل طلب عينة جديدًا لإعادة التقديم."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "Use a dedicated IMAP mailbox with SSL/TLS and a project with a legal entity."
+msgstr "استخدم صندوق بريد IMAP مخصصًا مع SSL/TLS ومشروعًا مرتبطًا بكيان قانوني."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_mailbox.py:0
+msgid "Use a project mailbox to capture mail."
+msgstr "استخدم صندوق بريد المشروع لالتقاط الرسائل."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Use a transmittal to register an issue of exact document revisions."
+msgstr "استخدم إرسالية مستندات لتسجيل إصدار مراجعات محددة من المستندات."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Use the register or reply actions."
+msgstr "استخدم إجراء التسجيل أو الرد."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Withdraw the approval before changing its evidence."
+msgstr "اسحب الاعتماد قبل تغيير أدلته."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/project_correspondence.py:0
+msgid "Withdraw the approval before editing this draft."
+msgstr "اسحب الاعتماد قبل تعديل هذه المسودة."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/registers.py:0
+msgid "Work release evidence must belong to the RFI project."
+msgstr "يجب أن تنتمي أدلة الإذن ببدء العمل إلى مشروع طلب الاستيضاح."
+
+#. module: jakh_portal
+#. odoo-python
+#: code:addons/jakh_portal/models/correspondence_approval.py:0
+msgid "You are not the current approver."
+msgstr "لست المعتمِد الحالي."

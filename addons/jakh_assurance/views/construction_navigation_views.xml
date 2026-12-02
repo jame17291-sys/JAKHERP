@@ -1,23 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
 <odoo>
-  <menuitem id="menu_quality_control" name="Quality control" parent="jakh_core.menu_assurance" sequence="10"/>
-  <menuitem id="menu_hse" name="Health, Safety &amp; Environment (HSE)" parent="jakh_core.menu_assurance" sequence="30"/>
-  <record id="menu_snags" model="ir.ui.menu">
-    <field name="parent_id" ref="menu_quality_control"/>
-    <field name="sequence">50</field>
-  </record>
-  <record id="menu_documents" model="ir.ui.menu">
-    <field name="name">Document Control</field>
-    <field name="sequence">40</field>
-  </record>
-  <record id="menu_revisions" model="ir.ui.menu">
-    <field name="parent_id" ref="menu_documents"/>
-    <field name="sequence">90</field>
-  </record>
-  <record id="menu_cases" model="ir.ui.menu">
-    <field name="name">All quality &amp; HSE actions</field>
-    <field name="sequence">80</field>
-  </record>
   <record id="action_general_inspections" model="ir.actions.act_window">
     <field name="name">All inspections</field>
     <field name="res_model">jakh.assurance.case</field>
