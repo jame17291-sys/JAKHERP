@@ -7,6 +7,11 @@ Keep only the newest two golden copies and `/var/lib/jakh-<release>` folders (ar
 name-sorted `prune()` in `deploy/release/demo_reset.py`, confirm which golden the 02:00 reset restores, refuse
 to release below 5 GB free, and send website changes through Git and the website release tooling.
 
+**Demo ERP PDFs live (2 December 2026, about 06:00 UTC):** quotations, pro formas, invoices and other standard
+documents print as PDFs (release `jakh-demo-20261201-native-pdf`; owner confirmed in the browser). The live ERP is
+built from `handover/2026-11-26-laptop-continuity` plus `work/native-pdf-live-2026-12-01`, **not from `main`**: start
+any ERP change from those branches, or first bring them into `main`. Record: `deploy/CURRENT-RELEASE.md` (2 December).
+
 **Website R16 live (18 November 2026, 14:33:56 UTC):** owner-run source `1e7078e` passed
 68-page rehearsal and gateway checks; external crawl also passed all 68 pages. Navigation
 links now exist in the initial HTML in both languages; content/pricing unchanged. R15 retained

@@ -6,6 +6,29 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 2 December 2026 — Demo ERP: quotation, pro forma and invoice PDFs LIVE
+
+**Live since 2 December 2026, about 06:00 UTC:** release `jakh-demo-20261201-native-pdf`, app
+`jakh-demo-r47-native-pdf-live` (rollback app `jakh-demo-r47-learning-library-live` kept; no database change). Every
+standard document (quotation, pro forma, sales order, invoice, purchase order, delivery slip) now prints through the
+sandboxed PDF service when wkhtmltopdf is absent; before, Download showed HTML, "Send PRO FORMA Invoice" failed and the
+customer portal answered 422. One file changes in the image: `addons/jakh_operations/models/pdf_renderer.py`.
+**Owner browser check, 2 December 2026: "it's working".**
+
+Source and record: branch `work/native-pdf-live-2026-12-01` (release files `50161de`, rehearsal check `9309c83`,
+record `d415635`), hand-over `handover/native-pdf-live-2026-12-01/README.md` on that branch. The fix was first
+prepared against `main` (`work/native-pdf-2026-12-01`); its image build was refused on the VM because the live runtime
+is built from `handover/2026-11-26-laptop-continuity` (`jakh_operations` 20.0.6.29.2), not `main` (20.0.6.25.1).
+Owner run: off-VM backup restore-verified 05:40 UTC (78 users, 2 companies, 166 modules); rehearsal S00011 passed
+05:58 UTC after correcting a check that assumed a `.o_main_table` stylesheet rule; promotion 06:00 UTC with the PDF
+service healthy; 7.49 GB free before the switch. The failed rehearsal's private copy is kept (moved, not deleted)
+under `/var/lib/jakh-native-pdf-20261201b/failed-20261202T0543/`.
+
+**`main` does not contain the live ERP source.** Bring `handover/2026-11-26-laptop-continuity` and
+`work/native-pdf-live-2026-12-01` into `main` before the next ERP change. Retention (28 November brief): the
+rehearsal added a golden copy; keep the newest two, archive-first; the first attempt's `/opt/jakh-native-pdf-20261201`
+and `/var/lib/jakh-native-pdf-20261201` folders can go then.
+
 # 1 December 2026 — Website R21 LIVE: search and sharing fixes
 
 **Website R21 LIVE since 1 December 2026, 12:22 UTC: commit `5836e9d0`, image `sha256:0c8338e834958288ac5e3b1e592e6c7e2725b7b78e27b58d2bd497a87bb19869`, parent R20 `c6901667`. Main JS `index-D_ucrk4_.js`, CSS `index-D-gwW7X9.css`, vendor `vendor-vf9zdaai.js`. Owner run in Cloud Shell: build matched the manifest; facts (VM disk 7.5 GB free, ERP login 302), isolated rehearsal 72 pages and cutover 72 pages with no failures, 15 routes added, R20 assets still served. The first attempt stopped before any upload because Cloud Shell had no active gcloud account; `gcloud auth login` fixed it. Outside check (12:23–12:30 UTC, through Cloudflare): all 72 sitemap pages 200 and byte-identical to the reviewed build (the English homepage first came from Cloudflare's 5-minute cache, then matched), sitemap identical, site icon on every page, icon and all 10 guide share images 200, R20 main JS/CSS still 200, redirects 308, ERP sign-in 302; the SEO audit found no heading, canonical, language-pair, duplicate or metadata issue.**
