@@ -44,6 +44,10 @@ download and the web client's Download button give PDFs — `handover/native-pdf
 
 Not checked: the live VM itself beyond Steps 1–2 of the first attempt, the live demo data and company layout.
 
+**LIVE since 2 December 2026, about 06:00 UTC:** release `jakh-demo-20261201-native-pdf`, app
+`jakh-demo-r47-native-pdf-live`, PDF service healthy at promotion. Rollback app `jakh-demo-r47-learning-library-live`
+kept. Browser checks on demo.jakh.net (Download EN/AR, Send PRO FORMA, portal on a phone) are the owner's next step.
+
 ## Owner run so far (2 December 2026)
 
 - Step 1 at 05:35 UTC passed: six `: OK`, live file `35b49afa…`, PDF service healthy, 7.9 GB free.
@@ -53,6 +57,13 @@ Not checked: the live VM itself beyond Steps 1–2 of the first attempt, the liv
   Odoo 20.0 nightly does not have. Commit `9309c83` corrects only `erp-rollout.py`
   (sha256 `ce6a57fb59833ca1b8091e61bcbbb8101ac986ec81eb5a94d1560581c92ccc94`); it passes locally. Step 3a below puts it
   in place on the VM; then run Step 3 again. Live demo unchanged throughout.
+
+- Step 3a at 05:54 UTC: corrected `erp-rollout.py` in place (seven `OK`); no leftover container or network; the failed
+  attempt's private copy and working files were moved, not deleted, to `/var/lib/jakh-native-pdf-20261201b/failed-20261202T0543/`.
+- Step 3 again at 05:58 UTC passed: `JAKH_NATIVE_PDF_REHEARSAL {"quotation": "S00011", "document_bytes": 432331,
+  "css_bytes": 416429}`; the first attempt's log confirmed `AssertionError`. New nightly golden saved for the new image.
+- Step 4 at 06:00 UTC passed: `JAKH_NATIVE_PDF_LIVE {"release": "jakh-demo-20261201-native-pdf", "app":
+  "jakh-demo-r47-native-pdf-live", "pdf_service": {"ok": true, "browser": true}}`; 7.49 GB free before the switch.
 
 ## Release (owner-run, Google Cloud Shell → VM)
 
