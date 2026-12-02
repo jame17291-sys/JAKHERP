@@ -1,0 +1,316 @@
+diff --git a/addons/jakh_branding/controllers/branding.py b/addons/jakh_branding/controllers/branding.py
+--- a/addons/jakh_branding/controllers/branding.py
++++ b/addons/jakh_branding/controllers/branding.py
+@@ -5,7 +5,8 @@
+ 
+ from ..brand_assets import icon_png
+ from .demo import demo_available
+-from .training import MEDIA_TYPES, catalog, media_path
++from .training import MEDIA_TYPES, media_path
++from .training_library import course, library
+ 
+ 
+ class JakhBranding(http.Controller):
+@@ -28,14 +29,28 @@
+         return response
+ 
+     @http.route('/jakh/help/training', type='http', auth='user', methods=['GET'], readonly=True)
+-    def training_library(self):
++    def training_library(self, topic='', q='', page='1', **kwargs):
+         if not request.env.user._is_internal():
+             raise request.not_found()
+         arabic = (request.env.user.lang or '').startswith('ar')
+-        response = request.render('jakh_branding.training_library', {
+-            'training_ar': arabic,
+-            'training_groups': catalog(arabic),
+-        })
++        page = int(page) if isinstance(page, str) and page.isascii() and page.isdigit() and len(page) < 6 else 1
++        context = library(arabic, topic, q.strip()[:100], page)
++        if context is None:
++            raise request.not_found()
++        response = request.render('jakh_branding.training_library', context)
++        response.headers['Cache-Control'] = 'private, no-store'
++        return response
++
++    @http.route('/jakh/help/training/course/<string:slug>', type='http', auth='user',
++                methods=['GET'], readonly=True)
++    def training_course(self, slug, lesson='', **kwargs):
++        if not request.env.user._is_internal():
++            raise request.not_found()
++        arabic = (request.env.user.lang or '').startswith('ar')
++        context = course(arabic, slug, lesson)
++        if context is None:
++            raise request.not_found()
++        response = request.render('jakh_branding.training_course', context)
+         response.headers['Cache-Control'] = 'private, no-store'
+         return response
+ 
+diff --git a/addons/jakh_branding/views/branding_templates.xml b/addons/jakh_branding/views/branding_templates.xml
+--- a/addons/jakh_branding/views/branding_templates.xml
++++ b/addons/jakh_branding/views/branding_templates.xml
+@@ -137,35 +137,124 @@
+   <template id="training_library" name="JAKH ERP Training Library">
+     <t t-call="web.frontend_layout" title="'مكتبة تدريب جاك' if training_ar else 'JAKH ERP Training Library'"
+        no_header="True" no_footer="True">
+-      <main class="jakh-help jakh-training" t-att-lang="'ar' if training_ar else 'en'" t-att-dir="'rtl' if training_ar else 'ltr'">
+-        <a href="/jakh/help" class="jakh-training-back" t-out="'المساعدة ومعلومات المنتج' if training_ar else 'Help &amp; Product Information'"/>
+-        <h1 t-out="'مكتبة التدريب' if training_ar else 'Training Library'"/>
+-        <p t-out="'دروس تطبيقية من جاك بصوت عربي وترجمة عربية وإنجليزية قابلة للاختيار.' if training_ar else 'Hands-on lessons from JAKH ERP with Arabic narration and selectable Arabic and English captions.'"/>
+-        <p t-if="not training_groups" t-out="'ستظهر الدروس هنا عند إتاحتها.' if training_ar else 'Lessons will appear here when they are available.'"/>
+-        <nav t-if="training_groups" class="jakh-training-nav" t-att-aria-label="'أقسام التدريب' if training_ar else 'Training sections'">
+-          <a t-foreach="training_groups" t-as="group" t-att-href="'#' + group['id']" t-out="group['title']"/>
++      <main class="jakh-learning" t-att-lang="'ar' if training_ar else 'en'" t-att-dir="'rtl' if training_ar else 'ltr'">
++        <nav class="jakh-learning-crumbs" t-att-aria-label="'مسار التنقل' if training_ar else 'Breadcrumb'">
++          <a href="/jakh/help" t-out="'المساعدة ومعلومات المنتج' if training_ar else 'Help &amp; Product Information'"/>
++          <t t-if="not home">
++            <span aria-hidden="true">/</span>
++            <a href="/jakh/help/training" t-out="'مكتبة التدريب' if training_ar else 'Training Library'"/>
++          </t>
+         </nav>
+-        <section t-foreach="training_groups" t-as="group" class="jakh-training-section" t-att-id="group['id']"
+-                 t-att-aria-labelledby="group['id'] + '-heading'">
+-          <h2 t-att-id="group['id'] + '-heading'" t-out="group['title']"/>
+-          <div class="jakh-training-grid">
+-            <article t-foreach="group['lessons']" t-as="lesson" class="jakh-training-lesson" t-att-id="lesson['id']">
+-              <video controls="controls" preload="none" playsinline="playsinline" t-att-poster="lesson['media'] + '/poster.jpg'"
+-                     t-att-aria-labelledby="lesson['id'] + '-heading'">
+-                <source t-att-src="lesson['media'] + '/video.mp4'" type="video/mp4"/>
+-                <track kind="captions" srclang="ar" label="العربية" t-att-src="lesson['media'] + '/ar.vtt'"
+-                       t-att-default="'default' if training_ar else None"/>
+-                <track kind="captions" srclang="en" label="English" t-att-src="lesson['media'] + '/en.vtt'"
+-                       t-att-default="None if training_ar else 'default'"/>
+-              </video>
+-              <div class="jakh-training-lesson-copy">
+-                <h3 t-att-id="lesson['id'] + '-heading'" t-out="lesson['title']"/>
+-                <p t-out="lesson['description']"/>
+-                <span class="jakh-training-runtime" dir="ltr" t-out="lesson['duration']"/>
++        <header class="jakh-learning-hero">
++          <h1 t-out="selected['title'] if selected else ('مكتبة التدريب' if training_ar else 'Training Library')"/>
++          <p t-if="selected" t-out="selected['description']"/>
++          <p t-elif="home" t-out="'تعلّم إجراءات جاك من خلال حالات عملية، مع شرح صوتي بالعربية وترجمة بالعربية والإنجليزية.' if training_ar else 'Learn JAKH ERP through real workflow examples, with Arabic narration and Arabic and English captions.'"/>
++          <form class="jakh-learning-search" action="/jakh/help/training" method="get" role="search">
++            <input t-if="selected" type="hidden" name="topic" t-att-value="selected['key']"/>
++            <label for="jakh-learning-search" class="visually-hidden" t-out="'ابحث في الدورات والدروس' if training_ar else 'Search courses and lessons'"/>
++            <input id="jakh-learning-search" type="search" name="q" t-att-value="query" maxlength="100"
++                   t-att-placeholder="'ابحث عن دورة أو درس' if training_ar else 'Search for a course or lesson'"/>
++            <button type="submit" t-out="'بحث' if training_ar else 'Search'"/>
++          </form>
++        </header>
++        <t t-if="home">
++          <section t-if="featured" class="jakh-learning-featured" aria-labelledby="learning-featured-title">
++            <img t-att-src="featured['poster']" alt="" decoding="async" width="640" height="360"/>
++            <div>
++              <p class="jakh-learning-kicker" t-out="'ابدأ هنا' if training_ar else 'Start here'"/>
++              <h2 id="learning-featured-title" t-out="featured['title']"/>
++              <p t-out="'تابع مشروعاً واحداً من إعداد المناقصة حتى التسليم والإقفال.' if training_ar else 'Follow one project from tender preparation through handover and closeout.'"/>
++              <a class="jakh-learning-button" t-att-href="featured['url']" t-out="'افتح الدورة' if training_ar else 'Open course'"/>
++            </div>
++          </section>
++          <section class="jakh-learning-browse" aria-labelledby="learning-paths-title">
++            <h2 id="learning-paths-title" t-out="'مسارات التعلّم' if training_ar else 'Learning paths'"/>
++            <div class="jakh-learning-paths">
++              <a t-foreach="topics" t-as="path" t-att-id="path['id']" class="jakh-learning-path" t-att-href="path['url']">
++                <div class="jakh-learning-path-title">
++                  <h3 t-out="path['title']"/>
++                  <span aria-hidden="true" class="jakh-learning-arrow">→</span>
++                </div>
++                <p t-out="path['description']"/>
++                <span class="jakh-learning-meta">
++                  <span t-out="path['total']"/>
++                  <t t-out="'دورة' if training_ar else ('course' if path['total'] == 1 else 'courses')"/>
++                </span>
++              </a>
++            </div>
++          </section>
++        </t>
++        <section t-else="" class="jakh-learning-browse" aria-labelledby="learning-results-title">
++          <div class="jakh-learning-results-title">
++            <h2 id="learning-results-title" t-out="'نتائج البحث' if query and training_ar else ('Search results' if query else ('الدورات' if training_ar else 'Courses'))"/>
++            <span class="jakh-learning-meta" t-out="total"/>
++          </div>
++          <p t-if="not cards" t-out="'لم نجد دورات تطابق هذا البحث.' if training_ar else 'No courses match your search.'"/>
++          <div class="jakh-learning-courses">
++            <a t-foreach="cards" t-as="card" class="jakh-learning-course-card" t-att-href="card['url']">
++              <img t-att-src="card['poster']" alt="" loading="lazy" decoding="async" width="640" height="360"/>
++              <div>
++                <p t-if="not selected" class="jakh-learning-meta" t-out="card['topic']"/>
++                <h3 t-out="card['title']"/>
++                <p t-if="card.get('match')" class="jakh-learning-match" t-out="card['match']"/>
+               </div>
+-            </article>
++              <span class="jakh-learning-arrow" aria-hidden="true">→</span>
++            </a>
+           </div>
+-        </section>
++          <nav t-if="previous_page or next_page" class="jakh-learning-pagination" t-att-aria-label="'صفحات النتائج' if training_ar else 'Results pages'">
++            <a t-if="previous_page" t-att-href="previous_page" t-out="'الصفحة السابقة' if training_ar else 'Previous page'"/>
++            <a t-if="next_page" t-att-href="next_page" t-out="'الصفحة التالية' if training_ar else 'Next page'"/>
++          </nav>
++        </section>
++      </main>
++    </t>
++  </template>
++  <template id="training_course" name="JAKH ERP Training Course">
++    <t t-call="web.frontend_layout" title="course_title" no_header="True" no_footer="True">
++      <main class="jakh-learning" t-att-lang="'ar' if training_ar else 'en'" t-att-dir="'rtl' if training_ar else 'ltr'">
++        <nav class="jakh-learning-crumbs" t-att-aria-label="'مسار التنقل' if training_ar else 'Breadcrumb'">
++          <a href="/jakh/help/training" t-out="'مكتبة التدريب' if training_ar else 'Training Library'"/>
++          <span aria-hidden="true">/</span>
++          <a t-att-href="topic['url']" t-out="topic['title']"/>
++        </nav>
++        <header class="jakh-learning-course-head">
++          <h1 t-out="course_title"/>
++          <p class="jakh-learning-meta" t-out="'الشرح بالعربية، والترجمة بالعربية والإنجليزية' if training_ar else 'Arabic narration · Arabic and English captions'"/>
++        </header>
++        <div class="jakh-learning-course">
++          <section class="jakh-learning-player" aria-labelledby="learning-lesson-title">
++            <video controls="controls" preload="none" playsinline="playsinline" t-att-poster="lesson['media'] + '/poster.jpg'"
++                   aria-labelledby="learning-lesson-title">
++              <source t-att-src="lesson['media'] + '/video.mp4'" type="video/mp4"/>
++              <track kind="captions" srclang="ar" label="العربية" t-att-src="lesson['media'] + '/ar.vtt'"
++                     t-att-default="'default' if training_ar else None"/>
++              <track kind="captions" srclang="en" label="English" t-att-src="lesson['media'] + '/en.vtt'"
++                     t-att-default="None if training_ar else 'default'"/>
++            </video>
++            <div class="jakh-learning-lesson-info">
++              <h2 id="learning-lesson-title" t-out="lesson['title']"/>
++              <p t-out="lesson['description']"/>
++              <nav t-if="previous_lesson or next_lesson" class="jakh-learning-pagination" t-att-aria-label="'التنقل بين التسجيلات' if training_ar else 'Lesson navigation'">
++                <a t-if="previous_lesson" t-att-href="previous_lesson['url']" t-out="'السابق' if training_ar else 'Previous'"/>
++                <a t-if="next_lesson" t-att-href="next_lesson['url']" t-out="'التالي' if training_ar else 'Next'"/>
++              </nav>
++            </div>
++          </section>
++          <nav class="jakh-learning-playlist" aria-labelledby="learning-course-content">
++            <div class="jakh-learning-playlist-head">
++              <h2 id="learning-course-content" t-out="'محتوى الدورة' if training_ar else 'Course content'"/>
++              <span class="jakh-learning-meta" dir="ltr" t-out="'%s / %s' % (lesson_no, len(lessons))"/>
++            </div>
++            <ol>
++              <li t-foreach="lessons" t-as="item">
++                <a t-att-href="item['url']" t-att-aria-current="'true' if item['id'] == lesson['id'] else None">
++                  <span t-out="item['title']"/>
++                  <span class="jakh-learning-meta" dir="ltr" t-out="item['duration']"/>
++                </a>
++              </li>
++            </ol>
++          </nav>
++        </div>
+       </main>
+     </t>
+   </template>
+diff --git a/addons/jakh_branding/static/src/branding.scss b/addons/jakh_branding/static/src/branding.scss
+--- a/addons/jakh_branding/static/src/branding.scss
++++ b/addons/jakh_branding/static/src/branding.scss
+@@ -167,20 +167,97 @@
+ 
+ .jakh-help { max-width: 880px; margin: auto; padding: 40px 24px; color: #20333b; }
+ .jakh-help h1, .jakh-help h2 { color: #172e39; }
+-.jakh-training { max-width: 1120px; }
+-.jakh-training-back { display: inline-block; margin-block-end: 16px; }
+-.jakh-training-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-block: 24px; }
+-.jakh-training-section { margin-block: 28px; scroll-margin-block-start: 20px; }
+-.jakh-training-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+-@media (min-width: 800px) {
+-    .jakh-training-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+-}
+-.jakh-training-lesson { width: 100%; max-width: 540px; overflow: hidden; border: 1px solid #dbe5e3; border-radius: 10px; background: #fff; }
+-.jakh-training-lesson video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #172e39; }
+-.jakh-training-lesson-copy { padding: 16px; }
+-.jakh-training-lesson-copy h3 { font-size: 1.125rem; margin-block-end: 6px; }
+-.jakh-training-lesson-copy p { margin-block-end: 6px; }
+-.jakh-training-runtime { color: #4d6067; font-size: .875rem; }
++.jakh-learning {
++  --learning-ink: #17343a;
++  --learning-muted: #51696d;
++  --learning-accent: #10675e;
++  --learning-border: #dce8e5;
++  box-sizing: border-box;
++  color: var(--learning-ink);
++  max-width: 1240px;
++  margin-inline: auto;
++  padding: 24px clamp(16px, 4vw, 44px) 64px;
++  a { color: var(--learning-accent); }
++  :is(a, button, input, video):focus-visible { outline: 3px solid #268a7d; outline-offset: 3px; }
++  h1, h2, h3 { color: inherit; line-height: 1.35; }
++  h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); letter-spacing: -.02em; }
++  h2 { font-size: clamp(1.4rem, 2.7vw, 2rem); }
++  h3 { font-size: 1.12rem; margin: 0; }
++  p { margin-block-end: 12px; }
++  &[dir="rtl"] h1 { letter-spacing: normal; }
++  &[dir="rtl"] .jakh-learning-arrow { transform: scaleX(-1); }
++}
++.jakh-learning-crumbs { display: flex; flex-wrap: wrap; gap: 8px 12px; margin-block-end: 18px; font-size: .9rem; }
++.jakh-learning-hero {
++  border-radius: 22px;
++  background: linear-gradient(125deg, #103c3a, #165a51);
++  color: #fff;
++  padding: clamp(24px, 5vw, 54px);
++  p { color: #deefeb; max-width: 61ch; }
++}
++.jakh-learning-search {
++  display: flex; flex-wrap: wrap; gap: 8px; margin-block-start: 22px; max-width: 630px;
++  input { flex: 1 1 200px; min-width: 0; padding: 12px 15px; border: 1px solid transparent; border-radius: 9px; background: #fff; color: #17343a; }
++  button { padding: 12px 21px; border: 1px solid #afe9de; border-radius: 9px; background: #afe9de; color: #103c3a; font-weight: 700; }
++  button:hover { background: #d4f5ed; }
++}
++.jakh-learning-featured {
++  display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1fr); align-items: center;
++  gap: clamp(14px, 3.5vw, 40px); border: 1px solid var(--learning-border); background: #f3f8f7;
++  border-radius: 18px; margin-block: 28px; padding: clamp(14px, 3vw, 24px);
++  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; border: 1px solid var(--learning-border); border-radius: 10px; }
++}
++.jakh-learning-kicker { color: var(--learning-accent); font-weight: 700; }
++.jakh-learning a.jakh-learning-button {
++  display: inline-block; background: #10675e; color: #fff !important; padding: 9px 16px; border-radius: 8px; text-decoration: none;
++  &:hover { background: #0e4e49; }
++}
++.jakh-learning-browse { margin-block-start: 30px; }
++.jakh-learning-paths, .jakh-learning-courses { display: grid; grid-template-columns: repeat(auto-fit, minmax(245px, 1fr)); gap: 14px; }
++.jakh-learning a.jakh-learning-path, .jakh-learning a.jakh-learning-course-card {
++  display: flex; flex-direction: column; position: relative; gap: 8px; background: #fff;
++  color: var(--learning-ink); border: 1px solid var(--learning-border); border-radius: 12px; text-decoration: none;
++  &:hover { border-color: #50978e; background: #f3f8f7; }
++}
++.jakh-learning-path {
++  min-height: 155px; padding: 18px;
++  p { flex: 1; color: var(--learning-muted); margin: 0; }
++}
++.jakh-learning-path-title, .jakh-learning-results-title, .jakh-learning-playlist-head {
++  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
++}
++.jakh-learning-arrow { display: inline-block; color: var(--learning-accent); font-size: 1.25rem; }
++.jakh-learning-meta { color: var(--learning-muted); font-size: .88rem; }
++.jakh-learning-course-card {
++  overflow: hidden; min-width: 0;
++  img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #f3f8f7; border-bottom: 1px solid var(--learning-border); }
++  div { padding: 8px 38px 16px 14px; padding-inline: 14px 38px; }
++  p { margin: 0 0 5px; }
++  .jakh-learning-arrow { position: absolute; inset-inline-end: 14px; inset-block-end: 14px; }
++}
++.jakh-learning-course-head { margin-block: 26px 20px; }
++.jakh-learning-course { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 330px); gap: 20px; align-items: start; }
++.jakh-learning-player, .jakh-learning-playlist { background: #fff; border: 1px solid var(--learning-border); border-radius: 13px; overflow: hidden; }
++.jakh-learning-player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #152f35; }
++.jakh-learning-lesson-info { padding: clamp(14px, 3vw, 24px); }
++.jakh-learning-playlist-head { padding: 14px; background: #f3f8f7; }
++.jakh-learning-playlist-head h2 { font-size: 1.13rem; margin: 0; }
++.jakh-learning-playlist ol { margin: 0; list-style: none; padding: 0; max-height: 595px; overflow-y: auto; }
++.jakh-learning-playlist li + li { border-block-start: 1px solid var(--learning-border); }
++.jakh-learning-playlist a {
++  display: flex; justify-content: space-between; align-items: start; gap: 9px; padding: 11px 14px; color: var(--learning-ink); text-decoration: none; font-size: .94rem;
++  &[aria-current], &:hover { background: #e8f5f1; color: #0e5650; }
++  &[aria-current] { box-shadow: inset 0 -2px #10675e; font-weight: 700; }
++}
++.jakh-learning-pagination { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-block-start: 18px; }
++.jakh-learning-pagination a { border: 1px solid var(--learning-border); border-radius: 7px; padding: 7px 12px; text-decoration: none; }
++@media (max-width: 760px) {
++  .jakh-learning-featured, .jakh-learning-course { grid-template-columns: minmax(0, 1fr); }
++  .jakh-learning-playlist ol { max-height: 390px; }
++}
++@media (max-width: 350px) {
++  .jakh-learning-paths, .jakh-learning-courses { grid-template-columns: minmax(0, 1fr); }
++}
+ .jakh-demo { max-width: 960px; }
+ .jakh-demo-label { margin-block: 28px 8px; color: #146e65; font-size: 12px; font-weight: 700; letter-spacing: .05em; }
+ .jakh-demo-intro { margin-block: 24px; padding: 20px 24px; border-inline-start: 4px solid #146e65; background: #f3f8f7; border-radius: 4px; }

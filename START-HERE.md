@@ -1,5 +1,11 @@
 # JAKH: start here on any laptop or with any AI
 
+## Arabic Training Library live — 30 November 2026
+
+Live ERP is `jakh-demo-20261130-learning-library` (Codex's R47 overlays, not a Git build). Read
+`handover/training-library-live-2026-11-30/README.md` before any ERP release or rollback: it lists the live
+identities, the deployed patches and what is still open, including that the live R47 source is not yet in Git.
+
 ## Demo releases must not fill the server — 28 November 2026
 
 Before preparing or running any demo (ERP) release, read `handover/demo-retention-2026-11-28/README.md`.
