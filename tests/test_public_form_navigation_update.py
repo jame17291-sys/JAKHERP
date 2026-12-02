@@ -27,8 +27,11 @@ class PublicFormUpdate(unittest.TestCase):
         for module, version in {**M.P.guard.VERSIONS, **current}.items():
             manifest_path = f'addons/{module}/__manifest__.py'
             # The historical composite has its own exact Resources and MCP versions.
-            if module == 'jakh_resources':
-                contents = (ROOT / 'tests/fixtures/r45/resources-manifest.py').read_text()
+            # R46/R47 shipped as image overlays without a release controller here, so modules they moved on
+            # keep the exact manifest of the last recorded composite (R45 era) for this historical check.
+            frozen = ROOT / 'tests/fixtures/r45' / f"{module.removeprefix('jakh_')}-manifest.py"
+            if frozen.is_file():
+                contents = frozen.read_text()
             elif module == 'jakh_mcp':
                 contents = source_bytes(manifest_path).decode()
             else:
