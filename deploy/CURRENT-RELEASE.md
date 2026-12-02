@@ -6,14 +6,22 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
-# 2 December 2026 — Prepared, NOT deployed: demo ERP checked fixes
+# 2 December 2026 — Demo ERP checked fixes LIVE (11:34:59 UTC)
 
-Release `jakh-demo-20261202-checked-fixes` (app `jakh-demo-r47-checked-fixes-live`) on top of the live native-PDF release
-below, which stays the rollback. It ships the fixes of `handover/main-live-sync-2026-12-02/README.md` and upgrades six
-modules; the controller requires menus, users and groups, access rules, server and scheduled actions, system
-parameters and record counts to be identical before and after the upgrade. Release files `7741c7e8` on
-`work/erp-checked-fixes-2026-12-02`; owner-run steps and the local rehearsal in
-`handover/erp-checked-fixes-2026-12-02/README.md`. **Live demo unchanged until the owner runs Steps 1–4.**
+**Live:** release `jakh-demo-20261202-checked-fixes`, app `jakh-demo-r47-checked-fixes-live`, on top of the native-PDF
+release below. Rollback: app `jakh-demo-r47-native-pdf-live` (kept, stopped) and the checked pre-upgrade database copy
+in `/var/lib/jakh-checked-fixes-20261202/rollback` (the `rollback` step restores both). It ships the fixes of
+`handover/main-live-sync-2026-12-02/README.md`: Arabic for project correspondence, the mail icon, role-centre and H03
+names, payroll history, Excel decisions. Six modules upgraded: assurance 20.0.2.5.1, core 20.0.2.35.2, migration
+20.0.1.2.2, operations 20.0.6.29.3, portal 20.0.3.3.6, resources 20.0.1.36.4.
+
+Owner run (Cloud Shell → VM, release files `7741c7e8`): Step 1 11:23 UTC (six `OK`, 32/32 parent files, 7.0 GB free);
+Step 2 11:25 UTC off-VM backup `2026-12-02T112421Z` restore-verified (78 users, 2 companies, 166 modules); Step 3
+11:30 UTC rehearsal on the nightly baseline passed, unchanged before/after: 78 users, 429 group links, 202 preset
+groups, 2,625 access rules, 729 menus, 189 server and 68 scheduled actions, 138 parameters, 270 table counts; new
+nightly golden saved. Step 4 11:31–11:35 UTC: rollback copy, live upgrade, the same unchanged check and fix checks on
+the live database, app switched, PDF service healthy. Browser check by the owner: pending.
+Record: `handover/erp-checked-fixes-2026-12-02/README.md`.
 
 # 2 December 2026 — Demo ERP: quotation, pro forma and invoice PDFs LIVE
 

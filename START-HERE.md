@@ -1,15 +1,12 @@
 # JAKH: start here on any laptop or with any AI
 
-## `main` now holds the live ERP source — 2 December 2026
+## Demo ERP checked fixes LIVE — 2 December 2026, 11:34:59 UTC
 
-Start any ERP change from `main`. Commit `cf1ea42e` (on `main`) rebuilds byte for byte into the live demo's JAKH code
-(checked against the running image `jakh-demo-r47-native-pdf-live`). `main` also carries checked fixes for problems
-the repository's own tests found in that live code; they reach the demo only with the next ERP release. Read
+Live ERP is `jakh-demo-20261202-checked-fixes` (app `jakh-demo-r47-checked-fixes-live`; rollback app
+`jakh-demo-r47-native-pdf-live` and the pre-upgrade database copy kept). Its JAKH code is `main`'s build of `83954829`
+(every non-test file; the image overlay writes exactly those bytes). Start any ERP change from `main`. Record and
+owner run: `handover/erp-checked-fixes-2026-12-02/README.md`; how `main` caught up with live:
 `handover/main-live-sync-2026-12-02/README.md`.
-
-**Next ERP release prepared, not deployed (2 December 2026):** `jakh-demo-20261202-checked-fixes` brings those
-fixes to the demo (module upgrade, checked rollback copy). Owner-run steps and local rehearsal:
-`handover/erp-checked-fixes-2026-12-02/README.md`.
 
 ## Arabic Training Library live — 30 November 2026
 

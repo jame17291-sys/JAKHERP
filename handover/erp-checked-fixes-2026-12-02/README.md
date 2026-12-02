@@ -1,7 +1,8 @@
 # Demo ERP release: the checked fixes — prepared 2 December 2026
 
-**Status:** prepared and rehearsed locally on branch `work/erp-checked-fixes-2026-12-02`, release files pinned to
-`7741c7e8683df95ea5ed69f3d4d3e82eb36a25b5`. **Not deployed.** demo.jakh.net is unchanged until the owner runs the steps below.
+**Status: LIVE since 2 December 2026, 11:34:59 UTC** (owner run, Steps 1–4 below, release files
+`7741c7e8683df95ea5ed69f3d4d3e82eb36a25b5`). Rollback app `jakh-demo-r47-native-pdf-live` and the pre-upgrade database
+copy are kept. Browser check by the owner: pending.
 
 Release `jakh-demo-20261202-checked-fixes`, app `jakh-demo-r47-checked-fixes-live`, on top of the live native-PDF
 release (`jakh-demo-20261201-native-pdf`, app `jakh-demo-r47-native-pdf-live`, image `sha256:fadc7ded…bde2b9`), which
@@ -63,6 +64,18 @@ Not checked: the VM itself, the live demo data, and the browser. The VM-only hel
 (isolated copy, running the engine in a container, golden copy and cloud read-back, app switch, gateway) could not
 run here; this release calls them exactly as the learning-library and native-PDF releases did. Those are the owner
 steps below and the checks after.
+
+## Owner run (2 December 2026)
+
+| Step | UTC | Result |
+| --- | --- | --- |
+| 1 inspect | 11:23 | six `: OK`; `parent_files_checked` 32; the six live versions; PDF service healthy; 7.0 GB free (minimum 5 GB) |
+| 2 backup | 11:25 | off-VM backup `2026-12-02T112421Z` restored: 78 users, 2 companies, 166 modules, 2,097 attachments, 1,782 filestore entries |
+| 3 prepare | 11:26–11:30 | rehearsal on the nightly baseline: six new versions, fix checks passed (325 portal Arabic strings, payroll chatter, 12 Excel decisions); unchanged: 78 users, 429 group links, 202 preset groups, 1 extra group, 195 group inheritances, 2,625 access rules, 729 menus, 189 server actions, 68 scheduled actions, 138 parameters, 270 table counts; new nightly golden saved |
+| 4 promote | 11:31–11:35 | rollback copy taken; live upgrade; unchanged and fix checks passed on the live database; `JAKH_CHECKED_FIXES_LIVE`, app `jakh-demo-r47-checked-fixes-live`, PDF service `{"ok": true, "browser": true}` |
+
+The public check from Claude's sandbox could not reach demo.jakh.net (its network proxy refuses the host); the
+gateway switch itself was confirmed on the VM by the controller (served app identity) before it reported live.
 
 ## Release (owner-run, Google Cloud Shell → VM)
 
