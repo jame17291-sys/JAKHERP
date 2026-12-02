@@ -164,13 +164,17 @@ page = Report.with_context(force_report_rendering=True)._render_qweb_html('sale.
 source = page.encode() if isinstance(page, str) else page
 root = lxml_html.document_fromstring(source)
 css = P._offline_stylesheet('\\n'.join(Report._jakh_bundle_css(name, False, prefix) for name, prefix in Report._jakh_report_bundles(root)))
-assert '.o_main_table' in css and 'url(http' not in css and '@font-face' not in css
+# Odoo 20.0 (pinned nightly) styles the line table through generic table rules; it has no
+# .o_main_table rule, so check the sanitised stylesheet itself (owner run, 2 December 2026).
+assert len(css) > 50000, ('report stylesheet too small', len(css))
+assert 'url(http' not in css and '@font-face' not in css, 'stylesheet still loads resources'
 report = env.ref('sale.action_report_saleorder')
 paper = P._paper_spec(report.get_paperformat())
 documents, ids = P._offline_documents(source, paper, native={'stylesheet': lambda rtl: css, 'rtl_languages': {'ar_001'}})
-assert ids == order.ids and len(documents) == 1 and b'.o_main_table' in documents[0]
+assert ids == order.ids and len(documents) == 1, ('document split', ids, order.ids, len(documents))
+assert b'o_main_table' in documents[0] and len(documents[0]) > len(css), 'quotation lines missing from the document'
 preview = str(Report._render_qweb_html('sale.action_report_saleorder', order.ids)[0])
-assert P.PHONE_PREVIEW_CSS in preview
+assert P.PHONE_PREVIEW_CSS in preview, 'phone preview style missing'
 env.cr.rollback()
 print('JAKH_NATIVE_PDF_FEATURE '+json.dumps({'quotation': order.name, 'document_bytes': len(documents[0]), 'css_bytes': len(css)}))
 """
