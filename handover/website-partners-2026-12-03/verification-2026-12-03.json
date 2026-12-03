@@ -1,8 +1,8 @@
 {
   "date": "2026-12-03",
-  "status": "cloud_shell_build_verified_waiting_for_owner_ssh_passphrase",
+  "status": "live_referral_and_ai_verified",
   "website_tests": {
-    "passed": 101,
+    "passed": 102,
     "failed": 0
   },
   "ops_tests": {
@@ -32,13 +32,27 @@
   "ai": {
     "provider": "Cloudflare Workers Free only",
     "context": "public built website and approved FAQ only; private ERP handbook excluded",
-    "real_answers_verified": false,
-    "activation_pending": "Approval to create a Workers AI-only token; store privately via activation helper after R23. No token created.",
-    "workers_plan_verified": "Cloudflare dashboard shows Free $0 as Current plan"
+    "real_answers_verified": true,
+    "workers_plan_verified": "Cloudflare dashboard shows Free $0 as Current plan",
+    "live_issue": "R23 generated an incorrect commission amount for a discounted subscription. AI was rolled back while maintaining the bilingual FAQ, partner pages, and referral intake.",
+    "fix_release_commit": "e99965aa7c9401deddf90c69d1b439d9c03825e0",
+    "english_and_arabic": true,
+    "daily_limit": 30,
+    "replacement_token_activated": true,
+    "initial_token_rotated": true,
+    "commercial_prompt_retest": "Approved commission terms and links. No generated amount.",
+    "observed_limitation": "Generated demo reply was routed to published pricing by the conservative commercial filter.",
+    "activation_time_uae": "2026-12-03 23:39:55",
+    "live_image": "sha256:4061da79655fa56150d9053ca4bb9e6c697ec32c2e3a25c2067a297fa23d498c"
   },
   "live_referral": {
-    "tested": false,
-    "reason": "partner pages and OPS update not yet released"
+    "tested": true,
+    "test_name": "JAKH QA R23-1203",
+    "ops_enquiry_id": 8,
+    "website_confirmation": true,
+    "ops_kind": "Partner referral",
+    "new_inbox_received": true,
+    "local_time": "23:16 UAE"
   },
   "release_commit": "8e1d6203062ade7edbddc12f6bfe23908240be21",
   "cloud_shell": {
@@ -46,7 +60,6 @@
     "files": 262,
     "runtime_files": 161,
     "shipment_sha256": "0c48edb350b47f99534167b7c4c34cfad39a6d6bc8940cc9ae6e2818f6752384",
-    "state": "SSH passphrase prompt before shipment/VM changes",
-    "do_not_rerun": "Existing command is paused; enter passphrase privately, then observe its result."
+    "state": "R23 cutover passed on all 76 pages. OPS update, backup, and restore test passed."
   }
 }

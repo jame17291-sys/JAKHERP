@@ -1,6 +1,6 @@
 # Referral partner programme, website assistant: website R23, OPS update and the new inbox (3 December 2026)
 
-Prepared, **not live**. Branch `work/website-partners-2026-12-03`.
+Live and verified on 3 December 2026. Branch `work/website-partners-2026-12-03`.
 
 ## What the owner asked
 
@@ -75,7 +75,7 @@ for checks of the completed FAQ-first revision and the outstanding live checks. 
 without Cloudflare activation and actual English/Arabic answers. Do not claim notification delivery without
 matching the marked referral in OPS and the receiving inbox.
 
-## To put it live (Google Cloud Shell, about 20 minutes)
+## Historical R23 deployment command (already completed)
 
 One command runs three steps in order. Each step stops the run if it fails:
 1. The inbox (website restarts on the same image).
@@ -118,15 +118,15 @@ Public references: [pricing](https://developers.cloudflare.com/workers-ai/platfo
 3. In OPS → Settings, the public reply-to address is separate. Change it there if customer replies should go to the
    new mailbox too.
 
-## Continuation checkpoint — 3 December 2026
+## Live verification — 3 December 2026
 
-Release source `8e1d6203062ade7edbddc12f6bfe23908240be21` is pushed. Cloud Shell rebuilt it with the pinned
-Node image and confirmed the manifest (262 files, 161 mail-runtime files). Its existing command is paused at
-the SSH key passphrase prompt, before shipment or VM changes. **Do not start another release command.**
-The owner must enter the passphrase privately in the existing Cloud Shell terminal, then the same command
-continues inbox → guarded OPS update → website R23. Read every result before retrying anything.
+Website R23 and the OPS update passed, including the OPS restore test. Synthetic referral **JAKH QA R23-1203**
+registered on the public site and appeared as OPS enquiry **#8**. The matching notification arrived in the
+new Gmail Inbox at 23:16 UAE time. The record uses fictional contact details.
 
-Cloudflare sign-in succeeded with the existing account. Workers plans explicitly shows Free ($0) as Current plan.
-The Workers AI REST API setup page is open; no token has been created. Creating the narrowly scoped Workers AI
-credential needs action-time confirmation. Keep the fixed free model; the dashboard's example currently uses a
-paid-only model and must not be copied. No real AI answer or live referral delivery has been claimed.
+The first live AI test gave an incorrect amount on a discounted commission example. AI was paused while the
+FAQ and referral flow remained available. Website R24 from `e99965aa7c9401deddf90c69d1b439d9c03825e0`
+passed all 76 page checks and routes commercial questions to approved terms and links. The initial token was
+rotated after a terminal input error. The replacement Workers AI-only token was activated on the Free plan,
+with the site cap of 30 AI answers a day. Live testing confirmed an approved commission response and actual
+generated answers in English and Arabic. The conservative commercial filter routed one demo query to pricing.
