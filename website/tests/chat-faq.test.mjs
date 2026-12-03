@@ -109,3 +109,20 @@ test('P6 file and format searches put the schedule answer ahead of broader integ
     'ماذا أراجع قبل استيراد حدث من تكامل P6؟',
   ]) assert.equal(searchFaq(query)[0]?.item.id, 'integration', query);
 });
+
+test('specific procurement and certificate workflows outrank general answers in English and Arabic', () => {
+  for (const [id, queries] of [
+    ['partial-receipt', ['What should I check before validating a partial goods receipt from a purchase order?',
+      'كيف أراجع استلام البضاعة قبل اعتمادها على أمر الشراء؟', 'استلام المواد في المستودع على أمر الشراء']],
+    ['requisition', ['What should I check before submitting a purchase requisition for project materials?',
+      'ماذا أراجع قبل اعتماد طلب شراء لمواد المشروع؟', 'أين أسجل طلب المواد قبل الموافقة عليه؟']],
+    ['payment-certificate', ['What should I check before submitting an interim payment certificate for project work?',
+      'What should I review before preparing an IPC for a contractor project?', 'ماذا أراجع قبل اعتماد مستخلص دفع مرحلي؟',
+      'كيف أجهز مستخلصًا مرحليًا قبل الموافقة؟']],
+    ['subcontract-service', ['How do I prepare a subcontractor payment certificate?', 'كيف أعد مستخلص دفع لمقاول الباطن؟']],
+    ['procurement', ['How do procurement and stores work?', 'كيف تعمل المشتريات والمخازن؟']],
+    ['certificates', ['How do certificates, variations and retention work?', 'كيف تعمل المستخلصات والتغييرات والمحتجزات؟']],
+  ]) {
+    for (const query of queries) assert.equal(searchFaq(query)[0]?.item.id, id, query);
+  }
+});

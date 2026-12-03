@@ -50,11 +50,13 @@ export const WORKFLOW_TOPICS = [
     row('requisition', ['How do I raise a purchase requisition?', 'كيف أرفع طلب شراء؟'], [
       'Choose the open project, released WBS, required date and scope. Enter the product, unit and quantity on each line. Select the correct acquisition type for a purchase, hire or subcontract.',
       'اختر المشروع المفتوح وبند العمل المفرج عنه والتاريخ المطلوب ونطاق العمل. أدخل الصنف والوحدة والكمية في كل سطر، واختر نوع الطلب المناسب للشراء أو الاستئجار أو مقاولة الباطن.',
-    ], 'purchase procurement requisition request order supplier po material طلب شراء مشتريات توريد مورد أمر شراء', 'solutions/procurement-site-operations', 'procurement'),
+    ], 'purchase procurement requisition request order supplier po material طلب شراء مشتريات توريد مورد أمر شراء', 'solutions/procurement-site-operations', 'procurement',
+      ['purchase requisition', 'material requisition', 'purchase request', 'request for materials', 'طلب شراء', 'طلب الشراء', 'طلب مواد', 'طلب المواد', 'طلب توريد مواد']),
     row('partial-receipt', ['How do I record a partial delivery or stock receipt?', 'كيف أسجل استلاماً جزئياً في المخزن؟'], [
       'Open the incoming transfer and verify items, units, quantities, lot or serial numbers and destination. Record discrepancies and validate only what arrived. Review the backorder for the balance.',
       'افتح التحويل الوارد وتحقق من الأصناف والوحدات والكميات وأرقام الدفعات أو الأرقام التسلسلية والوجهة. سجّل الفروقات واعتمد ما وصل فعلاً، ثم راجع الطلب المتبقي للكميات غير المستلمة.',
-    ], 'inventory stock stores warehouse receiving goods receipt partial delivery backorder lot serial grn مخزن مخازن استلام جزئي توريد مخزون شحنة دفعة', 'solutions/procurement-site-operations', 'stores'),
+    ], 'inventory stock stores warehouse receiving goods receipt partial delivery backorder lot serial grn مخزن مخازن استلام جزئي توريد مخزون شحنة دفعة', 'solutions/procurement-site-operations', 'stores',
+      ['stock receipt', 'goods receipt', 'partial receipt', 'partial delivery', 'supplier delivery', 'استلام البضاعة', 'استلام المواد', 'استلام المخزون', 'استلام مخزون', 'استلام جزئي']),
     row('landed-cost', ['How do I allocate freight as landed cost?', 'كيف أوزّع الشحن ضمن تكلفة الوصول؟'], [
       'Select eligible bill charge lines and received purchase orders in the same company. Choose an available allocation basis, calculate the split, then check each receiving line and reconcile the totals before posting.',
       'اختر بنود الرسوم المؤهلة من الفاتورة وأوامر الشراء المستلمة في الشركة نفسها. اختر أساس التوزيع المتاح، واحسب التوزيع، ثم راجع بنود الاستلام وطابق الإجماليات قبل الترحيل.',
@@ -72,7 +74,8 @@ export const WORKFLOW_TOPICS = [
     row('payment-certificate', ['How do I prepare a client payment certificate?', 'كيف أعدّ مستخلص دفع للعميل؟'], [
       'Check the contract, BOQ, currency, retention and advance recovery settings. Use the certificate’s prepare-lines action, then enter cumulative measurement on eligible original and approved variation lines.',
       'راجع العقد وجدول الكميات والعملة وإعدادات المحتجزات واسترداد الدفعة المقدمة. استخدم إجراء تجهيز بنود المستخلص، ثم أدخل القياس التراكمي للبنود الأصلية وبنود التغييرات المعتمدة المؤهلة.',
-    ], 'ipc payment certificate cumulative measurement progress billing retainage retention مستخلص مستخلصات دفع قياس تراكمي محتجزات', 'solutions/commercial-certificates-variations', 'contract'),
+    ], 'ipc payment certificate cumulative measurement progress billing retainage retention مستخلص مستخلصات دفع قياس تراكمي محتجزات', 'solutions/commercial-certificates-variations', 'contract',
+      ['payment certificate', 'client certificate', 'IPC', 'cumulative measurement', 'مستخلص دفع', 'مستخلص العميل', 'المستخلص المرحلي', 'مستخلص مرحلي', 'مستخلصا مرحليا', 'القياس التراكمي']),
     row('variation', ['How do I register a variation or change order?', 'كيف أسجل أمر تغيير؟'], [
       'Record the source instruction, drawing or RFI, its date and reference, and the initial scope, cost and time impact. Prepare the variation against the right contract, project, work package and party, then submit it for approval.',
       'سجّل مصدر التغيير كالتوجيه أو الرسم أو طلب المعلومات، وتاريخه ومرجعه وأثره الأولي على النطاق والتكلفة والمدة. جهّز أمر التغيير للعقد والمشروع وحزمة العمل والطرف الصحيح، ثم أرسله للاعتماد.',
@@ -85,10 +88,11 @@ export const WORKFLOW_TOPICS = [
       'Create a new draft revision on the project document and attach the updated file. Complete its review and approval. Keep previously submitted or approved files and link the superseded revision.',
       'أنشئ مسودة مراجعة جديدة على مستند المشروع وأرفق الملف المحدّث، ثم أكمل المراجعة والاعتماد. احتفظ بالملفات المرسلة أو المعتمدة سابقاً واربط النسخة التي حلت محلها المراجعة الجديدة.',
     ], 'document control drawing revision transmittal submittal quality hse رسم مراجعة إصدار مستند وثائق جودة سلامة', 'quality-documents', 'quality'),
-    row('subcontract-service', ['How do I record completed subcontract work?', 'كيف أسجل أعمال مقاول الباطن المنجزة؟'], [
-      'Link the subcontract order to the project, work package and scope, and review its advance and retention terms. Record a service entry on the correct order line with the date, quantity and completion evidence.',
-      'اربط أمر مقاولة الباطن بالمشروع وحزمة العمل والنطاق، وراجع شروط الدفعة المقدمة والمحتجزات. سجّل الأعمال المنجزة على السطر الصحيح بالأمر وأضف التاريخ والكمية وإثبات الإنجاز.',
-    ], 'subcontract service entry completed valuation certificate quantity مقاول الباطن حصر أعمال منجزة مستخلص', 'solutions/commercial-certificates-variations', 'subcontracts'),
+    row('subcontract-service', ['How do I record subcontract work and prepare its certificate?', 'كيف أسجل أعمال مقاول الباطن وأجهّز مستخلصه؟'], [
+      'Link the subcontract order to the project, work package and scope, and review its advance and retention terms. Record a service entry on the correct order line with the date, quantity and completion evidence. Prepare the certificate from eligible accepted work, check cumulative values and deductions, then submit it for approval.',
+      'اربط أمر مقاولة الباطن بالمشروع وحزمة العمل والنطاق، وراجع شروط الدفعة المقدمة والمحتجزات. سجّل الأعمال المنجزة على السطر الصحيح بالأمر وأضف التاريخ والكمية وإثبات الإنجاز. جهّز المستخلص من الأعمال المقبولة المؤهلة، وراجع القيم التراكمية والاستقطاعات ثم أرسله للاعتماد.',
+    ], 'subcontract service entry completed valuation certificate quantity مقاول الباطن حصر أعمال منجزة مستخلص', 'solutions/commercial-certificates-variations', 'subcontracts',
+      ['subcontract payment certificate', 'subcontractor payment certificate', 'subcontract certificate', 'مستخلص مقاول الباطن', 'مستخلص دفع لمقاول الباطن']),
   ] },
   { id: 'workflow-plant', title: ['Plant, fleet & tools', 'المعدات والأسطول والأدوات'], questions: [
     row('maintenance', ['How do I schedule preventive maintenance?', 'كيف أجدول الصيانة الوقائية؟'], [

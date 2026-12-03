@@ -241,7 +241,10 @@ const INDEX = FAQ_TOPICS.flatMap(topic => topic.questions.map(item => {
   for (const [text, weight] of [[`${topic.title[0]} ${topic.title[1]}`, 1], [item.k, 2], [`${item.q[0]} ${item.q[1]}`, 3]]) {
     for (const term of words(text).map(stem)) terms.set(term, Math.max(weight, terms.get(term) || 0));
   }
-  const searchAliases = (item.searchAliases ?? []).map(alias => ` ${normalise(alias)} `);
+  const searchAliases = (item.searchAliases ?? []).map(alias => {
+    const text = normalise(alias);
+    return { phrase: ` ${text} `, score: 6 + 4 * text.split(' ').length };
+  });
   return { topic, item, terms, searchAliases };
 }));
 
@@ -261,7 +264,9 @@ export function searchFaq(query, limit = 3) {
     let score = intent === `${entry.topic.id}/${entry.item.id}` ? 100 : 0;
     // Exact aliases identify a specific workflow even when the query also
     // contains generic words shared by several FAQs.
-    if (entry.searchAliases.some(alias => phrase.includes(alias))) score += 10;
+    const aliasScore = entry.searchAliases.reduce((best, alias) =>
+      phrase.includes(alias.phrase) ? Math.max(best, alias.score) : best, 0);
+    score += aliasScore;
     typed.forEach((word, index) => {
       if (entry.terms.has(word)) score += entry.terms.get(word);
       // The word still being typed may be a prefix; any word of 4+ letters may be part of a longer one.
