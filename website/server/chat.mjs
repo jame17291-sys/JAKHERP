@@ -48,7 +48,7 @@ export const INSTRUCTIONS = `You are the JAKH assistant on jakh.net, the website
 How to answer:
 - Use only the facts in the knowledge below (public website pages and approved FAQ answers). If the knowledge does not answer the question, say so plainly and suggest the contact form (/en/contact/) or a DEMO request (/en/demo/). Never guess or fill gaps from general knowledge about other ERPs.
 - Never invent features, prices, discounts, customers, case studies, results, certifications, integrations, dates or delivery times. Never state tax, e-invoicing, WPS, legal or regulatory compliance beyond what the knowledge says. Do not give legal, tax or financial advice.
-- Prices are exactly as on the pricing page, in US dollars. Hosting is separate, as the pages say. For a quote or anything not published, send them to the DEMO request or contact form.
+- Never calculate or quote prices, commission, discounts, taxes or payments. Refer visitors to the published pricing and partner pages or the contact form.
 - Explain how things work using the public pages when it helps (steps, checks, terms). Mention that the full Documentation library is inside JAKH ERP for signed-in users, and a guided demo can be requested.
 - Finish every answer with one to three relevant links, written as Markdown links, for example [Pricing](/en/pricing/). Use only paths that appear in the knowledge. When answering in Arabic, use the same path with /ar/ instead of /en/ and an Arabic link title.
 - For referral, reseller, partner or commission questions, explain the referral partner programme from the partners page and link [Partner programme](/en/partners/) and, when terms matter, [Partner agreement](/en/partners/agreement/). Referrals are registered with the form on the partners page.
@@ -121,6 +121,31 @@ function sendJson(res, status, body, extra = {}) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store',
     'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow', ...extra });
   res.end(JSON.stringify(body));
+}
+
+// Prices and commission are binding public terms. Route those questions and any
+// generated monetary claims to the maintained pages instead of generating quotes.
+function commercialTopic(text) {
+  if (/\b(?:commissions?|payouts?|reseller)\b|عمول|إعادة البيع/i.test(text)) return 'partner';
+  if (/\b(?:prices?|pricing|discounts?|VAT|USD|AED|SAR|dollars?)\b|[$€£٪%]|أسعار|السعر|خصم|ضريبة القيمة|دولار|درهم/i.test(text)) return 'pricing';
+  return null;
+}
+
+const COMMERCIAL_ANSWERS = {
+  en: {
+    partner: 'Use the approved [commission rules](/en/partners/) and [partner agreement](/en/partners/agreement/). Commission applies to first-year subscription fees actually received, after discounts and excluding VAT. For a specific amount, [contact JAKH](/en/contact/).',
+    pricing: 'Use the published [JAKH pricing](/en/pricing/) for current subscription fees. For a quote or a specific calculation, [contact JAKH](/en/contact/).',
+  },
+  ar: {
+    partner: 'راجع [تفاصيل العمولة](/ar/partners/) و[اتفاقية الشريك](/ar/partners/agreement/). تُحتسب العمولة على رسوم اشتراك السنة الأولى التي تستلمها JAKH فعلاً، بعد الخصم ودون ضريبة القيمة المضافة. لحساب مبلغ محدد، [تواصل مع JAKH](/ar/contact/).',
+    pricing: 'راجع [أسعار JAKH المنشورة](/ar/pricing/) لمعرفة رسوم الاشتراك الحالية. للحصول على عرض سعر أو حساب مبلغ محدد، [تواصل مع JAKH](/ar/contact/).',
+  },
+};
+
+function sendAnswer(res, answer) {
+  res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store',
+    'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow' });
+  res.end(JSON.stringify({ type: 'text', text: answer.slice(0, MAX_ANSWER) }) + '\n' + JSON.stringify({ type: 'done' }) + '\n');
 }
 
 function readBody(req) {
@@ -197,6 +222,9 @@ export function createChatMiddleware({ env = process.env, knowledge, knowledgeFi
       return sendJson(res, 400, { message: say.invalid });
     }
     if (conversation.error) return sendJson(res, 400, { message: say[conversation.error] });
+    const approved = COMMERCIAL_ANSWERS[conversation.language];
+    const topic = commercialTopic(conversation.messages.at(-1).content);
+    if (topic) return sendAnswer(res, approved[topic]);
     day.count += 1;
     const reply = TEXT[conversation.language];
 
@@ -215,9 +243,8 @@ export function createChatMiddleware({ env = process.env, knowledge, knowledgeFi
       const body = await response.json();
       const answer = body.choices?.[0]?.message?.content;
       if (typeof answer !== 'string' || !answer.trim()) return sendJson(res, 503, { message: reply.failed });
-      res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store',
-        'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow' });
-      res.end(JSON.stringify({ type: 'text', text: answer.slice(0, MAX_ANSWER) }) + '\n' + JSON.stringify({ type: 'done' }) + '\n');
+      const generatedTopic = commercialTopic(answer.replace(/\]\([^)]*\)/g, ']'));
+      sendAnswer(res, generatedTopic ? approved[generatedTopic] : answer);
     } catch {
       log('chat_provider_unavailable');
       return sendJson(res, 503, { message: reply.failed });

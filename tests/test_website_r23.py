@@ -54,9 +54,10 @@ class WebsiteR23(unittest.TestCase):
         routes = DIST / 'site-routes.json'
         if not routes.exists():
             self.skipTest('Build the reviewed website first')
-        engine = R23.configure()
+        r24_record = json.loads((ROOT / 'deploy/release/website-r24.json').read_text())
+        engine = R23.configure(24)
         manifest = engine.make_manifest(ROOT)
-        self.assertEqual(manifest, json.loads((ROOT / engine.MANIFEST).read_text()))
+        self.assertEqual(manifest, r24_record)
         engine.verify_build(ROOT, manifest)
         registry = json.loads(routes.read_text())
         pages = {page['path']: page['file'] for page in registry['pages']}
@@ -93,7 +94,7 @@ class WebsiteR23(unittest.TestCase):
         engine = R23.configure()
         if not (DIST / 'site-routes.json').exists():
             self.skipTest('Build the reviewed website first')
-        manifest = json.loads((ROOT / engine.MANIFEST).read_text())
+        manifest = engine.make_manifest(ROOT)
         for key, change in (('server_files', {'chat.mjs': '0' * 64}), ('runtime_files', {'sha256': '0' * 64})):
             altered = json.loads(json.dumps(manifest))
             altered[key].update(change)

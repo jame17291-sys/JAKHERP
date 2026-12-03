@@ -87,23 +87,23 @@ def runtime_files(checkout):
             'mail': any(line.startswith('nodemailer/package.json ') for line in lines)}
 
 
-def load_r22():
+def load_r22(parent_image=PARENT_IMAGE):
     spec = importlib.util.spec_from_file_location('jakh_website_r22_parent', Path(__file__).with_name('website_release_r22.py'))
     r22 = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(r22)
     # R22's own parent check reads this module value when it runs: R23's parent is the live R22 image. R23 checks
     # it first with its own message, so R22's wording is never shown.
-    r22.PARENT_IMAGE = PARENT_IMAGE
+    r22.PARENT_IMAGE = parent_image
     return r22
 
 
-def configure():
-    engine = load_r22().configure()
-    engine.RELEASE = 'jakh-website-20261203-r23'
-    engine.RELEASE_FOLDER = 'website-20261203-r23'
-    engine.WEBSITE_TAG = 'jakh-website:20261203-r23'
-    engine.PARENT_TAG = 'jakh-website:observed-parent-r23'
-    engine.MANIFEST = 'deploy/release/website-r23.json'
+def configure(release_number=23, parent_image=PARENT_IMAGE):
+    engine = load_r22(parent_image).configure()
+    engine.RELEASE = f'jakh-website-20261203-r{release_number}'
+    engine.RELEASE_FOLDER = f'website-20261203-r{release_number}'
+    engine.WEBSITE_TAG = f'jakh-website:20261203-r{release_number}'
+    engine.PARENT_TAG = f'jakh-website:observed-parent-r{release_number}'
+    engine.MANIFEST = f'deploy/release/website-r{release_number}.json'
     engine.RELEASE_ROOT = engine.RELEASES / engine.RELEASE_FOLDER
     engine.SOURCE = engine.RELEASE_ROOT / 'source'
     engine.REHEARSAL = engine.RELEASE + '-rehearsal'
@@ -226,8 +226,8 @@ def configure():
         return result
 
     def facts(args):
-        engine.require(engine.inspect(engine.WEBSITE)['Image'] == PARENT_IMAGE,
-                       'R23 requires the accepted R22 website image; inspect any newer release before proceeding. '
+        engine.require(engine.inspect(engine.WEBSITE)['Image'] == parent_image,
+                       f'R{release_number} requires the accepted R{release_number - 1} website image; inspect any newer release before proceeding. '
                        'Nothing was changed; return this line.')
         return r22_facts(args)
 

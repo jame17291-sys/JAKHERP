@@ -19,7 +19,6 @@ FOLDER = 'website-chat-20261203'
 CHAT_FILE = 'chat.env'
 KEY = re.compile(r'[A-Za-z0-9_-]{20,200}')
 SETTINGS = ('CLOUDFLARE_AI_TOKEN', 'CLOUDFLARE_ACCOUNT_ID', 'CLOUDFLARE_WORKERS_FREE', 'CHAT_AI_ENABLED', 'CHAT_DAILY_LIMIT')
-R23_IMAGE_FOLDER = 'website-20261203-r23'
 
 
 def inbox_module():
@@ -29,11 +28,12 @@ def inbox_module():
     return module
 
 
-def engine():
+def engine(release=23):
     e = inbox_module().engine()
     e.RELEASE = 'jakh-website-chat-20261203'
-    e.RELEASE_FOLDER = FOLDER
-    e.RELEASE_ROOT = e.RELEASES / FOLDER
+    e.RELEASE_FOLDER = FOLDER if release == 23 else f'{FOLDER}-r{release}'
+    e.RELEASE_ROOT = e.RELEASES / e.RELEASE_FOLDER
+    e.CHAT_WEBSITE_RELEASE = release
     return e
 
 
@@ -63,10 +63,11 @@ def stage_set(e, key, daily_limit=30, account_id='', free_plan=False):
         if (folder / 'cutover-intent.receipt.json').exists() and not (folder / 'cutover.receipt.json').exists() \
                 and not (folder / 'rollback.receipt.json').exists():
             raise e.Stop('A website release (%s) is between its cut-over steps; finish it first' % folder.name)
-    r23 = e.RELEASES / R23_IMAGE_FOLDER / 'cutover.receipt.json'
-    require(r23.exists(), 'Website R23 (which has the assistant) is not live yet; run it first. Nothing was changed')
+    release = e.CHAT_WEBSITE_RELEASE
+    website_receipt = e.RELEASES / f'website-20261203-r{release}' / 'cutover.receipt.json'
+    require(website_receipt.exists(), f'Website R{release} (which has the assistant) is not live yet; run it first. Nothing was changed')
     website = e.inspect(e.WEBSITE)
-    require(website['Image'] == json.loads(r23.read_text())['image'], 'The website is not running the R23 image; nothing was changed')
+    require(website['Image'] == json.loads(website_receipt.read_text())['image'], f'The website is not running the R{release} image; nothing was changed')
     labels = e.compose_labels(e.WEBSITE)
     project = labels['com.docker.compose.project']
     old_dir = Path(labels['com.docker.compose.project.working_dir'])
@@ -130,10 +131,11 @@ def main():
     parser.add_argument('--daily-limit', type=int, default=30, help="set: most AI answers per day (default 30)")
     parser.add_argument('--account-id', default='')
     parser.add_argument('--workers-free-confirmed', action='store_true')
+    parser.add_argument('--website-release', type=int, choices=(23, 24), default=23)
     args = parser.parse_args()
     if os.geteuid() != 0 or not os.environ.get('SUDO_USER'):
         sys.exit('Run with sudo from the operator account')
-    e = engine()
+    e = engine(args.website_release)
     try:
         if args.stage == 'set':
             stage_set(e, sys.stdin.readline().strip(), args.daily_limit, args.account_id, args.workers_free_confirmed)
