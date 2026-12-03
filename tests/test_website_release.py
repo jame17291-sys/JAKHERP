@@ -226,8 +226,9 @@ class WebsiteRelease(unittest.TestCase):
         self.assertEqual(manifest['release'], 'jakh-website-20261203-r23')
         self.assertEqual(sorted(manifest['pages']), sorted(route['path'] for route in routes))
         # R14/R15 check some pages twice through a query-string variant of the same document.
+        # R23 also checks the assistant's status answer, which is an endpoint, not a page.
         for path in manifest['expect_text']:
-            self.assertIn(path.split('?')[0], manifest['pages'])
+            self.assertIn(path.split('?')[0], manifest['pages'] + ['/api/chat'])
 
 
 if __name__ == '__main__':

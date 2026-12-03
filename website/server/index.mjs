@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { dirname, extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createEnquiryMiddleware } from './enquiries.mjs';
+import { createChatMiddleware } from './chat.mjs';
 
 const MIME = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
@@ -115,13 +116,15 @@ async function representation(target, realRoot, header) {
 }
 
 /** Keep the standalone listener private; put a reviewed TLS reverse proxy in front. */
-export function createLandingServer({ env = process.env, transport, intake, distDir = resolve(dirname(fileURLToPath(import.meta.url)), '../dist/client') } = {}) {
+export function createLandingServer({ env = process.env, transport, intake, chatClient, chatKnowledge, distDir = resolve(dirname(fileURLToPath(import.meta.url)), '../dist/client') } = {}) {
   const root = resolve(distDir);
   const routes = routeRegistry(root);
   // The bilingual "Page not found" answer (public/404.html); plain text if a build has none.
   let notFound = null;
   try { notFound = readFileSync(resolve(root, '404.html')); } catch { /* plain-text answer below */ }
   const enquiries = createEnquiryMiddleware({ env, transport, intake });
+  // The website assistant (R23): off unless ANTHROPIC_API_KEY is set and the build has its knowledge.
+  const chat = createChatMiddleware({ env, client: chatClient, knowledge: chatKnowledge, knowledgeFile: resolve(root, '../chat/knowledge.txt') });
   const server = createServer((req, res) => {
     const staticHandler = async () => {
       if (!['GET', 'HEAD'].includes(req.method)) {
@@ -182,7 +185,7 @@ export function createLandingServer({ env = process.env, transport, intake, dist
         res.end(req.method === 'HEAD' ? undefined : (notFound || 'Page not found.'));
       }
     };
-    enquiries(req, res, staticHandler).catch(() => {
+    enquiries(req, res, () => chat(req, res, staticHandler)).catch(() => {
       if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
       res.end('{"ok":false,"message":"We could not process your enquiry. Please try again later."}');
     });

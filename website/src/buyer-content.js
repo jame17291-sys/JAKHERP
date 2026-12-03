@@ -177,6 +177,14 @@ export const buyerContent = {
           ]
         },
         {
+          "heading": "The website assistant (chat)",
+          "paragraphs": [
+            "The Ask JAKH assistant answers questions about JAKH from the content of this website and the JAKH documentation. Its answers are written by an AI model and can contain mistakes; the team confirms anything you rely on.",
+            "To answer, the question you type, the earlier messages of the same conversation and the page you are reading are sent to Anthropic, which provides the AI model. Anthropic processes them under its commercial terms and may keep them for a limited period. JAKH does not save chat conversations: your browser keeps the current one until you close the tab or start a new chat.",
+            "Please don’t type personal, confidential or payment information in the chat. To be contacted by the team, use the DEMO request or contact form. The same IP-address-based counter limits how many questions can be asked."
+          ]
+        },
+        {
           "heading": "Correspondence and your requests",
           "paragraphs": [
             "Enquiries are delivered as email and may remain in mailbox correspondence and service backups.",
@@ -429,6 +437,14 @@ export const buyerContent = {
             "تتحقق خدمة الاستفسارات من مصدر الطلب، وتستخدم عداد محاولات بحسب عنوان IP للحد من إساءة الاستخدام. ويُحفظ هذا العداد في ذاكرة الخادم ضمن نافذة مدتها 15 دقيقة لتحديد معدل الطلبات، بصورة منفصلة عن رسالة الاستفسار.",
             "تستضيف Google Cloud الموقع والعرض التجريبي الحاليين في الولايات المتحدة، وتتولى Cloudflare معالجة حركة الموقع والتخزين المؤقت والحماية المرتبطة بها وإحصاءات الزيارات (Cloudflare Web Analytics). وتعالج هذه الخدمات معلومات الاتصال التقنية اللازمة لتقديم الموقع وحمايته.",
             "يستخدم تسجيل الدخول إلى النظام ملفات تعريف ارتباط خاصة بالجلسة والأمان. ولا ينشئ إرسال استفسار عبر الموقع حسابًا في النظام. وإذا رتبنا عرضاً توضيحياً بعد المكالمة، ننشئ لك دخولاً شخصياً إلى شركة نموذجية خيالية لمدة أقصاها أسبوعان."
+          ]
+        },
+        {
+          "heading": "مساعد الموقع (المحادثة)",
+          "paragraphs": [
+            "يجيب مساعد «اسأل JAKH» عن الأسئلة المتعلقة بـ JAKH من محتوى هذا الموقع ووثائق JAKH. تُكتب إجاباته بنموذج ذكاء اصطناعي وقد تحتوي على أخطاء، ويؤكد الفريق كل ما تعتمد عليه.",
+            "للإجابة، يُرسل السؤال الذي تكتبه والرسائل السابقة في المحادثة نفسها والصفحة التي تقرؤها إلى Anthropic، الجهة التي توفر نموذج الذكاء الاصطناعي. وتعالجها Anthropic وفق شروطها التجارية وقد تحتفظ بها لفترة محدودة. لا تحفظ JAKH محادثات المساعد: يحتفظ متصفحك بالمحادثة الحالية حتى تغلق التبويب أو تبدأ محادثة جديدة.",
+            "يرجى عدم كتابة معلومات شخصية أو سرية أو معلومات دفع في المحادثة. وللتواصل مع الفريق استخدم نموذج طلب العرض التوضيحي أو نموذج التواصل. ويحدّ عداد المحاولات نفسه بحسب عنوان IP من عدد الأسئلة الممكنة."
           ]
         },
         {

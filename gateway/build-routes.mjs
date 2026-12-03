@@ -6,7 +6,8 @@ import { publicRouteManifest } from '../website/scripts/site-routes.mjs';
 
 export const MAX_ROUTE_BYTES = 110; // Fits the reviewed map_hash_bucket_size 128.
 export const MAX_EXACT_ROUTES = 1024;
-export const PUBLIC_ENDPOINTS = Object.freeze(['/robots.txt', '/sitemap.xml', '/api/enquiries']);
+// R23: /api/chat is the website assistant (GET says whether it is on; POST answers a question).
+export const PUBLIC_ENDPOINTS = Object.freeze(['/robots.txt', '/sitemap.xml', '/api/enquiries', '/api/chat']);
 export const PUBLIC_DOWNLOADS = Object.freeze([
   '/downloads/jakh-cost-report-en.html', '/downloads/jakh-cost-report-ar.html',
   '/downloads/jakh-cost-report-en.csv', '/downloads/jakh-cost-report-ar.csv',

@@ -15,6 +15,8 @@ async function files(folder) {
   const found = [];
   for (const entry of await readdir(folder, { withFileTypes: true })) {
     const path = join(folder, entry.name);
+    // Installed third-party packages (deploy/runtime/node_modules, R23) are not website source and are never served.
+    if (entry.isDirectory() && entry.name === 'node_modules') continue;
     if (entry.isDirectory()) found.push(...await files(path));
     else found.push(path);
   }

@@ -12,7 +12,7 @@ R23 = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(R23)
 DIST = ROOT / 'website/dist/client'
 NEW_PAGES = {'/en/partners/', '/ar/partners/', '/en/partners/agreement/', '/ar/partners/agreement/'}
-R22_MAIN = ('assets/index-D_ucrk4_.js', 'assets/index-D-gwW7X9.css')
+R22_MAIN = ('assets/index-D_ucrk4_.js', 'assets/index-D-gwW7X9.css', 'assets/vendor-vf9zdaai.js')
 
 
 class WebsiteR23(unittest.TestCase):
@@ -65,6 +65,8 @@ class WebsiteR23(unittest.TestCase):
 
         def get(path):   # as website/server/index.mjs answers
             path = path.split('?')[0]
+            if path == '/api/chat':   # no key in a rehearsal or before website_chat.py set
+                return 200, '{"available":false}'
             if path in redirects:
                 return 308, ''
             if path in pages:
@@ -75,6 +77,36 @@ class WebsiteR23(unittest.TestCase):
         result = engine.site_checks(get, manifest, [])
         self.assertEqual(result['failures'], [])
         self.assertEqual(result['pages_ok'], 76)
+
+    def test_the_image_gets_every_server_file_the_knowledge_and_the_pinned_sdk(self):
+        manifest = json.loads((ROOT / 'deploy/release/website-r23.json').read_text())
+        # Before R23 only server/index.mjs was copied: the partner form types in enquiries.mjs would never go live.
+        self.assertEqual(set(manifest['server_files']), {'index.mjs', 'enquiries.mjs', 'chat.mjs'})
+        self.assertTrue(manifest['runtime_files']['sdk'])
+        self.assertGreater(manifest['runtime_files']['count'], 100)
+        lock = json.loads((ROOT / 'website/deploy/runtime/package-lock.json').read_text())
+        self.assertEqual(lock['packages']['']['dependencies'], {'@anthropic-ai/sdk': '1.16.0', 'nodemailer': '10.1.2'})
+        self.assertTrue(all(item.get('integrity', '').startswith('sha512-') for name, item in lock['packages'].items() if name))
+        self.assertEqual(manifest['expect_text']['/api/chat?r23=status'], '{"available":')
+
+    def test_a_changed_server_file_or_package_stops_the_release(self):
+        engine = R23.configure()
+        if not (DIST / 'site-routes.json').exists():
+            self.skipTest('Build the reviewed website first')
+        manifest = json.loads((ROOT / engine.MANIFEST).read_text())
+        for key, change in (('server_files', {'chat.mjs': '0' * 64}), ('runtime_files', {'sha256': '0' * 64})):
+            altered = json.loads(json.dumps(manifest))
+            altered[key].update(change)
+            with self.assertRaises(engine.Stop):
+                engine.verify_build(ROOT, altered)
+
+    def test_the_knowledge_and_packages_are_never_public_files(self):
+        engine = R23.configure()
+        manifest = {'pages': [], 'expect_text': {}, 'expect_absent': {}}
+        self.assertTrue(set(R23.PRIVATE_PATHS) <= set(engine.checked_paths(manifest, [])), 'the rehearsal fetches them')
+        result = engine.site_checks(lambda path: (200, 'x'), manifest, [])
+        for path in R23.PRIVATE_PATHS:
+            self.assertIn('%s answered 200 instead of 404' % path, result['failures'])
 
     def test_a_release_without_the_partner_pages_fails(self):
         engine = R23.configure()

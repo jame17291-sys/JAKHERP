@@ -88,7 +88,7 @@ function sendJson(res, status, message, extraHeaders = {}) {
   res.end(JSON.stringify({ ok: status === 200, message }));
 }
 
-function permittedOrigin(req, configuredOrigins) {
+export function permittedOrigin(req, configuredOrigins) {
   const origin = req.headers.origin;
   if (!origin || origin === 'null' || req.headers['sec-fetch-site'] === 'cross-site') return false;
   try {
@@ -107,7 +107,7 @@ function loopback(address) {
   return address === '127.0.0.1' || address === '::1' || address === '::ffff:127.0.0.1';
 }
 
-function clientAddress(req, trustLoopbackProxy, trustedProxyIP) {
+export function clientAddress(req, trustLoopbackProxy, trustedProxyIP) {
   const remote = req.socket.remoteAddress || 'unknown';
   const forwarded = req.headers['x-forwarded-for'];
   // A trusted local reverse proxy must overwrite X-Forwarded-For with ONE IP.

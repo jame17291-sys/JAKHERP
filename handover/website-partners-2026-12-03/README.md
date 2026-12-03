@@ -1,4 +1,4 @@
-# Referral partner programme: website R23, OPS update and the new inbox (3 December 2026)
+# Referral partner programme, website assistant: website R23, OPS update and the new inbox (3 December 2026)
 
 Prepared, **not live**. Branch `work/website-partners-2026-12-03`.
 
@@ -53,23 +53,52 @@ any legal review.
   that sets only `ENQUIRY_RECIPIENT` on the same image. OPS copies that value into `CRM_NOTIFY_TO` during its update.
   The address is never in Git, on a page or printed in full.
 
+- **Website assistant "Ask JAKH" (R23)**: the owner asked for "a website chat agent ... to answer any question about
+  JAKH ERP in details, provide referral link or documentation to the answer". A chat button on every page opens a panel
+  (full screen on phones, right-to-left in Arabic) with four suggested questions. Answers come from Claude
+  (`claude-opus-5-5`, quick "low" effort) through the Anthropic API and are grounded only in the text of the 38 English
+  pages and the 43 articles of the ERP handbook (`dist/chat/knowledge.txt`, about 265,000 characters, never a public
+  file). Each answer ends with links to the right pages; links are kept only if the page exists, and Arabic answers link
+  the Arabic pages. Partner questions link the partner page and agreement. The instructions forbid invented facts,
+  prices or compliance claims, naming the platform foundation, and details about people.
+  Nothing is stored on the server. The privacy notice has a new section (EN/AR) saying questions go to Anthropic.
+  Limits: 20 questions per visitor per 15 minutes, 10 per chat, 400 answers per day in total (changeable).
+- **The assistant is off until the owner turns it on** with an Anthropic API key (see below). Without the key the page
+  shows no chat button at all, so R23 can go live first.
+- **Fix found while building this**: every website release since the image was first built copied only
+  `server/index.mjs` into the new image. R23's partner and referral form types live in `server/enquiries.mjs`, so the
+  forms would have been refused on the live site. R23 now copies all three server files, and both Cloud Shell and the
+  VM check each one against the reviewed manifest. The icons also changed the shared `vendor` script, so R22's
+  `vendor-vf9zdaai.js` is retained (fetched from jakh.net; hash matches `website-r22.json`).
+
 How a partner referral is recorded: the form on jakh.net sends it to OPS, which saves it with the date and time.
 OPS then emails the inbox and lists the referral under Enquiries → Partner referral. Partners do not get a login.
 JAKH confirms each referral by email (the page promises within 2 working days).
 
 ## Checks run (laptop, 3 December 2026)
 
-- Website: 86 tests pass (79 existing, updated from 72 to 76 pages, plus 7 new in `tests/partners.test.mjs`).
+- Website: 97 tests pass (79 existing, updated from 72 to 76 pages, 7 for the partner pages, 11 for the assistant).
   The build has 76 pages.
 - OPS: 146 tests pass, including a new one: a partner application without a company, a referral that must name the
   company, the kind filter, and the referral becoming a deal with source Partner and the partner in its history.
-- Release tooling: 114 Python tests (website R13–R23, inbox step, OPS release, gateway); 9 skipped as historical.
+- Release tooling: 183 Python tests (website R13–R23, inbox and assistant key steps, OPS release, gateway); 10 skipped as historical.
   Gateway 19 tests pass. The route map equals `website-r23.json`.
 - Browser (local server): EN and AR at 1280×800 and 390×844. No sideways scrolling and no console errors.
   `#register` opens the referral tab. A synthetic referral passed the server's checks and got the honest "not sent"
   message, because the laptop has no mail set up.
 
+- Assistant: 7 server tests run the real Anthropic SDK against a local stand-in for the API (streamed answer, cached
+  instructions and knowledge, refusal fallback, refusal and failure messages, origin, message and size checks, per-visitor
+  and daily limits). 4 page tests (safe links, text-only rendering, privacy notice, private knowledge). 5 tests for the
+  key step and 3 more R23 release tests (all server files, pinned SDK, private paths answer 404).
+- Browser (local server with a stand-in for the API, no key, no cost): EN at 1280 px, AR on the Arabic pricing page and
+  a phone at 375 × 812. Answers stream in, links open the right pages (Arabic links go to /ar/), no sideways scrolling,
+  no console errors. Two defects found and fixed: the visitor's own message was unreadable (dark on dark), and an Arabic
+  answer in the English panel had its punctuation on the wrong side.
+
 **Not checked:**
+- A real answer from Claude: there is no Anthropic API key on the laptop. The first real answers are checked after the
+  key step (questions to try are below).
 - The Cloud Shell build matching the manifest (the run checks it first and stops if it differs).
 - OPS and the website on the server.
 - Delivery to the new inbox.
@@ -93,6 +122,25 @@ has been read. Rollbacks:
 - Inbox: `website_inbox.py rollback`.
 - OPS: `crm_release.py update-rollback`.
 - Website: `website_release_r23.py rollback`.
+
+## Turning the assistant on (after the command above has finished)
+
+1. The owner creates an Anthropic API key at console.anthropic.com (Settings → API keys), with billing set up there.
+   Optionally set a monthly spend limit in the same console.
+2. In Google Cloud Shell (the key is asked for without being shown, and is never stored in Git):
+
+       git -C "$JAKH_SOURCE" show FETCH_HEAD:deploy/release/run_website_chat_key.sh > /tmp/jakh-chat-key.sh
+       bash /tmp/jakh-chat-key.sh
+
+   It stops unless R23 is live. Good output ends with "The website assistant is on" and `"assistant_available": true`.
+3. Try it on jakh.net: "What does JAKH cost for 30 users?", "كيف تعمل شهادات الإنجاز والمحتجزات؟", "How does the
+   referral programme pay?", "Is it built on SAP?". Each answer should match the site, link real pages and not invent.
+
+Cost, as an estimate only: the instructions and knowledge are about 70,000 tokens, cached for an hour. With Claude Opus
+5.5 prices ($4 / $20 per million tokens; cache reads $0.20, one-hour cache writes $8), a question costs about 2–4 US
+cents once the cache is warm, plus about 56 cents for the first question in each quiet hour. 400 answers a day is the
+cap. To turn it off: `sudo python3 -B ~/.jakh-releases/website-20261203-r23/source/deploy/release/website_chat.py
+rollback` on the VM.
 
 ## After it is live
 

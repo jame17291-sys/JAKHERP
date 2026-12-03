@@ -200,3 +200,22 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - The footer now has About, Partner programme, Privacy and Website terms (placement proposed to the owner on 3 December 2026; move it if the owner prefers).
 - Since R23 the enquiry inbox is the new JAKH mailbox, set privately on the VM (`deploy/release/website_inbox.py`);
   never show it on the site. R23's main JS/CSS must be retained before the next client change.
+
+## Website assistant "Ask JAKH" (owner, 3 December 2026; website R23, prepared)
+- Owner: "a website chat agent ... to answer any question about JAKH ERP in details, provide referral link or
+  documentation to the answer". `server/chat.mjs` (`/api/chat`), `src/chat-widget.jsx`, `src/chat-format.mjs`.
+- It answers with Claude (`claude-opus-5-5`, effort low, server-side refusal fallback) through the pinned Anthropic SDK
+  in `deploy/runtime/package-lock.json`. Knowledge = the English text of every built page + the ERP handbook
+  (`scripts/build-chat-knowledge.mjs` → `dist/chat/knowledge.txt`, outside `dist/client`, never served). The whole
+  instructions + knowledge prefix is cached (1 hour). Rebuilding the site refreshes the knowledge, so page changes
+  reach the assistant with the next release.
+- Off (no button at all) until `ANTHROPIC_API_KEY` is set privately on the VM with `deploy/release/website_chat.py`
+  (owner command `deploy/release/run_website_chat_key.sh`). Optional `CHAT_DAILY_LIMIT` (default 400 answers a day),
+  `CHAT_MODEL`. Per visitor: 20 questions per 15 minutes; 10 questions per chat.
+- Nothing is stored on the server; the conversation stays in the visitor's tab (sessionStorage). Logs hold fixed event
+  names only. The privacy notice has a section on it (EN/AR, updated 3 December 2026).
+- Answer links are kept only when they are real site pages (checked against the route list) or demo.jakh.net; in Arabic
+  they switch to the /ar/ page. Answers are rendered as text (bold, lists, links), never as HTML.
+- The instructions forbid invented facts, prices or compliance claims, naming the platform foundation, and details about
+  people. Keep them in step with owner decisions (`INSTRUCTIONS` in `server/chat.mjs`, tested in `server/chat.test.mjs`).
+- The icons changed the vendor chunk: R22's `vendor-vf9zdaai.js` is retained with R22's main JS/CSS.

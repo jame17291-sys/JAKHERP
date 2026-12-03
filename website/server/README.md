@@ -16,6 +16,8 @@ service environment outside the checkout. Do not paste credentials into chat.
 | `ENQUIRY_RECIPIENT` | The owner's chosen destination mailbox, configured only on the server |
 | `ENQUIRY_INTAKE_URL` | Gateway internal listener that saves enquiries in JAKH ERP (see `deploy/ENQUIRIES.md`); email becomes the fallback |
 | `ENQUIRY_INTAKE_KEY` | Server-only bearer key (32+ characters); JAKH ERP stores only its SHA-256 |
+| `ANTHROPIC_API_KEY` | Optional (R23): turns on the website assistant at `/api/chat`; without it the chat button is not shown. Set with `deploy/release/website_chat.py` |
+| `CHAT_DAILY_LIMIT` / `CHAT_MODEL` | Optional: most assistant answers per day (default 400); Claude model (default `claude-opus-5-5`) |
 | `SMTP_HOST` | An approved SMTP provider's hostname |
 | `SMTP_PORT` | Provider port; defaults to `587` |
 | `SMTP_SECURE` | `true` for implicit TLS (usually port 465), `false` for mandatory STARTTLS (usually 587) |
