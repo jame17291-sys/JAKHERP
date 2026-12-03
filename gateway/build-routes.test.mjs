@@ -20,7 +20,7 @@ async function fixture(t) {
     await writeFile(join(root, page.file), `<title>${page.id}</title>`);
   }
   for (const directory of ['assets/screenshots', 'licenses', 'downloads']) await mkdir(join(root, directory), { recursive: true });
-  for (const file of ['robots.txt', 'sitemap.xml', 'assets/index-currentHASH.js',
+  for (const file of ['robots.txt', 'sitemap.xml', 'favicon.ico', 'assets/index-currentHASH.js',
     'assets/index-oldHASH.js', 'assets/screenshots/project.webp', 'licenses/Font-OFL.txt',
     'assets/index-currentHASH.js.br', 'assets/index-currentHASH.js.gz']) {
     await writeFile(join(root, file), 'fixture');
@@ -31,10 +31,12 @@ async function fixture(t) {
 function mapBackend(configuration, uri) {
   const path = uri.split('?')[0];
   const exact = [...configuration.matchAll(/^"([^"\n]+)" jakh_landing;$/gm)].map(match => match[1]);
-  // Nginx map string keys compare case-insensitively; namespace regex is case-sensitive.
+  // Nginx map string keys compare case-insensitively and win; then regexes in order, the first match wins.
   if (exact.some(value => value.toLowerCase() === path.toLowerCase())) return 'jakh_landing';
-  const expressions = [...configuration.matchAll(/^~(.+) jakh_landing;$/gm)].map(match => match[1]);
-  return expressions.some(expression => new RegExp(expression).test(path)) ? 'jakh_landing' : 'jakh_erp';
+  for (const [, expression, backend] of configuration.matchAll(/^~(.+) (jakh_landing|jakh_erp);$/gm)) {
+    if (new RegExp(expression).test(path)) return backend;
+  }
+  return 'jakh_erp';   // nginx.conf's map default
 }
 
 test('every canonical page and declared alias in the current registry selects the website backend', async t => {
@@ -45,7 +47,7 @@ test('every canonical page and declared alias in the current registry selects th
   assert.equal(result.namespacePatterns, 2);
 });
 
-test('unknown locale pages route to Node404 while native and near-prefix paths remain ERP', async t => {
+test('R22: the ERP paths and module files stay ERP; every other path reaches the website and its 404', async t => {
   const { configuration } = await buildMarketingRoutes({ dist: await fixture(t) });
   for (const path of ['/en/not-a-page/', '/ar/not-a-page/', '/en/web/login', '/ar/a/b/c', '/en/missing?x=1']) {
     assert.equal(mapBackend(configuration, path), 'jakh_landing', path);
@@ -53,12 +55,19 @@ test('unknown locale pages route to Node404 while native and near-prefix paths r
   for (const path of ['/jakh', '/jakh/demo', '/jakh/sale.order/23', '/web/login', '/web/login?redirect=/en/',
     '/web/assets/abc/web.assets_web.min.js', '/web/content/12', '/web/image/12',
     '/jakh_core/static/src/dashboard.js', '/jakh_designer/static/src/builders.js', '/mail/static/src/mail.js',
-    '/websocket', '/websocket?version=20', '/mail/view', '/my/orders', '/portal', '/html_editor/test',
-    '/longpolling/poll', '/bus', '/report/pdf/name/1', '/api/other', '/api/enquiries/',
-    '/en_US', '/ar_001', '/enough', '/english/', '/arabic/', '/arbitrary', '/unknown-public-page',
-    '/download', '/download/file', '/downloads-extra', '/downloads_extra/file']) {
+    '/websocket', '/websocket?version=20', '/mail/view', '/my/orders', '/my', '/portal', '/html_editor/test',
+    '/bus', '/report/pdf/name/1', '/odoo/action-12', '/s/survey-code', '/survey/start/1', '/calendar/meeting/accept',
+    '/.well-known/oauth-authorization-server', '/logo.png', '/payment/status', '/invoice/1', '/xmlrpc/2/common']) {
     assert.equal(mapBackend(configuration, path), 'jakh_erp', path);
   }
+  // Not the ERP's: the website answers them (its 404 page for anything that is not a public file).
+  for (const path of ['/longpolling/poll', '/api/other', '/api/enquiries/', '/en_US', '/ar_001', '/enough', '/english/',
+    '/arabic/', '/arbitrary', '/unknown-public-page', '/download', '/download/file', '/downloads-extra',
+    '/downloads_extra/file', '/humans.txt', '/apple-touch-icon.png', '/webx', '/jakhx', '/my-account', '/logo.pngx',
+    '/static/x', '/a/b/static', '/site-routes.json']) {
+    assert.equal(mapBackend(configuration, path), 'jakh_landing', path);
+  }
+  assert.ok(configuration.trimEnd().endsWith('~^/ jakh_landing;'), 'the website catch-all comes last');
 });
 
 test('only the six fixed downloads are exact routes and unknown downloads select the Node404 boundary', async t => {
@@ -100,14 +109,17 @@ test('all six ordinary downloads must exist and stray entries or unapproved side
 test('only packaged assets, nested screenshots, licenses and explicitSEO/API select website', async t => {
   const root = await fixture(t); const result = await buildMarketingRoutes({ dist: root });
   for (const path of ['/assets/index-currentHASH.js', '/assets/index-oldHASH.js', '/assets/screenshots/project.webp',
-    '/licenses/Font-OFL.txt', '/robots.txt', '/sitemap.xml', '/api/enquiries']) {
+    '/licenses/Font-OFL.txt', '/robots.txt', '/sitemap.xml', '/favicon.ico', '/api/enquiries']) {
     assert.equal(mapBackend(result.configuration, path), 'jakh_landing', path);
+    assert.ok(result.paths.includes(path), path);
   }
+  // R22: missing or private files also reach the website now, which answers them with its 404 page
+  // (website/server: only pages, downloads, the root files and /assets/, /licenses/ are served).
   for (const path of ['/assets/missing.js', '/licenses/missing.txt', '/site-routes.json', '/assets/index-currentHASH.js.br']) {
-    assert.equal(mapBackend(result.configuration, path), 'jakh_erp', path);
+    assert.ok(!result.paths.includes(path), path);
   }
   await unlink(join(root, 'assets/index-oldHASH.js'));
-  assert.equal(mapBackend((await buildMarketingRoutes({ dist: root })).configuration, '/assets/index-oldHASH.js'), 'jakh_erp');
+  assert.ok(!(await buildMarketingRoutes({ dist: root })).paths.includes('/assets/index-oldHASH.js'));
 });
 
 test('stale or broadened built manifest fails before replacing existing gateway mapping', async t => {

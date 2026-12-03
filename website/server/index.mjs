@@ -22,6 +22,11 @@ const PUBLIC_DOWNLOADS = new Set([
   '/downloads/jakh-cost-report-en.csv', '/downloads/jakh-cost-report-ar.csv',
   '/downloads/jakh-valuation-checklist-en.html', '/downloads/jakh-valuation-checklist-ar.html',
 ]);
+// R22: jakh.net sends every path that is not the ERP's to this server, so only public files are
+// served: pages, downloads, these root files and what is under /assets/ and /licenses/. Anything
+// else in the build (the route manifest, 404.html itself) answers the 404 page.
+const PUBLIC_ROOT_FILES = new Set(['/robots.txt', '/sitemap.xml', '/favicon.ico']);
+const PUBLIC_FOLDER = /^\/(?:assets|licenses)\/[^/]/;
 // The site loads only its own files and calls only /api/enquiries: no inline script, style or
 // event handler (tests/security-headers.test.mjs checks every built page). The HTML downloads
 // are printable documents with inline styles and no script of their own. The one script from
@@ -113,6 +118,9 @@ async function representation(target, realRoot, header) {
 export function createLandingServer({ env = process.env, transport, intake, distDir = resolve(dirname(fileURLToPath(import.meta.url)), '../dist/client') } = {}) {
   const root = resolve(distDir);
   const routes = routeRegistry(root);
+  // The bilingual "Page not found" answer (public/404.html); plain text if a build has none.
+  let notFound = null;
+  try { notFound = readFileSync(resolve(root, '404.html')); } catch { /* plain-text answer below */ }
   const enquiries = createEnquiryMiddleware({ env, transport, intake });
   const server = createServer((req, res) => {
     const staticHandler = async () => {
@@ -131,6 +139,7 @@ export function createLandingServer({ env = process.env, transport, intake, dist
         const download = PUBLIC_DOWNLOADS.has(path);
         if (/^\/+downloads(?:\/|$)/i.test(path) && !download) throw new Error('unknown-download');
         if (!page && !download && (/^\/(?:en|ar)(?:\/|$)/.test(path) || /\.(?:html|csv)$/i.test(path))) throw new Error('unknown-page');
+        if (!page && !download && !PUBLIC_ROOT_FILES.has(path) && !PUBLIC_FOLDER.test(path)) throw new Error('not-public');
         const routeFile = page ? `/${page}` : path;
         const target = resolve(root, `.${routeFile}`);
         if (target !== root && !target.startsWith(root + sep)) throw new Error('invalid-path');
@@ -168,8 +177,9 @@ export function createLandingServer({ env = process.env, transport, intake, dist
         stream.on('error', () => res.destroy());
         stream.pipe(res);
       } catch {
-        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8', ...securityHeaders(false), 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
-        res.end(req.method === 'HEAD' ? undefined : 'Page not found.');
+        res.writeHead(404, { 'Content-Type': notFound ? MIME['.html'] : 'text/plain; charset=utf-8', ...securityHeaders(false),
+          'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' });
+        res.end(req.method === 'HEAD' ? undefined : (notFound || 'Page not found.'));
       }
     };
     enquiries(req, res, staticHandler).catch(() => {
