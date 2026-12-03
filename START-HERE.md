@@ -4,7 +4,8 @@
 
 jakh.net answers unknown addresses with its own "Page not found" page (404) instead of redirecting them to the demo;
 ERP paths still go to demo.jakh.net; `/favicon.ico` is the JAKH icon. Live from `b70e33b3` (website R21 kept for
-rollback). Record: `handover/website-r22-2026-12-03/README.md`. Owner still to do: Search Console and Bing.
+rollback). Record: `handover/website-r22-2026-12-03/README.md`. Google Search Console: set up by the owner on
+3 December (owner's report; Bing not wanted).
 
 ## Demo ERP checked fixes LIVE — 2 December 2026, 11:34:59 UTC
 

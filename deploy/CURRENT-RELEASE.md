@@ -22,7 +22,8 @@ were redirected to the demo ERP. Now only the ERP's own paths (61 route prefixes
 every other address gets a bilingual "Page not found" page with a real 404 and `noindex`, `/favicon.ico` is the JAKH
 icon, and the website serves only public files. Commit `b70e33b3`, image `sha256:c67dc887…13f7697`, parent R21 image
 `0c8338e8…` kept for rollback. Rehearsal and cut-over checks passed; the outside check of all 72 pages found them
-unchanged. Record: `handover/website-r22-2026-12-03/README.md`.
+unchanged. Record: `handover/website-r22-2026-12-03/README.md`. Google Search Console: Domain property and sitemap
+set up by the owner the same day (owner's report, not independently checked); Bing not wanted.
 
 # 2 December 2026 — Demo ERP checked fixes LIVE (11:34:59 UTC)
 
