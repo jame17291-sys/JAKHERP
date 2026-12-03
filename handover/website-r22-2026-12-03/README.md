@@ -84,5 +84,8 @@ gateway. On any failure it says to run `rollback`, which restores the previous m
 
 1. `https://jakh.net/anything` shows the JAKH "Page not found" page; `https://jakh.net/web/login` still opens the
    demo sign-in; `https://jakh.net/favicon.ico` shows the J icon.
-2. Search Console and Bing Webmaster Tools (owner account): confirm jakh.net, submit `https://jakh.net/sitemap.xml`,
-   check the indexed-page count (72 expected) and the "Not found (404)" report over the following weeks.
+2. Google Search Console (owner account): owner, 3 December 2026, after R22: "done", using Claude in Chrome on the
+   owner's computer with these steps: Domain property `jakh.net` verified through Cloudflare (a TXT record; no other
+   DNS change), `sitemap.xml` submitted, indexing requested for `/en/` and `/ar/`. Owner's report; not checked from
+   Claude's sandbox (no access to the account, and its DNS lookups are unreliable). Over the following weeks, check
+   the indexed-page count (72 expected) and the "Not found (404)" report. Bing: owner, 3 December: not wanted.
