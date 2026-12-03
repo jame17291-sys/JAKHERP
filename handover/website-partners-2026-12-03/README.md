@@ -117,3 +117,16 @@ Public references: [pricing](https://developers.cloudflare.com/workers-ai/platfo
    the test enquiry Spam.
 3. In OPS → Settings, the public reply-to address is separate. Change it there if customer replies should go to the
    new mailbox too.
+
+## Continuation checkpoint — 3 December 2026
+
+Release source `8e1d6203062ade7edbddc12f6bfe23908240be21` is pushed. Cloud Shell rebuilt it with the pinned
+Node image and confirmed the manifest (262 files, 161 mail-runtime files). Its existing command is paused at
+the SSH key passphrase prompt, before shipment or VM changes. **Do not start another release command.**
+The owner must enter the passphrase privately in the existing Cloud Shell terminal, then the same command
+continues inbox → guarded OPS update → website R23. Read every result before retrying anything.
+
+Cloudflare sign-in succeeded with the existing account. Workers plans explicitly shows Free ($0) as Current plan.
+The Workers AI REST API setup page is open; no token has been created. Creating the narrowly scoped Workers AI
+credential needs action-time confirmation. Keep the fixed free model; the dashboard's example currently uses a
+paid-only model and must not be copied. No real AI answer or live referral delivery has been claimed.

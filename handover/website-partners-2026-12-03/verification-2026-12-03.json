@@ -1,6 +1,6 @@
 {
   "date": "2026-12-03",
-  "status": "local_checks_passed_release_pending",
+  "status": "cloud_shell_build_verified_waiting_for_owner_ssh_passphrase",
   "website_tests": {
     "passed": 101,
     "failed": 0
@@ -33,10 +33,20 @@
     "provider": "Cloudflare Workers Free only",
     "context": "public built website and approved FAQ only; private ERP handbook excluded",
     "real_answers_verified": false,
-    "activation_pending": "Cloudflare sign-in, free-plan verification and narrowly scoped Workers AI token"
+    "activation_pending": "Approval to create a Workers AI-only token; store privately via activation helper after R23. No token created.",
+    "workers_plan_verified": "Cloudflare dashboard shows Free $0 as Current plan"
   },
   "live_referral": {
     "tested": false,
     "reason": "partner pages and OPS update not yet released"
+  },
+  "release_commit": "8e1d6203062ade7edbddc12f6bfe23908240be21",
+  "cloud_shell": {
+    "build_matches_manifest": true,
+    "files": 262,
+    "runtime_files": 161,
+    "shipment_sha256": "0c48edb350b47f99534167b7c4c34cfad39a6d6bc8940cc9ae6e2818f6752384",
+    "state": "SSH passphrase prompt before shipment/VM changes",
+    "do_not_rerun": "Existing command is paused; enter passphrase privately, then observe its result."
   }
 }
