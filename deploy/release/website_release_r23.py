@@ -15,6 +15,8 @@ fees; paid after the customer has fully paid its first year; by bank transfer, b
   message). They are saved in OPS (JAKH CRM) as "Partner application" and "Partner referral"; OPS must know the two
   types before this release, otherwise the website falls back to its email delivery.
 - The footer adds "Partner programme" next to About, Privacy and Website terms.
+- Header (owner, 3 December 2026): "Fill in the form" becomes "DEMO request", with "Become a partner" beside it
+  (in the menu on phones and tablets).
 - R22's main JS and CSS are retained for cached pages.
 
 Same guarded website-only controller as R15 to R22 with a fresh identity; it accepts only the live R22 image as its
@@ -35,10 +37,13 @@ EXPECT_TEXT = {
     '/ar/partners/agreement/?r23=version': 'الإصدار 1.0، 3 ديسمبر 2026',
     '/en/?r23=footer': 'href="/en/partners/"',
     '/ar/?r23=footer': 'href="/ar/partners/"',
+    '/en/?r23=header': '>DEMO request</a><a class="button header-partner" href="/en/partners/"',
+    '/ar/?r23=header': '>اطلب عرضاً توضيحياً</a><a class="button header-partner" href="/ar/partners/"',
 }
 EXPECT_ABSENT = {
     '/en/partners/?r23=recipient': 'mailto:',
     '/ar/partners/?r23=recipient': 'mailto:',
+    '/en/?r23=old-button': '>Fill in the form</a>',
 }
 
 

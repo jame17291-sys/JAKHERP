@@ -339,3 +339,9 @@ html[dir=rtl] .nav-dropdown .nav-heading{letter-spacing:0}
 @media(max-width:1100px){.partner-step-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.partner-commission,.partner-panels{grid-template-columns:1fr;gap:30px}.partner-panels .enquiry-aside,.partner-panels .partner-panel{grid-column:1;grid-row:auto}}
 @media(max-width:700px){.partner-highlights,.partner-role-grid,.partner-step-list{grid-template-columns:1fr}.partner-rules>div{grid-template-columns:1fr;gap:4px}.partner-panel{padding:24px 18px}.partner-forms{padding-block:44px 52px}.partner-tabs{display:flex}.partner-tabs button{flex:1 1 auto}}
+/* Header (owner, 3 December 2026): "DEMO request" and, beside it, "Become a partner" as the quieter button. */
+.header-partner{font-size:13px;padding:12px 17px;min-height:44px;white-space:nowrap;background:transparent;color:var(--teal-dark);border-color:var(--teal)}
+.header-partner:hover,.header-partner[aria-current="page"]{background:#e5eee7;color:var(--teal-dark);border-color:var(--teal)}
+.mobile-partner{display:none}
+@media(max-width:1250px) and (min-width:1101px){.header-partner,.header-demo{padding-inline:12px}}
+@media(max-width:1100px){.header-partner{display:none}.mobile-partner{display:block}}

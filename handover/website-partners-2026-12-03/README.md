@@ -40,7 +40,7 @@ any legal review.
   so the commission is $600. It is computed from `scripts/commercial-offer.mjs`, never typed. The pages also have two
   forms (apply to join; register a referral) and a FAQ that answers the Algerian partner's five questions.
   `/en/partners/agreement/` and `/ar/partners/agreement/` hold the Referral Partner Agreement, version 1.0,
-  3 December 2026, in 12 short sections. The footer gains "Partner programme". The site now has 76 pages and
+  3 December 2026, in 12 short sections. The footer gains "Partner programme". The header button "Fill in the form" is now **"DEMO request"**, with **"Become a partner"** beside it (owner, 3 December 2026; inside the menu on phones and tablets). The site now has 76 pages and
   160 redirects. R22's main JS/CSS are retained for cached pages. Source: `website/src/partner-experience.jsx`.
 - **Forms**: both use the existing `/api/enquiries` contract with two new types. `partner` has the company optional
   and the agreement version in the message. `referral` treats the client as the enquirer and puts the partner and
