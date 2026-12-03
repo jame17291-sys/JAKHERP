@@ -31,18 +31,21 @@ test('the privacy notice explains the assistant in English and Arabic', async ()
   const en = await readFile(new URL(`../dist/client/${pageFile(pageById('en.privacy'))}`, import.meta.url), 'utf8');
   const ar = await readFile(new URL(`../dist/client/${pageFile(pageById('ar.privacy'))}`, import.meta.url), 'utf8');
   assert.match(en, /The website assistant \(chat\)/);
-  assert.match(en, /sent to Anthropic/);
+  assert.match(en, /sent to Cloudflare Workers AI/);
+  assert.match(en, /stay in your browser: nothing is sent/);
   assert.match(en, /JAKH does not save chat conversations/);
   assert.match(en, /Last updated: 3 December 2026/);
   assert.match(ar, /مساعد الموقع \(المحادثة\)/);
   assert.match(ar, /آخر تحديث: 3 ديسمبر 2026/);
 });
 
-test('the built knowledge covers every English page and the handbook, and stays private', async () => {
+test('the built knowledge covers every English page and approved FAQ answers, and stays private', async () => {
   const knowledge = await readFile(new URL('../dist/chat/knowledge.txt', import.meta.url), 'utf8');
   for (const path of ['/en/', '/en/pricing/', '/en/partners/', '/en/partners/agreement/', '/en/people-payroll/']) assert.ok(knowledge.includes(`=== PAGE ${path} ===`), path);
-  assert.match(knowledge, /Introduce a contractor\. Earn 20% of their first year\./);
-  assert.match(knowledge, /## JAKH ERP handbook/);
+  assert.match(knowledge, /Introduce a contractor\. Earn 20% commission on their subscription\./);
+  assert.match(knowledge, /^PUBLIC_WEBSITE_FAQ_ONLY_V1/);
+  assert.match(knowledge, /=== FAQ partners\/commission ===/);
+  assert.doesNotMatch(knowledge, /## JAKH ERP handbook/);
   assert.doesNotMatch(knowledge, new RegExp(['o', 'doo'].join(''), 'i'));
   assert.doesNotMatch(knowledge, /@gmail\.com|ERPJAKH/i, 'no private mailbox');
   await assert.rejects(readFile(new URL('../dist/client/chat/knowledge.txt', import.meta.url)), 'the knowledge is not a public file');

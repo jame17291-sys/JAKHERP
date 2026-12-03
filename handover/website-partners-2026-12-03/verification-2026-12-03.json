@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-03",
+  "status": "local_checks_passed_release_pending",
+  "website_tests": {
+    "passed": 101,
+    "failed": 0
+  },
+  "ops_tests": {
+    "passed": 146,
+    "failed": 0
+  },
+  "release_tests": {
+    "passed": 20,
+    "failed": 0
+  },
+  "gateway_tests": {
+    "passed": 19,
+    "skipped": 1,
+    "skip_reason": "optional local nginx container test; Docker unavailable"
+  },
+  "browser": {
+    "en": "topic menu, typed commission suggestion and approved answer verified",
+    "ar": "same checks; isolated locale history; approved commission answer visible",
+    "phone": {
+      "viewport": 390,
+      "document_width": 390,
+      "horizontal_overflow": false
+    },
+    "headline": "عمولة 20% من اشتراكها",
+    "terms_link": true
+  },
+  "ai": {
+    "provider": "Cloudflare Workers Free only",
+    "context": "public built website and approved FAQ only; private ERP handbook excluded",
+    "real_answers_verified": false,
+    "activation_pending": "Cloudflare sign-in, free-plan verification and narrowly scoped Workers AI token"
+  },
+  "live_referral": {
+    "tested": false,
+    "reason": "partner pages and OPS update not yet released"
+  }
+}

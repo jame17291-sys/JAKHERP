@@ -9,7 +9,7 @@ fees; paid after the customer has fully paid its first year; by bank transfer, b
 
 - Four new pages: /en/partners/, /ar/partners/ (the programme, the commission rules with a worked example from the
   published Team pack, two forms: apply to join and register a referral) and /en/partners/agreement/,
-  /ar/partners/agreement/ (Referral Partner Agreement, version 1.0, 3 December 2026). 76 pages, 160 redirects.
+  /ar/partners/agreement/ (Referral Partner Agreement, version 1.1, 3 December 2026). 76 pages, 160 redirects.
 - The two forms use the existing /api/enquiries contract with two new types, `partner` (company optional) and
   `referral` (the client is the enquirer; the partner, the client's permission and the agreement version are in the
   message). They are saved in OPS (JAKH CRM) as "Partner application" and "Partner referral"; OPS must know the two
@@ -20,12 +20,14 @@ fees; paid after the customer has fully paid its first year; by bank transfer, b
 - R22's main JS and CSS are retained for cached pages.
 - The website assistant "Ask JAKH" (owner, 3 December 2026: "a website chat agent ... to answer any question about
   JAKH ERP in details, provide referral link or documentation to the answer"): /api/chat on the website server, a chat
-  button on every page and a section in the privacy notice. It answers with Claude (Anthropic API) from the website
-  pages and the ERP handbook (dist/chat/knowledge.txt, never served as a file). It stays OFF, with no button shown,
-  until the owner sets the API key with website_chat.py after this release.
+  button on every page and a section in the privacy notice. Owner, same day: "like a menu, topic, questions related to
+  it (free version) ... save as much as every penny". It opens to free ready answers by topic (EN/AR, in the browser,
+  nothing sent); typing suggests matching ready answers. Only when the owner sets the API key with website_chat.py
+  after this release, a typed question no ready answer covers goes to Cloudflare Workers Free AI, with the
+  website pages and the ERP handbook as knowledge (dist/chat/knowledge.txt, never served as a file).
 - The image now also gets server/enquiries.mjs and server/chat.mjs (earlier releases copied only server/index.mjs, so
   R23's partner and referral form types would otherwise never reach the live server), the knowledge file and the
-  pinned runtime packages (the Anthropic SDK and its dependencies) from website/deploy/runtime/package-lock.json.
+  pinned runtime packages (the mail transport; free AI uses built-in fetch) from website/deploy/runtime/package-lock.json.
   Every one of these files is checked against the reviewed manifest in Cloud Shell and again on the VM.
 
 Same guarded website-only controller as R15 to R22 with a fresh identity; it accepts only the live R22 image as its
@@ -45,13 +47,13 @@ import time
 PARENT_IMAGE = 'sha256:c67dc887614d2f26f077494147de3025fa50f8017fd7e79f06a26c26e13f7697'  # R22
 PARTNER_PAGES = ('/en/partners/', '/ar/partners/', '/en/partners/agreement/', '/ar/partners/agreement/')
 EXPECT_TEXT = {
-    '/en/partners/?r23=commission': 'Introduce a contractor. Earn 20% of their first year.',
+    '/en/partners/?r23=commission': 'Introduce a contractor. Earn 20% commission on their subscription.',
     '/en/partners/?r23=vat': 'VAT and any other taxes are not included.',
     '/en/partners/?r23=fees': 'Bank and transfer charges are on the partner’s side.',
     '/en/partners/?r23=forms': 'id="partner-panel-register"',
-    '/ar/partners/?r23=commission': 'عرّفنا بشركة مقاولات، واحصل على 20% من سنتها الأولى.',
-    '/en/partners/agreement/?r23=version': 'Version 1.0, 3 December 2026',
-    '/ar/partners/agreement/?r23=version': 'الإصدار 1.0، 3 ديسمبر 2026',
+    '/ar/partners/?r23=commission': 'عرّفنا بشركة مقاولات، واحصل على عمولة 20% من اشتراكها.',
+    '/en/partners/agreement/?r23=version': 'Version 1.1, 3 December 2026',
+    '/ar/partners/agreement/?r23=version': 'الإصدار 1.1، 3 ديسمبر 2026',
     '/en/?r23=footer': 'href="/en/partners/"',
     '/ar/?r23=footer': 'href="/ar/partners/"',
     '/en/?r23=header': '>DEMO request</a><a class="button header-partner" href="/en/partners/"',
@@ -82,7 +84,7 @@ def runtime_files(checkout):
     lines = sorted('%s %s' % (path.relative_to(folder).as_posix(), hashlib.sha256(path.read_bytes()).hexdigest())
                    for path in folder.rglob('*') if path.is_file() and path.relative_to(folder).as_posix() != '.package-lock.json')
     return {'count': len(lines), 'sha256': hashlib.sha256('\n'.join(lines).encode()).hexdigest(),
-            'sdk': any(line.startswith('@anthropic-ai/sdk/package.json ') for line in lines)}
+            'mail': any(line.startswith('nodemailer/package.json ') for line in lines)}
 
 
 def load_r22():
@@ -117,7 +119,7 @@ def configure():
         result['chat_knowledge_sha256'] = file_sha(checkout / KNOWLEDGE)
         result['runtime_lock_sha256'] = file_sha(checkout / RUNTIME / 'package-lock.json')
         result['runtime_files'] = runtime_files(checkout)
-        require(result['runtime_files']['sdk'], 'Install the runtime packages first: cd %s && %s' % (RUNTIME, RUNTIME_INSTALL))
+        require(result['runtime_files']['mail'], 'Install the runtime packages first: cd %s && %s' % (RUNTIME, RUNTIME_INSTALL))
         return result
 
     def verify_build(checkout, manifest):
@@ -192,9 +194,9 @@ def configure():
         image = (e.RELEASE_ROOT / 'image.id').read_text().strip()
         for name in SERVER_FILES:
             e.run('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'node', image, '--check', '/app/server/' + name)
-        # The SDK loads inside the image (without a key the chat stays off, so the rehearsal makes no API call).
+        # The mail transport loads inside the image (without a key the chat stays off, so the rehearsal makes no API call).
         e.run('docker', 'run', '--rm', '--network', 'none', '-w', '/app', '--entrypoint', 'node', image, '--input-type=module', '-e',
-              "const m = await import('@anthropic-ai/sdk'); if (typeof m.default !== 'function') process.exit(3);")
+              "const m = await import('nodemailer'); if (typeof m.default.createTransport !== 'function') process.exit(3);")
         e.run('docker', 'rm', '-f', e.REHEARSAL, check=False)
         e.run('docker', 'run', '-d', '--name', e.REHEARSAL, '--network', 'none', '--read-only', '--tmpfs', '/tmp:rw,nosuid,noexec,size=8m',
               '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', image)

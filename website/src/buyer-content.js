@@ -179,8 +179,8 @@ export const buyerContent = {
         {
           "heading": "The website assistant (chat)",
           "paragraphs": [
-            "The Ask JAKH assistant answers questions about JAKH from the content of this website and the JAKH documentation. Its answers are written by an AI model and can contain mistakes; the team confirms anything you rely on.",
-            "To answer, the question you type, the earlier messages of the same conversation and the page you are reading are sent to Anthropic, which provides the AI model. Anthropic processes them under its commercial terms and may keep them for a limited period. JAKH does not save chat conversations: your browser keeps the current one until you close the tab or start a new chat.",
+            "The Ask JAKH assistant offers ready answers, written by the JAKH team from this website, grouped by topic. Choosing a topic or a ready answer, and the suggestions shown while you type, stay in your browser: nothing is sent. Only if you choose “Ask free AI”, your question can be answered by an AI model from the content of this website and approved FAQ answers; AI answers can contain mistakes, and the team confirms anything you rely on.",
+            "When you choose “Ask free AI”, your question, recent AI messages and the page you are reading are sent to Cloudflare Workers AI with selected public website and approved FAQ excerpts. The private ERP handbook is not sent. Cloudflare processes the request under its terms. If the free allowance is unavailable, the ready answers and contact form remain available. JAKH does not save chat conversations: your browser keeps the current one until you close the tab or start a new chat.",
             "Please don’t type personal, confidential or payment information in the chat. To be contacted by the team, use the DEMO request or contact form. The same IP-address-based counter limits how many questions can be asked."
           ]
         },
@@ -442,8 +442,8 @@ export const buyerContent = {
         {
           "heading": "مساعد الموقع (المحادثة)",
           "paragraphs": [
-            "يجيب مساعد «اسأل JAKH» عن الأسئلة المتعلقة بـ JAKH من محتوى هذا الموقع ووثائق JAKH. تُكتب إجاباته بنموذج ذكاء اصطناعي وقد تحتوي على أخطاء، ويؤكد الفريق كل ما تعتمد عليه.",
-            "للإجابة، يُرسل السؤال الذي تكتبه والرسائل السابقة في المحادثة نفسها والصفحة التي تقرؤها إلى Anthropic، الجهة التي توفر نموذج الذكاء الاصطناعي. وتعالجها Anthropic وفق شروطها التجارية وقد تحتفظ بها لفترة محدودة. لا تحفظ JAKH محادثات المساعد: يحتفظ متصفحك بالمحادثة الحالية حتى تغلق التبويب أو تبدأ محادثة جديدة.",
+            "يقدّم مساعد «اسأل JAKH» إجابات جاهزة كتبها فريق JAKH من محتوى هذا الموقع، مرتبة حسب الموضوع. اختيار موضوع أو إجابة جاهزة والاقتراحات التي تظهر أثناء الكتابة تبقى في متصفحك ولا يُرسل منها شيء. فقط إذا اخترت «اسأل الذكاء الاصطناعي المجاني»، يمكن أن يجيب نموذج ذكاء اصطناعي عن سؤالك، من محتوى هذا الموقع والإجابات الجاهزة المعتمدة؛ وقد تحتوي إجاباته على أخطاء، ويؤكد الفريق كل ما تعتمد عليه.",
+            "عند اختيار «اسأل الذكاء الاصطناعي المجاني»، يُرسل سؤالك ورسائل الذكاء الاصطناعي الأخيرة والصفحة التي تقرؤها إلى Cloudflare Workers AI مع مقتطفات من الموقع العام والإجابات الجاهزة المعتمدة. لا يُرسل دليل النظام الخاص. تعالج Cloudflare الطلب وفق شروطها. وعند نفاد الحد المجاني تبقى الإجابات الجاهزة ونموذج التواصل متاحين. لا تحفظ JAKH محادثات المساعد: يحتفظ متصفحك بالمحادثة الحالية حتى تغلق التبويب أو تبدأ محادثة جديدة.",
             "يرجى عدم كتابة معلومات شخصية أو سرية أو معلومات دفع في المحادثة. وللتواصل مع الفريق استخدم نموذج طلب العرض التوضيحي أو نموذج التواصل. ويحدّ عداد المحاولات نفسه بحسب عنوان IP من عدد الأسئلة الممكنة."
           ]
         },

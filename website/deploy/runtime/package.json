@@ -4,7 +4,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@anthropic-ai/sdk": "1.16.0",
     "nodemailer": "10.1.2"
   }
 }

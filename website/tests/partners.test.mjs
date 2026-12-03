@@ -18,7 +18,7 @@ test('partner pages exist in English and Arabic and pair with each other', () =>
 
 test('the built partner page states the owner rules and links the agreement', async () => {
   const en = await built('en.partners');
-  for (const text of ['20%', 'Excluding VAT', 'after any discount', 'First year only', 'Renewals and later years are not included',
+  for (const text of ['20%', 'Excluding VAT', 'after any discount', 'subscription fees actually received', 'First year only', 'Renewals and later years are not included',
     'Implementation, set-up', 'fully paid its first year', 'Bank and transfer charges are on the partner’s side', '/en/partners/agreement/',
     'Apply to become a partner', 'Register a referral']) assert.ok(en.includes(text), text);
   const ar = await built('ar.partners');
@@ -33,7 +33,7 @@ test('the worked example comes from the published Team pack: 12 months of $250 a
 test('the agreement shows its version and the same rules in both languages', async () => {
   const en = await built('en.partner-agreement'), ar = await built('ar.partner-agreement');
   assert.ok(en.includes(PARTNER_AGREEMENT_VERSION.label[0]) && ar.includes(PARTNER_AGREEMENT_VERSION.label[1]));
-  for (const text of ['first 12 months', 'excluding VAT', 'within 30 days', 'six months', 'laws of the United Arab Emirates']) assert.ok(en.includes(text), text);
+  for (const text of ['first 12 months', 'actually received by JAKH', 'first eligible registration accepted by JAKH', 'excluding VAT', 'within 30 days', 'six months', 'laws of the United Arab Emirates']) assert.ok(en.includes(text), text);
   assert.equal((en.match(/<h2>/g) || []).length, (ar.match(/<h2>/g) || []).length);
 });
 

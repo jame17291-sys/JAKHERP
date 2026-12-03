@@ -78,14 +78,14 @@ class WebsiteR23(unittest.TestCase):
         self.assertEqual(result['failures'], [])
         self.assertEqual(result['pages_ok'], 76)
 
-    def test_the_image_gets_every_server_file_the_knowledge_and_the_pinned_sdk(self):
+    def test_the_image_gets_every_server_file_the_knowledge_and_the_mail_runtime(self):
         manifest = json.loads((ROOT / 'deploy/release/website-r23.json').read_text())
         # Before R23 only server/index.mjs was copied: the partner form types in enquiries.mjs would never go live.
         self.assertEqual(set(manifest['server_files']), {'index.mjs', 'enquiries.mjs', 'chat.mjs'})
-        self.assertTrue(manifest['runtime_files']['sdk'])
-        self.assertGreater(manifest['runtime_files']['count'], 100)
+        self.assertTrue(manifest['runtime_files']['mail'])
+        self.assertGreater(manifest['runtime_files']['count'], 10)
         lock = json.loads((ROOT / 'website/deploy/runtime/package-lock.json').read_text())
-        self.assertEqual(lock['packages']['']['dependencies'], {'@anthropic-ai/sdk': '1.16.0', 'nodemailer': '10.1.2'})
+        self.assertEqual(lock['packages']['']['dependencies'], {'nodemailer': '10.1.2'})
         self.assertTrue(all(item.get('integrity', '').startswith('sha512-') for name, item in lock['packages'].items() if name))
         self.assertEqual(manifest['expect_text']['/api/chat?r23=status'], '{"available":')
 

@@ -12,8 +12,8 @@ Owner: partner landing page with 20% commission, a referral portal and a short a
 website and OPS notifications. Branch `work/website-partners-2026-12-03`: website R23 (`jakh-website-20261203-r23`,
 76 pages / 160 redirects, parent only the live R22 image `c67dc887…`), OPS gains "Partner application" and "Partner
 referral" and keeps the live Training Library link, and `website_inbox.py` sets the inbox on the same website image.
-R23 also adds the website assistant "Ask JAKH" (`/api/chat`, Claude through the pinned Anthropic SDK), which stays off
-until the owner sets an Anthropic API key with `run_website_chat_key.sh`; and it now copies `server/enquiries.mjs` into
+R23 also adds Ask JAKH: a free bilingual FAQ menu with typed suggestions, plus optional Cloudflare Workers Free AI
+only after an explicit visitor action and verified free-plan configuration with `run_website_chat_key.sh`; and it now copies `server/enquiries.mjs` into
 the image (earlier releases copied only `server/index.mjs`). One owner command,
 `deploy/release/run_website_partners.sh <commit> <inbox>`, then optionally the key step. Nothing deployed.
 [Handover](../handover/website-partners-2026-12-03/README.md).

@@ -21,12 +21,7 @@ JAKH_SOURCE=${JAKH_SOURCE:-"$HOME/jakh-publish-dcwaWA/source"}
 JAKH_VM=jame17291@instance-20261015-185136
 JAKH_SSH=(--zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52)
 test -d "$JAKH_SOURCE/.git" || stop "the source folder $JAKH_SOURCE is missing."
-for JAKH_OLD in "$HOME"/jakh-website-r2[0123]-??????; do
-  if [[ -d "$JAKH_OLD" && ! -L "$JAKH_OLD" ]]; then
-    echo "Removing an old website build copy: $JAKH_OLD"
-    rm -rf -- "$JAKH_OLD" 2>/dev/null || sudo rm -rf -- "$JAKH_OLD" || stop "could not remove $JAKH_OLD. Return this line."
-  fi
-done
+# Preserve previous build copies; stop for capacity rather than deleting user work.
 JAKH_FREE_KB=$(df -Pk "$HOME" | awk 'END {print $4}')
 [[ "$JAKH_FREE_KB" -gt 512000 ]] || stop "Cloud Shell has only $((JAKH_FREE_KB / 1024)) MB free and 500 MB is needed. Return this line."
 git -C "$JAKH_SOURCE" fetch origin "$JAKH_BRANCH"

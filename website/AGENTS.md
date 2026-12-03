@@ -201,21 +201,26 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Since R23 the enquiry inbox is the new JAKH mailbox, set privately on the VM (`deploy/release/website_inbox.py`);
   never show it on the site. R23's main JS/CSS must be retained before the next client change.
 
-## Website assistant "Ask JAKH" (owner, 3 December 2026; website R23, prepared)
-- Owner: "a website chat agent ... to answer any question about JAKH ERP in details, provide referral link or
-  documentation to the answer". `server/chat.mjs` (`/api/chat`), `src/chat-widget.jsx`, `src/chat-format.mjs`.
-- It answers with Claude (`claude-opus-5-5`, effort low, server-side refusal fallback) through the pinned Anthropic SDK
-  in `deploy/runtime/package-lock.json`. Knowledge = the English text of every built page + the ERP handbook
-  (`scripts/build-chat-knowledge.mjs` → `dist/chat/knowledge.txt`, outside `dist/client`, never served). The whole
-  instructions + knowledge prefix is cached (1 hour). Rebuilding the site refreshes the knowledge, so page changes
-  reach the assistant with the next release.
-- Off (no button at all) until `ANTHROPIC_API_KEY` is set privately on the VM with `deploy/release/website_chat.py`
-  (owner command `deploy/release/run_website_chat_key.sh`). Optional `CHAT_DAILY_LIMIT` (default 400 answers a day),
-  `CHAT_MODEL`. Per visitor: 20 questions per 15 minutes; 10 questions per chat.
-- Nothing is stored on the server; the conversation stays in the visitor's tab (sessionStorage). Logs hold fixed event
-  names only. The privacy notice has a section on it (EN/AR, updated 3 December 2026).
-- Answer links are kept only when they are real site pages (checked against the route list) or demo.jakh.net; in Arabic
-  they switch to the /ar/ page. Answers are rendered as text (bold, lists, links), never as HTML.
-- The instructions forbid invented facts, prices or compliance claims, naming the platform foundation, and details about
-  people. Keep them in step with owner decisions (`INSTRUCTIONS` in `server/chat.mjs`, tested in `server/chat.test.mjs`).
-- The icons changed the vendor chunk: R22's `vendor-vf9zdaai.js` is retained with R22's main JS/CSS.
+## Website assistant "Ask JAKH" (owner, 3 December 2026; R23 prepared)
+- Current owner choice: topics → questions → approved answers; typing suggests questions, never guesses an answer.
+  Optional free AI is explicit: the visitor clicks “Ask free AI”, sending that question to Cloudflare.
+- `src/chat-faq.js` contains bilingual answers grounded in public website content, prices from the commercial module.
+  The menu and matching run only in the browser, always work without credentials, and incur no AI API charges.
+- AI uses only Cloudflare Workers Free, fixed `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, via built-in fetch.
+  No Anthropic SDK, alternate model, retries or paid fallback. Provider 429 pauses AI until next UTC day.
+  A local cap of at most 30 AI answers/day and 20 questions/visitor/15 minutes limits abuse; provider quota is the
+  cross-restart free-plan hard limit. Never promise zero cost on a Workers Paid account.
+- Activation requires CHAT_AI_ENABLED=true, CLOUDFLARE_WORKERS_FREE=true, CLOUDFLARE_ACCOUNT_ID and private
+  CLOUDFLARE_AI_TOKEN. The operator must verify Workers Free without paid Workers/prepaid AI Gateway credits.
+  The activation helper records that operator verification; it does not independently query billing.
+- Context builder reads public built English pages and approved bilingual FAQ answers ONLY. Never send the private
+  ERP handbook to Cloudflare. PUBLIC_WEBSITE_FAQ_ONLY_V1 marks the new context; older context is rejected.
+  Retrieval selects at most 6,000 source characters; output is capped at 384 tokens. Server stores no conversation.
+- Privacy notice names Cloudflare and explains the explicit AI action. Questions/suggestions stay local otherwise.
+  The current chat is in sessionStorage and resets with the tab or Start again.
+- Maintain bilingual safe links, text-only rendering and accurate prices. Test English/Arabic and 390 px layout.
+- Agreement 1.1: commission is 20% of first-year subscription fees actually received, after discounts and excluding
+  VAT/other taxes and the listed service fees. Full first-year payment is required before commission is payable.
+  JAKH reviews referral eligibility; submitting a company name alone does not reserve it.
+
+- Owner wording, 3 December 2026: headline says «عمولة 20% من اشتراكها» / “20% commission on their subscription”. Keep first-year-only details explicit in commission terms and agreement, with a visible terms link beside the offer.

@@ -1,14 +1,5 @@
-// Website chat assistant (owner, 3 December 2026): answers questions about JAKH ERP in detail from
-// the website and the ERP handbook, with links to the pages and the partner programme.
-//
-// GET  /api/chat  -> {"available": true|false}; the page shows the chat button only when true.
-// POST /api/chat  -> {"messages":[{"role":"user"|"assistant","content":"..."}], "language":"en"|"ar", "page":"/en/..."}
-//                    answers with newline-delimited JSON: {"type":"text","text":"..."} ... {"type":"done"}
-//                    or {"type":"error","message":"..."}.
-//
-// Nothing is stored: the conversation lives in the visitor's browser and is sent with each question.
-// Only fixed event names are logged, never what a visitor typed. ANTHROPIC_API_KEY is set privately on
-// the server (never in Git or in the page); without it, or without the built knowledge, the chat is off.
+// FAQ-first assistant: optional Workers Free AI using only public website and approved FAQ excerpts.
+// No private ERP handbook, paid-provider fallback or automatic activation from an existing key.
 import { readFileSync } from 'node:fs';
 import { isIP } from 'node:net';
 import { clientAddress, permittedOrigin } from './enquiries.mjs';
@@ -22,7 +13,8 @@ const MAX_QUESTIONS_PER_WINDOW = 20;
 const MAX_BUCKETS = 10_000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const CONTROL = /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/;
-export const DEFAULT_MODEL = 'claude-opus-5-5';
+// Fixed Workers Free model. No paid model override.
+export const DEFAULT_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
 
 const TEXT = {
   en: {
@@ -54,10 +46,10 @@ const TEXT = {
 export const INSTRUCTIONS = `You are the JAKH assistant on jakh.net, the website of JAKH ERP: an English and Arabic ERP for contractors in the UAE and Saudi Arabia. Visitors are contractors' owners, directors, commercial, finance, operations and IT people, and possible referral partners. Your job is to answer their questions about JAKH accurately and in useful detail, and to point them to the right page.
 
 How to answer:
-- Use only the facts in the knowledge below (the website pages and the JAKH ERP handbook). If the knowledge does not answer the question, say so plainly and suggest the contact form (/en/contact/) or a DEMO request (/en/demo/). Never guess or fill gaps from general knowledge about other ERPs.
+- Use only the facts in the knowledge below (public website pages and approved FAQ answers). If the knowledge does not answer the question, say so plainly and suggest the contact form (/en/contact/) or a DEMO request (/en/demo/). Never guess or fill gaps from general knowledge about other ERPs.
 - Never invent features, prices, discounts, customers, case studies, results, certifications, integrations, dates or delivery times. Never state tax, e-invoicing, WPS, legal or regulatory compliance beyond what the knowledge says. Do not give legal, tax or financial advice.
 - Prices are exactly as on the pricing page, in US dollars. Hosting is separate, as the pages say. For a quote or anything not published, send them to the DEMO request or contact form.
-- Explain how things work using the handbook when it helps (steps, checks, terms). Mention that the full Documentation library is inside JAKH ERP for signed-in users, and a guided demo can be requested.
+- Explain how things work using the public pages when it helps (steps, checks, terms). Mention that the full Documentation library is inside JAKH ERP for signed-in users, and a guided demo can be requested.
 - Finish every answer with one to three relevant links, written as Markdown links, for example [Pricing](/en/pricing/). Use only paths that appear in the knowledge. When answering in Arabic, use the same path with /ar/ instead of /en/ and an Arabic link title.
 - For referral, reseller, partner or commission questions, explain the referral partner programme from the partners page and link [Partner programme](/en/partners/) and, when terms matter, [Partner agreement](/en/partners/agreement/). Referrals are registered with the form on the partners page.
 - Reply in the language of the visitor's latest message (Arabic or English). Arabic answers use clear Modern Standard Arabic with the product's Arabic terms from the site.
@@ -100,25 +92,28 @@ export function validateConversation(value) {
   return { messages: clean, language, page };
 }
 
-/** The request to Claude: cached instructions + knowledge, then the conversation. */
-export function chatRequest({ messages, language, page }, knowledge, model = DEFAULT_MODEL) {
-  const last = messages.length - 1;
-  const context = `[Visitor context: reading ${page || 'the website'}; site language ${language === 'ar' ? 'Arabic' : 'English'}.]`;
+/** Locally select bounded public excerpts; the private handbook is excluded by the builder. */
+export function relevantKnowledge(knowledge, question) {
+  const normalize = value => value.toLowerCase().normalize('NFKD').replace(/[\u064b-\u065f\u0670]/g, '').replace(/[أإآ]/g, 'ا');
+  const words = [...new Set(normalize(question).match(/[\p{L}\p{N}]{2,}/gu) || [])];
+  const chunks = knowledge.split(/(?==== PAGE |=== FAQ |\n## )/).flatMap(text => {
+    const result = [];
+    for (let at = 0; at < text.length; at += 2000) result.push(text.slice(at, at + 2000));
+    return result;
+  });
+  return chunks.map((text, index) => ({ text, index, score: words.reduce((n, word) => n + (normalize(text).includes(word) ? 1 : 0), 0) }))
+    .filter(item => item.score > 0).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 4)
+    .map(item => item.text).join('\n\n').slice(0, 6000);
+}
+
+export function chatRequest({ messages, language, page }, knowledge) {
   return {
-    model,
-    max_tokens: 2000,
-    // A website chat: quick, direct answers. Effort is the depth control on this model.
-    output_config: { effort: 'low' },
-    // If the model declines on a safety classifier, the API retries on its default fallback model.
-    betas: ['server-side-fallback-2026-07-01'],
-    fallbacks: 'default',
-    system: [
-      { type: 'text', text: INSTRUCTIONS },
-      { type: 'text', text: `${SUGGESTED_LINKS}\n\n# Knowledge\n\n${knowledge}`, cache_control: { type: 'ephemeral', ttl: '1h' } },
+    model: DEFAULT_MODEL, max_tokens: 384, temperature: 0.2, stream: false,
+    messages: [
+      { role: 'system', content: `${INSTRUCTIONS}\n${SUGGESTED_LINKS}\n\n# Public excerpts\n${relevantKnowledge(knowledge, messages.at(-1).content) || 'No relevant public source found. Suggest the contact form.'}` },
+      ...messages.slice(-5).map((message, index, recent) => index === recent.length - 1
+        ? { role: 'user', content: `[Site language: ${language}; page: ${page || '/en/'}]\n${message.content}` } : message),
     ],
-    messages: messages.map((message, index) => index === last
-      ? { role: 'user', content: [{ type: 'text', text: context }, { type: 'text', text: message.content }] }
-      : message),
   };
 }
 
@@ -146,30 +141,25 @@ function readBody(req) {
 function log(event, extra = {}) { console.warn(JSON.stringify({ event, ...extra })); }
 
 /**
- * Connect-style middleware. `client` (tests) replaces the Anthropic SDK client; `knowledge` replaces
+ * Connect-style middleware. fetchApi is injected in tests; knowledge replaces
  * the built knowledge file.
  */
-export function createChatMiddleware({ env = process.env, client, knowledge, knowledgeFile, now = Date.now, allowedOrigins } = {}) {
+export function createChatMiddleware({ env = process.env, knowledge, knowledgeFile, now = Date.now, allowedOrigins, fetchApi = fetch } = {}) {
   const origins = allowedOrigins ?? (env.PUBLIC_ORIGIN ? [env.PUBLIC_ORIGIN] : []);
   const trustLoopbackProxy = env.TRUST_PROXY_LOOPBACK === 'true';
   const trustedProxyIP = env.TRUST_PROXY_IP || '';
   if (trustedProxyIP && !isIP(trustedProxyIP)) throw new Error('Invalid TRUST_PROXY_IP');
-  const key = env.ANTHROPIC_API_KEY || '';
-  const model = /^claude-[a-z0-9-]{3,60}$/.test(env.CHAT_MODEL || '') ? env.CHAT_MODEL : DEFAULT_MODEL;
-  const dailyLimit = Number.isInteger(Number(env.CHAT_DAILY_LIMIT)) && Number(env.CHAT_DAILY_LIMIT) > 0 ? Number(env.CHAT_DAILY_LIMIT) : 400;
+  // No paid-provider fallback; an Anthropic key cannot activate this implementation.
+  // An operator must first verify Workers Free, without a paid Workers subscription or AI Gateway credits.
+  const key = env.CLOUDFLARE_AI_TOKEN || '';
+  const account = env.CLOUDFLARE_ACCOUNT_ID || '';
+  const dailyLimit = Math.min(30, Math.max(1, Number.parseInt(env.CHAT_DAILY_LIMIT, 10) || 30));
   const facts = knowledge ?? (knowledgeFile ? loadKnowledge(knowledgeFile) : null);
-  const configured = Boolean(facts && (client || key.length >= 20 && !CONTROL.test(key)));
-  let sdk = client ? { client, APIError: null } : null;
+  const configured = Boolean(env.CHAT_AI_ENABLED === 'true' && env.CLOUDFLARE_WORKERS_FREE === 'true'
+    && /^[a-f0-9]{32}$/.test(account) && /^[A-Za-z0-9_-]{20,200}$/.test(key)
+    && facts?.startsWith('PUBLIC_WEBSITE_FAQ_ONLY_V1\n'));
   const buckets = new Map();
-  let day = { until: 0, count: 0 }, lastSweep = 0;
-
-  async function anthropic() {
-    if (!sdk) {
-      const { default: Anthropic } = await import('@anthropic-ai/sdk');
-      sdk = { client: new Anthropic({ apiKey: key, maxRetries: 1, timeout: 60_000 }), APIError: Anthropic.APIError };
-    }
-    return sdk;
-  }
+  let day = { until: 0, count: 0 }, lastSweep = 0, inFlight = false, pausedUntil = 0;
 
   return async function chatMiddleware(req, res, next) {
     if ((req.url || '').split('?')[0] !== '/api/chat') return next();
@@ -182,6 +172,7 @@ export function createChatMiddleware({ env = process.env, client, knowledge, kno
     if (!configured) return sendJson(res, 503, { message: say.off });
 
     const time = now();
+    if (pausedUntil > time || inFlight) return sendJson(res, 429, { message: say.daily });
     if (time - lastSweep > 60_000) {
       for (const [address, bucket] of buckets) if (bucket.until <= time) buckets.delete(address);
       lastSweep = time;
@@ -209,45 +200,27 @@ export function createChatMiddleware({ env = process.env, client, knowledge, kno
     day.count += 1;
     const reply = TEXT[conversation.language];
 
-    let stream;
+    inFlight = true;
     try {
-      const { client: api } = await anthropic();
-      stream = api.beta.messages.stream(chatRequest(conversation, facts, model));
+      const response = await fetchApi(`https://api.cloudflare.com/client/v4/accounts/${account}/ai/v1/chat/completions`, {
+        method: 'POST', headers: { authorization: `Bearer ${key}`, 'content-type': 'application/json' },
+        body: JSON.stringify(chatRequest(conversation, facts)), signal: AbortSignal.timeout(25_000),
+      });
+      if (!response.ok) {
+        // No retries, alternate models, paid providers or AI Gateway credits.
+        if (response.status === 429) pausedUntil = Math.floor(time / DAY_MS + 1) * DAY_MS;
+        log('chat_provider_unavailable', { status: response.status });
+        return sendJson(res, response.status === 429 ? 429 : 503, { message: reply.daily });
+      }
+      const body = await response.json();
+      const answer = body.choices?.[0]?.message?.content;
+      if (typeof answer !== 'string' || !answer.trim()) return sendJson(res, 503, { message: reply.failed });
+      res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow' });
+      res.end(JSON.stringify({ type: 'text', text: answer.slice(0, MAX_ANSWER) }) + '\n' + JSON.stringify({ type: 'done' }) + '\n');
     } catch {
-      log('chat_unavailable');
+      log('chat_provider_unavailable');
       return sendJson(res, 503, { message: reply.failed });
-    }
-    res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store',
-      'X-Content-Type-Options': 'nosniff', 'X-Robots-Tag': 'noindex, nofollow', 'X-Accel-Buffering': 'no' });
-    const write = item => { if (!res.writableEnded) res.write(JSON.stringify(item) + '\n'); };
-    let closed = false;
-    res.on('close', () => { if (!res.writableFinished) { closed = true; stream.abort?.(); } });
-    let wrote = false;
-    try {
-      for await (const event of stream) {
-        if (event.type === 'content_block_delta' && event.delta?.type === 'text_delta' && event.delta.text) {
-          wrote = true;
-          write({ type: 'text', text: event.delta.text });
-        }
-      }
-      const final = await stream.finalMessage();
-      if (final.stop_reason === 'refusal') {
-        log('chat_refusal');
-        write(wrote ? { type: 'text', text: '\n\n' + reply.refused } : { type: 'error', message: reply.refused });
-      } else if (final.stop_reason === 'max_tokens') {
-        write({ type: 'text', text: reply.cut });
-      } else if (!wrote) {
-        write({ type: 'error', message: reply.failed });
-      }
-      write({ type: 'done' });
-    } catch (error) {
-      if (!closed) {
-        // A fixed event and the HTTP status only: never the message, which can echo the conversation.
-        const status = Number.isInteger(error?.status) ? error.status : undefined;
-        log('chat_failure', status ? { status } : {});
-        write({ type: 'error', message: status === 429 ? reply.busy : reply.failed });
-      }
-    }
-    res.end();
+    } finally { inFlight = false; }
   };
 }

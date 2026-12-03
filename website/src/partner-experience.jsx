@@ -1,6 +1,6 @@
 // Referral partner programme (owner, 3 December 2026): one page that explains the programme,
 // two forms (apply, register a referral) and the partner agreement. The commission rules are the
-// owner's: 20% of the first year's subscription (annual recurring revenue) after discounts and
+// owner's: 20% of the first year's subscription fees actually received after discounts and
 // excluding VAT, nothing on implementation or set-up, paid by bank transfer once the customer has
 // fully paid its first year, bank charges on the partner's side. Anyone may apply.
 import { useEffect, useRef, useState } from 'react';
@@ -29,13 +29,13 @@ const STEPS = {
   en: [
     ['Apply', 'Fill in the short form below. It takes about two minutes, and there is no fee to join.'],
     ['We confirm', 'We reply within one working day and confirm you as a JAKH partner by email.'],
-    ['Register your referral', 'Tell us about the company before or when you introduce them. We confirm within two working days that the referral is yours.'],
+    ['Register your referral', 'Tell us about the company before or when you introduce them. We confirm within two working days whether the referral is accepted.'],
     ['Get paid', `When the customer has fully paid its first year, we pay you ${COMMISSION_PERCENT}% by bank transfer.`],
   ],
   ar: [
     ['قدّم طلبك', 'عبّئ النموذج القصير أدناه. يستغرق نحو دقيقتين، والانضمام مجاني.'],
     ['نؤكد انضمامك', 'نرد خلال يوم عمل واحد ونؤكد انضمامك شريكاً لـ JAKH عبر البريد الإلكتروني.'],
-    ['سجّل إحالتك', 'أخبرنا عن الشركة قبل تعريفنا بها أو عند ذلك، ونؤكد خلال يومَي عمل أن الإحالة مسجّلة باسمك.'],
+    ['سجّل إحالتك', 'أخبرنا عن الشركة قبل تعريفنا بها أو عند ذلك، ونؤكد خلال يومَي عمل قبول الإحالة من عدمه.'],
     ['احصل على عمولتك', `عندما يسدّد العميل قيمة سنته الأولى كاملة، نحوّل لك ${COMMISSION_PERCENT}% بتحويل بنكي.`],
   ],
 };
@@ -53,7 +53,7 @@ const ROLES = {
 
 function commissionRules(locale) {
   return locale === 'ar' ? [
-    ['النسبة', `${COMMISSION_PERCENT}% من قيمة اشتراك السنة الأولى (الإيراد السنوي المتكرر).`],
+    ['النسبة', `${COMMISSION_PERCENT}% من رسوم اشتراك السنة الأولى التي تستلمها JAKH فعلاً.`],
     ['بعد الخصم', 'تُحتسب على المبلغ الذي يدفعه العميل فعلاً بعد أي خصم.'],
     ['دون ضريبة القيمة المضافة', 'لا تشمل ضريبة القيمة المضافة ولا أي ضرائب أخرى.'],
     ['السنة الأولى فقط', 'لا تشمل التجديدات ولا السنوات اللاحقة.'],
@@ -61,7 +61,7 @@ function commissionRules(locale) {
     ['موعد الدفع', 'خلال 30 يوماً من سداد العميل كامل قيمة سنته الأولى.'],
     ['طريقة الدفع', 'تحويل بنكي بالدولار الأمريكي إلى حساب باسمك أو باسم شركتك. يتحمّل الشريك رسوم البنك والتحويل.'],
   ] : [
-    ['Rate', `${COMMISSION_PERCENT}% of the customer’s first-year subscription value (annual recurring revenue).`],
+    ['Rate', `${COMMISSION_PERCENT}% of first-year subscription fees actually received by JAKH.`],
     ['After discounts', 'Worked out on what the customer actually pays, after any discount.'],
     ['Excluding VAT', 'VAT and any other taxes are not included.'],
     ['First year only', 'Renewals and later years are not included.'],
@@ -78,7 +78,7 @@ function faq(locale) {
     ['هل الانضمام مجاني؟', 'نعم. لا توجد رسوم انضمام ولا أهداف مبيعات إلزامية.'],
     ['هل تشمل العمولة تجديد الاشتراكات؟', 'لا. العمولة على قيمة اشتراك السنة الأولى فقط.'],
     ['كيف تُحوَّل العمولة؟', 'بتحويل بنكي بالدولار الأمريكي إلى حساب باسمك أو باسم شركتك. إذا تعذّر التحويل إلى بلدك، نتفق معك على طريقة نظامية أخرى.'],
-    ['ماذا لو سجّل شريكان الشركة نفسها؟', 'تُنسب الإحالة إلى أول من سجّلها، وتبقى محفوظة باسمه ستة أشهر من تاريخ التسجيل.'],
+    ['ماذا لو سجّل شريكان الشركة نفسها؟', 'نراجع كل إحالة قبل قبولها. في الإحالات المؤهلة، تكون الأولوية لأول تسجيل مقبول وتُحفظ الإحالة ستة أشهر من التسجيل. قد لا يتأهل العملاء الحاليون والشركات التي تناقش JAKH بالفعل.'],
     ['هل يمكنني إعادة بيع JAKH بنفسي؟', 'برنامجنا الحالي برنامج إحالة: يتعاقد العميل مع JAKH مباشرة ونصدر له الفواتير. يسعدنا الحديث عن أشكال تعاون أخرى مع الشركاء النشطين لاحقاً.'],
   ] : [
     ['Can I join from outside the UAE?', 'Yes. Partners from any country are welcome, and you can work fully remotely.'],
@@ -86,14 +86,14 @@ function faq(locale) {
     ['Does it cost anything to join?', 'No. There is no joining fee and no sales target.'],
     ['Is commission paid on renewals?', 'No. Commission is on the first year’s subscription only.'],
     ['How is commission paid?', 'By bank transfer in US dollars to an account in your name or your company’s name. If a transfer to your country is not possible, we will agree another lawful way with you.'],
-    ['What if two partners register the same company?', 'The referral belongs to whoever registered it first, and it stays theirs for six months from the registration date.'],
+    ['What if two partners register the same company?', 'We review each referral before accepting it. For eligible introductions, the first accepted registration takes priority and is protected for six months from registration. Existing customers and companies already in active discussion with JAKH may not qualify.'],
     ['Can I resell JAKH myself?', 'Our programme is a referral programme: the customer signs with JAKH directly and we invoice them. We are happy to talk about other ways of working with active partners later.'],
   ];
 }
 
 export function PartnerHighlights({ locale }) {
   const items = [
-    [HandshakeIcon, `${COMMISSION_PERCENT}%`, word(locale, 'of the first year’s subscription for every customer you refer', 'من اشتراك السنة الأولى عن كل عميل تُحيله')],
+    [HandshakeIcon, `${COMMISSION_PERCENT}%`, word(locale, 'commission on subscriptions from your referrals', 'عمولة على اشتراكات العملاء الذين تُحيلهم')],
     [GlobeIcon, word(locale, 'Anyone', 'الجميع'), word(locale, 'Individuals, freelancers and companies, in any country', 'أفراداً ومستقلين وشركات، من أي دولة')],
     [WrenchIcon, word(locale, 'We do the work', 'نتولى العمل'), word(locale, 'Demos, implementation, set-up and support are handled by JAKH', 'العروض والتنفيذ والتهيئة والدعم على JAKH')],
   ];
@@ -139,7 +139,7 @@ function ReferralForm({ locale, t }) {
       message: prepareReferralMessage({ partnerName: f.partnerName, partnerEmail: f.partnerEmail, country: f.country, users: f.users, notes: f.notes }) });
     pending.current = false;if (result.ok) { setState('sent');form.current?.reset(); } else setState(result.reason);
   }
-  if (state === 'sent') return <div className="form-success" role="status" ref={success} tabIndex={-1}><CheckCircleIcon size={42}/><h3>{word(locale, 'Thank you. Your referral has been registered.', 'شكراً لك. تم تسجيل إحالتك.')}</h3><p>{word(locale, 'We record the date and time we received it. We will confirm by email within two working days that the referral is yours, then contact the company.', 'سجّلنا تاريخ ووقت استلامها. سنؤكد لك عبر البريد الإلكتروني خلال يومَي عمل أن الإحالة باسمك، ثم نتواصل مع الشركة.')}</p><button className="button" onClick={() => setState('idle')}>{word(locale, 'Register another referral', 'سجّل إحالة أخرى')}</button></div>;
+  if (state === 'sent') return <div className="form-success" role="status" ref={success} tabIndex={-1}><CheckCircleIcon size={42}/><h3>{word(locale, 'Thank you. Your referral has been registered.', 'شكراً لك. تم تسجيل إحالتك.')}</h3><p>{word(locale, 'We record the date and time we received it. We will confirm by email within two working days whether the referral is accepted before contacting the company.', 'سجّلنا تاريخ ووقت استلامها. سنؤكد لك عبر البريد الإلكتروني خلال يومَي عمل قبول الإحالة من عدمه قبل التواصل مع الشركة.')}</p><button className="button" onClick={() => setState('idle')}>{word(locale, 'Register another referral', 'سجّل إحالة أخرى')}</button></div>;
   return <form ref={form} onSubmit={submit} aria-busy={state === 'sending'} aria-labelledby="partner-register-title">
     <p className="required-fields-note">{word(locale, 'Use the email you applied with, so we can match the referral to you.', 'استخدم البريد الإلكتروني الذي قدّمت به طلب الانضمام لنربط الإحالة بك.')}</p>
     <h4 className="partner-form-group">{word(locale, 'You, the partner', 'بياناتك كشريك')}</h4>
@@ -172,7 +172,7 @@ function PartnerForms({ locale }) {
       <div className="enquiry-panel partner-panel" id="partner-panel-apply" role="tabpanel" aria-labelledby="partner-tab-apply" hidden={tab !== 'apply'}><h3 id="partner-apply-title">{word(locale, 'Apply to become a JAKH partner', 'قدّم طلب الانضمام إلى شركاء JAKH')}</h3><ApplyForm locale={locale} t={t}/></div>
       <div className="enquiry-panel partner-panel" id="partner-panel-register" role="tabpanel" aria-labelledby="partner-tab-register" hidden={tab !== 'register'}><h3 id="partner-register-title">{word(locale, 'Register a referral', 'سجّل إحالة')}</h3><ReferralForm locale={locale} t={t}/></div>
       <aside className="enquiry-aside partner-aside"><p className="eyebrow">{word(locale, 'GOOD TO KNOW', 'معلومات مفيدة')}</p><ul>
-        {[word(locale, 'We reply within one working day.', 'نرد خلال يوم عمل واحد.'), word(locale, 'A referral is protected for six months from the date you register it.', 'تبقى الإحالة محفوظة باسمك ستة أشهر من تاريخ تسجيلها.'), word(locale, 'Every form is saved with the date and time we receive it.', 'يُحفظ كل نموذج بتاريخ ووقت استلامه.'), word(locale, 'Please do not share passwords or confidential project records.', 'يرجى عدم مشاركة كلمات المرور أو سجلات المشاريع السرية.')].map(text => <li key={text}><CheckCircleIcon size={20} aria-hidden="true"/><span>{text}</span></li>)}
+        {[word(locale, 'We reply within one working day.', 'نرد خلال يوم عمل واحد.'), word(locale, 'Accepted referrals are protected for six months from registration.', 'تبقى الإحالة المقبولة محفوظة باسمك ستة أشهر من تاريخ تسجيلها.'), word(locale, 'Every form is saved with the date and time we receive it.', 'يُحفظ كل نموذج بتاريخ ووقت استلامه.'), word(locale, 'Please do not share passwords or confidential project records.', 'يرجى عدم مشاركة كلمات المرور أو سجلات المشاريع السرية.')].map(text => <li key={text}><CheckCircleIcon size={20} aria-hidden="true"/><span>{text}</span></li>)}
       </ul><a className="text-link" href={url(locale, 'partner-agreement')}>{word(locale, 'Read the partner agreement', 'اقرأ اتفاقية الشريك')}<Arrow/></a></aside>
     </div>
   </div></section>;
@@ -223,10 +223,10 @@ const AGREEMENT = {
     ['Registering a referral', [
       'A referral counts from the date and time we receive your registration. We confirm within two working days whether it is accepted.',
       'An accepted referral is protected in your name for six months from the registration date. If the customer signs within that period, the commission is yours.',
-      'We may not accept a referral if the company is already a JAKH customer, or if we were already in discussion with it in the six months before your registration. If two partners register the same company, the first registration counts.',
+      'We may not accept a referral if the company is already a JAKH customer, or if we were already in discussion with it in the six months before your registration. If two partners register the same company, priority goes to the first eligible registration accepted by JAKH. Submitting a company name alone does not reserve it or create a right to commission.',
     ]],
     ['Your commission', [
-      `Your commission is ${COMMISSION_PERCENT}% of the subscription fees the customer pays for the first 12 months of its first JAKH subscription (its first-year annual recurring revenue), after any discount and excluding VAT and other taxes.`,
+      `Your commission is ${COMMISSION_PERCENT}% of subscription fees actually received by JAKH for the first 12 months of the customer’s first subscription, after any discount and excluding VAT and other taxes.`,
       'Commission is not paid on renewals or later years, or on implementation, set-up, data migration, training, custom work, hosting or any other one-off or third-party charges.',
     ]],
     ['When and how we pay', [
@@ -275,10 +275,10 @@ const AGREEMENT = {
     ['تسجيل الإحالة', [
       'تُحتسب الإحالة من تاريخ ووقت استلامنا تسجيلك، ونؤكد خلال يومَي عمل قبولها من عدمه.',
       'تبقى الإحالة المقبولة محفوظة باسمك ستة أشهر من تاريخ التسجيل، فإذا وقّع العميل خلال هذه المدة استحققت العمولة.',
-      'قد لا نقبل الإحالة إذا كانت الشركة عميلاً لـ JAKH بالفعل، أو كنا على تواصل معها خلال الأشهر الستة السابقة لتسجيلك. وإذا سجّل شريكان الشركة نفسها، يُعتد بالتسجيل الأول.',
+      'قد لا نقبل الإحالة إذا كانت الشركة عميلاً لـ JAKH بالفعل، أو كنا على تواصل معها خلال الأشهر الستة السابقة لتسجيلك. وإذا سجّل شريكان الشركة نفسها، تكون الأولوية لأول تسجيل مؤهل تقبله JAKH. لا يكفي إرسال اسم شركة لحجزها أو لاستحقاق العمولة.',
     ]],
     ['عمولتك', [
-      `عمولتك ${COMMISSION_PERCENT}% من رسوم الاشتراك التي يدفعها العميل عن أول 12 شهراً من اشتراكه الأول في JAKH (الإيراد السنوي المتكرر للسنة الأولى)، بعد أي خصم ودون ضريبة القيمة المضافة والضرائب الأخرى.`,
+      `عمولتك ${COMMISSION_PERCENT}% من رسوم الاشتراك التي يدفعها العميل عن أول 12 شهراً من اشتراكه الأول في JAKH والتي تستلمها JAKH فعلاً، بعد أي خصم ودون ضريبة القيمة المضافة والضرائب الأخرى.`,
       'لا تُستحق العمولة على التجديدات أو السنوات اللاحقة، ولا على رسوم التنفيذ أو التهيئة أو ترحيل البيانات أو التدريب أو الأعمال المخصّصة أو الاستضافة أو أي رسوم لمرة واحدة أو رسوم لأطراف أخرى.',
     ]],
     ['موعد الدفع وطريقته', [

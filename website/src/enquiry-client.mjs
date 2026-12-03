@@ -29,7 +29,7 @@ export function safeArticleLink(value) {
 
 // Partner programme forms (owner, 3 December 2026). They use the same /api/enquiries contract:
 // the extra answers go into the message text, like the demo form's workflow and country.
-export const PARTNER_AGREEMENT_VERSION = Object.freeze({ number: '1.0', date: '2026-12-03', label: ['Version 1.0, 3 December 2026', 'الإصدار 1.0، 3 ديسمبر 2026'] });
+export const PARTNER_AGREEMENT_VERSION = Object.freeze({ number: '1.1', date: '2026-12-03', label: ['Version 1.1, 3 December 2026', 'الإصدار 1.1، 3 ديسمبر 2026'] });
 
 export function preparePartnerMessage({ joiningAs = '', country = '', about = '' } = {}) {
   const lines = [`Joining as: ${joiningAs === 'company' ? 'A company' : 'An individual or freelancer'}`,
