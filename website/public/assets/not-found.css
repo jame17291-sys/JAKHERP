@@ -1,0 +1,21 @@
+/* The "Page not found" answer (public/404.html, website R22). Separate from the app bundle: the 404 loads no script. */
+:root { --ink: #183d39; --teal: #235e54; --muted: #536660; --pale: #f1f5ef; --line: #dce4dc; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; background: var(--pale); color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, Arial, sans-serif; line-height: 1.6;
+}
+.not-found { max-width: 46rem; margin: 0 auto; padding: 3.5rem 1rem 4rem; }
+.not-found-brand { display: inline-block; margin-bottom: 1.5rem; }
+.not-found-brand img { display: block; border-radius: 12px; }
+.not-found-part { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.5rem 1.5rem 1.25rem; margin-bottom: 1.25rem; }
+.not-found-part h1, .not-found-part h2 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.25; }
+.not-found-part p { margin: 0 0 1rem; color: var(--muted); }
+.not-found-links { display: flex; flex-wrap: wrap; gap: .5rem .75rem; }
+.not-found-links a {
+  color: var(--teal); text-decoration: underline; text-underline-offset: .2em; padding: .35rem .1rem; font-weight: 600;
+}
+.not-found-links a.not-found-primary {
+  background: var(--teal); color: #fff; text-decoration: none; border-radius: 999px; padding: .35rem 1rem;
+}
+.not-found-links a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }

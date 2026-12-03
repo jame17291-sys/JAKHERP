@@ -12,6 +12,21 @@ export const PUBLIC_DOWNLOADS = Object.freeze([
   '/downloads/jakh-cost-report-en.csv', '/downloads/jakh-cost-report-ar.csv',
   '/downloads/jakh-valuation-checklist-en.html', '/downloads/jakh-valuation-checklist-ar.html',
 ]);
+// R22 (3 December 2026): the top-level paths the ERP serves. Each first path segment of the routes declared by
+// the 166 modules the demo ERP installs (deploy/runtime-modules.json; jakh.net's own `/`, `/robots.txt` and the
+// gateway-blocked `/jakh-intake` left out), plus every module's `/<module>/static/` files. These keep their 302
+// to demo.jakh.net (old ERP links and e-mails); every other path now reaches the website, which serves only its
+// public files and answers anything else with its "Page not found" page.
+export const ERP_PATH_PREFIXES = Object.freeze([
+  '.well-known', 'account', 'allocation', 'auth', 'auth-timeout', 'base_import', 'base_import_module', 'base_setup',
+  'board', 'bus', 'calendar', 'dashboard', 'digest', 'discuss', 'doc', 'doc-bearer', 'enquiries', 'google_gmail', 'hr',
+  'hr_attendance', 'hr_work_entry', 'html_editor', 'invoice', 'jakh', 'json', 'jsonrpc', 'kpi', 'lead', 'leave', 'logo',
+  'logo.png', 'mail', 'mail_client_extension', 'mail_plugin', 'microsoft_outlook', 'my', 'odoo', 'payment', 'portal',
+  'print', 'product', 'project_sharing', 'rate', 'report', 's', 'sale', 'sale_pdf_quote_builder', 'scoped_app',
+  'scoped_app_icon_png', 'sms', 'spreadsheet', 'stock', 'survey', 'terms', 'web', 'web_editor', 'web_enterprise',
+  'web_unsplash', 'website', 'websocket', 'xmlrpc',
+]);
+export const PUBLIC_ROOT_FILES = Object.freeze(['/favicon.ico']);
 const defaultDist = fileURLToPath(new URL('../website/dist/client/', import.meta.url));
 const publishedMap = fileURLToPath(new URL('./marketing-routes.conf', import.meta.url));
 const defaultOutput = fileURLToPath(new URL('./marketing-routes.candidate.conf', import.meta.url));
@@ -42,11 +57,16 @@ export function renderMarketingMap(paths, namespaces) {
     throw new Error('Expected two declared locale namespaces');
   }
   const locales = namespaces.map(path => path.slice(1, -1)).join('|');
+  const erp = ERP_PATH_PREFIXES.map(prefix => prefix.replace(/[.]/g, '\\.')).join('|');
   return '# Generated from the matching page registry, built manifest and packaged public files.\n'
     + '# Exact public routes first; unknown locale/download paths go to Node for a genuine 404.\n'
     + routes.map(path => `"${path}" jakh_landing;`).join('\n') + '\n'
     + `~^/(?:${locales})(?:/|$) jakh_landing;\n`
-    + '~^/downloads(?:/|$) jakh_landing;\n';
+    + '~^/downloads(?:/|$) jakh_landing;\n'
+    // R22: regexes are tried in order, so the ERP's paths before the website's catch-all.
+    + `~^/(?:${erp})(?:/|$) jakh_erp;\n`
+    + '~^/[A-Za-z0-9_]+/static(?:/|$) jakh_erp;\n'
+    + '~^/ jakh_landing;\n';
 }
 
 export async function buildMarketingRoutes({ dist = defaultDist } = {}) {
@@ -75,6 +95,10 @@ export async function buildMarketingRoutes({ dist = defaultDist } = {}) {
     routes.push(alias.from);
   }
   for (const endpoint of ['/robots.txt', '/sitemap.xml']) await ordinaryFile(join(root, endpoint.slice(1)), root);
+  for (const file of PUBLIC_ROOT_FILES) {
+    await ordinaryFile(join(root, file.slice(1)), root);
+    routes.push(checkRoute(file));
+  }
 
   let staticFiles = 0;
   const downloadsFolder = join(root, 'downloads');
@@ -135,5 +159,5 @@ export async function writeMarketingRoutes(options = {}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   if (process.argv.length !== 2) throw new Error('This builder uses only the reviewed sibling website build and separate candidate output path');
   const result = await writeMarketingRoutes();
-  console.log(`Prepared ${result.pages} pages, ${result.redirects} redirects, ${result.staticFiles} packaged files and two locale/download-404 rules (${result.paths.length} exact routes).`);
+  console.log(`Prepared ${result.pages} pages, ${result.redirects} redirects, ${result.staticFiles} packaged files, two locale/download-404 rules, the ERP's paths and the website catch-all (${result.paths.length} exact routes).`);
 }

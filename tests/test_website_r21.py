@@ -47,6 +47,8 @@ class WebsiteR21(unittest.TestCase):
 
     def test_the_built_site_passes_every_r21_gate(self):
         routes = DIST / 'site-routes.json'
+        if (ROOT / 'deploy/release/website-r22.json').exists():
+            self.skipTest('The current build is website R22; R21 is a historical record')
         if not routes.exists():
             self.skipTest('Build the reviewed website first')
         engine = R21.configure()
