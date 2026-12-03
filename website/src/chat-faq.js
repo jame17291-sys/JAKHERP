@@ -241,7 +241,8 @@ const INDEX = FAQ_TOPICS.flatMap(topic => topic.questions.map(item => {
   for (const [text, weight] of [[`${topic.title[0]} ${topic.title[1]}`, 1], [item.k, 2], [`${item.q[0]} ${item.q[1]}`, 3]]) {
     for (const term of words(text).map(stem)) terms.set(term, Math.max(weight, terms.get(term) || 0));
   }
-  return { topic, item, terms };
+  const searchAliases = (item.searchAliases ?? []).map(alias => ` ${normalise(alias)} `);
+  return { topic, item, terms, searchAliases };
 }));
 
 /** The ready questions that best match what the visitor is typing: up to `limit`, best first. */
@@ -250,6 +251,7 @@ export function searchFaq(query, limit = 3) {
   const intent = /\b(?:commissions?|(?:partner|referral) payouts?)\b|عمول/.test(normalized) ? 'partners/commission'
     : /\b(?:demos?|demonstrations?)\b|عرض (?:توضيحي|تجريبي|موجه)|ديمو/.test(normalized) ? 'start/demo'
       : /^(?:كم السعر|كم سعر النظام|السعر|الاسعار|سعر الاشتراك|pricing)$/.test(normalized) ? 'pricing/cost' : '';
+  const phrase = ` ${normalized} `;
   const typed = words(query).map(stem).filter(word => word.length >= 2);
   if (!typed.length) return [];
   const last = typed.length - 1;
@@ -257,6 +259,9 @@ export function searchFaq(query, limit = 3) {
   const entries = intentTopic ? INDEX.filter(entry => entry.topic.id === intentTopic) : INDEX;
   const scored = entries.map(entry => {
     let score = intent === `${entry.topic.id}/${entry.item.id}` ? 100 : 0;
+    // Exact aliases identify a specific workflow even when the query also
+    // contains generic words shared by several FAQs.
+    if (entry.searchAliases.some(alias => phrase.includes(alias))) score += 10;
     typed.forEach((word, index) => {
       if (entry.terms.has(word)) score += entry.terms.get(word);
       // The word still being typed may be a prefix; any word of 4+ letters may be part of a longer one.

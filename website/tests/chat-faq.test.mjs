@@ -95,3 +95,17 @@ test('public workflow summaries cover the maintained handbook and show up in sea
     ['import a Primavera P6 schedule', 'schedule-import'], ['استيراد جدول زمني من بريمافيرا', 'schedule-import'],
   ]) assert.equal(searchFaq(query)[0]?.item.id, id, query);
 });
+
+test('P6 file and format searches put the schedule answer ahead of broader integration results', () => {
+  for (const query of [
+    'What should I validate in a Primavera P6 XER file before importing it?',
+    'كيف أراجع ملف XER من Primavera P6 قبل الاستيراد؟',
+    'How do I check a P6 file before import?',
+    'كيف أراجع ملف P6 قبل الاستيراد؟',
+    'كيف أراجع ملف XER قبل استيراده؟',
+  ]) assert.equal(searchFaq(query)[0]?.item.id, 'schedule-import', query);
+  for (const query of [
+    'How should I validate an external P6 integration event?',
+    'ماذا أراجع قبل استيراد حدث من تكامل P6؟',
+  ]) assert.equal(searchFaq(query)[0]?.item.id, 'integration', query);
+});

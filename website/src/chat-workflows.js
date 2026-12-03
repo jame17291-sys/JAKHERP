@@ -1,7 +1,7 @@
 // Public summaries of the maintained ERP Documentation articles. Keep the private handbook,
 // screen metadata and business records outside the website and the AI request.
-const row = (id, q, a, k, page, source) => ({
-  id, q, k, source,
+const row = (id, q, a, k, page, source, searchAliases) => ({
+  id, q, k, source, searchAliases,
   a: a.map((answer, at) => answer + '\n\n[' + ['Related JAKH guide', 'دليل JAKH ذي الصلة'][at] + '](/en/' + page + '/)'),
 });
 
@@ -32,7 +32,7 @@ export const WORKFLOW_TOPICS = [
     row('schedule-import', ['How do I import a Primavera P6 schedule?', 'كيف أستورد جدولاً زمنياً من Primavera P6؟'], [
       'Select the project and upload a supported P6 XER or XML file, or an MS Project XML file. Confirm the data date, run the file check and review the format, full WBS matches and any errors before accepting the import.',
       'اختر المشروع وارفع ملف P6 بصيغة XER أو XML، أو ملف MS Project بصيغة XML. أكّد تاريخ البيانات، وافحص الملف، وراجع الصيغة ومطابقة رموز هيكل العمل الكاملة والأخطاء قبل قبول الاستيراد.',
-    ], 'primavera p6 xer xml schedule progress planning ms project programme استيراد بريمافيرا برنامج جدول زمني تخطيط', 'solutions/projects-contracts', 'schedule'),
+    ], 'primavera p6 xer xml schedule progress planning ms project programme استيراد بريمافيرا برنامج جدول زمني تخطيط', 'solutions/projects-contracts', 'schedule', ['XER', 'P6 file', 'ملف P6']),
     row('forecast', ['How do I update the cost forecast?', 'كيف أحدّث توقع تكلفة المشروع؟'], [
       'Choose the project, work package and reporting date. Review posted actual costs and remaining work, document your cost-to-complete assumptions and submit the forecast through its independent review and approval route.',
       'اختر المشروع وحزمة العمل وتاريخ التقرير. راجع التكاليف الفعلية المرحّلة والأعمال المتبقية، ووثّق افتراضات تكلفة الإكمال وأرسل التوقع عبر مسار المراجعة والاعتماد المستقل.',
