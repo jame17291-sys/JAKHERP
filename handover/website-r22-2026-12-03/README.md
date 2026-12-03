@@ -7,7 +7,7 @@ Owner, 3 December 2026: "check SEO for jakh.net and fix anything required".
 
 ## The check (live jakh.net, 3 December 2026, from Claude's sandbox)
 
-- All 72 sitemap pages: 200, server-rendered (268–2,000+ words), one H1, no skipped heading level, unique titles and
+- All 72 sitemap pages: 200, server-rendered (268 to 1,619 words, median 626), one H1, no skipped heading level, unique titles and
   descriptions, self canonical, EN/AR/x-default pairs that match the sitemap, `lang`/`dir` right, no noindex, Open
   Graph/X tags, valid JSON-LD, image alt text and sizes, the R21 site icon. R21 is fully live.
 - 132 internal links, images and icons: all 200. `http://` → `https://` 301; `/` → `/en/` 308; missing trailing
