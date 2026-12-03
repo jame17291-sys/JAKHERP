@@ -31,6 +31,7 @@ function breadcrumbs(route) {
   const labels = copy[route.locale];
   const trail = [{ name: labels.home, item: canonicalFor(pageById(`${route.locale}.home`)) }];
   if (route.kind === 'article') trail.push({ name: labels.resources, item: canonicalFor(pageById(`${route.locale}.resources`)) });
+  if (route.kind === 'partner-agreement') trail.push({ name: labels.partners, item: canonicalFor(pageById(`${route.locale}.partners`)) });
   if (route.kind === 'workflow') trail.push({ name: labels.solutions, item: canonicalFor(pageById(`${route.locale}.solutions`)) });
   if (route.key !== 'home') trail.push({ name: route.title, item: canonicalFor(route) });
   return trail.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb }));

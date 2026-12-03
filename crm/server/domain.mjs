@@ -27,10 +27,11 @@ export const SOURCES = {
   partner: 'Partner',
   other: 'Other',
 };
-export const SOURCE_BY_KIND = { demo: 'website_demo', contact: 'website_contact', resource: 'website_checklist' };
+export const SOURCE_BY_KIND = { demo: 'website_demo', contact: 'website_contact', resource: 'website_checklist', referral: 'partner', partner: 'other' };
 
 // Website form vocabulary: the same values the website and JAKH ERP accept.
-export const ENQUIRY_KINDS = { demo: 'Demo request', contact: 'Contact', resource: 'Checklist request' };
+// Partner programme (owner, 3 December 2026): partner applications and the referrals partners register.
+export const ENQUIRY_KINDS = { demo: 'Demo request', contact: 'Contact', resource: 'Checklist request', partner: 'Partner application', referral: 'Partner referral' };
 export const ROLES = { owner: 'Owner', director: 'Director', commercial: 'Commercial', finance: 'Finance', operations: 'Operations', it: 'IT', other: 'Other' };
 export const COMPANY_SIZES = { '1-10': '1–10', '11-50': '11–50', '51-200': '51–200', '201-500': '201–500', '500+': '500+' };
 export const CONTACT_TOPICS = { sales: 'Sales', implementation: 'Implementation', support: 'Support', privacy: 'Privacy', other: 'Other' };

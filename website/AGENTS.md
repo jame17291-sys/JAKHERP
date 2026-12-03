@@ -186,3 +186,17 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Breadcrumb data uses the visible labels (Home, Resources, Solutions), not page titles. Every guide must be linked from a solution page (`articleSlugs` in `scripts/content/workflows.json`), and no page may skip a heading level; use a `visually-hidden` H2 where a section has no visible one.
 - The owner approved eight shorter titles on 1 December 2026; keep titles short enough for Google (about 60 characters with "| JAKH ERP").
 - Before the next client change after R21, retain R21's main JS/CSS (`index-D_ucrk4_.js`, `index-D-gwW7X9.css`) as R21 retained R20's (`index-oKxDbi29.js`, `index-DYNbQW_8.css`).
+
+## Referral partner programme (owner, 3 December 2026; website R23, prepared)
+- Owner's rules: 20% of the first year's subscription (ARR) after discount, VAT excluded, nothing on implementation or
+  set-up; paid after the customer has fully paid its first year; bank transfer, bank fees on the partner; anyone may
+  join (freelancer or company); referrals registered through a form; a short, polite partner agreement.
+- Pages `/en|ar/partners/` and `/en|ar/partners/agreement/` (`src/partner-experience.jsx`); 76 pages, 160 redirects.
+  The worked example comes from `USER_PACKS` (never type a figure). The agreement has a version
+  (`PARTNER_AGREEMENT_VERSION` in `src/enquiry-client.mjs`); a wording change is a new version and date.
+- Claude's own proposals on the page (owner to confirm): 6-month referral protection, payment within 30 days in USD,
+  30 days' notice of changes, UAE law. Reselling is not offered.
+- Forms use `/api/enquiries` types `partner` and `referral`; OPS must know them first (it does from this OPS update).
+- The footer now has About, Partner programme, Privacy and Website terms (placement proposed to the owner on 3 December 2026; move it if the owner prefers).
+- Since R23 the enquiry inbox is the new JAKH mailbox, set privately on the VM (`deploy/release/website_inbox.py`);
+  never show it on the site. R23's main JS/CSS must be retained before the next client change.

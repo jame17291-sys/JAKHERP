@@ -6,6 +6,15 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 3 December 2026 — Prepared, not live: referral partner programme (website R23, OPS update, new inbox)
+
+Owner: partner landing page with 20% commission, a referral portal and a short agreement; the new JAKH mailbox for all
+website and OPS notifications. Branch `work/website-partners-2026-12-03`: website R23 (`jakh-website-20261203-r23`,
+76 pages / 160 redirects, parent only the live R22 image `c67dc887…`), OPS gains "Partner application" and "Partner
+referral" and keeps the live Training Library link, and `website_inbox.py` sets the inbox on the same website image.
+One owner command, `deploy/release/run_website_partners.sh <commit> <inbox>`. Nothing deployed.
+[Handover](../handover/website-partners-2026-12-03/README.md).
+
 # 3 December 2026 — Website R22 LIVE (16:39 UTC): jakh.net answers unknown addresses itself
 
 Owner: "check SEO for jakh.net and fix anything required". All 72 pages were in order; unknown addresses on jakh.net

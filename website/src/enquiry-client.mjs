@@ -26,3 +26,24 @@ export function safeArticleLink(value) {
     return url.protocol === 'https:' && !url.username && !url.password ? url.href : null;
   } catch { return null; }
 }
+
+// Partner programme forms (owner, 3 December 2026). They use the same /api/enquiries contract:
+// the extra answers go into the message text, like the demo form's workflow and country.
+export const PARTNER_AGREEMENT_VERSION = Object.freeze({ number: '1.0', date: '2026-12-03', label: ['Version 1.0, 3 December 2026', 'الإصدار 1.0، 3 ديسمبر 2026'] });
+
+export function preparePartnerMessage({ joiningAs = '', country = '', about = '' } = {}) {
+  const lines = [`Joining as: ${joiningAs === 'company' ? 'A company' : 'An individual or freelancer'}`,
+    country.trim() && `Country: ${country.trim()}`,
+    `Partner agreement: accepted, version ${PARTNER_AGREEMENT_VERSION.number} (${PARTNER_AGREEMENT_VERSION.date})`].filter(Boolean);
+  const note = about.trim();
+  return `Application to join the JAKH referral partner programme.\n\n${lines.join('\n')}${note ? `\n\n${note}` : ''}`;
+}
+
+export function prepareReferralMessage({ partnerName = '', partnerEmail = '', country = '', users = '', notes = '' } = {}) {
+  const lines = [`Referral registered by partner: ${partnerName.trim()} <${partnerEmail.trim()}>`,
+    country.trim() && `Client country: ${country.trim()}`,
+    users.trim() && `Expected users: ${users.trim()}`,
+    'The partner confirms the client agreed to be contacted by JAKH.'].filter(Boolean);
+  const note = notes.trim();
+  return `${lines.join('\n')}${note ? `\n\n${note}` : ''}`;
+}
