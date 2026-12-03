@@ -50,14 +50,14 @@ class WebsiteR23(unittest.TestCase):
             self.assertEqual(retained[name], parent['files'][name], name)
             self.assertIn(name + '.gz', retained)
 
-    def test_the_built_site_passes_every_r23_gate(self):
+    def test_the_current_built_site_passes_every_partner_release_gate(self):
         routes = DIST / 'site-routes.json'
         if not routes.exists():
             self.skipTest('Build the reviewed website first')
-        r24_record = json.loads((ROOT / 'deploy/release/website-r24.json').read_text())
-        engine = R23.configure(24)
+        engine = R23.configure(25)
+        reviewed = json.loads((ROOT / engine.MANIFEST).read_text())
         manifest = engine.make_manifest(ROOT)
-        self.assertEqual(manifest, r24_record)
+        self.assertEqual(manifest, reviewed)
         engine.verify_build(ROOT, manifest)
         registry = json.loads(routes.read_text())
         pages = {page['path']: page['file'] for page in registry['pages']}

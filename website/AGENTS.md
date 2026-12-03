@@ -224,3 +224,12 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   JAKH reviews referral eligibility; submitting a company name alone does not reserve it.
 
 - Owner wording, 3 December 2026: headline says «عمولة 20% من اشتراكها» / “20% commission on their subscription”. Keep first-year-only details explicit in commission terms and agreement, with a visible terms link beside the offer.
+
+## Ask JAKH workflow and answer view (owner, 3 December 2026)
+
+- Use a short header and show the current question and answer with an explicit All topics control. Once a
+  question is selected, hide the previous question list and do not add a “More in this topic” section.
+- The assistant covers the ERP's functional areas as well as demo, pricing and partners. Public bilingual
+  workflow summaries map to maintained ERP Documentation articles. Only the public summaries may be
+  included in the optional Workers AI context. The private handbook and permission-filtered screen references
+  remain in the ERP. Keep demo requests on the demo path and commission on the approved partner terms.

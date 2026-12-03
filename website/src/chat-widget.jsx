@@ -7,37 +7,33 @@ import { FAQ_TOPICS, searchFaq } from './chat-faq.js';
 // ready questions, still free and in the browser. Only an explicit click on Ask free AI sends a question to Cloudflare,
 // and only when the server has a key (GET /api/chat says available); otherwise the visitor is pointed to the team.
 // The conversation stays in this browser tab (sessionStorage); the server keeps nothing.
-const STORE = 'jakh-chat-v3';
+const STORE = 'jakh-chat-v4';
 const MAX_STORED = 40;
 const MAX_AI_MESSAGES = 20;
 
 const WORDS = {
   en: {
     open: 'Ask JAKH', title: 'Ask JAKH', close: 'Close', reset: 'Start again',
-    noteFree: 'Ready answers from jakh.net. For anything else, the team replies within one day.',
-    noteAi: 'Choose a ready answer first. Optional free AI can help with other questions, but may make mistakes.',
-    welcome: 'Hello. Choose a topic, or type your question.',
-    topics: 'Topics', allTopics: 'All topics', more: 'More in this topic',
+    welcome: 'Browse by topic or type a question.',
+    topics: 'Topics', allTopics: 'All topics', workflows: 'Using JAKH ERP',
     placeholder: 'Type your question', send: 'Send', thinking: 'Writing an answer…',
-    readyFor: 'Suggested questions — choose one:',
-    matches: 'These ready answers may help:',
-    askAi: 'Ask free AI (sends this question to Cloudflare)',
-    noMatchFree: 'I don’t have a ready answer for that. The team will gladly answer: [Contact us](/en/contact/) or [DEMO request](/en/demo/). You can also choose a topic below.',
+    readyFor: 'Suggested questions',
+    matches: 'Choose a suggested question',
+    askAi: 'Ask free AI', aiNote: 'Sends this question to Cloudflare. AI can make mistakes.',
+    noMatchFree: 'I don’t have a ready answer for that. The team will gladly answer: [Contact us](/en/contact/) or [Request a demo](/en/demo/).',
     privacy: 'Please don’t share personal or confidential information.', privacyLink: 'Privacy',
     full: 'This chat is full. Start again to ask the AI more.',
     failed: 'The assistant could not answer just now. Please try again, or use the contact form.',
   },
   ar: {
     open: 'اسأل JAKH', title: 'اسأل JAKH', close: 'إغلاق', reset: 'البدء من جديد',
-    noteFree: 'إجابات جاهزة من موقع jakh.net. لأي سؤال آخر يرد الفريق خلال يوم واحد.',
-    noteAi: 'اختر إجابة جاهزة أولاً. يمكن للذكاء الاصطناعي المجاني المساعدة في الأسئلة الأخرى، وقد يخطئ.',
-    welcome: 'مرحباً. اختر موضوعاً أو اكتب سؤالك.',
-    topics: 'المواضيع', allTopics: 'كل المواضيع', more: 'المزيد في هذا الموضوع',
+    welcome: 'تصفّح المواضيع أو اكتب سؤالك.',
+    topics: 'المواضيع', allTopics: 'كل المواضيع', workflows: 'استخدام نظام JAKH ERP',
     placeholder: 'اكتب سؤالك', send: 'إرسال', thinking: 'جارٍ كتابة الإجابة…',
-    readyFor: 'أسئلة مقترحة — اختر سؤالاً:',
-    matches: 'قد تفيدك هذه الإجابات الجاهزة:',
-    askAi: 'اسأل الذكاء الاصطناعي المجاني (يُرسل السؤال إلى Cloudflare)',
-    noMatchFree: 'ليست لدي إجابة جاهزة عن ذلك. يسعد الفريق بالإجابة: [تواصل معنا](/en/contact/) أو [طلب عرض توضيحي](/en/demo/). ويمكنك أيضاً اختيار موضوع أدناه.',
+    readyFor: 'أسئلة مقترحة',
+    matches: 'اختر سؤالاً مقترحاً',
+    askAi: 'اسأل الذكاء الاصطناعي المجاني', aiNote: 'يُرسل هذا السؤال إلى Cloudflare. قد يخطئ الذكاء الاصطناعي.',
+    noMatchFree: 'ليست لدي إجابة جاهزة عن ذلك. يسعد الفريق بالإجابة: [تواصل معنا](/en/contact/) أو [طلب عرض توضيحي](/en/demo/). ',
     privacy: 'يرجى عدم مشاركة معلومات شخصية أو سرية.', privacyLink: 'الخصوصية',
     full: 'اكتملت هذه المحادثة. ابدأ من جديد لسؤال الذكاء الاصطناعي المزيد.',
     failed: 'تعذر على المساعد الإجابة الآن. يرجى المحاولة مرة أخرى أو استخدام نموذج التواصل.',
@@ -47,6 +43,17 @@ const WORDS = {
 const LANG = { en: 0, ar: 1 };
 const BY_ID = new Map(FAQ_TOPICS.flatMap(topic => topic.questions.map(item => [`${topic.id}/${item.id}`, { topic, item }])));
 const refOf = ({ topic, item }) => `${topic.id}/${item.id}`;
+const workflows = FAQ_TOPICS.filter(topic => topic.id.startsWith('workflow-'));
+const siteTopics = FAQ_TOPICS.filter(topic => !topic.id.startsWith('workflow-'));
+const quickTopics = [{ id: 'workflows' }, ...siteTopics];
+
+function Picks({ refs, label, at, onPick, disabled }) {
+  return <div className="chat-suggestions" role="group" aria-label={label}>
+    {refs.map(ref => BY_ID.get(ref)).filter(Boolean).map(found =>
+      <button type="button" key={refOf(found)} onClick={() => onPick(refOf(found))} disabled={disabled}>{found.item.q[at]}</button>
+    )}
+  </div>;
+}
 
 function Inline({ text, locale }) {
   return inlineParts(text, locale).map((part, index) => part.bold ? <strong key={index}>{part.bold}</strong>
@@ -80,11 +87,11 @@ export function ChatWidget({ locale, pagePath }) {
   const [aiAvailable, setAiAvailable] = useState(false);
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState([]);
-  const [topicId, setTopicId] = useState('');
+  const [topicId, setTopicId] = useState(null);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
-  const list = useRef(null), input = useRef(null), launcher = useRef(null);
+  const list = useRef(null), launcher = useRef(null), close = useRef(null), result = useRef(null);
 
   useEffect(() => { setMessages(stored(locale)); }, []);
   // Ask the server once, when the panel first opens, whether typed questions can go to the AI.
@@ -99,15 +106,14 @@ export function ChatWidget({ locale, pagePath }) {
   }, [open]);
   useEffect(() => {
     try { sessionStorage.setItem(`${STORE}-${locale}`, JSON.stringify(messages.filter(item => item.content).slice(-MAX_STORED))); } catch { /* private mode: keep it in memory */ }
-    if (list.current) {
-      const last = list.current.querySelector('.chat-turn:last-of-type');
-      list.current.scrollTop = last ? list.current.scrollTop + last.getBoundingClientRect().top - list.current.getBoundingClientRect().top : 0;
-    }
-  }, [messages, topicId]);
+  }, [messages, locale]);
+  useEffect(() => {
+    if (list.current) list.current.scrollTop = 0;
+  }, [topicId, messages.length]);
   useEffect(() => {
     if (!open) return undefined;
-    input.current?.focus();
-    const onKey = event => { if (event.key === 'Escape') { setOpen(false); launcher.current?.focus(); } };
+    close.current?.focus();
+    const onKey = event => { if (event.key === 'Escape') { setOpen(false); requestAnimationFrame(() => launcher.current?.focus()); } };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [open]);
@@ -117,6 +123,22 @@ export function ChatWidget({ locale, pagePath }) {
   const aiHistory = messages.filter(item => !item.local && item.content);
   const full = aiHistory.length >= MAX_AI_MESSAGES - 1;
   const topic = FAQ_TOPICS.find(item => item.id === topicId);
+  const latest = messages.slice(-2);
+  const browsing = topicId !== null || !latest.length;
+  const pickProps = { at, onPick: pick, disabled: busy };
+  const latestAnswer = latest.at(-1);
+  const shownAnswer = !browsing && latestAnswer?.role === 'assistant' ? latestAnswer : null;
+
+  function showAnswer() {
+    setTopicId(null);
+    setDraft('');
+    setError('');
+    // Updating the view removes the selected button. Place focus at the new answer.
+    requestAnimationFrame(() => {
+      if (list.current && result.current) list.current.scrollTop = 0;
+      result.current?.focus({ preventScroll: true });
+    });
+  }
 
   function add(...items) { setMessages(current => [...current, ...items].slice(-MAX_STORED)); }
 
@@ -124,14 +146,14 @@ export function ChatWidget({ locale, pagePath }) {
     const found = BY_ID.get(ref);
     if (!found || busy) return;
     add({ role: 'user', content: found.item.q[at], local: true }, { role: 'assistant', content: found.item.a[at], local: true });
-    setTopicId(found.topic.id); setDraft(''); setError('');
+    showAnswer();
   }
 
   function submit(text) {
     const question = text.trim().slice(0, 1000);
     if (!question || busy) return;
     const found = searchFaq(question, 3);
-    setDraft(''); setError('');
+    showAnswer();
     if (found.length) {   // free first: offer the ready answers before spending anything
       add({ role: 'user', content: question, local: true },
         { role: 'assistant', content: w.matches, local: true, picks: found.map(refOf), ...(aiAvailable && !full ? { askAi: question } : {}) });
@@ -143,10 +165,10 @@ export function ChatWidget({ locale, pagePath }) {
   async function askAi(question) {
     if (busy || full) return;
     const history = [...aiHistory, { role: 'user', content: question }];
-    const base = messages.filter(item => item.content).map(item => item.askAi === question ? { ...item, askAi: undefined } : item);
+    const base = messages.slice(0, -2);
     let answer = '';
     const show = () => setMessages([...base, { role: 'user', content: question }, { role: 'assistant', content: answer }]);
-    show(); setError(''); setBusy(true);
+    showAnswer(); show(); setBusy(true);
     try {
       const response = await fetch(`/api/chat?lang=${locale}`, {
         method: 'POST', headers: { 'content-type': 'application/json' },
@@ -174,62 +196,57 @@ export function ChatWidget({ locale, pagePath }) {
       }
       if (!answer) throw new Error(w.failed);
     } catch (problem) {
-      // Without an answer the question goes back in the box, so nothing typed is lost.
-      setMessages(answer ? [...base, { role: 'user', content: question }, { role: 'assistant', content: answer }] : base);
-      if (!answer) setDraft(question);
-      setAiAvailable(false);
       setMessages([...base, { role: 'user', content: question, local: true }, { role: 'assistant', content: w.noMatchFree, local: true }]);
-      setError(w.failed);
+      setError(problem.message || w.failed);
     } finally {
       setBusy(false);
-      input.current?.focus();
     }
   }
-
-  const Picks = ({ refs, label }) => <div className="chat-suggestions" role="group" aria-label={label}>
-    {refs.map(ref => BY_ID.get(ref)).filter(Boolean).map(found => <button type="button" key={refOf(found)} onClick={() => pick(refOf(found))} disabled={busy}>{found.item.q[at]}</button>)}
-  </div>;
 
   return <div className="chat" dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     {open && <section className="chat-panel" role="dialog" aria-modal="false" aria-labelledby="chat-title">
       <header className="chat-head">
-        <div><h2 id="chat-title">{w.title}</h2><p>{aiAvailable ? w.noteAi : w.noteFree}</p></div>
+        <h2 id="chat-title">{w.title}</h2>
         <div className="chat-head-actions">
-          {messages.length > 0 && <button type="button" className="chat-icon" onClick={() => { setMessages([]); setTopicId(''); setError(''); }} aria-label={w.reset} title={w.reset} disabled={busy}><ArrowCounterClockwiseIcon size={18}/></button>}
-          <button type="button" className="chat-icon" onClick={() => { setOpen(false); launcher.current?.focus(); }} aria-label={w.close} title={w.close}><XIcon size={18}/></button>
+          {messages.length > 0 && <button type="button" className="chat-icon" onClick={() => { setMessages([]); setTopicId(null); setError(''); setDraft(''); close.current?.focus(); }} aria-label={w.reset} title={w.reset} disabled={busy}><ArrowCounterClockwiseIcon size={18}/></button>}
+          <button type="button" className="chat-icon" ref={close} onClick={() => { setOpen(false); requestAnimationFrame(() => launcher.current?.focus()); }} aria-label={w.close} title={w.close}><XIcon size={18}/></button>
         </div>
       </header>
-      <div className="chat-messages" ref={list} aria-live="polite" aria-busy={busy}>
-        <div className="chat-message chat-assistant"><p>{w.welcome}</p></div>
-        {messages.map((message, index) => <div key={index} className="chat-turn">
-          <div className={`chat-message chat-${message.role}`} dir="auto">
-            {message.role === 'user' ? <p>{message.content}</p> : message.content ? <Answer text={message.content} locale={locale}/> : <p className="chat-thinking">{w.thinking}</p>}
-          </div>
-          {index === messages.length - 1 && <>
-            {message.picks?.length > 0 && <Picks refs={message.picks} label={w.matches}/>}
-            {message.askAi && aiAvailable && !full && <button type="button" className="chat-ask-ai" onClick={() => askAi(message.askAi)} disabled={busy}>{w.askAi}</button>}
-          </>}
-        </div>)}
-        {error && <p className="chat-error" role="alert">{error}</p>}
-        {full && aiAvailable && <p className="chat-error">{w.full}</p>}
-        {!busy && <nav className="chat-menu" aria-label={w.topics}>
+      <div className="chat-messages" ref={list}>
+        {browsing && <nav className="chat-menu" aria-label={w.topics}>
           {topic ? <>
-            <p className="chat-menu-title">{messages.length ? w.more : topic.title[at]}</p>
-            <Picks refs={topic.questions.map(item => `${topic.id}/${item.id}`)} label={topic.title[at]}/>
-            <button type="button" className="chat-back" onClick={() => setTopicId('')}><CaretLeftIcon size={14} mirrored={locale === 'ar'}/>{w.allTopics}</button>
+            <h3 className="chat-menu-title">{topic.title[at]}</h3>
+            <Picks refs={topic.questions.map(item => `${topic.id}/${item.id}`)} label={topic.title[at]} {...pickProps}/>
           </> : <>
-            <p className="chat-menu-title">{w.topics}</p>
-            <div className="chat-topics">{FAQ_TOPICS.map(item => <button type="button" key={item.id} onClick={() => setTopicId(item.id)}>{item.title[at]}</button>)}</div>
+            <h3 className="chat-menu-title">{topicId === 'workflows' ? w.workflows : w.welcome}</h3>
+            <div className="chat-topics">{(topicId === 'workflows' ? workflows : quickTopics).map(item =>
+              <button type="button" key={item.id} onClick={() => setTopicId(item.id)}>{item.title?.[at] || w.workflows}</button>
+            )}</div>
           </>}
         </nav>}
+        {!browsing && <section className="chat-result" aria-label={latest[0].content} ref={result} tabIndex={-1}>
+          <h3 className="chat-question" dir="auto">{latest[0].content}</h3>
+          <div className="chat-response" aria-live="polite" aria-busy={busy}>
+            {shownAnswer?.picks?.length > 0 ? <Picks refs={shownAnswer.picks} label={w.matches} {...pickProps}/>
+              : shownAnswer?.content ? <div className="chat-message chat-assistant" dir="auto"><Answer text={shownAnswer.content} locale={locale}/></div>
+                : <p className="chat-thinking">{w.thinking}</p>}
+            {shownAnswer?.askAi && aiAvailable && !full && <div className="chat-ai-option">
+              <button type="button" className="chat-ask-ai" aria-describedby="chat-ai-note" onClick={() => askAi(shownAnswer.askAi)} disabled={busy}>{w.askAi}</button>
+              <p id="chat-ai-note">{w.aiNote}</p>
+            </div>}
+            {error && <p className="chat-error" role="alert">{error}</p>}
+            {full && aiAvailable && <p className="chat-error">{w.full}</p>}
+          </div>
+        </section>}
+        {(!browsing || topicId && topicId !== 'topics') && !busy && <button type="button" className="chat-back" onClick={() => { setTopicId('topics'); setDraft(''); }}><CaretLeftIcon size={14} mirrored={locale === 'ar'}/>{w.allTopics}</button>}
       </div>
       {typeahead.length > 0 && <div className="chat-typeahead">
         <p className="chat-menu-title">{w.readyFor}</p>
-        <Picks refs={typeahead.map(refOf)} label={w.readyFor}/>
+        <Picks refs={typeahead.map(refOf)} label={w.readyFor} {...pickProps}/>
       </div>}
       <form className="chat-form" onSubmit={event => { event.preventDefault(); submit(draft); }}>
         <label className="visually-hidden" htmlFor="chat-input">{w.placeholder}</label>
-        <textarea id="chat-input" ref={input} rows={2} maxLength={1000} value={draft} placeholder={w.placeholder}
+        <textarea id="chat-input" rows={1} maxLength={1000} value={draft} placeholder={w.placeholder}
           onChange={event => setDraft(event.target.value)}
           onKeyDown={event => { if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); submit(draft); } }}/>
         <button type="submit" className="chat-send" disabled={busy || !draft.trim()} aria-label={w.send} title={w.send}><PaperPlaneRightIcon size={20} mirrored={locale === 'ar'}/></button>

@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { FAQ_TOPICS, searchFaq } from '../src/chat-faq.js';
 import { answerBlocks, inlineParts } from '../src/chat-format.mjs';
+import { readFileSync } from 'node:fs';
 import { USER_PACKS } from '../scripts/commercial-offer.mjs';
 
 const all = FAQ_TOPICS.flatMap(topic => topic.questions.map(item => ({ topic, item })));
@@ -46,9 +47,16 @@ test('prices come from the price list', () => {
     assert.ok(cost.a[0].includes(`$${pack.price.toLocaleString('en-US')} a month`), pack.id);
     assert.ok(cost.a[1].includes(`${pack.price.toLocaleString('en-US')} دولار شهرياً`), pack.id);
   }
-  const team = USER_PACKS.find(item => item.id === 'team');
-  const commission = all.find(({ item }) => item.id === 'commission').item;
-  assert.ok(commission.a[0].includes(`$${(team.price * 12 * 0.2).toLocaleString('en-US')}`));
+});
+
+test('commission FAQ shows the approved terms in both languages', () => {
+  const { item } = all.find(({ topic, item }) => topic.id === 'partners' && item.id === 'commission');
+  assert.match(item.a[0], /20% of first-year subscription fees JAKH actually receives.*after discounts and excluding VAT/);
+  assert.match(item.a[1], /20% من رسوم اشتراك السنة الأولى.*بعد الخصومات ودون ضريبة القيمة المضافة/);
+  for (const answer of item.a) {
+    assert.match(answer, /partners\/agreement\//);
+    assert.doesNotMatch(answer, /\$/);
+  }
 });
 
 test('no platform name, private contact details or people details', () => {
@@ -74,4 +82,16 @@ test('typing finds the matching ready answer, in English and Arabic', () => {
   assert.deepEqual(searchFaq(''), []);
   assert.deepEqual(searchFaq('the of and'), []);
   assert.ok(searchFaq('anything').length <= 3);
+});
+
+test('public workflow summaries cover the maintained handbook and show up in search', () => {
+  const handbook = JSON.parse(readFileSync(new URL('../../addons/jakh_core/data/documentation/handbook.json', import.meta.url), 'utf8'));
+  assert.deepEqual(all.filter(({ topic }) => topic.id.startsWith('workflow-')).map(({ item }) => item.source).sort(),
+    handbook.articles.map(article => article.key).sort());
+  for (const [query, id] of [
+    ['book a demo about subscription pricing', 'demo'], ['أريد عرض توضيحي عن أسعار الاشتراك', 'demo'],
+    ['calculate commission after discount', 'commission'], ['احسب العمولة بعد الخصم', 'commission'],
+    ['record a partial stock receipt', 'partial-receipt'], ['كيف أسجل استلام جزئي في المخزن', 'partial-receipt'],
+    ['import a Primavera P6 schedule', 'schedule-import'], ['استيراد جدول زمني من بريمافيرا', 'schedule-import'],
+  ]) assert.equal(searchFaq(query)[0]?.item.id, id, query);
 });

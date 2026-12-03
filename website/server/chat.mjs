@@ -46,10 +46,10 @@ const TEXT = {
 export const INSTRUCTIONS = `You are the JAKH assistant on jakh.net, the website of JAKH ERP: an English and Arabic ERP for contractors in the UAE and Saudi Arabia. Visitors are contractors' owners, directors, commercial, finance, operations and IT people, and possible referral partners. Your job is to answer their questions about JAKH accurately and in useful detail, and to point them to the right page.
 
 How to answer:
-- Use only the facts in the knowledge below (public website pages and approved FAQ answers). If the knowledge does not answer the question, say so plainly and suggest the contact form (/en/contact/) or a DEMO request (/en/demo/). Never guess or fill gaps from general knowledge about other ERPs.
+- Use only the facts in the knowledge below (public website pages, approved FAQ answers and public workflow summaries based on JAKH ERP Documentation). If the knowledge does not answer the question, say so plainly and suggest the contact form (/en/contact/) or a DEMO request (/en/demo/). Never guess or fill gaps from general knowledge about other ERPs.
 - Never invent features, prices, discounts, customers, case studies, results, certifications, integrations, dates or delivery times. Never state tax, e-invoicing, WPS, legal or regulatory compliance beyond what the knowledge says. Do not give legal, tax or financial advice.
 - Never calculate or quote prices, commission, discounts, taxes or payments. Refer visitors to the published pricing and partner pages or the contact form.
-- Explain how things work using the public pages when it helps (steps, checks, terms). Mention that the full Documentation library is inside JAKH ERP for signed-in users, and a guided demo can be requested.
+- For functional questions, prefer the relevant workflow summary. Give the documented steps and checks. For exact screen or field help, point signed-in users to Documentation from Home or the workspace menu. For a demo, point to /en/demo/.
 - Finish every answer with one to three relevant links, written as Markdown links, for example [Pricing](/en/pricing/). Use only paths that appear in the knowledge. When answering in Arabic, use the same path with /ar/ instead of /en/ and an Arabic link title.
 - For referral, reseller, partner or commission questions, explain the referral partner programme from the partners page and link [Partner programme](/en/partners/) and, when terms matter, [Partner agreement](/en/partners/agreement/). Referrals are registered with the form on the partners page.
 - Reply in the language of the visitor's latest message (Arabic or English). Arabic answers use clear Modern Standard Arabic with the product's Arabic terms from the site.
@@ -92,17 +92,27 @@ export function validateConversation(value) {
   return { messages: clean, language, page };
 }
 
-/** Locally select bounded public excerpts; the private handbook is excluded by the builder. */
+const ARABIC_MARKS = /[ً-ٰٟـ]/g;
+const normalizedText = text => text.toLowerCase().replace(ARABIC_MARKS, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+const STOP = new Set('the and for can what how which when who does with should could would why about from this that into are jakh erp هل ما ماذا كيف كم من في على عن او و مع هو هي هذا هذه ان الى لي لنا النظام'.split(' '));
+const searchWords = text => normalizedText(text).match(/[\p{L}\p{N}]{2,}/gu) || [];
+const stem = word => word.replace(/^(?:ال|وال|بال|لل)(?=..)/, '').replace(/(?<=...)(?:ies|es|s|ات|ين|ون)$/, '');
+
+/** Select bounded excerpts from the website and bilingual ready answers. */
 export function relevantKnowledge(knowledge, question) {
-  const normalize = value => value.toLowerCase().normalize('NFKD').replace(/[\u064b-\u065f\u0670]/g, '').replace(/[أإآ]/g, 'ا');
-  const words = [...new Set(normalize(question).match(/[\p{L}\p{N}]{2,}/gu) || [])];
-  const chunks = knowledge.split(/(?==== PAGE |=== FAQ |\n## )/).flatMap(text => {
+  const words = new Set(searchWords(question).filter(word => !STOP.has(word)).map(stem));
+  const chunks = knowledge.split(/(?==== (?:PAGE|FAQ) |\n## )/).flatMap(text => {
+    const header = text.split('\n', 1)[0];
     const result = [];
-    for (let at = 0; at < text.length; at += 2000) result.push(text.slice(at, at + 2000));
+    for (let at = 0; at < text.length; at += 1800) result.push((at ? header + '\n' : '') + text.slice(at, at + 1800));
     return result;
   });
-  return chunks.map((text, index) => ({ text, index, score: words.reduce((n, word) => n + (normalize(text).includes(word) ? 1 : 0), 0) }))
-    .filter(item => item.score > 0).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 4)
+  return chunks.map((text, index) => {
+    const terms = new Set(searchWords(text).map(stem));
+    const matches = [...words].filter(word => terms.has(word)).length;
+    const weight = text.startsWith('=== FAQ workflow-') && matches >= 2 ? 1.5 : 1;
+    return { text, index, score: matches * weight };
+  }).filter(item => item.score > 0).sort((a, b) => b.score - a.score || a.index - b.index).slice(0, 4)
     .map(item => item.text).join('\n\n').slice(0, 6000);
 }
 
@@ -123,24 +133,44 @@ function sendJson(res, status, body, extra = {}) {
   res.end(JSON.stringify(body));
 }
 
-// Prices and commission are binding public terms. Route those questions and any
-// generated monetary claims to the maintained pages instead of generating quotes.
-function commercialTopic(text) {
-  if (/\b(?:commissions?|payouts?|reseller)\b|عمول|إعادة البيع/i.test(text)) return 'partner';
-  if (/\b(?:prices?|pricing|discounts?|VAT|USD|AED|SAR|dollars?)\b|[$€£٪%]|أسعار|السعر|خصم|ضريبة القيمة|دولار|درهم/i.test(text)) return 'pricing';
+const PARTNER = /\b(?:commissions?|revenue shar(?:e|ing)|(?:partner|referral) (?:fees?|payouts?|rewards?)|resell(?:er|ing)?)\b|عمول|إعاد[ةه] البيع|(?:نسبة|مكافأة) الإحالة|حصة الشريك/i;
+const DEMO = /\b(?:demos?|demonstrations?|guided (?:product )?walk-?through)\b|عرض(?:اً|ا)? (?:توضيحي|تجريبي|موجه)|العرض (?:التوضيحي|التجريبي|الموجه)|ديمو/i;
+const SUBSCRIPTION_PRICE = /\b(?:pricing plans?|(?:jakh(?: erp)?|software|subscription|licen[cs]es?|pack) (?:prices?|pricing|costs?|fees?|rates?)|per user|how much (?:does|is) (?:it|jakh(?: erp)?|the (?:software|subscription))|(?:subscription|licen[cs]e) discount)\b|^(?:prices?|pricing)\s*[?.!]*$|(?:أسعار|سعر|تكلفة|رسوم|خصم) (?:اشتراك|الاشتراك|الباقة|باقات|ترخيص|النظام|برنامج|JAKH)|لكل مستخدم/i;
+const MONETARY_CLAIM = /(?:[$€£]|\b(?:USD|AED|SAR)\s*)\s*\d|\p{N}[\p{N}\s.,٬٫]*(?:dollars?\b|dirhams?\b|riyals?\b|دولار|درهم|ريال|USD\b|AED\b|SAR\b)/iu;
+const SUBSCRIPTION_CLAIM = /(?:\b(?:per user|subscription fees?|subscription discounts?)\b|(?:(?:رسوم|خصم) الاشتراك|لكل مستخدم))/i;
+const CALCULATION = /\b(?:discounts?|how much|calculate|calculation|pays?|renew(?:s|al)?|net|total|apply|same)\b|بعد الخصم|كم|احسب|حساب|المبلغ|صافي|تجديد/i;
+
+function questionTopic(messages) {
+  const question = messages.at(-1).content;
+  if (PARTNER.test(question)) return 'partner';
+  if (DEMO.test(question)) return 'demo';
+  if (SUBSCRIPTION_PRICE.test(question)) return 'pricing';
+  if (CALCULATION.test(question) && messages.length > 1 && PARTNER.test(messages.at(-3).content)) return 'partner';
   return null;
 }
 
-const COMMERCIAL_ANSWERS = {
+const APPROVED_ANSWERS = {
   en: {
-    partner: 'Use the approved [commission rules](/en/partners/) and [partner agreement](/en/partners/agreement/). Commission applies to first-year subscription fees actually received, after discounts and excluding VAT. For a specific amount, [contact JAKH](/en/contact/).',
+    demo: 'Use the [demo request form](/en/demo/) to book a guided walkthrough. Choose a workflow you’d like to see, such as estimating, purchasing, payment certificates or cost control. The JAKH team will reply within one day to arrange a 30-minute call. [Product tour](/en/product-tour/)',
+    partner: '**20% of first-year subscription fees JAKH actually receives**, after discounts and excluding VAT and other taxes. Commission is payable after the customer pays the full first-year subscription. Renewals and separate service fees are excluded. [Partner programme](/en/partners/) · [Partner agreement](/en/partners/agreement/)',
     pricing: 'Use the published [JAKH pricing](/en/pricing/) for current subscription fees. For a quote or a specific calculation, [contact JAKH](/en/contact/).',
+    monetary: 'For a specific amount, [contact JAKH](/en/contact/). For the workflow and calculation basis, open **Documentation** in JAKH ERP.',
   },
   ar: {
-    partner: 'راجع [تفاصيل العمولة](/ar/partners/) و[اتفاقية الشريك](/ar/partners/agreement/). تُحتسب العمولة على رسوم اشتراك السنة الأولى التي تستلمها JAKH فعلاً، بعد الخصم ودون ضريبة القيمة المضافة. لحساب مبلغ محدد، [تواصل مع JAKH](/ar/contact/).',
+    demo: 'استخدم [نموذج طلب عرض توضيحي](/ar/demo/) لحجز عرض موجّه. اختر مسار العمل الذي ترغب في رؤيته، مثل التقدير أو المشتريات أو المستخلصات أو ضبط التكلفة. يرد فريق JAKH خلال يوم واحد لترتيب مكالمة لمدة 30 دقيقة. [جولة المنتج](/ar/product-tour/)',
+    partner: '**20% من رسوم اشتراك السنة الأولى التي تستلمها JAKH فعلاً**، بعد الخصومات ودون ضريبة القيمة المضافة والضرائب الأخرى. تُدفع العمولة بعد سداد العميل كامل اشتراك السنة الأولى. لا تشمل العمولة التجديدات ورسوم الخدمات المنفصلة. [برنامج الشركاء](/ar/partners/) · [اتفاقية الشريك](/ar/partners/agreement/)',
     pricing: 'راجع [أسعار JAKH المنشورة](/ar/pricing/) لمعرفة رسوم الاشتراك الحالية. للحصول على عرض سعر أو حساب مبلغ محدد، [تواصل مع JAKH](/ar/contact/).',
+    monetary: 'لمعرفة مبلغ محدد، [تواصل مع JAKH](/ar/contact/). للاطلاع على مسار العمل وأساس الحساب، افتح **الوثائق** داخل JAKH ERP.',
   },
 };
+
+function approvedOutput(answer, approved) {
+  const text = answer.replace(/\]\([^)]*\)/g, ']');
+  if (PARTNER.test(text)) return approved.partner;
+  if (!MONETARY_CLAIM.test(text) && !(/\p{N}\s*[%٪]/u.test(text) && SUBSCRIPTION_CLAIM.test(text))) return answer;
+  if (DEMO.test(text)) return approved.demo;
+  return SUBSCRIPTION_CLAIM.test(text) ? approved.pricing : approved.monetary;
+}
 
 function sendAnswer(res, answer) {
   res.writeHead(200, { 'Content-Type': 'application/x-ndjson; charset=utf-8', 'Cache-Control': 'no-store',
@@ -194,10 +224,8 @@ export function createChatMiddleware({ env = process.env, knowledge, knowledgeFi
     const say = TEXT[lang];
     if (!permittedOrigin(req, origins)) return sendJson(res, 403, { message: say.origin });
     if (!/^application\/json(?:\s*;\s*charset=utf-8)?$/i.test(req.headers['content-type'] || '')) return sendJson(res, 415, { message: say.invalid });
-    if (!configured) return sendJson(res, 503, { message: say.off });
 
     const time = now();
-    if (pausedUntil > time || inFlight) return sendJson(res, 429, { message: say.daily });
     if (time - lastSweep > 60_000) {
       for (const [address, bucket] of buckets) if (bucket.until <= time) buckets.delete(address);
       lastSweep = time;
@@ -212,8 +240,6 @@ export function createChatMiddleware({ env = process.env, knowledge, knowledgeFi
     if (++bucket.count > MAX_QUESTIONS_PER_WINDOW) {
       return sendJson(res, 429, { message: say.busy }, { 'Retry-After': String(Math.ceil((bucket.until - time) / 1000)) });
     }
-    if (day.until <= time) day = { until: time + DAY_MS, count: 0 };
-    if (day.count >= dailyLimit) { log('chat_daily_limit'); return sendJson(res, 429, { message: say.daily }, { 'Retry-After': '3600' }); }
 
     let conversation;
     try {
@@ -222,9 +248,13 @@ export function createChatMiddleware({ env = process.env, knowledge, knowledgeFi
       return sendJson(res, 400, { message: say.invalid });
     }
     if (conversation.error) return sendJson(res, 400, { message: say[conversation.error] });
-    const approved = COMMERCIAL_ANSWERS[conversation.language];
-    const topic = commercialTopic(conversation.messages.at(-1).content);
+    const approved = APPROVED_ANSWERS[conversation.language];
+    const topic = questionTopic(conversation.messages);
     if (topic) return sendAnswer(res, approved[topic]);
+    if (!configured) return sendJson(res, 503, { message: say.off });
+    if (pausedUntil > time || inFlight) return sendJson(res, 429, { message: say.daily });
+    if (day.until <= time) day = { until: time + DAY_MS, count: 0 };
+    if (day.count >= dailyLimit) { log('chat_daily_limit'); return sendJson(res, 429, { message: say.daily }, { 'Retry-After': '3600' }); }
     day.count += 1;
     const reply = TEXT[conversation.language];
 
@@ -243,8 +273,7 @@ export function createChatMiddleware({ env = process.env, knowledge, knowledgeFi
       const body = await response.json();
       const answer = body.choices?.[0]?.message?.content;
       if (typeof answer !== 'string' || !answer.trim()) return sendJson(res, 503, { message: reply.failed });
-      const generatedTopic = commercialTopic(answer.replace(/\]\([^)]*\)/g, ']'));
-      sendAnswer(res, generatedTopic ? approved[generatedTopic] : answer);
+      sendAnswer(res, approvedOutput(answer, approved));
     } catch {
       log('chat_provider_unavailable');
       return sendJson(res, 503, { message: reply.failed });

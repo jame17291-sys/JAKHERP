@@ -4,6 +4,7 @@
 // browser. Prices come from scripts/commercial-offer.mjs, never typed. Answers use the assistant's small Markdown subset
 // (paragraphs, "- " lists, **bold**, [links](/en/...)); English links switch to /ar/ in Arabic automatically.
 import { USER_PACKS, SOFTWARE_PRICE_USD, LOWEST_PACK_RATE_USD, PACK_MAX_USERS } from '../scripts/commercial-offer.mjs';
+import { WORKFLOW_TOPICS } from './chat-workflows.js';
 
 const pack = id => USER_PACKS.find(item => item.id === id);
 const usd = value => `$${value.toLocaleString('en-US')}`;
@@ -23,8 +24,6 @@ const PRICE_AR = `تُسعَّر JAKH لكل مستخدم، و**جميع الت�
 - المجموعة، حتى ${group.users} مستخدم: ${group.price.toLocaleString('en-US')} دولار شهرياً (${group.rate} دولارات للمستخدم)
 يُحتسب كل مستخدم إضافي بسعر المستخدم في الباقة، ونُصدر الفاتورة دائماً بالإجمالي الأقل. استضافة Google Cloud منفصلة وتُدفع مباشرة إلى Google.
 [الأسعار والحاسبة](/en/pricing/) · [طلب عرض توضيحي](/en/demo/)`;
-
-const commission = team.price * 12 * 0.2;
 
 /** Each topic: id, title [en, ar], questions: { id, q: [en, ar], a: [en, ar], k: search words (both languages) }. */
 export const FAQ_TOPICS = Object.freeze([
@@ -190,10 +189,10 @@ JAKH handles the demos, implementation and support. Anyone can join: individuals
 [برنامج الشركاء](/en/partners/) · [اتفاقية الشريك](/en/partners/agreement/)`],
       k: 'partner partners referral refer affiliate agent introduce join programme program شريك شركاء إحالة احالة وكيل موزع انضمام برنامج' },
     { id: 'commission', q: ['How is the commission worked out?', 'كيف تُحتسب العمولة؟'],
-      a: [`**20% of first-year subscription fees actually received by JAKH**, after any discount and excluding VAT and other taxes. Commission is payable only after the customer has fully paid its first-year subscription. Renewals, implementation, set-up, migration, training and hosting are not included. Example: a 25-user Team pack is ${usd(team.price)} a month, ${usd(team.price * 12)} for the first year, so the commission is **${usd(commission)}**.
-[Partner programme](/en/partners/)`,
-      `**20% من رسوم اشتراك السنة الأولى التي تستلمها JAKH فعلاً**، بعد أي خصم ودون ضريبة القيمة المضافة والضرائب الأخرى. لا تُدفع العمولة إلا بعد سداد العميل كامل اشتراك سنته الأولى. لا تشمل التجديدات والتنفيذ والإعداد والترحيل والتدريب والاستضافة. مثال: باقة الفريق لـ 25 مستخدماً بـ ${team.price} دولار شهرياً، أي ${(team.price * 12).toLocaleString('en-US')} دولار للسنة الأولى، فتكون العمولة **${commission} دولار**.
-[برنامج الشركاء](/en/partners/)`],
+      a: [`**20% of first-year subscription fees JAKH actually receives**, after discounts and excluding VAT and other taxes. Commission is payable after the customer pays the full first-year subscription. Renewals and separate service fees are excluded.
+[Partner programme](/en/partners/) · [Partner agreement](/en/partners/agreement/)`,
+      `**20% من رسوم اشتراك السنة الأولى التي تستلمها JAKH فعلاً**، بعد الخصومات ودون ضريبة القيمة المضافة والضرائب الأخرى. تُدفع العمولة بعد سداد العميل كامل اشتراك السنة الأولى. لا تشمل العمولة التجديدات ورسوم الخدمات المنفصلة.
+[برنامج الشركاء](/en/partners/) · [اتفاقية الشريك](/en/partners/agreement/)`],
       k: 'commission percent 20 how much earn earning payout reward vat discount renewal عمولة نسبة كم أربح ربح مكافأة تجديد خصم' },
     { id: 'payment', q: ['When and how are partners paid?', 'متى وكيف يُدفع للشريك؟'],
       a: [`Within **30 days** after the customer has fully paid its first year, by **bank transfer in US dollars** to an account in your name or your company's name. Bank and transfer charges are on the partner's side. If a transfer to your country is not possible, we agree another lawful way.
@@ -222,6 +221,7 @@ JAKH handles the demos, implementation and support. Anyone can join: individuals
 [عن JAKH](/en/about/)`],
       k: 'about company who founder team history new customers references عن الشركة من المؤسس فريق عملاء جديد' },
   ] },
+  ...WORKFLOW_TOPICS,
 ].map(topic => Object.freeze({ ...topic, questions: Object.freeze(topic.questions.map(item => Object.freeze(item))) })));
 
 // ---- Type-ahead search over the ready questions (runs in the browser; free) ----
@@ -246,11 +246,17 @@ const INDEX = FAQ_TOPICS.flatMap(topic => topic.questions.map(item => {
 
 /** The ready questions that best match what the visitor is typing: up to `limit`, best first. */
 export function searchFaq(query, limit = 3) {
+  const normalized = normalise(query);
+  const intent = /\b(?:commissions?|(?:partner|referral) payouts?)\b|عمول/.test(normalized) ? 'partners/commission'
+    : /\b(?:demos?|demonstrations?)\b|عرض (?:توضيحي|تجريبي|موجه)|ديمو/.test(normalized) ? 'start/demo'
+      : /^(?:كم السعر|كم سعر النظام|السعر|الاسعار|سعر الاشتراك|pricing)$/.test(normalized) ? 'pricing/cost' : '';
   const typed = words(query).map(stem).filter(word => word.length >= 2);
   if (!typed.length) return [];
   const last = typed.length - 1;
-  const scored = INDEX.map(entry => {
-    let score = 0;
+  const intentTopic = intent.split('/')[0];
+  const entries = intentTopic ? INDEX.filter(entry => entry.topic.id === intentTopic) : INDEX;
+  const scored = entries.map(entry => {
+    let score = intent === `${entry.topic.id}/${entry.item.id}` ? 100 : 0;
     typed.forEach((word, index) => {
       if (entry.terms.has(word)) score += entry.terms.get(word);
       // The word still being typed may be a prefix; any word of 4+ letters may be part of a longer one.

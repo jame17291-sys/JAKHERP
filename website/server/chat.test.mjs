@@ -77,3 +77,34 @@ test('commission calculations stay on approved copy, including monetary claims f
   assert.match(reply, /partner agreement/i);
   assert.doesNotMatch(reply, /600|2,700/);
 });
+
+test('demo and commission take their approved routes in English and Arabic', async t => {
+  const { ask, requests } = await site(t);
+  for (const [language, demo, commission] of [
+    ['en', 'Can I book a guided demo that covers job costing and subscription pricing?', 'How much is my referral commission with 15% off a subscription?'],
+    ['ar', 'هل أستطيع حجز عرض توضيحي يغطي تكاليف المشاريع وأسعار الاشتراك؟', 'كيف أحسب عمولة الإحالة بعد خصم 15% من الاشتراك؟'],
+  ]) {
+    const demoReply = await (await ask(question(demo, { language }))).text();
+    assert.ok(demoReply.includes('/' + language + '/demo/'));
+    assert.doesNotMatch(demoReply, /pricing\//);
+    const commissionReply = await (await ask(question(commission, { language }))).text();
+    assert.ok(commissionReply.includes('/' + language + '/partners/agreement/'));
+    assert.match(commissionReply, /20%/);
+    assert.doesNotMatch(commissionReply, /15%/);
+  }
+  assert.equal(requests.length, 0);
+});
+
+test('ERP finance terms and a pricing link in a generated reply preserve the functional guidance', async t => {
+  const { ask } = await site(t, { fetchApi: async (_url, request) => {
+    const input = JSON.parse(request.body).messages.at(-1).content;
+    const content = input.includes('Site language: ar')
+      ? 'راجع ضريبة القيمة المضافة ودفتر اليومية قبل ترحيل الفاتورة.'
+      : 'Review the VAT and journal before posting. [Pricing](/en/pricing/)';
+    return Response.json({ choices: [{ message: { content } }] });
+  } });
+  const en = await (await ask(question('Where do I check VAT on an invoice?'))).text();
+  assert.match(en, /VAT and journal before posting/);
+  const ar = await (await ask(question('أين أراجع ضريبة القيمة المضافة على الفاتورة؟', { language: 'ar' }))).text();
+  assert.match(ar, /دفتر اليومية/);
+});

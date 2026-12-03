@@ -1,4 +1,4 @@
-// Public website and approved FAQ context only. Never read or include the private ERP handbook.
+// Public website and approved FAQ context, including the public workflow summaries. The private ERP handbook is never read here.
 // Context stays outside dist/client; the optional free AI receives only selected public excerpts.
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -36,8 +36,8 @@ export function pageText(html) {
 }
 
 export function buildKnowledge({ routes, readPage }) {
-  const pages = routes.pages.filter(page => page.locale === 'en');
-  const parts = ['## Website pages (English; every page also exists in Arabic at the same path with /ar/ instead of /en/)'];
+  const pages = routes.pages;
+  const parts = ['## Website pages in English and Arabic'];
   for (const page of pages) parts.push(`\n=== PAGE ${page.path} ===\n${pageText(readPage(page.file))}`);
   for (const topic of FAQ_TOPICS) for (const item of topic.questions) parts.push(`\n=== FAQ ${topic.id}/${item.id} ===\n${item.q.join(' / ')}\n${item.a.join('\n')}\nSearch: ${item.k}`);
   const text = parts.join('\n');

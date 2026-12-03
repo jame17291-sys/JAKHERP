@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { pageById, pageFile } from '../scripts/site-routes.mjs';
+import { relevantKnowledge } from '../server/chat.mjs';
 import { pageText } from '../scripts/build-chat-knowledge.mjs';
 import { answerBlocks, inlineParts, safeChatHref } from '../src/chat-format.mjs';
 
@@ -45,9 +46,22 @@ test('the built knowledge covers every English page and approved FAQ answers, an
   assert.match(knowledge, /Introduce a contractor\. Earn 20% commission on their subscription\./);
   assert.match(knowledge, /^PUBLIC_WEBSITE_FAQ_ONLY_V1/);
   assert.match(knowledge, /=== FAQ partners\/commission ===/);
+  assert.match(knowledge, /=== PAGE \/ar\/platform\/ ===/);
+  assert.match(knowledge, /=== FAQ workflow-supply\/partial-receipt ===/);
+  assert.doesNotMatch(knowledge, /board\.board|mail\.activity|"reviewed_on"/);
   assert.doesNotMatch(knowledge, /## JAKH ERP handbook/);
   assert.doesNotMatch(knowledge, new RegExp(['o', 'doo'].join(''), 'i'));
   assert.doesNotMatch(knowledge, /@gmail\.com|ERPJAKH/i, 'no private mailbox');
   await assert.rejects(readFile(new URL('../dist/client/chat/knowledge.txt', import.meta.url)), 'the knowledge is not a public file');
   assert.equal(pageText('<main><h2>Title</h2><p>One &amp; two</p><a href="/en/x/">X</a><script>bad()</script></main>'), '## Title\nOne & two X (/en/x/)');
+});
+
+test('bilingual functional questions retrieve the corresponding handbook summary first', async () => {
+  const knowledge = await readFile(new URL('../dist/chat/knowledge.txt', import.meta.url), 'utf8');
+  for (const [question, reference] of [
+    ['How do I record a partial delivery in stores?', 'workflow-supply/partial-receipt'],
+    ['كيف أسجل استلام جزئي في المخزن؟', 'workflow-supply/partial-receipt'],
+    ['Where do I check VAT before posting an invoice?', 'workflow-finance/invoice'],
+    ['أين أراجع ضريبة القيمة المضافة قبل ترحيل فاتورة المورد؟', 'workflow-finance/invoice'],
+  ]) assert.ok(relevantKnowledge(knowledge, question).startsWith('=== FAQ ' + reference + ' ==='), question);
 });
