@@ -6,6 +6,15 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 3 December 2026 — Website R22 LIVE (16:39 UTC): jakh.net answers unknown addresses itself
+
+Owner: "check SEO for jakh.net and fix anything required". All 72 pages were in order; unknown addresses on jakh.net
+were redirected to the demo ERP. Now only the ERP's own paths (61 route prefixes and `/<module>/static/`) keep that 302;
+every other address gets a bilingual "Page not found" page with a real 404 and `noindex`, `/favicon.ico` is the JAKH
+icon, and the website serves only public files. Commit `b70e33b3`, image `sha256:c67dc887…13f7697`, parent R21 image
+`0c8338e8…` kept for rollback. Rehearsal and cut-over checks passed; the outside check of all 72 pages found them
+unchanged. Record: `handover/website-r22-2026-12-03/README.md`.
+
 # 2 December 2026 — Demo ERP checked fixes LIVE (11:34:59 UTC)
 
 **Live:** release `jakh-demo-20261202-checked-fixes`, app `jakh-demo-r47-checked-fixes-live`, on top of the native-PDF

@@ -1,7 +1,9 @@
 # Website R22: jakh.net answers unknown addresses itself — 3 December 2026
 
-**Status:** prepared on branch `work/website-r22-not-found-2026-12-03`, commit `b70e33b3fc85e28cfa3c3d8a96541021f43ed274`.
-**Not live** until the owner runs the command below. Parent: live R21 (`sha256:0c8338e8…bb19869`).
+**Status: LIVE since 3 December 2026, 16:39 UTC.** Commit `b70e33b3fc85e28cfa3c3d8a96541021f43ed274`, website image
+`sha256:c67dc887614d2f26f077494147de3025fa50f8017fd7e79f06a26c26e13f7697`, parent R21
+`sha256:0c8338e834958288ac5e3b1e592e6c7e2725b7b78e27b58d2bd497a87bb19869` (kept for rollback), route map
+`4adf3f23…851ba93` (five lines added). Owner run and outside check below.
 
 Owner, 3 December 2026: "check SEO for jakh.net and fix anything required".
 
@@ -57,6 +59,26 @@ It refuses anything but the live R21 image, builds and checks the site in isolat
 404 page), then installs the route map, checks that `/web/login`, `/my/orders`, `/odoo`, a report, a module file
 and `/websocket` still go to the demo, switches the website and checks every page and the 404 page through the
 gateway. On any failure it says to run `rollback`, which restores the previous map and website.
+
+## Owner run (3 December 2026)
+
+- Three Cloud Shell builds each matched the manifest (`build_matches_manifest: true`). The first stopped when the SSH
+  passphrase was not accepted; the second copied the release to the VM (`~/.jakh-releases/website-20261203-r22`,
+  folder times 12:00–12:08 UTC) and ended before the VM stages; the third stopped silently because that folder
+  already existed. No release step had run; R21 stayed live.
+- 16:36 UTC, read-only check: live image R21, no R22 image, the copy at `b70e33b3`, no receipts.
+- 16:37–16:39 UTC, the VM stages from that copy, run as `systemd-run --unit=jakh-website-r22 --setenv=SUDO_USER=…` so a
+  Cloud Shell disconnect cannot stop them: facts (15.5 GB free, ERP sign-in 302), build (image `c67dc887…`, rehearsal
+  72 pages and the new checks, no failures, 5 routes added), cutover 16:39:03 (72 pages, assets, 404 page, favicon and
+  the ERP paths through the gateway, no failures).
+- Outside check from Claude's sandbox at 16:40 UTC: `/humans.txt`, `/anything`, `/en/no-such-page/`,
+  `/site-routes.json`, `/404.html` → 404 with the JAKH page (`noindex`, `no-store`); `/favicon.ico` 200
+  `image/x-icon`; `/web/login`, `/my/orders`, `/odoo`, `/mail/view`, `/report/…`, `/websocket`, `/jakh/help/training`,
+  `/<module>/static/…`, `/s/…`, `/.well-known/…` → 302 to demo.jakh.net; all 72 sitemap pages unchanged in status,
+  title, description, canonical, language pairs, H1, robots, sharing image, data and icons; 132 links, images and
+  icons 200.
+- For the next website release: run its VM stages through `systemd-run` as above, so they survive a Cloud Shell
+  disconnect.
 
 ## After it is live
 
