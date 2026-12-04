@@ -228,7 +228,7 @@ JAKH handles the demos, implementation and support. Anyone can join: individuals
 
 const ARABIC_MARKS = /[ً-ٰٟـ]/g;
 export function normalise(text) {
-  return text.toLowerCase().replace(ARABIC_MARKS, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
+  return text.toLowerCase().replace(/اً|ًا/g, '').replace(ARABIC_MARKS, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه')
     .replace(/ؤ/g, 'و').replace(/ئ/g, 'ي').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 const STOP = new Set('a an the is are do does can i we you it of to in on for and or how what which when who my our your with me there be this that about any جدا هل ما ماذا كيف كم من في على عن او و مع هو هي هذا هذه ان الى إلى لي لنا'.split(' ').map(normalise));
@@ -243,10 +243,54 @@ const INDEX = FAQ_TOPICS.flatMap(topic => topic.questions.map(item => {
   }
   const searchAliases = (item.searchAliases ?? []).map(alias => {
     const text = normalise(alias);
-    return { phrase: ` ${text} `, score: 6 + 4 * text.split(' ').length };
+    // Arabic conjunctions and prepositions are often attached to the first word.
+    const forms = /^[\u0600-\u06ff].+ /.test(text)
+      ? [text, ...['و', 'ب', 'ل'].map(prefix => prefix + text)] : [text];
+    return { phrases: forms.map(form => ` ${form} `), score: 6 + 4 * text.split(' ').length };
   });
   return { topic, item, terms, searchAliases };
 }));
+
+const vocabulary = new Set([...STOP, ...INDEX.flatMap(({ topic, item }) =>
+  [item.k, ...item.q, ...topic.title, ...(item.searchAliases ?? [])].flatMap(text => normalise(text).split(' ')))]);
+const vocabularyByLength = new Map();
+for (const word of vocabulary) {
+  const group = vocabularyByLength.get(word.length) ?? [];
+  group.push(word);
+  vocabularyByLength.set(word.length, group);
+}
+
+function oneEditApart(left, right) {
+  if (Math.abs(left.length - right.length) > 1) return false;
+  if (left.length > right.length) return oneEditApart(right, left);
+  let at = 0;
+  while (at < left.length && left[at] === right[at]) at++;
+  if (left.length !== right.length) return left.slice(at) === right.slice(at + 1);
+  if (at === left.length) return false;
+  return left.slice(at + 1) === right.slice(at + 1)
+    || (left[at] === right[at + 1] && left[at + 1] === right[at] && left.slice(at + 2) === right.slice(at + 2));
+}
+
+function repairSearchWords(text) {
+  const tokens = text.split(' ');
+  const repaired = [];
+  for (let at = 0; at < tokens.length; at++) {
+    const token = tokens[at];
+    const next = tokens[at + 1];
+    if (next && (!vocabulary.has(token) || !vocabulary.has(next)) && vocabulary.has(token + next)) {
+      repaired.push(token + next);
+      at++;
+    } else if (token.length >= 4 && !vocabulary.has(token) && !vocabulary.has(stem(token))) {
+      const matches = [token.length - 1, token.length, token.length + 1]
+        .flatMap(length => vocabularyByLength.get(length) ?? [])
+        .filter(candidate => oneEditApart(token, candidate));
+      repaired.push(matches.length === 1 ? matches[0] : token);
+    } else {
+      repaired.push(token);
+    }
+  }
+  return repaired.join(' ');
+}
 
 /** The ready questions that best match what the visitor is typing: up to `limit`, best first. */
 export function searchFaq(query, limit = 3) {
@@ -254,8 +298,9 @@ export function searchFaq(query, limit = 3) {
   const intent = /\b(?:commissions?|(?:partner|referral) payouts?)\b|عمول/.test(normalized) ? 'partners/commission'
     : /\b(?:demos?|demonstrations?)\b|عرض (?:توضيحي|تجريبي|موجه)|ديمو/.test(normalized) ? 'start/demo'
       : /^(?:كم السعر|كم سعر النظام|السعر|الاسعار|سعر الاشتراك|pricing)$/.test(normalized) ? 'pricing/cost' : '';
-  const phrase = ` ${normalized} `;
-  const typed = words(query).map(stem).filter(word => word.length >= 2);
+  const repaired = repairSearchWords(normalized);
+  const phrases = [` ${normalized} `, ` ${repaired} `];
+  const typed = words(repaired).map(stem).filter(word => word.length >= 2);
   if (!typed.length) return [];
   const last = typed.length - 1;
   const intentTopic = intent.split('/')[0];
@@ -265,7 +310,7 @@ export function searchFaq(query, limit = 3) {
     // Exact aliases identify a specific workflow even when the query also
     // contains generic words shared by several FAQs.
     const aliasScore = entry.searchAliases.reduce((best, alias) =>
-      phrase.includes(alias.phrase) ? Math.max(best, alias.score) : best, 0);
+      alias.phrases.some(form => phrases.some(phrase => phrase.includes(form))) ? Math.max(best, alias.score) : best, 0);
     score += aliasScore;
     typed.forEach((word, index) => {
       if (entry.terms.has(word)) score += entry.terms.get(word);

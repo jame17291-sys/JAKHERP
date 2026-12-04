@@ -54,7 +54,7 @@ class WebsiteR23(unittest.TestCase):
         routes = DIST / 'site-routes.json'
         if not routes.exists():
             self.skipTest('Build the reviewed website first')
-        engine = R23.configure(28)
+        engine = R23.configure(29)
         reviewed = json.loads((ROOT / engine.MANIFEST).read_text())
         manifest = engine.make_manifest(ROOT)
         self.assertEqual(manifest, reviewed)

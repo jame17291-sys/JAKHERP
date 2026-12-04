@@ -2,7 +2,7 @@
 // page, prices from the price list, nothing the owner has ruled out, and a type-ahead that finds the right answer.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { WORKFLOW_SEARCH_CASES } from './workflow-search-cases.mjs';
+import { WORKFLOW_SEARCH_CASES, WORKFLOW_SEARCH_VARIANTS } from './workflow-search-cases.mjs';
 import { FAQ_TOPICS, searchFaq } from '../src/chat-faq.js';
 import { answerBlocks, inlineParts } from '../src/chat-format.mjs';
 import { readFileSync } from 'node:fs';
@@ -135,4 +135,14 @@ test('every ERP workflow comes first for its English and Arabic title and a visi
     const { q } = workflows.find(item => item.id === id);
     for (const query of [...q, ...paraphrases]) assert.equal(searchFaq(query)[0]?.item.id, id, query);
   }
+});
+
+test('all ERP workflows come first for alternative wording and common typos in both languages', () => {
+  assert.deepEqual(WORKFLOW_SEARCH_VARIANTS.map(([id]) => id).sort(), WORKFLOW_SEARCH_CASES.map(([id]) => id).sort());
+  for (const [id, ...queries] of WORKFLOW_SEARCH_VARIANTS) {
+    assert.equal(queries.length, 4, id);
+    for (const query of queries) assert.equal(searchFaq(query)[0]?.item.id, id, query);
+  }
+  assert.deepEqual(searchFaq('xzqz'), []);
+  assert.equal(searchFaq('What do I check before posting an invoice in my active company?')[0]?.item.id, 'invoice');
 });
