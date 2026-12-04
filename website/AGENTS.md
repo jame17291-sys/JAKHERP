@@ -233,3 +233,5 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   workflow summaries map to maintained ERP Documentation articles. Only the public summaries may be
   included in the optional Workers AI context. The private handbook and permission-filtered screen references
   remain in the ERP. Keep demo requests on the demo path and commission on the approved partner terms.
+
+- Every ERP chatbot guide link should open the exact workflow procedure in the active language. Keep guide fragments stable and verify their content in the built HTML.

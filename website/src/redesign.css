@@ -384,3 +384,14 @@ html[dir=rtl] .nav-dropdown .nav-heading{letter-spacing:0}
 .chat-privacy{margin:0;padding:0 14px 10px;font-size:11.5px;color:var(--muted)}.chat-privacy a{color:var(--teal-dark)}
 @media(max-width:600px){.chat{inset-inline-end:14px;bottom:14px}.chat-panel{position:fixed;inset:0;width:100%;height:100%;height:100dvh;border-radius:0;border:0}.chat-launcher{min-height:46px;padding:0 15px}}
 @media print{.chat{display:none}}
+
+.workflow-guides{padding-block:40px}
+.workflow-guides h2{margin:0 0 16px}
+.workflow-guide,#guide-import-workbook{scroll-margin-block-start:100px}
+.workflow-guide{border:1px solid var(--line);border-radius:12px;margin-block:10px;background:#fff}
+.workflow-guide:target{border-color:var(--teal);background:#f3f7f4}
+.workflow-guide summary{padding:14px 16px;cursor:pointer}
+.workflow-guide summary:focus-visible{outline:3px solid var(--teal);outline-offset:2px;border-radius:12px}
+.workflow-guide h3{display:inline;font-size:inherit;line-height:1.4;margin:0}
+.workflow-guide ol{margin:0;padding:0 24px 16px;padding-inline-start:46px}
+.workflow-guide li+li{margin-block-start:8px}

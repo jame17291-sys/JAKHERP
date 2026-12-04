@@ -15,6 +15,7 @@ import { RebuiltHome, ProductPreview, Ecosystem, FormInvitation, KnowledgeSectio
 import { fullScreen, screenImage } from './screens.js';
 import { PartnerAgreement, PartnerContent } from './partner-experience.jsx';
 import { ChatWidget } from './chat-widget.jsx';
+import { WorkflowGuides } from './workflow-guides.jsx';
 import { AiSection, CompaniesSection, PeopleSection, PlatformHub, CAPABILITY_PAGES, CapabilityContent, DemoOffer, MaterialLifecycleSection, PlantPage } from './capability-pages.jsx';
 
 const workflowIds = ['tendering-estimating', 'projects-contracts', 'procurement-site-operations', 'commercial-certificates-variations', 'cost-control-finance-reporting'];
@@ -188,7 +189,7 @@ export function App({ initialPage }) {
     case 'demo-form': case 'contact-form': content = <EnquiryPage page={page} t={t}/>;break;
     default: throw new Error('Unsupported public page kind.');
   }
-  return <><a className="skip-link" href="#main">{t.skip}</a><Header page={page} t={t}/><main id="main" className={`page-${page.kind}`} tabIndex={-1}>{content}</main>{!['home','demo-form','contact-form','partners','partner-agreement'].includes(page.kind)&&!closesWithDemo(page)&&<FormInvitation locale={page.locale}/>}<Footer page={page} t={t}/><ChatWidget locale={page.locale} pagePath={page.path}/></>;
+  return <><a className="skip-link" href="#main">{t.skip}</a><Header page={page} t={t}/><main id="main" className={`page-${page.kind}`} tabIndex={-1}>{content}<WorkflowGuides page={page}/></main>{!['home','demo-form','contact-form','partners','partner-agreement'].includes(page.kind)&&!closesWithDemo(page)&&<FormInvitation locale={page.locale}/>}<Footer page={page} t={t}/><ChatWidget locale={page.locale} pagePath={page.path}/></>;
 }
 
 // A page whose closing band already goes to the demo form does not repeat it with the form

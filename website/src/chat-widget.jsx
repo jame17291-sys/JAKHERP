@@ -44,6 +44,8 @@ const LANG = { en: 0, ar: 1 };
 const BY_ID = new Map(FAQ_TOPICS.flatMap(topic => topic.questions.map(item => [`${topic.id}/${item.id}`, { topic, item }])));
 const refOf = ({ topic, item }) => `${topic.id}/${item.id}`;
 const workflows = FAQ_TOPICS.filter(topic => topic.id.startsWith('workflow-'));
+const workflowByQuestion = new Map(workflows.flatMap(({ questions }) => questions.flatMap(item =>
+  item.q.map(question => [question, item]))));
 const siteTopics = FAQ_TOPICS.filter(topic => !topic.id.startsWith('workflow-'));
 const quickTopics = [{ id: 'workflows' }, ...siteTopics];
 
@@ -72,9 +74,15 @@ function stored(locale) {
   try {
     const value = JSON.parse(sessionStorage.getItem(`${STORE}-${locale}`) || '[]');
     return Array.isArray(value) ? value.filter(item => item && ['user', 'assistant'].includes(item.role) && typeof item.content === 'string')
-      .map(item => ({ role: item.role, content: item.content, ...(item.local ? { local: true } : {}),
-        ...(Array.isArray(item.picks) ? { picks: item.picks.filter(ref => BY_ID.has(ref)) } : {}),
-        ...(typeof item.askAi === 'string' ? { askAi: item.askAi.slice(0, 1000) } : {}) }))
+      .map((item, index, messages) => {
+        const previous = messages[index - 1];
+        const workflow = item.role === 'assistant' && item.local && !item.picks && !item.askAi && previous?.role === 'user' && previous.local
+          ? workflowByQuestion.get(previous.content) : null;
+        return { role: item.role, content: workflow?.a[LANG[locale]] ?? item.content,
+          ...(item.local ? { local: true } : {}),
+          ...(Array.isArray(item.picks) ? { picks: item.picks.filter(ref => BY_ID.has(ref)) } : {}),
+          ...(typeof item.askAi === 'string' ? { askAi: item.askAi.slice(0, 1000) } : {}) };
+      })
       .slice(-MAX_STORED) : [];
   } catch {
     return [];
@@ -228,7 +236,9 @@ export function ChatWidget({ locale, pagePath }) {
           <h3 className="chat-question" dir="auto">{latest[0].content}</h3>
           <div className="chat-response" aria-live="polite" aria-busy={busy}>
             {shownAnswer?.picks?.length > 0 ? <Picks refs={shownAnswer.picks} label={w.matches} {...pickProps}/>
-              : shownAnswer?.content ? <div className="chat-message chat-assistant" dir="auto"><Answer text={shownAnswer.content} locale={locale}/></div>
+              : shownAnswer?.content ? <div className="chat-message chat-assistant" dir="auto" onClick={event => {
+                if (!event.metaKey && !event.ctrlKey && event.target.closest('a[href*="#guide-"]')) setOpen(false);
+              }}><Answer text={shownAnswer.content} locale={locale}/></div>
                 : <p className="chat-thinking">{w.thinking}</p>}
             {shownAnswer?.askAi && aiAvailable && !full && <div className="chat-ai-option">
               <button type="button" className="chat-ask-ai" aria-describedby="chat-ai-note" onClick={() => askAi(shownAnswer.askAi)} disabled={busy}>{w.askAi}</button>
