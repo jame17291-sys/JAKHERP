@@ -10,7 +10,8 @@ export const WORKFLOW_TOPICS = [
     row('tender', ['How do I register a tender?', 'كيف أسجل مناقصة؟'], [
       'Record the client, tender owner and deadline. Document the bid decision and attach the invitation or tender documents. Keep clarifications linked to their opportunity.',
       'سجّل العميل ومسؤول المناقصة والموعد النهائي. وثّق قرار المشاركة وأرفق الدعوة أو وثائق المناقصة. اربط الاستفسارات بالفرصة المعنية.',
-    ], 'tender opportunity bid deadline clarification sales sales order مناقصة فرصة عطاء توضيح مبيعات', 'solutions/tendering-estimating', 'crm'),
+    ], 'tender opportunity bid deadline clarification sales sales order مناقصة فرصة عطاء توضيح مبيعات', 'solutions/tendering-estimating', 'crm',
+      ['tender opportunity', 'register a tender', 'فرصة مناقصة', 'تسجيل مناقصة']),
     row('boq-intake', ['How do I import an Excel BOQ into an estimate?', 'كيف أستورد جدول كميات من Excel إلى الدراسة؟'], [
       'Open a draft estimate for the correct company, client and currency. Attach the workbook, choose its sheet and header row, then map the columns and review the results before continuing.',
       'افتح مسودة دراسة للشركة والعميل والعملة الصحيحة. أرفق الملف، واختر الورقة وصف العناوين، ثم طابق الأعمدة وراجع النتائج قبل المتابعة.',
@@ -36,7 +37,8 @@ export const WORKFLOW_TOPICS = [
     row('forecast', ['How do I update the cost forecast?', 'كيف أحدّث توقع تكلفة المشروع؟'], [
       'Choose the project, work package and reporting date. Review posted actual costs and remaining work, document your cost-to-complete assumptions and submit the forecast through its independent review and approval route.',
       'اختر المشروع وحزمة العمل وتاريخ التقرير. راجع التكاليف الفعلية المرحّلة والأعمال المتبقية، ووثّق افتراضات تكلفة الإكمال وأرسل التوقع عبر مسار المراجعة والاعتماد المستقل.',
-    ], 'cost forecast final overspend cvr estimate to complete تاريخ توقع تكلفه انحراف تجاوز', 'solutions/cost-control-finance-reporting', 'forecast'),
+    ], 'cost forecast final overspend cvr estimate to complete تاريخ توقع تكلفه انحراف تجاوز', 'solutions/cost-control-finance-reporting', 'forecast',
+      ['cost to complete forecast', 'cost to complete', 'تكلفة الإكمال', 'توقع تكلفة الإكمال']),
     row('mobilisation', ['How do I prepare a mobilisation plan?', 'كيف أعدّ خطة التعبئة للمشروع؟'], [
       'Finish the onboarding checks for contract finance, team, access and budget release. Create a mobilisation plan linked to the project and contract with a target date, duration and preliminaries work package.',
       'أكمل فحوص البداية لمالية العقد والفريق والصلاحيات وإتاحة الميزانية. أنشئ خطة تعبئة مرتبطة بالمشروع والعقد، وحدّد التاريخ المستهدف والمدة وحزمة أعمال التمهيد.',
@@ -60,7 +62,8 @@ export const WORKFLOW_TOPICS = [
     row('landed-cost', ['How do I allocate freight as landed cost?', 'كيف أوزّع الشحن ضمن تكلفة الوصول؟'], [
       'Select eligible bill charge lines and received purchase orders in the same company. Choose an available allocation basis, calculate the split, then check each receiving line and reconcile the totals before posting.',
       'اختر بنود الرسوم المؤهلة من الفاتورة وأوامر الشراء المستلمة في الشركة نفسها. اختر أساس التوزيع المتاح، واحسب التوزيع، ثم راجع بنود الاستلام وطابق الإجماليات قبل الترحيل.',
-    ], 'freight shipping landed cost customs allocation توزيع شحن جمارك تكلفة وصول مصاريف', 'solutions/procurement-site-operations', 'landed'),
+    ], 'freight shipping landed cost customs allocation توزيع شحن جمارك تكلفة وصول مصاريف', 'solutions/procurement-site-operations', 'landed',
+      ['landed cost', 'freight charges', 'freight allocation', 'تكلفة الوصول', 'مصاريف الشحن', 'توزيع الشحن']),
     row('product-setup', ['What should I check when creating a product?', 'ماذا أراجع عند إنشاء صنف؟'], [
       'Choose a product identity and base unit that match the item. Set whether it is a service, storable or consumable before use. Review the category and whether it is returnable or serial-tracked.',
       'اختر اسماً ووحدة أساسية يطابقان الصنف. حدّد هل هو خدمة أو صنف مخزني أو مستهلك قبل استخدامه. راجع الفئة وما إذا كان قابلاً للإرجاع أو متتبعاً بالرقم التسلسلي.',
@@ -87,7 +90,8 @@ export const WORKFLOW_TOPICS = [
     row('revision', ['How do I replace a drawing with a new revision?', 'كيف أرفع مراجعة جديدة لرسم؟'], [
       'Create a new draft revision on the project document and attach the updated file. Complete its review and approval. Keep previously submitted or approved files and link the superseded revision.',
       'أنشئ مسودة مراجعة جديدة على مستند المشروع وأرفق الملف المحدّث، ثم أكمل المراجعة والاعتماد. احتفظ بالملفات المرسلة أو المعتمدة سابقاً واربط النسخة التي حلت محلها المراجعة الجديدة.',
-    ], 'document control drawing revision transmittal submittal quality hse رسم مراجعة إصدار مستند وثائق جودة سلامة', 'quality-documents', 'quality'),
+    ], 'document control drawing revision transmittal submittal quality hse رسم مراجعة إصدار مستند وثائق جودة سلامة', 'quality-documents', 'quality',
+      ['revised drawing', 'drawing revision', 'previous drawing version', 'مراجعة الرسم', 'نسخة محدثة من الرسم', 'مراجعة جديدة للرسم']),
     row('subcontract-service', ['How do I record subcontract work and prepare its certificate?', 'كيف أسجل أعمال مقاول الباطن وأجهّز مستخلصه؟'], [
       'Link the subcontract order to the project, work package and scope, and review its advance and retention terms. Record a service entry on the correct order line with the date, quantity and completion evidence. Prepare the certificate from eligible accepted work, check cumulative values and deductions, then submit it for approval.',
       'اربط أمر مقاولة الباطن بالمشروع وحزمة العمل والنطاق، وراجع شروط الدفعة المقدمة والمحتجزات. سجّل الأعمال المنجزة على السطر الصحيح بالأمر وأضف التاريخ والكمية وإثبات الإنجاز. جهّز المستخلص من الأعمال المقبولة المؤهلة، وراجع القيم التراكمية والاستقطاعات ثم أرسله للاعتماد.',
@@ -98,7 +102,8 @@ export const WORKFLOW_TOPICS = [
     row('maintenance', ['How do I schedule preventive maintenance?', 'كيف أجدول الصيانة الوقائية؟'], [
       'Keep the equipment record and responsible person current. Record meter or odometer readings with their actual dates, then plan preventive services using the applicable calendar or operating-hour interval.',
       'حدّث سجل المعدة والمسؤول عنها. سجّل قراءات العداد أو المسافة بتاريخها الفعلي، ثم خطط للصيانة الوقائية حسب الفترة الزمنية أو ساعات التشغيل المعتمدة.',
-    ], 'plant fleet maintenance meter odometer preventive equipment service صيانة وقائية معدات اسطول عداد', 'plant-equipment', 'maintenance'),
+    ], 'plant fleet maintenance meter odometer preventive equipment service صيانة وقائية معدات اسطول عداد', 'plant-equipment', 'maintenance',
+      ['preventive maintenance', 'meter readings', 'operating hour interval', 'الصيانة الوقائية', 'قراءة العداد', 'قراءات العداد', 'ساعات التشغيل للصيانة']),
     row('hire', ['How do I record hired equipment on site?', 'كيف أسجل معدة مستأجرة في الموقع؟'], [
       'Raise and approve a hire acquisition with the supplier, units, dates and charge basis. Confirm its purchase order, then record receipt and actual on-hire evidence against the linked hire record.',
       'ارفع طلب استئجار يتضمن المورد والوحدات والتواريخ وأساس الاحتساب واعتمده. أكّد أمر الشراء، ثم سجّل الاستلام الفعلي وأدلة بدء الاستئجار على السجل المرتبط.',
@@ -110,7 +115,8 @@ export const WORKFLOW_TOPICS = [
     row('plant-register', ['How do I register a machine for use on projects?', 'كيف أسجل معدة لاستخدامها في المشاريع؟'], [
       'Record the machine’s type, serial identity, ownership, capabilities and inspections. Link the site resource and reviewed cost and recovery accounts. Use the applicable rate card after independent approval.',
       'سجّل نوع المعدة ورقمها التسلسلي وملكيتها وقدراتها وفحوصها. اربط مورد الموقع وحسابات التكلفة والاسترداد المراجعة. استخدم بطاقة الأسعار المعمول بها بعد اعتمادها بصورة مستقلة.',
-    ], 'plant register equipment machine resource ownership booking rate card serial تسجيل معدة آلية بطاقة سعر مورد حجز', 'plant-equipment', 'plant'),
+    ], 'plant register equipment machine resource ownership booking rate card serial تسجيل معدة آلية بطاقة سعر مورد حجز', 'plant-equipment', 'plant',
+      ['plant register', 'equipment register', 'machine register', 'سجل الآليات', 'سجل المعدات']),
     row('internal-hire', ['How do I review internal hire and standby hours?', 'كيف أراجع التأجير الداخلي وساعات الانتظار؟'], [
       'Approve machine diary hours and check the reason for idle time. Review the completed internal hire period, including worked and standby hours, quantity, rate, minimum charge and linked corrections.',
       'اعتمد ساعات سجل المعدة وراجع سبب التوقف. راجع فترة التأجير الداخلي المكتملة، بما فيها ساعات العمل والانتظار والكمية والسعر والحد الأدنى وأي تصحيحات مرتبطة.',
@@ -124,7 +130,8 @@ export const WORKFLOW_TOPICS = [
     row('cvr', ['How do I read a cost value reconciliation (CVR)?', 'كيف أقرأ تقرير مقارنة التكلفة والقيمة؟'], [
       'Use the same company, project, reporting period and cutoff throughout. Compare original and revised budget, commitments, actual costs, forecast final cost, certified and billed amounts, and margin.',
       'استخدم الشركة والمشروع والفترة وتاريخ القطع نفسها في المقارنة. قارن الميزانية الأصلية والمعدّلة والالتزامات والتكاليف الفعلية والتكلفة النهائية المتوقعة والمبالغ المعتمدة والمفوترة والهامش.',
-    ], 'cvr cost value reconciliation report dashboard margin wip month end تقرير تكلفة قيمة هامش اعمال قيد التنفيذ', 'solutions/cost-control-finance-reporting', 'reports'),
+    ], 'cvr cost value reconciliation report dashboard margin wip month end تقرير تكلفة قيمة هامش اعمال قيد التنفيذ', 'solutions/cost-control-finance-reporting', 'reports',
+      ['CVR report', 'cost value reconciliation', 'تقرير CVR', 'تقرير مقارنة التكلفة والقيمة']),
     row('cash-forecast', ['How do I prepare a cash forecast?', 'كيف أعدّ توقع التدفق النقدي؟'], [
       'Create a forecast for the project and work package. Enter the inflow or outflow direction, amount, expected date, basis and source. Submit it for independent review. Use a controlled replacement when an approved forecast becomes outdated.',
       'أنشئ توقعاً للمشروع وحزمة العمل. أدخل اتجاه التدفق الداخل أو الخارج والمبلغ والتاريخ المتوقع والأساس والمصدر. أرسله لمراجعة مستقلة واستبدل التوقع المعتمد وفق المسار المعتمد عند تحديثه.',
@@ -160,7 +167,8 @@ export const WORKFLOW_TOPICS = [
     row('approvals', ['Where do I find pending approvals?', 'أين أجد الاعتمادات المعلقة؟'], [
       'Complete and submit the draft through its configured approval route. **My Approvals** shows the waiting steps that the current user can decide. Check the document type, scope and route if an expected step is missing.',
       'أكمل المسودة وأرسلها عبر مسار الاعتماد المعدّ لها. تعرض **اعتماداتي** الخطوات المنتظرة التي يستطيع المستخدم الحالي البت فيها. راجع نوع المستند والنطاق والمسار إذا غابت خطوة متوقعة.',
-    ], 'pending approve approval workflow delegation reject submit locked اعتمادات اعتماد موافقة معلق مسار تفويض', 'platform', 'approvals'),
+    ], 'pending approve approval workflow delegation reject submit locked اعتمادات اعتماد موافقة معلق مسار تفويض', 'platform', 'approvals',
+      ['pending approvals', 'approvals waiting', 'awaiting my approval', 'الاعتمادات المعلقة', 'تنتظر اعتمادي', 'بانتظار موافقتي']),
     row('access', ['Why can’t I see a menu or project record?', 'لماذا لا تظهر لي قائمة أو سجلات المشروع؟'], [
       'Check the active company, project scope and any saved filters or archived records. Menu visibility follows your designation. Ask your administrator to review your company, project and designation access.',
       'تحقق من الشركة النشطة ونطاق المشروع وأي عوامل تصفية محفوظة أو سجلات مؤرشفة. تتبع القوائم صلاحيات وظيفتك. اطلب من المسؤول مراجعة صلاحيات الشركة والمشروع والوظيفة.',
@@ -168,7 +176,8 @@ export const WORKFLOW_TOPICS = [
     row('studio', ['Where do I customise a form or report?', 'أين أخصص نموذجاً أو تقريراً؟'], [
       'Open **Studio** and choose Form Designer, Screen Builder, Report Builder or Automation Builder. For a form, you can also use its gear menu to open the designer. Review bilingual labels and help text before publishing changes.',
       'افتح **Studio** واختر مصمم النماذج أو منشئ الشاشات أو منشئ التقارير أو منشئ الأتمتة. يمكنك فتح مصمم النموذج أيضاً من قائمة الترس. راجع التسميات ونص المساعدة باللغتين قبل نشر التغييرات.',
-    ], 'studio customise customize customization form designer report builder fields automation تخصيص نموذج حقول مصمم تقارير أتمتة', 'platform', 'studio'),
+    ], 'studio customise customize customization form designer report builder fields automation تخصيص نموذج حقول مصمم تقارير أتمتة', 'platform', 'studio',
+      ['form layout', 'field label and layout', 'form designer', 'تصميم النموذج', 'مصمم النماذج']),
     row('documentation', ['Where do I find instructions for a screen or field?', 'أين أجد شرحاً لشاشة أو حقل؟'], [
       'In JAKH, open **Documentation** from Home or the workspace menu. Use **Articles** for workflows or **Screen reference** for visible tabs, fields, actions and report details. Search by screen name, menu path or field label.',
       'في JAKH افتح **الوثائق** من الرئيسية أو قائمة مساحة العمل. استخدم **المقالات** لمسارات العمل أو **مرجع الشاشات** للألسنة والحقول والإجراءات والتقارير المتاحة. ابحث باسم الشاشة أو مسار القائمة أو اسم الحقل.',

@@ -2,6 +2,7 @@
 // page, prices from the price list, nothing the owner has ruled out, and a type-ahead that finds the right answer.
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { WORKFLOW_SEARCH_CASES } from './workflow-search-cases.mjs';
 import { FAQ_TOPICS, searchFaq } from '../src/chat-faq.js';
 import { answerBlocks, inlineParts } from '../src/chat-format.mjs';
 import { readFileSync } from 'node:fs';
@@ -124,5 +125,14 @@ test('specific procurement and certificate workflows outrank general answers in 
     ['certificates', ['How do certificates, variations and retention work?', 'كيف تعمل المستخلصات والتغييرات والمحتجزات؟']],
   ]) {
     for (const query of queries) assert.equal(searchFaq(query)[0]?.item.id, id, query);
+  }
+});
+
+test('every ERP workflow comes first for its English and Arabic title and a visitor paraphrase', () => {
+  const workflows = all.filter(({ topic }) => topic.id.startsWith('workflow-')).map(({ item }) => item);
+  assert.deepEqual(WORKFLOW_SEARCH_CASES.map(([id]) => id).sort(), workflows.map(({ id }) => id).sort());
+  for (const [id, ...paraphrases] of WORKFLOW_SEARCH_CASES) {
+    const { q } = workflows.find(item => item.id === id);
+    for (const query of [...q, ...paraphrases]) assert.equal(searchFaq(query)[0]?.item.id, id, query);
   }
 });
