@@ -1,6 +1,8 @@
 /** @odoo-module **/
-import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
+import { Component, onPatched, onWillStart, onWillUnmount, proxy, useProps } from "@odoo/owl";
+import { browser } from "@web/core/browser/browser";
 import { registry } from "@web/core/registry";
+import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { localization } from "@web/core/l10n/localization";
@@ -11,6 +13,48 @@ import { JAKH_COLORS, JakhChart } from "@jakh_core/chart";
 const COST_TYPE_COLORS = { labour: JAKH_COLORS.teal, material: JAKH_COLORS.orange, subcontract: "#2f8f83", equipment: "#334155",
     preliminaries: "#9cb7b1", overhead: "#b98a4a", other: "#94a3b8", unallocated: "#cbd5e1" };
 const BILLING_LINES_SHOWN = 8;
+
+/**
+ * The reports on the project overview, in their standard order. Each user can drag them into their own order; the
+ * order is kept in this browser for that user (like the sidebar), never on the project. Width is in grid columns of
+ * four: narrow 1, wide 2, full 4, so the standard order reproduces the R44 three-up layout.
+ */
+export const WORKSPACE_REPORTS = [
+    { key: "todo", width: "narrow" }, { key: "status", width: "wide" }, { key: "costs", width: "narrow" },
+    { key: "lines", width: "narrow" }, { key: "billing", width: "wide" }, { key: "links", width: "narrow" },
+    { key: "wip", width: "full" }, { key: "attention", width: "full" }, { key: "figures", width: "full" },
+    { key: "questions", width: "full" }, { key: "journey", width: "full" }, { key: "forecast", width: "full" },
+    { key: "sources", width: "full" },
+];
+const PAGE_REPORTS = new Set(["todo", "status", "costs", "lines", "billing", "links", "wip"]);
+const DEFAULT_ORDER = WORKSPACE_REPORTS.map((report) => report.key);
+
+/** A saved order with unknown or repeated keys dropped and reports added later appended in their standard place. */
+export function reportOrder(saved) {
+    const known = new Set(DEFAULT_ORDER);
+    const order = [];
+    for (const key of Array.isArray(saved) ? saved : []) {
+        if (known.has(key) && !order.includes(key)) order.push(key);
+    }
+    // A report missing from the saved order goes straight after its standard neighbour, keeping the user's order.
+    DEFAULT_ORDER.forEach((key, index) => {
+        if (!order.includes(key)) order.splice(index ? order.indexOf(DEFAULT_ORDER[index - 1]) + 1 : 0, 0, key);
+    });
+    return order;
+}
+
+/** The order with one report moved to a new index (clamped to the list). */
+export function moveReport(order, key, index) {
+    const from = order.indexOf(key);
+    if (from < 0) return order;
+    const next = order.filter((item) => item !== key);
+    next.splice(Math.max(0, Math.min(index, next.length)), 0, key);
+    return next;
+}
+
+export function sameOrder(left, right) {
+    return left.length === right.length && left.every((key, index) => key === right[index]);
+}
 
 /** Compact money for headlines (AED 1.13M), exact below a million. */
 export function compactMoney(value, currency) {
@@ -52,13 +96,17 @@ export class ProjectWorkspace extends Component {
     static template = "jakh_operations.ProjectWorkspace";
     static components = { JakhProblemNumber, JakhChart };
     props = useProps(standardActionServiceProps);
-    state = proxy({ loading: true, data: null, error: false, question: "margin", allLines: false });
+    state = proxy({ loading: true, data: null, error: false, question: "margin", allLines: false,
+        order: DEFAULT_ORDER, dragging: null, announcement: "" });
     request = 0;
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
         this.projectId = this.props.action.params?.project_id ?? this.props.action.context?.active_id;
+        this.state.order = this.readOrder();
         onWillStart(() => this.load());
+        onPatched(() => this.restoreFocus());
+        onWillUnmount(() => this.stopDrag());
     }
     async load() {
         const request = ++this.request;
@@ -113,6 +161,141 @@ export class ProjectWorkspace extends Component {
             res_id: this.projectId, views: [[false, "form"]], target: "current" });
     }
     question(key) { this.state.question = key; }
+
+    // ------------------------------------------------------------------ Report order (drag and drop)
+
+    get layoutKey() { return `jakh_operations.project_workspace.order.${user.userId}`; }
+
+    readOrder() {
+        try { return reportOrder(JSON.parse(browser.localStorage.getItem(this.layoutKey) || "null")); } catch { return DEFAULT_ORDER; }
+    }
+
+    saveOrder(order) {
+        this.state.order = order;
+        try {
+            if (sameOrder(order, DEFAULT_ORDER)) browser.localStorage.removeItem(this.layoutKey);
+            else browser.localStorage.setItem(this.layoutKey, JSON.stringify(order));
+        } catch { /* Private browsing or a full store keeps the order for this visit only. */ }
+    }
+
+    get customLayout() { return !sameOrder(this.state.order, DEFAULT_ORDER); }
+
+    resetLayout() {
+        this.saveOrder(DEFAULT_ORDER);
+        this.state.announcement = _t("The reports are back in their standard order.");
+    }
+
+    /** Reports in the user's order; the project page reports only when the page itself is available. */
+    get reports() {
+        const widths = Object.fromEntries(WORKSPACE_REPORTS.map((report) => [report.key, report.width]));
+        return this.state.order.filter((key) => this.page || !PAGE_REPORTS.has(key))
+            .map((key) => ({ key, width: widths[key], title: this.reportTitles[key] }));
+    }
+
+    get reportTitles() {
+        return { todo: _t("Your to-do"), status: _t("Project status"), costs: _t("Project costs by cost type"),
+            lines: _t("Progress billing by BOQ line"), billing: _t("Earned value and billing"), links: _t("Quick links"),
+            wip: _t("Work in progress by WBS"), attention: _t("Needs attention"), figures: _t("Project figures"),
+            questions: _t("Understand your figures"), journey: _t("From verified work to collection"),
+            forecast: _t("What is behind the forecast?"), sources: _t("Source records and month-end evidence") };
+    }
+
+    handleLabel(report) { return _t("Move report: %s", report.title); }
+
+    get handleHint() { return _t("Drag to move this report. The arrow keys move it too."); }
+
+    announceMove(key) {
+        const visible = this.reports;
+        const position = visible.findIndex((report) => report.key === key) + 1;
+        this.state.announcement = _t("%s is now report %s of %s.", this.reportTitles[key], position, visible.length);
+    }
+
+    /** Arrow keys on the handle move the report one place; Home and End move it to the start or end. */
+    onHandleKey(ev, key) {
+        const visible = this.reports.map((report) => report.key);
+        const at = visible.indexOf(key);
+        // In Arabic the page runs right to left, so the left arrow moves a report later.
+        const rtl = Boolean(ev.currentTarget.closest("[dir='rtl'], .o_rtl"));
+        const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 }[ev.key];
+        const index = ev.key === "Home" ? 0 : ev.key === "End" ? visible.length - 1 : step === undefined ? null : at + step;
+        if (index === null || at < 0) return;
+        ev.preventDefault();
+        if (index < 0 || index >= visible.length || index === at) return;
+        this.saveOrder(moveReport(this.state.order, key, this.state.order.indexOf(visible[index])));
+        this.focusKey = key;
+        this.focusRoot = ev.currentTarget.closest(".jakh-project-workspace");
+        this.announceMove(key);
+    }
+
+    restoreFocus() {
+        if (!this.focusKey || !this.focusRoot) return;
+        const handle = this.focusRoot.querySelector(`.jakh-report[data-report="${this.focusKey}"] .jakh-report-handle`);
+        this.focusKey = null;
+        if (handle && document.activeElement !== handle) handle.focus();
+    }
+
+    /** Pointer drag (mouse, pen and touch): the report follows the pointer over the others and drops on release. */
+    startDrag(ev, key) {
+        if (ev.button !== undefined && ev.button !== 0) return;
+        ev.preventDefault();
+        this.stopDrag();
+        const handle = ev.currentTarget;
+        const root = handle.closest(".jakh-project-workspace");
+        // Listeners sit on the document: the dragged report's element moves while it is dragged.
+        const drag = { key, root, pointerId: ev.pointerId, y: ev.clientY, before: this.state.order, frame: null, over: null };
+        drag.move = (moveEvent) => this.dragOver(moveEvent);
+        drag.end = (endEvent) => { if (endEvent.pointerId === drag.pointerId) this.stopDrag(endEvent.type === "pointercancel"); };
+        drag.escape = (keyEvent) => { if (keyEvent.key === "Escape") { keyEvent.preventDefault(); this.stopDrag(true); } };
+        document.addEventListener("pointermove", drag.move);
+        document.addEventListener("pointerup", drag.end);
+        document.addEventListener("pointercancel", drag.end);
+        document.addEventListener("keydown", drag.escape, true);
+        drag.frame = requestAnimationFrame(() => this.autoScroll());
+        this.drag = drag;
+        this.state.dragging = key;
+    }
+
+    dragOver(ev) {
+        const drag = this.drag;
+        if (!drag || ev.pointerId !== drag.pointerId) return;
+        drag.y = ev.clientY;
+        const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".jakh-report");
+        const over = target && drag.root.contains(target) ? target.dataset.report : null;
+        if (!over || over === drag.key) { drag.over = null; return; }
+        // Move once per report entered: the report under the pointer shifts after the move and must not swing back.
+        if (over === drag.over) return;
+        drag.over = over;
+        this.state.order = moveReport(this.state.order, drag.key, this.state.order.indexOf(over));
+    }
+
+    /** Near the top or bottom of the overview the page scrolls, so a report can travel the whole page. */
+    autoScroll() {
+        const drag = this.drag;
+        if (!drag) return;
+        const box = drag.root.getBoundingClientRect();
+        const edge = 70;
+        const step = drag.y < box.top + edge ? -Math.ceil((box.top + edge - drag.y) / 4)
+            : drag.y > box.bottom - edge ? Math.ceil((drag.y - box.bottom + edge) / 4) : 0;
+        if (step) drag.root.scrollTop += Math.max(-24, Math.min(24, step));
+        drag.frame = requestAnimationFrame(() => this.autoScroll());
+    }
+
+    stopDrag(cancel = false) {
+        const drag = this.drag;
+        if (!drag) return;
+        this.drag = null;
+        cancelAnimationFrame(drag.frame);
+        document.removeEventListener("pointermove", drag.move);
+        document.removeEventListener("pointerup", drag.end);
+        document.removeEventListener("pointercancel", drag.end);
+        document.removeEventListener("keydown", drag.escape, true);
+        this.state.dragging = null;
+        if (cancel) { this.state.order = drag.before; return; }
+        if (!sameOrder(this.state.order, drag.before)) {
+            this.saveOrder(this.state.order);
+            this.announceMove(drag.key);
+        }
+    }
 
     // ------------------------------------------------------------------ R44 project page
 

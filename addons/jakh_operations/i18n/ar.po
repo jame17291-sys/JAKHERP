@@ -28560,3 +28560,39 @@ msgstr ""
 #: model:ir.ui.menu,name:jakh_operations.menu_material_installations
 msgid "Installation records & exceptions"
 msgstr "سجلات التركيب والاستثناءات"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.xml:0
+msgid "Reset layout"
+msgstr "استعادة الترتيب المعتاد"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.xml:0
+msgid "Put the reports back in their standard order."
+msgstr "إعادة التقارير إلى ترتيبها المعتاد."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.js:0
+msgid "The reports are back in their standard order."
+msgstr "عادت التقارير إلى ترتيبها المعتاد."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.js:0
+msgid "Move report: %s"
+msgstr "نقل التقرير: %s"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.js:0
+msgid "Drag to move this report. The arrow keys move it too."
+msgstr "اسحب لنقل هذا التقرير، أو انقله بمفاتيح الأسهم."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.js:0
+msgid "%s is now report %s of %s."
+msgstr "أصبح «%s» التقرير %s من %s."

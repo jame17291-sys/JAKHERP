@@ -3,14 +3,17 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const registrations = new Map();
-const context = { Component: class {}, onWillStart() {}, proxy: x => x, useProps: () => ({}),
+const storage = new Map();
+const context = { Component: class {}, onWillStart() {}, onPatched() {}, onWillUnmount() {}, proxy: x => x, useProps: () => ({}),
+    browser: { localStorage: { getItem: k => storage.has(k) ? storage.get(k) : null, setItem: (k, v) => storage.set(k, String(v)), removeItem: k => storage.delete(k) } },
+    user: { userId: 7 },
     registry: { category: () => ({ add: (key, value) => registrations.set(key, value) }) },
     useService() {}, standardActionServiceProps: {}, localization: { code: "en_US" },
     JakhProblemNumber: class {}, JakhChart: class {}, JAKH_COLORS: { teal: "#146e65", orange: "#d97706", red: "#b42318", slate: "#64748b" },
     _t: (text, ...args) => args.reduce((value, arg) => value.replace("%s", arg), text), Intl };
 vm.createContext(context);
 const source = fs.readFileSync(new URL("../addons/jakh_operations/static/src/project_workspace.js", import.meta.url), "utf8");
-vm.runInContext(source.replace(/^import .*;$/gm, "").replace(/export /g, "") + "\nthis.View = ProjectWorkspace;", context);
+vm.runInContext(source.replace(/^import .*;$/gm, "").replace(/export /g, "") + "\nthis.View = ProjectWorkspace; this.reportOrder = reportOrder; this.moveReport = moveReport; this.REPORTS = WORKSPACE_REPORTS;", context);
 assert.equal(registrations.get("jakh_project_workspace"), context.View);
 // Native client-action routes preserve active_id through reload/language changes.
 for (const action of [{params:{project_id:12}}, {params:{active_id:12},context:{active_id:12}}]) {
@@ -84,3 +87,46 @@ view.state.data.sources=[{action:forecastAction}];
 view.reviewForecasts();
 assert.equal(opened.at(-1),forecastAction);
 console.log('Project overview: pending/loss/stale alerts, exact bilingual amounts and forecast navigation passed');
+
+// Report order: each user's own order is kept in this browser; unknown keys are dropped and new reports return.
+const standard = [...context.REPORTS.map(report => report.key)];
+assert.deepEqual([...context.reportOrder(null)], standard);
+assert.deepEqual([...context.reportOrder("broken")], standard);
+const saved = context.reportOrder(["wip", "ghost", "wip", "todo"]);
+assert.deepEqual([...saved.slice(0, 2)], ["wip", "attention"]); assert.deepEqual(["todo", "status", "costs"].map(k => saved.indexOf(k) - saved.indexOf("todo")), [0, 1, 2]); assert.equal(saved.length, standard.length);
+assert.equal(new Set(saved).size, standard.length);
+assert.deepEqual([...context.moveReport(["a", "b", "c"], "a", 1)], ["b", "a", "c"]);
+assert.deepEqual([...context.moveReport(["a", "b", "c"], "c", 0)], ["c", "a", "b"]);
+assert.deepEqual([...context.moveReport(["a", "b", "c"], "x", 0)], ["a", "b", "c"]);
+
+const ordered = new context.View(); ordered.props = { action: { params: { project_id: 12 } } }; ordered.setup();
+assert.deepEqual([...ordered.state.order], standard);
+assert.equal(ordered.customLayout, false);
+// Without the project page only the general reports are listed.
+ordered.state.data = { currency: "AED" };
+assert.ok(ordered.reports.every(report => !["todo", "status", "costs", "lines", "billing", "links", "wip"].includes(report.key)));
+ordered.state.data = { currency: "AED", page: {} };
+assert.equal(ordered.reports.length, standard.length);
+const keyEvent = (key, rtl = false) => ({ key, preventDefault() { this.prevented = true; },
+    currentTarget: { closest: selector => selector.includes("rtl") ? (rtl ? {} : null) : null } });
+let event = keyEvent("ArrowDown");
+ordered.onHandleKey(event, "todo");
+assert.ok(event.prevented);
+assert.deepEqual([...ordered.state.order.slice(0, 2)], ["status", "todo"]);
+assert.equal(ordered.customLayout, true);
+assert.deepEqual(JSON.parse(storage.get("jakh_operations.project_workspace.order.7")), [...ordered.state.order]);
+assert.equal(ordered.state.announcement, "Your to-do is now report 2 of 13.");
+ordered.onHandleKey(keyEvent("ArrowLeft", true), "todo");   // Arabic: left moves later
+assert.equal(ordered.state.order[2], "todo");
+ordered.onHandleKey(keyEvent("Home"), "todo");
+assert.equal(ordered.state.order[0], "todo");
+ordered.onHandleKey(keyEvent("ArrowUp"), "todo");           // already first: nothing moves
+assert.equal(ordered.state.order[0], "todo");
+ordered.onHandleKey(keyEvent("End"), "status");
+assert.equal(ordered.state.order.at(-1), "status");
+const reopened = new context.View(); reopened.props = { action: { params: { project_id: 12 } } }; reopened.setup();
+assert.deepEqual([...reopened.state.order], [...ordered.state.order]);
+ordered.resetLayout();
+assert.deepEqual([...ordered.state.order], standard);
+assert.equal(storage.has("jakh_operations.project_workspace.order.7"), false);
+console.log("Project overview: per-user report order, keyboard moves (incl. right to left), saving and reset passed");

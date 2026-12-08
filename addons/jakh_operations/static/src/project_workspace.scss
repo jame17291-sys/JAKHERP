@@ -135,13 +135,30 @@ body.o_web_client.jakh-sidebar-enabled {
 
 // R44 project page (18 November 2026): white rounded cards on the soft background, deep teal bars, red only for
 // problems (a red number carries a warning icon and opens its explanation). Three columns, two, then one on phones.
-.jakh-page-grid {
-    display: grid; gap: 18px; margin-bottom: 24px; align-items: start;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) minmax(0, 1fr);
-    grid-template-areas: "todo status costs" "lines billing costs" "lines billing links" "wip wip wip";
+// Reports follow each user's own order (drag the grip, or focus it and use the arrow keys). Four columns: narrow
+// reports take one, wide two and full four, so the standard order keeps the three-up R44 page; two columns, then one.
+.jakh-report-grid {
+    display: grid; gap: 18px; margin-bottom: 24px; align-items: start; grid-auto-flow: row dense;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
 }
-.jakh-page-status { grid-area: status; } .jakh-page-todo { grid-area: todo; } .jakh-page-costs { grid-area: costs; }
-.jakh-page-billing { grid-area: billing; } .jakh-page-lines { grid-area: lines; } .jakh-page-links { grid-area: links; } .jakh-page-wip { grid-area: wip; }
+.jakh-report { position: relative; min-width: 0; grid-column: span 1; transition: opacity .15s, transform .15s;
+    > :not(.jakh-report-handle) { margin-bottom: 0 !important; } }
+.jakh-report-wide { grid-column: span 2; } .jakh-report-full { grid-column: 1 / -1; }
+.jakh-report .jakh-project-panel { margin-bottom: 0; }
+.jakh-report-handle {
+    position: absolute; z-index: 2; top: -9px; inset-inline-start: 50%; transform: translateX(-50%); display: grid; place-items: center;
+    width: 44px; height: 18px; padding: 0; border: 1px solid var(--jakh-line); border-radius: 999px; background: white; color: var(--jakh-muted);
+    cursor: grab; touch-action: none; opacity: 0; transition: opacity .15s;
+    > span { width: 18px; height: 6px; background: radial-gradient(circle, currentColor 1.2px, transparent 1.6px) 0 0 / 6px 3px; }
+    &:hover { color: var(--jakh-ink); border-color: #9cc4b8; }
+}
+[dir="rtl"] .jakh-report-handle, .o_rtl .jakh-report-handle { transform: translateX(50%); }
+.jakh-report:hover > .jakh-report-handle, .jakh-report-handle:focus-visible, .jakh-report-dragging > .jakh-report-handle { opacity: 1; }
+@media (hover: none) { .jakh-report-handle { opacity: 1; } }
+.jakh-report-grid-dragging { cursor: grabbing; user-select: none; .jakh-report-handle { cursor: grabbing; } }
+.jakh-report-dragging { opacity: .9; transform: scale(1.01); z-index: 3;
+    > :not(.jakh-report-handle) { box-shadow: 0 12px 32px #183e4226; outline: 2px dashed #2d8c7d; outline-offset: 4px; } }
+@media (prefers-reduced-motion: reduce) { .jakh-report, .jakh-report-handle { transition: none; } .jakh-report-dragging { transform: none; } }
 .jakh-page-card {
     background: white; border: 1px solid var(--jakh-line); border-radius: 18px; padding: clamp(16px, 2cqi, 24px); min-width: 0;
     box-shadow: 0 3px 12px #183e4208;
@@ -183,10 +200,9 @@ body.o_web_client.jakh-sidebar-enabled {
 .jakh-page-wip tfoot th { font-weight: 700; background: #f7faf8; }
 .jakh-project-card-loss .jakh-problem-number, .jakh-project-card-featured .jakh-problem-number { color: inherit; }
 @container (max-width: 1100px) {
-    .jakh-page-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        grid-template-areas: "status status" "todo costs" "billing billing" "lines links" "wip wip"; }
+    .jakh-report-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @container (max-width: 680px) {
-    .jakh-page-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: "status" "todo" "billing" "costs" "lines" "links" "wip"; }
+    .jakh-report-grid { grid-template-columns: minmax(0, 1fr); } .jakh-report-wide { grid-column: 1 / -1; }
     .jakh-page-bar { grid-template-columns: minmax(70px, 30%) minmax(0, 1fr) auto; }
 }
