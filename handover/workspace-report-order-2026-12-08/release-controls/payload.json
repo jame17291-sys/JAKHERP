@@ -1,0 +1,48 @@
+{
+ "build_metadata_not_shipped": [],
+ "files": {
+  "addons/jakh_operations/__manifest__.py": {
+   "bytes": 3602,
+   "parent_sha256": "f02306945e00c651571503fe57990749a1df0cd7d3315d7907e80f499c671a04",
+   "sha256": "11fa45ac9794348ccb583c514c52a2f518aab29927420feb6a7fc9e66f43999e"
+  },
+  "addons/jakh_operations/i18n/ar.po": {
+   "bytes": 1406178,
+   "parent_sha256": "d6f74031f26b82ed2f81c5c1529f6c797563c616b86a7f960228c5f1d74b4a2c",
+   "sha256": "b4fb8643c018fdedeed181be52de5bf54f7a6761a3e11743a3c7f18ec22da267"
+  },
+  "addons/jakh_operations/models/project_workspace.py": {
+   "bytes": 14748,
+   "parent_sha256": "2d2a3a6162894c3d0683577c2dd4e17ba12117a708ec59ad1e0194e4705f4c52",
+   "sha256": "4773c8916a437cd3469b40abb743edbedba8ca00a146fdbea68dcfce0217c6d5"
+  },
+  "addons/jakh_operations/static/src/project_workspace.js": {
+   "bytes": 21566,
+   "parent_sha256": "386413bca62b08a36924ed45b22a910eaae8c20761593ff8b061dc5569457e3a",
+   "sha256": "698cab36e6948608fb01cd9a4f62ef05d7ad70a5405ea645bffdc8fdcdf903ef"
+  },
+  "addons/jakh_operations/static/src/project_workspace.scss": {
+   "bytes": 16938,
+   "parent_sha256": "65b7ad283804b46909b5e112b2b1595bf75c15de04ca7bce906ccd0e19917b58",
+   "sha256": "36dfe630aeb8eea10e6783fe196bc9face0ef5a4a35147c89c15727240f2f19d"
+  },
+  "addons/jakh_operations/static/src/project_workspace.xml": {
+   "bytes": 18434,
+   "parent_sha256": "32871173d75f5956a4ed86866e06b91b47de11ac7bcba4ce1135ca25ea0c4253",
+   "sha256": "2e028ffc5c993ad5ffb8336d5d4716d2c4ea2773edbf76490dd57f8e7dc77c3e"
+  }
+ },
+ "module_versions": {
+  "jakh_operations": [
+   "20.0.6.29.3",
+   "20.0.6.29.4"
+  ]
+ },
+ "parent_commit": "83954829da8a07a7241419015b8c182b1da023db",
+ "parent_release": "jakh-demo-20261202-checked-fixes",
+ "release": "jakh-demo-20261208-workspace-order",
+ "source_commit": "a6520dd6499b7a6c60d95b26c0a053f4701272f5",
+ "test_files_not_shipped": [
+  "addons/jakh_operations/tests/test_project_workspace.py"
+ ]
+}

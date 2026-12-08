@@ -1,0 +1,208 @@
+.jakh-project-workspace {
+    --jakh-ink: #183e42; --jakh-muted: #5e7375; --jakh-line: #dce8e6;
+    color: var(--jakh-ink); background: #f4f8f6; padding: clamp(18px, 3vw, 40px);
+    overflow: auto; height: 100%; line-height: 1.6; container-type: inline-size;
+    > * { max-width: 1440px; margin-inline: auto; }
+    h1 { font-size: clamp(25px, 3vw, 38px); margin: 6px 0; font-weight: 650; }
+    h2 { font-size: 20px; font-weight: 650; margin: 0 0 8px; }
+    button { text-align: start; }
+    button:focus-visible, summary:focus-visible { outline: 3px solid #2d8c7d; outline-offset: 3px; }
+    small { color: var(--jakh-muted); }
+}
+.jakh-project-header { display: flex; align-items: start; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+.jakh-project-header p { color: var(--jakh-muted); margin-bottom: 8px; }
+.jakh-project-eyebrow { color: #327c70; font-size: 13px; font-weight: 650; }
+.jakh-project-tools { display: flex; gap: 10px; flex-wrap: wrap; }
+.jakh-project-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.jakh-project-card { background: white; border: 1px solid var(--jakh-line); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 8px; min-width: 0; box-shadow: 0 3px 12px #183e4206; }
+.jakh-project-card-label { font-weight: 600; line-height: 1.45; }
+.jakh-project-card .jakh-project-currency { font-size: 12px; font-weight: 600; color: inherit; opacity: .8; }
+.jakh-project-card strong { font-size: clamp(22px, 3cqi, 32px); line-height: 1.3; font-variant-numeric: tabular-nums; white-space: nowrap; overflow-x: auto; padding-bottom: 3px; }
+.jakh-project-number { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.jakh-project-card-featured { background: #174d45; color: white; }
+.jakh-project-card-loss { background: #9f2531; color: white; }
+.jakh-project-panel { padding: clamp(18px, 2vw, 28px); border: 1px solid var(--jakh-line); border-radius: 20px; background: white; margin-bottom: 22px; min-width: 0; }
+.jakh-project-muted { color: var(--jakh-muted); font-size: 13px; }
+.jakh-project-task { border: 1px solid #e5acb2; background: white; border-radius: 10px; display: flex; width: 100%; justify-content: space-between; gap: 15px; padding: 12px 14px; margin-top: 0; color: #852330; align-items: center; min-height: 60px; font-weight: 600; }
+.jakh-project-task:hover { background: #fff0f1; border-color: #b52d3d; }
+.jakh-project-task > span:first-child { flex: 1; }
+.jakh-project-count { font-weight: 750; flex-shrink: 0; min-width: 30px; padding: 3px 9px; text-align: center; border-radius: 8px; color: white; background: #a92c3b; }
+.jakh-project-question-buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.jakh-project-question-buttons button { background: white; border: 1px solid #c9dcd5; color: #215c50; padding: 7px 12px; border-radius: 20px; }
+.jakh-project-question-buttons button.selected { background: #e3f1ea; border-color: #428c77; }
+.jakh-project-answer { padding: 16px; border-radius: 12px; background: #f3f7f2; margin: 16px 0 10px; }
+.jakh-project-journey { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.jakh-project-journey button { display: flex; flex-direction: column; gap: 8px; align-items: start; border: 1px solid var(--jakh-line); padding: 15px; background: #f9fbfa; border-radius: 13px; color: var(--jakh-ink); }
+.jakh-project-journey button:disabled { opacity: .7; }
+.jakh-project-journey strong { font-size: 28px; }
+.jakh-project-step { border-radius: 50%; background: #e0efe7; color: #235f50; width: 25px; height: 25px; text-align: center; }
+.jakh-project-forecast-summary, .jakh-project-source-links { display: flex; gap: 12px; flex-wrap: wrap; margin: 18px 0; }
+.jakh-project-forecast-summary > span { background: #fff6e8; color: #765422; padding: 7px 12px; border-radius: 8px; }
+.jakh-project-table { overflow-x: auto; }
+.jakh-project-table table { width: 100%; min-width: 650px; }
+.jakh-project-table th, .jakh-project-table td { padding: 12px; text-align: start; border-bottom: 1px solid #e8efec; }
+.jakh-project-table th { font-size: 12px; color: var(--jakh-muted); background: #f7faf8; }
+.jakh-project-table small, .jakh-project-warning { display: block; font-size: 12px; }
+.jakh-project-warning { color: #9d2635; font-weight: 600; }
+.jakh-project-notice, .jakh-project-message { padding: 20px; border-radius: 12px; background: #fff7e8; margin-bottom: 20px; }
+.jakh-project-source-links button span { margin-inline-start: 10px; color: #387160; font-weight: 650; }
+.jakh-project-wip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-block: 20px; div { display: flex; flex-direction: column; gap: 6px; } strong { font-size: 20px; } }
+@media (max-width: 1000px) { .jakh-project-journey { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 650px) { .jakh-project-cards { grid-template-columns: 1fr; } .jakh-project-header { flex-direction: column; } .jakh-project-journey, .jakh-project-wip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+.jakh-project-attention { border: 1px solid #dfa0a8; border-inline-start: 5px solid #b52d3d; border-radius: 16px; background: #fff4f5; padding: clamp(16px, 2cqi, 24px); margin-bottom: 24px; color: #7c2130; }
+.jakh-project-attention > header { display: flex; align-items: center; gap: 13px; margin-bottom: 16px; }
+.jakh-project-attention h2 { color: #8d2332; margin: 0; }
+.jakh-project-attention p { margin: 4px 0 0; }
+.jakh-project-alert-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; background: #b52d3d; color: white; border-radius: 50%; font-size: 23px; font-weight: 750; }
+.jakh-project-attention-items { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.jakh-project-loss-note { margin-bottom: 16px !important; }
+.jakh-project-clear { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 16px 20px; border: 1px solid #a6cec1; background: #edf8f2; border-radius: 12px; margin-bottom: 24px; color: #245f4f; }
+.jakh-project-message[role="alert"] { background: #fff0f1; border: 1px solid #dfa0a8; color: #852330; }
+@container (max-width: 720px) { .jakh-project-header { flex-direction: column; gap: 14px; } .jakh-project-journey { grid-template-columns: repeat(2, minmax(0, 1fr)); } .jakh-project-wip { grid-template-columns: 1fr 1fr; } }
+@container (max-width: 380px) { .jakh-project-journey, .jakh-project-wip { grid-template-columns: 1fr; } .jakh-project-card { padding: 18px; } }
+
+@container (max-width: 880px) { .jakh-project-cards, .jakh-project-attention-items { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 560px) { .jakh-project-cards, .jakh-project-attention-items { grid-template-columns: 1fr; } }
+
+// Location is secondary project information and loads only when its tab opens.
+.jakh-project-form .jakh-project-location {
+    max-width: 760px;
+    .o_field_widget { width: 100%; }
+    iframe { width: 100% !important; height: 280px !important; max-height: 280px; border: 0; border-radius: 12px; }
+}
+
+// Reports use the working area; large monetary values must never become ellipses.
+.o_form_view.jakh-report-form {
+    .o_form_sheet_bg { max-width: none; }
+    .o_form_sheet { width: 100%; max-width: none !important; margin: 0; padding: 20px 24px; }
+    .o_group { margin-block: 8px 16px; }
+    .o_inner_group { row-gap: 8px; }
+    .o_horizontal_separator { margin-block: 12px 8px; }
+    .alert { padding: 12px 16px; border-radius: 8px; margin-block: 12px; }
+    .o_field_text { line-height: 1.5; }
+}
+.jakh-report-table {
+    overflow-x: auto;
+    .o_list_table { width: max-content; min-width: 100%; table-layout: auto; }
+    .o_list_table th { white-space: normal; min-width: 160px; line-height: 1.4; }
+    .o_list_table td.o_data_cell { white-space: nowrap; text-overflow: clip; max-width: none; padding: 12px; font-size: 15px; }
+    .o_list_table td.o_data_cell.o_list_many2one { white-space: normal; min-width: 240px; }
+    .o_list_table .o_field_widget { text-overflow: clip; }
+}
+.jakh-portfolio-cards {
+    .o_kanban_record { width: 380px !important; flex: 1 1 340px; max-width: 540px; padding: 22px !important; }
+    h3 { font-size: 20px; line-height: 1.4; white-space: normal; margin-bottom: 8px; }
+    .jakh-portfolio-metrics { display: grid; grid-template-columns: minmax(140px, 1fr) auto; gap: 12px; margin-block: 20px; }
+    dt { font-weight: 500; color: #455e66; }
+    dd { margin: 0; text-align: end; font-size: 16px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    footer { border-top: 1px solid #dce5e7; padding-top: 12px; color: #176e64; font-weight: 600; }
+}
+@media (max-width: 600px) {
+    .o_form_view.jakh-report-form .o_form_sheet { padding: 12px; }
+    .jakh-portfolio-cards .o_kanban_record { min-width: 0; width: 100% !important; }
+    .jakh-portfolio-cards .jakh-portfolio-metrics { grid-template-columns: 1fr; gap: 6px; }
+    .jakh-portfolio-cards dd { text-align: start; margin-bottom: 8px; }
+}
+.jakh-report-table .o_list_table {
+    td.o_data_cell, tfoot td { overflow: visible; white-space: nowrap; }
+    .o_field_monetary { min-width: max-content; max-width: none; overflow: visible; }
+}
+
+// Native form classes may be on the renderer rather than the view root.
+// Cover both placements so report space and table rules actually reach the DOM.
+body.o_web_client.jakh-sidebar-enabled .o_form_view:has(.jakh-report-form),
+body.o_web_client.jakh-sidebar-enabled .o_form_view.jakh-report-form {
+    .o_form_sheet_bg { width: 100%; max-width: none; padding: 12px 16px; }
+    .o_form_sheet { width: 100%; max-width: none !important; margin: 0; padding: 18px 20px; }
+    .o_inner_group { margin-block: 6px; row-gap: 6px; }
+    .o_group { margin-block: 8px 12px; }
+    .o_form_label, .o_field_widget { font-size: 15px; }
+    .o_horizontal_separator { margin-block: 10px 6px; }
+}
+body.o_web_client.jakh-sidebar-enabled {
+    .jakh-report-table .o_list_table,
+    .o_list_table.jakh-report-table {
+        table-layout: auto !important; width: max-content !important; min-width: 100%;
+        th { font-size: 14px; white-space: normal; min-width: 150px; }
+        td.o_data_cell, tfoot td { font-size: 15px; padding: 10px 12px; white-space: nowrap; overflow: visible; text-overflow: clip; }
+        td[name="wbs_id"], td[name="project_id"] { white-space: normal; min-width: 230px; max-width: 320px; position: sticky; inset-inline-start: 0; background: inherit; z-index: 1; }
+        .o_field_widget, .o_field_monetary { min-width: max-content; max-width: none; overflow: visible; text-overflow: clip; }
+    }
+    .jakh-portfolio-cards .o_kanban_record { padding: 16px !important; }
+    .jakh-portfolio-cards .jakh-portfolio-metrics { gap: 8px 16px; margin-block: 12px; }
+}
+
+// R44 project page (18 November 2026): white rounded cards on the soft background, deep teal bars, red only for
+// problems (a red number carries a warning icon and opens its explanation). Three columns, two, then one on phones.
+// Reports follow each user's own order (drag the grip, or focus it and use the arrow keys). Four columns: narrow
+// reports take one, wide two and full four, so the standard order keeps the three-up R44 page; two columns, then one.
+.jakh-report-grid {
+    display: grid; gap: 18px; margin-bottom: 24px; align-items: start; grid-auto-flow: row dense;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.jakh-report { position: relative; min-width: 0; grid-column: span 1; transition: opacity .15s, transform .15s;
+    > :not(.jakh-report-handle) { margin-bottom: 0 !important; } }
+.jakh-report-wide { grid-column: span 2; } .jakh-report-full { grid-column: 1 / -1; }
+.jakh-report .jakh-project-panel { margin-bottom: 0; }
+.jakh-report-handle {
+    position: absolute; z-index: 2; top: -9px; inset-inline-start: 50%; transform: translateX(-50%); display: grid; place-items: center;
+    width: 44px; height: 18px; padding: 0; border: 1px solid var(--jakh-line); border-radius: 999px; background: white; color: var(--jakh-muted);
+    cursor: grab; touch-action: none; opacity: 0; transition: opacity .15s;
+    > span { width: 18px; height: 6px; background: radial-gradient(circle, currentColor 1.2px, transparent 1.6px) 0 0 / 6px 3px; }
+    &:hover { color: var(--jakh-ink); border-color: #9cc4b8; }
+}
+[dir="rtl"] .jakh-report-handle, .o_rtl .jakh-report-handle { transform: translateX(50%); }
+.jakh-report:hover > .jakh-report-handle, .jakh-report-handle:focus-visible, .jakh-report-dragging > .jakh-report-handle { opacity: 1; }
+@media (hover: none) { .jakh-report-handle { opacity: 1; } }
+.jakh-report-grid-dragging { cursor: grabbing; user-select: none; .jakh-report-handle { cursor: grabbing; } }
+.jakh-report-dragging { opacity: .9; transform: scale(1.01); z-index: 3;
+    > :not(.jakh-report-handle) { box-shadow: 0 12px 32px #183e4226; outline: 2px dashed #2d8c7d; outline-offset: 4px; } }
+@media (prefers-reduced-motion: reduce) { .jakh-report, .jakh-report-handle { transition: none; } .jakh-report-dragging { transform: none; } }
+.jakh-page-card {
+    background: white; border: 1px solid var(--jakh-line); border-radius: 18px; padding: clamp(16px, 2cqi, 24px); min-width: 0;
+    box-shadow: 0 3px 12px #183e4208;
+    h2 { font-size: 17px; }
+}
+.jakh-page-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; h2 { margin: 0; } }
+.jakh-page-headline { font-size: clamp(18px, 2.2cqi, 23px); line-height: 1.4; font-weight: 600; margin: 12px 0 8px; overflow-wrap: anywhere; }
+.jakh-page-note { display: block; color: var(--jakh-muted); font-size: 12px; margin-top: 6px; }
+.jakh-page-reasons { display: grid; gap: 6px; margin: 4px 0 8px; }
+.jakh-page-reason {
+    display: flex; gap: 8px; align-items: center; width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid #f0d5d2;
+    background: #fffafa; color: #9f2531; font-weight: 600; text-align: start;
+    &:hover { border-color: #b42318; } &:focus-visible { outline: 3px solid #b42318; outline-offset: 2px; }
+}
+.jakh-page-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(#{"min(100%, 130px)"}, 1fr)); gap: 10px; margin-top: 14px; }
+.jakh-page-tile {
+    display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; background: #f6f9f8; border: 1px solid #e6eeeb; min-width: 0;
+    span { font-size: 12px; font-weight: 600; color: var(--jakh-muted); } strong { font-size: clamp(16px, 4.5cqi, 19px); font-variant-numeric: tabular-nums; overflow-wrap: break-word; }
+}
+.jakh-page-bars { display: grid; gap: 10px; margin-top: 16px; }
+.jakh-page-bar { display: grid; grid-template-columns: minmax(80px, 34%) minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13px; }
+.jakh-page-bar-label { color: #33505a; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.jakh-page-bar-track { position: relative; height: 12px; border-radius: 999px; background: #e6ecea; overflow: hidden; }
+.jakh-page-bar-fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: 999px; background: #146e65; }
+.jakh-page-bar-problem { background: #b42318; }
+.jakh-page-bar-value { min-width: 58px; text-align: end; font-weight: 700; font-variant-numeric: tabular-nums; }
+.jakh-page-line .jakh-page-bar-label { font-weight: 500; }
+.jakh-page-list { display: grid; gap: 4px; }
+.jakh-page-todo-item {
+    display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 12px; width: 100%; text-align: start; padding: 10px 0;
+    border: 0; border-bottom: 1px solid #eef2f1; background: none; color: inherit;
+    strong { grid-row: span 2; font-size: 22px; color: #146e65; border-inline-start: 3px solid #d97706; padding-inline-start: 10px; }
+    small { grid-column: 2; } &:hover span { text-decoration: underline; }
+}
+.jakh-page-total { display: flex; flex-direction: column; margin: 0; strong { font-size: 22px; font-variant-numeric: tabular-nums; } span { font-size: 12px; color: var(--jakh-muted); } }
+.jakh-page-table { width: 100%; font-size: 13px; th, td { padding: 6px 0; border-bottom: 1px solid #eef2f1; } tfoot th { border-bottom: 0; } }
+.jakh-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-inline-end: 8px; }
+.jakh-page-wip .jakh-project-table table { min-width: 760px; }
+.jakh-page-wip tfoot th { font-weight: 700; background: #f7faf8; }
+.jakh-project-card-loss .jakh-problem-number, .jakh-project-card-featured .jakh-problem-number { color: inherit; }
+@container (max-width: 1100px) {
+    .jakh-report-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@container (max-width: 680px) {
+    .jakh-report-grid { grid-template-columns: minmax(0, 1fr); } .jakh-report-wide { grid-column: 1 / -1; }
+    .jakh-page-bar { grid-template-columns: minmax(70px, 30%) minmax(0, 1fr) auto; }
+}
