@@ -25646,8 +25646,8 @@ msgstr "راجع هذه البنود ثم اتبع خطوات الاعتماد �
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
-msgid " · Review the cost basis and contract changes below."
-msgstr " · راجع أساس التكلفة وتغييرات العقد أدناه."
+msgid " · Review the cost basis and contract changes on this page."
+msgstr " · راجع أساس التكلفة وتغييرات العقد في هذه الصفحة."
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28270,8 +28270,8 @@ msgstr "مشاريع ·"
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.xml:0
-msgid "· Review the cost basis and contract changes below."
-msgstr "· راجع أساس التكلفة وتغييرات العقد أدناه."
+msgid "· Review the cost basis and contract changes on this page."
+msgstr "· راجع أساس التكلفة وتغييرات العقد في هذه الصفحة."
 
 #. module: jakh_operations
 #. odoo-python
@@ -28596,3 +28596,20 @@ msgstr "اسحب لنقل هذا التقرير، أو انقله بمفاتيح
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
 msgid "%s is now report %s of %s."
 msgstr "أصبح «%s» التقرير %s من %s."
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/project_workspace.js:0
+msgid "Your report order could not be saved. It will reset when you leave this page."
+msgstr "تعذّر حفظ ترتيب التقارير، وسيعود إلى الترتيب السابق عند مغادرة هذه الصفحة."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/project_workspace.py:0
+msgid "Unknown project overview report order."
+msgstr "ترتيب تقارير النظرة العامة على المشروع غير معروف."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_res_users__jakh_workspace_order
+msgid "Project overview report order"
+msgstr "ترتيب تقارير النظرة العامة على المشروع"

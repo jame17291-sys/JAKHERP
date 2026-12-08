@@ -3,10 +3,8 @@ import fs from "node:fs";
 import vm from "node:vm";
 
 const registrations = new Map();
-const storage = new Map();
 const context = { Component: class {}, onWillStart() {}, onPatched() {}, onWillUnmount() {}, proxy: x => x, useProps: () => ({}),
-    browser: { localStorage: { getItem: k => storage.has(k) ? storage.get(k) : null, setItem: (k, v) => storage.set(k, String(v)), removeItem: k => storage.delete(k) } },
-    user: { userId: 7 },
+
     registry: { category: () => ({ add: (key, value) => registrations.set(key, value) }) },
     useService() {}, standardActionServiceProps: {}, localization: { code: "en_US" },
     JakhProblemNumber: class {}, JakhChart: class {}, JAKH_COLORS: { teal: "#146e65", orange: "#d97706", red: "#b42318", slate: "#64748b" },
@@ -88,7 +86,7 @@ view.reviewForecasts();
 assert.equal(opened.at(-1),forecastAction);
 console.log('Project overview: pending/loss/stale alerts, exact bilingual amounts and forecast navigation passed');
 
-// Report order: each user's own order is kept in this browser; unknown keys are dropped and new reports return.
+// Report order: each user's own order comes with the overview and is saved on the user; unknown keys are dropped.
 const standard = [...context.REPORTS.map(report => report.key)];
 assert.deepEqual([...context.reportOrder(null)], standard);
 assert.deepEqual([...context.reportOrder("broken")], standard);
@@ -99,8 +97,17 @@ assert.deepEqual([...context.moveReport(["a", "b", "c"], "a", 1)], ["b", "a", "c
 assert.deepEqual([...context.moveReport(["a", "b", "c"], "c", 0)], ["c", "a", "b"]);
 assert.deepEqual([...context.moveReport(["a", "b", "c"], "x", 0)], ["a", "b", "c"]);
 
+const saves = [];
 const ordered = new context.View(); ordered.props = { action: { params: { project_id: 12 } } }; ordered.setup();
 assert.deepEqual([...ordered.state.order], standard);
+ordered.orm = { call(model, method, args) {
+    if (method === "get_jakh_project_workspace") return Promise.resolve({ currency: "AED", page: {}, report_order: ["wip", "todo"] });
+    assert.equal(model, "project.project"); assert.equal(method, "set_jakh_workspace_order");
+    saves.push(args[0]); return Promise.resolve(true);
+} };
+await ordered.load();
+assert.deepEqual([...ordered.state.order.slice(0, 2)], ["wip", "attention"]);
+ordered.state.order = standard;
 assert.equal(ordered.customLayout, false);
 // Without the project page only the general reports are listed.
 ordered.state.data = { currency: "AED" };
@@ -114,7 +121,8 @@ ordered.onHandleKey(event, "todo");
 assert.ok(event.prevented);
 assert.deepEqual([...ordered.state.order.slice(0, 2)], ["status", "todo"]);
 assert.equal(ordered.customLayout, true);
-assert.deepEqual(JSON.parse(storage.get("jakh_operations.project_workspace.order.7")), [...ordered.state.order]);
+await ordered.saving;
+assert.deepEqual([...saves.at(-1)], [...ordered.state.order]);
 assert.equal(ordered.state.announcement, "Your to-do is now report 2 of 13.");
 ordered.onHandleKey(keyEvent("ArrowLeft", true), "todo");   // Arabic: left moves later
 assert.equal(ordered.state.order[2], "todo");
@@ -124,9 +132,17 @@ ordered.onHandleKey(keyEvent("ArrowUp"), "todo");           // already first: no
 assert.equal(ordered.state.order[0], "todo");
 ordered.onHandleKey(keyEvent("End"), "status");
 assert.equal(ordered.state.order.at(-1), "status");
-const reopened = new context.View(); reopened.props = { action: { params: { project_id: 12 } } }; reopened.setup();
-assert.deepEqual([...reopened.state.order], [...ordered.state.order]);
+await ordered.saving;
+assert.deepEqual([...saves.at(-1)], [...ordered.state.order]);
 ordered.resetLayout();
 assert.deepEqual([...ordered.state.order], standard);
-assert.equal(storage.has("jakh_operations.project_workspace.order.7"), false);
-console.log("Project overview: per-user report order, keyboard moves (incl. right to left), saving and reset passed");
+await ordered.saving;
+assert.deepEqual([...saves.at(-1)], []);   // the standard order is stored as empty
+// A failed save warns instead of silently pretending the order is kept.
+const warnings = [];
+ordered.notification = { add: (message, options) => warnings.push([message, options.type]) };
+ordered.orm = { call: () => Promise.reject(new Error("offline")) };
+ordered.onHandleKey(keyEvent("ArrowDown"), "todo");
+await ordered.saving;
+assert.equal(warnings.length, 1); assert.equal(warnings[0][1], "warning");
+console.log("Project overview: per-user report order from the server, keyboard moves (incl. right to left), saving, reset and failed saves passed");

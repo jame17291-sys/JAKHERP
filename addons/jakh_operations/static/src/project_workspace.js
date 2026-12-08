@@ -1,8 +1,6 @@
 /** @odoo-module **/
 import { Component, onPatched, onWillStart, onWillUnmount, proxy, useProps } from "@odoo/owl";
-import { browser } from "@web/core/browser/browser";
 import { registry } from "@web/core/registry";
-import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import { localization } from "@web/core/l10n/localization";
@@ -15,9 +13,9 @@ const COST_TYPE_COLORS = { labour: JAKH_COLORS.teal, material: JAKH_COLORS.orang
 const BILLING_LINES_SHOWN = 8;
 
 /**
- * The reports on the project overview, in their standard order. Each user can drag them into their own order; the
- * order is kept in this browser for that user (like the sidebar), never on the project. Width is in grid columns of
- * four: narrow 1, wide 2, full 4, so the standard order reproduces the R44 three-up layout.
+ * The reports on the project overview, in their standard order. Each user can drag them into their own order, saved
+ * on their user (res.users.jakh_workspace_order, the same on every device and project), never on the project. Width
+ * is in grid columns of four: narrow 1, wide 2, full 4, so the standard order reproduces the R44 three-up layout.
  */
 export const WORKSPACE_REPORTS = [
     { key: "todo", width: "narrow" }, { key: "status", width: "wide" }, { key: "costs", width: "narrow" },
@@ -102,8 +100,8 @@ export class ProjectWorkspace extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
+        this.notification = useService("notification");
         this.projectId = this.props.action.params?.project_id ?? this.props.action.context?.active_id;
-        this.state.order = this.readOrder();
         onWillStart(() => this.load());
         onPatched(() => this.restoreFocus());
         onWillUnmount(() => this.stopDrag());
@@ -115,7 +113,10 @@ export class ProjectWorkspace extends Component {
         try {
             if (!Number.isInteger(this.projectId) || this.projectId <= 0) throw new Error("scope");
             const data = await this.orm.call("project.project", "get_jakh_project_workspace", [[this.projectId]]);
-            if (request === this.request) this.state.data = data;
+            if (request === this.request) {
+                this.state.data = data;
+                if (!this.drag) this.state.order = reportOrder(data.report_order);
+            }
         } catch {
             if (request === this.request) this.state.error = _t("This project overview could not be loaded. Check your company and access, then try again.");
         } finally {
@@ -164,18 +165,18 @@ export class ProjectWorkspace extends Component {
 
     // ------------------------------------------------------------------ Report order (drag and drop)
 
-    get layoutKey() { return `jakh_operations.project_workspace.order.${user.userId}`; }
-
-    readOrder() {
-        try { return reportOrder(JSON.parse(browser.localStorage.getItem(this.layoutKey) || "null")); } catch { return DEFAULT_ORDER; }
-    }
-
+    /** Show the new order at once and save it on the user; saves run one after another so the last move wins. */
     saveOrder(order) {
         this.state.order = order;
-        try {
-            if (sameOrder(order, DEFAULT_ORDER)) browser.localStorage.removeItem(this.layoutKey);
-            else browser.localStorage.setItem(this.layoutKey, JSON.stringify(order));
-        } catch { /* Private browsing or a full store keeps the order for this visit only. */ }
+        const saved = sameOrder(order, DEFAULT_ORDER) ? [] : [...order];
+        this.saving = (this.saving || Promise.resolve()).then(async () => {
+            try {
+                await this.orm.call("project.project", "set_jakh_workspace_order", [saved]);
+            } catch {
+                this.notification?.add(_t("Your report order could not be saved. It will reset when you leave this page."), { type: "warning" });
+            }
+        });
+        return this.saving;
     }
 
     get customLayout() { return !sameOrder(this.state.order, DEFAULT_ORDER); }

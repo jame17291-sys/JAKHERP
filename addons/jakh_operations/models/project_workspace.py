@@ -6,15 +6,38 @@ Missing evidence stays explicit; source actions retain ordinary record rules.
 from datetime import timedelta
 
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .procurement import FINANCIAL
 from .procurement import form_action
 from .reporting_workflow import _totals
 
 
+# The reports a user can arrange on the project overview (static/src/project_workspace.js, WORKSPACE_REPORTS).
+WORKSPACE_REPORTS = ('todo', 'status', 'costs', 'lines', 'billing', 'links', 'wip', 'attention', 'figures',
+                     'questions', 'journey', 'forecast', 'sources')
+
+
+class Users(models.Model):
+    _inherit = 'res.users'
+
+    # The user's own order of the project overview reports, the same on every device; empty means the standard order.
+    jakh_workspace_order = fields.Json(string='Project overview report order', copy=False)
+
+
 class ProjectWorkspace(models.Model):
     _inherit = 'project.project'
+
+    @api.model
+    def set_jakh_workspace_order(self, order):
+        """Save the caller's own report order for the project overview (an empty list restores the standard)."""
+        if (not isinstance(order, list) or len(order) > len(WORKSPACE_REPORTS)
+                or any(not isinstance(key, str) or key not in WORKSPACE_REPORTS for key in order)
+                or len(set(order)) != len(order)):
+            raise ValidationError(self.env._('Unknown project overview report order.'))
+        # Only the caller's own preference field is written.
+        self.env.user.sudo().write({'jakh_workspace_order': order or False})
+        return True
 
     def action_jakh_project_workspace(self):
         self.ensure_one()
@@ -179,6 +202,7 @@ class ProjectWorkspace(models.Model):
                     'margin_change': totals['forecast_margin'] - approved.estimated_margin if comparable else None},
                 'certified_not_billed': totals['certified_revenue'] - totals['billed_revenue'] if rows else None,
                 'basis_note': Report._basis_note(),
+                'report_order': self.env.user.jakh_workspace_order or [],
                 'wip': {'available': bool(approved and approved.history_detail),
                         'period': fields.Date.to_string(approved.period) if approved else None,
                         'earned': approved.earned_revenue if approved and approved.history_detail else None,

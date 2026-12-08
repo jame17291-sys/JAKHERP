@@ -114,7 +114,7 @@
             <t t-elif="report.key === 'attention'">
             <section t-if="this.needsAttention" class="jakh-project-attention" aria-label="Needs attention">
               <header><span class="jakh-project-alert-icon" aria-hidden="true">!</span><div><h2>Needs attention</h2><p>Review these items, then follow the normal approval steps.</p></div></header>
-              <p t-if="d.cards.some(card => card.key === 'forecast_margin' and card.value !== null and card.value &lt; 0)" class="jakh-project-loss-note"><strong>Forecast loss</strong> · Review the cost basis and contract changes below.</p>
+              <p t-if="d.cards.some(card => card.key === 'forecast_margin' and card.value !== null and card.value &lt; 0)" class="jakh-project-loss-note"><strong>Forecast loss</strong> · Review the cost basis and contract changes on this page.</p>
               <div class="jakh-project-attention-items">
                 <button t-foreach="d.tasks" t-as="task" t-key="task.label" class="jakh-project-task" t-on-click="() => this.open(task)">
                   <span t-out="task.label"/><span class="jakh-project-count" t-out="task.count"/><span aria-hidden="true">↗</span>

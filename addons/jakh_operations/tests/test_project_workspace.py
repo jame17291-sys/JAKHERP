@@ -1,6 +1,6 @@
 from datetime import timedelta
 from odoo import Command, fields
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged, TransactionCase, new_test_user
 from odoo.tools.safe_eval import safe_eval
 
@@ -102,3 +102,18 @@ class TestProjectWorkspace(TransactionCase):
             'name': 'Billable fit-out', 'partner_id': partner.id, 'allow_billable': True, 'sale_line_id': order.order_line.id})
         project._onchange_sale_line_id()
         self.assertEqual(project.reinvoiced_sale_order_id, order)
+
+    def test_report_order_is_each_users_own_and_validated(self):
+        Project = self.env['project.project'].with_user(self.manager)
+        self.assertEqual(self.project.with_user(self.manager).get_jakh_project_workspace()['report_order'], [])
+        self.assertTrue(Project.set_jakh_workspace_order(['wip', 'todo', 'status']))
+        self.assertEqual(self.manager.jakh_workspace_order, ['wip', 'todo', 'status'])
+        self.assertEqual(self.project.with_user(self.manager).get_jakh_project_workspace()['report_order'],
+                         ['wip', 'todo', 'status'])
+        # Another user's order is untouched, and the standard order is stored as empty.
+        self.assertFalse(self.technical.jakh_workspace_order)
+        self.assertTrue(Project.set_jakh_workspace_order([]))
+        self.assertFalse(self.manager.jakh_workspace_order)
+        for value in (['ghost'], ['wip', 'wip'], 'wip', [1], ['wip'] * 20):
+            with self.subTest(value=value), self.assertRaises(ValidationError):
+                Project.set_jakh_workspace_order(value)
