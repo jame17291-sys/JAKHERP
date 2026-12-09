@@ -11,7 +11,10 @@
 }
 [dir="rtl"] .jakh-reorder-handle, .o_rtl .jakh-reorder-handle { transform: translateX(50%); }
 .jakh-reorder-item:hover > .jakh-reorder-handle, .jakh-reorder-handle:focus-visible, .jakh-reorder-dragging > .jakh-reorder-handle { opacity: 1; }
-@media (hover: none) { .jakh-reorder-handle { opacity: 1; } }
+// Touch: always shown, also on touch laptops that have a mouse too, and a larger grip for a finger (24 px tall; the
+// rows on a phone are 10 px apart, so it sits mostly inside its own box).
+@media (hover: none), (any-pointer: coarse) { .jakh-reorder-handle { opacity: 1; } }
+@media (pointer: coarse) { .jakh-reorder-handle { width: 52px; height: 24px; top: -7px; > span { transform: scale(1.25); } } }
 .jakh-reorder-active { cursor: grabbing; user-select: none; .jakh-reorder-handle { cursor: grabbing; } }
 .jakh-reorder-dragging { opacity: .9; transform: scale(1.01); z-index: 3; border-radius: 15px;
     box-shadow: 0 12px 32px #183e4226; outline: 2px dashed #2d8c7d; outline-offset: 4px; }

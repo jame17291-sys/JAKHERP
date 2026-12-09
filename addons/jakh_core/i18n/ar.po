@@ -877,6 +877,8 @@ msgid "Platform Owner"
 msgstr "مالك المنصة"
 
 #. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
 #: model:ir.actions.client,name:jakh_core.action_area_procurement
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__procurement
 #: model:ir.ui.menu,name:jakh_core.menu_area_procurement
@@ -6215,6 +6217,8 @@ msgid "Spreadsheet"
 msgstr "جدول بيانات"
 
 #. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_report_catalogue__section__stores
 msgid "Stores"
 msgstr "المخازن"
@@ -8392,3 +8396,82 @@ msgstr "لديك عدد كبير جدًا من الترتيبات الشخصية
 #: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_page_orders
 msgid "Dashboard box order"
 msgstr "ترتيب مربعات لوحات المعلومات"
+
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Directors and leadership"
+msgstr "المديرون والإدارة العليا"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Finance executive"
+msgstr "الإدارة المالية التنفيذية"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Project management"
+msgstr "إدارة المشاريع"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Commercial and quantity surveying"
+msgstr "الشؤون التجارية وحساب الكميات"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Tendering and estimating"
+msgstr "المناقصات والتسعير"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Site engineering"
+msgstr "هندسة الموقع"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Quality, HSE and documents"
+msgstr "الجودة والصحة والسلامة والوثائق"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Accounting"
+msgstr "المحاسبة"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Audit"
+msgstr "التدقيق"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "People and HR"
+msgstr "الموظفون والموارد البشرية"
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Plant and equipment"
+msgstr "الآليات والمعدات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Role centre for"
+msgstr "مركز الدور لـ"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "As an administrator you can see the dashboard of any role."
+msgstr "بصفتك مسؤولاً، يمكنك عرض لوحة معلومات أي دور."

@@ -21,6 +21,21 @@ ROLE_FAMILIES = {
     'auditor': 'audit', 'hr_manager': 'hr', 'timekeeper': 'hr', 'plant_manager': 'plant',
     'workshop_supervisor': 'plant', 'maintenance_technician': 'plant', 'fleet_coordinator': 'plant',
 }
+# 9 December 2026: a system administrator may view any role centre (they can already read all its data). Without a
+# designation they see the leadership one until they pick another; the pick travels with each request.
+ROLE_VIEW_DEFAULT = 'leadership'
+
+
+def role_family_labels(env):
+    _ = env._
+    return {'leadership': _('Directors and leadership'), 'finance_exec': _('Finance executive'),
+            'projects': _('Project management'), 'commercial': _('Commercial and quantity surveying'),
+            'tendering': _('Tendering and estimating'), 'procurement': _('Procurement'), 'stores': _('Stores'),
+            'site': _('Site engineering'), 'quality_docs': _('Quality, HSE and documents'),
+            'accounting': _('Accounting'), 'audit': _('Audit'), 'hr': _('People and HR'),
+            'plant': _('Plant and equipment')}
+
+
 # Period to date (month, quarter, year), or the last twelve months to today compared with the twelve before
 # (18 November 2026: a demonstration database's history is fixed, so its month to date reads 0).
 PERIODS = ('month', 'quarter', 'year', 'twelve_months')
@@ -77,9 +92,10 @@ class Dashboard(models.AbstractModel):
     _description = 'Permission-aware JAKH Dashboard'
 
     @api.model
-    def get_data(self, project_offsets=None, project_limit=20, period=None):
+    def get_data(self, project_offsets=None, project_limit=20, period=None, role_family=None):
         if not self.env.user.has_group('base.group_user'):
             raise AccessError(self.env._('An internal account is required.'))
+        self = self._jakh_role_view(role_family)
         today = fields.Date.to_string(fields.Date.context_today(self))
         overdue = [
             ('state', '=', 'posted'),
@@ -128,6 +144,7 @@ class Dashboard(models.AbstractModel):
                 project_offsets=project_offsets, project_limit=project_limit)
         return {
             'role_centre': self._jakh_role_centre(period),
+            'role_choices': self._jakh_role_choices(),
             'companies': self.env.companies.mapped('name'),
             'generated_at': fields.Datetime.to_string(fields.Datetime.now()),
             'cards': cards,
@@ -139,13 +156,33 @@ class Dashboard(models.AbstractModel):
         }
 
     @api.model
-    def get_role_centre(self, period=None):
+    def get_role_centre(self, period=None, role_family=None):
         """Only the role centre depends on the period: switching month, quarter, year or
         twelve months reloads it alone, never the record cards or the project portfolio.
         Without a period, the database's default period (_jakh_default_period)."""
         if not self.env.user.has_group('base.group_user'):
             raise AccessError(self.env._('An internal account is required.'))
-        return self._jakh_role_centre(period)
+        return self._jakh_role_view(role_family)._jakh_role_centre(period)
+
+    @api.model
+    def _jakh_role_view(self, role_family):
+        """The role centre a system administrator asked to see, carried in the context; ignored for everyone else."""
+        if role_family and self.env.user.has_group('base.group_system') and role_family in self._jakh_role_providers():
+            return self.with_context(jakh_role_view=role_family)
+        return self.with_context(jakh_role_view=False)
+
+    @api.model
+    def _jakh_role_providers(self):
+        return [family for family in role_family_labels(self.env)
+                if callable(getattr(self, '_jakh_role_centre_%s' % family, None))]
+
+    @api.model
+    def _jakh_role_choices(self):
+        """For a system administrator: every role centre installed here, to view as that role."""
+        if not self.env.user.has_group('base.group_system'):
+            return []
+        labels = role_family_labels(self.env)
+        return [{'family': family, 'label': labels[family]} for family in self._jakh_role_providers()]
 
     # ------------------------------------------------------------ role centres
 
@@ -156,6 +193,11 @@ class Dashboard(models.AbstractModel):
             period = self._jakh_default_period()
         preset = self.env.user.jakh_access_preset_id
         family = ROLE_FAMILIES.get(preset.code)
+        title = preset.name
+        if self.env.user.has_group('base.group_system'):
+            chosen = self.env.context.get('jakh_role_view') or (not family and ROLE_VIEW_DEFAULT)
+            if chosen and chosen != family and chosen in self._jakh_role_providers():
+                family, title = chosen, role_family_labels(self.env)[chosen]
         provider = family and getattr(self, '_jakh_role_centre_%s' % family, None)
         if not provider:
             return False
@@ -164,7 +206,7 @@ class Dashboard(models.AbstractModel):
             return False
         company = self.env.company
         layout = (self.env.user.jakh_role_centre_layout or {}).get(family) or {}
-        return {'family': family, 'title': preset.name, 'designation': preset.code,
+        return {'family': family, 'title': title, 'designation': preset.code,
                 'company': company.name, 'currency': company.currency_id.name,
                 'period': self._jakh_period_info(period), 'kpis': [], 'gauges': [], 'chart': False,
                 'reminders': [], 'reports': [], 'layout': layout, **data}

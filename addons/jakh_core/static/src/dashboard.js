@@ -10,6 +10,10 @@ import { getFirstActionMenu, getModuleEntries } from "@jakh_core/navigation";
 import { JakhProblemNumber } from "@jakh_core/problem_number";
 import { JAKH_COLORS, JakhChart } from "@jakh_core/chart";
 import { reorderHint, useReorder } from "@jakh_core/reorder";
+import { browser } from "@web/core/browser/browser";
+
+/** 9 December 2026: the role centre a system administrator last chose to view, kept in this browser only. */
+const ROLE_VIEW_KEY = "jakh.dashboard.roleView.v1";
 
 /** Default order of the role centre sections; the R44 project sections show only where the role centre has them. */
 const BASE_SECTIONS = ["kpis", "gauges", "chart", "reminders", "reports"];
@@ -20,7 +24,8 @@ export class JakhDashboard extends Component {
     static components = { JakhProblemNumber, JakhChart };
     props = useProps(standardActionServiceProps);
     state = proxy({ loading: true, error: "", showModules: false, projectOffsets: {}, period: null, editing: false, draft: null,
-        dragging: null, announcement: "", data: { cards: [], companies: [], portfolio: [] } });
+        dragging: null, announcement: "", roleFamily: browser.localStorage.getItem(ROLE_VIEW_KEY) || "",
+        data: { cards: [], companies: [], portfolio: [], role_choices: [] } });
     periods = [
         { key: "month", label: _t("Month") },
         { key: "quarter", label: _t("Quarter") },
@@ -69,6 +74,7 @@ export class JakhDashboard extends Component {
         await this.load(async () => {
             const data = await this.orm.call("jakh.dashboard", "get_data", [], {
                 project_offsets: { ...this.state.projectOffsets }, project_limit: 20, period: this.state.period || false,
+                role_family: this.state.roleFamily || false,
             });
             const chosen = data?.role_centre?.period?.key;
             if (chosen && !this.state.period) {
@@ -130,10 +136,27 @@ export class JakhDashboard extends Component {
         // Only the role centre depends on the period: the cards and the project
         // portfolio stay as loaded instead of being recalculated.
         await this.load(async () => {
-            const roleCentre = await this.orm.call("jakh.dashboard", "get_role_centre", [], { period });
+            const roleCentre = await this.orm.call("jakh.dashboard", "get_role_centre", [], {
+                period, role_family: this.state.roleFamily || false });
             return { ...this.state.data, role_centre: roleCentre };
         });
     }
+
+    /** A system administrator views another role's centre; only the role centre reloads. */
+    async setRole(family) {
+        if (this.state.loading) { return; }
+        this.state.editing = false;
+        this.state.roleFamily = family;
+        if (family) { browser.localStorage.setItem(ROLE_VIEW_KEY, family); } else { browser.localStorage.removeItem(ROLE_VIEW_KEY); }
+        await this.load(async () => {
+            const roleCentre = await this.orm.call("jakh.dashboard", "get_role_centre", [], {
+                period: this.state.period || false, role_family: family || false });
+            return { ...this.state.data, role_centre: roleCentre };
+        });
+    }
+
+    /** The role shown in the picker: the one chosen, else the one the server opened. */
+    get shownRole() { return this.state.data.role_centre?.family || this.state.roleFamily || ""; }
 
     /** The sections this role centre has, in their default order (R44: projects and leadership add five). */
     defaultSections(rc) {

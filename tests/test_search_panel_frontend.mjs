@@ -338,7 +338,8 @@ function loadSidebar() {
     const calls = [];
     const context = vm.createContext({
         Component: class {}, onMounted() {}, onPatched() {}, onWillDestroy() {}, proxy: (v) => v, signal: { ref: () => () => null },
-        useEffect() {}, useListener() {}, browser: { localStorage: storage }, router: { current: {} }, routerBus: {},
+        useEffect() {}, useListener() {}, browser: { localStorage: storage, addEventListener() {}, removeEventListener() {} },
+        router: { current: {} }, routerBus: {}, PAGE_ORDER_EVENT: 'jakh-page-order', sortByPageOrder: (page, items) => items,
         useBus() {}, useService: () => ({}), patch() {}, WebClient: { components: {} }, _t: sprintf,
         employeeShortcuts: (e) => e, getSectionEntries: (service, appId) => service.tree(appId), hasUniqueBranchAction: () => false,
         iconForMenu: () => 'x', window: { matchMedia: () => ({ matches: false }) }, ...navigation,

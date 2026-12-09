@@ -168,6 +168,15 @@ export function savedPageOrder(page) {
     return Array.isArray(orders?.[page]) ? orders[page] : [];
 }
 
+/** The browser event fired after a person saves a page's order, so other parts of the screen (the side menu) follow. */
+export const PAGE_ORDER_EVENT = "jakh-page-order";
+
+/** Items in the person's saved order for a page (items it does not name keep their standard place). */
+export function sortByPageOrder(page, items, keyOf) {
+    const order = orderKeys(savedPageOrder(page), items.map(keyOf));
+    return [...items].sort((left, right) => order.indexOf(keyOf(left)) - order.indexOf(keyOf(right)));
+}
+
 /**
  * Ordering for a page whose boxes are known in the browser (home apps, area cards, report hub topics): saved per user
  * and page in res.users.jakh_page_orders. page() and keys() are read each time (the keys a person sees can change).
@@ -191,6 +200,7 @@ export function usePageOrder({ page, keys, title, root, moved, visible }) {
             state.saved = stored;
             state.live = null;
             if (session.jakh_page_orders) session.jakh_page_orders[page()] = stored;
+            globalThis.dispatchEvent?.(new CustomEvent(PAGE_ORDER_EVENT, { detail: { page: page() } }));
             saving = saving.then(async () => {
                 try {
                     await orm.call("res.users", "set_jakh_page_order", [page(), stored]);

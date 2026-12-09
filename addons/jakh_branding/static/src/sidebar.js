@@ -9,6 +9,10 @@ import { WebClient } from "@web/webclient/webclient";
 import { _t } from "@web/core/l10n/translation";
 import { accordionExpanded, chooseActionMenu, getSectionEntries, hasUniqueBranchAction, iconForMenu, rememberLastScreen } from "@jakh_core/navigation";
 import { employeeShortcuts } from "@jakh_branding/interior_navigation";
+import { PAGE_ORDER_EVENT, sortByPageOrder } from "@jakh_core/reorder";
+
+/** A menu's key in a saved page order (as on the home screen and area pages): its XML ID, else its id. */
+const orderKey = (menu) => menu.xmlid || String(menu.id);
 const COLLAPSED_STORAGE_KEY = "jakh.sidebar.collapsed.v1";
 
 /** A native-menu presentation: no additional actions, routing or access grants. */
@@ -36,6 +40,9 @@ export class JakhSidebar extends Component {
             navigating: false,
             revision: 0,
         });
+        const followOrder = () => { this.state.revision += 1; };
+        browser.addEventListener(PAGE_ORDER_EVENT, followOrder);
+        onWillDestroy(() => browser.removeEventListener(PAGE_ORDER_EVENT, followOrder));
         this.focusDrawerOnPatch = false;
         this.navigationRendered = false;
         this.syncSelection();
@@ -86,7 +93,11 @@ export class JakhSidebar extends Component {
     }
 
     get entries() {
-        const entries = getSectionEntries(this.menuService, this.currentApp?.id);
+        this.state.revision;
+        // 9 December 2026: the apps, and an area's pages, follow the order the person gave the home screen or that
+        // area's overview.
+        const page = this.currentApp ? `area:${this.currentApp.xmlid}` : "home";
+        const entries = sortByPageOrder(page, getSectionEntries(this.menuService, this.currentApp?.id), orderKey);
         return this.currentApp?.xmlid === "jakh_core.menu_area_people" ? employeeShortcuts(entries) : entries;
     }
 
