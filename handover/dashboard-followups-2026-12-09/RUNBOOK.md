@@ -4,6 +4,10 @@ Made by `scripts/make_release_package.py` from `handover/dashboard-followups-202
 top of the live `jakh-demo-20261209-dashboard-order` (app `jakh-demo-r47-dashboard-order-live`, kept for rollback). Release files: commit `b3f1459994f0e284bf08b50793c32a916047cf9c`.
 Upgrades `jakh_branding` 20.0.1.22.2 → 20.0.1.22.3, `jakh_core` 20.0.2.36.0 → 20.0.2.36.1. 10 files (0 added); not shipped: `addons/jakh_operations/tests/test_role_centre.py`.
 
+**Before Step 1:** the GitHub checks for the release-files commit must be green, the native Odoo tests
+(`native-regression`) included: <https://github.com/jame17291-sys/JAKHERP/commit/b3f1459994f0e284bf08b50793c32a916047cf9c/checks>. Claude checks this
+and says so; do not run Step 1 on a red or unfinished run.
+
 Run in Cloud Shell, outside 20:30–22:45 UTC (nightly reset) and not on Sunday 05:30–06:30 UTC (weekly clean-up).
 Each command shows its progress live (`JAKH_DASHBOARD_FOLLOWUPS_STEP` lines with the UTC time). If Cloud Shell disconnects, the
 step carries on on the server: use the status command, never start it again.

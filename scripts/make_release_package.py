@@ -258,6 +258,10 @@ Made by `scripts/make_release_package.py` from `{folder}/release.json`. Release 
 top of the live `{parent['release']}` (app `{parent['app']}`, kept for rollback). Release files: commit `{ref}`.
 Upgrades {upgrade}. {len(result['shipped'])} files ({len(result['added'])} added); not shipped: {', '.join(f'`{t}`' for t in result['tests']) or 'none'}.
 
+**Before Step 1:** the GitHub checks for the release-files commit must be green, the native Odoo tests
+(`native-regression`) included: <https://github.com/jame17291-sys/JAKHERP/commit/{ref}/checks>. Claude checks this
+and says so; do not run Step 1 on a red or unfinished run.
+
 Run in Cloud Shell, outside 20:30–22:45 UTC (nightly reset) and not on Sunday 05:30–06:30 UTC (weekly clean-up).
 Each command shows its progress live (`{n['PREFIX']}_STEP` lines with the UTC time). If Cloud Shell disconnects, the
 step carries on on the server: use the status command, never start it again.

@@ -101,6 +101,7 @@ class ReleasePackageTest(unittest.TestCase):
         self.assertIn(self.tool.sha256((self.built / 'payload.json').read_bytes()).hexdigest() + '  payload.json', text)
         self.assertIn('jakh-demo-r47-workspace-order-live', text)
         self.assertNotIn('@@', text)
+        self.assertIn('/commit/' + 'f' * 40 + '/checks', text)  # green checks, native tests included, before Step 1
 
     def test_parent_of_a_hand_made_package_is_read_from_its_controller(self):
         parent = self.tool.parent_facts('handover/dashboard-box-order-2026-12-09')

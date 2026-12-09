@@ -45,10 +45,10 @@ jobs:
       - name: Check publication safety
         run: python -B scripts/verify_publish_tree.py --root . --json
       - name: Install source-check dependencies from the pinned Python 3.12 basis
-        run: python -m pip install polib==1.1.1 Pillow==10.2.0 libsass==0.22.0 lxml==5.2.1 MarkupSafe==2.1.5 cryptography==42.0.8 reportlab==4.1.0 pypdf==6.21.4
+        run: python -m pip install python-dateutil==2.9.0.post0 polib==1.1.1 Pillow==10.2.0 libsass==0.22.0 lxml==5.2.1 MarkupSafe==2.1.5 cryptography==42.0.8 reportlab==4.1.0 pypdf==6.21.4
       - name: Check source, controls, Designer, translations and deployment boundaries
         run: python -B -m unittest discover -s tests -p 'test_*.py'
-      - name: Check native navigation and language behavior
+      - name: Check native navigation, language behavior and every other browser-side test
         run: |
           node tests/test_data_centre_frontend.mjs
           node tests/test_navigation_frontend.mjs
@@ -67,6 +67,30 @@ jobs:
           node tests/test_date_locale_frontend.mjs
           node tests/test_search_panel_frontend.mjs
           node tests/test_register_fit_frontend.mjs
+          node tests/test_activity_clock_frontend.mjs
+          node tests/test_app_icons_frontend.mjs
+          node tests/test_automation_frontend.mjs
+          node tests/test_construction_dashboard_frontend.mjs
+          node tests/test_construction_overview_frontend.mjs
+          node tests/test_dashboard_followups_frontend.mjs
+          node tests/test_dashboard_reorder_frontend.mjs
+          node tests/test_delegations_frontend.mjs
+          node tests/test_delete_guard_frontend.mjs
+          node tests/test_demo_pictures_frontend.mjs
+          node tests/test_documentation_frontend.mjs
+          node tests/test_employee_360_frontend.mjs
+          node tests/test_form_visibility_guard_frontend.mjs
+          node tests/test_interior_frontend.mjs
+          node tests/test_list_alignment_frontend.mjs
+          node tests/test_locked_files_frontend.mjs
+          node tests/test_my_team_frontend.mjs
+          node tests/test_project_overview_frontend.mjs
+          node tests/test_project_workspace_frontend.mjs
+          node tests/test_report_hub_frontend.mjs
+          node tests/test_settings_page_frontend.mjs
+          node tests/test_settings_tab_frontend.mjs
+          node tests/test_supplier_response_frontend.mjs
+          node tests/test_vendor_name_frontend.mjs
       - name: Record scope
         run: echo 'Source checks only. Native database/RTL, container build, data migration, hosting and production acceptance remain separate.'
 
@@ -459,9 +483,12 @@ jobs:
           control = subprocess.run(bad, capture_output=True, text=True, timeout=120)
           assert control.returncode != 0 and 'FileNotFoundError' in control.stderr, 'Missing-tempdir failure was not reproduced'
           value = json.loads(subprocess.check_output(good, text=True, timeout=120))
-          assert set(value['modules']) == set(value['versions']) and len(value['modules']) == 160
-          assert len(value['jakh_versions']) == 13
-          print(json.dumps({'stage':'read-only-runtime-inventory-regression','passed':True,'old_missing_tempdir_failure_reproduced':True,'modules':160,'jakh_addons':13,'uid':101,'network':'none','root_filesystem':'read-only','private_tmpfs':True}))
+          # The reviewed inventory and its dependencies, not a fixed count (160 went stale when R46 added six modules).
+          reviewed = set(json.loads(open('deploy/runtime-modules.json').read())['installedModules'])
+          addons = {path.parent.name for path in __import__('pathlib').Path('addons').glob('jakh_*/__manifest__.py')}
+          assert set(value['modules']) == set(value['versions']) and set(value['modules']) >= reviewed, sorted(reviewed - set(value['modules']))
+          assert set(value['jakh_versions']) == addons, (sorted(value['jakh_versions']), sorted(addons))
+          print(json.dumps({'stage':'read-only-runtime-inventory-regression','passed':True,'old_missing_tempdir_failure_reproduced':True,'modules':len(value['modules']),'jakh_addons':len(addons),'uid':101,'network':'none','root_filesystem':'read-only','private_tmpfs':True}))
           PY
       - name: Rehearse sale, payment, fresh enrollment, owner access and restored backup
         working-directory: crm
