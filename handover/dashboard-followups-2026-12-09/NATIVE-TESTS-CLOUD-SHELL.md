@@ -1,0 +1,129 @@
+# Native Odoo tests in Cloud Shell (when GitHub Actions cannot run)
+
+On 9 December 2026 GitHub refused every job of the run for `c9123435` ("recent account payments have failed or your
+spending limit needs to be increased"), so the native tests did not run there. This command does what GitHub's
+`native-regression` job does, in Cloud Shell's temporary disk (`/tmp`, wiped when Cloud Shell restarts; the 5 GB home
+folder is not used except to read the release source):
+
+- the exact source of `c9123435` (it contains the dashboard follow-ups release files, `b3f14599`, unchanged),
+  taken from `~/jakh-publish-dcwaWA/source`;
+- the pinned Odoo 20 archive, checked against `vendor.lock.json` (size and SHA-256), reused from `~/` if it is there;
+- a private Python 3.12 environment, the reviewed libraries, the offline RTL compiler and the clean runtime;
+- a new synthetic database on its own PostgreSQL 16 cluster, the 166 reviewed modules installed, then every test of
+  the 13 JAKH addons, and the same completeness check as GitHub (at least 520 tests, no failures or errors, every addon
+  loaded and every test package started).
+
+Not covered: the PDF rendering tests skip themselves (no Chrome in Cloud Shell); GitHub runs them. Nothing touches the
+VM, the demo, the bucket or any customer data. About 40–60 minutes. Keep the Cloud Shell tab open; if it disconnects,
+the run carries on, and the last command below shows how it ended.
+
+```bash
+[ ! -e /tmp/jakh-native ] && mkdir /tmp/jakh-native && cat > /tmp/jakh-native/run.sh <<'RUN' && (setsid nohup bash /tmp/jakh-native/run.sh > /tmp/jakh-native/run.log 2>&1 < /dev/null & echo $! > /tmp/jakh-native/pid) && sleep 1 && tail -n +1 -f --pid="$(cat /tmp/jakh-native/pid)" /tmp/jakh-native/run.log
+set -euo pipefail
+W=/tmp/jakh-native; REF=c9123435171529885073b719cb28912ad2fda4e5; SRC="$HOME/jakh-publish-dcwaWA/source"
+step() { echo "JAKH_NATIVE_STEP $(date -u +%T) $*"; }
+LOG=/dev/null
+failed() {
+  echo "JAKH_NATIVE_FAILED $(date -u +%T) (line $1)"; tail -n 40 "$LOG" 2>/dev/null || true
+  for log in "$W"/src/work/ci/install-a-*.log "$W"/src/work/ci/tests-a-*.log; do
+    [ -f "$log" ] && echo "== $(basename "$log")" && (cd "$W/src" && python -B scripts/check_native_test_log.py --log "$log" --failures --redact-dir work/ci/secrets) || true
+  done
+}
+trap 'failed $LINENO' ERR
+step "source $REF"
+git -C "$SRC" fetch -q origin main
+git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
+mkdir "$W/src" && git -C "$SRC" archive "$REF" | tar -x -C "$W/src"
+cd "$W/src"; mkdir work
+step "system libraries (temporary, this Cloud Shell only)"
+LOG="$W/apt.log"; sudo apt-get -qq update > "$LOG" 2>&1
+sudo DEBIAN_FRONTEND=noninteractive apt-get -qq install -y build-essential libpq-dev libldap2-dev libsasl2-dev \
+  fonts-noto-core ruby python3.12-venv >> "$W/apt.log" 2>&1
+python3.12 -m venv "$W/venv"; . "$W/venv/bin/activate"
+step "Odoo 20 archive, checked against vendor.lock.json"
+LOG=/dev/null
+[ -f "$HOME/odoo_20.0.20261012.tar.gz" ] && cp "$HOME/odoo_20.0.20261012.tar.gz" work/ci-vendor.tar.gz
+python -B - <<'PY'
+from hashlib import sha256
+import json, subprocess
+from pathlib import Path
+spec = json.loads(Path('vendor.lock.json').read_text())['odoo']
+archive = Path('work/ci-vendor.tar.gz')
+def matches():
+    if not archive.is_file() or archive.stat().st_size != spec['bytes']:
+        return False
+    digest = sha256()
+    with archive.open('rb') as data:
+        while chunk := data.read(1 << 20):
+            digest.update(chunk)
+    return digest.hexdigest() == spec['sha256']
+if not matches():
+    archive.unlink(missing_ok=True)
+    subprocess.run(['curl', '--fail', '--silent', '--show-error', '--proto', '=https', '--connect-timeout', '20',
+                    '--retry', '2', '--max-filesize', str(spec['bytes']), '--output', str(archive), spec['url']], check=True)
+assert matches(), 'Vendor archive size or SHA-256 differs from vendor.lock.json'
+print('vendor archive verified', spec['sha256'][:12])
+PY
+LOG="$W/source.log"; python -B scripts/prepare_source.py --archive work/ci-vendor.tar.gz --destination work/ci-source > "$LOG" 2>&1
+export JAKH_NATIVE_SOURCE="$PWD/work/ci-source/odoo-20.0.post20261012"
+step "Python libraries (log: $W/pip.log)"
+LOG="$W/pip.log"; python -m pip install -q -r "$JAKH_NATIVE_SOURCE/requirements.txt" > "$LOG" 2>&1
+python -m pip install -q --no-deps --require-hashes -r deploy/requirements-jakh.lock.txt >> "$W/pip.log" 2>&1
+step "offline RTL compiler"
+LOG="$W/rtlcss.log"; python -B scripts/install_rtlcss.py --destination work/ci-rtlcss > "$LOG" 2>&1
+export JAKH_RTLCSS="$PWD/work/ci-rtlcss/node_modules/.bin/rtlcss"; export PATH="$(dirname "$JAKH_RTLCSS"):$PATH"
+step "clean runtime"
+LOG="$W/runtime.log"; python -B scripts/build_clean_runtime.py --archive work/ci-vendor.tar.gz --destination work/ci-runtime > "$LOG" 2>&1
+step "synthetic database (own PostgreSQL 16 cluster on port 17918)"
+LOG="$W/prepare.log"; python -B scripts/native_staging.py prepare --root work/ci --source work/ci-runtime/vendor \
+  --postgres /usr/lib/postgresql/16 --python "$(command -v python)" --pg-port 17918 --http-base-port 8934 > "$LOG" 2>&1
+trap 'python -B scripts/native_staging.py pg-stop --root work/ci > /dev/null 2>&1 || true' EXIT
+step "install the 166 reviewed modules"
+LOG="$W/install.log"
+python -B - <<'PY'
+import json, subprocess, sys
+from pathlib import Path
+modules = ','.join(json.loads(Path('deploy/runtime-modules.json').read_text())['installedModules'])
+subprocess.run([sys.executable, '-B', 'scripts/native_staging.py', 'install', '--root', 'work/ci', '--customer', 'a',
+                '--modules', modules], check=True, stdout=open('/tmp/jakh-native/install.log', 'w'), stderr=subprocess.STDOUT)
+PY
+step "every test of the 13 JAKH addons"
+LOG="$W/test.log"; python -B scripts/native_staging.py test --root work/ci --customer a > "$LOG" 2>&1 \
+  --modules jakh_core,jakh_estimate,jakh_operations,jakh_assurance,jakh_migration,jakh_workflow,jakh_branding,jakh_designer,jakh_resources,jakh_portal,jakh_mcp,jakh_meeting,jakh_ai || true
+step "result"
+trap - ERR
+python -B - <<'PY'
+import json, re, subprocess, sys
+from pathlib import Path
+sys.path.insert(0, 'scripts')
+from check_native_test_log import check_log
+logs = list(Path('work/ci').glob('tests-a-*.log'))
+assert len(logs) == 1, 'One fresh native test log required'
+text = logs[0].read_text()
+print('role-centre test ran:', 'test_administrators_may_view_any_role_centre_and_nobody_else_may' in text)
+try:
+    print('JAKH_NATIVE_PASSED ' + json.dumps({k: v for k, v in check_log(text).items() if k in ('tests', 'failures', 'errors', 'skip_notices')}))
+except ValueError as problem:
+    print('JAKH_NATIVE_FAILED', problem)
+    for log in sorted(Path('work/ci').glob('*-a-*.log')):
+        print('==', log.name)
+        subprocess.run([sys.executable, '-B', 'scripts/check_native_test_log.py', '--log', str(log), '--failures',
+                        '--redact-dir', 'work/ci/secrets'])
+    sys.exit(1)
+PY
+date -u
+RUN
+```
+
+Good: `JAKH_NATIVE_STEP` lines with the time, `vendor archive verified 53b2b33a58b9`, then `role-centre test ran: True`
+and `JAKH_NATIVE_PASSED {"tests": …, "failures": 0, "errors": 0, …}`. `JAKH_NATIVE_FAILED`, a `Traceback`, or the
+output stopping without `JAKH_NATIVE_PASSED`: paste everything. `/tmp/jakh-native` already existing makes the command
+do nothing (a run was started before): use the check below.
+
+If Cloud Shell disconnected, or to see how it ended (read-only):
+
+```bash
+tail -n 40 /tmp/jakh-native/run.log; pgrep -f /tmp/jakh-native/run.sh > /dev/null && echo "still running" || echo "finished"
+```
+
+Afterwards nothing needs removing: `/tmp` is cleared when Cloud Shell restarts.

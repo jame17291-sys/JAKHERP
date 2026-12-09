@@ -31,3 +31,10 @@ feature (the tile said "Continue: Saved Dashboards"), not a fault. The grips wer
   libsass compiles the changed stylesheets; the touch grip size was previewed on the live demo in a phone view.
 - Not run here: the new native test `test_administrators_may_view_any_role_centre_and_nobody_else_may` (needs the Odoo
   test database). Step 1 rehearses the upgrade and every check on an isolated copy before anything live changes.
+
+## Pre-release native tests
+
+GitHub refused every job of the run for `c9123435` on 9 December (account billing: a failed payment or the spending
+limit), so the native tests did not run there. [NATIVE-TESTS-CLOUD-SHELL.md](NATIVE-TESTS-CLOUD-SHELL.md) runs the same
+`native-regression` steps in Cloud Shell's temporary disk. Step 1 waits for `JAKH_NATIVE_PASSED` there, or green
+GitHub checks.
