@@ -2,9 +2,10 @@
 
 Runs inside the image build (Dockerfile beside this file). Writes exactly the 6 runtime files of jakh_operations
 listed in payload.json from the reviewed copies under payload/ (named by SHA-256), all replacements, none added. Each
-copy is the Git blob of the release commit named in payload.json (the runtime build copies JAKH addon files byte for
-byte); each file it replaces must still be byte for byte the blob of 83954829, whose build is the live checked-fixes
-runtime for every non-test file. It refuses unless the runtime is the checked-fixes release (its receipt names the
+copy is what the runtime build makes from the release commit named in payload.json (files unchanged, except Python,
+rewritten by scripts/build_framework_fork.py transform_python: odoo becomes jakh_erp); each file it replaces must
+still be byte for byte what the same build makes from 83954829, the live checked-fixes runtime for every non-test
+file (project_workspace.py checked against the live image on 9 December). It refuses unless the runtime is the checked-fixes release (its receipt names the
 2 December payload digest), every target is that reviewed parent, and jakh_operations is the live 20.0.6.29.3. No
 other file changes; the test file is not shipped. The rollout upgrades the database afterwards.
 """

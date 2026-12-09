@@ -5,8 +5,8 @@ Missing evidence stays explicit; source actions retain ordinary record rules.
 """
 from datetime import timedelta
 
-from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError, ValidationError
+from jakh_erp import api, fields, models
+from jakh_erp.exceptions import AccessError, UserError, ValidationError
 
 from .procurement import FINANCIAL
 from .procurement import form_action

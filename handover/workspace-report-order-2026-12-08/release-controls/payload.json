@@ -12,9 +12,9 @@
    "sha256": "b4fb8643c018fdedeed181be52de5bf54f7a6761a3e11743a3c7f18ec22da267"
   },
   "addons/jakh_operations/models/project_workspace.py": {
-   "bytes": 14748,
-   "parent_sha256": "2d2a3a6162894c3d0683577c2dd4e17ba12117a708ec59ad1e0194e4705f4c52",
-   "sha256": "4773c8916a437cd3469b40abb743edbedba8ca00a146fdbea68dcfce0217c6d5"
+   "bytes": 14756,
+   "parent_sha256": "b8b3e17a8678503c7c9124987156b60e92137d9598baeb0ee6645b557360a0e1",
+   "sha256": "7c973b54e8ca265bd466b9d76912a49a1e8eb0e5bc6c669049cf732a4b54a766"
   },
   "addons/jakh_operations/static/src/project_workspace.js": {
    "bytes": 21566,
