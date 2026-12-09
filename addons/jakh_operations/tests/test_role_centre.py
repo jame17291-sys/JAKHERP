@@ -235,19 +235,20 @@ class TestRoleCentre(TransactionCase):
                 Dashboard.set_role_centre_layout(family, value)
 
     def test_administrators_may_view_any_role_centre_and_nobody_else_may(self):
-        """9 December 2026: a system administrator without a designation sees the leadership role centre and may pick
-        any other; the pick is ignored for everyone else."""
+        """9 December 2026: a system administrator without a designation keeps the shared overview (as above) and may
+        pick any role centre to view; the pick is ignored for everyone else."""
         admin = new_test_user(self.env, login='role.centre.admin', groups='base.group_user,base.group_system')
         Dashboard = self.env['jakh.dashboard'].with_user(admin)
         data = Dashboard.get_data(period='month')
         families = [choice['family'] for choice in data['role_choices']]
         self.assertIn('leadership', families)
         self.assertIn('procurement', families)
-        self.assertEqual(data['role_centre']['family'], 'leadership')
+        self.assertFalse(data['role_centre'])
         centre = Dashboard.get_role_centre(period='month', role_family='procurement')
         self.assertEqual(centre['family'], 'procurement')
         self.assertEqual(centre['title'], 'Procurement')
-        self.assertEqual(Dashboard.get_role_centre(period='month', role_family='nonsense')['family'], 'leadership')
+        self.assertFalse(Dashboard.get_role_centre(period='month', role_family='nonsense'))
+        self.assertEqual(Dashboard.get_role_centre(period='month', role_family='leadership')['family'], 'leadership')
         # Everyone else: no choices, and a requested role changes nothing.
         controller = self.env['jakh.dashboard'].with_user(self.controller)
         self.assertEqual(controller.get_data(period='month')['role_choices'], [])

@@ -23,7 +23,6 @@ ROLE_FAMILIES = {
 }
 # 9 December 2026: a system administrator may view any role centre (they can already read all its data). Without a
 # designation they see the leadership one until they pick another; the pick travels with each request.
-ROLE_VIEW_DEFAULT = 'leadership'
 
 
 def role_family_labels(env):
@@ -195,7 +194,8 @@ class Dashboard(models.AbstractModel):
         family = ROLE_FAMILIES.get(preset.code)
         title = preset.name
         if self.env.user.has_group('base.group_system'):
-            chosen = self.env.context.get('jakh_role_view') or (not family and ROLE_VIEW_DEFAULT)
+            # Without a pick an administrator keeps their own designation's centre, or the shared overview.
+            chosen = self.env.context.get('jakh_role_view')
             if chosen and chosen != family and chosen in self._jakh_role_providers():
                 family, title = chosen, role_family_labels(self.env)[chosen]
         provider = family and getattr(self, '_jakh_role_centre_%s' % family, None)
