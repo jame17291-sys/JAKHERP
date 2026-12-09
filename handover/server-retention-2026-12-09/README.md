@@ -122,8 +122,8 @@ the two R25 website work folders (newest; no release record yet), `jakherp-r6`, 
   for n in jakh-demo-r19-c95dc714 odoo_20.0.20261012.tar.gz jakh-website-r22-ylw4Sm jakh-website-r23-bO0ELR \
            jakh-website-r23-hoEVkp jakh-website-r24-OPBCC7 jakh-checked-training-59.tar; do
     [ -e "$n" ] || { echo "skip $n (not there)"; continue; }
-    s=$(sudo tar -czf - "$n" 2>/dev/null | tee >(gcloud storage cp - "$D/$n.tgz" >/dev/null 2>&1) | sha256sum | cut -d" " -f1)
-    sleep 3
+    sudo tar -czf - "$n" 2>/dev/null | tee >(sha256sum | cut -d" " -f1 > /tmp/jakh-sum) | gcloud storage cp - "$D/$n.tgz" >/dev/null 2>&1
+    sleep 3; s=$(cat /tmp/jakh-sum)
     r=$(gcloud storage cat "$D/$n.tgz" 2>/dev/null | sha256sum | cut -d" " -f1)
     if [ -n "$s" ] && [ "$s" = "$r" ]; then sudo rm -rf -- "$n" && echo "archived and removed $n"
     else echo "KEPT $n: archive check failed"; fi
