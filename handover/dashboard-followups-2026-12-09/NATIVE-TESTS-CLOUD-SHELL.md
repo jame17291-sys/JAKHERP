@@ -18,7 +18,7 @@ VM, the demo, the bucket or any customer data. About 40–60 minutes. Keep the C
 the run carries on, and the last command below shows how it ended.
 
 ```bash
-[ ! -e /tmp/jakh-native ] && mkdir /tmp/jakh-native && cat > /tmp/jakh-native/run.sh <<'RUN' && (setsid nohup bash /tmp/jakh-native/run.sh > /tmp/jakh-native/run.log 2>&1 < /dev/null & echo $! > /tmp/jakh-native/pid) && sleep 1 && tail -n +1 -f --pid="$(cat /tmp/jakh-native/pid)" /tmp/jakh-native/run.log
+! pgrep -f /tmp/jakh-native/run.sh > /dev/null && { [ ! -e /tmp/jakh-native ] || mv /tmp/jakh-native "/tmp/jakh-native-$(date -u +%H%M%S)"; } && mkdir /tmp/jakh-native && cat > /tmp/jakh-native/run.sh <<'RUN' && (setsid nohup bash /tmp/jakh-native/run.sh > /tmp/jakh-native/run.log 2>&1 < /dev/null & echo $! > /tmp/jakh-native/pid) && sleep 1 && tail -n +1 -f --pid="$(cat /tmp/jakh-native/pid)" /tmp/jakh-native/run.log
 set -euo pipefail
 W=/tmp/jakh-native; REF=c9123435171529885073b719cb28912ad2fda4e5; SRC="$HOME/jakh-publish-dcwaWA/source"
 step() { echo "JAKH_NATIVE_STEP $(date -u +%T) $*"; }
@@ -39,10 +39,24 @@ step "system libraries (temporary, this Cloud Shell only)"
 LOG="$W/apt.log"; sudo apt-get -qq update > "$LOG" 2>&1
 sudo DEBIAN_FRONTEND=noninteractive apt-get -qq install -y build-essential libpq-dev libldap2-dev libsasl2-dev \
   fonts-noto-core ruby python3.12-venv >> "$W/apt.log" 2>&1
-python3.12 -m venv "$W/venv"; . "$W/venv/bin/activate"
+step "Python 3.12, current release (Ubuntu's 3.12.3 tokenizer rewrites f-strings like \\d{{2}} wrongly)"
+LOG="$W/python.log"; python3.12 -m venv "$W/uv" > "$LOG" 2>&1; "$W/uv/bin/pip" install -q uv >> "$LOG" 2>&1
+"$W/uv/bin/uv" python install 3.12 >> "$LOG" 2>&1
+"$W/uv/bin/uv" venv -q --python 3.12 --python-preference only-managed --seed "$W/venv" >> "$LOG" 2>&1
+. "$W/venv/bin/activate"
+python -B - <<'PY'
+import io, sys, tokenize
+code = b"p = 'x'\ny = fr'^{p}(?P<year>((19|20|21)?\\d{{2}}))$'\n"
+rewritten = tokenize.untokenize(tokenize.tokenize(io.BytesIO(code).readline))
+compile(rewritten, 'probe', 'exec')
+assert b'\\d{{2}}' in rewritten, rewritten
+print('python', sys.version.split()[0], 'writes f-strings back unchanged')
+PY
 step "Odoo 20 archive, checked against vendor.lock.json"
 LOG=/dev/null
-[ -f "$HOME/odoo_20.0.20261012.tar.gz" ] && cp "$HOME/odoo_20.0.20261012.tar.gz" work/ci-vendor.tar.gz
+for old in "$HOME/odoo_20.0.20261012.tar.gz" /tmp/jakh-native-*/src/work/ci-vendor.tar.gz; do
+  [ -f "$old" ] && [ ! -e work/ci-vendor.tar.gz ] && cp "$old" work/ci-vendor.tar.gz || true
+done
 python -B - <<'PY'
 from hashlib import sha256
 import json, subprocess
@@ -117,8 +131,14 @@ RUN
 
 Good: `JAKH_NATIVE_STEP` lines with the time, `vendor archive verified 53b2b33a58b9`, then `role-centre test ran: True`
 and `JAKH_NATIVE_PASSED {"tests": …, "failures": 0, "errors": 0, …}`. `JAKH_NATIVE_FAILED`, a `Traceback`, or the
-output stopping without `JAKH_NATIVE_PASSED`: paste everything. `/tmp/jakh-native` already existing makes the command
-do nothing (a run was started before): use the check below.
+output stopping without `JAKH_NATIVE_PASSED`: paste everything. A run still in progress makes the command do nothing
+(use the check below); an earlier, finished run's folder is moved aside to `/tmp/jakh-native-<time>` and its verified
+Odoo archive reused.
+
+9 December, first try: stopped at "clean runtime" with `SyntaxError: f-string: single '}' is not allowed` in Odoo's
+`account/models/sequence_mixin.py`. Cause: Ubuntu 24.04's Python 3.12.3 `tokenize.untokenize` writes f-strings with
+doubled braces back wrongly (fixed in later 3.12 releases; the ERP image uses 3.12.14, GitHub the newest 3.12). The
+command now installs a current 3.12 with `uv` in `/tmp` and checks that exact pattern first.
 
 If Cloud Shell disconnected, or to see how it ended (read-only):
 
