@@ -8473,5 +8473,11 @@ msgstr "مركز الدور لـ"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/dashboard.xml:0
+msgid "Shared overview"
+msgstr "النظرة العامة المشتركة"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "As an administrator you can see the dashboard of any role."
 msgstr "بصفتك مسؤولاً، يمكنك عرض لوحة معلومات أي دور."

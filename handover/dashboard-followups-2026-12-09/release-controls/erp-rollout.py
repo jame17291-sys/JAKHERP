@@ -8,7 +8,7 @@ first on an isolated copy, then on the live database after a checked rollback co
 before and after each upgrade must be identical apart from those versions, and feature.py must pass.
 
 Changes:
-- a system administrator may view any installed role centre (leadership by default without a designation);
+- a system administrator may pick any installed role centre to view (without a pick: their own, or the shared overview);
 - the side menu lists the apps, and an area's pages, in each person's saved home and area order;
 - drag grips are always shown on touch laptops too and are 52 x 24 px on touch screens.
 
@@ -303,7 +303,7 @@ Dashboard = env['jakh.dashboard']
 for name in ('_jakh_role_view', '_jakh_role_choices', '_jakh_role_providers'):
     assert callable(getattr(Dashboard, name, None)), ('role view method', name)
 providers = Dashboard._jakh_role_providers()
-assert dashboard.ROLE_VIEW_DEFAULT in providers and len(providers) >= 10, ('role centres installed', providers)
+assert 'leadership' in providers and len(providers) >= 10, ('role centres installed', providers)
 admin = env.ref('base.user_admin')
 assert admin.has_group('base.group_system'), 'the administrator account'
 viewed = Dashboard.with_user(admin).get_role_centre(period='month', role_family='procurement')

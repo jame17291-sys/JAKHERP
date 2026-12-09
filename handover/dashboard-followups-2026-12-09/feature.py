@@ -11,7 +11,7 @@ Dashboard = env['jakh.dashboard']
 for name in ('_jakh_role_view', '_jakh_role_choices', '_jakh_role_providers'):
     assert callable(getattr(Dashboard, name, None)), ('role view method', name)
 providers = Dashboard._jakh_role_providers()
-assert dashboard.ROLE_VIEW_DEFAULT in providers and len(providers) >= 10, ('role centres installed', providers)
+assert 'leadership' in providers and len(providers) >= 10, ('role centres installed', providers)
 admin = env.ref('base.user_admin')
 assert admin.has_group('base.group_system'), 'the administrator account'
 viewed = Dashboard.with_user(admin).get_role_centre(period='month', role_family='procurement')

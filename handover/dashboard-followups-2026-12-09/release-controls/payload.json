@@ -17,14 +17,14 @@
    "sha256": "f03a389920f54d3746d7a7a6080e272ae9d99070b8d97c91e828e3ddcdb129cf"
   },
   "addons/jakh_core/i18n/ar.po": {
-   "bytes": 328831,
+   "bytes": 329000,
    "parent_sha256": "6c8c1fa9d93b4c33e25ab4a555b893739ca8400dc9d00cacc62c65adaf97a1f5",
-   "sha256": "c0f3c4c544540d5e712eeb30c1fd478bfd67d243d79c0b3830d8dcf339640d25"
+   "sha256": "b24b917878a214029a8c0053de69ff67753a0539b5c32fde9a67344ff637a06d"
   },
   "addons/jakh_core/models/dashboard.py": {
-   "bytes": 21677,
+   "bytes": 21714,
    "parent_sha256": "d94c6af9a5ce1f500d7404c1636216ea87496a74a75f647cf3f305a6f9f69c3f",
-   "sha256": "7324cecb7466cc8ec63217c6825e5bbfefe795d8da3d1191222ac7c234bd9b2d"
+   "sha256": "247009ce110c6d34d06fd8dbebdca0ccd259a754153ba72b69c1b63f240090a5"
   },
   "addons/jakh_core/static/src/dashboard.js": {
    "bytes": 22223,
@@ -32,9 +32,9 @@
    "sha256": "a05d55e273b8ce474f0e1625d1366da39f888129fa2ba77eedd1d0b94cfcca17"
   },
   "addons/jakh_core/static/src/dashboard.xml": {
-   "bytes": 25159,
+   "bytes": 25233,
    "parent_sha256": "93c05c181f720c3fc573b5c2f87f760056466aa3d23b6946ec34360981e7c0bd",
-   "sha256": "882412cb0bec6f69da7df51a0b838dd4a13ec979976e14df984c34f98b452a25"
+   "sha256": "df72a395893a934abf803a47080176cf66dcfc0117c989e4e574b6d4413e783a"
   },
   "addons/jakh_core/static/src/reorder.js": {
    "bytes": 11413,
@@ -65,7 +65,7 @@
  "parent_commit": "009501005707af16d7519a8c1c184d486c7d3a28",
  "parent_release": "jakh-demo-20261209-dashboard-order",
  "release": "jakh-demo-20261209-dashboard-followups",
- "source_commit": "8d9db56cc4cc8d31d755ce6c96c8a304d5a44c01",
+ "source_commit": "32be5ddcbdd5c411524246d9dcf2c95a4d10dcda",
  "test_files_not_shipped": [
   "addons/jakh_operations/tests/test_role_centre.py"
  ]

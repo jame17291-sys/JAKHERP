@@ -3,11 +3,11 @@
  "date": "20261209",
  "title": "Role centre picker for administrators, side menu in the saved order, larger touch grips",
  "label": "dashboard follow-ups",
- "source_commit": "8d9db56cc4cc8d31d755ce6c96c8a304d5a44c01",
+ "source_commit": "32be5ddcbdd5c411524246d9dcf2c95a4d10dcda",
  "parent_package": "handover/dashboard-box-order-2026-12-09",
  "parent_label": "dashboard-order",
  "notes": [
-  "a system administrator may view any installed role centre (leadership by default without a designation);",
+  "a system administrator may pick any installed role centre to view (without a pick: their own, or the shared overview);",
   "the side menu lists the apps, and an area's pages, in each person's saved home and area order;",
   "drag grips are always shown on touch laptops too and are 52 x 24 px on touch screens."
  ]
