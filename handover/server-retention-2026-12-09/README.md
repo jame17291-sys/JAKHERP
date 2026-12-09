@@ -134,3 +134,34 @@ the two R25 website work folders (newest; no release record yet), `jakherp-r6`, 
 ```
 
 Good: `archived and removed …` for each of the seven, and `/home` well below 98%. `KEPT …` means that item stayed.
+
+## Step B result (owner, 9 December 2026; first run 16:40 UTC, read back 17:47 UTC)
+
+Done. `JAKH_RETENTION_DONE`, `failed: []`; record `/var/lib/jakh-retention/runs/2026-12-09T164024Z.json`. Archived
+(SHA-256 checked) and removed: `/var/lib/jakh-inspection-filenames-20261125-initial`,
+`/opt/jakh-construction-forms-20261125`, `/opt/jakh-handover-rule-20261130`, `/opt/jakh-learning-library-20261130`,
+`/opt/jakh-live-pdf-qa-20261125`, `/opt/jakh-native-pdf-20261201`, `/opt/jakh-r47-existing-demo-20261123`. Kept: the live
+report-order release and package, packages and folders named by scripts in `~/.jakh-releases`, and everything under 14
+days old (the two superseded report-order packages go after 1 day). Free 10.0 GB → 10.1 GB (small folders); `/` 74% used,
+11 GB free. Timer `jakh-retention.timer` installed: next run Sunday 13 December 2026, 05:30 UTC.
+
+## Step C result (owner, 9 December 2026, checked 17:45 UTC)
+
+Done. The run showed no output while uploading (about an hour, 16:47–17:44 UTC), so it looked stuck; a read-only check
+afterwards showed all seven items archived and removed, `.cache` removed, nothing still running. Each item is removed
+only after its archive's SHA-256 matched the read-back copy.
+The first try archived and removed the first four; the second skipped them and printed `archived and removed` for
+`jakh-website-r23-hoEVkp`, `jakh-website-r24-OPBCC7` and `jakh-checked-training-59.tar`, then the 41% line.
+
+| Archive in `gs://jakh-erp-backups-312916931539/release-recovery/cloud-shell-20261209/` | Bytes |
+| --- | --- |
+| `jakh-demo-r19-c95dc714.tgz` | 485,837,844 |
+| `odoo_20.0.20261012.tar.gz.tgz` | 421,279,306 |
+| `jakh-website-r22-ylw4Sm.tgz` | 277,578,976 |
+| `jakh-website-r23-bO0ELR.tgz` | 283,410,749 |
+| `jakh-website-r23-hoEVkp.tgz` | 283,416,803 |
+| `jakh-website-r24-OPBCC7.tgz` | 283,575,284 |
+| `jakh-checked-training-59.tar.tgz` | 121,843,572 |
+| 7 objects | 2,156,942,534 (2.01 GiB) |
+
+Cloud Shell `/home`: 98% used (104 MB free) before, 41% used (2.7 GB free) after.
