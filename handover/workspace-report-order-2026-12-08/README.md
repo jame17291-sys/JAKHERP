@@ -1,8 +1,8 @@
 # Demo ERP release: drag the Project overview reports — prepared 8 December 2026
 
-**Status: PREPARED, NOT DEPLOYED.** Release files `29d6f08ee59c37b9fdc4cdc9afb5eecd31a35888` (this folder's `release-controls/`). The live release
-`jakh-demo-20261202-checked-fixes` (app `jakh-demo-r47-checked-fixes-live`) stays live until Step 4 and is kept for
-rollback afterwards.
+**Status: LIVE since 9 December 2026, 13:15 UTC** (owner run, release files `29d6f08ee59c37b9fdc4cdc9afb5eecd31a35888`).
+Rollback app `jakh-demo-r47-checked-fixes-live` and the pre-upgrade database copy are kept. Browser check (Claude,
+signed in as the owner): passed — see "Owner run" below.
 
 Release `jakh-demo-20261208-workspace-order`, app `jakh-demo-r47-workspace-order-live`, on top of the live
 checked-fixes release.
@@ -188,6 +188,22 @@ lost (the nightly reset would replace it anyway).
     sudo journalctl -u "jakh-workspace-order-*" --no-pager -n 20 -o cat; date -u
   '
 ```
+
+## Owner run (9 December 2026)
+
+| Step | UTC | Result |
+| --- | --- | --- |
+| 1 inspect | 12:36 | five `: OK`; `parent_files_checked` 6; `jakh_operations` 20.0.6.29.3; PDF service healthy; 13 GB free |
+| 2 backup | 12:24 | off-VM backup `2026-12-09T122359Z` restored: 78 users, 2 companies, 166 modules, 2,095 attachments, 1,774 filestore entries (taken with package `bc624518`; same state folder) |
+| 3 prepare | 12:37 | rehearsal passed: 20.0.6.29.4, 13 reports, field, Arabic; unchanged: 78 users, 429 group links, 202 preset groups, 1 extra group, 195 group inheritances, 2,625 access rules, 729 menus, 189 server actions, 68 scheduled actions, 138 parameters, 270 table counts, 166 modules; new nightly golden saved. (Cloud Shell disconnected; a rerun at 13:11 was refused by the run-once check, as designed.) |
+| 4 promote | 13:12–13:15 | `JAKH_WORKSPACE_ORDER_LIVE`, app `jakh-demo-r47-workspace-order-live`, PDF service `{"ok": true, "browser": true}` |
+
+Browser check (13:18–13:25 UTC, signed in as the owner, Marina Gate Residences G+4): 13 reports with grips in the
+standard order; Home on the WIP grip moved it first and announced "Work in progress by WBS is now report 1 of 13.";
+the order survived a reload; a mouse drag moved "Your to-do" to the top; "Reset layout" restored the standard order
+and disappeared (left at standard). Not checked in the browser: Arabic (checked by the release on the server), phone.
+Found: the "Reset layout" button's accessible name is its tooltip ("Put the reports back in their standard order."),
+not its visible label; a small follow-up for the next release.
 
 ## After the release
 

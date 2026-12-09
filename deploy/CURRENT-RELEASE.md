@@ -6,6 +6,30 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 9 December 2026 — Demo ERP: drag the Project overview reports LIVE (13:15 UTC)
+
+**Live:** release `jakh-demo-20261208-workspace-order`, app `jakh-demo-r47-workspace-order-live`, on top of the
+checked-fixes release below. Rollback: app `jakh-demo-r47-checked-fixes-live` (kept, stopped) and the checked
+pre-upgrade database copy in `/var/lib/jakh-workspace-order-20261208/rollback` (the `rollback` step restores both).
+Every report on a project's Project overview can be dragged (or moved with the arrow keys) into each user's own order,
+saved on the user (`res.users.jakh_workspace_order`); "Reset layout" restores the standard order. One module upgraded:
+operations 20.0.6.29.4. Source `main` `8b7c9ad6` + `a6520dd6`.
+
+Owner run (Cloud Shell → VM, release files `29d6f08e`, folder `/opt/jakh-workspace-order-20261209b`): two earlier
+packages stopped safely at their checks (the build's `odoo` → `jakh_erp` Python rewrite; the Training Library rebuilt
+on 2–3 December, which the owner confirmed as intended and which is now pinned: 189 lessons, 756 files, list
+`aa84c515…`). Step 1 12:36 UTC (6/6 parent files, 20.0.6.29.3, PDF service healthy, 13 GB free); Step 2 12:24 UTC
+off-VM backup `2026-12-09T122359Z` restore-verified (78 users, 2 companies, 166 modules); Step 3 rehearsal passed,
+unchanged before/after: 78 users, 429 group links, 202 preset groups, 1 extra group, 195 group inheritances, 2,625
+access rules, 729 menus, 189 server and 68 scheduled actions, 138 parameters, 270 table counts, 166 modules; new
+nightly golden saved (10.8 GB free after). Step 4 13:12–13:15 UTC: rollback copy, live upgrade, the same checks on the
+live database, app switched, PDF service healthy.
+
+Browser check (Claude, signed in as the owner, 13:18–13:25 UTC): Marina Gate Residences overview shows 13 reports with
+grips in the standard order; arrow-key move and a mouse drag both move a report; the order survives a reload (saved
+on the user); "Reset layout" restores the standard order (left at standard). Arabic was checked by the release on the
+server, not in the browser. Record: `handover/workspace-report-order-2026-12-08/README.md`.
+
 # 3 December 2026 — Website R22 LIVE (16:39 UTC): jakh.net answers unknown addresses itself
 
 Owner: "check SEO for jakh.net and fix anything required". All 72 pages were in order; unknown addresses on jakh.net

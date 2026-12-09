@@ -1,5 +1,15 @@
 # JAKH: start here on any laptop or with any AI
 
+## Demo ERP report order LIVE — 9 December 2026, 13:15 UTC
+
+Project overview reports can be dragged into each user's own order (saved on the user; "Reset layout"). Live release
+`jakh-demo-20261208-workspace-order` (app `jakh-demo-r47-workspace-order-live`), `jakh_operations` 20.0.6.29.4, built
+from `main`; checked-fixes app kept for rollback. **The Training Library on the VM was rebuilt on 2–3 December (189
+lessons, owner: intended); a release's media check must use the pinned list** in
+`/var/lib/jakh-workspace-order-20261208/media-manifest-20261209.json`, not the 2 December 4,200-file manifest.
+Python addon files in the runtime are rewritten `odoo` → `jakh_erp` by the build: build payloads with
+`scripts/build_framework_fork.py` `transform_python`. Record: `handover/workspace-report-order-2026-12-08/README.md`.
+
 ## Website R22 LIVE — 3 December 2026, 16:39 UTC
 
 jakh.net answers unknown addresses with its own "Page not found" page (404) instead of redirecting them to the demo;
