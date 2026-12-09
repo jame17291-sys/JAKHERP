@@ -1,6 +1,6 @@
 # Demo ERP release: drag the Project overview reports — prepared 8 December 2026
 
-**Status: PREPARED, NOT DEPLOYED.** Release files `bc624518aff8bd2182e9dfa5a7338d70fe85bcee` (this folder's `release-controls/`). The live release
+**Status: PREPARED, NOT DEPLOYED.** Release files `29d6f08ee59c37b9fdc4cdc9afb5eecd31a35888` (this folder's `release-controls/`). The live release
 `jakh-demo-20261202-checked-fixes` (app `jakh-demo-r47-checked-fixes-live`) stays live until Step 4 and is kept for
 rollback afterwards.
 
@@ -55,6 +55,11 @@ Source: `main` at `8b7c9ad6` and `a6520dd6`.
 | Owner Step 1, 9 December 11:28 UTC (first package `fb98038b`) | stopped safely: 5 of 6 live files matched; `project_workspace.py` did not, because the build rewrites Python imports |
 | Live `project_workspace.py` read from the image (owner, 9 December) | `b8b3e17a…`; differs from Git only by `odoo` → `jakh_erp` in its two import lines |
 | Build rewrite applied to the `83954829` file | reproduces `b8b3e17a…` exactly; `build-payload.py` now checks this |
+| Owner Steps 1–2, 9 December 12:23–12:25 UTC (package `bc624518`) | Step 1 passed (6 files, 20.0.6.29.3, PDF service ok, 13 GB free); off-VM backup `2026-12-09T122359Z` restored: 78 users, 2 companies, 166 modules, 2,095 attachments, 1,774 filestore entries |
+| Owner Step 3, 12:25 UTC | stopped safely before any build: the Training Library no longer matched the 2 December list (4,200 files) |
+| Media disk scan (owner, read-only) | library rebuilt 2 December 15:47 – 3 December 10:36 UTC: 189 lessons, 756 files, 476,861,999 bytes; old copy under `.checked-training-media/library-visibility` (17 GB). Owner: intended |
+| Library list written on the VM (owner, 12:29 UTC) | `/var/lib/jakh-workspace-order-20261208/media-manifest-20261209.json`, SHA-256 `aa84c515ec5af1f6ff163e57e114e0aafb3e6d98b7ad9cb579af65169d42f6d2`, pinned in `erp-rollout.py` |
+| New media check on a stand-in library | passes on an exact copy; refuses a missing, extra or resized file and a changed list |
 | Overlay on a stand-in runtime of the built `83954829` files (checked-fixes receipt) | accepted; the 6 files then equal the built `a6520dd6`; receipt names the new release and 20.0.6.29.4 |
 | Overlay run a second time | refused (`not the checked-fixes runtime`) |
 | Overlay with one live file drifted | refused (`not the reviewed live parent`) |
@@ -80,9 +85,8 @@ not start it again. Do not run Step 3 or 4 between 20:30 and 22:45 UTC (00:30–
 | `.dockerignore` | `78ec55ada2a4a3dabb45e24c4937b5a56b1b9f7c24099b8264f2c8de534d694a` |
 | `Dockerfile` | `1c1f8140e2c7c2c798ffd8b99e0565db6026563304bf8f8780c7c1c7b68a162b` |
 | `erp-overlay.py` | `31f748776f37d54673b937e434f65d8ecfbb35c75581745527046b230bad7dc1` |
-| `erp-rollout.py` | `db4cfb68bed246468986f8d408b6876eb93def740c23cb13fd13e340105028e1` |
+| `erp-rollout.py` | `34a053889a0de8c509a7af5474063fb44235813c5cf0803937bcc9186a8dbca9` |
 | `payload.json` | `b008f9d7fc11609df5b5153068e9f5f43faa170509f9752674fa7373bbc8e9b0` |
-| `media-manifest.json` | `997687143fcdaaad81341265b52c8ce6fe96372b8bffacf1821a1ec7b9e34ee3` |
 
 The 6 files under `payload/` (named by their SHA-256) are checked by the image build itself against `payload.json`.
 
@@ -91,26 +95,25 @@ The 6 files under `payload/` (named by their SHA-256) are checked by the image b
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  REF=bc624518aff8bd2182e9dfa5a7338d70fe85bcee
+  REF=29d6f08ee59c37b9fdc4cdc9afb5eecd31a35888
   SRC="$HOME/jakh-publish-dcwaWA/source"
   git -C "$SRC" fetch origin main
   git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
-  git -C "$SRC" archive --format=tar.gz -o "$HOME/workspace-order-20261209.tgz" "$REF:handover/workspace-report-order-2026-12-08/release-controls"
-  gcloud compute scp "$HOME/workspace-order-20261209.tgz" jame17291@instance-20261015-185136:/tmp/workspace-order-20261209.tgz \
+  git -C "$SRC" archive --format=tar.gz -o "$HOME/workspace-order-20261209b.tgz" "$REF:handover/workspace-report-order-2026-12-08/release-controls"
+  gcloud compute scp "$HOME/workspace-order-20261209b.tgz" jame17291@instance-20261015-185136:/tmp/workspace-order-20261209b.tgz \
     --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
   gcloud compute ssh jame17291@instance-20261015-185136 \
   --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
     set -e
-    D=/opt/jakh-workspace-order-20261209
+    D=/opt/jakh-workspace-order-20261209b
     sudo install -d -m 700 $D
-    sudo test -e $D/erp-rollout.py || sudo tar xzf /tmp/workspace-order-20261209.tgz -C $D
+    sudo test -e $D/erp-rollout.py || sudo tar xzf /tmp/workspace-order-20261209b.tgz -C $D
     printf "%s\n" \
       "78ec55ada2a4a3dabb45e24c4937b5a56b1b9f7c24099b8264f2c8de534d694a  .dockerignore" \
       "1c1f8140e2c7c2c798ffd8b99e0565db6026563304bf8f8780c7c1c7b68a162b  Dockerfile" \
       "31f748776f37d54673b937e434f65d8ecfbb35c75581745527046b230bad7dc1  erp-overlay.py" \
-      "db4cfb68bed246468986f8d408b6876eb93def740c23cb13fd13e340105028e1  erp-rollout.py" \
+      "34a053889a0de8c509a7af5474063fb44235813c5cf0803937bcc9186a8dbca9  erp-rollout.py" \
       "b008f9d7fc11609df5b5153068e9f5f43faa170509f9752674fa7373bbc8e9b0  payload.json" \
-      "997687143fcdaaad81341265b52c8ce6fe96372b8bffacf1821a1ec7b9e34ee3  media-manifest.json" \
       | sudo sh -c "cd $D && sha256sum -c"
     sudo systemd-run --unit=jakh-workspace-order-inspect --collect --wait --working-directory=$D \
       /usr/bin/python3 -B erp-rollout.py inspect || true
@@ -119,7 +122,7 @@ The 6 files under `payload/` (named by their SHA-256) are checked by the image b
 )
 ```
 
-Good: six `: OK` lines, then `JAKH_WORKSPACE_ORDER_PREFLIGHT {...}` with `"parent_files_checked": 6`,
+Good: five `: OK` lines, then `JAKH_WORKSPACE_ORDER_PREFLIGHT {...}` with `"parent_files_checked": 6`,
 `"module_versions": {"jakh_operations": "20.0.6.29.3"}`, `"pdf_service": {"ok": true, "browser": true}` and
 `free_bytes` above `minimum_bytes`; no `Traceback`. Anything else: stop and paste it. If it says the live image is not
 the reviewed checked-fixes build, or there is not enough free disk, nothing has changed; paste the lines (for disk,
@@ -130,7 +133,7 @@ the 28 November retention brief applies: archive-first clean-up of all but the n
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
   --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
-    sudo systemd-run --unit=jakh-workspace-order-backup --collect --wait --working-directory=/opt/jakh-workspace-order-20261209 \
+    sudo systemd-run --unit=jakh-workspace-order-backup --collect --wait --working-directory=/opt/jakh-workspace-order-20261209b \
       /usr/bin/python3 -B erp-rollout.py backup || true
     sudo journalctl -u jakh-workspace-order-backup --no-pager -n 25 -o cat; date -u
   '
@@ -143,7 +146,7 @@ Good: `JAKH_WORKSPACE_ORDER_BACKUP_VERIFIED {...}` and no `Traceback`.
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
   --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
-    sudo systemd-run --unit=jakh-workspace-order-prepare --collect --wait --working-directory=/opt/jakh-workspace-order-20261209 \
+    sudo systemd-run --unit=jakh-workspace-order-prepare --collect --wait --working-directory=/opt/jakh-workspace-order-20261209b \
       /usr/bin/python3 -B erp-rollout.py prepare || true
     sudo journalctl -u jakh-workspace-order-prepare --no-pager -n 25 -o cat; date -u
   '
@@ -159,7 +162,7 @@ check failed, nothing live was touched: paste the lines (details in
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
   --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
-    sudo systemd-run --unit=jakh-workspace-order-promote --collect --wait --working-directory=/opt/jakh-workspace-order-20261209 \
+    sudo systemd-run --unit=jakh-workspace-order-promote --collect --wait --working-directory=/opt/jakh-workspace-order-20261209b \
       /usr/bin/python3 -B erp-rollout.py promote || true
     sudo journalctl -u jakh-workspace-order-promote --no-pager -n 25 -o cat; date -u
   '
@@ -201,8 +204,8 @@ lost (the nightly reset would replace it anyway).
 ## Files
 
 - `release-controls/`: what goes to the VM (`Dockerfile`, `.dockerignore`, `erp-overlay.py`, `erp-rollout.py`,
-  `payload.json`, `payload/`, `media-manifest.json`, copied unchanged from 2 December).
+  `payload.json`, `payload/`). The Training Library list is not in the package: it was written on the VM (below).
 - `build-payload.py`: makes `payload.json` and `payload/` from Git (parent `83954829`, release `a6520dd6`), with the
   build's Python rewrite.
-- The first package's folder `/opt/jakh-workspace-order-20261208` on the VM (from the stopped Step 1) is not used; it
-  can be removed with the other retired release folders.
+- The earlier packages' folders `/opt/jakh-workspace-order-20261208` and `/opt/jakh-workspace-order-20261209` on the
+  VM (from the stopped runs) are not used; they can be removed with the other retired release folders.
