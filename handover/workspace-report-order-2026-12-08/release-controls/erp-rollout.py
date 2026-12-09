@@ -55,6 +55,10 @@ UPGRADE = ','.join(sorted(VERSIONS))
 
 # The Training Library media stays mounted read-only in the app, exactly as on 30 November.
 MEDIA = Path('/srv/jakh-training-media')
+# The library was rebuilt on 2-3 December 2026 (owner: intended; 189 lessons). Its list was written on the VM on
+# 9 December by a read-only scan (handover/workspace-report-order-2026-12-08/README.md) and is pinned here.
+MEDIA_LIST = state/'media-manifest-20261209.json'
+MEDIA_LIST_SHA256 = 'aa84c515ec5af1f6ff163e57e114e0aafb3e6d98b7ad9cb579af65169d42f6d2'
 original_docker = r.docker
 
 
@@ -68,14 +72,21 @@ r.docker = docker_with_media
 
 
 def verify_media():
+    """The library on the media disk is exactly the pinned list: same files, nothing added or removed, same sizes."""
     assert MEDIA.is_mount()
     device_uuid = subprocess.check_output(['findmnt', '-no', 'UUID', '--target', str(MEDIA)], text=True).strip()
     assert device_uuid == '8bc4b636-71da-4f08-9294-895c41adf1d3'
-    manifest = json.loads((package/'media-manifest.json').read_text())
-    files = manifest['files']
-    assert len(files) == 4200 and manifest['runtimeSeconds'] == 43330
+    raw = MEDIA_LIST.read_bytes()
+    assert sha256(raw).hexdigest() == MEDIA_LIST_SHA256, 'the pinned Training Library list changed'
+    files = json.loads(raw)['files']
+    assert len(files) == 756 and sum(entry['bytes'] for entry in files) == 476861999
+    assert len({entry['path'].split('/')[0] for entry in files}) == 189
+    root = MEDIA/'jakh-training'
+    on_disk = {path.relative_to(root).as_posix() for path in root.rglob('*') if path.is_file()}
+    listed = {entry['path'] for entry in files}
+    assert on_disk == listed, ('Training Library files added or removed', sorted(on_disk ^ listed)[:10])
     for entry in files:
-        path = MEDIA/'jakh-training'/entry['path']
+        path = root/entry['path']
         assert path.is_file() and not path.is_symlink() and path.stat().st_size == entry['bytes'], entry['path']
     return len(files)
 
