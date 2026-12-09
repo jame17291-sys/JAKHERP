@@ -34,8 +34,6 @@ export function reportOrder(saved) { return orderKeys(saved, DEFAULT_ORDER); }
 /** The order with one report moved to a new index (clamped to the list). */
 export const moveReport = moveKey;
 
-export { sameOrder };
-
 /** Compact money for headlines (AED 1.13M), exact below a million. */
 export function compactMoney(value, currency) {
     const compact = Math.abs(value) >= 1000000;
