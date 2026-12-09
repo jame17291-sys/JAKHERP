@@ -3,7 +3,7 @@
 Owner: "do number 3, make sure to set a rule and delete what makes sense automatically when the time is right"
 (number 3 = server tidy-up after the report-order release: 10.8 GB free on the VM, Cloud Shell disk 98% full).
 
-**Status: prepared, not run.** Script `deploy/cleanup/jakh_retention.py` (tests: `tests/test_jakh_retention.py`).
+**Status: Step A run (read-only) 16:34 UTC; rule fixed; Steps B and C prepared.** Script `deploy/cleanup/jakh_retention.py` (tests: `tests/test_jakh_retention.py`).
 
 ## The rule
 
@@ -57,6 +57,80 @@ Good: `/tmp/jakh_retention.py: OK`, then one line per candidate (`GO` or `KEEP`,
 `live app jakh-demo-r47-workspace-order-live, golden workspace-order-…`. `STOPPED before any change: …` or a
 `Traceback`: paste it. Paste everything either way; nothing is removed until Step B.
 
-## Step B — run it once now and switch on the weekly timer
+### Step A result (9 December, 16:34 UTC)
 
-Written after Step A's list has been checked.
+VM: 38 GB, 28 GB used, **10.0 GB free**; live app `jakh-demo-r47-workspace-order-live`, golden
+`workspace-order-2026-12-09T124245Z`. Docker: images 9.8 GB (17 MB reclaimable, shared layers), **build cache 5.2 GB**
+(205 entries, none in use; the plain prune would reach 0.4 GB), volumes 388 MB. The first version of the rule kept
+almost everything: Git source copies of old runbooks and clean-up scripts in `~/.jakh-releases/*/source/` name every
+folder, and the stopped native-PDF and checked-fixes apps mount their release folders. Fixed in `e24f88b2`:
+documentation, patches, logs, receipts and source copies no longer keep anything; a mount keeps a folder only while the
+mounting app stays; the build-cache prune takes every unused entry older than 7 days (`-a`).
+
+Cloud Shell: 4.8 GB, 4.5 GB used, 104 MB free (98%). Largest: `jakh-demo-r19-c95dc714` 500 MB, `odoo_20.0.20261012.tar.gz`
+403 MB, website R22–R24 work folders 364–373 MB each (four), R25 work folders 258 MB each (two), `jakh-publish-dcwaWA`
+259 MB (the source the releases use), `.gemini` 291 MB, `jakherp-r6` 166 MB, `jakh-hardware-261124b` 215 MB,
+`jakh-checked-training-59.tar` 129 MB, `jakh-serving-s4721b` 125 MB, `.cache` 120 MB.
+
+## Step B — run the rule once now and switch on the weekly timer (VM; about 5–15 minutes, the demo keeps running)
+
+Expected today (archive-first): the 25 November QA package and inspection-filenames first attempt, the 25 November
+construction-forms package and 23 November existing-demo package (named only by old documentation), the native-PDF
+golden copy (7 days, not one of the newest two), and the build cache older than 7 days. From 16 December the timer takes
+the 2 December release's folders, the native-PDF app and the 30 November packages.
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && (
+  set -euo pipefail
+  REF=e24f88b2553aa73ac83eb9471a7011e248c82419
+  SRC="$HOME/jakh-publish-dcwaWA/source"
+  git -C "$SRC" fetch origin main
+  git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
+  git -C "$SRC" show "$REF:deploy/cleanup/jakh_retention.py" > "$HOME/jakh_retention.py"
+  gcloud compute scp "$HOME/jakh_retention.py" jame17291@instance-20261015-185136:/tmp/jakh_retention.py \
+    --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+  gcloud compute ssh jame17291@instance-20261015-185136 \
+  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+    set -e
+    echo "2179868672a2df763ceadb39ac3add727faa1321c48cc88a5791aa27438c72d9  /tmp/jakh_retention.py" | sha256sum -c
+    sudo systemd-run --unit=jakh-retention-first --collect --wait /usr/bin/python3 -B /tmp/jakh_retention.py run || true
+    sudo journalctl -u jakh-retention-first --no-pager -o cat | grep -v "^KEEP" | tail -40
+    sudo python3 -B /tmp/jakh_retention.py install
+    systemctl list-timers jakh-retention.timer --no-pager; df -h / | tail -1; date -u
+  '
+)
+```
+
+Good: `/tmp/jakh_retention.py: OK`, `GO …` lines, one `…: archived (sha256 …) and removed` per folder,
+`free … -> …`, `JAKH_RETENTION_DONE {"failed": [] …}`, then `JAKH_RETENTION_INSTALLED` and the timer's next run on
+Sunday 05:30 UTC. `KEPT: archive check failed` means that item stayed; `STOPPED before any change` means nothing
+changed. Paste everything. If Cloud Shell disconnects, the run carries on on the VM (`systemd-run`).
+
+## Step C — Cloud Shell: archive, then remove old work folders (optional, frees about 2.7 GB)
+
+These are your own files, so this runs only when you paste it. Each item is streamed to
+`gs://jakh-erp-backups-312916931539/release-recovery/cloud-shell-20261209/`, read back and SHA-256-matched before it is
+removed (kept about 35 days, like the 27 November Cloud Shell tidy-up). Kept: `jakh-publish-dcwaWA` (the release source),
+the two R25 website work folders (newest; no release record yet), `jakherp-r6`, the hardware and serving folders,
+`.gemini`. `.cache` is removed without an archive (rebuildable, as on 27 November).
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && (
+  set -uo pipefail
+  D=gs://jakh-erp-backups-312916931539/release-recovery/cloud-shell-20261209
+  cd "$HOME"
+  for n in jakh-demo-r19-c95dc714 odoo_20.0.20261012.tar.gz jakh-website-r22-ylw4Sm jakh-website-r23-bO0ELR \
+           jakh-website-r23-hoEVkp jakh-website-r24-OPBCC7 jakh-checked-training-59.tar; do
+    [ -e "$n" ] || { echo "skip $n (not there)"; continue; }
+    s=$(sudo tar -czf - "$n" 2>/dev/null | tee >(gcloud storage cp - "$D/$n.tgz" >/dev/null 2>&1) | sha256sum | cut -d" " -f1)
+    sleep 3
+    r=$(gcloud storage cat "$D/$n.tgz" 2>/dev/null | sha256sum | cut -d" " -f1)
+    if [ -n "$s" ] && [ "$s" = "$r" ]; then sudo rm -rf -- "$n" && echo "archived and removed $n"
+    else echo "KEPT $n: archive check failed"; fi
+  done
+  rm -rf "$HOME/.cache"
+  df -h "$HOME" | tail -1
+)
+```
+
+Good: `archived and removed …` for each of the seven, and `/home` well below 98%. `KEPT …` means that item stayed.
