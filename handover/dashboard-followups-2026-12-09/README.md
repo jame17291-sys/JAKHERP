@@ -1,0 +1,33 @@
+# Dashboard follow-ups — release prepared 9 December 2026
+
+Owner, after the dashboard box-order release went live: "any suggestions to improve JAKH ERP?", then "let's just do all
+of them". **Status: release prepared, not run.** Release `jakh-demo-20261209-dashboard-followups` (app
+`jakh-demo-r47-dashboard-followups-live`) on top of the live `jakh-demo-20261209-dashboard-order`; source `8d9db56c`,
+release files `b3f14599`. The owner's commands: [RUNBOOK.md](RUNBOOK.md) (two steps).
+
+## What changes
+
+| Change | Where |
+| --- | --- |
+| A system administrator can pick any role centre to view ("Role centre for", next to Refresh); without a designation the leadership one opens. Kept in the browser; ignored for everyone else (the server checks `base.group_system`). | `jakh_core` dashboard (`get_data`, `get_role_centre`: `role_family`) |
+| The side menu lists the apps, and an area's pages, in the person's saved home and area order, and follows a newly saved order at once. | `jakh_branding` side menu, `jakh_core/static/src/reorder.js` |
+| Drag grips always shown on touch laptops too, and 52 × 24 px on touch screens (was 44 × 18). | `jakh_core/static/src/reorder.scss` |
+
+Versions: `jakh_core` 20.0.2.36.0 → 20.0.2.36.1, `jakh_branding` 20.0.1.22.2 → 20.0.1.22.3. No database change.
+
+Dropped after a check: the home "Reports" tile opening Saved Dashboards was the existing "continue where you left off"
+feature (the tile said "Continue: Saved Dashboards"), not a fault. The grips were already shown on phones.
+
+## How it was made and checked (this Mac)
+
+- Made by `scripts/make_release_package.py` from `release.json` and `feature.py`; `tests/test_release_package.py`
+  rebuilds the dashboard-order package that ran on the VM with the same script (payload, overlay and Dockerfile byte
+  for byte; the controller differs only by progress lines and the `rehearse` command).
+- The overlay on a stand-in of the live runtime files: accepted (all 10 files then equal the payload; receipt names the
+  release and both versions); run again: refused.
+- The controller, its snapshot and feature scripts compile. The progress loop of the runbook was run with stand-in
+  `systemctl` and `journalctl`: every line once, in order, and it ends with the step.
+- Frontend tests (41 files, one new: `tests/test_dashboard_followups_frontend.mjs`) and the Arabic catalogue tests pass;
+  libsass compiles the changed stylesheets; the touch grip size was previewed on the live demo in a phone view.
+- Not run here: the new native test `test_administrators_may_view_any_role_centre_and_nobody_else_may` (needs the Odoo
+  test database). Step 1 rehearses the upgrade and every check on an isolated copy before anything live changes.
