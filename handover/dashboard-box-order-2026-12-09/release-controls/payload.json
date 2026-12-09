@@ -1,0 +1,92 @@
+{
+ "build_metadata_not_shipped": [],
+ "files": {
+  "addons/jakh_core/__manifest__.py": {
+   "bytes": 2150,
+   "parent_sha256": "9631e8c36c8b2948fd511f22611c71f3b011d0757a4f8a8ad6b2df0fa6efc38b",
+   "sha256": "a0b786fe91fef92d3f2f73c21a3af09260858e2bd481286f6f904775f3efba34"
+  },
+  "addons/jakh_core/i18n/ar.po": {
+   "bytes": 326563,
+   "parent_sha256": "4147b211af41115e9a6dd58bfea076dd58475dc1f13fdb78546a634218e06d8a",
+   "sha256": "6c8c1fa9d93b4c33e25ab4a555b893739ca8400dc9d00cacc62c65adaf97a1f5"
+  },
+  "addons/jakh_core/models/dashboard.py": {
+   "bytes": 19330,
+   "parent_sha256": "ccafc492b62552b8617d97828211ab1ca41c2cd353bb3b5f8339f3f68e713860",
+   "sha256": "d94c6af9a5ce1f500d7404c1636216ea87496a74a75f647cf3f305a6f9f69c3f"
+  },
+  "addons/jakh_core/static/src/dashboard.js": {
+   "bytes": 20928,
+   "parent_sha256": "f9f87ca23735c65c2aa22fa0e45f84205369844f524720abbb3c1dfe1d47810d",
+   "sha256": "ecc95688ea06b3b97e999f31188ef505bec086dbbf016dafdaf0d684089edde6"
+  },
+  "addons/jakh_core/static/src/dashboard.xml": {
+   "bytes": 24652,
+   "parent_sha256": "5b28a6c2fae2ad2838c587ea40ad8ca0fad7358db167dd1ddcc2dbc006abd8ed",
+   "sha256": "93c05c181f720c3fc573b5c2f87f760056466aa3d23b6946ec34360981e7c0bd"
+  },
+  "addons/jakh_core/static/src/home.js": {
+   "bytes": 12049,
+   "parent_sha256": "9a2ac1c9ce877e17018e32f5db771508eced974e304bc2c03e782cd4380501cf",
+   "sha256": "eab72f334ae171932aa9eb275fb5aa21465f9f288edbc27d47276b32b3a282d8"
+  },
+  "addons/jakh_core/static/src/home.xml": {
+   "bytes": 12291,
+   "parent_sha256": "4cc52ce333c429dc97c1453c5f1a8fb82f5cd8dc3078f67eefd3dcf8f08ae46e",
+   "sha256": "90abe4244c17c3b9fa0d785606755437fd8c60e609af8fbe2aebf5b8b0729ef2"
+  },
+  "addons/jakh_core/static/src/reorder.js": {
+   "bytes": 10802,
+   "parent_sha256": null,
+   "sha256": "4b76b30e5b6f96a91038bf1cf33c36872b07948c0fdcffdd07eeb0817e98d13e"
+  },
+  "addons/jakh_core/static/src/reorder.scss": {
+   "bytes": 2017,
+   "parent_sha256": null,
+   "sha256": "587e8f9890dcbf5edd7ed29789ae8bf4d548cf1087fd243be0efcc8a3a9c6207"
+  },
+  "addons/jakh_operations/__manifest__.py": {
+   "bytes": 3602,
+   "parent_sha256": "11fa45ac9794348ccb583c514c52a2f518aab29927420feb6a7fc9e66f43999e",
+   "sha256": "8ffc179ccfc35de851861896b6487596fa1fa50018a09abcc75d7710b7c2a908"
+  },
+  "addons/jakh_operations/i18n/ar.po": {
+   "bytes": 1405908,
+   "parent_sha256": "b4fb8643c018fdedeed181be52de5bf54f7a6761a3e11743a3c7f18ec22da267",
+   "sha256": "8ffcaa97c6ffdbec12ac7ee50a7a0bb3b9891f8178d7331b6bacf23cd41d5fa2"
+  },
+  "addons/jakh_operations/static/src/project_workspace.js": {
+   "bytes": 16661,
+   "parent_sha256": "698cab36e6948608fb01cd9a4f62ef05d7ad70a5405ea645bffdc8fdcdf903ef",
+   "sha256": "61e342c1b4636a5d9b87843a07d476bf518f9dcf8cb039ff970bdc5838f532da"
+  },
+  "addons/jakh_operations/static/src/project_workspace.scss": {
+   "bytes": 15629,
+   "parent_sha256": "36dfe630aeb8eea10e6783fe196bc9face0ef5a4a35147c89c15727240f2f19d",
+   "sha256": "218d00d692abe990e3eac60d1ff40f300338db02540e75011d05745fa2e8bef8"
+  },
+  "addons/jakh_operations/static/src/project_workspace.xml": {
+   "bytes": 18503,
+   "parent_sha256": "2e028ffc5c993ad5ffb8336d5d4716d2c4ea2773edbf76490dd57f8e7dc77c3e",
+   "sha256": "0f74fcec1ebd9bcf11af2259d999e3423c7f5eac4b5376bef0502f3c8c58dcfc"
+  }
+ },
+ "module_versions": {
+  "jakh_core": [
+   "20.0.2.35.2",
+   "20.0.2.36.0"
+  ],
+  "jakh_operations": [
+   "20.0.6.29.4",
+   "20.0.6.29.5"
+  ]
+ },
+ "parent_commit": "a6520dd6499b7a6c60d95b26c0a053f4701272f5",
+ "parent_release": "jakh-demo-20261208-workspace-order",
+ "release": "jakh-demo-20261209-dashboard-order",
+ "source_commit": "009501005707af16d7519a8c1c184d486c7d3a28",
+ "test_files_not_shipped": [
+  "addons/jakh_operations/tests/test_role_centre.py"
+ ]
+}

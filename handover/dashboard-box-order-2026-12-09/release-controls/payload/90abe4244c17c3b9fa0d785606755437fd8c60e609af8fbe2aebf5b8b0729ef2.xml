@@ -1,0 +1,144 @@
+<templates xml:space="preserve">
+  <t t-name="jakh_core.Home">
+    <main class="jakh-home o_action" tabindex="-1">
+      <header class="jakh-home-welcome"><p class="jakh-home-eyebrow">Your JAKH workspace</p><h1>Your work starts here.</h1><p>Choose an area to get started, or find a document below.</p></header>
+      <div class="jakh-home-search" role="search">
+        <i class="oi" data-icon="search" aria-hidden="true"/>
+        <input t-ref="this.input" type="search" class="form-control" placeholder="Search apps, menus and documents"
+          aria-label="Search apps, menus and documents" t-att-value="this.state.query"
+          t-on-input="this.onInput" t-on-keydown="this.onKeydown"/>
+        <small class="jakh-home-hint">Type a menu name or a document number. Press Ctrl+K then / to search from anywhere; po:, inv: or prj: narrow the type.</small>
+        <a href="#" class="jakh-home-guides" t-on-click.prevent="() => this.openGuides()">Documentation and knowledge for every feature.</a>
+      </div>
+      <t t-if="this.state.query">
+        <section class="jakh-home-results" aria-live="polite">
+          <h2 t-if="this.menuResults.length">Menus</h2>
+          <ul t-if="this.menuResults.length" class="jakh-home-list">
+            <li t-foreach="this.menuResults" t-as="item" t-key="item.menu.id">
+              <button type="button" t-on-click="() => this.openMenu(item)"><i class="oi" t-att-data-icon="this.iconFor(item.menu)" aria-hidden="true"/><span t-out="item.path"/></button>
+            </li>
+          </ul>
+          <h2 t-if="this.state.records.length">Documents</h2>
+          <ul t-if="this.state.records.length" class="jakh-home-list">
+            <li t-foreach="this.state.records" t-as="record" t-key="record.model + '-' + record.id">
+              <button type="button" t-on-click="() => this.openRecord(record)"><i class="oi" t-att-data-icon="record.icon" aria-hidden="true"/><span t-out="record.name"/><small t-out="record.type"/></button>
+            </li>
+          </ul>
+          <p t-if="this.state.searching" role="status">Searching documents…</p>
+          <p t-elif="!this.menuResults.length and !this.state.records.length" class="text-muted">Nothing found. Try a shorter word or a document number.</p>
+        </section>
+      </t>
+      <t t-else="">
+      <div class="jakh-reorder-bar"><div class="visually-hidden" role="status" aria-live="polite" t-out="this.ordering.state.announcement"/><button t-if="this.ordering.custom" type="button" class="btn btn-light btn-sm" title="Put the boxes back in their standard order." t-on-click="() => this.ordering.reset()">Reset layout</button></div>
+      <nav t-att-class="'jakh-home-grid jakh-reorder-group' + (this.ordering.state.dragging ? ' jakh-reorder-active' : '')" aria-label="Apps">
+        <div t-foreach="this.apps" t-as="entry" t-key="entry.app.id" t-att-data-reorder-key="entry.key"
+             t-att-class="'jakh-home-tile jakh-reorder-item' + (this.ordering.state.dragging === entry.key ? ' jakh-reorder-dragging' : '')">
+          <button type="button" class="jakh-reorder-handle" t-att-aria-label="this.ordering.handleLabel(entry.app.name)" t-att-title="this.ordering.hint"
+                  t-on-pointerdown="(ev) => this.ordering.reorder.startDrag(ev, entry.key)" t-on-keydown="(ev) => this.ordering.reorder.onHandleKey(ev, entry.key)"><span aria-hidden="true"/></button>
+          <button type="button" class="jakh-home-app" t-att-data-menu-xmlid="entry.app.xmlid" t-on-click="() => this.openApp(entry)">
+            <span class="jakh-home-icon"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/></span>
+            <span class="jakh-home-label"><t t-out="entry.app.name"/><small t-if="entry.lastScreen" class="jakh-home-continue">Continue: <t t-out="entry.lastScreen.name"/></small></span>
+            <i class="oi jakh-home-card-arrow" data-icon="arrow_forward" aria-hidden="true"/>
+          </button>
+        </div>
+      </nav>
+      </t>
+    </main>
+  </t>
+
+  <t t-name="jakh_core.Area">
+    <main class="jakh-area o_action" tabindex="-1">
+      <header t-if="this.area" class="jakh-area-heading">
+        <span class="jakh-home-icon"><i class="oi" t-att-data-icon="this.iconFor(this.area)" aria-hidden="true"/></span>
+        <div><h1 t-out="this.area.name"/><p class="jakh-area-intro">Choose what you need to do next.</p></div>
+      </header>
+      <p t-if="!this.area or !this.sections.length" class="text-muted">Nothing in this area is open to you yet. Your administrator decides what each job title sees.</p>
+      <div class="jakh-reorder-bar"><div class="visually-hidden" role="status" aria-live="polite" t-out="this.ordering.state.announcement"/><button t-if="this.ordering.custom" type="button" class="btn btn-light btn-sm" title="Put the boxes back in their standard order." t-on-click="() => this.ordering.reset()">Reset layout</button></div>
+      <div t-att-class="'jakh-area-grid jakh-reorder-group' + (this.ordering.state.dragging ? ' jakh-reorder-active' : '')">
+        <section t-foreach="this.sections" t-as="entry" t-key="entry.section.id" t-att-data-reorder-key="entry.key"
+                 t-att-class="'jakh-area-card jakh-reorder-item' + (this.ordering.state.dragging === entry.key ? ' jakh-reorder-dragging' : '')">
+          <button type="button" class="jakh-reorder-handle" t-att-aria-label="this.ordering.handleLabel(entry.section.name)" t-att-title="this.ordering.hint"
+                  t-on-pointerdown="(ev) => this.ordering.reorder.startDrag(ev, entry.key)" t-on-keydown="(ev) => this.ordering.reorder.onHandleKey(ev, entry.key)"><span aria-hidden="true"/></button>
+          <button t-if="!entry.links.length" type="button" class="jakh-area-title" t-on-click="() => this.open(entry.section)">
+            <i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/><span t-out="entry.section.name"/><i class="oi jakh-area-go" data-icon="arrow_forward" aria-hidden="true"/>
+          </button>
+          <t t-else="">
+            <button t-if="entry.section.actionID" type="button" class="jakh-area-title" t-on-click="() => this.open(entry.section)">
+              <i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/><span t-out="entry.section.name"/><i class="oi jakh-area-go" data-icon="arrow_forward" aria-hidden="true"/>
+            </button>
+            <h2 t-else="" class="jakh-area-title"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/><span t-out="entry.section.name"/></h2>
+            <ul>
+              <li t-foreach="entry.links" t-as="link" t-key="link.id"><button type="button" t-on-click="() => this.open(link)"><t t-out="link.name"/><small t-if="entry.hints.get(link.id)" class="text-muted"> · <t t-out="entry.hints.get(link.id)"/></small></button></li>
+            </ul>
+          </t>
+        </section>
+      </div>
+    </main>
+  </t>
+
+  <t t-name="jakh_core.ReportHub">
+    <main class="jakh-area jakh-hub o_action" tabindex="-1">
+      <header class="jakh-area-heading">
+        <span class="jakh-home-icon"><i class="oi" data-icon="bar_chart" aria-hidden="true"/></span>
+        <div>
+          <h1 t-if="this.area" t-out="this.area.name"/>
+          <p class="jakh-hub-intro">Find the answer you need. Explore by topic or search below.</p>
+        </div>
+      </header>
+      <div class="jakh-home-search jakh-hub-search" role="search">
+        <i class="oi" data-icon="search" aria-hidden="true"/>
+        <input type="search" class="form-control" placeholder="Search reports by name, purpose or who uses them"
+          aria-label="Search reports" t-att-value="this.state.query" t-on-input="this.onInput"/>
+      </div>
+      <nav class="jakh-hub-topics" aria-label="Report topics">
+        <button type="button" t-att-class="this.state.section === 'all' ? 'is-active' : ''" t-att-aria-pressed="this.state.section === 'all'" t-on-click="() => this.chooseSection('all')">All reports <small t-out="this.count"/></button>
+        <button t-foreach="this.state.sections" t-as="topic" t-key="topic.key" type="button" t-att-class="this.state.section === topic.key ? 'is-active' : ''" t-att-aria-pressed="this.state.section === topic.key" t-on-click="() => this.chooseSection(topic.key)"><t t-out="topic.label"/><small t-out="topic.entries.length"/></button>
+      </nav>
+      <p t-if="this.state.loading" class="text-muted jakh-hub-note" role="status">Loading your reports…</p>
+      <p t-elif="this.state.error" class="text-danger jakh-hub-note" role="alert" t-out="this.state.error"/>
+      <p t-elif="!this.count and !this.others.length" class="text-muted jakh-hub-note">No report is open to you yet. Your administrator decides what each job title sees.</p>
+      <p t-elif="!this.shown.length and !this.others.length" class="text-muted jakh-hub-note">No report matches. Try a shorter word.</p>
+      <div class="jakh-reorder-bar"><div class="visually-hidden" role="status" aria-live="polite" t-out="this.ordering.state.announcement"/><button t-if="this.ordering.custom" type="button" class="btn btn-light btn-sm" title="Put the boxes back in their standard order." t-on-click="() => this.ordering.reset()">Reset layout</button></div>
+      <div t-att-class="'jakh-hub-sections jakh-reorder-group' + (this.ordering.state.dragging ? ' jakh-reorder-active' : '')">
+        <section t-foreach="this.shown" t-as="section" t-key="section.key" t-att-data-reorder-key="section.key"
+                 t-att-class="'jakh-hub-section jakh-reorder-item' + (this.ordering.state.dragging === section.key ? ' jakh-reorder-dragging' : '')">
+          <t t-if="this.shown.length > 1"><button type="button" class="jakh-reorder-handle" t-att-aria-label="this.ordering.handleLabel(section.label)" t-att-title="this.ordering.hint"
+                  t-on-pointerdown="(ev) => this.ordering.reorder.startDrag(ev, section.key)" t-on-keydown="(ev) => this.ordering.reorder.onHandleKey(ev, section.key)"><span aria-hidden="true"/></button></t>
+          <h2><span t-out="section.label"/><small t-out="section.entries.length"/></h2>
+          <ul class="jakh-hub-list">
+            <li t-foreach="section.entries" t-as="entry" t-key="entry.code" class="jakh-hub-entry" t-att-data-code="entry.code">
+              <div class="jakh-hub-text">
+                <h3><span class="jakh-hub-code" t-out="entry.code"/><span t-out="entry.name"/></h3>
+                <p t-if="entry.purpose" class="jakh-hub-purpose" t-out="entry.purpose"/>
+                <p class="jakh-hub-meta">
+                  <span t-if="entry.audience"><strong>Who uses it:</strong> <t t-out="entry.audience"/></span>
+                  <span><strong>Where it lives:</strong> <t t-out="entry.where"/></span>
+                </p>
+                <ul class="jakh-hub-chips" aria-label="Shown as">
+                  <li t-foreach="entry.display" t-as="code" t-key="code" t-out="this.label(code)"/>
+                  <li t-foreach="entry.exports" t-as="code" t-key="code" class="jakh-hub-file" t-out="this.label(code)"/>
+                </ul>
+              </div>
+              <button type="button" class="btn btn-primary jakh-hub-open" t-on-click="() => this.openEntry(entry)">Open<span class="visually-hidden"> <t t-out="entry.name"/></span></button>
+            </li>
+          </ul>
+        </section>
+        <section t-if="!this.state.loading and this.others.length" class="jakh-hub-section jakh-hub-others">
+          <h2><span>More in Reports</span><small t-out="this.others.length"/></h2>
+          <ul class="jakh-hub-list">
+            <li t-foreach="this.others" t-as="menu" t-key="menu.id" class="jakh-hub-entry">
+              <div class="jakh-hub-text"><h3 t-out="menu.name"/></div>
+              <button type="button" class="btn btn-secondary jakh-hub-open" t-on-click="() => this.open(menu)">Open<span class="visually-hidden"> <t t-out="menu.name"/></span></button>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+  </t>
+
+  <t t-name="jakh_core.SearchButton">
+    <button type="button" class="jakh-search-button" t-on-click="() => this.open()" title="Search menus and documents" aria-label="Search menus and documents">
+      <i class="oi" data-icon="search" aria-hidden="true"/><span class="jakh-search-label">Search</span><kbd t-out="this.shortcut"/>
+    </button>
+  </t>
+</templates>
