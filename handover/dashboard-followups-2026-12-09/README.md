@@ -2,14 +2,14 @@
 
 Owner, after the dashboard box-order release went live: "any suggestions to improve JAKH ERP?", then "let's just do all
 of them". **Status: release prepared, not run.** Release `jakh-demo-20261209-dashboard-followups` (app
-`jakh-demo-r47-dashboard-followups-live`) on top of the live `jakh-demo-20261209-dashboard-order`; source `8d9db56c`,
-release files `b3f14599`. The owner's commands: [RUNBOOK.md](RUNBOOK.md) (two steps).
+`jakh-demo-r47-dashboard-followups-live`) on top of the live `jakh-demo-20261209-dashboard-order`; source `32be5ddc`,
+release files `a99567f9` (first build `b3f14599` from `8d9db56c`, replaced after the native tests failed one rule). The owner's commands: [RUNBOOK.md](RUNBOOK.md) (two steps).
 
 ## What changes
 
 | Change | Where |
 | --- | --- |
-| A system administrator can pick any role centre to view ("Role centre for", next to Refresh); without a designation the leadership one opens. Kept in the browser; ignored for everyone else (the server checks `base.group_system`). | `jakh_core` dashboard (`get_data`, `get_role_centre`: `role_family`) |
+| A system administrator can pick any role centre to view ("Role centre for", next to Refresh); without a pick they keep their own designation's centre, or the shared overview ("Shared overview" in the picker). Kept in the browser; ignored for everyone else (the server checks `base.group_system`). | `jakh_core` dashboard (`get_data`, `get_role_centre`: `role_family`) |
 | The side menu lists the apps, and an area's pages, in the person's saved home and area order, and follows a newly saved order at once. | `jakh_branding` side menu, `jakh_core/static/src/reorder.js` |
 | Drag grips always shown on touch laptops too, and 52 × 24 px on touch screens (was 44 × 18). | `jakh_core/static/src/reorder.scss` |
 
@@ -38,3 +38,6 @@ GitHub refused every job of the run for `c9123435` on 9 December (account billin
 limit), so the native tests did not run there. [NATIVE-TESTS-CLOUD-SHELL.md](NATIVE-TESTS-CLOUD-SHELL.md) runs the same
 `native-regression` steps in Cloud Shell's temporary disk. Step 1 waits for `JAKH_NATIVE_PASSED` there, or green
 GitHub checks.
+Second Cloud Shell run (10 December, `c9123435`): 1215 tests, 4 failed: three construction PDF tests (no Chrome) and
+`TestRoleCentre.test_users_without_a_finance_designation_get_the_shared_overview_only`, because the first build opened
+the leadership centre for an administrator without a designation. Fixed in `32be5ddc`; package rebuilt as `a99567f9`.

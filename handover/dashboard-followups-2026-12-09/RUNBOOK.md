@@ -1,11 +1,11 @@
 # Owner runbook — Role centre picker for administrators, side menu in the saved order, larger touch grips
 
 Made by `scripts/make_release_package.py` from `handover/dashboard-followups-2026-12-09/release.json`. Release `jakh-demo-20261209-dashboard-followups` (app `jakh-demo-r47-dashboard-followups-live`) on
-top of the live `jakh-demo-20261209-dashboard-order` (app `jakh-demo-r47-dashboard-order-live`, kept for rollback). Release files: commit `b3f1459994f0e284bf08b50793c32a916047cf9c`.
+top of the live `jakh-demo-20261209-dashboard-order` (app `jakh-demo-r47-dashboard-order-live`, kept for rollback). Release files: commit `a99567f99a0b7468564303d322249e7d68cdfa1b`.
 Upgrades `jakh_branding` 20.0.1.22.2 → 20.0.1.22.3, `jakh_core` 20.0.2.36.0 → 20.0.2.36.1. 10 files (0 added); not shipped: `addons/jakh_operations/tests/test_role_centre.py`.
 
 **Before Step 1:** the GitHub checks for the release-files commit must be green, the native Odoo tests
-(`native-regression`) included: <https://github.com/jame17291-sys/JAKHERP/commit/b3f1459994f0e284bf08b50793c32a916047cf9c/checks>. Claude checks this
+(`native-regression`) included: <https://github.com/jame17291-sys/JAKHERP/commit/a99567f99a0b7468564303d322249e7d68cdfa1b/checks>. Claude checks this
 and says so; do not run Step 1 on a red or unfinished run.
 
 Run in Cloud Shell, outside 20:30–22:45 UTC (nightly reset) and not on Sunday 05:30–06:30 UTC (weekly clean-up).
@@ -23,7 +23,7 @@ eval "$(ssh-agent -s)" && ssh-add ~/.ssh/google_compute_engine
 ```bash
 [ "$(hostname)" != instance-20261015-185136 ] && (
   set -euo pipefail
-  REF=b3f1459994f0e284bf08b50793c32a916047cf9c
+  REF=a99567f99a0b7468564303d322249e7d68cdfa1b
   SRC="$HOME/jakh-publish-dcwaWA/source"
   git -C "$SRC" fetch origin main
   git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
@@ -39,8 +39,8 @@ eval "$(ssh-agent -s)" && ssh-add ~/.ssh/google_compute_engine
       "78ec55ada2a4a3dabb45e24c4937b5a56b1b9f7c24099b8264f2c8de534d694a  .dockerignore" \
       "fa38fa7402b93fe8c4a86ea5f3b219de1618c8bb0543cefd80e0dd3d7d4f69d8  Dockerfile" \
       "7ba8001aa24ada72ff963d826aabb1b5c5f265071f88025075129d9b4d098766  erp-overlay.py" \
-      "aa46e6c1f8abc048afffdad44adde2292b69d9d7068e4d6a3e63c4e41d93a739  erp-rollout.py" \
-      "3ab8e9e9067b46514459df2b030968b17e7cdb0b7e350bd482186bf2798c7934  payload.json" \
+      "fc49ce6888feb4719b8ee664db5e1bd481b64d9cff30be73c7aa617538696ee1  erp-rollout.py" \
+      "c44d038517a0920c066a089c2c88d206aa615e1abbf136cacc3280413c1e4d35  payload.json" \
       | sudo sh -c "cd $D && sha256sum -c"
     S=/var/lib/jakh-dashboard-followups-20261209
     sudo install -d -m 700 $S
