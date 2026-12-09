@@ -28588,12 +28588,6 @@ msgstr "نقل التقرير: %s"
 #. module: jakh_operations
 #. odoo-javascript
 #: code:addons/jakh_operations/static/src/project_workspace.js:0
-msgid "Drag to move this report. The arrow keys move it too."
-msgstr "اسحب لنقل هذا التقرير، أو انقله بمفاتيح الأسهم."
-
-#. module: jakh_operations
-#. odoo-javascript
-#: code:addons/jakh_operations/static/src/project_workspace.js:0
 msgid "%s is now report %s of %s."
 msgstr "أصبح «%s» التقرير %s من %s."
 

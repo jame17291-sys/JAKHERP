@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { withReorder } from "./reorder_context.mjs";
 const source = fs.readFileSync(new URL('../addons/jakh_core/static/src/dashboard.js', import.meta.url), 'utf8');
 let opened;
 let mountedCallback;
@@ -19,6 +20,7 @@ const context = vm.createContext({
     rpc: async () => ({ name: 'Invoices', help: '<p>Sample guidance</p>', domain: [], useSampleModel: true,
         context: { search_default_draft: 1, default_move_type: 'out_invoice' } }),
 });
+withReorder(context);
 vm.runInContext(source.replace(/^import .*;\n/gm, '').replace('export class', 'class') + '\nglobalThis.Dashboard = JakhDashboard;', context);
 const dashboard = new context.Dashboard();
 dashboard.action = { doAction: async (action) => { opened = action; } };

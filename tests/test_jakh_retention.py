@@ -112,7 +112,7 @@ class RetentionRule(unittest.TestCase):
         self.assertEqual(out['/var/lib/jakh-checked-fixes-20261202'][0], 'go')
 
     def test_documentation_and_source_copies_name_nothing(self):
-        for where in ('/home/u/.jakh-releases/ops-update-8e1d/source/deploy/cleanup/server_cleanup_20261202.sh',
+        for where in ('/srv/jakh-releases/ops-update-8e1d/source/deploy/cleanup/server_cleanup_20261202.sh',
                       '/opt/jakh-x-20261125/README.md', '/opt/jakh-x-20261125/transport.patch',
                       '/var/lib/jakh-demo-reset/runs/a.log', '/opt/jakh-x/handover/y.py'):
             self.assertTrue(rule.DOCS.search(where), where)

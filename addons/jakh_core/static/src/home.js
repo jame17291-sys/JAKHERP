@@ -10,7 +10,11 @@ import { _t } from "@web/core/l10n/translation";
 import { WebClient } from "@web/webclient/webclient";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 import "@web/webclient/menus/menu_providers";
+import { usePageOrder } from "@jakh_core/reorder";
 import { filterCatalogue, getAreaLinkHints, getAreaLinks, getFirstActionMenu, getModuleEntries, iconForMenu, normalizeSearch, rememberedScreen, searchMenus, withAppIcons } from "@jakh_core/navigation";
+
+/** A menu's key in a saved box order: its XML ID, which stays the same across databases and upgrades. */
+export function menuKey(menu) { return menu.xmlid || String(menu.id); }
 
 export function recordAction(record) {
     return { type: "ir.actions.act_window", res_model: record.model, res_id: record.id, views: [[false, "form"]], target: "current" };
@@ -31,15 +35,21 @@ export class JakhHome extends Component {
         this.orm = useService("orm");
         this.searchRecords = debounce(this.loadRecords.bind(this), 250);
         onMounted(() => this.input()?.focus());
+        // 9 December 2026: each person can drag the app tiles into their own order.
+        this.ordering = usePageOrder({ page: () => "home", keys: () => this.allApps.map((entry) => menuKey(entry.app)),
+            title: (key) => this.allApps.find((entry) => menuKey(entry.app) === key)?.app.name || key,
+            root: ".jakh-home-grid" });
     }
 
-    get apps() {
+    get allApps() {
         // R45: an area opens again on the screen last used in it (said on its tile), else on its own page.
         return getModuleEntries(this.menu).map((app) => ({
-            app, icon: iconForMenu(app), destination: app.actionID ? app : getFirstActionMenu(app),
+            app, key: menuKey(app), icon: iconForMenu(app), destination: app.actionID ? app : getFirstActionMenu(app),
             lastScreen: rememberedScreen(app, browser.localStorage),
         })).filter((entry) => entry.destination);
     }
+
+    get apps() { return this.ordering.sort(this.allApps, (entry) => entry.key); }
 
     get menuResults() {
         return this.state.query ? searchMenus(this.menu, this.state.query, 8) : [];
@@ -95,6 +105,8 @@ export class JakhArea extends Component {
 
     setup() {
         this.menu = useService("menu");
+        this.ordering = usePageOrder({ page: () => this.orderPage, keys: () => this.orderKeys,
+            title: (key) => this.orderTitle(key), root: this.orderRoot, visible: () => this.visibleKeys });
         onMounted(() => {
             const area = this.areaMenu;
             if (area && this.menu.getCurrentApp()?.id !== area.id && this.menu.setCurrentMenu) {
@@ -113,12 +125,23 @@ export class JakhArea extends Component {
         return menu ? this.menu.getMenuAsTree(menu.id) : null;
     }
 
-    get sections() {
+    /** The area's sections in their standard (menu) order. */
+    get areaSections() {
         return (this.area?.childrenTree || []).map((section) => {
             const links = section.childrenTree?.length ? getAreaLinks(section) : [];
-            return { section, icon: iconForMenu(section), links, hints: getAreaLinkHints(section, links) };
+            return { section, key: menuKey(section), icon: iconForMenu(section), links, hints: getAreaLinkHints(section, links) };
         }).filter((entry) => entry.section.actionID || entry.links.length);
     }
+
+    /** The sections in the person's own order (9 December 2026: area cards can be dragged). */
+    get sections() { return this.ordering.sort(this.areaSections, (entry) => entry.key); }
+
+    // Box order: one saved order per area page; the report hub orders its report topics instead.
+    get orderPage() { return `area:${this.props.action?.params?.menu_xmlid || ""}`; }
+    get orderKeys() { return this.areaSections.map((entry) => entry.key); }
+    get visibleKeys() { return this.ordering.order(); }
+    get orderRoot() { return ".jakh-area-grid"; }
+    orderTitle(key) { return this.areaSections.find((entry) => entry.key === key)?.section.name || key; }
 
     open(menu) { return this.menu.selectMenu(menu); }
     iconFor(menu) { return iconForMenu(menu); }
@@ -156,9 +179,15 @@ export class JakhReportHub extends JakhArea {
     }
 
     get shown() {
-        return filterCatalogue(this.state.sections, this.state.query)
-            .filter(section => this.state.section === "all" || section.key === this.state.section);
+        return this.ordering.sort(filterCatalogue(this.state.sections, this.state.query)
+            .filter(section => this.state.section === "all" || section.key === this.state.section), (section) => section.key);
     }
+
+    get orderPage() { return "report_hub"; }
+    get orderKeys() { return this.state.sections.map((section) => section.key); }
+    get visibleKeys() { return this.shown.map((section) => section.key); }
+    get orderRoot() { return ".jakh-hub-sections"; }
+    orderTitle(key) { return this.state.sections.find((section) => section.key === key)?.label || key; }
 
     get count() {
         return this.state.sections.reduce((total, section) => total + section.entries.length, 0);

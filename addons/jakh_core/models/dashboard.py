@@ -1,4 +1,5 @@
 from collections import defaultdict
+import re
 
 from dateutil.relativedelta import relativedelta
 
@@ -26,6 +27,12 @@ PERIODS = ('month', 'quarter', 'year', 'twelve_months')
 # R44: the project manager's and director's dashboards add attention, health, outlook, bids and pipeline.
 SECTIONS = ('kpis', 'gauges', 'chart', 'reminders', 'reports', 'attention', 'health', 'outlook', 'bids', 'pipeline')
 LAYOUT_LIMIT = 80
+# Pages whose boxes each user can drag into their own order (9 December 2026): the home apps, an area overview (by its
+# menu's XML ID) and the report hub. The keys are menu XML IDs or ids and report-topic codes, checked by shape only:
+# an order is a preference over what the person already sees, so an unknown key changes nothing.
+PAGE_ORDER = re.compile(r'^(home|report_hub|area:[A-Za-z0-9_]+\.[A-Za-z0-9_]+)$')
+PAGE_KEY = re.compile(r'^[A-Za-z0-9_.:-]{1,80}$')
+PAGE_KEYS_LIMIT, PAGE_ORDERS_LIMIT = 200, 40
 
 
 class Users(models.Model):
@@ -33,6 +40,36 @@ class Users(models.Model):
 
     # Personal role-centre layout per family: {"<family>": {"order": [...], "hidden": [...]}}.
     jakh_role_centre_layout = fields.Json(string='Role centre layout', copy=False)
+    # Personal box order per page: {"home": [...], "area:<module>.<menu>": [...], "report_hub": [...]}.
+    jakh_page_orders = fields.Json(string='Dashboard box order', copy=False)
+
+    @api.model
+    def set_jakh_page_order(self, page, order):
+        """Save the caller's own box order for one page; an empty list restores the standard order."""
+        if (not isinstance(page, str) or not PAGE_ORDER.match(page) or not isinstance(order, list)
+                or len(order) > PAGE_KEYS_LIMIT or len(set(map(str, order))) != len(order)
+                or any(not isinstance(key, str) or not PAGE_KEY.match(key) for key in order)):
+            raise ValidationError(self.env._('Unknown dashboard layout.'))
+        user = self.env.user
+        orders = {key: value for key, value in (user.jakh_page_orders or {}).items() if key != page}
+        if order:
+            if len(orders) >= PAGE_ORDERS_LIMIT:
+                raise ValidationError(self.env._('Too many personal dashboard layouts; reset one first.'))
+            orders[page] = order
+        # Only the caller's own preference field is written.
+        user.sudo().write({'jakh_page_orders': orders or False})
+        return True
+
+
+class Http(models.AbstractModel):
+    _inherit = 'ir.http'
+
+    def session_info(self):
+        """The person's own dashboard box orders, so the home screen and areas draw in that order at once."""
+        result = super().session_info()
+        if self.env.user._is_internal():
+            result['jakh_page_orders'] = self.env.user.jakh_page_orders or {}
+        return result
 
 
 class Dashboard(models.AbstractModel):

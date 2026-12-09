@@ -1,5 +1,5 @@
 /** @odoo-module **/
-import { Component, onPatched, onWillStart, onWillUnmount, proxy, useProps } from "@odoo/owl";
+import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
@@ -7,6 +7,7 @@ import { localization } from "@web/core/l10n/localization";
 import { _t } from "@web/core/l10n/translation";
 import { JakhProblemNumber } from "@jakh_core/problem_number";
 import { JAKH_COLORS, JakhChart } from "@jakh_core/chart";
+import { moveKey, orderKeys, reorderHint, sameOrder, useReorder } from "@jakh_core/reorder";
 
 const COST_TYPE_COLORS = { labour: JAKH_COLORS.teal, material: JAKH_COLORS.orange, subcontract: "#2f8f83", equipment: "#334155",
     preliminaries: "#9cb7b1", overhead: "#b98a4a", other: "#94a3b8", unallocated: "#cbd5e1" };
@@ -27,32 +28,13 @@ export const WORKSPACE_REPORTS = [
 const PAGE_REPORTS = new Set(["todo", "status", "costs", "lines", "billing", "links", "wip"]);
 const DEFAULT_ORDER = WORKSPACE_REPORTS.map((report) => report.key);
 
-/** A saved order with unknown or repeated keys dropped and reports added later appended in their standard place. */
-export function reportOrder(saved) {
-    const known = new Set(DEFAULT_ORDER);
-    const order = [];
-    for (const key of Array.isArray(saved) ? saved : []) {
-        if (known.has(key) && !order.includes(key)) order.push(key);
-    }
-    // A report missing from the saved order goes straight after its standard neighbour, keeping the user's order.
-    DEFAULT_ORDER.forEach((key, index) => {
-        if (!order.includes(key)) order.splice(index ? order.indexOf(DEFAULT_ORDER[index - 1]) + 1 : 0, 0, key);
-    });
-    return order;
-}
+/** A saved order with unknown or repeated keys dropped and reports added later in their standard place. */
+export function reportOrder(saved) { return orderKeys(saved, DEFAULT_ORDER); }
 
 /** The order with one report moved to a new index (clamped to the list). */
-export function moveReport(order, key, index) {
-    const from = order.indexOf(key);
-    if (from < 0) return order;
-    const next = order.filter((item) => item !== key);
-    next.splice(Math.max(0, Math.min(index, next.length)), 0, key);
-    return next;
-}
+export const moveReport = moveKey;
 
-export function sameOrder(left, right) {
-    return left.length === right.length && left.every((key, index) => key === right[index]);
-}
+export { sameOrder };
 
 /** Compact money for headlines (AED 1.13M), exact below a million. */
 export function compactMoney(value, currency) {
@@ -103,8 +85,18 @@ export class ProjectWorkspace extends Component {
         this.notification = useService("notification");
         this.projectId = this.props.action.params?.project_id ?? this.props.action.context?.active_id;
         onWillStart(() => this.load());
-        onPatched(() => this.restoreFocus());
-        onWillUnmount(() => this.stopDrag());
+        // The drag and keyboard mechanics are shared with every dashboard (jakh_core/reorder.js).
+        this.reorder = useReorder({
+            root: ".jakh-project-workspace",
+            order: () => this.state.order,
+            visible: () => this.reports.map((report) => report.key),
+            preview: (order) => { this.state.order = order; },
+            commit: (order) => this.saveOrder(order),
+            title: (key) => this.reportTitles[key],
+            moved: (title, position, total) => _t("%s is now report %s of %s.", title, position, total),
+            announce: (text) => { this.state.announcement = text; },
+            dragging: (key) => { this.state.dragging = key; },
+        });
     }
     async load() {
         const request = ++this.request;
@@ -115,7 +107,7 @@ export class ProjectWorkspace extends Component {
             const data = await this.orm.call("project.project", "get_jakh_project_workspace", [[this.projectId]]);
             if (request === this.request) {
                 this.state.data = data;
-                if (!this.drag) this.state.order = reportOrder(data.report_order);
+                if (!this.reorder?.drag) this.state.order = reportOrder(data.report_order);
             }
         } catch {
             if (request === this.request) this.state.error = _t("This project overview could not be loaded. Check your company and access, then try again.");
@@ -203,100 +195,11 @@ export class ProjectWorkspace extends Component {
 
     handleLabel(report) { return _t("Move report: %s", report.title); }
 
-    get handleHint() { return _t("Drag to move this report. The arrow keys move it too."); }
+    get handleHint() { return reorderHint(); }
 
-    announceMove(key) {
-        const visible = this.reports;
-        const position = visible.findIndex((report) => report.key === key) + 1;
-        this.state.announcement = _t("%s is now report %s of %s.", this.reportTitles[key], position, visible.length);
-    }
+    onHandleKey(ev, key) { return this.reorder.onHandleKey(ev, key); }
 
-    /** Arrow keys on the handle move the report one place; Home and End move it to the start or end. */
-    onHandleKey(ev, key) {
-        const visible = this.reports.map((report) => report.key);
-        const at = visible.indexOf(key);
-        // In Arabic the page runs right to left, so the left arrow moves a report later.
-        const rtl = Boolean(ev.currentTarget.closest("[dir='rtl'], .o_rtl"));
-        const step = { ArrowUp: -1, ArrowDown: 1, ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 }[ev.key];
-        const index = ev.key === "Home" ? 0 : ev.key === "End" ? visible.length - 1 : step === undefined ? null : at + step;
-        if (index === null || at < 0) return;
-        ev.preventDefault();
-        if (index < 0 || index >= visible.length || index === at) return;
-        this.saveOrder(moveReport(this.state.order, key, this.state.order.indexOf(visible[index])));
-        this.focusKey = key;
-        this.focusRoot = ev.currentTarget.closest(".jakh-project-workspace");
-        this.announceMove(key);
-    }
-
-    restoreFocus() {
-        if (!this.focusKey || !this.focusRoot) return;
-        const handle = this.focusRoot.querySelector(`.jakh-report[data-report="${this.focusKey}"] .jakh-report-handle`);
-        this.focusKey = null;
-        if (handle && document.activeElement !== handle) handle.focus();
-    }
-
-    /** Pointer drag (mouse, pen and touch): the report follows the pointer over the others and drops on release. */
-    startDrag(ev, key) {
-        if (ev.button !== undefined && ev.button !== 0) return;
-        ev.preventDefault();
-        this.stopDrag();
-        const handle = ev.currentTarget;
-        const root = handle.closest(".jakh-project-workspace");
-        // Listeners sit on the document: the dragged report's element moves while it is dragged.
-        const drag = { key, root, pointerId: ev.pointerId, y: ev.clientY, before: this.state.order, frame: null, over: null };
-        drag.move = (moveEvent) => this.dragOver(moveEvent);
-        drag.end = (endEvent) => { if (endEvent.pointerId === drag.pointerId) this.stopDrag(endEvent.type === "pointercancel"); };
-        drag.escape = (keyEvent) => { if (keyEvent.key === "Escape") { keyEvent.preventDefault(); this.stopDrag(true); } };
-        document.addEventListener("pointermove", drag.move);
-        document.addEventListener("pointerup", drag.end);
-        document.addEventListener("pointercancel", drag.end);
-        document.addEventListener("keydown", drag.escape, true);
-        drag.frame = requestAnimationFrame(() => this.autoScroll());
-        this.drag = drag;
-        this.state.dragging = key;
-    }
-
-    dragOver(ev) {
-        const drag = this.drag;
-        if (!drag || ev.pointerId !== drag.pointerId) return;
-        drag.y = ev.clientY;
-        const target = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".jakh-report");
-        const over = target && drag.root.contains(target) ? target.dataset.report : null;
-        if (!over || over === drag.key) { drag.over = null; return; }
-        // Move once per report entered: the report under the pointer shifts after the move and must not swing back.
-        if (over === drag.over) return;
-        drag.over = over;
-        this.state.order = moveReport(this.state.order, drag.key, this.state.order.indexOf(over));
-    }
-
-    /** Near the top or bottom of the overview the page scrolls, so a report can travel the whole page. */
-    autoScroll() {
-        const drag = this.drag;
-        if (!drag) return;
-        const box = drag.root.getBoundingClientRect();
-        const edge = 70;
-        const step = drag.y < box.top + edge ? -Math.ceil((box.top + edge - drag.y) / 4)
-            : drag.y > box.bottom - edge ? Math.ceil((drag.y - box.bottom + edge) / 4) : 0;
-        if (step) drag.root.scrollTop += Math.max(-24, Math.min(24, step));
-        drag.frame = requestAnimationFrame(() => this.autoScroll());
-    }
-
-    stopDrag(cancel = false) {
-        const drag = this.drag;
-        if (!drag) return;
-        this.drag = null;
-        cancelAnimationFrame(drag.frame);
-        document.removeEventListener("pointermove", drag.move);
-        document.removeEventListener("pointerup", drag.end);
-        document.removeEventListener("pointercancel", drag.end);
-        document.removeEventListener("keydown", drag.escape, true);
-        this.state.dragging = null;
-        if (cancel) { this.state.order = drag.before; return; }
-        if (!sameOrder(this.state.order, drag.before)) {
-            this.saveOrder(this.state.order);
-            this.announceMove(drag.key);
-        }
-    }
+    startDrag(ev, key) { return this.reorder.startDrag(ev, key); }
 
     // ------------------------------------------------------------------ R44 project page
 

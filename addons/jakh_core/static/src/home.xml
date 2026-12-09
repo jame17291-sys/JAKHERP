@@ -28,14 +28,21 @@
           <p t-elif="!this.menuResults.length and !this.state.records.length" class="text-muted">Nothing found. Try a shorter word or a document number.</p>
         </section>
       </t>
-      <nav t-else="" class="jakh-home-grid" aria-label="Apps">
-        <button t-foreach="this.apps" t-as="entry" t-key="entry.app.id" type="button" class="jakh-home-app"
-          t-att-data-menu-xmlid="entry.app.xmlid" t-on-click="() => this.openApp(entry)">
-          <span class="jakh-home-icon"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/></span>
-          <span class="jakh-home-label"><t t-out="entry.app.name"/><small t-if="entry.lastScreen" class="jakh-home-continue">Continue: <t t-out="entry.lastScreen.name"/></small></span>
-          <i class="oi jakh-home-card-arrow" data-icon="arrow_forward" aria-hidden="true"/>
-        </button>
+      <t t-else="">
+      <div class="jakh-reorder-bar"><div class="visually-hidden" role="status" aria-live="polite" t-out="this.ordering.state.announcement"/><button t-if="this.ordering.custom" type="button" class="btn btn-light btn-sm" title="Put the boxes back in their standard order." t-on-click="() => this.ordering.reset()">Reset layout</button></div>
+      <nav t-att-class="'jakh-home-grid jakh-reorder-group' + (this.ordering.state.dragging ? ' jakh-reorder-active' : '')" aria-label="Apps">
+        <div t-foreach="this.apps" t-as="entry" t-key="entry.app.id" t-att-data-reorder-key="entry.key"
+             t-att-class="'jakh-home-tile jakh-reorder-item' + (this.ordering.state.dragging === entry.key ? ' jakh-reorder-dragging' : '')">
+          <button type="button" class="jakh-reorder-handle" t-att-aria-label="this.ordering.handleLabel(entry.app.name)" t-att-title="this.ordering.hint"
+                  t-on-pointerdown="(ev) => this.ordering.reorder.startDrag(ev, entry.key)" t-on-keydown="(ev) => this.ordering.reorder.onHandleKey(ev, entry.key)"><span aria-hidden="true"/></button>
+          <button type="button" class="jakh-home-app" t-att-data-menu-xmlid="entry.app.xmlid" t-on-click="() => this.openApp(entry)">
+            <span class="jakh-home-icon"><i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/></span>
+            <span class="jakh-home-label"><t t-out="entry.app.name"/><small t-if="entry.lastScreen" class="jakh-home-continue">Continue: <t t-out="entry.lastScreen.name"/></small></span>
+            <i class="oi jakh-home-card-arrow" data-icon="arrow_forward" aria-hidden="true"/>
+          </button>
+        </div>
       </nav>
+      </t>
     </main>
   </t>
 
@@ -46,8 +53,12 @@
         <div><h1 t-out="this.area.name"/><p class="jakh-area-intro">Choose what you need to do next.</p></div>
       </header>
       <p t-if="!this.area or !this.sections.length" class="text-muted">Nothing in this area is open to you yet. Your administrator decides what each job title sees.</p>
-      <div class="jakh-area-grid">
-        <section t-foreach="this.sections" t-as="entry" t-key="entry.section.id" class="jakh-area-card">
+      <div class="jakh-reorder-bar"><div class="visually-hidden" role="status" aria-live="polite" t-out="this.ordering.state.announcement"/><button t-if="this.ordering.custom" type="button" class="btn btn-light btn-sm" title="Put the boxes back in their standard order." t-on-click="() => this.ordering.reset()">Reset layout</button></div>
+      <div t-att-class="'jakh-area-grid jakh-reorder-group' + (this.ordering.state.dragging ? ' jakh-reorder-active' : '')">
+        <section t-foreach="this.sections" t-as="entry" t-key="entry.section.id" t-att-data-reorder-key="entry.key"
+                 t-att-class="'jakh-area-card jakh-reorder-item' + (this.ordering.state.dragging === entry.key ? ' jakh-reorder-dragging' : '')">
+          <button type="button" class="jakh-reorder-handle" t-att-aria-label="this.ordering.handleLabel(entry.section.name)" t-att-title="this.ordering.hint"
+                  t-on-pointerdown="(ev) => this.ordering.reorder.startDrag(ev, entry.key)" t-on-keydown="(ev) => this.ordering.reorder.onHandleKey(ev, entry.key)"><span aria-hidden="true"/></button>
           <button t-if="!entry.links.length" type="button" class="jakh-area-title" t-on-click="() => this.open(entry.section)">
             <i class="oi" t-att-data-icon="entry.icon" aria-hidden="true"/><span t-out="entry.section.name"/><i class="oi jakh-area-go" data-icon="arrow_forward" aria-hidden="true"/>
           </button>
@@ -87,8 +98,12 @@
       <p t-elif="this.state.error" class="text-danger jakh-hub-note" role="alert" t-out="this.state.error"/>
       <p t-elif="!this.count and !this.others.length" class="text-muted jakh-hub-note">No report is open to you yet. Your administrator decides what each job title sees.</p>
       <p t-elif="!this.shown.length and !this.others.length" class="text-muted jakh-hub-note">No report matches. Try a shorter word.</p>
-      <div class="jakh-hub-sections">
-        <section t-foreach="this.shown" t-as="section" t-key="section.key" class="jakh-hub-section">
+      <div class="jakh-reorder-bar"><div class="visually-hidden" role="status" aria-live="polite" t-out="this.ordering.state.announcement"/><button t-if="this.ordering.custom" type="button" class="btn btn-light btn-sm" title="Put the boxes back in their standard order." t-on-click="() => this.ordering.reset()">Reset layout</button></div>
+      <div t-att-class="'jakh-hub-sections jakh-reorder-group' + (this.ordering.state.dragging ? ' jakh-reorder-active' : '')">
+        <section t-foreach="this.shown" t-as="section" t-key="section.key" t-att-data-reorder-key="section.key"
+                 t-att-class="'jakh-hub-section jakh-reorder-item' + (this.ordering.state.dragging === section.key ? ' jakh-reorder-dragging' : '')">
+          <t t-if="this.shown.length > 1"><button type="button" class="jakh-reorder-handle" t-att-aria-label="this.ordering.handleLabel(section.label)" t-att-title="this.ordering.hint"
+                  t-on-pointerdown="(ev) => this.ordering.reorder.startDrag(ev, section.key)" t-on-keydown="(ev) => this.ordering.reorder.onHandleKey(ev, section.key)"><span aria-hidden="true"/></button></t>
           <h2><span t-out="section.label"/><small t-out="section.entries.length"/></h2>
           <ul class="jakh-hub-list">
             <li t-foreach="section.entries" t-as="entry" t-key="entry.code" class="jakh-hub-entry" t-att-data-code="entry.code">

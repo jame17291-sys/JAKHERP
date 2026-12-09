@@ -1,0 +1,22 @@
+// Drag-and-drop boxes on every dashboard (reorder.js): one grip, centred on each box's top edge, shown on hover, on
+// keyboard focus, while dragging and always on touch screens.
+.jakh-reorder-item { position: relative; min-width: 0; transition: opacity .15s, transform .15s; }
+.jakh-reorder-handle {
+    position: absolute; z-index: 2; top: -9px; inset-inline-start: 50%; transform: translateX(-50%); display: grid; place-items: center;
+    width: 44px; height: 18px; padding: 0; border: 1px solid var(--jakh-line, #dce8e6); border-radius: 999px; background: white;
+    color: var(--jakh-muted, #5e7375); cursor: grab; touch-action: none; opacity: 0; transition: opacity .15s;
+    > span { width: 18px; height: 6px; background: radial-gradient(circle, currentColor 1.2px, transparent 1.6px) 0 0 / 6px 3px; }
+    &:hover { color: var(--jakh-ink, #183e42); border-color: #9cc4b8; }
+    &:focus-visible { outline: 3px solid #146e65; outline-offset: 2px; }
+}
+[dir="rtl"] .jakh-reorder-handle, .o_rtl .jakh-reorder-handle { transform: translateX(50%); }
+.jakh-reorder-item:hover > .jakh-reorder-handle, .jakh-reorder-handle:focus-visible, .jakh-reorder-dragging > .jakh-reorder-handle { opacity: 1; }
+@media (hover: none) { .jakh-reorder-handle { opacity: 1; } }
+.jakh-reorder-active { cursor: grabbing; user-select: none; .jakh-reorder-handle { cursor: grabbing; } }
+.jakh-reorder-dragging { opacity: .9; transform: scale(1.01); z-index: 3; border-radius: 15px;
+    box-shadow: 0 12px 32px #183e4226; outline: 2px dashed #2d8c7d; outline-offset: 4px; }
+.jakh-reorder-bar { display: flex; justify-content: flex-end; width: 100%; max-width: 1250px; margin-inline: auto;
+    &:has(> .btn) { margin-bottom: 10px; } }
+// Home: the grip sits on the tile; the tile's own button keeps the full size.
+.jakh-home-tile { display: grid; > .jakh-home-app { width: 100%; height: 100%; } }
+@media (prefers-reduced-motion: reduce) { .jakh-reorder-item, .jakh-reorder-handle { transition: none; } .jakh-reorder-dragging { transform: none; } }

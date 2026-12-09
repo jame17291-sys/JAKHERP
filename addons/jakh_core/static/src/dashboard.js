@@ -9,6 +9,7 @@ import { standardActionServiceProps } from "@web/webclient/actions/action_plugin
 import { getFirstActionMenu, getModuleEntries } from "@jakh_core/navigation";
 import { JakhProblemNumber } from "@jakh_core/problem_number";
 import { JAKH_COLORS, JakhChart } from "@jakh_core/chart";
+import { reorderHint, useReorder } from "@jakh_core/reorder";
 
 /** Default order of the role centre sections; the R44 project sections show only where the role centre has them. */
 const BASE_SECTIONS = ["kpis", "gauges", "chart", "reminders", "reports"];
@@ -19,7 +20,7 @@ export class JakhDashboard extends Component {
     static components = { JakhProblemNumber, JakhChart };
     props = useProps(standardActionServiceProps);
     state = proxy({ loading: true, error: "", showModules: false, projectOffsets: {}, period: null, editing: false, draft: null,
-        data: { cards: [], companies: [], portfolio: [] } });
+        dragging: null, announcement: "", data: { cards: [], companies: [], portfolio: [] } });
     periods = [
         { key: "month", label: _t("Month") },
         { key: "quarter", label: _t("Quarter") },
@@ -33,6 +34,20 @@ export class JakhDashboard extends Component {
         this.orm = useService("orm");
         this.action = useService("action");
         this.menu = useService("menu");
+        this.notification = useService("notification");
+        // 9 December 2026: the sections can be dragged (or moved with the arrow keys) outside Personalise too; the
+        // order is saved in the same per-user role-centre layout, keeping the sections the person has hidden.
+        this.reorder = useReorder({
+            root: ".jakh-role-grid",
+            order: () => this.sectionOrder(this.state.data.role_centre),
+            visible: () => this.visibleSections(this.state.data.role_centre),
+            preview: (order) => { const rc = this.state.data.role_centre; rc.layout = { ...(rc.layout || {}), order }; },
+            commit: (order) => this.saveSectionOrder(order),
+            title: (section) => this.sectionLabel(section),
+            announce: (text) => { this.state.announcement = text; },
+            dragging: (section) => { this.state.dragging = section; },
+        });
+        this.reorderHint = reorderHint();
         // Show module navigation immediately while permission-scoped summaries load.
         onMounted(() => { this.refresh(); });
     }
@@ -132,6 +147,25 @@ export class JakhDashboard extends Component {
         const defaults = this.defaultSections(rc);
         const saved = (this.currentLayout(rc).order || []).filter((key) => defaults.includes(key));
         return [...saved, ...defaults.filter((key) => !saved.includes(key))];
+    }
+
+    visibleSections(rc) { return this.sectionOrder(rc).filter((section) => !this.isHidden(rc, section)); }
+
+    handleLabel(section) { return _t("Move: %s", this.sectionLabel(section)); }
+
+    /** Save a dragged order with the hidden sections unchanged; saves run one after another so the last move wins. */
+    saveSectionOrder(order) {
+        const rc = this.state.data.role_centre;
+        const layout = { order: [...order], hidden: [...(rc.layout?.hidden || [])] };
+        rc.layout = layout;
+        this.savingOrder = (this.savingOrder || Promise.resolve()).then(async () => {
+            try {
+                await this.orm.call("jakh.dashboard", "set_role_centre_layout", [rc.family, layout]);
+            } catch {
+                this.notification?.add(_t("Your layout could not be saved. It will reset when you reload the page."), { type: "warning" });
+            }
+        });
+        return this.savingOrder;
     }
 
     isHidden(rc, section) { return (this.currentLayout(rc).hidden || []).includes(section); }

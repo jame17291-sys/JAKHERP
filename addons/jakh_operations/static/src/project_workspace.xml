@@ -19,10 +19,10 @@
         <div t-elif="!d.has_contract_basis" class="jakh-project-notice">Contract value and profit need an active or closed contract basis. Project cost remains available.</div>
         <t t-set="pg" t-value="this.page"/>
         <div class="visually-hidden" role="status" aria-live="polite" t-out="this.state.announcement"/>
-        <div t-att-class="'jakh-report-grid' + (this.state.dragging ? ' jakh-report-grid-dragging' : '')">
-          <div t-foreach="this.reports" t-as="report" t-key="report.key" t-att-data-report="report.key"
-               t-att-class="'jakh-report jakh-report-' + report.width + (this.state.dragging === report.key ? ' jakh-report-dragging' : '')">
-            <button type="button" class="jakh-report-handle" t-att-aria-label="this.handleLabel(report)" t-att-title="this.handleHint"
+        <div t-att-class="'jakh-report-grid jakh-reorder-group' + (this.state.dragging ? ' jakh-reorder-active' : '')">
+          <div t-foreach="this.reports" t-as="report" t-key="report.key" t-att-data-report="report.key" t-att-data-reorder-key="report.key"
+               t-att-class="'jakh-report jakh-reorder-item jakh-report-' + report.width + (this.state.dragging === report.key ? ' jakh-reorder-dragging' : '')">
+            <button type="button" class="jakh-reorder-handle" t-att-aria-label="this.handleLabel(report)" t-att-title="this.handleHint"
                     t-on-pointerdown="(ev) => this.startDrag(ev, report.key)" t-on-keydown="(ev) => this.onHandleKey(ev, report.key)"><span aria-hidden="true"/></button>
             <t t-if="report.key === 'status'">
             <section class="jakh-page-card jakh-page-status" aria-labelledby="jakh-page-status-heading">

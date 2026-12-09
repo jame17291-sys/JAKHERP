@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Construction Foundation',
-    'version': '20.0.2.35.2',
+    'version': '20.0.2.36.0',
     'category': 'Construction',
     'summary': 'Unified contracting ERP, typed WBS and cost codes, shared module navigation',
     'author': 'JAKH',
@@ -10,6 +10,7 @@
     'assets': {'web.assets_backend': [
         'jakh_core/static/src/navigation.js', 'jakh_core/static/src/data_centre.js', 'jakh_core/static/src/data_centre.xml', 'jakh_core/static/src/data_centre.scss',
         'jakh_core/static/src/problem_number.js', 'jakh_core/static/src/problem_number.xml', 'jakh_core/static/src/chart.js', 'jakh_core/static/src/chart.xml',
+        'jakh_core/static/src/reorder.js', 'jakh_core/static/src/reorder.scss',
         'jakh_core/static/src/dashboard.js',
         'jakh_core/static/src/dashboard.xml',
         'jakh_core/static/src/theme.scss', 'jakh_core/static/src/home.js', 'jakh_core/static/src/home.xml', 'jakh_core/static/src/home.scss', 'jakh_core/static/src/guides.js', 'jakh_core/static/src/guides.xml', 'jakh_core/static/src/documentation.scss', 'jakh_core/static/src/approvals.js', 'jakh_core/static/src/approvals.xml', 'jakh_core/static/src/delegations.js', 'jakh_core/static/src/delegations.xml', 'jakh_core/static/src/journey.js', 'jakh_core/static/src/journey.xml',

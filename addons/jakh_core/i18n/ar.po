@@ -8331,3 +8331,64 @@ msgstr "مثال معبأ"
 #: code:addons/jakh_core/models/excel_transfer.py:0
 msgid "Fictional example. Replace the sample data and references before importing. Create any referenced project, tender, client, product or WBS first."
 msgstr "هذا مثال افتراضي. استبدل البيانات والمراجع قبل الاستيراد. أنشئ أولاً أي مشروع أو مناقصة أو عميل أو منتج أو هيكل تجزئة عمل مشار إليه."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/reorder.js:0
+msgid "%s is now in place %s of %s."
+msgstr "أصبح «%s» في الموضع %s من %s."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/reorder.js:0
+msgid "Drag to move. The arrow keys move it too."
+msgstr "اسحب للنقل، أو انقله بمفاتيح الأسهم."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/reorder.js:0
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Your layout could not be saved. It will reset when you reload the page."
+msgstr "تعذّر حفظ الترتيب، وسيعود إلى الترتيب السابق عند إعادة تحميل الصفحة."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/reorder.js:0
+msgid "The boxes are back in their standard order."
+msgstr "عادت المربعات إلى ترتيبها المعتاد."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/reorder.js:0
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Move: %s"
+msgstr "نقل: %s"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Reset layout"
+msgstr "استعادة الترتيب المعتاد"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/home.xml:0
+msgid "Put the boxes back in their standard order."
+msgstr "إعادة المربعات إلى ترتيبها المعتاد."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Unknown dashboard layout."
+msgstr "ترتيب لوحة المعلومات غير معروف."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/dashboard.py:0
+msgid "Too many personal dashboard layouts; reset one first."
+msgstr "لديك عدد كبير جدًا من الترتيبات الشخصية للوحات المعلومات؛ استعد الترتيب المعتاد لإحداها أولًا."
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_page_orders
+msgid "Dashboard box order"
+msgstr "ترتيب مربعات لوحات المعلومات"

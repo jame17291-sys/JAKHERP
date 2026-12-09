@@ -14,9 +14,12 @@
             <t t-else=""><button type="button" class="btn btn-primary" t-on-click="() => this.savePersonalise(rc)">Save layout</button><button type="button" class="btn btn-outline-primary" t-on-click="() => this.resetPersonalise(rc)">Reset</button><button type="button" class="btn btn-link" t-on-click="() => this.cancelPersonalise()">Cancel</button></t>
           </div>
         </div>
-        <div class="jakh-role-grid">
+        <div class="visually-hidden" role="status" aria-live="polite" t-out="this.state.announcement"/>
+        <div t-att-class="'jakh-role-grid jakh-reorder-group' + (this.state.dragging ? ' jakh-reorder-active' : '')">
           <t t-foreach="this.sectionOrder(rc)" t-as="section" t-key="section">
-            <div t-if="this.state.editing or !this.isHidden(rc, section)" t-att-class="'jakh-role-section jakh-role-section-' + section + (this.state.editing and this.isHidden(rc, section) ? ' jakh-role-section-hidden' : '')">
+            <div t-if="this.state.editing or !this.isHidden(rc, section)" t-att-data-reorder-key="section" t-att-class="'jakh-role-section jakh-reorder-item jakh-role-section-' + section + (this.state.editing and this.isHidden(rc, section) ? ' jakh-role-section-hidden' : '') + (this.state.dragging === section ? ' jakh-reorder-dragging' : '')">
+              <button t-if="!this.state.editing" type="button" class="jakh-reorder-handle" t-att-aria-label="this.handleLabel(section)" t-att-title="this.reorderHint"
+                      t-on-pointerdown="(ev) => this.reorder.startDrag(ev, section)" t-on-keydown="(ev) => this.reorder.onHandleKey(ev, section)"><span aria-hidden="true"/></button>
               <div t-if="this.state.editing" class="jakh-role-section-tools">
                 <label class="form-check m-0"><input type="checkbox" class="form-check-input" t-att-checked="!this.isHidden(rc, section)" t-on-change="() => this.toggleSection(section)"/> <span t-out="this.sectionLabel(section)"/></label>
                 <button type="button" class="btn btn-sm btn-outline-secondary" t-att-aria-label="'Move up: ' + this.sectionLabel(section)" t-on-click="() => this.moveSection(rc, section, -1)"><i class="oi" data-icon="arrow_upward" aria-hidden="true"/></button>

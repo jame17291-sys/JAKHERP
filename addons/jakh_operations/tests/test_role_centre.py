@@ -233,3 +233,18 @@ class TestRoleCentre(TransactionCase):
                               ('finance_exec', {'order': ['kpis'] * 100})):
             with self.subTest(family=family, value=value), self.assertRaises(ValidationError):
                 Dashboard.set_role_centre_layout(family, value)
+
+    def test_dashboard_box_orders_are_each_users_own_and_checked(self):
+        """9 December 2026: home apps, area cards and report topics keep each person's dragged order."""
+        Users = self.env['res.users'].with_user(self.controller)
+        Users.set_jakh_page_order('home', ['jakh_core.menu_finance', '42'])
+        Users.set_jakh_page_order('area:jakh_core.menu_administration', ['jakh_core.menu_users'])
+        self.assertEqual(self.controller.jakh_page_orders, {'home': ['jakh_core.menu_finance', '42'],
+                                                            'area:jakh_core.menu_administration': ['jakh_core.menu_users']})
+        self.assertFalse(self.staff.jakh_page_orders)
+        Users.set_jakh_page_order('home', [])
+        self.assertEqual(self.controller.jakh_page_orders, {'area:jakh_core.menu_administration': ['jakh_core.menu_users']})
+        for page, order in (('settings', []), ('area:<script>', []), ('home', 'apps'), ('home', ['a', 'a']),
+                            ('home', ['<b>']), ('home', [7]), ('home', ['k%d' % n for n in range(201)])):
+            with self.subTest(page=page, order=order), self.assertRaises(ValidationError):
+                Users.set_jakh_page_order(page, order)

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
+import { withReorder } from "./reorder_context.mjs";
 
 const registrations = new Map();
 const context = { Component: class {}, onWillStart() {}, onPatched() {}, onWillUnmount() {}, proxy: x => x, useProps: () => ({}),
@@ -9,7 +10,7 @@ const context = { Component: class {}, onWillStart() {}, onPatched() {}, onWillU
     useService() {}, standardActionServiceProps: {}, localization: { code: "en_US" },
     JakhProblemNumber: class {}, JakhChart: class {}, JAKH_COLORS: { teal: "#146e65", orange: "#d97706", red: "#b42318", slate: "#64748b" },
     _t: (text, ...args) => args.reduce((value, arg) => value.replace("%s", arg), text), Intl };
-vm.createContext(context);
+vm.createContext(context); withReorder(context);
 const source = fs.readFileSync(new URL("../addons/jakh_operations/static/src/project_workspace.js", import.meta.url), "utf8");
 vm.runInContext(source.replace(/^import .*;$/gm, "").replace(/export /g, "") + "\nthis.View = ProjectWorkspace; this.reportOrder = reportOrder; this.moveReport = moveReport; this.REPORTS = WORKSPACE_REPORTS;", context);
 assert.equal(registrations.get("jakh_project_workspace"), context.View);

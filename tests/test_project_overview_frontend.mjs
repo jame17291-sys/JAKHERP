@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
+import { withReorder } from "./reorder_context.mjs";
 
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), 'utf8');
 const strip = (source) => source.replace(/^import .*;\n/gm, '').replace(/export /g, '');
@@ -131,7 +132,7 @@ assert.equal(strip_.tileProblem({ problem: false, value: 0 }), null);
 const page = { Component: class {}, onWillStart() {}, proxy: (value) => value, useProps: () => ({}), registry: { category: () => ({ add() {} }) },
     useService() {}, standardActionServiceProps: {}, localization: { code: 'en_US' }, _t: translate, Intl,
     JakhProblemNumber: class {}, JakhChart: class {}, JAKH_COLORS: { teal: '#146e65', orange: '#d97706', red: '#b42318', slate: '#64748b' } };
-vm.createContext(page);
+vm.createContext(page); withReorder(page);
 vm.runInContext(strip(read('../addons/jakh_operations/static/src/project_workspace.js')) + '\nthis.headline = projectHeadline; this.View = ProjectWorkspace;', page);
 const sentence = (cost, schedule, extra = {}) => page.headline({ project: 'Harbour Logistics Warehouse', cost, schedule, overrun: 1127000, spi: 0.82, ...extra }, 'AED').replace(/\s/g, ' ');
 assert.equal(sentence('over', 'behind'), 'Harbour Logistics Warehouse is AED 1.13M over budget and behind schedule (SPI 0.82).');
@@ -176,7 +177,7 @@ const dash = { Component: class {}, proxy: (value) => value, useProps: () => ({}
     useService() { return {}; }, getModuleEntries: () => [], getFirstActionMenu: () => null, registry: { category: () => ({ add() {} }) },
     user: { context: { lang: 'en_US' } }, _t: translate, makeContext: (values) => Object.assign({}, ...values), rpc: async () => ({}),
     JakhProblemNumber: class {}, JakhChart: class {}, JAKH_COLORS: { teal: '#146e65', orange: '#d97706', red: '#b42318', slate: '#64748b' }, Intl };
-vm.createContext(dash);
+vm.createContext(dash); withReorder(dash);
 vm.runInContext(strip(read('../addons/jakh_core/static/src/dashboard.js')) + '\nthis.Dashboard = JakhDashboard;', dash);
 const dashboard = new dash.Dashboard();
 const row = { id: 41, health: { problems: { forecast_final_cost: { rule: 'overrun', reason: 'r' } } } };

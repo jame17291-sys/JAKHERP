@@ -1,7 +1,7 @@
 {
     'name': 'JAKH Contracting Operations',
     'description': 'Connected contracting operations: approved project budgets, subcontract service acceptance, posted resource costs, controlled advances and retention, reporting and final accounts.',
-    'version': '20.0.6.29.4',
+    'version': '20.0.6.29.5',
     'author': 'JAKH',
     'license': 'LGPL-3',
     # sale_project (installed with sales and projects; already loaded before this module): the project form's sales

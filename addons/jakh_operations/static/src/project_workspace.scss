@@ -141,24 +141,10 @@ body.o_web_client.jakh-sidebar-enabled {
     display: grid; gap: 18px; margin-bottom: 24px; align-items: start; grid-auto-flow: row dense;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
 }
-.jakh-report { position: relative; min-width: 0; grid-column: span 1; transition: opacity .15s, transform .15s;
-    > :not(.jakh-report-handle) { margin-bottom: 0 !important; } }
+.jakh-report { grid-column: span 1; > :not(.jakh-reorder-handle) { margin-bottom: 0 !important; } }
 .jakh-report-wide { grid-column: span 2; } .jakh-report-full { grid-column: 1 / -1; }
 .jakh-report .jakh-project-panel { margin-bottom: 0; }
-.jakh-report-handle {
-    position: absolute; z-index: 2; top: -9px; inset-inline-start: 50%; transform: translateX(-50%); display: grid; place-items: center;
-    width: 44px; height: 18px; padding: 0; border: 1px solid var(--jakh-line); border-radius: 999px; background: white; color: var(--jakh-muted);
-    cursor: grab; touch-action: none; opacity: 0; transition: opacity .15s;
-    > span { width: 18px; height: 6px; background: radial-gradient(circle, currentColor 1.2px, transparent 1.6px) 0 0 / 6px 3px; }
-    &:hover { color: var(--jakh-ink); border-color: #9cc4b8; }
-}
-[dir="rtl"] .jakh-report-handle, .o_rtl .jakh-report-handle { transform: translateX(50%); }
-.jakh-report:hover > .jakh-report-handle, .jakh-report-handle:focus-visible, .jakh-report-dragging > .jakh-report-handle { opacity: 1; }
-@media (hover: none) { .jakh-report-handle { opacity: 1; } }
-.jakh-report-grid-dragging { cursor: grabbing; user-select: none; .jakh-report-handle { cursor: grabbing; } }
-.jakh-report-dragging { opacity: .9; transform: scale(1.01); z-index: 3;
-    > :not(.jakh-report-handle) { box-shadow: 0 12px 32px #183e4226; outline: 2px dashed #2d8c7d; outline-offset: 4px; } }
-@media (prefers-reduced-motion: reduce) { .jakh-report, .jakh-report-handle { transition: none; } .jakh-report-dragging { transform: none; } }
+// The grip, its hover and drag styles are shared: jakh_core/static/src/reorder.scss.
 .jakh-page-card {
     background: white; border: 1px solid var(--jakh-line); border-radius: 18px; padding: clamp(16px, 2cqi, 24px); min-width: 0;
     box-shadow: 0 3px 12px #183e4208;
