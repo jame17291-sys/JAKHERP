@@ -22,10 +22,11 @@ What goes, and when ("when the time is right"):
   stopped release apps    jakh-demo-*-live containers stopped for 14 days, except the most recently stopped one
   the reset's pre-release copy, the Docker build cache older than 7 days, dangling images, downloaded packages
 
-Never removed, whatever its age: anything a container mounts; anything named by a file that stays (systemd units,
-timers, cron, /usr/local/bin, /etc/jakh-*, golden.json, every kept folder in /opt and /var/lib, ~/.jakh-releases) or
-by a container that stays, checked repeatedly until nothing more is kept (the live release's controller names the
-rollback app and the older tool folder it imports); the live app; images; volumes; the live database.
+Never removed, whatever its age: anything mounted or named by a container that stays; anything named by a file that
+stays (systemd units, timers, cron, /usr/local/bin, /etc/jakh-*, golden.json, every kept folder in /opt and /var/lib,
+scripts in ~/.jakh-releases; documentation, patches, logs and Git source copies do not count), checked repeatedly
+until nothing more is kept (the live release's controller names the rollback app and the older tool folder it
+imports); the live app; images; volumes; the live database.
 
 It refuses to change anything unless exactly one demo app is running and golden.json names it, the nightly reset or a
 release is not holding the reset lock, and it is not 20:00-22:45 or 02:00-04:00 UTC. Archives live 35 days in the
@@ -134,8 +135,14 @@ def collect(apps):
     return found
 
 
+DOCS = re.compile(r'(\.md|\.patch|\.log|\.receipt\.json)$|/(source|handover|tests?)/')
+
+
 def scan_names(candidates, apps):
-    """{candidate key: [places naming it]}: files under SCAN, kept-folder files and container settings."""
+    """{candidate key: [places naming it]}: files under SCAN, kept-folder files, container settings and mounts.
+
+    Documentation and history name everything and keep nothing: Markdown, patches, logs, receipts and Git source
+    copies (…/source/, handover/, tests/). Scripts and settings in ~/.jakh-releases still count (a timer may run one)."""
     names = sorted({c['name'] for c in candidates} | {c['key'] for c in candidates})
     homes = [str(p) for p in Path('/home').glob('*/.jakh-releases')]
     folders = [c['key'] for c in candidates if c['kind'] in ('release', 'golden', 'pre-release')]
@@ -148,6 +155,8 @@ def scan_names(candidates, apps):
                   check=False, timeout=3600)
     for line in out.splitlines():
         where, _, text = line.rpartition(':')
+        if DOCS.search(where):
+            continue
         for c in candidates:
             if text in (c['name'], c['key']):
                 hits.setdefault(c['key'], set()).add(where)
@@ -155,7 +164,9 @@ def scan_names(candidates, apps):
         name = app['Name'].lstrip('/')
         text = json.dumps({k: app.get(k) for k in ('Config', 'HostConfig', 'Mounts', 'Args', 'Path')})
         for c in candidates:
-            if c['key'] != name and re.search(r'(?<![A-Za-z0-9-])%s(?![A-Za-z0-9])' % re.escape(c['name']), text):
+            if any(inside(m.get('Source', ''), c['key']) for m in app.get('Mounts') or []):
+                hits.setdefault(c['key'], set()).add('mount:' + name)
+            elif c['key'] != name and re.search(r'(?<![A-Za-z0-9-])%s(?![A-Za-z0-9])' % re.escape(c['name']), text):
                 hits.setdefault(c['key'], set()).add('container:' + name)
     return {key: sorted(value) for key, value in hits.items()}
 
@@ -166,7 +177,7 @@ def inside(place, key):
     return place == key or place.startswith(key.rstrip('/') + '/')
 
 
-def decide(candidates, live_app, pointer, names, mounted, now):
+def decide(candidates, live_app, pointer, names, now):
     """Returns {key: (verdict, reason)}; verdict 'go' or 'keep'. Pure: everything it needs is passed in."""
     out = {}
 
@@ -188,9 +199,7 @@ def decide(candidates, live_app, pointer, names, mounted, now):
     stopped = sorted((c for c in candidates if c['kind'] == 'app'), key=lambda c: c['time'], reverse=True)
     for c in candidates:
         kind, age = c['kind'], days(c)
-        if any(inside(m, c['key']) for m in mounted):
-            keep(c, 'a container mounts it')
-        elif kind in live and not live[kind]:
+        if kind in live and not live[kind]:
             keep(c, 'no %s folder matches the live app %s, so none is judged' % (kind, live_app))
         elif kind == 'release' and c['group'] in live['release']:
             keep(c, 'the live release')
@@ -223,9 +232,11 @@ def decide(candidates, live_app, pointer, names, mounted, now):
                 continue
             live = [p for p in names.get(c['key'], [])
                     if not inside(p, c['key']) and not any(inside(p, g) for g in going)
-                    and not (p.startswith('container:') and p[10:] in going)]
+                    and p.partition(':')[2] not in going]
             if live:
-                out[c['key']] = ('keep', 'named by %s' % ', '.join(live[:3]))
+                mounts = [p[6:] for p in live if p.startswith('mount:')]
+                out[c['key']] = ('keep', 'mounted by %s' % ', '.join(mounts) if mounts
+                                 else 'named by %s' % ', '.join(live[:3]))
                 changed = True
     return out
 
@@ -294,9 +305,8 @@ def plan(now=None):
     apps = containers()
     live_app, pointer = preflight(apps)
     candidates = collect(apps)
-    mounted = [m.get('Source', '') for a in apps for m in a.get('Mounts') or []]
     names = scan_names(candidates, apps)
-    verdicts = decide(candidates, live_app, pointer, names, mounted, now)
+    verdicts = decide(candidates, live_app, pointer, names, now)
     for c in candidates:
         c['verdict'], c['reason'] = verdicts[c['key']]
         c['bytes'] = size_of(c['key']) if c['kind'] != 'app' else 0
@@ -338,7 +348,7 @@ def stage_run():
         apps = {a['Name'].lstrip('/'): a for a in containers()}
         dest = '%s/retention-%s' % (BUCKET, hour.strftime('%Y%m%d'))
         failed = []
-        for c in result['candidates']:
+        for c in sorted(result['candidates'], key=lambda c: c['kind'] != 'app'):
             if c['verdict'] != 'go':
                 continue
             if c['kind'] == 'app':
@@ -361,7 +371,8 @@ def stage_run():
                     failed.append(c['key'])
             print('%s: %s' % (c['key'], c['done']))
         extras = {
-            'build_cache': run('docker', 'builder', 'prune', '-f', '--filter', 'until=168h', check=False).strip()[-200:],
+            'build_cache': run('docker', 'builder', 'prune', '-af', '--filter', 'until=168h', check=False).strip()[-200:],
+            # -a: every unused cache entry older than 7 days (5.2 GB on 9 December; the plain prune reached 0.4 GB).
             'dangling_images': run('docker', 'image', 'prune', '-f', check=False).strip()[-200:],
             'apt': run('apt-get', 'clean', check=False).strip(),
         }

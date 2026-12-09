@@ -50,8 +50,8 @@ def layout():
     ]
 
 
-def decide(candidates=None, names=None, mounted=(), live=LIVE, now=NOW):
-    return rule.decide(candidates or layout(), live, 'workspace-order-2026-12-09T123700Z', names or {}, list(mounted), now)
+def decide(candidates=None, names=None, live=LIVE, now=NOW):
+    return rule.decide(candidates or layout(), live, 'workspace-order-2026-12-09T123700Z', names or {}, now)
 
 
 class RetentionRule(unittest.TestCase):
@@ -101,9 +101,24 @@ class RetentionRule(unittest.TestCase):
         out = decide(names=names)
         self.assertEqual(out['/var/lib/jakh-demo-reset/golden/2026-11-17T133621Z'][0], 'go')
 
-    def test_mounted_stays(self):
-        out = decide(mounted=['/var/lib/jakh-learning-library-20261118/config'])
-        self.assertEqual(out['/var/lib/jakh-learning-library-20261118'], ('keep', 'a container mounts it'))
+    def test_mounted_by_a_kept_app_stays_by_a_going_app_goes(self):
+        out = decide(names={'/var/lib/jakh-learning-library-20261118': ['mount:jakh-demo-r47-checked-fixes-live']})
+        self.assertEqual(out['/var/lib/jakh-learning-library-20261118'],
+                         ('keep', 'mounted by jakh-demo-r47-checked-fixes-live'))
+        out = decide(names={'/var/lib/jakh-learning-library-20261118': ['mount:jakh-demo-r43-live']})
+        self.assertEqual(out['/var/lib/jakh-learning-library-20261118'][0], 'go')
+        out = decide(names={'/var/lib/jakh-checked-fixes-20261202': ['mount:jakh-demo-r47-native-pdf-live']},
+                     now=NOW + 8 * DAY)
+        self.assertEqual(out['/var/lib/jakh-checked-fixes-20261202'][0], 'go')
+
+    def test_documentation_and_source_copies_name_nothing(self):
+        for where in ('/home/u/.jakh-releases/ops-update-8e1d/source/deploy/cleanup/server_cleanup_20261202.sh',
+                      '/opt/jakh-x-20261125/README.md', '/opt/jakh-x-20261125/transport.patch',
+                      '/var/lib/jakh-demo-reset/runs/a.log', '/opt/jakh-x/handover/y.py'):
+            self.assertTrue(rule.DOCS.search(where), where)
+        for where in ('/opt/jakh-workspace-order-20261209b/erp-rollout.py', '/etc/systemd/system/jakh.timer',
+                      '/var/lib/jakh-workspace-order-20261208/prepared.json'):
+            self.assertFalse(rule.DOCS.search(where), where)
 
     def test_unknown_live_app_judges_no_release_or_package_folder(self):
         out = decide(live='jakh-demo-r48-something-live', now=NOW + 60 * DAY)
