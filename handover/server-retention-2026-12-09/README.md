@@ -165,3 +165,27 @@ The first try archived and removed the first four; the second skipped them and p
 | 7 objects | 2,156,942,534 (2.01 GiB) |
 
 Cloud Shell `/home`: 98% used (104 MB free) before, 41% used (2.7 GB free) after.
+
+## Disk headroom review (9 December 2026, after the dashboard box-order release)
+
+About 11 GB free of 38 GB. The Docker images (9.8 GB) are nearly all layers shared by the live app, the rollback app
+and the reset copy: only 17 MB was reclaimable, so removing images would not help. Each release adds only its overlay
+layer (the changed addon files). The space to win is the **build cache, 5.2 GB, none in use**: the first run took only
+entries older than 7 days, so the Sunday runs (from 13 December) take the rest as it ages. No bigger disk now; the rule
+emails the alert address if free space falls below 5 GB, and that would be the time to decide on one (it costs money:
+the owner's decision).
+
+Read-only check after Sunday's run (changes nothing; paste the output):
+
+```bash
+[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
+  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+    echo "== VM"; df -h / | tail -1
+    sudo docker system df
+    sudo docker ps -a --format "{{.Names}}  {{.Status}}"
+    echo "== last retention runs"; ls /var/lib/jakh-retention/runs | tail -3
+    systemctl list-timers jakh-retention.timer --no-pager | head -2; date -u
+  '
+```
+
+Good: about 15 GB free or more, build cache well under 1 GB, the last run dated Sunday 13 December.
