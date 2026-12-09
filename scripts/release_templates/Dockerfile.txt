@@ -1,0 +1,6 @@
+FROM @@PIN@@
+USER 0:0
+COPY erp-overlay.py payload.json parent.json /opt/jakh-r47-release/@@SLUG@@/
+COPY payload /opt/jakh-r47-release/@@SLUG@@/payload
+RUN /usr/local/bin/python -B /opt/jakh-r47-release/@@SLUG@@/erp-overlay.py
+USER 101:101

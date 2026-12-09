@@ -1,0 +1,114 @@
+"""scripts/make_release_package.py rebuilds the 9 December dashboard-order release (which ran on the VM) from Git.
+
+The payload, overlay, Dockerfile and .dockerignore must be byte for byte the ones that ran; the controller may differ
+only by the reviewed additions since (progress lines, the combined `rehearse` command). Anything else that changes a
+line of the proven controller fails here and needs its own review.
+"""
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+PROVEN = ROOT / 'handover/dashboard-box-order-2026-12-09/release-controls'
+sys.path.insert(0, str(ROOT / 'scripts'))
+
+ADDED_LINE = re.compile(
+    r"^\s*(step\('[^']*'( \+ UPGRADE \+ '[^']*')?\)"            # a progress line
+    r"|def step\(text\):|def rehearse\(\):"                       # the two new functions
+    r'|"""(Progress for the owner|The read-only check, the off-server backup)[^"]*"""'
+    r'|print\(f"JAKH_DASHBOARD_ORDER_STEP \{datetime\.now\(timezone\.utc\):%H:%M:%S\} \{text\}", flush=True\)'
+    r"|outside_reset_window\(\)|offsite_backup\(\)|prepare\(\)"
+    r"|assert len\(sys\.argv\) == 2 and sys\.argv\[1\] in \('inspect','backup','prepare','rehearse','promote','rollback'\)"
+    r"|\{'backup':offsite_backup,'prepare':prepare,'rehearse':rehearse,'promote':promote,'rollback':rollback\}\[sys\.argv\[1\]\]\(\)"
+    r"|)\s*$")
+REMOVED_LINE = re.compile(
+    r"^\s*(assert len\(sys\.argv\) == 2 and sys\.argv\[1\] in \('inspect','backup','prepare','promote','rollback'\)"
+    r"|\{'backup':offsite_backup,'prepare':prepare,'promote':promote,'rollback':rollback\}\[sys\.argv\[1\]\]\(\))\s*$")
+
+
+def body(text):
+    """A Python file without its module docstring (the docstrings are written per release)."""
+    return text[text.index('"""', 3) + 3:] if text.startswith('"""') else text
+
+
+@unittest.skipUnless(shutil.which('git') and (ROOT / '.git').exists(), 'needs the Git history')
+class ReleasePackageTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import make_release_package
+        cls.tool = make_release_package
+        cls.folder = Path(tempfile.mkdtemp())
+        rollout = (PROVEN / 'erp-rollout.py').read_text()
+        feature = rollout[rollout.index('# Read-only, after the upgrade:'):rollout.index("''' % {'versions':")]
+        (cls.folder / 'feature.py').write_text(feature)
+        (cls.folder / 'release.json').write_text(json.dumps({
+            'slug': 'dashboard-order', 'date': '20261209', 'title': 'Drag the boxes on every dashboard',
+            'label': 'dashboard-order', 'source_commit': '009501005707af16d7519a8c1c184d486c7d3a28',
+            'parent_package': 'handover/workspace-report-order-2026-12-08', 'parent_label': 'report-order'}))
+        cls.result = make_release_package.build(cls.folder / 'release.json', cls.folder / 'release-controls')
+        cls.built = cls.folder / 'release-controls'
+
+    @classmethod
+    def tearDownClass(cls):
+        shutil.rmtree(cls.folder)
+
+    def test_payload_overlay_and_image_files_are_the_ones_that_ran(self):
+        for name in ('payload.json', 'Dockerfile', '.dockerignore'):
+            with self.subTest(name=name):
+                self.assertEqual((self.built / name).read_bytes(), (PROVEN / name).read_bytes())
+        self.assertEqual(sorted(p.name for p in (self.built / 'payload').iterdir()),
+                         sorted(p.name for p in (PROVEN / 'payload').iterdir()))
+        for path in (PROVEN / 'payload').iterdir():
+            self.assertEqual((self.built / 'payload' / path.name).read_bytes(), path.read_bytes())
+        self.assertEqual(body((self.built / 'erp-overlay.py').read_text()), body((PROVEN / 'erp-overlay.py').read_text()))
+
+    def test_the_controller_differs_from_the_one_that_ran_only_by_reviewed_additions(self):
+        import difflib
+        proven = body((PROVEN / 'erp-rollout.py').read_text()).splitlines()
+        built = body((self.built / 'erp-rollout.py').read_text()).splitlines()
+        removed = [line for line in difflib.ndiff(proven, built) if line.startswith('- ')]
+        added = [line for line in difflib.ndiff(proven, built) if line.startswith('+ ')]
+        self.assertEqual(len(removed), 2)
+        for line in removed:
+            self.assertRegex(line[2:], REMOVED_LINE)
+        for line in added:
+            self.assertRegex(line[2:], ADDED_LINE)
+        self.assertGreaterEqual(sum('step(' in line for line in added), 15)
+        compile((self.built / 'erp-rollout.py').read_text(), 'erp-rollout.py', 'exec')
+
+    def test_names_and_runbook(self):
+        names = self.tool.names('dashboard-followups', '20261209')
+        self.assertEqual(names['RELEASE'], 'jakh-demo-20261209-dashboard-followups')
+        self.assertEqual(names['APP'], 'jakh-demo-r47-dashboard-followups-live')
+        self.assertEqual(names['PREFIX'], 'JAKH_DASHBOARD_FOLLOWUPS')
+        self.assertEqual(self.tool.joined(['a', 'b', 'c']), 'a, b and c')
+        self.assertEqual(self.tool.literal_set([]), 'set()')
+        self.result['controls'] = self.built
+        old_root = self.tool.ROOT
+        try:
+            self.tool.ROOT = self.folder.parent
+            text = self.tool.runbook(self.result, 'f' * 40)
+        finally:
+            self.tool.ROOT = old_root
+        self.assertIn('ffffffffffffffffffffffffffffffffffffffff', text)
+        self.assertIn('erp-rollout.py rehearse', text)
+        self.assertIn('erp-rollout.py promote', text)
+        self.assertIn(self.tool.sha256((self.built / 'payload.json').read_bytes()).hexdigest() + '  payload.json', text)
+        self.assertIn('jakh-demo-r47-workspace-order-live', text)
+        self.assertNotIn('@@', text)
+
+    def test_parent_of_a_hand_made_package_is_read_from_its_controller(self):
+        parent = self.tool.parent_facts('handover/dashboard-box-order-2026-12-09')
+        self.assertEqual(parent['app'], 'jakh-demo-r47-dashboard-order-live')
+        self.assertEqual(parent['release'], 'jakh-demo-20261209-dashboard-order')
+        self.assertEqual(parent['commit'], '009501005707af16d7519a8c1c184d486c7d3a28')
+        self.assertEqual(parent['source'], '3b462f304338cfad6bc76d58c73b8264c3244864e6cbcfc526d0e48702cb0c20')
+
+
+if __name__ == '__main__':
+    unittest.main()
