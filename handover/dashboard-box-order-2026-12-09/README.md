@@ -1,10 +1,10 @@
-# Drag the boxes on every dashboard — release prepared 9 December 2026
+# Drag the boxes on every dashboard — LIVE 9 December 2026, 18:05 UTC
 
 Owner: "can we apply the box dragging across all dashboards in the ERP?", then "start the drag-and-drop for all
-dashboards", then "Prepare release". **Status: release prepared, not run.** Release
-`jakh-demo-20261209-dashboard-order` (app `jakh-demo-r47-dashboard-order-live`), source `00950100`, release files
-`866c43ad`. The live demo still has dragging on the Project overview only (`jakh_operations` 20.0.6.29.4, released
-9 December 13:15 UTC); the kept report-order app is the rollback.
+dashboards", then "Prepare release". **Status: live.** Release `jakh-demo-20261209-dashboard-order` (app
+`jakh-demo-r47-dashboard-order-live`), source `00950100`, release files `866c43ad`. Rollback: the kept report-order app
+`jakh-demo-r47-workspace-order-live` and the pre-upgrade database copy (the `rollback` step below). Owner run and
+browser check: `deploy/CURRENT-RELEASE.md` (9 December, 18:05 UTC) and "Owner run" at the end of this file.
 
 ## What changes
 
@@ -195,3 +195,19 @@ A browser check on the live demo in English and Arabic: drag and keyboard on the
 Reports hub and a role centre; the order survives a reload; Reset layout; the Project overview as before. The weekly
 retention rule then treats this release as live: the report-order app becomes the kept rollback, and the older release
 folders go once 14 days old.
+
+## Owner run (9 December 2026)
+
+| Step | UTC | Result |
+| --- | --- | --- |
+| 1 inspect | 17:51 | six `: OK` (five files and the copied Training Library list); `parent_files_checked` 14; 20.0.2.35.2 and 20.0.6.29.4; PDF service healthy; 10.8 GB free, minimum 5.4 GB |
+| 2 backup | 17:52–17:53 | off-VM backup `2026-12-09T175209Z` restore-verified: 78 users, 2 companies, 166 modules, 2,095 attachments, 1,779 filestore entries |
+| 3 prepare | 17:54–17:59 | rehearsal passed: 20.0.2.36.0 and 20.0.6.29.5, field, Arabic, bundles ltr, rtl and script; unchanged: 78 users, 429 group links, 202 preset groups, 1 extra group, 195 group inheritances, 2,625 access rules, 729 menus, 189 server actions, 68 scheduled actions, 138 parameters, 270 table counts, 166 modules |
+| 4 promote | 18:01–18:05 | live: `jakh-demo-r47-dashboard-order-live`, PDF service healthy, the same checks on the live database; one saved Project overview order kept |
+
+Browser check (Claude, about 18:06–18:20 UTC), signed in as the owner: home (16 tiles; key move, reload, reset),
+Projects overview (11 cards; key move and a real mouse drag), Reports hub (13 topics; Home key), Arabic right to left
+(order carried over, Arabic labels, hint, announcement and reset button, left arrow moves forward), Project overview
+(13 reports, Arabic grips). No browser errors; everything left in the standard order, interface back in English. Not
+browser-checked: role-centre sections (the owner's account has no designation). The side-menu app list keeps the
+standard order by design.

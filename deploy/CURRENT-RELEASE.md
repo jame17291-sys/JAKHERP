@@ -6,6 +6,35 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 9 December 2026 — Demo ERP: drag the boxes on every dashboard LIVE (18:05 UTC)
+
+**Live:** release `jakh-demo-20261209-dashboard-order`, app `jakh-demo-r47-dashboard-order-live`, on top of the
+report-order release below. Rollback: app `jakh-demo-r47-workspace-order-live` (kept, stopped) and the checked
+pre-upgrade database copy in `/var/lib/jakh-dashboard-order-20261209/rollback` (the `rollback` step restores both).
+The home app tiles, the section cards of the 13 area overviews, the Reports hub topics and the role-centre sections can
+be dragged (or moved with the arrow, Home and End keys) into each user's own order, saved on the user
+(`res.users.jakh_page_orders`); "Reset layout" restores the standard order. The Project overview uses the same shared
+helper and keeps each user's saved report order. Two modules upgraded: `jakh_core` 20.0.2.36.0 and `jakh_operations`
+20.0.6.29.5. Source `main` `00950100`; release files `866c43ad` (14 files: 12 replaced, 2 added).
+
+Owner run (Cloud Shell → VM, folder `/opt/jakh-dashboard-order-20261209`): Step 1 17:51 UTC (all files and the copied
+Training Library list `: OK`; 14/14 parent files; 20.0.2.35.2 and 20.0.6.29.4; PDF service healthy; 10.8 GB free,
+minimum 5.4 GB); Step 2 17:53 UTC off-VM backup `2026-12-09T175209Z` restore-verified (78 users, 2 companies, 166
+modules, 2,095 attachments, 1,779 filestore entries); Step 3 17:54–17:59 UTC rehearsal passed (new field, Arabic, compiled
+backend styles left to right and right to left and scripts carry the drag helper), unchanged before/after: 78 users,
+429 group links, 202 preset groups, 1 extra group, 195 group inheritances, 2,625 access rules, 729 menus, 189 server
+and 68 scheduled actions, 138 parameters, 270 table counts, 166 modules; Step 4 18:01–18:05 UTC: rollback copy, live
+upgrade, the same checks on the live database (one user's saved Project overview order kept), app switched, PDF
+service healthy.
+
+Browser check (Claude, signed in as the owner, about 18:06–18:20 UTC): home screen 16 tiles with grips, arrow-key move
+announced and kept after a reload, "Reset layout" restores the standard order; Projects overview 11 cards, arrow-key
+move and a real mouse drag; Reports hub 13 topics, Home key; Arabic (right to left): the saved hub order carried over,
+Arabic grip labels, hint, announcement and reset button, the left arrow moves forward; Project overview 13 reports with
+Arabic grips. No browser errors. Everything left in the standard order and the interface back in English. Not checked
+in the browser: role-centre sections (the owner's account has no designation; covered by the frontend tests and the
+compiled-bundle check). The side-menu app list keeps the standard order (by design: only the page boxes move).
+
 # 9 December 2026 — Demo ERP: drag the Project overview reports LIVE (13:15 UTC)
 
 **Live:** release `jakh-demo-20261208-workspace-order`, app `jakh-demo-r47-workspace-order-live`, on top of the

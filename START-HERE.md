@@ -1,5 +1,15 @@
 # JAKH: start here on any laptop or with any AI
 
+## Demo ERP box order on every dashboard LIVE — 9 December 2026, 18:05 UTC
+
+The boxes on the home screen, the 13 area overviews, the Reports hub and the role centres can be dragged (or moved
+with the keys) into each user's own order (`res.users.jakh_page_orders`; "Reset layout"); the Project overview keeps
+its report order. Live release `jakh-demo-20261209-dashboard-order` (app `jakh-demo-r47-dashboard-order-live`),
+`jakh_core` 20.0.2.36.0 and `jakh_operations` 20.0.6.29.5; report-order app kept for rollback. The pinned Training
+Library list is now also in `/var/lib/jakh-dashboard-order-20261209/`. Weekly server clean-up timer installed
+(Sundays 05:30 UTC; `handover/server-retention-2026-12-09/README.md`). Record:
+`handover/dashboard-box-order-2026-12-09/README.md`.
+
 ## Demo ERP report order LIVE — 9 December 2026, 13:15 UTC
 
 Project overview reports can be dragged into each user's own order (saved on the user; "Reset layout"). Live release
