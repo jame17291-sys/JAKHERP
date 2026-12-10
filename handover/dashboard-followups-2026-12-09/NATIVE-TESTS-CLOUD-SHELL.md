@@ -1,5 +1,31 @@
 # Native Odoo tests in Cloud Shell (when GitHub Actions cannot run)
 
+**Use these two parts (10 December).** Runs of the one-piece command below started at 09:39 and 10:25 UTC both stopped
+39 and a half minutes later, in the last minutes of the tests. Google's limits page says "Non-interactive sessions are
+ended automatically after 40 minutes" (<https://docs.cloud.google.com/shell/docs/quotas-limits>), and a whole run takes
+38 to 40. `native-tests.sh` does the same steps and the same result check in two parts, each well inside 40 minutes;
+the first is saved in the home folder, which survives a reset.
+
+Part 1, about 17 minutes, until `JAKH_PREPARED … saved`:
+
+```bash
+git -C ~/jakh-publish-dcwaWA/source fetch -q origin main && git -C ~/jakh-publish-dcwaWA/source show FETCH_HEAD:handover/dashboard-followups-2026-12-09/native-tests.sh > ~/jakh-native.sh && echo "a323771dd2400b0a8eb75804737e8522e9f4278c888ec559af74b4ecfbae608e  $HOME/jakh-native.sh" | sha256sum -c && bash ~/jakh-native.sh prepare
+```
+
+Part 2, about 30 minutes, in a new Cloud Shell tab (close the first one), started between 00:00 and 19:00 UTC. If it is
+lost, run only this part again:
+
+```bash
+bash ~/jakh-native.sh test
+```
+
+Where it is, at any time (read-only): `bash ~/jakh-native.sh check`.
+
+Good: `JAKH_NATIVE_PASSED {"tests": 1215, …}` with only the three construction PDF tests under "needs Chrome". After
+that, `~/jakh-native.sh` and `~/jakh-native-prepared-a99567f9.tar.gz` can go.
+
+## The one-piece command, and what happened before
+
 On 9 December 2026 GitHub refused every job of the run for `c9123435` ("recent account payments have failed or your
 spending limit needs to be increased"), so the native tests did not run there. This command does what GitHub's
 `native-regression` job does, in Cloud Shell's temporary disk (`/tmp`, wiped when Cloud Shell restarts; the 5 GB home
@@ -192,4 +218,4 @@ Check (read-only): follows a run in progress, shows a finished one, or, after a 
 if [ -f /tmp/jakh-native/run.log ] && pgrep -f /tmp/jakh-native/run.sh > /dev/null; then echo "STILL RUNNING, following it:"; tail -n +1 -f --pid="$(cat /tmp/jakh-native/pid)" /tmp/jakh-native/run.log; elif [ -f /tmp/jakh-native/run.log ]; then echo "FINISHED:"; tail -n 80 /tmp/jakh-native/run.log; elif [ -f ~/jakh-native-last.log ]; then echo "CLOUD SHELL WAS RESET. Last saved copy ($(date -u -r ~/jakh-native-last.log +%T) UTC):"; tail -n 80 ~/jakh-native-last.log; else echo "NO RUN HERE"; fi
 ```
 
-Afterwards nothing needs removing: `/tmp` is cleared when Cloud Shell restarts.
+Afterwards `/tmp` is cleared when Cloud Shell restarts.
