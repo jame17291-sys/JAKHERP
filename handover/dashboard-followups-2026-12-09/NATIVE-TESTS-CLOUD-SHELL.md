@@ -141,6 +141,12 @@ date -u
 RUN
 ```
 
+Short form, the same command: it reads the block above from `f78497e6` (on GitHub), checks its SHA-256 and runs it.
+
+```bash
+git -C ~/jakh-publish-dcwaWA/source fetch -q origin main && git -C ~/jakh-publish-dcwaWA/source show f78497e6a5965eb5e539c3ed7d64d61cf7f49487:handover/dashboard-followups-2026-12-09/NATIVE-TESTS-CLOUD-SHELL.md | awk '/^! pgrep -f \/tmp\/jakh-native\/run.sh/{p=1} p{print} p && /^RUN$/{exit}' > /tmp/jakh-launch.sh && echo "4788c1df6da16b1863f87890c83e3091d60e8df03dcb43ec9e440a28489ad27b  /tmp/jakh-launch.sh" | sha256sum -c && bash /tmp/jakh-launch.sh
+```
+
 Good: `JAKH_NATIVE_STEP` lines with the time, `vendor archive verified 53b2b33a58b9`, then `role-centre test ran: True`
 and `JAKH_NATIVE_PASSED {"tests": …, "failures": 0, "errors": 0, …}`. `JAKH_NATIVE_FAILED`, a `Traceback`, or the
 output stopping without `JAKH_NATIVE_PASSED`: paste everything. A run still in progress makes the command do nothing
@@ -169,6 +175,21 @@ If Cloud Shell disconnected, or to see how it ended (read-only):
 
 ```bash
 tail -n 40 /tmp/jakh-native/run.log; pgrep -f /tmp/jakh-native/run.sh > /dev/null && echo "still running" || echo "finished"
+```
+
+10 December, after midnight UTC: two starts were lost when the Cloud Shell tab closed and Cloud Shell gave a new
+machine (empty `/tmp`). This start command is the short form plus a copy of the log in the home folder
+(`~/jakh-native-last.log`, every 20 seconds and at the end), which survives a reset. `uptime -p` shows whether the
+machine is new. Use Cloud Shell in its own tab (<https://shell.cloud.google.com>) and keep it open.
+
+```bash
+uptime -p; git -C ~/jakh-publish-dcwaWA/source fetch -q origin main && git -C ~/jakh-publish-dcwaWA/source show f78497e6a5965eb5e539c3ed7d64d61cf7f49487:handover/dashboard-followups-2026-12-09/NATIVE-TESTS-CLOUD-SHELL.md | awk '/^! pgrep -f \/tmp\/jakh-native\/run.sh/{p=1} p{print} p && /^RUN$/{exit}' > /tmp/jakh-launch.sh && echo "4788c1df6da16b1863f87890c83e3091d60e8df03dcb43ec9e440a28489ad27b  /tmp/jakh-launch.sh" | sha256sum -c && (setsid nohup bash -c 'sleep 15; P=$(cat /tmp/jakh-native/pid) || exit; while kill -0 "$P" 2>/dev/null; do cp /tmp/jakh-native/run.log "$HOME/jakh-native-last.log"; sleep 20; done; cp /tmp/jakh-native/run.log "$HOME/jakh-native-last.log"' > /dev/null 2>&1 < /dev/null &) && bash /tmp/jakh-launch.sh
+```
+
+Check (read-only): follows a run in progress, shows a finished one, or, after a reset, the last saved copy.
+
+```bash
+if [ -f /tmp/jakh-native/run.log ] && pgrep -f /tmp/jakh-native/run.sh > /dev/null; then echo "STILL RUNNING, following it:"; tail -n +1 -f --pid="$(cat /tmp/jakh-native/pid)" /tmp/jakh-native/run.log; elif [ -f /tmp/jakh-native/run.log ]; then echo "FINISHED:"; tail -n 80 /tmp/jakh-native/run.log; elif [ -f ~/jakh-native-last.log ]; then echo "CLOUD SHELL WAS RESET. Last saved copy ($(date -u -r ~/jakh-native-last.log +%T) UTC):"; tail -n 80 ~/jakh-native-last.log; else echo "NO RUN HERE"; fi
 ```
 
 Afterwards nothing needs removing: `/tmp` is cleared when Cloud Shell restarts.
