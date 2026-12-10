@@ -41,3 +41,8 @@ GitHub checks.
 Second Cloud Shell run (10 December, `c9123435`): 1215 tests, 4 failed: three construction PDF tests (no Chrome) and
 `TestRoleCentre.test_users_without_a_finance_designation_get_the_shared_overview_only`, because the first build opened
 the leadership centre for an administrator without a designation. Fixed in `32be5ddc`; package rebuilt as `a99567f9`.
+Third run (9 December 23:15 UTC, `a99567f9`): 1215 tests, 4 failed: the three PDF tests and the R44 automation test
+`test_conditions_on_linked_fields_and_assignees_from_the_record`, a test fault, not this release: it compared a
+deadline set in the rule owner's zone (Asia/Dubai) with UTC's date, so it fails from 20:00 to 24:00 UTC. The test is
+fixed on `main`; the release files are unchanged. The role-centre fix passed. Rerun `a99567f9` between 00:00 and
+19:00 UTC.

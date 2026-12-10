@@ -16,7 +16,8 @@ folder is not used except to read the release source):
 Not covered: the PDF rendering tests need Chrome, which Cloud Shell lacks; GitHub runs them. Most skip themselves;
 three construction PDF tests fail instead, and the result lists them under "needs Chrome" and passes only if they are
 the only failures. Nothing touches the
-VM, the demo, the bucket or any customer data. About 40–60 minutes. Keep the Cloud Shell tab open; if it disconnects,
+VM, the demo, the bucket or any customer data. About 40–60 minutes; start it between 00:00 and 19:00 UTC (third
+try below). Keep the Cloud Shell tab open; if it disconnects,
 the run carries on, and the last command below shows how it ended.
 
 ```bash
@@ -155,6 +156,14 @@ command now installs a current 3.12 with `uv` in `/tmp` and checks that exact pa
 real: `TestRoleCentre.test_users_without_a_finance_designation_get_the_shared_overview_only`: the follow-ups had given
 an administrator without a designation the leadership role centre by default, against that existing rule. Fixed: the
 shared overview stays the default and the picker offers "Shared overview" plus every role centre.
+
+9 December 23:15 UTC, third try (`a99567f9`): 1215 tests, 4 failed. The role-centre fix passed. Three failures were the
+PDF tests; the result correctly refused to pass because the fourth was not:
+`TestAutomationR44.test_conditions_on_linked_fields_and_assignees_from_the_record` (deadline 12 December, expected 11).
+That R44 test, outside this release, compared the rule's deadline, set in its owner's zone (Asia/Dubai), with UTC's
+date, so it failed whenever it ran between 20:00 and 24:00 UTC; this run reached it at 23:35. The test is fixed on
+`main`. This command still tests the release's own source, `a99567f9`, which has the old test: **start it between
+00:00 and 19:00 UTC.**
 
 If Cloud Shell disconnected, or to see how it ended (read-only):
 

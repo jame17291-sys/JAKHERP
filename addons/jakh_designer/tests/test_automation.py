@@ -217,7 +217,10 @@ class TestAutomationR44(TransactionCase):
         elsewhere = self.env['jakh.document'].create({'name': 'Elsewhere', 'code': 'FLOW-LINK-2', 'project_id': other_project.id})
         activity = self.activities(matching, 'For the project manager')
         self.assertEqual(activity.user_id, self.pm, "The to-do goes to the project's manager")
-        self.assertEqual(activity.date_deadline, fields.Date.context_today(self.owner) + timedelta(days=2))
+        # The rule runs in its owner's time zone (Asia/Dubai); context_today reads the zone from the context, not from
+        # the record, so without it this compared against UTC's date and failed from 20:00 to 24:00 UTC.
+        owner_today = fields.Date.context_today(self.owner.with_context(tz=self.owner.tz))
+        self.assertEqual(activity.date_deadline, owner_today + timedelta(days=2))
         self.assertFalse(self.activities(elsewhere, 'For the project manager'), 'Another project does not match')
         any_rule = self.rule('jakh.document', self.spec({'kind': 'create'}, [self.todo('Any')], [
             {'field': 'code', 'operator': 'ilike', 'value': 'NOPE'}, {'field': 'code', 'operator': 'ilike', 'value': 'LINK-3'}],
