@@ -18,7 +18,7 @@ The six shipped files were rebuilt from the VM payload and checked byte for byte
 `handover/live-role-centre-fix-2026-12-15/README.md`), so `main` now matches the live ERP for every shipped file.
 Not recovered: the fix's own tests (not shipped) and its `release.json`/`feature.py` (source commit `229cdaa…` was
 never pushed). A native test for the Site engineering role centre was added on 15 December (it fails on the
-pre-fix file; all 1,216 native tests pass); a frontend test for the dashboard fallback was added the same day (it fails on the pre-fix file).
+pre-fix file; all 1,216 native tests pass); a frontend test for the dashboard fallback was added the same day (it fails on the pre-fix file). What the fix changed: `handover/live-role-centre-fix-2026-12-10/README.md`.
 
 ## Demo ERP box order on every dashboard LIVE — 9 December 2026, 18:05 UTC
 
