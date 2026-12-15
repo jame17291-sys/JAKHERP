@@ -1,0 +1,40 @@
+{
+ "build_metadata_not_shipped": [],
+ "files": {
+  "addons/jakh_ai/__manifest__.py": {
+   "bytes": 1423,
+   "parent_sha256": "973b67248cf7d604935dc3459cb329140dd32df9b374df1d9b31b69132ebbec2",
+   "sha256": "d8e8f931e84d8332ff64f7652fff5ba08c1e5983a5dfe265881edc51151824ca"
+  },
+  "addons/jakh_ai/access.py": {
+   "bytes": 8341,
+   "parent_sha256": "41926c0dd3d45fe48abc38aad6d69da7c135ce1d79f9d61e6decd7f4997017f2",
+   "sha256": "5f882fee002ee96a26bd2af6d1d62e978d69ded3dc06e27cbe85bf1d9d973ca9"
+  },
+  "addons/jakh_ai/i18n/ar.po": {
+   "bytes": 113177,
+   "parent_sha256": "4527c1c26c5f4b8c6cea7343222eaf7e65d936f0e0fb8e658ba43db8b95d28d6",
+   "sha256": "35de97b1a459180eadaf1d4c30fb5c04ef721d092eff5ed02e7107d26e4a4283"
+  },
+  "addons/jakh_ai/views/settings_views.xml": {
+   "bytes": 4104,
+   "parent_sha256": "72112729226ec6755064cfc31f1c936e6280c8df576f09e35f3c3d1d998bff43",
+   "sha256": "755968128274639ae65cb24365a9d71f556d5e4e2744cc15d769fe5884bf8c70"
+  }
+ },
+ "module_versions": {
+  "jakh_ai": [
+   "20.0.1.4.2",
+   "20.0.1.4.3"
+  ]
+ },
+ "parent_commit": "bbae77ac110066be7e4d3df563b203ccb6452e89",
+ "parent_release": "jakh-demo-20261210-role-centre-fix",
+ "release": "jakh-demo-20261215-ai-review-admins",
+ "source_commit": "6a8dcd99f776c84b89dba411932421e80f93e010",
+ "test_files_not_shipped": [
+  "addons/jakh_ai/tests/test_ai_arabic.py",
+  "addons/jakh_ai/tests/test_ai_gate.py",
+  "addons/jakh_operations/tests/test_role_centre.py"
+ ]
+}
