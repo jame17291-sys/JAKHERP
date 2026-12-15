@@ -33,7 +33,7 @@ export function PriceLine({ locale }) {
 export function PricingTeaser({ locale }) {
   const ar = locale === 'ar', i = ar ? 1 : 0, dollars = value => `$${money(locale, value)}`;
   return <section className="container pricing-teaser" aria-labelledby="pricing-teaser-title">
-    <div className="pricing-teaser-copy"><p className="eyebrow">{word(locale, 'PRICING', 'الأسعار')}</p><h2 id="pricing-teaser-title">{word(locale, `Every app. From $${SOFTWARE_PRICE_USD} down to $${LOWEST_PACK_RATE_USD} per user.`, `كل التطبيقات. من ${money(locale, SOFTWARE_PRICE_USD)} إلى ${money(locale, LOWEST_PACK_RATE_USD)} ${arDollarWord(LOWEST_PACK_RATE_USD)} للمستخدم.`)}</h2><p>{word(locale, 'One product with no modules to buy. The bigger your team, the less each user costs. Google Cloud hosting is separate.', 'منتج واحد دون وحدات إضافية للشراء. كلما كبر فريقك، قلّت تكلفة كل مستخدم. استضافة Google Cloud منفصلة.')}</p><a className="text-link" href={url(locale, 'pricing')}>{word(locale, 'See pricing and find your pack', 'اطّلع على الأسعار واعرف باقتك')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
+    <div className="pricing-teaser-copy"><p className="eyebrow">{word(locale, 'PRICING', 'الأسعار')}</p><h2 id="pricing-teaser-title">{word(locale, `Every app. From $${SOFTWARE_PRICE_USD} down to $${LOWEST_PACK_RATE_USD} per user.`, `كل التطبيقات. من ${money(locale, SOFTWARE_PRICE_USD)} إلى ${money(locale, LOWEST_PACK_RATE_USD)} ${arDollarWord(LOWEST_PACK_RATE_USD)} للمستخدم.`)}</h2><p>{word(locale, 'One product with no modules to buy. The bigger your team, the less each user costs. Hosting is separate, in your own account.', 'منتج واحد دون وحدات إضافية للشراء. كلما كبر فريقك، قلّت تكلفة كل مستخدم. الاستضافة منفصلة وفي حساب شركتك.')}</p><a className="text-link" href={url(locale, 'pricing')}>{word(locale, 'See pricing and find your pack', 'اطّلع على الأسعار واعرف باقتك')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div>
     <ol className="pricing-ladder">{USER_PACKS.map(pack => <li key={pack.id}><span className="ladder-name">{pack.name[i]}</span><span className="ladder-users">{word(locale, `Up to ${pack.users} users`, `حتى ${money(locale, pack.users)} ${arUsers(pack.users)}`)}</span><strong><bdi>{dollars(pack.rate)}</bdi><small>{word(locale, 'per user / month', 'لكل مستخدم شهرياً')}</small></strong><span className="ladder-total">{pack.price === null ? word(locale, 'Pay per user', 'ادفع لكل مستخدم') : word(locale, `${dollars(pack.price)} a month`, `${dollars(pack.price)} شهرياً`)}</span></li>)}</ol>
   </section>;
 }
@@ -48,14 +48,14 @@ export function PricingContent({ locale }) {
     ['ما التطبيقات المشمولة؟', 'كل تطبيقات JAKH مشمولة في كل باقة. تختلف الباقات بعدد المستخدمين فقط، لا بالميزات.'],
     ['ماذا لو زاد عدد مستخدمينا عن الباقة؟', 'يُحتسب كل مستخدم إضافي بسعر المستخدم في باقتك، ونُصدر الفاتورة دائماً بالإجمالي الأقل بين الباقات.'],
     ['أكثر من 250 مستخدماً؟', 'تحدث معنا لنتفق على سعر يناسب حجم مجموعتك.'],
-    ['كيف تُحسب الاستضافة؟', 'تكون الاستضافة على Google Cloud. تُناقش المتطلبات والتكلفة بحسب المشروع، وتُدفع رسوم الاستضافة مباشرة إلى Google، وليس إلى JAKH.'],
+    ['كيف تُحسب الاستضافة؟', 'تملك شركتك حساب الاستضافة وتدفع للمزوّد مباشرة، وليس إلى JAKH. نثبّت JAKH على خادمك، والمتطلبات المرجعية مذكورة في هذه الصفحة.'],
     ['وماذا عن تنفيذ النظام؟', 'خطط لنحو ثلاثة أشهر بحسب النطاق. يُتفق في العرض التجاري على التنفيذ والترحيل والتدريب والدعم وأي رسوم.'],
   ] : [
     ['How much does JAKH cost?', `$${SOFTWARE_PRICE_USD} per user per month for up to 10 users, and less per user in bigger packs: 25 users for $250, 100 for $800 and 250 for $1,500 a month.`],
     ['Which apps are included?', 'Every JAKH app is included in every pack. Packs differ only by the number of users, never by features.'],
     ['What if we have more users than our pack?', 'Each extra user costs your pack’s per-user rate, and we always bill whichever pack total is cheaper.'],
     ['More than 250 users?', 'Talk to us and we will agree a price for your group.'],
-    ['How is hosting charged?', 'Hosting is on Google Cloud. Requirements and cost are discussed for your project, and hosting is paid directly to Google, not to JAKH.'],
+    ['How is hosting charged?', 'Your company holds the hosting account and pays the provider directly, not JAKH. We install JAKH on your server; the reference requirements are on this page.'],
     ['What about implementation?', 'Plan for about three months, depending on scope. Implementation, migration, training, support and any charges are agreed in your proposal.'],
   ];
   return <>
@@ -74,11 +74,33 @@ export function PricingContent({ locale }) {
       <div className="subscription-calculator"><h2>{word(locale, 'Find your pack.', 'اعرف باقتك.')}</h2><label htmlFor="pricing-users">{word(locale, 'Number of users', 'عدد المستخدمين')}<input id="pricing-users" name="users" type="number" min="1" step="1" inputMode="numeric" value={users} onChange={e => setUsers(e.target.value)} aria-invalid={quote === null || undefined} aria-describedby={quote === null ? 'subscription-estimate-note pricing-users-error' : 'subscription-estimate-note'}/></label>
         <div className="subscription-total" role="status" aria-live="polite">{quote === null ? <><span>{word(locale, 'Monthly software subscription', 'اشتراك البرنامج الشهري')}</span><strong>—</strong></> : quote.contact ? <><span>{word(locale, `More than ${PACK_MAX_USERS} users`, `أكثر من ${money(locale, PACK_MAX_USERS)} ${arUsers(PACK_MAX_USERS)}`)}</span><strong>{word(locale, 'Talk to us', 'تحدث معنا')}</strong></> : <><span>{word(locale, `${quote.pack.name[0]} pack · monthly software subscription`, `باقة ${quote.pack.name[1]} · اشتراك البرنامج الشهري`)}</span><strong><bdi>{dollars(quote.total)}</bdi>{word(locale, <> <small>USD</small></>, null)}</strong><span className="pack-per-user">{word(locale, `${dollars(quote.perUser)} per user`, `${dollars(quote.perUser)} لكل مستخدم`)}</span></>}</div>
         {quote === null && <p id="pricing-users-error" className="calculator-error" role="alert">{word(locale, 'Enter a positive whole number of users.', 'أدخل عدداً صحيحاً موجباً من المستخدمين.')}</p>}
-        <p id="subscription-estimate-note">{word(locale, 'This calculates the software subscription only. Google Cloud hosting is separate and paid directly to Google.', 'يحسب هذا المبلغ اشتراك البرنامج فقط. استضافة Google Cloud منفصلة وتُدفع تكلفتها مباشرة إلى Google.')}</p>
+        <p id="subscription-estimate-note">{word(locale, 'This calculates the software subscription only. Hosting is separate: your company holds the server account and pays the provider directly.', 'يحسب هذا المبلغ اشتراك البرنامج فقط. الاستضافة منفصلة: تملك شركتك حساب الخادم وتدفع لمزوّد الاستضافة مباشرة.')}</p>
         <a className="button" href={url(locale, 'demo')}>{word(locale, 'Request a demo', 'اطلب عرضاً توضيحياً')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div></section>
-    <section className="container hosting-explanation"><p className="eyebrow">{word(locale, 'HOSTING', 'الاستضافة')}</p><h2>{word(locale, 'Google Cloud, sized to your project.', 'Google Cloud بحسب متطلبات مشروعك.')}</h2><p>{word(locale, 'We discuss your project requirements and hosting cost with you. Hosting is paid directly to Google, separately from the JAKH software subscription.', 'نناقش معك متطلبات مشروعك وتكلفة الاستضافة. تُدفع رسوم الاستضافة مباشرة إلى Google، بصورة منفصلة عن اشتراك برنامج JAKH.')}</p><a className="text-link" href={url(locale, 'implementation')}>{word(locale, 'Review the implementation process', 'راجع إجراءات تنفيذ النظام')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></section>
+    <section className="container hosting-explanation" id="hosting"><p className="eyebrow">{word(locale, 'HOSTING', 'الاستضافة')}</p><h2>{word(locale, 'Your server, in your own account.', 'خادمك، في حساب شركتك.')}</h2><p>{word(locale, 'Your company opens the hosting account, owns the server and its data, and pays the provider directly, separately from the JAKH software subscription. We install JAKH on it and set up the backups. Our set-up tools are built for Google Cloud; another provider is reviewed per project.', 'تفتح شركتك حساب الاستضافة وتملك الخادم وبياناته، وتدفع للمزوّد مباشرة بصورة منفصلة عن اشتراك برنامج JAKH. نثبّت JAKH عليه ونُعد النسخ الاحتياطية. أدوات الإعداد لدينا مصممة لـ Google Cloud، ويُراجع أي مزوّد آخر لكل مشروع.')}</p><h3>{word(locale, 'Reference requirements', 'المتطلبات المرجعية')}</h3><dl className="hosting-requirements">{hostingRequirements(locale).map(([term, detail]) => <div key={term}><dt>{term}</dt><dd>{detail}</dd></div>)}</dl><p>{word(locale, 'These are starting points. We confirm the size for your number of users in your proposal.', 'هذه نقاط بداية. نؤكد الحجم المناسب لعدد مستخدميك في العرض التجاري.')}</p><a className="text-link" href={url(locale, 'implementation')}>{word(locale, 'Review the implementation process', 'راجع إجراءات تنفيذ النظام')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></section>
     <section className="container pricing-faq faq-list"><h2>{word(locale, 'Questions about the offer', 'أسئلة حول الاشتراك')}</h2>{faq.map(([question, answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}</section>
   </>;
+}
+
+function hostingRequirements(locale) {
+  return locale === 'ar' ? [
+    ['الخادم', 'معالجان افتراضيان (2 vCPU) وذاكرة 8 GB للبدء، وهو حجم خادم العرض التجريبي. تبدأ الفرق الأكبر بحجم أعلى.'],
+    ['التخزين', 'قرص SSD بسعة 50 GB للبدء. تزيد المخططات والصور والمستندات المرفوعة من الحاجة إلى المساحة مع الوقت.'],
+    ['السرعة', 'قرص SSD وموقع قريب من مستخدميك. نتحقق من سرعة الاستجابة عند التشغيل، ويمكن تكبير الخادم لاحقاً.'],
+    ['الموقع', 'منطقة قريبة من مكاتبك أو المنطقة التي تفرضها قواعد إقامة البيانات لديك. في الخليج تتوفر لدى Google Cloud منطقتا الدوحة (قطر) والدمام (السعودية، وفق قواعد الوصول لدى Google).'],
+    ['النظام', 'Ubuntu 24.04 LTS وDocker وقاعدة PostgreSQL 16 في حاوية مستقلة.'],
+    ['النسخ الاحتياطية', 'نسخة يومية إلى مخزن في منطقة أخرى داخل حسابك، تُحفظ 35 يوماً، مع اختبار استعادة شهري.'],
+    ['الوصول', 'عنوان ويب لنظامك عبر نفق Cloudflare، فلا يحتاج الخادم إلى منفذ ويب مفتوح.'],
+    ['التكلفة', 'تدفعها شركتك للمزوّد كل شهر، وتختلف بحسب الحجم والمنطقة. نناقشها معك قبل الاشتراك.'],
+  ] : [
+    ['Server', '2 vCPU and 8 GB memory to start, the size the JAKH demo runs on. Larger teams start bigger.'],
+    ['Storage', '50 GB SSD to start. Drawings, photos and documents you upload add to it over time.'],
+    ['Speed', 'An SSD disk and a region close to your users. We check response times at go-live, and the server can be resized later.'],
+    ['Location', 'A region close to your offices, or the one your data-residency rules require. In the Gulf, Google Cloud offers Doha (Qatar) and Dammam (Saudi Arabia, under Google’s access rules).'],
+    ['System', 'Ubuntu 24.04 LTS, Docker and a PostgreSQL 16 database in its own container.'],
+    ['Backups', 'A daily copy to a storage bucket in another region of your account, kept 35 days, with a restore test every month.'],
+    ['Access', 'A web address for your system through a Cloudflare tunnel, so the server needs no open web port.'],
+    ['Cost', 'Paid by your company to the provider each month; it depends on size and region. We go through it with you before you sign up.'],
+  ];
 }
 
 function OwnerInput({ locale, label }) {
@@ -115,19 +137,19 @@ export function AboutContent({ locale }) {
   const promises = locale === 'ar' ? [
     [true, 'نعرض شاشات فعلية', 'كل لقطة على هذا الموقع من JAKH نفسه، ببيانات تجريبية موضّحة.'],
     [true, 'نفصل الخطوات المالية', 'اعتماد المستخلص والفوترة والترحيل والدفع خطوات منفصلة دائماً.'],
-    [true, 'سعر واضح', 'كل التطبيقات في كل باقة، والسعر بحسب عدد المستخدمين فقط، والاستضافة تُدفع مباشرة إلى Google.'],
+    [true, 'سعر واضح', 'كل التطبيقات في كل باقة، والسعر بحسب عدد المستخدمين فقط، والاستضافة في حساب شركتك وتدفعها للمزوّد مباشرة.'],
     [false, 'لا عملاء أو شهادات مختلقة', 'لن نعرض شعارات أو آراء أو شهادات امتثال لا نملكها.'],
     [false, 'لا وعود امتثال قبل التحقق', 'متطلبات كل دولة تُراجع وتُقبل أثناء التنفيذ، لا في صفحة تسويقية.'],
   ] : [
     [true, 'We show actual screens', 'Every screenshot on this site is JAKH itself, with clearly labelled demo data.'],
     [true, 'We keep finance steps separate', 'Certificate approval, invoicing, posting and payment are always distinct steps.'],
-    [true, 'We keep pricing plain', 'Every app in every pack, priced only by the number of users; hosting is paid directly to Google.'],
+    [true, 'We keep pricing plain', 'Every app in every pack, priced only by the number of users; hosting sits in your own account, paid to the provider directly.'],
     [false, 'No invented customers or badges', 'We will not show logos, testimonials or compliance certificates we do not have.'],
     [false, 'No compliance promises before checking', 'Each country’s requirements are reviewed and accepted during implementation, not on a marketing page.'],
   ];
   return <>
     <FounderNote locale={locale}/>
-    <section className="container about-today"><div className="section-heading"><div><p className="eyebrow">{word(locale, 'WHERE JAKH IS TODAY', 'أين يقف JAKH اليوم')}</p><h2>{word(locale, 'A new product you can inspect for yourself.', 'منتج جديد يمكنك تقييمه بنفسك.')}</h2></div></div>
+    <section className="container about-today"><div className="section-heading"><div><p className="eyebrow">{word(locale, 'WHERE JAKH IS TODAY', 'أين يقف JAKH اليوم')}</p><h2>{word(locale, 'A new product you can inspect for yourself.', 'منتج جديد يمكنك تقييمه بنفسك.')}</h2><p>{word(locale, 'JAKH ERP is built and offered by JAKH Enterprises.', 'تطوّر JAKH Enterprises نظام JAKH ERP وتقدّمه.')}</p></div></div>
       <div className="about-principles">{today.map(([title, body]) => <article key={title}><CheckCircleIcon size={27} aria-hidden="true"/><h3>{title}</h3><p>{body}</p></article>)}</div></section>
     <section className="container about-story"><div><p className="eyebrow">{word(locale, 'WHY JAKH', 'لماذا JAKH')}</p><h2>{word(locale, 'Keep the project story connected.', 'حافظ على ترابط معلومات المشروع.')}</h2><p>{word(locale, 'A priced BOQ, a project budget and a certificate each explain a different part of a contracting project. JAKH brings those records into a connected process so your team can review the source and understand the next decision.', 'يشرح جدول الكميات المسعّر وميزانية التنفيذ والمستخلص جوانب مختلفة من مشروع المقاولات. يربط JAKH هذه السجلات ضمن إجراءات مترابطة لتتمكن فرقك من مراجعة المصدر وفهم القرار التالي.')}</p><a className="text-link" href={url(locale, 'roles')}>{word(locale, 'See what each role does in JAKH', 'اطّلع على ما يقوم به كل دور في JAKH')}<ArrowRightIcon className="direction-arrow" size={18} aria-hidden="true"/></a></div><figure className="product-figure"><img {...screenImage('project-control', locale, '(max-width: 900px) 100vw, 50vw')} loading="lazy" decoding="async" alt={word(locale, 'Actual JAKH dashboard with fictional project data', 'لوحة JAKH الفعلية ببيانات مشروع تجريبية')}/><figcaption>{word(locale, 'Illustrative demonstration data', 'بيانات تجريبية توضيحية')}</figcaption></figure></section>
     <section className="container about-promises"><div className="section-heading"><div><p className="eyebrow">{word(locale, 'HOW WE WORK', 'كيف نعمل')}</p><h2>{word(locale, 'What we will and will not do.', 'ما سنفعله وما لن نفعله.')}</h2></div></div>

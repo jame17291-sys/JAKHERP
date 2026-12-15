@@ -32,7 +32,8 @@ test('built pricing, terms and intake agree with the subscription and hosting mo
     const pricing = await read('pricing');
     assert.ok(pricing.includes('id="pricing-users"'));
     assert.ok(pricing.includes(locale==='en'?'All apps included':'جميع التطبيقات مشمولة'));
-    assert.ok(pricing.includes(locale==='en'?'paid directly to Google':'مباشرة إلى Google'));
+    assert.ok(pricing.includes(locale==='en'?'pays the provider directly':'تدفع لمزوّد الاستضافة مباشرة'));
+    assert.ok(pricing.includes('id="hosting"'));
     const terms = await read('terms');
     assert.ok(!terms.includes('do not establish a fixed price, a per-user billing model'));
     assert.ok(!terms.includes('لا تنشئ الأوصاف المنشورة سعرًا ثابتًا أو نموذج تسعير لكل مستخدم'));

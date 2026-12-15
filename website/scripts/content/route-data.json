@@ -5,8 +5,8 @@
     "locale": "en",
     "kind": "home",
     "key": "home",
-    "title": "Construction ERP for UAE and Saudi Contractors | JAKH",
-    "description": "English and Arabic construction ERP for contractors in the UAE and Saudi Arabia, from BOQ to final account, with portals. Every app from $12 down to $6 per user per month."
+    "title": "Construction ERP Software for UAE & Saudi Contractors | JAKH",
+    "description": "Construction ERP and accounting for contractors in Dubai, Abu Dhabi and Saudi Arabia: BOQ, budgets, certificates, retention and payroll, in English and Arabic."
   },
   {
     "id": "en.platform",
@@ -33,7 +33,7 @@
     "kind": "implementation",
     "key": "implementation",
     "title": "Construction ERP Implementation & Data Preparation",
-    "description": "Plan JAKH workflows, data migration, user validation and Google Cloud hosting. Indicative implementation is about three months, subject to scope and complexity."
+    "description": "Plan JAKH workflows, data migration, user validation and hosting requirements. Indicative implementation is about three months, subject to scope and complexity."
   },
   {
     "id": "en.resources",
@@ -50,8 +50,8 @@
     "locale": "en",
     "kind": "demo-form",
     "key": "demo",
-    "title": "Request a 30-Minute Construction ERP Demo",
-    "description": "Explore JAKH around your contracting workflow in a 30-minute demonstration. Tell us your priority; we reply within one day."
+    "title": "Request a 45-Minute Construction ERP Demo",
+    "description": "Explore JAKH around your contracting workflow in a 45-minute demonstration. Tell us your priority; we reply within one day."
   },
   {
     "id": "en.contact",
@@ -60,7 +60,7 @@
     "kind": "contact-form",
     "key": "contact",
     "title": "Contact JAKH About Your Contracting ERP Requirements",
-    "description": "Use the JAKH contact form to discuss product fit, project requirements, Google Cloud hosting or implementation. We reply within one day."
+    "description": "Use the JAKH contact form to discuss product fit, project requirements, hosting requirements or implementation. We reply within one day."
   },
   {
     "id": "en.workflow.tendering-estimating",
@@ -68,7 +68,7 @@
     "locale": "en",
     "kind": "workflow",
     "key": "workflow.tendering-estimating",
-    "title": "Construction Tendering & BOQ Estimating",
+    "title": "Construction Estimating Software: BOQ & Tenders",
     "description": "Review BOQ quantities, resource pricing and estimate versions, then trace the approved tender basis into the project handover.",
     "workflowId": "tendering-estimating"
   },
@@ -78,7 +78,7 @@
     "locale": "en",
     "kind": "workflow",
     "key": "workflow.projects-contracts",
-    "title": "Construction Projects, Contracts & Cost Budgets",
+    "title": "Construction Project Management & Cost Budgets",
     "description": "Connect the accepted estimate to project structure and contract scope. Keep sales value, execution cost budget and release decisions distinct.",
     "workflowId": "projects-contracts"
   },
@@ -98,7 +98,7 @@
     "locale": "en",
     "kind": "workflow",
     "key": "workflow.commercial-certificates-variations",
-    "title": "Construction Certificates, Variations & Retention",
+    "title": "Construction Payment Certificates & Variations",
     "description": "Follow accepted work, interim certificates, variation orders, retention and settlement evidence while keeping certification, billing and payment distinct.",
     "workflowId": "commercial-certificates-variations"
   },
@@ -108,8 +108,8 @@
     "locale": "en",
     "kind": "workflow",
     "key": "workflow.cost-control-finance-reporting",
-    "title": "Construction Cost Control, Finance & Reporting",
-    "description": "Review approved budgets, commitments, posted actual costs and forecast final cost as separate measures, with the records behind each figure.",
+    "title": "Construction Accounting, Cost Control & Reporting",
+    "description": "Construction accounting with cost control: budgets, commitments, posted actual costs and forecast final cost as separate measures, with the records behind each.",
     "workflowId": "cost-control-finance-reporting"
   },
   {
@@ -184,8 +184,8 @@
     "locale": "ar",
     "kind": "home",
     "key": "home",
-    "title": "برنامج ERP للمقاولات في الإمارات والسعودية | JAKH",
-    "description": "نظام ERP للمقاولين في الإمارات والسعودية بالعربية والإنجليزية، من جدول الكميات إلى الحساب الختامي، مع البوابات. كل التطبيقات من 12 إلى 6 دولارات للمستخدم شهرياً."
+    "title": "برنامج مقاولات ومحاسبة ERP للإمارات والسعودية | JAKH",
+    "description": "برنامج ERP ومحاسبة لشركات المقاولات في دبي وأبوظبي والسعودية: جداول الكميات والميزانيات والمستخلصات والمحتجزات والرواتب، بالعربية والإنجليزية."
   },
   {
     "id": "ar.platform",
@@ -212,7 +212,7 @@
     "kind": "implementation",
     "key": "implementation",
     "title": "تنفيذ ERP للمقاولات وإعداد البيانات",
-    "description": "خطط لمسارات JAKH وترحيل البيانات وقبول المستخدمين واستضافة Google Cloud. المدة الاسترشادية نحو ثلاثة أشهر حسب النطاق والتعقيد."
+    "description": "خطط لمسارات JAKH وترحيل البيانات وقبول المستخدمين ومتطلبات الاستضافة. المدة الاسترشادية نحو ثلاثة أشهر حسب النطاق والتعقيد."
   },
   {
     "id": "ar.resources",
@@ -229,8 +229,8 @@
     "locale": "ar",
     "kind": "demo-form",
     "key": "demo",
-    "title": "اطلب عرضًا لبرنامج ERP للمقاولات لمدة 30 دقيقة",
-    "description": "استكشف JAKH وفق مسار عملك في المقاولات خلال عرض توضيحي مدته 30 دقيقة. أخبرنا بأولويتك، ونرد خلال يوم واحد."
+    "title": "اطلب عرضًا لبرنامج ERP للمقاولات لمدة 45 دقيقة",
+    "description": "استكشف JAKH وفق مسار عملك في المقاولات خلال عرض توضيحي مدته 45 دقيقة. أخبرنا بأولويتك، ونرد خلال يوم واحد."
   },
   {
     "id": "ar.contact",
@@ -239,7 +239,7 @@
     "kind": "contact-form",
     "key": "contact",
     "title": "تواصل مع JAKH بشأن متطلبات ERP للمقاولات",
-    "description": "استخدم نموذج تواصل JAKH لمناقشة ملاءمة المنتج ومتطلبات المشروع واستضافة Google Cloud أو التنفيذ. نرد خلال يوم واحد."
+    "description": "استخدم نموذج تواصل JAKH لمناقشة ملاءمة المنتج ومتطلبات المشروع ومتطلبات الاستضافة أو التنفيذ. نرد خلال يوم واحد."
   },
   {
     "id": "ar.workflow.tendering-estimating",
@@ -257,7 +257,7 @@
     "locale": "ar",
     "kind": "workflow",
     "key": "workflow.projects-contracts",
-    "title": "مشاريع المقاولات والعقود وميزانيات التكلفة",
+    "title": "برنامج إدارة مشاريع المقاولات والعقود والميزانيات",
     "description": "اربط الدراسة المعتمدة بهيكل المشروع ونطاق العقد، وافصل قيمة البيع وميزانية تكلفة التنفيذ وقرارات إصدار الميزانية.",
     "workflowId": "projects-contracts"
   },
@@ -277,7 +277,7 @@
     "locale": "ar",
     "kind": "workflow",
     "key": "workflow.commercial-certificates-variations",
-    "title": "مستخلصات المقاولات وأوامر التغيير والمحتجزات",
+    "title": "برنامج مستخلصات المقاولات وأوامر التغيير والمحتجزات",
     "description": "تتبع الأعمال المقبولة والمستخلصات المرحلية وأوامر التغيير والمحتجزات ومستندات التسوية، مع فصل الاعتماد والفوترة والسداد.",
     "workflowId": "commercial-certificates-variations"
   },
@@ -287,7 +287,7 @@
     "locale": "ar",
     "kind": "workflow",
     "key": "workflow.cost-control-finance-reporting",
-    "title": "رقابة تكلفة المقاولات والمالية والتقارير",
+    "title": "برنامج محاسبة مقاولات: رقابة التكلفة والتقارير",
     "description": "راجع الميزانيات المعتمدة والالتزامات والتكاليف الفعلية المرحلة والتكلفة النهائية المتوقعة كمقاييس مستقلة مع المستندات وراء كل رقم.",
     "workflowId": "cost-control-finance-reporting"
   },
@@ -372,8 +372,8 @@
     "locale": "en",
     "kind": "regional",
     "key": "gcc",
-    "title": "UAE Setup: Tax, Arabic Documents & Hosting",
-    "description": "What to confirm for a UAE contractor before go-live: VAT and e-invoicing, Arabic documents, currencies, integrations and Google Cloud hosting."
+    "title": "Construction ERP UAE: VAT, E-invoicing & Arabic",
+    "description": "What to confirm for a UAE contractor before go-live: VAT and e-invoicing, Arabic documents, currencies, integrations and hosting requirements."
   },
   {
     "id": "en.saudi",
@@ -418,7 +418,7 @@
     "kind": "terms",
     "key": "terms",
     "title": "JAKH website and subscription terms",
-    "description": "Terms for this website, subscription pricing, separate Google Cloud hosting, fictional examples and enquiries. Contracts are agreed in writing."
+    "description": "Terms for this website, subscription pricing, separate hosting requirements, fictional examples and enquiries. Contracts are agreed in writing."
   },
   {
     "id": "ar.tour",
@@ -435,8 +435,8 @@
     "locale": "ar",
     "kind": "regional",
     "key": "gcc",
-    "title": "الإعداد في الإمارات: الضريبة والمستندات والاستضافة",
-    "description": "ما يجب تأكيده لشركة مقاولات في الإمارات قبل التشغيل: ضريبة القيمة المضافة والفوترة الإلكترونية والمستندات العربية والعملات والربط واستضافة Google Cloud."
+    "title": "برنامج مقاولات في الإمارات: الضريبة والمستندات العربية",
+    "description": "ما يجب تأكيده لشركة مقاولات في الإمارات قبل التشغيل: ضريبة القيمة المضافة والفوترة الإلكترونية والمستندات العربية والعملات والربط ومتطلبات الاستضافة."
   },
   {
     "id": "ar.saudi",
@@ -481,7 +481,7 @@
     "kind": "terms",
     "key": "terms",
     "title": "شروط موقع JAKH والاشتراك",
-    "description": "شروط هذا الموقع وأسعار الاشتراك واستضافة Google Cloud المنفصلة والأمثلة الخيالية والاستفسارات. تُبرم العقود كتابياً."
+    "description": "شروط هذا الموقع وأسعار الاشتراك والاستضافة في حساب شركتك والأمثلة الخيالية والاستفسارات. تُبرم العقود كتابياً."
   },
   {
     "id": "en.article.variation-billing-register",
@@ -577,8 +577,8 @@
     "locale": "en",
     "kind": "pricing",
     "key": "pricing",
-    "title": "JAKH ERP Pricing: User Packs from $12 down to $6 per User",
-    "description": "$12 per user per month for up to 10 users, down to $6 per user in bigger packs. Every app is included. Google Cloud hosting is separate and paid to Google."
+    "title": "Construction ERP Pricing: $12 down to $6 per User | JAKH",
+    "description": "$12 per user per month for up to 10 users, down to $6 per user in bigger packs. Every app is included. Hosting is separate, in your own account."
   },
   {
     "id": "en.about",
@@ -586,8 +586,8 @@
     "locale": "en",
     "kind": "about",
     "key": "about",
-    "title": "About JAKH ERP for Contracting Teams",
-    "description": "Why JAKH was built, where the product stands today and what we will and will not do for UAE contracting teams."
+    "title": "About JAKH Enterprises, the Company Behind JAKH ERP",
+    "description": "JAKH ERP is made by JAKH Enterprises: why it was built, where the product stands today and what we will and will not do for UAE contracting teams."
   },
   {
     "id": "ar.pricing",
@@ -595,8 +595,8 @@
     "locale": "ar",
     "kind": "pricing",
     "key": "pricing",
-    "title": "أسعار JAKH ERP: باقات المستخدمين من 12 إلى 6 دولارات للمستخدم",
-    "description": "12 دولاراً لكل مستخدم شهرياً حتى 10 مستخدمين، وينخفض إلى 6 دولارات للمستخدم في الباقات الأكبر. جميع التطبيقات مشمولة. استضافة Google Cloud منفصلة وتُدفع مباشرة إلى Google."
+    "title": "أسعار برنامج ERP للمقاولات: من 12 إلى 6 دولارات للمستخدم | JAKH",
+    "description": "12 دولاراً لكل مستخدم شهرياً حتى 10 مستخدمين، وينخفض إلى 6 دولارات للمستخدم في الباقات الأكبر. جميع التطبيقات مشمولة. الاستضافة منفصلة وفي حساب شركتك."
   },
   {
     "id": "ar.about",
@@ -604,8 +604,8 @@
     "locale": "ar",
     "kind": "about",
     "key": "about",
-    "title": "عن JAKH ERP لفرق المقاولات",
-    "description": "لماذا بُني JAKH، وأين يقف المنتج اليوم، وما سنفعله وما لن نفعله لفرق المقاولات في الإمارات."
+    "title": "عن JAKH Enterprises، الشركة المطوّرة لنظام JAKH ERP",
+    "description": "يطوّر JAKH Enterprises نظام JAKH ERP: لماذا بُني، وأين يقف المنتج اليوم، وما سنفعله وما لن نفعله لفرق المقاولات في الإمارات."
   },
   {
     "id": "en.roles",

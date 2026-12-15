@@ -4,15 +4,15 @@ export const pageCallsToAction = {
     "en": {
       "label": "SEE IT ON YOUR OWN PROJECT",
       "title": "Bring one project. We’ll show it in JAKH.",
-      "body": "In 30 minutes we walk through a BOQ, a certificate or a cost overrun you care about. From $12 down to $6 per user per month, every app included.",
-      "action": "Request a 30-minute demo",
+      "body": "In 45 minutes we walk through a BOQ, a certificate or a cost overrun you care about. From $12 down to $6 per user per month, every app included.",
+      "action": "Request a 45-minute demo",
       "target": "demo"
     },
     "ar": {
       "label": "شاهده على مشروعك",
       "title": "أحضر مشروعاً واحداً، ونعرضه لك في JAKH.",
-      "body": "خلال 30 دقيقة نستعرض جدول كميات أو مستخلصاً أو تجاوز تكلفة يهمك. من 12 إلى 6 دولارات أمريكية لكل مستخدم شهرياً، وجميع التطبيقات مشمولة.",
-      "action": "اطلب عرضاً توضيحياً لمدة 30 دقيقة",
+      "body": "خلال 45 دقيقة نستعرض جدول كميات أو مستخلصاً أو تجاوز تكلفة يهمك. من 12 إلى 6 دولارات أمريكية لكل مستخدم شهرياً، وجميع التطبيقات مشمولة.",
+      "action": "اطلب عرضاً توضيحياً لمدة 45 دقيقة",
       "target": "demo"
     }
   },
@@ -85,14 +85,14 @@ export const pageCallsToAction = {
   "tour": {
     "en": {
       "label": "LIKE WHAT YOU SEE?",
-      "title": "Get a 30-minute demo of your own process.",
+      "title": "Get a 45-minute demo of your own process.",
       "body": "Tell us which screens matter to your team and we go through them live.",
       "action": "Request a demo",
       "target": "demo"
     },
     "ar": {
       "label": "أعجبك ما رأيت؟",
-      "title": "احصل على عرض لمدة 30 دقيقة لإجراءاتك.",
+      "title": "احصل على عرض لمدة 45 دقيقة لإجراءاتك.",
       "body": "أخبرنا بالشاشات التي تهم فريقك، وسنستعرضها مباشرة.",
       "action": "اطلب عرضاً توضيحياً",
       "target": "demo"
@@ -118,14 +118,14 @@ export const pageCallsToAction = {
     "en": {
       "label": "SEE IT WORKING",
       "title": "Ask your own questions in a demo.",
-      "body": "In a 30-minute demo we connect an AI assistant to a sample project and walk through the controls.",
+      "body": "In a 45-minute demo we connect an AI assistant to a sample project and walk through the controls.",
       "action": "Request a demo",
       "target": "demo"
     },
     "ar": {
       "label": "شاهده يعمل",
       "title": "اطرح أسئلتك في عرض توضيحي.",
-      "body": "في عرض مدته 30 دقيقة نربط مساعد ذكاء اصطناعي بمشروع تجريبي ونستعرض الضوابط معك.",
+      "body": "في عرض مدته 45 دقيقة نربط مساعد ذكاء اصطناعي بمشروع تجريبي ونستعرض الضوابط معك.",
       "action": "اطلب عرضاً توضيحياً",
       "target": "demo"
     }
@@ -152,7 +152,7 @@ export const pageCallsToAction = {
     "en": {
       "label": "UAE SETUP",
       "title": "Check what your company needs before go-live.",
-      "body": "Invoices, Arabic documents, currencies, connections and Google Cloud hosting: we go through each one with you.",
+      "body": "Invoices, Arabic documents, currencies, connections and hosting requirements: we go through each one with you.",
       "action": "Discuss your setup",
       "target": "contact",
       "query": "?topic=implementation"
@@ -160,7 +160,7 @@ export const pageCallsToAction = {
     "ar": {
       "label": "إعداد الإمارات",
       "title": "تحقق مما تحتاجه شركتك قبل التشغيل.",
-      "body": "الفواتير والمستندات العربية والعملات والربط واستضافة Google Cloud: نراجع كل بند معك.",
+      "body": "الفواتير والمستندات العربية والعملات والربط ومتطلبات الاستضافة: نراجع كل بند معك.",
       "action": "ناقش إعدادك",
       "target": "contact",
       "query": "?topic=implementation"
@@ -218,7 +218,7 @@ export const pageCallsToAction = {
     "en": {
       "label": "SEE THE PORTALS",
       "title": "Watch a supplier bill or a consultant inspection arrive.",
-      "body": "In 30 minutes, switch to the supplier or consultant view and see their answer land on your record.",
+      "body": "In 45 minutes, switch to the supplier or consultant view and see their answer land on your record.",
       "action": "Request a portals demo",
       "target": "demo",
       "query": "?workflow=commercial-certificates-variations"
@@ -226,7 +226,7 @@ export const pageCallsToAction = {
     "ar": {
       "label": "شاهد البوابات",
       "title": "شاهد وصول فاتورة مورد أو فحص استشاري.",
-      "body": "خلال 30 دقيقة، انتقل إلى واجهة المورد أو الاستشاري وشاهد رده يصل إلى سجلك.",
+      "body": "خلال 45 دقيقة، انتقل إلى واجهة المورد أو الاستشاري وشاهد رده يصل إلى سجلك.",
       "action": "اطلب عرضاً توضيحياً للبوابات",
       "target": "demo",
       "query": "?workflow=commercial-certificates-variations"
@@ -254,7 +254,7 @@ export const pageCallsToAction = {
     "en": {
       "label": "SEE THE EVIDENCE",
       "title": "Follow one inspection from delivery to sign-off.",
-      "body": "In 30 minutes: a conditional inspection, its resubmission and the related NCRs on one project.",
+      "body": "In 45 minutes: a conditional inspection, its resubmission and the related NCRs on one project.",
       "action": "Request a quality demo",
       "target": "demo",
       "query": "?workflow=projects-contracts"
@@ -262,7 +262,7 @@ export const pageCallsToAction = {
     "ar": {
       "label": "شاهد الأدلة",
       "title": "تابع فحصاً واحداً من التوريد حتى الاعتماد.",
-      "body": "خلال 30 دقيقة: فحص مشروط وإعادة تقديمه وتقارير عدم المطابقة المرتبطة على مشروع واحد.",
+      "body": "خلال 45 دقيقة: فحص مشروط وإعادة تقديمه وتقارير عدم المطابقة المرتبطة على مشروع واحد.",
       "action": "اطلب عرضاً توضيحياً للجودة",
       "target": "demo",
       "query": "?workflow=projects-contracts"

@@ -40,9 +40,9 @@ export function structuredData(route) {
   const canonical = canonicalFor(route);
   const organization = `${ORIGIN}/#organization`, website = `${ORIGIN}/#website`;
   const graph = [
-    { '@type': 'Organization', '@id': organization, name: 'JAKH ERP', url: ORIGIN, logo: `${ORIGIN}/assets/jakh-brand.svg`, contactPoint: { '@type': 'ContactPoint', contactType: 'sales and enquiries', url: `${ORIGIN}/${route.locale}/contact/`, availableLanguage: ['English','Arabic'] } },
+    { '@type': 'Organization', '@id': organization, name: 'JAKH Enterprises', alternateName: ['JAKH', 'JAKH ERP'], url: ORIGIN, logo: `${ORIGIN}/assets/jakh-brand.svg`, contactPoint: { '@type': 'ContactPoint', contactType: 'sales and enquiries', url: `${ORIGIN}/${route.locale}/contact/`, availableLanguage: ['English','Arabic'] } },
     { '@type': 'SoftwareApplication', '@id': `${ORIGIN}/#software`, name: 'JAKH ERP', applicationCategory: 'BusinessApplication', operatingSystem: 'Web browser', url: `${ORIGIN}/${route.locale}/platform/`, description: 'Construction ERP for estimating, project budgets, procurement, materials, plant, certificates, variations, portals and cost reporting, in English and Arabic.', inLanguage: ['en','ar'], screenshot: `${ORIGIN}/assets/product-portfolio-20261115-1280.webp`, publisher: { '@id': organization }, featureList: ['BOQ estimating','Estimate-to-project handover','Procurement and material lifecycle','Plant, equipment and fleet','Certificates and retention','Variations and cost forecasting','Supplier, consultant, subcontractor and client portals','Quality, HSE and document control','Excel import with review','HR, payroll and WPS','Multi-company management','English and Arabic RTL interface'] },
-    { '@type': 'WebSite', '@id': website, name: 'JAKH ERP', url: ORIGIN, inLanguage: ['en', 'ar'], publisher: { '@id': organization } },
+    { '@type': 'WebSite', '@id': website, name: 'JAKH ERP', alternateName: 'JAKH construction ERP', url: ORIGIN, inLanguage: ['en', 'ar'], publisher: { '@id': organization } },
     { '@type': 'WebPage', '@id': `${canonical}#webpage`, url: canonical, name: route.title,
       description: route.description, inLanguage: route.locale, isPartOf: { '@id': website }, breadcrumb: { '@id': `${canonical}#breadcrumb` } },
     { '@type': 'BreadcrumbList', '@id': `${canonical}#breadcrumb`, itemListElement: breadcrumbs(route) },
@@ -57,8 +57,8 @@ export function structuredData(route) {
         ? `من ${SOFTWARE_PRICE_USD} إلى ${LOWEST_PACK_RATE_USD} دولارات أمريكية لكل مستخدم شهريًا بحسب الباقة، وجميع التطبيقات مشمولة`
         : `$${SOFTWARE_PRICE_USD} down to $${LOWEST_PACK_RATE_USD} USD ${SOFTWARE_PRICE_UNIT} by user pack, all apps included`,
       description: route.locale === 'ar'
-        ? 'تشمل كل باقة جميع التطبيقات ويختلف السعر بعدد المستخدمين فقط. استضافة Google Cloud منفصلة، وتُحدد متطلباتها وتكلفتها لكل مشروع وتُدفع مباشرة إلى Google.'
-        : 'Every user pack includes all apps; only the number of users changes the price. Google Cloud hosting is separate, with requirements and cost discussed per project and paid directly to Google.',
+        ? 'تشمل كل باقة جميع التطبيقات ويختلف السعر بعدد المستخدمين فقط. الاستضافة منفصلة: تملك شركتك حساب الخادم وتدفع لمزوّد الاستضافة مباشرة.'
+        : 'Every user pack includes all apps; only the number of users changes the price. Hosting is separate: your company holds the server account and pays the provider directly.',
     };
   }
   if (route.kind === 'article') {
@@ -66,7 +66,8 @@ export function structuredData(route) {
       description: route.description, inLanguage: route.locale, image: shareImage(route).url,
       mainEntityOfPage: { '@id': `${canonical}#webpage` }, publisher: { '@id': organization } });
   }
-  // No invented author/reviewer, publish date, reviews, customers or legal identity.
+  // Company name from the owner (15 December 2026). No invented author/reviewer, publish date,
+  // reviews, customers, licence number, address or phone.
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 

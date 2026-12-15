@@ -186,3 +186,20 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Breadcrumb data uses the visible labels (Home, Resources, Solutions), not page titles. Every guide must be linked from a solution page (`articleSlugs` in `scripts/content/workflows.json`), and no page may skip a heading level; use a `visually-hidden` H2 where a section has no visible one.
 - The owner approved eight shorter titles on 1 December 2026; keep titles short enough for Google (about 60 characters with "| JAKH ERP").
 - Before the next client change after R21, retain R21's main JS/CSS (`index-D_ucrk4_.js`, `index-D-gwW7X9.css`) as R21 retained R20's (`index-oKxDbi29.js`, `index-DYNbQW_8.css`).
+
+## Company name, customer hosting and search terms (owner, 15 December 2026; website R23, not live)
+- Owner: "Company name JAKH enterprises". The organisation in the page data is `JAKH Enterprises` (alternate names
+  JAKH and JAKH ERP); the footer reads "© 2026 JAKH Enterprises."; About, privacy and terms name it. The product stays
+  JAKH ERP. No licence number, address, phone or legal form until the owner gives them (`tests/seo-r23.test.mjs`).
+- Owner: "Regarding hosting, i want the customer to be in charge of it ... you can put references storage, speed and
+  location etc etc for the host". This supersedes "paid directly to Google": the customer opens the hosting account,
+  owns the server and data and pays the provider; JAKH installs JAKH and sets up backups. Reference requirements are
+  on the Pricing page (`#hosting`, `hostingRequirements()` in `src/commercial-experience.jsx`), taken from
+  `deploy/CUSTOMER-SETUP-PLAN.md` and `deploy/CUSTOMER-SERVER-RUNBOOK.md` (2 vCPU / 8 GB, 50 GB SSD, Ubuntu 24.04,
+  PostgreSQL 16, daily backup to another region kept 35 days with a monthly restore test, Cloudflare tunnel).
+  The set-up tools are built for Google Cloud; another provider is reviewed per project.
+- Owner: "Being found is a disaster, fix it, be aware the JAKH shouldnt be the search word". Titles lead with what
+  buyers search: construction ERP software UAE/Saudi, construction accounting, estimating, project management,
+  payment certificates, pricing; Arabic برنامج مقاولات / برنامج محاسبة مقاولات / برنامج مستخلصات. Keep the brand at
+  the end. The site was not in search indexes on 15 December 2026: Search Console and Bing are owner steps.
+- Demos are 45 minutes (owner decision, supersedes 30 minutes above).

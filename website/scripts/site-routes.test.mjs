@@ -135,9 +135,8 @@ test('pricing schema describes only the confirmed software unit price and separa
     assert.equal(software.offers.offerCount, USER_PACKS.length);
     assert.equal(software.offers.priceCurrency, 'USD');
     assert.match(software.offers.name, route.locale === 'en' ? /all apps included/ : /جميع التطبيقات مشمولة/);
-    assert.match(software.offers.description, /Google Cloud/);
-    assert.match(software.offers.description, route.locale === 'en' ? /paid directly to Google/ : /تُدفع مباشرة إلى Google/);
-    assert.match(software.offers.description, route.locale === 'en' ? /hosting is separate/ : /منفصلة/);
+    assert.match(software.offers.description, route.locale === 'en' ? /holds the server account and pays the provider directly/ : /تملك شركتك حساب الخادم/);
+    assert.match(software.offers.description, route.locale === 'en' ? /Hosting is separate/ : /منفصلة/);
     for (const field of ['billingDuration', 'billingIncrement', 'eligibleQuantity', 'valueAddedTaxIncluded', 'priceValidUntil', 'availability']) {
       assert.ok(!JSON.stringify(software.offers).includes(`"${field}"`));
     }
