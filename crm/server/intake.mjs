@@ -34,6 +34,21 @@ export function cleanSubmission(payload) {
   };
 }
 
+// The website marks likely spam (website/server/enquiries.mjs spamReasons). Only
+// known reason codes are kept; anything else is ignored and the enquiry is new.
+const SPAM_REASON_TEXT = {
+  'too-fast': 'sent seconds after the form opened', 'link-in-name': 'a web link in the name or company',
+  'many-links': 'three or more links', 'spam-words': 'typical spam wording', 'unexpected-script': 'written mostly in an unexpected alphabet',
+};
+
+/** Returns a note for a likely-spam enquiry, or null when the website did not flag it. */
+export function spamNote(payload) {
+  const reasons = payload?.spamReasons;
+  if (!Array.isArray(reasons) || reasons.length > 5) return null;
+  const known = [...new Set(reasons.filter(reason => Object.hasOwn(SPAM_REASON_TEXT, reason)))];
+  return known.length ? `Filed as likely spam by the website: ${known.map(reason => SPAM_REASON_TEXT[reason]).join('; ')}. Move it back to New if it is real.` : null;
+}
+
 /** Returns { id, created }. A repeated submission ID returns the stored enquiry. */
 export function storeEnquiry(db, values, now, { origin = 'website', receivedAt, status = 'new', followUp = null, notes = null, repliedAt = null } = {}) {
   const existing = get(db, 'SELECT id FROM enquiries WHERE submission_id = ?', values.submission_id);

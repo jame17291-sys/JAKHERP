@@ -519,7 +519,7 @@ async function convertEnquiry() {
     values: {
       company_id: match?.id || '', company_name: e.company || '', company_size: e.company_size, contact_name: e.name, contact_email: e.email,
       contact_phone: e.phone, contact_role: e.role, deal_title: `${e.company || e.name} — JAKH ERP`, deal_stage: demo ? 'demo' : 'qualified',
-      deal_next_step: demo ? 'Confirm the 30-minute demo time' : 'Reply and qualify: users, current system, timeline', deal_next_step_date: workday(1),
+      deal_next_step: demo ? 'Confirm the 45-minute demo time' : 'Reply and qualify: users, current system, timeline', deal_next_step_date: workday(1),
       deal_price_cents: state.settings.default_currency === PACK_CURRENCY ? LIST_RATE_USD * 100 : null,
     },
     fields: [
