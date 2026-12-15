@@ -15,14 +15,14 @@ const PRICE_EN = `JAKH is priced per user, and **every app is included** in ever
 - Team, up to ${team.users} users: ${usd(team.price)} a month (${usd(team.rate)} per user)
 - Company, up to ${company.users} users: ${usd(company.price)} a month (${usd(company.rate)} per user)
 - Group, up to ${group.users} users: ${usd(group.price)} a month (${usd(group.rate)} per user)
-Extra users cost the pack's per-user rate, and you are always billed the cheaper total. Google Cloud hosting is separate and paid directly to Google.
+Extra users cost the pack's per-user rate, and you are always billed the cheaper total. Hosting is separate: your company holds the hosting account and pays the provider directly.
 [Pricing and calculator](/en/pricing/) · [DEMO request](/en/demo/)`;
 const PRICE_AR = `تُسعَّر JAKH لكل مستخدم، و**جميع التطبيقات مشمولة** في كل باقة:
 - البداية، حتى ${starter.users} مستخدمين: ${SOFTWARE_PRICE_USD} دولاراً للمستخدم شهرياً
 - الفريق، حتى ${team.users} مستخدماً: ${team.price} دولار شهرياً (${team.rate} دولارات للمستخدم)
 - الشركة، حتى ${company.users} مستخدم: ${company.price} دولار شهرياً (${company.rate} دولارات للمستخدم)
 - المجموعة، حتى ${group.users} مستخدم: ${group.price.toLocaleString('en-US')} دولار شهرياً (${group.rate} دولارات للمستخدم)
-يُحتسب كل مستخدم إضافي بسعر المستخدم في الباقة، ونُصدر الفاتورة دائماً بالإجمالي الأقل. استضافة Google Cloud منفصلة وتُدفع مباشرة إلى Google.
+يُحتسب كل مستخدم إضافي بسعر المستخدم في الباقة، ونُصدر الفاتورة دائماً بالإجمالي الأقل. الاستضافة منفصلة: تملك شركتك حساب الاستضافة وتدفع للمزوّد مباشرة.
 [الأسعار والحاسبة](/en/pricing/) · [طلب عرض توضيحي](/en/demo/)`;
 
 /** Each topic: id, title [en, ar], questions: { id, q: [en, ar], a: [en, ar], k: search words (both languages) }. */
@@ -37,10 +37,10 @@ export const FAQ_TOPICS = Object.freeze([
 [استكشف التطبيقات](/en/platform/) · [الأسعار](/en/pricing/)`],
       k: 'apps modules included features tiers edition all what is included module تطبيقات وحدات مشمول ميزات كل' },
     { id: 'hosting', q: ['How is hosting charged?', 'كيف تُحسب الاستضافة؟'],
-      a: [`JAKH runs on **Google Cloud**. The requirements and hosting cost are discussed for your project, and hosting is paid **directly to Google**, separately from the JAKH subscription. The current website and demo run in the United States; location, backups and recovery are confirmed for each customer.
-[Pricing and hosting](/en/pricing/) · [Implementation](/en/implementation/)`,
-      `يعمل JAKH على **Google Cloud**. تُناقش المتطلبات وتكلفة الاستضافة بحسب مشروعك، وتُدفع الاستضافة **مباشرة إلى Google** بشكل منفصل عن اشتراك JAKH. يعمل الموقع والعرض التجريبي الحاليان في الولايات المتحدة، ويُتفق مع كل عميل على الموقع والنسخ الاحتياطي والاستعادة.
-[الأسعار والاستضافة](/en/pricing/) · [التنفيذ](/en/implementation/)`],
+      a: [`Your company holds the **hosting account** and pays the provider **directly**, separately from the JAKH subscription; we install JAKH on your server and set up the backups. The pricing page lists the reference server, storage, location and backup requirements. The current website and demo run in the United States.
+[Hosting requirements](/en/pricing/#hosting) · [Implementation](/en/implementation/)`,
+      `تملك شركتك **حساب الاستضافة** وتدفع للمزوّد **مباشرة** بشكل منفصل عن اشتراك JAKH، ونثبّت JAKH على خادمك ونُعد النسخ الاحتياطية. تعرض صفحة الأسعار المتطلبات المرجعية للخادم والتخزين والموقع والنسخ الاحتياطية. يعمل الموقع والعرض التجريبي الحاليان في الولايات المتحدة.
+[متطلبات الاستضافة](/en/pricing/#hosting) · [التنفيذ](/en/implementation/)`],
       k: 'hosting host cloud google server servers data location where hosted backup backups استضافة سحابة خادم خوادم جوجل نسخ احتياطي موقع البيانات' },
     { id: 'large', q: [`More than ${PACK_MAX_USERS} users?`, `أكثر من ${PACK_MAX_USERS} مستخدماً؟`],
       a: [`For more than ${PACK_MAX_USERS} users, we agree a price for your group. The published packs go down to ${usd(LOWEST_PACK_RATE_USD)} per user per month at ${PACK_MAX_USERS} users.
@@ -51,9 +51,9 @@ export const FAQ_TOPICS = Object.freeze([
   ] },
   { id: 'start', title: ['Demo and getting started', 'العرض التوضيحي والبدء'], questions: [
     { id: 'demo', q: ['How do I get a demo?', 'كيف أحصل على عرض توضيحي؟'],
-      a: [`Send the DEMO request form and we reply **within one day** to agree a time. The call is a **30-minute** walk through the workflow you choose: an estimate handover, a purchase, a certificate or a cost review.
+      a: [`Send the DEMO request form and we reply **within one day** to agree a time. The call is a **45-minute** walk through the workflow you choose: an estimate handover, a purchase, a certificate or a cost review.
 [DEMO request](/en/demo/) · [Product tour](/en/product-tour/)`,
-      `أرسل نموذج طلب العرض التوضيحي وسنرد **خلال يوم واحد** للاتفاق على موعد. المكالمة عرض لمدة **30 دقيقة** لمسار العمل الذي تختاره: تسليم دراسة أو عملية شراء أو مستخلص أو مراجعة تكلفة.
+      `أرسل نموذج طلب العرض التوضيحي وسنرد **خلال يوم واحد** للاتفاق على موعد. المكالمة عرض لمدة **45 دقيقة** لمسار العمل الذي تختاره: تسليم دراسة أو عملية شراء أو مستخلص أو مراجعة تكلفة.
 [طلب عرض توضيحي](/en/demo/) · [جولة المنتج](/en/product-tour/)`],
       k: 'demo demonstration presentation meeting call see show trial book appointment عرض توضيحي تجربة موعد مكالمة اجتماع شاهد' },
     { id: 'try', q: ['Can I try it myself?', 'هل يمكنني تجربته بنفسي؟'],

@@ -6,6 +6,16 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 15 December 2026 — Website R31 PREPARED (not live): JAKH Enterprises, customer hosting, search titles
+
+**Live website (observed 15 December 2026):** R30 from this partner branch (`website-20261203-r30`, image
+`sha256:8ba4bbd8…c4492`); website R23–R30 went live from `work/website-partners-2026-12-03` without being recorded
+here or merged into `main`. The R23 prepared on `main` that day stopped at its parent gate on the VM (nothing built).
+R31 (`work/website-r31-search-hosting-2026-12-15`, from `bfa2acff`): the owner's 15 December changes and the website
+part of the fix list on the live R30 source, partner programme and Ask JAKH kept; parent only the live R30 image;
+76 pages, 160 redirects, R30 main JS/CSS retained. Owner command `deploy/release/run_website_r31.sh <sha>`.
+[R31 handover](../handover/website-r31-2026-12-15/README.md).
+
 # 3 December 2026 — Prepared, not live: referral partner programme and website assistant (website R23, OPS update, new inbox)
 
 Owner: partner landing page with 20% commission, a referral portal and a short agreement; the new JAKH mailbox for all

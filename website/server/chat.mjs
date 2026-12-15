@@ -151,13 +151,13 @@ function questionTopic(messages) {
 
 const APPROVED_ANSWERS = {
   en: {
-    demo: 'Use the [demo request form](/en/demo/) to book a guided walkthrough. Choose a workflow you’d like to see, such as estimating, purchasing, payment certificates or cost control. The JAKH team will reply within one day to arrange a 30-minute call. [Product tour](/en/product-tour/)',
+    demo: 'Use the [demo request form](/en/demo/) to book a guided walkthrough. Choose a workflow you’d like to see, such as estimating, purchasing, payment certificates or cost control. The JAKH team will reply within one day to arrange a 45-minute call. [Product tour](/en/product-tour/)',
     partner: '**20% of first-year subscription fees JAKH actually receives**, after discounts and excluding VAT and other taxes. Commission is payable after the customer pays the full first-year subscription. Renewals and separate service fees are excluded. [Partner programme](/en/partners/) · [Partner agreement](/en/partners/agreement/)',
     pricing: 'Use the published [JAKH pricing](/en/pricing/) for current subscription fees. For a quote or a specific calculation, [contact JAKH](/en/contact/).',
     monetary: 'For a specific amount, [contact JAKH](/en/contact/). For the workflow and calculation basis, open **Documentation** in JAKH ERP.',
   },
   ar: {
-    demo: 'استخدم [نموذج طلب عرض توضيحي](/ar/demo/) لحجز عرض موجّه. اختر مسار العمل الذي ترغب في رؤيته، مثل التقدير أو المشتريات أو المستخلصات أو ضبط التكلفة. يرد فريق JAKH خلال يوم واحد لترتيب مكالمة لمدة 30 دقيقة. [جولة المنتج](/ar/product-tour/)',
+    demo: 'استخدم [نموذج طلب عرض توضيحي](/ar/demo/) لحجز عرض موجّه. اختر مسار العمل الذي ترغب في رؤيته، مثل التقدير أو المشتريات أو المستخلصات أو ضبط التكلفة. يرد فريق JAKH خلال يوم واحد لترتيب مكالمة لمدة 45 دقيقة. [جولة المنتج](/ar/product-tour/)',
     partner: '**20% من رسوم اشتراك السنة الأولى التي تستلمها JAKH فعلاً**، بعد الخصومات ودون ضريبة القيمة المضافة والضرائب الأخرى. تُدفع العمولة بعد سداد العميل كامل اشتراك السنة الأولى. لا تشمل العمولة التجديدات ورسوم الخدمات المنفصلة. [برنامج الشركاء](/ar/partners/) · [اتفاقية الشريك](/ar/partners/agreement/)',
     pricing: 'راجع [أسعار JAKH المنشورة](/ar/pricing/) لمعرفة رسوم الاشتراك الحالية. للحصول على عرض سعر أو حساب مبلغ محدد، [تواصل مع JAKH](/ar/contact/).',
     monetary: 'لمعرفة مبلغ محدد، [تواصل مع JAKH](/ar/contact/). للاطلاع على مسار العمل وأساس الحساب، افتح **الوثائق** داخل JAKH ERP.',

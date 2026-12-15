@@ -40,7 +40,12 @@ export function buildKnowledge({ routes, readPage }) {
   const parts = ['## Website pages in English and Arabic'];
   for (const page of pages) parts.push(`\n=== PAGE ${page.path} ===\n${pageText(readPage(page.file))}`);
   for (const topic of FAQ_TOPICS) for (const item of topic.questions) parts.push(`\n=== FAQ ${topic.id}/${item.id} ===\n${item.q.join(' / ')}\n${item.a.join('\n')}\nSearch: ${item.k}`);
-  const text = parts.join('\n');
+  // The contact page shows the business email (owner, 15 December 2026); the assistant points to that page instead of
+  // repeating an address, so the knowledge holds no email address.
+  const EMAIL = '[\\w.+-]+@[\\w-]+(?:\\.[\\w-]+)+';
+  const text = parts.join('\n')
+    .replace(new RegExp(`${EMAIL} \\(mailto:[^)]*\\)`, 'gi'), 'the email on the contact page (/en/contact/)')
+    .replace(new RegExp(`(?:mailto:)?${EMAIL}`, 'gi'), 'the email on the contact page');
   if (new RegExp(['o', 'doo'].join(''), 'i').test(text)) throw new Error('The chat knowledge must not name the platform foundation.');
   return { text: 'PUBLIC_WEBSITE_FAQ_ONLY_V1\n' + text, pages: pages.map(page => page.path) };
 }

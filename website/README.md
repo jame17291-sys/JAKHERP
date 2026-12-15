@@ -14,7 +14,7 @@ and the old `/en/pricing/` and `/ar/pricing/` addresses forward to the demo requ
 add a price, a pack or a pricing link anywhere; `tests/subscription.test.mjs` scans every built
 page. `scripts/commercial-offer.mjs` stays only because OPS (`crm/`) checks its packs against it.
 Google Cloud hosting is arranged directly with Google. Implementation is indicatively about three
-months, depending on scope. Reply within one day and 30-minute demos were owner-confirmed.
+months, depending on scope. Reply within one day and 45-minute demos were owner-confirmed.
 Do not invent customers, compliance certification, contact details or SLAs.
 
 ## Local development and validation

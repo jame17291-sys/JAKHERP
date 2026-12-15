@@ -235,3 +235,26 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   remain in the ERP. Keep demo requests on the demo path and commission on the approved partner terms.
 
 - Every ERP chatbot guide link should open the exact workflow procedure in the active language. Keep guide fragments stable and verify their content in the built HTML.
+
+## Company name, customer hosting and search terms (owner, 15 December 2026; website R31, prepared)
+- Owner: "Company name JAKH enterprises". The organisation in the page data is `JAKH Enterprises` (alternate names
+  JAKH and JAKH ERP); the footer reads "© 2026 JAKH Enterprises."; About, privacy and terms name it. The product stays
+  JAKH ERP. No licence number, address, phone or legal form until the owner gives them (`tests/seo-r23.test.mjs`).
+- Owner: "Regarding hosting, i want the customer to be in charge of it ... you can put references storage, speed and
+  location etc etc for the host". This supersedes "paid directly to Google": the customer opens the hosting account,
+  owns the server and data and pays the provider; JAKH installs JAKH and sets up backups. Reference requirements are
+  on the Pricing page (`#hosting`, `hostingRequirements()` in `src/commercial-experience.jsx`), taken from
+  `deploy/CUSTOMER-SETUP-PLAN.md` and `deploy/CUSTOMER-SERVER-RUNBOOK.md` (2 vCPU / 8 GB, 50 GB SSD, Ubuntu 24.04,
+  PostgreSQL 16, daily backup to another region kept 35 days with a monthly restore test, Cloudflare tunnel).
+  The set-up tools are built for Google Cloud; another provider is reviewed per project.
+- Owner: "Being found is a disaster, fix it, be aware the JAKH shouldnt be the search word". Titles lead with what
+  buyers search: construction ERP software UAE/Saudi, construction accounting, estimating, project management,
+  payment certificates, pricing; Arabic برنامج مقاولات / برنامج محاسبة مقاولات / برنامج مستخلصات. Keep the brand at
+  the end. jakh.net pages did not show up in web searches on 15 December 2026, although the owner set up the Search
+  Console Domain property and sitemap on 3 December (R22 handover); its Pages report is the owner's to check. Bing:
+  not wanted (owner, 3 December).
+- Demos are 45 minutes (owner decision, supersedes 30 minutes above).
+- R31 is built on the live R30 partner source (`work/website-partners-2026-12-03`), not on `main`: `main` never had the
+  partner programme or Ask JAKH, so a release from `main` would remove them (the R30 parent gate stopped exactly that
+  on 15 December 2026). Ask JAKH's ready answers say the same about hosting and 45-minute demos, and the chat
+  knowledge holds no email address (the contact page shows it).

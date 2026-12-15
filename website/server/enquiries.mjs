@@ -62,7 +62,32 @@ export function validateEnquiry(value) {
   return {
     name: name.trim(), email: email.trim(), company: company.trim(), message: cleanMessage, type,
     phone: phone.trim(), role, companySize, contactTopic, language,
+    ...(typeof value.elapsedMs === 'number' && Number.isFinite(value.elapsedMs) ? { elapsedMs: value.elapsedMs } : {}),
   };
+}
+
+// Likely-spam check (owner fix list, 15 December 2026). A flagged enquiry is still
+// accepted with the usual reply, so a bot learns nothing, but it is filed in the
+// CRM's Spam list without a new-enquiry email. Staff can move it back to New.
+const MIN_FILL_MS = 3000;
+const SPAM_THRESHOLD = 2;
+const LINK = /\bhttps?:\/\/|\bwww\.[a-z0-9-]/gi;
+const SPAM_WORDS = /\b(?:backlinks?|guest posts?|casino|betting|viagra|cialis|forex|bitcoin|crypto(?:currency)?|seo (?:services?|agency|experts?|packages?)|first page of google|rank(?:ing)? (?:your|on) (?:website|google)|website traffic|email lists?|lead lists?|buy followers)\b/i;
+const UNEXPECTED_SCRIPT = /[\u0400-\u04ff\u3040-\u30ff\u4e00-\u9fff\uac00-\ud7af]/g;
+export const SPAM_REASONS = { 'too-fast': 2, 'link-in-name': 2, 'many-links': 1, 'spam-words': 1, 'unexpected-script': 1 };
+
+/** Returns the reasons an enquiry looks like spam, or [] when it does not score high enough. */
+export function spamReasons(enquiry, elapsedMs) {
+  const reasons = [];
+  // Older pages in a visitor's cache send no timing (undefined or -1): never flag those for speed.
+  if (typeof elapsedMs === 'number' && Number.isFinite(elapsedMs) && elapsedMs >= 0 && elapsedMs < MIN_FILL_MS) reasons.push('too-fast');
+  if (/https?:\/\/|www\./i.test(`${enquiry.name} ${enquiry.company}`)) reasons.push('link-in-name');
+  if ((enquiry.message.match(LINK) || []).length >= 3) reasons.push('many-links');
+  if (SPAM_WORDS.test(`${enquiry.company} ${enquiry.message}`)) reasons.push('spam-words');
+  const letters = (enquiry.message.match(/\p{L}/gu) || []).length;
+  if (letters && (enquiry.message.match(UNEXPECTED_SCRIPT) || []).length / letters > 0.3) reasons.push('unexpected-script');
+  const score = reasons.reduce((sum, reason) => sum + SPAM_REASONS[reason], 0);
+  return score >= SPAM_THRESHOLD ? reasons : [];
 }
 
 function enquiryMailText(enquiry) {
@@ -281,10 +306,14 @@ export function createEnquiryMiddleware({ env = process.env, transport, intake, 
       return sendJson(res, error.status === 413 ? 413 : 400, 'We could not read your enquiry. Please check the form and try again.');
     }
     if (!enquiry) return sendJson(res, 400, 'Please check the form fields and try again.');
+    const { elapsedMs, ...fields } = enquiry;
+    enquiry = fields;
+    const suspect = spamReasons(enquiry, elapsedMs);
+    if (suspect.length) console.warn(JSON.stringify({ event: 'enquiry_likely_spam', reasons: suspect }));
     if (saveToErp) {
       // JAKH ERP is the system of record and notifies administrators. The
       // same submission ID makes the retry idempotent. Email is the fallback.
-      const submission = { ...enquiry, submissionId: randomUUID() };
+      const submission = { ...enquiry, submissionId: randomUUID(), ...(suspect.length ? { spamReasons: suspect } : {}) };
       for (let attempt = 0; attempt < 2; attempt += 1) {
         let stored = false;
         try {
@@ -308,7 +337,7 @@ export function createEnquiryMiddleware({ env = process.env, transport, intake, 
       }
       const result = await mailTransport.sendMail({
         from: settings.from, to: settings.recipient, replyTo: enquiry.email,
-        subject: SUBJECTS[enquiry.type],
+        subject: `${suspect.length ? '[Likely spam] ' : ''}${SUBJECTS[enquiry.type]}`,
         text: enquiryMailText(enquiry),
         disableFileAccess: true, disableUrlAccess: true,
       });

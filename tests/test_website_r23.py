@@ -54,6 +54,8 @@ class WebsiteR23(unittest.TestCase):
         routes = DIST / 'site-routes.json'
         if not routes.exists():
             self.skipTest('Build the reviewed website first')
+        if (ROOT / 'deploy/release/website-r31.json').exists():
+            self.skipTest('The current build is R31; tests/test_website_r31.py checks it')
         engine = R23.configure(30)
         reviewed = json.loads((ROOT / engine.MANIFEST).read_text())
         manifest = engine.make_manifest(ROOT)

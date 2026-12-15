@@ -57,7 +57,7 @@ function commissionRules(locale) {
     ['بعد الخصم', 'تُحتسب على المبلغ الذي يدفعه العميل فعلاً بعد أي خصم.'],
     ['دون ضريبة القيمة المضافة', 'لا تشمل ضريبة القيمة المضافة ولا أي ضرائب أخرى.'],
     ['السنة الأولى فقط', 'لا تشمل التجديدات ولا السنوات اللاحقة.'],
-    ['الاشتراك فقط', 'لا تشمل رسوم التنفيذ أو التهيئة أو ترحيل البيانات أو التدريب أو أي أعمال مخصّصة، ولا تكاليف الاستضافة لدى Google.'],
+    ['الاشتراك فقط', 'لا تشمل رسوم التنفيذ أو التهيئة أو ترحيل البيانات أو التدريب أو أي أعمال مخصّصة، ولا تكاليف الاستضافة.'],
     ['موعد الدفع', 'خلال 30 يوماً من سداد العميل كامل قيمة سنته الأولى.'],
     ['طريقة الدفع', 'تحويل بنكي بالدولار الأمريكي إلى حساب باسمك أو باسم شركتك. يتحمّل الشريك رسوم البنك والتحويل.'],
   ] : [
@@ -65,7 +65,7 @@ function commissionRules(locale) {
     ['After discounts', 'Worked out on what the customer actually pays, after any discount.'],
     ['Excluding VAT', 'VAT and any other taxes are not included.'],
     ['First year only', 'Renewals and later years are not included.'],
-    ['Subscription only', 'Implementation, set-up, data migration, training, custom work and Google hosting costs are not included.'],
+    ['Subscription only', 'Implementation, set-up, data migration, training, custom work and hosting costs are not included.'],
     ['When we pay', 'Within 30 days after the customer has fully paid its first year.'],
     ['How we pay', 'Bank transfer in US dollars to an account in your name or your company’s name. Bank and transfer charges are on the partner’s side.'],
   ];
