@@ -34,6 +34,22 @@ feature (the tile said "Continue: Saved Dashboards"), not a fault. The grips wer
 
 ## Pre-release native tests
 
+**Passed, 15 December 2026, 07:26–07:51 UTC, in Claude's cloud session** (no 40-minute limit, Chrome available): the
+same steps as `native-tests.sh` on exactly the release-files commit `a99567f99a0b7468564303d322249e7d68cdfa1b`:
+Odoo archive checked against `vendor.lock.json` (`53b2b33a58b9`), clean runtime, a new synthetic PostgreSQL 16
+cluster, the 166 reviewed modules installed, then every test of the 13 JAKH addons. Result line:
+`JAKH_NATIVE_PASSED {"tests": 1215, "failures": 0, "errors": 0, "skip_notices": 0}`; the new
+`test_administrators_may_view_any_role_centre_and_nobody_else_may` ran; the three construction PDF tests ran with Chrome
+and passed (nothing was excused). Per addon: operations 523, resources 236, branding 183, core 177, AI 106, portal 87,
+designer 75, meeting 51, estimate 50, workflow 48, MCP 16, migration 13, assurance 10. Run before 19:00 UTC, so the
+automation test's evening failure (fixed later in `dfcc5165`, a test-only change) did not apply. This stands in for the
+GitHub checks that "Before Step 1" asks for while GitHub Actions is refused for billing.
+
+Step 1 copies the pinned Training Library list from `/var/lib/jakh-workspace-order-20261208/`. The weekly clean-up
+(`handover/server-retention-2026-12-09/README.md`) removes release folders untouched for 14 days that no container
+mounts, so run Step 1 soon (before about 22 December); if the file is gone, Step 1 stops at its checksum check and
+nothing changes.
+
 GitHub refused every job of the run for `c9123435` on 9 December (account billing: a failed payment or the spending
 limit), so the native tests did not run there. [NATIVE-TESTS-CLOUD-SHELL.md](NATIVE-TESTS-CLOUD-SHELL.md) runs the same
 `native-regression` steps in Cloud Shell's temporary disk. Step 1 waits for `JAKH_NATIVE_PASSED` there, or green
