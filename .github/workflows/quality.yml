@@ -10,6 +10,8 @@ on:
       - 'ROADMAP.md'
       - 'README.md'
       - 'docs/**'
+    # Only main runs on push; other branches run through their pull request.
+    branches: [main]
   pull_request:
     paths-ignore:
       - 'deploy/**/*.md'
@@ -21,6 +23,11 @@ on:
 
 permissions:
   contents: read
+
+# A newer push or pull request update cancels the older run of the same ref.
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   source-checks:

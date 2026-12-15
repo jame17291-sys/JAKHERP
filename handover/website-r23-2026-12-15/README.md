@@ -1,6 +1,6 @@
 # Website R23: JAKH Enterprises, customer hosting and search titles — 15 December 2026
 
-**Status: PREPARED, not live.** Branch `work/website-r23-search-hosting-2026-12-15`, release
+**Status: PREPARED, not live; merged into `main` on the owner's "Merge" (15 December 2026).** Branch `work/website-r23-search-hosting-2026-12-15`, release
 `jakh-website-20261215-r23`, folder `website-20261215-r23`, manifest `deploy/release/website-r23.json` (72 pages,
 152 redirects). Parent: only the live R22 image `sha256:c67dc887614d2f26f077494147de3025fa50f8017fd7e79f06a26c26e13f7697`.
 Nothing is deployed until the owner runs the command below.
@@ -33,7 +33,9 @@ and location etc etc for the host"; "Being found is a disaster, fix it, be aware
   backups (daily, another region, 35 days, monthly restore test), access (Cloudflare tunnel) and cost, from
   `deploy/CUSTOMER-SETUP-PLAN.md` and `deploy/CUSTOMER-SERVER-RUNBOOK.md`. "Paid directly to Google" and
   "Google Cloud hosting" are gone from buyer pages (the privacy page still says where the website itself is hosted).
-- **Demo length**: 45 minutes everywhere (queued fix).
+- **Demo length**: 45 minutes everywhere, including the English demo page title that the fix list left at 30.
+- **Also in this release, from main** (owner fix list, commit `1766d83`, not yet live): the business email on the
+  contact page and the likely-spam check on enquiries (still accepted; filed in the CRM's Spam list without an email).
 - R21's main JS/CSS (`index-D_ucrk4_.js`, `index-D-gwW7X9.css`, still served by R22) retained for cached pages,
   rebuilt byte for byte from `5836e9d` (jakh.net was not reachable from the build workspace).
 
@@ -41,8 +43,8 @@ and location etc etc for the host"; "Being found is a disaster, fix it, be aware
 
 | Check | Result |
 | --- | --- |
-| Build | 72 pages, 152 redirects; vs R22 only the 72 pages and the new main JS/CSS changed (`index-Ci2flsbP.js`, `index-COpxNFEB.css`); 404 page, favicon and vendor chunk identical |
-| Tests | website 83 (new `tests/seo-r23.test.mjs`); gateway 19; release tooling `tests/test_website_r23.py` 7; portable Python suite passes except modules needing `polib` (not installed here) and the full-history check (shallow clone) |
+| Build | 72 pages, 152 redirects; vs R22 the 72 pages, the new main JS/CSS (`index-TWp6t1RU.js`, `index-COpxNFEB.css`) and the enquiry server changed; 404 page, favicon and vendor chunk identical |
+| Tests | website 85 (new `tests/seo-r23.test.mjs`); gateway 19; CRM 146; release tooling `tests/test_website_r23.py` 7; portable Python suite passes except modules needing `polib` (not installed here) and the full-history check (shallow clone) |
 | Not checked | a browser render (no browser available in this workspace), the hosted build and live gateway (the command checks both, with rollback), what search engines show |
 
 ## To put it live (Google Cloud Shell; jakh.net stays up)

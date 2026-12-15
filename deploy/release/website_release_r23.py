@@ -13,6 +13,8 @@ the customer to be in charge of it ... you can put references storage, speed and
   (construction ERP software UAE/Saudi, construction accounting, estimating, project management, payment
   certificates; Arabic برنامج مقاولات, برنامج محاسبة مقاولات, برنامج مستخلصات), with JAKH at the end.
 - Demonstrations are 45 minutes everywhere (the queued fix; 30 minutes is gone).
+- Also carries the owner's 15 December fix list merged from main (commit 1766d83): business email on the contact
+  page, a likely-spam check on enquiries (still accepted, filed as spam in the CRM), 45-minute demo wording.
 - 72 pages and 152 redirects as in R22. R21's main JS and CSS (still served by R22) are retained for cached pages;
   the vendor chunk is rebuilt unchanged. 404 page, favicon and the ERP paths stay as in R22.
 
@@ -51,6 +53,8 @@ EXPECT_TEXT = {
         '<title>Construction Accounting, Cost Control &amp; Reporting | JAKH ERP</title>',
     '/en/gcc-contractors/?r23=title': '<title>Construction ERP UAE: VAT, E-invoicing &amp; Arabic | JAKH ERP</title>',
     '/en/demo/?r23=45': 'Allow around 45 minutes',
+    '/en/contact/?r23=email': 'erpjakh@gmail.com',
+    '/en/demo/?r23=title': '<title>Request a 45-Minute Construction ERP Demo | JAKH ERP</title>',
     # R21 (owner, 1 December 2026).
     '/en/?r21=icon': ICON_HTML,
     '/ar/?r21=icon': ICON_HTML,
