@@ -2,8 +2,9 @@
 
 ``ai_state`` returns (mode, reason) with mode ``full``, ``checks_only`` or ``off``, evaluated in
 this order: the switch, entitlement (jakh_mcp.access.entitlement: internal user, valid demo
-access on the demo, an active subscription elsewhere), the company, the designation, the
-provider (switched on, a key, the SDK), consent, the person's daily limit and the company's
+access on the demo, an active subscription elsewhere; on the demo a system administrator also
+passes while the AI part cannot run, so the owner sees the checks), the company, the designation,
+the provider (switched on, a key, the SDK), consent, the person's daily limit and the company's
 monthly token budget. Consent comes after the provider: the notice is asked for only when the
 AI part can run. Nothing here is callable over RPC.
 
@@ -105,6 +106,20 @@ def origin_user(env, request=None):
     return user
 
 
+def ai_part_ready(env, settings):
+    """The AI part can run: provider Claude API, the SDK installed and a key."""
+    return settings['provider'] == 'anthropic' and sdk_available() and bool(api_key(env))
+
+
+def demo_administrator_checks(env, settings, origin, reason):
+    """On the demo, a system administrator (the owner's own accounts) who is not a lead also gets JAKH's fixed
+    checks, but only while the AI part cannot run: nothing leaves the system and nothing is counted. The AI part
+    itself stays for leads with valid demo access (owner decision, 15 December 2026). AI connections (jakh_mcp)
+    are unchanged. In View As, ``origin`` is the administrator who started it."""
+    return (reason == 'demo_access_required' and origin.sudo().has_group('base.group_system')
+            and not ai_part_ready(env, settings))
+
+
 def ai_state(env, user, company, origin=None):
     """(mode, reason) for this person in this company. ``origin`` defaults to ``user``."""
     origin = origin or user
@@ -112,7 +127,7 @@ def ai_state(env, user, company, origin=None):
     if not settings['enabled']:
         return 'off', 'switched_off'
     allowed, reason = entitlement(env, origin)
-    if not allowed:
+    if not allowed and not demo_administrator_checks(env, settings, origin, reason):
         return 'off', reason
     if not company.sudo().jakh_ai_enabled:
         return 'off', 'company_off'
@@ -121,7 +136,7 @@ def ai_state(env, user, company, origin=None):
     # The notice says the screen's data goes to Anthropic. While the AI part cannot run (provider off,
     # no SDK or no key) nothing is sent, so the notice is not shown and no acknowledgement is asked for:
     # checks-only mode never shows a statement that is not true on this system.
-    if settings['provider'] != 'anthropic' or not sdk_available() or not api_key(env):
+    if not ai_part_ready(env, settings):
         return 'checks_only', 'provider_off'
     if origin.sudo().jakh_ai_consent_version != DISCLOSURE_VERSION:
         return 'checks_only', 'consent_required'

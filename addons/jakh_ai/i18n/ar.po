@@ -336,8 +336,8 @@ msgstr "المبالغ غير ظاهرة لدورك."
 
 #. module: jakh_ai
 #: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
-msgid "An AI review button on every screen: JAKH's fixed checks run at once, then Claude writes a summary and ranks the risks, from what the person's role can see. Read-only: AI never approves, posts, pays or changes anything. Off by default."
-msgstr "زر مراجعة بالذكاء الاصطناعي في كل شاشة: تعمل فحوص JAKH الثابتة فورًا، ثم يكتب Claude ملخصًا ويرتّب المخاطر، مما يراه دور الشخص. للقراءة فقط: لا يعتمد الذكاء الاصطناعي أي شيء ولا يرحّله ولا يدفعه ولا يغيّره. متوقف افتراضيًا."
+msgid "An AI review button on every screen: JAKH's fixed checks run at once, from what the person's role can see. Once the AI part is set up (provider, key and notice), Claude also writes a summary and ranks the risks. Read-only: AI review never approves, posts, pays or changes anything. On the demo: leads with valid demo access, and administrators while only the checks run. Off by default."
+msgstr "زر مراجعة بالذكاء الاصطناعي في كل شاشة: تعمل فحوص JAKH الثابتة فورًا، مما يراه دور الشخص. وبعد إعداد جزء الذكاء الاصطناعي (المزوّد والمفتاح والإشعار)، يكتب Claude أيضًا ملخصًا ويرتّب المخاطر. للقراءة فقط: لا تعتمد المراجعة بالذكاء الاصطناعي أي شيء ولا ترحّله ولا تدفعه ولا تغيّره. في النسخة التجريبية: للعملاء المحتملين ذوي صلاحية تجريبية سارية، وللمسؤولين ما دامت الفحوص وحدها تعمل. متوقف افتراضيًا."
 
 #. module: jakh_ai
 #: model:ir.module.module,summary:base.module_jakh_ai

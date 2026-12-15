@@ -17,6 +17,17 @@ class TestAiArabic(AiCase):
         cls.env['ir.module.module']._load_module_terms(['jakh_operations', 'jakh_ai'], ['ar_001'], overwrite=True)
         cls.manager.lang = 'ar_001'
 
+    def test_settings_help_says_what_runs_in_both_languages(self):
+        """The switch's help no longer says Claude writes a summary while only the checks run (15 December 2026)."""
+        view = self.env.ref('jakh_ai.settings_ai_review')
+        english = view.with_context(lang='en_US').arch_db
+        self.assertIn('Once the AI part is set up (provider, key and notice), Claude also writes a summary', english)
+        self.assertIn('and administrators while only the checks run', english)
+        self.assertNotIn('run at once, then Claude writes a summary', english)
+        arabic = view.with_context(lang='ar_001').arch_db
+        self.assertIn('وبعد إعداد جزء الذكاء الاصطناعي (المزوّد والمفتاح والإشعار)', arabic)
+        self.assertIn('وللمسؤولين ما دامت الفحوص وحدها تعمل', arabic)
+
     def test_arabic_labels_request_line_and_texts(self):
         claim = self.claim()
         Collector = self.env['jakh.ai.pack'].with_user(self.manager).with_context(lang='ar_001')

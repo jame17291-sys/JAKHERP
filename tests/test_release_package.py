@@ -110,6 +110,24 @@ class ReleasePackageTest(unittest.TestCase):
         self.assertEqual(parent['commit'], '009501005707af16d7519a8c1c184d486c7d3a28')
         self.assertEqual(parent['source'], '3b462f304338cfad6bc76d58c73b8264c3244864e6cbcfc526d0e48702cb0c20')
 
+    def test_a_parent_whose_commit_was_never_pushed_uses_its_checked_equivalent(self):
+        """The live role-centre fix was built from 229cdaa, which is not in Git; bbae77a rebuilds its runtime."""
+        folder = 'handover/live-role-centre-fix-2026-12-10'
+        parent = self.tool.parent_facts(folder)
+        self.assertEqual(parent['commit'], 'bbae77ac110066be7e4d3df563b203ccb6452e89')
+        self.assertEqual(parent['release'], 'jakh-demo-20261210-role-centre-fix')
+        self.assertEqual(parent['app'], 'jakh-demo-r47-role-centre-fix-live')
+        # The digest the live receipt names (owner's read-only check, 15 December 2026).
+        self.assertTrue(parent['source'].startswith('46751a14205aa3a8'))
+        payload = json.loads((ROOT / folder / 'release-controls/payload.json').read_text())
+        self.assertEqual(payload['source_commit'], '229cdaa4553c872817f4bc00018ff5cc716502ec')
+        # main before the source was brought in: it builds the dashboard follow-ups files, not the live fix.
+        with self.assertRaises(SystemExit) as refused:
+            self.tool.equivalent_commit(payload, self.tool.git('rev-parse', '6c26ce0').decode().strip())
+        self.assertIn('changes [] since', str(refused.exception))
+        with self.assertRaises(SystemExit):
+            self.tool.equivalent_commit(payload, 'bbae77a')  # abbreviated: refused
+
 
 if __name__ == '__main__':
     unittest.main()

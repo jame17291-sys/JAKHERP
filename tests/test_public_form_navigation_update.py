@@ -29,6 +29,7 @@ class PublicFormUpdate(unittest.TestCase):
             # The historical composite has its own exact Resources and MCP versions.
             # R46/R47 shipped as image overlays without a release controller here, so modules they moved on
             # keep the exact manifest of the last recorded composite (R45 era) for this historical check.
+            # Later packaged releases freeze theirs too (jakh_ai: the 15 December 2026 administrators release).
             frozen = ROOT / 'tests/fixtures/r45' / f"{module.removeprefix('jakh_')}-manifest.py"
             if frozen.is_file():
                 contents = frozen.read_text()

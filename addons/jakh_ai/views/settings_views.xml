@@ -7,7 +7,7 @@
       <xpath expr="//block[@name='jakh_mcp']" position="after">
         <block title="AI review" name="jakh_ai" groups="base.group_system">
           <setting id="jakh_ai_enabled" string="AI review on every screen"
-                   help="An AI review button on every screen: JAKH's fixed checks run at once, then Claude writes a summary and ranks the risks, from what the person's role can see. Read-only: AI never approves, posts, pays or changes anything. Off by default.">
+                   help="An AI review button on every screen: JAKH's fixed checks run at once, from what the person's role can see. Once the AI part is set up (provider, key and notice), Claude also writes a summary and ranks the risks. Read-only: AI review never approves, posts, pays or changes anything. On the demo: leads with valid demo access, and administrators while only the checks run. Off by default.">
             <field name="jakh_ai_enabled"/>
             <div class="mt-2" invisible="not jakh_ai_enabled">
               <label for="jakh_ai_company_enabled" string="This company"/>

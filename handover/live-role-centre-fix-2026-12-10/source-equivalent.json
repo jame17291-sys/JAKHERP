@@ -1,0 +1,4 @@
+{
+ "commit": "bbae77ac110066be7e4d3df563b203ccb6452e89",
+ "why": "The release's own source commit 229cdaa4553c872817f4bc00018ff5cc716502ec was never pushed. This commit is dashboard follow-ups 32be5ddc plus the six shipped files recovered from release-controls/payload/, so its runtime build is the live runtime for every addon file. scripts/make_release_package.py (equivalent_commit) checks that again each time a package is made on top of this one."
+}
