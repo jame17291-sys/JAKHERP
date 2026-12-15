@@ -1,3 +1,11 @@
+## Demo releases are built only from pushed source — 15 December 2026
+
+Merge the source commit into `main` before making a release package; `scripts/make_release_package.py` and the
+Step 1 of every runbook it writes refuse otherwise. Never hand-make release files or send them to the VM from a
+commit that exists only on one machine (10 December 2026: `229cdaa` went live that way and its tests were lost),
+and record every release that goes live in Git the same day. `tests/test_release_sources_in_git.py` fails if a
+recorded package names a source that is not in Git history (the one listed exception is `229cdaa`).
+
 ## Demo releases must not fill the server — 28 November 2026
 
 Before preparing or running any demo (ERP) release, read `handover/demo-retention-2026-11-28/README.md`.
