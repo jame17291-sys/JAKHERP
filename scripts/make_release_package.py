@@ -13,6 +13,7 @@ and feature.py beside it holds the release's read-only check after the upgrade (
 %(versions)s, must end with env.cr.rollback() and print '<PREFIX>_FEATURE {json}').
 
 What it does, refusing at the first doubt:
+- verifies the source commit against a fresh fetch of the canonical GitHub main branch;
 - the live runtime is, for every addon file, what the runtime build makes from the parent package's source commit
   (each package ships every non-test addon change since its parent), so the files to ship are exactly the non-test
   addon files changed from that commit to source_commit: changed or added only (a removal or rename is refused);
@@ -41,6 +42,7 @@ import tokenize
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATES = Path(__file__).resolve().parent / 'release_templates'
+GITHUB_REPO = 'jame17291-sys/JAKHERP.git'
 sys.path.insert(0, str(ROOT / 'scripts'))
 from build_framework_fork import transform_python  # noqa: E402
 
@@ -58,6 +60,28 @@ def fail(message):
 
 def git(*args):
     return subprocess.run(['git', '-C', str(ROOT), *args], check=True, capture_output=True).stdout
+
+
+def verify_published_source(source):
+    """Require the exact source commit to be reachable from GitHub main now."""
+    try:
+        remote = git('remote', 'get-url', 'origin').decode().strip()
+        if remote.lower() not in {
+            f'https://github.com/{GITHUB_REPO}'.lower(),
+            f'git@github.com:{GITHUB_REPO}'.lower(),
+            f'ssh://git@github.com/{GITHUB_REPO}'.lower(),
+        }:
+            fail('origin must point to github.com/' + GITHUB_REPO)
+        # Keep this fetch's result independent of other fetches in the same checkout.
+        remote_main = git('ls-remote', '--exit-code', remote, 'refs/heads/main').decode().split()[0]
+        git('fetch', '--no-tags', '--no-write-fetch-head', remote, remote_main)
+    except subprocess.CalledProcessError:
+        fail('could not verify GitHub main; check repository access and retry')
+    result = subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor', source, remote_main])
+    if result.returncode == 1:
+        fail(f'source commit {source} is not on GitHub main; publish it before building the release')
+    if result.returncode:
+        fail('could not verify source ancestry; use a complete checkout and retry')
 
 
 def runtime(path, data):
@@ -135,6 +159,7 @@ def build(spec_path, out=None):
     source = git('rev-parse', spec['source_commit'] + '^{commit}').decode().strip()
     if source != spec['source_commit']:
         fail('source_commit must be a full commit SHA')
+    verify_published_source(source)
     if subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor', parent['commit'], source]).returncode:
         fail('the source commit does not contain the parent release')
 
@@ -256,6 +281,7 @@ def runbook(result, ref):
 
 Made by `scripts/make_release_package.py` from `{folder}/release.json`. Release `{n['RELEASE']}` (app `{n['APP']}`) on
 top of the live `{parent['release']}` (app `{parent['app']}`, kept for rollback). Release files: commit `{ref}`.
+Source commit: `{spec['source_commit']}`. Step 1 checks both commits against GitHub `main` before upload.
 Upgrades {upgrade}. {len(result['shipped'])} files ({len(result['added'])} added); not shipped: {', '.join(f'`{t}`' for t in result['tests']) or 'none'}.
 
 **Before Step 1:** the GitHub checks for the release-files commit must be green, the native Odoo tests
@@ -278,9 +304,21 @@ eval "$(ssh-agent -s)" && ssh-add ~/.ssh/google_compute_engine
 [ "$(hostname)" != {VM} ] && (
   set -euo pipefail
   REF={ref}
+  SOURCE={spec['source_commit']}
   SRC="$HOME/jakh-publish-dcwaWA/source"
-  git -C "$SRC" fetch origin main
-  git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
+  ORIGIN=$(git -C "$SRC" remote get-url origin)
+  case "$(printf '%s' "$ORIGIN" | tr '[:upper:]' '[:lower:]')" in
+    https://github.com/{GITHUB_REPO.lower()}|git@github.com:{GITHUB_REPO.lower()}|ssh://git@github.com/{GITHUB_REPO.lower()}) ;;
+    *) echo 'Use a checkout of github.com/{GITHUB_REPO}.' >&2; exit 1 ;;
+  esac
+  MAIN=$(git -C "$SRC" ls-remote --exit-code "$ORIGIN" refs/heads/main | cut -f1)
+  git -C "$SRC" fetch --no-tags --no-write-fetch-head "$ORIGIN" "$MAIN"
+  for COMMIT in "$REF" "$SOURCE"; do
+    git -C "$SRC" merge-base --is-ancestor "$COMMIT" "$MAIN" || {{
+      echo "Release stopped: $COMMIT is not reachable from GitHub main." >&2
+      exit 1
+    }}
+  done
   git -C "$SRC" archive --format=tar.gz "$REF:{folder}/release-controls" > "$HOME/{n['SLUG']}-{spec['date']}.tgz"
   gcloud compute ssh {LOGIN}@{VM} \\
   --zone {ZONE} --project {PROJECT} --command '

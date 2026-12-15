@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 PROVEN = ROOT / 'handover/dashboard-box-order-2026-12-09/release-controls'
@@ -50,7 +51,10 @@ class ReleasePackageTest(unittest.TestCase):
             'slug': 'dashboard-order', 'date': '20261209', 'title': 'Drag the boxes on every dashboard',
             'label': 'dashboard-order', 'source_commit': '009501005707af16d7519a8c1c184d486c7d3a28',
             'parent_package': 'handover/workspace-report-order-2026-12-08', 'parent_label': 'report-order'}))
-        cls.result = make_release_package.build(cls.folder / 'release.json', cls.folder / 'release-controls')
+        # Reproduce a historical package offline. The build gate is tested separately.
+        with patch.object(make_release_package, 'verify_published_source') as verify_source:
+            cls.result = make_release_package.build(cls.folder / 'release.json', cls.folder / 'release-controls')
+        verify_source.assert_called_once_with('009501005707af16d7519a8c1c184d486c7d3a28')
         cls.built = cls.folder / 'release-controls'
 
     @classmethod
@@ -102,6 +106,32 @@ class ReleasePackageTest(unittest.TestCase):
         self.assertIn('jakh-demo-r47-workspace-order-live', text)
         self.assertNotIn('@@', text)
         self.assertIn('/commit/' + 'f' * 40 + '/checks', text)  # green checks, native tests included, before Step 1
+        self.assertIn('SOURCE=' + self.result['spec']['source_commit'], text)
+        self.assertLess(text.index('for COMMIT in "$REF" "$SOURCE"'), text.index('archive --format=tar.gz'))
+
+    def test_source_must_be_reachable_from_the_fetched_github_main(self):
+        source = self.result['spec']['source_commit']
+        remote = b'git@github.com:jame17291-sys/JAKHERP.git\n'
+        for revision, published in ((source, True), (source + '^', False)):
+            with self.subTest(published=published):
+                main = self.tool.git('rev-parse', revision).strip()
+                with patch.object(self.tool, 'git', side_effect=[remote, main + b'\trefs/heads/main\n', b'']) as git:
+                    if published:
+                        self.tool.verify_published_source(source)
+                    else:
+                        with self.assertRaisesRegex(SystemExit, 'is not on GitHub main'):
+                            self.tool.verify_published_source(source)
+                    git.assert_called_with('fetch', '--no-tags', '--no-write-fetch-head', remote.decode().strip(), main.decode())
+
+    def test_source_check_refuses_an_unavailable_or_unrelated_origin(self):
+        source = self.result['spec']['source_commit']
+        with patch.object(self.tool, 'git', return_value=b'https://github.com/fork/JAKHERP.git\n'):
+            with self.assertRaisesRegex(SystemExit, 'origin must point to'):
+                self.tool.verify_published_source(source)
+        error = subprocess.CalledProcessError(128, 'git ls-remote')
+        with patch.object(self.tool, 'git', side_effect=[b'https://github.com/jame17291-sys/JAKHERP.git\n', error]):
+            with self.assertRaisesRegex(SystemExit, 'could not verify GitHub main'):
+                self.tool.verify_published_source(source)
 
     def test_parent_of_a_hand_made_package_is_read_from_its_controller(self):
         parent = self.tool.parent_facts('handover/dashboard-box-order-2026-12-09')
