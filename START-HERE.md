@@ -13,6 +13,13 @@ was recorded in Git, and **the role-centre fix's source is not in any branch**. 
 run the dashboard follow-ups runbook again: its Step 1 refused on 15 December (`preflight`: the live app is not
 dashboard-order), as it should.
 
+**Source brought into Git (15 December 2026):** branch `work/live-role-centre-fix-2026-12-15`, merged into `main`.
+The six shipped files were rebuilt from the VM payload and checked byte for byte against it (see
+`handover/live-role-centre-fix-2026-12-15/README.md`), so `main` now matches the live ERP for every shipped file.
+Not recovered: the fix's own tests (not shipped) and its `release.json`/`feature.py` (source commit `229cdaa…` was
+never pushed). The next ERP release from `main` should add tests for the Site engineering role centre and the
+dashboard fallback.
+
 ## Demo ERP box order on every dashboard LIVE — 9 December 2026, 18:05 UTC
 
 The boxes on the home screen, the 13 area overviews, the Reports hub and the role centres can be dragged (or moved
