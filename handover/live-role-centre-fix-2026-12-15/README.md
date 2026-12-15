@@ -37,9 +37,15 @@ the source is already in Git and only the record is missing; otherwise fetch onl
   turned back into `odoo` in the one Python file that has it), through the same rewrite, equals the live payload.
   So `main` plus these six files is the live runtime for every shipped file. `main` differed from `32be5ddc` only in
   `jakh_designer/tests/test_automation.py` (the deadline test fix).
-- All 41 frontend test files pass. The no-database Python suite gives the same failures with and without the fix
-  (14 failures, 58 errors, all from this shallow clone and missing libraries); the Arabic catalogue and terms tests
-  (9) pass with `polib` installed.
+- All 41 frontend test files pass.
+- The no-database Python suite (`unittest discover -s tests`), set up as GitHub's `native-regression` job does it:
+  a full clone, the pinned Odoo archive (SHA-256 verified) unpacked with `scripts/prepare_source.py` as
+  `JAKH_NATIVE_SOURCE`, the offline RTL compiler from `scripts/install_rtlcss.py` as `JAKH_RTLCSS`, libsass, and
+  Odoo's `requirements.txt` (with `psycopg2-binary` for `psycopg2`; `python-ldap` left out, it needs build headers):
+  **1,346 tests, OK, 9 skipped**, identical with the fix (`f72fad4`) and without it (`6c26ce0`). The skips are the
+  website build (4) and five historical website-release records. A first run in a shallow clone without those
+  libraries showed 14 failures and 58 errors, the same with and without the fix; this run showed every one of them
+  came from the missing history and libraries (the earlier note said so before it was proved).
 - Not run: native Odoo tests (they need the Cloud Shell or GitHub run), browser checks.
 
 ## Still open
