@@ -6,6 +6,19 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 10 December 2026 — Demo ERP: dashboard follow-ups, then a role-centre fix, went live (NOT recorded at the time)
+
+Owner's read-only check on the VM: the running ERP app is **`jakh-demo-r47-role-centre-fix-live`** (release
+`jakh-demo-20261210-role-centre-fix`, image `sha256:cf809bac2e1e…`); `golden.json` names its copy
+`role-centre-fix-2026-12-10T175711Z`, and the nightly reset of 14 December used it normally. The **dashboard
+follow-ups release had already gone live** before it (app `jakh-demo-r47-dashboard-followups-live`, stopped about
+10 December, folder `/var/lib/jakh-dashboard-followups-20261209`); the dashboard-order app is stopped. Neither release
+was recorded in Git, and **the role-centre fix's source is not in any branch**. So `main` is behind live again:
+**do not build an ERP release from `main`** until that source is brought into Git (its release files are on the VM in
+`/var/lib/jakh-role-centre-fix-20261210` and, if made like the others, `/opt/jakh-role-centre-fix-20261210`). Do not
+run the dashboard follow-ups runbook again: its Step 1 refused on 15 December (`preflight`: the live app is not
+dashboard-order), as it should.
+
 # 9 December 2026 — Demo ERP: drag the boxes on every dashboard LIVE (18:05 UTC)
 
 **Live:** release `jakh-demo-20261209-dashboard-order`, app `jakh-demo-r47-dashboard-order-live`, on top of the

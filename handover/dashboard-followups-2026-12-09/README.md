@@ -1,7 +1,8 @@
 # Dashboard follow-ups — release prepared 9 December 2026
 
 Owner, after the dashboard box-order release went live: "any suggestions to improve JAKH ERP?", then "let's just do all
-of them". **Status: release prepared, not run.** Release `jakh-demo-20261209-dashboard-followups` (app
+of them". **Status (observed 15 December): it went live about 10 December, run from outside Git, then a further
+unrecorded release, `jakh-demo-20261210-role-centre-fix`, replaced it (see `START-HERE.md`). Do not run it again.** Release `jakh-demo-20261209-dashboard-followups` (app
 `jakh-demo-r47-dashboard-followups-live`) on top of the live `jakh-demo-20261209-dashboard-order`; source `32be5ddc`,
 release files `a99567f9` (first build `b3f14599` from `8d9db56c`, replaced after the native tests failed one rule). The owner's commands: [RUNBOOK.md](RUNBOOK.md) (two steps).
 
