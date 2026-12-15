@@ -6,6 +6,15 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 15 December 2026 — Website R23 PREPARED (not live): JAKH Enterprises, customer hosting, search titles
+
+Owner, 15 December: company name "JAKH enterprises"; hosting is the customer's, with reference requirements on the
+site; "Being found is a disaster, fix it" (JAKH is not the search word). Branch
+`work/website-r23-search-hosting-2026-12-15`, release `jakh-website-20261215-r23`, manifest
+`deploy/release/website-r23.json` (72 pages, 152 redirects), parent only the live R22 image `c67dc887`. Owner command
+`deploy/release/run_website_search_hosting.sh` (VM stages through systemd-run). R21 main JS/CSS retained. Website
+only; nothing deployed. [R23 handover](../handover/website-r23-2026-12-15/README.md).
+
 # 10 December 2026 — Demo ERP: dashboard follow-ups, then a role-centre fix, went live (NOT recorded at the time)
 
 Owner's read-only check on the VM: the running ERP app is **`jakh-demo-r47-role-centre-fix-live`** (release

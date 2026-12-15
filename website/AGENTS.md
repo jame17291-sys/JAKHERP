@@ -201,5 +201,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - Owner: "Being found is a disaster, fix it, be aware the JAKH shouldnt be the search word". Titles lead with what
   buyers search: construction ERP software UAE/Saudi, construction accounting, estimating, project management,
   payment certificates, pricing; Arabic برنامج مقاولات / برنامج محاسبة مقاولات / برنامج مستخلصات. Keep the brand at
-  the end. The site was not in search indexes on 15 December 2026: Search Console and Bing are owner steps.
+  the end. jakh.net pages did not show up in web searches on 15 December 2026, although the owner set up the Search
+  Console Domain property and sitemap on 3 December (R22 handover); its Pages report is the owner's to check. Bing:
+  not wanted (owner, 3 December).
 - Demos are 45 minutes (owner decision, supersedes 30 minutes above).
