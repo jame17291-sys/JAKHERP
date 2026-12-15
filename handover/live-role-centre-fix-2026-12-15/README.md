@@ -46,10 +46,30 @@ the source is already in Git and only the record is missing; otherwise fetch onl
   website build (4) and five historical website-release records. A first run in a shallow clone without those
   libraries showed 14 failures and 58 errors, the same with and without the fix; this run showed every one of them
   came from the missing history and libraries (the earlier note said so before it was proved).
-- Not run: native Odoo tests (they need the Cloud Shell or GitHub run), browser checks.
+- Not run at first: native Odoo tests, browser checks. Native tests: see the next section.
+
+## Native tests (cloud session, 15 December 2026)
+
+New test `TestRoleCentre.test_site_role_centre_opens_for_a_user_who_reads_material_requests`: an administrator who
+also manages projects (a plain administrator may not read material requests, so the bug never showed for them)
+opens the Site engineering centre for all four periods; the material-request KPI and the "fully issued" gauge must
+be there.
+
+- Same steps as `native-tests.sh`: Odoo archive checked against `vendor.lock.json` (`53b2b33a58b9`), clean runtime,
+  a new synthetic PostgreSQL 16 cluster, the 166 reviewed modules, then every test of the 13 JAKH addons, on `main`'s
+  code plus this test (the source of every addon equals `main` at `9fa1ebb5`; checked by `git diff`).
+- **Full run (08:44–09:07 UTC): passed.** `JAKH_NATIVE_PASSED {"tests": 1216, "failures": 0, "errors": 0,
+  "skip_notices": 0}`; the new test ran; the three construction PDF tests ran with Chrome. Per addon: operations 524,
+  resources 236, branding 183, core 177, AI 106, portal 87, designer 75, meeting 51, estimate 50, workflow 48, MCP 16,
+  migration 13, assurance 10.
+- The new test alone, on that database, with `main`'s pre-fix `role_centre_supply.py` swapped in: it errors with the
+  live bug for every period, `ValueError: Invalid field jakh.material.request.approved_at in condition ('approved_at',
+  '>=', '2026-12-01')`; with the fix back: it passes.
+- An earlier full run (08:18–08:42 UTC) had one failure, the first version of this test itself (it used a plain
+  administrator, so it stopped at its own access check); the other 1,215 tests passed.
 
 ## Still open
 
-- The fix's own tests were not shipped and `229cdaa` was never pushed: add native tests for the Site engineering role
-  centre (approved requests counted by `required_date`) and a frontend test for the dashboard fallback.
+- The fix's own tests were not shipped and `229cdaa` was never pushed. The native Site engineering test is added
+  (next section); still to add: a frontend test for the dashboard fallback.
 - GitHub Actions still refuses every job (account billing), so native tests need Cloud Shell until that is fixed.

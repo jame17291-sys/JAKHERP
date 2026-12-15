@@ -256,6 +256,21 @@ class TestRoleCentre(TransactionCase):
         staff = self.env['jakh.dashboard'].with_user(self.staff)
         self.assertFalse(staff.get_role_centre(period='month', role_family='leadership'))
 
+    def test_site_role_centre_opens_for_a_user_who_reads_material_requests(self):
+        """10 December 2026 (live role-centre fix): the site centre counted material requests by an approval date they
+        do not have, so it failed for anyone who may read them, such as an administrator picking it, and the dashboard
+        with it. It counts approved requests on the day the site needs them."""
+        admin = new_test_user(self.env, login='role.centre.site.admin',
+                              groups='base.group_user,base.group_system,jakh_core.group_project_manager')
+        Dashboard = self.env['jakh.dashboard'].with_user(admin)
+        self.assertTrue(Dashboard.env['jakh.material.request'].has_access('read'))
+        for period in ('month', 'quarter', 'year', 'twelve_months'):
+            with self.subTest(period=period):
+                centre = Dashboard.get_role_centre(period=period, role_family='site')
+                self.assertEqual(centre['family'], 'site')
+                self.assertIn('material_requests', [kpi['key'] for kpi in centre['kpis']])
+                self.assertIn('requests_issued', [gauge['key'] for gauge in centre['gauges']])
+
     def test_dashboard_box_orders_are_each_users_own_and_checked(self):
         """9 December 2026: home apps, area cards and report topics keep each person's dragged order."""
         Users = self.env['res.users'].with_user(self.controller)
