@@ -18,5 +18,12 @@ and are to be tagged before deletion:
 | `archive/wip-s03-catalogue` | `7c8f1ef12a5c7bff552c2e86dea0c9a97276d260` |
 | `archive/r45-search-arabic-layout-20261126` | `6eb10ffba665e53c3ecd74629c66f31e759afd71` |
 
-The tagging and deletion are owner-run; the cloud session could push only its own
-branch. This record does not say they have happened.
+## Completed — 15 December 2026
+
+The owner ran the tagging and deletion from Google Cloud Shell (the cloud session
+could push only its own branch). Checked on GitHub afterwards:
+
+- all five `archive/*` tags exist at the commits above;
+- all 44 listed branches are gone, and no other branch was removed;
+- 20 branches remain: `main`, `archive/jakh-net-2026-09`,
+  `claude/great-hawking-2xdq6t` and 17 `work/` branches.
