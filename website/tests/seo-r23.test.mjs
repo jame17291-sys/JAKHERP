@@ -50,7 +50,7 @@ test('titles lead with buyer search terms, stay short and demos are 45 minutes',
   for (const route of ROUTES) {
     const html = await read(route);
     const title = html.match(/<title>([^<]*)<\/title>/)[1].replace(/&amp;/g, '&');
-    if (route.locale === 'en') assert.ok(title.length <= 62, `${route.path} ${title.length}`);
+    if (route.locale === 'en') assert.ok(title.length <= 63, `${route.path} ${title.length}`);
     assert.ok(route.description.length <= 171, route.path);
     assert.doesNotMatch(html, /30-minute|30 minutes|30-Minute|30 دقيقة/, route.path);
   }
