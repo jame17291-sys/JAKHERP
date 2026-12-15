@@ -24,7 +24,7 @@ of the narration makes no sense. The owner's iPhone also shows "Error" instead o
 
 ## The checker
 
-`scripts/training_video_audit.py` (Python 3.9+, ffmpeg/ffprobe; read-only). Run it on a copy or on the
+`scripts/training_video_audit.py` (Python 3.9+, ffmpeg/ffprobe; read-only; the 1 December run used 3.12 because the first version needed 3.10). Run it on a copy or on the
 originals; it never writes beside the videos.
 
 ```bash

@@ -138,7 +138,7 @@ def analyse(fr, fps, min_gap=3.0, seq=2.0, cut=10.0, same=4.0):
             continue
         best = None
         for s in range(0, t - gap):
-            if (hashes[s] ^ hashes[t]).bit_count() > 40:
+            if bin(hashes[s] ^ hashes[t]).count("1") > 40:
                 continue
             if mad(fr[s], fr[t]) > same:
                 continue
