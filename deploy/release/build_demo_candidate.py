@@ -22,7 +22,15 @@ sys.path.insert(0, '/opt/jakh/scripts')
 from build_framework_fork import verify_runtime
 root=Path('/opt/jakh-runtime')
 manifest, _ = verify_runtime(root)
-assert len(manifest['includedModules']) == 160
+if len(sys.argv) == 2:
+    # The archived R17 image still uses the original runtime inventory.
+    assert len(manifest['includedModules']) == 160
+else:
+    reviewed = set(json.loads(sys.argv[2]))
+    declared = set(manifest['inventory']['installedModules'])
+    assert reviewed == declared, ('runtime profile mismatch', sorted(reviewed - declared), sorted(declared - reviewed))
+    missing = reviewed - set(manifest['includedModules'])
+    assert not missing, ('reviewed runtime modules missing', sorted(missing))
 expected=json.loads(sys.argv[1])
 for name, version in expected.items():
     actual=ast.literal_eval((root/'addons'/name/'__manifest__.py').read_text())['version']
