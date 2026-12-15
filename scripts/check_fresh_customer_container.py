@@ -84,9 +84,13 @@ def verify_candidate(image):
     sys.path.insert(0,str(ROOT/'deploy/release'))
     from build_demo_candidate import CHECK
     versions=source_addon_versions()
+    profile=json.loads((ROOT/'deploy/runtime-modules.json').read_text())
+    modules=profile['installedModules']
+    if not modules:
+        raise ValueError('No reviewed runtime modules found')
     base=['docker','run','--rm','--pull','never','--network','none','--user','101:101','--entrypoint','python',image]
     checked(base+['-m','pip','--disable-pip-version-check','--no-cache-dir','check'],stdout=sys.stderr)
-    checked(base+['-c',CHECK,json.dumps(versions)],stdout=sys.stderr)
+    checked(base+['-c',CHECK,json.dumps(versions),json.dumps(modules)],stdout=sys.stderr)
 
 
 def run(image):

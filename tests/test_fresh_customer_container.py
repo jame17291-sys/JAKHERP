@@ -56,12 +56,17 @@ class FreshCustomerContainer(unittest.TestCase):
             manifest=root/'addons/jakh_operations/__manifest__.py'
             manifest.parent.mkdir(parents=True)
             manifest.write_text("{'version':'20.0.6.21.0'}")
+            profile=root/'deploy/runtime-modules.json'
+            profile.parent.mkdir()
+            profile.write_text(json.dumps({'installedModules':['base','jakh_operations']}))
             with patch.object(M,'ROOT',root),patch.object(M,'checked') as checked:
                 M.verify_candidate('sha256:'+'a'*64)
                 arguments=checked.call_args_list[-1].args[0]
-                self.assertEqual(json.loads(arguments[-1]),{'jakh_operations':'20.0.6.21.0'})
-                self.assertIn('assert actual == version',arguments[-2])
-                self.assertIn('verify_runtime(root)',arguments[-2])
+                self.assertEqual(json.loads(arguments[-1]),['base','jakh_operations'])
+                self.assertEqual(json.loads(arguments[-2]),{'jakh_operations':'20.0.6.21.0'})
+                self.assertIn('assert reviewed == declared',arguments[-3])
+                self.assertIn('assert actual == version',arguments[-3])
+                self.assertIn('verify_runtime(root)',arguments[-3])
 
     def test_missing_manifest_inventory_refuses_before_docker(self):
         import tempfile
