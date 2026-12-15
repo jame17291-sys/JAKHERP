@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createLandingServer } from './index.mjs';
 import { publicRouteManifest } from '../scripts/site-routes.mjs';
-import { brevoTransport, createEnquiryMiddleware, validateEnquiry } from './enquiries.mjs';
+import { brevoTransport, createEnquiryMiddleware, spamReasons, validateEnquiry } from './enquiries.mjs';
 import { createServer, request } from 'node:http';
 
 const env = {
@@ -335,6 +335,39 @@ test('JAKH ERP intake is the system of record; email is only the fallback', asyn
   assert.equal(saved[0].role, 'director');
   assert.equal('website' in saved[0], false, 'The honeypot never reaches the ERP');
   assert.equal((await post(base, { ...valid, language: 'fr' })).status, 400);
+});
+
+test('likely spam is scored from timing, links and wording, and real enquiries are left alone', () => {
+  const clean = validateEnquiry(valid);
+  assert.deepEqual(spamReasons(clean, 45_000), []);
+  assert.deepEqual(spamReasons(clean, undefined), [], 'Older cached pages send no timing and are never flagged for speed');
+  assert.deepEqual(spamReasons(clean, -1), []);
+  assert.deepEqual(spamReasons(clean, 900), ['too-fast']);
+  assert.deepEqual(spamReasons({ ...clean, name: 'Visit https://cheap.example' }, 45_000), ['link-in-name']);
+  assert.deepEqual(spamReasons({ ...clean, message: 'Our ERP project site is www.example.test, please call.' }, 45_000), [], 'One link alone is fine');
+  assert.deepEqual(spamReasons({ ...clean, message: 'We offer SEO services and backlinks: https://a.test https://b.test https://c.test' }, 45_000), ['many-links', 'spam-words']);
+  assert.deepEqual(spamReasons({ ...clean, message: 'We sell guest posts for your blog, reply today.' }, 45_000), [], 'One weak signal alone is not enough');
+  assert.deepEqual(spamReasons({ ...clean, message: 'Здравствуйте, предлагаем услуги продвижения сайта.' }, 45_000), []);
+  assert.deepEqual(spamReasons({ ...clean, message: 'Здравствуйте, предлагаем услуги продвижения сайта.' }, 1200), ['too-fast', 'unexpected-script']);
+  assert.deepEqual(spamReasons({ ...clean, message: 'نريد عرضاً تجريبياً لنظام المقاولات لدينا.' }, 1200), ['too-fast'], 'Arabic is an expected script');
+  assert.equal(validateEnquiry({ ...valid, elapsedMs: 'soon' }).elapsedMs, undefined, 'Odd timing values are ignored, never rejected');
+});
+
+test('likely spam is still accepted, then filed as spam in the ERP or marked in the fallback email', async t => {
+  const saved = [];
+  const messages = [];
+  const transport = { async sendMail(message) { messages.push(message); return { accepted: [env.ENQUIRY_RECIPIENT] }; } };
+  t.mock.method(console, 'warn', () => {});
+  const base = await running(t, { env, transport, intake: async payload => { saved.push(payload); return true; } });
+  const fast = await post(base, { ...valid, elapsedMs: 800 });
+  assert.equal(fast.status, 200, 'A bot gets the usual reply');
+  assert.deepEqual(saved[0].spamReasons, ['too-fast']);
+  assert.equal('elapsedMs' in saved[0], false);
+  assert.equal((await post(base, { ...valid, elapsedMs: 30_000 })).status, 200);
+  assert.equal('spamReasons' in saved[1], false);
+  const mailOnly = await running(t, { env, transport });
+  assert.equal((await post(mailOnly, { ...valid, elapsedMs: 500 })).status, 200);
+  assert.equal(messages.at(-1).subject, '[Likely spam] JAKH demo enquiry');
 });
 
 test('ERP intake retries once with the same submission, then falls back to email', async t => {

@@ -7,7 +7,7 @@ import * as auth from './auth.mjs';
 import { CSV_TABLES, csv, exportAll } from './backup.mjs';
 import { get, settings, transaction } from './db.mjs';
 import { meta, replyDueAt } from './domain.mjs';
-import { MAX_INTAKE_BYTES, cleanSubmission, storeEnquiry } from './intake.mjs';
+import { MAX_INTAKE_BYTES, cleanSubmission, spamNote, storeEnquiry } from './intake.mjs';
 import * as billing from './billing.mjs';
 import * as outbox from './outbox.mjs';
 import { INVITE_TEXT, createPortal, ensurePortalUser } from './portal.mjs';
@@ -464,15 +464,18 @@ export function createApp({ db, env = process.env, now = Date.now, notify = null
     const authorization = req.headers.authorization || '';
     const expected = settings(db).intake_key_sha256 || '';
     if (!authorization.startsWith('Bearer ') || !auth.intakeKeyMatches(expected, authorization.slice(7))) return json(res, 401, { ok: false });
-    let values;
+    let values, spam;
     try {
-      values = cleanSubmission(parseJson(await readBody(req, MAX_INTAKE_BYTES)));
+      const payload = parseJson(await readBody(req, MAX_INTAKE_BYTES));
+      values = cleanSubmission(payload);
+      spam = spamNote(payload);
     } catch (error) {
       return json(res, error.status === 413 ? 413 : 400, { ok: false });
     }
     if (!values) return json(res, 400, { ok: false });
-    const result = transaction(db, () => storeEnquiry(db, values, now()));
-    if (result.created && notify) {
+    const result = transaction(db, () => storeEnquiry(db, values, now(), spam ? { status: 'spam', notes: spam } : {}));
+    // Likely spam waits in the Spam list without a new-enquiry email.
+    if (result.created && notify && !spam) {
       const enquiry = get(db, 'SELECT * FROM enquiries WHERE id = ?', result.id);
       const due = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Dubai', weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
         .format(new Date(replyDueAt(enquiry.received_at)));

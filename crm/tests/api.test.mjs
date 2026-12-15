@@ -99,6 +99,19 @@ describe('website intake (same request the website sends to JAKH ERP)', () => {
     assert.equal((await crm.intake(submission({ type: 'resource', company: '' }))).status, 200);
   });
 
+  test('files website-flagged spam in the Spam list with the reasons and no alert email', async () => {
+    const before = sent.length;
+    const flagged = await crm.intake(submission({ spamReasons: ['too-fast', 'spam-words', 'made-up'] }));
+    assert.equal(flagged.status, 200);
+    const unknownOnly = await crm.intake(submission({ spamReasons: ['made-up'] }));
+    await new Promise(resolve => setTimeout(resolve, 20));
+    assert.equal(sent.length, before + 1, 'Only the enquiry with no known spam reason is notified');
+    const spam = crm.db.prepare('SELECT status, notes FROM enquiries WHERE id = ?').get(flagged.data.id);
+    assert.equal(spam.status, 'spam');
+    assert.equal(spam.notes, 'Filed as likely spam by the website: sent seconds after the form opened; typical spam wording. Move it back to New if it is real.');
+    assert.equal(crm.db.prepare('SELECT status FROM enquiries WHERE id = ?').get(unknownOnly.data.id).status, 'new');
+  });
+
   test('refuses more than 8 KiB', async () => {
     assert.equal((await crm.intake(JSON.stringify({ ...submission(), padding: 'x'.repeat(9000) }))).status, 413);
   });

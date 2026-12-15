@@ -47,7 +47,7 @@ for (const [index, item] of enquiries.entries()) {
 
 const deals = [
   ['Demo Fit-Out Studio', 'fitout', 'dubai', 'qualified', 25, 'Send the implementation outline', 0],
-  ['Illustrative Civil Co.', 'civil', 'abu_dhabi', 'demo', 60, 'Run the 30-minute demo', 2],
+  ['Illustrative Civil Co.', 'civil', 'abu_dhabi', 'demo', 60, 'Run the 45-minute demo', 2],
   ['Placeholder Builders', 'general', 'sharjah', 'proposal', 40, 'Follow up on the proposal', -1],
   ['Fictional Facades LLC', 'specialist', 'dubai', 'negotiation', 18, 'Agree the go-live month', 5],
   ['Sample Interiors Group', 'fitout', 'ajman', 'new', null, null, null],

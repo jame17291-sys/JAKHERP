@@ -51,7 +51,7 @@
     "kind": "demo-form",
     "key": "demo",
     "title": "Request a 30-Minute Construction ERP Demo",
-    "description": "Explore JAKH around your contracting workflow in a 30-minute demonstration. Tell us your priority; we reply within one day."
+    "description": "Explore JAKH around your contracting workflow in a 45-minute demonstration. Tell us your priority; we reply within one day."
   },
   {
     "id": "en.contact",
@@ -229,8 +229,8 @@
     "locale": "ar",
     "kind": "demo-form",
     "key": "demo",
-    "title": "اطلب عرضًا لبرنامج ERP للمقاولات لمدة 30 دقيقة",
-    "description": "استكشف JAKH وفق مسار عملك في المقاولات خلال عرض توضيحي مدته 30 دقيقة. أخبرنا بأولويتك، ونرد خلال يوم واحد."
+    "title": "اطلب عرضًا لبرنامج ERP للمقاولات لمدة 45 دقيقة",
+    "description": "استكشف JAKH وفق مسار عملك في المقاولات خلال عرض توضيحي مدته 45 دقيقة. أخبرنا بأولويتك، ونرد خلال يوم واحد."
   },
   {
     "id": "ar.contact",

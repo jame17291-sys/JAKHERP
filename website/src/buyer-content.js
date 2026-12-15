@@ -247,7 +247,7 @@ export const buyerContent = {
     },
     "formExpectations": {
       "reply": "We reply within one day.",
-      "demo": "Allow around 30 minutes for a product demonstration.",
+      "demo": "Allow around 45 minutes for a product demonstration.",
       "next": "Send your enquiry and we will arrange a suitable time with you.",
       "nextDemo": "Send the form and we reply within one day to agree a time. After the call, you get your own sign-in to the demo company for up to two weeks.",
       "nextContact": "Send the form and we reply within one day.",
@@ -502,7 +502,7 @@ export const buyerContent = {
     },
     "formExpectations": {
       "reply": "نرد خلال يوم واحد.",
-      "demo": "خصص نحو 30 دقيقة للعرض التجريبي للمنتج.",
+      "demo": "خصص نحو 45 دقيقة للعرض التجريبي للمنتج.",
       "next": "أرسل استفسارك وسنتواصل معك لترتيب موعد مناسب.",
       "nextDemo": "أرسل النموذج وسنرد خلال يوم واحد للاتفاق على موعد. وبعد المكالمة تحصل على تسجيل دخول خاص بك إلى الشركة التجريبية لمدة تصل إلى أسبوعين.",
       "nextContact": "أرسل النموذج وسنرد خلال يوم واحد.",

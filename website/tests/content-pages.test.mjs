@@ -48,6 +48,7 @@ test('actual page anchors and images resolve to canonical pages, native login, s
     for (const match of body.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)) {
       const href = decode(match[1]);
       if (Object.values(SIGN_IN_HREFS).includes(href) || href.startsWith('https://') && !href.startsWith('https://jakh.net')) continue;
+      if (href === 'mailto:erpjakh@gmail.com' && route.kind === 'contact-form') continue; // The business email, contact page only.
       const url = new URL(href, 'https://jakh.net' + route.path);
       if (url.pathname.startsWith('/assets/') || downloads.has(url.pathname)) { await access(join(dist, url.pathname.slice(1)));continue; }
       assert.ok(resolvePage(url.pathname), `${route.path}: broken page link ${href}`);
@@ -91,7 +92,9 @@ test('home hydration excludes guide bodies, forms preserve backend contract and 
     for (const kind of ['demo', 'contact']) {
       const html = await readFile(join(dist, locale, kind, 'index.html'), 'utf8');
       for (const name of ['name', 'email', 'company', 'message', 'website']) assert.ok(html.includes(`name="${name}"`));
-      assert.ok(!html.includes('mailto:'));assert.ok(!html.includes('@yahoo.com'));
+      // The owner chose to show the business email on the contact page only (15 December 2026).
+      const mailtos = html.match(/mailto:[^"]*/g) || [];
+      assert.deepEqual(mailtos, kind === 'contact' ? ['mailto:erpjakh@gmail.com'] : []);assert.ok(!html.includes('@yahoo.com'));
     }
   }
   const original = JSON.parse(await readFile(new URL('../scripts/content/articles.json', import.meta.url)));
