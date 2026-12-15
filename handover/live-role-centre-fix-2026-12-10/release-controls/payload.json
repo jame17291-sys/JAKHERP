@@ -1,0 +1,53 @@
+{
+ "build_metadata_not_shipped": [],
+ "files": {
+  "addons/jakh_core/__manifest__.py": {
+   "bytes": 2150,
+   "parent_sha256": "f03a389920f54d3746d7a7a6080e272ae9d99070b8d97c91e828e3ddcdb129cf",
+   "sha256": "41ae00bcb583d1ab38f982b7d45f6942f7ec8f5c2eb73cbb023b4f8f1227bed2"
+  },
+  "addons/jakh_core/i18n/ar.po": {
+   "bytes": 329193,
+   "parent_sha256": "b24b917878a214029a8c0053de69ff67753a0539b5c32fde9a67344ff637a06d",
+   "sha256": "7d2346f51a963750ebd1a8fb10be418f1db9bbd8f4f4546a4a3051456dcf66b9"
+  },
+  "addons/jakh_core/static/src/dashboard.js": {
+   "bytes": 23186,
+   "parent_sha256": "a05d55e273b8ce474f0e1625d1366da39f888129fa2ba77eedd1d0b94cfcca17",
+   "sha256": "4e896d68d660d6b60567925f6d42db4ffe055d2eb17b95a648f08cd0ae4fef34"
+  },
+  "addons/jakh_core/static/src/reorder.scss": {
+   "bytes": 2366,
+   "parent_sha256": "068a7063c45ea14e41a1a5fc350fd17d4bf141fdbd3baa08bc14900c5ba683ab",
+   "sha256": "a3d0709894e3ff046c89248c5c9fbb44036de1085e42082d1bff8fa1484e5147"
+  },
+  "addons/jakh_operations/__manifest__.py": {
+   "bytes": 3602,
+   "parent_sha256": "8ffc179ccfc35de851861896b6487596fa1fa50018a09abcc75d7710b7c2a908",
+   "sha256": "d7ae0121791b3b2128f786b1cb2f35d61b54085a11cbfc1bb2a09a603d13f486"
+  },
+  "addons/jakh_operations/models/role_centre_supply.py": {
+   "bytes": 26991,
+   "parent_sha256": "74c1a16a1a3fd80fe7e7c58c9a763536508a9a17586f6795f06b33ece8e02f2d",
+   "sha256": "2433ebbf3bbffcdb66dc8b80e141eecb2f1c50a2051573cc7c157b994e1019d7"
+  }
+ },
+ "module_versions": {
+  "jakh_core": [
+   "20.0.2.36.1",
+   "20.0.2.36.2"
+  ],
+  "jakh_operations": [
+   "20.0.6.29.5",
+   "20.0.6.29.6"
+  ]
+ },
+ "parent_commit": "32be5ddcbdd5c411524246d9dcf2c95a4d10dcda",
+ "parent_release": "jakh-demo-20261209-dashboard-followups",
+ "release": "jakh-demo-20261210-role-centre-fix",
+ "source_commit": "229cdaa4553c872817f4bc00018ff5cc716502ec",
+ "test_files_not_shipped": [
+  "addons/jakh_designer/tests/test_automation.py",
+  "addons/jakh_operations/tests/test_role_centre.py"
+ ]
+}
