@@ -153,8 +153,10 @@ class Dashboard(models.AbstractModel):
     @api.model
     def _jakh_role_centre_site(self, period):
         scope = self._jakh_scope()
-        kpis = [self._jakh_flow('material_requests', self.env._('Material requests approved'), 'jakh.material.request', scope,
-                                'approved_at', None, 'jakh_operations.action_material_requests', period)
+        # A material request keeps who approved it but not when, so an approved one counts on the day the site needs it.
+        requests = scope + [('state', 'in', ['approved', 'done'])]
+        kpis = [self._jakh_flow('material_requests', self.env._('Material requests approved'), 'jakh.material.request', requests,
+                                'required_date', None, 'jakh_operations.action_material_requests', period)
                 if self._jakh_readable('jakh.material.request') else None,
                 self._jakh_flow('deliveries', self.env._('Deliveries received'), 'stock.picking',
                                 scope + [('state', '=', 'done'), ('picking_type_code', '=', 'incoming')], 'date_done', None,
@@ -183,13 +185,13 @@ class Dashboard(models.AbstractModel):
             gauges.append(self._jakh_gauge('cases_overdue', self.env._('Open actions overdue'), self._jakh_ratio(overdue * 100, total),
                                            10, 100, 'percent', 'low', 'jakh_assurance.action_cases', open_cases))
         if self._jakh_readable('jakh.material.request'):
-            raised = self._jakh_period_sum('jakh.material.request', scope + [('state', '!=', 'cancelled')], 'approved_at', None, period)
-            issued = self._jakh_period_sum('jakh.material.request', scope + [('state', '=', 'done')], 'approved_at', None, period)
+            raised = self._jakh_period_sum('jakh.material.request', requests, 'required_date', None, period)
+            issued = self._jakh_period_sum('jakh.material.request', scope + [('state', '=', 'done')], 'required_date', None, period)
             gauges.append(self._jakh_gauge('requests_issued', self.env._('Material requests fully issued'), self._jakh_ratio(issued * 100, raised),
                                            80, 100, 'percent', 'high', 'jakh_operations.action_material_requests', scope))
         chart = self._jakh_monthly_count_chart('site_activity', self.env._('Site activity by month'), [
             (self.env._('Site diaries'), 'jakh.site.diary', scope, 'date'),
-            (self.env._('Material requests'), 'jakh.material.request', scope, 'approved_at'),
+            (self.env._('Material requests'), 'jakh.material.request', requests, 'required_date'),
             (self.env._('Deliveries'), 'stock.picking', scope + [('state', '=', 'done'), ('picking_type_code', '=', 'incoming')], 'date_done'),
             (self.env._('Quality and HSE cases'), 'jakh.assurance.case', scope, 'submitted_at')], period)
         return {

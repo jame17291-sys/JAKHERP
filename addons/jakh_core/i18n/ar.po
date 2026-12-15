@@ -8481,3 +8481,9 @@ msgstr "النظرة العامة المشتركة"
 #: code:addons/jakh_core/static/src/dashboard.xml:0
 msgid "As an administrator you can see the dashboard of any role."
 msgstr "بصفتك مسؤولاً، يمكنك عرض لوحة معلومات أي دور."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "That role centre could not be opened."
+msgstr "تعذّر فتح مركز الدور هذا."

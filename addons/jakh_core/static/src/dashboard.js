@@ -72,15 +72,29 @@ export class JakhDashboard extends Component {
         // Before the first answer there is no period: the server opens on the database's default one
         // (month to date; the last twelve months on a demonstration database) and says which it chose.
         await this.load(async () => {
-            const data = await this.orm.call("jakh.dashboard", "get_data", [], {
-                project_offsets: { ...this.state.projectOffsets }, project_limit: 20, period: this.state.period || false,
-                role_family: this.state.roleFamily || false,
-            });
+            let data;
+            try {
+                data = await this.fetchDashboard(this.state.roleFamily);
+            } catch (error) {
+                // 10 December 2026: a chosen role centre that fails must not take the dashboard down with it, nor the
+                // picker it was chosen in (the choice is kept in the browser, so every later visit failed too).
+                if (!this.state.roleFamily) { throw error; }
+                data = await this.fetchDashboard("");
+                this.keepRole("");
+                this.roleNotOpened();
+            }
             const chosen = data?.role_centre?.period?.key;
             if (chosen && !this.state.period) {
                 this.state.period = chosen;
             }
             return data;
+        });
+    }
+
+    fetchDashboard(family) {
+        return this.orm.call("jakh.dashboard", "get_data", [], {
+            project_offsets: { ...this.state.projectOffsets }, project_limit: 20, period: this.state.period || false,
+            role_family: family || false,
         });
     }
 
@@ -146,14 +160,26 @@ export class JakhDashboard extends Component {
     async setRole(family) {
         if (this.state.loading) { return; }
         this.state.editing = false;
-        this.state.roleFamily = family;
-        if (family) { browser.localStorage.setItem(ROLE_VIEW_KEY, family); } else { browser.localStorage.removeItem(ROLE_VIEW_KEY); }
         await this.load(async () => {
-            const roleCentre = await this.orm.call("jakh.dashboard", "get_role_centre", [], {
-                period: this.state.period || false, role_family: family || false });
+            let roleCentre;
+            try {
+                roleCentre = await this.orm.call("jakh.dashboard", "get_role_centre", [], {
+                    period: this.state.period || false, role_family: family || false });
+            } catch {
+                this.roleNotOpened(); // what was shown stays, and the choice is not kept
+                return this.state.data;
+            }
+            this.keepRole(family);
             return { ...this.state.data, role_centre: roleCentre };
         });
     }
+
+    keepRole(family) {
+        this.state.roleFamily = family;
+        if (family) { browser.localStorage.setItem(ROLE_VIEW_KEY, family); } else { browser.localStorage.removeItem(ROLE_VIEW_KEY); }
+    }
+
+    roleNotOpened() { this.notification.add(_t("That role centre could not be opened."), { type: "warning" }); }
 
     /** The role shown in the picker: the one chosen, else the one the server opened. */
     get shownRole() { return this.state.data.role_centre?.family || this.state.roleFamily || ""; }

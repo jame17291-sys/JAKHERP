@@ -2,14 +2,14 @@
 // keyboard focus, while dragging and always on touch screens.
 .jakh-reorder-item { position: relative; min-width: 0; transition: opacity .15s, transform .15s; }
 .jakh-reorder-handle {
-    position: absolute; z-index: 2; top: -9px; inset-inline-start: 50%; transform: translateX(-50%); display: grid; place-items: center;
+    // Centred without a direction: the RTL compiler turns a translateX() round, so a right-to-left rule here was undone.
+    position: absolute; z-index: 2; top: -9px; inset-inline: 0; margin: 0 auto; display: grid; place-items: center;
     width: 44px; height: 18px; padding: 0; border: 1px solid var(--jakh-line, #dce8e6); border-radius: 999px; background: white;
     color: var(--jakh-muted, #5e7375); cursor: grab; touch-action: none; opacity: 0; transition: opacity .15s;
     > span { width: 18px; height: 6px; background: radial-gradient(circle, currentColor 1.2px, transparent 1.6px) 0 0 / 6px 3px; }
     &:hover { color: var(--jakh-ink, #183e42); border-color: #9cc4b8; }
     &:focus-visible { outline: 3px solid #146e65; outline-offset: 2px; }
 }
-[dir="rtl"] .jakh-reorder-handle, .o_rtl .jakh-reorder-handle { transform: translateX(50%); }
 .jakh-reorder-item:hover > .jakh-reorder-handle, .jakh-reorder-handle:focus-visible, .jakh-reorder-dragging > .jakh-reorder-handle { opacity: 1; }
 // Touch: always shown, also on touch laptops that have a mouse too, and a larger grip for a finger (24 px tall; the
 // rows on a phone are 10 px apart, so it sits mostly inside its own box).
