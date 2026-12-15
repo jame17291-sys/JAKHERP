@@ -126,7 +126,7 @@ Claude for its own findings; the fixed checks use their own thresholds.
 
 | Setting | Default | Note |
 |---|---|---|
-| AI review on every screen | off | Independent of the AI connections (MCP) switch; uses the same entitlement: internal users, on the demo leads with valid demo access, elsewhere an active JAKH subscription. |
+| AI review on every screen | off | Independent of the AI connections (MCP) switch; uses the same entitlement: internal users, on the demo leads with valid demo access (and system administrators while only the checks run), elsewhere an active JAKH subscription. |
 | This company | on | Switch one company off. |
 | Designations allowed | all | Empty means every internal designation. |
 | AI provider | Off (checks only) | Off: nothing leaves the system and nobody is asked to accept the notice. Claude API (Anthropic): see Privacy. There is no Google Cloud (Vertex) option in this version. |
@@ -232,12 +232,15 @@ run one at a time and share the worker with mail and reminders; measure before a
 
 ## View As on the demo
 
-Only leads with valid demo access see AI review on the demo; administrators, support and staff
-accounts do not (reason `demo_access_required`), so the owner checks it with a lead account.
+On the demo, leads with valid demo access see AI review. Since 15 December 2026 (owner decision,
+`jakh_ai 20.0.1.4.3`) system administrators, the owner's own accounts, see it too, but only while the
+AI part cannot run (checks only: nothing leaves the system, nothing is counted); once the AI part is
+set up they get `demo_access_required` again. Other internal accounts (support, staff, shared
+View As users on their own) do not. AI connections (MCP) are unchanged: leads only.
 
 In View As the session user is a shared demonstration user, which is not a lead. The
 entitlement, the consent, the daily cap, the saved-answer cache and who may read an answer use
-the lead who started View As (`request.session['jakh_view_as']`), stored on each review as
+the lead (or administrator) who started View As (`request.session['jakh_view_as']`), stored on each review as
 `origin_user_id`. The designation restriction applies to the designation being viewed.
 
 **Nightly demo reset.** `jakh_branding/models/demo_reset.py` now keeps the `jakh_ai.*` settings

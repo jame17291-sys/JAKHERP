@@ -132,8 +132,44 @@ def parent_facts(folder):
         if len(found) != 1:
             fail('cannot read the parent app from ' + str(folder))
         app = found[0]
-    return {'release': payload['release'], 'commit': payload['source_commit'], 'source': sha256(raw).hexdigest(),
+    commit = payload['source_commit']
+    equivalent = folder / 'source-equivalent.json'
+    if equivalent.exists():
+        commit = equivalent_commit(payload, json.loads(equivalent.read_text())['commit'])
+    return {'release': payload['release'], 'commit': commit, 'source': sha256(raw).hexdigest(),
             'files': payload['files'], 'module_versions': payload['module_versions'], 'app': app}
+
+
+def equivalent_commit(payload, commit):
+    """A Git commit that builds the parent package's runtime exactly, for a parent whose own source commit is not in
+    Git (the 10 December role-centre fix: its commit was never pushed, its source was recovered from the payload).
+
+    Refused unless: the commit is a full SHA in Git; the parent payload's own parent commit is in Git and an ancestor;
+    the non-test addon files changed between those two commits are exactly the payload's files, each changed or added
+    as the payload says; each builds byte for byte to the payload's sha256; and every upgraded module's manifest has
+    the payload's new version. The runtime of the parent's parent is that commit's build (its own package checked it),
+    so the live runtime is then exactly this commit's build for every addon file."""
+    if not re.fullmatch(r'[0-9a-f]{40}', commit) or git('rev-parse', commit + '^{commit}').decode().strip() != commit:
+        fail('source-equivalent.json needs a full commit SHA that is in Git')
+    base = payload['parent_commit']
+    if subprocess.run(['git', '-C', str(ROOT), 'merge-base', '--is-ancestor', base, commit]).returncode:
+        fail(f'the equivalent commit does not contain the parent package\'s own parent {base}')
+    changes = {}
+    for line in git('diff', '--name-status', '--no-renames', base, commit, '--', 'addons').decode().splitlines():
+        status, path = line.split('\t')
+        if '/tests/' not in path:
+            changes[path] = status
+    expected = {path: 'A' if entry['parent_sha256'] is None else 'M' for path, entry in payload['files'].items()}
+    if changes != expected:
+        fail(f'the equivalent commit changes {sorted(changes.items())} since {base}, the package {sorted(expected.items())}')
+    for path, entry in payload['files'].items():
+        if sha256(runtime(path, git('show', f'{commit}:{path}'))).hexdigest() != entry['sha256']:
+            fail(f'{path}: the equivalent commit does not build the file the parent package shipped')
+    for module, (_old, new) in payload['module_versions'].items():
+        version = ast.literal_eval(git('show', f'{commit}:addons/{module}/__manifest__.py').decode())['version']
+        if version != new:
+            fail(f'{module}: the equivalent commit has version {version}, the package {new}')
+    return commit
 
 
 def render(template, values):
