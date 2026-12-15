@@ -20,6 +20,9 @@ on:
       - 'README.md'
       - 'docs/**'
   workflow_dispatch:
+  # Weekly full run of the two long jobs that no longer run on every push to main.
+  schedule:
+    - cron: '23 1 * * 1'
 
 permissions:
   contents: read
@@ -297,6 +300,8 @@ jobs:
           python3 -B tests/docker_flatten_check.py --store '${{ matrix.store }}'
 
   native-regression:
+    # Long job: runs on pull requests, the weekly schedule and manual runs, not on each push to main.
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -458,6 +463,8 @@ jobs:
         run: echo 'Synthetic native/source/RTL regression only; no production secrets, customer DB, business sign-off, localization or service-SLA acceptance. Private logs/configuration/state are not uploaded.'
 
   customer-onboarding-container:
+    # Long job: runs on pull requests, the weekly schedule and manual runs, not on each push to main.
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
