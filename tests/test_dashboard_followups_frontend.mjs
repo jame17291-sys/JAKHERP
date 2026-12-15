@@ -79,4 +79,72 @@ assert.equal(again.state.roleFamily, "plant", "a new visit opens on the chosen r
 await view.setRole("");
 assert.equal(dash.browser.localStorage.getItem("jakh.dashboard.roleView.v1"), null);
 
-console.log("Dashboard follow-ups: side menu order, order announcement and administrator role view passed");
+// ------------------------------------------------------------------ a role centre that fails (live fix, 10 December 2026)
+// A chosen role centre that errors must not take the dashboard down, and must not be kept in the browser (before the
+// fix every later visit failed too). `failing` lists the role families whose role centre the server refuses.
+function failingDashboard(failing, { stored = "", base = true } = {}) {
+    const log = { calls: [], warnings: [] };
+    const refuse = (family) => { if (failing.includes(family)) { throw new Error(`Invalid field (${family})`); } };
+    const services = {
+        orm: { call: async (...args) => {
+            log.calls.push(plain(args));
+            const family = args[3]?.role_family || "";
+            if (args[1] === "get_data") {
+                if (!base) { throw new Error("Dashboard down"); }
+                refuse(family);
+                return { cards: [], companies: [], portfolio: [], role_choices: [{ family: "leadership" }, { family: "site" }],
+                    role_centre: { family: family || "leadership", period: { key: "month" } } };
+            }
+            refuse(family);
+            return { family: family || "leadership" };
+        } },
+        notification: { add: (message, options) => log.warnings.push([message, options?.type]) },
+    };
+    const context = withReorder({ Component: class {}, proxy: (value) => value, useProps: () => ({}), standardActionServiceProps: {},
+        onMounted() {}, useService: (name) => services[name], getModuleEntries: () => [], getFirstActionMenu: () => null,
+        registry: { category: () => ({ add() {} }) }, user: { context: { lang: "en_US" } },
+        makeContext: (values) => Object.assign({}, ...values), rpc: async () => ({}),
+        JakhProblemNumber: class {}, JakhChart: class {}, JAKH_COLORS: {}, Intl });
+    if (stored) { context.browser.localStorage.setItem("jakh.dashboard.roleView.v1", stored); }
+    vm.runInContext(strip(read("../addons/jakh_core/static/src/dashboard.js")) + "\nthis.Dashboard = JakhDashboard;", context);
+    const board = new context.Dashboard(); board.setup();
+    return { board, log, stored: () => context.browser.localStorage.getItem("jakh.dashboard.roleView.v1") };
+}
+const NOT_OPENED = ["That role centre could not be opened.", "warning"];
+
+// A visit that opens on a stored role whose centre fails falls back to the shared overview and forgets the choice.
+const stale = failingDashboard(["site"], { stored: "site" });
+await stale.board.refresh();
+eq(stale.log.calls.map((call) => [call[1], call[3].role_family]), [["get_data", "site"], ["get_data", false]],
+    "the failing role, then the shared overview");
+assert.equal(stale.board.state.error, "", "the dashboard still opens");
+assert.equal(stale.board.state.data.role_centre.family, "leadership");
+assert.equal(stale.board.state.roleFamily, "", "the failing choice is dropped");
+assert.equal(stale.stored(), null, "and no longer kept in this browser");
+eq(stale.log.warnings, [NOT_OPENED], "the person is told");
+await stale.board.refresh();
+eq(stale.log.calls.at(-1)[3].role_family, false, "the next visit does not ask for the failing role again");
+assert.equal(stale.log.warnings.length, 1);
+
+// Nothing chosen and the dashboard itself fails: the error is shown as before, with no second request.
+const down = failingDashboard([], { base: false });
+await down.board.refresh();
+assert.equal(down.log.calls.length, 1);
+assert.equal(down.board.state.error, "Dashboard down");
+eq(down.log.warnings, [], "no role-centre warning when no role was chosen");
+
+// Choosing a role whose centre fails keeps what was shown and does not keep the choice.
+const picking = failingDashboard(["site"]);
+await picking.board.refresh();
+await picking.board.setRole("site");
+assert.equal(picking.board.state.error, "", "the dashboard stays open");
+assert.equal(picking.board.state.data.role_centre.family, "leadership", "what was shown stays");
+assert.equal(picking.board.shownRole, "leadership", "the picker shows the role still on screen");
+assert.equal(picking.board.state.roleFamily, "");
+assert.equal(picking.stored(), null, "the failing choice is not kept");
+eq(picking.log.warnings, [NOT_OPENED]);
+await picking.board.setRole("leadership");
+assert.equal(picking.stored(), "leadership", "a working choice is still kept");
+eq(picking.log.warnings.length, 1);
+
+console.log("Dashboard follow-ups: side menu order, order announcement, administrator role view and failing role centre passed");

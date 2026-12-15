@@ -70,6 +70,19 @@ be there.
 
 ## Still open
 
-- The fix's own tests were not shipped and `229cdaa` was never pushed. The native Site engineering test is added
-  (next section); still to add: a frontend test for the dashboard fallback.
+- The fix's own tests were not shipped and `229cdaa` was never pushed. Both are replaced: the native Site engineering
+  test (above) and a frontend test for the dashboard fallback (below).
 - GitHub Actions still refuses every job (account billing), so native tests need Cloud Shell until that is fixed.
+
+## Frontend test for the dashboard fallback (15 December 2026)
+
+`tests/test_dashboard_followups_frontend.mjs` (already in the CI list) now also loads `dashboard.js` with a server
+that refuses one role centre and checks: a visit that opens on a stored role whose centre fails falls back to the
+shared overview, drops the stored choice and shows "That role centre could not be opened." once (the next visit does
+not ask for that role again); with no role chosen, a failing dashboard shows its error as before, with no second
+request and no warning; choosing a failing role keeps what was shown, does not keep the choice and warns, while a
+working choice is still kept.
+
+- With the fix: passes. All 41 frontend test files pass.
+- Against the pre-fix `dashboard.js` (`main` at `6c26ce0`): fails at its first check (the old code made no
+  fallback request).
