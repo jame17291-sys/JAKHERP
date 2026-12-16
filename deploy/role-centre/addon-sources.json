@@ -1,0 +1,117 @@
+{
+  "addons/jakh_ai/__manifest__.py": {
+    "path": "addons/jakh_ai/__manifest__.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "973b67248cf7d604935dc3459cb329140dd32df9b374df1d9b31b69132ebbec2"
+  },
+  "addons/jakh_ai/access.py": {
+    "path": "addons/jakh_ai/access.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "f33569e7c7436bce4fa90db4832c36c5d167dc59042103d62b8e553a3bd636ee"
+  },
+  "addons/jakh_ai/i18n/ar.po": {
+    "path": "addons/jakh_ai/i18n/ar.po",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "4527c1c26c5f4b8c6cea7343222eaf7e65d936f0e0fb8e658ba43db8b95d28d6"
+  },
+  "addons/jakh_ai/tests/test_ai_arabic.py": {
+    "path": "addons/jakh_ai/tests/test_ai_arabic.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "83c5f0d0d82c74f8be8feca0fc4f62ebc58c513878a029ff8c9761ff5cd11f51"
+  },
+  "addons/jakh_ai/tests/test_ai_gate.py": {
+    "path": "addons/jakh_ai/tests/test_ai_gate.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "2f21247942130283947e4a7b291220d4d33eacb985abcbe99b835077d125c5ad"
+  },
+  "addons/jakh_ai/views/settings_views.xml": {
+    "path": "addons/jakh_ai/views/settings_views.xml",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "72112729226ec6755064cfc31f1c936e6280c8df576f09e35f3c3d1d998bff43"
+  },
+  "addons/jakh_branding/tests/test_activity_clock.py": {
+    "path": "addons/jakh_branding/tests/test_activity_clock.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "eec6e47a1857add25d7c4bf9138d85f981f9925046dc1a208fea80f0a56c1c92"
+  },
+  "addons/jakh_branding/tests/test_branding.py": {
+    "path": "addons/jakh_branding/tests/test_branding.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "7ad3dd3339fc061fb873bafd6726f89b63a3eca2f2c0db629edea37b76798a84"
+  },
+  "addons/jakh_branding/tests/test_demo_walkthrough_fixes.py": {
+    "path": "addons/jakh_branding/tests/test_demo_walkthrough_fixes.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "16f7326cfc7d00b3d12f38b410f492261d832e9432df5d7c0e3f71be92fca03c"
+  },
+  "addons/jakh_branding/tests/test_view_as_dashboards.py": {
+    "path": "addons/jakh_branding/tests/test_view_as_dashboards.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "3381c56f3ed988a2372bb2dd7b2d2acce53279470f950dfca1e0dc5e2b3a80dc"
+  },
+  "addons/jakh_core/tests/test_construction_setup.py": {
+    "path": "handover/main-live-sync-2026-12-02/live-runtime/addons/jakh_core/tests/test_construction_setup.py",
+    "ref": "20d21b7810e58f7c36d6aee78a10eae03c1ee394",
+    "sha256": "33e193881b3843c7422305c2728f02a832803fed23909869b35b8a7cdb1fd110"
+  },
+  "addons/jakh_designer/tests/test_automation.py": {
+    "path": "addons/jakh_designer/tests/test_automation.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "ee1588318e684f1aa011d591a38212d57b5d0ff2e362a6ec390a5ffef525976c"
+  },
+  "addons/jakh_operations/tests/test_pdf_renderer.py": {
+    "path": "handover/main-live-sync-2026-12-02/live-runtime/addons/jakh_operations/tests/test_pdf_renderer.py",
+    "ref": "20d21b7810e58f7c36d6aee78a10eae03c1ee394",
+    "sha256": "7f662d8df510b7d8edc9854e7f3a6fba9eba884f4ed2330deae79d1b6925e3d3"
+  },
+  "addons/jakh_operations/tests/test_project_workspace.py": {
+    "path": "addons/jakh_operations/tests/test_project_workspace.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "f03a6e02de2b70b98e276abacbe7643f21ab767dd8f4472ac4bfb10f3d771e25"
+  },
+  "addons/jakh_operations/tests/test_role_centre.py": {
+    "path": "addons/jakh_operations/tests/test_role_centre.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "3e2b78caa51dad6a91f792d174b89bfd818b2eb0a0019fe1ef577e7072c837e1"
+  },
+  "addons/jakh_portal/tests/common.py": {
+    "path": "handover/main-live-sync-2026-12-02/live-runtime/addons/jakh_portal/tests/common.py",
+    "ref": "20d21b7810e58f7c36d6aee78a10eae03c1ee394",
+    "sha256": "09b7e3b5c3e73e72a129a938b5cce3a2e074617918060fa870c9928d86e229d7"
+  },
+  "addons/jakh_portal/tests/test_external_inspections.py": {
+    "path": "handover/main-live-sync-2026-12-02/live-runtime/addons/jakh_portal/tests/test_external_inspections.py",
+    "ref": "20d21b7810e58f7c36d6aee78a10eae03c1ee394",
+    "sha256": "3cdfc73849c6082eb026c9d1b1a125f761e6482a34725aa16f1658bb368dd08d"
+  },
+  "addons/jakh_portal/tests/test_external_workflows.py": {
+    "path": "handover/main-live-sync-2026-12-02/live-runtime/addons/jakh_portal/tests/test_external_workflows.py",
+    "ref": "20d21b7810e58f7c36d6aee78a10eae03c1ee394",
+    "sha256": "16b51036d2a2aaa1fc22e22dc824dff1a99254537d497539b9c2565743904eaf"
+  },
+  "addons/jakh_portal/tests/test_portal.py": {
+    "path": "handover/main-live-sync-2026-12-02/live-runtime/addons/jakh_portal/tests/test_portal.py",
+    "ref": "20d21b7810e58f7c36d6aee78a10eae03c1ee394",
+    "sha256": "fa0c17b9726333ec89257594cebf93d2c2bec3de3fa71ec6599b309a5ce7bec4"
+  },
+  "addons/jakh_resources/tests/test_demo_pictures.py": {
+    "path": "addons/jakh_resources/tests/test_demo_pictures.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "b1d47bb5b07b4318db036e9559e479ca9bc768687845f23eba7299db6a2d3b38"
+  },
+  "addons/jakh_resources/tests/test_my_team.py": {
+    "path": "addons/jakh_resources/tests/test_my_team.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "5e3262939ce4d9f66040e84251bbf2b954ad0136c184b2e3a5364ff62ba647dd"
+  },
+  "addons/jakh_resources/tests/test_uae_leave.py": {
+    "path": "addons/jakh_resources/tests/test_uae_leave.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "1cc833eff461f98988d1aa136f43e48929dde5351d44471f95b41a4f31a2e232"
+  },
+  "addons/jakh_workflow/tests/test_setup_checklist.py": {
+    "path": "addons/jakh_workflow/tests/test_setup_checklist.py",
+    "ref": "ec4e58da32858ee725767ba677d010852d34a925",
+    "sha256": "282ec151291f7d441c2b1a40f5936b91519698b3b641e8366bdccb4cab463602"
+  }
+}

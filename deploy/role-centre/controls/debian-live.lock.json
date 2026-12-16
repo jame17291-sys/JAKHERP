@@ -1,0 +1,486 @@
+{
+  "packages": {
+    "amd64": {
+      "bsdutils": {
+        "architecture": "amd64",
+        "bytes": 94412,
+        "filename": "bsdutils_2.38.1-5+deb12u3_amd64.deb",
+        "name": "bsdutils",
+        "repository": "bookworm",
+        "sha256": "6cae172b006a4603e710e046c3acba8d98d36748894cbe3eeda31d415fec331e",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/bsdutils_2.38.1-5+deb12u3_amd64.deb",
+        "version": "1:2.38.1-5+deb12u3"
+      },
+      "chromium": {
+        "architecture": "amd64",
+        "bytes": 81157036,
+        "filename": "chromium_156.0.8078.79-1~deb12u1_amd64.deb",
+        "name": "chromium",
+        "repository": "bookworm-security",
+        "sha256": "8f1f898bd42225ffb0dd2ca0234505ab9e9a2fc1493f996a091afe32218d8996",
+        "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/pool/updates/main/c/chromium/chromium_156.0.8078.79-1~deb12u1_amd64.deb",
+        "version": "156.0.8078.79-1~deb12u1"
+      },
+      "chromium-common": {
+        "architecture": "amd64",
+        "bytes": 31631552,
+        "filename": "chromium-common_156.0.8078.79-1~deb12u1_amd64.deb",
+        "name": "chromium-common",
+        "repository": "bookworm-security",
+        "sha256": "22f8b358b96ee1afca2cefa496b303f29381cea846a3791b23128dee154e3b6b",
+        "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/pool/updates/main/c/chromium/chromium-common_156.0.8078.79-1~deb12u1_amd64.deb",
+        "version": "156.0.8078.79-1~deb12u1"
+      },
+      "chromium-sandbox": {
+        "architecture": "amd64",
+        "bytes": 163968,
+        "filename": "chromium-sandbox_156.0.8078.79-1~deb12u1_amd64.deb",
+        "name": "chromium-sandbox",
+        "repository": "bookworm-security",
+        "sha256": "5a8e3b720c9b6867e9747e697556ba4d58eac21d7755a1fd335b2517ce901d00",
+        "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/pool/updates/main/c/chromium/chromium-sandbox_156.0.8078.79-1~deb12u1_amd64.deb",
+        "version": "156.0.8078.79-1~deb12u1"
+      },
+      "dbus": {
+        "architecture": "amd64",
+        "bytes": 97360,
+        "filename": "dbus_1.14.10-1~deb12u1_amd64.deb",
+        "name": "dbus",
+        "repository": "bookworm",
+        "sha256": "35932ffdc1ae80348e93c1263c504e62cae8a2a1476f1541ef63a9cc0a271ef9",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus_1.14.10-1~deb12u1_amd64.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "dbus-bin": {
+        "architecture": "amd64",
+        "bytes": 105356,
+        "filename": "dbus-bin_1.14.10-1~deb12u1_amd64.deb",
+        "name": "dbus-bin",
+        "repository": "bookworm",
+        "sha256": "7273d6f5ddcafa6bc81e319997f60e9b511a92c4414c1d4ecb05cba9e755da57",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus-bin_1.14.10-1~deb12u1_amd64.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "dbus-daemon": {
+        "architecture": "amd64",
+        "bytes": 183656,
+        "filename": "dbus-daemon_1.14.10-1~deb12u1_amd64.deb",
+        "name": "dbus-daemon",
+        "repository": "bookworm",
+        "sha256": "d35e43de83f7df870196d292a60a56d320c47ce503bc586b30e47a192090302e",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus-daemon_1.14.10-1~deb12u1_amd64.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "dbus-session-bus-common": {
+        "architecture": "all",
+        "bytes": 78232,
+        "filename": "dbus-session-bus-common_1.14.10-1~deb12u1_all.deb",
+        "name": "dbus-session-bus-common",
+        "repository": "bookworm",
+        "sha256": "b19cb8e3581d6b09ff3f46fee23de2813811353228c666c9d1ad885598062e43",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus-session-bus-common_1.14.10-1~deb12u1_all.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "dbus-system-bus-common": {
+        "architecture": "all",
+        "bytes": 79344,
+        "filename": "dbus-system-bus-common_1.14.10-1~deb12u1_all.deb",
+        "name": "dbus-system-bus-common",
+        "repository": "bookworm",
+        "sha256": "2111d3d0c98ac68ee973274058447e6fab1c359fec1d4bb195f5fcc5833a19e2",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus-system-bus-common_1.14.10-1~deb12u1_all.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "dbus-user-session": {
+        "architecture": "amd64",
+        "bytes": 78136,
+        "filename": "dbus-user-session_1.14.10-1~deb12u1_amd64.deb",
+        "name": "dbus-user-session",
+        "repository": "bookworm",
+        "sha256": "4c3aaad251f876214fadb5580dd5f4925f73838832135e6d1dab981eb963be6b",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus-user-session_1.14.10-1~deb12u1_amd64.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "libblkid1": {
+        "architecture": "amd64",
+        "bytes": 147380,
+        "filename": "libblkid1_2.38.1-5+deb12u3_amd64.deb",
+        "name": "libblkid1",
+        "repository": "bookworm",
+        "sha256": "5a083377f29191cafcdf0f91ec124349b4a7895b531556633a136e43c6d53943",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/libblkid1_2.38.1-5+deb12u3_amd64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "libcups2": {
+        "architecture": "amd64",
+        "bytes": 245180,
+        "filename": "libcups2_2.4.2-3+deb12u9_amd64.deb",
+        "name": "libcups2",
+        "repository": "bookworm",
+        "sha256": "8dbfd3b7cd81166a2d79bb7e3898b0203fec05c7e927f60e207122a1e36b95c8",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/c/cups/libcups2_2.4.2-3+deb12u9_amd64.deb",
+        "version": "2.4.2-3+deb12u9"
+      },
+      "libdbus-1-3": {
+        "architecture": "amd64",
+        "bytes": 201240,
+        "filename": "libdbus-1-3_1.14.10-1~deb12u1_amd64.deb",
+        "name": "libdbus-1-3",
+        "repository": "bookworm",
+        "sha256": "18ee0ce5fab9f7b671e87da1e9fa18660e36e04a3402f24bdb8635e0ba1d35f6",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/libdbus-1-3_1.14.10-1~deb12u1_amd64.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "libfdisk1": {
+        "architecture": "amd64",
+        "bytes": 193624,
+        "filename": "libfdisk1_2.38.1-5+deb12u3_amd64.deb",
+        "name": "libfdisk1",
+        "repository": "bookworm",
+        "sha256": "8af145cff6ca72529f63e0bf6d9c68c8512387e67f64e66d00e36f72bed99160",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/libfdisk1_2.38.1-5+deb12u3_amd64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "libmount1": {
+        "architecture": "amd64",
+        "bytes": 165732,
+        "filename": "libmount1_2.38.1-5+deb12u3_amd64.deb",
+        "name": "libmount1",
+        "repository": "bookworm",
+        "sha256": "f46e2d6b006951825adde9757790b6609d7c66c7700f9b68f3db913eaac323c3",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/libmount1_2.38.1-5+deb12u3_amd64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "libpq5": {
+        "architecture": "amd64",
+        "bytes": 202964,
+        "filename": "libpq5_15.19-0+deb12u1_amd64.deb",
+        "name": "libpq5",
+        "repository": "bookworm-security",
+        "sha256": "197a6620bd7cfffd6cb6dc005e0f934b1d58ce3ce1f4dd74503c30639ca1a780",
+        "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/pool/updates/main/p/postgresql-15/libpq5_15.19-0+deb12u1_amd64.deb",
+        "version": "15.19-0+deb12u1"
+      },
+      "libsmartcols1": {
+        "architecture": "amd64",
+        "bytes": 106776,
+        "filename": "libsmartcols1_2.38.1-5+deb12u3_amd64.deb",
+        "name": "libsmartcols1",
+        "repository": "bookworm",
+        "sha256": "84088c6895fc07538fc51624899f3f71835188e0d38ebc3812097ac13da523b0",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/libsmartcols1_2.38.1-5+deb12u3_amd64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "libtiff6": {
+        "architecture": "amd64",
+        "bytes": 316172,
+        "filename": "libtiff6_4.5.0-6+deb12u4_amd64.deb",
+        "name": "libtiff6",
+        "repository": "bookworm",
+        "sha256": "255cd1d9f204355c366638ee21756234a8d43c03a3de18a5af6cdd94765b5053",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/t/tiff/libtiff6_4.5.0-6+deb12u4_amd64.deb",
+        "version": "4.5.0-6+deb12u4"
+      },
+      "libuuid1": {
+        "architecture": "amd64",
+        "bytes": 28784,
+        "filename": "libuuid1_2.38.1-5+deb12u3_amd64.deb",
+        "name": "libuuid1",
+        "repository": "bookworm",
+        "sha256": "5fff398321da62d28a842bcbabd193d72ae21724962c029dc32b1dc6b2deaeaf",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/libuuid1_2.38.1-5+deb12u3_amd64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "mount": {
+        "architecture": "amd64",
+        "bytes": 134044,
+        "filename": "mount_2.38.1-5+deb12u3_amd64.deb",
+        "name": "mount",
+        "repository": "bookworm",
+        "sha256": "456ed2c62f884bc1133b6969d4d1eb2e6d8581076b00b4c8d700151155270a7a",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/mount_2.38.1-5+deb12u3_amd64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "util-linux": {
+        "architecture": "amd64",
+        "bytes": 1177276,
+        "filename": "util-linux_2.38.1-5+deb12u3_amd64.deb",
+        "name": "util-linux",
+        "repository": "bookworm",
+        "sha256": "8eb241ff24b2e1ee9c0373f4fc9bc728b85bf5966c1496154df7da01c0e42f34",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/util-linux_2.38.1-5+deb12u3_amd64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "util-linux-extra": {
+        "architecture": "amd64",
+        "bytes": 110728,
+        "filename": "util-linux-extra_2.38.1-5+deb12u3_amd64.deb",
+        "name": "util-linux-extra",
+        "repository": "bookworm",
+        "sha256": "b097a68c68e5c47a18e82678729dd9986782cf1d439f53beafad6f6dd3e6d688",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/util-linux-extra_2.38.1-5+deb12u3_amd64.deb",
+        "version": "2.38.1-5+deb12u3"
+      }
+    },
+    "arm64": {
+      "bsdutils": {
+        "architecture": "arm64",
+        "bytes": 94216,
+        "filename": "bsdutils_2.38.1-5+deb12u3_arm64.deb",
+        "name": "bsdutils",
+        "repository": "bookworm",
+        "sha256": "d3aef8318c0d72d06141968a764a544a4f41a7cc10e4a87fd2ef932d6557b5ef",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/bsdutils_2.38.1-5+deb12u3_arm64.deb",
+        "version": "1:2.38.1-5+deb12u3"
+      },
+      "chromium": {
+        "architecture": "arm64",
+        "bytes": 71028060,
+        "filename": "chromium_156.0.8078.79-1~deb12u1_arm64.deb",
+        "name": "chromium",
+        "repository": "bookworm-security",
+        "sha256": "ef74b82730d487ef3b3232e6e5c20793ddc7174e3e9d240b58032584c2749adf",
+        "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/pool/updates/main/c/chromium/chromium_156.0.8078.79-1~deb12u1_arm64.deb",
+        "version": "156.0.8078.79-1~deb12u1"
+      },
+      "chromium-common": {
+        "architecture": "arm64",
+        "bytes": 36934836,
+        "filename": "chromium-common_156.0.8078.79-1~deb12u1_arm64.deb",
+        "name": "chromium-common",
+        "repository": "bookworm-security",
+        "sha256": "853af7690a8ea35a73911c7bf816fe032888099ebb3d6c9ba98e2b94668fa44f",
+        "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/pool/updates/main/c/chromium/chromium-common_156.0.8078.79-1~deb12u1_arm64.deb",
+        "version": "156.0.8078.79-1~deb12u1"
+      },
+      "chromium-sandbox": {
+        "architecture": "arm64",
+        "bytes": 164532,
+        "filename": "chromium-sandbox_156.0.8078.79-1~deb12u1_arm64.deb",
+        "name": "chromium-sandbox",
+        "repository": "bookworm-security",
+        "sha256": "0bed7fc607e3fdd94963916502f91324eac161566b4379621e04df27d204ae1a",
+        "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/pool/updates/main/c/chromium/chromium-sandbox_156.0.8078.79-1~deb12u1_arm64.deb",
+        "version": "156.0.8078.79-1~deb12u1"
+      },
+      "dbus": {
+        "architecture": "arm64",
+        "bytes": 96152,
+        "filename": "dbus_1.14.10-1~deb12u1_arm64.deb",
+        "name": "dbus",
+        "repository": "bookworm",
+        "sha256": "ecff25d50f09d05f0a378769b36996272dc6a6da55b88005af5fb6c3a7fa5156",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus_1.14.10-1~deb12u1_arm64.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "dbus-bin": {
+        "architecture": "arm64",
+        "bytes": 104012,
+        "filename": "dbus-bin_1.14.10-1~deb12u1_arm64.deb",
+        "name": "dbus-bin",
+        "repository": "bookworm",
+        "sha256": "021cdcbd12add5edb56bb3227048308154c607361094ca05d1ba442f98ab466a",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus-bin_1.14.10-1~deb12u1_arm64.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "dbus-daemon": {
+        "architecture": "arm64",
+        "bytes": 175632,
+        "filename": "dbus-daemon_1.14.10-1~deb12u1_arm64.deb",
+        "name": "dbus-daemon",
+        "repository": "bookworm",
+        "sha256": "04aa8cb00681189675046bd05dc4f29b587583c8b911c971c86989b4e8d9782d",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus-daemon_1.14.10-1~deb12u1_arm64.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "dbus-session-bus-common": {
+        "architecture": "all",
+        "bytes": 78232,
+        "filename": "dbus-session-bus-common_1.14.10-1~deb12u1_all.deb",
+        "name": "dbus-session-bus-common",
+        "repository": "bookworm",
+        "sha256": "b19cb8e3581d6b09ff3f46fee23de2813811353228c666c9d1ad885598062e43",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus-session-bus-common_1.14.10-1~deb12u1_all.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "dbus-system-bus-common": {
+        "architecture": "all",
+        "bytes": 79344,
+        "filename": "dbus-system-bus-common_1.14.10-1~deb12u1_all.deb",
+        "name": "dbus-system-bus-common",
+        "repository": "bookworm",
+        "sha256": "2111d3d0c98ac68ee973274058447e6fab1c359fec1d4bb195f5fcc5833a19e2",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus-system-bus-common_1.14.10-1~deb12u1_all.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "dbus-user-session": {
+        "architecture": "arm64",
+        "bytes": 78136,
+        "filename": "dbus-user-session_1.14.10-1~deb12u1_arm64.deb",
+        "name": "dbus-user-session",
+        "repository": "bookworm",
+        "sha256": "98daefc769d77230c07c50bd9c3b3c593c91af55e03c0116d3c83d2083b66b3f",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/dbus-user-session_1.14.10-1~deb12u1_arm64.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "libblkid1": {
+        "architecture": "arm64",
+        "bytes": 142728,
+        "filename": "libblkid1_2.38.1-5+deb12u3_arm64.deb",
+        "name": "libblkid1",
+        "repository": "bookworm",
+        "sha256": "6c462ce69d08f1ddaa9a77bbdad4af8e289267095599eb8e92a9ab3ea21cdc41",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/libblkid1_2.38.1-5+deb12u3_arm64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "libcups2": {
+        "architecture": "arm64",
+        "bytes": 229580,
+        "filename": "libcups2_2.4.2-3+deb12u9_arm64.deb",
+        "name": "libcups2",
+        "repository": "bookworm",
+        "sha256": "41c9220d57d9eb3b5245f17038c830053f12176f6eef611c6f6941fcbf6d507f",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/c/cups/libcups2_2.4.2-3+deb12u9_arm64.deb",
+        "version": "2.4.2-3+deb12u9"
+      },
+      "libdbus-1-3": {
+        "architecture": "arm64",
+        "bytes": 192624,
+        "filename": "libdbus-1-3_1.14.10-1~deb12u1_arm64.deb",
+        "name": "libdbus-1-3",
+        "repository": "bookworm",
+        "sha256": "2a423794f44ee756f70fda67c6e47b15afe3dd22cd69e51f5d14d2ec9538f806",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/d/dbus/libdbus-1-3_1.14.10-1~deb12u1_arm64.deb",
+        "version": "1.14.10-1~deb12u1"
+      },
+      "libfdisk1": {
+        "architecture": "arm64",
+        "bytes": 181860,
+        "filename": "libfdisk1_2.38.1-5+deb12u3_arm64.deb",
+        "name": "libfdisk1",
+        "repository": "bookworm",
+        "sha256": "386a52631ca076b25069ab50e55f9b6d544dba1a386866af0ce9c26165417138",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/libfdisk1_2.38.1-5+deb12u3_arm64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "libmount1": {
+        "architecture": "arm64",
+        "bytes": 159936,
+        "filename": "libmount1_2.38.1-5+deb12u3_arm64.deb",
+        "name": "libmount1",
+        "repository": "bookworm",
+        "sha256": "b48877c1e60c2589d9e17f72d782cd2ab8a3fdaeda54f05920bcb26c9404b1e8",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/libmount1_2.38.1-5+deb12u3_arm64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "libpq5": {
+        "architecture": "arm64",
+        "bytes": 195604,
+        "filename": "libpq5_15.19-0+deb12u1_arm64.deb",
+        "name": "libpq5",
+        "repository": "bookworm-security",
+        "sha256": "c4be6998a78b1ff380016abe27d4f27a63763946523f9331765c822781922ea2",
+        "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/pool/updates/main/p/postgresql-15/libpq5_15.19-0+deb12u1_arm64.deb",
+        "version": "15.19-0+deb12u1"
+      },
+      "libsmartcols1": {
+        "architecture": "arm64",
+        "bytes": 104304,
+        "filename": "libsmartcols1_2.38.1-5+deb12u3_arm64.deb",
+        "name": "libsmartcols1",
+        "repository": "bookworm",
+        "sha256": "802c366408ebdf55ba8fe441975552925c65ce3f142f00e4b2045d3059e6dec7",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/libsmartcols1_2.38.1-5+deb12u3_arm64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "libtiff6": {
+        "architecture": "arm64",
+        "bytes": 300884,
+        "filename": "libtiff6_4.5.0-6+deb12u4_arm64.deb",
+        "name": "libtiff6",
+        "repository": "bookworm",
+        "sha256": "d88aa87e5e786f322048683cab56ae922448f501e9b402747d0a883738ce35ce",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/t/tiff/libtiff6_4.5.0-6+deb12u4_arm64.deb",
+        "version": "4.5.0-6+deb12u4"
+      },
+      "libuuid1": {
+        "architecture": "arm64",
+        "bytes": 28532,
+        "filename": "libuuid1_2.38.1-5+deb12u3_arm64.deb",
+        "name": "libuuid1",
+        "repository": "bookworm",
+        "sha256": "3b2d19df0f3190108cf54228c4cfc822226c06d8f3615a5ab16a7dffb1f58aed",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/libuuid1_2.38.1-5+deb12u3_arm64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "mount": {
+        "architecture": "arm64",
+        "bytes": 134288,
+        "filename": "mount_2.38.1-5+deb12u3_arm64.deb",
+        "name": "mount",
+        "repository": "bookworm",
+        "sha256": "b073b381d1568f1b409ee8bd1df491b2e3ad231209ff4a1badbab61b57039570",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/mount_2.38.1-5+deb12u3_arm64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "util-linux": {
+        "architecture": "arm64",
+        "bytes": 1143484,
+        "filename": "util-linux_2.38.1-5+deb12u3_arm64.deb",
+        "name": "util-linux",
+        "repository": "bookworm",
+        "sha256": "c30366915d4dc21106d69c3d5a2bf6b010c4c2ff508a1231ede4620aed9874fc",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/util-linux_2.38.1-5+deb12u3_arm64.deb",
+        "version": "2.38.1-5+deb12u3"
+      },
+      "util-linux-extra": {
+        "architecture": "arm64",
+        "bytes": 111916,
+        "filename": "util-linux-extra_2.38.1-5+deb12u3_arm64.deb",
+        "name": "util-linux-extra",
+        "repository": "bookworm",
+        "sha256": "95a531ddba4e6e10f440146a695d5b886dadec8766982096350f8d810e7a069b",
+        "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/pool/main/u/util-linux/util-linux-extra_2.38.1-5+deb12u3_arm64.deb",
+        "version": "2.38.1-5+deb12u3"
+      }
+    }
+  },
+  "repositories": {
+    "bookworm": {
+      "indexes": {
+        "amd64": {
+          "bytes": 8790396,
+          "sha256": "9e0b5aabb2465b3d2e7a7fe27f9913846277833f7a2826e7767acccff5b588c5",
+          "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/dists/bookworm/main/binary-amd64/Packages.xz"
+        },
+        "arm64": {
+          "bytes": 8689464,
+          "sha256": "2ddb1737692e8c45c53e8d57c0ce4cd21c78c5703b830c3226b1423566a06c00",
+          "url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/dists/bookworm/main/binary-arm64/Packages.xz"
+        }
+      },
+      "inrelease_bytes": 151075,
+      "inrelease_sha256": "77737fa4b34f2693e982cc9ee35736816c35a7778fc2d326cc1bbf5b301fe1aa",
+      "inrelease_url": "https://snapshot.debian.org/archive/debian/20261104T120000Z/dists/bookworm/InRelease"
+    },
+    "bookworm-security": {
+      "indexes": {
+        "amd64": {
+          "bytes": 359816,
+          "sha256": "9639f3d08b0c98602703f948edc9f80826e3fff2e643dcff637a52b3254a2ad5",
+          "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/dists/bookworm-security/main/binary-amd64/Packages.xz"
+        },
+        "arm64": {
+          "bytes": 357948,
+          "sha256": "58d9edae0d4fa2794c713990ad85272ccb028874bfdc78ae27012ec6f800764f",
+          "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/dists/bookworm-security/main/binary-arm64/Packages.xz"
+        }
+      },
+      "inrelease_bytes": 34770,
+      "inrelease_sha256": "616dd8d695c71fe0f146f10dadce800fe58ec09c26925c1d9568dda97502e728",
+      "inrelease_url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/dists/bookworm-security/InRelease"
+    }
+  },
+  "schema": 1,
+  "snapshot": "20261104T120000Z"
+}
