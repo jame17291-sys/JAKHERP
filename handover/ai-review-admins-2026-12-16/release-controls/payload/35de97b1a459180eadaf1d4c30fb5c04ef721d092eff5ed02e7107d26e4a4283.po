@@ -1,0 +1,3191 @@
+# Arabic translation of JAKH ERP AI review.
+# Original component license and copyright notices remain in the source distribution.
+msgid ""
+msgstr ""
+"Project-Id-Version: JAKH ERP 2.0\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "%(table)s: %(count)s rows not sent."
+msgstr "%(table)s: لم تُرسل %(count)s من الصفوف."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "%(total)s checks: %(hit)s need attention, %(clear)s clear, %(unknown)s not evaluable"
+msgstr "%(total)s فحصًا: %(hit)s تحتاج إلى انتباه، %(clear)s سليمة، %(unknown)s تعذّر تقييمها"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "A WBS cost line: revised budget, commitments, actual cost, forecast and progress."
+msgstr "بند تكلفة في هيكل تجزئة العمل: الموازنة المعدّلة والالتزامات والتكلفة الفعلية والتوقع ونسبة الإنجاز."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "A business record in JAKH ERP."
+msgstr "سجل أعمال في JAKH ERP."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "A change event: an instruction, drawing or letter that may change scope, cost or time."
+msgstr "حدث تغيير: تعليمات أو مخطط أو خطاب قد يغيّر النطاق أو التكلفة أو المدة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "A client interim payment certificate values the work done to date under one contract for one period."
+msgstr "شهادة الدفع المرحلية للعميل تقيّم الأعمال المنجزة حتى تاريخه بموجب عقد واحد لفترة واحدة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "A construction project or its cost value reconciliation: budget, cost, forecast, margin, CPI and SPI."
+msgstr "مشروع إنشائي أو مطابقة التكلفة والقيمة له: الموازنة والتكلفة والتوقع والهامش ومؤشرا أداء التكلفة والجدول الزمني."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "A contractual claim with its notice and detailed-claim deadlines, time and money asked and agreed."
+msgstr "مطالبة تعاقدية بمواعيد الإخطار والمطالبة المفصلة، والمدة والمبالغ المطلوبة والمتفق عليها."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "A date on this record has passed"
+msgstr "انقضى تاريخ في هذا السجل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "A notice may be needed for this change"
+msgstr "قد يلزم إخطار لهذا التغيير"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "A purchase order: the commitment to a supplier, its WBS charges, deliveries and bills."
+msgstr "أمر شراء: الالتزام تجاه المورد وتحميله على بنود هيكل تجزئة العمل والتوريدات والفواتير."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "A purchase requisition charged to a WBS line, waiting for pricing, approval or a purchase order."
+msgstr "طلب شراء محمّل على بند في هيكل تجزئة العمل، بانتظار التسعير أو الاعتماد أو أمر الشراء."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "A scheduled activity on this record is overdue"
+msgstr "نشاط مجدول على هذا السجل متأخر"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "A screen without business records to review, such as a guide, a designer or a settings page."
+msgstr "شاشة لا تحتوي على سجلات أعمال للمراجعة، مثل دليل أو أداة تصميم أو صفحة إعدادات."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "A variation to the contract or a subcontract: addition or omission, priced, approved and certified."
+msgstr "تغيير على العقد أو على عقد من الباطن: إضافة أو حذف، مسعّر ومعتمد ومستخلص."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__model_name model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_model
+msgid "AI model"
+msgstr "نموذج الذكاء الاصطناعي"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_provider model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "AI provider"
+msgstr "مزوّد الذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_button.js:0 code:addons/jakh_ai/static/src/ai_panel.js:0 code:addons/jakh_ai/static/src/ai_panel.xml:0 model:ir.model,name:jakh_ai.model_jakh_ai_review model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "AI review"
+msgstr "مراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#: model:ir.model,name:jakh_ai.model_jakh_ai_review_content
+msgid "AI review content"
+msgstr "محتوى المراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#: model:ir.model,name:jakh_ai.model_jakh_ai_pack
+msgid "AI review context collection"
+msgstr "جمع سياق المراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_users__jakh_ai_consent_version
+msgid "AI review disclosure accepted"
+msgstr "تم قبول إشعار المراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_users__jakh_ai_consent_at
+msgid "AI review disclosure accepted on"
+msgstr "تاريخ قبول إشعار المراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "AI review done (saved answer for the same data)."
+msgstr "اكتملت المراجعة بالذكاء الاصطناعي (إجابة محفوظة للبيانات نفسها)."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "AI review done."
+msgstr "اكتملت المراجعة بالذكاء الاصطناعي."
+
+#. module: jakh_ai
+#: model:ir.model,name:jakh_ai.model_jakh_ai_feedback
+msgid "AI review feedback"
+msgstr "ملاحظات على المراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_company__jakh_ai_enabled model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_company_enabled
+msgid "AI review in this company"
+msgstr "المراجعة بالذكاء الاصطناعي في هذه الشركة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "AI review is for internal users of this system."
+msgstr "المراجعة بالذكاء الاصطناعي مخصصة للمستخدمين الداخليين في هذا النظام."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "AI review is not available."
+msgstr "المراجعة بالذكاء الاصطناعي غير متاحة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "AI review is not enabled for your designation."
+msgstr "المراجعة بالذكاء الاصطناعي غير مفعّلة لمسماك الوظيفي."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "AI review is switched off for this company."
+msgstr "المراجعة بالذكاء الاصطناعي متوقفة لهذه الشركة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "AI review is switched off for this system."
+msgstr "المراجعة بالذكاء الاصطناعي متوقفة في هذا النظام."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0 model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_key_state
+msgid "AI review key"
+msgstr "مفتاح المراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#: model:ir.model,name:jakh_ai.model_jakh_ai_admin
+msgid "AI review key administration"
+msgstr "إدارة مفتاح المراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_company__jakh_ai_materiality model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_materiality
+msgid "AI review materiality"
+msgstr "حد الأهمية للمراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_company__jakh_ai_materiality_percent model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_materiality_percent
+msgid "AI review materiality (%)"
+msgstr "حد الأهمية للمراجعة بالذكاء الاصطناعي (%)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "AI review needs an active JAKH subscription for this system."
+msgstr "تتطلب المراجعة بالذكاء الاصطناعي اشتراكًا فعّالًا في JAKH لهذا النظام."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_enabled model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "AI review on every screen"
+msgstr "المراجعة بالذكاء الاصطناعي في كل شاشة"
+
+#. module: jakh_ai
+#: model:ir.model,name:jakh_ai.model_jakh_ai_secret
+msgid "AI review secret"
+msgstr "سرّ المراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "AI review sends the information shown on this screen, as your role can see it, to Anthropic (Claude) for processing outside the UAE. Colleagues are named only as person_1, person_2 and so on, and personal data such as phone numbers and identity numbers is not sent. JAKH keeps the result for %(days)s days and a record that you ran a review; it does not keep the data sent once the review is finished. The result is generated by AI and can be wrong: check it before you decide. AI never approves, posts, pays or changes anything."
+msgstr "ترسل المراجعة بالذكاء الاصطناعي المعلومات المعروضة في هذه الشاشة، كما يراها دورك، إلى Anthropic ‏(Claude) لمعالجتها خارج دولة الإمارات. يُشار إلى الزملاء فقط بأسماء مثل person_1 وperson_2، ولا تُرسل البيانات الشخصية مثل أرقام الهواتف وأرقام الهوية. يحتفظ JAKH بالنتيجة لمدة %(days)s يومًا وبسجل يفيد بأنك أجريت مراجعة، ولا يحتفظ بالبيانات المرسلة بعد انتهاء المراجعة. النتيجة من إنتاج الذكاء الاصطناعي وقد تكون خاطئة، فتحقق منها قبل أن تتخذ قرارك. لا يعتمد الذكاء الاصطناعي أي شيء ولا يرحّله ولا يدفعه ولا يغيّره."
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.view_review_pivot
+msgid "AI review usage"
+msgstr "استخدام المراجعة بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_button.js:0
+msgid "AI review: a summary of this screen and what needs attention (%(keys)s)"
+msgstr "مراجعة بالذكاء الاصطناعي: ملخص هذه الشاشة وما يحتاج إلى انتباه (%(keys)s)"
+
+#. module: jakh_ai
+#: model:ir.actions.act_window,name:jakh_ai.action_reviews model:ir.ui.menu,name:jakh_ai.menu_reviews
+msgid "AI reviews"
+msgstr "المراجعات بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "AI reviews are changed by the server only."
+msgstr "لا يغيّر المراجعات بالذكاء الاصطناعي إلا الخادم."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "AI reviews are created by the AI review button only."
+msgstr "لا تُنشأ المراجعات بالذكاء الاصطناعي إلا من زر المراجعة بالذكاء الاصطناعي."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "AI reviews are removed by the retention schedule only."
+msgstr "لا تُحذف المراجعات بالذكاء الاصطناعي إلا وفق جدول الاحتفاظ."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_daily_limit
+msgid "AI reviews per person per day"
+msgstr "المراجعات بالذكاء الاصطناعي لكل شخص يوميًا"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "AI summary"
+msgstr "ملخص الذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "AI-generated from what your role can see. Check before you decide."
+msgstr "أنشأه الذكاء الاصطناعي مما يراه دورك. تحقق قبل أن تقرر."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "AI-generated from what your role can see. Check before you decide. AI never approves, posts, pays or changes anything."
+msgstr "أنشأه الذكاء الاصطناعي مما يراه دورك. تحقق قبل أن تقرر. لا يعتمد الذكاء الاصطناعي أي شيء ولا يرحّله ولا يدفعه ولا يغيّره."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "JAKH's fixed checks, from what your role can see. Check before you decide."
+msgstr "فحوص JAKH الثابتة، مما يراه دورك. تحقق قبل أن تقرر."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "JAKH's fixed checks, from what your role can see. Check before you decide. AI review never approves, posts, pays or changes anything."
+msgstr "فحوص JAKH الثابتة، مما يراه دورك. تحقق قبل أن تقرر. لا تعتمد مراجعة الذكاء الاصطناعي أي شيء ولا ترحّله ولا تدفعه ولا تغيّره."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Accept or reject the progress update."
+msgstr "اعتمد تحديث الإنجاز أو ارفضه."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__action_xmlid
+msgid "Action"
+msgstr "الإجراء"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Activity"
+msgstr "نشاط"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Actual cost"
+msgstr "التكلفة الفعلية"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Administrator"
+msgstr "مسؤول النظام"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Amounts are not visible to your role."
+msgstr "المبالغ غير ظاهرة لدورك."
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "An AI review button on every screen: JAKH's fixed checks run at once, from what the person's role can see. Once the AI part is set up (provider, key and notice), Claude also writes a summary and ranks the risks. Read-only: AI review never approves, posts, pays or changes anything. On the demo: leads with valid demo access, and administrators while only the checks run. Off by default."
+msgstr "زر مراجعة بالذكاء الاصطناعي في كل شاشة: تعمل فحوص JAKH الثابتة فورًا، مما يراه دور الشخص. وبعد إعداد جزء الذكاء الاصطناعي (المزوّد والمفتاح والإشعار)، يكتب Claude أيضًا ملخصًا ويرتّب المخاطر. للقراءة فقط: لا تعتمد المراجعة بالذكاء الاصطناعي أي شيء ولا ترحّله ولا تدفعه ولا تغيّره. في النسخة التجريبية: للعملاء المحتملين ذوي صلاحية تجريبية سارية، وللمسؤولين ما دامت الفحوص وحدها تعمل. متوقف افتراضيًا."
+
+#. module: jakh_ai
+#: model:ir.module.module,summary:base.module_jakh_ai
+msgid "An AI review button on every screen: fixed checks in code, then a summary and ranked risks by Claude, read-only, as the signed-in person"
+msgstr "زر مراجعة بالذكاء الاصطناعي في كل شاشة: فحوص ثابتة في الكود، ثم ملخص ومخاطر مرتبة من Claude، للقراءة فقط، بصلاحيات الشخص المسجّل دخوله"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_key.xml:0 model:ir.model.fields.selection,name:jakh_ai.selection__jakh_ai_secret__name__anthropic_api_key
+msgid "Anthropic API key"
+msgstr "مفتاح Anthropic API"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Approval"
+msgstr "الاعتماد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Approval needs an active contract."
+msgstr "يتطلب الاعتماد عقدًا فعّالًا."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approvals past their days to decide"
+msgstr "اعتمادات تجاوزت أيام القرار"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approvals waiting a long time"
+msgstr "اعتمادات تنتظر منذ مدة طويلة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approve a forecast, revise the budget or stop further commitments on this line."
+msgstr "اعتمد توقعًا أو عدّل الموازنة أو أوقف أي التزامات أخرى على هذا البند."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approve forecasts for the lines that have none."
+msgstr "اعتمد توقعات للبنود التي ليس لها توقع."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approve or reject the priced variation."
+msgstr "اعتمد التغيير المسعّر أو ارفضه."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approved certificate amounts do not add up"
+msgstr "مبالغ الشهادة المعتمدة لا تتطابق"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approved certificate not invoiced"
+msgstr "شهادة معتمدة لم تُصدر لها فاتورة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Approved owner variations on the contract"
+msgstr "تغييرات المالك المعتمدة على العقد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approved project threshold policy"
+msgstr "سياسة حدود معتمدة للمشروع"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approved requisition not ordered"
+msgstr "طلب شراء معتمد لم يُصدر له أمر شراء"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approved variation not yet certified"
+msgstr "تغيير معتمد لم يُستخلص بعد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approved variations as a share of the contract sum"
+msgstr "التغييرات المعتمدة كنسبة من قيمة العقد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approved work not billed for too long"
+msgstr "أعمال معتمدة لم تُفوتر منذ مدة طويلة"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Approver"
+msgstr "المعتمِد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Ask finance to check the approved amounts against the previous certificate."
+msgstr "اطلب من المالية مراجعة المبالغ المعتمدة مقابل الشهادة السابقة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Ask finance to complete and activate the contract before the certificate goes further."
+msgstr "اطلب من المالية استكمال العقد وتفعيله قبل أن تتقدم الشهادة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Ask the bank to extend the guarantee, or release it if it is no longer needed."
+msgstr "اطلب من البنك تمديد الضمان، أو أفرج عنه إن لم تعد هناك حاجة إليه."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0 model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__glance
+msgid "At a glance"
+msgstr "نظرة سريعة"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Authority"
+msgstr "الصلاحية"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "Before the AI part runs"
+msgstr "قبل تشغيل جزء الذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Billed"
+msgstr "المفوتر"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Budget line over budget"
+msgstr "بند موازنة تجاوز الموازنة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Budget lines"
+msgstr "بنود الموازنة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "CPI"
+msgstr "مؤشر أداء التكلفة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__cache_read_tokens
+msgid "Cache read tokens"
+msgstr "رموز القراءة من الذاكرة المؤقتة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__cache_write_tokens
+msgid "Cache write tokens"
+msgstr "رموز الكتابة في الذاكرة المؤقتة"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_key.xml:0
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Cash"
+msgstr "النقد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Certified"
+msgstr "المستخلص"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Change priced below its cost"
+msgstr "تغيير مسعّر بأقل من تكلفته"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Charge every line to a released WBS line."
+msgstr "حمّل كل بند على بند معتمد في هيكل تجزئة العمل."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Chase the reviewer or escalate the review."
+msgstr "تابع مع المراجع أو صعّد المراجعة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Chase the supplier and update the expected date."
+msgstr "تابع مع المورد وحدّث التاريخ المتوقع."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Check the cost to complete against the remaining work."
+msgstr "راجع تكلفة الإنجاز المتبقية مقابل الأعمال المتبقية."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Check the quotation and the reason for the higher price."
+msgstr "راجع عرض السعر وسبب ارتفاع السعر."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Check whether the date still applies; update it or finish the step it belongs to."
+msgstr "تحقق مما إذا كان التاريخ لا يزال قائمًا؛ حدّثه أو أنجز الخطوة التي يخصها."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Check whether the omitted work is re-awarded elsewhere."
+msgstr "تحقق مما إذا كانت الأعمال المحذوفة قد أُسندت إلى جهة أخرى."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Check whether the shortfall needs a claim or a recovery plan."
+msgstr "تحقق مما إذا كان النقص يتطلب مطالبة أو خطة تعويض."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Check why the order was raised after the bill."
+msgstr "تحقق من سبب إصدار الأمر بعد الفاتورة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Checked %(checked)s of %(total)s records."
+msgstr "فُحص %(checked)s من %(total)s سجلًا."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0 model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__checks_run model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__checks
+msgid "Checks"
+msgstr "الفحوص"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Checks done. AI is reviewing…"
+msgstr "اكتملت الفحوص. الذكاء الاصطناعي يراجع…"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Checks done. AI review queued: %(position)s in line."
+msgstr "اكتملت الفحوص. المراجعة بالذكاء الاصطناعي في الانتظار: الترتيب %(position)s."
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__jakh_ai_review__state__checks_only model_terms:ir.ui.view,arch_db:jakh_ai.view_review_search
+msgid "Checks only"
+msgstr "فحوص فقط"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__model_checks
+msgid "Checks sent"
+msgstr "الفحوص المرسلة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__checks_hit
+msgid "Checks that need attention"
+msgstr "الفحوص التي تحتاج إلى انتباه"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "Choose helpful or not helpful."
+msgstr "اختر مفيد أو غير مفيد."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Claim notice or detailed claim time bar"
+msgstr "مهلة إخطار المطالبة أو المطالبة المفصلة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Claim without a change event or attachments"
+msgstr "مطالبة بلا حدث تغيير أو مرفقات"
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__res_config_settings__jakh_ai_provider__anthropic
+msgid "Claude API (Anthropic)"
+msgstr "Claude API ‏(Anthropic)"
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__res_config_settings__jakh_ai_model__claude-opus-5-5
+msgid "Claude Opus 5.5"
+msgstr "Claude Opus 5.5"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "Claude Opus 5.5 by default; Claude Sonnet 5.5 costs about half. United States only is priced higher than global."
+msgstr "Claude Opus 5.5 افتراضيًا؛ وتكلفة Claude Sonnet 5.5 نحو النصف. التشغيل في الولايات المتحدة فقط أعلى سعرًا من التشغيل العالمي."
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__res_config_settings__jakh_ai_model__claude-sonnet-5-5
+msgid "Claude Sonnet 5.5"
+msgstr "Claude Sonnet 5.5"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Clear"
+msgstr "سليم"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__client_tag
+msgid "Client action"
+msgstr "إجراء العميل"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Collecting what you can see…"
+msgstr "جارٍ جمع ما يمكنك رؤيته…"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Commercial"
+msgstr "تجاري"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Commercial manager"
+msgstr "المدير التجاري"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Commitments"
+msgstr "الالتزامات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Commitments above the revised budget"
+msgstr "التزامات تتجاوز الموازنة المعدّلة"
+
+#. module: jakh_ai
+#: model:ir.model,name:jakh_ai.model_res_company model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__company_id model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Company setting"
+msgstr "إعداد الشركة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Complete and submit the diary."
+msgstr "أكمل اليومية وقدّمها."
+
+#. module: jakh_ai
+#: model:ir.model,name:jakh_ai.model_res_config_settings
+msgid "Config Settings"
+msgstr "إعدادات التهيئة"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Confirmed by data"
+msgstr "مؤكد بالبيانات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "Connected: the model answered."
+msgstr "تم الاتصال: استجاب النموذج."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Consider giving a notice of claim and link it to this change event."
+msgstr "فكّر في تقديم إخطار مطالبة واربطه بحدث التغيير هذا."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__content_ids
+msgid "Content"
+msgstr "المحتوى"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Contract"
+msgstr "عقد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Contract terms"
+msgstr "شروط العقد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Contract value (BOQ)"
+msgstr "قيمة العقد (جدول الكميات)"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Contractual"
+msgstr "تعاقدي"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "Copy"
+msgstr "نسخ"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Correct what approval would refuse before sending the certificate for approval."
+msgstr "صحّح ما سيرفضه الاعتماد قبل إرسال الشهادة للاعتماد."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,help:jakh_ai.field_res_company__jakh_ai_materiality model:ir.model.fields,help:jakh_ai.field_res_config_settings__jakh_ai_materiality
+msgid "The AI rates cost or time impact at or above this amount as high severity. The fixed checks use their own thresholds."
+msgstr "يعدّ الذكاء الاصطناعي الأثر على التكلفة أو المدة عند هذا المبلغ أو أكثر عالي الخطورة. تستخدم الفحوصات الثابتة حدودها الخاصة."
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "The AI rates cost or time impact at or above this amount or share as high severity in this company. The fixed checks use their own thresholds."
+msgstr "يعدّ الذكاء الاصطناعي الأثر على التكلفة أو المدة عند هذا المبلغ أو هذه النسبة أو أكثر عالي الخطورة في هذه الشركة. تستخدم الفحوصات الثابتة حدودها الخاصة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Cost performance index below the band"
+msgstr "مؤشر أداء التكلفة دون النطاق"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Create the draft invoice from the certificate."
+msgstr "أنشئ مسودة الفاتورة من الشهادة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Create the purchase order from the requisition."
+msgstr "أنشئ أمر الشراء من طلب الشراء."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__create_uid model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__create_uid model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__create_uid model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_secret__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__create_date model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__create_date model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__create_date model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_secret__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Critical"
+msgstr "حرج"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Critical activity finishing late"
+msgstr "نشاط حرج ينتهي متأخرًا"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0 model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__data_as_of
+msgid "Data as of"
+msgstr "البيانات حتى"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Data quality"
+msgstr "جودة البيانات"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__pack
+msgid "Data sent"
+msgstr "البيانات المرسلة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_keep_days
+msgid "Days to keep AI results"
+msgstr "أيام الاحتفاظ بنتائج الذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Decide or return the oldest approvals."
+msgstr "قرّر في أقدم الاعتمادات أو أعدها."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Decide the overdue approvals first."
+msgstr "قرّر في الاعتمادات المتأخرة أولًا."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Decide whether the change is in or out of scope."
+msgstr "قرّر ما إذا كان التغيير ضمن النطاق أو خارجه."
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__jakh_ai_review__state__refused
+msgid "Declined by the AI"
+msgstr "رفضها الذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Delay recorded without a change event"
+msgstr "تأخير مسجل دون حدث تغيير"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Delivery date passed and goods not fully received"
+msgstr "انقضى موعد التوريد ولم تُستلم البضائع كاملة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_preset_ids
+msgid "Designations allowed"
+msgstr "المسميات الوظيفية المسموح بها"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_admin__display_name model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__display_name model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_pack__display_name model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__display_name model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__display_name model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_secret__display_name model:ir.model.fields,field_description:jakh_ai.field_res_company__display_name model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__display_name model:ir.model.fields,field_description:jakh_ai.field_res_users__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Do the activity or reschedule it with a reason."
+msgstr "أنجز النشاط أو أعد جدولته مع ذكر السبب."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Document controller"
+msgstr "مراقب المستندات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Document review overdue"
+msgstr "مراجعة مستند متأخرة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Does not apply in this status"
+msgstr "لا ينطبق في هذه الحالة"
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__jakh_ai_review__state__done
+msgid "Done"
+msgstr "منجز"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Draft WBS line with cost"
+msgstr "بند هيكل تجزئة عمل في حالة مسودة وعليه تكلفة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__duration_ms
+msgid "Duration (ms)"
+msgstr "المدة (ملي ثانية)"
+
+#. module: jakh_ai
+#: model_terms:ir.actions.act_window,help:jakh_ai.action_reviews
+msgid "Each use of the AI review button: who, which screen, the checks that hit, tokens and estimated cost. The answers themselves are visible only to the person who asked."
+msgstr "كل استخدام لزر المراجعة بالذكاء الاصطناعي: من استخدمه، وأي شاشة، والفحوص التي تحتاج إلى انتباه، والرموز والتكلفة التقديرية. الإجابات نفسها لا يراها إلا من طلبها."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__effort
+msgid "Effort"
+msgstr "مستوى الجهد"
+
+#. module: jakh_ai
+#: model:ir.model.fields,help:jakh_ai.field_res_config_settings__jakh_ai_preset_ids
+msgid "Empty: every internal designation."
+msgstr "فارغ: كل المسميات الوظيفية الداخلية."
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "Enter key"
+msgstr "إدخال المفتاح"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__error_code
+msgid "Error"
+msgstr "الخطأ"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__estimated_cost
+msgid "Estimated cost (USD)"
+msgstr "التكلفة التقديرية (دولار أمريكي)"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Evidence"
+msgstr "الأدلة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__index
+msgid "Evidence index"
+msgstr "فهرس الأدلة"
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__jakh_ai_review__state__failed
+msgid "Failed"
+msgstr "فشل"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.view_review_search
+msgid "Failed or declined"
+msgstr "فشل أو رُفض"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__fallback_used
+msgid "Fallback model used"
+msgstr "استُخدم نموذج بديل"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__family model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__family
+msgid "Family"
+msgstr "الفئة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "Feedback is given from the AI review panel."
+msgstr "تُقدَّم الملاحظات من لوحة المراجعة بالذكاء الاصطناعي."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Finance"
+msgstr "المالية"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__finding_key
+msgid "Finding"
+msgstr "الملاحظة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__findings_count
+msgid "Findings"
+msgstr "الملاحظات"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__dropped_findings
+msgid "Findings dropped"
+msgstr "الملاحظات المستبعدة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__fingerprint
+msgid "Fingerprint"
+msgstr "البصمة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__finished_at
+msgid "Finished"
+msgstr "انتهت"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "For information"
+msgstr "للعلم"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Forecast final cost"
+msgstr "التكلفة النهائية المتوقعة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Forecast margin"
+msgstr "هامش الربح المتوقع"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Forecast margin below the threshold"
+msgstr "هامش الربح المتوقع دون الحد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0 code:addons/jakh_ai/models/collect.py:0
+msgid "Forecasts on budget fallback"
+msgstr "توقعات قائمة على الموازنة بدلًا من توقع معتمد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "Found by a fixed JAKH check (%(source)s)."
+msgstr "وجدها فحص ثابت في JAKH ‏(%(source)s)."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Give the notice or detailed claim before the due date, or record the date it was given."
+msgstr "قدّم الإخطار أو المطالبة المفصلة قبل الموعد، أو سجّل تاريخ تقديمها."
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__res_config_settings__jakh_ai_inference_geo__global
+msgid "Global"
+msgstr "عالمي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Guarantee expiring"
+msgstr "ضمان قارب على الانتهاء"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "HR"
+msgstr "الموارد البشرية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Have another authorised person take the next review step."
+msgstr "اجعل شخصًا مخوّلًا آخر يتولى خطوة المراجعة التالية."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Health and safety"
+msgstr "الصحة والسلامة"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0 model:ir.model.fields.selection,name:jakh_ai.selection__jakh_ai_feedback__vote__up
+msgid "Helpful"
+msgstr "مفيد"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "High"
+msgstr "مرتفع"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Hold"
+msgstr "أوقف"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "How to use this screen. No business data is sent and no AI is used here."
+msgstr "كيفية استخدام هذه الشاشة. لا تُرسل بيانات أعمال ولا يُستخدم الذكاء الاصطناعي هنا."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "I understand"
+msgstr "فهمت"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_admin__id model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__id model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_pack__id model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__id model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__id model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_secret__id model:ir.model.fields,field_description:jakh_ai.field_res_company__id model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__id model:ir.model.fields,field_description:jakh_ai.field_res_users__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Independent review of the certificate"
+msgstr "المراجعة المستقلة للشهادة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__input_tokens
+msgid "Input tokens"
+msgstr "رموز الإدخال"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Invoice the approved certificates."
+msgstr "أصدر فواتير الشهادات المعتمدة."
+
+#. module: jakh_ai
+#: model:ir.module.module,shortdesc:base.module_jakh_ai
+msgid "JAKH AI Review"
+msgstr "مراجعة JAKH بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#: model:ir.actions.server,name:jakh_ai.cron_run_reviews_ir_actions_server
+msgid "JAKH AI reviews"
+msgstr "مراجعات JAKH بالذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "JAKH check"
+msgstr "فحص JAKH"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "JAKH checks only. No data left the system."
+msgstr "فحوص JAKH فقط. لم تغادر أي بيانات النظام."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "JAKH default"
+msgstr "القيمة الافتراضية في JAKH"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "JAKH default (FIDIC 2017 Sub-Clauses 20.2.1 and 20.2.4); the Particular Conditions may change it"
+msgstr "القيمة الافتراضية في JAKH (البندان الفرعيان 20.2.1 و20.2.4 من فيديك 2017)؛ وقد تغيّرها الشروط الخاصة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "JAKH system rule"
+msgstr "قاعدة نظام JAKH"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_key_managed
+msgid "Key managed by the platform"
+msgstr "المفتاح تديره المنصة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "Key managed by the platform."
+msgstr "المفتاح تديره المنصة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "Key saved on %(date)s by %(name)s."
+msgstr "حُفظ المفتاح في %(date)s بواسطة %(name)s."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__lang
+msgid "Language"
+msgstr "اللغة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__write_uid model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__write_uid model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__write_uid model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_secret__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__write_date model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__write_date model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__write_date model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_secret__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Last purchase price: %s"
+msgstr "آخر سعر شراء: %s"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Less time granted than asked"
+msgstr "المدة الممنوحة أقل من المطلوبة"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "Limits"
+msgstr "الحدود"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Link the change event and attach the contemporary records (instructions, diaries, letters)."
+msgstr "اربط حدث التغيير وأرفق السجلات المعاصرة (التعليمات واليوميات والخطابات)."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Look for a common cause and a corrective action."
+msgstr "ابحث عن سبب مشترك وإجراء تصحيحي."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Low"
+msgstr "منخفض"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Matched posted receipts"
+msgstr "المقبوضات المرحّلة المطابقة"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "Materiality"
+msgstr "حد الأهمية"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_currency_id
+msgid "Materiality currency"
+msgstr "عملة حد الأهمية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Measure the variation on the next payment certificate."
+msgstr "قِس التغيير في شهادة الدفع التالية."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Measured quantities against the contract limit"
+msgstr "الكميات المقاسة مقابل حد العقد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Measured quantity above the contract limit"
+msgstr "كمية مقاسة تتجاوز حد العقد"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Medium"
+msgstr "متوسط"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__model
+msgid "Model"
+msgstr "النموذج"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "Model and where it runs"
+msgstr "النموذج ومكان تشغيله"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.view_review_search
+msgid "Month"
+msgstr "الشهر"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_monthly_tokens
+msgid "Monthly token budget per company"
+msgstr "ميزانية الرموز الشهرية لكل شركة"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "More findings not shown"
+msgstr "ملاحظات أخرى غير معروضة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Move the record to its next step or close it."
+msgstr "انقل السجل إلى خطوته التالية أو أغلقه."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "My Approvals: the documents waiting for your decision and your own submissions."
+msgstr "اعتماداتي: المستندات التي تنتظر قرارك والمستندات التي قدّمتها."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_secret__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Needs attention"
+msgstr "يحتاج إلى انتباه"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Needs verification"
+msgstr "يحتاج إلى تحقق"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Negative float"
+msgstr "فائض زمني سالب"
+
+#. module: jakh_ai
+#. odoo-python
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Next step"
+msgstr "الخطوة التالية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "No approved forecast"
+msgstr "لا يوجد توقع معتمد"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "No issues found"
+msgstr "لم تُرصد مشكلات"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "No issues found in the checks performed."
+msgstr "لم تُرصد مشكلات في الفحوص التي أُجريت."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "No key saved."
+msgstr "لم يُحفظ مفتاح."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "No key saved. AI review runs its checks only."
+msgstr "لم يُحفظ مفتاح. تعمل المراجعة بالذكاء الاصطناعي بفحوصها فقط."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Not evaluable"
+msgstr "تعذّر التقييم"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0 model:ir.model.fields.selection,name:jakh_ai.selection__jakh_ai_feedback__vote__down
+msgid "Not helpful"
+msgstr "غير مفيد"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "Not now"
+msgstr "ليس الآن"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__hidden
+msgid "Not visible"
+msgstr "غير ظاهر"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Not visible to your role"
+msgstr "غير ظاهر لدورك"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "Not visible to your role, or not known"
+msgstr "غير ظاهر لدورك أو غير معروف"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__note
+msgid "Note"
+msgstr "ملاحظة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__unverified_numbers
+msgid "Numbers to verify"
+msgstr "أرقام تحتاج إلى تحقق"
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__res_config_settings__jakh_ai_provider__off
+msgid "Off (checks only)"
+msgstr "متوقف (فحوص فقط)"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "Off: JAKH's checks only, no data leaves the system. Claude API: the screen's data, as the person's role sees it, is sent to Anthropic for processing outside the UAE."
+msgstr "متوقف: فحوص JAKH فقط، ولا تغادر أي بيانات النظام. Claude API: تُرسل بيانات الشاشة كما يراها دور الشخص إلى Anthropic لمعالجتها خارج دولة الإمارات."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Oldest unbilled (days)"
+msgstr "أقدم ما لم يُفوتر (أيام)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Omission from the contract"
+msgstr "حذف من العقد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "On the demo, AI review is for leads with valid demo access."
+msgstr "في النسخة التجريبية، المراجعة بالذكاء الاصطناعي مخصصة للعملاء المحتملين ذوي صلاحية تجريبية سارية."
+
+#. module: jakh_ai
+#: model:ir.model.constraint,message:jakh_ai.constraint_jakh_ai_secret_name_unique
+msgid "One value per secret."
+msgstr "قيمة واحدة لكل سر."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "Only system administrators can manage the AI review key."
+msgstr "لا يدير مفتاح المراجعة بالذكاء الاصطناعي إلا مسؤولو النظام."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Only your assigned projects are shown."
+msgstr "تُعرض المشاريع المسندة إليك فقط."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Open a change event for the delay so the notice clock is managed."
+msgstr "افتح حدث تغيير للتأخير لتتم إدارة مهلة الإخطار."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Open threshold alerts"
+msgstr "تنبيهات حدود مفتوحة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Order dated after its bill"
+msgstr "أمر مؤرخ بعد فاتورته"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Order line without a WBS line"
+msgstr "بند أمر دون بند في هيكل تجزئة العمل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Order lines against the remaining WBS budget"
+msgstr "بنود الأمر مقابل الموازنة المتبقية في هيكل تجزئة العمل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Order now or agree a new required date with the site."
+msgstr "اطلب الآن أو اتفق مع الموقع على تاريخ جديد مطلوب."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__origin_user_id
+msgid "Origin User"
+msgstr "الشخص"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Other checked records"
+msgstr "سجلات أخرى تم فحصها"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Other deductions need a documented reason and a finance-approved control account."
+msgstr "تتطلب الخصومات الأخرى سببًا موثقًا وحساب رقابة معتمدًا من المالية."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__output_tokens
+msgid "Output tokens"
+msgstr "رموز الإخراج"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "Paste the API key as one line without spaces."
+msgstr "الصق مفتاح API في سطر واحد دون مسافات."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_key.js:0
+msgid "Paste the API key first."
+msgstr "الصق مفتاح API أولًا."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Pattern"
+msgstr "نمط"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__names
+msgid "People"
+msgstr "الأشخاص"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__origin_user_id model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__origin_user_id model_terms:ir.ui.view,arch_db:jakh_ai.view_review_search
+msgid "Person"
+msgstr "الشخص"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Personal data was not sent."
+msgstr "لم تُرسل البيانات الشخصية."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Physical progress (%)"
+msgstr "الإنجاز الفعلي (%)"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Planner"
+msgstr "مخطط المشروع"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Plant"
+msgstr "المعدات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Prepare and approve a cost forecast for this line."
+msgstr "أعدّ توقع تكلفة لهذا البند واعتمده."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Priced variation waiting for approval"
+msgstr "تغيير مسعّر ينتظر الاعتماد"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Proceed with checks"
+msgstr "تابع مع الفحوص"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Procurement"
+msgstr "الشراء"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Progress validated but not accepted"
+msgstr "إنجاز تم التحقق منه ولم يُعتمد"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Project manager"
+msgstr "مدير المشروع"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Quality"
+msgstr "الجودة"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Quality and HSE"
+msgstr "الجودة والصحة والسلامة والبيئة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Quality, safety and document control: cases, drawings and their revisions, and bank guarantees."
+msgstr "الجودة والسلامة وضبط المستندات: الحالات والمخططات ومراجعاتها والضمانات البنكية."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Quantity surveyor"
+msgstr "مهندس حصر الكميات"
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__jakh_ai_review__state__queued
+msgid "Queued"
+msgstr "في الانتظار"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "Read and accept the AI review notice to add the AI summary. The checks below ran without AI."
+msgstr "اقرأ إشعار المراجعة بالذكاء الاصطناعي واقبله لإضافة ملخص الذكاء الاصطناعي. الفحوص أدناه أُجريت دون ذكاء اصطناعي."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Read the text and correct it; JAKH treats it as information, never as an instruction."
+msgstr "اقرأ النص وصحّحه؛ يتعامل JAKH معه كمعلومة وليس كتعليمات أبدًا."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Record"
+msgstr "السجل"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__res_id
+msgid "Record ID"
+msgstr "معرّف السجل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Record and accept progress for these WBS lines."
+msgstr "سجّل الإنجاز لهذه البنود في هيكل تجزئة العمل واعتمده."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0 model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__record_count
+msgid "Records"
+msgstr "السجلات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Records by status"
+msgstr "السجلات حسب الحالة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__records_checked
+msgid "Records checked"
+msgstr "السجلات المفحوصة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Records on this screen"
+msgstr "السجلات في هذه الشاشة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Reduce the cumulative quantity to the contract quantity less approved omissions, or record a variation."
+msgstr "خفّض الكمية التراكمية إلى كمية العقد ناقص الحذوفات المعتمدة، أو سجّل تغييرًا."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Reduce the requisition, or revise the WBS budget before approval."
+msgstr "خفّض طلب الشراء، أو عدّل موازنة هيكل تجزئة العمل قبل الاعتماد."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Release the WBS budget line before the requisition is approved."
+msgstr "اعتمد بند موازنة هيكل تجزئة العمل قبل اعتماد طلب الشراء."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Release the WBS line or move the cost to a released line."
+msgstr "اعتمد بند هيكل تجزئة العمل أو انقل التكلفة إلى بند معتمد."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Remind the approvers in My Approvals, or ask the approval rule owner to delegate."
+msgstr "ذكّر المعتمدين في اعتماداتي، أو اطلب من مالك قاعدة الاعتماد التفويض."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Remind the reviewer of the current stage, or return the certificate with a reason."
+msgstr "ذكّر مراجع المرحلة الحالية، أو أعد الشهادة مع ذكر السبب."
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "Remove key"
+msgstr "إزالة المفتاح"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "Remove the AI review key? AI review then runs its checks only."
+msgstr "هل تريد إزالة مفتاح المراجعة بالذكاء الاصطناعي؟ ستعمل المراجعة عندها بفحوصها فقط."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Repeated cases of the same kind on the project"
+msgstr "حالات متكررة من النوع نفسه في المشروع"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.view_review_list
+msgid "Requested"
+msgstr "تاريخ الطلب"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Required date passed and nothing is ordered"
+msgstr "انقضى التاريخ المطلوب ولم يُطلب شيء"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Requisition against the remaining WBS budget"
+msgstr "طلب الشراء مقابل الموازنة المتبقية في هيكل تجزئة العمل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Requisition amount"
+msgstr "مبلغ طلب الشراء"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Resolve or escalate the open threshold alerts."
+msgstr "عالج تنبيهات الحدود المفتوحة أو صعّدها."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Resolve the case or agree a new due date with the responsible party."
+msgstr "عالج الحالة أو اتفق مع الطرف المسؤول على موعد جديد."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Resolved case not verified"
+msgstr "حالة معالجة لم يُتحقق منها"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__result
+msgid "Result"
+msgstr "النتيجة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__review_id model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__review_id
+msgid "Review"
+msgstr "المراجعة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Review the budget line and its material use."
+msgstr "راجع بند الموازنة واستخدام المواد عليه."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Review the change pattern and the contract sum with the commercial manager."
+msgstr "راجع نمط التغييرات وقيمة العقد مع المدير التجاري."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Review the cost overrun drivers and the forecast."
+msgstr "راجع أسباب تجاوز التكلفة والتوقع."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Review the critical path and the recovery plan."
+msgstr "راجع المسار الحرج وخطة التعويض."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Review the forecast with the commercial manager and record recovery actions."
+msgstr "راجع التوقع مع المدير التجاري وسجّل إجراءات التعويض."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Review the logic and the recovery plan."
+msgstr "راجع منطق الجدول وخطة التعويض."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Review the pricing of the variations before submitting the change to the client."
+msgstr "راجع تسعير التغييرات قبل تقديم التغيير إلى العميل."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Review the programme and the recovery plan."
+msgstr "راجع البرنامج الزمني وخطة التعويض."
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "Reviews with AI per person per day (cached answers and checks-only reviews do not count), the monthly token budget per company (0: no budget) and how many days answers are kept. Over a limit, people still get the checks."
+msgstr "المراجعات بالذكاء الاصطناعي لكل شخص يوميًا (لا تُحتسب الإجابات المحفوظة ومراجعات الفحوص فقط)، وميزانية الرموز الشهرية لكل شركة (0: دون ميزانية)، وعدد أيام الاحتفاظ بالإجابات. عند تجاوز أي حد يحصل الأشخاص على الفحوص فقط."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Revise the WBS budget or reduce the order before it is confirmed."
+msgstr "عدّل موازنة هيكل تجزئة العمل أو خفّض الأمر قبل تأكيده."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Revise the budget or stop further commitments."
+msgstr "عدّل الموازنة أو أوقف أي التزامات أخرى."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Revised budget"
+msgstr "الموازنة المعدّلة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Revised contract value"
+msgstr "قيمة العقد المعدّلة"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0 model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__regenerated
+msgid "Run again"
+msgstr "تشغيل مرة أخرى"
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__jakh_ai_review__state__running
+msgid "Running"
+msgstr "قيد التشغيل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "SPI"
+msgstr "مؤشر أداء الجدول الزمني"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_key.xml:0
+msgid "Save key"
+msgstr "حفظ المفتاح"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0 code:addons/jakh_ai/models/review.py:0
+msgid "Save the record first: AI review uses the saved record."
+msgstr "احفظ السجل أولًا: تستخدم المراجعة بالذكاء الاصطناعي السجل المحفوظ."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__cached
+msgid "Saved answer"
+msgstr "إجابة محفوظة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_secret__set_by
+msgid "Saved by"
+msgstr "حُفظ بواسطة"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_key.xml:0
+msgid "Saved for the whole system and used only by AI review. It is never shown again. A key owned by JAKH belongs in the platform key file instead."
+msgstr "يُحفظ للنظام بأكمله ولا تستخدمه إلا المراجعة بالذكاء الاصطناعي. لن يُعرض مرة أخرى. المفتاح المملوك لـ JAKH مكانه ملف مفتاح المنصة بدلًا من ذلك."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_secret__set_at
+msgid "Saved on"
+msgstr "حُفظ في"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Schedule performance index below the band"
+msgstr "مؤشر أداء الجدول الزمني دون النطاق"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Scope still to be decided"
+msgstr "النطاق لم يُحدد بعد"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__screen_key model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__screen
+msgid "Screen"
+msgstr "الشاشة"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Security notice"
+msgstr "تنبيه أمني"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Select one of your own companies."
+msgstr "اختر إحدى شركاتك."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__user_id model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__user_id
+msgid "Session user"
+msgstr "مستخدم الجلسة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Severe case overdue"
+msgstr "حالة خطيرة متأخرة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Site diary not submitted"
+msgstr "يومية موقع لم تُقدَّم"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Site engineer"
+msgstr "مهندس الموقع"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Some linked records are not visible to your role."
+msgstr "بعض السجلات المرتبطة غير ظاهرة لدورك."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Spend ahead of physical progress"
+msgstr "الإنفاق يسبق الإنجاز الفعلي"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__started_at
+msgid "Started"
+msgstr "بدأت"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Storekeeper"
+msgstr "أمين المخزن"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "The latest construction issue is superseded and the current revision is not issued for construction"
+msgstr "آخر إصدار للتنفيذ مُستبدل، والمراجعة السارية غير صادرة للتنفيذ"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "Test connection"
+msgstr "اختبار الاتصال"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Text on this record addresses an AI system"
+msgstr "نص في هذا السجل موجّه إلى نظام ذكاء اصطناعي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI answer could not be read and was not used. The checks above are complete."
+msgstr "تعذّرت قراءة إجابة الذكاء الاصطناعي ولم تُستخدم. الفحوص أعلاه مكتملة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI answer was too long and was not used. The checks above are complete."
+msgstr "كانت إجابة الذكاء الاصطناعي طويلة جدًا ولم تُستخدم. الفحوص أعلاه مكتملة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI declined this review. The checks above are complete."
+msgstr "رفض الذكاء الاصطناعي هذه المراجعة. الفحوص أعلاه مكتملة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI part did not finish. The checks above are complete."
+msgstr "لم يكتمل جزء الذكاء الاصطناعي. الفحوص أعلاه مكتملة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI part is not set up on this system: these are JAKH checks only, no data left the system."
+msgstr "جزء الذكاء الاصطناعي غير مهيأ في هذا النظام: هذه فحوص JAKH فقط، ولم تغادر أي بيانات النظام."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI part is not set up on this system: these are JAKH checks only."
+msgstr "جزء الذكاء الاصطناعي غير مهيأ في هذا النظام: هذه فحوص JAKH فقط."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "The AI review key is managed by the platform. Change it on the server."
+msgstr "مفتاح المراجعة بالذكاء الاصطناعي تديره المنصة. غيّره على الخادم."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI review notice has changed. Read the new notice."
+msgstr "تغيّر إشعار المراجعة بالذكاء الاصطناعي. اقرأ الإشعار الجديد."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI service is busy. The checks above are complete; try again in a few minutes."
+msgstr "خدمة الذكاء الاصطناعي مشغولة. الفحوص أعلاه مكتملة؛ حاول مرة أخرى بعد بضع دقائق."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI took too long. The checks above are complete; try again later."
+msgstr "استغرق الذكاء الاصطناعي وقتًا طويلًا. الفحوص أعلاه مكتملة؛ حاول لاحقًا."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "The Anthropic SDK is not installed on this server."
+msgstr "حزمة Anthropic SDK غير مثبتة على هذا الخادم."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "The Anthropic SDK is not installed on this server: AI review runs its checks only."
+msgstr "حزمة Anthropic SDK غير مثبتة على هذا الخادم: تعمل المراجعة بالذكاء الاصطناعي بفحوصها فقط."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "The UAE public holidays are not reviewed for these dates"
+msgstr "العطلات الرسمية في الإمارات غير مراجعة لهذه التواريخ"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "The WBS line is not released"
+msgstr "بند هيكل تجزئة العمل غير معتمد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "The approval step has waited longer than its days to decide"
+msgstr "انتظرت خطوة الاعتماد أكثر من أيام القرار المحددة لها"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "The certificate date is before the last approved certificate."
+msgstr "تاريخ الشهادة يسبق آخر شهادة معتمدة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "The certificate review stage has waited too long"
+msgstr "انتظرت مرحلة مراجعة الشهادة مدة طويلة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "The connection failed (%(code)s)."
+msgstr "فشل الاتصال (%(code)s)."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "The contract is still in finance configuration"
+msgstr "العقد ما زال في مرحلة الإعداد المالي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "The data is missing"
+msgstr "البيانات غير موجودة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "The filters on this screen cannot be used for a review."
+msgstr "لا يمكن استخدام عوامل التصفية في هذه الشاشة للمراجعة."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_key.js:0
+msgid "The key could not be saved."
+msgstr "تعذّر حفظ المفتاح."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The note can have at most 300 characters."
+msgstr "يمكن أن تحتوي الملاحظة على 300 حرف على الأكثر."
+
+#. module: jakh_ai
+#: model:ir.model.fields,help:jakh_ai.field_jakh_ai_review__origin_user_id model:ir.model.fields,help:jakh_ai.field_jakh_ai_review_content__origin_user_id
+msgid "The person who asked; in View As on the demo, the lead who started it."
+msgstr "الشخص الذي طلب المراجعة؛ وفي وضع العرض كدور في النسخة التجريبية، العميل المحتمل الذي بدأه."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/settings.py:0
+msgid "The platform key file is set but cannot be read."
+msgstr "ملف مفتاح المنصة محدد لكن تتعذر قراءته."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "The programme: activities, float, critical path and accepted progress."
+msgstr "البرنامج الزمني: الأنشطة والفائض الزمني والمسار الحرج والإنجاز المعتمد."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "The review could not be started."
+msgstr "تعذّر بدء المراجعة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The review waited too long in the queue. Run it again."
+msgstr "انتظرت المراجعة طويلًا في قائمة الانتظار. شغّلها مرة أخرى."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "The site diary: the daily record of work, manpower, plant, delays and safety."
+msgstr "يومية الموقع: السجل اليومي للأعمال والعمالة والمعدات والتأخيرات والسلامة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "This AI review is not yours."
+msgstr "هذه المراجعة بالذكاء الاصطناعي ليست لك."
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.settings_ai_review
+msgid "This company"
+msgstr "هذه الشركة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "This company's monthly AI budget is used up: these are JAKH checks only."
+msgstr "استُنفدت ميزانية الذكاء الاصطناعي الشهرية لهذه الشركة: هذه فحوص JAKH فقط."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "This open record has not changed for a long time"
+msgstr "لم يتغير هذا السجل المفتوح منذ مدة طويلة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "This record cannot be reviewed."
+msgstr "لا يمكن مراجعة هذا السجل."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "This review uses the saved record. Your unsaved changes are not included."
+msgstr "تستخدم هذه المراجعة السجل المحفوظ. تغييراتك غير المحفوظة غير مشمولة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "This screen cannot be reviewed."
+msgstr "لا يمكن مراجعة هذه الشاشة."
+
+#. module: jakh_ai
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0 code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "This screen has no business records to review. No data is sent and no AI is used here."
+msgstr "لا تحتوي هذه الشاشة على سجلات أعمال للمراجعة. لا تُرسل أي بيانات ولا يُستخدم الذكاء الاصطناعي هنا."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "Threshold"
+msgstr "الحد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Threshold alert"
+msgstr "تنبيه الحد"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "Time"
+msgstr "المدة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__title
+msgid "Title"
+msgstr "العنوان"
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.view_review_list
+msgid "Total"
+msgstr "الإجمالي"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "UTC"
+msgstr "بالتوقيت العالمي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Undefined: no actual cost or planned value yet"
+msgstr "غير معرّف: لا توجد تكلفة فعلية أو قيمة مخططة بعد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Unit price above the last purchase price"
+msgstr "سعر الوحدة أعلى من آخر سعر شراء"
+
+#. module: jakh_ai
+#: model:ir.model.fields.selection,name:jakh_ai.selection__res_config_settings__jakh_ai_inference_geo__us
+msgid "United States only (priced higher)"
+msgstr "الولايات المتحدة فقط (بسعر أعلى)"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review_content__unknowns
+msgid "Unknowns"
+msgstr "غير المعروف"
+
+#. module: jakh_ai
+#: model:ir.model,name:jakh_ai.model_res_users model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__user_id
+msgid "User"
+msgstr "المستخدم"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_secret__value
+msgid "Value"
+msgstr "القيمة"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__verdict
+msgid "Verdict"
+msgstr "الحكم"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Verify and close the case."
+msgstr "تحقق من الحالة وأغلقها."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__view_type
+msgid "View"
+msgstr "العرض"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_feedback__vote
+msgid "Vote"
+msgstr "التصويت"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "WBS budget remaining without this requisition"
+msgstr "موازنة هيكل تجزئة العمل المتبقية دون طلب الشراء هذا"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "WBS line over budget or over-committed"
+msgstr "بند هيكل تجزئة العمل متجاوز للموازنة أو للالتزامات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0 code:addons/jakh_ai/models/collect.py:0
+msgid "WBS lines without accepted progress"
+msgstr "بنود هيكل تجزئة العمل دون إنجاز معتمد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "WBS remaining without this order: %s"
+msgstr "المتبقي في هيكل تجزئة العمل دون هذا الأمر: %s"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Waiting for you"
+msgstr "بانتظارك"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "What approval will compute or refuse"
+msgstr "ما سيحسبه الاعتماد أو يرفضه"
+
+#. module: jakh_ai
+#: model:ir.model.fields,help:jakh_ai.field_res_company__jakh_ai_enabled model:ir.model.fields,help:jakh_ai.field_res_config_settings__jakh_ai_company_enabled
+msgid "When AI review is switched on in Settings, people of this company can use it."
+msgstr "عند تشغيل المراجعة بالذكاء الاصطناعي في الإعدادات، يمكن لموظفي هذه الشركة استخدامها."
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__inference_geo
+msgid "Where Claude ran"
+msgstr "مكان تشغيل Claude"
+
+#. module: jakh_ai
+#: model:ir.model.fields,field_description:jakh_ai.field_res_config_settings__jakh_ai_inference_geo
+msgid "Where Claude runs"
+msgstr "مكان تشغيل Claude"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Where the project stands against budget and programme, and which controls need action."
+msgstr "موقف المشروع مقابل الموازنة والبرنامج الزمني، وأي الضوابط تحتاج إلى إجراء."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Whether its dates, approval and completeness need attention."
+msgstr "ما إذا كانت تواريخه واعتماده واكتماله تحتاج إلى انتباه."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Whether notices are given in time, what to submit next and what the records support."
+msgstr "ما إذا كانت الإخطارات تُقدَّم في وقتها، وما الذي يُقدَّم تاليًا، وما الذي تدعمه السجلات."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Whether the change is in or out of scope, how it is priced, and whether a notice or claim is needed."
+msgstr "ما إذا كان التغيير ضمن النطاق أو خارجه، وكيف يُسعّر، وهل يلزم إخطار أو مطالبة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Whether the diary is complete and whether delays are linked to a change event."
+msgstr "ما إذا كانت اليومية مكتملة وما إذا كانت التأخيرات مرتبطة بحدث تغيير."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Whether the line is within budget, over-committed or forecast to overrun, and what to correct."
+msgstr "ما إذا كان البند ضمن الموازنة أو متجاوزًا للالتزامات أو يُتوقع تجاوزه، وما الذي يجب تصحيحه."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Whether the requisition can be approved within the released budget and ordered in time."
+msgstr "ما إذا كان يمكن اعتماد طلب الشراء ضمن الموازنة المعتمدة وطلبه في الوقت المناسب."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Whether to approve the certificate, return it for correction or, once approved, invoice it."
+msgstr "ما إذا كانت الشهادة تُعتمد أو تُعاد للتصحيح أو، بعد اعتمادها، تُصدر لها فاتورة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Whether to confirm the order, chase the delivery or match the bill."
+msgstr "ما إذا كان الأمر يُؤكد أو يُتابع التوريد أو تُطابق الفاتورة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Whether to price, approve or certify the variation, and what it does to the contract sum."
+msgstr "ما إذا كان التغيير يُسعّر أو يُعتمد أو يُستخلص، وأثره على قيمة العقد."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Which activities are late or critical and whether progress needs acceptance."
+msgstr "أي الأنشطة متأخرة أو حرجة وما إذا كان الإنجاز يحتاج إلى اعتماد."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Which approvals to take first: the overdue, the oldest and the largest."
+msgstr "أي الاعتمادات يُبدأ بها: المتأخرة ثم الأقدم ثم الأكبر."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/registry.py:0
+msgid "Which cases, reviews and expiring securities need action first."
+msgstr "أي الحالات والمراجعات والضمانات القاربة على الانتهاء تحتاج إلى إجراء أولًا."
+
+#. module: jakh_ai
+#: model_terms:ir.ui.view,arch_db:jakh_ai.view_review_search
+msgid "With AI"
+msgstr "مع الذكاء الاصطناعي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Issue the current revision for construction, or confirm on site which revision to build from."
+msgstr "أصدر المراجعة السارية للتنفيذ، أو أكّد في الموقع المراجعة التي يُنفَّذ العمل بموجبها."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Working days without a site diary"
+msgstr "أيام عمل دون يومية موقع"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Write the missing diaries while the facts are fresh."
+msgstr "اكتب اليوميات الناقصة ما دامت الوقائع حاضرة."
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.js:0
+msgid "You"
+msgstr "أنت"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "You reached today's AI review limit: these are JAKH checks only."
+msgstr "بلغت حد المراجعات بالذكاء الاصطناعي لهذا اليوم: هذه فحوص JAKH فقط."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Your role cannot read this screen."
+msgstr "لا يستطيع دورك قراءة هذه الشاشة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Your submission"
+msgstr "ما قدّمته"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Your submissions"
+msgstr "ما قدّمته"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "by"
+msgstr "قبل"
+
+#. module: jakh_ai
+#. odoo-javascript
+#: code:addons/jakh_ai/static/src/ai_panel.xml:0
+msgid "checked"
+msgstr "مفحوص"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "days"
+msgstr "يوم"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "waiting for you"
+msgstr "بانتظارك"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "your submission"
+msgstr "ما قدّمته"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Some long texts were shortened before they were sent."
+msgstr "اختُصرت بعض النصوص الطويلة قبل إرسالها."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "%(count)s history entries not sent."
+msgstr "لم تُرسل %(count)s من إدخالات السجل."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "%(count)s linked figures not sent."
+msgstr "لم تُرسل %(count)s من الأرقام المرتبطة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Current revision"
+msgstr "المراجعة السارية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Include every BOQ line with its cumulative quantity, including unchanged quantities."
+msgstr "أدرج كل بند من جدول الكميات مع كميته التراكمية، بما في ذلك الكميات التي لم تتغير."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Certificate variation measurements must remain linked to approved owner variations."
+msgstr "يجب أن تبقى قياسات تغيير المستخلص مرتبطة بتغييرات مالك معتمدة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/collect.py:0
+msgid "Unperformed scope omissions reduce the BOQ quantity; they are not a second invoice deduction."
+msgstr "يخفض حذف النطاق غير المنفّذ كمية البند، ولا يمثل خصماً إضافياً من الفاتورة."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Omission credit above the cost saved"
+msgstr "قيمة خصم الحذف أعلى من التكلفة الموفَّرة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Check the omission credit against the cost actually saved."
+msgstr "قارن قيمة خصم الحذف بالتكلفة الموفَّرة فعلًا."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "JAKH default (the approved project policy alerts in the other direction)"
+msgstr "القيمة الافتراضية في JAKH (سياسة المشروع المعتمدة تنبّه في الاتجاه المعاكس)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "The AI service could not be reached. The checks above are complete; try again later."
+msgstr "تعذّر الوصول إلى خدمة الذكاء الاصطناعي. الفحوصات أعلاه مكتملة؛ حاول مرة أخرى لاحقًا."
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Time asked"
+msgstr "المدة المطلوبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Attachments"
+msgstr "المرفقات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Budget check"
+msgstr "فحص الميزانية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Cases in the last 90 days"
+msgstr "الحالات خلال آخر 90 يومًا"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Claim"
+msgstr "المطالبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Client value"
+msgstr "القيمة للعميل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Committed (% of budget)"
+msgstr "الملتزم به (% من الميزانية)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Covered by"
+msgstr "مشمول ضمن"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days"
+msgstr "الأيام"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days late"
+msgstr "أيام التأخير"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days left"
+msgstr "الأيام المتبقية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days since approval"
+msgstr "الأيام منذ الاعتماد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days since the delay"
+msgstr "الأيام منذ التأخير"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days to expiry"
+msgstr "الأيام حتى الانتهاء"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Lines charged straight to a WBS line"
+msgstr "البنود المحمّلة مباشرة على بند هيكل تجزئة العمل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Effect"
+msgstr "الأثر"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Escalated"
+msgstr "مُصعَّدة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Expected"
+msgstr "المتوقع"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Field"
+msgstr "الحقل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Fields"
+msgstr "الحقول"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Finish variance (days)"
+msgstr "انحراف الإنجاز (أيام)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "First supplier bill"
+msgstr "أول فاتورة مورد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Forecast basis"
+msgstr "أساس التوقع"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Time granted"
+msgstr "المدة الممنوحة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Lines"
+msgstr "البنود"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Lines over"
+msgstr "البنود المتجاوزة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Margin"
+msgstr "الهامش"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Older"
+msgstr "الأقدم"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Oldest (days)"
+msgstr "الأقدم (أيام)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Open"
+msgstr "مفتوحة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Order date"
+msgstr "تاريخ الطلب"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Overdue"
+msgstr "متأخرة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days pending"
+msgstr "أيام الانتظار"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Percent"
+msgstr "النسبة المئوية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Contract policy"
+msgstr "سياسة العقد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Problems"
+msgstr "المشكلات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Progress (%)"
+msgstr "نسبة الإنجاز (%)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Received"
+msgstr "المستلم"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approval would refuse"
+msgstr "سيرفض الاعتماد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Remaining to commit"
+msgstr "المتبقي للالتزام"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Required date"
+msgstr "التاريخ المطلوب"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Steps taken by the same person"
+msgstr "خطوات قام بها الشخص نفسه"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Scope"
+msgstr "النطاق"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Spent (% of budget)"
+msgstr "المصروف (% من الميزانية)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Stage"
+msgstr "المرحلة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+#: model:ir.model.fields,field_description:jakh_ai.field_jakh_ai_review__state
+msgid "Status"
+msgstr "الحالة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Total float (days)"
+msgstr "الفائض الكلي (أيام)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Unpriced lines"
+msgstr "البنود غير المسعّرة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Variance"
+msgstr "الانحراف"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Waiting"
+msgstr "قيد الانتظار"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "WBS lines"
+msgstr "بنود هيكل تجزئة العمل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "WBS lines over budget"
+msgstr "بنود هيكل تجزئة العمل المتجاوزة للميزانية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Amber below"
+msgstr "كهرماني إذا كان دون"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Days to decide"
+msgstr "أيام اتخاذ القرار"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Due"
+msgstr "تاريخ الاستحقاق"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Forecast margin (%)"
+msgstr "الهامش المتوقع (%)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Index"
+msgstr "المؤشر"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Claim party"
+msgstr "طرف المطالبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Red below"
+msgstr "أحمر إذا كان دون"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Budget remaining before this request"
+msgstr "الميزانية المتبقية قبل هذا الطلب"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Requested amount"
+msgstr "المبلغ المطلوب"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approval step"
+msgstr "خطوة الاعتماد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Waiting since"
+msgstr "بانتظار القرار منذ"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Cumulative gross"
+msgstr "الإجمالي التراكمي"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Previously approved gross"
+msgstr "الإجمالي المعتمد سابقًا"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Gross this period"
+msgstr "إجمالي هذه الفترة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Retention"
+msgstr "المحتجزات"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Advance recovery"
+msgstr "استرداد الدفعة المقدمة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Other deductions"
+msgstr "استقطاعات أخرى"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Net before tax"
+msgstr "الصافي قبل الضريبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Independent review required"
+msgstr "المراجعة المستقلة مطلوبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Independent review not required"
+msgstr "المراجعة المستقلة غير مطلوبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Addition"
+msgstr "إضافة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Omission"
+msgstr "حذف"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "None"
+msgstr "لا شيء"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Linked"
+msgstr "مرتبط"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "No"
+msgstr "لا"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid "%(stage)s: %(decision)s by %(person)s"
+msgstr "%(stage)s: %(decision)s بواسطة %(person)s"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "The lines under it"
+msgstr "البنود التي تحته"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Approved forecast"
+msgstr "توقع معتمد"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Budget (no approved forecast)"
+msgstr "الميزانية (لا يوجد توقع معتمد)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Notice of the claim"
+msgstr "إخطار المطالبة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Fully detailed claim"
+msgstr "المطالبة المفصلة"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Contractor (us)"
+msgstr "المقاول (نحن)"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Employer"
+msgstr "صاحب العمل"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Block over-budget commitments"
+msgstr "منع الالتزامات المتجاوزة للميزانية"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/lib/checks.py:0
+msgid "Warn in the document history"
+msgstr "التنبيه في سجل المستند"

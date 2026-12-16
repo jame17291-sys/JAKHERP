@@ -1,0 +1,13 @@
+{
+ "slug": "ai-review-admins",
+ "date": "20261216",
+ "title": "AI review on the demo for administrators too, checks only",
+ "label": "AI review for administrators",
+ "source_commit": "df288e5161649c925d1e5721d551bf49909e80dd",
+ "parent_package": "handover/live-role-centre-fix-2026-12-10",
+ "parent_label": "role-centre-fix",
+ "notes": [
+  "on the demo a system administrator (the owner's own accounts) also sees the AI review button, but only while the AI part cannot run: JAKH's fixed checks, nothing leaves the system;",
+  "the AI review Settings help says what runs today and what Claude adds once the AI part is set up (English and Arabic)."
+ ]
+}
