@@ -1,0 +1,24 @@
+    def _jakh_project_company_defaults(self, values_list):
+        if all('company_id' in values for values in values_list):
+            return values_list
+        defaults = self.default_get(['account_id', 'company_id', 'is_template', 'stage_id'])
+        scoped_values = []
+        for values in values_list:
+            if ('company_id' not in values and not values.get('is_template', defaults.get('is_template'))
+                    and not values.get('account_id', defaults.get('account_id'))):
+                stage_id = values.get('stage_id') or defaults.get('stage_id')
+                stage = self.env['project.project.stage'].browse(stage_id)
+                company_id = stage.company_id.id or defaults.get('company_id', self.env.company.id)
+                values = dict(values, company_id=company_id)
+            scoped_values.append(values)
+        return scoped_values
+
+    @api.model_create_multi
+    def create(self, values_list):
+        return super().create(self._jakh_project_company_defaults(values_list))
+
+    @api.model
+    def _get_values_analytic_account_batch(self, project_vals_list):
+        # Timesheets can create the analytic account before the project reaches create().
+        return super()._get_values_analytic_account_batch(self._jakh_project_company_defaults(project_vals_list))
+
