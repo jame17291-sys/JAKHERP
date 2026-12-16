@@ -10,7 +10,8 @@ ENV NODE_ENV=production HOST=0.0.0.0 PORT=4173
 WORKDIR /app
 COPY --from=dependencies --chown=node:node /app/package*.json ./
 COPY --from=dependencies --chown=node:node /app/node_modules ./node_modules
-COPY --chown=node:node server/index.mjs server/enquiries.mjs ./server/
+COPY --chown=node:node server/index.mjs server/enquiries.mjs server/chat.mjs ./server/
+COPY --chown=node:node dist/chat ./dist/chat
 COPY --chown=node:node dist/client ./dist/client
 USER node
 EXPOSE 4173

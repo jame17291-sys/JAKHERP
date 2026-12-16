@@ -6,6 +6,26 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 16 December 2026 — Website R31 LIVE: JAKH Enterprises, customer hosting, search titles
+
+**Live (owner ran `run_website_r31.sh f84a7d31…` from Cloud Shell, cutover 2026-12-16 08:26:18Z):** release
+`jakh-website-20261215-r31`, folder `website-20261215-r31`, image `sha256:dedb74fd…de2429`, parent R30
+`sha256:8ba4bbd8…c4492`. Facts, build rehearsal and cutover all reported no failures: 76 pages OK, R30 main
+JS/CSS retained, ERP login 302, 2 routes added; ship sha256 `668f33b0…d158`. jakh.net checked afterwards: new
+pricing title, hosting reference requirements, "© 2026 JAKH Enterprises." footer (EN/AR), partner page kept.
+Rollback: the R30 image above. Merged into `main` on 16 December 2026 with the owner's yes, together with the
+partner branch, so `main` now holds the live website source; R31 replaced the R23 prepared on `main` (below).
+
+## Prepared 15 December 2026
+
+**Live website (observed 15 December 2026):** R30 from this partner branch (`website-20261203-r30`, image
+`sha256:8ba4bbd8…c4492`); website R23–R30 went live from `work/website-partners-2026-12-03` without being recorded
+here or merged into `main`. The R23 prepared on `main` that day stopped at its parent gate on the VM (nothing built).
+R31 (`work/website-r31-search-hosting-2026-12-15`, from `bfa2acff`): the owner's 15 December changes and the website
+part of the fix list on the live R30 source, partner programme and Ask JAKH kept; parent only the live R30 image;
+76 pages, 160 redirects, R30 main JS/CSS retained. Owner command `deploy/release/run_website_r31.sh <sha>`.
+[R31 handover](../handover/website-r31-2026-12-15/README.md).
+
 # 15 December 2026 — Website R23 PREPARED (not live): JAKH Enterprises, customer hosting, search titles
 
 Owner, 15 December: company name "JAKH enterprises"; hosting is the customer's, with reference requirements on the
@@ -14,6 +34,9 @@ site; "Being found is a disaster, fix it" (JAKH is not the search word). Branch
 `deploy/release/website-r23.json` (72 pages, 152 redirects), parent only the live R22 image `c67dc887`. Owner command
 `deploy/release/run_website_search_hosting.sh` (VM stages through systemd-run). R21 main JS/CSS retained. Website
 only; nothing deployed. [R23 handover](../handover/website-r23-2026-12-15/README.md).
+**Superseded:** this R23 stopped at its parent gate on the VM (the live site was R30, not R22) and was rebuilt as
+R31 above. Since the 16 December merge, `website_release_r23.py` and `website-r23.json` on `main` are the
+3 December partner R23 (the live lineage); do not run `run_website_search_hosting.sh`.
 
 # 10 December 2026 — Demo ERP: dashboard follow-ups, then a role-centre fix, went live (NOT recorded at the time)
 
@@ -87,6 +110,18 @@ Browser check (Claude, signed in as the owner, 13:18–13:25 UTC): Marina Gate R
 grips in the standard order; arrow-key move and a mouse drag both move a report; the order survives a reload (saved
 on the user); "Reset layout" restores the standard order (left at standard). Arabic was checked by the release on the
 server, not in the browser. Record: `handover/workspace-report-order-2026-12-08/README.md`.
+
+# 3 December 2026 — Prepared, not live: referral partner programme and website assistant (website R23, OPS update, new inbox)
+
+Owner: partner landing page with 20% commission, a referral portal and a short agreement; the new JAKH mailbox for all
+website and OPS notifications. Branch `work/website-partners-2026-12-03`: website R23 (`jakh-website-20261203-r23`,
+76 pages / 160 redirects, parent only the live R22 image `c67dc887…`), OPS gains "Partner application" and "Partner
+referral" and keeps the live Training Library link, and `website_inbox.py` sets the inbox on the same website image.
+R23 also adds Ask JAKH: a free bilingual FAQ menu with typed suggestions, plus optional Cloudflare Workers Free AI
+only after an explicit visitor action and verified free-plan configuration with `run_website_chat_key.sh`; and it now copies `server/enquiries.mjs` into
+the image (earlier releases copied only `server/index.mjs`). One owner command,
+`deploy/release/run_website_partners.sh <commit> <inbox>`, then optionally the key step. Nothing deployed.
+[Handover](../handover/website-partners-2026-12-03/README.md).
 
 # 3 December 2026 — Website R22 LIVE (16:39 UTC): jakh.net answers unknown addresses itself
 

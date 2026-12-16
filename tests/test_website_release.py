@@ -218,15 +218,17 @@ class WebsiteRelease(unittest.TestCase):
         self.assertIn(['content-security-policy', release.PAGE_POLICY], fetched['headers']['/en/'])
 
     def test_reviewed_manifest_matches_the_route_registry(self):
-        # The newest reviewed manifest (website R21) must match the current route registry;
-        # the R12/R13 manifests stay as historical records of 58 pages, R14 to R16's of 68, R17's of 72, R18's and R19's of 74, R20's of 72.
-        manifest = json.loads((ROOT / 'deploy/release/website-r21.json').read_text())
+        # The newest reviewed manifest (website R23) must match the current route registry;
+        # the R12/R13 manifests stay as historical records of 58 pages, R14 to R16's of 68, R17's of 72, R18's and R19's of 74,
+        # R20 to R22's of 72.
+        manifest = json.loads((ROOT / 'deploy/release/website-r23.json').read_text())
         routes = json.loads((ROOT / 'website/scripts/content/route-data.json').read_text())
-        self.assertEqual(manifest['release'], 'jakh-website-20261201-r21')
+        self.assertEqual(manifest['release'], 'jakh-website-20261203-r23')
         self.assertEqual(sorted(manifest['pages']), sorted(route['path'] for route in routes))
         # R14/R15 check some pages twice through a query-string variant of the same document.
+        # R23 also checks the assistant's status answer, which is an endpoint, not a page.
         for path in manifest['expect_text']:
-            self.assertIn(path.split('?')[0], manifest['pages'])
+            self.assertIn(path.split('?')[0], manifest['pages'] + ['/api/chat'])
 
 
 if __name__ == '__main__':

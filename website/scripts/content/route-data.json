@@ -696,5 +696,41 @@
     "key": "quality-documents",
     "title": "إدارة المستندات وضبطها والجودة والسلامة في المقاولات",
     "description": "يوفّر JAKH ERP نظاماً مدمجاً لإدارة المستندات، مع تتبّع الإصدارات والتقاط البريد تلقائياً والاعتمادات متعددة المراحل والإرسال عبر البوابة مع إقرارات الاستلام."
+  },
+  {
+    "id": "en.partners",
+    "path": "/en/partners/",
+    "locale": "en",
+    "kind": "partners",
+    "key": "partners",
+    "title": "JAKH Referral Partner Programme: Earn 20% Commission",
+    "description": "Refer contracting companies to JAKH ERP and earn 20% of their first-year subscription. Open to individuals and companies in any country."
+  },
+  {
+    "id": "ar.partners",
+    "path": "/ar/partners/",
+    "locale": "ar",
+    "kind": "partners",
+    "key": "partners",
+    "title": "برنامج شركاء الإحالة لدى JAKH: عمولة 20%",
+    "description": "أحِل شركات المقاولات إلى JAKH ERP واحصل على عمولة 20% من اشتراكاتها، وفق الشروط والأحكام. البرنامج مفتوح للأفراد والشركات من أي دولة."
+  },
+  {
+    "id": "en.partner-agreement",
+    "path": "/en/partners/agreement/",
+    "locale": "en",
+    "kind": "partner-agreement",
+    "key": "partner-agreement",
+    "title": "JAKH Referral Partner Agreement",
+    "description": "The plain-language agreement for JAKH referral partners: registering referrals, the 20% first-year commission, payment and ending the agreement."
+  },
+  {
+    "id": "ar.partner-agreement",
+    "path": "/ar/partners/agreement/",
+    "locale": "ar",
+    "kind": "partner-agreement",
+    "key": "partner-agreement",
+    "title": "اتفاقية شريك الإحالة لدى JAKH",
+    "description": "اتفاقية شركاء الإحالة لدى JAKH بلغة واضحة: تسجيل الإحالات وعمولة 20% عن السنة الأولى وموعد الدفع وإنهاء الاتفاقية."
   }
 ]

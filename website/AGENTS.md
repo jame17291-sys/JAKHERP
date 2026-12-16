@@ -187,7 +187,56 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - The owner approved eight shorter titles on 1 December 2026; keep titles short enough for Google (about 60 characters with "| JAKH ERP").
 - Before the next client change after R21, retain R21's main JS/CSS (`index-D_ucrk4_.js`, `index-D-gwW7X9.css`) as R21 retained R20's (`index-oKxDbi29.js`, `index-DYNbQW_8.css`).
 
-## Company name, customer hosting and search terms (owner, 15 December 2026; website R23, not live)
+## Referral partner programme (owner, 3 December 2026; website R23, prepared)
+- Owner's rules: 20% of the first year's subscription (ARR) after discount, VAT excluded, nothing on implementation or
+  set-up; paid after the customer has fully paid its first year; bank transfer, bank fees on the partner; anyone may
+  join (freelancer or company); referrals registered through a form; a short, polite partner agreement.
+- Pages `/en|ar/partners/` and `/en|ar/partners/agreement/` (`src/partner-experience.jsx`); 76 pages, 160 redirects.
+  The worked example comes from `USER_PACKS` (never type a figure). The agreement has a version
+  (`PARTNER_AGREEMENT_VERSION` in `src/enquiry-client.mjs`); a wording change is a new version and date.
+- Claude's own proposals on the page (owner to confirm): 6-month referral protection, payment within 30 days in USD,
+  30 days' notice of changes, UAE law. Reselling is not offered.
+- Forms use `/api/enquiries` types `partner` and `referral`; OPS must know them first (it does from this OPS update).
+- The footer now has About, Partner programme, Privacy and Website terms (placement proposed to the owner on 3 December 2026; move it if the owner prefers).
+- Since R23 the enquiry inbox is the new JAKH mailbox, set privately on the VM (`deploy/release/website_inbox.py`);
+  never show it on the site. R23's main JS/CSS must be retained before the next client change.
+
+## Website assistant "Ask JAKH" (owner, 3 December 2026; R23 prepared)
+- Current owner choice: topics → questions → approved answers; typing suggests questions, never guesses an answer.
+  Optional free AI is explicit: the visitor clicks “Ask free AI”, sending that question to Cloudflare.
+- `src/chat-faq.js` contains bilingual answers grounded in public website content, prices from the commercial module.
+  The menu and matching run only in the browser, always work without credentials, and incur no AI API charges.
+- AI uses only Cloudflare Workers Free, fixed `@cf/meta/llama-3.3-70b-instruct-fp8-fast`, via built-in fetch.
+  No Anthropic SDK, alternate model, retries or paid fallback. Provider 429 pauses AI until next UTC day.
+  A local cap of at most 30 AI answers/day and 20 questions/visitor/15 minutes limits abuse; provider quota is the
+  cross-restart free-plan hard limit. Never promise zero cost on a Workers Paid account.
+- Activation requires CHAT_AI_ENABLED=true, CLOUDFLARE_WORKERS_FREE=true, CLOUDFLARE_ACCOUNT_ID and private
+  CLOUDFLARE_AI_TOKEN. The operator must verify Workers Free without paid Workers/prepaid AI Gateway credits.
+  The activation helper records that operator verification; it does not independently query billing.
+- Context builder reads public built English pages and approved bilingual FAQ answers ONLY. Never send the private
+  ERP handbook to Cloudflare. PUBLIC_WEBSITE_FAQ_ONLY_V1 marks the new context; older context is rejected.
+  Retrieval selects at most 6,000 source characters; output is capped at 384 tokens. Server stores no conversation.
+- Privacy notice names Cloudflare and explains the explicit AI action. Questions/suggestions stay local otherwise.
+  The current chat is in sessionStorage and resets with the tab or Start again.
+- Maintain bilingual safe links, text-only rendering and accurate prices. Test English/Arabic and 390 px layout.
+- Agreement 1.1: commission is 20% of first-year subscription fees actually received, after discounts and excluding
+  VAT/other taxes and the listed service fees. Full first-year payment is required before commission is payable.
+  JAKH reviews referral eligibility; submitting a company name alone does not reserve it.
+
+- Owner wording, 3 December 2026: headline says «عمولة 20% من اشتراكها» / “20% commission on their subscription”. Keep first-year-only details explicit in commission terms and agreement, with a visible terms link beside the offer.
+
+## Ask JAKH workflow and answer view (owner, 3 December 2026)
+
+- Use a short header and show the current question and answer with an explicit All topics control. Once a
+  question is selected, hide the previous question list and do not add a “More in this topic” section.
+- The assistant covers the ERP's functional areas as well as demo, pricing and partners. Public bilingual
+  workflow summaries map to maintained ERP Documentation articles. Only the public summaries may be
+  included in the optional Workers AI context. The private handbook and permission-filtered screen references
+  remain in the ERP. Keep demo requests on the demo path and commission on the approved partner terms.
+
+- Every ERP chatbot guide link should open the exact workflow procedure in the active language. Keep guide fragments stable and verify their content in the built HTML.
+
+## Company name, customer hosting and search terms (owner, 15 December 2026; website R31, prepared)
 - Owner: "Company name JAKH enterprises". The organisation in the page data is `JAKH Enterprises` (alternate names
   JAKH and JAKH ERP); the footer reads "© 2026 JAKH Enterprises."; About, privacy and terms name it. The product stays
   JAKH ERP. No licence number, address, phone or legal form until the owner gives them (`tests/seo-r23.test.mjs`).
@@ -205,3 +254,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   Console Domain property and sitemap on 3 December (R22 handover); its Pages report is the owner's to check. Bing:
   not wanted (owner, 3 December).
 - Demos are 45 minutes (owner decision, supersedes 30 minutes above).
+- R31 is built on the live R30 partner source (`work/website-partners-2026-12-03`), not on `main`: `main` never had the
+  partner programme or Ask JAKH, so a release from `main` would remove them (the R30 parent gate stopped exactly that
+  on 15 December 2026). Ask JAKH's ready answers say the same about hosting and 45-minute demos, and the chat
+  knowledge holds no email address (the contact page shows it).

@@ -144,7 +144,7 @@ function renderShell() {
   app.innerHTML = String(html`<div class="shell">
     <aside class="sidebar" id="sidebar">
       <a class="brand" href="#/today"><span class="brand-mark" aria-hidden="true">J</span><span>JAKH <b>CRM</b></span></a>
-      <nav class="nav" aria-label="Main">${NAV.map(([id, text, glyph]) => html`<a href="#/${id}" data-nav="${id}">${raw(icon(glyph))}<span>${text}</span>${id === 'enquiries' ? raw('<span class="nav-count" data-badge hidden></span>') : ''}</a>`)}</nav>
+      <nav class="nav" aria-label="Main">${NAV.map(([id, text, glyph]) => html`<a href="#/${id}" data-nav="${id}">${raw(icon(glyph))}<span>${text}</span>${id === 'enquiries' ? raw('<span class="nav-count" data-badge hidden></span>') : ''}</a>`)}<a href="https://demo.jakh.net/jakh/help/training">${raw(icon('chat'))}<span>ERP Training Library</span></a></nav>
       <div class="side-foot"><span class="who" title="${state.user.email}">${state.user.name}</span>
         <button class="button button-quiet" data-action="sign-out">${raw(icon('logout'))}<span>Sign out</span></button></div>
     </aside>
@@ -451,8 +451,16 @@ async function viewEnquiries({ id, params }) {
 function replyMail(enquiry) {
   const name = firstName(enquiry.name);
   const arabic = enquiry.language === 'ar';
-  const subject = arabic ? 'رسالتك إلى JAKH' : enquiry.kind === 'demo' ? 'Your JAKH ERP demo' : enquiry.kind === 'resource' ? 'Your JAKH checklist' : 'Your message to JAKH';
-  const text = arabic ? `مرحباً ${name}،\n\nشكراً لتواصلك مع JAKH.\n\n` : enquiry.kind === 'demo'
+  if (enquiry.kind === 'partner') {
+    const subject = arabic ? 'طلب الانضمام إلى برنامج شركاء JAKH' : 'Your JAKH partner application';
+    const text = arabic ? `مرحباً ${name}،\n\nشكراً لاهتمامك بالانضمام إلى برنامج شركاء JAKH للإحالة.\n\n`
+      : `Hello ${name},\n\nThank you for applying to the JAKH referral partner programme.\n\n`;
+    return `mailto:${enquiry.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+  }
+  const subject = arabic ? 'رسالتك إلى JAKH' : enquiry.kind === 'demo' ? 'Your JAKH ERP demo' : enquiry.kind === 'resource' ? 'Your JAKH checklist' : enquiry.kind === 'referral' ? 'JAKH ERP for your company' : 'Your message to JAKH';
+  const text = arabic ? `مرحباً ${name}،\n\nشكراً لتواصلك مع JAKH.\n\n` : enquiry.kind === 'referral'
+    ? `Hello ${name},\n\nOne of our partners suggested we get in touch about JAKH ERP for your company. Would a 30-minute demo be useful? Which of these times suits you?\n\n- \n- \n\n`
+    : enquiry.kind === 'demo'
     ? `Hello ${name},\n\nThank you for asking for a JAKH ERP demo. The demo takes about ${state.settings.demo_minutes || 45} minutes. ${state.settings.booking_url
       ? `You can pick a time that suits you here: ${state.settings.booking_url}\n\nOr reply with a time that works for you.\n\n`
       : 'Which of these times suits you?\n\n- \n- \n\n'}`

@@ -17,7 +17,7 @@ function line(value, low, high) {
 export function cleanSubmission(payload) {
   if (!payload || typeof payload !== 'object' || Array.isArray(payload)) return null;
   const { type: kind, name, email, company = '', message, phone = '', role = '', companySize = '', contactTopic = '', language = 'en', submissionId } = payload;
-  if (!Object.hasOwn(ENQUIRY_KINDS, kind ?? '') || !line(name, 2, 100) || !line(company, kind === 'resource' ? 0 : 1, 120)
+  if (!Object.hasOwn(ENQUIRY_KINDS, kind ?? '') || !line(name, 2, 100) || !line(company, kind === 'resource' || kind === 'partner' ? 0 : 1, 120)
       || !line(email, 3, 254) || !EMAIL.test(email.trim())
       || typeof message !== 'string' || CONTROL.test(message) || message.trim().length < 10 || message.trim().length > 3000
       || typeof phone !== 'string' || phone.length > 40 || SINGLE_LINE_CONTROL.test(phone)

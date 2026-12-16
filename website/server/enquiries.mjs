@@ -14,7 +14,9 @@ const PHONE_DIGIT = /[0-9٠-٩۰-۹]/;
 const ROLES = { owner: 'Owner', director: 'Director', commercial: 'Commercial', finance: 'Finance', operations: 'Operations', it: 'IT', other: 'Other' };
 const COMPANY_SIZES = new Set(['1-10', '11-50', '51-200', '201-500', '500+']);
 const CONTACT_TOPICS = { sales: 'Sales', implementation: 'Implementation', support: 'Support', privacy: 'Privacy', other: 'Other' };
-const SUBJECTS = { demo: 'JAKH demo enquiry', contact: 'JAKH contact enquiry', resource: 'JAKH checklist request' };
+// Partner programme (owner, 3 December 2026): a partner application (company optional, for
+// freelancers) and a referral a partner registers (the client is the enquirer, the partner is in the message).
+const SUBJECTS = { demo: 'JAKH demo enquiry', contact: 'JAKH contact enquiry', resource: 'JAKH checklist request', partner: 'JAKH partner application', referral: 'JAKH partner referral' };
 const SMTP_ERROR_CODES = new Set(['EAUTH', 'EENVELOPE', 'EMESSAGE', 'ESOCKET', 'ECONNECTION', 'ETIMEDOUT', 'EDNS', 'ETLS', 'ESTREAM']);
 const SMTP_COMMANDS = new Set(['CONN', 'EHLO', 'HELO', 'STARTTLS', 'AUTH', 'AUTH PLAIN', 'AUTH LOGIN', 'AUTH XOAUTH2', 'MAIL FROM', 'RCPT TO', 'DATA', 'RSET', 'QUIT']);
 
@@ -44,7 +46,7 @@ export function validateEnquiry(value) {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null;
   const { name, email, company = '', message, type, website = '', phone = '', role = '', companySize = '', contactTopic = '', language = 'en' } = value;
   if (typeof type !== 'string' || !Object.hasOwn(SUBJECTS, type)
-      || !singleLine(name, 2, 100) || !singleLine(company, type === 'resource' ? 0 : 1, 120)
+      || !singleLine(name, 2, 100) || !singleLine(company, type === 'resource' || type === 'partner' ? 0 : 1, 120)
       || !singleLine(email, 3, 254) || !emailAddress(email.trim())
       || typeof website !== 'string' || website.trim() !== ''
       || typeof message !== 'string'
@@ -111,7 +113,7 @@ function sendJson(res, status, message, extraHeaders = {}) {
   res.end(JSON.stringify({ ok: status === 200, message }));
 }
 
-function permittedOrigin(req, configuredOrigins) {
+export function permittedOrigin(req, configuredOrigins) {
   const origin = req.headers.origin;
   if (!origin || origin === 'null' || req.headers['sec-fetch-site'] === 'cross-site') return false;
   try {
@@ -130,7 +132,7 @@ function loopback(address) {
   return address === '127.0.0.1' || address === '::1' || address === '::ffff:127.0.0.1';
 }
 
-function clientAddress(req, trustLoopbackProxy, trustedProxyIP) {
+export function clientAddress(req, trustLoopbackProxy, trustedProxyIP) {
   const remote = req.socket.remoteAddress || 'unknown';
   const forwarded = req.headers['x-forwarded-for'];
   // A trusted local reverse proxy must overwrite X-Forwarded-For with ONE IP.

@@ -1,187 +1,246 @@
 #!/usr/bin/env python3
-"""Website R23: JAKH Enterprises, customer-managed hosting and search titles (15 December 2026).
+"""Website R23: the referral partner programme (owner, 3 December 2026).
 
-Owner, 15 December 2026, answering the website review: "Company name JAKH enterprises"; "Regarding hosting, i want
-the customer to be in charge of it ... you can put references storage, speed and location etc etc for the host";
-"Being found is a disaster, fix it, be aware the JAKH shouldnt be the search word".
-- JAKH Enterprises is the company in the Organization data, footer, About, terms and privacy pages. No licence
-  number, address, phone or founder is added (none supplied).
-- Hosting is the customer's: they open the server account and pay the provider. Pricing gains a "Reference
-  requirements" list (#hosting: server, storage, speed, location, system, backups, access, cost) taken from the
-  customer server runbook; "paid directly to Google" and "Google Cloud hosting" are gone from the buyer pages.
-- Titles and descriptions of the home, solution, GCC, pricing and About pages lead with what buyers search
-  (construction ERP software UAE/Saudi, construction accounting, estimating, project management, payment
-  certificates; Arabic برنامج مقاولات, برنامج محاسبة مقاولات, برنامج مستخلصات), with JAKH at the end.
-- Demonstrations are 45 minutes everywhere (the queued fix; 30 minutes is gone).
-- Also carries the owner's 15 December fix list merged from main (commit 1766d83): business email on the contact
-  page, a likely-spam check on enquiries (still accepted, filed as spam in the CRM), 45-minute demo wording.
-- 72 pages and 152 redirects as in R22. R21's main JS and CSS (still served by R22) are retained for cached pages;
-  the vendor chunk is rebuilt unchanged. 404 page, favicon and the ERP paths stay as in R22.
+Owner, 3 December 2026: a landing page on jakh.net for a partner referral programme with the 20% commission, a
+simple portal to register referrals, and a short partner agreement, "political and easy". The owner's rules:
+20% of the first year's annual recurring revenue, after discount, excluding VAT, nothing on implementation or set-up
+fees; paid after the customer has fully paid its first year; by bank transfer, bank fees not on JAKH; anyone can join
+(freelancer or company).
+
+- Four new pages: /en/partners/, /ar/partners/ (the programme, the commission rules with a worked example from the
+  published Team pack, two forms: apply to join and register a referral) and /en/partners/agreement/,
+  /ar/partners/agreement/ (Referral Partner Agreement, version 1.1, 3 December 2026). 76 pages, 160 redirects.
+- The two forms use the existing /api/enquiries contract with two new types, `partner` (company optional) and
+  `referral` (the client is the enquirer; the partner, the client's permission and the agreement version are in the
+  message). They are saved in OPS (JAKH CRM) as "Partner application" and "Partner referral"; OPS must know the two
+  types before this release, otherwise the website falls back to its email delivery.
+- The footer adds "Partner programme" next to About, Privacy and Website terms.
+- Header (owner, 3 December 2026): "Fill in the form" becomes "DEMO request", with "Become a partner" beside it
+  (in the menu on phones and tablets).
+- R22's main JS and CSS are retained for cached pages.
+- The website assistant "Ask JAKH" (owner, 3 December 2026: "a website chat agent ... to answer any question about
+  JAKH ERP in details, provide referral link or documentation to the answer"): /api/chat on the website server, a chat
+  button on every page and a section in the privacy notice. Owner, same day: "like a menu, topic, questions related to
+  it (free version) ... save as much as every penny". It opens to free ready answers by topic (EN/AR, in the browser,
+  nothing sent); typing suggests matching ready answers. Only when the owner sets the API key with website_chat.py
+  after this release, a typed question no ready answer covers goes to Cloudflare Workers Free AI, with the
+  website pages and the ERP handbook as knowledge (dist/chat/knowledge.txt, never served as a file).
+- The image now also gets server/enquiries.mjs and server/chat.mjs (earlier releases copied only server/index.mjs, so
+  R23's partner and referral form types would otherwise never reach the live server), the knowledge file and the
+  pinned runtime packages (the mail transport; free AI uses built-in fetch) from website/deploy/runtime/package-lock.json.
+  Every one of these files is checked against the reviewed manifest in Cloud Shell and again on the VM.
 
 Same guarded website-only controller as R15 to R22 with a fresh identity; it accepts only the live R22 image as its
-parent and never touches the ERP.
+parent and never touches the ERP. The route map only adds the four pages and their redirects.
 """
+import hashlib
 import importlib.util
+import json
+import os
 from pathlib import Path
+import re
+import shutil
+import subprocess
+import tarfile
+import time
 
 PARENT_IMAGE = 'sha256:c67dc887614d2f26f077494147de3025fa50f8017fd7e79f06a26c26e13f7697'  # R22
-NAV_GROUPS = ('platform', 'solutions', 'implementation', 'resources')
-NAV_HTML = 'class="nav-dropdown" id="nav-%s" hidden=""'
-PRICING_PAGES = ('/en/pricing/', '/ar/pricing/')
-R15_HOME_TILES = ('/en/?r15=facts', '/en/?r15=migration', '/ar/?r15=facts', '/ar/?r15=migration')
-ICON_HTML = '<link rel="icon" href="/assets/jakh-icon.svg" type="image/svg+xml"/>'
-NOT_FOUND_TITLE = '<title>Page not found | JAKH ERP</title>'
-# R22: answered by the website's 404 page through the gateway.
-NOT_FOUND_PATHS = ('/r23-no-such-page', '/humans.txt', '/en/r23-no-such-page/', '/site-routes.json')
-# R22: still the ERP's, so still a 302 to the same path at demo.jakh.net through the gateway.
-ERP_PATHS = ('/web/login', '/my/orders', '/odoo', '/report/pdf/r23/1', '/jakh_branding/static/r23.png', '/websocket')
+PARTNER_PAGES = ('/en/partners/', '/ar/partners/', '/en/partners/agreement/', '/ar/partners/agreement/')
 EXPECT_TEXT = {
-    # R23 (owner, 15 December 2026).
-    '/en/?r23=title': '<title>Construction ERP Software for UAE &amp; Saudi Contractors | JAKH</title>',
-    '/ar/?r23=title': '<title>برنامج مقاولات ومحاسبة ERP للإمارات والسعودية | JAKH</title>',
-    '/en/?r23=company': '"name":"JAKH Enterprises","alternateName":["JAKH","JAKH ERP"]',
-    '/en/?r23=footer': '© 2026 JAKH Enterprises.',
-    '/ar/?r23=footer': '© 2026 JAKH Enterprises.',
-    '/en/about/?r23=company': 'JAKH ERP is built and offered by JAKH Enterprises.',
-    '/ar/about/?r23=company': 'تطوّر JAKH Enterprises نظام JAKH ERP وتقدّمه.',
-    '/en/pricing/?r23=hosting': '<section class="container hosting-explanation" id="hosting">',
-    '/en/pricing/?r23=storage': '<dt>Storage</dt>',
-    '/en/pricing/?r23=location': '<dt>Location</dt>',
-    '/ar/pricing/?r23=storage': '<dt>التخزين</dt>',
-    '/en/pricing/?r23=pays': 'pays the provider directly',
-    '/en/solutions/cost-control-finance-reporting/?r23=title':
-        '<title>Construction Accounting, Cost Control &amp; Reporting | JAKH ERP</title>',
-    '/en/gcc-contractors/?r23=title': '<title>Construction ERP UAE: VAT, E-invoicing &amp; Arabic | JAKH ERP</title>',
-    '/en/demo/?r23=45': 'Allow around 45 minutes',
-    '/en/contact/?r23=email': 'erpjakh@gmail.com',
-    '/en/demo/?r23=title': '<title>Request a 45-Minute Construction ERP Demo | JAKH ERP</title>',
-    # R21 (owner, 1 December 2026).
-    '/en/?r21=icon': ICON_HTML,
-    '/ar/?r21=icon': ICON_HTML,
-    '/en/?r21=apple': '<link rel="apple-touch-icon" href="/assets/jakh-icon-180.png"/>',
-    '/en/resources/retention-release-checklist/?r21=share':
-        '<meta property="og:image" content="https://jakh.net/assets/share-retention-release-checklist.png"/>',
-    '/ar/resources/progress-payment-certificates/?r21=share':
-        '<meta property="og:image" content="https://jakh.net/assets/share-progress-payment-certificates.png"/>',
-    '/en/pricing/?r21=crumb': '"position":1,"name":"Home","item":"https://jakh.net/en/"',
-    '/ar/pricing/?r21=crumb': '"position":1,"name":"الرئيسية","item":"https://jakh.net/ar/"',
-    '/en/solutions/commercial-certificates-variations/?r21=guides': 'href="/en/resources/variation-billing-register/"',
-    '/ar/solutions/commercial-certificates-variations/?r21=guides': 'href="/ar/resources/retention-release-checklist/"',
-    '/en/resources/?r21=heading': '<h2 class="visually-hidden">All guides</h2>',
-    '/en/portals/?r21=heading': '<h2 class="visually-hidden">Who works in each portal</h2>',
-    '/en/data-migration/?r21=heading': '<h2 class="visually-hidden">How an import works, step by step</h2>',
-    '/en/saudi-arabia/?r21=title': '<title>Saudi Construction ERP: SAR, VAT, Qiwa &amp; ZATCA | JAKH ERP</title>',
-    '/ar/people-payroll/?r21=title': '<title>الموارد البشرية والرواتب وحماية الأجور لمقاولي الإمارات | JAKH ERP</title>',
-    # R20 and earlier content stays.
-    '/en/about/?r20=saudi': 'Built for contractors in the UAE and Saudi Arabia.',
-    '/en/?r20=tiles': 'job roles ready to use, each with the right access',
-    '/ar/?r20=tiles': 'لغتان على كل شاشة: العربية والإنجليزية',
-    '/en/?r20=ai': 'AI within your permissions',
-    '/ar/platform/?r20=lang': 'اقرأ هذه الصفحة بالإنجليزية · English',
-    '/en/quality-documents/?r20=dms': 'Document Management &amp; Control',
-    '/en/pricing/?r20=title': 'Every app. Lower prices for bigger teams.',
-    '/en/?r20=teaser': 'Every app. From $12 down to $6 per user.',
-    '/en/?r19=why': 'An ERP built around how contractors work.',
-    '/en/?r19=menu': '<p class="nav-heading">Countries</p>',
-    '/en/saudi-arabia/': 'For contracting teams in Saudi Arabia',
-    '/en/people-payroll/?r17=wps': 'The Wage Protection System (WPS) salary file',
-    '/en/ai/?r17=checks': 'no AI model is called',
+    '/en/partners/?r23=commission': 'Introduce a contractor. Earn 20% commission on their subscription.',
+    '/en/partners/?r23=vat': 'VAT and any other taxes are not included.',
+    '/en/partners/?r23=fees': 'Bank and transfer charges are on the partner’s side.',
+    '/en/partners/?r23=forms': 'id="partner-panel-register"',
+    '/ar/partners/?r23=commission': 'عرّفنا بشركة مقاولات، واحصل على عمولة 20% من اشتراكها.',
+    '/en/partners/agreement/?r23=version': 'Version 1.1, 3 December 2026',
+    '/ar/partners/agreement/?r23=version': 'الإصدار 1.1، 3 ديسمبر 2026',
+    '/en/?r23=footer': 'href="/en/partners/"',
+    '/ar/?r23=footer': 'href="/ar/partners/"',
+    '/en/?r23=header': '>DEMO request</a><a class="button header-partner" href="/en/partners/"',
+    '/ar/?r23=header': '>اطلب عرضاً توضيحياً</a><a class="button header-partner" href="/ar/partners/"',
 }
+EXPECT_TEXT.update({
+    '/en/privacy/?r23=chat': 'The website assistant (chat)',
+    '/ar/privacy/?r23=chat': 'مساعد الموقع (المحادثة)',
+    '/api/chat?r23=status': '{"available":',
+})
 EXPECT_ABSENT = {
-    '/en/pricing/?r23=google': 'paid directly to Google',
-    '/ar/pricing/?r23=google': 'مباشرة إلى Google',
-    '/en/?r23=google': 'Google Cloud hosting is separate',
-    '/en/demo/?r23=30': '30-minute',
-    '/ar/demo/?r23=30': '30 دقيقة',
-    '/en/about/?r23=old-title': '<title>About JAKH ERP',
-    '/en/?r21=old-crumb': '"position":1,"name":"Construction ERP for UAE',
-    '/en/saudi-arabia/?r21=old-title': 'Construction ERP for Saudi Arabia: SAR, 15% VAT',
-    '/en/about/?r20=payroll': 'does not run payroll',
-    '/en/?r20=whatsnew': '/en/whats-new/',
-    '/en/roles/?r20=band': 'subscription-summary',
-    '/en/?r20=jargon': 'AI + MCP',
-    '/ar/platform/?r20=english': 'Explore this page in English',
-    '/en/?r19=duplicate': 'Explore all workflows',
+    '/en/partners/?r23=recipient': 'mailto:',
+    '/ar/partners/?r23=recipient': 'mailto:',
+    '/en/?r23=old-button': '>Fill in the form</a>',
 }
+# The assistant's knowledge is read by the server only: never a public file.
+PRIVATE_PATHS = ('/chat/knowledge.txt', '/dist/chat/knowledge.txt', '/node_modules/@anthropic-ai/sdk/package.json')
+SERVER_FILES = ('index.mjs', 'enquiries.mjs', 'chat.mjs')
+KNOWLEDGE = 'website/dist/chat/knowledge.txt'
+RUNTIME = 'website/deploy/runtime'
+RUNTIME_INSTALL = 'npm ci --omit=dev --ignore-scripts --no-audit --no-fund'
 
 
-def configure():
-    spec = importlib.util.spec_from_file_location('jakh_website_r23_parent', Path(__file__).with_name('website_release_r15.py'))
-    parent = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(parent)
-    engine = parent.configure()
-    engine.RELEASE = 'jakh-website-20261215-r23'
-    engine.RELEASE_FOLDER = 'website-20261215-r23'
-    engine.WEBSITE_TAG = 'jakh-website:20261215-r23'
-    engine.PARENT_TAG = 'jakh-website:observed-parent-r23'
-    engine.MANIFEST = 'deploy/release/website-r23.json'
+def runtime_files(checkout):
+    """The installed runtime packages as {count, sha256 of every "path sha256" line, sorted}: one digest for about
+    5,000 files (npm's own bookkeeping file left out; it is not copied into the image either)."""
+    folder = checkout / RUNTIME / 'node_modules'
+    lines = sorted('%s %s' % (path.relative_to(folder).as_posix(), hashlib.sha256(path.read_bytes()).hexdigest())
+                   for path in folder.rglob('*') if path.is_file() and path.relative_to(folder).as_posix() != '.package-lock.json')
+    return {'count': len(lines), 'sha256': hashlib.sha256('\n'.join(lines).encode()).hexdigest(),
+            'mail': any(line.startswith('nodemailer/package.json ') for line in lines)}
+
+
+def load_r22(parent_image=PARENT_IMAGE):
+    spec = importlib.util.spec_from_file_location('jakh_website_r22_parent', Path(__file__).with_name('website_release_r22.py'))
+    r22 = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(r22)
+    # R22's own parent check reads this module value when it runs: R23's parent is the live R22 image. R23 checks
+    # it first with its own message, so R22's wording is never shown.
+    r22.PARENT_IMAGE = parent_image
+    return r22
+
+
+def configure(release_number=23, parent_image=PARENT_IMAGE):
+    engine = load_r22(parent_image).configure()
+    engine.RELEASE = f'jakh-website-20261203-r{release_number}'
+    engine.RELEASE_FOLDER = f'website-20261203-r{release_number}'
+    engine.WEBSITE_TAG = f'jakh-website:20261203-r{release_number}'
+    engine.PARENT_TAG = f'jakh-website:observed-parent-r{release_number}'
+    engine.MANIFEST = f'deploy/release/website-r{release_number}.json'
     engine.RELEASE_ROOT = engine.RELEASES / engine.RELEASE_FOLDER
     engine.SOURCE = engine.RELEASE_ROOT / 'source'
     engine.REHEARSAL = engine.RELEASE + '-rehearsal'
-    original_manifest, original_checks, original_facts = engine.make_manifest, engine.site_checks, engine.stage_facts
-    original_paths, original_erp_answers = engine.checked_paths, engine.erp_answers
+    r22_manifest, r22_checks, r22_facts = engine.make_manifest, engine.site_checks, engine.stage_facts
+    r22_verify = engine.verify_build
+    require, file_sha = engine.require, engine.file_sha
 
     def make_manifest(checkout):
-        result = original_manifest(checkout)
-        pages = set(result['pages'])
-        for path in R15_HOME_TILES:   # R20 replaced the homepage tiles these R15 checks read
-            result['expect_text'].pop(path, None)
-        for group in ('expect_text', 'expect_absent'):
-            for path in list(result[group]):
-                if path.split('?')[0] not in pages:
-                    del result[group][path]
-        for locale in ('en', 'ar'):   # R16: crawlable navigation, collapsed until opened
-            for key in NAV_GROUPS:
-                result['expect_text']['/%s/?r16=%s' % (locale, key)] = NAV_HTML % key
+        result = r22_manifest(checkout)
         result['expect_text'].update(EXPECT_TEXT)
         result['expect_absent'].update(EXPECT_ABSENT)
+        result['server_files'] = {name: file_sha(checkout / 'website/server' / name) for name in SERVER_FILES}
+        result['chat_knowledge_sha256'] = file_sha(checkout / KNOWLEDGE)
+        result['runtime_lock_sha256'] = file_sha(checkout / RUNTIME / 'package-lock.json')
+        result['runtime_files'] = runtime_files(checkout)
+        require(result['runtime_files']['mail'], 'Install the runtime packages first: cd %s && %s' % (RUNTIME, RUNTIME_INSTALL))
         return result
+
+    def verify_build(checkout, manifest):
+        r22_verify(checkout, manifest)
+        for name, digest in manifest['server_files'].items():
+            require(file_sha(checkout / 'website/server' / name) == digest, 'website/server/%s differs from the reviewed one' % name)
+        require(file_sha(checkout / KNOWLEDGE) == manifest['chat_knowledge_sha256'], 'The chat knowledge differs from the reviewed one')
+        require(file_sha(checkout / RUNTIME / 'package-lock.json') == manifest['runtime_lock_sha256'], 'The runtime package lock differs')
+        require(runtime_files(checkout) == manifest['runtime_files'], 'The installed runtime packages differ from the reviewed ones')
+
+    def stage_ship(args):
+        """Cloud Shell: as R22's ship, plus the pinned runtime packages, and the knowledge in the pack."""
+        checkout = args.checkout.resolve()
+        if engine.git(checkout, 'status', '--porcelain').stdout.strip():
+            raise SystemExit('The checkout has local changes; ship a clean clone of the reviewed commit')
+        if re.search(r'//[^/]*@', engine.git(checkout, 'config', '--get', 'remote.origin.url').stdout):
+            raise SystemExit('The clone keeps credentials in its remote URL; clone again without them before shipping .git')
+        work = args.work.absolute()
+        if work.exists() or work.is_relative_to(checkout):
+            raise SystemExit('--work must be a new folder outside the checkout')
+        manifest = json.loads((checkout / engine.MANIFEST).read_text())
+        user = '%d:%d' % (os.getuid(), os.getgid())
+        docker = ['docker', 'run', '--rm', '--user', user, '-e', 'HOME=/tmp', '-v', '%s:/src' % checkout]
+        for step, folder, command in (('website build', 'website', 'npm ci --no-audit --no-fund && npm run build'),
+                                      ('runtime packages', RUNTIME, RUNTIME_INSTALL),
+                                      ('candidate route map', 'gateway', 'node build-routes.mjs')):
+            print('Running the %s in %s ...' % (step, engine.NODE_IMAGE), flush=True)
+            if subprocess.run([*docker, '-w', '/src/' + folder, engine.NODE_IMAGE, 'sh', '-c', command]).returncode:
+                raise SystemExit('The %s failed; nothing was packed' % step)
+        try:
+            engine.verify_build(checkout, manifest)
+        except engine.Stop as error:
+            raise SystemExit('STOPPED: %s' % error)
+        head = engine.git(checkout, 'rev-parse', 'HEAD').stdout.strip()
+        work.mkdir(mode=0o700, parents=True)
+        ship = work / 'ship.tar.gz'
+        with tarfile.open(ship, mode='w:gz') as archive:
+            archive.add(checkout / '.git', arcname='source/.git')
+            for name in filter(None, engine.git(checkout, 'ls-files', '-z').stdout.split('\0')):
+                archive.add(checkout / name, arcname='source/' + name, recursive=False)
+            for folder in ('website/dist/client', 'website/dist/chat', RUNTIME + '/node_modules'):
+                archive.add(checkout / folder, arcname='source/' + folder)
+            archive.add(checkout / 'gateway/marketing-routes.candidate.conf', arcname='source/gateway/marketing-routes.candidate.conf')
+        print(json.dumps({'checkout_head': head, 'build_matches_manifest': True, 'files': len(manifest['files']),
+                          'runtime_files': manifest['runtime_files']['count'], 'ship': str(ship),
+                          'ship_sha256': engine.file_sha(ship)}, indent=1))
+
+    def stage_build(_args):
+        """As R22's build, plus the enquiry and chat server files, the knowledge and the runtime packages."""
+        e = engine
+        facts = e.read_receipt('facts')
+        require(e.inspect(e.WEBSITE)['Image'] == facts['website_image'], 'The live website image changed since facts; rerun facts')
+        require(not e.out('git', '-c', 'safe.directory=' + str(e.SOURCE), '-C', e.SOURCE, 'status', '--porcelain'), 'Checkout has local changes')
+        manifest = e.load_manifest()
+        e.verify_build(e.SOURCE, manifest)
+        removed, added = e.only_additions(Path(facts['map_path']).read_text(), (e.SOURCE / 'gateway/marketing-routes.candidate.conf').read_text())
+        require(not removed, 'The new route map would remove %d live routes; refusing' % len(removed))
+        context = e.RELEASE_ROOT / 'image'
+        require(not context.exists(), 'Image folder already exists; remove %s to build again' % context)
+        (context / 'server').mkdir(parents=True)
+        for name in SERVER_FILES:
+            shutil.copyfile(e.SOURCE / 'website/server' / name, context / 'server' / name)
+        shutil.copytree(e.SOURCE / 'website/dist/client', context / 'dist/client')
+        shutil.copytree(e.SOURCE / 'website/dist/chat', context / 'dist/chat')
+        shutil.copytree(e.SOURCE / RUNTIME / 'node_modules', context / 'node_modules', ignore=shutil.ignore_patterns('.package-lock.json'))
+        e.run('docker', 'tag', facts['website_image'], e.PARENT_TAG)
+        require(e.inspect(e.PARENT_TAG)['Id'] == facts['website_image'], 'Parent tag does not point to the live image')
+        (context / 'Dockerfile').write_text(
+            'FROM %s\nCOPY --chown=node:node server/ ./server/\nCOPY --chown=node:node dist/client ./dist/client\n'
+            'COPY --chown=node:node dist/chat ./dist/chat\nCOPY --chown=node:node node_modules/ ./node_modules/\n' % e.PARENT_TAG)
+        e.run('docker', 'build', '--network', 'none', '--iidfile', e.RELEASE_ROOT / 'image.id', '-t', e.WEBSITE_TAG, context)
+        image = (e.RELEASE_ROOT / 'image.id').read_text().strip()
+        for name in SERVER_FILES:
+            e.run('docker', 'run', '--rm', '--network', 'none', '--entrypoint', 'node', image, '--check', '/app/server/' + name)
+        # The mail transport loads inside the image (without a key the chat stays off, so the rehearsal makes no API call).
+        e.run('docker', 'run', '--rm', '--network', 'none', '-w', '/app', '--entrypoint', 'node', image, '--input-type=module', '-e',
+              "const m = await import('nodemailer'); if (typeof m.default.createTransport !== 'function') process.exit(3);")
+        e.run('docker', 'rm', '-f', e.REHEARSAL, check=False)
+        e.run('docker', 'run', '-d', '--name', e.REHEARSAL, '--network', 'none', '--read-only', '--tmpfs', '/tmp:rw,nosuid,noexec,size=8m',
+              '--cap-drop', 'ALL', '--security-opt', 'no-new-privileges', image)
+        try:
+            time.sleep(3)
+            paths = e.checked_paths(manifest, facts['live_assets'])
+            fetched = json.loads(e.out('docker', 'exec', '-i', e.REHEARSAL, 'node', '--input-type=module', '-',
+                                       input=e.rehearsal_script(paths, list(manifest.get('expect_headers', {}))).encode()))
+            results = e.site_checks(lambda path: tuple(fetched['pages'][path]), manifest, facts['live_assets'])
+            results['failures'] += e.header_checks(lambda path: fetched['headers'][path], manifest, gateway=False)
+        finally:
+            e.run('docker', 'rm', '-f', e.REHEARSAL, check=False)
+        require(not results['failures'], 'The new image failed its checks: ' + '; '.join(results['failures'][:10]))
+        e.report(e.receipt('build', {'image': image, 'parent': facts['website_image'], 'routes_added': len(added),
+                                     'source_head': e.out('git', '-c', 'safe.directory=' + str(e.SOURCE), '-C', e.SOURCE, 'rev-parse', 'HEAD'),
+                                     'rehearsal': results}))
 
     def site_checks(get, manifest, assets):
-        result = original_checks(get, manifest, assets)
-        for path in manifest['pages']:
-            status, body = get(path)
-            for key in NAV_GROUPS:
-                if status != 200 or NAV_HTML % key not in body:
-                    result['failures'].append('%s: missing collapsed %s navigation' % (path, key))
-            if status != 200 or ICON_HTML not in body:
-                result['failures'].append('%s: missing the site icon' % path)
-        for path in PRICING_PAGES:
+        result = r22_checks(get, manifest, assets)
+        for path in PARTNER_PAGES:
             if path not in manifest['pages']:
-                result['failures'].append('%s: the pricing page must be a page again' % path)
-        status, body = get('/favicon.ico')
-        if status != 200 or not body:
-            result['failures'].append('/favicon.ico %s' % status)
-        for path in NOT_FOUND_PATHS:
-            status, body = get(path)
-            if status != 404 or NOT_FOUND_TITLE not in body:
-                result['failures'].append('%s: expected the 404 page, got %s' % (path, status))
+                result['failures'].append('%s: the partner page is missing from the release' % path)
+        for path in PRIVATE_PATHS:
+            status, _ = get(path)
+            if status != 404:
+                result['failures'].append('%s answered %s instead of 404' % (path, status))
         return result
 
-    def checked_paths(manifest, live_assets):
-        return list(dict.fromkeys(original_paths(manifest, live_assets) + ['/favicon.ico', *NOT_FOUND_PATHS]))
-
-    def erp_answers(port):
-        """The ERP's paths still reach demo.jakh.net (before the new route map, every unknown path did)."""
-        if not original_erp_answers(port):
-            return False
-        for path in ERP_PATHS:
-            status, headers, _body = engine.http_full(port, path)
-            if status != 302 or dict(headers).get('location') != 'https://demo.jakh.net' + path:
-                print('R23: %s answered %s %s' % (path, status, dict(headers).get('location')), flush=True)
-                return False
-        return True
-
     def facts(args):
-        engine.require(engine.inspect(engine.WEBSITE)['Image'] == PARENT_IMAGE,
-                       'R23 requires the accepted R22 website image; inspect any newer release before proceeding. '
+        engine.require(engine.inspect(engine.WEBSITE)['Image'] == parent_image,
+                       f'R{release_number} requires the accepted R{release_number - 1} website image; inspect any newer release before proceeding. '
                        'Nothing was changed; return this line.')
-        return original_facts(args)
+        return r22_facts(args)
 
-    engine.make_manifest, engine.site_checks = make_manifest, site_checks
-    engine.checked_paths, engine.erp_answers = checked_paths, erp_answers
+    r22_paths = engine.checked_paths
+
+    def checked_paths(manifest, live_assets):
+        return list(dict.fromkeys(r22_paths(manifest, live_assets) + list(PRIVATE_PATHS)))
+
+    engine.make_manifest, engine.site_checks, engine.checked_paths = make_manifest, site_checks, checked_paths
+    engine.verify_build, engine.stage_ship, engine.stage_build = verify_build, stage_ship, stage_build
     engine.stage_facts = facts
     engine.VM_STAGES['facts'] = facts
+    engine.VM_STAGES['build'] = stage_build
     return engine
 
 

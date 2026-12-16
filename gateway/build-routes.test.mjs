@@ -109,7 +109,7 @@ test('all six ordinary downloads must exist and stray entries or unapproved side
 test('only packaged assets, nested screenshots, licenses and explicitSEO/API select website', async t => {
   const root = await fixture(t); const result = await buildMarketingRoutes({ dist: root });
   for (const path of ['/assets/index-currentHASH.js', '/assets/index-oldHASH.js', '/assets/screenshots/project.webp',
-    '/licenses/Font-OFL.txt', '/robots.txt', '/sitemap.xml', '/favicon.ico', '/api/enquiries']) {
+    '/licenses/Font-OFL.txt', '/robots.txt', '/sitemap.xml', '/favicon.ico', '/api/enquiries', '/api/chat']) {
     assert.equal(mapBackend(result.configuration, path), 'jakh_landing', path);
     assert.ok(result.paths.includes(path), path);
   }

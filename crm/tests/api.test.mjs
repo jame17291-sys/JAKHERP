@@ -112,6 +112,28 @@ describe('website intake (same request the website sends to JAKH ERP)', () => {
     assert.equal(crm.db.prepare('SELECT status FROM enquiries WHERE id = ?').get(unknownOnly.data.id).status, 'new');
   });
 
+  test('partner programme: applications without a company and partner referrals (3 December 2026)', async () => {
+    const application = await crm.intake(submission({ type: 'partner', company: '', message: 'Application to join the JAKH referral partner programme.' }));
+    assert.equal(application.status, 200);
+    assert.equal((await crm.intake(submission({ type: 'referral', company: '' }))).status, 400, 'a referral names the client company');
+    const referral = await crm.intake(submission({ type: 'referral', company: 'Referred Contracting LLC', email: 'referred@example.com',
+      message: 'Referral registered by partner: Synthetic Partner <partner@example.com>' }));
+    assert.equal(referral.status, 200);
+    await crm.login();
+    const listed = (await crm.request('GET', '/api/enquiries?kind=referral')).data;
+    const rows = listed.enquiries || listed.items || listed;
+    assert.ok(JSON.stringify(rows).includes('Referred Contracting LLC'));
+    const enquiry = (await crm.request('GET', `/api/enquiries/${referral.data.id}`)).data.enquiry;
+    const converted = await crm.request('POST', `/api/enquiries/${referral.data.id}/convert`, {
+      version: enquiry.version, company: { name: 'Referred Contracting LLC' }, contact: { name: 'Synthetic Visitor', email: 'referred@example.com' },
+      deal: { title: 'Referred — JAKH ERP', stage: 'new', users: 25, next_step: 'Call', next_step_date: '2030-01-02' },
+    });
+    assert.equal(converted.status, 200, JSON.stringify(converted.data));
+    const deal = (await crm.request('GET', `/api/deals/${converted.data.dealId}`)).data;
+    assert.equal(deal.deal.source, 'partner', 'a partner referral becomes a deal with the Partner source');
+    assert.ok(deal.activities.some(item => item.body.includes('Synthetic Partner')), 'the partner stays in the deal history');
+  });
+
   test('refuses more than 8 KiB', async () => {
     assert.equal((await crm.intake(JSON.stringify({ ...submission(), padding: 'x'.repeat(9000) }))).status, 413);
   });

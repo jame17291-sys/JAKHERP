@@ -3,5 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "dependencies": { "nodemailer": "10.1.2" }
+  "dependencies": {
+    "nodemailer": "10.1.2"
+  }
 }

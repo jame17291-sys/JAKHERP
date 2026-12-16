@@ -177,6 +177,14 @@ export const buyerContent = {
           ]
         },
         {
+          "heading": "The website assistant (chat)",
+          "paragraphs": [
+            "Ask JAKH offers ready answers based on this website and public workflow summaries from JAKH ERP Documentation. Choosing a topic or a ready answer, and the suggestions shown while you type, stay in your browser: nothing is sent. Only if you choose “Ask free AI”, your question can be answered by an AI model using public guidance. AI answers can contain mistakes.",
+            "When you choose “Ask free AI”, your question, recent AI messages and the page you are reading are sent to Cloudflare Workers AI with selected excerpts from the public website, ready answers and public workflow summaries. The private ERP handbook is not sent. Cloudflare processes the request under its terms. If the free allowance is unavailable, the ready answers and contact form remain available. JAKH does not save chat conversations: your browser keeps the current one until you close the tab or start a new chat.",
+            "Please don’t type personal, confidential or payment information in the chat. To be contacted by the team, use the DEMO request or contact form. The same IP-address-based counter limits how many questions can be asked."
+          ]
+        },
+        {
           "heading": "Correspondence and your requests",
           "paragraphs": [
             "Enquiries are delivered as email and may remain in mailbox correspondence and service backups.",
@@ -429,6 +437,14 @@ export const buyerContent = {
             "تتحقق خدمة الاستفسارات من مصدر الطلب، وتستخدم عداد محاولات بحسب عنوان IP للحد من إساءة الاستخدام. ويُحفظ هذا العداد في ذاكرة الخادم ضمن نافذة مدتها 15 دقيقة لتحديد معدل الطلبات، بصورة منفصلة عن رسالة الاستفسار.",
             "تستضيف Google Cloud الموقع والعرض التجريبي الحاليين في الولايات المتحدة، وتتولى Cloudflare معالجة حركة الموقع والتخزين المؤقت والحماية المرتبطة بها وإحصاءات الزيارات (Cloudflare Web Analytics). وتعالج هذه الخدمات معلومات الاتصال التقنية اللازمة لتقديم الموقع وحمايته.",
             "يستخدم تسجيل الدخول إلى النظام ملفات تعريف ارتباط خاصة بالجلسة والأمان. ولا ينشئ إرسال استفسار عبر الموقع حسابًا في النظام. وإذا رتبنا عرضاً توضيحياً بعد المكالمة، ننشئ لك دخولاً شخصياً إلى شركة نموذجية خيالية لمدة أقصاها أسبوعان."
+          ]
+        },
+        {
+          "heading": "مساعد الموقع (المحادثة)",
+          "paragraphs": [
+            "يقدّم مساعد «اسأل JAKH» إجابات جاهزة مستندة إلى الموقع وملخصات عامة لمسارات العمل في وثائق JAKH ERP. تبقى اختياراتك والاقتراحات التي تظهر أثناء الكتابة في متصفحك. إذا اخترت «اسأل الذكاء الاصطناعي المجاني»، يمكن للنموذج الإجابة عن سؤالك بالاستناد إلى الإرشادات العامة. قد تحتوي إجاباته على أخطاء.",
+            "عند اختيار «اسأل الذكاء الاصطناعي المجاني»، يُرسل سؤالك ورسائل الذكاء الاصطناعي الأخيرة والصفحة التي تقرؤها إلى Cloudflare Workers AI مع مقتطفات من الموقع العام والإجابات الجاهزة وملخصات مسارات العمل العامة. لا يُرسل دليل النظام الخاص. تعالج Cloudflare الطلب وفق شروطها. وعند نفاد الحد المجاني تبقى الإجابات الجاهزة ونموذج التواصل متاحين. لا تحفظ JAKH محادثات المساعد: يحتفظ متصفحك بالمحادثة الحالية حتى تغلق التبويب أو تبدأ محادثة جديدة.",
+            "يرجى عدم كتابة معلومات شخصية أو سرية أو معلومات دفع في المحادثة. وللتواصل مع الفريق استخدم نموذج طلب العرض التوضيحي أو نموذج التواصل. ويحدّ عداد المحاولات نفسه بحسب عنوان IP من عدد الأسئلة الممكنة."
           ]
         },
         {
