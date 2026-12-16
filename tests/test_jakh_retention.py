@@ -55,6 +55,14 @@ def decide(candidates=None, names=None, live=LIVE, now=NOW):
 
 
 class RetentionRule(unittest.TestCase):
+    def test_old_pointer_and_newest_two_are_kept_regardless_of_name(self):
+        root = '/var/lib/jakh-demo-reset/golden/'
+        copies = [folder('golden', root + name, age) for name, age in (
+            ('2026-10-01T000000Z', 69), ('z-old-2026-10-02T000000Z', 68),
+            ('b-second-2026-11-22T000000Z', 17), ('a-latest-2026-11-23T000000Z', 16))]
+        out = rule.decide(copies, LIVE, copies[0]['name'], {}, NOW)
+        self.assertEqual([out[c['key']][0] for c in copies], ['keep', 'go', 'keep', 'keep'])
+
     def going(self, out):
         return sorted(key for key, (verdict, _) in out.items() if verdict == 'go')
 

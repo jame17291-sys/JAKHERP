@@ -55,7 +55,7 @@ BACKUP_CONFIG = Path('/etc/jakh-backup/config.json')
 ALERT_KEY = Path('/etc/jakh-backup/brevo.key')
 CRM_STATE = Path('/var/lib/jakh-crm')
 TENANT = 'demo'
-KEEP_GOLDEN, KEEP_RUNS = 2, 3
+KEEP_RUNS = 3
 ERP_UID = '101:101'
 SYSTEMD = Path('/etc/systemd/system')
 # Where release.py's run_app binds the launcher facts (their SHA-256 pinned in the command).
@@ -432,8 +432,22 @@ def adopt_identity(golden, running):
     return golden, 'recorded by install (the golden copy was taken from this container)'
 
 
-def prune(parent, keep):
-    for old in sorted(path for path in parent.iterdir() if path.is_dir())[:-keep]:
+def prune_reset_runs():
+    """Only expire this tool's timestamped run folders. Never prune golden copies here."""
+    parent = STATE / 'runs'
+    if parent.is_symlink() or not parent.is_dir() or parent.is_mount():
+        return
+    runs = []
+    for path in parent.iterdir():
+        if (not re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{6}Z', path.name)
+                or path.is_symlink() or not path.is_dir() or path.is_mount()):
+            continue
+        try:
+            created = datetime.datetime.strptime(path.name, '%Y-%m-%dT%H%M%SZ')
+        except ValueError:
+            continue
+        runs.append((created, path))
+    for _, old in sorted(runs)[:-KEEP_RUNS]:
         shutil.rmtree(old)
 
 
@@ -509,7 +523,8 @@ def stage_golden(args):
                 'The bucket copy of %s does not match its size' % name)
     private_write(STATE / 'golden.json', json.dumps({'stamp': folder.name, 'bucket': destination, 'erp': erp}) + '\n')
     private_write(CONFIG, json.dumps(cfg, indent=1, sort_keys=True) + '\n')
-    prune(STATE / 'golden', KEEP_GOLDEN)
+    # Only the weekly archive-first retention job may retire golden copies. It
+    # checks the pointer, newest copies, references and age before archiving.
     report(receipt('golden', {'stamp': folder.name, 'bucket': destination, 'app': app, 'erp': erp, 'step_c': step_c, 'assets': warmed,
                               'bytes': {name: details['bytes'] for name, details in manifest['files'].items()}}))
 
@@ -552,7 +567,9 @@ def reset(cfg, release, run_folder):
     stop_app(app)
     try:
         safety = take_copy(cfg, run_folder / 'before')
-    except Stop:
+    except Exception:
+        # Host adapters and local storage can raise their own exception types.
+        # Golden state has not been restored: bring the unchanged service back.
         start_app(cfg, app, release)
         raise
     try:
@@ -606,8 +623,7 @@ def stage_reset(_args):
                   % (str(error)[:1000], STATE / 'reset-failed.receipt.json'))
             raise
         finally:
-            if (STATE / 'runs').is_dir():
-                prune(STATE / 'runs', KEEP_RUNS)
+            prune_reset_runs()
         report(receipt('reset', {**result, 'run': run_folder.name}))
 
 

@@ -13,6 +13,7 @@ the Docker client at the demo server. Choose private new directories on dedicate
 The build must reach the pinned official nightly, PyPI and signed Debian repositories.
 
 ```sh
+umask 077
 python3.12 -B deploy/role-centre/test_build.py
 python3.12 -B deploy/role-centre/prepare.py --context ../role-source
 python3.12 -B deploy/role-centre/finish.py --context ../role-source --arch amd64 --output ../role-amd64
@@ -65,8 +66,9 @@ restored data, or use these images for a rollout. These images retain old depend
   The entire /opt tree is checked, including types, link targets, owners, permissions and attributes.
   The two local native extensions have an extra amd64 section check. Debug sections, linker build IDs
   and uninitialized storage are outside that check and remain included in whole-file comparisons.
-* Files under `deploy/release` and `deploy/cleanup` are unchanged. The archive remains private.
-  Follow all repository release, review and capacity rules before planning a separate rehearsal.
+* Host reset and cleanup tools are outside the image build context. The separate
+  [reset maintenance change](../../handover/clean-image-2026-12-16/README.md#host-reset-maintenance)
+  needs its own installation decision. Keep the image archive private.
 
 ## Run the corrected native tests without changing the image
 

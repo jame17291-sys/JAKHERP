@@ -143,6 +143,39 @@ class DemoReset(unittest.TestCase):
         self.assertEqual(json.loads((tool.STATE / 'golden.json').read_text())['erp'], MATCH)
         self.assertEqual(json.loads((tool.STATE / 'golden.receipt.json').read_text())['erp'], MATCH)
 
+    def test_capture_leaves_every_golden_for_archive_first_retention(self):
+        parent = tool.STATE / 'golden'
+        for name in ('2026-10-01T000000Z', 'z-old-2026-10-02T000000Z', 'a-new-2026-10-03T000000Z'):
+            (parent / name).mkdir(parents=True)
+            (parent / name / 'marker').write_text(name)
+        before = {p: p.read_bytes() for p in parent.glob('*/marker')}
+        self.golden_run({'enquiries': 0, 'not_in_crm': 0, 'deleted': 0, 'designations': 18,
+                         'designations_prepared': 18})
+        self.assertTrue(tool.golden_folder().is_dir())
+        self.assertEqual({p: p.read_bytes() for p in parent.glob('*/marker')}, before)
+
+    def test_expire_only_valid_reset_runs_keep_three_newest_and_ignore_links(self):
+        parent = tool.STATE / 'runs'
+        names = ['2026-12-%02dT235959Z' % day for day in (5, 2, 1, 4, 3)]
+        others = ['2026-02-30T000000Z', '2026-02-01T260000Z', 'unknown', '1999-01-01T012Z']
+        for name in names + others:
+            (parent / name).mkdir(parents=True)
+        protected = tool.STATE / 'golden' / STAMP
+        protected.mkdir(parents=True)
+        link = parent / '2026-12-31T000000Z'
+        link.symlink_to(protected, target_is_directory=True)
+        tool.prune_reset_runs()
+        self.assertEqual({p.name for p in parent.iterdir()}, set(sorted(names)[-3:] + others + [link.name]))
+        self.assertTrue(protected.is_dir())
+
+    def test_reset_runs_link_cannot_redirect_expiration_to_goldens(self):
+        parent = tool.STATE / 'golden'
+        for day in range(1, 6):
+            (parent / ('2026-10-%02dT000000Z' % day)).mkdir(parents=True)
+        (tool.STATE / 'runs').symlink_to(parent, target_is_directory=True)
+        tool.prune_reset_runs()
+        self.assertEqual(len(list(parent.iterdir())), 5)
+
     def test_golden_refuses_unknown_enquiries_unprepared_designations_or_an_erp_that_would_not_start(self):
         with self.assertRaisesRegex(tool.Stop, 'confirm with --confirm demo'):
             tool.stage_golden(SimpleNamespace(confirm=''))
@@ -163,7 +196,7 @@ class DemoReset(unittest.TestCase):
                     self.golden_run(step_c, restart)
                 self.assertNotIn('stop', self.calls, 'the ERP is never stopped')
 
-    def reset_run(self, applied, after=None, golden_data=b'golden', golden_erp=MATCH):
+    def reset_run(self, applied, after=None, golden_data=b'golden', golden_erp=MATCH, copy_error=None):
         self.golden(erp=golden_erp)
         if golden_data != b'golden':
             (tool.STATE / 'golden' / STAMP / 'database.dump').write_bytes(golden_data)
@@ -181,13 +214,19 @@ class DemoReset(unittest.TestCase):
         def put_back(cfg, folder, manifest):
             self.calls.append('put_back:' + folder.name)
 
+        def safety_copy(cfg, folder):
+            if copy_error is not None:
+                raise copy_error
+            folder.mkdir(parents=True)
+            return {'owner': 'x'}
+
         def docker(*args, **kwargs):
             self.calls.append('docker')
             self.commands.append(args)
             return SimpleNamespace(returncode=0, stdout=b'', stderr=b'')
         with mock.patch.multiple(tool, config=lambda: dict(CFG), release_module=lambda: release, demo_app=lambda cfg: RUNNING,
                                  erp_shell=shell, stop_app=self.fake('stop'), start_app=self.fake('start'),
-                                 take_copy=self.fake('copy', lambda cfg, folder: folder.mkdir(parents=True) or {'owner': 'x'}),
+                                 take_copy=self.fake('copy', safety_copy),
                                  put_back=put_back, run=docker, warm_assets=self.fake('warm', {'bundles': 9, 'slowest_seconds': 0.4, 'errors': []}),
                                  inspect=lambda name: self.container(),
                                  alert=lambda cfg, subject, text: alerts.append((subject, text))), redirect_stdout(io.StringIO()):
@@ -216,6 +255,14 @@ class DemoReset(unittest.TestCase):
         self.assertEqual(result['errors'], ['web.assets_web.min.js 500'])
         with mock.patch.object(tool, 'local_get', side_effect=OSError('refused')):
             self.assertEqual(tool.warm_assets(dict(CFG), SimpleNamespace())['errors'], ['OSError: refused'])
+
+    def test_storage_failure_before_restore_restarts_unchanged_app_and_reports_failure(self):
+        with self.assertRaisesRegex(OSError, 'storage unavailable'):
+            self.reset_run({}, copy_error=OSError('storage unavailable'))
+        self.assertEqual(self.calls, ['JAKH_RESET_EXPORT', 'stop', 'copy', 'start'])
+        self.assertEqual(self.alerts, ['JAKH demo reset failed'])
+        self.assertTrue((tool.STATE / 'reset-failed.receipt.json').is_file())
+        self.assertFalse((tool.STATE / 'reset.receipt.json').exists())
 
     def test_reset_restores_the_golden_copy_and_puts_every_account_back(self):
         self.reset_run({'users': 2, 'created': 1, 'updated': 1, 'unmatched': []})
