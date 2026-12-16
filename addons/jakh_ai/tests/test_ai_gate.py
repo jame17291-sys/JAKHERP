@@ -155,6 +155,46 @@ class TestAiGate(AiCase):
         self.assertFalse(review._content().pack, 'No pack is kept for an AI call that will not happen')
         self.assertFalse(lead.sudo().jakh_ai_consent_version, 'Nothing was accepted on the lead\'s behalf')
 
+    def test_demo_administrators_see_the_checks_only(self):
+        """On the demo, the owner's administrator accounts see JAKH's fixed checks too (owner decision,
+        15 December 2026), but only while the AI part cannot run; AI connections stay for leads."""
+        self.demo_on()
+        self.parameters.set_str(A.PROVIDER, 'off')
+        self.assertEqual(entitlement(self.env, self.admin), (False, 'demo_access_required'), 'AI connections: unchanged')
+        with patch.object(A, 'ai_part_ready', return_value=False) as readiness:
+            self.assertEqual(self.state(self.admin), ('checks_only', 'provider_off'))
+            readiness.assert_called_once()
+        self.assertEqual(self.state(self.manager), ('off', 'demo_access_required'), 'Other accounts: unchanged')
+        Review = self.env['jakh.ai.review'].with_user(self.admin)
+        ui = Review.ui_state()
+        self.assertEqual((ui['mode'], ui['reason'], ui['consent_required']), ('checks_only', 'provider_off', False))
+        result = Review.request_review(self.form_screen(self.project))
+        self.assertEqual((result['state'], result['finished']), ('checks_only', True))
+        review = self.env['jakh.ai.review'].sudo().browse(result['review_id'])
+        self.assertEqual((review.state, review.error_code, review.origin_user_id), ('checks_only', 'provider_off', self.admin))
+        self.assertFalse(review._content().pack, 'Nothing is kept for an AI call')
+        # The company switch and a designation list still apply to administrators.
+        self.company.jakh_ai_enabled = False
+        self.assertEqual(self.state(self.admin), ('off', 'company_off'))
+        self.company.jakh_ai_enabled = True
+        # In View As the administrator who started it is the person; the designation viewed must be allowed.
+        demo = new_test_user(self.env, login='view-as.qa-ai-admin', groups='jakh_core.group_manager', context=CONTEXT)
+        self.assertEqual(self.state(demo, origin=self.admin), ('checks_only', 'provider_off'))
+        self.parameters.set_str(A.DESIGNATIONS, 'cfo')
+        self.assertEqual(self.state(demo, origin=self.admin), ('off', 'designation'))
+        self.parameters.set_str(A.DESIGNATIONS, '')
+        # Once the AI part can run, the demo's AI review is again for leads with valid demo access only.
+        self.set_key()
+        with patch(SDK, return_value=True):
+            self.parameters.set_str(A.PROVIDER, 'anthropic')
+            self.assertEqual(self.state(self.admin), ('off', 'demo_access_required'))
+            with self.assertRaises(AccessError):
+                Review.request_review(self.form_screen(self.project))
+            self.parameters.set_str(A.PROVIDER, 'off')
+            self.assertEqual(self.state(self.admin), ('checks_only', 'provider_off'))
+        self.parameters.set_bool(A.ENABLED, False)
+        self.assertEqual(self.state(self.admin), ('off', 'switched_off'))
+
     def test_request_review_refuses_people_without_access(self):
         self.parameters.set_bool(A.ENABLED, False)
         with self.assertRaises(AccessError):
