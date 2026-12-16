@@ -1,0 +1,26 @@
+{
+  "customer_host_protection_included": false,
+  "live_changed": false,
+  "module_count": 166,
+  "module_versions": {
+    "jakh_ai": "20.0.1.4.2",
+    "jakh_assurance": "20.0.2.5.1",
+    "jakh_branding": "20.0.1.22.3",
+    "jakh_core": "20.0.2.36.2",
+    "jakh_designer": "20.0.1.3.2",
+    "jakh_estimate": "20.0.2.9.0",
+    "jakh_mcp": "20.0.1.2.0",
+    "jakh_meeting": "20.0.1.1.0",
+    "jakh_migration": "20.0.1.2.2",
+    "jakh_operations": "20.0.6.29.6",
+    "jakh_portal": "20.0.3.3.6",
+    "jakh_resources": "20.0.1.36.4",
+    "jakh_workflow": "20.0.2.12.0"
+  },
+  "parent_image_id": "sha256:c5ceba77e17a2710889cec5d9b4b764e34edfae2a6c82de37280e921d307074c",
+  "release": "jakh-demo-20261210-role-centre-fix",
+  "runtime_base_manifest_sha256": "2c158a84bf1d173eb21ce57cc195250df0cb95d0d5eb0747f8662f6e4a5ebc8a",
+  "runtime_manifest_sha256": "5bd168e42d4b2d3543b4cbffaef2df2ce1a73ac6c460fffa342914f71e08ccf3",
+  "source_archive_sha256": "7b5a5e933403ba2a1bffcff2583979de98aa53132cb1a1d9a92e41d119bb4180",
+  "source_commit": "46751a14205aa3a8aedaa40cbb0bc04f273c003145368af4833749d5f2037464"
+}

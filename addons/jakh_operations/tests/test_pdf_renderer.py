@@ -271,7 +271,9 @@ class TestJakhOfflinePdf(HttpCase):
         printer = self.env['ir.actions.report'].with_user(manager).with_context(force_report_rendering=True)
         data, output_format = printer._render_qweb_pdf('jakh_operations.report_construction_control', report.ids)
         self.assertEqual(output_format, 'pdf'); self.assertTrue(data.startswith(b'%PDF-'))
-        self.assertIn('Synthetic PDF project', PdfReader(io.BytesIO(data), strict=False).pages[0].extract_text())
+        # Text extraction may insert repeated spaces or a line break between words.
+        page_text = PdfReader(io.BytesIO(data), strict=False).pages[0].extract_text()
+        self.assertIn('Synthetic PDF project', ' '.join(page_text.split()))
         self.authenticate(manager.login, manager.login)
         query = urlencode({'context': '{"force_report_rendering": true}'})
         pdf = self.url_open(f'/report/pdf/jakh_operations.construction_control_document/{report.id}?{query}')

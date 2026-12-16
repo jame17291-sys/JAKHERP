@@ -1,0 +1,49 @@
+{
+  "packages": {
+    "amd64": {
+      "libpq-dev": {
+        "architecture": "amd64",
+        "bytes": 156244,
+        "filename": "libpq-dev_15.19-0+deb12u1_amd64.deb",
+        "name": "libpq-dev",
+        "repository": "bookworm-security",
+        "sha256": "fcf5f0f724e78dd21b033108483671a796094af2da11ea585b86e2addc57489b",
+        "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/pool/updates/main/p/postgresql-15/libpq-dev_15.19-0+deb12u1_amd64.deb",
+        "version": "15.19-0+deb12u1"
+      }
+    },
+    "arm64": {
+      "libpq-dev": {
+        "architecture": "arm64",
+        "bytes": 152832,
+        "filename": "libpq-dev_15.19-0+deb12u1_arm64.deb",
+        "name": "libpq-dev",
+        "repository": "bookworm-security",
+        "sha256": "87be3c27cdbfd8574994cc6a1cae02e379622504e44992e645dffab0791861ca",
+        "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/pool/updates/main/p/postgresql-15/libpq-dev_15.19-0+deb12u1_arm64.deb",
+        "version": "15.19-0+deb12u1"
+      }
+    }
+  },
+  "repositories": {
+    "bookworm-security": {
+      "indexes": {
+        "amd64": {
+          "bytes": 359816,
+          "sha256": "9639f3d08b0c98602703f948edc9f80826e3fff2e643dcff637a52b3254a2ad5",
+          "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/dists/bookworm-security/main/binary-amd64/Packages.xz"
+        },
+        "arm64": {
+          "bytes": 357948,
+          "sha256": "58d9edae0d4fa2794c713990ad85272ccb028874bfdc78ae27012ec6f800764f",
+          "url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/dists/bookworm-security/main/binary-arm64/Packages.xz"
+        }
+      },
+      "inrelease_bytes": 34770,
+      "inrelease_sha256": "616dd8d695c71fe0f146f10dadce800fe58ec09c26925c1d9568dda97502e728",
+      "inrelease_url": "https://snapshot.debian.org/archive/debian-security/20261104T120000Z/dists/bookworm-security/InRelease"
+    }
+  },
+  "schema": 1,
+  "snapshot": "20261104T120000Z"
+}
