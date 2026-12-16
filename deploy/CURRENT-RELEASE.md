@@ -6,7 +6,16 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
-# 15 December 2026 — Website R31 PREPARED (not live): JAKH Enterprises, customer hosting, search titles
+# 16 December 2026 — Website R31 LIVE: JAKH Enterprises, customer hosting, search titles
+
+**Live (owner ran `run_website_r31.sh f84a7d31…` from Cloud Shell, cutover 2026-12-16 08:26:18Z):** release
+`jakh-website-20261215-r31`, folder `website-20261215-r31`, image `sha256:dedb74fd…de2429`, parent R30
+`sha256:8ba4bbd8…c4492`. Facts, build rehearsal and cutover all reported no failures: 76 pages OK, R30 main
+JS/CSS retained, ERP login 302, 2 routes added; ship sha256 `668f33b0…d158`. jakh.net checked afterwards: new
+pricing title, hosting reference requirements, "© 2026 JAKH Enterprises." footer (EN/AR), partner page kept.
+Rollback: the R30 image above. `main` is still behind the live site (partner branch and R31 not merged).
+
+## Prepared 15 December 2026
 
 **Live website (observed 15 December 2026):** R30 from this partner branch (`website-20261203-r30`, image
 `sha256:8ba4bbd8…c4492`); website R23–R30 went live from `work/website-partners-2026-12-03` without being recorded

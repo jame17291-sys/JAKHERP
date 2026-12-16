@@ -1,3 +1,6 @@
+> **Status 16 December 2026: LIVE.** Cutover 08:26:18Z, image `sha256:dedb74fdeba40a39accd4020b779029ab7b4bc8ee79396c1532b5c8e86de2429`,
+> 76 pages OK, no failures. Rollback image: R30 `sha256:8ba4bbd84d70df1100ddb7e4b02dbf42f35d66293ddf433929adade1101c4492`.
+
 # Website R31 — 15 December 2026 (prepared, not live)
 
 Owner, 15 December 2026: "Company name JAKH enterprises"; "Regarding hosting, i want the customer to be in charge of
