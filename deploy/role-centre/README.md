@@ -67,3 +67,38 @@ restored data, or use these images for a rollout. These images retain old depend
   and uninitialized storage are outside that check and remain included in whole-file comparisons.
 * Files under `deploy/release` and `deploy/cleanup` are unchanged. The archive remains private.
   Follow all repository release, review and capacity rules before planning a separate rehearsal.
+
+## Run the corrected native tests without changing the image
+
+The verified role-centre image includes the original tests. Two of those expectations
+predate the shipped navigation and PDF fallback. PDF text extraction also adds layout
+whitespace. Use the following command on a private development machine with a verified
+runtime copy and a fresh output directory outside the checkout.
+
+```sh
+python3.12 -B deploy/role-centre/stage_native_tests.py --runtime "$RUNTIME_COPY" --output "$TEST_DIR"
+```
+
+The command checks the historical manifest and both input and output file hashes.
+It writes two test modules only. Keep them outside the Docker build context. Mount
+each file read-only at the same relative path under the synthetic runner's runtime
+copy, with the image's own `/opt/jakh-runtime` left intact. Never copy these files
+back into the verified tree or update its manifest. The two paths are
+`addons/jakh_branding/tests/test_branding.py` and
+`addons/jakh_operations/tests/test_pdf_renderer.py`.
+
+Use only a marked, stopped synthetic fixture with all 166 modules, the reviewed PDF
+sandbox and the packaged helpers on the test import path. For a focused native run,
+pass these three comma-separated tags as one `--test-tags` value to the offline test
+runner. Require exactly three starts, zero skips, zero failures and zero errors.
+
+```text
+jakh:BrandingModelTests.test_unified_modules_retain_quality_finance_and_one_dashboard,jakh:TestJakhOfflinePdf.test_every_pdf_prints_through_the_sandboxed_browser_when_wkhtmltopdf_is_missing,jakh:TestJakhOfflinePdf.test_native_qweb_report_keeps_source_access_and_prints_actual_pdf
+```
+
+The first two use the maintained menu and engine checks. The engine case replaces
+`test_only_jakh_reports_select_fallback_and_invoice_engine_is_unchanged`. It checks
+invoices, quotations, controlled reports, the installed native engine, missing backends
+and refusal of an unsafe report path. The third checks the exact project words after
+collapsing whitespace on page one. It still requires a real PDF and denial for the
+technical user. All other historical test methods remain unchanged.
