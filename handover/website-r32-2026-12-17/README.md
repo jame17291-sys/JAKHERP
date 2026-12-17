@@ -1,4 +1,8 @@
-# Website R32 — 17 December 2026 (prepared, not live)
+# Website R32 — 17 December 2026 (live)
+
+**Live since 2026-12-17 10:12:27Z:** the owner ran the command below with `1e3ed7a104f27822d22e0e003a70716525077c08`;
+image `sha256:9a1131e084dc027df3bb569f7fec0f181d9a49d062e2b81203f3488937f35e3c`, 76 pages OK, no failures, ERP login
+302, R31 main JS retained, new main JS `index-5Yr-7MJm.js`. Rollback: the R31 image. Do not rerun R32.
 
 Owner, 17 December 2026: "let's work on correction the website and things related to hosting on jakh.net and amend to
 this recommendation" (the client onboarding guide's route A: the client opens a Google Cloud billing account in its own
