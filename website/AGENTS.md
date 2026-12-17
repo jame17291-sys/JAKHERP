@@ -259,7 +259,7 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
   on 15 December 2026). Ask JAKH's ready answers say the same about hosting and 45-minute demos, and the chat
   knowledge holds no email address (the contact page shows it).
 
-## Hosting model: the customer pays Google, JAKH runs the server (owner, 17 December 2026; branch work/website-hosting-model-2026-12-17, not released)
+## Hosting model: the customer pays Google, JAKH runs the server (owner, 17 December 2026; merged into main and prepared as website release R32, not live until the owner runs it)
 - Owner: "let's work on correction the website and things related to hosting on jakh.net and amend to this recommendation",
   meaning route A of the client onboarding guide. This supersedes the 15 December "customer owns the server" wording above.
 - The customer opens a Google Cloud billing account in its own company name and pays Google directly. JAKH creates the
@@ -271,3 +271,4 @@ Build app UI in `src/`. Keep `.openai/hosting.json`, `worker/index.js`, `scripts
 - The Terms "Hosting" section and intro are legal text and need the owner's lawyer's review before release. They add no
   no-copying or licence clause: the 13 JAKH modules are still marked LGPL-3, which a closed licence must replace first.
 - `tests/seo-r23.test.mjs` now fails any page that says the customer owns or holds the server.
+- Before the next website release after R32, retain R32's main JS (`index-5Yr-7MJm.js`) as R31's was. Every change, before and after: `docs/website-hosting-wording-2026-12-17.md`.

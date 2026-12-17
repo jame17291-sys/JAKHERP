@@ -6,6 +6,15 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+# 17 December 2026 — Website R32 PREPARED (not live): hosting follows the JAKH-run server model
+
+Owner, 17 December 2026: website hosting wording to the onboarding guide's recommendation (client pays Google from its
+own billing account; JAKH creates and runs the server; server access stays with JAKH; client owns its data); then
+"Merge and prepare now". Release `jakh-website-20261217-r32`, manifest `deploy/release/website-r32.json` (76 pages,
+160 redirects, 273 files), parent only the live R31 image `sha256:dedb74fd…de2429`, R31 main JS retained. Owner command
+`deploy/release/run_website_r32.sh <merged main SHA>`. Terms hosting wording not yet reviewed by a lawyer. Website only;
+nothing deployed. [R32 handover](../handover/website-r32-2026-12-17/README.md).
+
 # 16 December 2026 — Website R31 LIVE: JAKH Enterprises, customer hosting, search titles
 
 **Live (owner ran `run_website_r31.sh f84a7d31…` from Cloud Shell, cutover 2026-12-16 08:26:18Z):** release
