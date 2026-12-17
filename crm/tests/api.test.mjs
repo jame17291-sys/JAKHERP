@@ -160,15 +160,25 @@ describe('selling: enquiry → deal → customer → invoice', () => {
     assert.equal(missing.status, 400);
     assert.equal(missing.data.field, 'company_name');
 
-    const converted = await crm.request('POST', `/api/enquiries/${enquiryId}/convert`, {
+    const salesPerson = (await crm.request('GET', '/api/session')).data.user;
+    const conversion = {
       version: enquiry.version, company: { name: 'Flow Contracting LLC', emirate: 'dubai' }, contact: { name: 'Synthetic Visitor', email: 'flow@example.com' },
-      deal: { title: 'Flow — JAKH ERP', stage: 'demo', users: 20, next_step: 'Run the demo', next_step_date: '2030-01-02' },
+      deal: { title: 'Flow — JAKH ERP', stage: 'demo', users: 20, next_step: 'Run the demo', next_step_date: '2030-01-02', owner_id: salesPerson.id },
+    };
+    const wrongPerson = await crm.request('POST', `/api/enquiries/${enquiryId}/convert`, {
+      ...conversion, deal: { ...conversion.deal, owner_id: 999999 },
     });
+    assert.equal(wrongPerson.status, 400);
+    assert.equal(wrongPerson.data.field, 'deal_owner_id');
+    assert.equal((await crm.request('GET', '/api/companies?q=Flow')).data.companies.length, 0);
+
+    const converted = await crm.request('POST', `/api/enquiries/${enquiryId}/convert`, conversion);
     assert.equal(converted.status, 200, JSON.stringify(converted.data));
     const dealId = converted.data.dealId;
     let deal = (await crm.request('GET', `/api/deals/${dealId}`)).data;
     assert.equal(deal.deal.stage, 'demo');
     assert.equal(deal.deal.source, 'website_demo');
+    assert.deepEqual(deal.owner, { id: salesPerson.id, name: salesPerson.name });
     assert.equal(deal.deal.price_cents, 1200, '20 users: the Starter pack rate, as on the website');
     assert.equal(deal.deal.monthly_cents, 24000);
     assert.equal(deal.contact.email, 'flow@example.com');

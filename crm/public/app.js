@@ -520,7 +520,7 @@ async function convertEnquiry() {
       company_id: match?.id || '', company_name: e.company || '', company_size: e.company_size, contact_name: e.name, contact_email: e.email,
       contact_phone: e.phone, contact_role: e.role, deal_title: `${e.company || e.name} — JAKH ERP`, deal_stage: demo ? 'demo' : 'qualified',
       deal_next_step: demo ? 'Confirm the 45-minute demo time' : 'Reply and qualify: users, current system, timeline', deal_next_step_date: workday(1),
-      deal_price_cents: state.settings.default_currency === PACK_CURRENCY ? LIST_RATE_USD * 100 : null,
+      deal_owner_id: state.user.id, deal_price_cents: state.settings.default_currency === PACK_CURRENCY ? LIST_RATE_USD * 100 : null,
     },
     fields: [
       { section: 'Company', name: 'company_id', label: 'Company', type: 'select', numeric: true, blank: 'Create a new company', options: companies.map(item => [item.id, item.name]), wide: true },
@@ -535,6 +535,7 @@ async function convertEnquiry() {
       { name: 'contact_role', label: 'Role', type: 'select', options: state.meta.roles },
       { section: 'Deal', name: 'deal_title', label: 'Deal name', required: true, max: 160, wide: true },
       { name: 'deal_stage', label: 'Stage', type: 'select', required: true, options: openStages().map(stage => [stage.id, stage.label]) },
+      salesPersonField('deal_owner_id'),
       { name: 'deal_users', label: 'Users (estimate)', type: 'number', min: 1, max: 100000 },
       priceField({ name: 'deal_price_cents', currency: state.settings.default_currency, auto: true, required: false }),
       { name: 'deal_demo_at', label: 'Demo (UAE time)', type: 'datetime' },
@@ -584,7 +585,7 @@ async function viewPipeline({ params }) {
     <form class="filter-row" data-form="pipeline-filter">
       <input type="search" name="q" value="${q}" placeholder="Deal, company or contact" aria-label="Search deals">
       <select name="source" aria-label="Source"><option value="">All sources</option>${choices('sources').map(([key, text]) => html`<option value="${key}" ${source === key ? raw('selected') : ''}>${text}</option>`)}</select>
-      ${state.team.length > 1 ? html`<select name="owner" aria-label="Owner"><option value="">Everyone's deals</option><option value="me" ${owner === 'me' ? raw('selected') : ''}>My deals</option>
+      ${state.team.length > 1 ? html`<select name="owner" aria-label="Sales Person"><option value="">Everyone's deals</option><option value="me" ${owner === 'me' ? raw('selected') : ''}>My deals</option>
         ${state.team.filter(person => person.id !== state.user.id).map(person => html`<option value="${person.id}" ${owner === String(person.id) ? raw('selected') : ''}>${person.name}</option>`)}</select>` : ''}
       ${mode === 'list' ? html`<select name="stage" aria-label="Stage">
         ${[['open', 'Open deals'], ...state.meta.stages.map(item => [item.id, item.label]), ['all', 'All deals']].map(([key, text]) => html`<option value="${key}" ${stage === key ? raw('selected') : ''}>${text}</option>`)}</select>` : ''}
@@ -595,10 +596,10 @@ async function viewPipeline({ params }) {
   if (mode === 'list') {
     return {
       title: 'Pipeline', body: html`${toolbar}${deals.length ? html`<div class="table-wrap"><table class="table">
-        <thead><tr><th>Company</th><th>Deal</th><th>Stage</th><th class="num">Users</th><th class="num">Monthly</th><th>Next step</th><th>Expected close</th></tr></thead>
+        <thead><tr><th>Company</th><th>Deal</th><th>Stage</th><th>Sales Person</th><th class="num">Users</th><th class="num">Monthly</th><th>Next step</th><th>Expected close</th></tr></thead>
         <tbody>${deals.map(deal => html`<tr data-href="#/deals/${deal.id}">
           <td><a href="#/deals/${deal.id}" dir="auto"><strong>${deal.company_name}</strong></a></td><td dir="auto">${deal.title}</td><td>${stageBadge(deal.stage)}</td>
-          <td class="num">${deal.users ?? '—'}</td><td class="num">${perMonth(deal.monthly_cents, deal.currency)}</td>
+          <td dir="auto">${deal.owner_name || '—'}</td><td class="num">${deal.users ?? '—'}</td><td class="num">${perMonth(deal.monthly_cents, deal.currency)}</td>
           <td>${deal.next_step ? html`<span class="clip" dir="auto">${deal.next_step}</span> ${dayChip(deal.next_step_date)}` : html`<span class="muted">—</span>`}</td>
           <td>${deal.expected_close ? fmtDate(deal.expected_close) : html`<span class="muted">—</span>`}</td></tr>`)}</tbody></table></div>`
         : empty('No deals', 'Create a deal, or make one from a website enquiry.')}`,
@@ -680,7 +681,7 @@ async function viewDeal({ id }) {
           ['Monthly', deal.monthly_cents ? money(deal.monthly_cents, deal.currency) : null], ['Yearly', deal.monthly_cents ? money(deal.monthly_cents * 12, deal.currency) : null],
           ['Implementation fee', deal.implementation_cents !== null ? money(deal.implementation_cents, deal.currency) : null],
           ['Demo', deal.demo_at ? fmtDateTime(deal.demo_at) : null], ['Expected close', deal.expected_close ? fmtDate(deal.expected_close) : null],
-          ['Owner', d.owner?.name || null], ['Source', label('sources', deal.source)], ['In this stage since', fmtDate(deal.stage_changed_at.slice(0, 10))], ['Created', fmtDate(deal.created_at.slice(0, 10))],
+          ['Sales Person', d.owner?.name || 'Unassigned'], ['Source', label('sources', deal.source)], ['In this stage since', fmtDate(deal.stage_changed_at.slice(0, 10))], ['Created', fmtDate(deal.created_at.slice(0, 10))],
         ])}<p class="footnote">Google Cloud hosting is billed by Google directly and is not part of this price.</p></section>
         ${deal.demo_at && isOpen ? html`<section class="card"><header class="card-head"><h3>Demo</h3>${Date.parse(deal.demo_at) < Date.now() ? badge('Past', 'grey') : ''}</header>
           <p><strong>${fmtDateTime(deal.demo_at)}</strong>${deal.demo_minutes ? html`<span class="muted"> · ${deal.demo_minutes} min</span>` : ''}</p>
@@ -743,10 +744,18 @@ function showDemoCredentials(result, name, language) {
   dialog.querySelector('.modal-foot').prepend(copy);
 }
 
-const dealFields = deal => [
+function salesPersonField(name = 'owner_id', assignedPerson = null) {
+  const options = state.team.map(person => [person.id, person.name]);
+  if (assignedPerson && !state.team.some(person => person.id === assignedPerson.id)) {
+    options.push([assignedPerson.id, `${assignedPerson.name} (unavailable)`]);
+  }
+  return { name, label: 'Sales Person', type: 'select', numeric: true, blank: 'Unassigned', options };
+}
+
+const dealFields = ({ deal, owner }) => [
   { name: 'title', label: 'Deal name', required: true, max: 160, wide: true },
   { name: 'contact_id', label: 'Main contact', type: 'select', numeric: true, options: current.contacts.map(item => [item.id, item.name]) },
-  ...(state.team.length > 1 ? [{ name: 'owner_id', label: 'Owner', type: 'select', numeric: true, blank: 'Nobody', options: state.team.map(person => [person.id, person.name]) }] : []),
+  salesPersonField('owner_id', owner),
   { name: 'source', label: 'Source', type: 'select', required: true, options: state.meta.sources },
   ...(openStages().some(stage => stage.id === deal.stage) ? [
     { name: 'users', label: 'Users', type: 'number', min: 1, max: 100000 },
@@ -1863,7 +1872,7 @@ async function newDeal(companyId = null) {
   const { companies } = await api('GET', '/api/options');
   openForm({
     title: 'New deal',
-    values: { company_id: companyId, stage: 'new', source: 'outbound', price_cents: state.settings.default_currency === PACK_CURRENCY ? LIST_RATE_USD * 100 : null, currency: state.settings.default_currency, next_step_date: workday(1),
+    values: { company_id: companyId, stage: 'new', source: 'outbound', owner_id: state.user.id, price_cents: state.settings.default_currency === PACK_CURRENCY ? LIST_RATE_USD * 100 : null, currency: state.settings.default_currency, next_step_date: workday(1),
       title: companyId ? `${companies.find(item => item.id === companyId)?.name} — JAKH ERP` : '' },
     fields: [
       { name: 'company_id', label: 'Company', type: 'select', numeric: true, blank: 'Create a new company', options: companies.map(item => [item.id, item.name]), wide: true },
@@ -1871,6 +1880,7 @@ async function newDeal(companyId = null) {
       { name: 'title', label: 'Deal name', required: true, max: 160 },
       { name: 'stage', label: 'Stage', type: 'select', required: true, options: openStages().map(stage => [stage.id, stage.label]) },
       { name: 'source', label: 'Source', type: 'select', required: true, options: state.meta.sources },
+      salesPersonField(),
       { name: 'users', label: 'Users (estimate)', type: 'number', min: 1, max: 100000 },
       priceField({ currency: state.settings.default_currency, auto: true }),
       { name: 'currency', label: 'Currency', type: 'select', required: true, options: Object.keys(state.meta.currencies).map(code => [code, code]) },
@@ -2169,7 +2179,7 @@ const actions = {
     rerender();
   },
   'deal-edit': () => openForm({
-    title: 'Edit deal', fields: dealFields(current.deal), values: current.deal,
+    title: 'Edit deal', fields: dealFields(current), values: current.deal,
     onChange: (name, data, form) => packPricing(name, data, form, { auto: false }),
     onSubmit: async values => { await api('PATCH', `/api/deals/${current.deal.id}`, { ...values, version: current.deal.version }); toast('Deal saved.'); rerender(); },
   }),

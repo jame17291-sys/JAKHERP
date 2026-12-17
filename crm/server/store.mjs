@@ -49,7 +49,7 @@ const CONTACT = {
 const DEAL = {
   title: ['Deal name', r.line(160, { required: true })],
   contact_id: ['Main contact', r.id()],
-  owner_id: ['Owner', r.id()],
+  owner_id: ['Sales Person', r.id()],
   stage: ['Stage', r.choice(OPEN_STAGE_CHOICES, { required: true })],
   source: ['Source', r.choice(SOURCES, { required: true })],
   users: ['Users', r.integer(1, 100000)],
@@ -231,10 +231,14 @@ export function convertEnquiry(ctx, id, input) {
       log(ctx, 'system', `Contact ${contactValues.name} added.`, { company_id: companyId, contact_id: contactId });
     }
     const base = defaults(ctx);
-    const dealValues = scoped('deal', () => validate(DEAL, {
-      title: enquiry.company ? `${enquiry.company} — JAKH ERP` : `${enquiry.name} — JAKH ERP`, stage: enquiry.kind === 'demo' ? 'demo' : 'qualified',
-      source: SOURCE_BY_KIND[enquiry.kind], currency: base.currency, ...withPackPrice(ctx, input.deal || {}), contact_id: contactId,
-    }));
+    const dealValues = scoped('deal', () => {
+      const values = validate(DEAL, {
+        title: enquiry.company ? `${enquiry.company} — JAKH ERP` : `${enquiry.name} — JAKH ERP`, stage: enquiry.kind === 'demo' ? 'demo' : 'qualified',
+        source: SOURCE_BY_KIND[enquiry.kind], currency: base.currency, ...withPackPrice(ctx, input.deal || {}), contact_id: contactId,
+      });
+      checkOwner(ctx, values.owner_id);
+      return values;
+    });
     const dealId = insert(ctx.db, 'deals', { ...dealValues, company_id: companyId, stage_changed_at: iso(ctx), created_at: iso(ctx), updated_at: iso(ctx), version: 1 });
     log(ctx, 'system', `Deal created from the ${ENQUIRY_KINDS[enquiry.kind].toLowerCase()} received ${READABLE_DATE.format(new Date(enquiry.received_at))}:\n\n${enquiry.message}`,
       { company_id: companyId, contact_id: contactId, deal_id: dealId, enquiry_id: id });
@@ -420,12 +424,13 @@ export function updateDeal(ctx, id, input) {
       throw new FieldError('contact_id', 'Choose a contact from this company.');
     }
     if (values.stage && values.stage !== before.stage) values.stage_changed_at = iso(ctx);
-    checkOwner(ctx, values.owner_id);
+    const ownerChanged = Object.hasOwn(values, 'owner_id') && values.owner_id !== before.owner_id;
+    if (ownerChanged) checkOwner(ctx, values.owner_id);
     update(ctx.db, 'deals', id, version, values, iso(ctx));
     const links = { company_id: before.company_id, deal_id: id };
-    if (Object.hasOwn(values, 'owner_id') && values.owner_id !== before.owner_id) {
+    if (ownerChanged) {
       const name = userId => get(ctx.db, 'SELECT name FROM users WHERE id = ?', userId)?.name || 'nobody';
-      log(ctx, 'system', `Owner: ${name(before.owner_id)} → ${name(values.owner_id)}.`, links);
+      log(ctx, 'system', `Sales Person: ${name(before.owner_id)} → ${name(values.owner_id)}.`, links);
     }
     if (values.stage && values.stage !== before.stage) log(ctx, 'system', `Stage: ${STAGE_IDS[before.stage]} → ${STAGE_IDS[values.stage]}.`, links);
     if (Object.hasOwn(values, 'demo_at') && values.demo_at !== before.demo_at && values.demo_at) log(ctx, 'system', 'Demo scheduled.', { ...links, occurred_at: iso(ctx) });
