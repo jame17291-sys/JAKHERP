@@ -1,0 +1,195 @@
+{
+  "name": "postcss",
+  "version": "8.5.35",
+  "repository": "https://github.com/postcss/postcss",
+  "ref": "8.5.35",
+  "license": "MIT",
+  "files": [
+    {
+      "path": "LICENSE",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/LICENSE",
+      "bytes": 1095,
+      "sha256": "5be1f3465bba68a626777f984878814aaf35e7ef8e9fd314d469bcf887050fb8"
+    },
+    {
+      "path": "lib/at-rule.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/at-rule.js",
+      "bytes": 471,
+      "sha256": "33b932bda8f304e9838a70232673326b6c0fd5fa030df35071bf36c127042a0b"
+    },
+    {
+      "path": "lib/comment.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/comment.js",
+      "bytes": 203,
+      "sha256": "674385438f42526f2c05c19dfb66fcc521f5cf180ccc85b3215ad5c07ac21a40"
+    },
+    {
+      "path": "lib/container.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/container.js",
+      "bytes": 12350,
+      "sha256": "e2fc6a559238ac8186ef56d13d340b7c62c04ba9551e2edc027e761eb393ddd0"
+    },
+    {
+      "path": "lib/css-syntax-error.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/css-syntax-error.js",
+      "bytes": 3606,
+      "sha256": "521e88cc3baee10935a09d6d2d84cfebd987bc1697b28cc2412e62b2157d8b1d"
+    },
+    {
+      "path": "lib/declaration.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/declaration.js",
+      "bytes": 495,
+      "sha256": "2ccb78406c7a45aab26fc463a0fe5e3e855caf3ab1ba283616ae867046aa3b54"
+    },
+    {
+      "path": "lib/document.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/document.js",
+      "bytes": 654,
+      "sha256": "f66f02fde48389fe1a361a8f71da7ee0236a49c94cf22378e70ba6a2e9f4fab1"
+    },
+    {
+      "path": "lib/fromJSON.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/fromJSON.js",
+      "bytes": 2810,
+      "sha256": "2d9efb16f305c45f05d30e6727ad3d475c89e08ef893d913c3839f5ce899db17"
+    },
+    {
+      "path": "lib/input.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/input.js",
+      "bytes": 7262,
+      "sha256": "7301c58cb7b7e6cf416dc3658a6bfc23852f8cead7cd5518f8d3db29b787752a"
+    },
+    {
+      "path": "lib/lazy-result.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/lazy-result.js",
+      "bytes": 16265,
+      "sha256": "08a8fb939aa155e6b1a7296659a92091ee336f8fadcdf0100fa53d8555c5a542"
+    },
+    {
+      "path": "lib/list.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/list.js",
+      "bytes": 1757,
+      "sha256": "5b3afc696b5e9e9f645e18a95681b45ac14c9c16b47967fdb1a99b16ae1a251c"
+    },
+    {
+      "path": "lib/map-generator.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/map-generator.js",
+      "bytes": 10651,
+      "sha256": "ff28666bbd0f23d1c5e5fbf96eb74c0c3857ae9bcbae711fb78eae8ce8ff257d"
+    },
+    {
+      "path": "lib/no-work-result.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/no-work-result.js",
+      "bytes": 2693,
+      "sha256": "dc0bca411371d187114e9c9d2d5ebe5dd419434593b77f0ff19e90630000db3e"
+    },
+    {
+      "path": "lib/node.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/node.js",
+      "bytes": 12594,
+      "sha256": "6ba324e0e783fc9bc79742a6afa5a21da70bff04ede737ea3dce8c1989e6a895"
+    },
+    {
+      "path": "lib/parse.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/parse.js",
+      "bytes": 1147,
+      "sha256": "7662c5ad1fd5f97a7c1615f0e5e7bc268e762916bcf6fb7bf9dda45537493764"
+    },
+    {
+      "path": "lib/parser.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/parser.js",
+      "bytes": 15538,
+      "sha256": "b24e5ab1944ce75974e316f3673fb34f5ab2d5a56734bd997666cda63db0c22a"
+    },
+    {
+      "path": "lib/postcss.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/postcss.js",
+      "bytes": 2898,
+      "sha256": "80304467231d94293a4c1ca5549d6d5a6fe9985171f3e64b98c3c1c22d08a4f9"
+    },
+    {
+      "path": "lib/postcss.mjs",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/postcss.mjs",
+      "bytes": 980,
+      "sha256": "986ebc2d661a3e93b6e026dd2e1925e18167efdcc963f4043a65e1859974664f"
+    },
+    {
+      "path": "lib/previous-map.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/previous-map.js",
+      "bytes": 5134,
+      "sha256": "b4366aa3ece447686c49df4d192a67d322f14e0c0f2c460ee1fd181c7a7d7405"
+    },
+    {
+      "path": "lib/processor.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/processor.js",
+      "bytes": 1739,
+      "sha256": "818c8de3d3edbd770649464fe1d801a21146a6789de4f5954f02a558cbd49a53"
+    },
+    {
+      "path": "lib/result.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/result.js",
+      "bytes": 738,
+      "sha256": "b4239438538d41187fc9a572c83bb89b09524301764ebd4f46c71fe31edd04dd"
+    },
+    {
+      "path": "lib/root.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/root.js",
+      "bytes": 1606,
+      "sha256": "872a512fa232b23f5231070bd981d3eb390316d8776ba5ccb64f723e4b7088bb"
+    },
+    {
+      "path": "lib/rule.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/rule.js",
+      "bytes": 569,
+      "sha256": "216ca23a33b1a0145c7925daa442a34e33a9ea41c6f3bb58fca7c4fb355e0166"
+    },
+    {
+      "path": "lib/stringifier.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/stringifier.js",
+      "bytes": 11527,
+      "sha256": "9652479c2f660511db3e6229097a261b5d9cd150328462c6d5c6dd06dd2d0a96"
+    },
+    {
+      "path": "lib/stringify.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/stringify.js",
+      "bytes": 2579,
+      "sha256": "2abfbff6e7a9a52f38a891799f0d50c8d0718d24dd4609bd5f00c0e8ebc8b344"
+    },
+    {
+      "path": "lib/symbols.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/symbols.js",
+      "bytes": 91,
+      "sha256": "eb8ab8b9648d400ec3e8e37e75dc159734b97ba21137f12da11b4afc2547a1b4"
+    },
+    {
+      "path": "lib/terminal-highlight.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/terminal-highlight.js",
+      "bytes": 1399,
+      "sha256": "27f1eb6cc633f3947e053c96f16b1754bcffcda2742ecc9a1e11cc2a75d70d9b"
+    },
+    {
+      "path": "lib/tokenize.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/tokenize.js",
+      "bytes": 6839,
+      "sha256": "d584b4d23ae493b6543cc5fcb7d0d86c16aee67c382112f5f602aadb43161e6d"
+    },
+    {
+      "path": "lib/warn-once.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/warn-once.js",
+      "bytes": 256,
+      "sha256": "5683ff69eeb8e77373a4bd0e0b9da611c7575ee434ba3c458c0552ab4806464a"
+    },
+    {
+      "path": "lib/warning.js",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/lib/warning.js",
+      "bytes": 1178,
+      "sha256": "29434aead7d4d7cfe0330dc28a91760844048190a02fd044b1662f5896efd5c1"
+    },
+    {
+      "path": "package.json",
+      "source": "https://raw.githubusercontent.com/postcss/postcss/8.5.35/package.json",
+      "bytes": 4084,
+      "sha256": "949cc5d41dffbc4ed8c427e8729b511c317a09e1bbb4d4c42f06cf2d606bde9e"
+    }
+  ]
+}

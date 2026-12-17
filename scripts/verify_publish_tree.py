@@ -46,8 +46,8 @@ PRIVATE_NAMES = {'id_rsa', 'id_dsa', 'id_ecdsa', 'id_ed25519', 'authorized_keys'
     'tokens.json', '.npmrc', '.pypirc', '.netrc', '.pgpass', '.my.cnf'}
 PRIVATE_SUFFIXES = {'.key', '.pem', '.p12', '.pfx', '.jks', '.keystore', '.log',
     '.dump', '.backup', '.bak', '.sqlite', '.sqlite3', '.db', '.db3', '.pyc', '.pyo'}
-VENDOR_ARCHIVES = {'escalade-3.1.1.tgz', 'nanoid-3.3.11.tgz', 'picocolors-1.1.1.tgz',
-    'postcss-8.5.6.tgz', 'rtlcss-4.3.0.tgz', 'source-map-js-1.2.1.tgz', 'strip-json-comments-3.1.1.tgz'}
+VENDOR_ARCHIVES = {'escalade-3.1.1.tgz', 'nanoid-3.3.20.tgz', 'picocolors-1.1.1.tgz',
+    'postcss-8.5.35.tgz', 'rtlcss-4.3.0.tgz', 'source-map-js-1.3.0.tgz', 'strip-json-comments-3.1.1.tgz'}
 LOCK_PATH = 'deploy/rtlcss/package-lock.json'
 # Exact website/gateway source paths that the generic private-path rules would
 # otherwise reject. Content is still scanned for secrets like every other file.

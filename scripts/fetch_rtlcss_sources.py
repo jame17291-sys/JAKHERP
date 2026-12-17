@@ -13,9 +13,9 @@ import subprocess
 
 SPECS = {
     'rtlcss': ('MohammadYounes/rtlcss', 'f1a08a67fc536cf84e11736fbb0f1ae0221e3d11', '4.3.0', ['bin/rtlcss.js']),
-    'postcss': ('postcss/postcss', '8.5.6', '8.5.6', []),
-    'nanoid': ('ai/nanoid', '3.3.11', '3.3.11', []),
-    'source-map-js': ('7rulnik/source-map-js', 'v1.2.1', '1.2.1', []),
+    'postcss': ('postcss/postcss', '8.5.35', '8.5.35', []),
+    'nanoid': ('ai/nanoid', '3.3.20', '3.3.20', []),
+    'source-map-js': ('7rulnik/source-map-js', 'v1.3.0', '1.3.0', []),
 }
 
 

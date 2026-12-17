@@ -13,8 +13,8 @@ import subprocess
 import tarfile
 
 BUNDLE = Path(__file__).resolve().parents[1] / 'deploy/rtlcss'
-VERSIONS = {'rtlcss': '4.3.0', 'postcss': '8.5.6', 'nanoid': '3.3.11',
-            'source-map-js': '1.2.1', 'escalade': '3.1.1',
+VERSIONS = {'rtlcss': '4.3.0', 'postcss': '8.5.35', 'nanoid': '3.3.20',
+            'source-map-js': '1.3.0', 'escalade': '3.1.1',
             'picocolors': '1.1.1', 'strip-json-comments': '3.1.1'}
 
 
