@@ -21,4 +21,23 @@
     <field name="inherit_id" ref="sale.view_sale_order_pivot"/><field name="priority">99</field>
     <field name="arch" type="xml"><xpath expr="//pivot" position="attributes"><attribute name="sample">0</attribute></xpath></field>
   </record>
+  <!-- Bind every record independently, including mixed-company batch output. -->
+  <template id="quotation_issuer" inherit_id="sale.report_saleorder_document">
+    <xpath expr="//t[@t-call='web.external_layout']" position="attributes">
+      <attribute name="company">doc.company_id</attribute>
+      <attribute name="o">doc</attribute>
+      <attribute name="jakh_demo_issuer">doc.env['ir.config_parameter'].sudo().get_bool('jakh_branding.demonstration_database')</attribute>
+    </xpath>
+    <xpath expr="//th[@name='th_quantity']" position="inside"><span>Quantity</span></xpath>
+  </template>
+  <template id="quotation_demo_address" inherit_id="web.company_address_list">
+    <!-- A copied HTML header may still name the second demonstration company.
+         Use the issuer's actual contact and the layout's own VAT handling. -->
+    <xpath expr="//li[@t-if='company.is_company_details_empty']" position="attributes">
+      <attribute name="t-if">jakh_demo_issuer or company.is_company_details_empty</attribute>
+    </xpath>
+  </template>
+  <record id="account.open_account_journal_dashboard_kanban" model="ir.actions.act_window">
+    <field name="domain">[('company_id', '=', allowed_company_ids[0])]</field>
+  </record>
 </odoo>

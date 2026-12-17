@@ -17,6 +17,8 @@ class TestJakhPortals(PortalCase):
     def test_client_sees_approved_figures_and_responds_once(self):
         self.assertEqual((self.certificate.state, self.certificate.period_gross, self.certificate.retention_amount),
                          ('invoiced', 400, 40), 'real figures from finance approval, not SQL')
+        event_domain = [('operation', 'in', ['portal.client_acknowledged', 'portal.client_approved'])]
+        prior_events = self.env['jakh.audit.event'].search(event_domain)
         self.login(self.client_user)
         page = self.url_open('/my/jakh/projects')
         self.assertEqual(page.status_code, 200)
@@ -52,7 +54,8 @@ class TestJakhPortals(PortalCase):
         self.post('/my/jakh/variations/%s/respond' % self.variation.id, {'decision': 'approved', 'comment': ''})
         self.assertEqual(self.variation.client_response_ids.decision, 'approved')
         self.assertEqual(self.variation.state, 'priced', 'the client answer is recorded beside the variation')
-        events = self.env['jakh.audit.event'].search([('operation', 'in', ['portal.client_acknowledged', 'portal.client_approved'])])
+        events = self.env['jakh.audit.event'].search(event_domain) - prior_events
+        self.assertEqual(set(events.mapped('operation')), {'portal.client_acknowledged', 'portal.client_approved'})
         self.assertEqual(len(events), 2)
         with self.assertRaises(AccessError):
             answer.with_user(self.manager).write({'comment': 'edited'})

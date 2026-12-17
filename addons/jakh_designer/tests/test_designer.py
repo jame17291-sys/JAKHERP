@@ -319,7 +319,12 @@ class TestDesigner(TransactionCase):
                             'show_if': {'field': 'state', 'operator': '!=', 'value': steps[0]}, 'require_if': 'always'})
         data['tabs'][0]['sections'][0]['fields'] = fields_
         draft = api.save_draft(design['id'], design['version'], data)
-        api.publish_design(design['id'], draft['version'], True)
+        if steps and self.env['jakh.estimate'].with_context(active_test=False).search_count([]):
+            with self.assertRaises(UserError):
+                api.publish_design(design['id'], draft['version'], True)
+            api.publish_design(design['id'], draft['version'], True, confirm_existing_records=True)
+        else:
+            api.publish_design(design['id'], draft['version'], True)
         arch = self.env.ref(TARGETS['jakh.estimate'][1])._get_combined_arch()
         reason = arch.xpath(f'//field[@name="{prefix}field_reason"]')[0]
         self.assertEqual(reason.get('invisible'), f"not ({prefix}field_risk == 'high')")

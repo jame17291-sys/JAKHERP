@@ -608,7 +608,11 @@ class TestDemobilisation(TransactionCase):
 
     def test_site_stock_sent_to_yard_is_in_demobilisation_returns(self):
         source = self.project.jakh_warehouse_id.lot_stock_id
-        destination = self.env.ref('stock.stock_location_stock')
+        yard = self.env['stock.warehouse'].search([
+            ('company_id', '=', self.company.id), ('id', '!=', self.project.jakh_warehouse_id.id),
+        ], order='id', limit=1)
+        self.assertTrue(yard, 'The test requires a separate yard in the project company')
+        destination = yard.lot_stock_id
         move = self.env['stock.move'].create({
             'product_id': self.cement.id, 'product_uom_qty': 3, 'uom_id': self.cement.uom_id.id,
             'location_id': source.id, 'location_dest_id': destination.id, 'company_id': self.company.id})

@@ -33,7 +33,7 @@
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
 
   <!-- Commercial -->
-  <record id="action_certificate_register" model="ir.actions.act_window"><field name="name">Payment certificate register</field><field name="res_model">jakh.payment.certificate</field><field name="view_mode">pivot,graph,list,form</field>
+  <record id="action_certificate_register" model="ir.actions.act_window"><field name="domain">[('company_id', '=', allowed_company_ids[0])]</field><field name="name">Payment certificate register</field><field name="res_model">jakh.payment.certificate</field><field name="view_mode">pivot,graph,list,form</field>
     <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No payment certificates yet</p><p>Certified value, retention, advance recovery and net amount by contract and month.</p></field></record>
   <menuitem id="menu_certificate_register" name="Payment certificate register" parent="menu_commercial_analysis" action="action_certificate_register" sequence="10"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial,jakh_core.group_auditor"/>

@@ -209,6 +209,12 @@ class TestSidebarAccessibleLabels(unittest.TestCase):
             outputs = [label.get('t-out')] if label.get('t-out') else [node.get('t-out') for node in label.iter('t')]
             self.assertEqual(outputs, ['menu.name'], 'Never shorten, slice or substitute a native menu name')
         named_buttons = [button for button in tree.iter('button') if button.get('t-att-aria-label') == 'menu.name']
+        self.assertEqual(len(named_buttons), 3)
+        direct = [b for b in named_buttons if b.find("span/t[@t-out='menu.name']") is not None]
+        self.assertEqual(len(direct), 1)
+        self.assertIn("selectMenu(menu)", direct[0].get("t-on-click"))
+        self.assertEqual(direct[0].get('class'), 'jakh_sidebar_link')
+        named_buttons = [b for b in named_buttons if b not in direct]
         self.assertEqual(len(named_buttons), 2)
         for button in named_buttons:
             self.assertEqual(button.get('t-att-title'), 'menu.name')

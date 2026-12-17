@@ -499,7 +499,7 @@ class TestReportCatalogue(TransactionCase):
                 for sequence, (code, base, tax) in enumerate(boxes)}
             return report, lines
         uae = self.env.ref('base.ae')
-        report, boxes = tax_report(uae, [('QRVAE1', '-QRVAT1B', '-QRVAT1T'), ('QRVAE9', 'QRVAT9B', 'QRVAT9T')])
+        report, boxes = tax_report(uae, [('uae_1b', '-QRVAT1B', '-QRVAT1T'), ('uae_9', 'QRVAT9B', 'QRVAT9T')])
         # Another country's return with the same box formulas: its tags are its own and stay out.
         saudi = self.env.ref('base.sa')
         tax_report(saudi, [('QRVSA1', '-QRVAT1B', '-QRVAT1T')])
@@ -530,10 +530,12 @@ class TestReportCatalogue(TransactionCase):
         accountant = self.person('accountant', 'qa.catalogue.vat')
         rows = self.env['jakh.vat.return.summary'].with_user(accountant).search([('report_id', '=', report.id)])
         self.assertEqual({(row.box, row.date): (row.base_amount, row.tax_amount) for row in rows}, {
-            ('QRVAE1', last_month): (1000, 50), ('QRVAE9', last_month): (400, 20), ('QRVAE1', this_month): (200, 10)})
+            ('uae_1b', last_month): (1000, 50), ('uae_9', last_month): (400, 20), ('uae_1b', this_month): (200, 10)})
+        self.assertEqual(sum(rows.filtered(lambda row: row.date == last_month).mapped('net_tax_amount')), 30)
+        self.assertEqual(sum(rows.filtered(lambda row: row.date == this_month).mapped('net_tax_amount')), 10)
         self.assertEqual(len(rows), 3, 'One row per box and month')
         self.assertEqual(len(set(rows.ids)), 3)
-        self.assertEqual(rows.filtered(lambda row: row.box == 'QRVAE9').report_line_id, boxes['QRVAE9'])
+        self.assertEqual(rows.filtered(lambda row: row.box == 'uae_9').report_line_id, boxes['uae_9'])
 
     def test_upgrade_moves_cost_by_type_favourites_and_renews_renamed_arabic(self):
         """The 20.0.6.3.0 upgrade script, run on this database: favourites of the removed ledger pivot

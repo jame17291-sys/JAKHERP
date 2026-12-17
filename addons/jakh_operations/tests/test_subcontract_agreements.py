@@ -1,6 +1,6 @@
 """Subcontracts › Agreements (R45, walkthrough finding 13): the subcontract purchase orders, for the groups that see the
 Subcontracts area and may read purchase orders; no access rule changes."""
-from ast import literal_eval
+from odoo.tools.safe_eval import safe_eval
 
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
@@ -27,7 +27,11 @@ class TestSubcontractAgreements(TransactionCase):
             user = new_test_user(self.env, login='qa.agreements.' + xmlid.split('.')[1], groups=xmlid, context=context)
             self.assertTrue(menu.with_user(user)._filter_visible_menus(), xmlid)
             self.assertTrue(self.env['purchase.order'].with_user(user).has_access('read'), xmlid)
-            self.env['purchase.order'].with_user(user).search(literal_eval(self.env.ref('jakh_operations.action_subcontract_agreements').domain))
+            domain = safe_eval(self.env.ref('jakh_operations.action_subcontract_agreements').domain,
+                               {'allowed_company_ids': [user.company_id.id]})
+            self.assertIn(('company_id', '=', user.company_id.id), domain)
+            orders = self.env['purchase.order'].with_user(user).search(domain)
+            self.assertFalse(orders.filtered(lambda order: order.company_id != user.company_id))
         for xmlid in ('jakh_core.group_project_manager', 'jakh_core.group_commercial', 'jakh_core.group_commercial_reviewer'):
             user = new_test_user(self.env, login='qa.agreements.no.' + xmlid.split('.')[1], groups=xmlid, context=context)
             self.assertFalse(menu.with_user(user)._filter_visible_menus(), xmlid)

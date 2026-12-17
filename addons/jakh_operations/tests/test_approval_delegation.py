@@ -155,6 +155,17 @@ class TestApprovalDelegation(TransactionCase):
         self.assertFalse(notice.exists())
         self.assertTrue(self.todos(request, self.away))
 
+    def test_expired_todo_does_not_break_the_next_delegate(self):
+        request = self.request(self.revision())
+        row = self.delegate(self.today, self.today + timedelta(days=4))
+        Delegation = self.env['jakh.approval.delegation']
+        Delegation._jakh_sync_todos(self.deputy)
+        self.assertTrue(self.todos(request, self.deputy))
+        self.set_dates(row, self.today - timedelta(days=6), self.today - timedelta(days=1))
+        Delegation._jakh_sync_todos(self.deputy | self.other)
+        self.assertFalse(self.todos(request, self.deputy))
+        self.assertTrue(self.todos(request, self.away))
+
     def test_one_hop_and_the_away_person_still_decides(self):
         revision = self.revision()
         request = self.request(revision)

@@ -29,6 +29,19 @@ class SiteReceipt(models.Model):
     project_id = fields.Many2one(related='request_id.project_id', store=True, index=True)
     company_id = fields.Many2one(related='request_id.company_id', store=True, index=True)
     supplier_name = fields.Char(string='Supplier', readonly=True)
+    # Preserve the signed snapshot for audit. Show the current vendor only
+    # while the request still points to the same order and receipt.
+    current_supplier = fields.Char(string='Supplier', compute='_compute_current_supplier', compute_sudo=True)
+
+    @api.depends('supplier_name', 'order_reference', 'request_id.purchase_order_id.partner_id.name',
+                 'request_id.purchase_order_id.name', 'picking_id.partner_id')
+    def _compute_current_supplier(self):
+        for receipt in self:
+            order = receipt.request_id.purchase_order_id
+            same = (order and order.company_id == receipt.company_id and order.name == receipt.order_reference
+                    and receipt.picking_id and receipt.picking_id.partner_id == order.partner_id)
+            receipt.current_supplier = order.partner_id.name if same else receipt.supplier_name
+
     order_reference = fields.Char(string='Purchase order', readonly=True)
     picking_id = fields.Many2one('stock.picking', string='Stock receipt', readonly=True, copy=False, groups='stock.group_stock_user')
     delivery_note_ref = fields.Char(string='Delivery note number', tracking=True)
@@ -43,7 +56,7 @@ class SiteReceipt(models.Model):
     submitted_at = fields.Datetime(readonly=True, copy=False)
     validated_by = fields.Many2one('res.users', readonly=True, copy=False)
     validated_at = fields.Datetime(readonly=True, copy=False)
-    _server_fields = {'name', 'state', 'supplier_name', 'order_reference', 'picking_id', 'submitted_by', 'submitted_at',
+    _server_fields = {'name', 'state', 'current_supplier', 'supplier_name', 'order_reference', 'picking_id', 'submitted_by', 'submitted_at',
                       'validated_by', 'validated_at'}
 
     @api.model_create_multi

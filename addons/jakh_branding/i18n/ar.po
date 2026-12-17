@@ -544,12 +544,12 @@ msgstr ""
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.help_page
 msgid ""
-"This staging release includes the foundation and connected contracting "
+"JAKH ERP includes the foundation and connected contracting "
 "workflows. An optional module or setting does not prove that its "
 "functionality or licensing is included. Review requirements and acceptance "
 "evidence before enabling extensions."
 msgstr ""
-"يتضمن هذا الإصدار التجريبي الأساس وإجراءات المقاولات المترابطة. وجود وحدة أو"
+"يتضمن نظام JAKH ERP الأساس وإجراءات المقاولات المترابطة. وجود وحدة أو"
 " إعداد اختياري لا يعني أن الوظائف أو التراخيص مشمولة. راجع المتطلبات وأدلة "
 "القبول قبل تفعيل الإضافات."
 
@@ -4198,3 +4198,8 @@ msgstr "كل أوامر الشراء غير المؤكدة من المورد"
 #: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
 msgid "My Not Acknowledged POs"
 msgstr "أوامر الشراء الخاصة بي غير المؤكدة من المورد"
+
+#. module: jakh_branding
+#: model_terms:ir.ui.view,arch_db:jakh_branding.quotation_issuer
+msgid "Quantity"
+msgstr "الكمية"

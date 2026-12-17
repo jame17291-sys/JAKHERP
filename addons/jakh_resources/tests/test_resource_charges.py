@@ -318,6 +318,20 @@ class TestResourceCharges(TransactionCase):
         self.prepare()
         self.assertEqual(len(booking.charge_ids), 3)
 
+    def test_another_company_holiday_never_reprices_a_booking(self):
+        self.card(resource_id=self.crane_two.jakh_resource_ids.id)
+        start, end = dubai(date(2026, 9, 15)), dubai(date(2026, 9, 16))
+        booking = self.book(self.crane_two, start, end)
+        self.assertEqual(booking._jakh_period_quantity(start, end, 'day'), 1)
+        other = self.env['res.company'].create({'name': 'QA independent calendar'})
+        leave = {'name': 'QA holiday', 'calendar_id': False, 'resource_id': False,
+                 'date_from': start, 'date_to': end - timedelta(seconds=1)}
+        leaves = self.env['resource.calendar.leaves']
+        leaves.with_company(other).create(dict(leave, company_id=other.id))
+        self.assertEqual(booking._jakh_period_quantity(start, end, 'day'), 1)
+        leaves.with_company(self.company).create(dict(leave, company_id=self.company.id))
+        self.assertEqual(booking._jakh_period_quantity(start, end, 'day'), 0)
+
     def test_a_charge_in_a_locked_period_posts_in_the_next_open_one(self):
         self.card(resource_id=self.crane_two.jakh_resource_ids.id)
         booking = self.book(self.crane_two, dubai(date(2026, 8, 24)), dubai(date(2026, 10, 10)))
