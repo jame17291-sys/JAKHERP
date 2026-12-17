@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "nodemailer": "10.1.2"
+    "nodemailer": "10.1.4"
   }
 }

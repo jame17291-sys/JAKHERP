@@ -63,14 +63,27 @@ class WebsiteR32(unittest.TestCase):
         self.assertEqual(hashlib.sha256(data).hexdigest(), parent['files'][name], name)
         self.assertEqual(retained[name], parent['files'][name], name)
 
-    def test_the_current_built_site_passes_every_r32_release_gate(self):
+    def test_patched_mail_runtime_preserves_the_r32_site_and_rejects_old_pins(self):
         routes = DIST / 'site-routes.json'
         if not routes.exists():
             self.skipTest('Build the reviewed website first')
         engine = R32.configure()
         reviewed = json.loads((ROOT / engine.MANIFEST).read_text())
         manifest = engine.make_manifest(ROOT)
-        self.assertEqual(manifest, reviewed)
+        # R32 is an immutable record of the original mail runtime. A new release
+        # must explicitly pin the security update before it can ship.
+        with self.assertRaises(engine.Stop):
+            engine.verify_build(ROOT, reviewed)
+        expected = dict(
+            reviewed,
+            runtime_lock_sha256='badcb529da6fbd6818116c2860f737bba0ff91df6c762e2d80b2b8f00092171b',
+            runtime_files={
+                'count': 161,
+                'sha256': '49c3c08d7ef45718e369a308ad91a4d82bd443106402b2c1f145ad6bd86072dd',
+                'mail': True,
+            },
+        )
+        self.assertEqual(manifest, expected)
         engine.verify_build(ROOT, manifest)
         registry = json.loads(routes.read_text())
         pages = {page['path']: page['file'] for page in registry['pages']}

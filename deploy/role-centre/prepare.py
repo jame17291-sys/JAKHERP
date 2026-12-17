@@ -69,7 +69,9 @@ def prepare_source(dest):
         write(dest / 'controls' / name, (HERE / 'controls' / name).read_bytes())
     write(dest / 'Dockerfile', (HERE / 'Dockerfile').read_bytes())
     lock = 'requirements-jakh.lock.txt'
-    write(dest / 'deploy' / lock, (HERE.parent / lock).read_bytes())
+    # Only this historical reconstruction must match the original installed.json.
+    snapshot = '62f4d09dab14b3cd206d2900295cae24812d49af'
+    write(dest / 'deploy' / lock, git('show', f'{snapshot}:deploy/{lock}'))
 
 
 def main():

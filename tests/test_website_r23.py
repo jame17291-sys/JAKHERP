@@ -88,7 +88,7 @@ class WebsiteR23(unittest.TestCase):
         self.assertTrue(manifest['runtime_files']['mail'])
         self.assertGreater(manifest['runtime_files']['count'], 10)
         lock = json.loads((ROOT / 'website/deploy/runtime/package-lock.json').read_text())
-        self.assertEqual(lock['packages']['']['dependencies'], {'nodemailer': '10.1.2'})
+        self.assertEqual(lock['packages']['']['dependencies'], {'nodemailer': '10.1.4'})
         self.assertTrue(all(item.get('integrity', '').startswith('sha512-') for name, item in lock['packages'].items() if name))
         self.assertEqual(manifest['expect_text']['/api/chat?r23=status'], '{"available":')
 
