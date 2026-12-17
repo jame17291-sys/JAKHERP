@@ -1,5 +1,9 @@
 # Rebuild the 10 December role-centre image from source
 
+For historical verification only. This recipe uses the original Python lock from commit
+`62f4d09d`, including superseded dependencies. Use the maintained Dockerfile and current
+lock for new builds.
+
 This local, release-specific build targets the observed role-centre image. It deliberately keeps
 `jakh_ai` at 20.0.1.4.2. It does not change the maintained addons, upgrade a database, ship
 training media or execute any recovered controller. Use the normal product Dockerfile for other releases.
