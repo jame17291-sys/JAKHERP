@@ -29,7 +29,7 @@ class PurchaseOrderDashboard(models.Model):
     def retrieve_dashboard(self):
         result = super().retrieve_dashboard()
         since = fields.Datetime.now() - relativedelta(months=3)
-        orders = self.search_fetch([('state', '=', 'purchase'), ('create_date', '>=', since), ('date_approve', '!=', False)],
+        orders = self.search_fetch([('company_id', '=', self.env.company.id), ('state', '=', 'purchase'), ('create_date', '>=', since), ('date_approve', '!=', False)],
                                    ['create_date', 'date_approve', 'user_id'])
         result['global']['days_to_order'] = days_to_order(orders)
         result['my']['days_to_order'] = days_to_order(orders.filtered(lambda order: order.user_id == self.env.user))

@@ -324,7 +324,12 @@ class ResourceAssignment(models.Model):
                 day = stop + timedelta(days=1)
             return float_round(months, precision_digits=4)
         if calendar:
-            work = calendar.get_work_duration_data(start, end, compute_leaves=True)
+            # Native calendar-wide queries have no resource to scope global
+            # holidays. Keep absences of other companies out even under sudo.
+            company = self.company_id or self.env.company
+            work = calendar.get_work_duration_data(
+                start, end, compute_leaves=True,
+                domain=[('count_as', '=', 'absence'), ('company_id', 'in', [False, company.id])])
             hours, days, week = work['hours'], work['days'], calendar.days_per_week or 6
         else:
             hours = (end - start).total_seconds() / 3600

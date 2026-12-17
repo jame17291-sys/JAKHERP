@@ -59,7 +59,8 @@ def create(coverage, material_records):
     today = fields.Date.today()
     product = save('presentation_service', env['product.product'].create({'name': 'Site survey and glazing coordination',
         'default_code': 'SHOW-SURVEY', 'type': 'service', 'company_id': env.company.id,
-        'taxes_id': [Command.clear()], 'supplier_taxes_id': [Command.clear()]}))
+        # Keep the company's configured sales tax default on this service.
+        'supplier_taxes_id': [Command.clear()]}))
     lead = save('presenter_opportunity', env['crm.lead'].create({'name': 'Crescent Tower — follow-on façade package',
         'type': 'opportunity', 'partner_id': client.id, 'company_id': env.company.id, 'user_id': env.uid,
         'expected_revenue': 240000, 'probability': 65, 'date_deadline': today+timedelta(days=30),
@@ -71,6 +72,15 @@ def create(coverage, material_records):
         'jakh_submission_deadline': fields.Datetime.now()+timedelta(days=21),
         'jakh_estimator_id': coverage.people['estimator'].id, 'jakh_bid_reason': 'Approved product family and available technical capacity; confirm access and testing scope.'}))
     tender.action_jakh_bid()
+    estimator = coverage.actor('estimator')
+    action = tender.with_env(estimator).action_jakh_new_estimate()
+    study = estimator['jakh.estimate'].browse(action['res_id'])
+    study.write({'line_ids': [Command.create({
+        'code': 'CT-PODIUM-01', 'name': 'Podium glazing survey and coordination',
+        'quantity': 1, 'product_id': product.id, 'uom_id': product.uom_id.id,
+        'resource_ids': [Command.create({'name': 'Survey crew', 'resource_type': 'labour',
+                                         'quantity': 10, 'unit_cost': 850})]})]})
+    save('presentation_tender_study', study)
     save('presentation_tender_clarification', env['jakh.tender.clarification'].create({'lead_id': tender.id,
         'number': 'CT-TQ-01', 'spec_reference': 'Podium glazing specification / performance and access', 'direction': 'ours',
         'question': '<p>Confirm the air/water-test standard and phased delivery access before final pricing.</p>',

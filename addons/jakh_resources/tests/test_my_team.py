@@ -250,7 +250,10 @@ class TestMyTeam(TransactionCase):
         demo = phase()
         before = self.env['account.move'].search_count([])
         figure = demo.plant_kpi(self.env, self.company, {'plant_manager': self.designation('plant_manager', 'qa.team.plant2')})
-        issued = demo.devices(self.env, self.company)
+        # The golden has already used the public demonstration serial range.
+        devices = {k: (en, ar, 'QA' + tag, model) for k, (en, ar, tag, model) in demo.DEVICES.items()}
+        with patch.object(demo, 'DEVICES', devices):
+            issued = demo.devices(self.env, self.company)
         self.assertTrue(issued['laptop'] + issued['radio'] + issued['tablet'])
         category = self.env['maintenance.equipment.category'].search([('company_id', '=', self.company.id), ('jakh_device', '=', True)])
         self.assertEqual(category.mapped('name'), ['QA personal devices'], 'an existing device category is reused')
@@ -263,7 +266,8 @@ class TestMyTeam(TransactionCase):
             stages = demo.expense_claims(self.env, self.company, {'director': self.director, 'hr_manager': self.hr})
         # The director's two direct reports with him as approver: one submitted, one approved; never a journal entry.
         self.assertEqual(stages['submitted'] + stages['approved'], 2)
-        claims = self.env['hr.expense'].search([('name', 'in', [claim[0] for claim in demo.CLAIMS])])
+        claims = self.env['hr.expense'].search([('company_id', '=', self.company.id),
+                                               ('name', 'in', [claim[0] for claim in demo.CLAIMS])])
         self.assertEqual(set(claims.mapped('state')), {'submitted', 'approved'})
         self.assertFalse(claims.account_move_id)
         self.assertEqual(claims.filtered(lambda claim: claim.state == 'approved').manager_id, self.director)

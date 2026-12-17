@@ -105,13 +105,17 @@ class TestDeleteGuard(DeleteGuardCase):
         storekeeper = new_test_user(self.env, login='r44.delete.stores', groups='stock.group_stock_user',
                                     context={'no_reset_password': True})
         product = self.env['product.product'].create({'name': 'R44 cement bag', 'type': 'consu', 'is_storable': True})
+        # On a restored multi-company database the stock XML IDs belong to
+        # the original company, not necessarily this test's active company.
+        warehouse = self.env['stock.warehouse'].search([('company_id', '=', self.env.company.id)], limit=1)
+        self.assertTrue(warehouse.in_type_id and warehouse.lot_stock_id)
         receipt = self.env['stock.picking'].create({
-            'picking_type_id': self.env.ref('stock.picking_type_in').id, 'partner_id': self.customer.id,
+            'picking_type_id': warehouse.in_type_id.id, 'partner_id': self.customer.id,
             'location_id': self.env.ref('stock.stock_location_suppliers').id,
-            'location_dest_id': self.env.ref('stock.stock_location_stock').id,
+            'location_dest_id': warehouse.lot_stock_id.id,
             'move_ids': [Command.create({'product_id': product.id, 'product_uom_qty': 5,
                                          'location_id': self.env.ref('stock.stock_location_suppliers').id,
-                                         'location_dest_id': self.env.ref('stock.stock_location_stock').id})]})
+                                         'location_dest_id': warehouse.lot_stock_id.id})]})
         receipt.action_confirm()
         receipt.action_assign()
         self.assertTrue(receipt.move_line_ids, FEATURE)

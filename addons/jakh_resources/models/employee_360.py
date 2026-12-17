@@ -144,6 +144,16 @@ class EmployeePublic(models.Model):
 class Employee(models.Model):
     _inherit = 'hr.employee'
 
+    @api.depends('work_contact_id', 'work_contact_id.phone', 'work_contact_id.email', 'user_id', 'name')
+    def _compute_work_contact_details(self):
+        super()._compute_work_contact_details()
+        # The employee's contact is also the sign-in partner. Never write to that
+        # partner through the inverse of work_email when redacting the directory.
+        if self.env['ir.config_parameter'].sudo().get_bool('jakh_branding.demonstration_database'):
+            for employee in self:
+                if employee.user_id and employee.name == 'Fictional demonstration presenter':
+                    employee.work_email = False
+
     jakh_emirates_id_expiry = fields.Date(
         string='Emirates ID expiry', groups='hr.group_hr_user', tracking=True,
         help='Expiry date of the Emirates ID card. The overview shows it with the visa, work permit and passport.')

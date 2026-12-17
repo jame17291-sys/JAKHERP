@@ -57,6 +57,10 @@ export class JakhHome extends Component {
 
     onInput(ev) {
         this.state.query = ev.target.value;
+        // Invalidate an outstanding RPC immediately, before the debounce delay.
+        ++this.token;
+        this.state.records = [];
+        this.state.searching = normalizeSearch(this.state.query).replace(/^[a-z]+:/, "").trim().length >= 2;
         this.searchRecords();
     }
 
@@ -86,6 +90,8 @@ export class JakhHome extends Component {
         } else if (ev.key === "Escape" && this.state.query) {
             ev.preventDefault();
             ev.target.value = "";
+            ++this.token;
+            this.state.searching = false;
             this.state.query = "";
             this.state.records = [];
         }

@@ -37,7 +37,7 @@
                             <span class="jakh_sidebar_label jakh_sidebar_home_label">All apps</span>
                         </button>
                         <button type="button" class="jakh_sidebar_area" t-att-class="{ 'is-active': this.onAreaPage }"
-                            t-att-title="area.name" t-att-aria-current="this.onAreaPage ? 'page' : undefined"
+                            t-att-title="area.name" t-att-aria-label="area.name" t-att-aria-current="this.onAreaPage ? 'page' : undefined"
                             t-att-disabled="!area.actionID or this.state.navigating" t-on-click="() => this.openArea()">
                             <i class="oi" t-att-data-icon="this.iconFor(area)" aria-hidden="true"/>
                             <span class="jakh_sidebar_label jakh_sidebar_area_label"><strong t-out="area.name"/><small t-if="area.actionID">Overview of this area</small></span>
@@ -82,7 +82,7 @@
             <ul t-if="menu.childrenTree.length and this.isExpanded(menu)" class="jakh_sidebar_children" t-att-id="'jakh-menu-' + menu.id">
                 <li t-if="this.hasUniqueBranchAction(menu)" class="jakh_sidebar_item">
                     <button type="button" class="jakh_sidebar_link" t-att-class="{ 'is-active': this.isActive(menu) }"
-                        t-att-aria-current="this.isActive(menu) ? 'page' : undefined" t-att-disabled="this.state.navigating"
+                        t-att-aria-label="menu.name" t-att-aria-current="this.isActive(menu) ? 'page' : undefined" t-att-disabled="this.state.navigating"
                         t-on-click="() => this.selectMenu(menu)">
                         <i class="oi" data-icon="open_in_new" aria-hidden="true"/>
                         <span class="jakh_sidebar_label">Open <t t-out="menu.name"/></span>

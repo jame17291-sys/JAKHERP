@@ -268,7 +268,7 @@ class Coverage:
         plant, finance = self.actor('plant_manager'), self.actor('cfo')
         day = self.today.replace(day=1)-timedelta(days=1)
         category = self.env.ref('jakh_resources.equipment_type_generators')
-        machine = plant['maintenance.equipment'].create({'name': 'Generator 100 kVA — GN-024', 'category_id': category.id,
+        machine = plant['maintenance.equipment'].create({'name': 'Generator 100 kVA', 'category_id': category.id,
             'company_id': self.company.id, 'serial_no': 'GN-024'})
         source = finance['jakh.site.resource'].search([('company_id', '=', self.company.id), ('kind', '=', 'plant'), ('cost_journal_id', '!=', False)], limit=1)
         recovery = finance['account.account'].with_context(skip_auto_account_journal_creation=True).create({'name': 'Internal plant cost recovered', 'code': 'WALK6502',
@@ -285,12 +285,16 @@ class Coverage:
             'site_reference': 'Entrance site compound'})
         booking.action_approve()
         diary_day = self.today
-        for offset, hours, idle in [(4, 8, 0), (3, 6, 2), (2, 7, 1), (1, 8, 0)]:
+        diary_days = []
+        for _ in range(4):
             diary_day -= timedelta(days=1)
             while self.env['jakh.site.diary'].search_count([('project_id', '=', self.project.id), ('date', '=', diary_day)]):
                 diary_day -= timedelta(days=1)
             if diary_day < day.replace(day=1):
                 raise RecoveryRejected('No unused diary day within the new generator booking.')
+            diary_days.append(diary_day)
+        # Meter readings accumulate on approval. Approve oldest first.
+        for diary_day, (offset, hours, idle) in zip(reversed(diary_days), [(4, 8, 0), (3, 6, 2), (2, 7, 1), (1, 8, 0)]):
             diary = self.actor('site_engineer')['jakh.site.diary'].create({'project_id': self.project.id, 'date': diary_day,
                 'work_done': 'Generator supplied temporary power to the entrance workfront and site facilities.',
                 'manpower_line_ids': [Command.create({'trade': 'Site electricians', 'count': 2})],

@@ -75,6 +75,25 @@ class TestEmployee360(TransactionCase):
 
     # ------------------------------------------------------------ Directory and the active companies
 
+    def test_demo_presenter_directory_email_does_not_mutate_login(self):
+        manager = self.administrator
+        manager.partner_id.email = 'owner-test@example.invalid'
+        login = manager.login
+        self.env['ir.config_parameter'].sudo().set_bool('jakh_branding.demonstration_database', True)
+        employee = self.env['hr.employee'].with_context(tracking_disable=True).create({
+            'name': 'Fictional demonstration presenter', 'company_id': self.c1.id, 'user_id': manager.id})
+        self.env.flush_all()
+        self.assertFalse(employee.work_email)
+        public = self.env['hr.employee.public'].browse(employee.id)
+        self.assertFalse(public.work_email)
+        self.assertEqual(manager.login, login)
+        self.assertEqual(manager.partner_id.email, 'owner-test@example.invalid')
+        manager.partner_id.email = 'new-owner-test@example.invalid'
+        self.env.flush_all()
+        public.invalidate_recordset(['work_email'])
+        self.assertFalse(public.work_email)
+        self.assertEqual(manager.partner_id.email, 'new-owner-test@example.invalid')
+
     def test_directory_lists_the_selected_companies_only(self):
         domain = safe_eval(self.env.ref('hr.hr_employee_public_action').domain, {'allowed_company_ids': self.c1.ids})
         people = self.as_user('hr.employee.public', self.staff, self.c1).search(domain)

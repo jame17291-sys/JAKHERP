@@ -47,6 +47,9 @@ class TestBrevoMail(TransactionCase):
         json.dumps(payload)
 
     def test_native_send_path_posts_to_brevo_with_the_key_only_in_the_header(self):
+        # This transport test simulates a customer installation. Public demo mail
+        # suppression has its own tests. Both settings and mocks are test-local.
+        self.env['ir.config_parameter'].sudo().set_bool('jakh_branding.demo_accounts', False)
         Server = self.env['ir.mail_server']
         with mock.patch.object(type(Server), '_disable_send', return_value=False), \
                 mock.patch.object(brevo_mail.requests, 'request', return_value=response()) as request:

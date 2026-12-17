@@ -199,7 +199,9 @@ class ResourceCharge(models.Model):
                     weight = 1 / month_days
                 else:
                     begin = datetime.combine(day, time.min, tzinfo=zone)
-                    working = calendar.get_work_duration_data(begin, begin + timedelta(days=1), compute_leaves=True)['days'] if calendar else 1
+                    working = calendar.get_work_duration_data(
+                        begin, begin + timedelta(days=1), compute_leaves=True,
+                        domain=[('count_as', '=', 'absence'), ('company_id', 'in', [False, company.id])])['days'] if calendar else 1
                     weight = {'day': working, 'week': working / (calendar.days_per_week or 6) if calendar else working / 7,
                               'month': working / 26}[basis]
                 total += held * weight

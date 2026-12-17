@@ -187,13 +187,22 @@ def _lesson(row, course_url, arabic):
     }
 
 
+def _available_title(course, arabic, lessons):
+    # Do not promise a complete walkthrough for a partial media installation.
+    if course[0] == 'tender-course' and not any(
+            slug in {'tender-course-complete', 'tender-course-lessons-01-45', 'tender-course-part-three'}
+            or 'handover' in slug or 'closeout' in slug for slug in lessons):
+        return 'تمارين المناقصات والمبيعات' if arabic else 'Tender and sales exercises'
+    return _course_title(course[2 if arabic else 1])
+
+
 def _card(course, arabic):
     slug, en, ar, lessons = course
     first = next((lesson for lesson in lessons if _available(lesson)), None)
     if first is None:
         return None
     return {
-        'id': slug, 'title': _course_title(ar if arabic else en),
+        'id': slug, 'title': _available_title(course, arabic, (row[0] for row in lessons if _available(row))),
         'url': f'{BASE}/course/{slug}', 'poster': f'{BASE}/media/{first[0]}/poster.jpg',
     }
 
@@ -236,7 +245,7 @@ def library(arabic, topic='', query='', page=1):
         for course, card in available:
             result = dict(card, topic=path['title'])
             if terms:
-                title_text = _plain(' '.join(course[1:3]))
+                title_text = _plain(' '.join((*course[1:3], card['title'])))
                 if not all(term in title_text for term in terms):
                     match = next((row for row in course[-1]
                                   if all(term in _plain(' '.join((row[1], row[2], row[4], row[5])))
@@ -273,7 +282,7 @@ def course(arabic, slug, lesson_slug=''):
         return None
     topic = next(_topic(spec, arabic) for spec in PATHS if slug in spec[-1])
     return {
-        'training_ar': arabic, 'topic': topic, 'course_title': _course_title(item[2 if arabic else 1]),
+        'training_ar': arabic, 'topic': topic, 'course_title': _available_title(item, arabic, (row['id'] for row in lessons)),
         'lessons': lessons, 'lesson': lessons[active], 'lesson_no': active + 1,
         'previous_lesson': lessons[active - 1] if active else None,
         'next_lesson': lessons[active + 1] if active + 1 < len(lessons) else None,

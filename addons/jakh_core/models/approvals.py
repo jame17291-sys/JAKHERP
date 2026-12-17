@@ -467,6 +467,8 @@ class ApprovalDelegation(models.Model):
                 if approvers.get(user) and not theirs:
                     request._jakh_schedule_todo(user, approvers[user], notify=False)
                 elif user not in approvers and theirs:
+                    # Later delegates must not read records that were just removed.
+                    todos -= theirs
                     theirs.unlink()
 
     @api.model

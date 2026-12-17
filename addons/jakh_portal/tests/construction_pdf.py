@@ -2,6 +2,8 @@
 import io
 import json
 import os
+import re
+import unicodedata
 from pathlib import Path
 from urllib.parse import urlencode
 
@@ -33,8 +35,19 @@ def assert_construction_pdf(test, record, form, user, english, arabic, evidence,
     test.assertTrue(pdf.content.startswith(b'%PDF-'))
     pages = PdfReader(io.BytesIO(pdf.content)).pages
     content = '\n'.join(page.extract_text() for page in pages)
-    test.assertIn(english, content)
-    test.assertIn(evidence, content)
+    # Chromium may emit extra spaces between positioned glyphs.
+    # Keep the word sequence, punctuation and case significant.
+    def pdf_words(value):
+        return ' '.join(unicodedata.normalize('NFC', value).split())
+
+    test.assertIn(pdf_words(english), pdf_words(content))
+    if form == 'mir':
+        # A serial can be split at a hyphen by Chromium's positioned text.
+        # Match the whole identifier so ML-SERIAL-1 cannot match ML-SERIAL-10.
+        serial = r'\s*-\s*'.join(re.escape(part) for part in evidence.split('-'))
+        test.assertRegex(content, rf'(?<![\w-]){serial}(?![\w-])')
+    else:
+        test.assertIn(pdf_words(evidence), pdf_words(content))
     output = os.environ.get('JAKH_CONSTRUCTION_PDF_TEST_OUTPUT')
     if output:
         (Path(output) / (form + '.pdf')).write_bytes(pdf.content)

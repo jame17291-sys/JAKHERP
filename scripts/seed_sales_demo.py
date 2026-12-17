@@ -257,7 +257,14 @@ class SalesDemo(Demo):
         company.write({'account_stock_journal_id': stock_journal.id, 'account_stock_valuation_id': self.inventory.id})
         tax = env['account.tax'].search
         self.vat_sale = tax([('company_id', '=', company.id), ('type_tax_use', '=', 'sale'), ('amount', '=', 5), ('amount_type', '=', 'percent')], limit=1)
-        self.vat_purchase = tax([('company_id', '=', company.id), ('type_tax_use', '=', 'purchase'), ('amount', '=', 5), ('amount_type', '=', 'percent')], limit=1)
+        # The fictional standard-rated examples require the configured input
+        # tax. Multiple local taxes can share the same percentage.
+        self.vat_purchase = company.account_purchase_tax_id
+        if (not self.vat_purchase or self.vat_purchase.company_id != company
+                or self.vat_purchase.type_tax_use != 'purchase' or not self.vat_purchase.active
+                or self.vat_purchase.amount_type != 'percent' or self.vat_purchase.amount != 5
+                or self.vat_purchase.price_include):
+            raise RecoveryRejected('Review the default exclusive purchase tax for the UAE sample.')
         # Partners, products and stores.
         Partner = env['res.partner']
         self.clients = [Partner.create({'name': name, 'is_company': True, 'company_id': company.id, 'country_id': env.ref('base.ae').id,
@@ -364,7 +371,8 @@ class SalesDemo(Demo):
             lead.with_env(director).action_set_won()
         with self.at(start):
             project, contract = estimate.project_id, estimate.commercial_contract_id
-            project.write({'privacy_visibility': 'employees', 'user_id': self.actors['project_manager'].id,
+            project.write({'stage_id': director.ref('project.project_project_stage_1').id,
+                           'privacy_visibility': 'employees', 'user_id': self.actors['project_manager'].id,
                            'date_start': start, 'date': start + relativedelta(months=spec['months'])})
             project.message_subscribe(partner_ids=[user.partner_id.id for user in self.people.values()])
             project.jakh_wbs_ids.action_release()
@@ -411,15 +419,19 @@ class SalesDemo(Demo):
             self._guarantee('advance', contract.partner_id, contract.advance_cap, contract=contract,
                             issue=job['start'], expiry=job['start'] + relativedelta(months=job['spec']['months']))
         self.pay(invoice, job['prefix'] + 'advance_payment', job['start'] + timedelta(days=20))
-        # One subcontract per job for the MEP or main subcontract package.
-        index = list(self.jobs).index(job) if job in self.jobs else len(self.jobs)
+        # Select the trade, product and cost package together. Budget ranking
+        # and creation order are not trade identifiers.
+        trade, code = {'villas': (0, 'MEP'), 'tower': (5, 'SUB'), 'warehouse': (0, 'MEP'),
+                       'school': (4, 'JOI'), 'retail': (2, 'FIN')}[job['spec']['key']]
         technical, procurement = self.actor_env('technical'), self.actor_env('procurement')
-        self.use_wbs(job, job['wbs_list'][0])
+        package = job['wbs_list'].filtered(lambda row: row.cost_code_id == self.codes[code])
+        package.ensure_one()
+        self.use_wbs(job, package)
         subtotal = job['wbs'].budget_amount * 0.30
         signed = working_day(job['start'] + timedelta(days=12))
         with self.at(signed):
-            request = self._requisition(job, self.sub_products[index % len(self.sub_products)], 100, round(subtotal / 100, 2),
-                                        self.subcontractors[index % len(self.subcontractors)], 'Main subcontract package')
+            request = self._requisition(job, self.sub_products[trade], 100, round(subtotal / 100, 2),
+                                        self.subcontractors[trade], self.sub_products[trade].name)
             order = request.purchase_order_id
             agreement = finance['jakh.subcontract.finance.agreement'].create({
                 'name': 'Subcontract terms — ' + job['spec']['name'], 'purchase_order_id': order.id, 'journal_id': self.purchase.id,
@@ -437,6 +449,16 @@ class SalesDemo(Demo):
             for name, kind, ref in [('Tower crane', 'plant', 'TC'), ('Excavator', 'plant', 'EX'), ('Concrete pump', 'plant', 'CP'),
                                     ('Structural crew', 'labour', 'CRA'), ('Finishing crew', 'labour', 'CRB')]]
 
+    def _sample_tax(self, product, supplier):
+        from odoo import Command
+        company = self.company
+        position = self.env['account.fiscal.position'].with_company(company)._get_fiscal_position(supplier)
+        taxes = product.supplier_taxes_id.filtered(lambda tax: tax.company_id == company)
+        mapped = position.map_tax(taxes)
+        if not mapped or mapped != self.vat_purchase:
+            raise RecoveryRejected('Resolve the sample product and supplier tax mapping before approval.')
+        return [Command.set(mapped.ids)]
+
     def _requisition(self, job, product, quantity, price, supplier, name, approve=True):
         from odoo import Command
         technical, procurement = self.actor_env('technical'), self.actor_env('procurement')
@@ -448,7 +470,8 @@ class SalesDemo(Demo):
                                          'discipline_id': self.discipline.id})]})
         request = request.with_env(procurement)
         request.write({'supplier_id': supplier.id})
-        procurement['jakh.purchase.request.cost'].create({'line_id': request.line_ids.id, 'unit_price': price})
+        procurement['jakh.purchase.request.cost'].create({'line_id': request.line_ids.id, 'unit_price': price,
+            'tax_ids': self._sample_tax(product, supplier)})
         request.with_env(technical).action_submit()
         if approve:
             request.with_env(self.actor_env('director')).action_approve()
@@ -519,7 +542,8 @@ class SalesDemo(Demo):
         request = demand.request_id.with_env(env)
         supplier = self.suppliers[(job['wbs'].id + len(job['bills'])) % 4]
         request.write({'name': 'Shortage purchase — ' + material.name, 'supplier_id': supplier.id})
-        env['jakh.purchase.request.cost'].create({'line_id': request.line_ids.id, 'unit_price': material.standard_price})
+        env['jakh.purchase.request.cost'].create({'line_id': request.line_ids.id, 'unit_price': material.standard_price,
+            'tax_ids': self._sample_tax(material, supplier)})
         request.action_submit(); request.with_env(director).action_approve(); request.action_release()
         order = request.purchase_order_id
         order.write({'picking_type_id': self.receipt_operation.id})
@@ -663,12 +687,16 @@ class SalesDemo(Demo):
 
     def _quality(self, job, month):
         technical, quality = self.actor_env('technical'), self.actor_env('quality')
+        scope = job['wbs'].name
+        location = '%s · %s · month %s' % (job['project'].name, scope, month)
         kinds = ['inspection', 'inspection', 'ncr' if month % 2 else 'risk', 'incident' if month % 4 == 0 else 'inspection']
         for index, kind in enumerate(kinds[:2 + month % 3]):
-            open_case = self.today >= self.real_today - timedelta(days=45) and index == 0
+            open_case = not job['spec'].get('closed') and self.today >= self.real_today - timedelta(days=45) and index == 0
             case = technical['jakh.assurance.case'].create({
-                'name': {'inspection': 'Pre-pour inspection', 'ncr': 'Honeycombing at column C-14', 'risk': 'Lifting operations risk review',
-                         'incident': 'Near miss — unsecured edge protection'}[kind] + ' (%s)' % self.today.strftime('%b'),
+                'name': {'inspection': ('Material acceptance', 'Work inspection', 'Final quality check', 'Finish inspection')[index],
+                         'ncr': ('Missing material certificate', 'Installation outside approved tolerance',
+                                 'Unapproved sample substitution')[(month // 2) % 3],
+                         'risk': 'Work area access review', 'incident': 'Near miss — unsecured access'}[kind] + ' · ' + location,
                 'kind': kind, 'project_id': job['project'].id, 'wbs_id': job['wbs'].id,
                 'severity': (['low', 'medium', 'high', 'critical'][month % 4] if open_case
                              else 'high' if kind in ('ncr', 'incident') else 'medium'), 'responsible_id': self.actors['quality'].id,
@@ -865,6 +893,7 @@ class SalesDemo(Demo):
         for job in self.jobs:
             if job['spec'].get('closed'):
                 self.close_job(job)
+                job['project'].write({'stage_id': self.env.ref('project.project_project_stage_2').id})
         self.today = self.real_today
         # Threshold rules so the at-risk job raises exceptions.
         for job in self.jobs:

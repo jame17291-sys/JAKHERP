@@ -176,7 +176,9 @@ class VatReturnSummary(models.Model):
     box = fields.Char(string='Box code', readonly=True)
     base_amount = fields.Monetary(string='Amount', readonly=True, groups=FINANCIAL,
                                   help='Taxable amount of the box, signed as the return shows it.')
-    tax_amount = fields.Monetary(string='VAT amount', readonly=True, groups=FINANCIAL,
+    net_tax_amount = fields.Monetary(string='Net VAT before adjustments', readonly=True, groups=FINANCIAL,
+                                     help='Output VAT less recoverable VAT in UAE boxes 9 and 10. Excludes adjustments.')
+    tax_amount = fields.Monetary(string='VAT amount', readonly=True, aggregator=False, groups=FINANCIAL,
                                  help='VAT of the box, signed as the return shows it.')
 
     @property
@@ -188,7 +190,12 @@ class VatReturnSummary(models.Model):
                    aml.company_id, date_trunc('month', aml.date)::date AS date, line.report_id, line.id AS report_line_id,
                    line.code::varchar AS box,
                    SUM(CASE WHEN expression.label = 'base' THEN %(signed)s ELSE 0 END) AS base_amount,
-                   SUM(CASE WHEN expression.label = 'tax' THEN %(signed)s ELSE 0 END) AS tax_amount
+                   SUM(CASE WHEN expression.label = 'tax' THEN %(signed)s ELSE 0 END) AS tax_amount,
+                   SUM(CASE WHEN expression.label != 'tax' THEN 0
+                            WHEN line.code IN ('uae_9', 'uae_10') THEN -(%(signed)s)
+                            WHEN line.code IN ('uae_1a','uae_1b','uae_1c','uae_1d','uae_1e','uae_1f','uae_1g',
+                                               'uae_2','uae_3','uae_6','uae_7') THEN %(signed)s
+                            ELSE 0 END) AS net_tax_amount
               FROM account_move_line aml
               JOIN %(relation)s rel ON rel.%(line_column)s = aml.id
               JOIN account_account_tag tag ON tag.id = rel.%(tag_column)s AND tag.applicability = 'taxes'

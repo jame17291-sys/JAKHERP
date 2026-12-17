@@ -28607,3 +28607,8 @@ msgstr "ترتيب تقارير النظرة العامة على المشروع 
 #: model:ir.model.fields,field_description:jakh_operations.field_res_users__jakh_workspace_order
 msgid "Project overview report order"
 msgstr "ترتيب تقارير النظرة العامة على المشروع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__net_tax_amount
+msgid "Net VAT before adjustments"
+msgstr "صافي ضريبة القيمة المضافة قبل التسويات"

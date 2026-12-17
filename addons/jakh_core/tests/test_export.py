@@ -40,6 +40,12 @@ class TestJakhExport(HttpCase):
         self.assertTrue(self.env['ir.config_parameter'].sudo().get_bool(APPLIED_PARAMETER))
 
     def test_export_does_not_turn_light_users_into_regular_users(self):
+        # Multiple warehouses imply regular-user access independently of
+        # export. Isolate that unrelated setting in this rolled-back test.
+        base = self.env.ref('base.group_user')
+        warehouse = self.env.ref('stock.group_stock_multi_warehouses', raise_if_not_found=False)
+        if warehouse and warehouse in base.implied_ids:
+            base.write({'implied_ids': [(3, warehouse.id)]})
         light = new_test_user(self.env, login='qa.export.light', groups='base.group_user',
             context={'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True})
         self.assertTrue(light.has_group('base.group_allow_export'))
