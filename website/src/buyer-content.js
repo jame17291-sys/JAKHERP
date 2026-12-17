@@ -40,9 +40,9 @@ export const buyerContent = {
           "body": "Connect estimates, budgets, purchases, certificates, variations, advances and retention. Agree the rules against your contract, whether FIDIC-based or local conditions."
         },
         {
-          "title": "Hosting in your own account",
-          "status": "Your server, your bill",
-          "body": "Your company holds the hosting account and pays the provider directly; we install JAKH on it. Confirm the server location, backups, recovery and Saudi data-residency requirements before go-live. The current website and demo run in the United States."
+          "title": "Hosting: you pay Google, JAKH runs the server",
+          "status": "Billed to you by Google",
+          "body": "Google bills your company directly for hosting, and JAKH sets up and runs the server. Confirm the server location, backups, recovery and Saudi data-residency requirements before go-live. The current website and demo run in the United States."
         }
       ],
       "sources": [
@@ -100,9 +100,9 @@ export const buyerContent = {
           "body": "JAKH runs monthly payroll from employment contracts, with English and Arabic payslips, UAE leave types and end-of-service gratuity, and prepares the WPS salary file for your bank or exchange house. Your WPS agent, worker categories and payroll policies are confirmed during setup. JAKH does not pay salaries itself. Labour cost reaches projects through timesheets. Import Primavera P6 or MS Project schedule progress, and labour cost from Jisr, through approved file mappings. These are file imports, not live connections; any live connection is scoped and validated separately."
         },
         {
-          "title": "Hosting in your own account",
-          "status": "Your server, your bill",
-          "body": "Your company holds the hosting account and pays the provider directly; we install JAKH on it. The pricing page lists the reference server, storage, location and backup requirements. The current website and demo run in the United States."
+          "title": "Hosting: you pay Google, JAKH runs the server",
+          "status": "Billed to you by Google",
+          "body": "Google bills your company directly for hosting, and JAKH sets up and runs the server. The pricing page lists the reference server, storage, location and backup requirements. The current website and demo run in the United States."
         }
       ],
       "sources": [
@@ -147,7 +147,7 @@ export const buyerContent = {
       },
       {
         "title": "Choose the production setup",
-        "body": "Your company opens the hosting account and pays the provider directly; we install JAKH and set up the backups. Confirm the server size, location, backups, recovery and cutover. The current website and demo run in the United States."
+        "body": "Your company opens a Google Cloud billing account and pays Google directly; JAKH creates and runs the server and sets up the backups. Confirm the server size, location, backups, recovery and cutover. The current website and demo run in the United States."
       }
     ],
     "privacy": {
@@ -201,7 +201,7 @@ export const buyerContent = {
     },
     "terms": {
       "title": "Website and subscription terms",
-      "intro": "These terms are offered by JAKH Enterprises (JAKH). JAKH software is US$12 per user per month, down to US$6 per user with user packs, with all apps included. Hosting is separate: your company holds the server account and pays the provider directly. Your written proposal defines implementation, support and other agreed work.",
+      "intro": "These terms are offered by JAKH Enterprises (JAKH). JAKH software is US$12 per user per month, down to US$6 per user with user packs, with all apps included. Hosting is separate: Google bills your company directly for the server, and JAKH runs it. Your written proposal defines implementation, support and other agreed work.",
       "sections": [
         {
           "heading": "Software subscription",
@@ -211,9 +211,9 @@ export const buyerContent = {
           ]
         },
         {
-          "heading": "Hosting is your company's",
+          "heading": "Hosting: your company pays Google, JAKH runs the server",
           "paragraphs": [
-            "Your company holds the hosting account, owns the server and its data, and pays the hosting provider directly, not JAKH. Hosting is separate from the software subscription; the reference requirements are on the pricing page.",
+            "Your company opens a Google Cloud billing account in its own name and pays Google directly for hosting, not JAKH. JAKH creates, runs and administers the server on that billing account, and access to the server stays with JAKH. Your company owns its data; how it is returned when the subscription ends is set out in your written agreement. Hosting is separate from the software subscription; the reference requirements are on the pricing page.",
             "Confirm production location, capacity, access responsibilities, backups, recovery and any data-residency requirements for your deployment. The current website and demonstration run in the United States."
           ]
         },
@@ -303,9 +303,9 @@ export const buyerContent = {
           "body": "اربط الدراسات والميزانيات والمشتريات والمستخلصات وأوامر التغيير والدفعات المقدمة والمحتجزات. واتفق على القواعد وفق عقدك، سواء استند إلى فيديك أو إلى شروط محلية."
         },
         {
-          "title": "الاستضافة في حساب شركتك",
-          "status": "خادمك وفاتورتك",
-          "body": "تملك شركتك حساب الاستضافة وتدفع للمزوّد مباشرة، ونثبّت JAKH عليه. حدد قبل التشغيل موقع الخادم والنسخ الاحتياطية والاستعادة ومتطلبات إقامة البيانات في السعودية. يعمل الموقع والعرض التجريبي الحاليان في الولايات المتحدة."
+          "title": "الاستضافة: تدفع لـ Google وتشغّل JAKH الخادم",
+          "status": "فاتورة Google باسم شركتك",
+          "body": "تُصدر Google فاتورة الاستضافة لشركتك مباشرة، وتتولى JAKH إعداد الخادم وتشغيله. حدد قبل التشغيل موقع الخادم والنسخ الاحتياطية والاستعادة ومتطلبات إقامة البيانات في السعودية. يعمل الموقع والعرض التجريبي الحاليان في الولايات المتحدة."
         }
       ],
       "sources": [
@@ -363,9 +363,9 @@ export const buyerContent = {
           "body": "يُعدّ JAKH الرواتب الشهرية من عقود العمل، مع قسائم راتب عربية وإنجليزية وأنواع الإجازات في الإمارات ومكافأة نهاية الخدمة، ويجهّز ملف الرواتب لنظام حماية الأجور WPS لمصرفك أو شركة الصرافة. يُحدَّد أثناء الإعداد وكيل نظام حماية الأجور وفئات العاملين وسياسات الرواتب. لا يصرف JAKH الأجور بنفسه. تصل تكلفة العمالة إلى المشاريع عبر سجلات الوقت. استورد تقدم الجدول الزمني من Primavera P6 أو MS Project، وتكلفة العمالة من جسر، عبر مطابقات ملفات معتمدة. هذه عمليات استيراد ملفات وليست ربطاً مباشراً؛ ويُحدد نطاق أي ربط مباشر ويُتحقق منه بشكل مستقل."
         },
         {
-          "title": "الاستضافة في حساب شركتك",
-          "status": "خادمك وفاتورتك",
-          "body": "تملك شركتك حساب الاستضافة وتدفع للمزوّد مباشرة، ونثبّت JAKH عليه. تعرض صفحة الأسعار المتطلبات المرجعية للخادم والتخزين والموقع والنسخ الاحتياطية. يعمل الموقع والعرض التجريبي حاليًا في الولايات المتحدة."
+          "title": "الاستضافة: تدفع لـ Google وتشغّل JAKH الخادم",
+          "status": "فاتورة Google باسم شركتك",
+          "body": "تُصدر Google فاتورة الاستضافة لشركتك مباشرة، وتتولى JAKH إعداد الخادم وتشغيله. تعرض صفحة الأسعار المتطلبات المرجعية للخادم والتخزين والموقع والنسخ الاحتياطية. يعمل الموقع والعرض التجريبي حاليًا في الولايات المتحدة."
         }
       ],
       "sources": [
@@ -410,7 +410,7 @@ export const buyerContent = {
       },
       {
         "title": "حدد بيئة الإنتاج",
-        "body": "تفتح شركتك حساب الاستضافة وتدفع للمزوّد مباشرة، ونثبّت JAKH ونُعد النسخ الاحتياطية. حدد حجم الخادم وموقعه والنسخ الاحتياطية والاستعادة والانتقال. يعمل الموقع والعرض التجريبي حاليًا في الولايات المتحدة."
+        "body": "تفتح شركتك حساب فوترة في Google Cloud وتدفع لـ Google مباشرة، وتُنشئ JAKH الخادم وتشغّله وتُعد النسخ الاحتياطية. حدد حجم الخادم وموقعه والنسخ الاحتياطية والاستعادة والانتقال. يعمل الموقع والعرض التجريبي حاليًا في الولايات المتحدة."
       }
     ],
     "privacy": {
@@ -464,7 +464,7 @@ export const buyerContent = {
     },
     "terms": {
       "title": "شروط الموقع والاشتراك",
-      "intro": "تقدّم JAKH Enterprises ‏(JAKH) هذه الشروط. اشتراك JAKH هو 12 دولاراً أمريكياً لكل مستخدم شهريًا، وينخفض إلى 6 دولارات للمستخدم مع باقات المستخدمين، وجميع التطبيقات مشمولة. الاستضافة منفصلة: تملك شركتك حساب الخادم وتدفع لمزوّد الاستضافة مباشرة. يحدد العرض التجاري المكتوب التنفيذ والدعم والأعمال الأخرى المتفق عليها.",
+      "intro": "تقدّم JAKH Enterprises ‏(JAKH) هذه الشروط. اشتراك JAKH هو 12 دولاراً أمريكياً لكل مستخدم شهريًا، وينخفض إلى 6 دولارات للمستخدم مع باقات المستخدمين، وجميع التطبيقات مشمولة. الاستضافة منفصلة: تُصدر Google فاتورة الخادم لشركتك مباشرة، وتتولى JAKH تشغيله. يحدد العرض التجاري المكتوب التنفيذ والدعم والأعمال الأخرى المتفق عليها.",
       "sections": [
         {
           "heading": "اشتراك البرنامج",
@@ -474,9 +474,9 @@ export const buyerContent = {
           ]
         },
         {
-          "heading": "الاستضافة مسؤولية شركتك",
+          "heading": "الاستضافة: تدفع شركتك لـ Google وتشغّل JAKH الخادم",
           "paragraphs": [
-            "تملك شركتك حساب الاستضافة والخادم وبياناته، وتدفع لمزوّد الاستضافة مباشرة وليس إلى JAKH. الاستضافة منفصلة عن اشتراك البرنامج، والمتطلبات المرجعية موجودة في صفحة الأسعار.",
+            "تفتح شركتك حساب فوترة في Google Cloud باسمها وتدفع لـ Google مباشرة مقابل الاستضافة، وليس إلى JAKH. تُنشئ JAKH الخادم على حساب الفوترة هذا وتشغّله وتديره، ويبقى الدخول إلى الخادم لدى JAKH. تملك شركتك بياناتها، ويحدد الاتفاق المكتوب طريقة تسليمها عند انتهاء الاشتراك. الاستضافة منفصلة عن اشتراك البرنامج، والمتطلبات المرجعية موجودة في صفحة الأسعار.",
             "حدد لبيئتك موقع الإنتاج والسعة ومسؤوليات الوصول والنسخ الاحتياطية والاستعادة وأي متطلبات لإقامة البيانات. يعمل الموقع والعرض التجريبي الحاليان في الولايات المتحدة."
           ]
         },

@@ -481,7 +481,7 @@
     "kind": "terms",
     "key": "terms",
     "title": "شروط موقع JAKH والاشتراك",
-    "description": "شروط هذا الموقع وأسعار الاشتراك والاستضافة في حساب شركتك والأمثلة الخيالية والاستفسارات. تُبرم العقود كتابياً."
+    "description": "شروط هذا الموقع وأسعار الاشتراك ومتطلبات الاستضافة المنفصلة والأمثلة الخيالية والاستفسارات. تُبرم العقود كتابياً."
   },
   {
     "id": "en.article.variation-billing-register",
@@ -578,7 +578,7 @@
     "kind": "pricing",
     "key": "pricing",
     "title": "Construction ERP Pricing: $12 down to $6 per User | JAKH",
-    "description": "$12 per user per month for up to 10 users, down to $6 per user in bigger packs. Every app is included. Hosting is separate, in your own account."
+    "description": "$12 per user per month for up to 10 users, down to $6 per user in bigger packs. Every app is included. Hosting is separate, billed to your company by Google."
   },
   {
     "id": "en.about",
@@ -596,7 +596,7 @@
     "kind": "pricing",
     "key": "pricing",
     "title": "أسعار برنامج ERP للمقاولات: من 12 إلى 6 دولارات للمستخدم | JAKH",
-    "description": "12 دولاراً لكل مستخدم شهرياً حتى 10 مستخدمين، وينخفض إلى 6 دولارات للمستخدم في الباقات الأكبر. جميع التطبيقات مشمولة. الاستضافة منفصلة وفي حساب شركتك."
+    "description": "12 دولاراً لكل مستخدم شهرياً حتى 10 مستخدمين، وينخفض إلى 6 دولارات للمستخدم في الباقات الأكبر. جميع التطبيقات مشمولة. الاستضافة منفصلة وتُصدر Google فاتورتها لشركتك."
   },
   {
     "id": "ar.about",

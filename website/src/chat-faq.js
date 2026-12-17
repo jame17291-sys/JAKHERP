@@ -15,14 +15,14 @@ const PRICE_EN = `JAKH is priced per user, and **every app is included** in ever
 - Team, up to ${team.users} users: ${usd(team.price)} a month (${usd(team.rate)} per user)
 - Company, up to ${company.users} users: ${usd(company.price)} a month (${usd(company.rate)} per user)
 - Group, up to ${group.users} users: ${usd(group.price)} a month (${usd(group.rate)} per user)
-Extra users cost the pack's per-user rate, and you are always billed the cheaper total. Hosting is separate: your company holds the hosting account and pays the provider directly.
+Extra users cost the pack's per-user rate, and you are always billed the cheaper total. Hosting is separate: Google bills your company directly for the server, and JAKH runs it.
 [Pricing and calculator](/en/pricing/) · [DEMO request](/en/demo/)`;
 const PRICE_AR = `تُسعَّر JAKH لكل مستخدم، و**جميع التطبيقات مشمولة** في كل باقة:
 - البداية، حتى ${starter.users} مستخدمين: ${SOFTWARE_PRICE_USD} دولاراً للمستخدم شهرياً
 - الفريق، حتى ${team.users} مستخدماً: ${team.price} دولار شهرياً (${team.rate} دولارات للمستخدم)
 - الشركة، حتى ${company.users} مستخدم: ${company.price} دولار شهرياً (${company.rate} دولارات للمستخدم)
 - المجموعة، حتى ${group.users} مستخدم: ${group.price.toLocaleString('en-US')} دولار شهرياً (${group.rate} دولارات للمستخدم)
-يُحتسب كل مستخدم إضافي بسعر المستخدم في الباقة، ونُصدر الفاتورة دائماً بالإجمالي الأقل. الاستضافة منفصلة: تملك شركتك حساب الاستضافة وتدفع للمزوّد مباشرة.
+يُحتسب كل مستخدم إضافي بسعر المستخدم في الباقة، ونُصدر الفاتورة دائماً بالإجمالي الأقل. الاستضافة منفصلة: تُصدر Google فاتورة الخادم لشركتك مباشرة، وتتولى JAKH تشغيله.
 [الأسعار والحاسبة](/en/pricing/) · [طلب عرض توضيحي](/en/demo/)`;
 
 /** Each topic: id, title [en, ar], questions: { id, q: [en, ar], a: [en, ar], k: search words (both languages) }. */
@@ -37,9 +37,9 @@ export const FAQ_TOPICS = Object.freeze([
 [استكشف التطبيقات](/en/platform/) · [الأسعار](/en/pricing/)`],
       k: 'apps modules included features tiers edition all what is included module تطبيقات وحدات مشمول ميزات كل' },
     { id: 'hosting', q: ['How is hosting charged?', 'كيف تُحسب الاستضافة؟'],
-      a: [`Your company holds the **hosting account** and pays the provider **directly**, separately from the JAKH subscription; we install JAKH on your server and set up the backups. The pricing page lists the reference server, storage, location and backup requirements. The current website and demo run in the United States.
+      a: [`Your company opens a **Google Cloud billing account** in its own name and Google bills you **directly**, separately from the JAKH subscription. JAKH creates the server on that billing account, installs JAKH, sets up the backups and runs it. Your data stays yours, and access to the server stays with JAKH. The pricing page lists the reference server, storage, location and backup requirements. The current website and demo run in the United States.
 [Hosting requirements](/en/pricing/#hosting) · [Implementation](/en/implementation/)`,
-      `تملك شركتك **حساب الاستضافة** وتدفع للمزوّد **مباشرة** بشكل منفصل عن اشتراك JAKH، ونثبّت JAKH على خادمك ونُعد النسخ الاحتياطية. تعرض صفحة الأسعار المتطلبات المرجعية للخادم والتخزين والموقع والنسخ الاحتياطية. يعمل الموقع والعرض التجريبي الحاليان في الولايات المتحدة.
+      `تفتح شركتك **حساب فوترة في Google Cloud** باسمها وتُصدر Google فاتورتها لك **مباشرة** بشكل منفصل عن اشتراك JAKH. تُنشئ JAKH الخادم على حساب الفوترة هذا، وتثبّت JAKH، وتُعد النسخ الاحتياطية، وتتولى تشغيله. بياناتك ملك لك، ويبقى الدخول إلى الخادم لدى JAKH. تعرض صفحة الأسعار المتطلبات المرجعية للخادم والتخزين والموقع والنسخ الاحتياطية. يعمل الموقع والعرض التجريبي الحاليان في الولايات المتحدة.
 [متطلبات الاستضافة](/en/pricing/#hosting) · [التنفيذ](/en/implementation/)`],
       k: 'hosting host cloud google server servers data location where hosted backup backups استضافة سحابة خادم خوادم جوجل نسخ احتياطي موقع البيانات' },
     { id: 'large', q: [`More than ${PACK_MAX_USERS} users?`, `أكثر من ${PACK_MAX_USERS} مستخدماً؟`],
