@@ -8,11 +8,37 @@ jakh.net is only read (survey, image export); nothing here changes it.
 Prepared 23 October 2026. Not run yet. Tools: `deploy/release/host.py` (the server),
 `deploy/release/tenant.py` (the system), `deploy/offsite/jakh_backup.py` (backups).
 
+## Hosting model (owner decision, 17 December 2026)
+
+Every customer server, customer zero included, follows the JAKH-run model (route A of
+the client onboarding guide). It replaces the October model in which the customer owned
+the Google Cloud project and granted JAKH admin access.
+
+- **The customer pays Google directly.** The customer opens a Google Cloud billing
+  account in its own company name and grants JAKH's operations account one role on it,
+  Billing Account User. That role only lets JAKH link a project to the account; it gives
+  no view of payment details or cost reports.
+- **JAKH owns and runs the project and server.** JAKH creates the customer's project in
+  the JAKH Enterprises Google Cloud organization and links it to the customer's billing
+  account. JAKH alone administers the project, server, disk, image and backup bucket.
+- **The customer gets no project role and no server login.** Billing roles do not reach
+  project resources (Google: billing accounts are not IAM parents of projects), so the
+  customer sees the project's charges in its own billing reports but cannot reach the
+  server, disk, image or bucket. The JAKH modules therefore never sit where the customer
+  can copy them.
+- **The customer owns its data.** It reaches the customer through the ERP itself
+  (exports and reports), any backup copy the agreement promises, and the full final
+  backup at exit, delivered to storage the customer owns (section 8 and "Rollback").
+- **Before the first real customer:** the JAKH Enterprises organization and a dedicated
+  operations account with two-step sign-in must exist; the 13 JAKH modules need the
+  proprietary licence the owner's lawyer is drafting; and the agreement must say what
+  the final export contains. None of this is done by the steps below.
+
 ## Decisions for customer zero (owner may change them)
 
 | Item | Proposal |
 |---|---|
-| Project | new project `jakh-customer-zero` on the owner's billing account (a real customer: their project and billing) |
+| Project | new project `jakh-customer-zero` in JAKH's organization, linked to a billing account that stands in for the customer's (a real customer: JAKH's project, their billing account) |
 | Region | `us-central1-a`, like jakh.net (a real customer: the region agreed with them) |
 | Server | 2 vCPU / 8 GB like jakh.net, Ubuntu 24.04 LTS, 50 GB balanced disk, Shielded VM |
 | Identity | a dedicated service account `jakh-vm` with only log/metric writing and the backup bucket roles |
@@ -61,12 +87,28 @@ matches it; `ship-export` writes `~/jakh-ship/maintenance-20261023-r6.json` (the
 release's image-level facts and exact image identities; no database, owner or company
 facts) and prints the image size.
 
-## 2. Owner, Cloud Shell: project, identity, bucket and server
+## 2. Customer's billing account, then the project, identity, bucket and server
+
+### 2a. The customer: billing account and one permission
+
+The customer follows JAKH's one-page guide "Open your Google Cloud billing account for
+JAKH ERP": it opens a billing account in its company name (account type Business), grants
+JAKH's operations account the **Billing Account User** role and nothing more, sets its
+own budget alert, and sends JAKH the billing account name and ID. JAKH never creates,
+holds or pays from the customer's billing account.
+
+For customer zero a billing account of the owner's stands in for the customer's. If
+JAKH's operations account is not already an administrator of it, grant it Billing
+Account User exactly as a customer would, so the rehearsal covers that step.
+
+### 2b. Owner, Cloud Shell, signed in as JAKH's operations account
 
 ```bash
 P=jakh-customer-zero; Z=us-central1-a; SA=jakh-vm@$P.iam.gserviceaccount.com; B=gs://jakh-zero-backups-$P
-gcloud projects create $P --name "JAKH customer zero"
-gcloud billing projects link $P --billing-account <billing account id>
+ORG=<JAKH Enterprises organization id>; BILLING=<customer billing account id>
+gcloud projects create $P --name "JAKH customer zero" --organization $ORG
+gcloud billing projects link $P --billing-account $BILLING
+gcloud billing projects describe $P
 gcloud services enable compute.googleapis.com monitoring.googleapis.com --project $P
 gcloud iam service-accounts create jakh-vm --project $P --display-name "JAKH ERP server"
 gcloud projects add-iam-policy-binding $P --member serviceAccount:$SA --role roles/logging.logWriter --condition None
@@ -80,13 +122,28 @@ gcloud compute instances create jakh-zero-vm --project $P --zone $Z --machine-ty
   --image-family ubuntu-2404-lts-amd64 --image-project ubuntu-os-cloud --boot-disk-size 50GB --boot-disk-type pd-balanced \
   --shielded-secure-boot --shielded-vtpm --shielded-integrity-monitoring \
   --service-account $SA --scopes cloud-platform
+gcloud projects get-iam-policy $P --format "table(bindings.role,bindings.members)"
 ```
+
+`billing projects describe` must show `billingEnabled: True` and the customer's billing
+account. Linking needs Billing Account User on that account plus Project Owner (or
+Project Billing Manager) on the project, which the operations account has as the
+project's creator. The last command is the access check: only JAKH accounts and
+JAKH's service accounts may appear; no customer account is ever added to the project.
+
+Until the JAKH Enterprises organization exists, customer zero may be created without
+`--organization` under the operations account; a real customer's project is not.
 
 The bucket matches jakh.net's (other region than the server, uniform access, public
 access prevented, 35-day lifecycle, create and view but no delete for the server). Use
 the machine type jakh.net runs if it differs (`gcloud compute instances describe`).
-No firewall rule for web traffic is added: the tunnel connects outwards. Set a budget
-alert on the project (Billing → Budgets & alerts).
+No firewall rule for web traffic is added: the tunnel connects outwards.
+
+Costs: the customer sees this project's charges in its own billing reports and sets the
+budget alert on its billing account (Billing Account User cannot create budgets). JAKH
+sees the project's own costs as its owner. A project-scoped budget on JAKH's side needs
+the Project Billing Costs Manager role; try it during customer zero and record whether
+it works.
 
 ## 3. Owner, on the new server: Docker and the tunnel
 
@@ -185,12 +242,19 @@ every 5 minutes, response must contain `jakh-login-shell`; alert by email to the
 - [ ] Retire, last: `tenant.py --tenant zero retire-export` (zero.jakh.net is refused,
       the ERP stops, the final backup is in `gs://jakh-zero-backups-jakh-customer-zero/zero/daily/`
       and restored as a test); `retire-undo` and check sign-in works again;
-      `retire-export` again, download the final backup as the customer would
-      (`gcloud storage cp -r <folder> .`), then `retire-remove --confirm zero`. Remove the
-      Cloudflare hostname; the agent removes `deploy/tenants/zero.json`.
+      `retire-export` again, then hand the final backup over as for a real customer: the
+      customer has no access to JAKH's bucket, so copy it (`gcloud storage cp -r <folder>
+      <destination>`) to a bucket or drive the customer owns and has given JAKH write access
+      to, and have the customer confirm it opens. Then `retire-remove --confirm zero`, remove
+      the Cloudflare hostname, unlink the project from the billing account
+      (`gcloud billing projects unlink jakh-customer-zero`) and delete the project (the
+      owner's decision); the agent removes `deploy/tenants/zero.json`.
 
 ## Rollback
 
 Nothing here touches jakh.net (only `survey` and `ship-export`, which read). The whole
 customer-zero server can be removed by deleting its project once its results are
-recorded; that deletion is the owner's decision.
+recorded; that deletion is the owner's decision. For a real customer the project is
+JAKH's: JAKH unlinks and deletes it only after the customer has confirmed in writing
+that it received its final backup, and the customer's billing account stays the
+customer's.

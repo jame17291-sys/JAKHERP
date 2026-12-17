@@ -16,7 +16,8 @@ controls; include their agreed service terms and evidence in customer onboarding
 
 - [ ] Written proposal: users, apps (all included at US$10 per user per month),
       implementation scope and timeline (about three months, subject to scope),
-      support, and that Google Cloud hosting is paid directly to Google.
+      support, and that Google Cloud hosting is paid directly to Google from the
+      customer's own billing account while JAKH runs the server.
 - [ ] OPS enquiry converted to a deal; quotation issued and accepted, with the
       customer's acceptance evidence retained. Record the won subscription
       against that accepted quotation.
@@ -29,7 +30,9 @@ controls; include their agreed service terms and evidence in customer onboarding
       references and missing conditions remain in automatic system history.
       Editing status or completing implementation cannot bypass this action.
 - [ ] Terms and a data-processing agreement covering hosting location, access
-      (JAKH support user), backups and retention, breach notice and exit/export.
+      (JAKH support user; the customer has no server login), backups and retention,
+      breach notice, exit/export (including what the final export contains), and
+      licence terms for the JAKH software (use only, no copying).
 - [ ] Hosting region agreed with the customer and checked against what Google Cloud
       offers and any residency rule they must follow.
 - [ ] Country-specific needs named and either scoped with a partner or excluded in
@@ -44,8 +47,12 @@ Never clone the populated demo as a new customer. Review launcher/image facts
 against the accepted release before using the host/tenant commands below;
 historical release-bound launcher receipts do not identify the latest candidate.
 
-- [ ] Google Cloud project created on the customer's billing account; JAKH granted
-      the agreed roles; budget alert set.
+- [ ] Customer opened its Google Cloud billing account in its company name, granted
+      JAKH's operations account Billing Account User only, set its own budget alert
+      and sent the billing account name and ID (client billing guide).
+- [ ] JAKH created the project in the JAKH Enterprises organization and linked it to
+      that billing account (`deploy/CUSTOMER-SERVER-RUNBOOK.md` step 2); the project's
+      access list holds only JAKH accounts and service accounts.
 - [ ] VM from the reviewed template (Ubuntu 24.04, Docker, the `jakh-pdf` AppArmor
       profile, reserved address) in the agreed region and zone.
 - [ ] The current JAKH release image and its launcher facts shipped to the VM and
@@ -55,9 +62,9 @@ historical release-bound launcher receipts do not identify the latest candidate.
 - [ ] Customer record `deploy/tenants/<customer>.json` reviewed and committed.
 - [ ] `tenant.py --tenant <customer>`: `plan`, `create`, `init`, `facts`, `serve`,
       `route` all passed (receipts kept on the VM).
-- [ ] Backups: `jakh_backup.py --tenant <customer> install` to a bucket in the
-      customer's project (lifecycle and access as agreed), first backup and a restore
-      test passed.
+- [ ] Backups: `jakh_backup.py --tenant <customer> install` to the bucket in the
+      customer's JAKH-run project (lifecycle and access as agreed), first backup and a
+      restore test passed.
 - [ ] Uptime check and alert for `https://<customer>.jakh.net/web/login`.
 - [ ] Outgoing mail (Brevo, sender domain agreed) tested with one password-reset email.
 
@@ -91,12 +98,15 @@ historical release-bound launcher receipts do not identify the latest candidate.
   `release-plan`, `release-rehearse` (copies only), then `release-cutover` in a window
   agreed with the customer. `release-rollback` only before their users write to the new
   release (later writes would be lost).
-- Monthly: restore test result, uptime, costs reviewed with the customer.
+- Monthly: restore test result, uptime, costs reviewed with the customer (they see
+  the charges in their billing reports; JAKH sees the project's costs as its owner).
 - Exit, after the customer's written notice: CSV/Excel of key records exported with
   them while the system still runs; then `tenant.py --tenant <customer> retire-export`
   (the address is refused, the ERP stops, a final backup of database and files goes
-  to their bucket and is restored as a test). Hand them that backup within the bucket's
-  35-day lifecycle (it is deleted after that). Only after their written confirmation
-  of receipt: `retire-remove --confirm <customer>` (removes everything on the server,
-  keeps the receipts), the Cloudflare hostname and the record; deleting their Google
-  Cloud project is their decision. `retire-undo` reverses `retire-export` before that.
+  to the project's bucket and is restored as a test). The customer has no access to
+  that bucket, so copy the backup to a bucket or drive the customer owns within the
+  bucket's 35-day lifecycle (it is deleted after that). Only after their written
+  confirmation of receipt: `retire-remove --confirm <customer>` (removes everything on
+  the server, keeps the receipts), the Cloudflare hostname and the record, then unlink
+  the project from their billing account and delete it (the project is JAKH's; their
+  billing account stays theirs). `retire-undo` reverses `retire-export` before that.

@@ -7,14 +7,19 @@ the live database, and delegated the decisions below ("best practices").
 ## Decisions
 
 1. **One deployment per customer.** Each paying customer gets their own Google
-   Cloud project (their billing account, JAKH granted admin access) and one VM in
-   the region agreed with them, running the same hardened stack as jakh.net:
-   PostgreSQL, the ERP with workers, the sandboxed PDF service, the gateway behind
-   Cloudflare, off-VM backups to a bucket in their project with a monthly restore
+   Cloud project and one VM in the region agreed with them. *Amended 17 December
+   2026 (owner decision):* the project is JAKH's, created in the JAKH Enterprises
+   organization and linked to a billing account the customer opens and pays Google
+   from; the customer grants JAKH only Billing Account User on it and gets no
+   project role or server login, and owns its data (see "Hosting model" in
+   `deploy/CUSTOMER-SERVER-RUNBOOK.md`). The October text said the project was the
+   customer's with JAKH granted admin access. The VM runs the same hardened stack
+   as jakh.net: PostgreSQL, the ERP with workers, the sandboxed PDF service, the gateway behind
+   Cloudflare, off-VM backups to a bucket in that project with a monthly restore
    test, and an uptime check. This matches the website ("Google Cloud hosting is
    sized per project and paid directly to Google"; location, backups and residency
    "agreed for each customer deployment"), isolates data and outages, and makes the
-   hosting cost the customer's own. Trade-off: releases repeat per VM (automate
+   hosting cost the customer's own while the code stays on servers only JAKH can reach. Trade-off: releases repeat per VM (automate
    later).
 2. **Address:** `<customer>.jakh.net` by default; a customer's own domain later.
 3. **Support access:** each customer system has its own owner (invited by email)
