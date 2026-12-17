@@ -1,5 +1,5 @@
-// Website R23 (owner, 15 December 2026): "Company name JAKH enterprises"; hosting is the customer's, with reference
-// requirements; titles target what buyers search ("JAKH" is a made-up word nobody searches); demos are 45 minutes.
+// Website R23 (owner, 15 December 2026): "Company name JAKH enterprises"; reference hosting requirements;
+// since 17 December 2026 the customer pays Google and JAKH runs the server (owner: "amend to this recommendation"); titles target what buyers search ("JAKH" is a made-up word nobody searches); demos are 45 minutes.
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -22,21 +22,24 @@ test('every page names JAKH Enterprises as the organisation and in the footer, w
   }
 });
 
-test('pricing lists the customer-managed hosting requirements in both languages', async () => {
+test('pricing lists the hosting requirements and the JAKH-run server model in both languages', async () => {
   for (const locale of ['en', 'ar']) {
     const html = await read(ROUTES.find(route => route.locale === locale && route.kind === 'pricing'));
     const section = html.match(/<section class="container hosting-explanation" id="hosting">[\s\S]*?<\/section>/)[0];
     assert.equal(section.match(/<dt>/g).length, 8);
     for (const word of locale === 'en' ? ['Server', 'Storage', 'Speed', 'Location', 'Backups', 'Cost'] : ['الخادم', 'التخزين', 'السرعة', 'الموقع', 'النسخ الاحتياطية', 'التكلفة'])
       assert.ok(section.includes(`<dt>${word}</dt>`), word);
-    assert.match(section, locale === 'en' ? /owns the server and its data/ : /وتملك الخادم وبياناته/);
+    assert.match(section, locale === 'en' ? /You pay Google\. JAKH runs your server\./ : /تدفع لـ Google، وتشغّل JAKH خادمك\./);
+    assert.match(section, locale === 'en' ? /Access to the server itself stays with JAKH/ : /يبقى الدخول إلى الخادم نفسه لدى JAKH/);
+    assert.match(section, locale === 'en' ? /Your data stays yours/ : /بياناتك ملك لك/);
   }
 });
 
-test('no page says Google Cloud hosting is paid to Google, except the privacy note on where this website runs', async () => {
+test('no page says the customer holds the server or that JAKH installs on the customer\'s own server', async () => {
   for (const route of ROUTES) {
     const html = await read(route);
-    assert.doesNotMatch(html, /paid directly to Google|paid to Google|تُدفع مباشرة إلى Google|مباشرة إلى Google/, route.path);
+    assert.doesNotMatch(html, /owns the server|holds the (?:hosting|server) account|in your own account|install JAKH on your server|Your server, your bill|another provider is reviewed/, route.path);
+    assert.doesNotMatch(html, /وتملك الخادم|تملك شركتك حساب (?:الاستضافة|الخادم)|الاستضافة في حساب شركتك|نثبّت JAKH على خادمك|خادمك وفاتورتك|أي مزوّد آخر/, route.path);
     if (route.kind !== 'privacy') assert.doesNotMatch(html, /Google Cloud hosting|استضافة Google Cloud/, route.path);
   }
 });

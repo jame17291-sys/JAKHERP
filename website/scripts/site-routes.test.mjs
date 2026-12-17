@@ -59,7 +59,7 @@ test('pricing and about have genuine paired routes, aliases and route-specific m
       assert.equal(page.id, route.id);
       if (key === 'pricing') {
         assert.match(route.title, /12/);
-        assert.match(route.description, locale === 'en' ? /Hosting is separate, in your own account/ : /الاستضافة منفصلة وفي حساب شركتك/);
+        assert.match(route.description, locale === 'en' ? /Hosting is separate, billed to your company by Google/ : /الاستضافة منفصلة وتُصدر Google فاتورتها لشركتك مباشرة/);
         assert.match(route.description, locale === 'en' ? /Every app is included/ : /جميع التطبيقات مشمولة/);
       } else {
         assert.match(route.title, /JAKH/);
@@ -135,7 +135,7 @@ test('pricing schema describes only the confirmed software unit price and separa
     assert.equal(software.offers.offerCount, USER_PACKS.length);
     assert.equal(software.offers.priceCurrency, 'USD');
     assert.match(software.offers.name, route.locale === 'en' ? /all apps included/ : /جميع التطبيقات مشمولة/);
-    assert.match(software.offers.description, route.locale === 'en' ? /holds the server account and pays the provider directly/ : /تملك شركتك حساب الخادم/);
+    assert.match(software.offers.description, route.locale === 'en' ? /Google bills your company directly for the server, and JAKH runs it/ : /تُصدر Google فاتورة الخادم لشركتك مباشرة، وتتولى JAKH تشغيله/);
     assert.match(software.offers.description, route.locale === 'en' ? /Hosting is separate/ : /منفصلة/);
     for (const field of ['billingDuration', 'billingIncrement', 'eligibleQuantity', 'valueAddedTaxIncluded', 'priceValidUntil', 'availability']) {
       assert.ok(!JSON.stringify(software.offers).includes(`"${field}"`));

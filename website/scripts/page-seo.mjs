@@ -58,8 +58,8 @@ export function structuredData(route) {
         ? `من ${SOFTWARE_PRICE_USD} إلى ${LOWEST_PACK_RATE_USD} دولارات أمريكية لكل مستخدم شهريًا بحسب الباقة، وجميع التطبيقات مشمولة`
         : `$${SOFTWARE_PRICE_USD} down to $${LOWEST_PACK_RATE_USD} USD ${SOFTWARE_PRICE_UNIT} by user pack, all apps included`,
       description: route.locale === 'ar'
-        ? 'تشمل كل باقة جميع التطبيقات ويختلف السعر بعدد المستخدمين فقط. الاستضافة منفصلة: تملك شركتك حساب الخادم وتدفع لمزوّد الاستضافة مباشرة.'
-        : 'Every user pack includes all apps; only the number of users changes the price. Hosting is separate: your company holds the server account and pays the provider directly.',
+        ? 'تشمل كل باقة جميع التطبيقات ويختلف السعر بعدد المستخدمين فقط. الاستضافة منفصلة: تُصدر Google فاتورة الخادم لشركتك مباشرة، وتتولى JAKH تشغيله.'
+        : 'Every user pack includes all apps; only the number of users changes the price. Hosting is separate: Google bills your company directly for the server, and JAKH runs it.',
     };
   }
   if (route.kind === 'article') {
