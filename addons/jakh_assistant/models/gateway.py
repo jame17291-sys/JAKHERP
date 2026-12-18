@@ -63,9 +63,12 @@ class AssistantGateway(models.AbstractModel):
         return sorted(disabled | (set(tools_lib.registry()) - IMPLEMENTED))
 
     @api.model
-    def _run(self, surface, tool, tool_input, tool_use_id, conversation=None, job=None, usage=None):
+    def _run(self, surface, tool, tool_input, tool_use_id, conversation=None, job=None, usage=None, meta=None):
         """Run one tool call for the session's user and return its tool_result block. Private: Ask,
-        jobs and watches call it in-process; it is not reachable over RPC."""
+        jobs and watches call it in-process; it is not reachable over RPC. When ``meta`` (a dict) is
+        passed it receives what the caller needs besides the result: ``refs``, ``rows``, ``error``,
+        ``check_texts`` for the number check, ``links`` (text, url) for number links, ``documents``
+        for page citations and ``url`` for "How I worked this out". None of it goes to the model."""
         if self.env.su:
             raise AccessError(self.env._('The assistant never runs tools as superuser.'))
         user, company = self.env.user, self.env.company
@@ -87,8 +90,33 @@ class AssistantGateway(models.AbstractModel):
             _logger.exception('Assistant tool %s failed', tool)
             error = self.env._('The tool failed. Try again, or ask a narrower question.')
             result = results_lib.error(tool_use_id, error)
+        private = {key: result.pop(key) for key in [key for key in result if key.startswith('_jakh')]}
         self._audit(surface, tool, tool_input, rows, record_refs, error, conversation, job, usage)
+        if meta is not None:
+            meta.update(self._meta(result, private, record_refs, rows, error))
         return result
+
+    @api.model
+    def _meta(self, result, private, record_refs, rows, error):
+        texts, links, sources = [], [], []
+        for block in result.get('content') or []:
+            if block.get('type') == 'search_result':
+                url = block.get('source') or ''
+                sources.append({'title': block.get('title') or '', 'url': url})
+                for part in block.get('content') or []:
+                    for line in (part.get('text') or '').splitlines():
+                        texts.append(line)
+                        links.append((line, url))
+            elif block.get('type') == 'text':
+                texts.append(block.get('text') or '')
+        document = private.get('_jakh_document')
+        for page, text in private.get('_jakh_pages') or []:
+            texts.append(text)
+            if document:
+                links.append((text, '%s#page=%d' % (document['url'], page)))
+        return {'refs': record_refs, 'rows': rows, 'error': error, 'check_texts': texts, 'links': links,
+                'documents': [document] if document else [], 'sources': sources[:5],
+                'url': (document or {}).get('url') or (sources[0]['url'] if len(sources) == 1 else '')}
 
     def _plain_access_reason(self, error):
         text = str(error.args[0]) if error.args else ''

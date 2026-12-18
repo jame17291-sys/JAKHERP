@@ -22,6 +22,8 @@ PROPOSAL_STATES = [('proposed', 'Proposed'), ('approved', 'Approved'), ('rejecte
 BRIEF_STATES = [('new', 'New'), ('seen', 'Seen'), ('acted', 'Acted on'), ('dismissed', 'Dismissed'),
                 ('not_useful', 'Not useful')]
 LANGUAGES = [('en', 'English'), ('ar', 'Arabic')]
+MESSAGE_STATES = [('running', 'Answering'), ('done', 'Done'), ('cut_off', 'Cut off'), ('refused', 'Declined'),
+                  ('failed', 'Failed')]
 ACTION_LABELS = [('read', 'Read records and documents'), ('draft', 'Draft records'), ('internal_note', 'Internal notes to colleagues'),
                  ('fix_data', 'Fix data'), ('send_outside', 'Send outside the company'),
                  ('post_approve_pay', 'Post, approve or pay')]
@@ -65,6 +67,11 @@ class AssistantMessage(models.Model):
     tokens_in = fields.Integer(readonly=True)
     tokens_out = fields.Integer(readonly=True)
     cost_usd = fields.Float(string='Cost (USD)', digits=(12, 6), readonly=True)
+    # Ask (JA-16, JA-91): an assistant message is written while the answer streams.
+    state = fields.Selection(MESSAGE_STATES, readonly=True, index=True)
+    partial_text = fields.Text(string='Answer so far', readonly=True)
+    activity = fields.Char(readonly=True, help='What the assistant is doing now, such as the tool it runs.')
+    user_id = fields.Many2one(related='conversation_id.user_id', store=True, index=True)
 
 
 class AssistantJob(models.Model):
