@@ -94,12 +94,21 @@ export function commonFieldNames(searchFieldNames = [], filterFieldNames = []) {
     return names;
 }
 
-/** Sort a model's fields: the common ones in their order, then the rest alphabetically by label. */
-export function sortFieldNames(fieldDefs, common = []) {
+/**
+ * Sort a model's fields: the common ones in their order, then the rest alphabetically by label in the person's
+ * language (Arabic letters in Arabic order, upper and lower case together, "Item 2" before "Item 10").
+ */
+export function sortFieldNames(fieldDefs, common = [], lang = "en") {
     const known = common.filter((name) => fieldDefs[name]);
+    let collator;
+    try {
+        collator = new Intl.Collator([String(lang || "en").replace("_", "-").split("@")[0], "en"], { sensitivity: "base", numeric: true });
+    } catch {
+        collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
+    }
     const rest = Object.keys(fieldDefs)
         .filter((name) => !known.includes(name))
-        .sort((a, b) => String(fieldDefs[a].string || a).localeCompare(String(fieldDefs[b].string || b)));
+        .sort((a, b) => collator.compare(String(fieldDefs[a].string || a), String(fieldDefs[b].string || b)) || a.localeCompare(b));
     return [...known, ...rest];
 }
 

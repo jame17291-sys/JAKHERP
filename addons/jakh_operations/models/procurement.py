@@ -340,7 +340,7 @@ class RequestCost(models.Model):
 
 class PurchaseOrder(models.Model):
     _inherit = 'purchase.order'
-    jakh_request_id = fields.Many2one('jakh.purchase.request', readonly=True, copy=False, check_company=True)
+    jakh_request_id = fields.Many2one('jakh.purchase.request', string='Project requisition', readonly=True, copy=False, check_company=True)
     _one_request = models.Constraint('UNIQUE(jakh_request_id)', 'A requisition can create only one PO.')
 
     @api.model_create_multi
@@ -381,7 +381,7 @@ class PurchaseOrder(models.Model):
 
 class PurchaseOrderLine(models.Model):
     _inherit = 'purchase.order.line'
-    jakh_request_line_id = fields.Many2one('jakh.purchase.request.line', readonly=True, copy=False, check_company=True)
+    jakh_request_line_id = fields.Many2one('jakh.purchase.request.line', string='Requisition line', readonly=True, copy=False, check_company=True)
 
     @api.model_create_multi
     def create(self, values):

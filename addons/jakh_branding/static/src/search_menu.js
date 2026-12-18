@@ -492,14 +492,17 @@ patch(SearchBarMenu.prototype, {
 
     get jakhOtherFields() {
         const offered = new Set(this.groupByItems.map((item) => item.fieldName));
-        const ranked = rankGroupableFields(this.fields, offered);
+        const options = { offeredLabels: this.groupByItems.map((item) => String(item.description || "")), lang: user.lang };
+        const all = rankGroupableFields(this.fields, offered, options);
         if (this.jakh.query) {
-            return { fields: ranked.filter((field) => matchesQuery(field.string, this.jakh.query)), more: 0 };
+            return { fields: all.filter((field) => matchesQuery(field.string, this.jakh.query)), more: 0 };
         }
-        if (this.jakh.allFields) {
-            return { fields: ranked, more: 0 };
+        if (this.jakh.allFields || all.length <= OTHER_FIELDS_SHOWN + 2) {
+            return { fields: all, more: 0 };
         }
-        return { fields: ranked.slice(0, OTHER_FIELDS_SHOWN), more: Math.max(0, ranked.length - OTHER_FIELDS_SHOWN) };
+        // Closed: the most useful few, A to Z; "Show all fields" then lists every one A to Z.
+        const short = rankGroupableFields(this.fields, offered, { ...options, limit: OTHER_FIELDS_SHOWN });
+        return { fields: short, more: all.length - short.length };
     },
 
     jakhMoreFieldsLabel(count) {

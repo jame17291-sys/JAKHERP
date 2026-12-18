@@ -414,7 +414,7 @@ class MeasurementLine(models.Model):
 
 class AccountMove(models.Model):
     _inherit = 'account.move'
-    jakh_certificate_id = fields.Many2one('jakh.payment.certificate', readonly=True, copy=False, check_company=True)
+    jakh_certificate_id = fields.Many2one('jakh.payment.certificate', string='Payment certificate', readonly=True, copy=False, check_company=True)
     _one_certificate = models.Constraint('UNIQUE(jakh_certificate_id)', 'A certificate can have only one native invoice.')
 
     @api.model_create_multi

@@ -215,7 +215,7 @@ class Project(models.Model):
 
     jakh_country = fields.Selection([('sa', 'Saudi Arabia'), ('ae', 'United Arab Emirates')], string='Operating jurisdiction')
     jakh_wbs_ids = fields.One2many('jakh.wbs', 'project_id', string='WBS / Cost Control')
-    jakh_source_ref = fields.Char(copy=False, index=True)
+    jakh_source_ref = fields.Char(string='Source reference', copy=False, index=True)
 
     @api.model
     def _get_view(self, view_id=None, view_type='form', **options):

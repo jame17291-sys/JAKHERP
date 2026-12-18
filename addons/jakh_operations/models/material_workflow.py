@@ -288,8 +288,8 @@ class MaterialRequest(models.Model):
 
 class Picking(models.Model):
     _inherit = 'stock.picking'
-    jakh_material_request_id = fields.Many2one('jakh.material.request', readonly=True, copy=True, check_company=True)
-    jakh_material_return_id = fields.Many2one('jakh.material.return', readonly=True, copy=True, check_company=True)
+    jakh_material_request_id = fields.Many2one('jakh.material.request', string='Material request', readonly=True, copy=True, check_company=True)
+    jakh_material_return_id = fields.Many2one('jakh.material.return', string='Material return', readonly=True, copy=True, check_company=True)
 
     @api.model_create_multi
     def create(self, values_list):
@@ -323,8 +323,8 @@ class Picking(models.Model):
 
 class StockMove(models.Model):
     _inherit = 'stock.move'
-    jakh_material_request_id = fields.Many2one('jakh.material.request', readonly=True, copy=True, check_company=True)
-    jakh_material_return_id = fields.Many2one('jakh.material.return', readonly=True, copy=True, check_company=True)
+    jakh_material_request_id = fields.Many2one('jakh.material.request', string='Material request', readonly=True, copy=True, check_company=True)
+    jakh_material_return_id = fields.Many2one('jakh.material.return', string='Material return', readonly=True, copy=True, check_company=True)
 
     @api.model_create_multi
     def create(self, values_list):

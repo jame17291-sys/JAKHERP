@@ -1024,7 +1024,7 @@ class JakhEstimateVersion(models.Model):
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
 
-    jakh_estimate_id = fields.Many2one('jakh.estimate', readonly=True, copy=False, check_company=True, ondelete='restrict', index=True)
+    jakh_estimate_id = fields.Many2one('jakh.estimate', string='Estimate', readonly=True, copy=False, check_company=True, ondelete='restrict', index=True)
     _unique_jakh_estimate = models.Constraint('UNIQUE(jakh_estimate_id)', 'An approved estimate can create only one handover quotation.')
 
     @api.model
@@ -1066,7 +1066,7 @@ class SaleOrder(models.Model):
 class SaleOrderLine(models.Model):
     _inherit = 'sale.order.line'
 
-    jakh_estimate_line_id = fields.Many2one('jakh.estimate.line', readonly=True, copy=False, ondelete='restrict', check_company=True)
+    jakh_estimate_line_id = fields.Many2one('jakh.estimate.line', string='Estimate line', readonly=True, copy=False, ondelete='restrict', check_company=True)
     _unique_jakh_source = models.Constraint('UNIQUE(order_id, jakh_estimate_line_id)', 'A handover quotation can reference each source BOQ line only once.')
 
     @api.constrains('jakh_estimate_line_id', 'order_id')
@@ -1083,7 +1083,7 @@ class SaleOrderLine(models.Model):
 class ProjectProject(models.Model):
     _inherit = 'project.project'
 
-    jakh_estimate_id = fields.Many2one('jakh.estimate', readonly=True, copy=False, check_company=True, ondelete='restrict', index=True)
+    jakh_estimate_id = fields.Many2one('jakh.estimate', string='Estimate', readonly=True, copy=False, check_company=True, ondelete='restrict', index=True)
     _unique_jakh_estimate = models.Constraint('UNIQUE(jakh_estimate_id)', 'An approved estimate can create only one handover project.')
 
     @api.model
@@ -1111,8 +1111,8 @@ class ProjectProject(models.Model):
 class JakhWbs(models.Model):
     _inherit = 'jakh.wbs'
 
-    jakh_estimate_line_id = fields.Many2one('jakh.estimate.line', readonly=True, copy=False, check_company=True, ondelete='restrict')
-    jakh_sale_line_id = fields.Many2one('sale.order.line', readonly=True, copy=False, check_company=True, ondelete='restrict')
+    jakh_estimate_line_id = fields.Many2one('jakh.estimate.line', string='Estimate line', readonly=True, copy=False, check_company=True, ondelete='restrict')
+    jakh_sale_line_id = fields.Many2one('sale.order.line', string='Sales order line', readonly=True, copy=False, check_company=True, ondelete='restrict')
 
     @api.constrains('project_id', 'jakh_estimate_line_id', 'jakh_sale_line_id')
     def _check_jakh_source(self):

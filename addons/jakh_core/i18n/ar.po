@@ -585,11 +585,6 @@ msgid "JAKH · Contracting & Construction"
 msgstr "JAKH · المقاولات والإنشاءات"
 
 #. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_source_ref
-msgid "Jakh Source Ref"
-msgstr "مرجع المصدر في JAKH"
-
-#. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_cost_code__resource_type__labour
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__labour
 msgid "Labour"
@@ -1589,6 +1584,7 @@ msgstr "الشركة الافتراضية"
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_setup_form
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_project_scope
 msgid "Project access"
 msgstr "الوصول إلى المشاريع"
 
@@ -1606,7 +1602,7 @@ msgid ""
 "records. The review shows inherited rights; a designation does not replace "
 "workflow approvals."
 msgstr ""
-"يقيّد نطاق المشاريع المسندة الوصول إلى المشاريع وسجلات جاخ المرتبطة بها. قد "
+"يقيّد نطاق المشاريع المسندة الوصول إلى المشاريع وسجلات JAKH المرتبطة بها. قد "
 "تتيح صلاحيات المحاسبة والمشتريات والمخزون في النظام الاطلاع على سجلات الشركة"
 " بأكملها. تعرض المراجعة الصلاحيات الموروثة؛ ولا يحل المسمى الوظيفي محل "
 "اعتمادات سير العمل."
@@ -1704,12 +1700,12 @@ msgstr "إدارة الصلاحيات"
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
 msgid "Manage JAKH Access"
-msgstr "إدارة صلاحيات جاخ"
+msgstr "إدارة صلاحيات JAKH"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
 msgid "JAKH Access"
-msgstr "صلاحيات جاخ"
+msgstr "صلاحيات JAKH"
 
 #. module: jakh_core
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_users_form_jakh_access
@@ -1717,7 +1713,7 @@ msgid ""
 "Review and apply changes through Manage JAKH Access. Existing permissions "
 "are not changed by choosing or editing a designation alone."
 msgstr ""
-"راجع التغييرات وطبّقها من خلال إدارة صلاحيات جاخ. لا يؤدي اختيار المسمى "
+"راجع التغييرات وطبّقها من خلال إدارة صلاحيات JAKH. لا يؤدي اختيار المسمى "
 "الوظيفي أو تعديله وحده إلى تغيير الصلاحيات الحالية."
 
 #. module: jakh_core
@@ -1964,7 +1960,7 @@ msgid ""
 "JAKH finance approvals; this is not a draft-only role."
 msgstr ""
 "يعمل على مالية الشركة والعقود والمستخلصات والتقارير المالية. يشمل ترحيل "
-"الفواتير وتسوية المدفوعات في النظام واعتمادات جاخ المالية الحالية؛ وهذا "
+"الفواتير وتسوية المدفوعات في النظام واعتمادات JAKH المالية الحالية؛ وهذا "
 "الدور لا يقتصر على المسودات."
 
 #. module: jakh_core
@@ -2025,7 +2021,7 @@ msgid ""
 "management, posting and reconciliation, and sets the company lock dates. "
 "Does not grant Platform Owner, Settings or procurement-manager rights."
 msgstr ""
-"يشرف على مالية الشركة واعتمادات جاخ المالية، مع إدارة المحاسبة والترحيل "
+"يشرف على مالية الشركة واعتمادات JAKH المالية، مع إدارة المحاسبة والترحيل "
 "والتسوية في النظام وتحديد تواريخ إقفال الشركة. لا يمنح صلاحيات مسؤول النظام "
 "أو الإعدادات أو مدير المشتريات."
 
@@ -2041,7 +2037,7 @@ msgid ""
 " finance approvals and native posting and reconciliation. Native accounting "
 "records may remain company-wide; this is not a draft-only role."
 msgstr ""
-"يعمل على السجلات المالية والتجارية للمشاريع المسندة، مع اعتمادات جاخ المالية"
+"يعمل على السجلات المالية والتجارية للمشاريع المسندة، مع اعتمادات JAKH المالية"
 " الحالية والترحيل والتسوية في النظام. قد تظل السجلات المحاسبية في النظام على"
 " مستوى الشركة بأكملها؛ وهذا الدور لا يقتصر على المسودات."
 
@@ -2196,7 +2192,7 @@ msgid ""
 msgstr ""
 "يُعد كميات طلبات الشراء والقياسات والمستندات الفنية. يمكنه مراجعة المرحلة "
 "الفنية للمستخلص عندما يتطلب مسار العقد ذلك؛ ولا يمنح اعتماداً مالياً. تُحجب "
-"حقول تكاليف الإنشاء في جاخ؛ ويخضع ظهور البيانات في تطبيقات النظام لقواعدها "
+"حقول تكاليف الإنشاء في JAKH؛ ويخضع ظهور البيانات في تطبيقات النظام لقواعدها "
 "الخاصة."
 
 #. module: jakh_core
@@ -2214,7 +2210,7 @@ msgid ""
 msgstr ""
 "يسجّل كميات الموقع والمستندات الداعمة والقياسات. تظل اعتمادات المشروع "
 "والأعمال التجارية والمالية من صلاحيات المراجعين المحددين. تُحجب حقول تكاليف "
-"الإنشاء في جاخ؛ ويخضع ظهور البيانات في تطبيقات النظام لقواعدها الخاصة."
+"الإنشاء في JAKH؛ ويخضع ظهور البيانات في تطبيقات النظام لقواعدها الخاصة."
 
 #. module: jakh_core
 #: model:jakh.access.preset,description:jakh_core.access_preset_storekeeper
@@ -2226,7 +2222,7 @@ msgid ""
 msgstr ""
 "يتعامل مع استلامات المخزون وتحويلاته في النظام ويُعد صرف مواد المشاريع "
 "ومرتجعاتها بعد اعتمادها. لا يمنح صلاحيات المشتريات أو اعتماد طلبات الاحتياج."
-" تُحجب حقول تكاليف الإنشاء في جاخ؛ ويخضع ظهور بيانات المخزون والمنتجات في "
+" تُحجب حقول تكاليف الإنشاء في JAKH؛ ويخضع ظهور بيانات المخزون والمنتجات في "
 "النظام لقواعده الخاصة."
 
 #. module: jakh_core
@@ -2239,7 +2235,7 @@ msgid ""
 msgstr ""
 "يُعد ويراجع التفتيشات وحالات عدم المطابقة والحوادث والتصاريح والإجراءات "
 "التصحيحية والمستندات الخاضعة للرقابة. تظل متطلبات الأدلة والمراجعة المستقلة "
-"سارية. تُحجب حقول تكاليف الإنشاء في جاخ؛ ويخضع ظهور البيانات في تطبيقات "
+"سارية. تُحجب حقول تكاليف الإنشاء في JAKH؛ ويخضع ظهور البيانات في تطبيقات "
 "النظام لقواعدها الخاصة."
 
 #. module: jakh_core
@@ -2738,29 +2734,14 @@ msgid "A job title does not grant access. Apply an access preset separately."
 msgstr "لا يمنح المسمى الوظيفي صلاحيات وصول. طبّق قالب الصلاحيات بشكل منفصل."
 
 #. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_access_managed
-msgid "Jakh Access Managed"
-msgstr "صلاحيات جاخ مُدارة"
-
-#. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_access_preset_id
 msgid "Applied access preset"
 msgstr "قالب الصلاحيات المطبّق"
 
 #. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_project_scope
-msgid "Jakh Project Scope"
-msgstr "نطاق مشاريع جاخ"
-
-#. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_allowed_project_ids
 msgid "Allowed projects"
 msgstr "المشاريع المسموح بها"
-
-#. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_finance_scope
-msgid "Jakh Finance Scope"
-msgstr "النطاق المالي في جاخ"
 
 #. module: jakh_core
 #: model:ir.model,name:jakh_core.model_jakh_access_setup
@@ -3173,11 +3154,6 @@ msgstr ""
 "القوائم التي يراها أصحاب هذا المسمى الوظيفي. إخفاء القائمة لا يلغي الصلاحية "
 "أبدًا؛ إذ تبقى الصلاحيات هي التي تحدد ما يمكنهم فتحه. يرى مديرو النظام كل "
 "القوائم دائمًا."
-
-#. module: jakh_core
-#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_preset_group_ids
-msgid "Jakh Preset Group"
-msgstr "مجموعات المسمى الوظيفي المطبقة"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_setup__project_scope
@@ -8501,3 +8477,23 @@ msgstr "افتح السجل للقيام بذلك؛ فله خطواته الخا
 #: code:addons/jakh_core/models/approvals.py:0
 msgid "Rejected by %(user)s: %(reason)s"
 msgstr "رفضه %(user)s: %(reason)s"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_access_managed
+msgid "Access set by a preset"
+msgstr "الصلاحيات مضبوطة بقالب"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_preset_group_ids
+msgid "Preset access groups"
+msgstr "مجموعات صلاحيات القالب"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_res_users__jakh_finance_scope
+msgid "Finance access"
+msgstr "الوصول إلى المالية"
+
+#. module: jakh_core
+#: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_source_ref
+msgid "Source reference"
+msgstr "مرجع المصدر"

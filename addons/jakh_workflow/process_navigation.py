@@ -8,7 +8,7 @@ from odoo.addons.jakh_operations.models.procurement import FINANCIAL, form_actio
 class EstimateProcessNavigation(models.Model):
     _inherit = 'jakh.estimate'
 
-    jakh_process_intake_count = fields.Integer(compute='_compute_jakh_process_intakes', groups=FINANCIAL)
+    jakh_process_intake_count = fields.Integer(string='BOQ intakes', compute='_compute_jakh_process_intakes', groups=FINANCIAL)
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_jakh_process_intakes(self):

@@ -33,6 +33,12 @@ assert.equal(iconForMenu(purchasing), 'shopping_cart');
 assert.equal(iconForMenu(work), 'home');
 assert.equal(iconForMenu(ordersGroup), 'folder');
 assert.equal(iconForMenu(orders), 'description');
+// Native menus of one module no longer all share its icon: configuration, reports, vendors and products differ.
+assert.equal(iconForMenu({ xmlid: 'purchase.menu_purchase_config', childrenTree: [{}] }), 'settings');
+assert.equal(iconForMenu({ xmlid: 'purchase.purchase_report_main', childrenTree: [{}] }), 'bar_chart');
+assert.equal(iconForMenu({ xmlid: 'purchase.menu_procurement_management_supplier_name' }), 'group');
+assert.equal(iconForMenu({ xmlid: 'purchase.menu_purchase_products', childrenTree: [{}] }), 'widgets');
+assert.equal(iconForMenu({ xmlid: 'purchase.menu_purchase_form_action' }), 'shopping_cart', 'orders keep the module icon');
 // Menu search (Ctrl+K, "/") app rows get the home screen icons instead of one placeholder image.
 const placeholder = { webIconData: '/web/static/img/default_icon_app.png' };
 const commands = [

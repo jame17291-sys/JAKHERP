@@ -1877,22 +1877,6 @@ msgid "JAKH Contracting Operations"
 msgstr "عمليات المقاولات في JAKH"
 
 #. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_certificate_id
-#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_certificate_id
-msgid "Jakh Certificate"
-msgstr "مستخلص JAKH"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_request_id
-msgid "Jakh Request"
-msgstr "طلب JAKH"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_request_line_id
-msgid "Jakh Request Line"
-msgstr "بند طلب JAKH"
-
-#. module: jakh_operations
 #. odoo-python
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__journal_id
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__journal_id
@@ -2647,6 +2631,10 @@ msgstr "أعمار الذمم الدائنة"
 #: code:addons/jakh_operations/models/role_centre_delivery.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_graph
 #: model_terms:ir.ui.view,arch_db:jakh_operations.certificate_pivot
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_certificate_count
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__jakh_process_certificate_count
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__jakh_process_certificate_count
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_certificate_count
 msgid "Payment certificates"
 msgstr "مستخلصات الدفع"
 
@@ -4047,6 +4035,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_operations.variation_pivot
 #: model:jakh.report.catalogue,name:jakh_operations.report_k01
 #: code:addons/jakh_operations/models/month_end.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_variation_count
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_variation_count
 msgid "Variations"
 msgstr "التغييرات"
 
@@ -5869,6 +5859,8 @@ msgstr "الدفعات المقدمة والإفراج عن المحتجزات"
 #: code:addons/jakh_operations/models/process_navigation.py:0
 #: model:ir.actions.act_window,name:jakh_operations.action_contract_cash_documents
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__cash_document_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_cash_count
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__jakh_process_cash_count
 msgid "Advances and retention releases"
 msgstr "الدفعات المقدمة والإفراج عن المحتجزات"
 
@@ -7237,6 +7229,8 @@ msgstr "سبب الفشل"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.contract_cash_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.contract_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_process_navigation
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_final_count
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_final_count
 msgid "Final accounts"
 msgstr "الحسابات الختامية"
 
@@ -7481,56 +7475,6 @@ msgstr "تم إنشاء الفاتورة"
 #: model:ir.actions.server,name:jakh_operations.ir_cron_jakh_report_schedules_ir_actions_server
 msgid "JAKH scheduled project reports"
 msgstr "تقارير مشاريع JAKH المجدولة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_actual_feed_id
-#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_actual_feed_id
-msgid "Jakh Actual Feed"
-msgstr "بيانات التكلفة الفعلية"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_amendment_id
-msgid "Jakh Amendment"
-msgstr "تعديل مقاول الباطن"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_cash_document_id
-#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_cash_document_id
-msgid "Jakh Cash Document"
-msgstr "مستند الدفعة المقدمة أو المحتجز"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_service_entry_id
-#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_service_entry_id
-msgid "Jakh Service Entry"
-msgstr "محضر قبول الأعمال"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_account_move_line__jakh_subcontract_agreement_id
-msgid "Jakh Subcontract Agreement"
-msgstr "الاتفاقية المالية لمقاول الباطن"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_subcontract_amendment_ids
-msgid "Jakh Subcontract Amendment"
-msgstr "تعديل أمر مقاول الباطن"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_subcontract_cash_document_id
-#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_subcontract_cash_document_id
-msgid "Jakh Subcontract Cash Document"
-msgstr "المستند النقدي لمقاول الباطن"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_subcontract_certificate_id
-#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_subcontract_certificate_id
-msgid "Jakh Subcontract Certificate"
-msgstr "مستخلص مقاول الباطن"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_account_move_line__jakh_subcontract_control
-msgid "Jakh Subcontract Control"
-msgstr "بند مراقبة مقاول الباطن"
 
 #. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_project_actual_feed__source_system__jisr
@@ -9096,6 +9040,7 @@ msgstr "مالية مقاولي الباطن"
 
 #. module: jakh_operations
 #: model:ir.model,name:jakh_operations.model_jakh_subcontract_finance_agreement
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move_line__jakh_subcontract_agreement_id
 msgid "Subcontract finance agreement"
 msgstr "اتفاقية مالية لمقاول الباطن"
 
@@ -11288,19 +11233,6 @@ msgid "JAKH approved project threshold evaluation"
 msgstr "JAKH — تقييم حدود المشاريع المعتمدة"
 
 #. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__material_request_id
-#: model:ir.model.fields,field_description:jakh_operations.field_stock_move__jakh_material_request_id
-#: model:ir.model.fields,field_description:jakh_operations.field_stock_picking__jakh_material_request_id
-msgid "Jakh Material Request"
-msgstr "طلب مواد الموقع"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_stock_move__jakh_material_return_id
-#: model:ir.model.fields,field_description:jakh_operations.field_stock_picking__jakh_material_return_id
-msgid "Jakh Material Return"
-msgstr "مستند إرجاع مواد الموقع"
-
-#. module: jakh_operations
 #: model:ir.model.fields.selection,name:jakh_operations.selection__jakh_integration_binding__kind__jisr
 msgid "Jisr"
 msgstr "جسر"
@@ -11413,6 +11345,8 @@ msgstr "لا يمكن إعادة تعيين منشأ تحويل المواد أ�
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/material_workflow.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_stock_picking__jakh_material_return_id
+#: model:ir.model.fields,field_description:jakh_operations.field_stock_move__jakh_material_return_id
 msgid "Material return"
 msgstr "إرجاع المواد"
 
@@ -11422,6 +11356,7 @@ msgstr "إرجاع المواد"
 #: model:ir.ui.menu,name:jakh_operations.menu_material_returns
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_settings_budget
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__jakh_process_return_count
 msgid "Material returns"
 msgstr "إرجاع المواد"
 
@@ -13335,11 +13270,14 @@ msgstr "هيكل تجزئة العمل / الميزانيات"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.sale_process_navigation
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_contract_count
+#: model:ir.model.fields,field_description:jakh_operations.field_sale_order__jakh_process_contract_count
 msgid "Contracts"
 msgstr "العقود"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_process_navigation
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_request_count
 msgid "Requisitions"
 msgstr "طلبات الشراء"
 
@@ -13351,6 +13289,8 @@ msgstr "مواد الموقع"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.project_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_process_navigation
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_service_count
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_process_service_count
 msgid "Service entries"
 msgstr "محاضر استلام الأعمال"
 
@@ -13379,6 +13319,7 @@ msgstr "أمر البيع"
 #: model_terms:ir.ui.view,arch_db:jakh_operations.request_process_navigation
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost__order_ids
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__jakh_process_order_count
 msgid "Purchase orders"
 msgstr "أوامر الشراء"
 
@@ -13406,6 +13347,7 @@ msgstr "طلبات الإرجاع"
 
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.purchase_process_navigation
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_process_agreement_count
 msgid "Finance agreements"
 msgstr "الاتفاقيات المالية"
 
@@ -13438,6 +13380,8 @@ msgstr "الاتفاقية المالية"
 #. module: jakh_operations
 #: model_terms:ir.ui.view,arch_db:jakh_operations.invoice_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_operations.supplier_certificate_process_navigation
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_service_entry_id
+#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_service_entry_id
 msgid "Service entry"
 msgstr "محضر استلام الأعمال"
 
@@ -13524,7 +13468,7 @@ msgstr "فواتير العميل حسب القياس والدفعات المق�
 #. odoo-python
 #: code:addons/jakh_operations/models/process_navigation.py:0
 msgid "Financial navigation requires the JAKH Financial Data role."
-msgstr "يتطلب عرض المستندات المالية صلاحية البيانات المالية في جاخ."
+msgstr "يتطلب عرض المستندات المالية صلاحية البيانات المالية في JAKH."
 
 #. module: jakh_operations
 #. odoo-python
@@ -15066,6 +15010,8 @@ msgstr "حركات المخزون"
 #: code:addons/jakh_operations/models/role_centre_supply.py:0
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request_batch__request_ids
 #: model_terms:ir.ui.view,arch_db:jakh_operations.material_batch_form
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__jakh_process_material_count
+#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_material_count
 msgid "Material requests"
 msgstr "طلبات المواد"
 
@@ -16010,80 +15956,6 @@ msgid "Items received"
 msgstr "البنود المستلمة"
 
 #. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_process_agreement_count
-msgid "Jakh Process Agreement Count"
-msgstr "عدد الاتفاقيات المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_cash_count
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__jakh_process_cash_count
-msgid "Jakh Process Cash Count"
-msgstr "عدد المستندات النقدية المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_certificate_count
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_finance_agreement__jakh_process_certificate_count
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__jakh_process_certificate_count
-#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_certificate_count
-msgid "Jakh Process Certificate Count"
-msgstr "عدد الشهادات المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_contract_count
-#: model:ir.model.fields,field_description:jakh_operations.field_sale_order__jakh_process_contract_count
-msgid "Jakh Process Contract Count"
-msgstr "عدد العقود المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_final_count
-#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_final_count
-msgid "Jakh Process Final Count"
-msgstr "عدد الحسابات الختامية المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_sale_order__jakh_process_invoice_count
-msgid "Jakh Process Invoice Count"
-msgstr "عدد الفواتير المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__jakh_process_material_count
-#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_material_count
-msgid "Jakh Process Material Count"
-msgstr "عدد طلبات المواد المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__jakh_process_order_count
-msgid "Jakh Process Order Count"
-msgstr "عدد أوامر الشراء المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__jakh_process_picking_count
-msgid "Jakh Process Picking Count"
-msgstr "عدد الحركات المخزنية المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_request_count
-msgid "Jakh Process Request Count"
-msgstr "عدد طلبات الشراء المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__jakh_process_return_count
-msgid "Jakh Process Return Count"
-msgstr "عدد المرتجعات المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_service_count
-#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_process_service_count
-msgid "Jakh Process Service Count"
-msgstr "عدد إدخالات الخدمة المرتبطة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_jakh_project_contract__jakh_process_variation_count
-#: model:ir.model.fields,field_description:jakh_operations.field_project_project__jakh_process_variation_count
-msgid "Jakh Process Variation Count"
-msgstr "عدد التغييرات المرتبطة"
-
-#. module: jakh_operations
 #: model:ir.model.fields,help:jakh_operations.field_jakh_site_diary_manpower__party
 msgid "Leave empty for own staff; otherwise the subcontractor name."
 msgstr "اتركه فارغًا لموظفي الشركة؛ وإلا فاكتب اسم مقاول الباطن."
@@ -16126,6 +15998,7 @@ msgstr "الصور"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_site_receipt__request_id
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_request_id
 msgid "Project requisition"
 msgstr "طلب شراء المشروع"
 
@@ -19339,16 +19212,6 @@ msgstr "المعالجة"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_landed_cost_line__weight
 msgid "Weight"
 msgstr "الوزن"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_account_move_line__jakh_allocation_line_id
-msgid "Jakh Allocation Line"
-msgstr "بند توزيع التكاليف العامة"
-
-#. module: jakh_operations
-#: model:ir.model.fields,field_description:jakh_operations.field_account_move_line__jakh_landed_line_id
-msgid "Jakh Landed Line"
-msgstr "بند التكاليف الإضافية"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_cost_allocation__date_from
@@ -27952,6 +27815,7 @@ msgstr ""
 #. module: jakh_operations
 #. odoo-python
 #: code:addons/jakh_operations/models/project_overview.py:0
+#: model:ir.model.fields,field_description:jakh_operations.field_sale_order__jakh_process_invoice_count
 msgid "Invoices"
 msgstr "فواتير العملاء"
 
@@ -28651,3 +28515,90 @@ msgstr ""
 "حدد ضرائب استرداد الدفعة المقدمة: تُحتسب ضريبة القيمة المضافة على المبلغ بعد"
 " استرداد الدفعة المقدمة، لذا يحمل سطر الاسترداد ضريبة الأعمال الإجمالية "
 "نفسها."
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_actual_feed_id
+#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_actual_feed_id
+msgid "Actual cost record"
+msgstr "سجل التكلفة الفعلية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_cash_document_id
+#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_cash_document_id
+msgid "Advance or retention release"
+msgstr "دفعة مقدمة أو إفراج عن محتجزات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_certificate_id
+#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_certificate_id
+msgid "Payment certificate"
+msgstr "شهادة دفع"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move_line__jakh_allocation_line_id
+msgid "Overhead allocation line"
+msgstr "بند توزيع التكاليف غير المباشرة"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move_line__jakh_landed_line_id
+msgid "Landed cost line"
+msgstr "بند التكاليف الإضافية"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_stock_picking__jakh_material_request_id
+#: model:ir.model.fields,field_description:jakh_operations.field_stock_move__jakh_material_request_id
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_return__material_request_id
+msgid "Material request"
+msgstr "طلب مواد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_request_line_id
+msgid "Requisition line"
+msgstr "بند طلب الشراء"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_spreadsheet_dashboard__jakh_construction_code
+msgid "Construction dashboard code"
+msgstr "رمز لوحة الإنشاءات"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move_line__jakh_subcontract_control
+msgid "Subcontract amount type"
+msgstr "نوع مبلغ عقد الباطن"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_subcontract_certificate_id
+#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_subcontract_certificate_id
+msgid "Subcontract payment certificate"
+msgstr "شهادة دفع عقد الباطن"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_account_move__jakh_subcontract_cash_document_id
+#: model:ir.model.fields,field_description:jakh_operations.field_account_bank_statement_line__jakh_subcontract_cash_document_id
+msgid "Subcontract advance or retention release"
+msgstr "دفعة مقدمة أو إفراج عن محتجزات عقد الباطن"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order_line__jakh_amendment_id
+msgid "Subcontract amendment"
+msgstr "تعديل عقد باطن"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_purchase_order__jakh_subcontract_amendment_ids
+msgid "Subcontract amendments"
+msgstr "تعديلات عقد الباطن"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_material_request__jakh_process_picking_count
+msgid "Material issues"
+msgstr "عمليات صرف المواد"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_purchase_request__jakh_has_hire
+msgid "Includes hire"
+msgstr "يشمل الاستئجار"
+
+#. module: jakh_operations
+#: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__jakh_finance_agreement
+msgid "Billed through a finance agreement"
+msgstr "تُفوتر عبر اتفاقية مالية"

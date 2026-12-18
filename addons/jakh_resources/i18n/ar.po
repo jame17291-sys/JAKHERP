@@ -14949,6 +14949,7 @@ msgstr "حساب الراتب أو معرّف بطاقة حماية الأجور
 #: code:addons/jakh_resources/models/payroll_wps.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.company_form_wps
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_wps_settings_ids
 msgid "WPS settings"
 msgstr "إعدادات حماية الأجور"
 

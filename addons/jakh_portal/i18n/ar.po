@@ -4507,14 +4507,6 @@ msgid "Item / unit"
 msgstr "البند / الوحدة"
 
 #. module: jakh_portal
-#: model:ir.model.fields,field_description:jakh_portal.field_account_bank_statement_line__jakh_external_scope
-#: model:ir.model.fields,field_description:jakh_portal.field_account_move__jakh_external_scope
-#: model:ir.model.fields,field_description:jakh_portal.field_purchase_order__jakh_external_scope
-#: model:ir.model.fields,field_description:jakh_portal.field_sale_order__jakh_external_scope
-msgid "Jakh External Scope"
-msgstr "نطاق الوصول الخارجي"
-
-#. module: jakh_portal
 #: model:ir.model,name:jakh_portal.model_account_move
 msgid "Journal Entry"
 msgstr "قيد اليومية"
@@ -6426,3 +6418,11 @@ msgstr "يجب أن تنتمي أدلة الإذن ببدء العمل إلى م
 #: code:addons/jakh_portal/models/correspondence_approval.py:0
 msgid "You are not the current approver."
 msgstr "لست المعتمِد الحالي."
+
+#. module: jakh_portal
+#: model:ir.model.fields,field_description:jakh_portal.field_account_bank_statement_line__jakh_external_scope
+#: model:ir.model.fields,field_description:jakh_portal.field_account_move__jakh_external_scope
+#: model:ir.model.fields,field_description:jakh_portal.field_purchase_order__jakh_external_scope
+#: model:ir.model.fields,field_description:jakh_portal.field_sale_order__jakh_external_scope
+msgid "Shared with external parties"
+msgstr "مشترك مع أطراف خارجية"

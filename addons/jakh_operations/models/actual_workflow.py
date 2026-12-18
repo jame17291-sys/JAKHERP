@@ -134,7 +134,7 @@ class ActualFeed(models.Model):
 class ActualCostMove(models.Model):
     _inherit = 'account.move'
 
-    jakh_actual_feed_id = fields.Many2one('jakh.project.actual.feed', readonly=True, copy=False, check_company=True, ondelete='restrict')
+    jakh_actual_feed_id = fields.Many2one('jakh.project.actual.feed', string='Actual cost record', readonly=True, copy=False, check_company=True, ondelete='restrict')
     _one_actual_feed = models.Constraint('UNIQUE(jakh_actual_feed_id)', 'A resource-cost feed can create only one journal.')
 
     def _jakh_has_project_payable_source(self):

@@ -51,13 +51,13 @@ class ProjectProcessNavigation(models.Model):
     _inherit = 'project.project'
 
     jakh_process_wbs_count = fields.Integer(string='Linked WBS lines', compute='_compute_jakh_process_counts')
-    jakh_process_contract_count = fields.Integer(compute='_compute_jakh_process_counts')
-    jakh_process_request_count = fields.Integer(compute='_compute_jakh_process_counts')
-    jakh_process_material_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
-    jakh_process_service_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
-    jakh_process_certificate_count = fields.Integer(compute='_compute_jakh_process_counts')
-    jakh_process_variation_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
-    jakh_process_final_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_contract_count = fields.Integer(string='Contracts', compute='_compute_jakh_process_counts')
+    jakh_process_request_count = fields.Integer(string='Requisitions', compute='_compute_jakh_process_counts')
+    jakh_process_material_count = fields.Integer(string='Material requests', compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_service_count = fields.Integer(string='Service entries', compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_certificate_count = fields.Integer(string='Payment certificates', compute='_compute_jakh_process_counts')
+    jakh_process_variation_count = fields.Integer(string='Variations', compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_final_count = fields.Integer(string='Final accounts', compute='_compute_jakh_process_counts', groups=FINANCIAL)
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_jakh_process_counts(self):
@@ -100,10 +100,10 @@ class ProjectProcessNavigation(models.Model):
 class ContractProcessNavigation(models.Model):
     _inherit = 'jakh.project.contract'
 
-    jakh_process_certificate_count = fields.Integer(compute='_compute_jakh_process_counts')
-    jakh_process_cash_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
-    jakh_process_final_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
-    jakh_process_variation_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_certificate_count = fields.Integer(string='Payment certificates', compute='_compute_jakh_process_counts')
+    jakh_process_cash_count = fields.Integer(string='Advances and retention releases', compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_final_count = fields.Integer(string='Final accounts', compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_variation_count = fields.Integer(string='Variations', compute='_compute_jakh_process_counts', groups=FINANCIAL)
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_jakh_process_counts(self):
@@ -136,8 +136,8 @@ class ContractProcessNavigation(models.Model):
 class PurchaseRequestProcessNavigation(models.Model):
     _inherit = 'jakh.purchase.request'
 
-    jakh_process_order_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
-    jakh_process_material_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_order_count = fields.Integer(string='Purchase orders', compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_material_count = fields.Integer(string='Material requests', compute='_compute_jakh_process_counts', groups=FINANCIAL)
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_jakh_process_counts(self):
@@ -158,8 +158,8 @@ class PurchaseRequestProcessNavigation(models.Model):
 class MaterialProcessNavigation(models.Model):
     _inherit = 'jakh.material.request'
 
-    jakh_process_picking_count = fields.Integer(compute='_compute_jakh_process_counts')
-    jakh_process_return_count = fields.Integer(compute='_compute_jakh_process_counts')
+    jakh_process_picking_count = fields.Integer(string='Material issues', compute='_compute_jakh_process_counts')
+    jakh_process_return_count = fields.Integer(string='Material returns', compute='_compute_jakh_process_counts')
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_jakh_process_counts(self):
@@ -183,8 +183,8 @@ class MaterialProcessNavigation(models.Model):
 class PurchaseOrderProcessNavigation(models.Model):
     _inherit = 'purchase.order'
 
-    jakh_process_service_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
-    jakh_process_agreement_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_service_count = fields.Integer(string='Service entries', compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_agreement_count = fields.Integer(string='Finance agreements', compute='_compute_jakh_process_counts', groups=FINANCIAL)
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_jakh_process_counts(self):
@@ -205,7 +205,7 @@ class PurchaseOrderProcessNavigation(models.Model):
 class ServiceEntryProcessNavigation(models.Model):
     _inherit = 'jakh.subcontract.service.entry'
 
-    jakh_process_certificate_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_certificate_count = fields.Integer(string='Payment certificates', compute='_compute_jakh_process_counts', groups=FINANCIAL)
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_jakh_process_counts(self):
@@ -248,8 +248,8 @@ class CashDocumentProcessNavigation(models.Model):
 class AgreementProcessNavigation(models.Model):
     _inherit = 'jakh.subcontract.finance.agreement'
 
-    jakh_process_certificate_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
-    jakh_process_cash_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_certificate_count = fields.Integer(string='Payment certificates', compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_cash_count = fields.Integer(string='Advances and retention releases', compute='_compute_jakh_process_counts', groups=FINANCIAL)
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_jakh_process_counts(self):
@@ -319,8 +319,8 @@ class InvoiceProcessNavigation(models.Model):
 class SaleOrderProcessNavigation(models.Model):
     _inherit = 'sale.order'
 
-    jakh_process_contract_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
-    jakh_process_invoice_count = fields.Integer(compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_contract_count = fields.Integer(string='Contracts', compute='_compute_jakh_process_counts', groups=FINANCIAL)
+    jakh_process_invoice_count = fields.Integer(string='Invoices', compute='_compute_jakh_process_counts', groups=FINANCIAL)
 
     @api.depends_context('uid', 'allowed_company_ids')
     def _compute_jakh_process_counts(self):

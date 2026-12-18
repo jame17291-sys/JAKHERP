@@ -291,4 +291,4 @@ class AccountMove(models.Model):
 class AccountMoveLine(models.Model):
     _inherit = 'account.move.line'
 
-    jakh_landed_line_id = fields.Many2one('jakh.landed.cost.line', readonly=True, copy=False, index='btree_not_null', groups=FINANCIAL)
+    jakh_landed_line_id = fields.Many2one('jakh.landed.cost.line', string='Landed cost line', readonly=True, copy=False, index='btree_not_null', groups=FINANCIAL)

@@ -4203,3 +4203,15 @@ msgstr "أوامر الشراء الخاصة بي غير المؤكدة من ا�
 #: model_terms:ir.ui.view,arch_db:jakh_branding.quotation_issuer
 msgid "Quantity"
 msgstr "الكمية"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/web/static/src/core/pager/pager.xml:0
+msgid "Pager"
+msgstr "التنقل بين الصفحات"
+
+#. module: jakh_branding
+#. odoo-javascript
+#: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
+msgid "Not Acknowledged"
+msgstr "لم يؤكدها المورد"
