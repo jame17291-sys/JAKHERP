@@ -3750,10 +3750,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_workflow/training.py:0
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
-#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
-#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
-#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
-#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
 msgid "Induction records"
 msgstr "سجلات التعريف"
 

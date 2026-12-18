@@ -477,7 +477,7 @@ msgstr "الحالة"
 
 #. module: jakh_mcp
 #: model:ir.actions.act_window,name:jakh_mcp.action_implementation model:ir.ui.menu,name:jakh_mcp.menu_implementation
-msgid "Form Draft Assignments"
+msgid "Form draft assignments"
 msgstr "تكليفات مسودات النماذج"
 
 #. module: jakh_mcp

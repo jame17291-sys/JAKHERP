@@ -2752,7 +2752,6 @@ msgstr "مهلة الرد على طلب الاستيضاح (أيام)"
 #: code:addons/jakh_portal/controllers/views.py:0
 #: code:addons/jakh_portal/wizard/external_access.py:0
 #: model:ir.actions.act_window,name:jakh_portal.action_rfis
-#: model:ir.ui.menu,name:jakh_portal.menu_rfis
 msgid "RFIs"
 msgstr "طلبات الاستيضاح"
 
@@ -4968,10 +4967,6 @@ msgid "Submission"
 msgstr "التقديم"
 
 #. module: jakh_portal
-msgid "Submit an invoice file against a confirmed order."
-msgstr "قدم ملف فاتورة مرتبطاً بأمر شراء مؤكد."
-
-#. module: jakh_portal
 #. odoo-python
 #: code:addons/jakh_portal/models/supplier.py:0
 msgid "Submit a dated invoice file against a confirmed order."
@@ -5224,10 +5219,6 @@ msgid "Sales Order"
 msgstr "أمر البيع"
 
 #. module: jakh_portal
-msgid "The quantity can be invoiced."
-msgstr "يمكن فَوترة الكمية."
-
-#. module: jakh_portal
 #: model:ir.model,name:jakh_portal.model_mail_thread
 msgid "Email Thread"
 msgstr "سلسلة المراسلات"
@@ -5321,12 +5312,6 @@ msgstr ""
 " هذا الطلب إلى المهندس، ثم طبّق رمز المراجعة الوارد على المراجعة نفسها."
 
 #. module: jakh_portal
-#: model:ir.actions.act_window,name:jakh_portal.action_mar
-#: model:ir.ui.menu,name:jakh_portal.menu_mar
-msgid "Material Approval Requests (MAR)"
-msgstr "طلبات اعتماد المواد (MAR)"
-
-#. module: jakh_portal
 #: model_terms:ir.actions.act_window,help:jakh_portal.action_mar
 #: model_terms:ir.actions.act_window,help:jakh_portal.action_method_submissions
 #: model_terms:ir.actions.act_window,help:jakh_portal.action_itp_submissions
@@ -5348,11 +5333,6 @@ msgstr "طلبات اعتماد منهجيات التنفيذ"
 #: model:ir.ui.menu,name:jakh_portal.menu_itp_submissions
 msgid "ITP submissions"
 msgstr "طلبات اعتماد خطط الفحص والاختبار"
-
-#. module: jakh_portal
-#: model:ir.ui.menu,name:jakh_portal.menu_rfis
-msgid "Requests for Information (RFI)"
-msgstr "طلبات الاستفسار (RFI)"
 
 #. module: jakh_portal
 #: model_terms:ir.ui.view,arch_db:jakh_portal.mar_form_export
@@ -5540,22 +5520,10 @@ msgid "Site work release record"
 msgstr "سجل السماح بتنفيذ أعمال الموقع"
 
 #. module: jakh_portal
-#: model:ir.actions.act_window,name:jakh_portal.action_project_correspondence
-#: model:ir.ui.menu,name:jakh_portal.menu_project_correspondence
-msgid "Project Correspondence"
-msgstr "مراسلات المشروع"
-
-#. module: jakh_portal
 #: model:ir.actions.act_window,name:jakh_portal.action_project_transmittals
 #: model:ir.ui.menu,name:jakh_portal.menu_project_transmittals
 msgid "Transmittals"
 msgstr "إرساليات المستندات"
-
-#. module: jakh_portal
-#: model:ir.actions.act_window,name:jakh_portal.action_project_samples
-#: model:ir.ui.menu,name:jakh_portal.menu_project_samples
-msgid "Sample Requests"
-msgstr "طلبات اعتماد العينات"
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_jakh_project_correspondence__direction
@@ -5843,12 +5811,6 @@ msgstr "مسودات البريد الوارد"
 #: model_terms:ir.ui.view,arch_db:jakh_portal.project_correspondence_search
 msgid "My Pending Approvals"
 msgstr "الموافقات المسندة إليّ"
-
-#. module: jakh_portal
-#: model:ir.actions.act_window,name:jakh_portal.action_correspondence_policy
-#: model:ir.ui.menu,name:jakh_portal.menu_correspondence_policy
-msgid "Correspondence Approval Steps"
-msgstr "خطوات الموافقة على المراسلات"
 
 #. module: jakh_portal
 #: model:ir.model.fields,field_description:jakh_portal.field_fetchmail_server__jakh_correspondence_project_id
@@ -6426,3 +6388,32 @@ msgstr "لست المعتمِد الحالي."
 #: model:ir.model.fields,field_description:jakh_portal.field_sale_order__jakh_external_scope
 msgid "Shared with external parties"
 msgstr "مشترك مع أطراف خارجية"
+
+#. module: jakh_portal
+#: model:ir.ui.menu,name:jakh_portal.menu_rfis
+msgid "Requests for information (RFI)"
+msgstr "طلبات الاستيضاح"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_mar
+#: model:ir.ui.menu,name:jakh_portal.menu_mar
+msgid "Material approval requests (MAR)"
+msgstr "طلبات اعتماد المواد (MAR)"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_project_correspondence
+#: model:ir.ui.menu,name:jakh_portal.menu_project_correspondence
+msgid "Project correspondence"
+msgstr "مراسلات المشروع"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_project_samples
+#: model:ir.ui.menu,name:jakh_portal.menu_project_samples
+msgid "Sample requests"
+msgstr "طلبات اعتماد العينات"
+
+#. module: jakh_portal
+#: model:ir.actions.act_window,name:jakh_portal.action_correspondence_policy
+#: model:ir.ui.menu,name:jakh_portal.menu_correspondence_policy
+msgid "Correspondence approval steps"
+msgstr "خطوات الموافقة على المراسلات"

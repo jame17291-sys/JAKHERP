@@ -394,7 +394,7 @@ class ProjectOverview(models.Model):
         if waiting:
             items.append({'key': 'approvals', 'label': self.env._('Approvals waiting for me'), 'count': len(waiting),
                           'overdue': sum(1 for row in waiting if row['overdue']),
-                          'action': {'type': 'ir.actions.client', 'tag': 'jakh_approvals', 'name': self.env._('My Approvals')}})
+                          'action': {'type': 'ir.actions.client', 'tag': 'jakh_approvals', 'name': self.env._('My approvals')}})
         return items
 
     def _jakh_project_links(self):
@@ -403,7 +403,7 @@ class ProjectOverview(models.Model):
         specs = [
             ('estimate', 'jakh.estimate', self.env._('Estimate'), [('project_id', '=', self.id)]),
             ('boq', 'jakh.project.contract.line', self.env._('BOQ'), [('contract_id.project_id', '=', self.id)]),
-            ('wbs', 'jakh.wbs', self.env._('WBS & Budgets'), [('project_id', '=', self.id)]),
+            ('wbs', 'jakh.wbs', self.env._('WBS & budgets'), [('project_id', '=', self.id)]),
             ('subcontracts', 'jakh.subcontract.service.entry', self.env._('Subcontracts'), [('project_id', '=', self.id)]),
             ('variations', 'jakh.project.variation', self.env._('Variations'), [('project_id', '=', self.id)]),
             ('cvr', 'jakh.project.control.report', self.env._('CVR'), None),

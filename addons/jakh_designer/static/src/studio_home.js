@@ -7,13 +7,13 @@ import { standardActionServiceProps } from '@web/webclient/actions/action_plugin
 // The Studio landing page (R44): each tool in one line and what it holds now. It opens from the
 // existing Studio menu; the tools keep their own menus.
 export const STUDIO_TOOLS = [
-    {key: 'forms', action: 'jakh_designer.action_designer', icon: 'edit_square', title: _t('Form Designer'),
+    {key: 'forms', action: 'jakh_designer.action_designer', icon: 'edit_square', title: _t('Form designer'),
      line: _t('Add fields to a business form: in its own tabs, inside an original tab or next to an original field, with conditions, help and defaults; rename or hide original fields a business rule does not need.')},
-    {key: 'screens', action: 'jakh_designer.action_screen_builder', icon: 'view_list', title: _t('Screen Builder'),
+    {key: 'screens', action: 'jakh_designer.action_screen_builder', icon: 'view_list', title: _t('Screen builder'),
      line: _t('Make a new kind of record, such as toolbox talks or site visitors, with its own menu, list, cards, statuses, numbers and access.')},
-    {key: 'reports', action: 'jakh_designer.action_report_builder', icon: 'table', title: _t('Report Builder'),
+    {key: 'reports', action: 'jakh_designer.action_report_builder', icon: 'table', title: _t('Report builder'),
      line: _t('Choose columns and filters over the records you may read, then preview, export to Excel or print.')},
-    {key: 'rules', action: 'jakh_designer.action_automation_builder', icon: 'flash_on', title: _t('Automation Builder'),
+    {key: 'rules', action: 'jakh_designer.action_automation_builder', icon: 'flash_on', title: _t('Automation builder'),
      line: _t('Schedule your own to-dos or fill in a custom field when a record is created, changed or due.')},
 ];
 

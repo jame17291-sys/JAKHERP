@@ -23,7 +23,7 @@
     </field>
   </record>
   <record id="action_mir" model="ir.actions.act_window">
-    <field name="name">Material Inspection Requests (MIR)</field>
+    <field name="name">Material inspection requests (MIR)</field>
     <field name="res_model">jakh.assurance.case</field>
     <field name="view_mode">list,form</field>
     <field name="domain">[('kind', '=', 'inspection'), ('material_receipt_line_id', '!=', False)]</field>
@@ -43,7 +43,7 @@
     <field name="view_id" ref="mir_form"/>
     <field name="act_window_id" ref="action_mir"/>
   </record>
-  <menuitem id="menu_mir" name="Material Inspection Requests (MIR)" parent="jakh_assurance.menu_quality_control" sequence="10" action="action_mir" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_auditor"/>
+  <menuitem id="menu_mir" name="Material inspection requests (MIR)" parent="jakh_assurance.menu_quality_control" sequence="10" action="action_mir" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_auditor"/>
   <record id="wir_form" model="ir.ui.view">
     <field name="name">jakh.inspection.wir.form</field>
     <field name="model">jakh.assurance.case</field>
@@ -67,7 +67,7 @@
     </field>
   </record>
   <record id="action_wir" model="ir.actions.act_window">
-    <field name="name">Work Inspection Requests (WIR)</field>
+    <field name="name">Work inspection requests (WIR)</field>
     <field name="res_model">jakh.assurance.case</field>
     <field name="view_mode">list,form</field>
     <field name="domain">[('kind', '=', 'inspection'), ('material_installation_id', '!=', False)]</field>
@@ -87,5 +87,5 @@
     <field name="view_id" ref="wir_form"/>
     <field name="act_window_id" ref="action_wir"/>
   </record>
-  <menuitem id="menu_wir" name="Work Inspection Requests (WIR)" parent="jakh_assurance.menu_quality_control" sequence="20" action="action_wir" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_auditor"/>
+  <menuitem id="menu_wir" name="Work inspection requests (WIR)" parent="jakh_assurance.menu_quality_control" sequence="20" action="action_wir" groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_quality,jakh_core.group_auditor"/>
 </odoo>

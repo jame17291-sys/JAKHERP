@@ -1,7 +1,7 @@
 <templates xml:space="preserve">
   <t t-name="jakh_designer.FormDesigner">
     <main class="jakh-designer jakh-scroll-root o_action">
-      <header class="jd-heading"><div><p class="text-muted">JAKH · Studio</p><h1>Form Designer</h1><p>Add controlled custom information to your contracting forms.</p></div><span class="badge text-bg-light">Settings administrators</span></header>
+      <header class="jd-heading"><div><p class="text-muted">JAKH · Studio</p><h1>Form designer</h1><p>Add controlled custom information to your contracting forms.</p></div><span class="badge text-bg-light">Settings administrators</span></header>
       <div class="alert alert-info">Layouts apply across this customer database, including all its companies. Record permissions, company rules, required fields, approvals and accounting controls stay in force. New fields go in their own tabs, inside an original tab or after an original field; original fields can be renamed, and hidden when no business rule needs them.</div>
       <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error" />
       <div t-if="this.state.message" class="alert alert-success" role="status" t-out="this.state.message" />

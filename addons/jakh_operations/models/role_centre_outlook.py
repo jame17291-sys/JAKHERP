@@ -58,7 +58,7 @@ class Dashboard(models.AbstractModel):
                         for project, health in risky[:5]]
         late = [row for row in self.env['jakh.approval.inbox'].get_inbox()['waiting'] if row['overdue']]
         items.append({'key': 'late_approvals', 'label': self.env._('Approvals past their deadline'), 'count': len(late),
-                      'action': {'type': 'ir.actions.client', 'tag': 'jakh_approvals', 'name': self.env._('My Approvals')}})
+                      'action': {'type': 'ir.actions.client', 'tag': 'jakh_approvals', 'name': self.env._('My approvals')}})
         overdue = [('user_id', '=', self.env.uid), ('date_deadline', '<', today)]
         items.append({'key': 'overdue_activities', 'label': self.env._('My overdue activities'),
                       'count': self.env['mail.activity'].search_count(overdue),

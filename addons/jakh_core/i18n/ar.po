@@ -148,8 +148,6 @@ msgid "Business & project overview"
 msgstr "نظرة عامة على الأعمال والمشاريع"
 
 #. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_audit
-#: model:ir.ui.menu,name:jakh_core.menu_audit
 #: model:jakh.report.catalogue,name:jakh_core.report_z06
 msgid "Business Audit"
 msgstr "سجل تدقيق الأعمال"
@@ -161,7 +159,6 @@ msgid "Business events are created by controlled server actions."
 msgstr "تُنشأ أحداث الأعمال من خلال إجراءات خادم خاضعة للرقابة."
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:crm.crm_menu_root
 #: model:ir.ui.menu,name:jakh_core.menu_crm
 msgid "CRM"
 msgstr "علاقات العملاء"
@@ -229,19 +226,9 @@ msgid "Cost Code"
 msgstr "رمز التكلفة"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_cost_codes
-msgid "Cost Codes"
-msgstr "رموز التكلفة"
-
-#. module: jakh_core
 #: model:ir.model.constraint,message:jakh_core.constraint_jakh_cost_code_code_unique
 msgid "Cost code must be unique within its company."
 msgstr "يجب أن يكون رمز التكلفة فريداً داخل الشركة."
-
-#. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_cost_codes
-msgid "Cost-Code Master"
-msgstr "دليل رموز التكلفة"
 
 #. module: jakh_core
 #. odoo-python
@@ -416,7 +403,6 @@ msgid "Estimator"
 msgstr "مهندس التكاليف والتقدير"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:account.menu_finance
 #: model:jakh.report.catalogue,audience:jakh_core.report_f03
 #: model:res.groups,name:jakh_core.group_finance
 msgid "Finance"
@@ -563,11 +549,6 @@ msgid "JAKH Construction Foundation"
 msgstr "أساس نظام JAKH للإنشاءات"
 
 #. module: jakh_core
-#: model:ir.actions.client,name:jakh_core.action_dashboard
-msgid "JAKH Dashboard"
-msgstr "لوحة معلومات JAKH"
-
-#. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/language.py:0
 msgid "JAKH ERP supports English and Arabic only."
@@ -684,11 +665,6 @@ msgstr "الوحدات"
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
-
-#. module: jakh_core
-#: model:ir.ui.menu,name:project_todo.menu_todo_todos
-msgid "My Tasks"
-msgstr "مهامي"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_access_preset__name
@@ -916,11 +892,6 @@ msgid "Projects"
 msgstr "المشاريع"
 
 #. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_purchase_orders
-msgid "Purchase Orders"
-msgstr "أوامر الشراء"
-
-#. module: jakh_core
 #: model:ir.ui.menu,name:jakh_core.menu_purchase
 #: model:ir.ui.menu,name:purchase.menu_purchase_root
 msgid "Purchasing"
@@ -932,11 +903,6 @@ msgid "Quality / HSE"
 msgstr "الجودة والصحة والسلامة والبيئة"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_assurance
-msgid "Quality, HSE & Specifications"
-msgstr "الجودة والصحة والسلامة والبيئة والمواصفات"
-
-#. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__rating_ids
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_cost_code__rating_ids
@@ -944,11 +910,6 @@ msgstr "الجودة والصحة والسلامة والبيئة والمواص
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
-
-#. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_stock
-msgid "Receipts & Stores"
-msgstr "الاستلام والمخازن"
 
 #. module: jakh_core
 #. odoo-python
@@ -1037,17 +998,11 @@ msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية القصيرة"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:sale.sale_menu_root
-msgid "Sales & Quotations"
-msgstr "المبيعات وعروض الأسعار"
-
-#. module: jakh_core
 #: model:ir.model.fields.selection,name:jakh_core.selection__project_project__jakh_country__sa
 msgid "Saudi Arabia"
 msgstr "المملكة العربية السعودية"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:spreadsheet_dashboard.spreadsheet_dashboard_menu_root
 #: model:jakh.report.catalogue,name:jakh_core.report_z02
 msgid "Saved Dashboards"
 msgstr "لوحات المعلومات المحفوظة"
@@ -1076,7 +1031,6 @@ msgstr ""
 "المخطط: الأنشطة المستقبلية."
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_stores
 #: model:ir.ui.menu,name:stock.menu_stock_root
 msgid "Stores & Receipts"
 msgstr "المخازن والاستلام"
@@ -1086,11 +1040,6 @@ msgstr "المخازن والاستلام"
 #: model:ir.model.fields.selection,name:jakh_core.selection__jakh_wbs_budget_line__cost_type__subcontract
 msgid "Subcontract"
 msgstr "مقاولة من الباطن"
-
-#. module: jakh_core
-#: model:ir.ui.menu,name:mail.menu_root_discuss
-msgid "Team Discussions"
-msgstr "مناقشات الفريق"
 
 #. module: jakh_core
 #: model:res.groups,name:jakh_core.group_technical
@@ -1133,12 +1082,6 @@ msgstr "جارٍ تحديث الملخص…"
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Use the WBS release action to change its state."
 msgstr "استخدم إجراء اعتماد هيكل تجزئة العمل لتغيير حالته."
-
-#. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_wbs
-#: model:ir.ui.menu,name:jakh_core.menu_wbs
-msgid "WBS & Budgets"
-msgstr "هيكل تجزئة العمل والميزانيات"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_wbs_ids
@@ -1669,14 +1612,6 @@ msgid "Close"
 msgstr "إغلاق"
 
 #. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_access_setup
-#: model:ir.ui.menu,name:jakh_core.menu_access_add_user
-msgid "Add User"
-msgstr "إضافة مستخدم"
-
-#. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_access_users
-#: model:ir.ui.menu,name:jakh_core.menu_users_access
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_users_list
 msgid "Users & Access"
 msgstr "المستخدمون والصلاحيات"
@@ -1717,8 +1652,6 @@ msgstr ""
 "الوظيفي أو تعديله وحده إلى تغيير الصلاحيات الحالية."
 
 #. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_access_presets
-#: model:ir.ui.menu,name:jakh_core.menu_access_presets
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_list
 msgid "Access Presets"
 msgstr "قوالب الصلاحيات"
@@ -1792,16 +1725,6 @@ msgstr "توافر الإمكانية"
 #: model_terms:ir.ui.view,arch_db:jakh_core.view_access_preset_form
 msgid "Approved role groups"
 msgstr "مجموعات الأدوار المعتمدة"
-
-#. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_access_manage_users
-msgid "Manage Users"
-msgstr "إدارة المستخدمين"
-
-#. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_access_native_users
-msgid "Advanced User Settings"
-msgstr "إعدادات المستخدم المتقدمة"
 
 #. module: jakh_core
 #: model:jakh.access.preset,description:jakh_core.access_preset_director
@@ -3742,43 +3665,14 @@ msgid "Lock dates saved"
 msgstr "حُفظت تواريخ الإقفال"
 
 #. module: jakh_core
-#: model:ir.ui.menu,name:jakh_core.menu_construction
-msgid "My Work"
-msgstr "عملي"
-
-#. module: jakh_core
 #: model:ir.actions.client,name:jakh_core.action_home
 msgid "Home"
 msgstr "الرئيسية"
 
 #. module: jakh_core
-#: model:ir.actions.client,name:jakh_core.action_area_assurance
-#: model:ir.ui.menu,name:jakh_core.menu_assurance
-msgid "Site, Quality & HSE"
-msgstr "الموقع والجودة والسلامة"
-
-#. module: jakh_core
-#: model:ir.actions.client,name:jakh_core.action_area_administration
-#: model:ir.ui.menu,name:jakh_core.menu_administration
-msgid "Settings & Administration"
-msgstr "الإعدادات والإدارة"
-
-#. module: jakh_core
-#: model:ir.ui.menu,name:crm.crm_menu_root
-msgid "CRM & Opportunities"
-msgstr "إدارة العملاء والفرص"
-
-#. module: jakh_core
-#: model:ir.actions.client,name:jakh_core.action_area_stores
-#: model:ir.ui.menu,name:jakh_core.menu_area_stores
 #: model:ir.ui.menu,name:stock.menu_stock_root
 msgid "Stores & Inventory"
 msgstr "المخازن والمخزون"
-
-#. module: jakh_core
-#: model:ir.ui.menu,name:account.menu_finance
-msgid "Finance & Accounting"
-msgstr "المالية والمحاسبة"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:contacts.menu_contacts
@@ -5088,20 +4982,6 @@ msgstr "سجل الاعتماد"
 #: model:ir.ui.menu,name:jakh_core.menu_approvals_setup
 msgid "Approvals"
 msgstr "الاعتمادات"
-
-#. module: jakh_core
-#. odoo-javascript
-#: code:addons/jakh_core/static/src/approvals.xml:0
-#: model:ir.actions.client,name:jakh_core.action_approvals
-#: model:ir.ui.menu,name:jakh_core.menu_activities
-msgid "My Approvals"
-msgstr "اعتماداتي"
-
-#. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_my_activities
-#: model:ir.ui.menu,name:jakh_core.menu_my_activities
-msgid "My Activities"
-msgstr "أنشطتي"
 
 #. module: jakh_core
 #. odoo-javascript
@@ -6921,8 +6801,6 @@ msgstr "راجعت هذه المعاينة"
 #. module: jakh_core
 #. odoo-javascript
 #: code:addons/jakh_core/static/src/data_centre.xml:0
-#: model:ir.actions.client,name:jakh_core.action_data_centre
-#: model:ir.ui.menu,name:jakh_core.menu_data_centre
 #: model_terms:ir.ui.view,arch_db:jakh_core.data_import_job_form
 msgid "Implementation & Data Centre"
 msgstr "مركز التهيئة والبيانات"
@@ -7043,6 +6921,9 @@ msgstr "ملف الوحدة"
 
 #. module: jakh_core
 #: model:ir.model,name:jakh_core.model_jakh_approval_inbox
+#: model:ir.actions.client,name:jakh_core.action_approvals
+#: model:ir.ui.menu,name:jakh_core.menu_activities
+#: code:addons/jakh_core/static/src/approvals.xml:0
 msgid "My approvals"
 msgstr "اعتماداتي"
 
@@ -8497,3 +8378,138 @@ msgstr "الوصول إلى المالية"
 #: model:ir.model.fields,field_description:jakh_core.field_project_project__jakh_source_ref
 msgid "Source reference"
 msgstr "مرجع المصدر"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_audit
+#: model:ir.ui.menu,name:jakh_core.menu_audit
+msgid "Business audit"
+msgstr "سجل تدقيق الأعمال"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:crm.crm_menu_root
+msgid "CRM & opportunities"
+msgstr "علاقات العملاء"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_cost_codes
+msgid "Cost codes"
+msgstr "رموز التكلفة"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_cost_codes
+msgid "Cost-code master"
+msgstr "دليل رموز التكلفة"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:account.menu_finance
+msgid "Finance & accounting"
+msgstr "المالية"
+
+#. module: jakh_core
+#: model:ir.actions.client,name:jakh_core.action_dashboard
+msgid "JAKH dashboard"
+msgstr "لوحة معلومات JAKH"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:project_todo.menu_todo_todos
+msgid "My tasks"
+msgstr "مهامي"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_purchase_orders
+msgid "Purchase orders"
+msgstr "أوامر الشراء"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_assurance
+#: model:ir.actions.client,name:jakh_core.action_area_assurance
+msgid "Site, quality & HSE"
+msgstr "الجودة والصحة والسلامة والبيئة والمواصفات"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_stock
+msgid "Receipts & stores"
+msgstr "الاستلام والمخازن"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:sale.sale_menu_root
+msgid "Sales & quotations"
+msgstr "المبيعات وعروض الأسعار"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:spreadsheet_dashboard.spreadsheet_dashboard_menu_root
+msgid "Saved dashboards"
+msgstr "لوحات المعلومات المحفوظة"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_stores
+msgid "Stores & receipts"
+msgstr "المخازن والاستلام"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:mail.menu_root_discuss
+msgid "Team discussions"
+msgstr "مناقشات الفريق"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_wbs
+#: model:ir.ui.menu,name:jakh_core.menu_wbs
+msgid "WBS & budgets"
+msgstr "هيكل تجزئة العمل والميزانيات"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_access_setup
+#: model:ir.ui.menu,name:jakh_core.menu_access_add_user
+msgid "Add user"
+msgstr "إضافة مستخدم"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_access_users
+#: model:ir.ui.menu,name:jakh_core.menu_users_access
+msgid "Users & access"
+msgstr "المستخدمون والصلاحيات"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_access_presets
+#: model:ir.ui.menu,name:jakh_core.menu_access_presets
+msgid "Access presets"
+msgstr "قوالب الصلاحيات"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_access_manage_users
+msgid "Manage users"
+msgstr "إدارة المستخدمين"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_access_native_users
+msgid "Advanced user settings"
+msgstr "إعدادات المستخدم المتقدمة"
+
+#. module: jakh_core
+#: model:ir.ui.menu,name:jakh_core.menu_construction
+msgid "My work"
+msgstr "عملي"
+
+#. module: jakh_core
+#: model:ir.actions.client,name:jakh_core.action_area_administration
+#: model:ir.ui.menu,name:jakh_core.menu_administration
+msgid "Settings & administration"
+msgstr "الإعدادات والإدارة"
+
+#. module: jakh_core
+#: model:ir.actions.client,name:jakh_core.action_area_stores
+#: model:ir.ui.menu,name:jakh_core.menu_area_stores
+msgid "Stores & inventory"
+msgstr "المخازن والمخزون"
+
+#. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_my_activities
+#: model:ir.ui.menu,name:jakh_core.menu_my_activities
+msgid "My activities"
+msgstr "أنشطتي"
+
+#. module: jakh_core
+#: model:ir.actions.client,name:jakh_core.action_data_centre
+#: model:ir.ui.menu,name:jakh_core.menu_data_centre
+msgid "Implementation & data centre"
+msgstr "مركز التهيئة والبيانات"

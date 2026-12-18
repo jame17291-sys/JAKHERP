@@ -22,7 +22,7 @@ _WORD = re.compile(r"[A-Za-z][A-Za-z'’]*")
 
 def _lower_word(match):
     word = match.group(0)
-    if word in PROPER_NAMES or word.isupper() and len(word) > 1:
+    if word in PROPER_NAMES or word.isupper():
         return word
     if word[1:] != word[1:].lower():
         return word  # mixed case such as UoM or eBay

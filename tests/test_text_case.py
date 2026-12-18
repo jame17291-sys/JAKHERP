@@ -17,7 +17,7 @@ class SentenceCase(unittest.TestCase):
             ('VAT Report', 'VAT report'), ('RFQs to Approve', 'RFQs to approve'), ('UoM Categories', 'UoM categories'),
             ('Lots/Serial Numbers', 'Lots/serial numbers'), ('Bank Statements (Import)', 'Bank statements (import)'),
             ('Google Calendar', 'Google calendar'), ('Time Off by Monday', 'Time off by Monday'),
-            ('Arabic Templates', 'Arabic templates'), ('Configuration', 'Configuration'), ('', ''), ('123', '123'),
+            ('Arabic Templates', 'Arabic templates'), ('Earned Value and S-curve', 'Earned value and S-curve'), ('Configuration', 'Configuration'), ('', ''), ('123', '123'),
         ]:
             with self.subTest(source=source):
                 self.assertEqual(text_case.sentence_case(source), expected)

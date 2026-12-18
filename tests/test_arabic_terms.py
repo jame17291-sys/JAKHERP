@@ -45,7 +45,7 @@ class TestArabicTerms(unittest.TestCase):
     def test_wbs_messages_use_the_name(self):
         named = [entry for _, entry in entries() if WBS.search(entry.msgid) and 'هيكل تجزئة' in entry.msgstr]
         self.assertGreaterEqual(len(named), 250, 'the WBS messages that name it all use هيكل تجزئة')
-        menu = {entry.msgstr for _, entry in entries() if entry.msgid in ('WBS', 'WBS & Budgets', 'Work in progress by WBS')}
+        menu = {entry.msgstr for _, entry in entries() if entry.msgid in ('WBS', 'WBS & Budgets', 'WBS & budgets', 'Work in progress by WBS')}
         self.assertTrue(menu and all('هيكل تجزئة العمل' in name for name in menu), menu)
 
 

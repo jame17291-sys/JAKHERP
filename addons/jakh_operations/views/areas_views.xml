@@ -3,8 +3,8 @@
        listing its sections; it shows on the home screen only when one of them is visible. -->
   <record id="action_area_commercial" model="ir.actions.client"><field name="name">Commercial</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_operations.menu_area_commercial'}"/></record>
   <record id="action_area_subcontracts" model="ir.actions.client"><field name="name">Subcontracts</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_operations.menu_area_subcontracts'}"/></record>
-  <record id="action_area_plant" model="ir.actions.client"><field name="name">Plant &amp; Equipment</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_operations.menu_area_plant'}"/></record>
+  <record id="action_area_plant" model="ir.actions.client"><field name="name">Plant &amp; equipment</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_operations.menu_area_plant'}"/></record>
   <menuitem id="menu_area_commercial" name="Commercial" sequence="40" action="action_area_commercial"/>
   <menuitem id="menu_area_subcontracts" name="Subcontracts" sequence="55" action="action_area_subcontracts"/>
-  <menuitem id="menu_area_plant" name="Plant &amp; Equipment" sequence="65" action="action_area_plant"/>
+  <menuitem id="menu_area_plant" name="Plant &amp; equipment" sequence="65" action="action_area_plant"/>
 </odoo>

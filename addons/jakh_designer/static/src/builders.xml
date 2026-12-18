@@ -1,6 +1,6 @@
 <templates xml:space="preserve">
   <t t-name="jakh_designer.ReportBuilder">
-    <main class="jakh-designer jakh-scroll-root o_action jd-builder"><header class="jd-heading"><div><p class="text-muted">JAKH · Studio</p><h1>Report Builder</h1><p>Choose columns and filters, review live permitted records, then export or print.</p></div><span class="badge text-bg-light">Settings administrators</span></header>
+    <main class="jakh-designer jakh-scroll-root o_action jd-builder"><header class="jd-heading"><div><p class="text-muted">JAKH · Studio</p><h1>Report builder</h1><p>Choose columns and filters, review live permitted records, then export or print.</p></div><span class="badge text-bg-light">Settings administrators</span></header>
       <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error" /><div t-if="this.state.message" class="alert alert-success" role="status" t-out="this.state.message" />
       <t t-if="this.state.viewer">
         <section class="jd-canvas"><h2 t-out="this.state.viewer.name"/><p><t t-out="this.state.viewer.company"/> · Shared with your designation. You see only the records and fields your own access allows.</p>
@@ -28,7 +28,7 @@
   </t>
 
   <t t-name="jakh_designer.AutomationBuilder">
-    <main class="jakh-designer jakh-scroll-root o_action jd-builder"><header class="jd-heading"><div><p class="text-muted">JAKH · Studio</p><h1>Automation Builder</h1><p>When something happens on a record, check conditions, then act: to-dos, notes, emails, fields, warnings, tasks or an approval submission.</p></div><span class="badge text-bg-light">Settings administrators</span></header>
+    <main class="jakh-designer jakh-scroll-root o_action jd-builder"><header class="jd-heading"><div><p class="text-muted">JAKH · Studio</p><h1>Automation builder</h1><p>When something happens on a record, check conditions, then act: to-dos, notes, emails, fields, warnings, tasks or an approval submission.</p></div><span class="badge text-bg-light">Settings administrators</span></header>
       <div class="alert alert-info">Rules run as their owner, with the owner's own rights, in one company (and on records every company shares). A new rule starts as a draft. In Testing it runs only when you save a record yourself, and a dry run on one record shows what it would do without changing anything. Live rules run for everyone; date rules are checked about every five minutes. A rule that fails is paused with the reason. Rules never post, pay, approve, change accounting or approval fields, run code or change security. Limits: 25 live rules per administrator and 1,000 matching records per date rule.</div>
       <div t-if="this.state.catalog.demo_mail_off" class="alert alert-warning" role="status">Outgoing email is off on the demonstration database: rules never send email or notify followers by email here.</div>
       <div t-if="this.state.error" class="alert alert-danger" role="alert" t-out="this.state.error" /><div t-if="this.state.message" class="alert alert-success" role="status" t-out="this.state.message" />
