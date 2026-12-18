@@ -178,6 +178,14 @@ msgstr ""
 #: model:ir.model.fields,field_description:jakh_branding.field_res_company__display_name
 #: model:ir.model.fields,field_description:jakh_branding.field_res_config_settings__display_name
 #: model:ir.model.fields,field_description:jakh_branding.field_res_users__display_name
+#: model:ir.model.fields,field_description:crm_sale_project.field_crm_lead__display_name
+#: model:ir.model.fields,field_description:crm_sale_project.field_project_project__display_name
+#: model:ir.model.fields,field_description:crm_sale_project.field_sale_order__display_name
+#: model:ir.model.fields,field_description:fleet_maintenance.field_fleet_vehicle__display_name
+#: model:ir.model.fields,field_description:fleet_maintenance.field_maintenance_equipment__display_name
+#: model:ir.model.fields,field_description:mysubscription.field_mysubscription_mysubscription__display_name
+#: model:ir.model.fields,field_description:sale_project_margin.field_project_project__display_name
+#: model:ir.model.fields,field_description:sale_project_stock_account.field_stock_move__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -273,6 +281,14 @@ msgstr "المساعدة ومعلومات المنتج"
 #: model:ir.model.fields,field_description:jakh_branding.field_res_company__id
 #: model:ir.model.fields,field_description:jakh_branding.field_res_config_settings__id
 #: model:ir.model.fields,field_description:jakh_branding.field_res_users__id
+#: model:ir.model.fields,field_description:crm_sale_project.field_crm_lead__id
+#: model:ir.model.fields,field_description:crm_sale_project.field_project_project__id
+#: model:ir.model.fields,field_description:crm_sale_project.field_sale_order__id
+#: model:ir.model.fields,field_description:fleet_maintenance.field_fleet_vehicle__id
+#: model:ir.model.fields,field_description:fleet_maintenance.field_maintenance_equipment__id
+#: model:ir.model.fields,field_description:mysubscription.field_mysubscription_mysubscription__id
+#: model:ir.model.fields,field_description:sale_project_margin.field_project_project__id
+#: model:ir.model.fields,field_description:sale_project_stock_account.field_stock_move__id
 msgid "ID"
 msgstr "المُعرف"
 
@@ -2843,6 +2859,8 @@ msgstr "العمليات"
 #. module: jakh_branding
 #: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__contact_topic__other
 #: model:ir.model.fields.selection,name:jakh_branding.selection__jakh_website_enquiry__role__other
+#: model:ir.model.fields.selection,name:fleet.selection__fleet_vehicle_model__vehicle_type__other
+#: model:ir.model.fields.selection,name:maintenance.selection__maintenance_equipment__equipment_assign_to__other
 msgid "Other"
 msgstr "أخرى"
 
@@ -3414,11 +3432,25 @@ msgstr "بانتظار الإسناد"
 
 #. module: jakh_branding
 #: model:ir.model,name:hr_work_entry.model_hr_work_entry_type
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_attendance__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_time_rule__condition_work_entry_type_ids
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_employee_report__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_employee_type_report__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_report__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_report_calendar__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__condition_work_entry_type_ids
+#: model:ir.model.fields,field_description:hr_work_entry.field_resource_calendar_attendance__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_work_entry.field_resource_calendar_leaves__work_entry_type_id
 msgid "Time Type"
 msgstr "نوع الوقت"
 
 #. module: jakh_branding
 #: model:ir.model,name:stock.model_stock_picking_batch
+#: model:ir.model.fields,field_description:stock.field_stock_add_to_wave__wave_id
+#: model:ir.model.fields,field_description:stock.field_stock_move_line__batch_id
+#: model:ir.model.fields,field_description:stock.field_stock_picking__batch_id
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__name
+#: model:ir.model.fields,field_description:stock.field_stock_picking_to_batch__batch_id
 msgid "Batch Transfer"
 msgstr "تحويل مجمّع"
 
@@ -3480,6 +3512,7 @@ msgstr ""
 #. module: jakh_branding
 #. odoo-javascript
 #: code:addons/jakh_branding/static/src/search_menu.js:0
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template__template_type
 msgid "Type"
 msgstr "النوع"
 
@@ -3498,6 +3531,7 @@ msgstr "التواريخ"
 #. module: jakh_branding
 #. odoo-javascript
 #: code:addons/jakh_branding/static/src/search_menu.js:0
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
@@ -4201,6 +4235,7 @@ msgstr "أوامر الشراء الخاصة بي غير المؤكدة من ا�
 
 #. module: jakh_branding
 #: model_terms:ir.ui.view,arch_db:jakh_branding.quotation_issuer
+#: model:ir.model.fields,field_description:stock_account.field_product_value__quantity
 msgid "Quantity"
 msgstr "الكمية"
 
@@ -4215,3 +4250,4251 @@ msgstr "التنقل بين الصفحات"
 #: code:addons/purchase/static/src/views/purchase_dashboard.xml:0
 msgid "Not Acknowledged"
 msgstr "لم يؤكدها المورد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_res_company__vat_disabled_available
+msgid "'Not Subject to VAT' Available"
+msgstr "'غير خاضع لضريبة القيمة المضافة' متاح"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:product.selection__mrp_finished_product_label_layout__print_format__2x7
+#: model:ir.model.fields.selection,name:product.selection__product_label_layout__print_format__2x7
+msgid "2 x 7"
+msgstr "2 × 7"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:product.selection__mrp_finished_product_label_layout__print_format__4x7
+#: model:ir.model.fields.selection,name:product.selection__product_label_layout__print_format__4x7
+msgid "4 x 7"
+msgstr "4 × 7"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_avco_report__avco_value
+msgid "AVCO Value"
+msgstr "قيمة AVCO"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:resource.selection__resource_calendar_leaves__count_as__absence
+msgid "Absence"
+msgstr "الغياب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_groups__access_count
+msgid "Access Count"
+msgstr "عدد قواعد الوصول"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_groups__access_ids
+msgid "Access Rules"
+msgstr "قواعد الوصول"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_product_document__attached_on_sale
+msgid "Accessible"
+msgstr "متاح"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_value__account_move_id
+msgid "Account Move"
+msgstr "حركة الحساب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_tax__account_move_line_ids
+msgid "Account Move Line"
+msgstr "بند حركة الحساب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_tax__account_reconcile_model_line_ids
+msgid "Account Reconcile Model Line"
+msgstr "بند نموذج تسوية الحساب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__accrual_move_ids
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__accrual_move_ids
+msgid "Accrual Entries"
+msgstr "قيود الاستحقاق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_needaction
+msgid "Action Needed"
+msgstr "إجراء مطلوب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_report__active_fallback
+msgid "Active Fallback"
+msgstr "القيمة البديلة أو الاحتياطية عند تعطيل الحساب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_report__active_selection
+msgid "Active Selection"
+msgstr "الخيار المحدد حاليًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_exception_decoration
+msgid "Activity Exception Decoration"
+msgstr "زخرفة استثناء النشاط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet.field_fleet_vehicle__activity_plans_ids
+#: model:ir.model.fields,field_description:fleet.field_fleet_vehicle_log_contract__activity_plans_ids
+#: model:ir.model.fields,field_description:fleet.field_fleet_vehicle_log_services__activity_plans_ids
+#: model:ir.model.fields,field_description:fleet.field_fleet_vehicle_model__activity_plans_ids
+#: model:ir.model.fields,field_description:hr.field_hr_department__activity_plans_ids
+#: model:ir.model.fields,field_description:hr.field_hr_employee__activity_plans_ids
+#: model:ir.model.fields,field_description:hr.field_hr_version__activity_plans_ids
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__activity_plans_ids
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__activity_plans_ids
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_allocation__activity_plans_ids
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_plans_ids
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_equipment__activity_plans_ids
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_request__activity_plans_ids
+#: model:ir.model.fields,field_description:purchase.field_purchase_order__activity_plans_ids
+#: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition__activity_plans_ids
+#: model:ir.model.fields,field_description:stock_landed_costs.field_stock_landed_cost__activity_plans_ids
+#: model:ir.model.fields,field_description:survey.field_survey_survey__activity_plans_ids
+#: model:ir.model.fields,field_description:survey.field_survey_user_input__activity_plans_ids
+msgid "Activity Plans"
+msgstr "خطط النشاط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_state
+msgid "Activity State"
+msgstr "حالة النشاط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_type_icon
+msgid "Activity Type Icon"
+msgstr "أيقونة نوع النشاط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_avco_report__quantity
+msgid "Added Quantity"
+msgstr "الكمية المضافة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_company__additional_identifiers
+#: model:ir.model.fields,field_description:base.field_res_partner__additional_identifiers
+#: model:ir.model.fields,field_description:base.field_res_users__additional_identifiers
+msgid "Additional Identifiers"
+msgstr "المُعرّفات الإضافية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_partner__address
+#: model:ir.model.fields,field_description:base.field_res_users__address
+msgid "Address (without name)"
+msgstr "العنوان (دون الاسم)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_partner__address_inline
+#: model:ir.model.fields,field_description:base.field_res_users__address_inline
+msgid "Address inline (without name)"
+msgstr "العنوان في سطر واحد (دون الاسم)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_value__adjustment
+msgid "Adjustment"
+msgstr "التسوية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:project.selection__project_collaborator__access_mode__advanced_edit
+msgid "Advanced Edit"
+msgstr "تعديل متقدم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__age
+msgid "Age"
+msgstr "العمر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package__all_children_package_ids
+msgid "All Children Package"
+msgstr "جميع الطرود التابعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_calendar_event__allday
+msgid "All Day Duration"
+msgstr "مدة اليوم بالكامل"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:project.selection__project_project__privacy_visibility__portal
+msgid "All internal users and invited portal users"
+msgstr "كل المستخدمين الداخليين ومستخدمو البوابة المدعوون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_time_rule__leave_compensation_rate
+msgid "Allocate %"
+msgstr "نسبة التخصيص %"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_time_rule__allocation_type_id
+msgid "Allocate to"
+msgstr "التخصيص إلى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__allocation_display_warning
+msgid "Allocation Display Warning"
+msgstr "تحذير عرض المخصصات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_employee__allocation_from_working_schedule_id
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_version__allocation_from_working_schedule_id
+msgid "Allocation from working schedule"
+msgstr "المخصص من جدول العمل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_advance_payment_inv__allow_invoice_overages
+msgid "Allow Invoice Overages"
+msgstr "السماح بفوترة الكميات الزائدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__allows_negative
+msgid "Allow Negative"
+msgstr "السماح بالرصيد السالب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__allow_request_on_top
+msgid "Allow Request on Top"
+msgstr "السماح بالطلب في الأعلى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_stock.field_res_company__allow_spontaneous_returns
+#: model:ir.model.fields,field_description:sale_stock.field_stock_picking__allow_spontaneous_returns
+msgid "Allow Spontaneous Returns"
+msgstr "السماح بالمرتجعات دون طلب مسبق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__allowed_country_state_ids
+#: model:ir.model.fields,field_description:hr.field_hr_version__allowed_country_state_ids
+msgid "Allowed Country State"
+msgstr "الدولة المسموح بها"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__allowed_picking_ids
+msgid "Allowed Picking"
+msgstr "عمليات النقل المسموح بها"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_landed_costs.field_stock_landed_cost__allowed_product_ids
+msgid "Allowed Product"
+msgstr "المنتج المسموح به"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__allowed_request_durations
+msgid "Allowed Request Durations"
+msgstr "مدد الطلب المسموح بها"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__allowed_work_entry_type_ids
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_accrual_plan__allowed_work_entry_type_ids
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_allocation__allowed_work_entry_type_ids
+#: model:ir.model.fields,field_description:hr_work_entry.field_res_company__allowed_work_entry_type_ids
+#: model:ir.model.fields,field_description:hr_work_entry.field_resource_calendar_attendance__allowed_work_entry_type_ids
+#: model:ir.model.fields,field_description:hr_work_entry.field_resource_calendar_leaves__allowed_work_entry_type_ids
+msgid "Allowed Work Entry Type"
+msgstr "نوع قيد العمل المسموح به"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:crm.selection__crm_team_member__assignment_rules__unlimited
+msgid "Always in rotation"
+msgstr "ضمن التناوب دائمًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition_line__price_subtotal
+msgid "Amount"
+msgstr "مبلغ"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order__amount_unpaid
+msgid "Amount Remaining"
+msgstr "المبلغ المتبقي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__departure_apply_date
+#: model:ir.model.fields,field_description:hr.field_hr_employee_departure__apply_date
+#: model:ir.model.fields,field_description:hr.field_hr_version__departure_apply_date
+msgid "Apply Date"
+msgstr "تاريخ التطبيق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__apply_friday
+msgid "Apply Friday"
+msgstr "تطبيق يوم الجمعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__departure_apply_immediately
+#: model:ir.model.fields,field_description:hr.field_hr_employee_departure__apply_immediately
+#: model:ir.model.fields,field_description:hr.field_hr_version__departure_apply_immediately
+msgid "Apply Immediately"
+msgstr "التطبيق فورًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_landed_costs.field_product_product__landed_cost_on_product_ids
+#: model:ir.model.fields,field_description:stock_landed_costs.field_product_template__landed_cost_on_product_ids
+msgid "Apply Landed Cost On"
+msgstr "تطبيق التكلفة الإضافية على"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__apply_monday
+msgid "Apply Monday"
+msgstr "تطبيق يوم الاثنين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__apply_on_public_holidays
+msgid "Apply On Public Holidays"
+msgstr "التطبيق في العطلات الرسمية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__apply_saturday
+msgid "Apply Saturday"
+msgstr "تطبيق يوم السبت"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__apply_sunday
+msgid "Apply Sunday"
+msgstr "تطبيق يوم الأحد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__apply_thursday
+msgid "Apply Thursday"
+msgstr "تطبيق يوم الخميس"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__apply_tuesday
+msgid "Apply Tuesday"
+msgstr "تطبيق يوم الثلاثاء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__apply_wednesday
+msgid "Apply Wednesday"
+msgstr "تطبيق يوم الأربعاء"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:maintenance.selection__maintenance_request__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays_attendance.field_hr_leave_attendance_report__leave_hours
+msgid "Approved Time Off"
+msgstr "الإجازات التي تمت الموافقة عليها"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__4
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__4
+msgid "April"
+msgstr "أبريل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__departure_action_date
+#: model:ir.model.fields,field_description:hr.field_hr_employee_departure__action_date
+#: model:ir.model.fields,field_description:hr.field_hr_version__departure_action_date
+msgid "Archive Employee On"
+msgstr "أرشفة الموظف في"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_project_task_type__rating_active
+msgid "Ask for Ratings"
+msgstr "طلب التقييمات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey_crm.field_survey_survey__team_id
+msgid "Assign Leads to"
+msgstr "إسناد العملاء المهتمين إلى "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_project_task__project_sharing_portal_user_ids
+msgid "Assignable Portal Users"
+msgstr "مستخدمو البوابة القابلون للإسناد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package__child_package_dest_ids
+msgid "Assigned Contained Packages"
+msgstr "الطرود المضمنة المحددة "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_res_partner__specific_property_product_pricelist
+#: model:ir.model.fields,field_description:product.field_res_users__specific_property_product_pricelist
+msgid "Assigned Pricelist"
+msgstr "قائمة الأسعار المسندة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__hr_icon_display__presence_home
+msgid "At Home"
+msgstr "في المنزل"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__hr_icon_display__presence_office
+msgid "At Office"
+msgstr "في المكتب"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__hr_icon_display__presence_other
+msgid "At Other"
+msgstr "في مكان آخر"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:sale.selection__product_template__reinvoice_policy__sales_price
+msgid "At Sales price"
+msgstr "بسعر البيع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_expense.field_hr_expense__attach_receipts_to_invoice
+msgid "Attach receipts to future customer invoices"
+msgstr "إرفاق الإيصالات بفواتير العملاء المستقبلية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_attachment_count
+msgid "Attachment Count"
+msgstr "عدد المرفقات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__attachment_is_visible
+msgid "Attachment Is Visible"
+msgstr "المرفق ظاهر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_employee__attendance_based
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_version__attendance_based
+#: model:ir.model.fields,field_description:hr_attendance.field_res_company__attendance_based
+msgid "Attendance Based"
+msgstr "حسب الحضور"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_res_company__attendance_work_entry_type_id
+#: model:ir.model.fields,field_description:hr_holidays_attendance.field_res_company__attendance_work_entry_type_id
+msgid "Attendance Time Type"
+msgstr "نوع وقت الحضور"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_res_company__attendance_validation
+msgid "Attendance Validation"
+msgstr "اعتماد الحضور"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__product_template_attribute_value_ids
+msgid "Attribute Values"
+msgstr "قيم الخصائص"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__8
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__8
+msgid "August"
+msgstr "أغسطس"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_res_company__auto_check_out_mode
+msgid "Auto Check Out Mode"
+msgstr "وضع تسجيل الخروج التلقائي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm.field_crm_team_member__assignment_rules
+msgid "Auto-Assignment Rules"
+msgstr "قواعد الإسناد التلقائي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__batch_auto_confirm
+msgid "Auto-confirm"
+msgstr "التأكيد التلقائي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__auto_batch
+msgid "Automatic Batches"
+msgstr "الدفعات التلقائية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_res_company__sale_automatic_invoice
+msgid "Automatic Invoicing"
+msgstr "الفوترة التلقائية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_stock.field_stock_replenishment_info__sale_delay
+msgid "Availability Time"
+msgstr "وقت التوفر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_company__available_additional_identifiers_metadata
+#: model:ir.model.fields,field_description:base.field_res_partner__available_additional_identifiers_metadata
+#: model:ir.model.fields,field_description:base.field_res_users__available_additional_identifiers_metadata
+msgid "Available Additional Identifiers Metadata"
+msgstr "البيانات الوصفية للمُعرّفات الإضافية المتاحة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet.field_fleet_vehicle__next_assignation_date
+msgid "Available From"
+msgstr "متاحة من"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_label_layout__available_packaging_ids
+msgid "Available Packaging"
+msgstr "التغليف المتاح"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_payment__available_return_partner_bank_ids
+msgid "Available Return Partner Bank"
+msgstr "البنوك الشريكة المتاحة لإعادة الأموال"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_partner__available_routing_schemes
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_users__available_routing_schemes
+msgid "Available Routing Schemes"
+msgstr "أنظمة التوجيه المتاحة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_users_apikeys_description__available_scopes_count
+msgid "Available Scopes Count"
+msgstr "عدد النطاقات المتاحة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_stock_warehouse_orderpoint__available_vendor
+msgid "Available Vendor"
+msgstr "الموردون المتاحون"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__product_category__property_cost_method__average
+#: model:ir.model.fields.selection,name:account.selection__product_template__cost_method__average
+#: model:ir.model.fields.selection,name:account.selection__res_company__cost_method__average
+msgid "Average Cost (AVCO)"
+msgstr "متوسط التكلفة (AVCO)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_partner_bank__bank_bic
+msgid "BIC/SWIFT"
+msgstr "BIC/SWIFT"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey.field_survey_survey__background_image_filename
+msgid "Background Filename"
+msgstr "اسم ملف الخلفية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:product.selection__mrp_finished_product_label_layout__barcode_format__barcode
+#: model:ir.model.fields.selection,name:product.selection__product_label_layout__barcode_format__barcode
+msgid "Barcode 1D"
+msgstr "باركود أحادي البعد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__batch_creation_type
+msgid "Batch Creation"
+msgstr "إنشاء الدفعات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__batch_properties_definition
+msgid "Batch Properties"
+msgstr "خصائص الدفعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order__bill_matched_ratio
+msgid "Bill Matched Ratio"
+msgstr "نسبة مطابقة الفواتير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_account_bank_statement_line__bill_paid_by_employee
+#: model:ir.model.fields,field_description:hr_expense.field_account_move__bill_paid_by_employee
+msgid "Bill Paid By Employee"
+msgstr "فاتورة دفعها الموظف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__bill_to_receive
+msgid "Bill to Receive"
+msgstr "فاتورة بانتظار الاستلام"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_project.field_account_analytic_line__billable_type
+msgid "Billable Type"
+msgstr "النوع القابل للفوترة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_product_category__property_account_billed_not_received_id
+#: model:ir.model.fields,field_description:purchase.field_res_company__account_billed_not_received_id
+msgid "Billed Not Received Account"
+msgstr "حساب المفوتر غير المستلم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_product_category__property_account_billed_not_received_active
+msgid "Billed Not Received Account Active"
+msgstr "حساب المفوتر غير المستلم مفعّل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_product_category__property_account_bills_to_receive_id
+#: model:ir.model.fields,field_description:purchase.field_res_company__account_bills_to_receive_id
+msgid "Bills to Receive Account"
+msgstr "حساب الفواتير المنتظرة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_product_category__property_account_bills_to_receive_active
+msgid "Bills to Receive Account Active"
+msgstr "حساب الفواتير المنتظرة مفعّل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__birthday_month
+msgid "Birthday Month"
+msgstr "شهر الميلاد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__phone_blacklisted
+msgid "Blacklisted Phone is Phone"
+msgstr "الهاتف الذي تم إدراجه في القائمة السوداء هو هاتف"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:base.selection__res_company__report_tables_id__bold
+msgid "Bold"
+msgstr "عريض"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:base.selection__res_company__report_tables_id__boxed
+msgid "Boxed"
+msgstr "مؤطّر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_attendance__break_duration
+msgid "Break Duration"
+msgstr "مدة الاستراحة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_res_company__attendance_break_management
+msgid "Break Management on Checkout"
+msgstr "إدارة الاستراحة عند تسجيل الخروج"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_session__browser_language
+msgid "Browser Language"
+msgstr "لغة المتصفح"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_session__browser_version
+msgid "Browser Version"
+msgstr "إصدار المتصفح"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:base.selection__res_company__report_tables_id__bubble
+msgid "Bubble"
+msgstr "فقاعي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__allocation_validation_type__hr
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__leave_validation_type__hr
+msgid "By HR Responsible"
+msgstr "بواسطة مسؤول الموارد البشرية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__allocation_validation_type__both
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__leave_validation_type__both
+msgid "By HR Responsible and Time Off Approver"
+msgstr "بواسطة مسؤول الموارد البشرية ومعتمد الإجازات"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__allocation_validation_type__manager
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__leave_validation_type__manager
+msgid "By Time Off Approver"
+msgstr "بواسطة معتمد الإجازات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__cogs_aml_ids
+msgid "COGS lines"
+msgstr "بنود تكلفة البضاعة المباعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_account_move_line__cogs_move_ids
+msgid "COGS stock moves"
+msgstr "حركات مخزون تكلفة البضاعة المباعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__count_days_as__calendar
+msgid "Calendar Days"
+msgstr "أيام تقويمية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:calendar.selection__calendar_event__privacy__members_only
+msgid "Calendar Members Only"
+msgstr "أعضاء التقويم فقط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__calendar_source
+msgid "Calendar Source"
+msgstr "مصدر التقويم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar__calendar_type
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_attendance__calendar_type
+msgid "Calendar Type"
+msgstr "نوع التقويم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_res_users__calendar_user_ids
+msgid "Calendar User"
+msgstr "مستخدم التقويم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey.field_survey_survey__session_question_can_answer
+msgid "Can Answer Current Question"
+msgstr "يمكنه الإجابة عن السؤال الحالي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__can_edit_account
+msgid "Can Edit Account"
+msgstr "يمكن تعديل الحساب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template__user_has_access
+msgid "Can User access"
+msgstr "يمكن للمستخدم الوصول"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet.field_res_partner__partner_cars_count
+#: model:ir.model.fields,field_description:fleet.field_res_users__partner_cars_count
+msgid "Cars Count"
+msgstr "عدد السيارات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_res_company__cash_rounding_loss_account_id
+msgid "Cash Rounding Loss Account"
+msgstr "حساب خسائر تقريب النقد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_res_company__cash_rounding_profit_account_id
+msgid "Cash Rounding Profit Account"
+msgstr "حساب الأرباح من تقريب النقد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_product__catalog_is_in_order
+msgid "Catalog Is In Order"
+msgstr "الكتالوج ضمن الطلب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_product_product__catalog_is_in_selected_section
+msgid "Catalog Is In Selected Section"
+msgstr "الكتالوج موجود في القسم المحدد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet.field_fleet_vehicle__car_value
+msgid "Catalog Value (Tax Incl.)"
+msgstr "قيمة الكتالوج (شاملة الضريبة)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project_sale_expense.field_account_analytic_line__category
+msgid "Category"
+msgstr "الفئة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_project.field_account_analytic_line__category_report
+msgid "Category Report"
+msgstr "تقرير الفئة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:maintenance.selection__maintenance_request__state__changes_requested
+msgid "Changes Requested"
+msgstr "طلبات التغييرات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_attendance__in_image
+msgid "Check-In Image"
+msgstr "صورة تسجيل الحضور"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__child_all_count
+msgid "Child All Count"
+msgstr "عدد كل التابعين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__child_count
+msgid "Child Count"
+msgstr "عدد التابعين"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_survey__certification_report_layout__classic-1_company
+msgid "Classic #1"
+msgstr "كلاسيكي 1"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_survey__certification_report_layout__classic-1_black
+msgid "Classic #1 Black"
+msgstr "كلاسيكي 1 أسود"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_survey__certification_report_layout__classic-2_company
+msgid "Classic #2"
+msgstr "كلاسيكي 2"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_survey__certification_report_layout__classic-2_black
+msgid "Classic #2 Black"
+msgstr "كلاسيكي 2 أسود"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_partner_bank__clearing_label_id
+msgid "Clearing Label"
+msgstr "تسمية حساب التسوية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_account_bank_statement_line__closing_datetime
+#: model:ir.model.fields,field_description:stock_account.field_account_move__closing_datetime
+msgid "Closing Date"
+msgstr "تاريخ الإغلاق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_move_line__cogs_origin_id
+msgid "Cogs Origin"
+msgstr "أصل التروس"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__collapse_composition
+msgid "Collapse Composition"
+msgstr "تصغير أداة الإنشاء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__collapse_prices
+msgid "Collapse Prices"
+msgstr "تصغير قائمة الأسعار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_resource__color
+msgid "Color"
+msgstr "اللون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_timesheet.field_account_analytic_line__color
+msgid "Color Index"
+msgstr "مؤشر اللون"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:base.selection__res_company__report_tables_id__column
+msgid "Column"
+msgstr "العمود"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:base.selection__res_company__report_tables_id__compact
+msgid "Compact"
+msgstr "مضغوط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_currency_rate__company_currency_id
+msgid "Company Currency"
+msgstr "عملة الشركة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_partner__contact_address_inline
+#: model:ir.model.fields,field_description:base.field_res_users__contact_address_inline
+#: model:ir.model.fields,field_description:mail.field_res_partner__contact_address_inline
+#: model:ir.model.fields,field_description:mail.field_res_users__contact_address_inline
+msgid "Complete Address inline"
+msgstr "العنوان الكامل في سطر واحد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_value__computed_value_description
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__value_computed_justification
+msgid "Computed Value Description"
+msgstr "وصف القيمة المحسوبة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__condition_label
+msgid "Condition"
+msgstr "الشرط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__consolidation_currency_id
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__consolidation_currency_id
+msgid "Consolidation Currency"
+msgstr "عملة التجميع "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package__child_package_ids
+msgid "Contained Packages"
+msgstr "العبوات المضمنة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package__contained_quant_ids
+msgid "Contained Quant"
+msgstr "الكميات المضمنة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet.field_fleet_vehicle_log_contract__cost_subtype_id
+msgid "Contract Type"
+msgstr "نوع العقد"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:crm.selection__crm_lead2opportunity_partner_mass__name__convert_and_merge
+msgid "Convert & Merge with Opportunities"
+msgstr "التحويل والدمج مع الفرص"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense_product_job_position_limit__company_currency_id
+msgid "Cost Currency"
+msgstr "عملة التكلفة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_product_product__cost_method
+#: model:ir.model.fields,field_description:account.field_product_template__cost_method
+#: model:ir.model.fields,field_description:account.field_res_company__cost_method
+msgid "Cost Method"
+msgstr "طريقة حساب التكلفة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_product_category__property_cost_method
+msgid "Costing Method"
+msgstr "طريقة حساب التكاليف"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:sale_project.selection__account_analytic_line__category_report__costs
+msgid "Costs"
+msgstr "التكاليف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__count_as
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__count_as
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_leaves__count_as
+msgid "Count As"
+msgstr "يُحتسب كـ"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__count_days_as
+msgid "Count Days as"
+msgstr "احتساب الأيام كـ"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__count_picking_batch
+msgid "Count Picking Batch"
+msgstr "عدد دفعات النقل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_inventory_adjustment_name__counting_date
+msgid "Counting Date"
+msgstr "تاريخ التعداد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar__country_id
+msgid "Country"
+msgstr "الدولة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base_address_extended.field_res_city__country_code
+#: model:ir.model.fields,field_description:resource.field_resource_calendar__country_code
+msgid "Country Code"
+msgstr "رمز الدولة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__country_work_entry_type_ids
+msgid "Country Work Entry Type"
+msgstr "نوع قيد العمل حسب الدولة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_purchase.field_product_product__service_tracking
+#: model:ir.model.fields,field_description:sale_purchase.field_product_template__service_tracking
+msgid "Create on Order"
+msgstr "الإنشاء عند الطلب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__create_uid
+#: model:ir.model.fields,field_description:sale_stock.field_return_reason__create_uid
+msgid "Created by"
+msgstr "أنشئ بواسطة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__create_date
+#: model:ir.model.fields,field_description:sale_stock.field_return_reason__create_date
+msgid "Created on"
+msgstr "أنشئ في"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_session__is_current
+#: model:ir.model.fields,field_description:hr.field_hr_employee__exceptional_location_id
+msgid "Current"
+msgstr "الحالي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__current_date_version
+msgid "Current Date Employee Record"
+msgstr "تاريخ السجل الحالي للموظف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__current_version_id
+msgid "Current Employee Record"
+msgstr "سجل الموظف الحالي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_skills.field_hr_job__current_job_skill_ids
+msgid "Current Job Skill"
+msgstr "المهارات الوظيفية الحالية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_employee__current_work_entry_type_id
+msgid "Current Time Type"
+msgstr "نوع الوقت الحالي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_value__current_value_description
+msgid "Current Value Description"
+msgstr "وصف القيمة الحالية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_value__current_value_details
+msgid "Current Value Details"
+msgstr "تفاصيل القيمة الحالية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:stock.selection__stock_orderpoint_suggest__based_on__custom
+#: model:ir.model.fields.selection,name:stock.selection__stock_replenishment_info__based_on__custom
+#: model:ir.model.fields.selection,name:stock.selection__stock_warehouse_orderpoint__min_max_based_on__custom
+msgid "Custom Demand"
+msgstr "طلب مخصص"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__request_unit__hour
+msgid "Custom Hours"
+msgstr "ساعات مخصصة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_lot_label_layout__custom_quantity
+msgid "Custom Quantity"
+msgstr "كمية مخصصة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__product_custom_attribute_value_ids
+msgid "Custom Values"
+msgstr "القيم المخصصة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_account_analytic_line__order_id
+msgid "Customer Order"
+msgstr "طلب العميل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__customer_product_reference
+msgid "Customer Product Reference"
+msgstr "مرجع منتج العميل"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__res_company__inventory_period__daily
+msgid "Daily"
+msgstr "يوميًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__daily_demand
+msgid "Daily Demand"
+msgstr "الطلب اليومي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_replenishment_info__danger_level
+msgid "Danger Level"
+msgstr "مستوى الخطر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_location__date
+#: model:ir.model.fields,field_description:purchase.field_purchase_bill_line_match__date
+#: model:ir.model.fields,field_description:purchase.field_purchase_bill_union__date
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_employee_report__working_schedule_aligned_date_from
+msgid "Date From"
+msgstr "من تاريخ"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__request_date_to_period
+msgid "Date Period End"
+msgstr "تاريخ نهاية الفترة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__wave_date_granularity
+msgid "Date Precision"
+msgstr "دقة التاريخ"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__quantity_period__day
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking_type__wave_date_granularity__day
+msgid "Day"
+msgstr "اليوم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_location__day_week_string
+msgid "Day Week String"
+msgstr "سلسلة أيام الأسبوع"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:resource.selection__resource_calendar_attendance__recurrency_type__days
+msgid "Days"
+msgstr "الأيام"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_project_project__rotting_days
+#: model:ir.model.fields,field_description:project.field_project_task__rotting_days
+msgid "Days Rotting"
+msgstr "أيام الانتظار دون إجراء تغيير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar__days_per_week
+msgid "Days per Week"
+msgstr "أيام العمل في الأسبوع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_project_project_stage__rotting_threshold_days
+#: model:ir.model.fields,field_description:project.field_project_task_type__rotting_threshold_days
+msgid "Days to rot"
+msgstr "عدد الأيام حتى تصل إلى مرحلة الركود "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account_debit_note.field_account_bank_statement_line__debit_origin_move_type
+#: model:ir.model.fields,field_description:account_debit_note.field_account_move__debit_origin_move_type
+msgid "Debit Origin Move Type"
+msgstr "نوع حركة أصل المدين"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__12
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__12
+msgid "December"
+msgstr "ديسمبر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_res_company__default_stock_location_id
+msgid "Default Stock Location"
+msgstr "موقع المخزون الافتراضي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__deferred_revenue
+msgid "Deferred Revenue"
+msgstr "الإيرادات المؤجلة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__qty_delivered_percent
+msgid "Delivered (%)"
+msgstr "المسلّم (%)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_product_product__sale_delay
+#: model:ir.model.fields,field_description:sale.field_product_template__sale_delay
+msgid "Delivery Time"
+msgstr "وقت التوصيل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move__product_qty
+msgid "Demand in Product UoM"
+msgstr "الطلب بوحدة قياس المنتج"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_replenishment_info__daily_demand
+msgid "Demand is"
+msgstr "الطلب هو"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__department_color
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__department_color
+msgid "Department Color"
+msgstr "لون القسم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move__description_picking
+#: model:ir.model.fields,field_description:stock.field_stock_move_line__description_picking
+msgid "Description Of Picking"
+msgstr "وصف عملية الانتقاء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move__description_picking_manual
+msgid "Description Picking Manual"
+msgstr "دليل وصف عملية الانتقاء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package__package_dest_id
+#: model:ir.model.fields,field_description:stock.field_stock_package_history__parent_dest_id
+msgid "Destination Container"
+msgstr "حاوية الوجهة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package_history__parent_dest_name
+msgid "Destination Container Name"
+msgstr "اسم حاوية الوجهة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move_line__result_package_dest_name
+msgid "Destination Package Name"
+msgstr "اسم حزمة الوجهة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_session__device_ids
+msgid "Device"
+msgstr "الجهاز"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:digest.field_res_users__digest_ids
+msgid "Digests"
+msgstr "الملخصات الدورية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__child_count
+msgid "Direct Subordinates Count"
+msgstr "عدد المرؤوسين المباشرين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_journal__disable_dashboard_graph
+msgid "Disable chart to speed up dashboard"
+msgstr "تعطيل الرسم البياني لتسريع لوحة المعلومات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__discount
+msgid "Discount (%)"
+msgstr "خصم (%)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__dismissal_date
+#: model:ir.model.fields,field_description:hr.field_hr_employee_departure__dismissal_date
+#: model:ir.model.fields,field_description:hr.field_hr_version__dismissal_date
+msgid "Dismissal Date"
+msgstr "تاريخ إنهاء الخدمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_employee__display_attendances
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_employee_public__display_attendances
+msgid "Display Attendances"
+msgstr "عرض الحضور"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_account_bank_statement_line__display_auto_complete_field
+#: model:ir.model.fields,field_description:purchase.field_account_move__display_auto_complete_field
+msgid "Display Auto Complete Field"
+msgstr "عرض حقل الإكمال التلقائي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_skills.field_hr_employee__display_certification_page
+#: model:ir.model.fields,field_description:hr_skills.field_hr_employee_public__display_certification_page
+msgid "Display Certification Page"
+msgstr "عرض صفحة الشهادة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_bill_line_match__display_matching_tag
+msgid "Display Matching Tag"
+msgstr "عرض وسم المطابقة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_res_company__display_product_images_on_so
+msgid "Display Product Images"
+msgstr "عرض صور المنتجات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition_line__display_type
+msgid "Display Type"
+msgstr "نوع العرض"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm_iap_mine.field_crm_iap_lead_industry_division__code
+msgid "Division Code"
+msgstr "رمز القطاع الفرعي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm_iap_mine.field_crm_iap_lead_industry_division__name
+msgid "Division Name"
+msgstr "اسم القطاع الفرعي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order__document_tax_mode
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__document_tax_mode
+#: model:ir.model.fields,field_description:sale.field_sale_order__document_tax_mode
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__document_tax_mode
+msgid "Document Tax Mode"
+msgstr "وضع الضريبة في المستند"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_attendance.selection__hr_attendance__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__driving_license_name
+msgid "Driving License Name"
+msgstr "الاسم في رخصة القيادة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm.field_crm_lead2opportunity_partner_mass__duplicated_lead_ids
+msgid "Duplicated Lead"
+msgstr "عميل محتمل مكرر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm.field_crm_lead2opportunity_partner_mass__duplicated_lead_ids_domain
+msgid "Duplicated Lead Ids Domain"
+msgstr "نطاق معرّفات العملاء المحتملين المكررين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_attendance__duration_based
+msgid "Duration Based"
+msgstr "حسب المدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__work_entry_type_request_unit
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__request_unit
+msgid "Duration Type"
+msgstr "نوع المدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_company__routing_identifier
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_partner__routing_identifier
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_users__routing_identifier
+msgid "EDI Routing Address"
+msgstr "عنوان توجيه EDI"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_edi_ubl.field_sale_order_line__edi_customer_product_ref
+msgid "Edi Customer Product Ref"
+msgstr "مرجع منتج العميل للتبادل الإلكتروني"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__effective_route_id
+msgid "Effective Route"
+msgstr "المسار الفعلي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_stock_warehouse_orderpoint__effective_vendor_id
+msgid "Effective Vendor"
+msgstr "المورد النشط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_export_work_entries__eligible_employee_line_ids
+msgid "Eligible Employees"
+msgstr "الموظفون المؤهلون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__elligible_for_accrual_rate
+#: model:ir.model.fields,field_description:hr_holidays.field_resource_calendar_leaves__elligible_for_accrual_rate
+msgid "Eligible for Accrual Rate"
+msgstr "مستحق لاحتساب معدل تراكم الإجازات / الرصيد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__version_id
+msgid "Employee Record"
+msgstr "سجل الموظف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__version_ids
+msgid "Employee Records"
+msgstr "سجلات الموظفين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__versions_count
+msgid "Employee Records Count"
+msgstr "عدد سجلات الموظف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_account_setup_bank_manual_config__employee_salary_amount_is_percentage
+#: model:ir.model.fields,field_description:hr.field_res_partner_bank__employee_salary_amount_is_percentage
+msgid "Employee Salary Amount Is Percentage"
+msgstr "مبلغ راتب الموظف هو نسبة مئوية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__calendar_source__employee
+msgid "Employee Schedule"
+msgstr "الجدول الزمني للموظف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__employee_tolerance
+msgid "Employee Tolerance"
+msgstr "مدة التأخير المسموح بها للموظفين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_res_users__employee_bank_account_ids
+msgid "Employee's Bank Accounts"
+msgstr "حسابات الموظفين المصرفية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__employee_domain
+msgid "Employees"
+msgstr "الموظفون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__employer_tolerance
+msgid "Employer Tolerance"
+msgstr "الفترة التي لا يتب حسابها كوقت عمل إضافي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__departure_reason_id
+#: model:ir.model.fields,field_description:hr.field_hr_employee_departure__departure_reason_id
+#: model:ir.model.fields,field_description:hr.field_hr_version__departure_reason_id
+msgid "End Reason"
+msgstr "سبب انتهاء الخدمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet.field_fleet_vehicle_log_services__date_to
+msgid "End of Service"
+msgstr "نهاية الخدمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet_maintenance.field_fleet_vehicle__equipment_ids
+msgid "Equipment"
+msgstr "المعدات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet_maintenance.field_fleet_vehicle__equipment_count
+msgid "Equipment Count"
+msgstr "عدد المعدات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm.field_crm_lead2opportunity_partner_mass__force_assignment
+msgid "Even if assigned"
+msgstr "حتى لو كان مسندًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__threshold_operator__exceed
+msgid "Exceed"
+msgstr "يتجاوز"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__existing_bill_id
+msgid "Existing Bill"
+msgstr "فاتورة موجودة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_account_bank_statement_line__existing_expense_ids
+#: model:ir.model.fields,field_description:hr_expense.field_account_move__existing_expense_ids
+msgid "Existing Expense"
+msgstr "نفقة موجودة بالفعل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_margin.field_sale_report__purchase_price
+msgid "Expected Cost"
+msgstr "التكلفة المتوقعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_export_work_entries_employee__export_id
+msgid "Export"
+msgstr "تصدير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_product__extra_uom_ids
+msgid "Extra Packagings"
+msgstr "تغليف إضافي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order__extra_total_fields
+msgid "Extra Total Fields"
+msgstr "حقول إجمالي إضافية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__product_no_variant_attribute_value_ids
+msgid "Extra Values"
+msgstr "القيم الإضافية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__2
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__2
+msgid "February"
+msgstr "فبراير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_pdf_quote_builder.field_product_document__form_field_ids
+msgid "Fields"
+msgstr "الحقول"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__first_contract_date
+msgid "First Contract Date"
+msgstr "تاريخ أول عقد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_tax__company_country_code
+msgid "Fiscal Country Code of the Company"
+msgstr "رمز الدولة الضريبي للشركة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:resource.selection__resource_calendar__calendar_type__fixed
+msgid "Fixed"
+msgstr "ثابت"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__fixed_term
+#: model:ir.model.fields,field_description:hr.field_hr_version__fixed_term
+msgid "Fixed Term"
+msgstr "مدة محددة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_follower_ids
+msgid "Followers"
+msgstr "المتابعين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_partner_ids
+msgid "Followers (Partners)"
+msgstr "المتابعين (الشركاء)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_purchase_order_line__forecasted_location_id
+#: model:ir.model.fields,field_description:stock.field_stock_move__forecasted_location_id
+msgid "Forecasted Location"
+msgstr "الموقع المتوقع"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:resource.selection__resource_calendar_attendance__recurrency_end_type__forever
+msgid "Forever"
+msgstr "للأبد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__phone_formatted
+msgid "Formatted Number"
+msgstr "الرقم المنسق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_template__free_qty
+msgid "Free To Use"
+msgstr "مجاني الاستخدام"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__friday_location_id
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__friday_location_id
+#: model:ir.model.fields.selection,name:hr_attendance.selection__hr_attendance__day_of_date__4
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__week_start__4
+msgid "Friday"
+msgstr "الجمعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_res_users__friday_location_id
+msgid "Fridays"
+msgstr "أيام الجمعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__timing_start
+msgid "From"
+msgstr "من"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:sale.selection__product_document__attached_on_sale__quotation
+msgid "From Quotation"
+msgstr "من عرض السعر"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave__request_duration__full
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__request_unit__day
+msgid "Full Day"
+msgstr "يوم كامل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package__complete_name
+msgid "Full Package Name"
+msgstr "اسم الطرد كاملاً"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar__full_time_required_hours
+msgid "Full Time Equivalent"
+msgstr "ما يعادل دواماً كاملاً"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:purchase.selection__purchase_order__receipt_status__full
+msgid "Fully Received"
+msgstr "مستلم بالكامل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey.field_survey_question__survey_session_speed_rating_time_limit
+msgid "General Time limit (seconds)"
+msgstr "الحد الزمني العام (بالثواني)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base_geolocalize.field_res_partner__date_localization
+#: model:ir.model.fields,field_description:base_geolocalize.field_res_users__date_localization
+msgid "Geolocation Updated On"
+msgstr "تاريخ تحديث الموقع الجغرافي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:google_gmail.selection__res_users__outgoing_mail_server_type__gmail
+msgid "Gmail"
+msgstr "Gmail"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_calendar_event__google_calendar_url
+msgid "Google Calendar URL"
+msgstr "رابط تقويم Google"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_res_partner__group_rfq
+#: model:ir.model.fields,field_description:purchase_stock.field_res_users__group_rfq
+msgid "Group RFQ"
+msgstr "تجميع طلبات عروض الأسعار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__wave_group_by_date
+msgid "Group by Date"
+msgstr "التجميع حسب التاريخ"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__batch_group_by_dest_loc
+msgid "Group by Destination Location"
+msgstr "التجميع حسب موقع الوجهة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__batch_group_by_src_loc
+msgid "Group by Source Location"
+msgstr "التجميع حسب موقع المصدر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_employee__hr_responsible_id
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_version__hr_responsible_id
+msgid "HR Responsible"
+msgstr "مسؤول الموارد البشرية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package_type__has_quants
+msgid "Has Contents"
+msgstr "يحتوي على محتويات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_gamification.field_gamification_badge_user__has_edit_delete_access
+msgid "Has Edit Delete Access"
+msgstr "صلاحية التعديل والحذف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__has_existing_bill
+msgid "Has Existing Bill"
+msgstr "توجد فاتورة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__has_expense_job_position_limit
+msgid "Has Expense Job Position Limit"
+msgstr "له حد مصروفات حسب المسمى الوظيفي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_account_bank_statement_line__has_grouped_lines
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_account_move__has_grouped_lines
+msgid "Has Grouped Lines"
+msgstr "يحتوي على أسطر مجمعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move__has_lines_without_result_package
+msgid "Has Lines Without Result Package"
+msgstr "يتضمن بنوداً أو حركات لم يتم تعيين حزمة/طرد ناتج لها في الشحنة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__has_message
+msgid "Has Message"
+msgstr "يحتوي على رسالة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_account_setup_bank_manual_config__employee_has_multiple_bank_accounts
+#: model:ir.model.fields,field_description:hr.field_hr_employee__has_multiple_bank_accounts
+#: model:ir.model.fields,field_description:hr.field_res_partner_bank__employee_has_multiple_bank_accounts
+msgid "Has Multiple Bank Accounts"
+msgstr "حسابات مصرفية متعددة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order__has_overages
+msgid "Has Overages"
+msgstr "توجد كميات زائدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template__has_productless_lines
+msgid "Has Productless Lines"
+msgstr "يحتوي بنودًا بلا منتج"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_report_project_task_user__has_project_template
+msgid "Has Project Template"
+msgstr "له قالب مشروع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_company__has_vat
+#: model:ir.model.fields,field_description:base.field_res_partner__has_vat
+#: model:ir.model.fields,field_description:base.field_res_users__has_vat
+msgid "Has Tax ID"
+msgstr "يمتلك رقمًا ضريبيًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_report_project_task_user__has_template_ancestor
+msgid "Has Template Ancestor"
+msgstr "يحتوي على قالب "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_pdf_quote_builder.field_quotation_document__has_thumbnail
+msgid "Has Thumbnail"
+msgstr "يحتوي على صورة مصغرة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_allocation__hide_accrual_plan_id
+msgid "Hide Accrual Plan"
+msgstr "إخفاء خطة الاستحقاق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_payment_register__hide_payment_method
+msgid "Hide Payment Method"
+msgstr "إخفاء طريقة الدفع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_partner_bank__holder_name
+msgid "Holder Name"
+msgstr "اسم صاحب الحساب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__hourly_cost
+msgid "Hourly Cost"
+msgstr "التكلفة بالساعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__hours_per_day
+msgid "Hours Per Day"
+msgstr "ساعات العمل في اليوم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__hours_per_week
+msgid "Hours Per Week"
+msgstr "ساعات العمل في الأسبوع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_resource__hours_per_day
+msgid "Hours per Day"
+msgstr "ساعات العمل في اليوم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_account_tax__hr_expense_ids
+msgid "Hr Expense"
+msgstr "نفقات الموارد البشرية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_exception_icon
+msgid "Icon"
+msgstr "الأيقونة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__id_card_name
+msgid "Id Card Name"
+msgstr "الاسم في بطاقة الهوية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_groups__implied_by_count
+msgid "Implied By Count"
+msgstr "عدد المجموعات المُضمِّنة لها"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_groups__implied_count
+msgid "Implied Count"
+msgstr "عدد المجموعات المُضمَّنة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__payment_tolerance_type__amount
+msgid "In amount"
+msgstr "بالمبلغ "
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__payment_tolerance_type__percentage
+msgid "In percentage"
+msgstr "بالنسبة المئوية "
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking_batch__state__in_progress
+msgid "In progress"
+msgstr "قيد التنفيذ"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:crm.selection__crm_team_member__assignment_rules__limited
+msgid "In rotation, with a limit"
+msgstr "ضمن التناوب مع حد أقصى"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:auth_signup.selection__res_users__state__inactive
+msgid "Inactive"
+msgstr "غير نشط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order__incoterm_location
+msgid "Incoterm Location"
+msgstr "موقع شروط التجارة الدولية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__child_all_count
+msgid "Indirect Subordinates Count"
+msgstr "عدد المرؤوسين غير المباشرين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_attendance__recurrency_interval
+msgid "Interval"
+msgstr "الفترة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_bank_statement_line__inventory_closing
+#: model:ir.model.fields,field_description:account.field_account_move__inventory_closing
+msgid "Inventory Closing"
+msgstr "إغلاق المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_res_company__inventory_period
+msgid "Inventory Period"
+msgstr "فترة المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking__validate_button_style__invisible
+msgid "Invisible"
+msgstr "غير ظاهر"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:auth_signup.selection__res_users__state__new
+msgid "Invited"
+msgstr "مدعو"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__invoice_line_ids
+msgid "Invoice Line"
+msgstr "بند الفاتورة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_advance_payment_inv__invoice_overages
+#: model:ir.model.fields,field_description:sale.field_sale_order__invoice_overages
+msgid "Invoice Overages"
+msgstr "فوترة الكميات الزائدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__invoice_to_be_issued
+msgid "Invoice to be Issued"
+msgstr "فاتورة بانتظار الإصدار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:l10n_sa.field_account_bank_statement_line__l10n_sa_invoice_type
+#: model:ir.model.fields,field_description:l10n_sa.field_account_move__l10n_sa_invoice_type
+msgid "Invoice type"
+msgstr "نوع الفاتورة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_product_category__property_account_invoiced_not_delivered_id
+#: model:ir.model.fields,field_description:sale.field_res_company__account_invoiced_not_delivered_id
+msgid "Invoiced Not Delivered Account"
+msgstr "حساب المفوتر غير المسلّم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_product_category__property_account_invoiced_not_delivered_active
+msgid "Invoiced Not Delivered Account Active"
+msgstr "حساب المفوتر غير المسلّم مفعّل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_product_category__property_account_invoices_to_issue_id
+#: model:ir.model.fields,field_description:sale.field_res_company__account_invoices_to_issue_id
+msgid "Invoices to be Issued Account"
+msgstr "حساب الفواتير بانتظار الإصدار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_product_category__property_account_invoices_to_issue_active
+msgid "Invoices to be Issued Account Active"
+msgstr "حساب الفواتير بانتظار الإصدار مفعّل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_equipment__is_assigned
+msgid "Is Assigned"
+msgstr "مسندة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move__is_date_editable
+msgid "Is Date Editable"
+msgstr "التاريخ قابل للتعديل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__is_dropship
+msgid "Is Dropship"
+msgstr "إحالة الشحن"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__is_expense_exceeding_job_position_limit
+msgid "Is Expense Exceeding Job Position Limit"
+msgstr "المصروف يتجاوز حد المسمى الوظيفي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_is_follower
+msgid "Is Follower"
+msgstr "متابع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__is_in
+msgid "Is Incoming (valued)"
+msgstr "شحنة واردة (مقيَّمة)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_expense.field_sale_order__is_linked_to_expense_with_attachment
+msgid "Is Linked To Expense With Attachment"
+msgstr "مرتبط بمصروف له مرفق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:payment.field_res_country__is_mercado_pago_supported_country
+msgid "Is Mercado Pago Supported Country"
+msgstr "Mercado Pago مدعوم في بلدك"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__is_out
+msgid "Is Outgoing (valued)"
+msgstr "شحنة صادرة (مقيَّمة)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__is_own_expense
+msgid "Is Own Expense"
+msgstr "مصروف شخصي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_res_partner__is_pricelist_manually_set
+#: model:ir.model.fields,field_description:product.field_res_users__is_pricelist_manually_set
+msgid "Is Pricelist Manually Set"
+msgstr "قائمة الأسعار محددة يدويًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__mandatory_product
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__mandatory_product
+msgid "Is Product Mandatory"
+msgstr "المنتج إلزامي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking__is_date_editable
+msgid "Is Scheduled Date Editable"
+msgstr "التاريخ المحدد قابل للتعديل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move__is_scrap
+#: model:ir.model.fields,field_description:stock.field_stock_move_line__is_scrap
+msgid "Is Scrap"
+msgstr "إتلاف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_lot__is_scrap
+msgid "Is Scrapped"
+msgstr "مُتلَف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_bank_statement__is_statement_posted
+msgid "Is Statement Posted"
+msgstr "تم ترحيل كشف الحساب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__is_subordinate
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__is_subordinate
+msgid "Is Subordinate"
+msgstr "مرؤوس"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__is_trusted_bank_account
+msgid "Is Trusted Bank Account"
+msgstr "حساب مصرفي موثوق به"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_uom_uom__is_unece_code_supported
+msgid "Is Unece Code Supported"
+msgstr "يُدعم رمز Unece"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__is_user
+msgid "Is User"
+msgstr "مستخدم "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__is_valued
+msgid "Is Valued"
+msgstr "تم تقييمه"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move_line__is_entire_pack
+msgid "Is added through entire package"
+msgstr "تم إضافته تلقائياً من خلال مناولة أو إدراج طرد بكامل محتوياته"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_calendar_event__is_draft
+msgid "Is draft"
+msgstr "مسودة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__is_configurable_product
+msgid "Is the product configurable?"
+msgstr "هل المنتج قابل للتهيئة؟"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_location__is_valued
+msgid "Is valued inside the company"
+msgstr "يتم التقييم داخل الشركة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package__json_popover
+msgid "JSON data for popover widget"
+msgstr "بيانات JSON لأداة النافذة المنبثقة (Popover Widget)"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__1
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__1
+msgid "January"
+msgstr "يناير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__expense_job_position_limit_amount
+msgid "Job Position Limit"
+msgstr "حد المسمى الوظيفي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__expense_job_position_limit_amount_currency
+msgid "Job Position Limit in Currency"
+msgstr "حد المسمى الوظيفي بالعملة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_product_product__expense_job_position_limit_ids
+msgid "Job Position Limits"
+msgstr "حدود المسميات الوظيفية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense_product_job_position_limit__job_ids
+msgid "Job Positions"
+msgstr "المناصب الوظيفية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order__journal_id
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template__journal_id
+msgid "Journal"
+msgstr "دفتر اليومية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_replenishment_info__json_replenishment_graph
+msgid "Json Replenishment Graph"
+msgstr "رسم بياني لتجديد المخزون بتنسيق JSON"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__7
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__7
+msgid "July"
+msgstr "يوليو"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__6
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__6
+msgid "June"
+msgstr "يونيو"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_avco_report__justification
+msgid "Justification"
+msgstr "التبرير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__label
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__label
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__label
+msgid "Label"
+msgstr "بطاقة عنوان"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_bank_statement_line__sanitize_payment_reference
+#: model:ir.model.fields,field_description:account.field_account_move__sanitize_payment_reference
+msgid "Label sanitize"
+msgstr "تنقية التسمية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_departure__last_contract_date_end
+msgid "Last Contract Date End"
+msgstr "تاريخ انتهاء آخر عقد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__last_notification_date
+msgid "Last Notification Date"
+msgstr "تاريخ آخر إشعار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_currency__rate_date
+msgid "Last Rate Update"
+msgstr "آخر تحديث لسعر الصرف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_timesheet.field_project_task__last_sol_of_customer
+msgid "Last Sol Of Customer"
+msgstr "آخر بند أمر مبيعات للعميل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__write_uid
+#: model:ir.model.fields,field_description:sale_stock.field_return_reason__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__write_date
+#: model:ir.model.fields,field_description:sale_stock.field_return_reason__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث في"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_partner__partner_latitude
+#: model:ir.model.fields,field_description:base.field_res_users__partner_latitude
+msgid "Latitude"
+msgstr "خط العرض الجغرافي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__lead_days
+msgid "Lead Days"
+msgstr "مهلة التسليم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey_crm.field_survey_question__generate_lead
+#: model:ir.model.fields,field_description:survey_crm.field_survey_survey__generate_lead
+msgid "Lead Generating"
+msgstr "استقطاب العملاء المحتملين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__lead_horizon_date
+msgid "Lead Horizon Date"
+msgstr "تاريخ أفق المهلة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey_crm.field_survey_question_answer__generate_lead
+msgid "Lead creation"
+msgstr "إنشاء العملاء المحتملين"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__threshold_operator__less_than
+msgid "Less than"
+msgstr "أقل من"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:base.selection__res_company__report_tables_id__light
+msgid "Light"
+msgstr "مستخدم محدود"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:base.selection__res_users__role__group_user
+msgid "Light User"
+msgstr "مستخدم محدود"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense_product_job_position_limit__limit_amount
+msgid "Limit"
+msgstr "الحد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_add_to_wave__line_ids
+msgid "Line"
+msgstr "البند"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition_line__name
+msgid "Line Description"
+msgstr "وصف البند"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_res_company__show_sol_numbers
+#: model:ir.model.fields,field_description:sale.field_sale_order__show_sol_numbers
+msgid "Line Numbers"
+msgstr "أرقام البنود"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm.field_crm_lead2opportunity_partner_mass__link_to_matching_customer
+msgid "Link to matching customers"
+msgstr "الربط بالعملاء المطابقين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_location__work_location_type
+#: model:ir.model.fields,field_description:hr.field_hr_work_location__location_type
+msgid "Location Type"
+msgstr "نوع الموقع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__allocated_location_id
+msgid "Location for allocation"
+msgstr "موقع التخصيص"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_location__work_location_name
+msgid "Location name"
+msgstr "اسم الموقع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:mail.field_res_users__login
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_question__question_type__text_box
+msgid "Long Text"
+msgstr "نص طويل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_partner__partner_longitude
+#: model:ir.model.fields,field_description:base.field_res_users__partner_longitude
+msgid "Longitude"
+msgstr "خط الطول الجغرافي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave_accrual_level__action_with_unused_accruals__lost
+msgid "Lost (Reset)"
+msgstr "يُفقد (إعادة تعيين)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_equipment__equipment_req_properties_definition
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_request__equipment_req_properties
+msgid "Maintenance Request Properties"
+msgstr "خصائص طلب الصيانة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking_type__batch_creation_type__manual
+msgid "Manual Only"
+msgstr "يدوي فقط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__value_manual
+msgid "Manual Value"
+msgstr "التقييم اليدوي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__3
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__3
+msgid "March"
+msgstr "مارس"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__matched_invoice_count
+msgid "Matched Invoices Count"
+msgstr "عدد الفواتير المطابقة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_bill_line_match__matching_id
+msgid "Matching"
+msgstr "مطابقة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_reconcile_model__matching_order
+msgid "Matching Order"
+msgstr "أمر المطابقة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__rule_type__matching_rule
+msgid "Matching rule"
+msgstr "قاعدة المطابقة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_resource_calendar__material_resources_count
+msgid "Material Resources Count"
+msgstr "عدد الموارد المادية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:onboarding.field_onboarding_onboarding_step__done_icon
+msgid "Material Symbols Icon when completed"
+msgstr "أيقونة عند الاكتمال"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey.field_survey_question__scale_max_label_placeholder
+msgid "Max Label Placeholder"
+msgstr "نص مؤقت للحد الأعلى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm.field_crm_team__lead_all_assigned_month_exceeded
+msgid "Maximum Leads To Assign"
+msgstr "الحد الأقصى للعملاء المحتملين للإسناد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__batch_max_lines
+msgid "Maximum lines"
+msgstr "الحد الأقصى للبنود"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__batch_max_pickings
+msgid "Maximum transfers"
+msgstr "الحد الأقصى لعمليات النقل"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__5
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__5
+msgid "May"
+msgstr "مايو"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_calendar_event__meeting_activity_ids
+msgid "Meeting Activities"
+msgstr "أنشطة الاجتماع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_res_partner__meeting_display_label
+#: model:ir.model.fields,field_description:calendar.field_res_users__meeting_display_label
+msgid "Meeting Display Label"
+msgstr "عنوان شاشة عرض الاجتماع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__member_of_department
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_employee__member_of_department
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_report_calendar__member_of_department
+msgid "Member of Department"
+msgstr "عضو في القسم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_has_error
+msgid "Message Delivery error"
+msgstr "خطأ في تسليم الرسائل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_ids
+msgid "Messages"
+msgstr "الرسائل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_replenishment_info__min_coverage
+msgid "Min Coverage"
+msgstr "الحد الأدنى للتغطية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey.field_survey_question__scale_min_label_placeholder
+msgid "Min Label Placeholder"
+msgstr "نص مؤقت للحد الأدنى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__min_max_based_on_factor
+msgid "Min Max Based On Factor"
+msgstr "معامل الحد الأدنى والأقصى"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_survey__certification_report_layout__minimal_company
+msgid "Minimal"
+msgstr "بسيط"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_survey__certification_report_layout__minimal_black
+msgid "Minimal Black"
+msgstr "بسيط أسود"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__mobile_phone_formatted
+msgid "Mobile Phone Formatted"
+msgstr "رقم الجوال المنسق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__mobile_phone_sanitized
+msgid "Mobile Phone Sanitized"
+msgstr "رقم الجوال المنقح"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_add_to_wave__mode
+#: model:ir.model.fields,field_description:stock.field_stock_picking_to_batch__mode
+msgid "Mode"
+msgstr "الوضع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_time_rule_allocation_log__res_model
+msgid "Model"
+msgstr "النموذج"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_survey__certification_report_layout__modern_company
+msgid "Modern"
+msgstr "عصري"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_survey__certification_report_layout__modern_black
+msgid "Modern Black"
+msgstr "عصري أسود"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__monday_location_id
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__monday_location_id
+#: model:ir.model.fields.selection,name:hr_attendance.selection__hr_attendance__day_of_date__0
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__week_start__0
+msgid "Monday"
+msgstr "الاثنين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_res_users__monday_location_id
+msgid "Mondays"
+msgstr "أيام الاثنين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_export_work_entries__reference_month
+msgid "Month"
+msgstr "الشهر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_put_in_pack__move_line_ids
+msgid "Move lines"
+msgstr "بنود الحركة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_question__question_type__multiple_choice
+msgid "Multi-Select"
+msgstr "اختيار متعدد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__my_activity_date_deadline
+msgid "My Activity Deadline"
+msgstr "الموعد النهائي لنشاطاتي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__nationality_country_code
+msgid "Nationality"
+msgstr "الجنسية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:sale.selection__product_document__attached_on_sale__hidden
+msgid "Never"
+msgstr "مطلقًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_value__new_cost
+msgid "New Unit Cost"
+msgstr "تكلفة الوحدة الجديدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_value__new_value
+msgid "New Value"
+msgstr "قيمة جديدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__matching_order__new_first
+msgid "Newest first"
+msgstr "الأحدث أولاً "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_calendar_event_id
+msgid "Next Activity Calendar Event"
+msgstr "الفعالية التالية في تقويم الأنشطة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_date_deadline
+msgid "Next Activity Deadline"
+msgstr "الموعد النهائي للنشاط التالي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_summary
+msgid "Next Activity Summary"
+msgstr "ملخص النشاط التالي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_type_id
+msgid "Next Activity Type"
+msgstr "نوع النشاط التالي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_res_partner__meeting_next_date
+#: model:ir.model.fields,field_description:calendar.field_res_users__meeting_next_date
+msgid "Next Meeting"
+msgstr "الاجتماع التالي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_bank_statement_line__no_followup
+#: model:ir.model.fields,field_description:account.field_account_move__no_followup
+#: model:ir.model.fields,field_description:account.field_account_move_line__no_followup
+msgid "No Reminder"
+msgstr "بلا تذكير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_groups_privilege__placeholder
+msgid "No group label"
+msgstr "تسمية عدم الانتماء لأي مجموعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__non_deductible_tax
+msgid "Non Deductible Tax"
+msgstr "الضريبة غير القابلة للخصم"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__allocation_validation_type__no_validation
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__leave_validation_type__no_validation
+msgid "None"
+msgstr "لا شيء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__qty_to_invoice_raw
+msgid "Not Invoiced Quantity"
+msgstr "الكمية غير المفوترة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:purchase.selection__purchase_order__receipt_status__pending
+msgid "Not Received"
+msgstr "لم يتم الاستلام"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_bank_statement_line__company_vat_disabled
+#: model:ir.model.fields,field_description:account.field_account_financial_year_op__company_vat_disabled
+#: model:ir.model.fields,field_description:account.field_account_move__company_vat_disabled
+#: model:ir.model.fields,field_description:account.field_res_company__vat_disabled
+msgid "Not Subject to VAT"
+msgstr "غير خاضع لضريبة القيمة المضافة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__0
+msgid "Not specified"
+msgstr "غير محدد"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:purchase_requisition.selection__purchase_requisition_line__display_type__line_note
+msgid "Note"
+msgstr "الملاحظات"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:base.selection__res_company__font__noto_sans_mono
+msgid "Noto Sans Mono"
+msgstr "Noto Sans Mono"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__11
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__11
+msgid "November"
+msgstr "نوفمبر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_employee_report__number_of_days
+msgid "Number Of Days"
+msgstr "عدد الأيام"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_employee_report__number_of_hours
+msgid "Number Of Hours"
+msgstr "عدد الساعات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_needaction_counter
+msgid "Number of Actions"
+msgstr "عدد الإجراءات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_attendance__recurrency_count
+msgid "Number of Repetitions"
+msgstr "عدد مرات التكرار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_team__todo_request_count_changes_requested
+msgid "Number of Requests with Changes Requested"
+msgstr "عدد الطلبات التي طُلب تعديلها"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense__split_expense_count
+msgid "Number of Split Expenses"
+msgstr "عدد المصروفات المقسمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm.field_crm_team__opportunity_count
+msgid "Number of assigned opportunities"
+msgstr "عدد الفرص المسندة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_has_error_counter
+msgid "Number of errors"
+msgstr "عدد الأخطاء"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:resource.selection__resource_calendar_attendance__recurrency_end_type__times
+msgid "Occurrences"
+msgstr "التكرارات"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__10
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__10
+msgid "October"
+msgstr "أكتوبر"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__hr_icon_display__presence_out_of_working_hour
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__hr_presence_state__out_of_working_hour
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee_public__hr_presence_state__out_of_working_hour
+msgid "Off-Hours"
+msgstr "خارج ساعات العمل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_value__old_cost
+msgid "Old Unit Cost"
+msgstr "تكلفة الوحدة القديمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_value__old_value
+msgid "Old Value"
+msgstr "القيمة القديمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__matching_order__old_first
+msgid "Oldest first"
+msgstr "الأقدم أولاً "
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:purchase_stock.selection__res_partner__group_rfq__default
+msgid "On Order"
+msgstr "عند الطلب "
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:sale.selection__product_document__attached_on_sale__sale_order
+msgid "On Order Confirmation"
+msgstr "عند تأكيد الطلب"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:project.selection__project_task_type__rating_status__periodic
+msgid "On a periodic basis"
+msgstr "بشكل دوري"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:payment.field_res_company__onboarding_payment_module
+msgid "Onboarding Payment Module"
+msgstr "تهيئة تطبيق الدفع "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__open_button_style
+msgid "Open Button Style"
+msgstr "نمط زر الفتح"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_line__is_optional
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__is_optional
+msgid "Optional Line"
+msgstr "بند اختياري"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_report__line_name
+msgid "Order Line Name"
+msgstr "اسم بند الطلب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__order_partner_id
+msgid "Order Partner"
+msgstr "شريك الطلب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__origin_company_id
+msgid "Origin Company"
+msgstr "شركة المنشأ"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package_history__parent_orig_id
+msgid "Origin Container"
+msgstr "حاوية المصدر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package_history__parent_orig_name
+msgid "Origin Container Name"
+msgstr "اسم حاوية المنشأ"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package_history__location_id
+msgid "Origin Location"
+msgstr "موقع المنشأ"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_put_in_pack__origin_package_ids
+msgid "Origin Package"
+msgstr "الطرد الأساسي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:crm.selection__crm_team_member__assignment_rules__opt-out
+msgid "Out of rotation"
+msgstr "خارج التناوب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package__outermost_package_id
+#: model:ir.model.fields,field_description:stock.field_stock_package_history__outermost_dest_id
+msgid "Outermost Destination Container"
+msgstr "حاوية الوجهة الخارجية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:google_gmail.field_res_users__outgoing_mail_server_type
+#: model:ir.model.fields,field_description:microsoft_outlook.field_res_users__outgoing_mail_server_type
+msgid "Outgoing Mail Server Type"
+msgstr "نوع خادم البريد الصادر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__output_leave_ids
+msgid "Output Leave"
+msgstr "الإجازة الناتجة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_attendance__overtime_attendance_ids
+msgid "Overtime Attendance"
+msgstr "حضور العمل الإضافي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_res_users__owned_calendar_ids
+msgid "Owned Calendar"
+msgstr "التقويم المملوك"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move_line__package_history_id
+msgid "Package History"
+msgstr "سجل الطرود"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_package__dest_complete_name
+msgid "Package Name At Destination"
+msgstr "اسم الطرد في الوجهة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_put_in_pack__package_capacity
+msgid "Package Size"
+msgstr "حجم الطرد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking__packages_count
+msgid "Packages Count"
+msgstr "عدد الطرود"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__parent_company_id
+msgid "Parent Company"
+msgstr "الشركة الرئيسية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition_line__parent_id
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__parent_id
+msgid "Parent Section Line"
+msgstr "بند القسم الرئيسي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:purchase.selection__purchase_order__receipt_status__partial
+msgid "Partially Received"
+msgstr "مستلم جزئيًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__partner_id
+msgid "Partner"
+msgstr "الشريك"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_cash_rounding__partner_category_ids
+msgid "Partner Category"
+msgstr "فئة الشريك"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__passport_expiration_date
+#: model:ir.model.fields,field_description:hr.field_hr_version__passport_expiration_date
+msgid "Passport Expiration Date"
+msgstr "تاريخ انتهاء صلاحية جواز السفر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm.field_crm_team__assignment_optout
+msgid "Pause auto assignment"
+msgstr "إيقاف الإسناد التلقائي مؤقتًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:payment.field_res_company__pay_later_label
+msgid "Pay Later Label"
+msgstr "نص الدفع لاحقًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:payment.field_res_company__pay_now_label
+msgid "Pay Now Label"
+msgstr "نص الدفع الآن"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_reconcile_model__payment_tolerance
+msgid "Payment Tolerance"
+msgstr "التسامح في الدفع "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_reconcile_model__payment_tolerance_type
+msgid "Payment Tolerance Type"
+msgstr "نوع التسامح في الدفع "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_export_work_entries__period_start
+msgid "Period Start"
+msgstr "بداية الفترة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_export_work_entries__period_stop
+msgid "Period Stop"
+msgstr "نهاية الفترة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__product_category__property_valuation__periodic
+#: model:ir.model.fields.selection,name:account.selection__product_template__valuation__periodic
+#: model:ir.model.fields.selection,name:account.selection__res_company__inventory_valuation__periodic
+msgid "Periodic (at closing)"
+msgstr "دوري (عند الإقفال)"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__product_category__property_valuation__real_time
+#: model:ir.model.fields.selection,name:account.selection__product_template__valuation__real_time
+#: model:ir.model.fields.selection,name:account.selection__res_company__inventory_valuation__real_time
+msgid "Perpetual (at invoicing)"
+msgstr "دائم (عند الفوترة)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__phone_sanitized_blacklisted
+msgid "Phone Blacklisted"
+msgstr "تم إدراج رقم الهاتف في القائمة السوداء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__phone_mobile_search
+msgid "Phone Number"
+msgstr "رقم الهاتف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__phone_sanitized
+msgid "Phone Sanitized"
+msgstr "رقم الهاتف المنقح"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_landed_costs.field_stock_landed_cost__pickings_count
+msgid "Pickings Count"
+msgstr "عدد عمليات النقل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_pricelist_item__is_plain_discount
+msgid "Plain Discount"
+msgstr "خصم مباشر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet.field_fleet_vehicle__plan_to_change_vehicle
+msgid "Plan To Change Vehicle"
+msgstr "يخطط لتغيير المركبة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_cash_rounding__rounding
+msgid "Precision"
+msgstr " الدقة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__prepaid_expense
+msgid "Prepaid Expense"
+msgstr "مصروف مدفوع مقدمًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_res_company__prepayment_percent
+#: model:ir.model.fields,field_description:sale.field_sale_order__prepayment_percent
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template__prepayment_percent
+msgid "Prepayment"
+msgstr "الدفع المسبق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_product_product__previously_bought_by_customer
+msgid "Previously Bought By Customer"
+msgstr "اشتراه العميل سابقًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_product_category__property_price_difference_account_active
+msgid "Price Difference Account Active"
+msgstr "حساب فرق السعر مفعّل"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking__validate_button_style__primary
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking_type__open_button_style__primary
+msgid "Primary"
+msgstr "أساسي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__primary_bank_account_id
+msgid "Primary Bank Account"
+msgstr "الحساب المصرفي الأساسي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_res_users__primary_calendar_id
+msgid "Primary Calendar"
+msgstr "التقويم الأساسي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_product_label_layout__print_packaging
+msgid "Print Packaging"
+msgstr "طباعة التغليف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_label_layout__with_price
+msgid "Print With Price"
+msgstr "الطباعة مع السعر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_calendar_event__privacy_placeholder
+msgid "Privacy Placeholder"
+msgstr "نص مؤقت للخصوصية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move__procurement_values
+msgid "Procurement Values"
+msgstr "قيم الشراء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_edi_ubl.field_customer_product_reference__product_id
+msgid "Product"
+msgstr "المنتج"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__product_template_id
+msgid "Product Template"
+msgstr "قالب المنتج"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_label_layout__product_uom_ids
+msgid "Product Uom"
+msgstr "وحدة قياس المنتج"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_bill_line_match__product_uom_qty_to_invoice
+msgid "Product Uom Qty To Invoice"
+msgstr "كمية المنتج المطلوب فوترتها"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_account_bank_statement_line__product_value_id
+#: model:ir.model.fields,field_description:stock_account.field_account_move__product_value_id
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__product_value_ids
+#: model:ir.model.fields.selection,name:stock_account.selection__stock_avco_report__res_model_name__product_value
+msgid "Product Value"
+msgstr "قيمة المنتج"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_res_company__account_production_wip_account_id
+msgid "Production WIP Account"
+msgstr "حساب الإنتاج تحت التشغيل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_res_company__account_production_wip_overhead_account_id
+msgid "Production WIP Overhead Account"
+msgstr "حساب المصروفات غير المباشرة للإنتاج تحت التشغيل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_move_line__deductible_percentage
+msgid "Professional Expense Deductibility Percentage"
+msgstr "نسبة خصم المصروف المهني"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_project.field_sale_order__project_required
+msgid "Project Required"
+msgstr "المشروع مطلوب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_project.field_project_project__sale_warning_text
+msgid "Project Warning"
+msgstr "تحذير المشروع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_purchase_order__date_promised
+#: model:ir.model.fields,field_description:purchase_stock.field_purchase_order_line__date_promised
+msgid "Promised Date"
+msgstr "التاريخ الموعود"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_website__user_id
+msgid "Public User"
+msgstr "مستخدم عام (زائر)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_website__domain_punycode
+msgid "Punycode Domain"
+msgstr "نطاق Punycode"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_account_move_line__purchase_line_warn_msg
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__purchase_line_warn_msg
+msgid "Purchase Line Warn Msg"
+msgstr "رسالة تحذير بند الشراء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_account_bank_statement_line__purchase_matched_ratio
+#: model:ir.model.fields,field_description:purchase.field_account_move__purchase_matched_ratio
+msgid "Purchase Matched Ratio"
+msgstr "نسبة الشراء المطابقة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_account_move_line__purchase_matching_issue_msg
+msgid "Purchase Matching Issue Msg"
+msgstr "رسالة مشكلة مطابقة الشراء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_account_bank_statement_line__purchase_vendor_bill_id
+#: model:ir.model.fields,field_description:purchase.field_account_move__purchase_vendor_bill_id
+msgid "Purchase Vendor Bill"
+msgstr "فاتورة مورّد من المشتريات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_rule__push_domain
+msgid "Push Applicability"
+msgstr "قابلية التطبيق"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:product.selection__mrp_finished_product_label_layout__barcode_format__qr
+#: model:ir.model.fields.selection,name:product.selection__product_label_layout__barcode_format__qr
+msgid "QR Code"
+msgstr "QR Code"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__qty_overage
+msgid "Qty Overage"
+msgstr "الكمية الزائدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_bill_line_match__qty_to_invoice_raw
+msgid "Qty not invoiced"
+msgstr "الكمية غير المفوترة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__quantity_period
+msgid "Quantity Period"
+msgstr "فترة الكمية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey.field_survey_user_input__scoring_success
+msgid "Quiz Passed"
+msgstr "تم اجتياز الاختبار"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:sale_management.selection__sale_order_template__template_type__quotation
+msgid "Quotation"
+msgstr "عرض سعر"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:base.selection__res_users_apikeys_description__scope__rpc
+msgid "RPC"
+msgstr "RPC"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:product.selection__product_attribute__display_type__range
+msgid "Range"
+msgstr "المدى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__consolidation_rate
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__consolidation_rate
+msgid "Rate"
+msgstr "المعدل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__rating_ids
+msgid "Ratings"
+msgstr "التقييمات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_stock.field_return_reason__name
+msgid "Reason"
+msgstr "السبب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order__receipt_status
+msgid "Receipt Status"
+msgstr "حالة الاستلام"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_payment_register__partner_bank_id
+msgid "Recipient Account"
+msgstr "حساب المستلم"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__account_reconcile_model__rule_type__reco_model
+msgid "Reconciliation model"
+msgstr "نموذج التسوية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_time_rule_allocation_log__res_id
+msgid "Record"
+msgstr "السجل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_attendance__recurrency_end_type
+msgid "Recurrence End Condition"
+msgstr "شرط انتهاء التكرار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_attendance__recurrency_until
+msgid "Recurrence End Date"
+msgstr "تاريخ انتهاء التكرار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_attendance__recurrency
+msgid "Recurrency"
+msgstr "التكرار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_attendance__recurrency_excluded_occurences
+msgid "Recurrency Excluded Occurences"
+msgstr "التكرارات المستثناة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar_attendance__recurrency_type
+msgid "Recurrency Type"
+msgstr "نوع التكرار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:resource.field_resource_calendar__reference_calendar_id
+msgid "Reference Calendar"
+msgstr "التقويم المرجعي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__calendar_source__reference
+msgid "Reference Schedule"
+msgstr "الجدول الزمني المرجعي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_expense.field_hr_expense_split__sale_order_id
+msgid "Reinvoice to"
+msgstr "إعادة الفوترة إلى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_partner__child_ids
+#: model:ir.model.fields,field_description:base.field_res_users__child_ids
+msgid "Related Contacts"
+msgstr "جهات الاتصال ذات الصلة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_res_users__employee_public_ids
+msgid "Related employee (public)"
+msgstr "الموظف المرتبط (عام)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_res_users__all_employee_ids
+msgid "Related employees from all companies"
+msgstr "الموظفون المرتبطون في كل الشركات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__remaining_qty
+msgid "Remaining Quantity"
+msgstr "الكمية المتبقية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_replenishment_info__replenish_frequency
+msgid "Replenish Frequency"
+msgstr "تكرار إعادة التزويد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_res_company__horizon_days
+msgid "Replenishment Horizon"
+msgstr "أفق إعادة التزويد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__replenishment_uom_id_placeholder
+msgid "Replenishment Uom Id Placeholder"
+msgstr "نص موقت لمعرّف وحدة قياس تجديد المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__request_date_hour_from
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_report_calendar__request_date_hour_from
+msgid "Request Date Hour From"
+msgstr "ساعة بداية الطلب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__request_date_hour_to
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_report_calendar__request_date_hour_to
+msgid "Request Date Hour To"
+msgstr "ساعة نهاية الطلب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__work_entry_type_requires_allocation
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__requires_allocation
+msgid "Requires Allocation"
+msgstr "يتطلب تخصيصًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account_fleet.field_account_account__is_vehicle_account
+msgid "Requires vehicle"
+msgstr "يتطلب مركبة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_document__res_access_read
+#: model:ir.model.fields,field_description:sale_pdf_quote_builder.field_quotation_document__res_access_read
+msgid "Res Access Read"
+msgstr "صلاحية قراءة المورد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_document__res_access_write
+#: model:ir.model.fields,field_description:sale_pdf_quote_builder.field_quotation_document__res_access_write
+msgid "Res Access Write"
+msgstr "صلاحية تعديل المورد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__resource_calendar_attendance_ids
+msgid "Resource Calendar Attendance"
+msgstr "حضور تقويم الموارد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_avco_report__res_model_name
+msgid "Resource Model Name"
+msgstr "اسم نموذج المَورِد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__activity_user_id
+msgid "Responsible User"
+msgstr "المستخدم المسؤول"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_stock.field_stock_picking__return_reason_id
+msgid "Return Reason"
+msgstr "سبب الإرجاع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_stock.field_res_company__return_validity_days
+msgid "Return Validity Days"
+msgstr "أيام صلاحية الإرجاع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_payment__return_partner_bank_id
+msgid "Returns Bank Account"
+msgstr "حساب المرتجعات البنكي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:stock.selection__stock_package_type__package_use__reusable
+msgid "Reusable Box (totes)"
+msgstr "صندوق قابل لإعادة الاستخدام (حقائب)"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:sale_project.selection__account_analytic_line__category_report__revenues
+msgid "Revenue"
+msgstr "الإيرادات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_project_project__is_rotting
+#: model:ir.model.fields,field_description:project.field_project_task__is_rotting
+msgid "Rotting"
+msgstr "قيد الانتظار لفترة طويلة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__route_id_placeholder
+msgid "Route Id Placeholder"
+msgstr "معرف المسار (مكان احتياطي)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_company__routing_endpoint
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_partner__routing_endpoint
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_users__routing_endpoint
+msgid "Routing Endpoint"
+msgstr "نقطة نهاية التوجيه"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_company__routing_scheme
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_partner__routing_scheme
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_res_users__routing_scheme
+msgid "Routing ID"
+msgstr "معرف التوجيه"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_reconcile_model__rule_type
+msgid "Rule Type"
+msgstr "نوع القاعدة "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm_iap_mine.field_crm_iap_lead_industry__sic_group
+msgid "SIC Group"
+msgstr "مجموعة تصنيف النشاط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__message_has_sms_error
+msgid "SMS Delivery error"
+msgstr "خطأ في تسليم الرسائل النصية القصيرة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_account_setup_bank_manual_config__employee_salary_amount
+#: model:ir.model.fields,field_description:hr.field_res_partner_bank__employee_salary_amount
+msgid "Salary Allocation"
+msgstr "تخصيص الرواتب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__salary_distribution
+msgid "Salary Distribution"
+msgstr "توزيع الرواتب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__amount_rate
+msgid "Salary Rate"
+msgstr "معدل الراتب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template__team_ids
+msgid "Sales Team"
+msgstr "فريق المبيعات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__phone_sanitized
+msgid "Sanitized Number"
+msgstr "رقم هاتف سليم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__saturday_location_id
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__saturday_location_id
+#: model:ir.model.fields.selection,name:hr_attendance.selection__hr_attendance__day_of_date__5
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__week_start__5
+msgid "Saturday"
+msgstr "السبت"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_res_users__saturday_location_id
+msgid "Saturdays"
+msgstr "أيام السبت"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey.field_survey_question__save_as_nickname
+msgid "Save as nickname"
+msgstr "الحفظ كاسم مستعار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__resource_calendar_id
+msgid "Schedule"
+msgstr "جدولة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:survey.field_survey_invite__scheduled_date
+msgid "Scheduled Date"
+msgstr "التاريخ المجدول"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_request__schedule_end
+msgid "Scheduled End"
+msgstr "النهاية المجدولة "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_request_count__inventory_date
+msgid "Scheduled at"
+msgstr "الموعد المحدد في"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking__validate_button_style__secondary
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking_type__open_button_style__secondary
+msgid "Secondary"
+msgstr "ثانوي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:purchase_requisition.selection__purchase_requisition_line__display_type__line_section
+msgid "Section"
+msgstr "القسم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__section_qty
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__section_qty
+msgid "Section Quantity"
+msgstr "كمية القسم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order_line__section_uom_id
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__section_uom_id
+msgid "Section Unit of Measure"
+msgstr "وحدة قياس القسم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_skills.field_hr_resume_line_type__resume_line_type_properties_definition
+msgid "Sections Properties"
+msgstr "خصائص الأقسام"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm_iap_mine.field_crm_iap_lead_industry__division_id
+msgid "Sector"
+msgstr "القطاع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_holidays_summary_employee__holiday_type
+msgid "Select Time Type"
+msgstr "اختيار نوع الوقت"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__time_off_selectable
+msgid "Selectable in Time Off"
+msgstr "قابل للاختيار في الإجازات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_work_entry_type__resource_calendar_selectable
+msgid "Selectable in Working Schedule"
+msgstr "قابل للتحديد في جدول العمل"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:fleet.selection__fleet_vehicle__transmission__semi_automatic
+#: model:ir.model.fields.selection,name:fleet.selection__fleet_vehicle_model__transmission__semi_automatic
+msgid "Semi-Automatic"
+msgstr "نصف أوتوماتيكي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr.selection__hr_employee__birthday_month__9
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_export_work_entries__reference_month__9
+msgid "September"
+msgstr "سبتمبر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_expense.field_hr_expense_product_job_position_limit__sequence
+#: model:ir.model.fields,field_description:purchase_requisition.field_purchase_requisition_line__sequence
+#: model:ir.model.fields,field_description:sale_stock.field_return_reason__sequence
+msgid "Sequence"
+msgstr "تسلسل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_account_bank_statement_line__service_line_count
+#: model:ir.model.fields,field_description:sale.field_account_move__service_line_count
+msgid "Service Line Count"
+msgstr "عدد بنود الخدمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_session__session_identifier
+msgid "Session identifier"
+msgstr "معرّف الجلسة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_time_rule__work_entry_type_id
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__work_entry_type_id
+msgid "Set Excess to"
+msgstr "تعيين الفائض إلى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__set_package_type
+msgid "Set Package Type"
+msgstr "تعيين نوع الطرد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__sex
+#: model:ir.model.fields,field_description:hr.field_hr_version__sex
+msgid "Sex"
+msgstr "الجنس"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template__share_template
+msgid "Share"
+msgstr "مشاركة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:calendar.selection__calendar_event__effective_privacy__members_only
+msgid "Shared Calendar Members Only"
+msgstr "أعضاء التقويم المشترك فقط"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_question__question_type__char_box
+msgid "Short Text"
+msgstr "نص قصير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base_geolocalize.field_res_partner__should_be_geolocalized
+#: model:ir.model.fields,field_description:base_geolocalize.field_res_users__should_be_geolocalized
+msgid "Should Be Geolocalized"
+msgstr "يجب تحديد الموقع الجغرافي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move__should_replenish_scrapped
+msgid "Should Replenish"
+msgstr "يجب إعادة التزويد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_inventory_adjustment_name__should_show_accounting_date
+msgid "Should Show Accounting Date"
+msgstr "يجب إظهار تاريخ المحاسبة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__show_allocation
+msgid "Show Allocation Button"
+msgstr "إظهار زر التخصيص"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm.field_crm_team__show_assignment_max
+msgid "Show Assignment Max"
+msgstr "إظهار الحد الأقصى للإسناد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__birthday_public_display
+#: model:ir.model.fields,field_description:hr.field_res_users__birthday_public_display
+msgid "Show Birthday To Employees"
+msgstr "إظهار تاريخ الميلاد للموظفين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_partner_bank__show_clearing_number
+msgid "Show Clearing Number"
+msgstr "إظهار رقم التسوية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_request_count__show_expected_quantity
+msgid "Show Expected Quantity"
+msgstr "إظهار الكمية المتوقعة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_put_in_pack__show_package_capacity
+msgid "Show Package Capacity"
+msgstr "إظهار سعة الطرد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_timesheet.field_project_task__show_portal_timesheets
+msgid "Show Portal Timesheets"
+msgstr "إظهار جداول الوقت في البوابة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order__show_receive_button
+msgid "Show Receive Button"
+msgstr "إظهار زر الاستلام"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__show_check_availability
+msgid "Show Reserve Button"
+msgstr "إظهار زر الحجز"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__show_return_picking_type
+msgid "Show Return Picking Type"
+msgstr "إظهار نوع عملية الإرجاع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order__show_ship_button
+msgid "Show Ship Button"
+msgstr "إظهار زر الشحن"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__show_supply_warning
+msgid "Show Supply Warning"
+msgstr "إظهار تحذير المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_stock_replenishment_info__show_vendor_tab
+msgid "Show Vendor Tab"
+msgstr "عرض علامة تبويب \"المورّد\""
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking__show_return
+msgid "Show return button"
+msgstr "إظهار زر الإرجاع"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:l10n_sa.selection__account_move__l10n_sa_invoice_type__simplified
+msgid "Simplified"
+msgstr "مبسط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_res_company__single_check_in
+msgid "Single Check-In Attendance System"
+msgstr "نظام تسجيل حضور واحد"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:survey.selection__survey_question__question_type__simple_choice
+msgid "Single-Select"
+msgstr "اختيار واحد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_attendance__source_attendance_id
+msgid "Source Attendance"
+msgstr "الحضور المصدر"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__source_leave_id
+msgid "Source Leave"
+msgstr "الإجازة المصدر"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_leave__request_duration__specific
+msgid "Specific"
+msgstr "محدد"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_attendance.selection__res_company__auto_check_out_mode__specific_time
+msgid "Specific Time"
+msgstr "وقت محدد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__split_legal_name
+msgid "Split Legal Name"
+msgstr "تقسيم الاسم القانوني"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_project_project_stage__name
+#: model:ir.model.fields,field_description:project.field_project_task_type__name
+msgid "Stage Name"
+msgstr "اسم المرحلة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_project_task__rating_active
+msgid "Stage Rating Status"
+msgstr "حالة تصنيف المرحلة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account.selection__product_category__property_cost_method__standard
+#: model:ir.model.fields.selection,name:account.selection__product_template__cost_method__standard
+#: model:ir.model.fields.selection,name:account.selection__res_company__cost_method__standard
+msgid "Standard Price"
+msgstr "السعر القياسي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet.field_fleet_vehicle_log_services__date_from
+msgid "Start of Service"
+msgstr "بداية الخدمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_request__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_res_company__stock_confirmation_type
+msgid "Stock Confirmation Type"
+msgstr "نوع تأكيد المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_product_category__property_stock_journal
+#: model:ir.model.fields,field_description:account.field_res_company__account_stock_journal_id
+msgid "Stock Journal"
+msgstr "دفتر يومية المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_res_company__stock_text_confirmation
+msgid "Stock Text Confirmation"
+msgstr "نص رسالة SMS للتأكيد التلقائي على عمليات وحركات المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_product_category__property_stock_valuation_account_id
+#: model:ir.model.fields,field_description:account.field_res_company__account_stock_valuation_id
+msgid "Stock Valuation Account"
+msgstr "حساب تقييم المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_product_category__property_stock_valuation_account_active
+msgid "Stock Valuation Account Active"
+msgstr "حساب تقييم المخزون مفعّل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_product_category__account_stock_variation_id
+msgid "Stock Variation Account"
+msgstr "حساب فروقات المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_product_category__account_stock_variation_active
+msgid "Stock Variation Account Active"
+msgstr "حساب تغير المخزون مفعّل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__move_line_ids
+msgid "Stock move lines"
+msgstr "بنود حركة المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__move_ids
+msgid "Stock moves"
+msgstr "حركات المخزون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_cash_rounding__strategy
+msgid "Strategy"
+msgstr "استراتيجية العمل"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:base.selection__res_company__report_tables_id__striped
+msgid "Striped"
+msgstr "مخطّط"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:sale_purchase.selection__product_template__service_tracking__subcontract
+msgid "Subcontracting RFQ"
+msgstr "طلب عرض سعر للتصنيع لدى الغير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__subordinate_ids
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__subordinate_ids
+msgid "Subordinates"
+msgstr "المرؤوسون"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:purchase_requisition.selection__purchase_requisition_line__display_type__line_subsection
+msgid "Subsection"
+msgstr "القسم الفرعي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_res_partner__suggest_based_on
+#: model:ir.model.fields,field_description:purchase_stock.field_res_users__suggest_based_on
+msgid "Suggest Based On"
+msgstr "اقتراح بناءً على"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_res_partner__suggest_days
+#: model:ir.model.fields,field_description:purchase_stock.field_res_users__suggest_days
+msgid "Suggest Days"
+msgstr "الأيام المقترحة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_product_product__suggest_estimated_price
+msgid "Suggest Estimated Price"
+msgstr "اقترح سعرًا تقديريًّا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_res_partner__suggest_percent
+#: model:ir.model.fields,field_description:purchase_stock.field_res_users__suggest_percent
+msgid "Suggest Percent"
+msgstr "النسبة المئوية المقترحة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_product_product__suggested_qty
+msgid "Suggested Qty"
+msgstr "الكمية المقترحة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__sunday_location_id
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__sunday_location_id
+#: model:ir.model.fields.selection,name:hr_attendance.selection__hr_attendance__day_of_date__6
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__week_start__6
+msgid "Sunday"
+msgstr "الأحد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_res_users__sunday_location_id
+msgid "Sundays"
+msgstr "أيام الأحد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_product_replenish__partner_id
+msgid "Supplier"
+msgstr "المورد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase_stock.field_stock_warehouse_orderpoint__supplier_id_placeholder
+msgid "Supplier Id Placeholder"
+msgstr "مكان مخصص لمعرّف المُورّد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__work_entry_type_support_document
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__support_document
+msgid "Supporting Document Expected"
+msgstr "يتطلب مستندًا داعمًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_pricelist_item__price_markup
+#: model:ir.model.fields.selection,name:product.selection__product_pricelist_item__compute_price__markup
+msgid "Surcharge"
+msgstr "رسوم إضافية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_company__report_tables_id
+msgid "Table Design"
+msgstr "تصميم الجداول"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_res_company__attendance_capture_check_in
+msgid "Take Pictures on Check-In"
+msgstr "التقاط صور عند تسجيل الحضور"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_project.field_product_product__task_template_id
+#: model:ir.model.fields,field_description:sale_project.field_product_template__task_template_id
+msgid "Task Template"
+msgstr "قوالب المهام"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_project.field_project_task__sale_warning_text
+msgid "Task Warning"
+msgstr "تحذير المهمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:l10n_gcc_invoice.field_account_move_line__l10n_gcc_invoice_tax_amount
+msgid "Tax Amount"
+msgstr "مبلغ الضريبة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:purchase.selection__purchase_order__document_tax_mode__tax_excluded
+msgid "Tax Excl."
+msgstr "غير شامل الضريبة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:purchase.selection__purchase_order__document_tax_mode__tax_included
+msgid "Tax Incl."
+msgstr "شامل الضريبة "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__tax_ids
+msgid "Taxes"
+msgstr "الضرائب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_project_project__allowed_internal_user_ids
+#: model:ir.model.fields,field_description:project.field_project_role__user_ids
+msgid "Team Members"
+msgstr "أعضاء الفريق"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:project.selection__project_project__privacy_visibility__invited_users
+msgid "Team members and invited portal users"
+msgstr "أعضاء الفريق ومستخدمو البوابة المدعوون"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:project.selection__project_project__privacy_visibility__followers
+msgid "Team members only"
+msgstr "أعضاء الفريق فقط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_request__user_ids
+msgid "Technicians"
+msgstr "الفنيون"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order__sale_order_template_id
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template__name
+msgid "Template"
+msgstr "القالب"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__is_wave
+msgid "This batch is a wave"
+msgstr "هذه الدفعة موجة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__threshold_operator
+msgid "Threshold Operator"
+msgstr "معامل الحد الأقصى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_pdf_quote_builder.field_quotation_document__thumbnail
+msgid "Thumbnail"
+msgstr "صورة مصغرة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__thursday_location_id
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__thursday_location_id
+#: model:ir.model.fields.selection,name:hr_attendance.selection__hr_attendance__day_of_date__3
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__week_start__3
+msgid "Thursday"
+msgstr "الخميس"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_res_users__thursday_location_id
+msgid "Thursdays"
+msgstr "أيام الخميس"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_attendance__time_rule_id
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__time_rule_id
+msgid "Time Rule"
+msgstr "قاعدة الوقت"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__time_rule_time_range
+msgid "Time Rule Time Range"
+msgstr "النطاق الزمني لقاعدة الوقت"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project.field_project_task_stage_report__time_spent
+msgid "Time Spent"
+msgstr "الوقت المستغرق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays_attendance.field_hr_leave_attendance_report__work_entry_type_names
+msgid "Time Types"
+msgstr "أنواع الوقت"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:project_timesheet_holidays.field_project_task__leave_types_count
+msgid "Time Types Count"
+msgstr "عدد أنواع الوقت"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__timing_stop
+msgid "To"
+msgstr "إلى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__price_subtotal_to_invoice
+msgid "To Invoice"
+msgstr "بانتظار الفوترة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_warehouse_orderpoint__qty_to_order_to_max
+msgid "To Order to Reach Max"
+msgstr "الكمية المطلوبة للوصول إلى الحد الأقصى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_employee__today_attendance_ids
+msgid "Today Attendance"
+msgstr "حضور اليوم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__today_location_name
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__today_location_name
+msgid "Today Location Name"
+msgstr "موقع اليوم"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_attendance.selection__res_company__auto_check_out_mode__tolerance
+msgid "Tolerance"
+msgstr "هامش التسامح"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_res_company__display_invoice_amount_total_words
+msgid "Total amount of invoice in words"
+msgstr "إجمالي الفاتورة كتابةً"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_product_product__tracking
+#: model:ir.model.fields,field_description:stock.field_product_template__tracking
+#: model:ir.model.fields,field_description:stock.field_stock_move_line__tracking
+#: model:ir.model.fields,field_description:stock.field_stock_quant__tracking
+#: model:ir.model.fields,field_description:stock_account.field_product_value__product_tracking
+msgid "Tracking Method"
+msgstr "طريقة التتبع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order__transaction_count
+msgid "Transaction Count"
+msgstr "عدد المعاملات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking__package_history_ids
+msgid "Transfered Packages"
+msgstr "الطرود المنقولة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__is_time_rule_trimmed
+msgid "Trimmed by Time Rule"
+msgstr "مقتطع بقاعدة الوقت"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__tuesday_location_id
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__tuesday_location_id
+#: model:ir.model.fields.selection,name:hr_attendance.selection__hr_attendance__day_of_date__1
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__week_start__1
+msgid "Tuesday"
+msgstr "الثلاثاء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_res_users__tuesday_location_id
+msgid "Tuesdays"
+msgstr "أيام الثلاثاء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_move__picking_code
+#: model:ir.model.fields,field_description:stock.field_stock_move_line__picking_code
+#: model:ir.model.fields,field_description:stock.field_stock_picking__picking_type_code
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__picking_type_code
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__code
+#: model:ir.model.fields,field_description:stock_dropshipping.field_stock_picking_type__code
+msgid "Type of Operation"
+msgstr "نوع العملية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account_edi_ubl_cii.field_uom_uom__unece_code
+msgid "UN/ECE Code"
+msgstr "رمز الأمم المتحدة/اللجنة الاقتصادية لأوروبا"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:crm.field_crm_lead__utm_reference
+#: model:ir.model.fields,field_description:sale.field_account_move__utm_reference
+#: model:ir.model.fields,field_description:sale.field_sale_order__utm_reference
+#: model:ir.model.fields,field_description:sale.field_sale_report__utm_reference
+#: model:ir.model.fields,field_description:utm.field_utm_mixin__utm_reference
+msgid "UTM Reference"
+msgstr "مرجع UTM"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:resource.selection__resource_calendar__calendar_type__undefined
+msgid "Undefined"
+msgstr "غير محدد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_order__is_unfulfilled
+msgid "Unfulfilled Orders"
+msgstr "طلبات غير منفذة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_work_entry_type__unit_of_measure
+msgid "Unit"
+msgstr "الوحدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_margin.field_sale_order_line__purchase_price
+#: model:ir.model.fields,field_description:sale_margin.field_sale_order_template_line__purchase_price
+msgid "Unit Cost"
+msgstr "تكلفة الوحدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale_management.field_sale_order_template_line__price_unit
+msgid "Unit Price"
+msgstr "سعر الوحدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_order_line__price_unit_product_uom
+msgid "Unit Price Product UoM"
+msgstr "سعر الوحدة بوحدة قياس المنتج"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_move_line__open_on
+msgid "Unreconciled On"
+msgstr "غير مسوى في"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:sale.field_sale_report__untaxed_delivered_amount
+msgid "Untaxed Amount Delivered"
+msgstr "المبلغ غير الخاضع للضريبة المسلّم"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:resource.selection__resource_calendar_attendance__recurrency_end_type__date
+msgid "Until"
+msgstr "حتى"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_category__anglo_saxon_accounting
+msgid "Use Anglo-Saxon Accounting"
+msgstr "استخدام المعايير المحاسبية الأنجلوساكسونية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet_maintenance.field_maintenance_equipment__equipment_assign_to
+#: model:ir.model.fields,field_description:maintenance.field_maintenance_equipment__equipment_assign_to
+msgid "Used By"
+msgstr "تم استخدامه بواسطة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_session__user_agent
+msgid "User Agent"
+msgstr "وكيل المستخدم (المتصفح)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:mail.field_res_role__user_ids_count
+msgid "User Ids Count"
+msgstr "عدد المستخدمين"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__user_state
+msgid "User Status"
+msgstr "حالة المستخدم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_res_users__session_ids
+msgid "User sessions"
+msgstr "جلسات المستخدم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__expected_hours
+msgid "Usual work hours"
+msgstr "ساعات العمل المعتادة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__account_tax__ubl_cii_tax_exemption_reason_code__vatex-fr-f
+msgid "VATEX-FR-F - Second-hand sales"
+msgstr "VATEX-FR-F - مبيعات السلع المستعملة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__account_tax__ubl_cii_tax_exemption_reason_code__vatex-fr-i
+msgid "VATEX-FR-I - Sales of works of art"
+msgstr "VATEX-FR-I - مبيعات الأعمال الفنية"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:account_edi_ubl_cii.selection__account_tax__ubl_cii_tax_exemption_reason_code__vatex-fr-j
+msgid "VATEX-FR-J - Sales of antiques"
+msgstr "VATEX-FR-J - مبيعات التحف"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking__validate_button_style
+msgid "Validate Button Style"
+msgstr "نمط زر الاعتماد"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_attendance.selection__hr_attendance__state__validated
+msgid "Validated"
+msgstr "تم التصديق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_res_company__attendance_validation_tolerance
+msgid "Validation Tolerance (Hours)"
+msgstr "هامش التسامح في الاعتماد (بالساعات)"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_product_product__valuation
+#: model:ir.model.fields,field_description:account.field_product_template__valuation
+#: model:ir.model.fields,field_description:account.field_res_company__inventory_valuation
+msgid "Valuation"
+msgstr "التقييم"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_product_product__lot_valuated
+#: model:ir.model.fields,field_description:stock_account.field_product_template__lot_valuated
+#: model:ir.model.fields,field_description:stock_account.field_stock_lot__lot_valuated
+msgid "Valuation by Lot/Serial"
+msgstr "التقييم حسب الدفعة/الرقم التسلسلي"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__value_justification
+msgid "Value Description"
+msgstr "وصف القيمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:resource.selection__resource_calendar__calendar_type__variable
+msgid "Variable"
+msgstr "متغير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:product.field_product_document__variant_attribute_value_ids
+msgid "Variant Attribute Value"
+msgstr "قيمة سمة المتغير"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_account__account_stock_variation_id
+msgid "Variation Account"
+msgstr "حساب الفروقات"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_account_account__account_stock_variation_active
+msgid "Variation Account Active"
+msgstr "حساب الفروقات نشط"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:fleet_maintenance.field_maintenance_equipment__vehicle_id
+#: model:ir.model.fields.selection,name:fleet_maintenance.selection__maintenance_equipment__equipment_assign_to__vehicle
+msgid "Vehicle"
+msgstr "المركبة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_purchase_bill_union__vendor_bill_id
+msgid "Vendor Bill"
+msgstr "فاتورة المورد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_res_partner__purchase_incoterm_id
+#: model:ir.model.fields,field_description:purchase.field_res_users__purchase_incoterm_id
+msgid "Vendor Incoterm"
+msgstr "شروط التسليم الدولية للمورد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:purchase.field_res_partner__purchase_incoterm_location
+#: model:ir.model.fields,field_description:purchase.field_res_users__purchase_incoterm_location
+msgid "Vendor Incoterm Location"
+msgstr "موقع شروط التسليم للمورد"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:account.field_res_company__vat_check_vies
+msgid "Verify VAT Numbers with VIES"
+msgstr "التحقق من الأرقام الضريبية عبر VIES"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_resource_calendar__version_ids
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_export_work_entries_employee__version_ids
+msgid "Version"
+msgstr "الإصدار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__version_revision
+msgid "Version Revision"
+msgstr "مراجعة الإصدار"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__wave_location_ids
+msgid "Wave Locations"
+msgstr "مواقع الموجة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_type__wave_category_ids
+msgid "Wave Product Categories"
+msgstr "فئات منتجات الموجة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_website__domain
+msgid "Website Domain"
+msgstr "نطاق الموقع الإلكتروني"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:base.field_website__name
+msgid "Website Name"
+msgstr "اسم الموقع الإلكتروني"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee__wednesday_location_id
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__wednesday_location_id
+#: model:ir.model.fields.selection,name:hr_attendance.selection__hr_attendance__day_of_date__2
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__week_start__2
+msgid "Wednesday"
+msgstr "الأربعاء"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_res_users__wednesday_location_id
+msgid "Wednesdays"
+msgstr "أيام الأربعاء"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__quantity_period__week
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking_type__wave_date_granularity__week
+msgid "Week"
+msgstr "الأسبوع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__week_start
+msgid "Week Starts On"
+msgstr "يبدأ الأسبوع في"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:resource.selection__resource_calendar_attendance__recurrency_type__weeks
+msgid "Weeks"
+msgstr "أسابيع"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:project.selection__project_task_type__rating_status__stage
+msgid "When reaching this stage"
+msgstr "عند الوصول إلى هذه المرحلة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave__work_entry_type_increases_duration
+msgid "Work Entry Type Increases Duration"
+msgstr "نوع قيد العمل يزيد المدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__work_phone_formatted
+msgid "Work Phone Formatted"
+msgstr "رقم هاتف العمل المنسق"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr.field_hr_employee_public__work_phone_sanitized
+msgid "Work Phone Sanitized"
+msgstr "رقم هاتف العمل المنقح"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_attendance.selection__res_company__attendance_validation__no_validation
+msgid "Worked days are automatically approved"
+msgstr "أيام العمل تُعتمد تلقائيًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_attendance.selection__res_company__attendance_validation__tolerance_validation
+msgid "Worked days require approval if outside tolerance"
+msgstr "أيام العمل تتطلب اعتمادًا إذا تجاوزت هامش التسامح"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_attendance.selection__res_company__attendance_validation__manual_validation
+msgid "Worked days require manual approval"
+msgstr "أيام العمل تتطلب اعتمادًا يدويًا"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_holidays.selection__hr_work_entry_type__count_days_as__working
+msgid "Working Days"
+msgstr "أيام العمل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_time_rule__working_hours_mode
+msgid "Working Hours Mode"
+msgstr "وضع ساعات العمل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_attendance.field_hr_attendance__resource_calendar_id
+msgid "Working Schedule"
+msgstr "جدول العمل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:calendar.field_res_users__writable_calendar_ids
+msgid "Writable Calendar"
+msgstr "تقويم قابل للتعديل"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_work_entry.field_hr_export_work_entries__reference_year
+msgid "Year"
+msgstr "السنة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_hr_leave_accrual_level__yearly_gain
+msgid "Yearly Gain"
+msgstr "الزيادة السنوية"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:l10n_sa.field_account_bank_statement_line__l10n_sa_confirmation_datetime
+#: model:ir.model.fields,field_description:l10n_sa.field_account_move__l10n_sa_confirmation_datetime
+#: model:ir.model.fields,field_description:l10n_sa.field_zatca_mixin__l10n_sa_confirmation_datetime
+msgid "ZATCA Issue Date"
+msgstr "تاريخ الإصدار من هيئة الزكاة والضريبة والجمارك"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:l10n_sa.field_account_bank_statement_line__l10n_sa_qr_code_str
+#: model:ir.model.fields,field_description:l10n_sa.field_account_move__l10n_sa_qr_code_str
+#: model:ir.model.fields,field_description:l10n_sa.field_zatca_mixin__l10n_sa_qr_code_str
+msgid "ZATCA QR Code"
+msgstr "رمز QR الخاص بـ ZATCA "
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:hr_holidays.field_resource_resource__leave_date_to
+msgid "__default__"
+msgstr "افتراضي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:stock.selection__stock_add_to_wave__mode__new
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking_to_batch__mode__new
+msgid "a new batch transfer"
+msgstr "دفعة نقل جديدة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:stock.selection__stock_add_to_wave__mode__existing
+#: model:ir.model.fields.selection,name:stock.selection__stock_picking_to_batch__mode__existing
+msgid "an existing batch transfer"
+msgstr "دفعة نقل قائمة"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__working_hours_mode__day
+msgid "per day"
+msgstr "في اليوم"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__working_hours_mode__week
+msgid "per week"
+msgstr "في الأسبوع"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__estimated_shipping_volume
+msgid "shipping_volume"
+msgstr "حجم الشحنة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock.field_stock_picking_batch__estimated_shipping_weight
+msgid "shipping_weight"
+msgstr "وزن الشحنة"
+
+#. module: jakh_branding
+#: model:ir.model.fields,field_description:stock_account.field_stock_move__account_move_id
+msgid "stock_move_id"
+msgstr "stock_move_id"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__working_hours_mode__schedule_day
+msgid "the daily schedule"
+msgstr "الجدول الزمني اليومي"
+
+#. module: jakh_branding
+#: model:ir.model.fields.selection,name:hr_work_entry.selection__hr_time_rule__working_hours_mode__schedule_week
+msgid "the weekly schedule"
+msgstr "الجدول الزمني الأسبوعي"

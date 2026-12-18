@@ -52,5 +52,17 @@ class FieldLabels(unittest.TestCase):
                         self.fail(f'Field label made from a code name: {stored[0]}')
 
 
+    def test_engine_labels_left_in_english_have_arabic(self):
+        """Owner, 18 December 2026: built-in labels such as "Receipt Status" read English on Arabic screens. The
+        engine's catalogs of the 12 October 2026 build leave about 800 such labels empty; jakh_branding supplies
+        them (most from the engine's own later catalogs, the rest written for JAKH)."""
+        catalog = (ADDONS / 'jakh_branding/i18n/ar.po').read_text()
+        block = re.search(r'#: model:ir.model.fields,field_description:purchase.field_purchase_order__receipt_status\n'
+                          r'msgid "Receipt Status"\nmsgstr "([^"]+)"', catalog)
+        self.assertIsNotNone(block)
+        self.assertEqual(block.group(1), 'حالة الاستلام')
+        engine_refs = re.findall(r'^#: model:ir\.model\.fields(?:\.selection)?,(?:field_description|name):(?!jakh_)', catalog, re.M)
+        self.assertGreater(len(engine_refs), 1000)
+
 if __name__ == '__main__':
     unittest.main()

@@ -28602,3 +28602,9 @@ msgstr "يشمل الاستئجار"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_subcontract_service_entry__jakh_finance_agreement
 msgid "Billed through a finance agreement"
 msgstr "تُفوتر عبر اتفاقية مالية"
+
+#. module: jakh_operations
+#. odoo-javascript
+#: code:addons/jakh_operations/static/src/purchase_dashboard.xml:0
+msgid "On-time delivery"
+msgstr "التوصيل في الوقت المحدد"

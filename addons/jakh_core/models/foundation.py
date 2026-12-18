@@ -5,6 +5,8 @@ from lxml import etree
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+from ..text_case import sentence_case
+
 # Preliminaries headings (1 November 2026, plan M1), in the order of NRM2 work section 1 (main
 # contractor's cost items), with the employer's requirements first and mobilisation and
 # demobilisation last. Estimate preliminaries lines use them, and so do the preliminaries WBS
@@ -321,6 +323,32 @@ class ModuleMenu(models.Model):
         return result
 
     @api.model
+    def _jakh_sentence_case_native_menus(self):
+        """The engine's menus and the pages they open in sentence case, like JAKH's own (owner, 18 December 2026).
+
+        Only the English source name changes; Arabic and other translations are kept as they are. Menus JAKH
+        names itself (its areas, NATIVE_APPS, RENAMED_NATIVE_MENUS, Saved Dashboards) keep their chosen names.
+        """
+        chosen = {xmlid for xmlid, *_rest in NATIVE_APPS} | {xmlid for xmlid, _name in RENAMED_NATIVE_MENUS}
+        chosen.add('spreadsheet_dashboard.spreadsheet_dashboard_menu_root')
+        data = self.env['ir.model.data'].sudo().search([('model', '=', 'ir.ui.menu')])
+        native = {row.res_id for row in data
+                  if not row.module.startswith(('jakh_', '__')) and row.complete_name not in chosen}
+        seen = set()
+        menus = self.sudo().with_context(lang='en_US', active_test=False).browse(sorted(native)).exists()
+        for menu in menus:
+            if menu.name and sentence_case(menu.name) != menu.name:
+                menu.write({'name': sentence_case(menu.name)})
+            action = menu.action
+            if not action or (action._name, action.id) in seen:
+                continue
+            seen.add((action._name, action.id))
+            xmlid = action.get_external_id().get(action.id, '')
+            name = action.with_context(lang='en_US').name
+            if xmlid and not xmlid.startswith(('jakh_', '__')) and name and sentence_case(name) != name:
+                action.with_context(lang='en_US').write({'name': sentence_case(name)})
+
+    @api.model
     def _jakh_configure_module_menus(self):
         if not self.env.is_system():
             raise AccessError(self.env._('Module menu configuration requires system administration.'))
@@ -361,6 +389,7 @@ class ModuleMenu(models.Model):
                     # Upstream translations describe the replaced name; this addon's ar.po
                     # supplies the new one when translations load.
                     menu.update_field_translations('name', dict.fromkeys(translated, False))
+        self._jakh_sentence_case_native_menus()
         finance = self.env.ref('jakh_core.group_finance')
         for xmlid in FINANCE_ONLY_MARGIN_MENUS:
             if menu := self.env.ref(xmlid, raise_if_not_found=False):
