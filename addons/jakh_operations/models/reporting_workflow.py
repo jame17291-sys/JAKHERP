@@ -164,7 +164,15 @@ class ProjectControlReport(models.TransientModel):
             budget = Decimal(str(wbs.budget_amount))
             revised_budget = budget + facts['budget_revision']
             actual = facts['actual_cost']
-            final_cost = Decimal(str(latest_forecast[key].amount)) if key in latest_forecast else revised_budget
+            approved_cost = Decimal(str(latest_forecast[key].amount)) if key in latest_forecast else revised_budget
+            # Demo test 18 Dec 2026, item 8: what is already spent is part of the final cost, so the forecast final
+            # cost never sits below posted actual cost. The approved figure stays on the row so the overrun past it
+            # is still flagged (project_health's forecast_below_actual) and the forecast can be re-approved.
+            final_cost = max(approved_cost, actual)
+            if actual > approved_cost:
+                basis = 'actual_floor'
+            else:
+                basis = 'approved' if key in latest_forecast else 'budget_fallback'
             status = latest_progress.get(key)
             planned = Decimal(str(status.planned_value)) if status else Decimal(0)
             earned = Decimal(str(status.earned_value)) if status else Decimal(0)
@@ -173,7 +181,7 @@ class ProjectControlReport(models.TransientModel):
                 'wbs_id': wbs.id, 'parent_wbs_id': wbs.parent_id.id, 'original_budget': float(budget), 'revised_budget': float(revised_budget),
                 'commitments': float(facts['commitment']), 'received_cost': float(facts['receipt']),
                 'actual_cost': float(actual), 'forecast_final_cost': float(final_cost),
-                'forecast_basis': 'approved' if key in latest_forecast else 'budget_fallback',
+                'forecast_basis': basis, 'approved_forecast_cost': float(approved_cost),
                 'forecast_date': str(latest_forecast[key].date) if key in latest_forecast else False,
                 'forecast_to_complete': float(max(Decimal(0), final_cost - actual)),
                 'original_revenue': float(revenue[key]), 'variation_revenue': float(facts['variation_revenue']),
@@ -189,7 +197,7 @@ class ProjectControlReport(models.TransientModel):
 
     @api.model
     def _basis_note(self):
-        return _('Company-currency project control as of the selected date. Actual costs are posted accounting costs, including approved labour/plant journals. Received exposure is separate. Forecast final cost uses the latest approved WBS forecast, or revised budget. Planned and earned values use the latest accepted cumulative schedule status per WBS on or before the report date. Project CPI and SPI are ratios of total earned value to total actual cost and total planned value. An index shows "Not enough data" where its denominator is not positive. Cash values use current approved forecasts due on or before that date.')
+        return _('Company-currency project control as of the selected date. Actual costs are posted accounting costs, including approved labour/plant journals. Received exposure is separate. Forecast final cost uses the latest approved WBS forecast, or revised budget, and is never below posted actual cost. Planned and earned values use the latest accepted cumulative schedule status per WBS on or before the report date. Project CPI and SPI are ratios of total earned value to total actual cost and total planned value. An index shows "Not enough data" where its denominator is not positive. Cash values use current approved forecasts due on or before that date.')
 
     def action_generate(self):
         self.ensure_one()
@@ -208,7 +216,11 @@ class ProjectControlReportLine(models.TransientModel):
     _inherit = 'jakh.project.control.report.line'
 
     forecast_basis = fields.Selection([('approved', 'Approved forecast'),
-        ('budget_fallback', 'Provisional revised budget')], readonly=True, string='Forecast source')
+        ('budget_fallback', 'Provisional revised budget'),
+        ('actual_floor', 'Posted cost, above the approved forecast')], readonly=True, string='Forecast source')
+    approved_forecast_cost = fields.Monetary(readonly=True, string='Approved forecast',
+        help='The latest approved forecast (or the revised budget where none is approved). Where posted cost is '
+             'higher, the forecast final cost is the posted cost and this line asks for a new forecast.')
     forecast_date = fields.Date(readonly=True, string='Approved forecast date')
 
     # Native pivot sum/average would misstate project indices. WBS indices stay

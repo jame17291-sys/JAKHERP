@@ -31,6 +31,24 @@ class PurchaseOrderLine(models.Model):
 
     jakh_amendment_id = fields.Many2one('jakh.subcontract.amendment', readonly=True, copy=False, check_company=True)
 
+    def _jakh_bill_taxes(self):
+        """Taxes of a supplier bill line for certified subcontract work. A subcontract order line without
+        tax still bills with input VAT (findings 2 and 3 of the 18 December 2026 demo test): the product's
+        purchase tax, else the company's default purchase tax, mapped by the order's fiscal position. An
+        order line that names its taxes keeps them, so a zero-rated or exempt order stays as it is."""
+        self.ensure_one()
+        if self.tax_ids:
+            return self.tax_ids
+        taxes = self.product_id.supplier_taxes_id._filter_taxes_by_company(self.company_id) or self.company_id.account_purchase_tax_id
+        if self.order_id.fiscal_position_id:
+            taxes = self.order_id.fiscal_position_id.map_tax(taxes)
+        return taxes
+
+    def _jakh_bill_line_values(self):
+        values = self._prepare_account_move_line()
+        values['tax_ids'] = [Command.set(self._jakh_bill_taxes().ids)]
+        return values
+
     def _jakh_service_lines(self):
         # Derive authority from the project link, never from a writable flag. Hire, leases and borrowing are
         # accepted by their days on hire on their hire-in (plan E6), not by service entries.
@@ -195,7 +213,7 @@ class SubcontractServiceEntry(models.Model):
         quantity = min(_decimal(self.net_accepted_quantity), accepted - billed)
         if quantity <= 0:
             raise UserError(_('This subcontract has no accepted quantity left to bill.'))
-        values = self.purchase_line_id._prepare_account_move_line()
+        values = self.purchase_line_id._jakh_bill_line_values()
         values['quantity'] = float(quantity)
         bill = self.env['account.move']._create_jakh_service_bill(self, {
             'move_type': 'in_invoice', 'company_id': self.company_id.id,
@@ -364,7 +382,7 @@ class AccountMove(models.Model):
                 raise UserError(_('A subcontract bill must retain the confirmed order supplier, company and currency.'))
             if (line.product_id != purchase.product_id or line.product_uom_id != purchase.uom_id
                     or abs(_decimal(line.price_unit) - _decimal(purchase.price_unit)) > QUANTITY_EPSILON
-                    or line.discount or set(line.tax_ids.ids) != set(purchase.tax_ids.ids) or line.quantity <= 0):
+                    or line.discount or line.tax_ids not in (purchase.tax_ids, purchase._jakh_bill_taxes()) or line.quantity <= 0):
                 raise UserError(_('A subcontract bill must match the approved product, unit, rate and taxes with a positive quantity.'))
             sign = Decimal(-1) if move.move_type == 'in_refund' else Decimal(1)
             quantities[purchase.id] += sign * _decimal(line.quantity)

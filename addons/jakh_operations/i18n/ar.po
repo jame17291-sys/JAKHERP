@@ -6266,7 +6266,8 @@ msgstr "الأساس"
 #. odoo-python
 #: code:addons/jakh_operations/models/subcontract_cash_workflow.py:0
 msgid ""
-"Bill an agreed subcontract through its SES-derived payment certificate."
+"Bill an agreed subcontract through the payment certificate made from its "
+"service entry."
 msgstr ""
 "فوتر أعمال مقاول الباطن من خلال المستخلص المستند إلى محضر قبول الأعمال "
 "المعتمد."
@@ -6631,23 +6632,23 @@ msgid ""
 "Company-currency project control as of the selected date. Actual costs are "
 "posted accounting costs, including approved labour/plant journals. Received "
 "exposure is separate. Forecast final cost uses the latest approved WBS "
-"forecast, or revised budget. Planned and earned values use the latest "
-"accepted cumulative schedule status per WBS on or before the report date. "
-"Project CPI and SPI are ratios of total earned value to total actual cost "
-"and total planned value. An index shows \"Not enough data\" where its "
-"denominator is not positive. Cash values use current approved forecasts due "
-"on or before that date."
+"forecast, or revised budget, and is never below posted actual cost. Planned "
+"and earned values use the latest accepted cumulative schedule status per WBS"
+" on or before the report date. Project CPI and SPI are ratios of total "
+"earned value to total actual cost and total planned value. An index shows "
+"\"Not enough data\" where its denominator is not positive. Cash values use "
+"current approved forecasts due on or before that date."
 msgstr ""
 "ضبط المشروع بعملة الشركة حتى التاريخ المحدد. التكاليف الفعلية هي التكاليف "
 "المحاسبية المرحلة، بما فيها قيود العمالة والمعدات المعتمدة. يُعرض تعرض "
 "التكلفة المستلمة بشكل مستقل. تعتمد التكلفة النهائية المتوقعة على أحدث تنبؤ "
-"معتمد لبند هيكل تجزئة العمل أو الميزانية المعدلة. تعتمد القيم المخططة "
-"والمكتسبة على أحدث حالة تراكمية مقبولة للجدول الزمني لكل بند حتى تاريخ "
-"التقرير. مؤشر أداء التكلفة للمشروع هو إجمالي القيمة المكتسبة مقسوماً على "
-"إجمالي التكلفة الفعلية، ومؤشر أداء الجدول الزمني هو إجمالي القيمة المكتسبة "
-"مقسوماً على إجمالي القيمة المخططة. يظهر المؤشر «البيانات غير كافية» عندما لا"
-" يكون المقام موجباً. تعتمد القيم النقدية على التنبؤات الحالية المعتمدة "
-"والمستحقة حتى ذلك التاريخ."
+"معتمد لبند هيكل تجزئة العمل أو الميزانية المعدلة، ولا تقل أبداً عن التكلفة "
+"الفعلية المرحّلة. تعتمد القيم المخططة والمكتسبة على أحدث حالة تراكمية مقبولة"
+" للجدول الزمني لكل بند حتى تاريخ التقرير. مؤشر أداء التكلفة للمشروع هو "
+"إجمالي القيمة المكتسبة مقسوماً على إجمالي التكلفة الفعلية، ومؤشر أداء الجدول"
+" الزمني هو إجمالي القيمة المكتسبة مقسوماً على إجمالي القيمة المخططة. يظهر "
+"المؤشر «البيانات غير كافية» عندما لا يكون المقام موجباً. تعتمد القيم النقدية"
+" على التنبؤات الحالية المعتمدة والمستحقة حتى ذلك التاريخ."
 
 #. module: jakh_operations
 #. odoo-python
@@ -8755,8 +8756,8 @@ msgstr "تشغيل الآن"
 
 #. module: jakh_operations
 #: model:ir.model,name:jakh_operations.model_jakh_subcontract_payment_certificate
-msgid "SES-derived subcontract payment certificate"
-msgstr "مستخلص مقاول باطن مستند إلى محضر قبول الأعمال"
+msgid "Subcontract payment certificate from accepted work"
+msgstr "مستخلص مقاول باطن من الأعمال المقبولة"
 
 #. module: jakh_operations
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_production_readiness__sso_mfa_verified
@@ -28044,8 +28045,12 @@ msgstr "الفعلي"
 #. odoo-python
 #: code:addons/jakh_operations/models/project_health.py:0
 #, python-format
-msgid "Posted cost is %(amount)s above the forecast final cost"
-msgstr "التكلفة المرحّلة أعلى من التكلفة النهائية المتوقعة بمقدار %(amount)s"
+msgid ""
+"Posted cost is %(amount)s above the approved forecast; approve a new "
+"forecast"
+msgstr ""
+"التكلفة المرحّلة أعلى من التوقع المعتمد بمقدار %(amount)s؛ اعتمد توقعًا "
+"جديدًا"
 
 #. module: jakh_operations
 #. odoo-javascript
@@ -28612,3 +28617,37 @@ msgstr "ترتيب تقارير النظرة العامة على المشروع"
 #: model:ir.model.fields,field_description:jakh_operations.field_jakh_vat_return_summary__net_tax_amount
 msgid "Net VAT before adjustments"
 msgstr "صافي ضريبة القيمة المضافة قبل التسويات"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/change_control.py:0
+msgid ""
+"Enter the estimated cost of %s before submitting it, so its margin is known."
+msgstr "أدخل التكلفة التقديرية لـ %s قبل تقديمه، ليُعرف هامش ربحه."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid ""
+"Less arrived than expected for %s. Say why in the remarks or on the item "
+"before submitting."
+msgstr ""
+"وصلت كمية أقل من المتوقع لـ %s. اذكر السبب في الملاحظات أو على البند قبل "
+"التقديم."
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/site_receipt.py:0
+msgid "Short delivery: %s. Remarks: %s"
+msgstr "نقص في التوريد: %s. الملاحظات: %s"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/commercial.py:0
+msgid ""
+"Set the advance recovery taxes: VAT is charged on the amount after advance "
+"recovery, so the recovery line carries the same VAT as the gross work."
+msgstr ""
+"حدد ضرائب استرداد الدفعة المقدمة: تُحتسب ضريبة القيمة المضافة على المبلغ بعد"
+" استرداد الدفعة المقدمة، لذا يحمل سطر الاسترداد ضريبة الأعمال الإجمالية "
+"نفسها."

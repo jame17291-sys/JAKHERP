@@ -7,6 +7,7 @@ posted to a project account that project control does not have."""
 import ast
 import importlib.util
 from collections import Counter
+from datetime import date
 
 from dateutil.relativedelta import relativedelta
 
@@ -477,7 +478,7 @@ class TestReportCatalogue(TransactionCase):
         self.assertAlmostEqual(sum(rows.mapped('commitment')), -50)
         self.assertTrue(Issue.search([('kind', '=', 'cost_without_type'), ('res_id', '=', orphan.id)]))
 
-    def test_vat_summary_adds_up_tagged_items_by_box_and_month(self):
+    def test_vat_summary_adds_up_tagged_items_by_box_and_return_period(self):
         """F05 reads the tax tags of posted journal items by box of a UAE return, signed as the return
         shows them: a box formula starting with '-' (sales) turns the ledger's credits positive. Working
         figures only; it posts and files nothing."""
@@ -517,25 +518,42 @@ class TestReportCatalogue(TransactionCase):
             if not draft:
                 move.action_post()
             return move
-        today = fields.Date.context_today(self.Analysis)
-        this_month, last_month = today.replace(day=1), today.replace(day=1) - relativedelta(months=1)
-        # Last month: a sale of 1,000 with 50 VAT and a purchase of 400 with 20 VAT.
-        post(last_month, [(sales, -1000, tag('QRVAT1B')), (output_vat, -50, tag('QRVAT1T')), (purchases, 400, tag('QRVAT9B')),
-                          (input_vat, 20, tag('QRVAT9T')), (clearing, 630, Tag)])
-        # This month: a sale of 300 with 15 VAT, a credit note of 100 with 5 VAT, an item tagged for the
+        first, second = date(2026, 2, 10), date(2026, 4, 5)
+        # 10 February: a sale of 1,000 with 50 VAT and a purchase of 400 with 20 VAT.
+        post(first, [(sales, -1000, tag('QRVAT1B')), (output_vat, -50, tag('QRVAT1T')), (purchases, 400, tag('QRVAT9B')),
+                     (input_vat, 20, tag('QRVAT9T')), (clearing, 630, Tag)])
+        # 5 April: a sale of 300 with 15 VAT, a credit note of 100 with 5 VAT, an item tagged for the
         # Saudi return, and a draft that is not posted.
-        post(this_month, [(sales, -300, tag('QRVAT1B')), (output_vat, -15, tag('QRVAT1T')), (sales, 100, tag('QRVAT1B')),
-                          (output_vat, 5, tag('QRVAT1T')), (sales, -999, tag('QRVAT1B', saudi)), (clearing, 1209, Tag)])
-        post(this_month, [(sales, -777, tag('QRVAT1B')), (clearing, 777, Tag)], draft=True)
+        post(second, [(sales, -300, tag('QRVAT1B')), (output_vat, -15, tag('QRVAT1T')), (sales, 100, tag('QRVAT1B')),
+                      (output_vat, 5, tag('QRVAT1T')), (sales, -999, tag('QRVAT1B', saudi)), (clearing, 1209, Tag)])
+        post(second, [(sales, -777, tag('QRVAT1B')), (clearing, 777, Tag)], draft=True)
         accountant = self.person('accountant', 'qa.catalogue.vat')
-        rows = self.env['jakh.vat.return.summary'].with_user(accountant).search([('report_id', '=', report.id)])
+        Summary = self.env['jakh.vat.return.summary'].with_user(accountant)
+        # Calendar quarters: January to March and April to June. Every box of the return is listed in
+        # each period, at 0 when it has no entries (finding 2 of the 18 December 2026 demo test).
+        self.company.jakh_vat_period_start = '1'
+        self.env.flush_all()
+        rows = Summary.search([('report_id', '=', report.id)])
+        q1, q2 = date(2026, 1, 1), date(2026, 4, 1)
         self.assertEqual({(row.box, row.date): (row.base_amount, row.tax_amount) for row in rows}, {
-            ('uae_1b', last_month): (1000, 50), ('uae_9', last_month): (400, 20), ('uae_1b', this_month): (200, 10)})
-        self.assertEqual(sum(rows.filtered(lambda row: row.date == last_month).mapped('net_tax_amount')), 30)
-        self.assertEqual(sum(rows.filtered(lambda row: row.date == this_month).mapped('net_tax_amount')), 10)
-        self.assertEqual(len(rows), 3, 'One row per box and month')
-        self.assertEqual(len(set(rows.ids)), 3)
-        self.assertEqual(rows.filtered(lambda row: row.box == 'uae_9').report_line_id, boxes['uae_9'])
+            ('uae_1b', q1): (1000, 50), ('uae_9', q1): (400, 20), ('uae_1b', q2): (200, 10), ('uae_9', q2): (0, 0)})
+        self.assertEqual(len(rows), 4, 'One row per box and return period')
+        self.assertEqual(len(set(rows.ids)), 4)
+        first_period = rows.filtered(lambda row: row.date == q1)
+        self.assertEqual(set(first_period.mapped('period')), {'2026-01 to 2026-03'})
+        self.assertEqual(set(first_period.mapped('period_end')), {date(2026, 3, 31)})
+        self.assertEqual(sum(first_period.mapped('output_tax_amount')), 50, 'Box 8')
+        self.assertEqual(sum(first_period.mapped('input_tax_amount')), 20, 'Box 11')
+        self.assertEqual(sum(first_period.mapped('net_tax_amount')), 30, 'Box 14')
+        self.assertEqual(sum(rows.filtered(lambda row: row.date == q2).mapped('net_tax_amount')), 10)
+        self.assertEqual(rows.filtered(lambda row: row.box == 'uae_9')[:1].report_line_id, boxes['uae_9'])
+        # Periods staggered by the Federal Tax Authority, February to April: both dates fall in one period.
+        self.company.jakh_vat_period_start = '2'
+        self.env.flush_all()
+        rows = Summary.search([('report_id', '=', report.id)])
+        self.assertEqual({(row.box, row.date, row.period): (row.base_amount, row.tax_amount) for row in rows}, {
+            ('uae_1b', date(2026, 2, 1), '2026-02 to 2026-04'): (1200, 60), ('uae_9', date(2026, 2, 1), '2026-02 to 2026-04'): (400, 20)})
+        self.assertEqual(sum(rows.mapped('net_tax_amount')), 40)
 
     def test_upgrade_moves_cost_by_type_favourites_and_renews_renamed_arabic(self):
         """The 20.0.6.3.0 upgrade script, run on this database: favourites of the removed ledger pivot

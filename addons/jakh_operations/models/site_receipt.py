@@ -131,6 +131,17 @@ class SiteReceipt(models.Model):
             raise ValidationError(self.env._('Enter the quantity received for at least one item.'))
         if any(line.received_qty < 0 or line.received_qty > line.expected_qty for line in self.line_ids):
             raise ValidationError(self.env._('Received quantities must be between zero and the quantity expected.'))
+        # A short delivery is never accepted silently (finding 22, 18 December 2026 demo test).
+        short = self.line_ids.filtered(lambda line: line.received_qty < line.expected_qty)
+        if short and not (self.notes or '').strip() and not all((line.note or '').strip() for line in short):
+            raise ValidationError(self.env._('Less arrived than expected for %s. Say why in the remarks or on the item before submitting.',
+                                             ', '.join(short.mapped('product_id.display_name'))))
+        if short:
+            self.message_post(body=self.env._('Short delivery: %s. Remarks: %s',
+                                              '; '.join('%s %s of %s %s' % (line.product_id.display_name, line.received_qty,
+                                                                            line.expected_qty, line.uom_id.name or '')
+                                                        for line in short),
+                                              self.notes or '; '.join(short.mapped('note'))))
         return self._transition(('draft',), 'submitted', {'submitted_by': self.env.uid, 'submitted_at': fields.Datetime.now()})
 
     def _require_stores(self):

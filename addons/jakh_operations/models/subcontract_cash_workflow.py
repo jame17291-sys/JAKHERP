@@ -251,7 +251,7 @@ class SubcontractFinanceAgreement(models.Model):
 
 class SubcontractPaymentCertificate(models.Model):
     _name = 'jakh.subcontract.payment.certificate'
-    _description = 'SES-derived subcontract payment certificate'
+    _description = 'Subcontract payment certificate from accepted work'
     _inherit = ['mail.thread', 'mail.activity.mixin', 'jakh.subcontract.ap.workflow']
     _check_company_auto = True
 
@@ -282,13 +282,40 @@ class SubcontractPaymentCertificate(models.Model):
         if self.filtered(lambda row: row.service_entry_id.purchase_order_id != row.purchase_order_id):
             raise ValidationError(_('The service entry and finance agreement must reference the same subcontract order.'))
 
+    def _jakh_amounts(self):
+        """Quantity, gross, retention, advance recovery and net of this certificate as approval would set
+        them. Filled when the certificate is made and on submit too, so nobody submits or approves at 0
+        (findings 5 and 13 of the 18 December 2026 demo test); approval works them out again."""
+        self.ensure_one()
+        row, agreement, ses = self, self.agreement_id, self.service_entry_id
+        accepted, _value, billed, _billed_value = ses.purchase_line_id._jakh_service_totals()
+        quantity = min(_amount(ses.net_accepted_quantity), accepted - billed)
+        if quantity <= 0:
+            raise UserError(_('No approved subcontract work remains available for this certificate.'))
+        gross = _amount(row.currency_id.round(float(quantity * _amount(ses.purchase_line_id.price_unit))))
+        pending = agreement._pending_certificates() - row
+        retained = agreement._withheld_retention() + sum((_amount(cert.retention_amount) for cert in pending), Decimal())
+        retention = min(gross * _amount(agreement.retention_percent) / 100, max(_amount(agreement.retention_cap) - retained, Decimal()))
+        available = agreement._available_paid_advance() - sum((_amount(cert.recovery_amount) for cert in pending), Decimal())
+        recovery = min(gross * _amount(agreement.recovery_percent) / 100, max(available, Decimal()), gross - retention)
+        retention = _amount(row.currency_id.round(float(retention))); recovery = _amount(row.currency_id.round(float(recovery)))
+        return {'quantity': float(quantity), 'gross_amount': float(gross), 'retention_amount': float(retention),
+                'recovery_amount': float(recovery), 'net_before_tax': float(gross - retention - recovery)}
+
+    def _jakh_refresh_amounts(self):
+        for row in self.filtered(lambda cert: cert.state in ('draft', 'submitted')):
+            try:
+                row._transition(**row._jakh_amounts())
+            except UserError:
+                continue
+
     def action_submit(self):
         self.project_id._jakh_assert_open()
         for row in self:
             lock_records(row)
             if row.state != 'draft' or row.agreement_id.state != 'active' or row.service_entry_id.state != 'approved':
                 raise UserError(_('Submit a payment certificate for approved service work under an active agreement.'))
-            row._transition(state='submitted')
+            row._transition(state='submitted', **row._jakh_amounts())
         return True
 
     def action_approve(self):
@@ -302,25 +329,12 @@ class SubcontractPaymentCertificate(models.Model):
             agreement = row.agreement_id; ses = row.service_entry_id
             if row.state != 'submitted' or agreement.state != 'active' or ses.invoice_id or row.company_id not in self.env.companies:
                 raise UserError(_('Approve an unbilled submitted certificate under the selected active subcontract agreement.'))
-            accepted, _value, billed, _billed_value = ses.purchase_line_id._jakh_service_totals()
-            quantity = min(_amount(ses.net_accepted_quantity), accepted - billed)
-            if quantity <= 0:
-                raise UserError(_('No approved subcontract work remains available for this certificate.'))
-            gross = _amount(row.currency_id.round(float(quantity * _amount(ses.purchase_line_id.price_unit))))
-            pending = agreement._pending_certificates() - row
-            retained = agreement._withheld_retention() + sum((_amount(cert.retention_amount) for cert in pending), Decimal())
-            retention = min(gross * _amount(agreement.retention_percent) / 100, max(_amount(agreement.retention_cap) - retained, Decimal()))
-            available = agreement._available_paid_advance() - sum((_amount(cert.recovery_amount) for cert in pending), Decimal())
-            recovery = min(gross * _amount(agreement.recovery_percent) / 100, max(available, Decimal()), gross - retention)
-            retention = _amount(row.currency_id.round(float(retention))); recovery = _amount(row.currency_id.round(float(recovery)))
-            row._transition(state='approved', quantity=float(quantity), gross_amount=float(gross),
-                            retention_amount=float(retention), recovery_amount=float(recovery),
-                            net_before_tax=float(gross-retention-recovery), approved_by=self.env.user.id)
+            row._transition(state='approved', approved_by=self.env.user.id, **row._jakh_amounts())
         return True
 
     def _bill_lines(self):
         self.ensure_one(); agreement = self.agreement_id
-        gross = self.service_entry_id.purchase_line_id._prepare_account_move_line()
+        gross = self.service_entry_id.purchase_line_id._jakh_bill_line_values()
         gross.update({'quantity': self.quantity, 'jakh_subcontract_agreement_id': agreement.id, 'jakh_subcontract_control': 'gross'})
         lines = [gross]
         if self.retention_amount:
@@ -474,6 +488,17 @@ class SubcontractCashDocument(models.Model):
 class SubcontractServiceEntry(models.Model):
     _inherit = 'jakh.subcontract.service.entry'
 
+    jakh_finance_agreement = fields.Boolean(compute='_compute_jakh_finance_agreement',
+                                            help='Billing goes through a subcontract payment certificate first.')
+
+    def _compute_jakh_finance_agreement(self):
+        """Finding 13 of the 18 December 2026 demo test: the button said "Create supplier bill" where
+        it makes a payment certificate. The form now names what the button makes."""
+        Agreement = self.env['jakh.subcontract.finance.agreement'].sudo()
+        for row in self:
+            row.jakh_finance_agreement = bool(row.purchase_order_id) and bool(Agreement.search_count(
+                [('purchase_order_id', '=', row.purchase_order_id.id), ('state', '=', 'active')], limit=1))
+
     def action_create_bill(self):
         self.ensure_one(); require_role(self.env, ['group_manager', 'group_finance'])
         self.project_id._jakh_assert_open()
@@ -490,6 +515,7 @@ class SubcontractServiceEntry(models.Model):
             certificate = self.env['jakh.subcontract.payment.certificate'].create({
                 'name': self.name, 'agreement_id': agreement.id, 'service_entry_id': self.id, 'date': self.service_date,
             })
+            certificate._jakh_refresh_amounts()
         return form_action(certificate)
 
 
@@ -618,7 +644,7 @@ class AccountMove(models.Model):
                 ('purchase_order_id', 'in', move.invoice_line_ids.purchase_line_id.order_id.ids), ('state', '=', 'active'),
             ])
             if linked_agreements and not source and not original_source:
-                raise UserError(_('Bill an agreed subcontract through its SES-derived payment certificate.'))
+                raise UserError(_('Bill an agreed subcontract through the payment certificate made from its service entry.'))
             if not agreement:
                 if move.line_ids.filtered('jakh_subcontract_agreement_id') or move.line_ids.filtered('jakh_subcontract_control'):
                     raise UserError(_('Subcontract control lines require an approved source document.'))

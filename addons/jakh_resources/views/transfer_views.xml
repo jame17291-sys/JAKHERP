@@ -180,7 +180,7 @@
                 groups="jakh_core.group_plant,jakh_core.group_manager"/>
         <button name="action_approve" type="object" string="Approve and charge" class="btn-primary" invisible="state != 'confirmed'"
                 groups="jakh_core.group_finance"/>
-        <button name="action_reject" type="object" string="Reject" invisible="state not in ('submitted', 'confirmed')"
+        <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" invisible="state not in ('submitted', 'confirmed')"
                 groups="jakh_core.group_plant,jakh_core.group_manager,jakh_core.group_finance"/>
         <field name="state" widget="statusbar" statusbar_visible="draft,submitted,confirmed,done"/>
       </header>

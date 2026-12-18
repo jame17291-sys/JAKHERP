@@ -15335,3 +15335,8 @@ msgstr ""
 "المادة 109 من نظام العمل السعودي. راجع خدمة الموظف وعقده قبل اعتماد رصيد "
 "الإجازة. الحد الأدنى العام 21 يومًا، ويزداد إلى 30 يومًا بعد خمس سنوات "
 "متتالية من الخدمة."
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:maintenance.maintenance_dashboard_action
+msgid "Maintenance dashboard"
+msgstr "لوحة الصيانة"

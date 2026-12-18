@@ -13,7 +13,7 @@
       <header>
         <button name="action_submit" type="object" string="Submit for approval" class="btn-primary" invisible="state not in ('draft', 'rejected')" groups="jakh_core.group_finance"/>
         <button name="action_approve" type="object" string="Approve" class="btn-primary" invisible="state != 'submitted'" groups="jakh_core.group_finance"/>
-        <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'" groups="jakh_core.group_finance"/>
+        <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" invisible="state != 'submitted'" groups="jakh_core.group_finance"/>
         <button name="action_return_to_draft" type="object" string="Back to draft" invisible="state not in ('submitted', 'rejected')" groups="jakh_core.group_finance"/>
         <button name="action_retire" type="object" string="Retire" invisible="state != 'approved'" groups="jakh_core.group_finance"
                 confirm="Bookings already allocated keep this rate; new bookings no longer take it. Retire it?"/>

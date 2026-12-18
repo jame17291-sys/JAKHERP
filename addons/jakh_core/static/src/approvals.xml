@@ -44,8 +44,8 @@
                   <td class="text-nowrap text-end">
                     <t t-if="this.state.tab === 'waiting'">
                       <button type="button" class="btn btn-sm btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.approve(row)">Approve</button>
-                      <button t-if="row.can_return" type="button" class="btn btn-sm btn-outline-secondary ms-1" t-att-disabled="this.state.busy" t-on-click="() => this.sendBack(row)">Return</button>
-                      <button t-if="row.can_reject" type="button" class="btn btn-sm btn-outline-danger ms-1" t-att-disabled="this.state.busy" t-on-click="() => this.reject(row)">Reject</button>
+                      <button type="button" class="btn btn-sm btn-outline-secondary ms-1" t-att-disabled="this.state.busy or !row.can_return" t-att-title="row.can_return ? '' : this.notHereTitle" t-on-click="() => this.sendBack(row)">Return</button>
+                      <button type="button" class="btn btn-sm btn-outline-danger ms-1" t-att-disabled="this.state.busy or !row.can_reject" t-att-title="row.can_reject ? '' : this.notHereTitle" t-on-click="() => this.reject(row)">Reject</button>
                     </t>
                     <button t-else="" type="button" class="btn btn-sm btn-outline-primary" t-on-click="() => this.open(row)">Open</button>
                   </td>
@@ -57,4 +57,15 @@
       </div>
     </main>
   </t>
+    <t t-name="jakh_core.RejectDialog">
+        <Dialog size="'md'" title.translate="Reject">
+            <p>Reject <strong t-out="this.props.title"/>? The person who submitted it sees your reason.</p>
+            <label class="form-label" for="jakh_reject_reason">Reason for rejecting</label>
+            <textarea id="jakh_reject_reason" class="form-control" rows="3" t-model="this.state.reason"/>
+            <t t-set-slot="footer">
+                <button class="btn btn-danger" t-att-disabled="!this.state.reason.trim() or this.state.busy" t-on-click="() => this.reject()">Reject</button>
+                <button class="btn btn-secondary" t-on-click="() => this.props.close()">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
 </templates>

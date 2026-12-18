@@ -31,4 +31,8 @@
             </xpath>
         </field>
     </record>
+    <!-- Demo test 18 Dec 2026: the Dashboard menu opened a screen titled "Maintenance Teams". -->
+    <record id="maintenance.maintenance_dashboard_action" model="ir.actions.act_window">
+        <field name="name">Maintenance dashboard</field>
+    </record>
 </odoo>

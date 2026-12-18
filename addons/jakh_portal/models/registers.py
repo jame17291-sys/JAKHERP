@@ -281,7 +281,9 @@ class Rfi(models.Model):
         return True
 
     def _jakh_impact(self):
-        return 'yes' in (self.cost_impact, self.time_impact)
+        """Cost or time impact that is certain or possible (demo test 18 Dec 2026, item 9: an RFI with possible
+        impact closed with no change event and no reason)."""
+        return bool({'yes', 'possible'} & {self.cost_impact, self.time_impact})
 
     def action_raise_change_event(self):
         """An answer with cost or time impact becomes a change event (origin RFI, reference the number)."""

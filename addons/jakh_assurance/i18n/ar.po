@@ -1322,6 +1322,7 @@ msgid "Document Control"
 msgstr "ضبط المستندات"
 
 #. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_cases
 #: model:ir.ui.menu,name:jakh_assurance.menu_cases
 #: model:jakh.report.catalogue,name:jakh_assurance.report_h03
 msgid "All quality & HSE actions"

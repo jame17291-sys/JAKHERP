@@ -144,7 +144,7 @@
       <form string="Payment application" create="0">
         <header>
           <button name="action_accept" type="object" string="Accept and create service entries" class="btn-primary" invisible="state != 'submitted'"/>
-          <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'"/>
+          <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" invisible="state != 'submitted'"/>
           <field name="state" widget="statusbar"/>
         </header>
         <sheet>

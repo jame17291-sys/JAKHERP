@@ -198,6 +198,26 @@ class TestApprovalDelegation(TransactionCase):
             revision.with_user(self.site).action_approve()
         self.assertEqual(revision.state, 'submitted')
 
+    def test_rights_warning_reads_with_another_company_selected(self):
+        """Demo test 18 Dec 2026, item 7: the Delegations page opened with a second company selected that the
+        stand-in is not in failed with an access error; the warning now checks the stand-in in their own companies."""
+        second = self.env['res.company'].create({'name': 'Delegation second company'})
+        self.manager.company_ids = [Command.link(second.id)]
+        row = self.delegate(self.today, self.today + timedelta(days=2))
+        companies = (self.env.company | second).ids
+        reader = row.with_user(self.manager).with_context(allowed_company_ids=companies)
+        reader.invalidate_recordset(['rights_warning'])
+        self.assertFalse(reader.rights_warning)
+        self.assertEqual(reader.search([('id', '=', row.id)]), reader)
+
+    def test_rejection_keeps_the_reason_given(self):
+        """Demo test 18 Dec 2026, item 16: My Approvals asks for a reason before rejecting; it is kept."""
+        revision = self.revision()
+        revision.with_user(self.away).with_context(jakh_reject_reason='Quantities not measured yet').action_reject()
+        decision = self.request(revision).decision_ids.filtered(lambda row: row.decision == 'rejected')
+        self.assertEqual(decision.comment, 'Quantities not measured yet')
+        self.assertTrue(any('Quantities not measured yet' in (message.body or '') for message in revision.message_ids))
+
     def test_status_filter_and_explanation(self):
         current = self.delegate(self.today - timedelta(days=1), self.today + timedelta(days=1))
         upcoming = self.delegate(self.today + timedelta(days=5), self.today + timedelta(days=6))

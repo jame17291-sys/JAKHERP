@@ -409,7 +409,7 @@ class JakhDesignerReport(models.Model):
                 elif kind == 'date':
                     display[key] = format_date(self.env, raw)
                 elif kind == 'datetime':
-                    display[key] = format_datetime(self.env, raw, tz=tz)
+                    display[key] = format_datetime(self.env, raw, tz=tz, dt_format='short')
                 else:
                     display[key] = str(raw)
             # Keep selected raw values (including numeric zero and False) for

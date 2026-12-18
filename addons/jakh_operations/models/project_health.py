@@ -9,8 +9,9 @@ The rules read figures the product already calculates (the CVR and construction-
 is a new calculation basis:
 
 - overrun: forecast final cost above the revised budget (only where a positive revised budget exists);
-- forecast_below_actual: posted actual cost above the forecast final cost (the forecast no longer covers what is
-  already spent; the CVR's WBS rows were red for this since R24);
+- forecast_below_actual: posted actual cost above the approved forecast (the forecast no longer covers what is
+  already spent; the CVR's WBS rows were red for this since R24). Since 18 Dec 2026 the forecast final cost itself
+  is floored at posted cost, so the rule reads the approved figure the row carries;
 - margin: forecast margin below 0 (as every screen shows the margin: revised contract value less forecast final
   cost; a CVR WBS line without contract value of its own shows its cost as a negative margin, red since R24);
 - cpi: cost performance index below 1, including 0 when costs are posted but no value is earned yet;
@@ -59,8 +60,12 @@ def evaluate(figures):
     budget, forecast, actual = get('revised_budget'), get('forecast_final_cost'), get('actual_cost')
     if budget is not None and forecast is not None and budget > 0 and forecast - budget > _TOLERANCE:
         found['overrun'] = {'amount': forecast - budget}
-    if forecast is not None and actual is not None and actual > 0 and actual - forecast > _TOLERANCE:
-        found['forecast_below_actual'] = {'amount': actual - forecast}
+    # The forecast final cost never sits below posted cost (it is floored at actual cost, demo test item 8), so the
+    # overrun past the approved forecast is measured against the approved figure where a row carries it.
+    approved = get('approved_forecast_cost')
+    covered = approved if approved is not None else forecast
+    if covered is not None and actual is not None and actual > 0 and actual - covered > _TOLERANCE:
+        found['forecast_below_actual'] = {'amount': actual - covered}
     margin = get('forecast_margin')
     if margin is not None and margin < -_TOLERANCE:
         found['margin'] = {'amount': -margin}
@@ -75,6 +80,13 @@ def evaluate(figures):
     return found
 
 
+def _approved_forecast(row):
+    """The approved forecast a CVR row was floored from, or None for a row that does not carry it."""
+    if isinstance(row, dict):
+        return row.get('approved_forecast_cost')
+    return row['approved_forecast_cost'] if 'approved_forecast_cost' in row._fields and row.forecast_basis else None
+
+
 def cvr_row_figures(row):
     """Figures of one CVR WBS row (a calculation row dict or a report line record). Its stored indices are 0
     where their denominator is not positive: that is not enough data, not an index of 0."""
@@ -82,6 +94,7 @@ def cvr_row_figures(row):
     actual, planned = value('actual_cost'), value('planned_value')
     return {
         'revised_budget': value('revised_budget'), 'forecast_final_cost': value('forecast_final_cost'),
+        'approved_forecast_cost': _approved_forecast(row),
         'actual_cost': actual, 'revised_revenue': value('revised_revenue'), 'forecast_margin': value('forecast_margin'),
         'cost_performance_index': value('earned_value') / actual if actual > 0 else None,
         'schedule_performance_index': value('earned_value') / planned if planned > 0 else None,
@@ -108,7 +121,7 @@ def reason(env, rule, detail, currency):
     if rule == 'overrun':
         return env._('Forecast is %(amount)s above budget', amount=money(detail['amount']))
     if rule == 'forecast_below_actual':
-        return env._('Posted cost is %(amount)s above the forecast final cost', amount=money(detail['amount']))
+        return env._('Posted cost is %(amount)s above the approved forecast; approve a new forecast', amount=money(detail['amount']))
     if rule == 'margin':
         return env._('Forecast loss of %(amount)s', amount=money(detail['amount']))
     if rule == 'cpi':

@@ -6,6 +6,8 @@ from odoo.exceptions import UserError
 from odoo.tests import TransactionCase, tagged
 from odoo.tests.common import new_test_user
 
+from odoo.addons.jakh_operations.models import project_health
+
 
 @tagged('post_install', '-at_install', 'jakh')
 class TestCertificateTaxInvoice(TransactionCase):
@@ -78,3 +80,97 @@ class TestCertificateTaxInvoice(TransactionCase):
         posted_html = str(Report._render_qweb_html('account.account_invoices', invoice.ids)[0])
         self.assertNotIn('Proforma', posted_html)
         self.assertNotIn('proforma', invoice._get_invoice_proforma_pdf_report_filename())
+
+    def test_submitted_certificate_shows_the_amount_being_approved(self):
+        """Finding 5: approvers see the period amount from submission, not AED 0.00 until finance approves."""
+        certificate = self.env['jakh.payment.certificate'].with_user(self.manager).create({
+            'name': 'Finding QA submitted certificate', 'contract_id': self.contract.id,
+            'date': fields.Date.context_today(self.env['account.move']),
+            'line_ids': [Command.create({'contract_line_id': self.contract.line_ids.id, 'cumulative_quantity': 5})],
+        })
+        certificate.action_submit()
+        self.assertEqual(certificate.state, 'submitted')
+        self.assertEqual((certificate.period_gross, certificate.retention_amount, certificate.net_before_tax), (500, 50, 450))
+        certificate.action_approve()
+        self.assertEqual(certificate.net_before_tax, 450)
+
+    def test_independent_review_follows_the_company_default(self):
+        """Finding 6: a company can require a different person for each certificate stage on new contracts."""
+        Contract = self.env['jakh.project.contract'].with_user(self.manager)
+        self.env.company.jakh_certificate_independent_default = True
+        self.assertTrue(Contract.default_get(['certificate_independent_review'])['certificate_independent_review'])
+        self.env.company.jakh_certificate_independent_default = False
+        self.assertFalse(Contract.default_get(['certificate_independent_review'])['certificate_independent_review'])
+
+    def test_forecast_final_cost_is_never_below_posted_cost(self):
+        """Finding 8: posted cost above the approved forecast raises the forecast final cost and is flagged."""
+        Entry = self.env['jakh.project.control.entry']
+        today = fields.Date.context_today(Entry)
+        for entry_type, amount in (('forecast_final_cost', 800), ('actual_cost', 900)):
+            Entry._record(name='Finding 8 ' + entry_type, company=self.env.company, project=self.project, wbs=self.wbs,
+                          entry_type=entry_type, amount=amount, source_model='jakh.wbs', source_id=self.wbs.id,
+                          source_key='finding8:%s:%s' % (entry_type, self.wbs.id), entry_date=today)
+        rows = self.env['jakh.project.control.report'].with_user(self.manager)._calculation_rows(self.project, today)
+        row = next(row for row in rows if row['wbs_id'] == self.wbs.id)
+        self.assertEqual((row['forecast_final_cost'], row['approved_forecast_cost'], row['forecast_to_complete']), (900, 800, 0))
+        self.assertEqual(row['forecast_basis'], 'actual_floor')
+        found = project_health.evaluate(project_health.cvr_row_figures(row))
+        self.assertEqual(found['forecast_below_actual'], {'amount': 100.0})
+
+    def test_health_rule_without_an_approved_figure_still_compares_the_forecast(self):
+        found = project_health.evaluate({'forecast_final_cost': 1000.0, 'actual_cost': 1100.0})
+        self.assertEqual(found['forecast_below_actual'], {'amount': 100.0})
+        self.assertNotIn('forecast_below_actual', project_health.evaluate(
+            {'forecast_final_cost': 1100.0, 'approved_forecast_cost': 1100.0, 'actual_cost': 1100.0}))
+
+    def test_owner_variation_needs_a_cost_estimate_where_the_company_asks(self):
+        """Finding 17: an owner variation approved with no cost estimate showed a 100% margin."""
+        if self.wbs.state != 'released':
+            self.wbs.with_user(self.manager).action_release()
+        values = {'name': 'Finding 17 variation', 'variation_type': 'owner', 'project_id': self.project.id, 'wbs_id': self.wbs.id,
+                  'contract_id': self.contract.id, 'partner_id': self.customer.id, 'description': 'Client-requested change.',
+                  'quantity': 1, 'uom_id': self.env.ref('uom.product_uom_unit').id, 'unit_price': 1000}
+        Variation = self.env['jakh.project.variation'].with_user(self.manager)
+        self.env.company.jakh_variation_cost_required = True
+        unestimated = Variation.create(values)
+        with self.assertRaises(UserError):
+            unestimated.action_submit()
+        variation = Variation.create({**values, 'estimated_cost': 700})
+        variation.action_submit(); variation.action_price(); variation.action_approve()
+        self.assertEqual((variation.state, variation.margin), ('approved', 300))
+
+    def test_advance_recovery_carries_the_gross_work_vat(self):
+        """Finding 11: VAT is charged on the amount after advance recovery, so recovery takes the gross-work VAT."""
+        vat = self.env['account.tax'].create({'name': 'Finding 11 VAT 5%', 'amount': 5, 'amount_type': 'percent',
+                                              'type_tax_use': 'sale', 'company_id': self.env.company.id})
+        contract = self.env['jakh.project.contract'].with_user(self.manager).create({
+            'name': 'Finding 11 contract', 'project_id': self.project.id, 'partner_id': self.customer.id,
+            'journal_id': self.journal.id, 'income_account_id': self.income.id, 'tax_ids': [Command.set(vat.ids)],
+            'recovery_percent': 20, 'advance_cap': 100, 'advance_account_id': self.advance.id,
+            'line_ids': [Command.create({'name': 'Joinery', 'code': 'BOQ-F11', 'wbs_id': self.wbs.id, 'quantity': 1,
+                                         'unit_price': 100, 'uom_id': self.env.ref('uom.product_uom_unit').id})]})
+        with self.assertRaises(UserError):
+            contract.action_activate()
+        contract._onchange_recovery_taxes()
+        self.assertEqual(contract.recovery_tax_ids, vat)
+        contract.action_activate()
+        self.assertEqual(contract.state, 'active')
+
+    def test_dashboard_projects_leave_out_templates_and_demonstration_projects(self):
+        """Finding 19: the My Work project table listed templates, internal and demonstration-only projects."""
+        Project = self.env['project.project']
+        template = Project.create({'name': 'Finding 19 template', 'company_id': self.env.company.id, 'is_template': True})
+        demo = Project.create({'name': 'DEMO ONLY finding 19', 'company_id': self.env.company.id})
+        sections = self.env['jakh.construction.control'].with_user(self.manager).get_portfolio(project_limit=50)
+        self.assertEqual(sections[0]['company_id'], self.env.company.id)
+        shown = {row['id'] for section in sections for row in section['projects']}
+        self.assertIn(self.project.id, shown)
+        self.assertFalse({template.id, demo.id} & shown)
+
+    def test_business_audit_shows_readable_events(self):
+        """Finding 51: the audit list showed raw codes such as "rfi.closed" and "jakh.rfi"."""
+        event = self.env['jakh.audit.event']._append(self.env.company, 'rfi.closed', self.project, {})
+        self.assertEqual(event.event_label, 'RFI closed')
+        self.assertEqual(event.record_type, self.env['ir.model']._get('project.project').name)
+        answer = self.env['jakh.audit.event']._append(self.env.company, 'portal.answer', self.project, {})
+        self.assertEqual(answer.event_label, 'Portal answer')

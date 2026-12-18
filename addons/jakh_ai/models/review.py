@@ -353,9 +353,15 @@ class AiReview(models.Model):
             raise AccessError(self._jakh_ai_reason_text(reason) or self.env._('AI review is not available.'))
         family = clean['family']
         if not FAMILIES[family].sends_data:
+            # One message, not three versions of it (finding 21, 18 December 2026 demo test). A screen of records
+            # that AI review does not read, such as the accounting dashboard, is not "a screen without records".
+            if clean.get('model'):
+                message = self.env._('AI review does not read this screen. No data is sent and no AI is used here. '
+                                     'To review invoices, bills or other documents, open their list and ask again.')
+            else:
+                message = self.env._('This screen has no business records to review. No data is sent and no AI is used here.')
             return {'state': 'help', 'family': family, 'finished': True, 'title': clean.get('title') or '',
-                    'purpose': self.env._(FAMILIES[family].purpose), 'decides': self.env._(FAMILIES[family].decides),
-                    'message': self.env._('This screen has no business records to review. No data is sent and no AI is used here.')}
+                    'message': message}
         self.env.flush_all()
         holder = {}
         try:

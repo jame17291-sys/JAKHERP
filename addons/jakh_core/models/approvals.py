@@ -366,7 +366,10 @@ class ApprovalDelegation(models.Model):
             label = Model._jakh_approval_label()
             if any(step == step.rule_id.step_ids.sorted()[-1:] for step in named) and not Model._jakh_approval_holds_rights(delegate):
                 final.append(label)
-            if not Model.with_user(delegate).has_access('read'):
+            # In the stand-in's own companies: the person reading may have companies selected that the
+            # stand-in is not in (finding 7 of the 18 December 2026 demo test: the Delegations page
+            # failed with an access error for the demo admin).
+            if not Model.with_user(delegate).with_context(allowed_company_ids=delegate.company_ids.ids).has_access('read'):
                 unreadable.append(label)
         rule_companies = self.env['jakh.approval.rule'].sudo().search(
             [('company_id', 'in', away.company_ids.ids), ('document_model', 'in', list(steps))]).company_id
@@ -862,6 +865,9 @@ class ApprovalMixin(models.AbstractModel):
         bodies = {'submit': _('Submitted by %s.', user.name), 'approve': _('Approved by %s.', user.name),
                   'reject': _('Rejected by %s.', user.name), 'return': _('Returned for revision by %s.', user.name),
                   'cancel': _('Cancelled by %s.', user.name)}
+        reason = (self.env.context.get('jakh_reject_reason') or '').strip()
+        if action == 'reject' and reason:
+            bodies['reject'] = _('Rejected by %(user)s: %(reason)s', user=user.name, reason=reason)
         for record in self.exists():
             if record.id in noted or record.state == before.get(record.id) or (tracked and record.create_date != now):
                 continue
@@ -899,10 +905,12 @@ class ApprovalMixin(models.AbstractModel):
             raise UserError(self.env._('%s cannot be rejected here; cancel it or return it for revision.', self._jakh_approval_label()))
         before = self._jakh_states()
         decided = set()
+        # The reason My Approvals asks for before it rejects (demo test 18 Dec 2026, item 16).
+        reason = (self.env.context.get('jakh_reject_reason') or '').strip() or False
         for record in self:
             request = record._jakh_pending_request()
             if request:
-                record._jakh_decide('rejected')
+                record._jakh_decide('rejected', reason)
                 decided.add(record.id)
                 request.write({'state': 'rejected', 'step_id': False})
                 request._notify()

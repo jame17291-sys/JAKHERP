@@ -1,11 +1,36 @@
 /** @odoo-module **/
 
-import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
+import { Component, onWillStart, proxy, t, useProps } from "@odoo/owl";
+import { Dialog } from "@web/core/dialog/dialog";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { user } from "@web/core/user";
 import { _t } from "@web/core/l10n/translation";
 import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
+
+/** Asks for the reason before a rejection is recorded (demo test 18 Dec 2026, item 16: a forecast was
+ * rejected at one click with no confirmation and no reason). The reason goes on the document's history. */
+export class JakhRejectDialog extends Component {
+    static template = "jakh_core.RejectDialog";
+    static components = { Dialog };
+
+    setup() {
+        this.props = useProps({ close: t.function([]), title: t.string(), confirm: t.function([t.string()]) });
+        this.state = proxy({ reason: "", busy: false });
+    }
+
+    async reject() {
+        const reason = this.state.reason.trim();
+        if (!reason || this.state.busy) return;
+        this.state.busy = true;
+        try {
+            await this.props.confirm(reason);
+        } finally {
+            this.state.busy = false;
+        }
+        this.props.close();
+    }
+}
 
 /** My Approvals: every document waiting for the current user, across the ERP, and the
  * user's own submissions with who they now wait for. Decisions run the document's own
@@ -18,6 +43,8 @@ export class JakhApprovals extends Component {
     setup() {
         this.orm = useService("orm");
         this.action = useService("action");
+        this.dialog = useService("dialog");
+        this.notHereTitle = _t("Open the item to do this; it has its own steps.");
         onWillStart(() => this.load());
     }
 
@@ -61,14 +88,14 @@ export class JakhApprovals extends Component {
         return this.action.doAction({ type: "ir.actions.act_window", res_model: row.model, res_id: row.id, views: [[false, "form"]], target: "current" });
     }
 
-    async decide(rows, method) {
+    async decide(rows, method, context = {}) {
         if (this.state.busy) return;
         this.state.busy = true;
         this.state.messages = {};
         try {
             for (const row of rows) {
                 try {
-                    await this.orm.call(row.model, method, [[row.id]]);
+                    await this.orm.call(row.model, method, [[row.id]], { context });
                 } catch (error) {
                     this.state.messages[this.key(row)] = error.data?.message || error.message || _t("This decision could not be recorded.");
                 }
@@ -82,7 +109,12 @@ export class JakhApprovals extends Component {
     }
 
     approve(row) { return this.decide([row], "action_approve"); }
-    reject(row) { return this.decide([row], "action_reject"); }
+    reject(row) {
+        this.dialog.add(JakhRejectDialog, {
+            title: row.name || "",
+            confirm: (reason) => this.decide([row], "action_reject", { jakh_reject_reason: reason }),
+        });
+    }
     sendBack(row) { return this.decide([row], "action_jakh_return"); }
     approveSelected() { return this.decide(this.selectedRows, "action_approve"); }
     openRules() { return this.action.doAction("jakh_core.action_approval_delegations"); }

@@ -421,9 +421,11 @@ class ConstructionControl(models.AbstractModel):
             raise ValidationError(_('Dashboard project offsets must be non-negative integers by company.'))
         as_of = fields.Date.context_today(self)
         sections = []
-        for company in self.env.companies:
+        # The company in the top bar first (finding 19, 18 December 2026 demo test).
+        for company in self.env.company | self.env.companies:
             Project = self.env['project.project']
-            project_domain = [('company_id', '=', company.id), ('active', '=', True)]
+            # Templates, each company's internal project and demonstration-only projects are not projects to report on.
+            project_domain = [('company_id', '=', company.id), ('active', '=', True), ('jakh_overview_hidden', '=', False)]
             count = Project.search_count(project_domain)
             offset = min(project_offsets.get(str(company.id), 0), max(0, ((count - 1) // project_limit) * project_limit))
             projects = Project.search(project_domain, order='name,id', offset=offset, limit=project_limit)

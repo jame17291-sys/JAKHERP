@@ -88,6 +88,21 @@ class TestContractRegisters(PortalCase):
         rfi.with_user(self.manager).action_close()
         self.assertEqual((rfi.state, rfi.court), ('closed', 'none'))
 
+    def test_possible_impact_needs_a_change_event_or_a_reason_to_close(self):
+        """Demo test 18 Dec 2026, item 9: an RFI whose cost or time impact is possible closed with no change
+        event and no reason. Possible impact now needs one or the other, as certain impact does."""
+        rfi = self.env['jakh.rfi'].with_user(self.technical).create({
+            'subject': 'Ceiling void depth', 'project_id': self.project.id, 'discipline_id': self.mep.id,
+            'question': 'Is 450 mm enough for the duct crossing?', 'time_impact': 'possible',
+            'manager_id': self.manager.id})
+        rfi.action_submit()
+        rfi.sudo()._jakh_move(state='answered', court='contractor', answer='Use 500 mm.')
+        with self.assertRaises(UserError):
+            rfi.with_user(self.manager).action_close()
+        rfi.with_user(self.manager).write({'closing_note': 'The extra 50 mm fits within the agreed ceiling level.'})
+        rfi.with_user(self.manager).action_close()
+        self.assertEqual(rfi.state, 'closed')
+
     def test_uploads_are_typed_by_content_and_limited(self):
         self.login(self.engineer_user)
         html = b'<html><script>alert(1)</script></html>'

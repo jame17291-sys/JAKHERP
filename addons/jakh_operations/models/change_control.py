@@ -178,6 +178,15 @@ class ProjectVariation(models.Model):
         for row in self:
             row.margin = row.amount - row.estimated_cost if row.variation_type == 'owner' else 0.0
 
+    def action_submit(self):
+        # Demo test 18 Dec 2026, item 17: an approved owner variation showed a 100% margin because nobody had
+        # estimated its cost. Where the company asks for it, an owner addition goes for approval with its cost
+        # estimate (the estimate is entered on the draft, so approvers see the real margin).
+        for row in self.filtered(lambda v: v.variation_type == 'owner' and v.effect == 'addition' and v.state == 'draft'):
+            if row.company_id.jakh_variation_cost_required and not row.sudo().estimated_cost:
+                raise UserError(self.env._('Enter the estimated cost of %s before submitting it, so its margin is known.', row.display_name))
+        return super().action_submit()
+
     def action_approve(self):
         result = super().action_approve()
         Entry = self.env['jakh.project.control.entry']
@@ -189,6 +198,22 @@ class ProjectVariation(models.Model):
                 entry_date=row.date, contract=row.contract_id, notes=row.description, cost_type=row.cost_type,
             )
         return result
+
+
+class ResCompany(models.Model):
+    _inherit = 'res.company'
+
+    # Off by default so existing companies keep their behaviour on upgrade; a fresh customer copy and the demo
+    # switch it on (scripts/customer_product.py and the demo data fixes).
+    jakh_variation_cost_required = fields.Boolean(
+        string='Owner variations need a cost estimate before submission',
+        help='An owner variation that adds work cannot be approved until its estimated cost is entered, so its margin is real.')
+
+
+class ResConfigSettings(models.TransientModel):
+    _inherit = 'res.config.settings'
+
+    jakh_variation_cost_required = fields.Boolean(related='company_id.jakh_variation_cost_required', readonly=False)
 
 
 class Wbs(models.Model):

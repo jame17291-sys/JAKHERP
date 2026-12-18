@@ -245,6 +245,27 @@ class AuditEvent(models.Model):
     resource_model = fields.Char(required=True)
     resource_id = fields.Integer(required=True)
     details = fields.Text(required=True)
+    # Demo test 18 Dec 2026: show readable words, not the stored codes such as "rfi.closed".
+    event_label = fields.Char(string='Event', compute='_compute_labels')
+    record_type = fields.Char(string='Record type', compute='_compute_labels')
+
+    _LABEL_WORDS = {'rfi': 'RFI', 'ai': 'AI', 'mcp': 'MCP', 'wps': 'WPS', 'boq': 'BOQ', 'wbs': 'WBS',
+                    'wip': 'WIP', 'ses': 'SES', 'hse': 'HSE', 'vat': 'VAT', 'po': 'PO', 'ncr': 'NCR'}
+
+    @api.depends('operation', 'resource_model')
+    def _compute_labels(self):
+        Model = self.env['ir.model'].sudo()
+        names = {}
+        for event in self:
+            words = (event.operation or '').replace('.', ' ').replace('_', ' ').split()
+            words = [self._LABEL_WORDS.get(word, word) for word in words]
+            if words and words[0] == words[0].lower():
+                words[0] = words[0].capitalize()
+            event.event_label = ' '.join(words)
+            model = event.resource_model or ''
+            if model not in names:
+                names[model] = Model._get(model).name or model
+            event.record_type = names[model]
 
     @api.model
     def _append(self, company, operation, resource, details=None):

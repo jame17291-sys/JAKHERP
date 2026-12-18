@@ -105,7 +105,7 @@
                 groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
         <button name="action_jakh_return" type="object" string="Return for changes" invisible="state != 'to_approve'"
                 groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
-        <button name="action_reject" type="object" string="Reject" invisible="state != 'to_approve'"
+        <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" invisible="state != 'to_approve'"
                 groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_finance"/>
         <button name="action_create_requests" type="object" string="Create requests" class="btn-primary" invisible="state != 'approved'"
                 groups="jakh_core.group_manager,jakh_core.group_project_manager"

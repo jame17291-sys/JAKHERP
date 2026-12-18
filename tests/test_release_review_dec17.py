@@ -22,8 +22,13 @@ def method(path, name):
 class ReleaseReview(unittest.TestCase):
     def test_input_vat_reduces_net_and_refunds_reverse(self):
         src = (OPS/'models/report_controls.py').read_text()
-        formula = src.split('AS tax_amount,')[1].split(' AS net_tax_amount')[0].strip()
-        formula = formula.replace('%(signed)s', 'amount').replace('line.code', 'box').replace('expression.label', 'label')
+        # Finding 2 of the 18 December 2026 demo test: output VAT less recoverable input VAT, by return box.
+        formula = src.split('AS input_tax_amount,')[1].split(' AS net_tax_amount')[0].strip()
+        boxes = {name: ast.literal_eval(src.split(name + ' = ')[1].split('\n')[0]) for name in ('OUTPUT_BOXES', 'INPUT_BOXES')}
+        formula = (formula.replace('%(output)s', repr(boxes['OUTPUT_BOXES'])).replace('%(input)s', repr(boxes['INPUT_BOXES']))
+                   .replace('COALESCE(tagged.tax_amount, 0)', "CASE WHEN label = 'tax' THEN amount ELSE 0 END")
+                   .replace('box.code', 'box'))
+        formula = 'SUM(%s)' % formula
         db = sqlite3.connect(':memory:')
         self.addCleanup(db.close)
         db.execute('create table tags(box, label, amount)')
@@ -35,7 +40,7 @@ class ReleaseReview(unittest.TestCase):
         self.assertEqual(net(), 320965874)
         view = ET.parse(OPS/'views/report_dataset_views.xml')
         self.assertEqual([x.get('name') for x in view.findall(".//record[@id='vat_summary_pivot']//field[@type='measure']")],
-                         ['base_amount','net_tax_amount'])
+                         ['base_amount','output_tax_amount','input_tax_amount','net_tax_amount'])
 
     def test_receipt_uses_only_matching_order_and_picking(self):
         compute = method(OPS/'models/site_receipt.py', '_compute_current_supplier')

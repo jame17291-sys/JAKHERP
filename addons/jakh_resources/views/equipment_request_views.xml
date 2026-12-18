@@ -94,7 +94,7 @@
                 groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager,jakh_core.group_project_manager"/>
         <button name="action_jakh_return" type="object" string="Return for changes" invisible="state != 'submitted'"
                 groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager,jakh_core.group_project_manager"/>
-        <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'"
+        <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" invisible="state != 'submitted'"
                 groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager,jakh_core.group_project_manager"/>
         <button name="action_fulfil" type="object" string="Fulfil" class="btn-primary" invisible="state != 'approved'"
                 groups="jakh_core.group_plant,jakh_core.group_storekeeper,jakh_core.group_manager"

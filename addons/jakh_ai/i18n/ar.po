@@ -3189,3 +3189,15 @@ msgstr "منع الالتزامات المتجاوزة للميزانية"
 #: code:addons/jakh_ai/lib/checks.py:0
 msgid "Warn in the document history"
 msgstr "التنبيه في سجل المستند"
+
+#. module: jakh_ai
+#. odoo-python
+#: code:addons/jakh_ai/models/review.py:0
+msgid ""
+"AI review does not read this screen. No data is sent and no AI is used here."
+" To review invoices, bills or other documents, open their list and ask "
+"again."
+msgstr ""
+"مراجعة الذكاء الاصطناعي لا تقرأ هذه الشاشة. لا تُرسل أي بيانات ولا يُستخدم "
+"الذكاء الاصطناعي هنا. لمراجعة الفواتير أو فواتير الموردين أو مستندات أخرى، "
+"افتح قائمتها واطلب المراجعة مرة أخرى."

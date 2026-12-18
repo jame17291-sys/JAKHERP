@@ -5,7 +5,9 @@
     <field name="inherit_id" ref="jakh_operations.ses_form"/>
     <field name="arch" type="xml">
       <xpath expr="//header/field[@name='state']" position="before">
-        <button name="action_create_bill" type="object" string="Create supplier bill" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'approved' or net_accepted_quantity &lt;= 0"/>
+        <button name="action_create_bill" type="object" string="Create supplier bill" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'approved' or net_accepted_quantity &lt;= 0 or jakh_finance_agreement"/>
+        <button name="action_create_bill" type="object" string="Create payment certificate" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'approved' or net_accepted_quantity &lt;= 0 or not jakh_finance_agreement"/>
+        <field name="jakh_finance_agreement" invisible="1"/>
         <button name="action_prepare_reversal" type="object" string="Correct accepted work" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'approved' or net_accepted_quantity &lt;= 0"/>
       </xpath>
       <xpath expr="//field[@name='accepted_amount']" position="after">
@@ -28,7 +30,7 @@
     <field name="arch" type="xml"><form><header>
       <button name="action_submit" type="object" string="Submit correction" class="btn-primary" invisible="state != 'draft'"/>
       <button name="action_approve" type="object" string="Approve correction" class="btn-primary" invisible="state != 'submitted'"/>
-      <button name="action_reject" type="object" string="Reject" invisible="state != 'submitted'"/>
+      <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" invisible="state != 'submitted'"/>
       <field name="state" widget="statusbar"/>
     </header><sheet><group><group><field name="name" readonly="state != 'draft'"/><field name="service_entry_id" readonly="state != 'draft'" domain="[('state','=','approved')]"/><field name="purchase_order_id"/><field name="project_id"/><field name="wbs_id"/><field name="company_id"/></group><group><field name="date" readonly="state != 'draft'"/><field name="quantity" readonly="state != 'draft'"/><field name="currency_id" invisible="1"/><field name="reversed_amount" groups="jakh_core.group_financial"/><field name="approved_by"/><field name="approved_at"/></group></group><group><field name="reason" readonly="state != 'draft'"/></group></sheet><chatter/></form></field>
   </record>
@@ -47,7 +49,7 @@
     <field name="arch" type="xml"><form><header>
       <button name="action_submit" type="object" string="Submit amendment" class="btn-primary" invisible="state != 'draft'"/>
       <button name="action_approve" type="object" string="Approve and amend order" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'submitted'"/>
-      <button name="action_reject" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'submitted'"/>
+      <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'submitted'"/>
       <field name="state" widget="statusbar"/>
     </header><sheet><group><group><field name="name" readonly="state != 'draft'"/><field name="variation_id" readonly="state != 'draft'" domain="[('variation_type','=','subcontract'),('state','=','approved')]"/><field name="purchase_line_id" readonly="state != 'draft'" domain="[('jakh_request_line_id.request_id.project_id','=',project_id),('jakh_request_line_id.request_id.wbs_id','=',wbs_id),('order_id.state','in',['purchase','done']),('product_id.type','=','service')]"/><field name="purchase_order_id"/><field name="project_id"/><field name="wbs_id"/><field name="company_id"/></group><group><field name="date" readonly="state != 'draft'"/><field name="applied_line_id"/><field name="currency_id" invisible="1"/><field name="commitment_delta" groups="jakh_core.group_financial"/><field name="approved_by"/><field name="approved_at"/></group></group><group><field name="reason" readonly="state != 'draft'"/></group></sheet><chatter/></form></field>
   </record>

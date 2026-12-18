@@ -38,6 +38,9 @@ class CustomerProduct(unittest.TestCase):
         self.assertEqual(product.MTO_ROUTE, settings['MTO_ROUTE'])
         self.assertTrue(product.PROFILE_COMPANY_SETTINGS['restrictive_audit_trail'])
         self.assertTrue(product.PROFILE_COMPANY_SETTINGS['jakh_ai_enabled'])
+        self.assertTrue(product.PROFILE_COMPANY_SETTINGS['jakh_certificate_independent_default'])
+        self.assertTrue(product.PROFILE_COMPANY_SETTINGS['jakh_variation_cost_required'])
+        self.assertTrue(product.PROFILE_COMPANY_SETTINGS['jakh_require_wbs_on_purchases'])
         self.assertNotIn('po_double_validation', product.PROFILE_COMPANY_SETTINGS)
         self.assertNotIn('po_double_validation_amount', product.PROFILE_COMPANY_SETTINGS)
 
@@ -107,3 +110,11 @@ class CustomerProduct(unittest.TestCase):
 
     def test_every_maintained_addon_is_required_for_customer_product(self):
         self.assertEqual(set(product.REQUIRED_ADDONS),{p.parent.name for p in (ROOT/'addons').glob('*/__manifest__.py')})
+
+
+class UaeTaxNameTests(unittest.TestCase):
+    def test_every_uae_vat_rate_gets_a_readable_name_that_keeps_its_emirate(self):
+        names = product.UAE_TAX_NAMES
+        self.assertEqual(names['uae_sale_tax_5_dubai'], ('5% DU', 'VAT 5% (Dubai)'))
+        self.assertEqual(len({new for _old, new in names.values()}), len(names))
+        self.assertTrue(all(new.startswith('VAT 5%') for _old, new in names.values()))

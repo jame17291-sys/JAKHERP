@@ -118,7 +118,7 @@ class FinalAccount(models.Model):
 class ServiceEntry(models.Model):
     _name = 'jakh.subcontract.service.entry'
     _inherit = ['jakh.approval.mixin', 'jakh.subcontract.service.entry']
-    _jakh_approval = binding((MANAGER, FINANCE), 70, reject=True)
+    _jakh_approval = binding((MANAGER, FINANCE), 70, amount='value_amount', reject=True)
 
 
 class SubcontractAmendment(models.Model):
