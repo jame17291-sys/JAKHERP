@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Contract notice clauses (JA-21): the time-bar watch uses a clause only after a contracts lead
+       confirms it, and any change makes it unconfirmed again. -->
+  <record id="view_notice_clause_list" model="ir.ui.view">
+    <field name="name">jakh.assistant.notice.clause.list</field>
+    <field name="model">jakh.assistant.notice.clause</field>
+    <field name="arch" type="xml">
+      <list string="Contract notice clauses" editable="bottom">
+        <field name="contract_id"/>
+        <field name="clause"/>
+        <field name="trigger"/>
+        <field name="trigger_event"/>
+        <field name="days_limit"/>
+        <field name="notify_party"/>
+        <field name="confirmed_by"/>
+        <field name="confirmed_at"/>
+        <button name="action_confirm" type="object" string="Confirm" icon="fa-check" invisible="confirmed_by"
+                groups="jakh_core.group_manager"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_notice_clause_search" model="ir.ui.view">
+    <field name="name">jakh.assistant.notice.clause.search</field>
+    <field name="model">jakh.assistant.notice.clause</field>
+    <field name="arch" type="xml">
+      <search string="Contract notice clauses">
+        <field name="contract_id"/>
+        <field name="clause"/>
+        <filter name="unconfirmed" string="Waiting for confirmation" domain="[('confirmed_by', '=', False)]"/>
+        <filter name="group_contract" string="Contract" context="{'group_by': 'contract_id'}"/>
+      </search>
+    </field>
+  </record>
+
+  <record id="action_notice_clauses" model="ir.actions.act_window">
+    <field name="name">Contract notice clauses</field>
+    <field name="res_model">jakh.assistant.notice.clause</field>
+    <field name="view_mode">list</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Add each contract's notice clauses</p>
+      <p>For every clause: what starts the clock, the time limit in days and who to notify. The morning brief warns
+        about notice deadlines only for clauses a Construction Director has confirmed.</p>
+    </field>
+  </record>
+
+  <menuitem id="menu_notice_clauses" name="Contract notice clauses" parent="jakh_operations.menu_area_commercial"
+            action="action_notice_clauses" sequence="90" groups="jakh_core.group_manager,jakh_core.group_commercial,jakh_core.group_project_manager"/>
+</odoo>

@@ -20,7 +20,9 @@ JOB_STATES = [('requested', 'Requested'), ('working', 'Working'), ('waiting', 'W
 PROPOSAL_STATES = [('proposed', 'Proposed'), ('approved', 'Approved'), ('rejected', 'Rejected'),
                    ('expired', 'Expired'), ('done', 'Done'), ('undone', 'Undone')]
 BRIEF_STATES = [('new', 'New'), ('seen', 'Seen'), ('acted', 'Acted on'), ('dismissed', 'Dismissed'),
-                ('not_useful', 'Not useful')]
+                ('not_useful', 'Not useful'), ('resolved', 'No longer needed')]
+NOTICE_TRIGGERS = [('incoming_letter', 'Incoming letter from the client or engineer'), ('variation', 'Variation'),
+                   ('delay', 'Variation asking for more time'), ('rfi_answer', 'RFI answer with a cost or time impact')]
 LANGUAGES = [('en', 'English'), ('ar', 'Arabic')]
 MESSAGE_STATES = [('running', 'Answering'), ('done', 'Done'), ('cut_off', 'Cut off'), ('refused', 'Declined'),
                   ('failed', 'Failed')]
@@ -170,6 +172,10 @@ class AssistantBriefItem(models.Model):
     record_ids = fields.Json(string='Records', readonly=True)
     status = fields.Selection(BRIEF_STATES, required=True, default='new', readonly=True)
     feedback = fields.Char(readonly=True)
+    watch_key = fields.Char(string='Watch', index=True, readonly=True)
+    title = fields.Char(readonly=True)
+    actions_json = fields.Json(string='Actions', readonly=True)
+    brief_date = fields.Date(string='Brief of', readonly=True)
 
 
 class AssistantFact(models.Model):
@@ -316,9 +322,31 @@ class ContractNoticeClause(models.Model):
     company_id = fields.Many2one(related='contract_id.company_id', store=True, index=True)
     clause = fields.Char(required=True)
     trigger = fields.Text(required=True)
+    trigger_event = fields.Selection(NOTICE_TRIGGERS, string='Event that starts the clock',
+                                     help='The time-bar watch uses the clause for these events only.')
     days_limit = fields.Integer(required=True)
     notify_party = fields.Char()
     confirmed_by = fields.Many2one('res.users', readonly=True)
+    confirmed_at = fields.Datetime(readonly=True)
+
+    _days_positive = models.Constraint('CHECK(days_limit > 0)', 'A notice time limit is a number of days above zero.')
+
+    def write(self, vals):
+        # Any change to what the clause says makes it unconfirmed again: the watch never uses an
+        # unconfirmed clause.
+        if {'clause', 'trigger', 'trigger_event', 'days_limit', 'notify_party', 'contract_id'} & set(vals) \
+                and 'confirmed_by' not in vals:
+            vals = dict(vals, confirmed_by=False, confirmed_at=False)
+        return super().write(vals)
+
+    def action_confirm(self):
+        """A contracts lead confirms the clause; only then does the time-bar watch use it."""
+        if not self.env.user.has_group('jakh_core.group_manager'):
+            raise AccessError(self.env._('Only a contracts lead (Construction Director) can confirm notice clauses.'))
+        for clause in self:
+            if not clause.trigger_event:
+                raise ValidationError(self.env._('Choose the event that starts the clock before confirming.'))
+        self.sudo().write({'confirmed_by': self.env.uid, 'confirmed_at': fields.Datetime.now()})
 
 
 class SiteVoiceNote(models.Model):

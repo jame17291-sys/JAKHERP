@@ -11,4 +11,16 @@
     <field name="interval_type">days</field>
     <field name="active" eval="True"/>
   </record>
+  <!-- Morning brief (models/brief.py): the watches and each user's brief, daily at 06:00 Gulf time
+       (02:00 UTC), so the brief is ready by 06:30. -->
+  <record id="cron_morning_brief" model="ir.cron">
+    <field name="name">JAKH Assistant: morning brief</field>
+    <field name="model_id" ref="model_jakh_assistant_brief"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_build()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 02:00:00')"/>
+    <field name="active" eval="True"/>
+  </record>
 </odoo>
