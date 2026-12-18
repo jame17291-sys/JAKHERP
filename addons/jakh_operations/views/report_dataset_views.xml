@@ -58,16 +58,26 @@
 
   <!-- VAT summary by return box (F05): working figures, not a return. -->
   <record id="vat_summary_list" model="ir.ui.view"><field name="name">jakh.vat.return.summary.list</field><field name="model">jakh.vat.return.summary</field><field name="arch" type="xml">
-    <list create="0" edit="0" delete="0"><field name="date"/><field name="box"/><field name="report_line_id"/><field name="base_amount" sum="Amount"/><field name="tax_amount"/><field name="net_tax_amount" sum="Net VAT before adjustments"/>
+    <list create="0" edit="0" delete="0"><field name="period"/><field name="box"/><field name="report_line_id"/><field name="base_amount" sum="Amount"/><field name="tax_amount"/>
+      <field name="output_tax_amount" sum="Box 8, output VAT"/><field name="input_tax_amount" sum="Box 11, recoverable VAT"/><field name="net_tax_amount" sum="Box 14, net VAT before adjustments"/>
+      <field name="date" optional="hide"/><field name="period_end" optional="hide"/>
       <field name="company_id" groups="base.group_multi_company" optional="hide"/><field name="currency_id" column_invisible="1"/></list></field></record>
   <record id="vat_summary_pivot" model="ir.ui.view"><field name="name">jakh.vat.return.summary.pivot</field><field name="model">jakh.vat.return.summary</field><field name="arch" type="xml">
-    <pivot string="VAT summary by return box"><field name="report_line_id" type="row"/><field name="date" interval="month" type="col"/><field name="base_amount" type="measure"/>
-      <field name="net_tax_amount" type="measure"/></pivot></field></record>
+    <pivot string="VAT summary by return box"><field name="report_line_id" type="row"/><field name="period" type="col"/><field name="base_amount" type="measure"/>
+      <field name="output_tax_amount" type="measure"/><field name="input_tax_amount" type="measure"/><field name="net_tax_amount" type="measure"/></pivot></field></record>
   <record id="vat_summary_search" model="ir.ui.view"><field name="name">jakh.vat.return.summary.search</field><field name="model">jakh.vat.return.summary</field><field name="arch" type="xml">
-    <search><field name="report_line_id"/><field name="box"/><filter name="date" string="Month" date="date"/>
-      <group><filter name="group_box" string="Box" context="{'group_by': 'report_line_id'}"/><filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+    <search><field name="report_line_id"/><field name="box"/><filter name="date" string="Return period" date="date"/>
+      <group><filter name="group_box" string="Box" context="{'group_by': 'report_line_id'}"/><filter name="group_period" string="Return period" context="{'group_by': 'period'}"/>
         <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/></group></search></field></record>
   <record id="action_vat_summary" model="ir.actions.act_window"><field name="domain">[('company_id', '=', allowed_company_ids[0])]</field><field name="name">VAT summary by return box</field><field name="res_model">jakh.vat.return.summary</field><field name="view_mode">pivot,list</field>
-    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No tax-tagged entries yet</p><p>Posted amounts and VAT by box of the UAE VAT return, from the tax tags on journal items. Working figures for the accountant to check: the return itself is prepared and filed outside JAKH.</p></field></record>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No tax-tagged entries yet</p><p>Posted amounts and VAT by box of the UAE VAT return and quarterly return period, from the tax tags on journal items. Set the months your periods start in under Settings, Accounting. Working figures for the accountant to check: the return itself is prepared and filed outside JAKH.</p></field></record>
   <menuitem id="menu_vat_summary" name="VAT summary by return box" parent="jakh_core.menu_reports_commercial" action="action_vat_summary" sequence="30" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_auditor"/>
+  <!-- Quarterly VAT return periods (finding 2, 18 December 2026 demo test). -->
+  <record id="vat_period_settings" model="ir.ui.view"><field name="name">res.config.settings.jakh.vat.period</field><field name="model">res.config.settings</field><field name="inherit_id" ref="account.res_config_settings_view_form"/><field name="arch" type="xml">
+    <xpath expr="//block[@name='default_taxes_setting_container']" position="inside">
+      <setting string="VAT return periods" help="The months your quarterly tax periods start in, as on your VAT registration certificate. The VAT summary by return box groups by these periods.">
+        <field name="jakh_vat_period_start"/>
+      </setting>
+    </xpath>
+  </field></record>
 </odoo>

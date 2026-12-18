@@ -6,7 +6,7 @@
       <button name="action_submit" type="object" string="Submit return" class="btn-primary" invisible="state != 'draft'"/>
       <button name="action_approve" type="object" string="Approve return" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_project_manager" invisible="state != 'submitted'"/>
       <button name="action_prepare_picking" type="object" string="Create / open return transfer" groups="jakh_core.group_manager,jakh_core.group_procurement,jakh_core.group_storekeeper" invisible="state not in ('approved','done')"/>
-      <button name="action_reject" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_project_manager" invisible="state != 'submitted'"/>
+      <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_project_manager" invisible="state != 'submitted'"/>
       <button name="action_approve_salvage" type="object" string="Approve salvage credit" class="btn-primary" groups="jakh_core.group_finance"
               invisible="state != 'approved' or salvage_status != 'to_approve'"/>
       <button name="action_reject_salvage" type="object" string="Reject salvage credit" groups="jakh_core.group_finance"

@@ -102,7 +102,11 @@ class TestSiteEntry(TransactionCase):
         with self.assertRaises(ValidationError), self.cr.savepoint():
             receipt.action_submit()  # more than ordered
         receipt.line_ids.write({'received_qty': 3})
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            receipt.action_submit()  # short delivery with no reason (finding 22)
+        receipt.write({'notes': 'One bundle short; supplier to deliver it next week.'})
         receipt.action_submit()
+        self.assertTrue(any('Short delivery' in (message.body or '') for message in receipt.message_ids))
         self.assertEqual(receipt.state, 'submitted')
         with self.assertRaises(DENIED), self.cr.savepoint():
             photo.with_user(self.engineer).unlink()  # submitted evidence is locked

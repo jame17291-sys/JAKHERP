@@ -21,3 +21,4 @@ from . import test_demo_login_companies
 from . import test_activity_clock
 from . import test_settings_page
 from . import test_saved_views
+from . import test_demo_test_fixes_20261218

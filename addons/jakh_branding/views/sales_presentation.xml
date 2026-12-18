@@ -40,4 +40,12 @@
   <record id="account.open_account_journal_dashboard_kanban" model="ir.actions.act_window">
     <field name="domain">[('company_id', '=', allowed_company_ids[0])]</field>
   </record>
+  <!-- Finding 4 of the 18 December 2026 demo test: the portal said "Tax Included" under a total that
+       carried no tax. Say so only when the quotation has tax. -->
+  <template id="portal_total_tax_wording" inherit_id="sale.sale_order_portal_template">
+    <xpath expr="//t[@t-set='subtitle']" position="replace">
+      <t t-if="sale_order.amount_tax"><t t-set="subtitle">Tax Included</t></t>
+      <t t-else=""><t t-set="subtitle">No tax charged</t></t>
+    </xpath>
+  </template>
 </odoo>

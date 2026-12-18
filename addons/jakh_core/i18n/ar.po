@@ -685,11 +685,6 @@ msgid "Modules"
 msgstr "الوحدات"
 
 #. module: jakh_core
-#: model:ir.actions.act_window,name:jakh_core.action_my_activities
-msgid "My Activities & Approvals"
-msgstr "أنشطتي واعتماداتي"
-
-#. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_delegation__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_wbs__my_activity_date_deadline
 msgid "My Activity Deadline"
@@ -5127,6 +5122,7 @@ msgid "My Approvals"
 msgstr "اعتماداتي"
 
 #. module: jakh_core
+#: model:ir.actions.act_window,name:jakh_core.action_my_activities
 #: model:ir.ui.menu,name:jakh_core.menu_my_activities
 msgid "My Activities"
 msgstr "أنشطتي"
@@ -8487,3 +8483,21 @@ msgstr "بصفتك مسؤولاً، يمكنك عرض لوحة معلومات أ
 #: code:addons/jakh_core/static/src/dashboard.js:0
 msgid "That role centre could not be opened."
 msgstr "تعذّر فتح مركز الدور هذا."
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/dashboard.js:0
+msgid "Shortcuts"
+msgstr "الاختصارات"
+
+#. module: jakh_core
+#. odoo-javascript
+#: code:addons/jakh_core/static/src/approvals.js:0
+msgid "Open the item to do this; it has its own steps."
+msgstr "افتح السجل للقيام بذلك؛ فله خطواته الخاصة."
+
+#. module: jakh_core
+#. odoo-python
+#: code:addons/jakh_core/models/approvals.py:0
+msgid "Rejected by %(user)s: %(reason)s"
+msgstr "رفضه %(user)s: %(reason)s"

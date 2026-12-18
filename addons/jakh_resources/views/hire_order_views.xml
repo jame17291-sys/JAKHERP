@@ -12,7 +12,7 @@
       <field name="currency_id" column_invisible="1"/>
       <field name="received_amount" groups="jakh_core.group_financial" optional="hide" sum="Received"/>
       <field name="billed_amount" groups="jakh_core.group_financial" optional="hide" sum="Billed"/>
-      <field name="bill_check" optional="show" widget="badge" decoration-success="bill_check == 'ok'" decoration-danger="bill_check != 'ok'"/>
+      <field name="bill_check" optional="show" widget="badge" invisible="not on_hire_at and not billed_quantity" decoration-success="bill_check == 'ok'" decoration-danger="bill_check != 'ok'"/>
       <field name="company_id" optional="hide" groups="base.group_multi_company"/>
       <field name="state" widget="badge" decoration-success="state == 'on_hire'" decoration-info="state == 'draft'"
              decoration-warning="state in ('off_hire_requested', 'collected')"/>
@@ -75,7 +75,7 @@
           </group>
           <group string="Days on hire and bills">
             <field name="on_hire_quantity"/><field name="billed_quantity"/>
-            <field name="bill_check"/><field name="bill_excess" invisible="bill_check == 'ok'"/>
+            <field name="bill_check" invisible="not on_hire_at and not billed_quantity"/><div class="text-muted" colspan="2" invisible="on_hire_at or billed_quantity">Not on hire yet, so there are no days to check bills against.</div><field name="bill_excess" invisible="bill_check == 'ok'"/>
             <field name="exposure_date"/>
             <field name="received_amount" groups="jakh_core.group_financial"/>
             <field name="billed_amount" groups="jakh_core.group_financial"/>

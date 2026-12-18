@@ -83,6 +83,14 @@ class MaintenanceEquipment(models.Model):
                                        groups=BOOKING_READERS)
     jakh_booking_count = fields.Integer(string='Project bookings', compute='_compute_jakh_resource', groups=BOOKING_READERS)
 
+    @api.depends('name', 'serial_no')
+    def _compute_display_name(self):
+        # A fleet code used as both name and serial number shows once, not "GN-024/GN-024" (finding 27).
+        super()._compute_display_name()
+        for equipment in self:
+            if equipment.serial_no and equipment.serial_no == equipment.name:
+                equipment.display_name = equipment.name
+
     @api.depends('jakh_resource_ids')
     def _compute_jakh_resource(self):
         Bookings = self.env['jakh.resource.assignment']

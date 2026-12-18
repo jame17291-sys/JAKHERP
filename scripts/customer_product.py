@@ -57,7 +57,39 @@ PROFILE_COMPANY_SETTINGS = {
     **COMPANY_SETTINGS,
     'restrictive_audit_trail': True,
     'jakh_ai_enabled': True,
+    # Each certificate approval stage by a different person (finding 6, 18 December 2026 demo test).
+    'jakh_certificate_independent_default': True,
+    'jakh_variation_cost_required': True,
+    # Project purchases are charged to a project's WBS; company stock goes through the company-purchase route (finding 15).
+    'jakh_require_wbs_on_purchases': True,
 }
+# UAE chart tax names as the user reads them (finding 34, 18 December 2026 demo test): "5% DU" becomes "VAT 5% (Dubai)".
+# The emirate stays in the name because the VAT return reports sales by emirate. Only the template name is replaced,
+# so a name a customer changed is kept.
+UAE_TAX_NAMES = {
+    'uae_sale_tax_5_dubai': ('5% DU', 'VAT 5% (Dubai)'),
+    'uae_sale_tax_5_abu_dhabi': ('5% AZ', 'VAT 5% (Abu Dhabi)'),
+    'uae_sale_tax_5_sharjah': ('5% SH', 'VAT 5% (Sharjah)'),
+    'uae_sale_tax_5_ajman': ('5% AJ', 'VAT 5% (Ajman)'),
+    'uae_sale_tax_5_umm_al_quwain': ('5% UQ', 'VAT 5% (Umm Al Quwain)'),
+    'uae_sale_tax_5_ras_al_khaima': ('5% RK', 'VAT 5% (Ras Al Khaimah)'),
+    'uae_sale_tax_5_fujairah': ('5% FU', 'VAT 5% (Fujairah)'),
+    'uae_purchase_tax_5': ('5%', 'VAT 5% (purchases)'),
+}
+
+
+def rename_uae_taxes(env):
+    """Give the UAE chart's taxes readable names in every company that has them. Returns how many were renamed."""
+    renamed = 0
+    for company in env['res.company'].sudo().search([]):
+        for key, (template_name, name) in UAE_TAX_NAMES.items():
+            tax = env.ref('account.%s_%s' % (company.id, key), raise_if_not_found=False)
+            if tax and tax._name == 'account.tax' and tax.with_context(lang='en_US').name == template_name:
+                tax.with_context(lang='en_US').write({'name': name})
+                renamed += 1
+    return renamed
+
+
 AI_ENABLED = 'jakh_ai.enabled'
 AI_PROVIDER = 'jakh_ai.provider'
 AI_DESIGNATIONS = 'jakh_ai.designations'
@@ -221,6 +253,7 @@ def apply_fresh_product_defaults(env, *, runtime):
             values = {name: value for name, value in PROFILE_COMPANY_SETTINGS.items() if company[name] != value}
             if values:
                 company.write(values)
+        rename_uae_taxes(env)
         if not store.get_bool(AI_ENABLED):
             store.set_bool(AI_ENABLED, True)
             env['jakh.audit.event']._append(env.company, 'ai.switched_on', env['ir.model']._get('jakh.ai.review'), {})

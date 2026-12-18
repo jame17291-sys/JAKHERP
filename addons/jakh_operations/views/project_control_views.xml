@@ -4,7 +4,7 @@
     <button name="action_submit" type="object" string="Submit variation" class="btn-primary" invisible="state != 'draft'"/>
     <button name="action_price" type="object" string="Confirm priced impact" groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_commercial" invisible="state != 'submitted'"/>
     <button name="action_approve" type="object" string="Approve commercial impact" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'priced'"/>
-    <button name="action_reject" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state not in ('submitted','priced')"/>
+    <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state not in ('submitted','priced')"/>
     <field name="state" widget="statusbar"/>
   </header><sheet>
     <div class="alert alert-info" role="status">An approved owner variation is available to the next cumulative certificate. An approved subcontract variation changes the commercial cost view but does not create a supplier commitment or invoice by itself.</div>
@@ -26,7 +26,7 @@
   <record id="budget_revision_form" model="ir.ui.view"><field name="name">jakh.project.budget.revision.form</field><field name="model">jakh.project.budget.revision</field><field name="arch" type="xml"><form><header>
     <button name="action_submit" type="object" string="Submit revision" class="btn-primary" invisible="state != 'draft'"/>
     <button name="action_approve" type="object" string="Approve budget revision" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'submitted'"/>
-    <button name="action_reject" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'submitted'"/>
+    <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'submitted'"/>
     <field name="state" widget="statusbar"/>
   </header><sheet><div class="alert alert-info" role="status">Approval creates an immutable budget-control fact. It cannot reduce the available budget below approved commitments or posted actual costs.</div><group><group><field name="name" readonly="state != 'draft'"/><field name="wbs_id" readonly="state != 'draft'"/><field name="project_id"/><field name="company_id"/><field name="date" readonly="state != 'draft'"/></group><group groups="jakh_core.group_financial"><field name="currency_id" invisible="1"/><field name="proposed_budget" readonly="state != 'draft'"/><field name="approved_delta"/><field name="approved_by"/><field name="approved_at"/></group></group><group><field name="reason" readonly="state != 'draft'"/></group></sheet><chatter/></form></field></record>
   <record id="action_budget_revisions" model="ir.actions.act_window"><field name="name">Budget revisions</field><field name="res_model">jakh.project.budget.revision</field><field name="view_mode">list,form</field><field name="help" type="html"><p class="o_view_nocontent_smiling_face">No budget revisions yet</p><p>Propose a new budget for a released WBS line with a reason. Approval changes the effective budget and is kept in the history.</p></field></record>
@@ -36,7 +36,7 @@
   <record id="forecast_form" model="ir.ui.view"><field name="name">jakh.project.forecast.form</field><field name="model">jakh.project.forecast</field><field name="arch" type="xml"><form><header>
     <button name="action_submit" type="object" string="Submit forecast" class="btn-primary" invisible="state != 'draft'"/>
     <button name="action_approve" type="object" string="Approve forecast" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'submitted'"/>
-    <button name="action_reject" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'submitted'"/>
+    <button name="action_reject" confirm="Reject this record?" type="object" string="Reject" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="state != 'submitted'"/>
     <field name="state" widget="statusbar"/>
   </header><sheet><div class="alert alert-info" role="status">Each approval records a dated forecast-final-cost fact. The CVR uses the latest approved forecast for each WBS and retains earlier forecasts for audit.</div><group><group><field name="name" readonly="state != 'draft'"/><field name="wbs_id" readonly="state != 'draft'"/><field name="project_id"/><field name="company_id"/><field name="as_of_date" readonly="state != 'draft'"/></group><group groups="jakh_core.group_financial"><field name="currency_id" invisible="1"/><field name="forecast_final_cost" readonly="state != 'draft'"/><field name="approved_by"/><field name="approved_at"/></group></group><group><field name="basis" readonly="state != 'draft'"/></group></sheet><chatter/></form></field></record>
   <!-- Forecasts are revisions, so these data-screen views count forecasts by project and status and

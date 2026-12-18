@@ -284,8 +284,23 @@ class JakhDesign(models.Model):
                 protected = 'rule'
             else:
                 protected = False
+            page = node.xpath('ancestor::page[1]')
             result.append({'name': name, 'label': node.get('string') or described[name]['string'],
+                           'where': page and (page[0].get('string') or page[0].get('name')) or '',
                            'protected': protected, 'roles': not protected and not node.get('groups') and not field.groups})
+        # Demo test 18 Dec 2026: two entries with the same label (such as "Preliminaries") looked like a
+        # duplicate in the placement list, so repeated labels say which tab, or which field, they are.
+        for rows in (pages, result):
+            counts = collections.Counter(row['label'] for row in rows)
+            for row in rows:
+                if counts[row['label']] > 1:
+                    row['label'] = '%s (%s)' % (row['label'], row.get('where') or row['name'])
+            again = collections.Counter(row['label'] for row in rows)
+            for row in rows:
+                if again[row['label']] > 1:
+                    row['label'] = '%s, %s' % (row['label'], row['name'])
+        for row in result:
+            row.pop('where', None)
         return {'pages': pages, 'fields': result}
 
     def _check_targets(self, design, layout, cache=None):

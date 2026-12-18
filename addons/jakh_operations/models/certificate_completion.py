@@ -33,12 +33,29 @@ QUANTITY_SNAPSHOTS = {'previous_quantity', 'current_quantity', 'remaining_quanti
                       'approved_contract_quantity', 'measurement_frozen'}
 
 
+class Company(models.Model):
+    _inherit = 'res.company'
+
+    # Finding 6 of the 18 December 2026 demo test: one person passed every approval stage. A fresh
+    # customer copy switches this on (scripts/customer_product.py); the demo keeps it off so a visitor
+    # can walk a certificate through alone. Existing companies keep their setting on upgrade.
+    jakh_certificate_independent_default = fields.Boolean(
+        string='New contracts need different people for certificate approvals',
+        help='Default for new contracts. Each contract keeps the setting it was activated with.')
+
+
+class ResConfigSettings(models.TransientModel):
+    _inherit = 'res.config.settings'
+
+    jakh_certificate_independent_default = fields.Boolean(related='company_id.jakh_certificate_independent_default', readonly=False)
+
+
 class ContractCertificateReview(models.Model):
     _inherit = 'jakh.project.contract'
 
     certificate_review_policy = fields.Selection(REVIEW_POLICIES, required=True, default='finance_only',
         string='Certificate approval route', help='Choose the review stages before activating the contract. The approved route cannot be changed silently.')
-    certificate_independent_review = fields.Boolean(default=False, tracking=True,
+    certificate_independent_review = fields.Boolean(default=lambda self: self.env.company.jakh_certificate_independent_default, tracking=True,
         string='Require different people for certificate approvals',
         help='When enabled before contract activation, the creator and submitter cannot accept a review, and each approval stage requires a different user. Managers follow the same rule. Existing contracts retain their recorded policy.')
 

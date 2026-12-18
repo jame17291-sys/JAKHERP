@@ -121,4 +121,15 @@
       <button name="action_jakh_process_client_invoices" type="object" class="oe_stat_button" icon="edit_square" groups="jakh_core.group_manager,jakh_core.group_finance" invisible="not jakh_process_invoice_count"><field name="jakh_process_invoice_count" widget="statinfo" string="Client invoices"/></button>
     </xpath></field>
   </record>
+  <!-- One primary button on a draft quotation: Send. The pro-forma send is secondary (finding 37, 18 December 2026). -->
+  <record id="sale_order_one_primary_button" model="ir.ui.view">
+    <field name="name">sale.order.jakh.one.primary.button</field><field name="model">sale.order</field><field name="inherit_id" ref="sale.view_order_form"/>
+    <field name="arch" type="xml"><xpath expr="//button[@id='send_proforma_primary']" position="attributes">
+      <attribute name="class">btn-secondary</attribute>
+    </xpath></field>
+  </record>
+  <!-- The RFQ menu opens on requests for quotation, new and sent, not every order (finding 39). -->
+  <record id="purchase.purchase_rfq" model="ir.actions.act_window">
+    <field name="context">{'quotation_only': True, 'search_default_draft_rfqs': 1, 'search_default_waiting_rfqs': 1}</field>
+  </record>
 </odoo>

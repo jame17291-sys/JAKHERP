@@ -398,15 +398,16 @@ class TestMonthEnd(TransactionCase):
         forecast at completion. Amounts to date add up across projects at one month end; the WIP list and pivot add up
         only the revenue earned in each month."""
         self.september()
-        # Site set-up spends 2,300 of its 2,000 budget with no approved forecast: the CVR keeps its budget as forecast.
+        # Site set-up spends 2,300 of its 2,000 budget with no approved forecast: the CVR's forecast never stays below
+        # what was spent (finding 7, 18 December 2026 demo test), so it forecasts the 2,300 spent.
         self.fact('actual_cost', 2000, 'prelims-overrun', date(2026, 9, 22), 'preliminaries', wbs=self.prelims)
         september = self.Snapshot.with_user(self.finance)._take(self.project, SEPTEMBER)
         cvr = _totals(self.env['jakh.project.control.report'].with_user(self.pm)._calculation_rows(self.project, SEPTEMBER))
-        self.assertEqual((cvr['forecast_final_cost'], cvr['forecast_margin'], cvr['actual_cost']), (10000, 2000, 4800))
+        self.assertEqual((cvr['forecast_final_cost'], cvr['forecast_margin'], cvr['actual_cost']), (10300, 1700, 4800))
         self.assertEqual(september.forecast, 10300, 'The WBS lines keep their own forecast at completion')
-        # 4,800 of the CVR's 10,000 is 48%: 5,760 of the 12,000 contract earned; the estimated margin is the CVR's.
+        # 4,800 of the CVR's 10,300 is 46.60%: 5,592.23 of the 12,000 contract earned; the estimated margin is the CVR's.
         self.assertEqual((september.forecast_final_cost, september.estimated_margin, september.actual, september.percent_complete,
-                          september.earned_revenue, september.earned_margin), (10000, 2000, 4800, 48, 5760, 960))
+                          september.earned_revenue, september.earned_margin), (10300, 1700, 4800, 46.6, 5592.23, 792.23))
         # One month end across two projects: amounts to date add up.
         annex_project = self.env['project.project'].with_user(self.director).create({
             'name': 'QA month end annex', 'company_id': self.company.id, 'user_id': self.pm.id, 'privacy_visibility': 'employees'})
@@ -420,7 +421,7 @@ class TestMonthEnd(TransactionCase):
         annex_september = self.Snapshot.with_user(self.finance)._take(annex_project, SEPTEMBER)
         total = (september | annex_september).with_user(self.finance)._jakh_wip_section()['total']
         self.assertEqual((total['project'], total['contract_value'], total['forecast_final_cost'], total['actual'], total['earned_revenue'],
-                          total['revenue_this_period']), ('Total', 12000, 11000, 5300, 5760, 5760))
+                          total['revenue_this_period']), ('Total', 12000, 11300, 5300, 5592.23, 5592.23))
         self.assertIsNone(september.with_user(self.finance)._jakh_wip_section()['total'])
         # On screen the WIP list opens grouped by month end and sums only the revenue earned in the month; so does the pivot.
         def summed(xmlid, attribute, value=None):

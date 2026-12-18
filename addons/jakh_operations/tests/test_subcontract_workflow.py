@@ -146,6 +146,22 @@ class TestSubcontractWorkflow(TransactionCase):
                 {'move_id': first_bill.id, 'account_id': self.vendor.property_account_payable_id.id, 'credit': 10},
             ])
 
+    def test_service_bill_carries_the_supplier_vat(self):
+        """Demo test 18 Dec 2026, item 3: a bill made from accepted subcontract work carries the 5% input VAT
+        of the service, so it reaches the VAT return, and still passes the service-entry match."""
+        vat = self.env['account.tax'].create({
+            'name': 'Subcontract input VAT 5%', 'amount': 5, 'type_tax_use': 'purchase', 'company_id': self.company.id,
+            'tax_group_id': self.env['account.tax.group'].create({'name': 'Synthetic input VAT', 'company_id': self.company.id}).id,
+        })
+        self.service.supplier_taxes_id = [Command.set(vat.ids)]
+        line = self._order().order_line
+        ses = self._ses(line, 4); ses.action_approve(); ses.action_approve()
+        ses.action_create_bill(); bill = ses.invoice_id
+        self.assertEqual(bill.invoice_line_ids.tax_ids, vat)
+        bill.write({'journal_id': self.journal.id})
+        bill.action_post()
+        self.assertEqual((bill.amount_untaxed, bill.amount_tax), (80, 4))
+
     def test_excess_acceptance_and_invoice_value_are_blocked(self):
         line = self._order().order_line
         ses = self._ses(line, 4); ses.action_approve()

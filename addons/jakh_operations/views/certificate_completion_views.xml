@@ -19,7 +19,7 @@
         <button name="action_review_approve" type="object" string="Accept review" class="btn-primary" groups="jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_project_manager,jakh_core.group_commercial_reviewer" invisible="state != 'submitted' or review_stage not in ('technical','commercial')"/>
         <button name="action_return" type="object" string="Return for correction" groups="jakh_core.group_manager,jakh_core.group_technical,jakh_core.group_project_manager,jakh_core.group_finance,jakh_core.group_commercial_reviewer" invisible="state != 'submitted'"/>
       </xpath>
-      <xpath expr="//field[@name='approval_sequence']" position="after"><field name="review_stage"/><field name="review_cycle"/><field name="independent_review_snapshot" string="Independent approval required"/><field name="submitted_at"/><field name="approved_at"/></xpath>
+      <xpath expr="//field[@name='approval_sequence']" position="after"><field name="review_stage" string="Waiting for" invisible="state != 'submitted'"/><field name="review_cycle"/><field name="independent_review_snapshot" string="Independent approval required"/><field name="submitted_at"/><field name="approved_at"/></xpath>
       <xpath expr="//sheet/group[1]" position="after">
         <group string="Review and correction">
           <field name="review_note" readonly="state != 'submitted'" invisible="state != 'submitted'"/>

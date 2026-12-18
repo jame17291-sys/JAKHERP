@@ -158,7 +158,24 @@ class DataQualityIssue(models.Model):
         return form_action(record)
 
 
+OUTPUT_BOXES = ('uae_1a', 'uae_1b', 'uae_1c', 'uae_1d', 'uae_1e', 'uae_1f', 'uae_1g', 'uae_2', 'uae_3', 'uae_6', 'uae_7')
+INPUT_BOXES = ('uae_9', 'uae_10')
+VAT_PERIOD_STARTS = [('1', 'January, April, July and October'), ('2', 'February, May, August and November'),
+                     ('3', 'March, June, September and December')]
+
+
+def vat_period_start(date_sql, start_month_sql):
+    """First day of the quarterly VAT return period holding a date. The Federal Tax Authority staggers
+    quarterly periods, so a company's periods start in month 1, 2 or 3 of the year and every third month."""
+    return SQL("(date_trunc('month', %s) - make_interval(months => ((EXTRACT(MONTH FROM %s)::int - %s + 12) %% 3)))::date",
+               date_sql, date_sql, start_month_sql)
+
+
 class VatReturnSummary(models.Model):
+    """One row per box of the UAE return and quarterly return period (finding 2 of the 18 December 2026
+    demo test). Every box that tax tags can fill is listed for each period with entries, at 0 when
+    empty, so a missing box is visible rather than absent. Output VAT, recoverable VAT and net VAT add
+    up to boxes 8, 11 and 14 of the return in the column totals."""
     _name = 'jakh.vat.return.summary'
     _description = 'VAT summary by return box'
     _auto = False
@@ -166,45 +183,87 @@ class VatReturnSummary(models.Model):
     _depends = {
         'account.move.line': ['tax_tag_ids', 'balance', 'parent_state', 'date', 'company_id'],
         'account.report.expression': ['formula', 'engine', 'label', 'report_line_id'],
+        'res.company': ['jakh_vat_period_start'],
     }
 
     company_id = fields.Many2one('res.company', readonly=True)
     currency_id = fields.Many2one(related='company_id.currency_id')
-    date = fields.Date(string='Month', readonly=True)
+    date = fields.Date(string='Return period start', readonly=True)
+    period_end = fields.Date(string='Return period end', readonly=True)
+    period = fields.Char(string='Return period', readonly=True, help='First and last month of the quarterly VAT return period.')
     report_id = fields.Many2one('account.report', string='Return', readonly=True)
     report_line_id = fields.Many2one('account.report.line', string='Box', readonly=True)
     box = fields.Char(string='Box code', readonly=True)
     base_amount = fields.Monetary(string='Amount', readonly=True, groups=FINANCIAL,
                                   help='Taxable amount of the box, signed as the return shows it.')
-    net_tax_amount = fields.Monetary(string='Net VAT before adjustments', readonly=True, groups=FINANCIAL,
-                                     help='Output VAT less recoverable VAT in UAE boxes 9 and 10. Excludes adjustments.')
     tax_amount = fields.Monetary(string='VAT amount', readonly=True, aggregator=False, groups=FINANCIAL,
                                  help='VAT of the box, signed as the return shows it.')
+    output_tax_amount = fields.Monetary(string='Output VAT', readonly=True, groups=FINANCIAL,
+                                        help='VAT due on sales and other outputs. Its total is box 8 of the return.')
+    input_tax_amount = fields.Monetary(string='Recoverable VAT', readonly=True, groups=FINANCIAL,
+                                       help='VAT on expenses and other inputs. Its total is box 11 of the return.')
+    net_tax_amount = fields.Monetary(string='Net VAT before adjustments', readonly=True, groups=FINANCIAL,
+                                     help='Output VAT less recoverable VAT. Its total is box 14 of the return, before adjustments.')
 
     @property
     def _table_sql(self):
         tags = self.env['account.move.line']._fields['tax_tag_ids']
         signed = SQL("CASE WHEN starts_with(expression.formula, '-') THEN -aml.balance ELSE aml.balance END")
+        period = vat_period_start(SQL('aml.date'), SQL("COALESCE(company.jakh_vat_period_start, '1')::int"))
         return SQL("""(
-            SELECT line.id::bigint * 100000000 + aml.company_id::bigint * 100000 + %(month)s AS id,
-                   aml.company_id, date_trunc('month', aml.date)::date AS date, line.report_id, line.id AS report_line_id,
-                   line.code::varchar AS box,
-                   SUM(CASE WHEN expression.label = 'base' THEN %(signed)s ELSE 0 END) AS base_amount,
-                   SUM(CASE WHEN expression.label = 'tax' THEN %(signed)s ELSE 0 END) AS tax_amount,
-                   SUM(CASE WHEN expression.label != 'tax' THEN 0
-                            WHEN line.code IN ('uae_9', 'uae_10') THEN -(%(signed)s)
-                            WHEN line.code IN ('uae_1a','uae_1b','uae_1c','uae_1d','uae_1e','uae_1f','uae_1g',
-                                               'uae_2','uae_3','uae_6','uae_7') THEN %(signed)s
-                            ELSE 0 END) AS net_tax_amount
-              FROM account_move_line aml
-              JOIN %(relation)s rel ON rel.%(line_column)s = aml.id
-              JOIN account_account_tag tag ON tag.id = rel.%(tag_column)s AND tag.applicability = 'taxes'
-              JOIN account_report_expression expression
-                ON expression.engine = 'tax_tags' AND LTRIM(expression.formula, '-') = tag.name->>'en_US'
-              JOIN account_report_line line ON line.id = expression.report_line_id
-              JOIN account_report report ON report.id = line.report_id AND report.country_id = tag.country_id
-              JOIN res_country country ON country.id = report.country_id AND country.code = 'AE'
-             WHERE aml.parent_state = 'posted'
-             GROUP BY line.id, line.report_id, line.code, aml.company_id, date_trunc('month', aml.date), %(month)s
-        )""", month=month_key(SQL('aml.date')), signed=signed, relation=SQL.identifier(tags.relation),
-            line_column=SQL.identifier(tags.column1), tag_column=SQL.identifier(tags.column2), to_flush=flush_fields(self))
+            WITH uae_boxes AS (
+                SELECT DISTINCT line.id AS report_line_id, line.report_id, line.code
+                  FROM account_report_line line
+                  JOIN account_report_expression expression ON expression.report_line_id = line.id AND expression.engine = 'tax_tags'
+                  JOIN account_report report ON report.id = line.report_id
+                  JOIN res_country country ON country.id = report.country_id AND country.code = 'AE'
+            ), tagged AS (
+                SELECT aml.company_id, %(period)s AS date, line.id AS report_line_id,
+                       SUM(CASE WHEN expression.label = 'base' THEN %(signed)s ELSE 0 END) AS base_amount,
+                       SUM(CASE WHEN expression.label = 'tax' THEN %(signed)s ELSE 0 END) AS tax_amount
+                  FROM account_move_line aml
+                  JOIN res_company company ON company.id = aml.company_id
+                  JOIN %(relation)s rel ON rel.%(line_column)s = aml.id
+                  JOIN account_account_tag tag ON tag.id = rel.%(tag_column)s AND tag.applicability = 'taxes'
+                  JOIN account_report_expression expression
+                    ON expression.engine = 'tax_tags' AND LTRIM(expression.formula, '-') = tag.name->>'en_US'
+                  JOIN account_report_line line ON line.id = expression.report_line_id
+                  JOIN account_report report ON report.id = line.report_id AND report.country_id = tag.country_id
+                  JOIN res_country country ON country.id = report.country_id AND country.code = 'AE'
+                 WHERE aml.parent_state = 'posted'
+                 GROUP BY aml.company_id, %(period)s, line.id
+            ), periods AS (
+                SELECT DISTINCT tagged.company_id, tagged.date, box.report_id
+                  FROM tagged JOIN uae_boxes box ON box.report_line_id = tagged.report_line_id
+            )
+            SELECT box.report_line_id::bigint * 100000000 + periods.company_id::bigint * 100000 + %(month)s AS id,
+                   periods.company_id, periods.date, (periods.date + INTERVAL '3 months' - INTERVAL '1 day')::date AS period_end,
+                   to_char(periods.date, 'YYYY-MM') || ' to ' || to_char(periods.date + INTERVAL '2 months', 'YYYY-MM') AS period,
+                   box.report_id, box.report_line_id, box.code::varchar AS box,
+                   COALESCE(tagged.base_amount, 0) AS base_amount, COALESCE(tagged.tax_amount, 0) AS tax_amount,
+                   CASE WHEN box.code IN %(output)s THEN COALESCE(tagged.tax_amount, 0) ELSE 0 END AS output_tax_amount,
+                   CASE WHEN box.code IN %(input)s THEN COALESCE(tagged.tax_amount, 0) ELSE 0 END AS input_tax_amount,
+                   CASE WHEN box.code IN %(output)s THEN COALESCE(tagged.tax_amount, 0)
+                        WHEN box.code IN %(input)s THEN -COALESCE(tagged.tax_amount, 0)
+                        ELSE 0 END AS net_tax_amount
+              FROM periods
+              JOIN uae_boxes box ON box.report_id = periods.report_id
+              LEFT JOIN tagged ON tagged.company_id = periods.company_id AND tagged.date = periods.date
+                              AND tagged.report_line_id = box.report_line_id
+        )""", month=month_key(SQL('periods.date')), period=period, signed=signed, output=OUTPUT_BOXES, input=INPUT_BOXES,
+            relation=SQL.identifier(tags.relation), line_column=SQL.identifier(tags.column1),
+            tag_column=SQL.identifier(tags.column2), to_flush=flush_fields(self))
+
+
+class ResCompany(models.Model):
+    _inherit = 'res.company'
+
+    jakh_vat_period_start = fields.Selection(VAT_PERIOD_STARTS, string='Quarterly VAT return periods start in', default='1',
+                                             help='The months your tax periods begin in, as the Federal Tax Authority '
+                                                  'assigned them on your VAT registration certificate.')
+
+
+class ResConfigSettings(models.TransientModel):
+    _inherit = 'res.config.settings'
+
+    jakh_vat_period_start = fields.Selection(related='company_id.jakh_vat_period_start', readonly=False)

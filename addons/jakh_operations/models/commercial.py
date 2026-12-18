@@ -81,11 +81,22 @@ class ProjectContract(models.Model):
                 raise UserError(_('Configure the retention control account and cap.'))
             if contract.recovery_percent and (not contract.advance_account_id or contract.advance_cap <= 0):
                 raise UserError(_('Configure the advance control account and approved recovery ceiling.'))
+            if contract.recovery_percent and contract.tax_ids and not contract.recovery_tax_ids:
+                # VAT is charged on the net amount after advance recovery (decision of 18 December 2026, finding 11).
+                raise UserError(_('Set the advance recovery taxes: VAT is charged on the amount after advance recovery, '
+                                  'so the recovery line carries the same VAT as the gross work.'))
             for account in contract.retention_account_id | contract.advance_account_id | contract.deduction_account_id:
                 if account.account_type in ('asset_receivable', 'liability_payable', 'off_balance'):
                     raise UserError(_('Deduction invoice lines require approved control accounts, not payment-term or off-balance accounts.'))
             contract._transition(state='active', finance_approved_by=self.env.user.id, revision=contract.revision + 1)
         return True
+
+    @api.onchange('tax_ids', 'recovery_percent')
+    def _onchange_recovery_taxes(self):
+        # VAT on the net after advance recovery: the recovery line follows the gross-work taxes unless finance chose others.
+        for rec in self:
+            if rec.recovery_percent and rec.tax_ids and not rec.recovery_tax_ids:
+                rec.recovery_tax_ids = rec.tax_ids
 
     @api.constrains('retention_percent', 'recovery_percent', 'retention_cap', 'advance_cap', 'sale_order_id')
     def _check_configuration(self):
@@ -259,8 +270,48 @@ class PaymentCertificate(models.Model):
             for line in cert.variation_line_ids:
                 if line.variation_id.contract_id != cert.contract_id or line.variation_id.state not in ('approved', 'certified'):
                     raise UserError(_('Certificate variation measurements must remain linked to approved owner variations.'))
-            cert._transition(state='submitted')
+            # The amount being approved, for every approver from the first stage. Read as the server, as
+            # the person submitting may not see amounts; a measurement approval would refuse still waits
+            # for approval to say why, as before.
+            checked = cert.sudo()
+            approved = checked.search([('contract_id', '=', cert.contract_id.id), ('state', 'in', ['approved', 'invoiced']),
+                                       ('id', '!=', cert.id)], order='approval_sequence')
+            try:
+                totals = checked._jakh_certificate_totals(approved)[0]
+            except UserError:
+                totals = {}
+            # The amounts are written as the server too; the submitter's own right to submit is checked first.
+            cert.check_access('write')
+            checked._transition(state='submitted', **{key: float(value) for key, value in totals.items() if key != 'other_deductions'})
         return True
+
+    def _jakh_certificate_totals(self, approved):
+        """Gross, retention, recovery and net of this measurement against the approved ones before it.
+        Worked out on submit too, so every approver sees the amount being approved (finding 5 of the
+        18 December 2026 demo test); approval works it out again from the same measurement."""
+        self.ensure_one()
+        cert, contract = self, self.contract_id
+        previous = approved[-1:] if approved else self.browse()
+        prior_quantities = {line.contract_line_id.id: line.cumulative_quantity for line in previous.line_ids}
+        prior_variations = {line.variation_id.id: line.cumulative_quantity for line in previous.variation_line_ids}
+        if cert.other_deductions and (not cert.deduction_reason or not contract.deduction_account_id):
+            raise UserError(_('Other deductions need a documented reason and a finance-approved control account.'))
+        try:
+            totals = certificate_amounts([
+                {'cumulative_quantity': line.cumulative_quantity, 'prior_quantity': prior_quantities.get(line.contract_line_id.id, 0),
+                 'contract_quantity': line.contract_line_id._jakh_measurement_limit(cert.date), 'unit_price': line.contract_line_id.unit_price}
+                for line in cert.line_ids] + [
+                {'cumulative_quantity': line.cumulative_quantity, 'prior_quantity': prior_variations.get(line.variation_id.id, 0),
+                 'contract_quantity': line.variation_id.quantity, 'unit_price': line.variation_id.unit_price,
+                 'factor': -1 if line.variation_id.effect == 'omission' else 1}
+                for line in cert.variation_line_ids], previous.cumulative_gross or 0,
+                contract.retention_percent, contract.retention_cap, sum(approved.mapped('retention_amount')),
+                contract.recovery_percent, contract._jakh_recoverable_advance_cap(), sum(approved.mapped('recovery_amount')),
+                cert.other_deductions, cert.currency_id.decimal_places, translate=self.env._,
+                **contract._jakh_recovery_terms())
+        except ValueError as exc:
+            raise UserError(str(exc))
+        return totals, prior_quantities, prior_variations
 
     def action_approve(self):
         require_role(self.env, ['group_manager', 'group_finance'])
@@ -273,26 +324,7 @@ class PaymentCertificate(models.Model):
             approved = self.search([('contract_id', '=', contract.id), ('state', 'in', ['approved', 'invoiced']), ('id', '!=', cert.id)], order='approval_sequence')
             if approved and cert.date < max(approved.mapped('date')):
                 raise UserError(_('New certificates cannot precede the last approved measurement date.'))
-            previous = approved[-1:] if approved else self.browse()
-            prior_quantities = {line.contract_line_id.id: line.cumulative_quantity for line in previous.line_ids}
-            prior_variations = {line.variation_id.id: line.cumulative_quantity for line in previous.variation_line_ids}
-            if cert.other_deductions and (not cert.deduction_reason or not contract.deduction_account_id):
-                raise UserError(_('Other deductions need a documented reason and a finance-approved control account.'))
-            try:
-                totals = certificate_amounts([
-                    {'cumulative_quantity': line.cumulative_quantity, 'prior_quantity': prior_quantities.get(line.contract_line_id.id, 0),
-                     'contract_quantity': line.contract_line_id._jakh_measurement_limit(cert.date), 'unit_price': line.contract_line_id.unit_price}
-                    for line in cert.line_ids] + [
-                    {'cumulative_quantity': line.cumulative_quantity, 'prior_quantity': prior_variations.get(line.variation_id.id, 0),
-                     'contract_quantity': line.variation_id.quantity, 'unit_price': line.variation_id.unit_price,
-                     'factor': -1 if line.variation_id.effect == 'omission' else 1}
-                    for line in cert.variation_line_ids], previous.cumulative_gross or 0,
-                    contract.retention_percent, contract.retention_cap, sum(approved.mapped('retention_amount')),
-                    contract.recovery_percent, contract._jakh_recoverable_advance_cap(), sum(approved.mapped('recovery_amount')),
-                    cert.other_deductions, cert.currency_id.decimal_places, translate=self.env._,
-                    **contract._jakh_recovery_terms())
-            except ValueError as exc:
-                raise UserError(str(exc))
+            totals, prior_quantities, prior_variations = cert._jakh_certificate_totals(approved)
             contract._transition(revision=contract.revision + 1)
             cert._transition(state='approved', approved_by=self.env.user.id, approval_sequence=contract.revision, **{key: float(value) for key, value in totals.items() if key != 'other_deductions'})
             Entry = self.env['jakh.project.control.entry']
@@ -338,7 +370,7 @@ class PaymentCertificate(models.Model):
                 lines.append(Command.create({'name': label, 'quantity': 1, 'price_unit': -amount, 'account_id': account.id, 'tax_ids': [Command.set(taxes.ids)]}))
         invoice = self.env['account.move']._create_jakh({'move_type': 'out_refund' if self.period_gross < 0 else 'out_invoice', 'company_id': self.company_id.id,
             'partner_id': contract.partner_id.id, 'journal_id': contract.journal_id.id,
-            'currency_id': self.currency_id.id, 'invoice_date': self.date,
+            'currency_id': self.currency_id.id, 'invoice_date': max(self.date, fields.Date.context_today(self)),
             'invoice_origin': self.name, 'invoice_line_ids': lines, 'jakh_certificate_id': self.id})
         self._transition(state='invoiced', invoice_id=invoice.id)
         return form_action(invoice)
@@ -405,7 +437,7 @@ class AccountMove(models.Model):
         for invoice in self.filtered('jakh_certificate_id'):
             cert = invoice.jakh_certificate_id; contract = cert.contract_id
             expected_type = 'out_refund' if cert.period_gross < 0 else 'out_invoice'
-            if cert.state != 'invoiced' or cert.invoice_id != invoice or invoice.move_type != expected_type or invoice.company_id != cert.company_id or invoice.currency_id != cert.currency_id or invoice.partner_id != contract.partner_id or invoice.journal_id != contract.journal_id or invoice.invoice_date != cert.date:
+            if cert.state != 'invoiced' or cert.invoice_id != invoice or invoice.move_type != expected_type or invoice.company_id != cert.company_id or invoice.currency_id != cert.currency_id or invoice.partner_id != contract.partner_id or invoice.journal_id != contract.journal_id or not invoice.invoice_date or invoice.invoice_date < cert.date:
                 raise UserError(_('The draft invoice must retain its approved certificate identity and finance configuration.'))
             expected = [(contract.income_account_id.id, cert.period_gross, tuple(sorted(contract.tax_ids.ids)))]
             for value, account, taxes in [(cert.retention_amount, contract.retention_account_id, contract.retention_tax_ids),

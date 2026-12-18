@@ -77,8 +77,16 @@ class SubcontractServiceEntry(models.Model):
     accepted_by = fields.Many2one('res.users', readonly=True)
     accepted_at = fields.Datetime(readonly=True)
     accepted_amount = fields.Monetary(readonly=True, groups=FINANCIAL)
+    value_amount = fields.Monetary(string='Amount for approval', compute='_compute_value_amount', groups=FINANCIAL,
+                                   help='Quantity at the subcontract order rate: the amount being approved.')
 
     _server_fields = {'state', 'accepted_by', 'accepted_at', 'accepted_amount'}
+
+    @api.depends('quantity', 'purchase_line_id.price_unit')
+    def _compute_value_amount(self):
+        """Shown from the draft on, so approvers see the amount (finding 5 of the 18 December 2026 demo test)."""
+        for row in self:
+            row.value_amount = row.currency_id.round(row.quantity * row.purchase_line_id.price_unit) if row.currency_id else 0
 
     @api.model_create_multi
     def create(self, values_list):

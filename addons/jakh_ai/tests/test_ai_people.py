@@ -60,6 +60,9 @@ class TestAiPeople(AiCase):
         result = Review.request_review(self.list_screen('hr.employee.public'))
         self.assertEqual(result['state'], 'help')
         self.assertEqual(Review.sudo().search_count([]), before, 'Nothing collected, nothing sent')
+        # Finding 21 (18 December 2026): one message, which does not claim the screen has no records.
+        self.assertNotIn('purpose', result)
+        self.assertIn('does not read this screen', result['message'])
 
     def test_a_vehicle_driver_is_a_pseudonym(self):
         if 'fleet.vehicle' not in self.env:
