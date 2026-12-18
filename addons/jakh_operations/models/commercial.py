@@ -338,7 +338,7 @@ class PaymentCertificate(models.Model):
                 lines.append(Command.create({'name': label, 'quantity': 1, 'price_unit': -amount, 'account_id': account.id, 'tax_ids': [Command.set(taxes.ids)]}))
         invoice = self.env['account.move']._create_jakh({'move_type': 'out_refund' if self.period_gross < 0 else 'out_invoice', 'company_id': self.company_id.id,
             'partner_id': contract.partner_id.id, 'journal_id': contract.journal_id.id,
-            'currency_id': self.currency_id.id, 'invoice_date': self.date,
+            'currency_id': self.currency_id.id, 'invoice_date': max(self.date, fields.Date.context_today(self)),
             'invoice_origin': self.name, 'invoice_line_ids': lines, 'jakh_certificate_id': self.id})
         self._transition(state='invoiced', invoice_id=invoice.id)
         return form_action(invoice)
@@ -405,7 +405,7 @@ class AccountMove(models.Model):
         for invoice in self.filtered('jakh_certificate_id'):
             cert = invoice.jakh_certificate_id; contract = cert.contract_id
             expected_type = 'out_refund' if cert.period_gross < 0 else 'out_invoice'
-            if cert.state != 'invoiced' or cert.invoice_id != invoice or invoice.move_type != expected_type or invoice.company_id != cert.company_id or invoice.currency_id != cert.currency_id or invoice.partner_id != contract.partner_id or invoice.journal_id != contract.journal_id or invoice.invoice_date != cert.date:
+            if cert.state != 'invoiced' or cert.invoice_id != invoice or invoice.move_type != expected_type or invoice.company_id != cert.company_id or invoice.currency_id != cert.currency_id or invoice.partner_id != contract.partner_id or invoice.journal_id != contract.journal_id or not invoice.invoice_date or invoice.invoice_date < cert.date:
                 raise UserError(_('The draft invoice must retain its approved certificate identity and finance configuration.'))
             expected = [(contract.income_account_id.id, cert.period_gross, tuple(sorted(contract.tax_ids.ids)))]
             for value, account, taxes in [(cert.retention_amount, contract.retention_account_id, contract.retention_tax_ids),

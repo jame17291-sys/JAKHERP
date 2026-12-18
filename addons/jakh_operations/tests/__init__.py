@@ -59,3 +59,4 @@ from . import test_purchase_report
 from . import test_procurement_dashboard
 from . import test_subcontract_agreements
 from . import test_purchase_dashboard
+from . import test_demo_test_fixes_20261218
