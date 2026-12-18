@@ -148,11 +148,6 @@ msgid "Business & project overview"
 msgstr "نظرة عامة على الأعمال والمشاريع"
 
 #. module: jakh_core
-#: model:jakh.report.catalogue,name:jakh_core.report_z06
-msgid "Business Audit"
-msgstr "سجل تدقيق الأعمال"
-
-#. module: jakh_core
 #. odoo-python
 #: code:addons/jakh_core/models/foundation.py:0
 msgid "Business events are created by controlled server actions."
@@ -1001,11 +996,6 @@ msgstr "خطأ في تسليم الرسائل النصية القصيرة"
 #: model:ir.model.fields.selection,name:jakh_core.selection__project_project__jakh_country__sa
 msgid "Saudi Arabia"
 msgstr "المملكة العربية السعودية"
-
-#. module: jakh_core
-#: model:jakh.report.catalogue,name:jakh_core.report_z02
-msgid "Saved Dashboards"
-msgstr "لوحات المعلومات المحفوظة"
 
 #. module: jakh_core
 #: model:ir.model.fields,field_description:jakh_core.field_jakh_approval_rule__sequence
@@ -6920,6 +6910,7 @@ msgid "Module workbook"
 msgstr "ملف الوحدة"
 
 #. module: jakh_core
+#. odoo-javascript
 #: model:ir.model,name:jakh_core.model_jakh_approval_inbox
 #: model:ir.actions.client,name:jakh_core.action_approvals
 #: model:ir.ui.menu,name:jakh_core.menu_activities
@@ -8382,13 +8373,14 @@ msgstr "مرجع المصدر"
 #. module: jakh_core
 #: model:ir.actions.act_window,name:jakh_core.action_audit
 #: model:ir.ui.menu,name:jakh_core.menu_audit
+#: model:jakh.report.catalogue,name:jakh_core.report_z06
 msgid "Business audit"
 msgstr "سجل تدقيق الأعمال"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:crm.crm_menu_root
 msgid "CRM & opportunities"
-msgstr "علاقات العملاء"
+msgstr "إدارة العملاء والفرص"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:jakh_core.menu_cost_codes
@@ -8403,7 +8395,7 @@ msgstr "دليل رموز التكلفة"
 #. module: jakh_core
 #: model:ir.ui.menu,name:account.menu_finance
 msgid "Finance & accounting"
-msgstr "المالية"
+msgstr "المالية والمحاسبة"
 
 #. module: jakh_core
 #: model:ir.actions.client,name:jakh_core.action_dashboard
@@ -8424,7 +8416,7 @@ msgstr "أوامر الشراء"
 #: model:ir.ui.menu,name:jakh_core.menu_assurance
 #: model:ir.actions.client,name:jakh_core.action_area_assurance
 msgid "Site, quality & HSE"
-msgstr "الجودة والصحة والسلامة والبيئة والمواصفات"
+msgstr "الموقع والجودة والسلامة"
 
 #. module: jakh_core
 #: model:ir.actions.act_window,name:jakh_core.action_stock
@@ -8438,6 +8430,7 @@ msgstr "المبيعات وعروض الأسعار"
 
 #. module: jakh_core
 #: model:ir.ui.menu,name:spreadsheet_dashboard.spreadsheet_dashboard_menu_root
+#: model:jakh.report.catalogue,name:jakh_core.report_z02
 msgid "Saved dashboards"
 msgstr "لوحات المعلومات المحفوظة"
 

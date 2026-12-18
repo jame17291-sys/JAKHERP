@@ -4863,4 +4863,4 @@ msgstr "مسار المناقصة"
 #: model:ir.ui.menu,name:jakh_estimate.menu_estimates
 #: model:ir.actions.client,name:jakh_estimate.action_area_tender
 msgid "Tender & estimating"
-msgstr "العطاءات وجداول الكميات"
+msgstr "المناقصات والتقدير"

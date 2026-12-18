@@ -6392,7 +6392,7 @@ msgstr "مشترك مع أطراف خارجية"
 #. module: jakh_portal
 #: model:ir.ui.menu,name:jakh_portal.menu_rfis
 msgid "Requests for information (RFI)"
-msgstr "طلبات الاستيضاح"
+msgstr "طلبات الاستفسار (RFI)"
 
 #. module: jakh_portal
 #: model:ir.actions.act_window,name:jakh_portal.action_mar

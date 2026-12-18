@@ -962,12 +962,6 @@ msgstr "إزالة علامة التبويب"
 
 #. module: jakh_designer
 #. odoo-javascript
-#: model:jakh.report.catalogue,name:jakh_designer.report_z04
-msgid "Report Builder"
-msgstr "منشئ التقارير"
-
-#. module: jakh_designer
-#. odoo-javascript
 #: code:addons/jakh_designer/static/src/builders.js:0
 msgid "Report definition saved."
 msgstr "تم حفظ تعريف التقرير."
@@ -3962,6 +3956,7 @@ msgid "· linked"
 msgstr "· مرتبط"
 
 #. module: jakh_designer
+#. odoo-javascript
 #: model:ir.actions.client,name:jakh_designer.action_automation_builder
 #: model:ir.ui.menu,name:jakh_designer.menu_automation_builder
 #: code:addons/jakh_designer/static/src/builders.xml:0
@@ -3969,6 +3964,7 @@ msgid "Automation builder"
 msgstr "منشئ الأتمتة"
 
 #. module: jakh_designer
+#. odoo-javascript
 #: model:ir.actions.client,name:jakh_designer.action_designer
 #: model:ir.ui.menu,name:jakh_designer.menu_designer
 #: code:addons/jakh_designer/static/src/designer.xml:0
@@ -3976,13 +3972,16 @@ msgid "Form designer"
 msgstr "مصمم النماذج"
 
 #. module: jakh_designer
+#. odoo-javascript
 #: model:ir.actions.client,name:jakh_designer.action_report_builder
 #: model:ir.ui.menu,name:jakh_designer.menu_report_builder
 #: code:addons/jakh_designer/static/src/builders.xml:0
+#: model:jakh.report.catalogue,name:jakh_designer.report_z04
 msgid "Report builder"
 msgstr "منشئ التقارير"
 
 #. module: jakh_designer
+#. odoo-javascript
 #: model:ir.actions.client,name:jakh_designer.action_screen_builder
 #: model:ir.ui.menu,name:jakh_designer.menu_screen_builder
 #: code:addons/jakh_designer/static/src/screens.xml:0

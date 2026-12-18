@@ -1278,7 +1278,7 @@ msgstr "المدة التي تستغرقها مراجعة المستندات ح�
 #: model:jakh.report.catalogue,audience:jakh_assurance.report_h04
 #: model:ir.ui.menu,name:jakh_assurance.menu_documents
 msgid "Document control"
-msgstr "مراقبة المستندات"
+msgstr "ضبط المستندات"
 
 #. module: jakh_assurance
 #: model:jakh.report.catalogue,purpose:jakh_assurance.report_h05
