@@ -70,7 +70,7 @@ class AssistantMessage(models.Model):
     tokens_out = fields.Integer(readonly=True)
     cost_usd = fields.Float(string='Cost (USD)', digits=(12, 6), readonly=True)
     # Ask (JA-16, JA-91): an assistant message is written while the answer streams.
-    state = fields.Selection(MESSAGE_STATES, readonly=True, index=True)
+    state = fields.Selection(MESSAGE_STATES, string='Status', readonly=True, index=True)
     partial_text = fields.Text(string='Answer so far', readonly=True)
     activity = fields.Char(readonly=True, help='What the assistant is doing now, such as the tool it runs.')
     user_id = fields.Many2one(related='conversation_id.user_id', store=True, index=True)
@@ -211,6 +211,8 @@ class AssistantBriefItem(models.Model):
     title = fields.Char(readonly=True)
     actions_json = fields.Json(string='Actions', readonly=True)
     brief_date = fields.Date(string='Brief of', readonly=True)
+    text_json = fields.Json(string='Item text', readonly=True,
+                            help='The title and reason as template and values, written in each reader\'s language.')
 
 
 class AssistantFact(models.Model):

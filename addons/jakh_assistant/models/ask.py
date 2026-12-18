@@ -21,6 +21,7 @@ import pytz
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.modules.registry import Registry
+from odoo.tools import LazyTranslate
 
 from odoo.addons.jakh_ai import access as ai_access
 from odoo.addons.jakh_ai.models.review import estimate_cost
@@ -32,6 +33,7 @@ from ..lib import tools as tools_lib
 from .handlers import RECORD_TYPES
 
 _logger = logging.getLogger(__name__)
+_lt = LazyTranslate(__name__)
 
 DISCLOSURE_VERSION = 'ask-2026-12-18'
 DAILY_QUESTIONS = 200
@@ -47,12 +49,12 @@ TIMEZONE = 'Asia/Dubai'
 CLIENT_FACTORY = None
 
 OUTCOME_TEXTS = {
-    'refused': 'Claude declined to answer this question, and so did the backup model. Try asking it another way.',
-    'cut_off': 'This answer was cut off before it finished, so it is not complete. Ask a narrower question.',
-    'setup': 'The assistant is not available: the connection to Claude is not set up. Ask your administrator.',
-    'busy': 'Claude is busy or cannot be reached right now. Try again in a minute.',
-    'timeout': 'The answer took too long and was stopped. Ask a narrower question.',
-    'failed': 'The answer did not finish. Try again.',
+    'refused': _lt('Claude declined to answer this question, and so did the backup model. Try asking it another way.'),
+    'cut_off': _lt('This answer was cut off before it finished, so it is not complete. Ask a narrower question.'),
+    'setup': _lt('The assistant is not available: the connection to Claude is not set up. Ask your administrator.'),
+    'busy': _lt('Claude is busy or cannot be reached right now. Try again in a minute.'),
+    'timeout': _lt('The answer took too long and was stopped. Ask a narrower question.'),
+    'failed': _lt('The answer did not finish. Try again.'),
 }
 SETUP_CODES = frozenset({'auth', 'permission', 'not_found', 'sdk_missing', 'bad_request'})
 BUSY_CODES = frozenset({'rate_limited', 'overloaded', 'server_error', 'connection', 'malformed_stream'})
@@ -344,7 +346,7 @@ class AssistantAsk(models.AbstractModel):
         segments, sources = answer_lib.build(outcome.blocks, outcome.link_index, outcome.documents, outcome.unchecked)
         allowed = list(tools_lib.RECORD_TYPES) + ['document']
         steps = [dict(step, text=answer_lib.describe_step(step, language)) for step in outcome.steps]
-        notice = ''
+        notice = None
         if outcome.status == 'refused':
             notice = OUTCOME_TEXTS['refused']
         elif outcome.status == 'cut_off':

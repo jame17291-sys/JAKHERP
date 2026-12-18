@@ -13,18 +13,21 @@ from datetime import timedelta
 import random
 
 from odoo import api, fields, models
+from odoo.tools import LazyTranslate
+
+_lt = LazyTranslate(__name__)
 
 WINDOW_DAYS = 7
 THRESHOLDS = {'unchecked_rate': 0.005, 'not_useful_rate': 0.25, 'tool_error_rate': 0.02, 'cap_used': 0.8}
 AUDIT_SAMPLE = 50
 ALERT_TEXTS = {
-    'unchecked_rate': 'Ask: %(value).1f%% of answers in the last 7 days had a figure the number check could not match '
-                      '(alert at 0.5%%).',
-    'not_useful_rate': 'Morning brief: %(value).1f%% of brief feedback in the last 7 days was "Not useful" '
-                       '(alert at 25%%).',
-    'tool_error_rate': 'Assistant: %(value).1f%% of tool calls in the last 7 days failed or were refused '
-                       '(alert at 2%%).',
-    'cap_used': 'Assistant: this month\'s cost has reached %(value).0f%% of the company\'s monthly limit.',
+    'unchecked_rate': _lt('Ask: %(value).1f%% of answers in the last 7 days had a figure the number check could not '
+                          'match (alert at 0.5%%).'),
+    'not_useful_rate': _lt('Morning brief: %(value).1f%% of brief feedback in the last 7 days was "Not useful" '
+                           '(alert at 25%%).'),
+    'tool_error_rate': _lt('Assistant: %(value).1f%% of tool calls in the last 7 days failed or were refused '
+                           '(alert at 2%%).'),
+    'cap_used': _lt('Assistant: this month\'s cost has reached %(value).0f%% of the company\'s monthly limit.'),
 }
 
 
@@ -99,7 +102,7 @@ class AssistantMonitor(models.AbstractModel):
             admins = admins.filtered(lambda user: user.has_group('base.group_system'))
             if not admins:
                 continue
-            body = '<br/>'.join(self.env._(ALERT_TEXTS[key], value=value) for key, value in alerts)
+            body = '<br/>'.join(self.env._(ALERT_TEXTS[key]) % {'value': value} for key, value in alerts)
             self.env['mail.thread'].sudo().message_notify(
                 partner_ids=admins.partner_id.ids, subject=self.env._('JAKH Assistant alert: %s', company.name),
                 body=body)

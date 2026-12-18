@@ -26,6 +26,9 @@ import logging
 
 from odoo import api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.tools import LazyTranslate
+
+_lt = LazyTranslate(__name__)
 
 _logger = logging.getLogger(__name__)
 
@@ -41,10 +44,40 @@ WATCH_ROLES = {
                          'jakh_core.group_ap_clerk'),
     'notice_time_bar': ('jakh_core.group_manager', 'jakh_core.group_project_manager', 'jakh_core.group_commercial'),
 }
-WATCH_LABELS = {'guarantee_expiry': 'Guarantee expiring', 'invoice_mismatch': 'Supplier bill does not match',
-                'notice_time_bar': 'Notice deadline'}
-GUARANTEE_KINDS = {'bid': 'bid bond', 'performance': 'performance bond', 'advance': 'advance payment guarantee',
-                   'retention': 'retention bond', 'other': 'guarantee'}
+WATCH_LABELS = {'guarantee_expiry': _lt('Guarantee expiring'), 'invoice_mismatch': _lt('Supplier bill does not match'),
+                'notice_time_bar': _lt('Notice deadline')}
+GUARANTEE_KINDS = {'bid': _lt('Bid bond'), 'performance': _lt('Performance bond'),
+                   'advance': _lt('Advance payment guarantee'), 'retention': _lt('Retention bond'),
+                   'other': _lt('Guarantee')}
+# Item text is stored as a template key and its values, and written in the reader's language.
+TEXTS = {
+    'guarantee_title': _lt('%(kind)s %(name)s expires in %(days)s days'),
+    'guarantee_why': _lt('%(kind)s %(name)s from %(bank)s expires on %(date)s. Ask the bank to extend it, or confirm '
+                         'it can be released, before then.'),
+    'guarantee_open': _lt('Open the guarantee'),
+    'guarantee_ask': _lt('Ask about it'),
+    'guarantee_question': _lt('What should I do about guarantee %(name)s before it expires?'),
+    'bill_title': _lt('Bill %(bill)s from %(supplier)s does not match its order'),
+    'bill_why': _lt('Check it with the supplier before paying: %(reasons)s.'),
+    'bill_over': _lt('%(line)s bills %(quantity)s more than was received'),
+    'bill_price': _lt('%(line)s is billed at %(billed)s against %(ordered)s on the order'),
+    'bill_open': _lt('Open the bill'),
+    'order_open': _lt('Open the order'),
+    'notice_title': _lt('Notice under clause %(clause)s due in %(days)s days'),
+    'notice_why': _lt('%(event)s on %(date)s may need a notice under clause %(clause)s of %(contract)s, within '
+                      '%(limit)s days: by %(due)s.'),
+    'notice_why_party': _lt('%(event)s on %(date)s may need a notice to %(party)s under clause %(clause)s of '
+                            '%(contract)s, within %(limit)s days: by %(due)s.'),
+    'notice_open': _lt('Open the event'),
+    'notice_ask': _lt('Ask what the notice needs'),
+    'notice_question': _lt('What does a notice under clause %(clause)s of %(contract)s need to say?'),
+    'an_event': _lt('An event'),
+    'a_line': _lt('A line'),
+}
+
+
+def text(key, **values):
+    return [key, values]
 
 
 def urgency(days_left):
@@ -87,19 +120,17 @@ class AssistantBrief(models.AbstractModel):
         found = []
         for guarantee in rows:
             days_left = (guarantee.expiry_date - today).days
-            kind = GUARANTEE_KINDS.get(guarantee.kind, 'guarantee')
+            kind = guarantee.kind if guarantee.kind in GUARANTEE_KINDS else 'other'
             found.append({
                 'watch': 'guarantee_expiry', 'record': ('jakh.bank.guarantee', guarantee.id), 'due': guarantee.expiry_date,
                 'amount': self._aed(company, guarantee.amount, guarantee.currency_id, today), 'days_left': days_left,
-                'title': '%s %s expires in %d days' % (kind.capitalize(), guarantee.name, days_left),
-                'why': ('The %s %s from %s expires on %s. Ask the bank to extend it, or confirm it can be released, '
-                        'before then.' % (kind, guarantee.name, guarantee.bank_id.name or 'the bank',
-                                          guarantee.expiry_date.isoformat())),
+                'title': text('guarantee_title', kind=['kind', kind], name=guarantee.name, days=days_left),
+                'why': text('guarantee_why', kind=['kind', kind], name=guarantee.name, bank=guarantee.bank_id.name or '',
+                            date=guarantee.expiry_date.isoformat()),
                 'sources': [('jakh.bank.guarantee', guarantee.id)] + (
                     [('jakh.project.contract', guarantee.contract_id.id)] if guarantee.contract_id else []),
-                'actions': [{'label': 'Open the guarantee', 'source': 0},
-                            {'label': 'Ask about it', 'question': 'What should I do about guarantee %s before it '
-                                                                   'expires?' % guarantee.name}],
+                'actions': [{'label': 'guarantee_open', 'source': 0},
+                            {'label': 'guarantee_ask', 'question': text('guarantee_question', name=guarantee.name)}],
             })
         return found
 
@@ -124,10 +155,10 @@ class AssistantBrief(models.AbstractModel):
             entry['money'] += self._aed(company, money, line.currency_id, today)
             entry['orders'].add(order_line.order_id.id)
             if over_qty > 1e-6:
-                entry['reasons'].append('%s bills %g more than was received' % (line.name or 'a line', over_qty))
+                entry['reasons'].append(text('bill_over', line=line.name or ['text', 'a_line'], quantity='%g' % over_qty))
             if price_gap:
-                entry['reasons'].append('%s is billed at %.2f against %.2f on the order' % (
-                    line.name or 'a line', line.price_unit, order_line.price_unit))
+                entry['reasons'].append(text('bill_price', line=line.name or ['text', 'a_line'],
+                                             billed='%.2f' % line.price_unit, ordered='%.2f' % order_line.price_unit))
         found = []
         for bill, entry in by_bill.items():
             due = bill.invoice_date_due or (bill.invoice_date or today) + timedelta(days=30)
@@ -135,10 +166,10 @@ class AssistantBrief(models.AbstractModel):
             found.append({
                 'watch': 'invoice_mismatch', 'record': ('account.move', bill.id), 'due': due,
                 'amount': entry['money'], 'days_left': max(0, (due - today).days),
-                'title': 'Bill %s from %s does not match its order' % (bill.ref or bill.name or bill.id, bill.partner_id.name or ''),
-                'why': 'Check it with the supplier before paying: %s.' % '; '.join(reasons),
+                'title': text('bill_title', bill=bill.ref or bill.name or str(bill.id), supplier=bill.partner_id.name or ''),
+                'why': text('bill_why', reasons=['list', reasons]),
                 'sources': [('account.move', bill.id)] + [('purchase.order', order) for order in sorted(entry['orders'])],
-                'actions': [{'label': 'Open the bill', 'source': 0}, {'label': 'Open the order', 'source': 1}],
+                'actions': [{'label': 'bill_open', 'source': 0}, {'label': 'order_open', 'source': 1}],
             })
         return found
 
@@ -182,7 +213,7 @@ class AssistantBrief(models.AbstractModel):
         for contract in clauses.contract_id:
             events = self._notice_events(contract, since)
             for clause in clauses.filtered(lambda row: row.contract_id == contract):
-                for model, record_id, event_date, kind, text, amount in events:
+                for model, record_id, event_date, kind, event_text, amount in events:
                     if kind != clause.trigger_event:
                         continue
                     due = event_date + timedelta(days=clause.days_limit)
@@ -192,17 +223,16 @@ class AssistantBrief(models.AbstractModel):
                     found.append({
                         'watch': 'notice_time_bar', 'record': (model, record_id), 'due': due,
                         'amount': amount or materiality, 'days_left': days_left,
-                        'title': 'Notice under clause %s due in %d days' % (clause.clause, days_left),
-                        'why': ('%s on %s may need a notice under clause %s of %s, within %d days: by %s%s.' % (
-                            text[:120] or 'An event', event_date.isoformat(), clause.clause, contract.name,
-                            clause.days_limit, due.isoformat(),
-                            (' to %s' % clause.notify_party) if clause.notify_party else '')),
+                        'title': text('notice_title', clause=clause.clause, days=days_left),
+                        'why': text('notice_why_party' if clause.notify_party else 'notice_why',
+                                    event=event_text[:120] or ['text', 'an_event'],
+                                    date=event_date.isoformat(), clause=clause.clause, contract=contract.name,
+                                    limit=clause.days_limit, due=due.isoformat(), party=clause.notify_party or ''),
                         'sources': [(model, record_id), ('jakh.project.contract', contract.id),
                                     ('jakh.assistant.notice.clause', clause.id)],
-                        'actions': [{'label': 'Open the event', 'source': 0},
-                                    {'label': 'Ask what the notice needs',
-                                     'question': 'What does a notice under clause %s of %s need to say?' % (
-                                         clause.clause, contract.name)}],
+                        'actions': [{'label': 'notice_open', 'source': 0},
+                                    {'label': 'notice_ask', 'question': text('notice_question', clause=clause.clause,
+                                                                             contract=contract.name)}],
                     })
         return found
 
@@ -216,6 +246,31 @@ class AssistantBrief(models.AbstractModel):
             except Exception:              # noqa: BLE001 - one broken watch must not stop the others
                 _logger.exception('Brief watch %s failed for company %s', name, company.id)
         return found
+
+    # ------------------------------------------------------------ text in the reader's language
+
+    @api.model
+    def _value(self, value):
+        if isinstance(value, list) and len(value) == 2 and value[0] == 'kind':
+            return self.env._(GUARANTEE_KINDS.get(value[1], GUARANTEE_KINDS['other']))
+        if isinstance(value, list) and len(value) == 2 and value[0] == 'text':
+            return self.env._(TEXTS[value[1]])
+        if isinstance(value, list) and len(value) == 2 and value[0] == 'list':
+            return '; '.join(self._render(item) for item in value[1])
+        if isinstance(value, list) and len(value) == 2 and isinstance(value[0], str) and value[0] in TEXTS:
+            return self._render(value)
+        return value
+
+    @api.model
+    def _render(self, stored):
+        """A stored [template key, values] in the current language; plain text as it is."""
+        if not isinstance(stored, list) or len(stored) != 2 or stored[0] not in TEXTS:
+            return stored if isinstance(stored, str) else ''
+        values = {name: self._value(value) for name, value in (stored[1] or {}).items()}
+        try:
+            return self.env._(TEXTS[stored[0]]) % values
+        except (KeyError, TypeError, ValueError):
+            return ''
 
     # ------------------------------------------------------------ building each user's brief
 
@@ -277,8 +332,10 @@ class AssistantBrief(models.AbstractModel):
                     existing.write({'status': 'resolved'})
                 Item.create({
                     'company_id': company.id, 'user_id': user.id, 'watch_key': candidate['watch'], 'dedupe_key': key,
-                    'score': value, 'amount_aed': amount, 'due_date': candidate['due'], 'title': candidate['title'],
-                    'why': candidate['why'], 'brief_date': today,
+                    'score': value, 'amount_aed': amount, 'due_date': candidate['due'],
+                    'title': self.with_context(lang='en_US')._render(candidate['title']),
+                    'why': self.with_context(lang='en_US')._render(candidate['why']), 'brief_date': today,
+                    'text_json': {'title': candidate['title'], 'why': candidate['why']},
                     'record_ids': [{'model': model, 'id': record_id} for model, record_id in candidate['sources']],
                     'actions_json': candidate['actions'],
                 })
@@ -315,13 +372,15 @@ class AssistantBrief(models.AbstractModel):
             sources = item.record_ids or []
             if not self._can_open(self.env.user, [(row['model'], row['id']) for row in sources]):
                 continue           # rights changed since the brief was built
-            out.append({'id': item.id, 'watch': item.watch_key, 'label': self.env._(WATCH_LABELS.get(item.watch_key, '')),
-                        'title': item.title or '', 'why': item.why or '',
+            stored = item.text_json or {}
+            label = WATCH_LABELS.get(item.watch_key)
+            out.append({'id': item.id, 'watch': item.watch_key, 'label': self.env._(label) if label else '',
+                        'title': self._render(stored.get('title')) or item.title or '',
+                        'why': self._render(stored.get('why')) or item.why or '',
                         'amount': item.amount_aed if show_amounts else None,
                         'due_date': item.due_date and item.due_date.isoformat() or '',
-                        'actions': [{'index': index, 'label': self.env._(action.get('label') or ''),
-                                     'kind': 'ask' if action.get('question') else 'open',
-                                     'question': action.get('question') or ''}
+                        'actions': [{'index': index, 'label': self._render([action.get('label'), {}]),
+                                     'kind': 'ask' if action.get('question') else 'open'}
                                     for index, action in enumerate((item.actions_json or [])[:2])],
                         'sources': len(sources)})
         new = items.filtered(lambda item: item.status == 'new')
@@ -345,7 +404,7 @@ class AssistantBrief(models.AbstractModel):
         action = actions[index]
         item.write({'status': 'acted', 'feedback': 'acted'})
         if action.get('question'):
-            return {'question': action['question']}
+            return {'question': self._render(action['question'])}
         sources = item.record_ids or []
         position = action.get('source', 0)
         if not 0 <= position < len(sources):
