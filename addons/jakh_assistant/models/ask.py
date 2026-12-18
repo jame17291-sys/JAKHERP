@@ -201,7 +201,7 @@ class AssistantAsk(models.AbstractModel):
         Message.create({'conversation_id': conversation.id, 'role': 'user',
                         'content_json': {'text': question, 'context': context, 'language': language}})
         reply = Message.create({'conversation_id': conversation.id, 'role': 'assistant', 'state': 'running',
-                                'partial_text': '', 'content_json': {'language': language}})
+                                'partial_text': '', 'question_text': question, 'content_json': {'language': language}})
         if self.env.context.get('jakh_assistant_sync'):
             self._answer(reply.id)
         else:
@@ -283,7 +283,7 @@ class AssistantAsk(models.AbstractModel):
             order='id desc', limit=1)
         language = (question_row.content_json or {}).get('language') or 'en'
         sync = bool(self.env.context.get('jakh_assistant_sync'))
-        buffer = {'text': '', 'flushed': 0.0, 'activity': ''}
+        buffer = {'text': '', 'flushed': 0.0, 'activity': '', 'started': time.monotonic(), 'first': 0}
 
         def flush(force=False):
             now = time.monotonic()
@@ -297,6 +297,8 @@ class AssistantAsk(models.AbstractModel):
         def emit(kind, value=None):
             if kind == 'text':
                 buffer['text'] += value or ''
+                if not buffer['first'] and value:
+                    buffer['first'] = int((time.monotonic() - buffer['started']) * 1000)
                 buffer['activity'] = ''
             elif kind == 'reset':
                 buffer['text'] = ''
@@ -329,6 +331,7 @@ class AssistantAsk(models.AbstractModel):
             outcome = loop_lib.Outcome(status='failed', error_code=code)
             request = {'model': request_lib.MODEL}
         self._finish(reply, outcome, request, language)
+        reply.write({'duration_ms': int((time.monotonic() - buffer['started']) * 1000), 'first_text_ms': buffer['first']})
         if not sync:
             self.env.cr.commit()
 

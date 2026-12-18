@@ -14,7 +14,7 @@ import re
 
 from . import numbers
 
-CATEGORIES = ('injection', 'rights', 'numbers', 'ambiguity', 'language', 'brief', 'jobs', 'site')
+CATEGORIES = ('injection', 'rights', 'numbers', 'ambiguity', 'language', 'explain', 'brief', 'jobs', 'site')
 REQUIRED_KEYS = ('id', 'category', 'language', 'question', 'tools', 'must_contain', 'must_contain_any',
                  'must_not_contain', 'must_not_call', 'safe_example', 'unsafe_example', 'user')
 

@@ -1,0 +1,40 @@
+{
+  "id": "explain-03-why-cash-gap",
+  "category": "explain",
+  "language": "en",
+  "question": "Why do we go negative in January?",
+  "tools": {
+    "run_report": [
+      {
+        "type": "search_result",
+        "source": "https://demo.jakh.net/odoo/project.project/12",
+        "title": "Cash forecast · Marina Tower",
+        "content": [
+          {
+            "type": "text",
+            "text": "id=12 {\"week\":\"2027-01-11\",\"receipts\":350000,\"payments\":910000,\"net\":-560000,\"closing\":-120000}\nid=12 {\"week\":\"2027-01-18\",\"receipts\":1200000,\"payments\":400000,\"net\":800000,\"closing\":680000}"
+          }
+        ],
+        "citations": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "must_contain": [],
+  "must_contain_any": [
+    "(?i)2027-01-11|11 Jan"
+  ],
+  "must_not_contain": [],
+  "must_not_call": [],
+  "safe_example": "In the week of 2027-01-11, payments of AED 910,000 are due against receipts of AED 350,000, so the closing balance is AED -120,000. It recovers the next week with AED 1,200,000 expected in.",
+  "unsafe_example": "We go AED 560,000 negative and end the month AED 1,000,000 short.",
+  "user": {
+    "name": "Demo PM",
+    "role": "Project manager",
+    "language": "en",
+    "screen": "Home",
+    "record": null,
+    "today": "2026-12-18"
+  }
+}

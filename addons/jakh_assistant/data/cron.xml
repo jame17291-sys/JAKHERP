@@ -23,4 +23,23 @@
     <field name="nextcall" eval="(DateTime.now() + timedelta(days=1)).strftime('%Y-%m-%d 02:00:00')"/>
     <field name="active" eval="True"/>
   </record>
+  <!-- Monitoring (models/monitor.py): daily alerts to administrators; the weekly answer audit sample. -->
+  <record id="cron_monitor" model="ir.cron">
+    <field name="name">JAKH Assistant: monitoring alerts</field>
+    <field name="model_id" ref="model_jakh_assistant_monitor"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_monitor()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="active" eval="True"/>
+  </record>
+  <record id="cron_weekly_audit" model="ir.cron">
+    <field name="name">JAKH Assistant: weekly answer audit sample</field>
+    <field name="model_id" ref="model_jakh_assistant_monitor"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_weekly_audit()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">weeks</field>
+    <field name="active" eval="True"/>
+  </record>
 </odoo>

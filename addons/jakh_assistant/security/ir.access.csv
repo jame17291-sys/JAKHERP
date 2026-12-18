@@ -40,3 +40,4 @@ notice_clause_reader,Contract notice clauses,jakh.assistant.notice.clause,base.g
 notice_clause_manager,"Contract notice clauses, commercial managers",jakh.assistant.notice.clause,jakh_core.group_manager,cru,
 voice_note_own,Own voice notes,jakh.assistant.voice.note,base.group_user,r,"[('author_id', '=', user.id)]"
 notice_clause_commercial,"Contract notice clauses, commercial",jakh.assistant.notice.clause,jakh_core.group_commercial,cru,
+message_admin_audit,Assistant answer audit notes,jakh.assistant.message,base.group_system,u,

@@ -42,8 +42,9 @@ SITE_EVENTS = {
                                           'lost_hours', 'manpower_total', 'equipment_total'], 'project_id', []),
     'rfi': ('jakh.rfi', 'create_date', ['name', 'question', 'answer', 'required_by', 'state', 'cost_impact',
                                          'time_impact'], 'project_id', []),
-    'instruction': ('jakh.project.correspondence', 'date', ['name', 'reference', 'subject', 'kind', 'direction', 'date',
-                                                           'state'], 'project_id', []),
+    'instruction': ('jakh.project.correspondence', 'sent_received_at', ['name', 'reference', 'subject', 'kind',
+                                                                       'direction', 'sent_received_at', 'state'],
+                    'project_id', [('direction', '=', 'incoming')]),
     'delay': ('jakh.project.variation', 'date', ['name', 'reference', 'description', 'time_requested_days', 'state',
                                                  'date'], 'project_id', [('time_requested_days', '>', 0)]),
 }

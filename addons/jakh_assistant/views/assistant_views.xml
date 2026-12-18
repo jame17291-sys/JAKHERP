@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Weekly answer audit (JA-30): administrators check a sample of Ask answers against JAKH. -->
+  <record id="view_answer_audit_list" model="ir.ui.view">
+    <field name="name">jakh.assistant.message.audit.list</field>
+    <field name="model">jakh.assistant.message</field>
+    <field name="arch" type="xml">
+      <list string="Answer audit" create="false" delete="false" editable="bottom">
+        <field name="create_date" string="Asked on" readonly="1"/>
+        <field name="user_id" string="Asked by" readonly="1"/>
+        <field name="question_text" readonly="1"/>
+        <field name="partial_text" string="Answer" readonly="1"/>
+        <field name="audit_status" readonly="1"/>
+        <field name="audit_note"/>
+        <field name="audited_by" readonly="1" optional="hide"/>
+        <button name="action_audit_correct" type="object" string="Correct" icon="fa-check" invisible="audit_status != 'to_check'"/>
+        <button name="action_audit_mistake" type="object" string="Mistake" icon="fa-times" invisible="audit_status != 'to_check'"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_answer_audit_search" model="ir.ui.view">
+    <field name="name">jakh.assistant.message.audit.search</field>
+    <field name="model">jakh.assistant.message</field>
+    <field name="arch" type="xml">
+      <search string="Answer audit">
+        <field name="question_text"/>
+        <filter name="to_check" string="To check" domain="[('audit_status', '=', 'to_check')]"/>
+        <filter name="mistakes" string="Mistakes" domain="[('audit_status', '=', 'mistake')]"/>
+      </search>
+    </field>
+  </record>
+
+  <record id="action_answer_audit" model="ir.actions.act_window">
+    <field name="name">Assistant answer audit</field>
+    <field name="res_model">jakh.assistant.message</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_answer_audit_list"/>
+    <field name="search_view_id" ref="view_answer_audit_search"/>
+    <field name="domain">[('role', '=', 'assistant'), ('audit_status', '!=', False)]</field>
+    <field name="context">{'search_default_to_check': 1}</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">No answers to check this week</p>
+      <p>Each week JAKH picks up to 50 Ask answers. Check each one against JAKH and mark it correct or a mistake;
+        a mistake gets a draft evaluation case for the team.</p>
+    </field>
+  </record>
+
+  <menuitem id="menu_answer_audit" name="Assistant answer audit" parent="jakh_core.menu_administration"
+            action="action_answer_audit" sequence="46" groups="base.group_system"/>
+</odoo>

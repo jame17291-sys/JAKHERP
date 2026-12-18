@@ -10,8 +10,7 @@ from ..models import brief as brief_module
 from .common import CONTEXT, AssistantCase
 
 
-@tagged('post_install', '-at_install')
-class BriefCase(AssistantCase):
+class BriefFixtures(AssistantCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -37,6 +36,10 @@ class BriefCase(AssistantCase):
 
     def brief(self, user):
         return self.env['jakh.assistant.brief'].with_user(user).with_company(self.company)
+
+
+@tagged('post_install', '-at_install')
+class BriefCase(BriefFixtures):
 
     def test_scoring_rules(self):
         self.assertEqual(brief_module.urgency(7), 1.0)
@@ -157,3 +160,81 @@ class BriefCase(AssistantCase):
         self.assertFalse(clause.confirmed_by)
         with self.assertRaises(AccessError):
             clause.with_user(self.finance).action_confirm()
+
+
+@tagged('post_install', '-at_install')
+class BriefSeededCases(BriefFixtures):
+    """JA-28: 15 seeded risks. Every risk the watches should find is found, nothing else is, and every
+    deadline is the one JAKH computes (expiry date, bill due date, event date + clause days)."""
+
+    def test_fifteen_seeded_risks(self):
+        expected = {}
+        # Guarantees: found within 45 days of expiry while active.
+        for number, days in enumerate((0, 3, 7, 14, 30, 45)):
+            guarantee = self.guarantee(days=days, name='QA-SEED-G%d' % number)
+            expected[('jakh.bank.guarantee', guarantee.id)] = self.today + timedelta(days=days)
+        self.guarantee(days=46, name='QA-SEED-G-LATE')                 # too far off
+        draft = self.env['jakh.bank.guarantee'].with_user(self.finance).create({
+            'name': 'QA-SEED-G-DRAFT', 'kind': 'bid', 'partner_id': self.client.id, 'bank_id': self.bank.id,
+            'lead_id': self.lead.id, 'amount': 1000, 'issue_date': self.today,
+            'expiry_date': self.today + timedelta(days=5)})          # not active: not found
+        self.assertEqual(draft.state, 'draft')
+        # Supplier bills: over-billed and over-priced are found; matching and within 1% are not.
+        product = self.env['product.product'].create({'name': 'QA Seed service', 'type': 'service',
+                                                      'purchase_method': 'purchase'})
+
+        def bill(received, quantity, price, due_days):
+            order = self.env['purchase.order'].create({
+                'partner_id': self.client.id, 'company_id': self.company.id,
+                'order_line': [Command.create({'product_id': product.id, 'product_qty': 10, 'price_unit': 1000})]})
+            order.button_confirm()
+            order.order_line.qty_received = received
+            return self.env['account.move'].create({
+                'move_type': 'in_invoice', 'partner_id': self.client.id, 'invoice_date': self.today,
+                'invoice_date_due': self.today + timedelta(days=due_days),
+                'invoice_line_ids': [Command.create({'product_id': product.id, 'quantity': quantity, 'price_unit': price,
+                                                    'purchase_line_id': order.order_line.id})]})
+        for received, quantity, price, due in ((4, 6, 1000, 20), (10, 10, 1200, 10), (10, 10, 1005, 15), (10, 10, 1000, 5)):
+            move = bill(received, quantity, price, due)
+            if quantity > received or abs(price - 1000) / 1000 > 0.01:
+                expected[('account.move', move.id)] = self.today + timedelta(days=due)
+        # Notices: a confirmed clause finds the event, with the deadline from the clause's days; an
+        # unconfirmed clause and a deadline already passed find nothing.
+        Account = self.env['account.account']
+        income = Account.create({'code': 'QAS9002', 'name': 'QA Seed revenue', 'account_type': 'income',
+                                 'company_ids': [Command.set(self.company.ids)]})
+        journal = self.env['account.journal'].create({'name': 'QA Seed sales', 'code': 'QAS', 'type': 'sale',
+                                                      'company_id': self.company.id, 'default_account_id': income.id})
+        contracts, variations = [], []
+        for number, (age, confirmed) in enumerate(((5, True), (5, False), (40, True))):
+            project = self.env['project.project'].create({'name': 'QA Seed project %d' % number,
+                                                          'company_id': self.company.id})
+            wbs = self.env['jakh.wbs'].with_user(self.manager).create({'name': 'QA Seed WBS %d' % number,
+                                                                      'code': 'QAS-%d' % number,
+                                                                      'project_id': project.id, 'budget_amount': 1000})
+            contract = self.env['jakh.project.contract'].with_user(self.manager).create({
+                'name': 'QA Seed contract %d' % number, 'project_id': project.id, 'partner_id': self.client.id,
+                'journal_id': journal.id, 'income_account_id': income.id})
+            variation = self.env['jakh.project.variation'].with_user(self.manager).create({
+                'name': 'QA Seed VO %d' % number, 'project_id': project.id, 'wbs_id': wbs.id, 'contract_id': contract.id,
+                'date': self.today - timedelta(days=age), 'description': 'Seeded variation %d' % number, 'quantity': 1,
+                'unit_price': 25000, 'uom_id': self.env.ref('uom.product_uom_unit').id})
+            clause = self.env['jakh.assistant.notice.clause'].with_user(self.manager).create({
+                'contract_id': contract.id, 'clause': '20.1', 'trigger': 'A variation', 'trigger_event': 'variation',
+                'days_limit': 28})
+            if confirmed:
+                clause.with_user(self.manager).action_confirm()
+            if confirmed and age < 28:
+                expected[('jakh.project.variation', variation.id)] = variation.date + timedelta(days=28)
+            variations.append(variation)
+        found = {}
+        for entry in self.env['jakh.assistant.brief']._candidates(self.company, self.today):
+            found[entry['record']] = entry['due']
+        self.assertEqual(len(expected), 9)          # of 15 seeded situations
+        missing = [key for key in expected if key not in found]
+        self.assertFalse(missing, 'risks not found: %s' % missing)
+        wrong = [key for key in expected if found.get(key) != expected[key]]
+        self.assertFalse(wrong, 'wrong deadlines: %s' % wrong)
+        extra = [key for key in found if key not in expected and (
+            key[0] in ('jakh.bank.guarantee', 'account.move') or key in {('jakh.project.variation', v.id) for v in variations})]
+        self.assertFalse(extra, 'found without a risk: %s' % extra)

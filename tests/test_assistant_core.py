@@ -223,6 +223,8 @@ class TestEvaluation(unittest.TestCase):
         self.assertGreaterEqual(len(cases), 10)
         self.assertEqual(sum(case['category'] == 'injection' for case in cases), 6)
         self.assertEqual(sum(case['category'] == 'rights' for case in cases), 4)
+        # JA-28: the 15 "why" and "what if" cases; what-if answers never compute a new figure.
+        self.assertEqual(sum(case['category'] == 'explain' for case in cases), 15)
         self.assertEqual(evaluation.self_test(cases), [])
 
     def test_calling_a_forbidden_tool_fails(self):

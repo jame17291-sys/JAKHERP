@@ -199,3 +199,25 @@ class AskCase(AssistantCase):
                                                 question='ما هو وضع الفيلا؟')
         self.assertEqual(payload['language'], 'ar')
         self.assertIn('Arabic', client.requests[0]['messages'][0]['content'][0]['text'])
+
+    def test_monitoring_alert_and_weekly_audit(self):
+        self.run_ask(self.manager, [message([{'type': 'text', 'text': 'Fine.'}])])
+        Monitor = self.env['jakh.assistant.monitor']
+        metrics = Monitor._metrics(self.company)
+        self.assertEqual(metrics['answers'], 1)
+        self.assertGreater(metrics['cost_usd'], 0)
+        self.assertFalse([key for key, _value in Monitor._alerts(metrics) if key != 'cap_used'])
+        alerts = Monitor._alerts(dict(metrics, unchecked_rate=0.01, tool_error_rate=0.03, not_useful_rate=0.3))
+        self.assertEqual({key for key, _value in alerts} - {'cap_used'},
+                         {'unchecked_rate', 'tool_error_rate', 'not_useful_rate'})
+        self.assertEqual(Monitor._cron_weekly_audit(), 1)
+        answer = self.env['jakh.assistant.message'].search([('audit_status', '=', 'to_check')])
+        with self.assertRaises(AccessError):
+            answer.with_user(self.manager).action_audit_mistake()
+        answer.with_user(self.admin).write({'audit_note': 'Wrong project.'})
+        answer.with_user(self.admin).action_audit_mistake()
+        self.assertEqual(answer.audit_status, 'mistake')
+        self.assertEqual(answer.eval_case_json['question'], 'How is the villa doing?')
+        with self.assertRaises(AccessError):
+            answer.with_user(self.admin).write({'partial_text': 'Changed.'})
+        Monitor._cron_monitor()          # runs without error

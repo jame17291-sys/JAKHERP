@@ -151,8 +151,9 @@ class AssistantBrief(models.AbstractModel):
             return events
         Correspondence = self.env['jakh.project.correspondence'].sudo()
         for row in Correspondence.search([('project_id', '=', project.id), ('direction', '=', 'incoming'),
-                                          ('kind', 'in', ('letter', 'reply')), ('date', '>=', since)]):
-            events.append(('jakh.project.correspondence', row.id, row.date, 'incoming_letter',
+                                          ('kind', 'in', ('letter', 'reply')),
+                                          ('sent_received_at', '>=', fields.Datetime.to_datetime(since))]):
+            events.append(('jakh.project.correspondence', row.id, row.sent_received_at.date(), 'incoming_letter',
                            row.subject or row.name or '', 0.0))
         Variation = self.env['jakh.project.variation'].sudo()
         for row in Variation.search([('project_id', '=', project.id), ('date', '>=', since)]):

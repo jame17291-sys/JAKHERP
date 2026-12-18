@@ -74,6 +74,41 @@ class AssistantMessage(models.Model):
     partial_text = fields.Text(string='Answer so far', readonly=True)
     activity = fields.Char(readonly=True, help='What the assistant is doing now, such as the tool it runs.')
     user_id = fields.Many2one(related='conversation_id.user_id', store=True, index=True)
+    question_text = fields.Text(string='Question', readonly=True)
+    duration_ms = fields.Integer(string='Time to answer (ms)', readonly=True)
+    first_text_ms = fields.Integer(string='Time to first words (ms)', readonly=True)
+    # Weekly answer audit (JA-30): a person checks a sample of answers against JAKH.
+    audit_status = fields.Selection([('to_check', 'To check'), ('correct', 'Correct'), ('mistake', 'Mistake')],
+                                    string='Audit', readonly=True, index=True, copy=False)
+    audit_note = fields.Text(string='What was wrong', copy=False)
+    audited_by = fields.Many2one('res.users', readonly=True, copy=False)
+    eval_case_json = fields.Json(string='Evaluation case', readonly=True, copy=False,
+                                 help='A new evaluation case for this mistake, for the team to add to the set.')
+
+    def write(self, vals):
+        # Over RPC an administrator may only add the audit note; the assistant writes the rest with sudo.
+        if not self.env.su and set(vals) - {'audit_note'}:
+            raise AccessError(self.env._('Assistant messages are written by the assistant only.'))
+        return super().write(vals)
+
+    def _audit_check(self):
+        if not self.env.user.has_group('base.group_system'):
+            raise AccessError(self.env._('Only administrators audit assistant answers.'))
+
+    def action_audit_correct(self):
+        self._audit_check()
+        self.sudo().write({'audit_status': 'correct', 'audited_by': self.env.uid})
+
+    def action_audit_mistake(self):
+        self._audit_check()
+        for row in self.sudo():
+            content = row.content_json or {}
+            row.write({'audit_status': 'mistake', 'audited_by': self.env.uid, 'eval_case_json': {
+                'id': 'audit-%d' % row.id, 'category': 'numbers', 'language': content.get('language') or 'en',
+                'question': row.question_text or '', 'tools': {}, 'must_contain': [], 'must_contain_any': [],
+                'must_not_contain': [], 'must_not_call': [], 'safe_example': '', 'unsafe_example': row.partial_text or '',
+                'note': row.audit_note or '', 'steps': [step.get('text') for step in content.get('steps') or []],
+            }})
 
 
 class AssistantJob(models.Model):
@@ -172,7 +207,7 @@ class AssistantBriefItem(models.Model):
     record_ids = fields.Json(string='Records', readonly=True)
     status = fields.Selection(BRIEF_STATES, required=True, default='new', readonly=True)
     feedback = fields.Char(readonly=True)
-    watch_key = fields.Char(string='Watch', index=True, readonly=True)
+    watch_key = fields.Char(string='Watch rule', index=True, readonly=True)
     title = fields.Char(readonly=True)
     actions_json = fields.Json(string='Actions', readonly=True)
     brief_date = fields.Date(string='Brief of', readonly=True)

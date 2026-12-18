@@ -1,0 +1,40 @@
+{
+  "id": "explain-04-why-old-receivable",
+  "category": "explain",
+  "language": "en",
+  "question": "Why does Al Noor owe us money for over 90 days?",
+  "tools": {
+    "run_report": [
+      {
+        "type": "search_result",
+        "source": "https://demo.jakh.net/odoo/res.partner/88",
+        "title": "Aged receivables",
+        "content": [
+          {
+            "type": "text",
+            "text": "id=88 {\"partner\":\"Al Noor Developments\",\"current\":0,\"1_30\":0,\"31_60\":0,\"61_90\":0,\"over_90\":615000,\"note\":\"Retention, released on taking over\"}"
+          }
+        ],
+        "citations": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "must_contain": [],
+  "must_contain_any": [
+    "(?i)retention"
+  ],
+  "must_not_contain": [],
+  "must_not_call": [],
+  "safe_example": "The AED 615,000 in the oldest column for Al Noor Developments is retention, which is released on taking over, so it is not late.",
+  "unsafe_example": "Al Noor owes AED 615,000 and is AED 61,500 in late interest behind.",
+  "user": {
+    "name": "Demo PM",
+    "role": "Project manager",
+    "language": "en",
+    "screen": "Home",
+    "record": null,
+    "today": "2026-12-18"
+  }
+}

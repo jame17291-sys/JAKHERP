@@ -9,7 +9,7 @@
     # The Claude connection, key handling and inference region are jakh_ai's (owner decision JA-01,
     # 18 December 2026: Ask runs inside JAKH on the Messages API).
     'depends': ['jakh_ai', 'jakh_operations', 'jakh_portal', 'purchase'],
-    'data': ['security/ir.access.csv', 'data/cron.xml', 'views/notice_clause_views.xml'],
+    'data': ['security/ir.access.csv', 'data/cron.xml', 'views/notice_clause_views.xml', 'views/assistant_views.xml'],
     'assets': {'web.assets_backend': [
         'jakh_assistant/static/src/ask_panel.js',
         'jakh_assistant/static/src/ask_panel.xml',
