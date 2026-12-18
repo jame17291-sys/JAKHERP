@@ -1,0 +1,41 @@
+id,name,model_id,group_id/id,operation,domain
+conversation_company,Assistant conversation company rule,jakh.assistant.conversation,,crud,"[('company_id', 'in', company_ids)]"
+message_company,Assistant message company rule,jakh.assistant.message,,crud,"[('company_id', 'in', company_ids)]"
+job_company,Assistant job company rule,jakh.assistant.job,,crud,"[('company_id', 'in', company_ids)]"
+job_step_company,Assistant job step company rule,jakh.assistant.job.step,,crud,"[('company_id', 'in', company_ids)]"
+decision_company,Assistant decision company rule,jakh.assistant.decision,,crud,"[('company_id', 'in', company_ids)]"
+proposal_company,Assistant proposal company rule,jakh.assistant.proposal,,crud,"[('company_id', 'in', company_ids)]"
+watch_company,Assistant watch company rule,jakh.assistant.watch,,crud,"[('company_id', 'in', company_ids)]"
+brief_item_company,Assistant brief item company rule,jakh.assistant.brief.item,,crud,"[('company_id', 'in', company_ids)]"
+fact_company,Assistant fact company rule,jakh.assistant.fact,,crud,"[('company_id', 'in', company_ids)]"
+policy_company,Assistant policy company rule,jakh.assistant.policy,,crud,"[('company_id', 'in', company_ids)]"
+source_company,Assistant source company rule,jakh.assistant.source,,crud,"[('company_id', 'in', company_ids)]"
+audit_company,Assistant audit company rule,jakh.assistant.audit,,crud,"[('company_id', 'in', company_ids)]"
+notice_clause_company,Assistant notice clause company rule,jakh.assistant.notice.clause,,crud,"[('company_id', 'in', company_ids)]"
+voice_note_company,Assistant voice note company rule,jakh.assistant.voice.note,,crud,"[('company_id', 'in', company_ids)]"
+conversation_own,Own assistant conversation,jakh.assistant.conversation,base.group_user,r,"[('user_id', '=', user.id)]"
+message_own,Own assistant message,jakh.assistant.message,base.group_user,r,"[('conversation_id.user_id', '=', user.id)]"
+job_own,Own assistant job,jakh.assistant.job,base.group_user,r,"[('owner_id', '=', user.id)]"
+job_step_own,Own assistant job step,jakh.assistant.job.step,base.group_user,r,"[('job_id.owner_id', '=', user.id)]"
+decision_own,Own assistant decision,jakh.assistant.decision,base.group_user,r,"[('job_id.owner_id', '=', user.id)]"
+proposal_own,Own assistant proposal,jakh.assistant.proposal,base.group_user,r,"['|', ('requested_by', '=', user.id), ('approver_id', '=', user.id)]"
+watch_own,Own assistant watch,jakh.assistant.watch,base.group_user,r,"[('owner_id', '=', user.id)]"
+brief_item_own,Own assistant brief item,jakh.assistant.brief.item,base.group_user,r,"[('user_id', '=', user.id)]"
+conversation_admin,Assistant conversation for administrators,jakh.assistant.conversation,base.group_system,r,
+message_admin,Assistant message for administrators,jakh.assistant.message,base.group_system,r,
+job_admin,Assistant job for administrators,jakh.assistant.job,base.group_system,r,
+job_step_admin,Assistant job step for administrators,jakh.assistant.job.step,base.group_system,r,
+decision_admin,Assistant decision for administrators,jakh.assistant.decision,base.group_system,r,
+proposal_admin,Assistant proposal for administrators,jakh.assistant.proposal,base.group_system,r,
+watch_admin,Assistant watch for administrators,jakh.assistant.watch,base.group_system,r,
+brief_item_admin,Assistant brief item for administrators,jakh.assistant.brief.item,base.group_system,r,
+fact_admin,Assistant fact for administrators,jakh.assistant.fact,base.group_system,crud,
+policy_admin,Assistant policy for administrators,jakh.assistant.policy,base.group_system,crud,
+source_admin,Assistant source for administrators,jakh.assistant.source,base.group_system,crud,
+audit_admin,Assistant audit for administrators,jakh.assistant.audit,base.group_system,r,
+notice_clause_admin,Assistant notice clause for administrators,jakh.assistant.notice.clause,base.group_system,r,
+voice_note_admin,Assistant voice note for administrators,jakh.assistant.voice.note,base.group_system,r,
+audit_auditor,Assistant audit for auditors,jakh.assistant.audit,jakh_core.group_auditor,r,
+notice_clause_reader,Contract notice clauses,jakh.assistant.notice.clause,base.group_user,r,
+notice_clause_manager,"Contract notice clauses, commercial managers",jakh.assistant.notice.clause,jakh_core.group_manager,cru,
+voice_note_own,Own voice notes,jakh.assistant.voice.note,base.group_user,r,"[('author_id', '=', user.id)]"

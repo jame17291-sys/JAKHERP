@@ -12,6 +12,7 @@ Pure data: no framework import, so the build script can load it directly.
 # JAKH addons: their home-screen area glyph where they have one.
 MODULE_ICONS = {
     'jakh_ai': 'wand_stars',            # the AI review button
+    'jakh_assistant': 'chat_bubble',    # the JAKH Assistant (Ask)
     'jakh_assurance': 'checklist',      # Site, Quality & HSE
     'jakh_branding': 'palette',
     'jakh_core': 'home',                # My Work

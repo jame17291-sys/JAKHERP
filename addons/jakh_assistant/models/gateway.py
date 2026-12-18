@@ -1,0 +1,127 @@
+"""The tool gateway (spec: "JAKH tool layer"; tickets JA-07 identity and rights, JA-84 audit rows,
+JA-85 result caps, JA-11 policy and sources).
+
+Every assistant tool call, from Ask, jobs, watches or the site app, runs through ``run``:
+
+1. Identity: the company and the user come from the session (``self.env``), never from tool input.
+   The gateway refuses to run as superuser, so JAKH's normal permission checks apply to every read;
+   no input schema has a company or user field, and any such key in the input is refused.
+2. The input is validated against the tool's strict schema.
+3. Policy and sources (read through the 60-second cache) decide whether the tool may run.
+4. The tool runs with the asker's rights. An access error becomes ``is_error`` with a plain
+   reason, such as "You can't open payroll records", and no data.
+5. Read results are capped (lib/results.py) and carry their record ids.
+6. One audit row is written per call, refused and failed calls included: who it acted for, the
+   surface, the tool, its input with secrets removed, rows and record ids, any error, and the model,
+   effort, tokens and cost when the caller passes them.
+"""
+import logging
+import re
+
+from odoo import api, models
+from odoo.exceptions import AccessError, MissingError, UserError, ValidationError
+
+from ..lib import policy as policy_lib
+from ..lib import results as results_lib
+from ..lib import tools as tools_lib
+
+_logger = logging.getLogger(__name__)
+
+# Tools this release implements; the others are not sent to the model yet (phases 1 to 3).
+IMPLEMENTED = frozenset({'search_records', 'get_record', 'run_report', 'search_documents', 'read_document',
+                         'list_site_events', 'answer_panel'})
+SECRET_KEYS = re.compile(r'(?i)(password|secret|token|api[_-]?key|iban|card)')
+REFUSED = 'You can\'t open these records.'
+
+
+class ToolRefused(Exception):
+    """A plain reason for the model to pass on; no data."""
+
+
+def scrub(value):
+    """Tool input with secrets removed, for the audit row."""
+    if isinstance(value, dict):
+        return {key: ('[removed]' if SECRET_KEYS.search(key) else scrub(item)) for key, item in value.items()}
+    if isinstance(value, list):
+        return [scrub(item) for item in value]
+    return value
+
+
+class AssistantGateway(models.AbstractModel):
+    _name = 'jakh.assistant.gateway'
+    _description = 'Assistant tool gateway'
+
+    @api.model
+    def _policy_changed(self):
+        self.env['jakh.assistant.settings']._clear()
+
+    @api.model
+    def _disabled_tools(self):
+        """Tools not to send to the model for the session's user and company."""
+        settings, sources = self.env['jakh.assistant.settings']._load(self.env.company, self.env.user)
+        disabled = set(policy_lib.disabled_tools(settings, sources))
+        return sorted(disabled | (set(tools_lib.registry()) - IMPLEMENTED))
+
+    @api.model
+    def _run(self, surface, tool, tool_input, tool_use_id, conversation=None, job=None, usage=None):
+        """Run one tool call for the session's user and return its tool_result block. Private: Ask,
+        jobs and watches call it in-process; it is not reachable over RPC."""
+        if self.env.su:
+            raise AccessError(self.env._('The assistant never runs tools as superuser.'))
+        user, company = self.env.user, self.env.company
+        record_refs, rows, error = [], 0, ''
+        try:
+            with self.env.cr.savepoint():
+                result, record_refs = self._dispatch(surface, tool, tool_input, tool_use_id)
+            rows = len(record_refs)
+        except ToolRefused as refusal:
+            error = str(refusal)
+            result = results_lib.error(tool_use_id, error)
+        except (AccessError, MissingError) as refusal:
+            error = self._plain_access_reason(refusal)
+            result = results_lib.error(tool_use_id, error)
+        except (UserError, ValidationError) as problem:
+            error = str(problem.args[0]) if problem.args else self.env._('The tool could not run.')
+            result = results_lib.error(tool_use_id, error)
+        except Exception:
+            _logger.exception('Assistant tool %s failed', tool)
+            error = self.env._('The tool failed. Try again, or ask a narrower question.')
+            result = results_lib.error(tool_use_id, error)
+        self._audit(surface, tool, tool_input, rows, record_refs, error, conversation, job, usage)
+        return result
+
+    def _plain_access_reason(self, error):
+        text = str(error.args[0]) if error.args else ''
+        if 'hr.' in text or 'payroll' in text.lower() or 'jakh.wps' in text:
+            return self.env._('You can\'t open payroll or HR records.')
+        return self.env._(REFUSED)
+
+    def _dispatch(self, surface, tool, tool_input, tool_use_id):
+        registry = tools_lib.registry()
+        if tool not in registry:
+            raise ToolRefused(self.env._('That tool does not exist.'))
+        if surface not in registry[tool]['surfaces']:
+            raise ToolRefused(self.env._('That tool is not available here.'))
+        problem = tools_lib.validate_input(tool, tool_input)
+        if problem:
+            raise ToolRefused(self.env._('The tool input is not valid: %s', problem))
+        if tool not in IMPLEMENTED:
+            raise ToolRefused(self.env._('That tool is not available yet.'))
+        settings, sources = self.env['jakh.assistant.settings']._load(self.env.company, self.env.user)
+        allowed, _needs_approval, reason = policy_lib.tool_allowed(tool, settings, sources)
+        if not allowed:
+            raise ToolRefused(self.env._(reason))
+        handler = getattr(self.env['jakh.assistant.tools'], '_tool_' + tool)
+        return handler(tool_input, tool_use_id, sources)
+
+    def _audit(self, surface, tool, tool_input, rows, record_refs, error, conversation, job, usage):
+        usage = usage or {}
+        values = {
+            'company_id': self.env.company.id, 'user_id': self.env.uid, 'surface': surface, 'tool': tool,
+            'tool_input': scrub(tool_input), 'rows_returned': rows, 'record_refs': record_refs[:500],
+            'error': error or False, 'conversation_id': conversation.id if conversation else False,
+            'job_id': job.id if job else False, 'model': usage.get('model') or False,
+            'effort': usage.get('effort') or False, 'tokens_in': usage.get('tokens_in', 0),
+            'tokens_out': usage.get('tokens_out', 0), 'cost_usd': usage.get('cost_usd', 0.0),
+        }
+        self.env['jakh.assistant.audit'].sudo().create(values)

@@ -1,0 +1,330 @@
+"""The 14 assistant tables (spec: "Data model additions"; ticket JA-06).
+
+Every table carries company_id and follows JAKH's row-level security (security/ir.access.csv): a
+company rule on every table, and read rows for the people who may see each one. The assistant's
+own code writes these rows through the gateway with sudo, always with the company and user taken
+from the session; nobody writes them over RPC except company facts, policy and sources, which
+system administrators edit in Trust settings, and the locked policy rows refuse every change.
+"""
+from datetime import timedelta
+
+from odoo import api, fields, models
+from odoo.exceptions import AccessError, ValidationError
+
+from ..lib import policy as policy_lib
+
+SURFACES = [('ask', 'Ask'), ('job', 'Job'), ('watch', 'Watch'), ('site', 'Site'), ('settings', 'Settings')]
+JOB_STATES = [('requested', 'Requested'), ('working', 'Working'), ('waiting', 'Waiting for decision'),
+              ('checking', 'Checking'), ('ready', 'Ready'), ('approved', 'Approved'), ('cancelled', 'Cancelled'),
+              ('failed', 'Failed')]
+PROPOSAL_STATES = [('proposed', 'Proposed'), ('approved', 'Approved'), ('rejected', 'Rejected'),
+                   ('expired', 'Expired'), ('done', 'Done'), ('undone', 'Undone')]
+BRIEF_STATES = [('new', 'New'), ('seen', 'Seen'), ('acted', 'Acted on'), ('dismissed', 'Dismissed'),
+                ('not_useful', 'Not useful')]
+LANGUAGES = [('en', 'English'), ('ar', 'Arabic')]
+ACTION_LABELS = [('read', 'Read records and documents'), ('draft', 'Draft records'), ('internal_note', 'Internal notes to colleagues'),
+                 ('fix_data', 'Fix data'), ('send_outside', 'Send outside the company'),
+                 ('post_approve_pay', 'Post, approve or pay')]
+SOURCE_LABELS = [('records', 'JAKH records'), ('documents', 'Documents'), ('project_mailbox', 'Project mailbox'),
+                 ('site_app', 'Site app'), ('bank_feed', 'Bank feed'), ('whatsapp', 'WhatsApp')]
+PROPOSAL_DAYS = 14
+UNDO_DAYS = 30
+
+
+def _company(env):
+    return env.company
+
+
+class AssistantConversation(models.Model):
+    _name = 'jakh.assistant.conversation'
+    _description = 'Assistant conversation (one Ask thread)'
+    _order = 'id desc'
+    _check_company_auto = True
+
+    company_id = fields.Many2one('res.company', required=True, index=True, readonly=True, default=_company)
+    user_id = fields.Many2one('res.users', required=True, index=True, readonly=True, default=lambda self: self.env.user)
+    page_context = fields.Char(readonly=True, help='The screen and record the conversation started on.')
+    language = fields.Selection(LANGUAGES, required=True, default='en', readonly=True)
+    message_ids = fields.One2many('jakh.assistant.message', 'conversation_id', readonly=True)
+    create_date = fields.Datetime(readonly=True)
+
+
+class AssistantMessage(models.Model):
+    _name = 'jakh.assistant.message'
+    _description = 'Assistant message or tool call'
+    _order = 'conversation_id, id'
+    _check_company_auto = True
+
+    conversation_id = fields.Many2one('jakh.assistant.conversation', required=True, index=True, ondelete='cascade',
+                                      readonly=True, check_company=True)
+    company_id = fields.Many2one(related='conversation_id.company_id', store=True, index=True)
+    role = fields.Selection([('user', 'User'), ('assistant', 'Assistant'), ('tool', 'Tool result'),
+                             ('system', 'System')], required=True, readonly=True)
+    content_json = fields.Json(string='Content', readonly=True)
+    citations_json = fields.Json(string='Citations', readonly=True)
+    tokens_in = fields.Integer(readonly=True)
+    tokens_out = fields.Integer(readonly=True)
+    cost_usd = fields.Float(string='Cost (USD)', digits=(12, 6), readonly=True)
+
+
+class AssistantJob(models.Model):
+    _name = 'jakh.assistant.job'
+    _description = 'Assistant job (a whole piece of delegated work)'
+    _order = 'id desc'
+    _check_company_auto = True
+
+    company_id = fields.Many2one('res.company', required=True, index=True, readonly=True, default=_company)
+    type = fields.Char(required=True, readonly=True, help='The job type, such as payment_application.')
+    owner_id = fields.Many2one('res.users', required=True, index=True, readonly=True)
+    status = fields.Selection(JOB_STATES, required=True, default='requested', readonly=True)
+    session_id = fields.Char(readonly=True, help='The model session that runs the job.')
+    agent_version = fields.Char(readonly=True)
+    budget_usd = fields.Float(string='Budget (USD)', digits=(12, 4), readonly=True)
+    cost_usd = fields.Float(string='Cost (USD)', digits=(12, 6), readonly=True)
+    step_ids = fields.One2many('jakh.assistant.job.step', 'job_id', readonly=True)
+    decision_ids = fields.One2many('jakh.assistant.decision', 'job_id', readonly=True)
+
+
+class AssistantJobStep(models.Model):
+    _name = 'jakh.assistant.job.step'
+    _description = 'Line in a job\'s "What I did"'
+    _order = 'job_id, seq'
+    _check_company_auto = True
+
+    job_id = fields.Many2one('jakh.assistant.job', required=True, index=True, ondelete='cascade', readonly=True)
+    company_id = fields.Many2one(related='job_id.company_id', store=True, index=True)
+    seq = fields.Integer(string='Step', required=True, readonly=True)
+    text = fields.Text(required=True, readonly=True)
+    record_ids = fields.Json(string='Records', readonly=True, help='The records the step touched.')
+
+
+class AssistantDecision(models.Model):
+    _name = 'jakh.assistant.decision'
+    _description = 'Open question in a job'
+    _order = 'id'
+    _check_company_auto = True
+
+    job_id = fields.Many2one('jakh.assistant.job', required=True, index=True, ondelete='cascade', readonly=True)
+    company_id = fields.Many2one(related='job_id.company_id', store=True, index=True)
+    question = fields.Text(required=True, readonly=True)
+    options_json = fields.Json(string='Options', readonly=True)
+    chosen = fields.Char(readonly=True)
+    decided_by = fields.Many2one('res.users', readonly=True)
+    decided_at = fields.Datetime(readonly=True)
+
+
+class AssistantProposal(models.Model):
+    _name = 'jakh.assistant.proposal'
+    _description = 'Action waiting for a person\'s approval'
+    _order = 'id desc'
+    _check_company_auto = True
+
+    company_id = fields.Many2one('res.company', required=True, index=True, readonly=True, default=_company)
+    kind = fields.Selection([('send_outside', 'Send outside the company'), ('posting', 'Posting'),
+                             ('data_change', 'Data change')], required=True, readonly=True)
+    payload_json = fields.Json(string='Content', readonly=True)
+    requested_by = fields.Many2one('res.users', required=True, readonly=True)
+    approver_id = fields.Many2one('res.users', required=True, index=True, readonly=True)
+    status = fields.Selection(PROPOSAL_STATES, required=True, default='proposed', readonly=True)
+    expires_at = fields.Datetime(required=True, readonly=True,
+                                 default=lambda self: fields.Datetime.now() + timedelta(days=PROPOSAL_DAYS))
+    executed_at = fields.Datetime(readonly=True)
+    undo_until = fields.Datetime(readonly=True)
+    conversation_id = fields.Many2one('jakh.assistant.conversation', readonly=True, ondelete='set null')
+    job_id = fields.Many2one('jakh.assistant.job', readonly=True, ondelete='set null')
+
+
+class AssistantWatch(models.Model):
+    _name = 'jakh.assistant.watch'
+    _description = 'Watch definition'
+    _check_company_auto = True
+
+    company_id = fields.Many2one('res.company', required=True, index=True, readonly=True, default=_company)
+    template = fields.Char(required=True, readonly=True)
+    params_json = fields.Json(string='Parameters', readonly=True)
+    owner_id = fields.Many2one('res.users', required=True, index=True, readonly=True)
+    active = fields.Boolean(default=True, readonly=True)
+
+
+class AssistantBriefItem(models.Model):
+    _name = 'jakh.assistant.brief.item'
+    _description = 'Item in a user\'s morning brief'
+    _order = 'score desc, id'
+    _check_company_auto = True
+
+    company_id = fields.Many2one('res.company', required=True, index=True, readonly=True, default=_company)
+    user_id = fields.Many2one('res.users', required=True, index=True, readonly=True)
+    watch_id = fields.Many2one('jakh.assistant.watch', readonly=True, ondelete='set null')
+    dedupe_key = fields.Char(string='Repeat key', required=True, index=True, readonly=True)
+    score = fields.Float(readonly=True)
+    amount_aed = fields.Float(string='Amount (AED)', digits=(16, 2), readonly=True)
+    due_date = fields.Date(readonly=True)
+    why = fields.Text(readonly=True)
+    record_ids = fields.Json(string='Records', readonly=True)
+    status = fields.Selection(BRIEF_STATES, required=True, default='new', readonly=True)
+    feedback = fields.Char(readonly=True)
+
+
+class AssistantFact(models.Model):
+    _name = 'jakh.assistant.fact'
+    _description = 'Company fact the assistant knows'
+    _order = 'id'
+    _check_company_auto = True
+
+    company_id = fields.Many2one('res.company', required=True, index=True, default=_company)
+    scope = fields.Selection([('company', 'Company'), ('project', 'Project'), ('partner', 'Partner')],
+                             required=True, default='company')
+    scope_id = fields.Integer(string='Project or partner', help='The project or partner id; empty for the company.')
+    text = fields.Text(required=True)
+    source = fields.Char(help='Where the fact came from, such as a correction in Ask or Teach it something.')
+    confirmed_by = fields.Many2one('res.users')
+    status = fields.Selection([('suggested', 'Suggested'), ('active', 'Active'), ('forgotten', 'Forgotten')],
+                              required=True, default='active')
+    last_used_at = fields.Datetime(readonly=True)
+
+    def action_forget(self):
+        """Forget: the fact is absent from every prompt built after this."""
+        self.write({'status': 'forgotten'})
+
+
+class AssistantPolicy(models.Model):
+    _name = 'jakh.assistant.policy'
+    _description = 'What the assistant may do, per role'
+    _check_company_auto = True
+
+    company_id = fields.Many2one('res.company', required=True, index=True, default=_company)
+    role = fields.Many2one('res.groups', required=True, ondelete='cascade', help='The role this row applies to.')
+    action = fields.Selection(ACTION_LABELS, required=True)
+    setting = fields.Selection([(policy_lib.ALLOWED, 'Allowed'), (policy_lib.ASK_FIRST, 'Ask first'),
+                                (policy_lib.OFF, 'Off'), (policy_lib.ONLY_AFTER_APPROVAL, 'Only after approval'),
+                                (policy_lib.NEVER, 'Never')], required=True)
+
+    _role_action_unique = models.Constraint('UNIQUE(company_id, role, action)', 'One setting per role and action.')
+
+    @api.constrains('action', 'setting')
+    def _check_setting(self):
+        for row in self:
+            try:
+                policy_lib.validate_setting(row.action, row.setting)
+            except policy_lib.PolicyError as error:
+                raise ValidationError(str(error)) from error
+
+    def write(self, vals):
+        if {'action', 'setting'} & set(vals):
+            for row in self:
+                if policy_lib.ACTIONS[row.action][2]:
+                    raise ValidationError(self.env._('This row is locked and cannot be changed.'))
+        result = super().write(vals)
+        self.env['jakh.assistant.gateway']._policy_changed()
+        return result
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        rows = super().create(vals_list)
+        self.env['jakh.assistant.gateway']._policy_changed()
+        return rows
+
+    def unlink(self):
+        result = super().unlink()
+        self.env['jakh.assistant.gateway']._policy_changed()
+        return result
+
+
+class AssistantSource(models.Model):
+    _name = 'jakh.assistant.source'
+    _description = 'What the assistant can read'
+    _check_company_auto = True
+
+    company_id = fields.Many2one('res.company', required=True, index=True, default=_company)
+    source = fields.Selection(SOURCE_LABELS, required=True)
+    enabled = fields.Boolean(default=True)
+
+    _source_unique = models.Constraint('UNIQUE(company_id, source)', 'One switch per source.')
+
+    @api.constrains('source', 'enabled')
+    def _check_whatsapp(self):
+        for row in self:
+            if row.source == 'whatsapp' and row.enabled:
+                raise ValidationError(self.env._('WhatsApp has no connector in this version.'))
+
+    def write(self, vals):
+        result = super().write(vals)
+        self.env['jakh.assistant.gateway']._policy_changed()
+        return result
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        rows = super().create(vals_list)
+        self.env['jakh.assistant.gateway']._policy_changed()
+        return rows
+
+
+class AssistantAudit(models.Model):
+    _name = 'jakh.assistant.audit'
+    _description = 'Everything the assistant did'
+    _order = 'id desc'
+    _check_company_auto = True
+
+    at = fields.Datetime(required=True, readonly=True, default=fields.Datetime.now)
+    company_id = fields.Many2one('res.company', required=True, index=True, readonly=True)
+    user_id = fields.Many2one('res.users', required=True, index=True, readonly=True,
+                              help='Who it acted for; the service user for nightly watches.')
+    surface = fields.Selection(SURFACES, required=True, readonly=True)
+    conversation_id = fields.Many2one('jakh.assistant.conversation', readonly=True, ondelete='set null')
+    job_id = fields.Many2one('jakh.assistant.job', readonly=True, ondelete='set null')
+    tool = fields.Char(required=True, readonly=True)
+    tool_input = fields.Json(string='Tool input', readonly=True, help='Tool input, with secrets removed.')
+    rows_returned = fields.Integer(readonly=True)
+    record_refs = fields.Json(string='Records', readonly=True, help='Record ids the call returned or touched.')
+    error = fields.Char(readonly=True)
+    proposal_id = fields.Many2one('jakh.assistant.proposal', readonly=True, ondelete='set null')
+    model = fields.Char(readonly=True)
+    effort = fields.Char(readonly=True)
+    tokens_in = fields.Integer(readonly=True)
+    tokens_out = fields.Integer(readonly=True)
+    cost_usd = fields.Float(string='Cost (USD)', digits=(12, 6), readonly=True)
+    before_json = fields.Json(string='Before', readonly=True)
+    after_json = fields.Json(string='After', readonly=True)
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if not self.env.su:
+            raise AccessError(self.env._('Assistant audit rows are written by the assistant only.'))
+        return super().create(vals_list)
+
+    def write(self, vals):
+        raise AccessError(self.env._('Assistant audit rows cannot be changed.'))
+
+    def unlink(self):
+        raise AccessError(self.env._('Assistant audit rows cannot be deleted.'))
+
+
+class ContractNoticeClause(models.Model):
+    _name = 'jakh.assistant.notice.clause'
+    _description = 'Contract notice clause (for the time-bar watch)'
+    _order = 'contract_id, clause'
+    _check_company_auto = True
+
+    contract_id = fields.Many2one('jakh.project.contract', required=True, index=True, ondelete='cascade')
+    company_id = fields.Many2one(related='contract_id.company_id', store=True, index=True)
+    clause = fields.Char(required=True)
+    trigger = fields.Text(required=True)
+    days_limit = fields.Integer(required=True)
+    notify_party = fields.Char()
+    confirmed_by = fields.Many2one('res.users', readonly=True)
+
+
+class SiteVoiceNote(models.Model):
+    _name = 'jakh.assistant.voice.note'
+    _description = 'Voice note from the site app'
+    _order = 'id desc'
+    _check_company_auto = True
+
+    project_id = fields.Many2one('project.project', required=True, index=True, ondelete='cascade')
+    company_id = fields.Many2one(related='project_id.company_id', store=True, index=True)
+    author_id = fields.Many2one('res.users', required=True, readonly=True, default=lambda self: self.env.user)
+    audio_file_id = fields.Many2one('ir.attachment', readonly=True, ondelete='set null')
+    transcript = fields.Text(readonly=True)
+    translation = fields.Text(readonly=True)
+    language = fields.Selection(LANGUAGES, readonly=True)
+    diary_entry_id = fields.Many2one('jakh.site.diary', readonly=True, ondelete='set null')

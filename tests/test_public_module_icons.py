@@ -25,6 +25,10 @@ import update_public_demo_coverage as r31
 import update_public_module_icons as release
 
 
+# Addons added after the R33 icon release (18 December 2026: the JAKH Assistant).
+ADDED_AFTER_R33=('jakh_assistant',)
+
+
 def r33_bytes(path):
     return subprocess.check_output(['git','show',R33_SOURCE+':'+path],cwd=ROOT)
 
@@ -86,7 +90,12 @@ class PublicModuleIcons(unittest.TestCase):
     def test_every_jakh_addon_has_its_fresh_module_icon(self):
         addons=sorted(p.name for p in (ROOT/'addons').iterdir() if (p/'__manifest__.py').is_file())
         self.assertEqual(sorted(icons.MODULE_ICONS),addons)
-        self.assertEqual(release.MODULE_ICON_FILES,tuple('addons/%s/static/description/icon.png' % name for name in addons))
+        # The R33 icon release covers the addons that existed then; later addons ship their icon in their own release.
+        r33_addons=[name for name in addons if name not in ADDED_AFTER_R33]
+        self.assertEqual(release.MODULE_ICON_FILES,tuple('addons/%s/static/description/icon.png' % name for name in r33_addons))
+        for name in ADDED_AFTER_R33:
+            with Image.open(ROOT/'addons'/name/'static/description/icon.png') as image:
+                self.assertEqual((image.format,image.mode,image.size),('PNG','RGBA',(icons.SIZE,icons.SIZE)))
         for path in release.MODULE_ICON_FILES:
             with self.subTest(path=path),Image.open(io.BytesIO(r33_bytes(path))) as image:
                 self.assertEqual((image.format,image.mode,image.size),('PNG','RGBA',(icons.SIZE,icons.SIZE)))
