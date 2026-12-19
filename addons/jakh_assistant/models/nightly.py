@@ -52,6 +52,7 @@ MAX_RESTARTS = 3
 NIGHTLY_TOOLS = ('search_records', 'get_record', 'list_site_events', 'post_brief_item')
 RUN_STATES = [('requested', 'Requested'), ('working', 'Working'), ('done', 'Done'), ('failed', 'Failed')]
 SERVICE_USER = 'jakh_assistant.user_nightly'
+SERVICE_LOGIN = 'jakh_assistant_nightly'
 WATCH = 'nightly_notice'
 
 brief_module.WATCH_ROLES[WATCH] = brief_module.WATCH_ROLES['notice_time_bar']
@@ -415,3 +416,14 @@ class AssistantAuditNightly(models.Model):
 
     nightly_run_id = fields.Many2one('jakh.assistant.nightly.run', string='Nightly run', readonly=True,
                                      ondelete='set null')
+
+
+class ResUsersNightly(models.Model):
+    _inherit = 'res.users'
+
+    def _generate_onboarding_todo(self):
+        """The service user is not a person: no "Welcome" to-do for it, so a new customer's database
+        stays free of business records (the To-do app makes one for every new internal user)."""
+        people = self.filtered(lambda user: user.login != SERVICE_LOGIN)
+        parent = getattr(super(ResUsersNightly, people), '_generate_onboarding_todo', None)
+        return parent() if parent and people else None
