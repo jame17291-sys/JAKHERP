@@ -204,8 +204,9 @@ At that earlier review checkpoint, no public cutover had occurred; the completed
 blocked; VM execution is owner-operated. Preserve the signed-in private tab.
 
 
-GitHub (`jame17291-sys/JAKHERP`, **private**) is the owner-selected canonical
-repository from 10 November 2026. It has been restored from its archived state
+GitHub (`jame17291-sys/JAKHERP`) is the owner-selected canonical repository
+from 10 November 2026; by the owner's decision of 19 December 2026 it is
+**public** (see "Working with GitHub" below). It has been restored from its archived state
 with all 20 published branches and history verified, without forced pushes. The former
 `JameelKhab/JAKH` remains a fallback; its Actions jobs now fail to start because
 of account billing/spending restrictions. See
@@ -421,10 +422,13 @@ and never treat a main-branch merge as deployment.
 
 - Start every session with `git pull --ff-only`. Never reset, force-push or
   rewrite pushed history.
-- Before every push, confirm the repo is still private: an unauthenticated
-  `curl -s -o /dev/null -w '%{http_code}' https://api.github.com/repos/jame17291-sys/JAKHERP`
-  (the canonical repository; also check the `JameelKhab/JAKH` fallback) must print `404`. Handover docs contain the origin server IP and host
-  identities; if it prints `200`, stop and tell the owner.
+- The repository is **public** (owner decision, 19 December 2026): anyone can
+  read every commit, branch, pull request, issue and commit message. Never put
+  secrets, tokens, passwords, IP addresses, host identities, customer or real
+  personal data, or private commercial analysis in any of them. This replaces
+  the earlier rule to confirm before each push that the repository was still
+  private. The `JameelKhab/JAKH` fallback answered as private (`404`) on
+  19 December 2026.
 - Before committing, stage and run
   `python -B scripts/verify_publish_tree.py --root . --json`; it must be `ok`.
 - Commit as `jame17291-sys <jame17291-sys@users.noreply.github.com>`.
