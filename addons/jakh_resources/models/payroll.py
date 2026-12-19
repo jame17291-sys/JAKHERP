@@ -108,6 +108,11 @@ class Payroll(models.Model):
     def unlink(self):
         raise AccessError(self.env._(_lt('Payroll periods are retained for audit.')))
 
+    def _jakh_controlled_write(self, values):
+        """Write fields that only the controlled payroll actions set (wage protection, HR-02), past the guard on
+        write; tracking still applies."""
+        return super().write(values)
+
     def _month_end(self):
         return self.month.replace(day=monthrange(self.month.year, self.month.month)[1])
 
@@ -288,6 +293,15 @@ class Payslip(models.Model):
 
     def write(self, values):
         raise AccessError(self.env._(_lt('Prepared payslips are immutable.')))
+
+    def _jakh_controlled_write(self, values):
+        """Set the payment status fields that only the controlled payroll actions write (HR-02). The amounts of a
+        prepared payslip never change."""
+        frozen = {'payroll_id', 'employee_id', 'employee_name', 'basic', 'allowances', 'gross', 'deductions', 'net',
+                  'deduction_snapshot', 'wps_snapshot'}
+        if frozen & set(values):
+            raise AccessError(self.env._(_lt('Prepared payslips are immutable.')))
+        return super().write(values)
 
     def unlink(self):
         raise AccessError(self.env._(_lt('Prepared payslips are retained for audit.')))

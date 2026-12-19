@@ -238,6 +238,17 @@ payroll_check_hr,HR checks the payroll inputs,jakh.payroll.check,hr.group_hr_man
 payroll_check_company,Payroll check company scope,jakh.payroll.check,,crud,"[('payroll_id.company_id', 'in', company_ids)]"
 payroll_check_line_hr,HR checks the payroll inputs,jakh.payroll.check.line,hr.group_hr_manager,crud,
 payroll_check_line_company,Payroll check company scope,jakh.payroll.check.line,,crud,"[('check_id.payroll_id.company_id', 'in', company_ids)]"
+wage_late_step_hr,HR keeps the steps after late wages,jakh.wage.late.step,hr.group_hr_manager,cru,
+wage_late_step_finance,Finance reads the steps after late wages,jakh.wage.late.step,jakh_core.group_finance,r,
+wps_exclusion_hr,HR records workers left out of WPS,jakh.wps.exclusion,hr.group_hr_manager,cru,
+wps_exclusion_finance,Finance reads workers left out of WPS,jakh.wps.exclusion,jakh_core.group_finance,r,
+wps_exclusion_company,Workers left out of WPS company scope,jakh.wps.exclusion,,crud,"[('company_id', 'in', company_ids)]"
+payroll_shortfall_hr,HR approves payroll with a shortfall,jakh.payroll.shortfall,hr.group_hr_manager,crud,
+payroll_shortfall_company,Payroll shortfall company scope,jakh.payroll.shortfall,,crud,"[('payroll_id.company_id', 'in', company_ids)]"
+payroll_payment_finance,Finance records salary payments,jakh.payroll.payment,jakh_core.group_finance,crud,
+payroll_payment_company,Salary payment company scope,jakh.payroll.payment,,crud,"[('payroll_id.company_id', 'in', company_ids)]"
+payroll_payment_line_finance,Finance records salary payments,jakh.payroll.payment.line,jakh_core.group_finance,crud,
+payroll_payment_line_company,Salary payment company scope,jakh.payroll.payment.line,,crud,"[('wizard_id.payroll_id.company_id', 'in', company_ids)]"
 wps_settings_hr,WPS payroll reviewer,jakh.wps.company,hr.group_hr_manager,cru,
 wps_settings_finance,WPS payroll reviewer,jakh.wps.company,jakh_core.group_finance,cru,
 wps_settings_company,WPS company isolation,jakh.wps.company,,crud,"[('company_id', 'in', company_ids)]"

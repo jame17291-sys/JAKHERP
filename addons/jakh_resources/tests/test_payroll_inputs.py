@@ -29,8 +29,8 @@ def day(number):
     return date(YEAR, 11, number)
 
 
-@tagged('post_install', '-at_install', 'jakh')
-class TestPayrollInputs(TransactionCase):
+class PayrollCase(TransactionCase):
+    """A synthetic company, its HR managers, Finance and time off manager, accounts and records (HR-01, HR-02)."""
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -61,11 +61,16 @@ class TestPayrollInputs(TransactionCase):
         cls.types = {name: cls.env.ref('jakh_resources.uae_leave_' + name)
                      for name in ('unpaid', 'hajj_umrah', 'sick_half')}
 
-    def employee(self, name):
+    def employee(self, name, wps=True):
+        """A worker on the standard wage; ``wps``: with synthetic salary file identifiers, so the worker can be paid
+        through WPS (HR-02)."""
         employee = self.env['hr.employee'].create({'name': 'QA HR-01 ' + name, 'company_id': self.company.id,
                                                    'tz': 'Asia/Dubai'})
         employee.version_id.write({'contract_date_start': date(2026, 1, 1), 'date_version': date(2026, 1, 1),
                                    'wage': WAGE, 'jakh_housing_allowance': HOUSING})
+        if wps:
+            employee.write({'jakh_wps_person_id': '%014d' % (90000000000000 + employee.id),
+                            'jakh_wps_routing': '000000009', 'jakh_wps_account': 'QA-SYNTHETIC-%d' % employee.id})
         return employee
 
     def leave(self, employee, kind, first, last=None, **values):
@@ -133,6 +138,10 @@ class TestPayrollInputs(TransactionCase):
     def assertPaidDays(self, slip, days):
         self.assertAlmostEqual(slip.basic + slip.allowances, float(round(DAILY * Decimal(days), 2)), places=2)
 
+
+
+@tagged('post_install', '-at_install', 'jakh')
+class TestPayrollInputs(PayrollCase):
     def test_common_cases_prepare_approve_and_post(self):
         """Unpaid leave, Hajj leave, a half day of half-pay sick leave, a consented paid traffic fine and a toll."""
         unpaid = self.employee('Unpaid')

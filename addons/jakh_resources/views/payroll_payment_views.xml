@@ -1,0 +1,117 @@
+<odoo>
+  <!-- HR-02: wage protection (payroll_payment.py): the steps after late wages, workers left out of WPS, the
+       shortfall reason at approval and Finance's payment record. -->
+  <record id="wage_late_step_list" model="ir.ui.view">
+    <field name="name">jakh.wage.late.step.list</field>
+    <field name="model">jakh.wage.late.step</field>
+    <field name="arch" type="xml">
+      <list editable="bottom" delete="false">
+        <field name="day"/>
+        <field name="name"/>
+      </list>
+    </field>
+  </record>
+  <record id="wps_exclusion_list" model="ir.ui.view">
+    <field name="name">jakh.wps.exclusion.list</field>
+    <field name="model">jakh.wps.exclusion</field>
+    <field name="arch" type="xml">
+      <list delete="false">
+        <field name="employee_id"/>
+        <field name="reason"/>
+        <field name="date_from"/>
+        <field name="date_to"/>
+        <field name="company_id" groups="base.group_multi_company"/>
+      </list>
+    </field>
+  </record>
+  <record id="wps_exclusion_form" model="ir.ui.view">
+    <field name="name">jakh.wps.exclusion.form</field>
+    <field name="model">jakh.wps.exclusion</field>
+    <field name="arch" type="xml">
+      <form delete="false">
+        <sheet>
+          <div class="alert alert-info" role="status">A worker left out of WPS is left out of the payroll's check of the share transferred and of the salary file, for each month the record stands until the wages are due. Unpaid leave with documents sent to MOHRE is recorded on the time off.</div>
+          <group>
+            <group><field name="employee_id"/><field name="reason"/><field name="company_id" groups="base.group_multi_company"/></group>
+            <group><field name="date_from"/><field name="date_to"/></group>
+          </group>
+          <group><field name="document_ids" widget="many2many_binary"/><field name="note"/></group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="wps_exclusion_action" model="ir.actions.act_window">
+    <field name="name">Workers left out of WPS</field>
+    <field name="res_model">jakh.wps.exclusion</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_wps_exclusion" name="Workers left out of WPS" parent="jakh_core.menu_area_people"
+            action="wps_exclusion_action" groups="hr.group_hr_manager,jakh_core.group_finance" sequence="48"/>
+  <record id="payroll_shortfall_form" model="ir.ui.view">
+    <field name="name">jakh.payroll.shortfall.form</field>
+    <field name="model">jakh.payroll.shortfall</field>
+    <field name="arch" type="xml">
+      <form>
+        <div class="alert alert-warning" role="status">Less than the minimum share of the wages due is to be transferred through WPS. Approving is allowed: give the reason, which is recorded in the audit trail.</div>
+        <group>
+          <group><field name="payroll_id" readonly="1"/><field name="currency_id" invisible="1"/><field name="due"/><field name="transfer"/></group>
+          <group><field name="percent"/><field name="minimum"/></group>
+        </group>
+        <field name="reason" placeholder="Why less is transferred through WPS this month" required="1"/>
+        <footer>
+          <button name="action_approve" type="object" string="Approve payroll" class="btn-primary"/>
+          <button string="Cancel" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="payroll_payment_form" model="ir.ui.view">
+    <field name="name">jakh.payroll.payment.form</field>
+    <field name="model">jakh.payroll.payment</field>
+    <field name="arch" type="xml">
+      <form>
+        <div class="alert alert-info" role="status">Record what the WPS agent paid, with its reference or the evidence. A generated or downloaded salary file is not a payment. For a worker not paid in full through WPS, choose what happened and give the reason.</div>
+        <group>
+          <group><field name="payroll_id" readonly="1"/><field name="paid_date"/><field name="reference"/></group>
+          <group><field name="evidence_ids" widget="many2many_binary"/></group>
+        </group>
+        <field name="line_ids">
+          <list editable="bottom" create="false" delete="false">
+            <field name="currency_id" column_invisible="True"/>
+            <field name="slip_id" column_invisible="True"/>
+            <field name="employee_name"/>
+            <field name="net"/>
+            <field name="state"/>
+            <field name="amount" readonly="state != 'partial'"/>
+            <field name="note" required="state != 'paid'"/>
+          </list>
+        </field>
+        <footer>
+          <button name="action_confirm" type="object" string="Record payment" class="btn-primary"/>
+          <button string="Cancel" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="hr_contract_form_jakh_registered_wage" model="ir.ui.view">
+    <field name="name">hr.version.contract.form.jakh.registered.wage</field>
+    <field name="model">hr.version</field>
+    <field name="inherit_id" ref="hr_contract_form_jakh_terms"/>
+    <field name="arch" type="xml">
+      <field name="jakh_total_wage" position="after">
+        <field name="jakh_mohre_registered_wage"/>
+      </field>
+    </field>
+  </record>
+  <record id="view_employee_form_jakh_registered_wage" model="ir.ui.view">
+    <field name="name">hr.employee.form.jakh.registered.wage</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="view_employee_form_jakh_360"/>
+    <field name="arch" type="xml">
+      <field name="jakh_total_wage" position="after">
+        <field name="jakh_mohre_registered_wage"/>
+      </field>
+    </field>
+  </record>
+</odoo>

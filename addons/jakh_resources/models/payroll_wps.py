@@ -256,7 +256,9 @@ class PayrollWPS(models.Model):
                 return self._wps_export_action(existing)
         try:
             employees = []
-            for slip in self.line_ids.sorted('id'):
+            # HR-02: workers left out of WPS at approval (unpaid leave with documents at MOHRE, a wage complaint
+            # referred to the courts, a work abandonment report) are left out of the salary file.
+            for slip in self.line_ids.filtered(lambda slip: not slip.wps_exclusion).sorted('id'):
                 snapshot = json.loads(slip.wps_snapshot or '{}')
                 if snapshot.get('schema') != 1:
                     raise ValueError('Missing immutable WPS inputs')
@@ -280,7 +282,8 @@ class PayrollWPS(models.Model):
             'employee_count':len(employees), 'total':float(total),
             'production_key':self.id if purpose == 'production' else False})
         self.env['jakh.audit.event']._append(self.company_id, 'wps.export_created', self,
-            {'export_id':record.id, 'purpose':purpose, 'sha256':record.sha256})
+            {'export_id':record.id, 'purpose':purpose, 'sha256':record.sha256,
+             'left_out':len(self.line_ids)-len(employees)})
         return self._wps_export_action(record)
 
     def _wps_export_action(self, record):

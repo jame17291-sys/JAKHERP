@@ -34,9 +34,38 @@ class PayrollSettings(models.Model):
         help='Salik and Darb tolls are the company\'s by default and are never deducted. When set, a toll recharged to '
              'the driver is deducted like a traffic fine: once the company has paid it and the employee\'s written '
              'consent is attached.')
+    # HR-02: wage protection (Ministerial Resolution 340 of 2026, as published on u.ae on 14 October 2026).
+    wage_due_day = fields.Integer(
+        string='Wages due on day', required=True, default=1, tracking=True,
+        help='The day of the month after the payroll month on which the month\'s wages are due. The UAE Government '
+             'portal gives the 1st, with no grace period.')
+    agent_cutoff_days = fields.Integer(
+        string='Days the WPS agent needs', required=True, default=2, tracking=True,
+        help='How many days before the due date the salary file and the funds must reach the WPS agent. Ask the agent '
+             'for its cut-off times.')
+    warning_days = fields.Integer(
+        string='Warn days before the cut-off', required=True, default=5, tracking=True,
+        help='Payroll and the payroll preparer are warned from this many days before the agent\'s cut-off.')
+    minimum_paid_percent = fields.Float(
+        string='Share of wages due to transfer (%)', required=True, default=85.0, digits=(5, 2), tracking=True,
+        help='The UAE Government portal: at least 85% of total wages due is transferred where lawful deductions '
+             'apply. Below it, the approving HR manager records a reason; payroll is never blocked. Workers below it '
+             'are listed as a warning. To be confirmed by the company\'s lawyer.')
     _company_unique = models.Constraint('UNIQUE(company_id)', 'Choose one payroll settings record per company.')
+    _wage_due_day_range = models.Constraint('CHECK(wage_due_day BETWEEN 1 AND 28)',
+                                            'Choose a due day from 1 to 28.')
+    _wage_days_positive = models.Constraint('CHECK(agent_cutoff_days >= 0 AND warning_days >= 0)',
+                                            'The cut-off and warning days cannot be negative.')
+    _minimum_paid_range = models.Constraint('CHECK(minimum_paid_percent > 0 AND minimum_paid_percent <= 100)',
+                                            'Choose a share above 0 and at most 100%.')
 
-    _editable = {'rest_days_in_leave', 'deduct_road_tolls'}
+    _editable = {'rest_days_in_leave', 'deduct_road_tolls', 'wage_due_day', 'agent_cutoff_days', 'warning_days',
+                 'minimum_paid_percent'}
+
+    def action_late_steps(self):
+        self._require_hr()
+        return {'type': 'ir.actions.act_window', 'res_model': 'jakh.wage.late.step', 'view_mode': 'list',
+                'views': [(False, 'list')], 'target': 'current', 'name': self.env._(_lt('Steps after late wages'))}
 
     def _require_hr(self):
         if not self.env.user.has_group('hr.group_hr_manager'):

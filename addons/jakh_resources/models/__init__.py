@@ -45,3 +45,4 @@ from . import payroll
 from . import payroll_check
 
 from . import payroll_wps
+from . import payroll_payment
