@@ -81,11 +81,16 @@ agreement.
   checkout's reviewed launcher, which must belong to the release the host runs, so
   JAKH's own system can be created on the current r6 server without an ERP release.
   Customer servers: see step 4 tooling below.
+- **Customer image from main (19 December 2026, in source, not run yet):** owner decision:
+  customers run a clean image built from `main` with `deploy/Dockerfile`, never the demo's.
+  `deploy/release/customer_image.py build` (Cloud Shell) builds and checks it and writes its
+  shipment; `deploy/release/customer_launcher.py` is its reviewed launcher (release
+  `jakh-customer-20261219-c1`), used by `host.py ship-import` and `tenant.py`; `host.py
+  ship-export` is removed. See `handover/customer-zero-readiness-2026-12-19/README.md`.
 - **Step 4 tooling (23 October 2026, in source, not run yet):**
   `deploy/release/host.py` prepares a customer's own server: `survey` (read-only, any
-  server), `ship-export` on jakh.net (image-level facts and exact image identities
-  only), the release image streamed from Cloud Shell, `ship-import` (the image is the
-  shipped release; gateway and PostgreSQL images pulled by digest), `pdf-sandbox` and
+  server), the customer image streamed from Cloud Shell, `ship-import` (the image is the
+  shipped customer release; gateway and PostgreSQL images pulled by digest), `pdf-sandbox` and
   `gateway` (fixed network `10.80.0.0/24`, hardened gateway on `127.0.0.1:8911`, base
   `gateway/customer-host.nginx.conf`). `tenant.py plan` and `route` now work on such a
   server (no jakh.net there; route checks every other system on the server). Runbook:

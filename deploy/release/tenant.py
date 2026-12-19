@@ -8,12 +8,12 @@ Run on the VM as root from the reviewed checkout, naming the system's record
 Stages (each refuses unless its preconditions hold and keeps a receipt under
 ~/.jakh-tenants/NAME/; nothing secret is printed):
   plan    read-only: the record is valid and agrees with the other records on this
-          host; this host runs the JAKH release this checkout's reviewed launcher
-          belongs to (the system runs that image with this checkout's launcher, which
-          takes the owner login from its facts), and its image and facts are here (on a
-          customer's own server: shipped and prepared by host.py); every
-          container, volume, network and configuration name is free; the record's
-          network ranges are unused; disk and memory headroom
+          host; this checkout's customer release (customer_launcher.py: a clean image
+          built from main, owner decision 19 December 2026) has its image and its
+          image-level facts on this host (built by customer_image.py, prepared by
+          host.py ship-import), and the system runs that image with this checkout's
+          launcher; every container, volume, network and configuration name is free;
+          the record's network ranges are unused; disk and memory headroom
   create  secrets (owner-only files), the database network, PostgreSQL with this
           system's own cluster secret, a restricted role and an empty database, the
           data volume (owned by the application user) and the private serving
@@ -74,10 +74,9 @@ Stages (each refuses unless its preconditions hold and keeps a receipt under
           exactly those paths back.
 
 A release of a served system (receipts in ~/.jakh-tenants/NAME/releases/<release folder>/).
-The release is the one this checkout's launcher belongs to, with its image and image-level
-facts on this host (jakh.net's server: its own release; a customer server: host.py
-ship-import); what the system runs now is state.json. Nothing about the release is coded
-per system:
+The release is the customer release this checkout's launcher belongs to, with its image and
+image-level facts on this host (customer_image.py, then host.py ship-import); what the system
+runs now is state.json. Nothing about the release is coded per system:
   release-plan      read-only: a newer release, its image here, the same serving layout,
                     the modules to change (-u every installed JAKH module: r3 and r6 changed
                     modules without raising their version, and a system may skip releases;
@@ -134,10 +133,11 @@ PG_ADMIN = 'jakh_cluster_admin'
 DB_FILES = ('db-entrypoint.sh', 'init-customer.sql', 'init-customer.sh')
 SECRET_NAMES = ('cluster', 'db', 'master', 'owner')
 MIN_FREE_GB, MIN_AVAILABLE_GB = 5, 2
-# Image-level launcher facts, copied from the release this system runs; the rest is this system's.
-IMAGE_FACTS = ('schema', 'release', 'candidate_image_id', 'overlay_sha256', 'base_receipt_sha256', 'runtime_root',
-               'python_executable', 'import_aliases', 'data_destination', 'addons_paths', 'launcher_sha256',
-               'required_modules', 'source_manifest_sha256', 'runtime_manifest_sha256', 'module_versions')
+# Image-level launcher facts, copied from the customer release this system runs (customer_image.py
+# writes them); the rest is this system's (stage facts).
+IMAGE_FACTS = ('schema', 'release', 'candidate_image_id', 'source_revision', 'runtime_root', 'python_executable',
+               'import_aliases', 'data_destination', 'addons_paths', 'required_modules', 'runtime_manifest_sha256',
+               'module_versions')
 
 
 def load(name, path):
@@ -199,21 +199,22 @@ def serving_conf():
     return release.OLD_RUNTIME / 'serving.conf'
 
 
-LAUNCHER = HERE / 'promoted_launcher.py'
+# The customer release: a clean image built from main (customer_image.py) and its reviewed launcher.
+LAUNCHER = HERE / 'customer_launcher.py'
+customer = load('jakh_customer_launcher_for_tenant', LAUNCHER)
+RELEASE, RELEASE_FOLDER = customer.EXPECTED_RELEASE, customer.RELEASE_FOLDER
 
 
 def base_release():
-    """The JAKH release running on this host (its image-level launcher facts) and this
-    checkout's reviewed launcher, which a new system runs with: it must belong to that
-    release, and it takes the owner login from the facts (jakh.net's copy expects 'admin')."""
-    folder = release.RELEASES / release.RELEASE_FOLDER
-    facts_path = folder / 'launcher-facts.private.json'
-    require(facts_path.is_file(), 'The release %s is not on this host' % release.RELEASE_FOLDER)
+    """This checkout's customer release on this host (its image-level launcher facts, from
+    host.py ship-import) and this checkout's reviewed launcher, which the system runs with."""
+    facts_path = release.RELEASES / RELEASE_FOLDER / 'launcher-facts.private.json'
+    require(facts_path.is_file(), 'The release %s is not on this host; prepare it with host.py ship-import' % RELEASE_FOLDER)
     facts = json.loads(facts_path.read_text())
-    reviewed = load('jakh_launcher_for_tenant', LAUNCHER)
-    require(facts['release'] == reviewed.EXPECTED_RELEASE == release.RELEASE,
-            "This checkout's launcher is for %s; the host runs %s" % (reviewed.EXPECTED_RELEASE, facts['release']))
-    require('owner_login' in reviewed.KEYS, "This checkout's launcher does not take the owner login from its facts")
+    require(facts.get('release') == RELEASE,
+            "This checkout's launcher is for %s; the host has %s" % (RELEASE, facts.get('release')))
+    missing = [key for key in IMAGE_FACTS if key not in facts]
+    require(not missing, 'The release facts on this host lack %s' % ', '.join(missing))
     return facts, LAUNCHER
 
 
@@ -287,12 +288,8 @@ def stage_plan(_args):
     new_system()
     facts, _launcher = base_release()
     image = facts['candidate_image_id']
-    if any(record['adopted'] for record in on_host()):
-        require(release.running(release.NEW_APP) and release.inspect(release.NEW_APP)['Image'] == image,
-                'The release %s is not the one running on this host' % release.RELEASE)
-    else:
-        require(run('docker', 'image', 'inspect', image, check=False).returncode == 0,
-                'The release image is not on this server; prepare it with host.py ship-import')
+    require(run('docker', 'image', 'inspect', image, check=False).returncode == 0,
+            'The release image is not on this server; prepare it with host.py ship-import')
     for kind, check, names in (('container', release.exists, (RECORD['db_container'], app_name(), pdf_name())),
                                ('volume', volume_exists, (RECORD['pg_volume'], RECORD['data_volume'])),
                                ('network', network_exists, (RECORD['db_network'], RECORD['pdf_network']))):
@@ -504,7 +501,7 @@ def stage_facts(_args):
     marker = out('docker', 'run', '--rm', '--network', 'none', '-v', '%s:/data:ro' % RECORD['data_volume'],
                  '--entrypoint', '/usr/local/bin/python', image, '-B', '-c',
                  "import hashlib; print(hashlib.sha256(open('/data/.owner-enrolled', 'rb').read()).hexdigest())").splitlines()[-1]
-    copy = ROOT / 'promoted_launcher.py'
+    copy = ROOT / LAUNCHER.name
     shutil.copyfile(launcher, copy)
     os.chmod(copy, 0o444)
     tenant_facts = {key: facts[key] for key in IMAGE_FACTS}
@@ -559,14 +556,14 @@ def stage_serve(_args):
     release.pdf_network(release.PDF_NET, release.PDF_SUBNET)
     release.start_pdf(pdf_name(), image, release.PDF_NET)
     release.run_app(app_name(), image, release.DB_NET, release.DATA_VOLUME, ROOT / 'launcher-facts.private.json',
-                    ROOT / 'promoted_launcher.py', extra_networks=[release.PRIVATE_NET, release.PDF_NET],
+                    ROOT / LAUNCHER.name, extra_networks=[release.PRIVATE_NET, release.PDF_NET],
                     aliases=[release.APP_ALIAS, None], pdf=True, workers=release.WORKERS)
     require(login_answers(app_name()), '%s did not answer its login page; see: docker logs %s' % (app_name(), app_name()))
     restartable, reason = release.restart_check(app_name(), network=release.DB_NET)
     require(restartable, '%s would not start again: %s' % (app_name(), reason))
     current = {'app': app_name(), 'pdf': pdf_name(), 'image': image, 'release': facts['release'],
-               'release_folder': release.RELEASE_FOLDER, 'facts': str(ROOT / 'launcher-facts.private.json'),
-               'launcher': str(ROOT / 'promoted_launcher.py'), 'facts_sha256': release.file_sha(ROOT / 'launcher-facts.private.json'),
+               'release_folder': RELEASE_FOLDER, 'facts': str(ROOT / 'launcher-facts.private.json'),
+               'launcher': str(ROOT / LAUNCHER.name), 'facts_sha256': release.file_sha(ROOT / 'launcher-facts.private.json'),
                'workers': release.WORKERS}
     write_state(current)
     release.report(receipt('serve', {**current, 'login': True, 'restarts_cleanly': True}))
@@ -1010,7 +1007,7 @@ def release_context(args):
         require((selection['tenant'], selection['release'], selection['image_id'])
                 == (RECORD['name'], target['release'], target['candidate_image_id']),
                 'The selected quarterly target differs from this tenant or the pinned host release')
-    root = ROOT / 'releases' / release.RELEASE_FOLDER
+    root = ROOT / 'releases' / RELEASE_FOLDER
     root.mkdir(mode=0o700, parents=True, exist_ok=True)
     release.RELEASE_ROOT = root   # receipts, logs, backups, facts and the PDF token of this release
     return current, target, root, selection
@@ -1023,7 +1020,7 @@ def require_selected_target(previous, selection):
 
 def release_names():
     """The ERP and PDF containers of this release of the system."""
-    return 'jakh-%s-%s' % (RECORD['name'], release.RELEASE_FOLDER), 'jakh-pdf-%s-%s' % (RECORD['name'], release.RELEASE_FOLDER)
+    return 'jakh-%s-%s' % (RECORD['name'], RELEASE_FOLDER), 'jakh-pdf-%s-%s' % (RECORD['name'], RELEASE_FOLDER)
 
 
 def rehearsal_names():
@@ -1065,12 +1062,13 @@ def upgrade(image, update, install, log_name, **where):
 def release_facts(current, target, path, db_ip=None):
     """This system's launcher facts with the release's image-level facts, and this checkout's
     launcher beside them; db_ip for a rehearsal copy."""
-    launcher = path.parent / 'promoted_launcher.py'
+    launcher = path.parent / LAUNCHER.name
     if not launcher.exists():
         shutil.copyfile(LAUNCHER, launcher)
         os.chmod(launcher, 0o444)
     require(release.file_sha(launcher) == release.file_sha(LAUNCHER), 'A different launcher is at %s; inspect it first' % launcher)
-    facts = json.loads(Path(current['facts']).read_text())
+    # Only the keys this launcher validates: facts of an earlier release kind may hold others.
+    facts = {key: value for key, value in json.loads(Path(current['facts']).read_text()).items() if key in customer.KEYS}
     facts.update({key: target[key] for key in IMAGE_FACTS}, launcher_sha256=release.file_sha(launcher))
     if db_ip:
         facts['db_ip'] = db_ip
@@ -1278,7 +1276,7 @@ def stage_release_cutover(args):
         raise Stop('Checks failed after the cut-over (%s): run release-rollback' % ', '.join(blocking))
     removed = prune(current, final)
     previous = {key: value for key, value in current.items() if key != 'previous'}
-    write_state({'app': app, 'pdf': pdf, 'image': image, 'release': target['release'], 'release_folder': release.RELEASE_FOLDER,
+    write_state({'app': app, 'pdf': pdf, 'image': image, 'release': target['release'], 'release_folder': RELEASE_FOLDER,
                  'facts': str(facts), 'launcher': str(launcher), 'facts_sha256': release.file_sha(facts),
                  'workers': release.WORKERS, 'previous': previous})
     release.report(receipt('release-cutover', {'from_release': current['release'], 'to_release': target['release'], 'app': app,
@@ -1291,7 +1289,7 @@ def stage_release_cutover(args):
 def stage_release_rollback(_args):
     """Only before users write to the new release: their writes would be lost."""
     new_system()
-    root = ROOT / 'releases' / release.RELEASE_FOLDER
+    root = ROOT / 'releases' / RELEASE_FOLDER
     release.RELEASE_ROOT = root
     intent, taken = read_receipt('release-cutover-intent'), read_receipt('release-final-backup')
     final, previous = Path(intent['final_backup']), intent['from']
