@@ -360,6 +360,7 @@ EXCLUDED = {
     'jakh.payroll.settings': 'Company payroll rules, set by an HR manager on their screen',
     'jakh.wage.late.step': 'The published steps after late wages, kept as data and edited on their screen',
     'jakh.wps.exclusion': 'Workers left out of WPS, each recorded by an HR manager with its evidence',
+    'jakh.payroll.ramadan': 'Ramadan dates, entered each year on the payroll settings screen',
     'jakh.wps.company': 'Company WPS provider settings, configured on their screen',
     'jakh.wps.export': 'Immutable WPS salary files, generated from approved payroll',
     'jakh.workforce.localization': 'Workforce localization assessments, recorded from the authority portal on their screen',

@@ -1,6 +1,6 @@
 {
     'name': 'JAKH People, Plant and Time',
-    'version': '20.0.1.38.0',
+    'version': '20.0.1.39.0',
     'category': 'Construction',
     'summary': 'Employees, time off, attendance, WBS timesheets, plant, fleet and purchase agreements in JAKH navigation',
     'author': 'JAKH',
@@ -22,7 +22,8 @@
              'data/fleet_history_data.xml', 'views/fleet_history_views.xml', 'views/employee_360_views.xml',
              # Employment contracts to UAE best practice and their printed contract (R45).
              'views/employment_contract_views.xml', 'report/employment_contract.xml', 'report/payslip.xml', 'views/payroll_views.xml', 'views/payroll_wps_views.xml',
-             'data/wage_protection_data.xml', 'views/payroll_payment_views.xml'],
+             'data/wage_protection_data.xml', 'views/payroll_payment_views.xml',
+             'views/payroll_overtime_views.xml'],
     'assets': {
         # The attendance kiosk device page (its own bundle): no vendor logo (R40).
         'hr_attendance.assets_public_attendance': ['jakh_resources/static/src/kiosk_identity.xml'],'web.assets_backend': ['jakh_resources/static/src/employee_avatar.js', 'jakh_resources/static/src/employee_avatar.xml',

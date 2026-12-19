@@ -249,6 +249,9 @@ payroll_payment_finance,Finance records salary payments,jakh.payroll.payment,jak
 payroll_payment_company,Salary payment company scope,jakh.payroll.payment,,crud,"[('payroll_id.company_id', 'in', company_ids)]"
 payroll_payment_line_finance,Finance records salary payments,jakh.payroll.payment.line,jakh_core.group_finance,crud,
 payroll_payment_line_company,Salary payment company scope,jakh.payroll.payment.line,,crud,"[('wizard_id.payroll_id.company_id', 'in', company_ids)]"
+payroll_ramadan_hr,HR sets the Ramadan dates,jakh.payroll.ramadan,hr.group_hr_manager,crud,
+payroll_ramadan_finance,Finance reads the Ramadan dates,jakh.payroll.ramadan,jakh_core.group_finance,r,
+payroll_ramadan_company,Ramadan dates company scope,jakh.payroll.ramadan,,crud,"[('company_id', 'in', company_ids)]"
 wps_settings_hr,WPS payroll reviewer,jakh.wps.company,hr.group_hr_manager,cru,
 wps_settings_finance,WPS payroll reviewer,jakh.wps.company,jakh_core.group_finance,cru,
 wps_settings_company,WPS company isolation,jakh.wps.company,,crud,"[('company_id', 'in', company_ids)]"

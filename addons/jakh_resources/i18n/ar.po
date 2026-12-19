@@ -572,6 +572,7 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -7009,6 +7010,7 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -7031,6 +7033,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -7076,6 +7079,7 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -7295,6 +7299,7 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -7426,6 +7431,7 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -7448,6 +7454,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -15784,6 +15791,7 @@ msgstr "أُعدّت مع الملاحظات التالية:"
 #: model:ir.model,name:jakh_resources.model_jakh_payroll_settings
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
 #: code:addons/jakh_resources/models/payroll.py:0
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__settings_id
 msgid "Payroll settings"
 msgstr "إعدادات الرواتب"
 
@@ -15818,8 +15826,7 @@ msgid "Payroll settings are retained for audit."
 msgstr "تُحفظ إعدادات الرواتب لأغراض التدقيق."
 
 #. module: jakh_resources
-#. odoo-python
-#: code:addons/jakh_resources/models/payroll_settings.py:0
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_company_unique
 msgid "Choose one payroll settings record per company."
 msgstr "اختر سجل إعدادات رواتب واحدًا لكل شركة."
 
@@ -16426,20 +16433,17 @@ msgstr ""
 "تحذيرًا. يؤكد ذلك محامي الشركة."
 
 #. module: jakh_resources
-#. odoo-python
-#: code:addons/jakh_resources/models/payroll_settings.py:0
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_wage_due_day_range
 msgid "Choose a due day from 1 to 28."
 msgstr "اختر يوم استحقاق من 1 إلى 28."
 
 #. module: jakh_resources
-#. odoo-python
-#: code:addons/jakh_resources/models/payroll_settings.py:0
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_wage_days_positive
 msgid "The cut-off and warning days cannot be negative."
 msgstr "لا يمكن أن تكون أيام الموعد النهائي والتنبيه سالبة."
 
 #. module: jakh_resources
-#. odoo-python
-#: code:addons/jakh_resources/models/payroll_settings.py:0
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_minimum_paid_range
 msgid "Choose a share above 0 and at most 100%."
 msgstr "اختر نسبة أكبر من 0 ولا تتجاوز 100%."
 
@@ -16656,4 +16660,319 @@ msgstr ""
 " أو المُنزَّل ليس دفعًا. للعامل الذي لم يُدفع له بالكامل عبر النظام، اختر ما"
 " حدث واذكر السبب."
 
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_ramadan
+msgid "Ramadan dates for overtime"
+msgstr "تواريخ رمضان للعمل الإضافي"
 
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__date_from
+msgid "First day"
+msgstr "اليوم الأول"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__date_to
+msgid "Last day"
+msgstr "اليوم الأخير"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "Ramadan runs from its first day to its last, 29 or 30 days."
+msgstr "يمتد رمضان من يومه الأول إلى يومه الأخير، 29 أو 30 يومًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_shift_worker
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_shift_worker
+msgid "Shift worker"
+msgstr "عامل بنظام المناوبات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_shift_worker
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_shift_worker
+msgid ""
+"The UAE rule on overtime does not apply to shift workers. Until a lawyer "
+"says which premium that removes, shift workers are paid overtime at the same"
+" rates as everyone else; the flag is kept on each payslip."
+msgstr ""
+"لا تسري قاعدة العمل الإضافي في الإمارات على العاملين بنظام المناوبات. وإلى "
+"أن يحدد المحامي أي علاوة يلغيها ذلك، يُدفع لهم العمل الإضافي بالمعدلات نفسها"
+" المطبقة على الجميع، ويُحفظ هذا المؤشر في كل قسيمة راتب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_attendance__jakh_rest_day_choice
+msgid "Rest day or holiday work"
+msgstr "العمل في يوم الراحة أو العطلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_attendance__jakh_rest_day_choice
+msgid ""
+"For overtime on a rest day or a public holiday: paid at the rest-day rate, "
+"or a substitute day off that HR grants as time off. A substitute day is not "
+"also paid."
+msgstr ""
+"للعمل الإضافي في يوم الراحة أو العطلة الرسمية: يُدفع بمعدل يوم الراحة، أو "
+"يُمنح يوم راحة بديل تمنحه الموارد البشرية إجازةً. ولا يُدفع يوم الراحة "
+"البديل أيضًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_attendance__jakh_rest_day_choice__pay
+msgid "Pay at the rest-day rate"
+msgstr "الدفع بمعدل يوم الراحة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_attendance__jakh_rest_day_choice__substitute
+msgid "A substitute day off"
+msgstr "يوم راحة بديل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_time_rule__jakh_overtime_use
+msgid "Excess hours are"
+msgstr "الساعات الزائدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_time_rule__jakh_overtime_use
+msgid ""
+"JAKH payroll pays the excess hours of a rule unless the rule credits them as"
+" time off: never both."
+msgstr ""
+"تدفع رواتب JAKH الساعات الزائدة للقاعدة ما لم تحتسبها القاعدة إجازةً، ولا "
+"تجمع بين الاثنين أبدًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_time_rule__jakh_overtime_use__pay
+msgid "Paid in payroll"
+msgstr "تُدفع في الرواتب"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_time_rule__jakh_overtime_use__time_off
+msgid "Time off, not paid"
+msgstr "إجازة، دون دفع"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_time_rule__jakh_overtime_use__none
+msgid "Not overtime"
+msgstr "ليست عملًا إضافيًا"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__overtime
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_settings_form
+msgid "Overtime"
+msgstr "العمل الإضافي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__overtime_snapshot
+msgid "Overtime details"
+msgstr "تفاصيل العمل الإضافي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_days_per_month
+msgid "Hourly basis: days a month"
+msgstr "أساس الساعة: أيام الشهر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_days_per_month
+msgid ""
+"The hourly wage for overtime is the basic wage divided by these days and by "
+"the hours a day. To be confirmed by the company's lawyer."
+msgstr ""
+"أجر الساعة للعمل الإضافي هو الأجر الأساسي مقسومًا على هذه الأيام وعلى ساعات "
+"اليوم. يؤكد ذلك محامي الشركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_hours_per_day
+msgid "Hourly basis: hours a day"
+msgstr "أساس الساعة: ساعات اليوم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_hours_per_day
+msgid ""
+"The normal working day: 8 hours in UAE law. In Ramadan the normal day is "
+"shorter by the Ramadan reduction."
+msgstr ""
+"يوم العمل العادي: 8 ساعات في قانون الإمارات. وفي رمضان يقصر اليوم العادي "
+"بمقدار تخفيض رمضان."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_normal_rate
+msgid "Overtime rate"
+msgstr "معدل العمل الإضافي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_normal_rate
+msgid ""
+"Times the hourly wage on basic: 1.25 is the normal hourly wage plus 25%."
+msgstr ""
+"مضاعف أجر الساعة على الأساسي: 1.25 هو أجر الساعة العادي مضافًا إليه 25%."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_night_rate
+msgid "Night overtime rate"
+msgstr "معدل العمل الإضافي الليلي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_night_rate
+msgid ""
+"Times the hourly wage on basic for overtime in the night window: plus 50%."
+msgstr ""
+"مضاعف أجر الساعة على الأساسي للعمل الإضافي في الفترة الليلية: مضافًا إليه "
+"50%."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__night_start
+msgid "Night from"
+msgstr "الليل من"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__night_end
+msgid "Night until"
+msgstr "الليل حتى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_rest_day_rate
+msgid "Rest day rate"
+msgstr "معدل يوم الراحة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_rest_day_rate
+msgid ""
+"Times the hourly wage on basic for work on a rest day, unless HR gives a "
+"substitute day instead."
+msgstr ""
+"مضاعف أجر الساعة على الأساسي للعمل في يوم الراحة، ما لم تمنح الموارد البشرية"
+" يوم راحة بديلًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_public_holiday_rate
+msgid "Public holiday rate"
+msgstr "معدل العطلة الرسمية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_public_holiday_rate
+msgid ""
+"Treated like a rest day until the company's lawyer confirms the pay for "
+"public holiday work. Public holidays are the ones HR enters each year in the"
+" working schedules."
+msgstr ""
+"يُعامل معاملة يوم الراحة إلى أن يؤكد محامي الشركة أجر العمل في العطلات "
+"الرسمية. والعطلات الرسمية هي التي تدخلها الموارد البشرية كل عام في جداول "
+"العمل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_daily_limit
+msgid "Overtime hours a day before a warning"
+msgstr "ساعات العمل الإضافي اليومية قبل التنبيه"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_daily_limit
+msgid ""
+"UAE law allows at most 2 hours of overtime a day. More is paid as recorded "
+"and noted on the payroll."
+msgstr ""
+"يسمح قانون الإمارات بساعتين على الأكثر من العمل الإضافي يوميًا. وما زاد "
+"يُدفع كما سُجّل ويُنبَّه إليه في الرواتب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__ramadan_reduction_hours
+msgid "Ramadan: hours shorter each day"
+msgstr "رمضان: ساعات التخفيض اليومية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__ramadan_reduction_hours
+msgid ""
+"Hours worked past the shortened day are overtime, even when the schedule was"
+" not changed for Ramadan."
+msgstr ""
+"الساعات المعمولة بعد اليوم المخفَّض عمل إضافي، حتى إن لم يُغيَّر الجدول في "
+"رمضان."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__ramadan_ids
+msgid "Ramadan dates"
+msgstr "تواريخ رمضان"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__ramadan_ids
+msgid "The first and last day of Ramadan each year, entered by HR."
+msgstr "اليوم الأول والأخير من رمضان كل عام، تدخلهما الموارد البشرية."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_overtime_positive
+msgid ""
+"Overtime is paid at least at the hourly wage, on a positive hourly basis."
+msgstr "يُدفع العمل الإضافي بأجر الساعة على الأقل، وعلى أساس ساعة موجب."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_night_hours
+msgid "The night window starts and ends at an hour of the day."
+msgstr "تبدأ الفترة الليلية وتنتهي في ساعة من اليوم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "The attendance of %(name)s on %(date)s is waiting for approval."
+msgstr "حضور %(name)s في %(date)s بانتظار الاعتماد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid ""
+"Approve or refuse it in Attendances, so that its overtime is paid or not."
+msgstr "اعتمده أو ارفضه في الحضور، ليُدفع عمله الإضافي أو لا يُدفع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "The overtime of %(name)s on %(date)s no longer matches its attendance."
+msgstr "لم يعد العمل الإضافي لـ %(name)s في %(date)s مطابقًا لحضوره."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "Review the attendance and mark the overtime reviewed, or correct it."
+msgstr "راجع الحضور وعلّم العمل الإضافي بأنه رُوجع، أو صحّحه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid ""
+"%(name)s worked %(hours)s hours of overtime on %(date)s, more than the daily"
+" limit."
+msgstr "عمل %(name)s %(hours)s ساعات إضافية في %(date)s، أكثر من الحد اليومي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "Check the hours with the site; they are paid as recorded."
+msgstr "تحقق من الساعات مع الموقع؛ فهي تُدفع كما سُجّلت."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid ""
+"%(hours)s hours of overtime of %(name)s were credited as time off, so they "
+"are not paid."
+msgstr ""
+"احتُسبت %(hours)s ساعات من العمل الإضافي لـ %(name)s إجازةً، لذلك لا تُدفع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "A time rule credits either time off or pay, never both."
+msgstr "تحتسب قاعدة الوقت إما إجازة أو أجرًا، ولا تجمع بينهما أبدًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid ""
+"Overtime of %(name)s from %(dates)s was approved after its month's payroll; "
+"it is paid this month."
+msgstr ""
+"اعتُمد العمل الإضافي لـ %(name)s في %(dates)s بعد إعداد رواتب شهره؛ ويُدفع "
+"هذا الشهر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "Nothing to do: it is paid once, with this month."
+msgstr "لا إجراء مطلوب: يُدفع مرة واحدة مع هذا الشهر."

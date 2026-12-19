@@ -1,0 +1,46 @@
+<odoo>
+  <!-- HR-03: overtime into pay (payroll_overtime.py): the shift worker flag, the rest day choice on attendance and
+       what a time rule's excess hours are. -->
+  <record id="hr_contract_form_jakh_shift_worker" model="ir.ui.view">
+    <field name="name">hr.version.contract.form.jakh.shift.worker</field>
+    <field name="model">hr.version</field>
+    <field name="inherit_id" ref="hr_contract_form_jakh_registered_wage"/>
+    <field name="arch" type="xml">
+      <field name="jakh_mohre_registered_wage" position="after">
+        <field name="jakh_shift_worker"/>
+      </field>
+    </field>
+  </record>
+  <record id="view_employee_form_jakh_shift_worker" model="ir.ui.view">
+    <field name="name">hr.employee.form.jakh.shift.worker</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="view_employee_form_jakh_registered_wage"/>
+    <field name="arch" type="xml">
+      <field name="jakh_mohre_registered_wage" position="after">
+        <field name="jakh_shift_worker"/>
+      </field>
+    </field>
+  </record>
+  <record id="hr_attendance_view_form_jakh_rest_day" model="ir.ui.view">
+    <field name="name">hr.attendance.form.jakh.rest.day</field>
+    <field name="model">hr.attendance</field>
+    <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+    <field name="arch" type="xml">
+      <field name="time_rule_id" position="after">
+        <group invisible="not time_rule_id" groups="hr_attendance.group_hr_attendance_officer,hr.group_hr_manager">
+          <field name="jakh_rest_day_choice"/>
+        </group>
+      </field>
+    </field>
+  </record>
+  <record id="hr_time_rule_view_form_jakh_use" model="ir.ui.view">
+    <field name="name">hr.time.rule.form.jakh.use</field>
+    <field name="model">hr.time.rule</field>
+    <field name="inherit_id" ref="hr_work_entry.hr_time_rule_view_form"/>
+    <field name="arch" type="xml">
+      <field name="work_entry_type_id" position="after">
+        <field name="jakh_overtime_use"/>
+      </field>
+    </field>
+  </record>
+</odoo>

@@ -18,6 +18,7 @@ from odoo.tools.translate import LazyTranslate
 
 from .fleet_history import TOLLS
 from .payroll_calculation import ContractPay, Deduction, monthly_pay
+from .payroll_overtime import overtime_review
 
 _lt = LazyTranslate('jakh_resources')
 HALF = Decimal('0.5')
@@ -40,6 +41,7 @@ class EmployeePay:
     end: object
     pay: object
     paid_fractions: dict
+    overtime: object = None
 
 
 @dataclass
@@ -374,7 +376,7 @@ def _contract_problem(env, employee, error):
             env._(_lt('Check the contract dates and the reduced-pay time off of the month.')))
 
 
-def payroll_review(env, company_id, start, end, *, include_leave=True, include_recharges=True):
+def payroll_review(env, company_id, start, end, *, include_leave=True, include_recharges=True, include_overtime=True):
     """Everything a month's payroll would pay, and every record that stops or concerns it."""
     company = env['res.company'].browse(company_id)
     settings = env['jakh.payroll.settings']._for_company(company)
@@ -397,6 +399,13 @@ def payroll_review(env, company_id, start, end, *, include_leave=True, include_r
     if include_recharges:
         deductions, recharge_issues = recharge_deductions(env, company_id, versions.employee_id, end, settings)
         issues += recharge_issues
+    overtime = {}
+    if include_overtime:
+        # HR-03: the month's approved overtime by band, paid as variable pay (payroll_overtime).
+        overtime, overtime_issues = overtime_review(
+            env, versions.employee_id, start, end, settings,
+            lambda employee, record, problem, fix, stop: PayrollIssue(employee, record, problem, fix, stop=stop))
+        issues += overtime_issues
     stopped = {issue.employee.id for issue in issues if issue.stop and issue.employee}
     pays = []
     for employee, contracts in grouped.items():
@@ -414,7 +423,9 @@ def payroll_review(env, company_id, start, end, *, include_leave=True, include_r
         days = {day: paid for day, paid in fractions.get(employee.id, {}).items()
                 if employed_from <= day <= employed_through}
         try:
+            extra = overtime.get(employee.id)
             pay = monthly_pay(start, employed_from, employed_through, segments, paid_fractions=days,
+                              variable=extra.total if extra else Decimal(0),
                               deductions=deductions.get(employee.id, ()))
         except ValueError as error:
             issues.append(PayrollIssue(employee, employee, *_contract_problem(env, employee, error)))
@@ -425,7 +436,8 @@ def payroll_review(env, company_id, start, end, *, include_leave=True, include_r
                 env._(_lt('Check the contract and the deductions of the month.'))))
             continue
         if employee.id not in stopped:
-            pays.append(EmployeePay(employee, max(start, employed_from), min(end, employed_through), pay, days))
+            pays.append(EmployeePay(employee, max(start, employed_from), min(end, employed_through), pay, days,
+                                    overtime.get(employee.id)))
     return PayrollReview(issues, pays)
 
 
@@ -436,7 +448,7 @@ def fixed_pay_rehearsal(env, company_id, start, end, *, include_approved_leave=F
     if company.country_id.code != 'AE' or company.currency_id.name != 'AED':
         raise ValueError('Select a UAE company using AED for this rehearsal')
     review = payroll_review(env, company_id, start, end, include_leave=include_approved_leave,
-                            include_recharges=include_approved_recharges)
+                            include_recharges=include_approved_recharges, include_overtime=False)
     stopped = {issue.employee.id for issue in review.stops if issue.employee}
     leave_stops = {issue.employee.id for issue in review.stops
                    if issue.employee and issue.record._name == 'hr.leave'}

@@ -11,7 +11,7 @@ from odoo.tools.translate import LazyTranslate
 _lt = LazyTranslate('jakh_resources')
 
 # The records a check line may open.
-OPENABLE = ('hr.employee', 'hr.leave', 'jakh.employee.recharge', 'res.company')
+OPENABLE = ('hr.employee', 'hr.leave', 'hr.attendance', 'jakh.employee.recharge', 'res.company')
 
 
 class PayrollCheck(models.TransientModel):

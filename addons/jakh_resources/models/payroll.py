@@ -145,6 +145,10 @@ class Payroll(models.Model):
             super(Payslip,self.env['jakh.payroll.slip']).create({'payroll_id':self.id,'employee_id':employee.id,
                 'employee_name':employee.name,'basic':float(pay.basic),'allowances':float(pay.allowances),
                 'gross':float(pay.gross),'deductions':float(pay.deducted),'net':float(pay.net),
+                # HR-03: overtime is the variable pay; its bands and attendance records are frozen with the slip.
+                'overtime':float(pay.variable),
+                'overtime_snapshot':json.dumps(dict(line.overtime.snapshot(),
+                    shift_worker=bool(employee.sudo().version_id.jakh_shift_worker))) if line.overtime else False,
                 # 'unpaid' counts whole unpaid days; 'half_pay' marks any day paid in part (half pay, half days),
                 # which the current WPS profile refuses until a provider accepts a mapping for it.
                 'wps_snapshot':json.dumps({'schema':1,'person':employee.jakh_wps_person_id or '',

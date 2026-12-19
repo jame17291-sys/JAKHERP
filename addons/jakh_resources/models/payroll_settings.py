@@ -51,7 +51,47 @@ class PayrollSettings(models.Model):
         help='The UAE Government portal: at least 85% of total wages due is transferred where lawful deductions '
              'apply. Below it, the approving HR manager records a reason; payroll is never blocked. Workers below it '
              'are listed as a warning. To be confirmed by the company\'s lawyer.')
+    # HR-03: overtime. The rates and the night window are the UAE Government portal's (working hours, updated
+    # 12 August 2026); the hourly basis and public holiday work are for the company's lawyer to confirm.
+    overtime_days_per_month = fields.Float(
+        string='Hourly basis: days a month', required=True, default=30.0, tracking=True,
+        help='The hourly wage for overtime is the basic wage divided by these days and by the hours a day. To be '
+             'confirmed by the company\'s lawyer.')
+    overtime_hours_per_day = fields.Float(
+        string='Hourly basis: hours a day', required=True, default=8.0, tracking=True,
+        help='The normal working day: 8 hours in UAE law. In Ramadan the normal day is shorter by the Ramadan '
+             'reduction.')
+    overtime_normal_rate = fields.Float(
+        string='Overtime rate', required=True, default=1.25, digits=(4, 2), tracking=True,
+        help='Times the hourly wage on basic: 1.25 is the normal hourly wage plus 25%.')
+    overtime_night_rate = fields.Float(
+        string='Night overtime rate', required=True, default=1.5, digits=(4, 2), tracking=True,
+        help='Times the hourly wage on basic for overtime in the night window: plus 50%.')
+    night_start = fields.Float(string='Night from', required=True, default=22.0, tracking=True)
+    night_end = fields.Float(string='Night until', required=True, default=4.0, tracking=True)
+    overtime_rest_day_rate = fields.Float(
+        string='Rest day rate', required=True, default=1.5, digits=(4, 2), tracking=True,
+        help='Times the hourly wage on basic for work on a rest day, unless HR gives a substitute day instead.')
+    overtime_public_holiday_rate = fields.Float(
+        string='Public holiday rate', required=True, default=1.5, digits=(4, 2), tracking=True,
+        help='Treated like a rest day until the company\'s lawyer confirms the pay for public holiday work. Public '
+             'holidays are the ones HR enters each year in the working schedules.')
+    overtime_daily_limit = fields.Float(
+        string='Overtime hours a day before a warning', required=True, default=2.0, tracking=True,
+        help='UAE law allows at most 2 hours of overtime a day. More is paid as recorded and noted on the payroll.')
+    ramadan_reduction_hours = fields.Float(
+        string='Ramadan: hours shorter each day', required=True, default=2.0, tracking=True,
+        help='Hours worked past the shortened day are overtime, even when the schedule was not changed for Ramadan.')
+    ramadan_ids = fields.One2many('jakh.payroll.ramadan', 'settings_id', string='Ramadan dates',
+                                  help='The first and last day of Ramadan each year, entered by HR.')
     _company_unique = models.Constraint('UNIQUE(company_id)', 'Choose one payroll settings record per company.')
+    _overtime_positive = models.Constraint(
+        'CHECK(overtime_days_per_month > 0 AND overtime_hours_per_day > 0 AND overtime_normal_rate >= 1 AND '
+        'overtime_night_rate >= 1 AND overtime_rest_day_rate >= 1 AND overtime_public_holiday_rate >= 1 AND '
+        'overtime_daily_limit >= 0 AND ramadan_reduction_hours >= 0)',
+        'Overtime is paid at least at the hourly wage, on a positive hourly basis.')
+    _night_hours = models.Constraint('CHECK(night_start >= 0 AND night_start < 24 AND night_end >= 0 AND night_end < 24)',
+                                     'The night window starts and ends at an hour of the day.')
     _wage_due_day_range = models.Constraint('CHECK(wage_due_day BETWEEN 1 AND 28)',
                                             'Choose a due day from 1 to 28.')
     _wage_days_positive = models.Constraint('CHECK(agent_cutoff_days >= 0 AND warning_days >= 0)',
@@ -60,7 +100,16 @@ class PayrollSettings(models.Model):
                                             'Choose a share above 0 and at most 100%.')
 
     _editable = {'rest_days_in_leave', 'deduct_road_tolls', 'wage_due_day', 'agent_cutoff_days', 'warning_days',
-                 'minimum_paid_percent'}
+                 'minimum_paid_percent', 'overtime_days_per_month', 'overtime_hours_per_day', 'overtime_normal_rate',
+                 'overtime_night_rate', 'night_start', 'night_end', 'overtime_rest_day_rate',
+                 'overtime_public_holiday_rate', 'overtime_daily_limit', 'ramadan_reduction_hours', 'ramadan_ids'}
+
+    @staticmethod
+    def _audit_value(record, name):
+        value = record[name]
+        if isinstance(value, models.BaseModel):
+            return [[str(line.date_from), str(line.date_to)] for line in value] if name == 'ramadan_ids' else value.ids
+        return value
 
     def action_late_steps(self):
         self._require_hr()
@@ -85,7 +134,8 @@ class PayrollSettings(models.Model):
         records = super().create(vals_list)
         for record in records:
             self.env['jakh.audit.event']._append(record.company_id, 'payroll.settings_changed', record,
-                                                 {field: record[field] for field in sorted(self._editable)})
+                                                 {field: self._audit_value(record, field)
+                                                  for field in sorted(self._editable)})
         return records
 
     def write(self, vals):
@@ -95,7 +145,8 @@ class PayrollSettings(models.Model):
         result = super().write(vals)
         for record in self:
             self.env['jakh.audit.event']._append(record.company_id, 'payroll.settings_changed', record,
-                                                 {field: record[field] for field in sorted(set(vals))})
+                                                 {field: self._audit_value(record, field)
+                                                  for field in sorted(set(vals))})
         return result
 
     def unlink(self):
