@@ -82,7 +82,9 @@ class TestGateway(AssistantCase):
         self.assertIn('turned off', self.text_of(result))
 
     def test_unimplemented_and_wrong_surface_tools_are_refused(self):
-        self.assertIn('draft_record', self.gateway(self.manager)._disabled_tools())
+        disabled = self.gateway(self.manager)._disabled_tools()
+        self.assertIn('post_brief_item', disabled)          # phase 3
+        self.assertNotIn('draft_record', disabled)          # phase 2
         result = self.call(self.manager, 'report_step', {'text': 'x', 'records': []})
         self.assertTrue(result.get('is_error'))
 

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_assistant.Jobs">
+    <div class="o_action jakh-jobs jakh-scroll-root container-fluid py-3" t-att-dir="this.dir">
+      <div t-if="this.state.error" class="alert alert-warning" role="alert" t-out="this.state.error"/>
+
+      <t t-if="this.state.mode === 'list'">
+        <div class="d-flex align-items-center gap-2 mb-3">
+          <h2 class="mb-0">Jobs</h2>
+          <button type="button" class="btn btn-primary ms-auto" t-on-click="() => this.newJob()">New job</button>
+        </div>
+        <p t-if="!this.state.jobs.length" class="text-muted">No jobs yet. A job is a whole piece of work the assistant
+          prepares for you, such as this month's payment application, as drafts you review and send.</p>
+        <table t-else="" class="table table-hover">
+          <thead><tr><th>Job</th><th>Owner</th><th>Status</th><th>Cost</th><th>Latest step</th></tr></thead>
+          <tbody>
+            <tr t-foreach="this.state.jobs" t-as="job" t-key="job.id" class="cursor-pointer" t-on-click="() => this.openJob(job.id)">
+              <td><bdi t-out="job.name"/></td>
+              <td><bdi t-out="job.owner_id and job.owner_id[1]"/></td>
+              <td t-out="this.statusLabel(job)"/>
+              <td><t t-out="this.money(job.cost_usd)"/> / <t t-out="this.money(job.budget_usd)"/></td>
+              <td class="text-muted"><span dir="auto" t-out="job.latest_step"/></td>
+            </tr>
+          </tbody>
+        </table>
+      </t>
+
+      <t t-if="this.state.mode === 'new'">
+        <button type="button" class="btn btn-link px-0 mb-2" t-on-click="() => this.backToList()">Back to jobs</button>
+        <h2>New job</h2>
+        <div class="row g-3" style="max-width: 40rem">
+          <label class="col-12">Job
+            <select class="form-select" t-model.proxy="this.state.form.type">
+              <option t-foreach="this.state.types" t-as="type" t-key="type.type" t-att-value="type.type" t-out="type.label"/>
+            </select>
+          </label>
+          <label class="col-12">Project
+            <select class="form-select" t-model.proxy="this.state.form.project_id" t-on-change="() => this.onProject()">
+              <option value="">Choose a project</option>
+              <option t-foreach="this.state.projects" t-as="project" t-key="project.id" t-att-value="project.id" t-out="project.display_name"/>
+            </select>
+          </label>
+          <t t-if="this.state.form.type === 'payment_application'">
+            <label class="col-12">Contract (optional when the project has one active contract)
+              <select class="form-select" t-model.proxy="this.state.form.contract_id">
+                <option value="">The project's active contract</option>
+                <option t-foreach="this.state.contracts" t-as="contract" t-key="contract.id" t-att-value="contract.id" t-out="contract.display_name"/>
+              </select>
+            </label>
+            <label class="col-12">Period ends
+              <input type="date" class="form-control" t-model.proxy="this.state.form.period_end"/>
+            </label>
+          </t>
+          <t t-else="">
+            <label class="col-12">Kind
+              <select class="form-select" t-model.proxy="this.state.form.notice_kind">
+                <option value="delay">Delay</option>
+                <option value="claim">Claim</option>
+              </select>
+            </label>
+            <label class="col-12">What happened
+              <textarea class="form-control" rows="3" t-model.proxy="this.state.form.event"/>
+            </label>
+            <label class="col-12">When
+              <input type="date" class="form-control" t-model.proxy="this.state.form.event_date"/>
+            </label>
+          </t>
+          <p class="col-12 text-muted small">The job reads what you can open, drafts with your name on it and asks you
+            when something is missing. It never submits, approves, posts, pays or sends.</p>
+          <div class="col-12"><button type="button" class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.start()">Start the job</button></div>
+        </div>
+      </t>
+
+      <t t-if="this.state.mode === 'job' and this.state.job">
+        <t t-set="job" t-value="this.state.job"/>
+        <button type="button" class="btn btn-link px-0 mb-2" t-on-click="() => this.backToList()">Back to jobs</button>
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <h2 class="mb-0"><bdi t-out="job.name"/></h2>
+          <span class="badge text-bg-secondary" t-out="this.statusLabel(job)"/>
+          <span class="text-muted small">Cost <t t-out="this.money(job.cost_usd)"/> of <t t-out="this.money(job.budget_usd)"/></span>
+          <t t-if="job.is_owner">
+            <button t-if="job.status === 'ready'" type="button" class="btn btn-primary ms-auto" t-on-click="() => this.run('action_accept')">Accept the work</button>
+            <button t-if="!['approved', 'cancelled', 'failed'].includes(job.status)" type="button" class="btn btn-secondary"
+                    t-on-click="() => this.run('action_cancel')">Cancel</button>
+            <button t-if="!['approved', 'cancelled', 'failed'].includes(job.status) and job.drafts.length" type="button" class="btn btn-link"
+                    t-on-click="() => this.run('action_cancel_delete')">Cancel and delete drafts</button>
+          </t>
+        </div>
+
+        <section t-foreach="job.decisions.filter((row) => !row.chosen)" t-as="decision" t-key="decision.id" class="alert alert-info">
+          <p class="mb-2"><strong>Your decision:</strong> <span dir="auto" t-out="decision.question"/></p>
+          <t t-if="job.is_owner">
+            <button t-foreach="decision.options" t-as="option" t-key="option_index" type="button" class="btn btn-sm btn-primary me-2 mb-1"
+                    t-on-click="() => this.decide(decision, option)" t-out="option"/>
+          </t>
+        </section>
+
+        <section t-if="job.summary" class="mb-3">
+          <h3 class="h5">Summary</h3>
+          <p dir="auto" class="mb-0" style="white-space: pre-line" t-out="job.summary"/>
+        </section>
+
+        <section t-if="job.drafts.length" class="mb-3">
+          <h3 class="h5">Drafts</h3>
+          <ul class="list-unstyled">
+            <li t-foreach="job.drafts" t-as="draft" t-key="draft.model + draft.id" class="d-flex align-items-center gap-2 mb-1">
+              <a href="#" t-on-click.prevent="() => this.openDraft(draft)"><bdi t-out="draft.name"/></a>
+              <span class="badge text-bg-light">Drafted by assistant</span>
+              <button t-if="job.is_owner and draft.can_send" type="button" class="btn btn-sm btn-secondary"
+                      t-on-click="() => this.sendDraft(draft)">Send for approval</button>
+            </li>
+          </ul>
+        </section>
+
+        <section t-if="job.check.rounds" class="mb-3">
+          <h3 class="h5">Second check</h3>
+          <p t-if="job.check.passed" class="mb-0">No problems found.</p>
+          <ul t-else="">
+            <li t-foreach="job.check.issues" t-as="issue" t-key="issue_index" dir="auto" t-out="issue"/>
+          </ul>
+        </section>
+
+        <section>
+          <h3 class="h5">What I did</h3>
+          <ol>
+            <li t-foreach="job.steps" t-as="step" t-key="step.seq">
+              <span dir="auto" t-out="step.text"/>
+              <t t-foreach="step.links" t-as="link" t-key="link_index"><t t-if="this.safeUrl(link.url)"> · <a t-att-href="this.safeUrl(link.url)">Open</a></t></t>
+            </li>
+          </ol>
+          <p t-if="['requested', 'working', 'checking'].includes(job.status)" class="text-muted small">Working… this page updates by itself.</p>
+        </section>
+      </t>
+    </div>
+  </t>
+</templates>

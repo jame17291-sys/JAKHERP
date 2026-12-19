@@ -35,8 +35,8 @@ PROPOSAL_DAYS = 14
 UNDO_DAYS = 30
 
 
-def _company(env):
-    return env.company
+def _company(records):
+    return records.env.company
 
 
 class AssistantConversation(models.Model):

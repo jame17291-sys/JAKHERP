@@ -44,6 +44,7 @@ REPORTS = ['budget_vs_actual', 'cost_to_complete', 'boq_progress', 'aged_receiva
            'cash_forecast']
 EVENT_TYPES = ['diary', 'rfi', 'instruction', 'delay', 'email']
 PROPOSAL_KINDS = ['send_outside', 'posting', 'data_change']
+JOB_TYPES = ['payment_application', 'notice_of_claim']
 
 
 def _string(description, enum=None, nullable=False):
@@ -175,6 +176,17 @@ _SPEC = {
          'amount_aed': {'type': ['number', 'null'], 'description': 'Money at stake in AED, from a tool result.'},
          'due_date': _date('The deadline JAKH computed.'),
          'sources': {'type': 'array', 'items': _RECORD_REF, 'description': 'Every record the item rests on.'}}),
+    'offer_job': ('display', {'display'}, ('ask',),
+        'Offer to start a job when the question asks for a whole piece of work, such as "Prepare this month\'s '
+        'payment application" or "Draft a notice of delay". Shows the job and its inputs filled in; nothing starts '
+        'until the person confirms. Use null for inputs that do not apply to the job type.',
+        {'job_type': _string('The job.', enum=JOB_TYPES),
+         'project_id': _int('The project id from a tool result.'),
+         'contract_id': _int('The contract id, or null.', nullable=True),
+         'period_end': _date('Payment application: the last day of the period.'),
+         'event': _string('Notice: what happened, in one or two sentences, or null.', nullable=True),
+         'event_date': _date('Notice: when it happened.'),
+         'notice_kind': _string('Notice: a claim or a delay, or null.', enum=['claim', 'delay'], nullable=True)}),
     'suggest_fact': ('memory', {'fact_suggestion'}, ('ask',),
         'Ask the user whether to remember a company fact, such as "Al Noor certifies on the 25th". Saved only '
         'after their yes.',

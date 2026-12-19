@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- Jobs (JA-38, JA-63, JA-64, JA-65): the Jobs page and the job screen are one client action,
+       static/src/jobs.js, which reads jakh.assistant.job.screen and updates as the job works. -->
+  <record id="action_jobs" model="ir.actions.client">
+    <field name="name">Assistant jobs</field>
+    <field name="tag">jakh_assistant.jobs</field>
+  </record>
+  <menuitem id="menu_assistant_root" name="Assistant" parent="jakh_core.menu_construction" sequence="90"/>
+  <menuitem id="menu_jobs" name="Jobs" parent="menu_assistant_root" action="action_jobs" sequence="1"/>
+
+  <!-- Approvals (JA-33, JA-69, JA-70, JA-34): what the assistant asked a person to approve. -->
+  <record id="view_proposal_list" model="ir.ui.view">
+    <field name="name">jakh.assistant.proposal.list</field>
+    <field name="model">jakh.assistant.proposal</field>
+    <field name="arch" type="xml">
+      <list string="Assistant approvals" create="false" delete="false">
+        <field name="create_date" string="Asked on"/>
+        <field name="kind"/>
+        <field name="record_name"/>
+        <field name="summary"/>
+        <field name="requested_by"/>
+        <field name="approver_id"/>
+        <field name="status" widget="badge" decoration-info="status == 'proposed'" decoration-success="status == 'done'"
+               decoration-muted="status in ('rejected', 'expired', 'undone')"/>
+        <field name="expires_at" optional="hide"/>
+        <field name="undo_until" optional="hide"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="view_proposal_form" model="ir.ui.view">
+    <field name="name">jakh.assistant.proposal.form</field>
+    <field name="model">jakh.assistant.proposal</field>
+    <field name="arch" type="xml">
+      <form string="Assistant approval" create="false" delete="false" edit="false">
+        <header>
+          <field name="can_decide" invisible="1"/>
+          <field name="can_undo" invisible="1"/>
+          <button name="action_review" type="object" string="Review and approve" class="btn-primary" invisible="not can_decide"/>
+          <button name="action_reject" type="object" string="Reject" invisible="not can_decide"/>
+          <button name="action_undo" type="object" string="Undo" invisible="not can_undo"/>
+          <button name="action_undo_anyway" type="object" string="Undo anyway" invisible="not can_undo"
+                  confirm="Put back the value from before the fix, even though the field changed since?"/>
+          <button name="action_open_record" type="object" string="Open the record"/>
+          <field name="status" widget="statusbar" statusbar_visible="proposed,done"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="kind"/>
+              <field name="record_name"/>
+              <field name="requested_by"/>
+              <field name="approver_id"/>
+            </group>
+            <group>
+              <field name="create_date" string="Asked on"/>
+              <field name="expires_at"/>
+              <field name="executed_at"/>
+              <field name="undo_until"/>
+            </group>
+          </group>
+          <group string="What would happen">
+            <field name="summary" nolabel="1" colspan="2"/>
+            <field name="change_text" nolabel="1" colspan="2"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="view_proposal_search" model="ir.ui.view">
+    <field name="name">jakh.assistant.proposal.search</field>
+    <field name="model">jakh.assistant.proposal</field>
+    <field name="arch" type="xml">
+      <search string="Assistant approvals">
+        <filter name="mine" string="Waiting for me" domain="[('approver_id', '=', uid), ('status', '=', 'proposed')]"/>
+        <filter name="asked" string="Asked by me" domain="[('requested_by', '=', uid)]"/>
+        <filter name="undo" string="Can be undone" domain="[('status', '=', 'done'), ('undo_until', '!=', False)]"/>
+        <field name="requested_by"/>
+        <field name="approver_id"/>
+      </search>
+    </field>
+  </record>
+
+  <record id="action_proposals" model="ir.actions.act_window">
+    <field name="name">Assistant approvals</field>
+    <field name="res_model">jakh.assistant.proposal</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="view_proposal_search"/>
+    <field name="context">{'search_default_mine': 1}</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Nothing waiting for your approval</p>
+      <p>When the assistant needs a person's approval, to send something outside the company or change data,
+        it waits here for that person. Nothing happens until they approve it.</p>
+    </field>
+  </record>
+  <menuitem id="menu_proposals" name="Approvals" parent="menu_assistant_root" action="action_proposals" sequence="2"/>
+
+  <record id="view_proposal_review_form" model="ir.ui.view">
+    <field name="name">jakh.assistant.proposal.review.form</field>
+    <field name="model">jakh.assistant.proposal.review</field>
+    <field name="arch" type="xml">
+      <form string="Review the proposal">
+        <group>
+          <field name="kind" readonly="1"/>
+          <field name="record_name" readonly="1"/>
+          <field name="summary" readonly="1"/>
+          <field name="change_text" readonly="1" invisible="kind == 'send_outside'"/>
+        </group>
+        <group string="Going outside the company" invisible="kind != 'send_outside'">
+          <field name="recipient_ids" widget="many2many_tags"/>
+          <field name="body"/>
+          <field name="attachment_text"/>
+          <field name="link_text"/>
+        </group>
+        <p class="text-muted" invisible="kind != 'posting'">
+          The assistant never posts, approves or pays. Approving opens the record, where you do it yourself through
+          JAKH's normal approval flow.
+        </p>
+        <footer>
+          <button name="action_approve" type="object" string="Approve" class="btn-primary"/>
+          <button name="action_reject" type="object" string="Reject"/>
+          <button special="cancel" string="Close"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <!-- Trust settings (JA-43, JA-66, JA-67, JA-68), administrators only. -->
+  <menuitem id="menu_trust" name="Assistant trust settings" parent="jakh_core.menu_administration" sequence="47" groups="base.group_system"/>
+
+  <record id="view_trust_policy_list" model="ir.ui.view">
+    <field name="name">jakh.assistant.policy.trust.list</field>
+    <field name="model">jakh.assistant.policy</field>
+    <field name="arch" type="xml">
+      <list string="What it may do" editable="bottom">
+        <field name="locked" column_invisible="1"/>
+        <field name="role" readonly="locked"/>
+        <field name="action" readonly="locked"/>
+        <field name="setting" readonly="locked"/>
+        <field name="locked" string="Locked" widget="boolean" readonly="1"/>
+      </list>
+    </field>
+  </record>
+  <record id="action_trust_policy" model="ir.actions.act_window">
+    <field name="name">What it may do</field>
+    <field name="res_model">jakh.assistant.policy</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_trust_policy_list"/>
+    <field name="help" type="html">
+      <p>One row per role and action. Sending outside the company is always only after approval, and posting,
+        approving or paying is never done by the assistant: those rows are locked.</p>
+    </field>
+  </record>
+  <record id="server_action_trust_policy" model="ir.actions.server">
+    <field name="name">What it may do</field>
+    <field name="model_id" ref="model_jakh_assistant_policy"/>
+    <field name="state">code</field>
+    <field name="code">action = model.action_open()</field>
+    <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+  </record>
+  <menuitem id="menu_trust_policy" name="What it may do" parent="menu_trust" action="server_action_trust_policy" sequence="1"/>
+
+  <record id="view_trust_sources_list" model="ir.ui.view">
+    <field name="name">jakh.assistant.source.trust.list</field>
+    <field name="model">jakh.assistant.source</field>
+    <field name="arch" type="xml">
+      <list string="What it can read" editable="bottom" create="false" delete="false">
+        <field name="source" readonly="1"/>
+        <field name="enabled" widget="boolean_toggle" readonly="source == 'whatsapp'"/>
+      </list>
+    </field>
+  </record>
+  <record id="action_trust_sources" model="ir.actions.act_window">
+    <field name="name">What it can read</field>
+    <field name="res_model">jakh.assistant.source</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_trust_sources_list"/>
+  </record>
+  <record id="server_action_trust_sources" model="ir.actions.server">
+    <field name="name">What it can read</field>
+    <field name="model_id" ref="model_jakh_assistant_source"/>
+    <field name="state">code</field>
+    <field name="code">action = model.action_open()</field>
+    <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+  </record>
+  <menuitem id="menu_trust_sources" name="What it can read" parent="menu_trust" action="server_action_trust_sources" sequence="2"/>
+
+  <record id="view_trust_facts_list" model="ir.ui.view">
+    <field name="name">jakh.assistant.fact.trust.list</field>
+    <field name="model">jakh.assistant.fact</field>
+    <field name="arch" type="xml">
+      <list string="What it knows" editable="bottom" decoration-muted="status == 'forgotten'">
+        <field name="text"/>
+        <field name="scope"/>
+        <field name="scope_id" optional="hide"/>
+        <field name="scope_name"/>
+        <field name="source" readonly="1"/>
+        <field name="confirmed_by" readonly="1"/>
+        <field name="status" readonly="1"/>
+        <button name="action_forget" type="object" string="Forget" invisible="status == 'forgotten'"/>
+        <button name="action_restore" type="object" string="Use again" invisible="status != 'forgotten'"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_trust_facts_search" model="ir.ui.view">
+    <field name="name">jakh.assistant.fact.trust.search</field>
+    <field name="model">jakh.assistant.fact</field>
+    <field name="arch" type="xml">
+      <search string="What it knows">
+        <field name="text"/>
+        <filter name="in_use" string="In use" domain="[('status', '=', 'active')]"/>
+        <filter name="forgotten" string="Forgotten" domain="[('status', '=', 'forgotten')]"/>
+      </search>
+    </field>
+  </record>
+  <record id="action_trust_facts" model="ir.actions.act_window">
+    <field name="name">What it knows</field>
+    <field name="res_model">jakh.assistant.fact</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_trust_facts_list"/>
+    <field name="search_view_id" ref="view_trust_facts_search"/>
+    <field name="domain">[('status', '!=', 'suggested')]</field>
+    <field name="context">{'search_default_in_use': 1}</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Teach it something</p>
+      <p>Add a company fact, such as "Al Noor certifies on the 25th". Facts here go into every question and job,
+        and a forgotten fact into none.</p>
+    </field>
+  </record>
+  <menuitem id="menu_trust_facts" name="What it knows" parent="menu_trust" action="action_trust_facts" sequence="3"/>
+
+  <record id="view_trust_audit_list" model="ir.ui.view">
+    <field name="name">jakh.assistant.audit.trust.list</field>
+    <field name="model">jakh.assistant.audit</field>
+    <field name="arch" type="xml">
+      <list string="Everything it did" create="false" edit="false" delete="false">
+        <field name="at"/>
+        <field name="user_id" string="Acted for"/>
+        <field name="surface"/>
+        <field name="tool"/>
+        <field name="rows_returned" optional="hide"/>
+        <field name="error" optional="show"/>
+        <field name="proposal_id" optional="show"/>
+        <field name="before_json" optional="hide"/>
+        <field name="after_json" optional="hide"/>
+        <field name="cost_usd" optional="hide"/>
+        <field name="can_undo" column_invisible="1"/>
+        <button name="action_undo" type="object" string="Undo" invisible="not can_undo"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_trust_audit_search" model="ir.ui.view">
+    <field name="name">jakh.assistant.audit.trust.search</field>
+    <field name="model">jakh.assistant.audit</field>
+    <field name="arch" type="xml">
+      <search string="Everything it did">
+        <field name="user_id" string="Acted for"/>
+        <field name="tool"/>
+        <filter name="ask" string="Ask" domain="[('surface', '=', 'ask')]"/>
+        <filter name="job" string="Jobs" domain="[('surface', '=', 'job')]"/>
+        <filter name="watch" string="Watches" domain="[('surface', '=', 'watch')]"/>
+        <filter name="errors" string="Refused or failed" domain="[('error', '!=', False)]"/>
+        <filter name="changes" string="Data fixes" domain="[('before_json', '!=', False)]"/>
+        <filter name="at" string="Date" date="at"/>
+        <group>
+          <filter name="by_user" string="Acted for" context="{'group_by': 'user_id'}"/>
+          <filter name="by_tool" string="Tool" context="{'group_by': 'tool'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_trust_audit" model="ir.actions.act_window">
+    <field name="name">Everything it did</field>
+    <field name="res_model">jakh.assistant.audit</field>
+    <field name="view_mode">list</field>
+    <field name="view_id" ref="view_trust_audit_list"/>
+    <field name="search_view_id" ref="view_trust_audit_search"/>
+  </record>
+  <menuitem id="menu_trust_audit" name="Everything it did" parent="menu_trust" action="action_trust_audit" sequence="4"/>
+</odoo>

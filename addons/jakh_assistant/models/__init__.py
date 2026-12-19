@@ -7,3 +7,7 @@ from . import reports
 from . import ask
 from . import brief
 from . import monitor
+from . import actions
+from . import proposals
+from . import jobs
+from . import memory

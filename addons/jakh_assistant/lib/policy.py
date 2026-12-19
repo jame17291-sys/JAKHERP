@@ -52,6 +52,7 @@ TOOL_RULES = {
     'answer_panel': ('read', ()),
     'post_brief_item': ('read', ('records',)),
     'suggest_fact': ('read', ()),
+    'offer_job': ('read', ('records',)),
 }
 CACHE_SECONDS = 60
 

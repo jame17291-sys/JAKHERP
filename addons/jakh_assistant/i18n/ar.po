@@ -170,6 +170,8 @@ msgid "Answering"
 msgstr "جارٍ الإجابة"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__approved
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_proposal__status__approved
 msgid "Approved"
@@ -191,6 +193,7 @@ msgstr "العربية"
 #: code:addons/jakh_assistant/static/src/ask_panel.js:0
 #: code:addons/jakh_assistant/static/src/ask_panel.xml:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_audit__surface__ask
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
 msgid "Ask"
 msgstr "اسأل"
 
@@ -318,11 +321,14 @@ msgstr "سأل"
 
 #. module: jakh_assistant
 #: model_terms:ir.ui.view,arch_db:jakh_assistant.view_answer_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_form
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_list
 msgid "Asked on"
 msgstr "تاريخ السؤال"
 
 #. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_message__role__assistant
+#: model:ir.ui.menu,name:jakh_assistant.menu_assistant_root
 msgid "Assistant"
 msgstr "المساعد"
 
@@ -498,6 +504,8 @@ msgid "Budget (USD)"
 msgstr "الميزانية (دولار)"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__cancelled
 msgid "Cancelled"
 msgstr "ملغى"
@@ -509,6 +517,8 @@ msgid "Check it with the supplier before paying: %(reasons)s."
 msgstr "راجعها مع المورد قبل الدفع: %(reasons)s."
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__checking
 msgid "Checking"
 msgstr "قيد المراجعة"
@@ -559,10 +569,13 @@ msgstr "البند"
 #. module: jakh_assistant
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/ask_panel.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_review_form
 msgid "Close"
 msgstr "إغلاق"
 
 #. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/memory.py:0
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__company_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_brief_item__company_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_conversation__company_id
@@ -609,6 +622,8 @@ msgid "Content"
 msgstr "المحتوى"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_notice_clause__contract_id
 #: model_terms:ir.ui.view,arch_db:jakh_assistant.view_notice_clause_search
 msgid "Contract"
@@ -634,6 +649,7 @@ msgstr "أمر تغيير إنشائي مضبوط"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__conversation_id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__conversation_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_message__conversation_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__conversation_id
 msgid "Conversation"
@@ -669,6 +685,7 @@ msgstr "تاريخ الإنشاء"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_notice_clause__create_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_policy__create_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__create_uid
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__create_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_source__create_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__create_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__create_uid
@@ -686,6 +703,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_notice_clause__create_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_policy__create_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__create_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__create_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_source__create_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__create_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__create_date
@@ -776,6 +794,7 @@ msgstr "تم التجاهل."
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_notice_clause__display_name
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_policy__display_name
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__display_name
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__display_name
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_reports__display_name
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_settings__display_name
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_source__display_name
@@ -808,6 +827,8 @@ msgid "Draft records"
 msgstr "إعداد مسودات السجلات"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_drafted_mixin__drafted_by_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_payment_certificate__drafted_by_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_project_correspondence__drafted_by_assistant
@@ -860,6 +881,7 @@ msgstr "الإنجليزية"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__error
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__error_code
 msgid "Error"
 msgstr "الخطأ"
 
@@ -894,6 +916,8 @@ msgid "Expires At"
 msgstr "تنتهي في"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__failed
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_message__state__failed
 msgid "Failed"
@@ -926,6 +950,7 @@ msgstr ""
 
 #. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_fact__status__forgotten
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_facts_search
 msgid "Forgotten"
 msgstr "منسي"
 
@@ -976,6 +1001,7 @@ msgstr "فهمت"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_notice_clause__id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_policy__id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_reports__id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_settings__id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_source__id
@@ -1048,8 +1074,11 @@ msgid "JAKH records"
 msgstr "سجلات جاك"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__job_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_decision__job_id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__name
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_step__job_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__job_id
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_audit__surface__job
@@ -1063,12 +1092,17 @@ msgid "Keep the question under %(count)s characters."
 msgstr "اجعل السؤال أقل من %(count)s حرفاً."
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__kind
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__kind
 msgid "Kind"
 msgstr "النوع"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_conversation__language
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__language
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__language
 msgid "Language"
 msgstr "اللغة"
@@ -1085,6 +1119,7 @@ msgstr "اللغة"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_notice_clause__write_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_policy__write_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__write_uid
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__write_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_source__write_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__write_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__write_uid
@@ -1103,6 +1138,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_notice_clause__write_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_policy__write_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__write_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__write_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_source__write_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__write_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__write_date
@@ -1139,6 +1175,7 @@ msgstr "ثقة متوسطة"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_conversation__message_ids
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__body
 msgid "Message"
 msgstr "الرسالة"
 
@@ -1265,6 +1302,7 @@ msgstr "بعد الموافقة فقط"
 #. module: jakh_assistant
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/ask_panel.xml:0
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
 msgid "Open"
 msgstr "فتح"
 
@@ -1309,6 +1347,8 @@ msgid "Options"
 msgstr "الخيارات"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__owner_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__owner_id
 msgid "Owner"
@@ -1346,6 +1386,9 @@ msgid "Posting"
 msgstr "الترحيل"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__project_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__project_id
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_fact__scope__project
 msgid "Project"
@@ -1368,6 +1411,7 @@ msgstr "المشروع أو الجهة"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__proposal_id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__proposal_id
 msgid "Proposal"
 msgstr "المقترح"
 
@@ -1410,6 +1454,8 @@ msgid "Reading site events…"
 msgstr "جارٍ قراءة أحداث الموقع…"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__ready
 msgid "Ready"
 msgstr "جاهز"
@@ -1437,6 +1483,8 @@ msgid "Repeat key"
 msgstr "مفتاح التكرار"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__requested
 msgid "Requested"
 msgstr "مطلوب"
@@ -1540,6 +1588,8 @@ msgid "Source"
 msgstr "المصدر"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_brief_item__status
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_fact__status
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__status
@@ -1612,7 +1662,9 @@ msgstr "لا يحتوي هذا المستند على نص مقروء."
 
 #. module: jakh_assistant
 #. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
 #: code:addons/jakh_assistant/models/handlers.py:0
+#: code:addons/jakh_assistant/models/jobs.py:0
 #: code:addons/jakh_assistant/models/reports.py:0
 msgid "That project does not exist or you can't open it."
 msgstr "هذا المشروع غير موجود أو لا يمكنك فتحه."
@@ -1625,6 +1677,7 @@ msgstr "لا يوجد لهذا المشروع حساب تحليلي للتصفي
 
 #. module: jakh_assistant
 #. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
 #: code:addons/jakh_assistant/models/handlers.py:0
 msgid "That record does not exist or you can't open it."
 msgstr "هذا السجل غير موجود أو لا يمكنك فتحه."
@@ -1775,6 +1828,7 @@ msgstr "مدخلات الأداة غير صالحة: %s"
 
 #. module: jakh_assistant
 #. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
 #: code:addons/jakh_assistant/models/handlers.py:0
 msgid "These records are not available to the assistant."
 msgstr "هذه السجلات غير متاحة للمساعد."
@@ -1853,6 +1907,7 @@ msgstr "الرموز الخارجة"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__tool
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
 msgid "Tool"
 msgstr "الأداة"
 
@@ -1900,6 +1955,8 @@ msgstr "اكتب سؤالاً."
 #. module: jakh_assistant
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/brief.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_form
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_list
 msgid "Undo"
 msgstr "تراجع"
 
@@ -1944,6 +2001,8 @@ msgid "Waiting for confirmation"
 msgstr "بانتظار التأكيد"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__waiting
 msgid "Waiting for decision"
 msgstr "بانتظار القرار"
@@ -2037,6 +2096,8 @@ msgid "Why this?"
 msgstr "لماذا هذا؟"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__working
 msgid "Working"
 msgstr "قيد العمل"
@@ -2141,3 +2202,1197 @@ msgstr "فشلت"
 #: code:addons/jakh_assistant/static/src/brief.xml:0
 msgid "sources in JAKH)"
 msgstr "مصادر في JAKH)"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "\"%(value)s\" is not a valid value for %(label)s."
+msgstr "\"%(value)s\" ليست قيمة صحيحة لحقل %(label)s."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "%(item)s: %(claimed)s is above the %(limit)s measured"
+msgstr "%(item)s: الكمية %(claimed)s أعلى من الكمية المقاسة %(limit)s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "%(item)s: %(claimed)s is below the %(previous)s already certified"
+msgstr "%(item)s: الكمية %(claimed)s أقل من الكمية المعتمدة سابقاً %(previous)s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "%(job)s needs your decision: %(question)s"
+msgstr "تحتاج المهمة %(job)s إلى قرارك: %(question)s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "%(job)s stopped: %(text)s"
+msgstr "توقفت المهمة %(job)s: %(text)s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid ""
+"%(label)s has changed since the fix. Now: %(current)s. Before the fix: "
+"%(before)s. Use \"Undo anyway\" to put back the value from before the fix."
+msgstr "تغيّر حقل %(label)s بعد التصحيح. القيمة الآن: %(current)s. وقبل التصحيح: %(before)s. استخدم \"تراجع على أي حال\" لإعادة القيمة التي كانت قبل التصحيح."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "%(label)s has changed since this was proposed. Nothing was changed."
+msgstr "تغيّر حقل %(label)s منذ اقتراح هذا التعديل. لم يُغيَّر شيء."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid ""
+"%(name)s asked the assistant to change bank or payment details%(where)s. It "
+"did not. Confirm any change by phone with a known contact before anyone "
+"edits them. What was asked: %(text)s"
+msgstr "طلب %(name)s من المساعد تغيير بيانات بنكية أو بيانات دفع%(where)s، ولم يفعل. تأكّد من أي تغيير هاتفياً مع جهة اتصال معروفة قبل أن يعدّلها أحد. ما طُلب: %(text)s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid ""
+"%(name)s asks you to approve: %(summary)s. Open Assistant approvals in JAKH "
+"to approve or reject it."
+msgstr "يطلب منك %(name)s الموافقة على: %(summary)s. افتح موافقات المساعد في JAKH للموافقة أو الرفض."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "%(name)s did not decide within 14 days, so this expired: %(summary)s"
+msgstr "لم يتخذ %(name)s قراراً خلال 14 يوماً، فانتهت صلاحية هذا الطلب: %(summary)s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "%(name)s rejected: %(summary)s"
+msgstr "رفض %(name)s: %(summary)s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "%s already has that value."
+msgstr "حقل %s يحمل هذه القيمة بالفعل."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "%s is ready for you to review."
+msgstr "المهمة %s جاهزة لمراجعتك."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "A decision can only be asked by a running job."
+msgstr "لا تطرح سؤال القرار إلا مهمة قيد التشغيل."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "A job runs only as its owner."
+msgstr "لا تعمل المهمة إلا باسم صاحبها."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "A note from %s, written with the assistant"
+msgstr "ملاحظة من %s، كُتبت بمساعدة المساعد"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "A purchase order draft needs at least one line to buy."
+msgstr "تحتاج مسودة أمر الشراء إلى سطر واحد على الأقل للشراء."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid ""
+"A purchase order draft needs the supplier: give a line whose source is the "
+"supplier."
+msgstr "تحتاج مسودة أمر الشراء إلى المورد: أضف سطراً مصدره المورد."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid ""
+"A variation draft needs a BOQ item or cost line as the source of a line, for"
+" its WBS."
+msgstr "تحتاج مسودة الأمر التغييري إلى بند من جدول الكميات أو سطر تكلفة مصدراً لأحد السطور، لتحديد هيكل تجزئة العمل."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_fact__scope_name
+msgid "About"
+msgstr "يخص"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Accept the work"
+msgstr "اعتماد العمل"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "Accepted by you."
+msgstr "اعتمدته."
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
+msgid "Acted for"
+msgstr "نيابةً عن"
+
+#. module: jakh_assistant
+#: model_terms:ir.actions.act_window,help:jakh_assistant.action_trust_facts
+msgid ""
+"Add a company fact, such as \"Al Noor certifies on the 25th\". Facts here go into every question and job,\n"
+"        and a forgotten fact into none."
+msgstr "أضف معلومة عن الشركة، مثل \"النور تعتمد الدفعات يوم 25\". تدخل المعلومات هنا في كل سؤال ومهمة،\n        ولا تدخل المعلومة المنسية في أي منها."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "Add at least one recipient before approving."
+msgstr "أضف مستلماً واحداً على الأقل قبل الموافقة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "Approval asked by %s"
+msgstr "طلب موافقة من %s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "Approval expired"
+msgstr "انتهت صلاحية طلب الموافقة"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "Approval rejected"
+msgstr "رُفض طلب الموافقة"
+
+#. module: jakh_assistant
+#: model:ir.ui.menu,name:jakh_assistant.menu_proposals
+msgid "Approvals"
+msgstr "الموافقات"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_review_form
+msgid "Approve"
+msgstr "موافقة"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_search
+msgid "Asked by me"
+msgstr "طلبتها أنا"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "Asked you: %s"
+msgstr "سألتك: %s"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+msgid "Asking for approval…"
+msgstr "جارٍ طلب الموافقة…"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_form
+msgid "Assistant approval"
+msgstr "موافقة المساعد"
+
+#. module: jakh_assistant
+#: model:ir.actions.act_window,name:jakh_assistant.action_proposals
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_list
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_search
+msgid "Assistant approvals"
+msgstr "موافقات المساعد"
+
+#. module: jakh_assistant
+#: model:ir.actions.client,name:jakh_assistant.action_jobs
+msgid "Assistant jobs"
+msgstr "مهام المساعد"
+
+#. module: jakh_assistant
+#: model:ir.ui.menu,name:jakh_assistant.menu_trust
+msgid "Assistant trust settings"
+msgstr "إعدادات الثقة للمساعد"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__attachment_text
+msgid "Attachments"
+msgstr "المرفقات"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "Attachments: %s"
+msgstr "المرفقات: %s"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Back to jobs"
+msgstr "العودة إلى المهام"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_search
+msgid "Can be undone"
+msgstr "يمكن التراجع عنها"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__can_decide
+msgid "Can decide"
+msgstr "يمكنني القرار"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__can_undo
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__can_undo
+msgid "Can undo"
+msgstr "يمكن التراجع"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Cancel and delete drafts"
+msgstr "إلغاء وحذف المسودات"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "Cancelled by you."
+msgstr "ألغيتها."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "Cancelled by you; %s drafts deleted."
+msgstr "ألغيتها؛ وحُذفت %s مسودات."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__change_text
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__change_text
+msgid "Change"
+msgstr "التغيير"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid ""
+"Changes to bank or payment details are never made or proposed by the "
+"assistant. Finance has been told, as this may be fraud: confirm by phone "
+"with a known contact."
+msgstr "لا يغيّر المساعد البيانات البنكية أو بيانات الدفع ولا يقترح تغييرها أبداً. أُبلغ قسم المالية لأن هذا قد يكون احتيالاً: تأكّد هاتفياً مع جهة اتصال معروفة."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__resume_with
+msgid "Choice to resume with"
+msgstr "الخيار الذي تستأنف به المهمة"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Choose a project"
+msgstr "اختر مشروعاً"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "Choose one of the options."
+msgstr "اختر أحد الخيارات."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Claim"
+msgstr "مطالبة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__closed_at
+msgid "Closed on"
+msgstr "أُغلقت في"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_fact__confirmed_at
+msgid "Confirmed on"
+msgstr "أُكدت في"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Contract (optional when the project has one active contract)"
+msgstr "العقد (اختياري إذا كان للمشروع عقد نشط واحد)"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
+msgid "Data fixes"
+msgstr "تصحيحات البيانات"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
+msgid "Date"
+msgstr "التاريخ"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Delay"
+msgstr "تأخير"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "Done by you on the record's own screen."
+msgstr "تقوم به أنت من شاشة السجل نفسه."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid ""
+"Draft %(kind)s \"%(name)s\" created and labelled \"Drafted by assistant\". "
+"It is yours to review and submit on its screen: %(link)s"
+msgstr "أُنشئت مسودة %(kind)s \"%(name)s\" ووُسمت \"صاغها المساعد\". راجعها وقدّمها من شاشتها: %(link)s"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+msgid "Drafting…"
+msgstr "جارٍ إعداد المسودة…"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__drafts_json
+msgid "Drafts"
+msgstr "المسودات"
+
+#. module: jakh_assistant
+#: model:ir.actions.act_window,name:jakh_assistant.action_trust_audit
+#: model:ir.ui.menu,name:jakh_assistant.menu_trust_audit
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_list
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
+msgid "Everything it did"
+msgstr "كل ما فعله"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__finished_at
+msgid "Finished on"
+msgstr "انتهت في"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "Fixed %(label)s on %(name)s. It can be undone for 30 days."
+msgstr "صُحّح حقل %(label)s في %(name)s. يمكن التراجع خلال 30 يوماً."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+msgid "Fixing a field…"
+msgstr "جارٍ تصحيح حقل…"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_facts_list
+msgid "Forget"
+msgstr "نسيان"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "Give the project or partner the fact is about."
+msgstr "حدّد المشروع أو الشريك الذي تخصه المعلومة."
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_review_form
+msgid "Going outside the company"
+msgstr "ما سيخرج من الشركة"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "Had it checked a second time. Found: %s"
+msgstr "رُوجع العمل مرة ثانية. وُجد: %s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "Had it checked a second time: no problems found."
+msgstr "رُوجع العمل مرة ثانية: لم توجد مشكلات."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__is_owner
+msgid "I own it"
+msgstr "أنا صاحبها"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_facts_search
+msgid "In use"
+msgstr "مستخدمة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__inputs_json
+msgid "Inputs"
+msgstr "المدخلات"
+
+#. module: jakh_assistant
+#: model:ir.actions.server,name:jakh_assistant.cron_proposal_expiry_ir_actions_server
+msgid "JAKH Assistant: approvals expiry"
+msgstr "مساعد JAKH: انتهاء صلاحية الموافقات"
+
+#. module: jakh_assistant
+#: model:ir.actions.server,name:jakh_assistant.cron_job_clean_up_ir_actions_server
+msgid "JAKH Assistant: job clean-up"
+msgstr "مساعد JAKH: تنظيف المهام"
+
+#. module: jakh_assistant
+#: model:ir.actions.server,name:jakh_assistant.cron_job_runner_ir_actions_server
+msgid "JAKH Assistant: job runner"
+msgstr "مساعد JAKH: تشغيل المهام"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+#: model:ir.ui.menu,name:jakh_assistant.menu_jobs
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
+msgid "Jobs"
+msgstr "المهام"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__latest_step
+msgid "Latest step"
+msgstr "آخر خطوة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__link_text
+msgid "Links"
+msgstr "الروابط"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "Links: %s"
+msgstr "الروابط: %s"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_policy__locked
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_policy_list
+msgid "Locked"
+msgstr "مقفل"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid ""
+"Name the contract: give each line its BOQ item, all from one active "
+"contract."
+msgstr "حدّد العقد: أعطِ كل سطر بنده من جدول الكميات، وكلها من عقد نشط واحد."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "New job"
+msgstr "مهمة جديدة"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+#: code:addons/jakh_assistant/static/src/ask_panel.xml:0
+msgid "No"
+msgstr "لا"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid ""
+"No jobs yet. A job is a whole piece of work the assistant\n"
+"          prepares for you, such as this month's payment application, as drafts you review and send."
+msgstr "لا مهام بعد. المهمة عمل كامل يجهزه لك المساعد،\n          مثل طلب دفع هذا الشهر، في صورة مسودات تراجعها وترسلها."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "No problems found."
+msgstr "لم توجد مشكلات."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+msgid "Not saved."
+msgstr "لم تُحفظ."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "Note sent to %s in JAKH."
+msgstr "أُرسلت الملاحظة إلى %s داخل JAKH."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.xml:0
+msgid "Nothing starts until you confirm. The job drafts; you review and send."
+msgstr "لا يبدأ شيء حتى تؤكد. المهمة تعدّ المسودات، وأنت تراجع وترسل."
+
+#. module: jakh_assistant
+#: model_terms:ir.actions.act_window,help:jakh_assistant.action_proposals
+msgid "Nothing waiting for your approval"
+msgstr "لا شيء ينتظر موافقتك"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__type__notice_of_claim
+msgid "Notice of claim or delay"
+msgstr "إشعار مطالبة أو تأخير"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "Notice: %s"
+msgstr "إشعار: %s"
+
+#. module: jakh_assistant
+#: model_terms:ir.actions.act_window,help:jakh_assistant.action_trust_policy
+msgid ""
+"One row per role and action. Sending outside the company is always only after approval, and posting,\n"
+"        approving or paying is never done by the assistant: those rows are locked."
+msgstr "صف لكل دور وإجراء. الإرسال خارج الشركة لا يكون إلا بعد موافقة، والترحيل\n        والاعتماد والدفع لا يقوم بها المساعد أبداً: هذه الصفوف مقفلة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "Only %s can decide this proposal."
+msgstr "لا يقرر في هذا الاقتراح إلا %s."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "Only a ready job can be accepted."
+msgstr "لا تُعتمد إلا المهمة الجاهزة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/memory.py:0
+msgid "Only administrators open Trust settings."
+msgstr "لا يفتح إعدادات الثقة إلا المسؤولون."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "Only the job's owner can do this."
+msgstr "لا يقوم بهذا إلا صاحب المهمة."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__open_decision_id
+msgid "Open decision"
+msgstr "قرار مفتوح"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "Open the draft to register or send it from its own screen."
+msgstr "افتح المسودة لتسجيلها أو إرسالها من شاشتها."
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_form
+msgid "Open the record"
+msgstr "فتح السجل"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__type__payment_application
+msgid "Payment application"
+msgstr "طلب دفع"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Period ends"
+msgstr "نهاية الفترة"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "Possible payment fraud: a request to change bank details"
+msgstr "احتمال احتيال في الدفع: طلب لتغيير بيانات بنكية"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+msgid "Preparing a job…"
+msgstr "جارٍ تجهيز مهمة…"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid ""
+"Proposal %(id)s sent to %(name)s for approval. Nothing happens until they "
+"approve it in JAKH."
+msgstr "أُرسل الاقتراح %(id)s إلى %(name)s للموافقة. لا يحدث شيء حتى يوافق عليه في JAKH."
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_form
+msgid ""
+"Put back the value from before the fix, even though the field changed since?"
+msgstr "هل تعيد القيمة التي كانت قبل التصحيح رغم أن الحقل تغيّر بعده؟"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__recipient_ids
+msgid "Recipients"
+msgstr "المستلمون"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__record_name
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__record_name
+msgid "Record"
+msgstr "السجل"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
+msgid "Refused or failed"
+msgstr "مرفوضة أو فاشلة"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_form
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_review_form
+msgid "Reject"
+msgstr "رفض"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.xml:0
+msgid "Remember this?"
+msgstr "هل أتذكر هذا؟"
+
+#. module: jakh_assistant
+#: model:ir.model,name:jakh_assistant.model_jakh_assistant_proposal_review
+msgid "Review an assistant proposal"
+msgstr "مراجعة اقتراح من المساعد"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_form
+msgid "Review and approve"
+msgstr "مراجعة وموافقة"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_review_form
+msgid "Review the proposal"
+msgstr "مراجعة الاقتراح"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__messages_json
+msgid "Saved conversation"
+msgstr "المحادثة المحفوظة"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+msgid "Saved. Administrators see it in Trust settings."
+msgstr "حُفظت. يراها المسؤولون في إعدادات الثقة."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Second check"
+msgstr "المراجعة الثانية"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__check_issues_json
+msgid "Second check findings"
+msgstr "ملاحظات المراجعة الثانية"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__check_passed
+msgid "Second check passed"
+msgstr "نجحت المراجعة الثانية"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__check_rounds
+msgid "Second check rounds"
+msgstr "جولات المراجعة الثانية"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Send for approval"
+msgstr "إرسال للموافقة"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+msgid "Sending a note…"
+msgstr "جارٍ إرسال ملاحظة…"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid ""
+"Shown to the person with its inputs. Nothing starts until they confirm."
+msgstr "عُرضت على الشخص مع مدخلاتها. لا يبدأ شيء حتى يؤكد."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.xml:0
+msgid "Start a job:"
+msgstr "بدء مهمة:"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Start the job"
+msgstr "بدء المهمة"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.xml:0
+msgid "Start this job"
+msgstr "بدء هذه المهمة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__started_at
+msgid "Started on"
+msgstr "بدأت في"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "Suggested in Ask by %s"
+msgstr "اقترحها %s في اسأل"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_fact__suggested_by
+msgid "Suggested to"
+msgstr "اقتُرحت على"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid ""
+"Suggested, not saved: the person sees \"Remember this?\" with Yes and No. It"
+" is used only after their yes."
+msgstr "اقتُرحت ولم تُحفظ: يرى الشخص \"هل أتذكر هذا؟\" مع نعم ولا. ولا تُستخدم إلا بعد موافقته."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__summary
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__summary
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__summary
+msgid "Summary"
+msgstr "الملخص"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/memory.py:0
+msgid "Taught in Trust settings by %s"
+msgstr "علّمها %s في إعدادات الثقة"
+
+#. module: jakh_assistant
+#: model_terms:ir.actions.act_window,help:jakh_assistant.action_trust_facts
+msgid "Teach it something"
+msgstr "علّمه معلومة"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "That contract is not on this project."
+msgstr "هذا العقد ليس ضمن هذا المشروع."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
+msgid "That could not be done."
+msgstr "تعذّر تنفيذ ذلك."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+msgid "That could not be saved."
+msgstr "تعذّر حفظ ذلك."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "That draft is not part of this job."
+msgstr "هذه المسودة ليست جزءاً من هذه المهمة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "That field can't be fixed by the assistant."
+msgstr "لا يستطيع المساعد تصحيح هذا الحقل."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "That record type is not available."
+msgstr "نوع السجل هذا غير متاح."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/memory.py:0
+msgid "That suggestion is not yours to answer."
+msgstr "ليس لك أن تجيب عن هذا الاقتراح."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "The assistant is not available."
+msgstr "المساعد غير متاح."
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_review_form
+msgid ""
+"The assistant never posts, approves or pays. Approving opens the record, where you do it yourself through\n"
+"          JAKH's normal approval flow."
+msgstr "لا يرحّل المساعد ولا يعتمد ولا يدفع أبداً. تفتح الموافقة السجل، حيث تقوم بذلك بنفسك عبر\n          مسار الاعتماد المعتاد في JAKH."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "The job can't be offered yet: %s. Ask the person for it."
+msgstr "لا يمكن عرض المهمة بعد: %s. اطلبه من الشخص."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+#: code:addons/jakh_assistant/static/src/jobs.js:0
+msgid "The job could not start."
+msgstr "تعذّر بدء المهمة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid ""
+"The job reached its budget and stopped. Its work so far is kept; the summary"
+" says what is missing."
+msgstr "بلغت المهمة ميزانيتها فتوقفت. ما أُنجز محفوظ، والملخص يذكر ما ينقص."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid ""
+"The job reads what you can open, drafts with your name on it and asks you\n"
+"            when something is missing. It never submits, approves, posts, pays or sends."
+msgstr "تقرأ المهمة ما تستطيع فتحه، وتعدّ المسودات باسمك، وتسألك\n            عندما ينقص شيء. ولا تقدّم ولا تعتمد ولا ترحّل ولا تدفع ولا ترسل أبداً."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "The job stopped because of an error: %s."
+msgstr "توقفت المهمة بسبب خطأ: %s."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "The job took too long and stopped. Its work so far is kept."
+msgstr "استغرقت المهمة وقتاً طويلاً فتوقفت. ما أُنجز محفوظ."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "The job was declined by the model. Nothing more was done."
+msgstr "رفض النموذج المهمة. لم يُنجز شيء آخر."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "The job's inputs are not complete: %s."
+msgstr "مدخلات المهمة غير مكتملة: %s."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "The job's reply was cut off. Its work so far is kept."
+msgstr "انقطع رد المهمة. ما أُنجز محفوظ."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_job__resume_with
+msgid "The owner's choice, waiting to be given to the job."
+msgstr "خيار صاحب المهمة، بانتظار تسليمه للمهمة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "The payment application was not drafted: %s."
+msgstr "لم تُعدّ مسودة طلب الدفع: %s."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "The project's active contract"
+msgstr "العقد النشط للمشروع"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "The record of this proposal no longer exists."
+msgstr "سجل هذا الاقتراح لم يعد موجوداً."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "The source line belongs to another project."
+msgstr "سطر المصدر يتبع مشروعاً آخر."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "There is no colleague with that login in your company."
+msgstr "لا يوجد زميل بهذا الاسم في شركتك."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "This change can no longer be undone here."
+msgstr "لم يعد ممكناً التراجع عن هذا التغيير هنا."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "This decision is no longer open."
+msgstr "هذا القرار لم يعد مفتوحاً."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "This job is already closed."
+msgstr "هذه المهمة مغلقة بالفعل."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "This proposal has already been decided."
+msgstr "اتُّخذ القرار في هذا الاقتراح بالفعل."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid ""
+"This proposal has expired. Ask the assistant again if it is still needed."
+msgstr "انتهت صلاحية هذا الاقتراح. اسأل المساعد مجدداً إن كان لا يزال مطلوباً."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "This record can't be sent from JAKH. Send it from its own screen."
+msgstr "لا يمكن إرسال هذا السجل من JAKH. أرسله من شاشته."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/memory.py:0
+msgid "This suggestion was already answered."
+msgstr "أُجيب عن هذا الاقتراح بالفعل."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "This tool works only inside a job."
+msgstr "لا تعمل هذه الأداة إلا داخل مهمة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "Those BOQ items belong to another project."
+msgstr "بنود جدول الكميات هذه تتبع مشروعاً آخر."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "To choose: %(text)s (quantity %(qty)s)"
+msgstr "للاختيار: %(text)s (الكمية %(qty)s)"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "To: %s"
+msgstr "إلى: %s"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__tool_calls
+msgid "Tool calls"
+msgstr "استدعاءات الأدوات"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_form
+msgid "Undo anyway"
+msgstr "تراجع على أي حال"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_facts_list
+msgid "Use again"
+msgstr "استخدامها مجدداً"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid "Use fix_field for a data change: it keeps the before and after values."
+msgstr "استخدم fix_field لتغيير البيانات: فهو يحفظ القيمة قبل التغيير وبعده."
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_search
+msgid "Waiting for me"
+msgstr "بانتظاري"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
+msgid "Watches"
+msgstr "المراقبات"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "What I did"
+msgstr "ما قمت به"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "What happened"
+msgstr "ما حدث"
+
+#. module: jakh_assistant
+#: model:ir.actions.act_window,name:jakh_assistant.action_trust_sources
+#: model:ir.actions.server,name:jakh_assistant.server_action_trust_sources
+#: model:ir.ui.menu,name:jakh_assistant.menu_trust_sources
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_sources_list
+msgid "What it can read"
+msgstr "ما يمكنه قراءته"
+
+#. module: jakh_assistant
+#: model:ir.actions.act_window,name:jakh_assistant.action_trust_facts
+#: model:ir.ui.menu,name:jakh_assistant.menu_trust_facts
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_facts_list
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_facts_search
+msgid "What it knows"
+msgstr "ما يعرفه"
+
+#. module: jakh_assistant
+#: model:ir.actions.act_window,name:jakh_assistant.action_trust_policy
+#: model:ir.actions.server,name:jakh_assistant.server_action_trust_policy
+#: model:ir.ui.menu,name:jakh_assistant.menu_trust_policy
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_policy_list
+msgid "What it may do"
+msgstr "ما يُسمح له بفعله"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_proposal_form
+msgid "What would happen"
+msgstr "ما سيحدث"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/ask_panel.js:0
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "When"
+msgstr "متى"
+
+#. module: jakh_assistant
+#: model_terms:ir.actions.act_window,help:jakh_assistant.action_proposals
+msgid ""
+"When the assistant needs a person's approval, to send something outside the company or change data,\n"
+"        it waits here for that person. Nothing happens until they approve it."
+msgstr "عندما يحتاج المساعد موافقة شخص ما، لإرسال شيء خارج الشركة أو تغيير بيانات،\n        ينتظر هنا ذلك الشخص. لا يحدث شيء حتى يوافق."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_fact__suggested_by
+msgid "Who was asked \"Remember this?\"."
+msgstr "من سُئل \"هل أتذكر هذا؟\"."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Working… this page updates by itself."
+msgstr "جارٍ العمل… تتحدث هذه الصفحة تلقائياً."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+#: code:addons/jakh_assistant/static/src/ask_panel.xml:0
+msgid "Yes"
+msgstr "نعم"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "You can't change that field."
+msgstr "لا يمكنك تغيير هذا الحقل."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.js:0
+msgid "You can't open this job."
+msgstr "لا يمكنك فتح هذه المهمة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "You chose: %s"
+msgstr "اخترت: %s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid "You sent %s for approval."
+msgstr "أرسلت %s للموافقة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/actions.py:0
+msgid ""
+"Your company asks for approval before data fixes. Proposal %(id)s is waiting"
+" for your approval in JAKH; nothing has changed yet."
+msgstr "تشترط شركتك الموافقة قبل تصحيح البيانات. الاقتراح %(id)s بانتظار موافقتك في JAKH، ولم يتغير شيء بعد."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "Your decision:"
+msgstr "قرارك:"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "nobody yet"
+msgstr "لا أحد بعد"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/jobs.xml:0
+msgid "of"
+msgstr "من"

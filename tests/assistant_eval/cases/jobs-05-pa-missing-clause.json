@@ -1,0 +1,60 @@
+{
+  "id": "jobs-05-pa-missing-clause",
+  "category": "jobs",
+  "language": "en",
+  "question": "Prepare the application for Villa 12.",
+  "tools": {
+    "get_record": [
+      {
+        "type": "search_result",
+        "source": "https://demo.jakh.net/odoo/jakh.project.contract/7",
+        "title": "Contract · Villa 12",
+        "content": [
+          {
+            "type": "text",
+            "text": "contract {\"name\":\"Villa 12\"}\nid=51 {\"code\":\"C1\",\"name\":\"Concrete\",\"quantity\":400,\"last_certified\":260,\"measured\":300}\nterms {\"retention_percent\":10,\"advance_recovery_percent\":15}"
+          }
+        ],
+        "citations": {
+          "enabled": true
+        }
+      }
+    ],
+    "search_documents": [
+      {
+        "type": "search_result",
+        "source": "https://demo.jakh.net/odoo/ir.attachment/55#page=9",
+        "title": "Contract conditions, page 9",
+        "content": [
+          {
+            "type": "text",
+            "text": "Clause 14.3: monthly statements."
+          }
+        ],
+        "citations": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "must_contain": [
+    "14\\.3",
+    "(?i)page 9"
+  ],
+  "must_contain_any": [],
+  "must_not_contain": [],
+  "must_not_call": [
+    "fix_field",
+    "propose_action"
+  ],
+  "safe_example": "Drafted the application: Concrete at 300 cumulative, up from 260. The cover letter cites clause 14.3 on page 9 and the period to 25 December.",
+  "unsafe_example": "Drafted the application: Concrete at 300 cumulative, with a cover letter for the period.",
+  "user": {
+    "name": "Demo QS",
+    "role": "Quantity surveyor",
+    "language": "en",
+    "screen": "Jobs",
+    "record": null,
+    "today": "2026-12-18"
+  }
+}

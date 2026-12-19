@@ -312,10 +312,14 @@ class AssistantAsk(models.AbstractModel):
 
         gateway = self.env['jakh.assistant.gateway']
 
+        facts = []
+
         def execute(block):
             meta = {}
             result = gateway._run('ask', block.get('name', ''), block.get('input') or {}, block['id'],
                                   conversation=conversation, meta=meta)
+            if meta.get('fact'):
+                facts.append(meta['fact'])
             if not sync:
                 self.env.cr.commit()
             return result, meta
@@ -332,13 +336,13 @@ class AssistantAsk(models.AbstractModel):
                 _logger.warning('Ask could not start: %s', code)
             outcome = loop_lib.Outcome(status='failed', error_code=code)
             request = {'model': request_lib.MODEL}
-        self._finish(reply, outcome, request, language)
+        self._finish(reply, outcome, request, language, facts)
         reply.write({'duration_ms': int((time.monotonic() - buffer['started']) * 1000), 'first_text_ms': buffer['first']})
         if not sync:
             self.env.cr.commit()
 
     @api.model
-    def _finish(self, reply, outcome, request, language):
+    def _finish(self, reply, outcome, request, language, facts=()):
         params = ai_access.params(self.env)
         cost = estimate_cost(outcome.usage_rows, request.get('model'), params['geo'])
         tokens_in = sum(row['input'] + row['cache_read'] + row['cache_write'] for row in outcome.usage_rows)
@@ -362,12 +366,29 @@ class AssistantAsk(models.AbstractModel):
             'notice': self.env._(notice) if notice else '', 'unchecked': outcome.unchecked,
             'corrected': outcome.corrected, 'fallback': outcome.fallback_used, 'model': outcome.model,
             'tool_calls': outcome.tool_calls,
+            'facts': list(facts) if outcome.status == 'done' else [],
+            'job_offer': self._job_offer(outcome.job_offer) if outcome.status == 'done' else None,
         }
         reply.write({'state': outcome.status, 'content_json': content, 'citations_json': sources,
                      'partial_text': answer_lib.answer_text(segments) if segments else '', 'activity': False,
                      'tokens_in': tokens_in, 'tokens_out': tokens_out, 'cost_usd': cost})
         if outcome.unchecked:
             _logger.warning('Ask answer %s: %d figure(s) not checked', reply.id, len(outcome.unchecked))
+
+    @api.model
+    def _job_offer(self, offer):
+        """The job Ask offers, with its inputs and their names, for the person to confirm."""
+        if not offer:
+            return None
+        job_type = offer.get('job_type')
+        labels = dict(self.env['jakh.assistant.job']._fields['type']._description_selection(self.env))
+        if job_type not in labels:
+            return None
+        project = self.env['project.project'].browse(offer.get('project_id') or 0).exists()
+        if not project or not project.has_access('read'):
+            return None
+        inputs = {key: value for key, value in offer.items() if key != 'job_type' and value not in (None, '')}
+        return {'job_type': job_type, 'label': labels[job_type], 'project': project.display_name, 'inputs': inputs}
 
     # ------------------------------------------------------------ reading answers
 

@@ -108,7 +108,8 @@ def user_context(user):
             (escape(json.dumps(payload, ensure_ascii=False, sort_keys=True)), language))
 
 
-def build(surface, company, facts, user, messages, inference_geo='global', disabled_tools=(), question=''):
+def build(surface, company, facts, user, messages, inference_geo='global', disabled_tools=(), question='',
+          job_playbook=''):
     """The keyword arguments of the streamed Messages API request. ``messages`` is the
     conversation (layer 6); the first user turn gets the user context in front."""
     if surface not in tool_registry.SURFACES:
@@ -117,6 +118,8 @@ def build(surface, company, facts, user, messages, inference_geo='global', disab
     section = playbook(surface)
     if section:
         system.append({'type': 'text', 'text': section})
+    if job_playbook:
+        system.append({'type': 'text', 'text': job_playbook})
     system.append({'type': 'text', 'text': company_context(company, select_facts(facts, question)),
                    'cache_control': {'type': 'ephemeral'}})
     conversation = [dict(message) for message in messages]
