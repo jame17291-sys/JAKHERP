@@ -14,23 +14,21 @@ Stages (receipts in ~/.jakh-host/; nothing secret is printed):
   survey       read-only, on any server (jakh.net's too): operating system, Docker,
                AppArmor and user namespaces, the jakh-pdf profile, disk and memory,
                listening ports, a Cloudflare Tunnel, containers and Docker networks
-  ship-export  on jakh.net's server, read-only for Docker: the running release's
-               image-level facts and the exact image identities to
-               ~/jakh-ship/<release folder>.json. The image itself is streamed from Cloud
-               Shell straight into the customer server's Docker (see the runbook)
-  ship-import  on the customer server: the streamed image is the shipped release, the
-               gateway image (jakh.net's, by digest) and the pinned PostgreSQL image are
-               pulled and identical, and the release's image-level facts are written
-               where tenant.py reads them
+  ship-import  on the customer server: the shipment that deploy/release/customer_image.py
+               wrote where the image was built from main (owner decision, 19 December
+               2026: customers run a clean image built from main, never the demo's) is
+               this checkout's customer release; the image streamed from there is here;
+               the gateway image and the pinned PostgreSQL image are pulled by digest;
+               and the release's image-level facts are written where tenant.py reads them
   pdf-sandbox  on the customer server: where AppArmor restricts user namespaces (Ubuntu
                24.04), the reviewed jakh-pdf profile, as release.py pdf-apparmor
   gateway      on the customer server: its private network and the hardened gateway
                container on 127.0.0.1:8911, answering no address yet (tenant.py route
                adds each system's entry)
 Then, per system: tenant.py plan, create, init, facts, serve, route; backups with
-deploy/offsite/jakh_backup.py --tenant NAME install. A later release: its shipment
-from jakh.net once jakh.net runs it (ship-export, the image streamed, ship-import, from
-that release's checkout), then tenant.py release-plan, release-rehearse, release-cutover.
+deploy/offsite/jakh_backup.py --tenant NAME install. A later customer release: built and
+shipped from that release's checkout (customer_image.py build, the image streamed,
+ship-import), then tenant.py release-plan, release-rehearse, release-cutover.
 """
 import argparse
 import importlib.util
@@ -55,7 +53,8 @@ GATEWAY_HARDENING = ['--user', '101:101', '--read-only', '--tmpfs', '/tmp:rw,nos
                      '--restart', 'unless-stopped', '--log-driver', 'json-file']
 IMAGE_ID = re.compile(r'sha256:[0-9a-f]{64}')
 BY_DIGEST = re.compile(r'[a-z0-9][a-z0-9._/-]*@sha256:[0-9a-f]{64}')
-SHIPMENT_KEYS = {'schema', 'release', 'image_id', 'image_bytes', 'facts', 'gateway_image', 'gateway_image_id'}
+SHIPMENT_KEYS = {'schema', 'release', 'image_id', 'image_bytes', 'source_revision', 'facts', 'gateway_image'}
+SHIPMENT_SCHEMA = 2   # deploy/release/customer_image.py
 
 
 def load(name, path):
@@ -103,17 +102,12 @@ def customer_server():
 
 
 def shipment_path():
-    return SHIP_ROOT / ('%s.json' % release.RELEASE_FOLDER)
+    return SHIP_ROOT / ('%s.json' % tenant.RELEASE_FOLDER)
 
 
 def image_inspect(reference):
     result = run('docker', 'image', 'inspect', reference, check=False)
     return json.loads(result.stdout)[0] if result.returncode == 0 else None
-
-
-def operator_owned(path):
-    """The operator account (sudo's caller) can read it, so Cloud Shell can copy it."""
-    os.chown(path, int(os.environ['SUDO_UID']), int(os.environ['SUDO_GID']))
 
 
 # ---------------------------------------------------------------- stages
@@ -161,43 +155,21 @@ def stage_survey(_args):
     release.report(receipt('survey', survey))
 
 
-def stage_ship_export(_args):
-    require(RECORD['adopted'], "ship-export runs on jakh.net's server (--host-of demo)")
-    facts = json.loads((release.RELEASES / release.RELEASE_FOLDER / 'launcher-facts.private.json').read_text())
-    image = facts['candidate_image_id']
-    require(facts['release'] == release.RELEASE and release.running(release.NEW_APP)
-            and release.inspect(release.NEW_APP)['Image'] == image, 'The release %s is not the one running here' % release.RELEASE)
-    missing = [key for key in tenant.IMAGE_FACTS if key not in facts]
-    require(not missing, 'The release facts lack %s' % ', '.join(missing))
-    gateway_id = release.inspect(release.GATEWAY)['Image']
-    digests = [d for d in (image_inspect(gateway_id) or {}).get('RepoDigests') or [] if BY_DIGEST.fullmatch(d)]
-    require(digests, "The gateway's image has no registry digest; it cannot be pulled by digest elsewhere")
-    shipment = {'schema': 1, 'release': release.RELEASE, 'image_id': image, 'image_bytes': image_inspect(image)['Size'],
-                'facts': {key: facts[key] for key in tenant.IMAGE_FACTS},
-                'gateway_image': digests[0], 'gateway_image_id': gateway_id}
-    SHIP_ROOT.mkdir(mode=0o700, exist_ok=True)
-    operator_owned(SHIP_ROOT)
-    path = shipment_path()
-    path.write_text(json.dumps(shipment, indent=1, sort_keys=True) + '\n')
-    os.chmod(path, 0o600)
-    operator_owned(path)
-    release.report(receipt('ship-export', {'path': str(path), 'sha256': release.file_sha(path), 'image_id': image,
-                                           'image_gb': round(shipment['image_bytes'] / 1e9, 2), 'gateway_image': digests[0]}))
-
-
 def read_shipment(path):
     try:
         shipment = json.loads(path.read_text())
     except (OSError, ValueError) as error:
-        raise Stop('No readable shipment at %s (%s); copy it from jakh.net first' % (path, error))
-    require(isinstance(shipment, dict) and set(shipment) == SHIPMENT_KEYS and shipment['schema'] == 1, 'Unexpected shipment')
-    require(shipment['release'] == release.RELEASE,
-            'The shipment is %s; this checkout is for %s' % (shipment['release'], release.RELEASE))
+        raise Stop('No readable shipment at %s (%s); copy it from where the image was built first' % (path, error))
+    require(isinstance(shipment, dict) and set(shipment) == SHIPMENT_KEYS and shipment['schema'] == SHIPMENT_SCHEMA,
+            'Unexpected shipment (customer_image.py writes it)')
+    require(shipment['release'] == tenant.RELEASE,
+            'The shipment is %s; this checkout is for %s' % (shipment['release'], tenant.RELEASE))
     facts = shipment['facts']
-    require(isinstance(facts, dict) and set(facts) == set(tenant.IMAGE_FACTS) and facts['release'] == release.RELEASE
-            and facts['candidate_image_id'] == shipment['image_id'], 'The shipped facts do not belong to the shipped image')
-    require(IMAGE_ID.fullmatch(shipment['image_id']) and IMAGE_ID.fullmatch(shipment['gateway_image_id'])
-            and BY_DIGEST.fullmatch(shipment['gateway_image']), 'The shipment names an image without its exact identity')
+    require(isinstance(facts, dict) and set(facts) == set(tenant.IMAGE_FACTS) and facts['release'] == tenant.RELEASE
+            and facts['candidate_image_id'] == shipment['image_id'] and facts['source_revision'] == shipment['source_revision'],
+            'The shipped facts do not belong to the shipped image')
+    require(IMAGE_ID.fullmatch(shipment['image_id']) and BY_DIGEST.fullmatch(shipment['gateway_image']),
+            'The shipment names an image without its exact identity')
     return shipment
 
 
@@ -206,11 +178,15 @@ def stage_ship_import(args):
     shipment = read_shipment(Path(args.shipment) if args.shipment else shipment_path())
     require(image_inspect(shipment['image_id']) is not None,
             'The release image is not on this server; stream it from Cloud Shell first (deploy/CUSTOMER-SERVER-RUNBOOK.md)')
-    for reference, wanted in ((shipment['gateway_image'], shipment['gateway_image_id']), (tenant.PG_IMAGE, None)):
+    pulled = {}
+    for reference in (shipment['gateway_image'], tenant.PG_IMAGE):
         run('docker', 'pull', '--quiet', reference, timeout=1800)
         found = image_inspect(reference)
-        require(found is not None and (wanted is None or found['Id'] == wanted), '%s is not the expected image' % reference)
-    folder = release.RELEASES / release.RELEASE_FOLDER
+        # Pulled by digest: the content is the one the reference names.
+        require(found is not None and reference.split('@')[1] in ' '.join(found.get('RepoDigests') or []),
+                '%s is not the expected image' % reference)
+        pulled[reference] = found['Id']
+    folder = release.RELEASES / tenant.RELEASE_FOLDER
     target = folder / 'launcher-facts.private.json'
     text = json.dumps(shipment['facts'], indent=1, sort_keys=True) + '\n'
     if target.exists():
@@ -220,8 +196,9 @@ def stage_ship_import(args):
         target.write_text(text)
         os.chmod(target, 0o600)
     release.report(receipt('ship-import', {'release': shipment['release'], 'image_id': shipment['image_id'],
-                                           'gateway_image': shipment['gateway_image'], 'pg_image': tenant.PG_IMAGE,
-                                           'facts_sha256': release.file_sha(target)}))
+                                           'source_revision': shipment['source_revision'],
+                                           'gateway_image': shipment['gateway_image'], 'gateway_image_id': pulled[shipment['gateway_image']],
+                                           'pg_image': tenant.PG_IMAGE, 'facts_sha256': release.file_sha(target)}))
 
 
 def stage_pdf_sandbox(_args):
@@ -282,7 +259,7 @@ def stage_gateway(_args):
                                        'config_sha256': release.file_sha(GATEWAY_CONF)}))
 
 
-STAGES = {'survey': stage_survey, 'ship-export': stage_ship_export, 'ship-import': stage_ship_import,
+STAGES = {'survey': stage_survey, 'ship-import': stage_ship_import,
           'pdf-sandbox': stage_pdf_sandbox, 'gateway': stage_gateway}
 
 
@@ -290,7 +267,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument('stage', choices=sorted(STAGES))
     parser.add_argument('--host-of', help='a system on this server, deploy/tenants/<name>.json (not needed for survey)')
-    parser.add_argument('--shipment', help='ship-import: the shipment file (default ~/jakh-ship/<release folder>.json)')
+    parser.add_argument('--shipment', help='ship-import: the shipment file (default ~/jakh-ship/<customer release folder>.json)')
     args = parser.parse_args()
     if os.geteuid() != 0 or not os.environ.get('SUDO_USER'):
         sys.exit('Run with sudo from the operator account')

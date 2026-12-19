@@ -24,7 +24,7 @@ sys.path.insert(0, str(ROOT / 'deploy/release'))
 spec = importlib.util.spec_from_file_location('jakh_tenant_tool', ROOT / 'deploy/release/tenant.py')
 tenant = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(tenant)
-spec = importlib.util.spec_from_file_location('jakh_launcher_for_tenant_test', ROOT / 'deploy/release/promoted_launcher.py')
+spec = importlib.util.spec_from_file_location('jakh_launcher_for_tenant_test', ROOT / 'deploy/release/customer_launcher.py')
 launcher = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(launcher)
 release, records = tenant.release, tenant.records
@@ -66,12 +66,12 @@ class TenantTool(unittest.TestCase):
         for record in (DEMO, atlas_record()):
             (self.tenants / ('%s.json' % record['name'])).write_text(json.dumps(record))
         self.releases = self.home / '.jakh-releases'
-        base = self.releases / release.RELEASE_FOLDER
+        base = self.releases / tenant.RELEASE_FOLDER
         base.mkdir(parents=True)
-        (base / 'promoted_launcher.py').write_text('# the host copy (expects login admin)\n')
+        (base / 'customer_launcher.py').write_text('# a copy of an earlier launcher on the host\n')
         self.image = 'sha256:' + 'c' * 64
         self.base_facts = {key: 'value-%s' % key for key in tenant.IMAGE_FACTS}
-        self.base_facts.update(candidate_image_id=self.image, launcher_sha256=release.file_sha(base / 'promoted_launcher.py'),
+        self.base_facts.update(candidate_image_id=self.image, launcher_sha256=release.file_sha(base / 'customer_launcher.py'),
                                release=launcher.EXPECTED_RELEASE,
                                addons_paths=['/opt/jakh-runtime/vendor/jakh_erp/addons', '/opt/jakh-runtime/addons'],
                                data_destination='/var/lib/jakh-odoo', required_modules=['jakh_core', 'jakh_portal', 'hr'],
@@ -127,7 +127,7 @@ class TenantTool(unittest.TestCase):
 
     def test_plan_needs_the_checkouts_launcher_to_belong_to_the_running_release(self):
         facts = dict(self.base_facts, release='jakh-maintenance-20261022-r5')
-        (self.releases / release.RELEASE_FOLDER / 'launcher-facts.private.json').write_text(json.dumps(facts))
+        (self.releases / tenant.RELEASE_FOLDER / 'launcher-facts.private.json').write_text(json.dumps(facts))
         self.select()
         with mock.patch.multiple(release, **self.plan_patches()), self.assertRaisesRegex(release.Stop, "launcher is for"):
             tenant.stage_plan(None)
@@ -319,8 +319,8 @@ class TenantTool(unittest.TestCase):
             self.assertEqual(facts[key], self.base_facts[key], key)
         self.assertEqual(facts['config_sha256'], release.file_sha(self.releases / 'atlas-serving/serving.conf'))
         # The system runs this checkout's reviewed launcher (takes the owner login), not the host's copy.
-        copied = self.home / '.jakh-tenants/atlas/promoted_launcher.py'
-        self.assertEqual(copied.read_bytes(), (ROOT / 'deploy/release/promoted_launcher.py').read_bytes())
+        copied = self.home / '.jakh-tenants/atlas/customer_launcher.py'
+        self.assertEqual(copied.read_bytes(), (ROOT / 'deploy/release/customer_launcher.py').read_bytes())
         self.assertEqual(facts['launcher_sha256'], release.file_sha(copied))
         self.assertNotEqual(facts['launcher_sha256'], self.base_facts['launcher_sha256'])
 
@@ -373,7 +373,7 @@ class TenantTool(unittest.TestCase):
         state = json.loads((root / 'state.json').read_text())
         self.assertEqual((state['app'], state['pdf'], state['image']), ('jakh-atlas-live', 'jakh-pdf-atlas', self.image))
         self.assertEqual(set(state), set(tenant.STATE_KEYS), 'a release reads everything it needs from state.json')
-        self.assertEqual((state['facts'], state['release_folder']), (str(root / 'launcher-facts.private.json'), release.RELEASE_FOLDER))
+        self.assertEqual((state['facts'], state['release_folder']), (str(root / 'launcher-facts.private.json'), tenant.RELEASE_FOLDER))
 
     def routed(self, live_text, source_text, reloads=(True,), checks=None):
         """Run the route stage against a fake gateway file; returns the live file afterwards."""
@@ -737,7 +737,7 @@ class TenantTool(unittest.TestCase):
         root = self.home / '.jakh-tenants/atlas'
         root.mkdir(parents=True, exist_ok=True)
         target = dict(self.base_facts, module_versions={'jakh_core': '20.0.2.1.0'}, **target_changes)
-        (self.releases / release.RELEASE_FOLDER / 'launcher-facts.private.json').write_text(json.dumps(target))
+        (self.releases / tenant.RELEASE_FOLDER / 'launcher-facts.private.json').write_text(json.dumps(target))
         facts = dict(self.base_facts, release='jakh-maintenance-20261022-r5', candidate_image_id=OLD, database='jakh_atlas',
                      db_ip='10.74.0.66', owner_login='owner@jakh.example', owner_uid=2, launcher_sha256='a' * 64)
         path = root / 'launcher-facts.private.json'
@@ -749,7 +749,7 @@ class TenantTool(unittest.TestCase):
         return current, target
 
     def release_root(self):
-        root = self.home / '.jakh-tenants/atlas/releases' / release.RELEASE_FOLDER
+        root = self.home / '.jakh-tenants/atlas/releases' / tenant.RELEASE_FOLDER
         root.mkdir(parents=True, exist_ok=True)
         release.RELEASE_ROOT = root
         return root
@@ -760,6 +760,23 @@ class TenantTool(unittest.TestCase):
         with mock.patch.object(release, 'psql', return_value=rows):
             update, install = tenant.module_plan('jakh-atlas-db', {'required_modules': ['hr', 'jakh_core', 'jakh_designer']})
         self.assertEqual((update, install), (['jakh_core', 'jakh_portal'], ['jakh_designer']))
+
+    def test_a_release_keeps_only_the_facts_the_customer_launcher_takes(self):
+        self.select()
+        earlier = dict(self.base_facts, overlay_sha256='c' * 64, base_receipt_sha256='d' * 64, source_manifest_sha256='2' * 64,
+                       owner_uid=2, owner_login='owner@jakh.example')
+        current = self.home / 'current-facts.json'
+        current.write_text(json.dumps(earlier))
+        path = self.home / 'release' / 'launcher-facts.private.json'
+        path.parent.mkdir()
+        target = dict(self.base_facts, candidate_image_id='sha256:' + 'f' * 64)
+        with mock.patch.object(release, 'write_private_facts', side_effect=lambda where, facts: Path(where).write_text(json.dumps(facts))):
+            _path, copied = tenant.release_facts({'facts': str(current)}, target, path)
+        facts = json.loads(path.read_text())
+        self.assertFalse({'overlay_sha256', 'base_receipt_sha256', 'source_manifest_sha256'} & set(facts))
+        self.assertTrue(set(facts) <= launcher.KEYS)
+        self.assertEqual((facts['candidate_image_id'], facts['owner_login']), ('sha256:' + 'f' * 64, 'owner@jakh.example'))
+        self.assertEqual((copied.name, facts['launcher_sha256']), ('customer_launcher.py', release.file_sha(copied)))
 
     def test_release_plan_needs_a_newer_release_with_the_same_serving_layout_and_room_for_its_copies(self):
         current, _target = self.served()
@@ -776,7 +793,7 @@ class TenantTool(unittest.TestCase):
                 tenant.stage_release_plan(args)
         plan()
         done = release.read_receipt('release-plan')
-        self.assertEqual(release.RELEASE_ROOT, self.home / '.jakh-tenants/atlas/releases' / release.RELEASE_FOLDER)
+        self.assertEqual(release.RELEASE_ROOT, self.home / '.jakh-tenants/atlas/releases' / tenant.RELEASE_FOLDER)
         self.assertEqual((done['from_release'], done['to_release'], done['to_image']),
                          ('jakh-maintenance-20261022-r5', launcher.EXPECTED_RELEASE, self.image))
         self.assertEqual((done['update'], done['install']), (['jakh_core'], ['jakh_portal']))
@@ -863,7 +880,7 @@ class TenantTool(unittest.TestCase):
         facts = json.loads((root / 'rehearsal-facts.private.json').read_text())
         self.assertEqual((facts['db_ip'], facts['candidate_image_id'], facts['release'], facts['database'], facts['owner_login']),
                          ('10.75.0.66', self.image, launcher.EXPECTED_RELEASE, 'jakh_atlas', 'owner@jakh.example'))
-        self.assertEqual(facts['launcher_sha256'], release.file_sha(ROOT / 'deploy/release/promoted_launcher.py'))
+        self.assertEqual(facts['launcher_sha256'], release.file_sha(ROOT / 'deploy/release/customer_launcher.py'))
         self.assertEqual(steps.run_app.call_args.args[:4], ('jakh-atlas-rehearsal-app', self.image, 'jakh-atlas-rehearsal-net',
                                                             'jakh-atlas-rehearsal-data'))
         self.assertIn(['docker', 'network', 'create', '--internal', '--subnet', '10.75.0.0/24', 'jakh-atlas-rehearsal-net'], commands)
@@ -963,7 +980,7 @@ class TenantTool(unittest.TestCase):
                     'image_id': self.image, 'wave': 1}
         current, root, older, steps, commands = self.cut_over({'login': True}, previous=older_state, selected=selected)
         self.assertEqual(release.read_receipt('release-cutover')['fleet_target'], selected)
-        app, pdf = 'jakh-atlas-' + release.RELEASE_FOLDER, 'jakh-pdf-atlas-' + release.RELEASE_FOLDER
+        app, pdf = 'jakh-atlas-' + tenant.RELEASE_FOLDER, 'jakh-pdf-atlas-' + tenant.RELEASE_FOLDER
         order = [call[0] for call in steps.mock_calls if call[0] in ('restart_check', 'stop_app', 'backup_into', 'upgrade',
                                                                       'start_pdf', 'run_app', 'release_checks')]
         self.assertEqual(order, ['restart_check', 'stop_app', 'backup_into', 'upgrade', 'start_pdf', 'run_app', 'release_checks'])
@@ -1004,7 +1021,7 @@ class TenantTool(unittest.TestCase):
         final.mkdir()
         (final / 'jakh_prod.dump').write_bytes(b'dump')
         (final / 'data.tar').write_bytes(b'files')
-        app, pdf = 'jakh-atlas-' + release.RELEASE_FOLDER, 'jakh-pdf-atlas-' + release.RELEASE_FOLDER
+        app, pdf = 'jakh-atlas-' + tenant.RELEASE_FOLDER, 'jakh-pdf-atlas-' + tenant.RELEASE_FOLDER
         release.receipt('release-cutover-intent', {'from': current, 'app': app, 'pdf': pdf, 'image': self.image,
                                                    'final_backup': str(final)})
         release.receipt('release-final-backup', {'directory': str(final), 'dump_sha256': release.sha(b'dump'),

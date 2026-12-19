@@ -55,8 +55,9 @@ historical release-bound launcher receipts do not identify the latest candidate.
       access list holds only JAKH accounts and service accounts.
 - [ ] VM from the reviewed template (Ubuntu 24.04, Docker, the `jakh-pdf` AppArmor
       profile, reserved address) in the agreed region and zone.
-- [ ] The current JAKH release image and its launcher facts shipped to the VM and
-      verified (`host.py ship-export` / `ship-import`, `deploy/CUSTOMER-SERVER-RUNBOOK.md`).
+- [ ] The customer release image, built from `main` (`customer_image.py build`; owner
+      decision 19 December 2026: never the demo's image), and its launcher facts shipped
+      to the VM and verified (`host.py ship-import`, `deploy/CUSTOMER-SERVER-RUNBOOK.md`).
 - [ ] `host.py pdf-sandbox` and `gateway` passed; Cloudflare Tunnel with the public
       hostname `<customer>.jakh.net` → `127.0.0.1:8911`.
 - [ ] Customer record `deploy/tenants/<customer>.json` reviewed and committed.
@@ -93,8 +94,8 @@ historical release-bound launcher receipts do not identify the latest candidate.
 
 ## 5. Running and leaving
 
-- Releases: after jakh.net runs a release, ship it to the customer server
-  (`host.py ship-export` / `ship-import`) and run `tenant.py --tenant <customer>`
+- Releases: a new customer release (its identity block in `customer_launcher.py`), built
+  from `main` (`customer_image.py build`) and shipped (`host.py ship-import`); then `tenant.py --tenant <customer>`
   `release-plan`, `release-rehearse` (copies only), then `release-cutover` in a window
   agreed with the customer. `release-rollback` only before their users write to the new
   release (later writes would be lost).

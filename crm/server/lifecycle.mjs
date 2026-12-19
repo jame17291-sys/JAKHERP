@@ -21,10 +21,10 @@ export const ONBOARDING = [
   step('first_payment', 'Commercial and legal', 'First invoice paid', { auto: 'payment' }),
   step('hosting_region', 'Commercial and legal', 'Hosting region agreed with the customer', { help: "Check what Google Cloud offers in the region and any data-residency rule the customer must follow." }),
   step('country_needs', 'Commercial and legal', 'Country-specific needs scoped or excluded in writing', { help: 'Tax and e-invoicing, payroll/WPS and bank transfers are not claimed by JAKH ERP; scope them with a partner or exclude them.' }),
-  step('gcp_project', "Customer's Google Cloud", "Project on the customer's billing account, JAKH given the agreed roles, budget alert set", { help: 'The project and its billing stay the customer\'s; JAKH only gets roles in it.' }),
-  step('server', "Customer's Google Cloud", 'Server from the reviewed template (Ubuntu 24.04, Docker, reserved address) in the agreed region', { help: 'deploy/CUSTOMER-SERVER-RUNBOOK.md, step 2.' }),
-  step('release_shipped', 'Server', 'Current JAKH release shipped to the server and verified', cmd(
-    'sudo python3 deploy/release/host.py --host-of demo ship-export          # on jakh.net\'s server', 'sudo python3 deploy/release/host.py --host-of {name} ship-import       # on the customer server')),
+  step('gcp_project', 'Google Cloud', "Project in JAKH's organization, linked to the customer's own billing account; customer's budget alert set", { help: "The customer opens the billing account in its company name and gives JAKH's operations account the Billing Account User role only. JAKH creates and runs the project; the customer has no role in it (hosting model, 17 December 2026)." }),
+  step('server', 'Google Cloud', 'Server from the reviewed template (Ubuntu 24.04, Docker, reserved address) in the agreed region', { help: 'deploy/CUSTOMER-SERVER-RUNBOOK.md, step 2.' }),
+  step('release_shipped', 'Server', 'Customer release built from main, shipped to the server and verified', cmd(
+    'python3 deploy/release/customer_image.py build                        # Cloud Shell, from the release commit', 'sudo python3 deploy/release/host.py --host-of {name} ship-import       # on the customer server')),
   step('gateway', 'Server', 'PDF sandbox, gateway and Cloudflare Tunnel with {name}.jakh.net', cmd(
     'sudo python3 deploy/release/host.py --host-of {name} pdf-sandbox', 'sudo python3 deploy/release/host.py --host-of {name} gateway')),
   step('tenant_record', 'Server', 'Customer record committed as deploy/tenants/{name}.json', { record: true }),

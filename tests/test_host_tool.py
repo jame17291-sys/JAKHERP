@@ -19,6 +19,7 @@ DEMO = json.loads((ROOT / 'deploy/tenants/demo.json').read_text())
 IMAGE = 'sha256:' + 'c' * 64
 GATEWAY_ID = 'sha256:' + 'd' * 64
 GATEWAY_REF = 'nginx@sha256:' + 'e' * 64
+REVISION = 'a' * 40
 OK = SimpleNamespace(returncode=0, stdout=b'', stderr=b'')
 
 
@@ -40,13 +41,13 @@ def acme():
 
 def facts():
     values = {key: 'value-%s' % key for key in tenant.IMAGE_FACTS}
-    values.update(release=release.RELEASE, candidate_image_id=IMAGE)
+    values.update(release=tenant.RELEASE, candidate_image_id=IMAGE, source_revision=REVISION)
     return values
 
 
 def shipment(**changes):
-    data = {'schema': 1, 'release': release.RELEASE, 'image_id': IMAGE, 'image_bytes': 2_100_000_000, 'facts': facts(),
-            'gateway_image': GATEWAY_REF, 'gateway_image_id': GATEWAY_ID}
+    data = {'schema': 2, 'release': tenant.RELEASE, 'image_id': IMAGE, 'image_bytes': 2_100_000_000, 'facts': facts(),
+            'source_revision': REVISION, 'gateway_image': GATEWAY_REF}
     data.update(changes)
     return data
 
@@ -92,46 +93,31 @@ class HostTool(unittest.TestCase):
         self.assertIn('cloudflared_service', done)
         self.assertIn('listening_tcp', done)
 
-    def test_ship_export_runs_on_jakh_nets_server_and_ships_only_image_level_facts(self):
-        host.select('acme')
-        with self.assertRaisesRegex(release.Stop, "jakh.net's server"):
-            host.stage_ship_export(None)
-        host.select('demo')
-        folder = release.RELEASES / release.RELEASE_FOLDER
-        folder.mkdir(parents=True)
-        (folder / 'launcher-facts.private.json').write_text(json.dumps({**facts(), 'database': 'jakh_prod', 'owner_uid': 2}))
-        images = {GATEWAY_ID: {'RepoDigests': [GATEWAY_REF]}, IMAGE: {'Size': 2_100_000_000}}
-
-        def fake_inspect(name):
-            return {'Image': GATEWAY_ID if name == release.GATEWAY else IMAGE}
-        with mock.patch.multiple(release, running=lambda name: True, inspect=fake_inspect), \
-                mock.patch.object(host, 'image_inspect', images.get), redirect_stdout(io.StringIO()):
-            host.stage_ship_export(None)
-        shipped = json.loads(host.shipment_path().read_text())
-        self.assertEqual(set(shipped['facts']), set(tenant.IMAGE_FACTS), 'no database, owner or company facts leave jakh.net')
-        self.assertEqual((shipped['image_id'], shipped['gateway_image']), (IMAGE, GATEWAY_REF))
-        self.assertEqual(oct(host.shipment_path().stat().st_mode & 0o777), '0o600')
-        self.assertEqual(host.read_shipment(host.shipment_path()), shipped)
-        host.shipment_path().unlink()
-        images[GATEWAY_ID] = {'RepoDigests': []}
-        with mock.patch.multiple(release, running=lambda name: True, inspect=fake_inspect), \
-                mock.patch.object(host, 'image_inspect', images.get), self.assertRaisesRegex(release.Stop, 'no registry digest'):
-            host.stage_ship_export(None)
+    def test_the_demos_image_is_never_shipped_to_a_customer(self):
+        # Owner decision, 19 December 2026: customers run a clean image built from main
+        # (deploy/release/customer_image.py), never an export of the demo's running image.
+        self.assertNotIn('ship-export', host.STAGES)
+        self.assertFalse(hasattr(host, 'stage_ship_export'))
+        self.assertEqual(host.shipment_path(), host.SHIP_ROOT / ('%s.json' % tenant.RELEASE_FOLDER))
 
     def test_a_shipment_must_be_exactly_this_release(self):
         path = self.home / 'shipment.json'
-        for bad, message in ((shipment(release='jakh-maintenance-20261022-r5'), 'this checkout is for'),
+        r15_export = {**shipment(schema=1, gateway_image_id=GATEWAY_ID)}
+        del r15_export['source_revision']
+        for bad, message in ((shipment(release='jakh-maintenance-20261030-r15'), 'this checkout is for'),
                              (shipment(facts={**facts(), 'candidate_image_id': 'sha256:' + 'f' * 64}), 'do not belong'),
                              (shipment(facts={**facts(), 'database': 'jakh_prod'}), 'do not belong'),
+                             (shipment(source_revision='b' * 40), 'do not belong'),
                              (shipment(gateway_image='nginx:1.30.6-alpine'), 'exact identity'),
-                             ({**shipment(), 'extra': 1}, 'Unexpected shipment')):
+                             ({**shipment(), 'extra': 1}, 'Unexpected shipment'),
+                             (r15_export, 'Unexpected shipment')):
             path.write_text(json.dumps(bad))
             with self.subTest(message=message), self.assertRaisesRegex(release.Stop, message):
                 host.read_shipment(path)
-        with self.assertRaisesRegex(release.Stop, 'copy it from jakh.net first'):
+        with self.assertRaisesRegex(release.Stop, 'copy it from where the image was built'):
             host.read_shipment(self.home / 'missing.json')
 
-    def imported(self, present=(IMAGE, GATEWAY_REF, tenant.PG_IMAGE), gateway_id=GATEWAY_ID):
+    def imported(self, present=(IMAGE, GATEWAY_REF, tenant.PG_IMAGE), gateway_digest=GATEWAY_REF):
         host.select('acme')
         host.SHIP_ROOT.mkdir()
         host.shipment_path().write_text(json.dumps(shipment()))
@@ -140,7 +126,9 @@ class HostTool(unittest.TestCase):
         def fake_inspect(reference):
             if reference not in present:
                 return None
-            return {'Id': gateway_id if reference == GATEWAY_REF else 'sha256:' + '0' * 64}
+            if reference == GATEWAY_REF:
+                return {'Id': GATEWAY_ID, 'RepoDigests': [gateway_digest]}
+            return {'Id': 'sha256:' + '0' * 64, 'RepoDigests': [reference.replace(':16.15-bookworm', '') if reference == tenant.PG_IMAGE else reference]}
         with mock.patch.object(host, 'image_inspect', side_effect=fake_inspect), \
                 mock.patch.object(host, 'run', side_effect=lambda *args, **kwargs: pulls.append(args) or OK), \
                 redirect_stdout(io.StringIO()):
@@ -156,15 +144,16 @@ class HostTool(unittest.TestCase):
         pulls = self.imported()
         self.assertEqual([args[:3] + args[-1:] for args in pulls],
                          [('docker', 'pull', '--quiet', GATEWAY_REF), ('docker', 'pull', '--quiet', tenant.PG_IMAGE)])
-        written = release.RELEASES / release.RELEASE_FOLDER / 'launcher-facts.private.json'
+        written = release.RELEASES / tenant.RELEASE_FOLDER / 'launcher-facts.private.json'
         self.assertEqual(json.loads(written.read_text()), facts())
         self.assertEqual(oct(written.stat().st_mode & 0o777), '0o600')
-        self.assertEqual(release.read_receipt('ship-import')['gateway_image'], GATEWAY_REF)
+        done = release.read_receipt('ship-import')
+        self.assertEqual((done['gateway_image'], done['gateway_image_id'], done['source_revision']), (GATEWAY_REF, GATEWAY_ID, REVISION))
 
     def test_ship_import_refuses_a_different_gateway_image_or_different_facts_already_here(self):
         with self.assertRaisesRegex(release.Stop, 'is not the expected image'):
-            self.imported(gateway_id='sha256:' + '9' * 64)
-        written = release.RELEASES / release.RELEASE_FOLDER / 'launcher-facts.private.json'
+            self.imported(gateway_digest='nginx@sha256:' + '9' * 64)
+        written = release.RELEASES / tenant.RELEASE_FOLDER / 'launcher-facts.private.json'
         written.parent.mkdir(parents=True)
         written.write_text('{"release": "something else"}\n')
         for path in host.SHIP_ROOT.iterdir():

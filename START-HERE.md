@@ -1,11 +1,11 @@
 # JAKH: start here on any laptop or with any AI
 
-## Customer zero cannot start yet — 19 December 2026
+## Customers run a clean image built from main — 19 December 2026
 
-Reviewed before any Google Cloud change: the customer-server tools still ship release r15 while the demo runs R47,
-and the R47 demo image is not a customer image. The path (a clean customer image from `main`, which CI's
-`customer-onboarding-container` job already builds and rehearses, then changes to `host.py`/`tenant.py`) and the owner's
-decisions: `handover/customer-zero-readiness-2026-12-19/README.md`. Nothing was created or run.
+Owner decision: customers run a clean image built from `main`, never the demo's. In source, not run: `deploy/release/customer_image.py`
+builds and checks it (Cloud Shell) and writes its shipment; `customer_launcher.py` is its launcher (release `jakh-customer-20261219-c1`);
+`host.py ship-export` is removed. Tested with Docker simulated only. Customer zero (`deploy/CUSTOMER-SERVER-RUNBOOK.md`) waits for the owner
+decisions in `handover/customer-zero-readiness-2026-12-19/README.md`. Nothing was created in Google Cloud or run on a server.
 
 ## Observed 15 December 2026, 08:09 UTC: live ERP is an unrecorded "role-centre fix" release
 
