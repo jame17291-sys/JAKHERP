@@ -25,3 +25,4 @@ from . import test_overtime_pay
 from . import test_final_settlement
 from . import test_payslip_lines
 from . import test_wps_profile
+from . import test_payroll_labour

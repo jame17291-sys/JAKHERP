@@ -267,6 +267,12 @@ payroll_provision_company,Monthly provision company scope,jakh.payroll.provision
 payroll_provision_line_hr,HR reads the provision of each worker,jakh.payroll.provision.line,hr.group_hr_manager,r,
 payroll_provision_line_finance,Finance reads the provision of each worker,jakh.payroll.provision.line,jakh_core.group_finance,r,
 payroll_provision_line_company,Monthly provision line company scope,jakh.payroll.provision.line,,crud,"[('company_id', 'in', company_ids)]"
+payroll_labour_report_hr,HR compares payroll with project labour,jakh.payroll.labour.report,hr.group_hr_manager,crud,
+payroll_labour_report_finance,Finance compares payroll with project labour,jakh.payroll.labour.report,jakh_core.group_finance,crud,
+payroll_labour_report_company,Payroll labour report company scope,jakh.payroll.labour.report,,crud,"[('company_id', 'in', company_ids)]"
+payroll_labour_line_hr,HR reads payroll against project labour,jakh.payroll.labour.report.line,hr.group_hr_manager,crud,
+payroll_labour_line_finance,Finance reads payroll against project labour,jakh.payroll.labour.report.line,jakh_core.group_finance,crud,
+payroll_labour_line_company,Payroll labour line company scope,jakh.payroll.labour.report.line,,crud,"[('report_id.company_id', 'in', company_ids)]"
 wps_settings_hr,WPS payroll reviewer,jakh.wps.company,hr.group_hr_manager,cru,
 wps_settings_finance,WPS payroll reviewer,jakh.wps.company,jakh_core.group_finance,cru,
 wps_settings_company,WPS company isolation,jakh.wps.company,,crud,"[('company_id', 'in', company_ids)]"
