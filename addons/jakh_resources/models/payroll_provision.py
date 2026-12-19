@@ -1,10 +1,11 @@
-"""Monthly provisions (HR Phase 1, HR-04) with the true-up method (decision D3).
+"""Monthly provisions (HR Phase 1, HR-04 gratuity, HR-05 leave salary) with the true-up method (decision D3).
 
 Each month every worker's provision is measured again as if they left at the month end, on the current basic wage, so
 a pay rise re-measures all past years; only the difference from what is already booked is posted. A final settlement
 posted for a leaver releases what it pays. HR prepares the provision; Finance, not the preparer, posts it.
 
-The gratuity provision also shows, for workers in the Alternative End-of-Service Savings Scheme, the employer's monthly
+The leave salary provision holds each worker's unused annual leave at the month end on the current basic wage (what
+a leaver would be paid for it); leave taken lowers it, so the true-up releases it. The gratuity provision also shows, for workers in the Alternative End-of-Service Savings Scheme, the employer's monthly
 contribution (5.83% or 8.33% of basic) and the day it is due. Nothing is transferred (decision D13). Nationals on a
 pension get no gratuity; their pension contribution is not calculated here.
 """
@@ -17,12 +18,12 @@ from odoo.exceptions import AccessError, UserError
 from odoo.tools.translate import LazyTranslate
 
 from . import end_of_service
-from .final_settlement import service_facts, work_fraction
+from .final_settlement import annual_leave_balance, service_facts, work_fraction
 
 _lt = LazyTranslate('jakh_resources')
 HR = 'hr.group_hr_manager'
 FINANCE = 'jakh_core.group_finance'
-KINDS = [('gratuity', 'Gratuity')]
+KINDS = [('gratuity', 'Gratuity'), ('leave', 'Leave salary')]
 
 
 class PayrollProvision(models.Model):
@@ -117,7 +118,7 @@ class PayrollProvision(models.Model):
             ('state', 'in', ('posted', 'paid')), ('end_date', '<=', self._month_end())])
 
     def _released(self, employee):
-        return Decimal(str(sum(self._settled(employee).mapped('gratuity'))))
+        return Decimal(str(sum(self._settled(employee).mapped('gratuity' if self.kind == 'gratuity' else 'leave_pay'))))
 
     def _workers(self):
         """Workers with a contract in the month, and anyone the books still hold a provision for."""
@@ -154,6 +155,18 @@ class PayrollProvision(models.Model):
             following = (self.month + timedelta(days=32)).replace(day=1)
             values.update(savings_rate=float(rate), savings_contribution=float(contribution),
                           savings_due=following.replace(day=15))
+        return values
+
+    def _line_leave(self, employee, settings):
+        """{owed, days, basic} for one worker at the month end: unused annual leave on the current basic wage."""
+        end = self._month_end()
+        values = {'owed': Decimal(0), 'leave_days': 0.0, 'basic': 0.0}
+        version = employee.sudo()._get_version(end)
+        if not version or not version.contract_date_start or self._settled(employee):
+            return values
+        days = max(annual_leave_balance(self.env, employee, end), Decimal(0))
+        basic = Decimal(str(version.sudo().wage))
+        values.update(owed=end_of_service.leave_pay(days, basic), leave_days=float(days), basic=float(basic))
         return values
 
     def action_prepare(self):
@@ -205,7 +218,9 @@ class PayrollProvision(models.Model):
             'kind': self.kind, 'movement': str(movement), 'move_id': move.id if move else False})
 
     def _accounts(self, settings):
-        return settings.gratuity_expense_account_id, settings.gratuity_provision_account_id
+        if self.kind == 'gratuity':
+            return settings.gratuity_expense_account_id, settings.gratuity_provision_account_id
+        return settings.leave_expense_account_id, settings.leave_provision_account_id
 
 
 class PayrollProvisionLine(models.Model):
@@ -221,6 +236,7 @@ class PayrollProvisionLine(models.Model):
     basis = fields.Selection([('gratuity', 'End-of-service gratuity'), ('savings', 'Savings scheme'),
                               ('pension', 'Pension')], string='End of service')
     service_days = fields.Integer(string='Days counted')
+    leave_days = fields.Float(string='Unused annual leave (days)', digits=(6, 2))
     basic = fields.Monetary(string='Basic wage')
     owed = fields.Monetary(string='Provision at month end')
     booked_before = fields.Monetary(string='Already booked')

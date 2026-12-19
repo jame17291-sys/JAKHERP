@@ -17221,6 +17221,7 @@ msgstr "المكافأة"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__leave_days
 #: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__leave_days
 msgid "Unused annual leave (days)"
 msgstr "الإجازة السنوية غير المستخدمة (أيام)"
 
@@ -17603,3 +17604,27 @@ msgid ""
 msgstr ""
 "تبقى التسوية النهائية أو المخصص الشهري المُرحّل كما هو؛ سجّل أي تصحيح في قيد"
 " منفصل."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision__kind__leave
+msgid "Leave salary"
+msgstr "راتب الإجازة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__leave_expense_account_id
+msgid "Leave salary expense"
+msgstr "مصروف راتب الإجازة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__leave_provision_account_id
+msgid "Leave salary provision"
+msgstr "مخصص راتب الإجازة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__leave_provision_account_id
+msgid ""
+"Unused annual leave a leaver is paid comes out of this provision when it is "
+"set."
+msgstr ""
+"يُدفع بدل الإجازة السنوية غير المستخدمة للعامل المغادر من هذا المخصص عند "
+"تحديده."

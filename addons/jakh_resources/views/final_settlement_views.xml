@@ -158,15 +158,16 @@
             <list>
               <field name="employee_id"/>
               <field name="currency_id" column_invisible="True"/>
-              <field name="basis"/>
-              <field name="service_days"/>
+              <field name="basis" column_invisible="parent.kind != 'gratuity'"/>
+              <field name="service_days" column_invisible="parent.kind != 'gratuity'"/>
+              <field name="leave_days" column_invisible="parent.kind != 'leave'"/>
               <field name="basic"/>
               <field name="owed" sum="Total"/>
               <field name="booked_before" sum="Total"/>
               <field name="movement" sum="Total"/>
-              <field name="savings_rate" optional="show"/>
-              <field name="savings_contribution" optional="show" sum="Total"/>
-              <field name="savings_due" optional="show"/>
+              <field name="savings_rate" optional="show" column_invisible="parent.kind != 'gratuity'"/>
+              <field name="savings_contribution" optional="show" sum="Total" column_invisible="parent.kind != 'gratuity'"/>
+              <field name="savings_due" optional="show" column_invisible="parent.kind != 'gratuity'"/>
             </list>
           </field>
           <group>

@@ -267,8 +267,10 @@ class FinalSettlement(models.Model):
             raise UserError(self.env._(_lt(
                 'Choose the provisions journal and the settlement accounts in the payroll settings first.')))
         journal, provision, expense, payable, recovery = accounts
-        # The gratuity is paid out of its provision; the next monthly provision books any difference to expense.
-        lines = [(provision, self.gratuity, 0), (expense, self.leave_pay, 0), (expense, self.notice_pay, 0),
+        # The gratuity and the unused leave are paid out of their provisions (unused leave to expense when the company
+        # keeps no leave salary provision); the next monthly provision books any difference to expense.
+        leave_account = settings.leave_provision_account_id or expense
+        lines = [(provision, self.gratuity, 0), (leave_account, self.leave_pay, 0), (expense, self.notice_pay, 0),
                  (recovery, 0, self.deductions), (payable, 0, self.total)]
         move = self.env['account.move'].with_company(self.company_id).create({
             'move_type': 'entry', 'company_id': self.company_id.id, 'journal_id': journal.id, 'date': self.end_date,

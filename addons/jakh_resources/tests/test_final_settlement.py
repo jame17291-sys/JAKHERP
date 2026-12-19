@@ -1,10 +1,10 @@
-"""HR-04 (HR Phase 1, December 2026): the final settlement and the monthly gratuity provision.
+"""HR-04 and HR-05 (HR Phase 1, December 2026): the final settlement and the monthly provisions.
 
 A leaver's settlement pays the gratuity on the last basic wage for the days counted (unpaid days left out), unused
 annual leave on basic and notice not worked on the full wage, less approved recoveries within half of what it pays;
 never salary days (D9). One HR manager prepares, a second approves, Finance posts and records the payment. The monthly
-provision is re-measured each month on the current basic (true-up, D3) and released by the settlement. Synthetic
-company, employees and records only.
+provision is re-measured each month on the current basic (true-up, D3) and released by the settlement; so is the leave
+salary provision of unused annual leave (HR-05). Synthetic company, employees and records only.
 """
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal
@@ -59,9 +59,13 @@ class TestFinalSettlement(PayrollCase):
         return self.env['jakh.final.settlement'].with_user(self.preparer).create({
             'company_id': self.company.id, 'employee_id': employee.id, 'end_date': end, 'notice_days_unworked': notice})
 
-    def provision(self, month):
+    def provision(self, month, kind='gratuity'):
         return self.env['jakh.payroll.provision'].with_user(self.preparer).create({
-            'company_id': self.company.id, 'month': month, 'kind': 'gratuity'})
+            'company_id': self.company.id, 'month': month, 'kind': kind})
+
+    def posted_balance(self, account):
+        return sum(self.env['account.move.line'].search([
+            ('account_id', '=', account.id), ('parent_state', '=', 'posted')]).mapped('balance'))
 
     def line(self, provision, employee):
         return provision.line_ids.filtered(lambda line: line.employee_id == employee)
@@ -188,9 +192,7 @@ class TestFinalSettlement(PayrollCase):
         january = self.provision(date(YEAR + 1, 1, 1))
         january.action_prepare()
         self.assertFalse(self.line(january, stayer))
-        balance = sum(self.env['account.move.line'].search([
-            ('account_id', '=', self.provision_account.id), ('parent_state', '=', 'posted')]).mapped('balance'))
-        self.assertAlmostEqual(balance, 0, places=2)
+        self.assertAlmostEqual(self.posted_balance(self.provision_account), 0, places=2)
         self.assertEqual(self.operations(november), ['provision.prepared', 'provision.posted'])
 
     def test_provision_can_wait_for_the_first_year(self):
@@ -202,3 +204,36 @@ class TestFinalSettlement(PayrollCase):
         waiting = self.provision(date(YEAR, 10, 1))
         waiting.action_prepare()
         self.assertFalse(self.line(waiting, newcomer))
+
+    def test_leave_salary_provision_follows_the_balance_and_the_settlement_releases_it(self):
+        """HR-05: unused annual leave on the current basic, trued up each month, paid out of the provision."""
+        leave_provision = self.env['account.account'].create({
+            'name': 'QA HR-05 leave salary provision', 'code': 'QH051', 'account_type': 'liability_current',
+            'company_ids': [Command.set(self.company.ids)]})
+        self.settings.with_user(self.preparer).write({'leave_expense_account_id': self.accounts[0].id,
+                                                      'leave_provision_account_id': leave_provision.id})
+        stayer = self.worker('Leave stayer', end=date(YEAR, 12, 31))
+        self.annual_leave(stayer, 10)
+        november = self.provision(MONTH, 'leave')
+        november.action_prepare()
+        line = self.line(november, stayer)
+        self.assertEqual(line.leave_days, 10)
+        self.assertAlmostEqual(line.owed, 10 * WAGE / 30, places=2)
+        november.with_user(self.finance).action_post()
+        self.assertAlmostEqual(self.posted_balance(leave_provision), -2000, places=2)
+
+        stayer.version_id.wage = 7500                    # the unused days are worth more after a rise
+        december = self.provision(date(YEAR, 12, 1), 'leave')
+        december.action_prepare()
+        self.assertAlmostEqual(self.line(december, stayer).movement, 500, places=2)
+        december.with_user(self.finance).action_post()
+
+        settlement = self.settlement(stayer, end=date(YEAR, 12, 31))
+        settlement.action_prepare()
+        self.assertAlmostEqual(settlement.leave_pay, 2500, places=2)
+        settlement.with_user(self.approver).action_approve()
+        settlement.with_user(self.finance).action_post()
+        self.assertAlmostEqual(self.posted_balance(leave_provision), 0, places=2)
+        january = self.provision(date(YEAR + 1, 1, 1), 'leave')
+        january.action_prepare()
+        self.assertFalse(self.line(january, stayer))

@@ -85,6 +85,13 @@ class Settlement(unittest.TestCase):
         for name in ('jakh.final.settlement', 'jakh.payroll.provision', 'jakh.payroll.provision.line'):
             self.assertIn("'%s':" % name, registry)
 
+    def test_leave_salary_provision_is_a_kind_of_monthly_provision(self):
+        provision = (MODELS / 'payroll_provision.py').read_text()
+        self.assertIn("('leave', 'Leave salary')", provision)
+        self.assertIn('def _line_leave', provision)
+        # A leaver's unused leave is paid out of the provision when the company keeps one.
+        self.assertIn('settings.leave_provision_account_id or expense', (MODELS / 'final_settlement.py').read_text())
+
 
 if __name__ == '__main__':
     unittest.main()

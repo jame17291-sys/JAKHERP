@@ -97,6 +97,12 @@ class PayrollSettings(models.Model):
                                                   tracking=True)
     gratuity_provision_account_id = fields.Many2one('account.account', string='Gratuity provision', check_company=True,
                                                     tracking=True)
+    # HR-05: the leave salary provision.
+    leave_expense_account_id = fields.Many2one('account.account', string='Leave salary expense', check_company=True,
+                                               tracking=True)
+    leave_provision_account_id = fields.Many2one(
+        'account.account', string='Leave salary provision', check_company=True, tracking=True,
+        help='Unused annual leave a leaver is paid comes out of this provision when it is set.')
     settlement_expense_account_id = fields.Many2one(
         'account.account', string='Final settlement expense', check_company=True, tracking=True)
     settlement_payable_account_id = fields.Many2one(
@@ -124,7 +130,7 @@ class PayrollSettings(models.Model):
                  'overtime_public_holiday_rate', 'overtime_daily_limit', 'ramadan_reduction_hours', 'ramadan_ids',
                  'gratuity_provision_start', 'provision_journal_id', 'gratuity_expense_account_id',
                  'gratuity_provision_account_id', 'settlement_expense_account_id', 'settlement_payable_account_id',
-                 'settlement_deduction_account_id'}
+                 'settlement_deduction_account_id', 'leave_expense_account_id', 'leave_provision_account_id'}
 
     @staticmethod
     def _audit_value(record, name):
