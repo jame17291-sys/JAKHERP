@@ -306,7 +306,7 @@ class PayrollPayment(models.Model):
             self.line_ids.filtered(lambda slip: exclusions.get(slip.id) == reason_code).sudo()._jakh_controlled_write(
                 {'wps_exclusion': reason_code})
         details = {'due': str(check.due), 'transfer': str(check.transfer), 'percent': str(check.percent),
-                   'minimum': '{:g}'.format(check.minimum), 'left_out': left_out, 'workers_below': len(check.short_keys)}
+                   'minimum': '{:g}'.format(float(check.minimum)), 'left_out': left_out, 'workers_below': len(check.short_keys)}
         if check.short:
             self._jakh_controlled_write({'shortfall_reason': reason})
             details['reason'] = reason
@@ -314,7 +314,7 @@ class PayrollPayment(models.Model):
         if check.short_keys:
             names = self.env['jakh.payroll.slip'].browse(check.short_keys).mapped('employee_name')
             heading = self.env._(_lt('These workers receive less than %(share)s of their wages due, or of the wage '
-                                     'registered with MOHRE, through WPS:', share='{:g}%'.format(check.minimum)))
+                                     'registered with MOHRE, through WPS:', share='{:g}%'.format(float(check.minimum))))
             self.message_post(body=Markup('<p>%s</p><ul>%s</ul>') % (heading, Markup('').join(
                 Markup('<li>%s</li>') % name for name in names)))
         return result

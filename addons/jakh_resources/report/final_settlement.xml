@@ -35,17 +35,17 @@
                 </table>
               </div>
               <table style="width:100%;font-size:12px;border-top:1px solid #dbe5e3;border-bottom:1px solid #dbe5e3;margin-bottom:18px;">
-                <tr><th style="padding:7px;text-align:start;width:45%;">Employee</th><td style="padding:7px;" t-field="o.employee_id.name"/></tr>
-                <tr><th style="padding:7px;text-align:start;">Service started</th><td style="padding:7px;" t-field="o.start_date"/></tr>
-                <tr><th style="padding:7px;text-align:start;">Contract ends on</th><td style="padding:7px;" t-field="o.end_date"/></tr>
-                <tr><th style="padding:7px;text-align:start;">Days of service</th><td style="padding:7px;" t-field="o.service_days"/></tr>
-                <tr><th style="padding:7px;text-align:start;">Unpaid days</th><td style="padding:7px;" t-field="o.unpaid_days"/></tr>
-                <tr><th style="padding:7px;text-align:start;">Days counted</th><td style="padding:7px;" t-field="o.eligible_days"/></tr>
-                <tr><th style="padding:7px;text-align:start;">End of service</th><td style="padding:7px;" t-field="o.basis"/></tr>
-                <tr><th style="padding:7px;text-align:start;">Last basic wage</th><td style="padding:7px;" t-field="o.last_basic"/></tr>
-                <tr><th style="padding:7px;text-align:start;">Unused annual leave (days)</th><td style="padding:7px;" t-field="o.leave_days"/></tr>
-                <tr><th style="padding:7px;text-align:start;">Notice days not worked</th><td style="padding:7px;" t-field="o.notice_days_unworked"/></tr>
-                <tr><th style="padding:7px;text-align:start;">Due by</th><td style="padding:7px;" t-field="o.due_date"/></tr>
+                <tr><th style="padding:7px;text-align:start;width:45%;">Employee</th><td style="padding:7px;"><span t-field="o.employee_id.name"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Service started</th><td style="padding:7px;"><span t-field="o.start_date"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Contract ends on</th><td style="padding:7px;"><span t-field="o.end_date"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Days of service</th><td style="padding:7px;"><span t-field="o.service_days"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Unpaid days</th><td style="padding:7px;"><span t-field="o.unpaid_days"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Days counted</th><td style="padding:7px;"><span t-field="o.eligible_days"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">End of service</th><td style="padding:7px;"><span t-field="o.basis"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Last basic wage</th><td style="padding:7px;"><span t-field="o.last_basic"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Unused annual leave (days)</th><td style="padding:7px;"><span t-field="o.leave_days"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Notice days not worked</th><td style="padding:7px;"><span t-field="o.notice_days_unworked"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Due by</th><td style="padding:7px;"><span t-field="o.due_date"/></td></tr>
               </table>
               <table style="width:100%;font-size:12px;margin-bottom:18px;">
                 <tr><th style="padding:9px;text-align:start;">Description</th><th style="padding:9px;text-align:end;">Amount</th></tr>

@@ -4,7 +4,6 @@ Profile 1 is unchanged and still refuses them. A company that chooses profile 2 
 production stays refused until the provider accepts a profile-2 test file. Synthetic identifiers only; the acceptance
 recorded here is rolled back with the test and nothing is sent anywhere.
 """
-import base64
 import csv
 import io
 
@@ -43,7 +42,7 @@ class TestWPSProfile(PayrollCase):
         export = self.env['jakh.wps.export'].browse(payroll.with_user(self.preparer)._wps_generate('test')['res_id'])
         self.assertEqual(export.profile, wps_export.PROFILE_2)
         self.assertTrue(export.filename.startswith('TEST_NOT_FOR_PAYMENT_'))
-        rows = list(csv.reader(io.StringIO(base64.b64decode(export.data).decode('ascii'))))
+        rows = list(csv.reader(io.StringIO(export.data.content.decode('ascii'))))   # Odoo 20 keeps the raw file
         slip = self.slip(payroll, worker)
         self.assertEqual(rows[0][7:], ['%.2f' % slip.net, '0.00', '0'])
         self.assertEqual(rows[-1][0], 'SCR')
