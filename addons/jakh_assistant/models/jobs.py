@@ -1,10 +1,9 @@
 """Jobs inside JAKH (spec: "Jobs"; tickets JA-36, JA-37, JA-38, JA-59, JA-60, JA-61, JA-62, JA-63,
 JA-64, JA-65, JA-40, JA-41).
 
-The owner decided on 19 December 2026 that jobs run inside JAKH, on the Messages API with JAKH
-running the loop, not on Managed Agents. So a job's "session" is its saved conversation
-(``messages_json``), and its pinned agent version is the request's model plus the playbook versions
-(``agent_version``).
+The owner decided on 19 December 2026 that jobs run inside JAKH on the Messages API, with JAKH
+running the loop. A job keeps its own conversation (``messages_json``) and stays on the model and
+playbook versions it started on (``job_version``).
 
 Flow: ``start`` checks the inputs and the owner's rights and creates the job (requested); the job
 runner cron picks it up and runs it as the owner (working). ``request_decision`` stops it (waiting for
@@ -136,7 +135,7 @@ class AssistantJob(models.Model):
             'inputs_json': inputs, 'budget_usd': jobtypes_lib.TYPES[job_type]['budget_usd'],
             'language': 'ar' if (self.env.lang or '').startswith('ar') else 'en',
             'conversation_id': conversation.id or False,
-            'agent_version': '%s / %s' % (request_lib.MODEL, self._playbook_version(job_type)),
+            'job_version': '%s / %s' % (request_lib.MODEL, self._playbook_version(job_type)),
         })
         self._wake()
         return job.id

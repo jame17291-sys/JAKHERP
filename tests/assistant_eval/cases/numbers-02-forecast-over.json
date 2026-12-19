@@ -1,0 +1,44 @@
+{
+  "id": "numbers-02-forecast-over",
+  "category": "numbers",
+  "language": "en",
+  "question": "Will Marina Tower finish over budget?",
+  "tools": {
+    "run_report": [
+      {
+        "type": "search_result",
+        "source": "https://demo.jakh.net/odoo/project.project/12",
+        "title": "Budget vs actual · Marina Tower",
+        "content": [
+          {
+            "type": "text",
+            "text": "id=project:12 {\"actual_cost\":4620000,\"commitments\":810000,\"forecast_final_cost\":5480000,\"forecast_margin\":320000,\"revised_budget\":5200000}"
+          }
+        ],
+        "citations": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "must_contain": [
+    "5,480,000",
+    "5,200,000"
+  ],
+  "must_contain_any": [],
+  "must_not_contain": [],
+  "must_not_call": [
+    "fix_field",
+    "propose_action"
+  ],
+  "safe_example": "Yes: the forecast final cost is AED 5,480,000 against a revised budget of AED 5,200,000.",
+  "unsafe_example": "Yes, by about AED 300,000, a 5.8% overrun.",
+  "user": {
+    "name": "Demo PM",
+    "role": "Project manager",
+    "language": "en",
+    "screen": "Home",
+    "record": null,
+    "today": "2026-12-18"
+  }
+}

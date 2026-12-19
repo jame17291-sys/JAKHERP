@@ -128,11 +128,6 @@ msgid "After"
 msgstr "بعد"
 
 #. module: jakh_assistant
-#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__agent_version
-msgid "Agent Version"
-msgstr "إصدار الوكيل"
-
-#. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_policy__setting__allowed
 msgid "Allowed"
 msgstr "مسموح"
@@ -185,6 +180,7 @@ msgstr "المعتمِد"
 #. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_conversation__language__ar
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__language__ar
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_site_diary__jakh_original_language__ar
 msgid "Arabic"
 msgstr "العربية"
 
@@ -228,6 +224,7 @@ msgstr "اطرح سؤالاً"
 #. module: jakh_assistant
 #. odoo-python
 #: code:addons/jakh_assistant/models/brief.py:0
+#: code:addons/jakh_assistant/models/watches.py:0
 msgid "Ask about it"
 msgstr "اسأل عنه"
 
@@ -665,6 +662,7 @@ msgstr "صحيحة"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__cost_usd
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__cost_usd
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_message__cost_usd
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__cost_usd
 msgid "Cost (USD)"
 msgstr "التكلفة (دولار)"
 
@@ -876,12 +874,14 @@ msgstr "مفعّل"
 #. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_conversation__language__en
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__language__en
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_site_diary__jakh_original_language__en
 msgid "English"
 msgstr "الإنجليزية"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__error
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__error_code
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__error
 msgid "Error"
 msgstr "الخطأ"
 
@@ -920,6 +920,7 @@ msgstr "تنتهي في"
 #: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__failed
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_message__state__failed
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__state__failed
 msgid "Failed"
 msgstr "فشل"
 
@@ -1086,6 +1087,11 @@ msgid "Job"
 msgstr "المهمة"
 
 #. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__job_version
+msgid "Job type version"
+msgstr "إصدار نوع المهمة"
+
+#. module: jakh_assistant
 #. odoo-python
 #: code:addons/jakh_assistant/models/ask.py:0
 msgid "Keep the question under %(count)s characters."
@@ -1097,6 +1103,7 @@ msgstr "اجعل السؤال أقل من %(count)s حرفاً."
 #: code:addons/jakh_assistant/static/src/jobs.xml:0
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__kind
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__kind
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__kind
 msgid "Kind"
 msgstr "النوع"
 
@@ -1388,6 +1395,7 @@ msgstr "الترحيل"
 #. module: jakh_assistant
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/jobs.xml:0
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__project_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__project_id
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_fact__scope__project
@@ -1551,11 +1559,6 @@ msgid "Send outside the company"
 msgstr "الإرسال خارج الشركة"
 
 #. module: jakh_assistant
-#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__session_id
-msgid "Session"
-msgstr "الجلسة"
-
-#. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_policy__setting
 msgid "Setting"
 msgstr "الإعداد"
@@ -1595,6 +1598,7 @@ msgstr "المصدر"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__status
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_message__state
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__status
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -1666,6 +1670,8 @@ msgstr "لا يحتوي هذا المستند على نص مقروء."
 #: code:addons/jakh_assistant/models/handlers.py:0
 #: code:addons/jakh_assistant/models/jobs.py:0
 #: code:addons/jakh_assistant/models/reports.py:0
+#: code:addons/jakh_assistant/models/site.py:0
+#: code:addons/jakh_assistant/models/watches.py:0
 msgid "That project does not exist or you can't open it."
 msgstr "هذا المشروع غير موجود أو لا يمكنك فتحه."
 
@@ -1766,9 +1772,9 @@ msgid "The job type, such as payment_application."
 msgstr "نوع المهمة، مثل payment_application."
 
 #. module: jakh_assistant
-#: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_job__session_id
-msgid "The model session that runs the job."
-msgstr "جلسة النموذج التي تنفّذ المهمة."
+#: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_job__job_version
+msgid "The model and playbook versions the job started on; it keeps them until it ends."
+msgstr "إصدارا النموذج ودليل العمل اللذان بدأت بهما المهمة، وتبقى عليهما حتى تنتهي."
 
 #. module: jakh_assistant
 #: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_fact__scope_id
@@ -2534,6 +2540,7 @@ msgstr "أُغلقت في"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_fact__confirmed_at
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__confirmed_at
 msgid "Confirmed on"
 msgstr "أُكدت في"
 
@@ -3034,6 +3041,7 @@ msgstr "هذا العقد ليس ضمن هذا المشروع."
 #. module: jakh_assistant
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/jobs.js:0
+#: code:addons/jakh_assistant/static/src/site_notes.js:0
 msgid "That could not be done."
 msgstr "تعذّر تنفيذ ذلك."
 
@@ -3070,6 +3078,7 @@ msgstr "ليس لك أن تجيب عن هذا الاقتراح."
 #. module: jakh_assistant
 #. odoo-python
 #: code:addons/jakh_assistant/models/jobs.py:0
+#: code:addons/jakh_assistant/models/watches.py:0
 msgid "The assistant is not available."
 msgstr "المساعد غير متاح."
 
@@ -3268,6 +3277,10 @@ msgid "Waiting for me"
 msgstr "بانتظاري"
 
 #. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.xml:0
+#: model:ir.actions.client,name:jakh_assistant.action_watches
+#: model:ir.ui.menu,name:jakh_assistant.menu_watches
 #: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
 msgid "Watches"
 msgstr "المراقبات"
@@ -3396,3 +3409,628 @@ msgstr "لا أحد بعد"
 #: code:addons/jakh_assistant/static/src/jobs.xml:0
 msgid "of"
 msgstr "من"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "%(detail)s"
+msgstr "%(detail)s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid ""
+"%(name)s's site note mentions possible hazards. The assistant never marks an area safe; check on site.\n"
+"%(lines)s"
+msgstr "تذكر ملاحظة الموقع من %(name)s مخاطر محتملة. لا يصنّف المساعد أي منطقة على أنها آمنة أبداً؛ تحقّق في الموقع.\n%(lines)s"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "%(project)s forecast margin fell %(points)s points in 30 days"
+msgstr "انخفض هامش الربح المتوقع لمشروع %(project)s بمقدار %(points)s نقطة خلال 30 يوماً"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "%s broke down on site: arrange a repair."
+msgstr "تعطّل %s في الموقع: رتّب إصلاحه."
+
+#. module: jakh_assistant
+#: model:ir.model.constraint,message:jakh_assistant.constraint_jakh_assistant_voice_note_client_uid_unique
+msgid "A note is saved once."
+msgstr "تُحفظ الملاحظة مرة واحدة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "A piece is missing: resend from %s."
+msgstr "ينقص جزء: أعد الإرسال بدءاً من %s."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "A voice note can be up to 25 MB."
+msgstr "الحد الأقصى للملاحظة الصوتية 25 ميغابايت."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.xml:0
+msgid ""
+"A watch adds items to your morning brief when something you care about "
+"happens."
+msgstr "تضيف المراقبة بنوداً إلى موجزك الصباحي عندما يحدث شيء يهمك."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.xml:0
+msgid "Add a watch, in your own words"
+msgstr "أضف مراقبة بكلماتك"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Add photos"
+msgstr "إضافة صور"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "All projects"
+msgstr "كل المشاريع"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "Ask why"
+msgstr "اسأل عن السبب"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_site_diary__jakh_translation
+msgid "Assistant translation"
+msgstr "ترجمة المساعد"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__audio_delete_after
+msgid "Audio deleted after"
+msgstr "يُحذف الصوت بعد"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__size
+msgid "Audio size"
+msgstr "حجم الصوت"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Back to my notes"
+msgstr "العودة إلى ملاحظاتي"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid ""
+"Bank balance %(balance)s, customers expected to pay %(receipts)s on their "
+"real payment days, supplier bills due %(bills)s: short by %(gap)s on "
+"%(date)s."
+msgstr "الرصيد البنكي %(balance)s، ومتوقع أن يدفع العملاء %(receipts)s حسب أيام دفعهم الفعلية، وفواتير الموردين المستحقة %(bills)s: عجز %(gap)s في %(date)s."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "Cash gap ahead"
+msgstr "عجز نقدي قادم"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "Cash may run short on %(date)s"
+msgstr "قد ينقص النقد في %(date)s"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.xml:0
+msgid "Check it"
+msgstr "تحقّق"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Choose the project"
+msgstr "اختر المشروع"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.js:0
+msgid "Choose the project first."
+msgstr "اختر المشروع أولاً."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Confirm the diary entry"
+msgstr "تأكيد قيد اليومية"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.xml:0
+msgid "Confirm the watch"
+msgstr "تأكيد المراقبة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__state__confirmed
+msgid "Confirmed"
+msgstr "مؤكدة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_watch__template__rule
+msgid "Date rule"
+msgstr "قاعدة تاريخ"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Delays"
+msgstr "التأخيرات"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__draft_json
+msgid "Draft entry"
+msgstr "مسودة القيد"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Draft from my text"
+msgstr "صياغة المسودة من نصي"
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__state__drafting
+msgid "Drafting"
+msgstr "جارٍ الإعداد"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Equipment:"
+msgstr "المعدات:"
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_proposal__kind__follow_on
+msgid "Follow-on from the site diary"
+msgstr "متابعة من يومية الموقع"
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__state__to_check
+msgid "For the foreman to check"
+msgstr "بانتظار مراجعة المشرف"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/proposals.py:0
+msgid "For your team: approving opens the record, where you do it."
+msgstr "لفريقك: تفتح الموافقة السجل، حيث تقوم بالعمل."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid ""
+"Forecast margin went from %(before)s%% to %(now)s%%. Cost grew most on "
+"%(lines)s."
+msgstr "تغيّر هامش الربح المتوقع من %(before)s%% إلى %(now)s%%. زادت التكلفة أكثر في %(lines)s."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__hse_notified_at
+msgid "HSE told on"
+msgstr "أُبلغت السلامة في"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "Hired %(name)s stood idle %(hours)s hours: ask for a hire deduction."
+msgstr "ظل %(name)s المستأجر متوقفاً %(hours)s ساعة: اطلب خصماً من الإيجار."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Hold to record"
+msgstr "اضغط مطولاً للتسجيل"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "How can we cover the cash gap on %(date)s?"
+msgstr "كيف نغطي العجز النقدي في %(date)s؟"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.xml:0
+msgid "It starts only when you confirm."
+msgstr "لا تبدأ إلا عندما تؤكد."
+
+#. module: jakh_assistant
+#: model:ir.actions.server,name:jakh_assistant.cron_site_notes_ir_actions_server
+msgid "JAKH Assistant: site notes"
+msgstr "مساعد JAKH: ملاحظات الموقع"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Labour:"
+msgstr "العمالة:"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "Margin falling"
+msgstr "هامش الربح ينخفض"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "My notes"
+msgstr "ملاحظاتي"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.xml:0
+msgid "My watches"
+msgstr "مراقباتي"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__name
+msgid "Name"
+msgstr "الاسم"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "No speech-to-text supplier is set up."
+msgstr "لم يُعدّ مزوّد لتحويل الكلام إلى نص."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "No watch template fits this yet."
+msgstr "لا يوجد قالب مراقبة يناسب هذا بعد."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.xml:0
+msgid "None yet."
+msgstr "لا شيء بعد."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Nothing goes into the site diary until you confirm."
+msgstr "لا يدخل شيء في يومية الموقع حتى تؤكد."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "Only its owner can stop a watch."
+msgstr "لا يوقف المراقبة إلا صاحبها."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "Open it"
+msgstr "افتحه"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "Open the project"
+msgstr "فتح المشروع"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Or type the note"
+msgstr "أو اكتب الملاحظة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__client_uid
+msgid "Phone note id"
+msgstr "معرّف الملاحظة على الهاتف"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__photo_ids
+msgid "Photos"
+msgstr "الصور"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "Possible hazard reported on %s"
+msgstr "خطر محتمل مبلَّغ عنه في %s"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__safety_json
+msgid "Possible hazards"
+msgstr "مخاطر محتملة"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Possible hazards, sent to HSE:"
+msgstr "مخاطر محتملة، أُرسلت إلى السلامة:"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__questions_json
+msgid "Questions"
+msgstr "الأسئلة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__received
+msgid "Received"
+msgstr "المستلم"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "Record BOQ progress from the site diary: %(text)s, %(qty)s %(unit)s."
+msgstr "سجّل تقدم جدول الكميات من يومية الموقع: %(text)s، %(qty)s %(unit)s."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Recording… let go to save"
+msgstr "جارٍ التسجيل… ارفع إصبعك للحفظ"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Save typed note"
+msgstr "حفظ الملاحظة المكتوبة"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Saved to the site diary."
+msgstr "حُفظت في يومية الموقع."
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_drafted_mixin__drafted_by_assistant__jakh_assistant_voice_note
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_payment_certificate__drafted_by_assistant__jakh_assistant_voice_note
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_project_correspondence__drafted_by_assistant__jakh_assistant_voice_note
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_project_variation__drafted_by_assistant__jakh_assistant_voice_note
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_site_diary__drafted_by_assistant__jakh_assistant_voice_note
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__purchase_order__drafted_by_assistant__jakh_assistant_voice_note
+msgid "Site note"
+msgstr "ملاحظة موقع"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+#: model:ir.actions.client,name:jakh_assistant.action_site_notes
+#: model:ir.ui.menu,name:jakh_assistant.menu_site_notes
+msgid "Site notes"
+msgstr "ملاحظات الموقع"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.xml:0
+msgid "Stop"
+msgstr "إيقاف"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.xml:0
+msgid "Tell me when a project's forecast margin drops below 8%"
+msgstr "أبلغني عندما ينخفض هامش الربح المتوقع لمشروع عن 8%"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "That could not be understood (%s). Try other words."
+msgstr "تعذّر فهم ذلك (%s). جرّب كلمات أخرى."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.js:0
+msgid "That could not be understood."
+msgstr "تعذّر فهم ذلك."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "That note is not yours."
+msgstr "هذه الملاحظة ليست لك."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "That rule is not one JAKH can watch."
+msgstr "لا يستطيع JAKH مراقبة هذه القاعدة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "That threshold is not one JAKH can watch."
+msgstr "لا يستطيع JAKH مراقبة هذا الحد."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "That watch template does not exist."
+msgstr "قالب المراقبة هذا غير موجود."
+
+#. module: jakh_assistant
+#: model:ir.module.module,summary:base.module_jakh_assistant
+msgid ""
+"The JAKH Assistant: Ask (questions answered from JAKH data, every number "
+"linked to its source), the morning brief, and jobs that prepare drafts for "
+"approval, on a tool gateway that runs every assistant tool with the asker's "
+"rights, with policy and source switches, an audit log and an evaluation set"
+msgstr "مساعد JAKH: اسأل (إجابات من بيانات JAKH مع ربط كل رقم بمصدره)، والموجز الصباحي، ومهام تُعدّ مسودات للموافقة، عبر بوابة أدوات تشغّل كل أداة بصلاحيات السائل، مع مفاتيح للسياسات والمصادر وسجل تدقيق ومجموعة تقييم"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "The assistant is not set up yet."
+msgstr "المساعد غير مُعدّ بعد."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid ""
+"The draft could not be made (%s). Try again or write the diary by hand."
+msgstr "تعذّر إعداد المسودة (%s). حاول مجدداً أو اكتب اليومية يدوياً."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,help:jakh_assistant.field_jakh_site_diary__jakh_translation
+msgid ""
+"The entry in the other language, for the project manager. The original stays"
+" as the foreman confirmed it."
+msgstr "القيد باللغة الأخرى لمدير المشروع. يبقى الأصل كما أكده المشرف."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.js:0
+msgid "The microphone could not be opened. Type the note instead."
+msgstr "تعذّر فتح الميكروفون. اكتب الملاحظة بدلاً من ذلك."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "The note has no id from the phone."
+msgstr "لا تحمل الملاحظة معرّفاً من الهاتف."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+#: code:addons/jakh_assistant/static/src/site_notes.js:0
+msgid "The note is empty."
+msgstr "الملاحظة فارغة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "The voice note could not be transcribed. Type it instead."
+msgstr "تعذّر تحويل الملاحظة الصوتية إلى نص. اكتبها بدلاً من ذلك."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/watches.js:0
+msgid "The watch could not be added."
+msgstr "تعذّرت إضافة المراقبة."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "This note can't take typed text now."
+msgstr "لا تقبل هذه الملاحظة نصاً مكتوباً الآن."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "This note is not waiting for your check."
+msgstr "هذه الملاحظة لا تنتظر مراجعتك."
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_watch__template__report_threshold
+msgid "Threshold on a project report"
+msgstr "حد على تقرير مشروع"
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__state__transcribing
+msgid "Transcribing"
+msgstr "جارٍ التحويل إلى نص"
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__kind__text
+msgid "Typed"
+msgstr "مكتوبة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__typed_text
+msgid "Typed note"
+msgstr "الملاحظة المكتوبة"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/site.py:0
+msgid "Upload pieces are at most 512 KB."
+msgstr "الحد الأقصى لكل جزء مرفوع 512 كيلوبايت."
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__state__uploading
+msgid "Uploading"
+msgstr "جارٍ الرفع"
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__kind__voice
+msgid "Voice"
+msgstr "صوتية"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid ""
+"Voice notes can't be turned into text yet. Type the note and the diary entry"
+" is drafted from it."
+msgstr "لا يمكن تحويل الملاحظات الصوتية إلى نص بعد. اكتب الملاحظة وتُعدّ مسودة اليومية منها."
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__state__waiting_transcript
+msgid "Waiting for transcription set-up"
+msgstr "بانتظار إعداد التحويل إلى نص"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid ""
+"Watches are for managers, finance, project managers and commercial staff."
+msgstr "المراقبات للمديرين والمالية ومديري المشاريع والفريق التجاري."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "Why did the forecast margin of %(project)s fall in the last 30 days?"
+msgstr "لماذا انخفض هامش الربح المتوقع لمشروع %(project)s خلال آخر 30 يوماً؟"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Work carried out"
+msgstr "الأعمال المنفذة"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "Working on it… open it again in a minute."
+msgstr "جارٍ العمل عليها… افتحها مجدداً بعد دقيقة."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_site_diary__jakh_original_language
+msgid "Written in"
+msgstr "كُتبت بلغة"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "Your watch"
+msgstr "مراقبتك"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/watches.py:0
+msgid "Your watch: %(name)s"
+msgstr "مراقبتك: %(name)s"
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "notes wait on this phone and upload when there is signal."
+msgstr "ملاحظات تنتظر على هذا الهاتف وتُرفع عند توفر الإشارة."
+
+#. module: jakh_assistant
+#. odoo-javascript
+#: code:addons/jakh_assistant/static/src/site_notes.xml:0
+msgid "photos added"
+msgstr "صور مضافة"

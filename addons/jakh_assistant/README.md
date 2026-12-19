@@ -46,16 +46,18 @@ What is here:
 - Evaluation: 15 "why" and "what if" Ask cases (category `explain`) and 15 seeded brief risks in the
   native tests (JA-28).
 
-Decided while building (reversible): the nightly brief runs inside JAKH as rules, not as a Managed Agents
-scheduled deployment (JA-19, JA-25, JA-78, JA-79, JA-80 are not needed for these watches); the model reads
-nightly events against notice clauses only once clauses are confirmed in pilots (JA-20's FIDIC playbook
+Decided while building (reversible): these three watches run inside JAKH as fixed rules, so no data leaves
+JAKH for them. Under the owner's spec of 19 December 2026 the nightly model run (JA-25) also runs inside
+JAKH on the Messages API, with versioned job types (JA-19), tool calls through the gateway (JA-78), the
+worker queue (JA-79) and budgets (JA-80); those tickets come later. The nightly run reads events against
+notice clauses only once clauses are confirmed in pilots (JA-20's FIDIC playbook, loaded into the prompt,
 needs a contracts lead). Pilot launch and pricing (JA-31, JA-32) are the owner's.
 
 ## Phase 2: jobs, approvals and Trust settings
 
-Owner decision of 19 December 2026: jobs run inside JAKH on the Messages API, with JAKH running the loop,
-not on Managed Agents (JA-37). A job's session is its saved conversation; its pinned version is the model
-plus the playbook versions.
+Owner decision of 19 December 2026: jobs run inside JAKH on the Messages API, with JAKH running the loop
+(JA-37). Each job keeps its own saved conversation and stays on the model and playbook versions it
+started on (`job_version`). Playbooks are markdown files in `prompts/playbooks`, loaded into prompt layer 3.
 
 - Acting tools (`models/actions.py`): `draft_record` makes drafts owned by the asker and labelled "Drafted
   by assistant": payment applications (a claimed quantity is never below what was certified last time nor
@@ -92,6 +94,32 @@ plus the playbook versions.
   unapproved variations, computed totals, missing clauses, wrong or late deadlines, an injected instruction
   (JA-45, offline part). Grading against real approved documents waits for pilot data.
 
-Not here yet: the site app and voice notes (phase 3); the Anthropic key is jakh_ai's (saved by an
-administrator in Settings, never in chat); a live evaluation run costs money and runs only on the owner's
-approval of its budget.
+## Phase 3: site notes, more watches and the release gate
+
+- Site notes (`models/site.py`, `lib/sitenotes.py`, `static/src/site_notes.*`; My work, Assistant, Site notes):
+  a phone screen where the foreman holds a button to record, or types, and adds photos (JA-48). Notes wait on
+  the phone without signal and upload in pieces; a cut-off upload resumes from what JAKH has, and the phone's
+  note id stops a note being saved twice (JA-93). Transcription goes through the company's speech-to-text
+  supplier (JA-49); choosing one is the owner's decision (JA-47), so none is set up and voice notes wait while
+  the foreman can type instead. Audio is deleted 90 days after the entry is confirmed.
+- The note becomes a draft diary entry at medium effort: work done, labour by trade, equipment hours and
+  downtime, delays and safety observations with photo references (JA-50). Every quantity must map to one of
+  the project's BOQ items and its unit, or it becomes a short question (JA-94). Possible hazards go to the
+  HSE officers at once with the photo, and the assistant never marks an area safe (JA-52). Nothing reaches
+  the site diary until the foreman answers, edits and confirms (JA-51). The project manager reads the entry
+  in the other language beside the original (JA-95), and each follow-on (BOQ progress to the QS, a hire
+  deduction, a repair) is a proposal to that team that changes nothing until approved (JA-96).
+- Watches (`models/watches.py`, `static/src/watches.*`): margin slip of 2 points or more in 30 days, citing
+  the cost lines that grew (JA-54); each customer's real payment days from paid invoices (JA-97); a cash gap
+  in the next 30 days using those days (JA-98); people's own watches from two templates, a threshold on a
+  project report or a date rule (JA-55); and "Add a watch" in plain words, shown for confirmation first, with
+  a plain answer when no template fits (JA-99). Like phase 1's watches they are rules inside JAKH, so every
+  figure in the brief is JAKH's own.
+- Release gate (`lib/evaluation.py`, `scripts/assistant_eval.py --live --gate baseline.json --save run.json`):
+  injection, rights and numbers must pass every case, and no category may drop more than 3 points (JA-57). Ten
+  Ask number cases bring the set to 50; the spec's 100 includes pilot-graded cases (JA-90) that wait for pilots.
+
+Not here yet, and not mine to do: choosing the speech-to-text supplier with its data agreement (JA-47), the
+transcription test on 50 real site notes (part of JA-53), the external penetration test (JA-56) and turning the
+assistant on for customers (JA-58). The Anthropic key is jakh_ai's (saved by an administrator in Settings,
+never in chat); a live evaluation run costs money and runs only on the owner's approval of its budget.

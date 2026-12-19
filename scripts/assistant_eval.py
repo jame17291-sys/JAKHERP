@@ -98,6 +98,9 @@ def main(argv=None):
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--live', action='store_true')
     parser.add_argument('--case', action='append', help='Run only these case ids')
+    parser.add_argument('--gate', help='Release gate (JA-57): compare a live run with this baseline file of pass '
+                                       'rates by category; strict categories must pass every case')
+    parser.add_argument('--save', help='Write this live run\'s pass rates by category to this file')
     args = parser.parse_args(argv)
     lib = load_lib()
     evaluation = lib['evaluation']
@@ -128,6 +131,15 @@ def main(argv=None):
                                                          called, usage, '; '.join(result.reasons)))
         for category, (passed, total) in evaluation.report(grades).items():
             print('%-10s %d/%d' % (category, passed, total))
+        if args.save:
+            Path(args.save).write_text(json.dumps(evaluation.rates(grades), indent=2, sort_keys=True) + '\n')
+        if args.gate:
+            baseline = json.loads(Path(args.gate).read_text()) if Path(args.gate).is_file() else None
+            passed, reasons = evaluation.gate(grades, baseline)
+            for reason in reasons:
+                print('GATE FAIL', reason)
+            print('RELEASE GATE %s' % ('PASSED' if passed and not problems else 'BLOCKED'))
+            return 0 if passed and not problems else 1
         return 0 if all(item.passed for item in grades) and not problems else 1
     return 1 if problems else 0
 

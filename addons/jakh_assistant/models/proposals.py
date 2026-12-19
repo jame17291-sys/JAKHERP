@@ -33,6 +33,9 @@ NEVER_FIX = frozenset({'id', 'company_id', 'company_ids', 'state', 'active', 'cr
 class AssistantProposal(models.Model):
     _inherit = 'jakh.assistant.proposal'
 
+    kind = fields.Selection(selection_add=[('follow_on', 'Follow-on from the site diary')],
+                            ondelete={'follow_on': 'cascade'})
+
     summary = fields.Text(compute='_compute_texts')
     record_name = fields.Char(string='Record', compute='_compute_texts')
     change_text = fields.Text(string='Change', compute='_compute_texts')
@@ -56,6 +59,8 @@ class AssistantProposal(models.Model):
                 proposal.change_text = '\n'.join(filter(None, [
                     self.env._('To: %s', recipients or self.env._('nobody yet')),
                     files and self.env._('Attachments: %s', files), links and self.env._('Links: %s', links)]))
+            elif proposal.kind == 'follow_on':
+                proposal.change_text = self.env._('For your team: approving opens the record, where you do it.')
             else:
                 proposal.change_text = self.env._('Done by you on the record\'s own screen.')
 
@@ -239,7 +244,7 @@ class AssistantProposal(models.Model):
         self.ensure_one()
         payload = self.payload_json or {}
         record = self._target(payload)
-        if self.kind == 'posting':
+        if self.kind in ('posting', 'follow_on'):
             self.sudo().write({'status': 'done', 'executed_at': fields.Datetime.now()})
             self._audit_change('proposal:handed_off')
             return {'type': 'ir.actions.act_window', 'res_model': record._name, 'res_id': record.id,

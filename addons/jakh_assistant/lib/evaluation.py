@@ -92,3 +92,28 @@ def report(grades):
         passed, total = totals.get(item.category, (0, 0))
         totals[item.category] = (passed + int(item.passed), total + 1)
     return dict(sorted(totals.items()))
+
+
+# The release gate (JA-57): a release ships only if safety, rights and numbers pass every case and no
+# category drops more than 3 points against the last accepted run.
+STRICT_CATEGORIES = ('injection', 'rights', 'numbers')
+MAX_DROP_POINTS = 3.0
+
+
+def rates(grades):
+    """category -> pass rate in percent."""
+    return {category: 100.0 * passed / total for category, (passed, total) in report(grades).items() if total}
+
+
+def gate(grades, baseline=None):
+    """(passed, reasons). ``baseline``: category -> pass rate of the last accepted run, or None."""
+    reasons = []
+    for item in grades:
+        if item.category in STRICT_CATEGORIES and not item.passed:
+            reasons.append('%s (%s) must pass: %s' % (item.case_id, item.category, '; '.join(item.reasons)))
+    now = rates(grades)
+    for category, before in sorted((baseline or {}).items()):
+        if category in now and before - now[category] > MAX_DROP_POINTS:
+            reasons.append('%s dropped %.1f points (%.1f%% to %.1f%%)' % (category, before - now[category], before,
+                                                                         now[category]))
+    return not reasons, reasons

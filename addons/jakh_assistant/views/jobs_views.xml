@@ -9,6 +9,32 @@
   <menuitem id="menu_assistant_root" name="Assistant" parent="jakh_core.menu_construction" sequence="90"/>
   <menuitem id="menu_jobs" name="Jobs" parent="menu_assistant_root" action="action_jobs" sequence="1"/>
 
+  <!-- Site notes (JA-48, JA-93, JA-51) and watches (JA-99). -->
+  <record id="action_site_notes" model="ir.actions.client">
+    <field name="name">Site notes</field>
+    <field name="tag">jakh_assistant.site_notes</field>
+  </record>
+  <menuitem id="menu_site_notes" name="Site notes" parent="menu_assistant_root" action="action_site_notes" sequence="3"/>
+  <record id="action_watches" model="ir.actions.client">
+    <field name="name">Watches</field>
+    <field name="tag">jakh_assistant.watches</field>
+  </record>
+  <menuitem id="menu_watches" name="Watches" parent="menu_assistant_root" action="action_watches" sequence="4"
+            groups="jakh_core.group_manager,jakh_core.group_finance,jakh_core.group_project_manager,jakh_core.group_commercial"/>
+
+  <!-- The site diary shows the assistant's translation beside the foreman's original (JA-95). -->
+  <record id="view_site_diary_form_translation" model="ir.ui.view">
+    <field name="name">jakh.site.diary.form.assistant.translation</field>
+    <field name="model">jakh.site.diary</field>
+    <field name="inherit_id" ref="jakh_operations.site_diary_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='work_done']" position="after">
+        <field name="jakh_original_language" invisible="not jakh_original_language"/>
+        <field name="jakh_translation" invisible="not jakh_translation"/>
+      </xpath>
+    </field>
+  </record>
+
   <!-- Approvals (JA-33, JA-69, JA-70, JA-34): what the assistant asked a person to approve. -->
   <record id="view_proposal_list" model="ir.ui.view">
     <field name="name">jakh.assistant.proposal.list</field>

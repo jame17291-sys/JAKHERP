@@ -44,6 +44,8 @@ WATCH_ROLES = {
                          'jakh_core.group_ap_clerk'),
     'notice_time_bar': ('jakh_core.group_manager', 'jakh_core.group_project_manager', 'jakh_core.group_commercial'),
 }
+# The watches run nightly, in this order; models/watches.py adds margin slip, cash gap and people's own.
+CANDIDATE_WATCHES = ['guarantee_expiry', 'invoice_mismatch', 'notice_time_bar']
 WATCH_LABELS = {'guarantee_expiry': _lt('Guarantee expiring'), 'invoice_mismatch': _lt('Supplier bill does not match'),
                 'notice_time_bar': _lt('Notice deadline')}
 GUARANTEE_KINDS = {'bid': _lt('Bid bond'), 'performance': _lt('Performance bond'),
@@ -239,7 +241,7 @@ class AssistantBrief(models.AbstractModel):
     @api.model
     def _candidates(self, company, today):
         found = []
-        for name in ('guarantee_expiry', 'invoice_mismatch', 'notice_time_bar'):
+        for name in CANDIDATE_WATCHES:
             try:
                 with self.env.cr.savepoint():
                     found += getattr(self, '_watch_' + name)(company, today)
@@ -311,11 +313,13 @@ class AssistantBrief(models.AbstractModel):
         made = 0
         for user in users:
             roles = {watch for watch, groups in WATCH_ROLES.items() if any(user.has_group(group) for group in groups)}
-            if not roles:
+            own = any(candidate.get('owner') == user.id for candidate in candidates)
+            if not roles and not own:
                 continue
             weights = self._weights(user, company)
             for candidate in candidates:
-                if candidate['watch'] not in roles or not self._can_open(user, candidate['sources']):
+                allowed = candidate['owner'] == user.id if candidate.get('owner') else candidate['watch'] in roles
+                if not allowed or not self._can_open(user, candidate['sources']):
                     continue
                 key = '%s:%s,%s:%s' % (candidate['watch'], candidate['record'][0], candidate['record'][1],
                                        candidate['due'].isoformat())
@@ -323,7 +327,7 @@ class AssistantBrief(models.AbstractModel):
                 amount = round(candidate['amount'], 2)
                 existing = Item.search([('user_id', '=', user.id), ('company_id', '=', company.id),
                                         ('dedupe_key', '=', key)], order='id desc', limit=1)
-                value = score(amount, candidate['days_left'], weights[candidate['watch']])
+                value = score(amount, candidate['days_left'], weights.get(candidate['watch'], 1.0))
                 if existing and abs(existing.amount_aed - amount) < 0.01:
                     if existing.status in ('new', 'seen'):
                         existing.write({'score': value})

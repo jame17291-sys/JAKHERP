@@ -121,8 +121,8 @@ class AssistantJob(models.Model):
     type = fields.Char(required=True, readonly=True, help='The job type, such as payment_application.')
     owner_id = fields.Many2one('res.users', required=True, index=True, readonly=True)
     status = fields.Selection(JOB_STATES, required=True, default='requested', readonly=True)
-    session_id = fields.Char(readonly=True, help='The model session that runs the job.')
-    agent_version = fields.Char(readonly=True)
+    job_version = fields.Char(string='Job type version', readonly=True,
+                              help='The model and playbook versions the job started on; it keeps them until it ends.')
     budget_usd = fields.Float(string='Budget (USD)', digits=(12, 4), readonly=True)
     cost_usd = fields.Float(string='Cost (USD)', digits=(12, 6), readonly=True)
     step_ids = fields.One2many('jakh.assistant.job.step', 'job_id', readonly=True)

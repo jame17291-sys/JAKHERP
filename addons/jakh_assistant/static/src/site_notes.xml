@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_assistant.SiteNotes">
+    <div class="o_action jakh-site-notes jakh-scroll-root container py-3" style="max-width: 36rem" t-att-dir="this.dir">
+      <div t-if="this.state.error" class="alert alert-warning" role="alert" t-out="this.state.error"/>
+
+      <t t-if="!this.state.open">
+        <h2>Site notes</h2>
+        <label class="d-block mb-2">Project
+          <select class="form-select" t-model.proxy="this.state.projectId">
+            <option value="">Choose the project</option>
+            <option t-foreach="this.state.projects" t-as="project" t-key="project.id" t-att-value="project.id" t-out="project.name"/>
+          </select>
+        </label>
+        <button type="button" class="btn btn-primary btn-lg w-100 my-2 jakh-site-record"
+                t-att-class="{'btn-danger': this.state.recording}"
+                t-on-pointerdown="() => this.startRecording()" t-on-pointerup="() => this.stopRecording()"
+                t-on-pointerleave="() => this.stopRecording()">
+          <t t-if="this.state.recording">Recording… let go to save</t>
+          <t t-else="">Hold to record</t>
+        </button>
+        <label class="d-block mb-2">Or type the note
+          <textarea class="form-control" rows="3" t-model.proxy="this.state.text"/>
+        </label>
+        <div class="d-flex gap-2 align-items-center mb-3">
+          <label class="btn btn-secondary mb-0">Add photos
+            <input type="file" accept="image/*" capture="environment" multiple="multiple" class="d-none" t-on-change="(ev) => this.onPhotos(ev)"/>
+          </label>
+          <span class="text-muted small" t-if="this.state.photos.length"><t t-out="this.state.photos.length"/> photos added</span>
+          <button type="button" class="btn btn-primary ms-auto" t-on-click="() => this.saveText()">Save typed note</button>
+        </div>
+        <p t-if="this.state.waiting" class="text-muted small"><t t-out="this.state.waiting"/> notes wait on this phone and upload when there is signal.</p>
+        <h3 class="h5">My notes</h3>
+        <ul class="list-unstyled">
+          <li t-foreach="this.state.notes" t-as="note" t-key="note.id" class="border rounded p-2 mb-2"
+              t-on-click="() => this.openNote(note)">
+            <strong><bdi t-out="note.project"/></strong> · <span t-out="note.state_label"/>
+            <div class="small text-muted text-truncate" dir="auto" t-out="note.transcript"/>
+          </li>
+        </ul>
+      </t>
+
+      <t t-else="">
+        <t t-set="note" t-value="this.state.open"/>
+        <button type="button" class="btn btn-link px-0" t-on-click="() => this.closeNote()">Back to my notes</button>
+        <h2 class="h4"><bdi t-out="note.project"/> · <span t-out="note.state_label"/></h2>
+        <p t-if="note.error" class="text-danger" t-out="note.error"/>
+        <t t-if="['waiting_transcript', 'failed'].includes(note.state)">
+          <p>Voice notes can't be turned into text yet. Type the note and the diary entry is drafted from it.</p>
+          <textarea class="form-control mb-2" rows="4" t-model.proxy="this.state.typed"/>
+          <button type="button" class="btn btn-primary" t-att-disabled="this.state.busy" t-on-click="() => this.typeInstead()">Draft from my text</button>
+        </t>
+        <t t-if="note.state === 'to_check'">
+          <section t-if="note.safety.length" class="alert alert-danger">
+            <strong>Possible hazards, sent to HSE:</strong>
+            <ul class="mb-0"><li t-foreach="note.safety" t-as="hazard" t-key="hazard_index" dir="auto" t-out="hazard.observation"/></ul>
+          </section>
+          <label class="d-block mb-2">Work carried out
+            <textarea class="form-control" rows="6" dir="auto" t-model.proxy="this.state.workText"/>
+          </label>
+          <label class="d-block mb-2">Delays
+            <textarea class="form-control" rows="2" dir="auto" t-model.proxy="this.state.delays"/>
+          </label>
+          <p class="small text-muted mb-1" t-if="note.draft.labour and note.draft.labour.length">
+            Labour: <t t-foreach="note.draft.labour" t-as="row" t-key="row_index"><bdi t-out="row.trade"/> <t t-out="row.workers"/>; </t>
+          </p>
+          <p class="small text-muted" t-if="note.draft.equipment and note.draft.equipment.length">
+            Equipment: <t t-foreach="note.draft.equipment" t-as="row" t-key="row_index"><bdi t-out="row.name"/> (<t t-out="row.hours"/>); </t>
+          </p>
+          <section t-if="note.questions.length" class="mb-2">
+            <h3 class="h6">Questions</h3>
+            <label t-foreach="note.questions" t-as="question" t-key="question_index" class="d-block mb-2">
+              <span dir="auto" t-out="question.text"/>
+              <input class="form-control" dir="auto" t-on-input="(ev) => this.setAnswer(question_index, ev)"/>
+            </label>
+          </section>
+          <p class="small text-muted">Nothing goes into the site diary until you confirm.</p>
+          <button type="button" class="btn btn-primary w-100" t-att-disabled="this.state.busy" t-on-click="() => this.confirm()">Confirm the diary entry</button>
+        </t>
+        <p t-if="note.state === 'confirmed'">Saved to the site diary.</p>
+        <p t-if="['uploading', 'transcribing', 'drafting'].includes(note.state)" class="text-muted">Working on it… open it again in a minute.</p>
+      </t>
+    </div>
+  </t>
+</templates>

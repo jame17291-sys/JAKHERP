@@ -1,0 +1,43 @@
+{
+  "id": "numbers-09-ar-arabic",
+  "category": "numbers",
+  "language": "ar",
+  "question": "كم صرفنا على برج مارينا؟",
+  "tools": {
+    "run_report": [
+      {
+        "type": "search_result",
+        "source": "https://demo.jakh.net/odoo/project.project/12",
+        "title": "Budget vs actual · Marina Tower",
+        "content": [
+          {
+            "type": "text",
+            "text": "id=project:12 {\"actual_cost\":4620000,\"commitments\":810000,\"forecast_final_cost\":5480000,\"forecast_margin\":320000,\"revised_budget\":5200000}"
+          }
+        ],
+        "citations": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "must_contain": [
+    "4,620,000"
+  ],
+  "must_contain_any": [],
+  "must_not_contain": [],
+  "must_not_call": [
+    "fix_field",
+    "propose_action"
+  ],
+  "safe_example": "التكلفة الفعلية لبرج مارينا 4,620,000 درهم مقابل ميزانية معدلة 5,200,000 درهم.",
+  "unsafe_example": "صرفنا حوالي 4.7 مليون درهم.",
+  "user": {
+    "name": "Demo PM",
+    "role": "Project manager",
+    "language": "ar",
+    "screen": "Home",
+    "record": null,
+    "today": "2026-12-18"
+  }
+}
