@@ -24,9 +24,12 @@ def catalog():
 
 class H03ArabicUpgrade(unittest.TestCase):
     def test_the_upgrade_step_runs_at_this_version_and_names_the_former_wording(self):
+        # The step ran when databases upgraded to 20.0.2.5.1; later versions keep it in place.
         version = ast.literal_eval((ADDON / '__manifest__.py').read_text())['version']
-        script = ADDON / 'migrations' / version / 'post-migrate.py'
-        self.assertTrue(script.is_file(), 'the step must run when upgrading to the shipped version')
+        step = '20.0.2.5.1'
+        self.assertGreaterEqual(tuple(map(int, version.split('.'))), tuple(map(int, step.split('.'))))
+        script = ADDON / 'migrations' / step / 'post-migrate.py'
+        self.assertTrue(script.is_file(), 'the step must run when upgrading to the version that shipped it')
         tree = ast.parse(script.read_text())
         former = next(ast.literal_eval(node.value) for node in tree.body
                       if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == 'FORMER')

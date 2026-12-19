@@ -82,7 +82,9 @@ class ReleaseReview(unittest.TestCase):
     def test_source_versions(self):
         for mod,ver in {'core':'20.0.2.36.3','branding':'20.0.1.22.4','resources':'20.0.1.36.5',
                         'estimate':'20.0.2.9.1','operations':'20.0.6.29.7'}.items():
-            self.assertEqual(ast.literal_eval((ADDONS/('jakh_'+mod)/'__manifest__.py').read_text())['version'],ver)
+            # The 17 December release shipped these; later releases only move them on.
+            current = ast.literal_eval((ADDONS/('jakh_'+mod)/'__manifest__.py').read_text())['version']
+            self.assertGreaterEqual(tuple(map(int, current.split('.'))), tuple(map(int, ver.split('.'))), mod)
 
     def test_directory_redaction_is_limited_to_linked_demo_presenter(self):
         src = ADDONS/'jakh_resources/models/employee_360.py'
