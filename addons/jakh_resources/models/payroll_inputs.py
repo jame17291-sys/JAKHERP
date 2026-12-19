@@ -41,6 +41,8 @@ class EmployeePay:
     pay: object
     paid_fractions: dict
     overtime: object = None
+    # HR-06: the contract versions of the month, [(start, end, {component: monthly amount})], for the payslip lines.
+    segments: tuple = ()
 
 
 @dataclass
@@ -438,7 +440,11 @@ def payroll_review(env, company_id, start, end, *, include_leave=True, include_r
             continue
         if employee.id not in stopped:
             pays.append(EmployeePay(employee, max(start, employed_from), min(end, employed_through), pay, days,
-                                    overtime.get(employee.id)))
+                                    overtime.get(employee.id), tuple(
+                (version.date_start, version.date_end or end, {
+                    'basic': version.wage, 'housing': version.jakh_housing_allowance,
+                    'transport': version.jakh_transport_allowance, 'other_allowance': version.jakh_other_allowance})
+                for version in contracts)))
     return PayrollReview(issues, pays)
 
 

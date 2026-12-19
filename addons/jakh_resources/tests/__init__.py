@@ -23,3 +23,4 @@ from . import test_payroll_inputs
 from . import test_wage_protection
 from . import test_overtime_pay
 from . import test_final_settlement
+from . import test_payslip_lines

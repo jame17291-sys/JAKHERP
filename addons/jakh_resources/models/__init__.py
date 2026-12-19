@@ -49,3 +49,4 @@ from . import payroll_payment
 from . import payroll_overtime
 from . import final_settlement
 from . import payroll_provision
+from . import payroll_lines

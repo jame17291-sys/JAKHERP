@@ -364,6 +364,7 @@ EXCLUDED = {
     'jakh.final.settlement': 'One leaver at a time; its amounts are calculated, approved and posted, never imported',
     'jakh.payroll.provision': 'Calculated each month from the contracts; never imported',
     'jakh.payroll.provision.line': 'Calculated with its monthly provision; never imported',
+    'jakh.payroll.slip.line': 'Calculated with its payslip when payroll is prepared; never imported',
     'jakh.wps.company': 'Company WPS provider settings, configured on their screen',
     'jakh.wps.export': 'Immutable WPS salary files, generated from approved payroll',
     'jakh.workforce.localization': 'Workforce localization assessments, recorded from the authority portal on their screen',

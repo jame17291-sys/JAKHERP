@@ -228,6 +228,10 @@ payroll_slip_hr,HR payroll slips,jakh.payroll.slip,hr.group_hr_manager,cr,
 payroll_slip_finance,Finance payroll slips,jakh.payroll.slip,jakh_core.group_finance,r,
 payroll_slip_employee,Own posted payslips,jakh.payroll.slip,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('payroll_id.state', '=', 'posted')]"
 payroll_slip_company,Payroll slip company scope,jakh.payroll.slip,,crud,"[('company_id', 'in', company_ids)]"
+payroll_slip_line_hr,HR reads payslip lines,jakh.payroll.slip.line,hr.group_hr_manager,r,
+payroll_slip_line_finance,Finance reads payslip lines,jakh.payroll.slip.line,jakh_core.group_finance,r,
+payroll_slip_line_employee,Own posted payslip lines,jakh.payroll.slip.line,base.group_user,r,"[('slip_id.employee_id.user_id', '=', user.id), ('slip_id.payroll_id.state', '=', 'posted')]"
+payroll_slip_line_company,Payslip line company scope,jakh.payroll.slip.line,,crud,"[('company_id', 'in', company_ids)]"
 payroll_hr_journal,HR reads payroll journals,account.journal,hr.group_hr_manager,r,"[('company_id', 'in', company_ids), ('type', '=', 'general')]"
 payroll_hr_accounts,HR reads payroll account references,account.account,hr.group_hr_manager,r,"[('company_ids', 'in', company_ids), ('account_type', 'in', ['expense', 'expense_direct_cost', 'liability_current', 'liability_non_current', 'asset_current'])]"
 

@@ -142,7 +142,7 @@ class Payroll(models.Model):
         Recharge = self.env['jakh.employee.recharge']
         for line in review.pays:
             employee, pay, paid = line.employee, line.pay, line.paid_fractions.values()
-            super(Payslip,self.env['jakh.payroll.slip']).create({'payroll_id':self.id,'employee_id':employee.id,
+            slip = super(Payslip,self.env['jakh.payroll.slip']).create({'payroll_id':self.id,'employee_id':employee.id,
                 'employee_name':employee.name,'basic':float(pay.basic),'allowances':float(pay.allowances),
                 'gross':float(pay.gross),'deductions':float(pay.deducted),'net':float(pay.net),
                 # HR-03: overtime is the variable pay; its bands and attendance records are frozen with the slip.
@@ -156,6 +156,8 @@ class Payroll(models.Model):
                     'start':line.start.isoformat(), 'end':line.end.isoformat(),
                     'unpaid':sum(fraction == 0 for fraction in paid), 'half_pay':any(0 < fraction < 1 for fraction in paid)}),
                 'deduction_snapshot':json.dumps([{'id':int(d.reference),'applied':str(d.applied),'before':Recharge.browse(int(d.reference)).amount_deducted} for d in pay.deductions])})
+            # HR-06: the payslip's itemised lines, which add up to its totals (payroll_lines).
+            slip._jakh_record_lines(line)
         super().write({'state':'review','prepared_by_id':self.env.uid})
         if review.notes:
             heading = self.env._(_lt('Prepared with these notes:'))
