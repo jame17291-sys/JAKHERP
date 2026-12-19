@@ -40,7 +40,7 @@ class TestArabicCatalogs(unittest.TestCase):
         self.assertEqual({module.name for module in modules}, {
             'jakh_core', 'jakh_estimate', 'jakh_operations', 'jakh_assurance',
             'jakh_migration', 'jakh_workflow', 'jakh_branding', 'jakh_designer', 'jakh_resources', 'jakh_portal',
-            'jakh_mcp', 'jakh_meeting', 'jakh_ai'})
+            'jakh_mcp', 'jakh_meeting', 'jakh_ai', 'jakh_assistant'})
         for module in modules:
             with self.subTest(module=module.name):
                 catalog = polib.pofile(str(module / 'i18n/ar.po'))

@@ -1,0 +1,102 @@
+// Ask panel: an end-side drawer like AI review, full screen on phones. Logical properties keep it
+// right in both directions; Arabic answers run right to left.
+.o_main_navbar .jakh_ask_button .jakh_ask_trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 36px;
+    padding: 5px 9px;
+    margin-inline: 3px;
+    border: 1px solid var(--jakh-line, #e0e7e6);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--jakh-teal, #146e65);
+    font-size: 13px;
+    font-weight: 600;
+    .oi { font-size: 18px; }
+    &:hover { background: #edf6f3; }
+    &:focus-visible { outline: 2px solid #146e65; outline-offset: 2px; }
+}
+
+.jakh-ask-panel {
+    position: fixed;
+    top: var(--jakh-ai-top, 46px);
+    bottom: 0;
+    inset-inline-end: 0;
+    width: 460px;
+    max-width: 100vw;
+    z-index: 1056;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    color: #1f2d2b;
+    border-inline-start: 1px solid var(--jakh-line, #e0e7e6);
+    box-shadow: 0 0 24px rgba(15, 45, 41, .14);
+    overflow-wrap: anywhere;
+    .jakh-ask-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 14px;
+        border-bottom: 1px solid var(--jakh-line, #e0e7e6);
+        background: #f6faf9;
+        h2 { margin: 0; font-size: 16px; color: var(--jakh-teal, #146e65); }
+    }
+    .jakh-ask-body { flex: 1 1 auto; overflow-y: auto; padding: 12px 14px; }
+    .jakh-ask-foot {
+        display: flex;
+        gap: 8px;
+        align-items: flex-end;
+        padding: 10px 14px;
+        border-top: 1px solid var(--jakh-line, #e0e7e6);
+        textarea { resize: none; }
+    }
+    .jakh-ask-note {
+        border: 1px solid #f0d58c;
+        background: #fff9e6;
+        border-radius: 6px;
+        padding: 8px 10px;
+        font-size: 13px;
+    }
+    .jakh-ask-question {
+        margin: 12px 0 6px;
+        padding: 8px 10px;
+        border-radius: 8px;
+        background: #edf6f3;
+        font-weight: 600;
+        white-space: pre-wrap;
+    }
+    .jakh-ask-answer { margin-bottom: 12px; font-size: 14px; }
+    .jakh-ask-text { white-space: pre-wrap; line-height: 1.5; }
+    .jakh-ask-activity { color: #5b6b68; font-size: 13px; margin: 0 0 4px; }
+    .jakh-ask-figure { text-decoration: underline dotted; text-underline-offset: 2px; }
+    .jakh-ask-cite { color: #5b6b68; }
+    .jakh-ask-unchecked, .jakh-ask-confidence { font-size: 13px; margin: 8px 0; }
+    .jakh-ask-unchecked { color: #8a5a00; }
+    .jakh-ask-sources { font-size: 13px; padding-inline-start: 20px; margin: 6px 0 8px; }
+    .jakh-ask-followups .btn { text-align: start; white-space: normal; }
+    .jakh-ask-steps { font-size: 13px; ol { padding-inline-start: 20px; } }
+}
+
+@media (max-width: 767.98px) {
+    .jakh-ask-panel { width: 100vw; top: 0; z-index: 1060; }
+}
+
+// Morning brief on the home screen.
+.jakh-brief {
+    margin: 16px 0;
+    h2 { font-size: 18px; margin: 0 0 8px; }
+    .jakh-brief-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+    .jakh-brief-item {
+        border: 1px solid var(--jakh-line, #e0e7e6);
+        border-inline-start: 4px solid var(--jakh-teal, #146e65);
+        border-radius: 8px;
+        padding: 10px 12px;
+        background: #fff;
+        h3 { font-size: 15px; margin: 2px 0; }
+    }
+    .jakh-brief-label { font-size: 12px; color: #5b6b68; margin: 0; }
+    .jakh-brief-why { font-size: 13px; margin: 4px 0; }
+    .jakh-brief-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .jakh-brief-undo { font-size: 13px; margin-bottom: 6px; }
+}

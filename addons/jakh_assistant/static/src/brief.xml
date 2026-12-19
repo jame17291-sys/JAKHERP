@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_assistant.Brief">
+    <section t-if="this.state.loaded and (this.state.items.length or this.state.undo)" class="jakh-brief" aria-labelledby="jakh-brief-title">
+      <h2 id="jakh-brief-title">Your morning brief</h2>
+      <div t-if="this.state.undo" class="jakh-brief-undo" role="status">
+        <span t-if="this.state.undo.notUseful">Marked not useful. You will see fewer items like this.</span>
+        <span t-else="">Dismissed.</span>
+        <button type="button" class="btn btn-sm btn-link" t-on-click="() => this.undo()">Undo</button>
+      </div>
+      <ol class="jakh-brief-list">
+        <li t-foreach="this.state.items" t-as="item" t-key="item.id" class="jakh-brief-item">
+          <p class="jakh-brief-label"><span t-out="item.label"/><t t-if="item.due_date"> · <span>Due</span> <bdi t-out="item.due_date"/></t><t t-if="this.amount(item)"> · <bdi t-out="this.amount(item)"/></t></p>
+          <h3 dir="auto" t-out="item.title"/>
+          <button type="button" class="btn btn-sm btn-link px-0" t-on-click="() => this.toggleWhy(item)"
+                  t-att-aria-expanded="this.state.why[item.id] ? 'true' : 'false'">Why this?</button>
+          <p t-if="this.state.why[item.id]" class="jakh-brief-why" dir="auto">
+            <t t-out="item.why"/> <span class="text-muted">(<t t-out="item.sources"/> sources in JAKH)</span>
+          </p>
+          <div class="jakh-brief-actions">
+            <button t-foreach="item.actions" t-as="action" t-key="action.index" type="button"
+                    t-att-class="action_index === 0 ? 'btn btn-sm btn-primary' : 'btn btn-sm btn-secondary'"
+                    t-on-click="() => this.act(item, action)" t-out="action.label"/>
+            <button type="button" class="btn btn-sm btn-light" t-on-click="() => this.dismiss(item)">Dismiss</button>
+            <button type="button" class="btn btn-sm btn-light" t-on-click="() => this.dismiss(item, true)">Not useful</button>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </t>
+
+  <t t-name="jakh_assistant.HomeBrief" t-inherit="jakh_core.Home" t-inherit-mode="extension">
+    <xpath expr="//header[hasclass('jakh-home-welcome')]" position="after">
+      <JakhBrief/>
+    </xpath>
+  </t>
+</templates>

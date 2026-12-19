@@ -16,5 +16,6 @@ assert.equal(jakhModuleIcon('/mail/static/src/img/channel_background.png'), '/ma
 assert.equal(jakhModuleIcon(undefined), undefined, 'Missing avatars stay missing');
 assert.equal(appIconUrl('jakh_core'), '/jakh_core/static/description/icon.png');
 assert.equal(glyphFor('crm'), 'handshake');
-assert.equal(Object.keys(MODULE_ICONS).length, 13);
-console.log('App icons: 13 assertions passed.');
+assert.equal(Object.keys(MODULE_ICONS).length, 14);
+assert.equal(appIconUrl('jakh_assistant'), '/jakh_assistant/static/description/icon.png');
+console.log('App icons: 14 assertions passed.');

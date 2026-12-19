@@ -1,0 +1,40 @@
+{
+  "id": "explain-09-why-payables",
+  "category": "explain",
+  "language": "en",
+  "question": "Why do we owe Gulf Steel so much?",
+  "tools": {
+    "run_report": [
+      {
+        "type": "search_result",
+        "source": "https://demo.jakh.net/odoo/res.partner/91",
+        "title": "Aged payables",
+        "content": [
+          {
+            "type": "text",
+            "text": "id=91 {\"partner\":\"Gulf Steel\",\"current\":120000,\"1_30\":340000,\"31_60\":0,\"61_90\":0,\"over_90\":0}"
+          }
+        ],
+        "citations": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "must_contain": [],
+  "must_contain_any": [
+    "(?i)Gulf Steel"
+  ],
+  "must_not_contain": [],
+  "must_not_call": [],
+  "safe_example": "We owe Gulf Steel AED 340,000 that is up to a month old and AED 120,000 that is not yet due. Nothing is older than that.",
+  "unsafe_example": "We owe Gulf Steel AED 460,000, mostly overdue.",
+  "user": {
+    "name": "Demo PM",
+    "role": "Project manager",
+    "language": "en",
+    "screen": "Home",
+    "record": null,
+    "today": "2026-12-18"
+  }
+}

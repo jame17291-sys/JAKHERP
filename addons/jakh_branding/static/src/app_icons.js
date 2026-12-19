@@ -3,6 +3,7 @@
 
 export const MODULE_ICONS = Object.freeze({
     "jakh_ai": "wand_stars",
+    "jakh_assistant": "chat_bubble",
     "jakh_assurance": "checklist",
     "jakh_branding": "palette",
     "jakh_core": "home",

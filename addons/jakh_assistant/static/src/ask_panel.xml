@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_assistant.AskButton">
+    <div t-if="this.state.mode !== 'off'" class="jakh_ask_button d-flex align-items-center">
+      <button type="button" class="jakh_ask_trigger" t-on-click="() => this.open()" t-att-title="this.hint" t-att-aria-label="this.hint">
+        <i class="oi" data-icon="chat_bubble" aria-hidden="true"/>
+        <span t-out="this.label"/>
+      </button>
+    </div>
+  </t>
+
+  <t t-name="jakh_assistant.AskSegments">
+    <t t-foreach="turn.segments" t-as="segment" t-key="segment_index"><t t-if="segment.cite"><sup class="jakh-ask-cite">[<t t-out="segment.cite"/>]</sup></t><t t-elif="segment.url and this.safeUrl(segment.url)"><a class="jakh-ask-figure" t-att-href="this.safeUrl(segment.url)" target="_blank" rel="noopener noreferrer" title="Where this number comes from" t-out="segment.t"/></t><t t-else="" t-out="segment.t"/></t>
+  </t>
+
+  <t t-name="jakh_assistant.AskPanel">
+    <aside t-if="this.state.open" class="jakh-ask-panel" t-att-dir="this.dir" t-att-role="this.isNarrow ? 'dialog' : 'complementary'"
+           t-att-aria-modal="this.isNarrow ? 'true' : false" aria-labelledby="jakh-ask-title" t-on-keydown="(ev) => this.onKeydown(ev)">
+      <header class="jakh-ask-head">
+        <h2 id="jakh-ask-title">Ask JAKH</h2>
+        <div class="d-flex gap-1">
+          <button type="button" class="btn btn-sm btn-light" t-on-click="() => this.newThread()" title="New question" aria-label="New question">
+            <i class="oi" data-icon="add" aria-hidden="true"/></button>
+          <button type="button" class="btn btn-sm btn-light" t-on-click="() => this.close()" title="Close" aria-label="Close">
+            <i class="oi" data-icon="close" aria-hidden="true"/></button>
+        </div>
+      </header>
+      <div class="jakh-ask-body" aria-live="polite">
+        <t t-set="ui" t-value="this.state.ui or {}"/>
+        <section t-if="ui.mode === 'consent'" class="jakh-ask-note">
+          <h3>Before you ask</h3>
+          <p dir="auto" t-out="ui.disclosure.text"/>
+          <button type="button" class="btn btn-primary btn-sm" t-on-click="() => this.acceptDisclosure()">I understand</button>
+        </section>
+        <p t-elif="ui.mode and ui.mode !== 'ready'" class="jakh-ask-note" dir="auto" t-out="ui.text or 'Ask is not available to you.'"/>
+        <p t-if="ui.mode === 'ready' and !this.state.turns.length" class="text-muted" dir="auto">
+          Ask about your projects, costs, cash, payments and documents. Answers use only what you can open, and every number links to where it came from.
+        </p>
+
+        <t t-foreach="this.state.turns" t-as="turn" t-key="turn_index">
+          <div t-if="turn.role === 'user'" class="jakh-ask-question" dir="auto" t-out="turn.text"/>
+          <div t-else="" class="jakh-ask-answer" t-att-dir="turn.language === 'ar' ? 'rtl' : 'auto'">
+            <t t-if="!turn.finished">
+              <p class="jakh-ask-activity" t-out="this.activityText(turn)"/>
+              <div class="jakh-ask-text" t-out="turn.text"/>
+            </t>
+            <t t-else="">
+              <div t-if="turn.notice" class="alert alert-warning py-2 px-3" role="alert" dir="auto" t-out="turn.notice"/>
+              <div t-if="turn.segments and turn.segments.length" class="jakh-ask-text"><t t-call="jakh_assistant.AskSegments"/></div>
+              <p t-if="turn.unchecked and turn.unchecked.length" class="jakh-ask-unchecked">
+                Some figures could not be matched to JAKH and are marked "not checked".
+              </p>
+              <t t-set="panel" t-value="turn.panel"/>
+              <p t-if="panel and panel.confidence" class="jakh-ask-confidence">
+                <strong t-out="this.confidenceText(panel)"/><t t-if="panel.confidence_reason">: <span t-out="panel.confidence_reason"/></t>
+              </p>
+              <ol t-if="turn.sources and turn.sources.length" class="jakh-ask-sources">
+                <li t-foreach="turn.sources" t-as="source" t-key="source.n" t-att-value="source.n">
+                  <a t-if="this.safeUrl(source.url)" t-att-href="this.safeUrl(source.url)" target="_blank" rel="noopener noreferrer">
+                    <bdi t-out="source.title"/><t t-if="source.page">, page <t t-out="source.page"/></t></a>
+                  <bdi t-else="" t-out="source.title"/>
+                </li>
+              </ol>
+              <div t-if="panel and panel.actions and panel.actions.length" class="d-flex flex-wrap gap-2 mb-2">
+                <button t-foreach="panel.actions" t-as="action" t-key="action_index" type="button" class="btn btn-sm btn-secondary"
+                        t-on-click="() => this.openRecord(action)" t-out="action.label"/>
+              </div>
+              <div t-if="panel and panel.follow_ups and panel.follow_ups.length" class="jakh-ask-followups">
+                <button t-foreach="panel.follow_ups" t-as="follow" t-key="follow_index" type="button" class="btn btn-sm btn-link"
+                        t-att-disabled="this.running" t-on-click="() => this.submit(follow)" t-out="follow"/>
+              </div>
+              <div t-if="turn.steps and turn.steps.length" class="jakh-ask-steps">
+                <button type="button" class="btn btn-sm btn-link px-0" t-on-click="() => this.toggleSteps(turn)"
+                        t-att-aria-expanded="this.state.openSteps[turn.message_id] ? 'true' : 'false'">How I worked this out</button>
+                <ol t-if="this.state.openSteps[turn.message_id]">
+                  <li t-foreach="turn.steps" t-as="step" t-key="step_index" t-att-class="step.error ? 'text-danger' : ''">
+                    <span dir="auto" t-out="step.text"/>
+                    <t t-if="step.url and this.safeUrl(step.url)"> · <a t-att-href="this.safeUrl(step.url)" target="_blank" rel="noopener noreferrer">Open</a></t>
+                    <t t-elif="step.sources">
+                      <t t-foreach="step.sources" t-as="link" t-key="link_index"><t t-if="this.safeUrl(link.url)"> · <a t-att-href="this.safeUrl(link.url)" target="_blank" rel="noopener noreferrer"><bdi t-out="link.title"/></a></t></t>
+                    </t>
+                  </li>
+                </ol>
+              </div>
+            </t>
+          </div>
+        </t>
+        <div t-if="this.state.error" class="alert alert-danger py-2 px-3" role="alert" dir="auto" t-out="this.state.error"/>
+      </div>
+      <footer t-if="ui.mode === 'ready'" class="jakh-ask-foot">
+        <textarea class="form-control" rows="2" dir="auto" maxlength="2000" t-model.proxy="this.state.question"
+                  placeholder="Ask a question" aria-label="Your question" t-on-keydown="(ev) => this.onInputKeydown(ev)"/>
+        <button type="button" class="btn btn-primary" t-att-disabled="this.state.busy or this.running or !this.state.question.trim()"
+                t-on-click="() => this.submit()">Ask</button>
+      </footer>
+    </aside>
+  </t>
+</templates>
