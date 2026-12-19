@@ -5,6 +5,8 @@ from lxml import etree
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
+from ..text_case import sentence_case
+
 # Preliminaries headings (1 November 2026, plan M1), in the order of NRM2 work section 1 (main
 # contractor's cost items), with the employer's requirements first and mobilisation and
 # demobilisation last. Estimate preliminaries lines use them, and so do the preliminaries WBS
@@ -22,17 +24,17 @@ PRELIMS_HEADINGS = [
 # Native apps on the JAKH home screen or inside a JAKH area, with contracting names.
 # (menu, name, sequence, area): an area of None makes the app a home-screen app of its own.
 NATIVE_APPS = (
-    ('crm.crm_menu_root', 'CRM & Opportunities', 10, 'jakh_core.menu_area_sales'),
-    ('sale.sale_menu_root', 'Sales & Quotations', 20, 'jakh_core.menu_area_sales'),
-    ('jakh_estimate.menu_estimates', 'Tender & Estimating', 30, 'jakh_core.menu_area_sales'),
+    ('crm.crm_menu_root', 'CRM & opportunities', 10, 'jakh_core.menu_area_sales'),
+    ('sale.sale_menu_root', 'Sales & quotations', 20, 'jakh_core.menu_area_sales'),
+    ('jakh_estimate.menu_estimates', 'Tender & estimating', 30, 'jakh_core.menu_area_sales'),
     ('project.menu_main_pm', 'Project register', 10, 'jakh_core.menu_area_projects'),
     ('purchase.menu_purchase_root', 'Purchasing', 20, 'jakh_core.menu_area_procurement'),
     ('stock.menu_stock_root', 'Inventory', 20, 'jakh_core.menu_area_stores'),
-    ('account.menu_finance', 'Finance & Accounting', 75, None),
+    ('account.menu_finance', 'Finance & accounting', 75, None),
     ('contacts.menu_contacts', 'Contacts', 10, 'jakh_core.menu_area_productivity'),
-    ('mail.menu_root_discuss', 'Team Discussions', 20, 'jakh_core.menu_area_productivity'),
+    ('mail.menu_root_discuss', 'Team discussions', 20, 'jakh_core.menu_area_productivity'),
     ('calendar.mail_menu_calendar', 'Calendar', 30, 'jakh_core.menu_area_productivity'),
-    ('project_todo.menu_todo_todos', 'My Tasks', 40, 'jakh_core.menu_area_productivity'),
+    ('project_todo.menu_todo_todos', 'My tasks', 40, 'jakh_core.menu_area_productivity'),
 )
 # Technical native tools kept inside Settings & Administration. Saved-dashboard set-up left
 # Reports on 31 October 2026: the Reports area holds reports, not configuration.
@@ -215,7 +217,7 @@ class Project(models.Model):
 
     jakh_country = fields.Selection([('sa', 'Saudi Arabia'), ('ae', 'United Arab Emirates')], string='Operating jurisdiction')
     jakh_wbs_ids = fields.One2many('jakh.wbs', 'project_id', string='WBS / Cost Control')
-    jakh_source_ref = fields.Char(copy=False, index=True)
+    jakh_source_ref = fields.Char(string='Source reference', copy=False, index=True)
 
     @api.model
     def _get_view(self, view_id=None, view_type='form', **options):
@@ -321,6 +323,32 @@ class ModuleMenu(models.Model):
         return result
 
     @api.model
+    def _jakh_sentence_case_native_menus(self):
+        """The engine's menus and the pages they open in sentence case, like JAKH's own (owner, 18 December 2026).
+
+        Only the English source name changes; Arabic and other translations are kept as they are. Menus JAKH
+        names itself (its areas, NATIVE_APPS, RENAMED_NATIVE_MENUS, Saved Dashboards) keep their chosen names.
+        """
+        chosen = {xmlid for xmlid, *_rest in NATIVE_APPS} | {xmlid for xmlid, _name in RENAMED_NATIVE_MENUS}
+        chosen.add('spreadsheet_dashboard.spreadsheet_dashboard_menu_root')
+        data = self.env['ir.model.data'].sudo().search([('model', '=', 'ir.ui.menu')])
+        native = {row.res_id for row in data
+                  if not row.module.startswith(('jakh_', '__')) and row.complete_name not in chosen}
+        seen = set()
+        menus = self.sudo().with_context(lang='en_US', active_test=False).browse(sorted(native)).exists()
+        for menu in menus:
+            if menu.name and sentence_case(menu.name) != menu.name:
+                menu.write({'name': sentence_case(menu.name)})
+            action = menu.action
+            if not action or (action._name, action.id) in seen:
+                continue
+            seen.add((action._name, action.id))
+            xmlid = action.get_external_id().get(action.id, '')
+            name = action.with_context(lang='en_US').name
+            if xmlid and not xmlid.startswith(('jakh_', '__')) and name and sentence_case(name) != name:
+                action.with_context(lang='en_US').write({'name': sentence_case(name)})
+
+    @api.model
     def _jakh_configure_module_menus(self):
         if not self.env.is_system():
             raise AccessError(self.env._('Module menu configuration requires system administration.'))
@@ -341,7 +369,7 @@ class ModuleMenu(models.Model):
         # Saved analytical dashboards are reports.
         saved_reports = self.env.ref('spreadsheet_dashboard.spreadsheet_dashboard_menu_root', raise_if_not_found=False)
         if saved_reports:
-            saved_reports.with_context(lang='en_US').write({'parent_id': reports.id, 'name': 'Saved Dashboards', 'sequence': 60})
+            saved_reports.with_context(lang='en_US').write({'parent_id': reports.id, 'name': 'Saved dashboards', 'sequence': 60})
         # My Dashboard is first in Saved Dashboards. jakh_resources explicitly installs
         # board; a core-only deployment still handles its absence safely.
         my_dashboard = self.env.ref('board.menu_board_my_dash', raise_if_not_found=False)
@@ -361,6 +389,7 @@ class ModuleMenu(models.Model):
                     # Upstream translations describe the replaced name; this addon's ar.po
                     # supplies the new one when translations load.
                     menu.update_field_translations('name', dict.fromkeys(translated, False))
+        self._jakh_sentence_case_native_menus()
         finance = self.env.ref('jakh_core.group_finance')
         for xmlid in FINANCE_ONLY_MARGIN_MENUS:
             if menu := self.env.ref(xmlid, raise_if_not_found=False):

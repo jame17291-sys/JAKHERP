@@ -92,6 +92,24 @@ class TestJakhNavigation(TransactionCase):
             menu=self.ref(xmlid)
             if menu:self.assertEqual(menu.parent_id,self.ref('jakh_core.menu_area_sales'))
 
+    def test_engine_menus_and_pages_read_in_sentence_case_and_keep_their_translations(self):
+        """Owner, 18 December 2026: the engine's menus capitalised every word beside JAKH's sentence case."""
+        menu = self.ref('purchase.menu_purchase_rfq')
+        if not menu:
+            self.skipTest('Purchase is not installed')
+        self.env['res.lang']._activate_lang('ar_001')
+        menu.with_context(lang='en_US').write({'name': 'Requests for Quotation'})
+        menu.action.with_context(lang='en_US').write({'name': 'Requests for Quotation'})
+        menu.update_field_translations('name', {'ar_001': 'طلبات عروض الأسعار'})
+        self.env['ir.ui.menu']._jakh_configure_module_menus()
+        self.assertEqual(menu.with_context(lang='en_US').name, 'Requests for quotation')
+        self.assertEqual(menu.action.with_context(lang='en_US').name, 'Requests for quotation')
+        self.assertEqual(menu.with_context(lang='ar_001').name, 'طلبات عروض الأسعار', 'Arabic is kept')
+        # Names JAKH chose itself keep their own capitals.
+        for xmlid, name, _sequence, _area in NATIVE_APPS:
+            if chosen := self.ref(xmlid):
+                self.assertEqual(chosen.with_context(lang='en_US').name, name)
+
     def test_menu_move_repairs_stale_subtree_paths_without_changing_actions_or_groups(self):
         Menu = self.env['ir.ui.menu']
         first = Menu.create({'name': 'Synthetic source folder'})

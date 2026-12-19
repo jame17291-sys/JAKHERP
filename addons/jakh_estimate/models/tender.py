@@ -36,8 +36,8 @@ class CrmLead(models.Model):
     jakh_bond_status = fields.Selection([('na', 'Not required'), ('missing', 'Missing'), ('short', 'Expires before bid validity ends'), ('ok', 'Covers bid validity')],
                                         string='Bond check', compute='_compute_bond_status')
     jakh_clarification_ids = fields.One2many('jakh.tender.clarification', 'lead_id', string='Clarifications')
-    jakh_open_clarifications = fields.Integer(compute='_compute_open_clarifications')
-    jakh_journey = fields.Json(compute='_compute_jakh_journey')
+    jakh_open_clarifications = fields.Integer(string='Open clarifications', compute='_compute_open_clarifications')
+    jakh_journey = fields.Json(string='Tender journey', compute='_compute_jakh_journey')
 
     @api.depends('jakh_bond_required', 'jakh_bond_expiry', 'jakh_submission_deadline', 'jakh_bid_validity_days')
     def _compute_bond_status(self):

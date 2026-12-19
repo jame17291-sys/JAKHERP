@@ -29,7 +29,7 @@ def _decimal(value):
 class PurchaseOrderLine(models.Model):
     _inherit = 'purchase.order.line'
 
-    jakh_amendment_id = fields.Many2one('jakh.subcontract.amendment', readonly=True, copy=False, check_company=True)
+    jakh_amendment_id = fields.Many2one('jakh.subcontract.amendment', string='Subcontract amendment', readonly=True, copy=False, check_company=True)
 
     def _jakh_bill_taxes(self):
         """Taxes of a supplier bill line for certified subcontract work. A subcontract order line without
@@ -119,7 +119,7 @@ class PurchaseOrderLine(models.Model):
 class PurchaseOrder(models.Model):
     _inherit = 'purchase.order'
 
-    jakh_subcontract_amendment_ids = fields.One2many('jakh.subcontract.amendment', 'purchase_order_id', readonly=True)
+    jakh_subcontract_amendment_ids = fields.One2many('jakh.subcontract.amendment', 'purchase_order_id', string='Subcontract amendments', readonly=True)
 
     def write(self, values):
         if values.get('state') == 'cancel' and self.filtered('jakh_request_id') and self.env.context.get('_jakh_subcontract_cancel') is not _CONTROLLED_CANCEL:
@@ -344,7 +344,7 @@ class SubcontractServiceReversal(models.Model):
 class AccountMove(models.Model):
     _inherit = 'account.move'
 
-    jakh_service_entry_id = fields.Many2one('jakh.subcontract.service.entry', readonly=True, copy=False, check_company=True)
+    jakh_service_entry_id = fields.Many2one('jakh.subcontract.service.entry', string='Service entry', readonly=True, copy=False, check_company=True)
     _one_service_bill = models.Constraint('UNIQUE(jakh_service_entry_id)', 'Create a service-entry bill only once.')
 
     @api.model_create_multi

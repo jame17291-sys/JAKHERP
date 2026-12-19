@@ -20,11 +20,11 @@
     </field>
   </record>
   <record id="action_correspondence_policy" model="ir.actions.act_window">
-    <field name="name">Correspondence Approval Steps</field>
+    <field name="name">Correspondence approval steps</field>
     <field name="res_model">jakh.correspondence.policy</field>
     <field name="view_mode">list</field>
   </record>
-  <menuitem id="menu_correspondence_policy" name="Correspondence Approval Steps" sequence="54"
+  <menuitem id="menu_correspondence_policy" name="Correspondence approval steps" sequence="54"
             parent="menu_area_contract_administration" action="action_correspondence_policy"
             groups="jakh_core.group_manager"/>
   <record id="form_correspondence_decision" model="ir.ui.view">

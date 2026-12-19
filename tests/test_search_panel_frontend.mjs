@@ -52,7 +52,52 @@ const groupable = [
     { name: 'date_deadline', string: 'Expected closing', type: 'date' }, { name: 'x_props', string: 'Props', type: 'properties' },
 ];
 check(() => assert.deepEqual(logic.rankGroupableFields(groupable, new Set(['user_id'])).map((f) => f.name),
-    ['stage_id', 'partner_id', 'priority', 'date_deadline', 'create_date', 'tag_ids']));
+    ['create_date', 'partner_id', 'date_deadline', 'priority', 'stage_id', 'tag_ids'], 'A to Z by label'));
+
+// Group by (18 December 2026, owner's Users screenshot): A to Z, no repeat of a suggested label, no engine fields.
+const users = [
+    { name: 'activity_state', string: 'Activity State', type: 'selection' },
+    { name: 'manual_im_status', string: 'IM status manually set by the user', type: 'selection' },
+    { name: 'odoobot_state', string: 'JAKH Assistant Status', type: 'selection' },
+    { name: 'state_id', string: 'State', type: 'many2one', relation: 'res.country.state' },
+    { name: 'create_uid', string: 'Created by', type: 'many2one', relation: 'res.users' },
+    { name: 'company_id', string: 'Company', type: 'many2one', relation: 'res.company' },
+    { name: 'parent_id', string: 'Related Company', type: 'many2one', relation: 'res.partner' },
+    { name: 'city_id', string: 'City ID', type: 'many2one', relation: 'res.city' },
+    { name: 'action_id', string: 'Home Action', type: 'many2one', relation: 'ir.actions.actions' },
+    { name: 'next_rank_id', string: 'Next Rank', type: 'many2one', relation: 'gamification.karma.rank' },
+    { name: 'property_account_payable_id', string: 'Account Payable', type: 'many2one', relation: 'account.account' },
+    { name: 'jakh_access_preset_id', string: 'Applied access preset', type: 'many2one', relation: 'jakh.access.preset' },
+    { name: 'country_id', string: 'Country', type: 'many2one', relation: 'res.country' },
+    { name: 'group_ids', string: 'Groups', type: 'many2many', relation: 'res.groups' },
+    { name: 'category_id', string: 'Tags', type: 'many2many', relation: 'res.partner.category' },
+    { name: 'share', string: 'Share User', type: 'boolean' },
+    { name: 'is_company', string: 'Is a Company', type: 'boolean' },
+    { name: 'email', string: 'Email', type: 'char' },
+    { name: 'karma', string: 'Karma', type: 'integer' },
+    { name: 'jakh_demo_email_sha', string: 'Demo sign-in email (SHA-256)', type: 'selection' },
+    { name: 'create_date', string: 'Created on', type: 'datetime' },
+    { name: 'message_main_attachment_id', string: 'Main Attachment', type: 'many2one', relation: 'ir.attachment' },
+];
+const otherUsers = logic.rankGroupableFields(users, new Set(['lang']), { offeredLabels: ['Company', 'Language'] });
+check(() => assert.deepEqual(otherUsers.map((f) => f.string),
+    ['Applied access preset', 'Country', 'Created by', 'Created on', 'Is a Company', 'Related Company', 'State', 'Tags']));
+check(() => assert.ok(!otherUsers.some((f) => f.string === 'Company'), 'a suggested label is not listed again'));
+const shortList = logic.rankGroupableFields(users, new Set(), { limit: 3 });
+check(() => assert.deepEqual(shortList.map((f) => f.string), ['Applied access preset', 'Company', 'Created by']),
+    'closed list: the most useful few, still A to Z');
+check(() => assert.deepEqual(logic.rankGroupableFields([
+    { name: 'a', string: 'company', type: 'many2one' }, { name: 'company_id', string: 'Company', type: 'many2one' },
+]).map((f) => f.name), ['company_id'], 'one entry per label, the more useful field kept'));
+// Arabic labels sort in Arabic letter order; numbers sort as numbers.
+const arabic = [{ name: 'c', string: 'المورد', type: 'many2one' }, { name: 'a', string: 'الحالة', type: 'selection' },
+    { name: 'b', string: 'تاريخ الطلب', type: 'date' }, { name: 'd', string: 'المشتري', type: 'many2one' }];
+check(() => assert.deepEqual(logic.sortByLabel(arabic, 'ar_001').map((f) => f.string), ['الحالة', 'المشتري', 'المورد', 'تاريخ الطلب'], 'Arabic letter order (alef before ta)'));
+check(() => assert.deepEqual(logic.sortByLabel([{ name: 'x', string: 'Level 10' }, { name: 'y', string: 'level 2' }], 'en_US')
+    .map((f) => f.string), ['level 2', 'Level 10']));
+check(() => assert.ok(logic.isTechnicalGroupField('activity_state', { type: 'selection', string: 'Activity State' })));
+check(() => assert.ok(!logic.isTechnicalGroupField('state', { type: 'selection', string: 'Status' })));
+check(() => assert.ok(logic.isTechnicalGroupField('partner_ref', { type: 'char', string: 'Vendor Reference' }), 'free text is not a group'));
 
 // The "Find" box: Arabic letter forms and diacritics fold; every word must match.
 check(() => assert.equal(logic.normalizeText('أمرُ الشراءِ'), 'امر الشراء'));
@@ -97,6 +142,8 @@ const common = filterLogic.commonFieldNames(['name', 'partner_id'], ['state', 'p
 check(() => assert.deepEqual(common.slice(0, 3), ['name', 'partner_id', 'state']));
 const defs = { zeta: { string: 'Zeta' }, name: { string: 'Number' }, alpha: { string: 'Alpha' }, partner_id: { string: 'Customer' } };
 check(() => assert.deepEqual(filterLogic.sortFieldNames(defs, common), ['name', 'partner_id', 'alpha', 'zeta']));
+check(() => assert.deepEqual(filterLogic.sortFieldNames({ b: { string: 'beta' }, a: { string: 'Alpha' }, z: { string: 'Zeta' } }, [], 'ar_001'),
+    ['a', 'b', 'z'], 'upper and lower case sort together'));
 check(() => assert.equal(filterLogic.defaultRuleField({ id: { type: 'integer' }, x: { type: 'json' }, partner_id: { type: 'many2one' } }, ['x', 'partner_id']), 'partner_id'));
 const tree = { type: 'connector', value: '&', children: [
     { type: 'condition', path: 'partner_id', operator: 'in', value: [] },
@@ -374,6 +421,24 @@ sidebar.toggleBranch({ id: 31 });
 check(() => same(snapshot(sidebar.state.expanded), { 31: true, 30: true }, 'opening a group closes others, keeps the current one'));
 sidebar.toggleBranch({ id: 31 });
 check(() => assert.equal(sidebar.state.expanded[31], false));
+
+// The panel's "Any other field": short list A to Z, then every field A to Z; a suggested label is not repeated.
+{
+    const bar = panel({ query: [], searchViewFields: {}, searchItems: {}, groupBy: [] });
+    Object.defineProperty(bar, 'groupByItems', { value: [{ fieldName: 'parent_id', description: 'Company' }] });
+    bar.fields = [
+        ...Array.from({ length: 10 }, (_, i) => ({ name: `x_${i}_id`, string: `Field ${10 - i}`, type: 'many2one', relation: 'res.partner' })),
+        { name: 'company_id', string: 'Company', type: 'many2one', relation: 'res.company' },
+        { name: 'manual_im_status', string: 'IM status manually set by the user', type: 'selection' },
+    ];
+    const closed = bar.jakhOtherFields;
+    check(() => same(closed.fields.map((f) => f.string), ['Field 1', 'Field 2', 'Field 3', 'Field 4', 'Field 5', 'Field 6']));
+    check(() => assert.equal(closed.more, 4));
+    bar.jakhShowAllFields();
+    check(() => same(bar.jakhOtherFields.fields.map((f) => f.string), Array.from({ length: 10 }, (_, i) => `Field ${i + 1}`)));
+    bar.jakhSetQuery('field 1');
+    check(() => same(bar.jakhOtherFields.fields.map((f) => f.string), ['Field 1', 'Field 10']));
+}
 
 // The area as the first breadcrumb: not on the home screen, the area page itself, phones or areas without a page.
 const crumbSource = stripModule(read(branding, 'static/src/area_crumb.js'));

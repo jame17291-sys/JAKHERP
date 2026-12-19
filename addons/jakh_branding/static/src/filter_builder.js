@@ -103,7 +103,7 @@ export class JakhFilterDomainSelector extends DomainSelector {
         const extractProps = info.extractProps;
         return {
             ...info,
-            extractProps: (params) => ({ ...extractProps(params), sort: (fieldDefs) => sortFieldNames(fieldDefs, builder.common) }),
+            extractProps: (params) => ({ ...extractProps(params), sort: (fieldDefs) => sortFieldNames(fieldDefs, builder.common, user.lang) }),
         };
     }
 

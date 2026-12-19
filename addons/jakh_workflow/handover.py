@@ -83,7 +83,7 @@ class Estimate(models.Model):
 
 class Contract(models.Model):
     _inherit = 'jakh.project.contract'
-    jakh_estimate_id = fields.Many2one('jakh.estimate', readonly=True, copy=False, check_company=True)
+    jakh_estimate_id = fields.Many2one('jakh.estimate', string='Estimate', readonly=True, copy=False, check_company=True)
     _estimate_unique = models.Constraint('UNIQUE(jakh_estimate_id)', 'An approved study creates only one commercial contract.')
 
     @api.model_create_multi

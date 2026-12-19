@@ -180,7 +180,7 @@ class ReportInbox(models.Model):
 class ConstructionDashboard(models.Model):
     _inherit = 'spreadsheet.dashboard'
 
-    jakh_construction_code = fields.Char(readonly=True, copy=False)
+    jakh_construction_code = fields.Char(string='Construction dashboard code', readonly=True, copy=False)
 
     @api.model
     def get_jakh_dashboard_data(self, dashboard_id):

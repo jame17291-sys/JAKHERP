@@ -118,7 +118,7 @@ class PurchaseOrder(models.Model):
     _inherit = 'purchase.order'
     jakh_portal_project_id = fields.Many2one('project.project', string='Supplier portal project', check_company=True,
         help='Explicit project for requests for quotation without a JAKH requisition. Give the supplier a dated project party membership too.')
-    jakh_external_scope = fields.Boolean(compute='_compute_external_scope', search='_search_external_scope', store=False)
+    jakh_external_scope = fields.Boolean(string='Shared with external parties', compute='_compute_external_scope', search='_search_external_scope', store=False)
 
     def _compute_external_scope(self):
         allowed = set(self.sudo().search(Domain('id', 'in', self.ids) & external_domain(self.env, self._name)).ids)
@@ -140,7 +140,7 @@ class PurchaseOrder(models.Model):
 
 class AccountMove(models.Model):
     _inherit = 'account.move'
-    jakh_external_scope = fields.Boolean(compute='_compute_external_scope', search='_search_external_scope', store=False)
+    jakh_external_scope = fields.Boolean(string='Shared with external parties', compute='_compute_external_scope', search='_search_external_scope', store=False)
 
     def _compute_external_scope(self):
         allowed = set(self.sudo().search(Domain('id', 'in', self.ids) & external_domain(self.env, self._name)).ids)
@@ -185,7 +185,7 @@ def sales_orders(env):
 
 class SaleOrder(models.Model):
     _inherit = 'sale.order'
-    jakh_external_scope = fields.Boolean(compute='_compute_external_scope', search='_search_external_scope', store=False)
+    jakh_external_scope = fields.Boolean(string='Shared with external parties', compute='_compute_external_scope', search='_search_external_scope', store=False)
 
     def _compute_external_scope(self):
         allowed = set(self.sudo().search(Domain('id', 'in', self.ids) & external_domain(self.env, self._name)).ids)

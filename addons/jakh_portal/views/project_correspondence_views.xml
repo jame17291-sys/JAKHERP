@@ -131,7 +131,7 @@
     </field>
   </record>
   <record id="action_project_correspondence" model="ir.actions.act_window">
-    <field name="name">Project Correspondence</field>
+    <field name="name">Project correspondence</field>
     <field name="res_model">jakh.project.correspondence</field>
     <field name="view_mode">list,form</field>
     <field name="search_view_id" ref="project_correspondence_search"/>
@@ -144,15 +144,15 @@
     <field name="context">{'default_kind':'transmittal','default_direction':'outgoing'}</field>
   </record>
   <record id="action_project_samples" model="ir.actions.act_window">
-    <field name="name">Sample Requests</field>
+    <field name="name">Sample requests</field>
     <field name="res_model">jakh.project.correspondence</field>
     <field name="view_mode">list,form</field>
     <field name="domain">[('kind','=','sample')]</field>
     <field name="context">{'default_kind':'sample','default_direction':'outgoing'}</field>
   </record>
-  <menuitem id="menu_project_correspondence" name="Project Correspondence" parent="menu_area_contract_administration" action="action_project_correspondence" sequence="51"/>
+  <menuitem id="menu_project_correspondence" name="Project correspondence" parent="menu_area_contract_administration" action="action_project_correspondence" sequence="51"/>
   <menuitem id="menu_project_transmittals" name="Transmittals" parent="menu_area_contract_administration" action="action_project_transmittals" sequence="52"/>
-  <menuitem id="menu_project_samples" name="Sample Requests" parent="menu_area_contract_administration" action="action_project_samples" sequence="53"/>
+  <menuitem id="menu_project_samples" name="Sample requests" parent="menu_area_contract_administration" action="action_project_samples" sequence="53"/>
 
   <record id="project_task_correspondence" model="ir.ui.view">
     <field name="name">project.task.jakh.correspondence</field>

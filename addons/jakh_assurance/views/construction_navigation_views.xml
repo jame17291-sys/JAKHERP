@@ -12,7 +12,7 @@
   </record>
   <menuitem id="menu_general_inspections" name="All inspections" parent="menu_quality_control" sequence="30" action="action_general_inspections"/>
   <record id="action_ncrs" model="ir.actions.act_window">
-    <field name="name">Non-Conformance Reports (NCR)</field>
+    <field name="name">Non-conformance reports (NCR)</field>
     <field name="res_model">jakh.assurance.case</field>
     <field name="view_mode">list,form</field>
     <field name="domain">[('kind', '=', 'ncr')]</field>
@@ -21,7 +21,7 @@
       <p>Record and follow non-conformance reports (ncr), assign responsibility and retain the existing verification history.</p>
     </field>
   </record>
-  <menuitem id="menu_ncrs" name="Non-Conformance Reports (NCR)" parent="menu_quality_control" sequence="40" action="action_ncrs"/>
+  <menuitem id="menu_ncrs" name="Non-conformance reports (NCR)" parent="menu_quality_control" sequence="40" action="action_ncrs"/>
   <record id="action_corrective_actions" model="ir.actions.act_window">
     <field name="name">Corrective actions</field>
     <field name="res_model">jakh.assurance.case</field>
@@ -34,7 +34,7 @@
   </record>
   <menuitem id="menu_corrective_actions" name="Corrective actions" parent="menu_quality_control" sequence="60" action="action_corrective_actions"/>
   <record id="action_permits" model="ir.actions.act_window">
-    <field name="name">Permits to Work (PTW)</field>
+    <field name="name">Permits to work (PTW)</field>
     <field name="res_model">jakh.assurance.case</field>
     <field name="view_mode">list,form</field>
     <field name="domain">[('kind', '=', 'permit')]</field>
@@ -43,7 +43,7 @@
       <p>Record and follow permits to work (ptw), assign responsibility and retain the existing verification history.</p>
     </field>
   </record>
-  <menuitem id="menu_permits" name="Permits to Work (PTW)" parent="menu_hse" sequence="10" action="action_permits"/>
+  <menuitem id="menu_permits" name="Permits to work (PTW)" parent="menu_hse" sequence="10" action="action_permits"/>
   <record id="action_incidents" model="ir.actions.act_window">
     <field name="name">HSE incidents</field>
     <field name="res_model">jakh.assurance.case</field>
@@ -111,7 +111,7 @@
   </record>
   <menuitem id="menu_method_documents" name="Method statements" parent="menu_documents" sequence="40" action="action_method_documents"/>
   <record id="action_itp_documents" model="ir.actions.act_window">
-    <field name="name">Inspection &amp; Test Plans (ITP)</field>
+    <field name="name">Inspection &amp; test plans (ITP)</field>
     <field name="res_model">jakh.document</field>
     <field name="view_mode">list,form</field>
     <field name="domain">[('kind', '=', 'itp')]</field>
@@ -120,7 +120,7 @@
       <p>Register inspection &amp; test plans (itp) and manage their controlled revisions, files and review history.</p>
     </field>
   </record>
-  <menuitem id="menu_itp_documents" name="Inspection &amp; Test Plans (ITP)" parent="menu_documents" sequence="50" action="action_itp_documents"/>
+  <menuitem id="menu_itp_documents" name="Inspection &amp; test plans (ITP)" parent="menu_documents" sequence="50" action="action_itp_documents"/>
   <record id="action_correspondence" model="ir.actions.act_window">
     <field name="name">Correspondence</field>
     <field name="res_model">jakh.document</field>

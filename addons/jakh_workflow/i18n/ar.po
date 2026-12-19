@@ -151,11 +151,6 @@ msgid "JAKH Estimate-to-Commercial Handover"
 msgstr "تسليم دراسة التكاليف إلى الشؤون التجارية في JAKH"
 
 #. module: jakh_workflow
-#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_contract__jakh_estimate_id
-msgid "Jakh Estimate"
-msgstr "دراسة تكاليف JAKH"
-
-#. module: jakh_workflow
 #: model:ir.model,name:jakh_workflow.model_jakh_project_contract
 msgid "Measured construction contract"
 msgstr "عقد إنشاءات قائم على القياس"
@@ -202,8 +197,9 @@ msgstr "ملفات جدول الكميات"
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.intake_process_navigation
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.sale_estimate_process_navigation
 #: code:addons/jakh_workflow/journey.py:0
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_contract__jakh_estimate_id
 msgid "Estimate"
-msgstr "التقدير"
+msgstr "دراسة التكاليف"
 
 #. module: jakh_workflow
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.sale_estimate_process_navigation
@@ -499,11 +495,6 @@ msgstr "استورد جدول كميات العقد من إكسل أو أدخل�
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_plan__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
-
-#. module: jakh_workflow
-#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_estimate__jakh_process_intake_count
-msgid "Jakh Process Intake Count"
-msgstr "عدد دفعات الاستيراد المرتبطة"
 
 #. module: jakh_workflow
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_project_onboarding__write_uid
@@ -3759,10 +3750,6 @@ msgstr ""
 #. odoo-python
 #: code:addons/jakh_workflow/training.py:0
 #: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
-#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
-#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
-#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
-#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_mobilisation_task__training_assignment_ids
 msgid "Induction records"
 msgstr "سجلات التعريف"
 
@@ -3856,3 +3843,8 @@ msgstr "إعادة تطبيق الفريق"
 #: model_terms:ir.ui.view,arch_db:jakh_workflow.onboarding_form
 msgid "Apply this team to the project again? The project manager line becomes the project's manager and every member follows the project."
 msgstr "هل تريد تطبيق هذا الفريق على المشروع مرة أخرى؟ يصبح الشخص في سطر مدير المشروع مديرًا للمشروع، ويتابع كل عضو المشروع."
+
+#. module: jakh_workflow
+#: model:ir.model.fields,field_description:jakh_workflow.field_jakh_estimate__jakh_process_intake_count
+msgid "BOQ intakes"
+msgstr "استلامات جداول الكميات"

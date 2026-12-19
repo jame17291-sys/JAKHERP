@@ -247,7 +247,7 @@ class ContractCashDocument(models.Model):
 class AccountMoveContractCash(models.Model):
     _inherit = 'account.move'
 
-    jakh_cash_document_id = fields.Many2one('jakh.contract.cash.document', readonly=True, copy=False, check_company=True)
+    jakh_cash_document_id = fields.Many2one('jakh.contract.cash.document', string='Advance or retention release', readonly=True, copy=False, check_company=True)
     _unique_contract_cash = models.Constraint('UNIQUE(jakh_cash_document_id)', 'A contract cash document can have only one native invoice.')
 
     @api.model_create_multi

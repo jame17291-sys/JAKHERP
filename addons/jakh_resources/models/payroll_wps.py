@@ -34,7 +34,7 @@ class Employee(models.Model):
 class Company(models.Model):
     _inherit = 'res.company'
 
-    jakh_wps_settings_ids = fields.One2many('jakh.wps.company', 'company_id', groups=PAY)
+    jakh_wps_settings_ids = fields.One2many('jakh.wps.company', 'company_id', string='WPS settings', groups=PAY)
 
     def action_jakh_wps_settings(self):
         self.ensure_one()

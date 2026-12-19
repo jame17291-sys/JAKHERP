@@ -81,7 +81,7 @@
     <graph string="Approval history" type="bar" stacked="1"><field name="submitted_at" interval="month"/><field name="state"/></graph></field></record>
   <record id="action_approval_requests" model="ir.actions.act_window"><field name="name">Approval history</field><field name="res_model">jakh.approval.request</field><field name="view_mode">list,form,pivot,graph</field></record>
 
-  <record id="action_approvals" model="ir.actions.client"><field name="name">My Approvals</field><field name="tag">jakh_approvals</field><field name="path">approvals</field></record>
+  <record id="action_approvals" model="ir.actions.client"><field name="name">My approvals</field><field name="tag">jakh_approvals</field><field name="path">approvals</field></record>
   <record id="cron_approval_reminders" model="ir.cron"><field name="name">JAKH: approval reminders</field><field name="model_id" ref="model_jakh_approval_request"/><field name="state">code</field><field name="code">model._cron_remind()</field><field name="interval_number">1</field><field name="interval_type">days</field></record>
 
 </odoo>

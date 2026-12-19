@@ -129,14 +129,6 @@ msgid "At most"
 msgstr "على الأكثر"
 
 #. module: jakh_designer
-#. odoo-javascript
-#: code:addons/jakh_designer/static/src/builders.xml:0
-#: model:ir.actions.client,name:jakh_designer.action_automation_builder
-#: model:ir.ui.menu,name:jakh_designer.menu_automation_builder
-msgid "Automation Builder"
-msgstr "منشئ الأتمتة"
-
-#. module: jakh_designer
 #. odoo-python
 #: code:addons/jakh_designer/models/automation.py:0
 msgid "Automation history is controlled."
@@ -524,14 +516,6 @@ msgstr "لحقول الاختيار أدخل true أو false. استخدم ال�
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Form"
 msgstr "النموذج"
-
-#. module: jakh_designer
-#. odoo-javascript
-#: code:addons/jakh_designer/static/src/designer.xml:0
-#: model:ir.actions.client,name:jakh_designer.action_designer
-#: model:ir.ui.menu,name:jakh_designer.menu_designer
-msgid "Form Designer"
-msgstr "مصمم النماذج"
 
 #. module: jakh_designer
 #. odoo-javascript
@@ -975,15 +959,6 @@ msgstr "إزالة القسم"
 #: code:addons/jakh_designer/static/src/designer.xml:0
 msgid "Remove tab"
 msgstr "إزالة علامة التبويب"
-
-#. module: jakh_designer
-#. odoo-javascript
-#: code:addons/jakh_designer/static/src/builders.xml:0
-#: model:ir.actions.client,name:jakh_designer.action_report_builder
-#: model:ir.ui.menu,name:jakh_designer.menu_report_builder
-#: model:jakh.report.catalogue,name:jakh_designer.report_z04
-msgid "Report Builder"
-msgstr "منشئ التقارير"
 
 #. module: jakh_designer
 #. odoo-javascript
@@ -1635,14 +1610,6 @@ msgstr "لا يعرض هذا النموذج حالة بهذه الخطوة."
 
 #. module: jakh_designer
 #. odoo-javascript
-#: code:addons/jakh_designer/static/src/screens.xml:0
-#: model:ir.actions.client,name:jakh_designer.action_screen_builder
-#: model:ir.ui.menu,name:jakh_designer.menu_screen_builder
-msgid "Screen Builder"
-msgstr "منشئ الشاشات"
-
-#. module: jakh_designer
-#. odoo-javascript
 #: code:addons/jakh_designer/static/src/builders.xml:0
 #: code:addons/jakh_designer/static/src/designer.xml:0
 #: model:ir.ui.menu,name:jakh_designer.menu_custom_screens
@@ -1973,11 +1940,6 @@ msgstr "تعمل القواعد بصلاحياتك أنت، ولا يمكنك س
 #: code:addons/jakh_designer/static/src/studio_home.xml:0
 msgid "Studio"
 msgstr "الاستوديو"
-
-#. module: jakh_designer
-#: model:ir.ui.menu,name:jakh_designer.menu_custom_screens
-msgid "Custom Screens"
-msgstr "الشاشات المخصصة"
 
 #. module: jakh_designer
 #. odoo-javascript
@@ -2695,8 +2657,6 @@ msgstr "من قواعدك مفعّلة"
 #: code:addons/jakh_designer/static/src/studio_home.xml:0
 msgid "saved reports of yours"
 msgstr "من تقاريرك المحفوظة"
-
-# R44 Automation Builder and Report Builder (18 November 2026)
 
 #. module: jakh_designer
 #. odoo-python
@@ -3994,3 +3954,36 @@ msgstr "· مُشارك مع مسماك الوظيفي. ترى فقط السجل
 #: code:addons/jakh_designer/static/src/builders.xml:0
 msgid "· linked"
 msgstr "· مرتبط"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: model:ir.actions.client,name:jakh_designer.action_automation_builder
+#: model:ir.ui.menu,name:jakh_designer.menu_automation_builder
+#: code:addons/jakh_designer/static/src/builders.xml:0
+msgid "Automation builder"
+msgstr "منشئ الأتمتة"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: model:ir.actions.client,name:jakh_designer.action_designer
+#: model:ir.ui.menu,name:jakh_designer.menu_designer
+#: code:addons/jakh_designer/static/src/designer.xml:0
+msgid "Form designer"
+msgstr "مصمم النماذج"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: model:ir.actions.client,name:jakh_designer.action_report_builder
+#: model:ir.ui.menu,name:jakh_designer.menu_report_builder
+#: code:addons/jakh_designer/static/src/builders.xml:0
+#: model:jakh.report.catalogue,name:jakh_designer.report_z04
+msgid "Report builder"
+msgstr "منشئ التقارير"
+
+#. module: jakh_designer
+#. odoo-javascript
+#: model:ir.actions.client,name:jakh_designer.action_screen_builder
+#: model:ir.ui.menu,name:jakh_designer.menu_screen_builder
+#: code:addons/jakh_designer/static/src/screens.xml:0
+msgid "Screen builder"
+msgstr "منشئ الشاشات"

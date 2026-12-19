@@ -125,7 +125,8 @@ export function groupFilterItems(items, fields = {}) {
 /** How useful a field is to group by: stages and people first, then partners/projects, then dates. */
 export function groupByScore(name, field = {}) {
     const type = field.type;
-    if (/(^|_)(stage|state|status)(_id)?$/.test(name)) return 90;
+    // A workflow stage or status; not the address field "State" (a region of a country).
+    if (/(^|_)(stage|state|status)(_id)?$/.test(name) && field.relation !== "res.country.state") return 90;
     if (field.relation === "res.users" || field.relation === "hr.employee" || /(^|_)user_id$/.test(name)) return 80;
     if (["partner_id", "project_id", "company_id", "customer_id", "vendor_id", "department_id", "analytic_account_id",
         "team_id", "warehouse_id", "location_id", "product_id", "categ_id", "job_id"].includes(name)) return 70;
@@ -137,13 +138,89 @@ export function groupByScore(name, field = {}) {
     return 10;
 }
 
-/** Groupable fields not already offered by the view, most useful first, then by their label. */
-export function rankGroupableFields(fields, offeredNames = new Set()) {
-    return fields
-        .filter((field) => !offeredNames.has(field.name) && field.type !== "properties" && !field.isProperty)
+/**
+ * Group by (18 December 2026, owner: "group by doesn't make sense, hard to find what I am looking for, and is not
+ * listed alphabetically"). "Any other field" offers what a person groups a list by: people, partners, projects,
+ * statuses, categories and dates. Engine bookkeeping (chat presence, activity state, message counters, access
+ * tokens, rank, colour, sequence), settings that are not business facts, free text, amounts and counters are not
+ * offered: a group per distinct email or amount is never a useful total. Nothing here changes what a person may
+ * read; it only decides what the menu lists.
+ */
+const GROUPABLE_KINDS = new Set(["many2one", "selection", "date", "datetime", "boolean", "many2many"]);
+const TECHNICAL_NAMES = new Set([
+    "im_status", "manual_im_status", "odoobot_state", "odoobot_failed", "notification_type", "signup_type",
+    "color", "sequence", "karma", "rank_id", "next_rank_id", "action_id", "res_users_settings_id", "share",
+    "partner_share", "active_partner", "trust", "chatter_position", "properties_base_definition_id",
+    "invoice_edi_format_store", "commercial_partner_id", "calendar_last_notif_ack", "date_localization",
+    "partner_latitude", "partner_longitude", "is_blacklisted", "message_bounce", "access_token", "access_url",
+    "display_name", "complete_name", "email_normalized", "phone_sanitized", "write_date_tz", "user_settings_id",
+    "ignore_abnormal_invoice_amount", "ignore_abnormal_invoice_date", "enforce_cities", "city_id",
+    "suggest_based_on", "suggest_days", "suggest_percent", "week_day", "tz_offset", "website_id",
+    "jakh_access_managed", "jakh_access_preset_version", "jakh_preset_group_ids", "jakh_extra_group_ids",
+    "group_ids", "all_group_ids", "role_ids", "channel_ids", "digest_ids", "meeting_ids", "favorite_user_ids",
+]);
+const TECHNICAL_NAME_PATTERN = /^(message_|activity_|website_message|access_|signup_|totp_|api_key|peppol_|ubl_|odoobot|calendar_last|partner_(gid|geo|lat|long)|property_(stock_|account_(payable|receivable)_id|inbound_|outbound_)|x_studio_.*_(id|uid)$)/;
+const TECHNICAL_RELATION_PATTERN = /^(ir\.|res\.groups$|res\.users\.settings|mail\.|bus\.|base\.|digest\.|discuss\.|gamification\.|properties\.|auth_|iap\.|sms\.|spreadsheet\.|website$|calendar\.(event|alarm|filters)$)/;
+const KEPT_BOOLEANS = new Set(["active", "is_company", "locked", "acknowledged"]);
+
+/** True for a field a business user never groups by (see above). `field` is the engine's field definition. */
+export function isTechnicalGroupField(name, field = {}) {
+    const label = String(field.string || "");
+    if (!GROUPABLE_KINDS.has(field.type)) return true;
+    if (TECHNICAL_NAMES.has(name) || TECHNICAL_NAME_PATTERN.test(name)) return true;
+    if (field.relation && TECHNICAL_RELATION_PATTERN.test(field.relation)) return true;
+    // An "… ID" label or a label that still shows the field's code name is engine wiring, not a heading.
+    if (/\bID$/.test(label) || label.includes("_") || /sha-?256|token|hash/i.test(label)) return true;
+    if (field.type === "boolean" && !KEPT_BOOLEANS.has(name) && !/^(is|has)_/.test(name)) return true;
+    // Many-to-many groups count a record once per tag: only tags and categories read as a sensible total.
+    if (field.type === "many2many" && !/(^|_)(tag|categ|category)(_ids?)?$/.test(name)) return true;
+    return false;
+}
+
+/** A label as two labels are compared for repeats: case, spaces and Arabic letter forms ignored. */
+function labelKey(label) {
+    return normalizeText(label).replace(/\s+/g, " ");
+}
+
+/** Alphabetical order in the person's language (Arabic letters in Arabic order; "Item 2" before "Item 10"). */
+export function labelCollator(lang) {
+    const locale = String(lang || "en").replace("_", "-").split("@")[0];
+    try {
+        return new Intl.Collator([locale, "en"], { sensitivity: "base", numeric: true });
+    } catch {
+        return new Intl.Collator("en", { sensitivity: "base", numeric: true });
+    }
+}
+
+export function sortByLabel(fields, lang) {
+    const collator = labelCollator(lang);
+    return [...fields].sort((a, b) => collator.compare(String(a.string || a.name), String(b.string || b.name))
+        || String(a.name).localeCompare(String(b.name)));
+}
+
+/**
+ * The "Any other field" list: business fields the view does not already offer (by field or by label, so
+ * "Company" is never listed twice), each label once, A to Z in the person's language. `offeredLabels` are the
+ * Suggested entries' labels. With `limit`, the most useful `limit` fields, still listed A to Z.
+ */
+export function rankGroupableFields(fields, offeredNames = new Set(), { offeredLabels = [], lang = "en", limit = 0 } = {}) {
+    const seen = new Set([...offeredLabels].map(labelKey));
+    const usable = [];
+    const collator = labelCollator(lang);
+    const candidates = fields
+        .filter((field) => !offeredNames.has(field.name) && field.type !== "properties" && !field.isProperty
+            && !isTechnicalGroupField(field.name, field))
+        // When two fields share a label, keep the more useful one ("Company" over "Company" on the partner).
         .map((field) => ({ field, score: groupByScore(field.name, field) }))
-        .sort((a, b) => b.score - a.score || String(a.field.string).localeCompare(String(b.field.string)))
-        .map(({ field }) => field);
+        .sort((a, b) => b.score - a.score || collator.compare(String(a.field.string), String(b.field.string)));
+    for (const { field, score } of candidates) {
+        const key = labelKey(field.string || field.name);
+        if (!key || seen.has(key)) continue;
+        seen.add(key);
+        usable.push({ field, score });
+    }
+    const chosen = limit ? usable.slice(0, limit) : usable;
+    return sortByLabel(chosen.map(({ field }) => field), lang);
 }
 
 /**

@@ -3,7 +3,7 @@
     <main class="jakh-area jakh-approvals o_action" tabindex="-1">
       <header class="jakh-area-heading">
         <span class="jakh-home-icon"><i class="oi" data-icon="inbox" aria-hidden="true"/></span>
-        <div class="flex-grow-1"><h1>My Approvals</h1><p class="text-muted mb-0">Documents waiting for your decision, from every part of JAKH. Each decision runs the document's own checks.</p></div>
+        <div class="flex-grow-1"><h1>My approvals</h1><p class="text-muted mb-0">Documents waiting for your decision, from every part of JAKH. Each decision runs the document's own checks.</p></div>
         <button type="button" class="btn btn-outline-primary" t-on-click="() => this.openRules()"><i class="oi me-1" data-icon="swap_horiz" aria-hidden="true"/>Delegate while away</button>
         <button type="button" class="btn btn-outline-primary" t-att-disabled="this.state.loading" t-on-click="() => this.load()"><i class="oi me-1" data-icon="refresh" aria-hidden="true"/>Refresh</button>
       </header>

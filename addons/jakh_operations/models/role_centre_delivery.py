@@ -186,7 +186,7 @@ class Dashboard(models.AbstractModel):
                 (self.env._('Schedule progress'), 'jakh_operations.action_schedule_progress'),
                 (self.env._('Site diaries'), 'jakh_operations.action_site_diaries'),
                 (self.env._('Project exceptions'), 'jakh_operations.action_project_threshold_alerts'),
-                (self.env._('WBS & Budgets'), 'jakh_core.action_wbs')]),
+                (self.env._('WBS & budgets'), 'jakh_core.action_wbs')]),
             'notice': self.env._('Projects you can access in the active company. Earned value and progress come from accepted progress updates only.'),
             **self._jakh_project_sections(),
         }

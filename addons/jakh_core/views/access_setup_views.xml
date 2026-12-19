@@ -56,7 +56,7 @@
   </record>
 
   <record id="action_access_setup" model="ir.actions.act_window">
-    <field name="name">Add User</field>
+    <field name="name">Add user</field>
     <field name="res_model">jakh.access.setup</field>
     <field name="view_mode">form</field>
     <field name="view_id" ref="view_access_setup_form"/>
@@ -87,7 +87,7 @@
   </record>
 
   <record id="action_access_users" model="ir.actions.act_window">
-    <field name="name">Users &amp; Access</field>
+    <field name="name">Users &amp; access</field>
     <field name="res_model">res.users</field>
     <field name="view_mode">list</field>
     <field name="view_id" ref="view_access_users_list"/>
@@ -193,7 +193,7 @@
   </record>
 
   <record id="action_access_presets" model="ir.actions.act_window">
-    <field name="name">Access Presets</field>
+    <field name="name">Access presets</field>
     <field name="res_model">jakh.access.preset</field>
     <field name="view_mode">list,form</field>
     <field name="view_id" ref="view_access_preset_list"/>
@@ -201,9 +201,9 @@
     <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
   </record>
 
-  <menuitem id="menu_users_access" name="Users &amp; Access" parent="menu_administration" action="action_access_users" sequence="1" groups="base.group_system"/>
-  <menuitem id="menu_access_add_user" name="Add User" parent="menu_users_access" action="action_access_setup" sequence="10" groups="base.group_system"/>
-  <menuitem id="menu_access_manage_users" name="Manage Users" parent="menu_users_access" action="action_access_users" sequence="20" groups="base.group_system"/>
-  <menuitem id="menu_access_presets" name="Access Presets" parent="menu_users_access" action="action_access_presets" sequence="30" groups="base.group_system"/>
-  <menuitem id="menu_access_native_users" name="Advanced User Settings" parent="menu_users_access" action="base.action_res_users" sequence="40" groups="base.group_system"/>
+  <menuitem id="menu_users_access" name="Users &amp; access" parent="menu_administration" action="action_access_users" sequence="1" groups="base.group_system"/>
+  <menuitem id="menu_access_add_user" name="Add user" parent="menu_users_access" action="action_access_setup" sequence="10" groups="base.group_system"/>
+  <menuitem id="menu_access_manage_users" name="Manage users" parent="menu_users_access" action="action_access_users" sequence="20" groups="base.group_system"/>
+  <menuitem id="menu_access_presets" name="Access presets" parent="menu_users_access" action="action_access_presets" sequence="30" groups="base.group_system"/>
+  <menuitem id="menu_access_native_users" name="Advanced user settings" parent="menu_users_access" action="base.action_res_users" sequence="40" groups="base.group_system"/>
 </odoo>

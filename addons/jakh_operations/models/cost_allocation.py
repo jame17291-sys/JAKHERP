@@ -264,5 +264,5 @@ class CostAllocationLine(models.Model):
 class AccountMoveLine(models.Model):
     _inherit = 'account.move.line'
 
-    jakh_allocation_line_id = fields.Many2one('jakh.cost.allocation.line', readonly=True, copy=True, index='btree_not_null',
+    jakh_allocation_line_id = fields.Many2one('jakh.cost.allocation.line', string='Overhead allocation line', readonly=True, copy=True, index='btree_not_null',
                                               groups=FINANCIAL)

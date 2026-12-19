@@ -87,10 +87,25 @@ const PREFIX_ICONS = [
     ["jakh_assurance.", "checklist"], ["maintenance.", "build"], ["fleet.", "local_shipping"], ["hr", "badge"],
 ];
 
-/** Icon name for a menu: by XML ID, then by module, then folder/page. */
+/**
+ * What a native menu is for, read from its XML ID (18 December 2026): Procurement listed Vendors, Products,
+ * Reporting and Configuration all with the shopping cart of their module, so the eye could not tell them apart.
+ */
+const KEYWORD_ICONS = [
+    [/(^|_)(config|configuration|settings?)(_|$)/, "settings"],
+    [/(^|_)(report|reports|reporting|analysis)(_|$)/, "bar_chart"],
+    [/(^|_)(supplier|vendor|vendors|customer|customers)(_|$)/, "group"],
+    [/(^|_)(product|products|product_template)(_|$)/, "widgets"],
+];
+
+/** Icon name for a menu: by XML ID, then what the menu is for, then by module, then folder/page. */
 export function iconForMenu(menu) {
     const xmlid = menu?.xmlid || "";
     if (MENU_ICONS[xmlid]) return MENU_ICONS[xmlid];
+    const local = xmlid.includes(".") ? xmlid.split(".").pop() : "";
+    for (const [pattern, icon] of KEYWORD_ICONS) {
+        if (local && !xmlid.startsWith("jakh_") && pattern.test(local)) return icon;
+    }
     for (const [prefix, icon] of PREFIX_ICONS) {
         if (xmlid.startsWith(prefix)) return icon;
     }

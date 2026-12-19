@@ -4,7 +4,7 @@
        opens a landing page of its sections and shows on the home screen only when one is visible. -->
   <record id="action_area_contract_administration" model="ir.actions.client"><field name="name">Contract administration</field><field name="tag">jakh_area</field><field name="params" eval="{'menu_xmlid': 'jakh_portal.menu_area_contract_administration'}"/></record>
   <menuitem id="menu_area_contract_administration" name="Contract administration" sequence="42" action="action_area_contract_administration"/>
-  <menuitem id="menu_rfis" name="Requests for Information (RFI)" parent="menu_area_contract_administration" action="action_rfis" sequence="10"
+  <menuitem id="menu_rfis" name="Requests for information (RFI)" parent="menu_area_contract_administration" action="action_rfis" sequence="10"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_document_controller,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>
   <menuitem id="menu_submittals" name="Submittals" parent="menu_area_contract_administration" action="action_submittals" sequence="20"
             groups="jakh_core.group_manager,jakh_core.group_project_manager,jakh_core.group_technical,jakh_core.group_document_controller,jakh_core.group_quality,jakh_core.group_commercial,jakh_core.group_planner,jakh_core.group_auditor"/>

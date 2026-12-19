@@ -146,7 +146,7 @@ class Dashboard(models.AbstractModel):
                 (self.env._('Stock moves'), 'stock.stock_move_action'),
                 (self.env._('Site materials & issues'), 'jakh_operations.action_material_requests'),
                 (self.env._('Material returns'), 'jakh_operations.action_material_returns'),
-                (self.env._('Stores & Receipts'), 'jakh_core.action_stock')]),
+                (self.env._('Stores & receipts'), 'jakh_core.action_stock')]),
             'notice': self.env._('Warehouses and site stores of the active company. Stock value follows native inventory valuation.'),
         }
 
@@ -202,9 +202,9 @@ class Dashboard(models.AbstractModel):
             'reports': self._jakh_reports([
                 (self.env._('Site diaries'), 'jakh_operations.action_site_diaries'),
                 (self.env._('Site materials & issues'), 'jakh_operations.action_material_requests'),
-                (self.env._('Stores & Receipts'), 'jakh_core.action_stock'),
+                (self.env._('Stores & receipts'), 'jakh_core.action_stock'),
                 (self.env._('All quality & HSE actions'), 'jakh_assurance.action_cases'),
-                (self.env._('Document Control'), 'jakh_assurance.action_documents'),
+                (self.env._('Document control'), 'jakh_assurance.action_documents'),
                 (self.env._('Schedule progress'), 'jakh_operations.action_schedule_progress')]),
             'notice': self.env._('Projects you can access in the active company.'),
         }
@@ -266,7 +266,7 @@ class Dashboard(models.AbstractModel):
             'reminders': self._jakh_reminders(self._jakh_supply_pick(reminder_keys), scope),
             'reports': self._jakh_reports([
                 (self.env._('All quality & HSE actions'), 'jakh_assurance.action_cases'),
-                (self.env._('Document Control'), 'jakh_assurance.action_documents'),
+                (self.env._('Document control'), 'jakh_assurance.action_documents'),
                 (self.env._('Document revisions'), 'jakh_assurance.action_revisions'),
                 (self.env._('Review turnaround'), 'jakh_assurance.action_document_turnaround')]),
             'notice': self.env._('Projects you can access in the active company.'),
@@ -297,7 +297,7 @@ class Dashboard(models.AbstractModel):
                 (self.env._('Escalated project cost alerts'), 'jakh.project.threshold.alert', [('state', '=', 'escalated')], 'jakh_operations.action_project_threshold_alerts')],
                 scope),
             'reports': self._jakh_reports([
-                (self.env._('Business Audit'), 'jakh_core.action_audit'),
+                (self.env._('Business audit'), 'jakh_core.action_audit'),
                 (self.env._('Journal entries'), 'account.action_move_journal_line'),
                 (self.env._('Financial statements'), 'jakh_operations.action_financial_report'),
                 (self.env._('BOQ & building cost report'), 'jakh_operations.action_construction_reports')]),

@@ -15,4 +15,19 @@
             </div>
         </xpath>
     </t>
+
+    <!-- "OTD" spelled out (18 December 2026, owner): the share of purchase orders received by their promised date. -->
+    <t t-name="jakh_operations.PurchaseDashboardOnTime" t-inherit="purchase.PurchaseDashboard" t-inherit-mode="extension">
+        <xpath expr="//div[@title='OTD' and not(@t-if)]" position="replace">
+            <div class="g-col-6 p-0" title="On-time delivery">
+                <div class="purchase-dashboard-card o_no_hover p-1 p-lg-2 bg-200 text-center text-truncate text-wrap"
+                     t-attf-class="o_purchase_dashboard_card_{{ this.state.multiuser ? 'top' : 'sole' }}">
+                    <div class="fs-2" t-out="this.state.purchaseData['global']['otd']"/>On-time delivery
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[@title='OTD' and @t-if]" position="attributes">
+            <attribute name="title">On-time delivery</attribute>
+        </xpath>
+    </t>
 </templates>

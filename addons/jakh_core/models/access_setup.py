@@ -150,19 +150,19 @@ class Users(models.Model):
     _inherit = 'res.users'
 
     jakh_designation = fields.Char(string='Employee designation', help='A job title does not grant access. Apply an access preset separately.')
-    jakh_access_managed = fields.Boolean(readonly=True, copy=False)
+    jakh_access_managed = fields.Boolean(string='Access set by a preset', readonly=True, copy=False)
     jakh_access_preset_id = fields.Many2one('jakh.access.preset', string='Applied access preset', readonly=True, copy=False)
     jakh_access_preset_version = fields.Integer(string='Applied preset version', readonly=True, copy=False)
-    jakh_preset_group_ids = fields.Many2many('res.groups', 'jakh_user_preset_group_rel', 'user_id', 'group_id', readonly=True, copy=False)
+    jakh_preset_group_ids = fields.Many2many('res.groups', 'jakh_user_preset_group_rel', 'user_id', 'group_id', string='Preset access groups', readonly=True, copy=False)
     jakh_extra_group_ids = fields.Many2many('res.groups', 'jakh_user_extra_group_rel', 'user_id', 'group_id',
                                           string='Applied individual additions', readonly=True, copy=False)
     jakh_access_readonly = fields.Boolean(string='Read-only business records', readonly=True, copy=False)
-    jakh_project_scope = fields.Selection([('company', 'Allowed companies'), ('assigned', 'Selected projects')],
+    jakh_project_scope = fields.Selection([('company', 'Allowed companies'), ('assigned', 'Selected projects')], string='Project access',
                                          default='company', readonly=True, copy=False)
     jakh_allowed_project_ids = fields.Many2many('project.project', 'jakh_user_project_scope_rel', 'user_id', 'project_id',
                                               string='Allowed projects', readonly=True, copy=False)
     jakh_finance_scope = fields.Selection([('all', 'Both customer and supplier documents'),
-                                          ('payable', 'Supplier bills only'), ('receivable', 'Customer invoices only')],
+                                          ('payable', 'Supplier bills only'), ('receivable', 'Customer invoices only')], string='Finance access',
                                          default='all', readonly=True, copy=False)
 
     @api.model_create_multi

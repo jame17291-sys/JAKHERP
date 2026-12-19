@@ -488,7 +488,7 @@ class SubcontractCashDocument(models.Model):
 class SubcontractServiceEntry(models.Model):
     _inherit = 'jakh.subcontract.service.entry'
 
-    jakh_finance_agreement = fields.Boolean(compute='_compute_jakh_finance_agreement',
+    jakh_finance_agreement = fields.Boolean(string='Billed through a finance agreement', compute='_compute_jakh_finance_agreement',
                                             help='Billing goes through a subcontract payment certificate first.')
 
     def _compute_jakh_finance_agreement(self):
@@ -522,10 +522,10 @@ class SubcontractServiceEntry(models.Model):
 class AccountMoveLine(models.Model):
     _inherit = 'account.move.line'
 
-    jakh_subcontract_agreement_id = fields.Many2one('jakh.subcontract.finance.agreement', readonly=True, copy=True, check_company=True)
+    jakh_subcontract_agreement_id = fields.Many2one('jakh.subcontract.finance.agreement', string='Subcontract finance agreement', readonly=True, copy=True, check_company=True)
     jakh_subcontract_control = fields.Selection([('gross', 'Certified gross work'), ('retention', 'Retention held'),
                                                ('recovery', 'Advance recovery'), ('advance', 'Supplier advance'),
-                                               ('release', 'Retention release')], readonly=True, copy=True)
+                                               ('release', 'Retention release')], string='Subcontract amount type', readonly=True, copy=True)
 
     @api.model_create_multi
     def create(self, values_list):
@@ -565,8 +565,8 @@ class AccountMoveLine(models.Model):
 class AccountMove(models.Model):
     _inherit = 'account.move'
 
-    jakh_subcontract_certificate_id = fields.Many2one('jakh.subcontract.payment.certificate', readonly=True, copy=False, check_company=True)
-    jakh_subcontract_cash_document_id = fields.Many2one('jakh.subcontract.cash.document', readonly=True, copy=False, check_company=True)
+    jakh_subcontract_certificate_id = fields.Many2one('jakh.subcontract.payment.certificate', string='Subcontract payment certificate', readonly=True, copy=False, check_company=True)
+    jakh_subcontract_cash_document_id = fields.Many2one('jakh.subcontract.cash.document', string='Subcontract advance or retention release', readonly=True, copy=False, check_company=True)
     _one_subcontract_certificate_bill = models.Constraint('UNIQUE(jakh_subcontract_certificate_id)', 'Create a subcontract certificate bill only once.')
     _one_subcontract_cash_bill = models.Constraint('UNIQUE(jakh_subcontract_cash_document_id)', 'Create a subcontract cash bill only once.')
 

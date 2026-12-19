@@ -365,11 +365,6 @@ msgid "Drawing"
 msgstr "مخطط"
 
 #. module: jakh_assurance
-#: model:ir.actions.act_window,name:jakh_assurance.action_documents
-msgid "Drawings, Submittals & Specifications"
-msgstr "المخططات وطلبات الاعتماد والمواصفات"
-
-#. module: jakh_assurance
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_assurance_case__due_date
 #: model:ir.model.fields,field_description:jakh_assurance.field_jakh_document_revision__due_date
 msgid "Due Date"
@@ -1281,8 +1276,9 @@ msgstr "المدة التي تستغرقها مراجعة المستندات ح�
 
 #. module: jakh_assurance
 #: model:jakh.report.catalogue,audience:jakh_assurance.report_h04
+#: model:ir.ui.menu,name:jakh_assurance.menu_documents
 msgid "Document control"
-msgstr "مراقبة المستندات"
+msgstr "ضبط المستندات"
 
 #. module: jakh_assurance
 #: model:jakh.report.catalogue,purpose:jakh_assurance.report_h05
@@ -1317,11 +1313,6 @@ msgid "WBS"
 msgstr "هيكل تجزئة العمل"
 
 #. module: jakh_assurance
-#: model:ir.ui.menu,name:jakh_assurance.menu_documents
-msgid "Document Control"
-msgstr "ضبط المستندات"
-
-#. module: jakh_assurance
 #: model:ir.actions.act_window,name:jakh_assurance.action_cases
 #: model:ir.ui.menu,name:jakh_assurance.menu_cases
 #: model:jakh.report.catalogue,name:jakh_assurance.report_h03
@@ -1340,12 +1331,6 @@ msgid ""
 "Record and follow all inspections, assign responsibility and retain the "
 "existing verification history."
 msgstr "سجّل وتابع جميع الفحوصات، وحدّد المسؤولية واحتفظ بسجل التحقق القائم."
-
-#. module: jakh_assurance
-#: model:ir.actions.act_window,name:jakh_assurance.action_ncrs
-#: model:ir.ui.menu,name:jakh_assurance.menu_ncrs
-msgid "Non-Conformance Reports (NCR)"
-msgstr "تقارير عدم المطابقة (NCR)"
 
 #. module: jakh_assurance
 #: model_terms:ir.actions.act_window,help:jakh_assurance.action_ncrs
@@ -1369,12 +1354,6 @@ msgid ""
 "existing verification history."
 msgstr ""
 "سجّل وتابع الإجراءات التصحيحية، وحدّد المسؤولية واحتفظ بسجل التحقق القائم."
-
-#. module: jakh_assurance
-#: model:ir.actions.act_window,name:jakh_assurance.action_permits
-#: model:ir.ui.menu,name:jakh_assurance.menu_permits
-msgid "Permits to Work (PTW)"
-msgstr "تصاريح العمل (PTW)"
 
 #. module: jakh_assurance
 #: model_terms:ir.actions.act_window,help:jakh_assurance.action_permits
@@ -1468,12 +1447,6 @@ msgstr ""
 "سجّل منهجيات تنفيذ الأعمال وأدر مراجعاتها المضبوطة وملفاتها وسجل المراجعة."
 
 #. module: jakh_assurance
-#: model:ir.actions.act_window,name:jakh_assurance.action_itp_documents
-#: model:ir.ui.menu,name:jakh_assurance.menu_itp_documents
-msgid "Inspection & Test Plans (ITP)"
-msgstr "خطط الفحص والاختبار (ITP)"
-
-#. module: jakh_assurance
 #: model_terms:ir.actions.act_window,help:jakh_assurance.action_itp_documents
 msgid ""
 "Register inspection & test plans (itp) and manage their controlled "
@@ -1495,6 +1468,29 @@ msgid "Quality control"
 msgstr "ضبط الجودة"
 
 #. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_documents
+msgid "Drawings, submittals & specifications"
+msgstr "المخططات وطلبات الاعتماد والمواصفات"
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_ncrs
+#: model:ir.ui.menu,name:jakh_assurance.menu_ncrs
+msgid "Non-conformance reports (NCR)"
+msgstr "تقارير عدم المطابقة (NCR)"
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_permits
+#: model:ir.ui.menu,name:jakh_assurance.menu_permits
+msgid "Permits to work (PTW)"
+msgstr "تصاريح العمل (PTW)"
+
+#. module: jakh_assurance
+#: model:ir.actions.act_window,name:jakh_assurance.action_itp_documents
+#: model:ir.ui.menu,name:jakh_assurance.menu_itp_documents
+msgid "Inspection & test plans (ITP)"
+msgstr "خطط الفحص والاختبار (ITP)"
+
+#. module: jakh_assurance
 #: model:ir.ui.menu,name:jakh_assurance.menu_hse
-msgid "Health, Safety & Environment (HSE)"
+msgid "Health, safety & environment (HSE)"
 msgstr "الصحة والسلامة والبيئة (HSE)"

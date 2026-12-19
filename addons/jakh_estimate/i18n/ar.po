@@ -693,6 +693,8 @@ msgstr "المعدات"
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate_resource__estimate_id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate_version__estimate_id
 #: model:ir.model.fields,field_description:jakh_estimate.field_jakh_estimate_prelim__estimate_id
+#: model:ir.model.fields,field_description:jakh_estimate.field_sale_order__jakh_estimate_id
+#: model:ir.model.fields,field_description:jakh_estimate.field_project_project__jakh_estimate_id
 msgid "Estimate"
 msgstr "دراسة التكاليف"
 
@@ -740,6 +742,7 @@ msgstr "قُدّمت دراسة التكاليف لمراجعة مدير الإ�
 
 #. module: jakh_estimate
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_jakh_estimates
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_estimate_count
 msgid "Estimates"
 msgstr "دراسات التكاليف"
 
@@ -896,28 +899,6 @@ msgstr "نسبة إضافة البند (٪)"
 #: model:ir.module.module,shortdesc:base.module_jakh_estimate
 msgid "JAKH Construction Estimates"
 msgstr "دراسات تكاليف الإنشاءات في JAKH"
-
-#. module: jakh_estimate
-#: model:ir.model.fields,field_description:jakh_estimate.field_project_project__jakh_estimate_id
-#: model:ir.model.fields,field_description:jakh_estimate.field_sale_order__jakh_estimate_id
-msgid "Jakh Estimate"
-msgstr "دراسة تكاليف JAKH"
-
-#. module: jakh_estimate
-#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_estimate_count
-msgid "Jakh Estimate Count"
-msgstr "عدد دراسات تكاليف JAKH"
-
-#. module: jakh_estimate
-#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_wbs__jakh_estimate_line_id
-#: model:ir.model.fields,field_description:jakh_estimate.field_sale_order_line__jakh_estimate_line_id
-msgid "Jakh Estimate Line"
-msgstr "بند دراسة تكاليف JAKH"
-
-#. module: jakh_estimate
-#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_wbs__jakh_sale_line_id
-msgid "Jakh Sale Line"
-msgstr "بند مبيعات JAKH"
 
 #. module: jakh_estimate
 #: model:ir.model.fields.selection,name:jakh_estimate.selection__jakh_estimate_resource__resource_type__labour
@@ -1619,11 +1600,6 @@ msgstr "تقديم للاعتماد"
 #: code:addons/jakh_estimate/models/estimate.py:0
 msgid "Submit the estimate for review before approval."
 msgstr "قدّم دراسة التكاليف للمراجعة قبل الاعتماد."
-
-#. module: jakh_estimate
-#: model:ir.ui.menu,name:jakh_estimate.menu_estimates
-msgid "Tender & BOQ"
-msgstr "العطاءات وجداول الكميات"
 
 #. module: jakh_estimate
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_estimate_form
@@ -3389,12 +3365,6 @@ msgid "Excel"
 msgstr "Excel"
 
 #. module: jakh_estimate
-#: model:ir.ui.menu,name:jakh_estimate.menu_estimates
-#: model:ir.actions.client,name:jakh_estimate.action_area_tender
-msgid "Tender & Estimating"
-msgstr "المناقصات والتقدير"
-
-#. module: jakh_estimate
 #. odoo-python
 #: model_terms:ir.actions.act_window,help:jakh_estimate.action_boq_intake
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.action_boq_intake
@@ -4810,11 +4780,13 @@ msgstr "سير العمل"
 
 #. module: jakh_estimate
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_jakh_estimates
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_linked_contract_count
 msgid "Contracts"
 msgstr "العقود"
 
 #. module: jakh_estimate
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_jakh_estimates
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_linked_project_count
 msgid "Projects"
 msgstr "المشاريع"
 
@@ -4838,18 +4810,15 @@ msgstr "المستند المرتبط غير مدعوم."
 
 #. module: jakh_estimate
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.estimate_interior
-#: model_terms:ir.ui.view,arch_db:jakh_estimate.estimate_interior
 msgid "Pricing setup"
 msgstr "إعداد التسعير"
 
 #. module: jakh_estimate
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
-#: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
 msgid "Open awarded project"
 msgstr "فتح المشروع الذي تمت ترسيته"
 
 #. module: jakh_estimate
-#: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.crm_interior
 msgid "Open contract"
 msgstr "فتح العقد"
@@ -4868,3 +4837,30 @@ msgstr "عرض سعر إضافي"
 #: model_terms:ir.ui.view,arch_db:jakh_estimate.view_crm_lead_tender
 msgid "Pipeline stage"
 msgstr "مرحلة مسار المبيعات"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_sale_order_line__jakh_estimate_line_id
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_wbs__jakh_estimate_line_id
+msgid "Estimate line"
+msgstr "بند دراسة التكاليف"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_jakh_wbs__jakh_sale_line_id
+msgid "Sales order line"
+msgstr "بند أمر المبيعات"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_open_clarifications
+msgid "Open clarifications"
+msgstr "الاستيضاحات المفتوحة"
+
+#. module: jakh_estimate
+#: model:ir.model.fields,field_description:jakh_estimate.field_crm_lead__jakh_journey
+msgid "Tender journey"
+msgstr "مسار المناقصة"
+
+#. module: jakh_estimate
+#: model:ir.ui.menu,name:jakh_estimate.menu_estimates
+#: model:ir.actions.client,name:jakh_estimate.action_area_tender
+msgid "Tender & estimating"
+msgstr "المناقصات والتقدير"

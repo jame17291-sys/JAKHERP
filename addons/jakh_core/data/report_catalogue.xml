@@ -32,7 +32,7 @@
     <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">link</field><field name="native" eval="True"/>
   </record>
   <record id="report_z02" model="jakh.report.catalogue">
-    <field name="code">Z02</field><field name="name">Saved Dashboards</field><field name="section">system</field>
+    <field name="code">Z02</field><field name="name">Saved dashboards</field><field name="section">system</field>
     <field name="purpose">Dashboards published for your job title.</field>
     <field name="audience">Each job title</field>
     <field name="action_ref">spreadsheet_dashboard.ir_actions_dashboard_action</field><field name="display">spreadsheet</field>
@@ -53,7 +53,7 @@
     <field name="level">company</field><field name="frequency">live</field><field name="status">standard</field><field name="plan_status">improve</field>
   </record>
   <record id="report_z06" model="jakh.report.catalogue">
-    <field name="code">Z06</field><field name="name">Business Audit</field><field name="section">system</field>
+    <field name="code">Z06</field><field name="name">Business audit</field><field name="section">system</field>
     <field name="purpose">Who did what to which business record, and when.</field>
     <field name="audience">Auditors</field>
     <field name="home_menu_id" ref="menu_audit"/><field name="display">list</field>

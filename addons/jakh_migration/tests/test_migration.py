@@ -51,8 +51,8 @@ class TestJakhMigration(TransactionCase):
     def test_clear_import_labels_preserve_original_source_identity(self):
         action = self.env.ref('jakh_migration.action_crm_import').with_context(lang='en_US')
         menu = self.env.ref('jakh_migration.menu_crm_import').with_context(lang='en_US')
-        self.assertEqual(action.name, 'Import CRM Data')
-        self.assertEqual(menu.name, 'CRM Data Import')
+        self.assertEqual(action.name, 'Import CRM data')
+        self.assertEqual(menu.name, 'CRM data import')
         self.assertEqual(action.res_model, 'jakh.crm.import')
         self.assertEqual(self.env['jakh.crm.import']._description, 'CRM Data Import')
         wizard = self._wizard([{'id': 'QA-SOURCE-001', 'title': 'Reviewed source identity'}])
