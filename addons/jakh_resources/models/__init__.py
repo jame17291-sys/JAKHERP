@@ -40,6 +40,8 @@ from . import time_off
 from . import delete_guard
 from . import fleet_makes
 
+from . import payroll_settings
 from . import payroll
+from . import payroll_check
 
 from . import payroll_wps

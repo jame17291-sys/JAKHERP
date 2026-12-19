@@ -231,6 +231,13 @@ payroll_slip_company,Payroll slip company scope,jakh.payroll.slip,,crud,"[('comp
 payroll_hr_journal,HR reads payroll journals,account.journal,hr.group_hr_manager,r,"[('company_id', 'in', company_ids), ('type', '=', 'general')]"
 payroll_hr_accounts,HR reads payroll account references,account.account,hr.group_hr_manager,r,"[('company_ids', 'in', company_ids), ('account_type', 'in', ['expense', 'expense_direct_cost', 'liability_current', 'asset_current'])]"
 
+payroll_settings_hr,HR sets the payroll rules,jakh.payroll.settings,hr.group_hr_manager,cru,
+payroll_settings_finance,Finance reads the payroll rules,jakh.payroll.settings,jakh_core.group_finance,r,
+payroll_settings_company,Payroll settings company scope,jakh.payroll.settings,,crud,"[('company_id', 'in', company_ids)]"
+payroll_check_hr,HR checks the payroll inputs,jakh.payroll.check,hr.group_hr_manager,crud,
+payroll_check_company,Payroll check company scope,jakh.payroll.check,,crud,"[('payroll_id.company_id', 'in', company_ids)]"
+payroll_check_line_hr,HR checks the payroll inputs,jakh.payroll.check.line,hr.group_hr_manager,crud,
+payroll_check_line_company,Payroll check company scope,jakh.payroll.check.line,,crud,"[('check_id.payroll_id.company_id', 'in', company_ids)]"
 wps_settings_hr,WPS payroll reviewer,jakh.wps.company,hr.group_hr_manager,cru,
 wps_settings_finance,WPS payroll reviewer,jakh.wps.company,jakh_core.group_finance,cru,
 wps_settings_company,WPS company isolation,jakh.wps.company,,crud,"[('company_id', 'in', company_ids)]"

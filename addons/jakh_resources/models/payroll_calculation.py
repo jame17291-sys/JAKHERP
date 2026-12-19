@@ -63,13 +63,17 @@ class PayrollTotals:
 
 
 def monthly_pay(month, employed_from, employed_through, contracts, unpaid_days=(), variable=ZERO, deductions=(),
-                *, half_pay_days=()):
+                *, half_pay_days=(), paid_fractions=None):
     """Reconcile one pay period using the calendar-day policy for the test company.
 
     Contract ranges and employment endpoints are inclusive. Deductions come from
     authorised period inputs, in reviewed priority order. Category limits apply
     across sources. The approved source limit carries decisions on eligibility,
     worker consent and priority, which this calculation cannot infer.
+
+    ``paid_fractions`` maps a date to the part of that day's pay still paid, from
+    0 (unpaid) up to, but not including, 1: for example 0.75 for a half day of
+    half-pay sick leave. It adds to ``unpaid_days`` and ``half_pay_days``.
     """
     if month.day != 1 or employed_from > employed_through:
         raise ValueError('Invalid monthly employment period')
@@ -80,7 +84,20 @@ def monthly_pay(month, employed_from, employed_through, contracts, unpaid_days=(
         raise ValueError('No employment in this pay period')
     unpaid = set(unpaid_days)
     half_pay = set(half_pay_days)
-    if unpaid & half_pay or any(not first <= day <= last for day in unpaid | half_pay):
+    # The part of each reduced day's pay that is withheld.
+    withheld = dict.fromkeys(unpaid, Decimal(1))
+    withheld.update(dict.fromkeys(half_pay, Decimal('0.5')))
+    distinct = not unpaid & half_pay
+    for day, paid in (paid_fractions or {}).items():
+        try:
+            paid = Decimal(str(paid))
+        except (InvalidOperation, ValueError):
+            raise ValueError('Invalid reduced-pay fraction') from None
+        if not (paid.is_finite() and ZERO <= paid < 1):
+            raise ValueError('Invalid reduced-pay fraction')
+        distinct = distinct and day not in withheld
+        withheld[day] = 1 - paid
+    if not distinct or any(not first <= day <= last for day in withheld):
         raise ValueError('Reduced-pay dates must be distinct and fall within employment and the pay period')
     covered = set()
     basic = allowances = ZERO
@@ -94,7 +111,8 @@ def monthly_pay(month, employed_from, employed_through, contracts, unpaid_days=(
         if covered & segment_days:
             raise ValueError('Overlapping contract ranges in payroll period')
         covered.update(segment_days)
-        paid_fraction = (Decimal(len(segment_days - unpaid)) - Decimal(len(segment_days & half_pay)) / 2) / days
+        reduced = sum((withheld[day] for day in segment_days if day in withheld), ZERO)
+        paid_fraction = (Decimal(len(segment_days)) - reduced) / days
         basic += amount(segment.basic) * paid_fraction
         allowances += amount(segment.allowances) * paid_fraction
     if len(covered) != (last - first).days + 1:

@@ -10,6 +10,12 @@
       <xpath expr="//div[@name='support_document_alert']" position="after">
         <field name="jakh_sick_pay_stages" class="alert alert-info d-flex mt-2" role="alert" style="white-space: pre-wrap;"
                invisible="not jakh_sick_pay_stages"/>
+        <!-- HR Phase 1: unpaid leave whose documents went to MOHRE is left out of the WPS salary checks. -->
+        <field name="jakh_unpaid" invisible="1"/>
+        <group name="jakh_mohre" string="MOHRE" invisible="not jakh_unpaid" groups="hr_holidays.group_hr_holidays_user,hr.group_hr_manager">
+          <field name="jakh_mohre_submitted_date"/>
+          <field name="jakh_mohre_document_ids" widget="many2many_binary"/>
+        </group>
       </xpath>
     </field>
   </record>

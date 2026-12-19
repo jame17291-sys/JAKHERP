@@ -2,9 +2,11 @@
  <record id="payroll_list" model="ir.ui.view"><field name="name">jakh.payroll.list</field><field name="model">jakh.payroll</field><field name="arch" type="xml"><list><field name="name"/><field name="company_id"/><field name="month"/><field name="state"/><field name="wps_status"/></list></field></record>
  <record id="payroll_form" model="ir.ui.view"><field name="name">jakh.payroll.form</field><field name="model">jakh.payroll</field><field name="arch" type="xml"><form><header>
  <button name="action_prepare" type="object" string="Prepare payslips" invisible="state != 'draft'" groups="hr.group_hr_manager"/>
+ <button name="action_precheck" type="object" string="Check before preparing" invisible="state != 'draft'" groups="hr.group_hr_manager"/>
  <button name="action_approve" type="object" string="Approve payroll" invisible="state != 'review'" groups="hr.group_hr_manager"/>
  <button name="action_post" type="object" string="Post payroll accrual" invisible="state != 'approved'" groups="jakh_core.group_finance"/>
  <button name="action_reverse" type="object" string="Reverse accrual" invisible="state != 'posted'" groups="jakh_core.group_finance"/>
+ <button name="action_payroll_settings" type="object" string="Payroll settings" groups="hr.group_hr_manager"/>
  <button name="action_wps_settings" type="object" string="WPS settings"/>
  <button name="action_wps_test" type="object" string="Generate test WPS file" invisible="state != 'posted'"/>
  <button name="action_wps_production" type="object" string="Generate production WPS file" invisible="state != 'posted'" groups="jakh_core.group_finance" confirm="Generate a salary file only. Submit it separately through the provider’s approved channel."/>
@@ -22,4 +24,19 @@
  <record id="payslip_action" model="ir.actions.act_window"><field name="name">My payslips</field><field name="res_model">jakh.payroll.slip</field><field name="view_mode">list,form</field></record>
  <menuitem id="menu_my_payslips" name="My payslips" parent="jakh_core.menu_area_people" action="payslip_action" sequence="46"/>
  <record id="payslip_report" model="ir.actions.report"><field name="name">Payslip</field><field name="model">jakh.payroll.slip</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_resources.payslip_document</field><field name="print_report_name">'JAKH-payslip-%s-%s' % (object.employee_name, str(object.month)[:7])</field><field name="paperformat_id" ref="paperformat_payslip"/><field name="binding_model_id" eval="False"/><field name="binding_type">report</field></record>
+ <!-- HR Phase 1: the company's payroll rules and the payroll check (payroll_settings.py, payroll_check.py). -->
+ <record id="payroll_settings_form" model="ir.ui.view"><field name="name">jakh.payroll.settings.form</field><field name="model">jakh.payroll.settings</field><field name="arch" type="xml"><form create="false" delete="false"><sheet>
+ <div class="alert alert-info" role="status">These rules change what payroll pays. Every change is recorded. Have the company's lawyer confirm them.</div>
+ <group><field name="company_id"/></group>
+ <group string="Time off"><field name="rest_days_in_leave" widget="radio"/></group>
+ <group string="Deductions from salary"><field name="deduct_road_tolls"/></group>
+ </sheet><chatter/></form></field></record>
+ <record id="payroll_check_form" model="ir.ui.view"><field name="name">jakh.payroll.check.form</field><field name="model">jakh.payroll.check</field><field name="arch" type="xml"><form create="false" edit="false" delete="false"><sheet>
+ <div class="alert alert-success" role="status" invisible="stop_count">Nothing stops this payroll. Preparing it now would pay the totals below.</div>
+ <div class="alert alert-danger" role="alert" invisible="not stop_count">Payroll cannot be prepared until the records that stop it are fixed. The totals below leave out the employees concerned.</div>
+ <group><group><field name="payroll_id"/><field name="month"/><field name="company_id"/><field name="stop_count"/><field name="note_count"/></group>
+ <group><field name="currency_id" invisible="True"/><field name="employee_count"/><field name="gross"/><field name="deductions"/><field name="net"/></group></group>
+ <field name="line_ids"><list decoration-danger="kind == 'stop'"><field name="kind" widget="badge" decoration-danger="kind == 'stop'" decoration-info="kind == 'note'"/><field name="employee_id"/><field name="record_name"/><field name="problem"/><field name="fix"/><button name="action_open_record" type="object" string="Open record" icon="fa-external-link"/></list></field>
+ </sheet></form></field></record>
+ <record id="payroll_precheck_server_action" model="ir.actions.server"><field name="name">Payroll check</field><field name="model_id" ref="model_jakh_payroll"/><field name="state">code</field><field name="code">action = records.action_precheck()</field><field name="group_ids" eval="[(4, ref('hr.group_hr_manager'))]"/></record>
 </odoo>

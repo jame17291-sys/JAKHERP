@@ -1,0 +1,73 @@
+"""Payroll rules each company sets for itself (HR Phase 1, December 2026).
+
+Rates, day counts and choices a lawyer or accountant may answer differently live here, not in the code, so an answer
+changes the company's settings. Every change is tracked and recorded as an audit event: these rules change pay.
+"""
+from odoo import api, fields, models
+from odoo.exceptions import AccessError
+from odoo.tools.translate import LazyTranslate
+
+_lt = LazyTranslate('jakh_resources')
+
+REST_DAYS = [('reduced', 'Reduced like the days around them'),
+             ('paid', 'Paid in full: only the days the leave counts are reduced')]
+
+
+class PayrollSettings(models.Model):
+    _name = 'jakh.payroll.settings'
+    _description = 'Payroll settings'
+    _inherit = ['mail.thread']
+    _rec_name = 'company_id'
+    _check_company_auto = True
+
+    company_id = fields.Many2one('res.company', string='Company', required=True, readonly=True,
+                                 default=lambda self: self.env.company, ondelete='restrict')
+    rest_days_in_leave = fields.Selection(
+        REST_DAYS, string='Rest days and public holidays inside a reduced-pay leave', required=True, default='reduced',
+        tracking=True,
+        help='A reduced-pay leave, such as unpaid leave by agreement or half-pay sick leave, counts its working days or '
+             'its calendar days less public holidays, as its type says. Pay is worked out by calendar day, so by default '
+             'the rest days and public holidays between its first and last counted day are reduced like the days '
+             'around them. To be confirmed by the company\'s lawyer.')
+    deduct_road_tolls = fields.Boolean(
+        string='Deduct road tolls from salary', tracking=True,
+        help='Salik and Darb tolls are the company\'s by default and are never deducted. When set, a toll recharged to '
+             'the driver is deducted like a traffic fine: once the company has paid it and the employee\'s written '
+             'consent is attached.')
+    _company_unique = models.Constraint('UNIQUE(company_id)', 'Choose one payroll settings record per company.')
+
+    _editable = {'rest_days_in_leave', 'deduct_road_tolls'}
+
+    def _require_hr(self):
+        if not self.env.user.has_group('hr.group_hr_manager'):
+            raise AccessError(self.env._(_lt('HR Manager access is required.')))
+
+    @api.model
+    def _for_company(self, company):
+        """The company's settings, or the defaults when none were saved (read only: never created here)."""
+        settings = self.search([('company_id', '=', company.id)], limit=1)
+        return settings or self.new({'company_id': company.id})
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        self._require_hr()
+        if any(set(vals) - self._editable - {'company_id'} for vals in vals_list):
+            raise AccessError(self.env._(_lt('Use the payroll settings form.')))
+        records = super().create(vals_list)
+        for record in records:
+            self.env['jakh.audit.event']._append(record.company_id, 'payroll.settings_changed', record,
+                                                 {field: record[field] for field in sorted(self._editable)})
+        return records
+
+    def write(self, vals):
+        self._require_hr()
+        if set(vals) - self._editable:
+            raise AccessError(self.env._(_lt('Use the payroll settings form.')))
+        result = super().write(vals)
+        for record in self:
+            self.env['jakh.audit.event']._append(record.company_id, 'payroll.settings_changed', record,
+                                                 {field: record[field] for field in sorted(set(vals))})
+        return result
+
+    def unlink(self):
+        raise AccessError(self.env._(_lt('Payroll settings are retained for audit.')))

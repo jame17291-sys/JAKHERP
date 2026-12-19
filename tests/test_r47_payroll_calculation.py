@@ -46,6 +46,24 @@ class PayrollCalculationTests(unittest.TestCase):
             payroll.monthly_pay(START, START, END, versions,
                                 unpaid_days=[old_half], half_pay_days=[old_half])
 
+    def test_partial_days_match_the_whole_day_rules(self):
+        """A half day of unpaid leave withholds half a day; a half day of half-pay sick leave a quarter."""
+        versions = [payroll.ContractPay(START, END, D('6000'), D('1200'))]
+        whole = payroll.monthly_pay(START, START, END, versions, unpaid_days=[date(2026, 11, 3)],
+                                    half_pay_days=[date(2026, 11, 4)])
+        same = payroll.monthly_pay(START, START, END, versions,
+                                   paid_fractions={date(2026, 11, 3): 0, date(2026, 11, 4): D('0.5')})
+        self.assertEqual((same.basic, same.allowances, same.net), (whole.basic, whole.allowances, whole.net))
+        partial = payroll.monthly_pay(START, START, END, versions, unpaid_days=[date(2026, 11, 3)],
+                                      paid_fractions={date(2026, 11, 5): D('0.5'), date(2026, 11, 6): D('0.75')})
+        # 30 days less 1 + 0.5 + 0.25 withheld: 28.25 / 30 of the month.
+        self.assertEqual((partial.basic, partial.allowances, partial.net), (D('5650.00'), D('1130.00'), D('6780.00')))
+        for fractions in ({date(2026, 11, 3): 0}, {date(2026, 11, 9): 1}, {date(2026, 11, 9): -1},
+                          {date(2026, 11, 9): 'half'}, {date(2026, 12, 1): 0}):
+            with self.subTest(fractions=fractions), self.assertRaises(ValueError):
+                payroll.monthly_pay(START, START, END, versions, unpaid_days=[date(2026, 11, 3)],
+                                    paid_fractions=fractions)
+
     def test_deduction_aggregate_caps_and_balances(self):
         versions = [payroll.ContractPay(START, END, D('6000'))]
         items = [
