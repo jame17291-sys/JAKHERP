@@ -43,3 +43,9 @@ notice_clause_commercial,"Contract notice clauses, commercial",jakh.assistant.no
 message_admin_audit,Assistant answer audit notes,jakh.assistant.message,base.group_system,u,
 proposal_review_user,Assistant proposal review,jakh.assistant.proposal.review,base.group_user,crud,
 fact_own_suggestion,Own suggested assistant facts,jakh.assistant.fact,base.group_user,r,"[('suggested_by', '=', user.id)]"
+job_version_admin,Assistant job versions for administrators,jakh.assistant.job.version,base.group_system,r,
+job_version_evaluation_admin,Record job version evaluations,jakh.assistant.job.version.evaluation,base.group_system,crud,
+nightly_run_company,Assistant nightly run company rule,jakh.assistant.nightly.run,,crud,"[('company_id', 'in', company_ids)]"
+nightly_run_admin,Assistant nightly runs for administrators,jakh.assistant.nightly.run,base.group_system,r,
+nightly_finding_company,Assistant nightly flag company rule,jakh.assistant.nightly.finding,,crud,"[('company_id', 'in', company_ids)]"
+nightly_finding_admin,Assistant nightly flags for administrators,jakh.assistant.nightly.finding,base.group_system,r,

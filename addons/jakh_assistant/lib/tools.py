@@ -169,13 +169,12 @@ _SPEC = {
          'follow_ups': {'type': 'array', 'items': _string('A follow-up question.'),
                         'description': 'Up to three follow-up questions; [] for none.'}}),
     'post_brief_item': ('watch', {'brief_item'}, ('watch',),
-        'Add an item to a user\'s next morning brief, with its sources and two actions. Shown only to users who '
-        'can open every source.',
-        {'watch_key': _string('The watch template that found it.'),
-         'why': _string('Why this needs attention, in one or two sentences.'),
-         'amount_aed': {'type': ['number', 'null'], 'description': 'Money at stake in AED, from a tool result.'},
-         'due_date': _date('The deadline JAKH computed.'),
-         'sources': {'type': 'array', 'items': _RECORD_REF, 'description': 'Every record the item rests on.'}}),
+        'Flag that an event in tonight\'s list starts the notice clock of one of its contract\'s confirmed '
+        'clauses. JAKH works out the deadline from the clause and puts the item in the next morning brief of the '
+        'people who can open the event and the contract. Call it once per event and clause.',
+        {'event_key': _string('The event key from tonight\'s list, such as E3.'),
+         'clause_id': _int('The confirmed clause id from tonight\'s list.'),
+         'why': _string('Why this event starts that clause\'s clock, in one or two sentences.')}),
     'offer_job': ('display', {'display'}, ('ask',),
         'Offer to start a job when the question asks for a whole piece of work, such as "Prepare this month\'s '
         'payment application" or "Draft a notice of delay". Shows the job and its inputs filled in; nothing starts '

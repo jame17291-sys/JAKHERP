@@ -1,9 +1,17 @@
 """Jobs inside JAKH (spec: "Jobs"; tickets JA-36, JA-37, JA-38, JA-59, JA-60, JA-61, JA-62, JA-63,
-JA-64, JA-65, JA-40, JA-41).
+JA-64, JA-65, JA-40, JA-41, and the platform tickets JA-19, JA-78, JA-79 and JA-80).
 
 The owner decided on 19 December 2026 that jobs run inside JAKH on the Messages API, with JAKH
 running the loop. A job keeps its own conversation (``messages_json``) and stays on the model and
-playbook versions it started on (``job_version``).
+playbook versions it started on (``version_id``, JA-19): a new job goes to the type's newest version
+that passed the evaluation cases, and its requests are rebuilt from that version's copy.
+
+Queue (JA-79): jobs run on the job runner cron, never in a web request. Each turn is saved before its
+tools run and each tool result as soon as it exists, with a heartbeat. A job whose worker stopped (no
+heartbeat for 30 minutes) goes back on the queue and carries on from its last saved turn; tool calls
+that already ran are not run again. A job waiting for a decision is off the queue until the owner
+chooses. Cost (JA-80) comes from the usage the API reports for every call, the second check's
+included; the usage rows are kept on the job so the cost can be matched to Anthropic's billing.
 
 Flow: ``start`` checks the inputs and the owner's rights and creates the job (requested); the job
 runner cron picks it up and runs it as the owner (working). ``request_decision`` stops it (waiting for
@@ -36,12 +44,15 @@ _lt = LazyTranslate(__name__)
 CLOSED = ('approved', 'cancelled', 'failed')
 KEEP_DAYS = 30
 RUN_LIMIT = 3          # jobs per runner pass
+STALE_MINUTES = 30     # longer than the loop's 20-minute deadline, so a live worker is never taken over
+MAX_RESTARTS = 3
 JOB_TYPES = [('payment_application', 'Payment application'), ('notice_of_claim', 'Notice of claim or delay')]
 STOP_TEXTS = {
     'budget': _lt('The job reached its budget and stopped. Its work so far is kept; the summary says what is missing.'),
     'timeout': _lt('The job took too long and stopped. Its work so far is kept.'),
     'refusal': _lt('The job was declined by the model. Nothing more was done.'),
     'max_tokens': _lt('The job\'s reply was cut off. Its work so far is kept.'),
+    'restarts': _lt('The job\'s worker stopped three times, so the job stopped. Its work so far is kept.'),
 }
 
 
@@ -69,6 +80,13 @@ class AssistantJob(models.Model):
     open_decision_id = fields.Many2one('jakh.assistant.decision', string='Open decision', compute='_compute_latest_step')
     drafts_json = fields.Json(string='Drafts', compute='_compute_drafts')
     is_owner = fields.Boolean(string='I own it', compute='_compute_latest_step')
+    version_id = fields.Many2one('jakh.assistant.job.version', string='Version', readonly=True, index=True,
+                                 ondelete='restrict')
+    heartbeat_at = fields.Datetime(string='Last saved', readonly=True)
+    restarts = fields.Integer(string='Worker restarts', readonly=True)
+    done_json = fields.Json(string='Tool results of the turn in progress', readonly=True, groups='base.group_system')
+    usage_json = fields.Json(string='API usage', readonly=True, groups='base.group_system',
+                             help='One row per API call (the second check included): model, tokens and cost.')
 
     @api.depends('step_ids', 'decision_ids.chosen')
     @api.depends_context('uid')
@@ -128,14 +146,19 @@ class AssistantJob(models.Model):
         conversation = self.env['jakh.assistant.conversation'].sudo().browse(conversation_id or 0).exists()
         if conversation and conversation.user_id != self.env.user:
             conversation = conversation.browse()
+        version = self.env['jakh.assistant.job.version']._for_new_job(job_type)
+        if not version:
+            raise UserError(self.env._('This kind of job has not passed its evaluation cases yet, so it can\'t start. '
+                                       'An administrator can record an evaluation run under Assistant trust '
+                                       'settings, Job versions.'))
         labels = dict(self._fields['type']._description_selection(self.env))
         job = self.sudo().create({
             'company_id': self.env.company.id, 'type': job_type, 'owner_id': self.env.uid, 'status': 'requested',
             'name': '%s: %s' % (labels[job_type], project.display_name), 'project_id': project.id,
-            'inputs_json': inputs, 'budget_usd': jobtypes_lib.TYPES[job_type]['budget_usd'],
+            'inputs_json': inputs, 'budget_usd': version.budget_usd,
             'language': 'ar' if (self.env.lang or '').startswith('ar') else 'en',
-            'conversation_id': conversation.id or False,
-            'job_version': '%s / %s' % (request_lib.MODEL, self._playbook_version(job_type)),
+            'conversation_id': conversation.id or False, 'version_id': version.id,
+            'job_version': '%s / %s / %s' % (version.model, self._playbook_version(job_type), version.digest[:8]),
         })
         self._wake()
         return job.id
@@ -157,6 +180,7 @@ class AssistantJob(models.Model):
     @api.model
     def _cron_run_jobs(self):
         """Run waiting work, one job at a time, each as its owner and in its company."""
+        self._requeue_stopped()
         jobs = self.sudo().search([('status', '=', 'requested')], order='id', limit=RUN_LIMIT)
         for job in jobs:
             self.env.cr.execute('SELECT id FROM jakh_assistant_job WHERE id = %s AND status = %s FOR UPDATE SKIP LOCKED',
@@ -170,8 +194,26 @@ class AssistantJob(models.Model):
             job.with_user(owner).with_company(job.company_id)._work()
             if not self.env.context.get('jakh_assistant_sync'):
                 self.env.cr.commit()
-        if len(jobs) == RUN_LIMIT:
+        # The nightly runs share the queue (JA-79).
+        nightly = self.env['jakh.assistant.nightly.run']._run_queue()
+        if len(jobs) == RUN_LIMIT or nightly:
             self._wake()
+
+    @api.model
+    def _requeue_stopped(self):
+        """Jobs whose worker stopped part way go back on the queue (or stop after three restarts)."""
+        limit = fields.Datetime.now() - timedelta(minutes=STALE_MINUTES)
+        stale = self.sudo().search([('status', 'in', ('working', 'checking')), '|', ('heartbeat_at', '<', limit),
+                                    '&', ('heartbeat_at', '=', False), ('write_date', '<', limit)])
+        for job in stale:
+            if job.restarts >= MAX_RESTARTS:
+                job.with_user(job.owner_id).with_company(job.company_id)._stopped(
+                    jobloop_lib.JobOutcome(status='failed', error_code='restarts'))
+                continue
+            job.write({'status': 'requested', 'restarts': job.restarts + 1})
+            job._step(job.with_context(lang=job.owner_id.lang).env._(
+                'The worker running this job stopped. The job carried on from its last saved step.'))
+        return len(stale)
 
     @api.model
     def _client(self):
@@ -179,6 +221,10 @@ class AssistantJob(models.Model):
 
     def _cost(self, rows):
         return estimate_cost(rows, request_lib.MODEL, ai_access.params(self.env)['geo'])
+
+    def _priced(self, rows):
+        """Usage rows as kept on the job: each API call's model, tokens and cost (JA-80)."""
+        return [dict(row, cost_usd=round(self._cost([row]), 6)) for row in rows]
 
     def _step(self, text, records=()):
         job = self.sudo()
@@ -195,9 +241,10 @@ class AssistantJob(models.Model):
                      [('company_id', '=', company.id), ('status', '=', 'active')])]
         user_ctx = {'name': user.name, 'language': job.language, 'today': fields.Date.context_today(self).isoformat()}
         disabled = self.env['jakh.assistant.gateway']._disabled_tools()
+        version = job.version_id._request_version() if job.version_id else None
         request = request_lib.build('job', {'currency': company.currency_id.name or 'AED'}, facts, user_ctx,
                                     messages, ai_access.params(self.env)['geo'], disabled, '',
-                                    job_playbook=jobtypes_lib.playbook(job.type))
+                                    job_playbook=jobtypes_lib.playbook(job.type), version=version)
         if stored:
             request['messages'] = [dict(message) for message in messages]
         return request
@@ -231,20 +278,43 @@ class AssistantJob(models.Model):
 
         resume, stored = job.resume_with, job.messages_json
         messages = stored or self._first_messages()
+        saved_rows = {'count': 0}
+
+        def save(outcome):
+            """Each turn before its tools run, and each tool result as soon as it exists (JA-79)."""
+            rows = outcome.usage_rows[saved_rows['count']:]
+            saved_rows['count'] = len(outcome.usage_rows)
+            job.write({'messages_json': outcome.messages, 'done_json': outcome.done, 'cost_usd': outcome.cost_usd,
+                       'tool_calls': outcome.tool_calls, 'heartbeat_at': fields.Datetime.now(),
+                       'usage_json': (job.usage_json or []) + self._priced(rows)})
+            if not sync:
+                self.env.cr.commit()
+
         try:
             request = self._request(messages, stored=bool(stored))
-            client = self._client()
-            loop = jobloop_lib.JobLoop(client, request, execute, self._cost, job.budget_usd, language=job.language,
-                                       spent_usd=job.cost_usd, tool_calls=job.tool_calls)
-            outcome = loop.resume(resume) if resume else loop.run()
+            loop = jobloop_lib.JobLoop(self._client(), request, execute, self._cost, job.budget_usd,
+                                       language=job.language, spent_usd=job.cost_usd, tool_calls=job.tool_calls,
+                                       save=save, done=job.done_json)
+            if resume:
+                outcome = loop.resume(resume)
+            elif stored and loop.pending():
+                outcome = loop.continue_pending()       # the worker stopped part way through a turn
+            elif stored and job.summary and stored[-1].get('role') == 'assistant':
+                job.write({'heartbeat_at': fields.Datetime.now()})
+                outcome = jobloop_lib.JobOutcome(status='done', text=job.summary, messages=stored,
+                                                 cost_usd=job.cost_usd, tool_calls=job.tool_calls)
+            else:
+                outcome = loop.run()
         except Exception as error:      # noqa: BLE001 - a setup problem is shown plainly on the job
             code = jobloop_lib.ask_loop.error_code(error)
             if code == 'unknown':
                 _logger.exception('Job %s could not run', job.id)
             outcome = jobloop_lib.JobOutcome(status='failed', error_code=code, messages=messages, cost_usd=job.cost_usd)
             request = None
+        rows = outcome.usage_rows[saved_rows['count']:]
         job.write({'messages_json': outcome.messages, 'cost_usd': outcome.cost_usd, 'tool_calls': outcome.tool_calls,
-                   'resume_with': False})
+                   'resume_with': False, 'done_json': False, 'heartbeat_at': fields.Datetime.now(),
+                   'usage_json': (job.usage_json or []) + self._priced(rows)})
         if outcome.status == 'waiting':
             self._ask_owner(outcome.decision)
         elif outcome.status == 'done':
@@ -273,11 +343,14 @@ class AssistantJob(models.Model):
         steps = [step.text for step in job.step_ids.sorted('seq')]
         records = [{'type': record._name, 'id': record.id, 'name': record.display_name,
                     'fields': self._record_snapshot(record)} for record in self._drafts()]
+        job.heartbeat_at = fields.Datetime.now()
+        if not request:
+            request = self._request(list(job.messages_json or self._first_messages()), stored=bool(job.messages_json))
         passed, issues, rows, cost = jobloop_lib.run_check(
             self._client(), jobloop_lib.check_request(request or {}, jobtypes_lib.checklist(job.type), steps, records,
                                                       outcome.text), self._cost)
         job.write({'check_rounds': job.check_rounds + 1, 'check_passed': passed, 'check_issues_json': issues,
-                   'cost_usd': job.cost_usd + cost})
+                   'cost_usd': job.cost_usd + cost, 'usage_json': (job.usage_json or []) + self._priced(rows)})
         if passed:
             self._step(self.env._('Had it checked a second time: no problems found.'))
         else:

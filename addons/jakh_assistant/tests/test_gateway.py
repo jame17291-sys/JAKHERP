@@ -83,8 +83,10 @@ class TestGateway(AssistantCase):
 
     def test_unimplemented_and_wrong_surface_tools_are_refused(self):
         disabled = self.gateway(self.manager)._disabled_tools()
-        self.assertIn('post_brief_item', disabled)          # phase 3
+        self.assertNotIn('post_brief_item', disabled)       # phase 4: the nightly run's flag
         self.assertNotIn('draft_record', disabled)          # phase 2
+        result = self.call(self.manager, 'post_brief_item', {'event_key': 'E1', 'clause_id': 1, 'why': 'x'})
+        self.assertTrue(result.get('is_error'))             # a watch tool, not an Ask tool
         result = self.call(self.manager, 'report_step', {'text': 'x', 'records': []})
         self.assertTrue(result.get('is_error'))
 

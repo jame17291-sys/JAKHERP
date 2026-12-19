@@ -305,4 +305,159 @@
     <field name="search_view_id" ref="view_trust_audit_search"/>
   </record>
   <menuitem id="menu_trust_audit" name="Everything it did" parent="menu_trust" action="action_trust_audit" sequence="4"/>
+  <!-- Job versions (JA-19) and nightly runs (JA-25), for administrators. -->
+  <record id="view_job_version_list" model="ir.ui.view">
+    <field name="name">jakh.assistant.job.version.list</field>
+    <field name="model">jakh.assistant.job.version</field>
+    <field name="arch" type="xml">
+      <list string="Job versions" create="false" edit="false" delete="false"
+            decoration-success="state == 'passed'" decoration-warning="state == 'allowed'" decoration-muted="state == 'retired'">
+        <field name="type"/>
+        <field name="digest"/>
+        <field name="state"/>
+        <field name="model" optional="show"/>
+        <field name="effort" optional="show"/>
+        <field name="budget_usd" optional="show"/>
+        <field name="job_count"/>
+        <field name="evaluated_at" optional="show"/>
+        <field name="decided_by" optional="show"/>
+        <field name="create_date" string="First used" optional="show"/>
+      </list>
+    </field>
+  </record>
+  <record id="action_job_version_evaluation" model="ir.actions.act_window">
+    <field name="name">Record an evaluation run</field>
+    <field name="res_model">jakh.assistant.job.version.evaluation</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+  <record id="view_job_version_form" model="ir.ui.view">
+    <field name="name">jakh.assistant.job.version.form</field>
+    <field name="model">jakh.assistant.job.version</field>
+    <field name="arch" type="xml">
+      <form string="Job version" create="false" edit="false" delete="false">
+        <header>
+          <button name="%(action_job_version_evaluation)d" type="action" string="Record an evaluation run"
+                  class="btn-primary" context="{'default_version_id': id}" invisible="state in ('passed', 'retired')"/>
+          <button name="action_allow" type="object" string="Allow before evaluation" invisible="state != 'new'"
+                  confirm="New jobs of this type will run on this version before it has passed its evaluation cases. Continue?"/>
+          <button name="action_retire" type="object" string="Retire" invisible="state == 'retired'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="type"/>
+              <field name="digest"/>
+              <field name="model"/>
+              <field name="effort"/>
+              <field name="budget_usd"/>
+            </group>
+            <group>
+              <field name="job_count"/>
+              <field name="evaluated_at"/>
+              <field name="decided_by"/>
+            </group>
+          </group>
+          <group string="Evaluation report">
+            <field name="evaluation_json" nolabel="1" colspan="2"/>
+          </group>
+          <group string="Configuration">
+            <field name="config_json" nolabel="1" colspan="2"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_job_version_evaluation_form" model="ir.ui.view">
+    <field name="name">jakh.assistant.job.version.evaluation.form</field>
+    <field name="model">jakh.assistant.job.version.evaluation</field>
+    <field name="arch" type="xml">
+      <form string="Record an evaluation run">
+        <p>Upload the report that <code>scripts/assistant_eval.py --live --gate baseline.json --save report.json</code>
+          wrote for this release. The version passes only if the report names this version and its release gate passed.</p>
+        <group>
+          <field name="version_id" readonly="1"/>
+          <field name="report_file"/>
+        </group>
+        <footer>
+          <button name="action_record" type="object" string="Record" class="btn-primary"/>
+          <button special="cancel" string="Cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_job_versions" model="ir.actions.act_window">
+    <field name="name">Job versions</field>
+    <field name="res_model">jakh.assistant.job.version</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p>Each job type's model, effort, system prompt, tools and playbook are kept in git. Each new combination
+        becomes a version here the first time it is needed. New jobs go to the newest version that passed its
+        evaluation cases; a job already running stays on the version it started on.</p>
+    </field>
+  </record>
+  <menuitem id="menu_job_versions" name="Job versions" parent="menu_trust" action="action_job_versions" sequence="5"/>
+
+  <record id="view_nightly_run_list" model="ir.ui.view">
+    <field name="name">jakh.assistant.nightly.run.list</field>
+    <field name="model">jakh.assistant.nightly.run</field>
+    <field name="arch" type="xml">
+      <list string="Nightly runs" create="false" edit="false" delete="false"
+            decoration-danger="status == 'failed'" decoration-muted="status == 'done' and events_count == 0">
+        <field name="run_date"/>
+        <field name="company_id" groups="base.group_multi_company"/>
+        <field name="status"/>
+        <field name="events_count"/>
+        <field name="findings_count"/>
+        <field name="tool_calls" optional="hide"/>
+        <field name="cost_usd"/>
+        <field name="budget_usd" optional="hide"/>
+        <field name="stop_code" optional="show"/>
+        <field name="version_digest" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="view_nightly_run_form" model="ir.ui.view">
+    <field name="name">jakh.assistant.nightly.run.form</field>
+    <field name="model">jakh.assistant.nightly.run</field>
+    <field name="arch" type="xml">
+      <form string="Nightly run" create="false" edit="false" delete="false">
+        <header><field name="status" widget="statusbar"/></header>
+        <sheet>
+          <group>
+            <group>
+              <field name="run_date"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="events_count"/>
+              <field name="findings_count"/>
+            </group>
+            <group>
+              <field name="cost_usd"/>
+              <field name="budget_usd"/>
+              <field name="tool_calls"/>
+              <field name="stop_code"/>
+              <field name="restarts"/>
+            </group>
+          </group>
+          <field name="summary" readonly="1"/>
+          <field name="finding_ids">
+            <list>
+              <field name="subject"/>
+              <field name="clause_id"/>
+              <field name="event_date"/>
+              <field name="due_date"/>
+              <field name="why"/>
+            </list>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_nightly_runs" model="ir.actions.act_window">
+    <field name="name">Nightly runs</field>
+    <field name="res_model">jakh.assistant.nightly.run</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_nightly_runs" name="Nightly runs" parent="menu_trust" action="action_nightly_runs" sequence="6"/>
 </odoo>
