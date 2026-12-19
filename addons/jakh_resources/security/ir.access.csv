@@ -229,7 +229,7 @@ payroll_slip_finance,Finance payroll slips,jakh.payroll.slip,jakh_core.group_fin
 payroll_slip_employee,Own posted payslips,jakh.payroll.slip,base.group_user,r,"[('employee_id.user_id', '=', user.id), ('payroll_id.state', '=', 'posted')]"
 payroll_slip_company,Payroll slip company scope,jakh.payroll.slip,,crud,"[('company_id', 'in', company_ids)]"
 payroll_hr_journal,HR reads payroll journals,account.journal,hr.group_hr_manager,r,"[('company_id', 'in', company_ids), ('type', '=', 'general')]"
-payroll_hr_accounts,HR reads payroll account references,account.account,hr.group_hr_manager,r,"[('company_ids', 'in', company_ids), ('account_type', 'in', ['expense', 'expense_direct_cost', 'liability_current', 'asset_current'])]"
+payroll_hr_accounts,HR reads payroll account references,account.account,hr.group_hr_manager,r,"[('company_ids', 'in', company_ids), ('account_type', 'in', ['expense', 'expense_direct_cost', 'liability_current', 'liability_non_current', 'asset_current'])]"
 
 payroll_settings_hr,HR sets the payroll rules,jakh.payroll.settings,hr.group_hr_manager,cru,
 payroll_settings_finance,Finance reads the payroll rules,jakh.payroll.settings,jakh_core.group_finance,r,
@@ -252,6 +252,17 @@ payroll_payment_line_company,Salary payment company scope,jakh.payroll.payment.l
 payroll_ramadan_hr,HR sets the Ramadan dates,jakh.payroll.ramadan,hr.group_hr_manager,crud,
 payroll_ramadan_finance,Finance reads the Ramadan dates,jakh.payroll.ramadan,jakh_core.group_finance,r,
 payroll_ramadan_company,Ramadan dates company scope,jakh.payroll.ramadan,,crud,"[('company_id', 'in', company_ids)]"
+final_settlement_hr,HR prepares and approves final settlements,jakh.final.settlement,hr.group_hr_manager,crud,
+final_settlement_finance,Finance posts and pays final settlements,jakh.final.settlement,jakh_core.group_finance,ru,
+final_settlement_company,Final settlement company scope,jakh.final.settlement,,crud,"[('company_id', 'in', company_ids)]"
+final_settlement_payment_finance,Finance records settlement payments,jakh.final.settlement.payment,jakh_core.group_finance,crud,
+final_settlement_payment_company,Settlement payment company scope,jakh.final.settlement.payment,,crud,"[('settlement_id.company_id', 'in', company_ids)]"
+payroll_provision_hr,HR prepares the monthly provisions,jakh.payroll.provision,hr.group_hr_manager,crud,
+payroll_provision_finance,Finance posts the monthly provisions,jakh.payroll.provision,jakh_core.group_finance,ru,
+payroll_provision_company,Monthly provision company scope,jakh.payroll.provision,,crud,"[('company_id', 'in', company_ids)]"
+payroll_provision_line_hr,HR reads the provision of each worker,jakh.payroll.provision.line,hr.group_hr_manager,r,
+payroll_provision_line_finance,Finance reads the provision of each worker,jakh.payroll.provision.line,jakh_core.group_finance,r,
+payroll_provision_line_company,Monthly provision line company scope,jakh.payroll.provision.line,,crud,"[('company_id', 'in', company_ids)]"
 wps_settings_hr,WPS payroll reviewer,jakh.wps.company,hr.group_hr_manager,cru,
 wps_settings_finance,WPS payroll reviewer,jakh.wps.company,jakh_core.group_finance,cru,
 wps_settings_company,WPS company isolation,jakh.wps.company,,crud,"[('company_id', 'in', company_ids)]"

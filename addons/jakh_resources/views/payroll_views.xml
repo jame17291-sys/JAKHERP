@@ -47,6 +47,10 @@
  <group><field name="overtime_days_per_month"/><field name="overtime_hours_per_day"/><field name="overtime_daily_limit"/><field name="ramadan_reduction_hours"/></group>
  </group>
  <field name="ramadan_ids"><list editable="bottom"><field name="date_from"/><field name="date_to"/></list></field>
+ <group string="End of service">
+ <group><field name="gratuity_provision_start"/><field name="provision_journal_id"/><field name="gratuity_expense_account_id"/><field name="gratuity_provision_account_id"/></group>
+ <group><field name="settlement_expense_account_id"/><field name="settlement_payable_account_id"/><field name="settlement_deduction_account_id"/></group>
+ </group>
  </sheet><chatter/></form></field></record>
  <record id="payroll_check_form" model="ir.ui.view"><field name="name">jakh.payroll.check.form</field><field name="model">jakh.payroll.check</field><field name="arch" type="xml"><form create="false" edit="false" delete="false"><sheet>
  <div class="alert alert-success" role="status" invisible="stop_count">Nothing stops this payroll. Preparing it now would pay the totals below.</div>
