@@ -65,6 +65,26 @@
                 <button t-foreach="panel.actions" t-as="action" t-key="action_index" type="button" class="btn btn-sm btn-secondary"
                         t-on-click="() => this.openRecord(action)" t-out="action.label"/>
               </div>
+              <div t-if="turn.job_offer" class="jakh-ask-job border rounded p-2 mb-2">
+                <p class="mb-1"><strong>Start a job: <t t-out="turn.job_offer.label"/></strong></p>
+                <p class="mb-1 small"><bdi t-out="turn.job_offer.project"/></p>
+                <ul class="small mb-2">
+                  <li t-foreach="this.jobInputs(turn.job_offer)" t-as="item" t-key="item.name">
+                    <t t-out="item.label"/>: <bdi t-out="item.value"/>
+                  </li>
+                </ul>
+                <p class="small text-muted mb-1">Nothing starts until you confirm. The job drafts; you review and send.</p>
+                <button type="button" class="btn btn-sm btn-primary" t-att-disabled="turn.jobStarted"
+                        t-on-click="() => this.startJob(turn)">Start this job</button>
+              </div>
+              <div t-foreach="turn.facts or []" t-as="fact" t-key="fact.id" class="jakh-ask-fact border rounded p-2 mb-2">
+                <p class="mb-1"><strong>Remember this?</strong> <span dir="auto" t-out="fact.text"/></p>
+                <t t-if="this.state.facts[fact.id]"><span class="small text-muted" t-out="this.state.facts[fact.id]"/></t>
+                <t t-else="">
+                  <button type="button" class="btn btn-sm btn-secondary me-2" t-on-click="() => this.remember(fact, true)">Yes</button>
+                  <button type="button" class="btn btn-sm btn-link" t-on-click="() => this.remember(fact, false)">No</button>
+                </t>
+              </div>
               <div t-if="panel and panel.follow_ups and panel.follow_ups.length" class="jakh-ask-followups">
                 <button t-foreach="panel.follow_ups" t-as="follow" t-key="follow_index" type="button" class="btn btn-sm btn-link"
                         t-att-disabled="this.running" t-on-click="() => this.submit(follow)" t-out="follow"/>

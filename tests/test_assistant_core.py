@@ -32,7 +32,7 @@ COMPANY = {'currency': 'AED', 'vat_rate': 5, 'fiscal_year_start': '01-01', 'hous
 class TestRegistry(unittest.TestCase):
     def test_fifteen_tools_and_no_forbidden_effects(self):
         registry = tools.registry()
-        self.assertEqual(len(registry), 15)
+        self.assertEqual(len(registry), 16)
         self.assertEqual(tools.check_registry(), [])
 
     def test_a_tool_that_can_pay_or_choose_the_user_fails_the_build(self):

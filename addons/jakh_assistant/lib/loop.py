@@ -24,7 +24,7 @@ from . import numbers
 MAX_TOOL_CALLS = 12
 RETRY_DELAYS = (1.0, 3.0)
 DEADLINE_SECONDS = 120.0
-LOCAL_TOOLS = frozenset({'answer_panel'})
+LOCAL_TOOLS = frozenset({'answer_panel', 'offer_job'})
 RETRYABLE = frozenset({'rate_limited', 'overloaded', 'server_error', 'connection', 'timeout', 'malformed_stream'})
 LIMIT_TEXT = ('The limit of %d tool calls for one question is reached. Answer now from the tool results you have, '
               'and say what you could not check.' % MAX_TOOL_CALLS)
@@ -38,6 +38,7 @@ class Outcome:
     text: str = ''
     blocks: list = field(default_factory=list)       # the answer's text blocks, with citations
     panel: dict = None
+    job_offer: dict = None                 # offer_job's input: a job shown for the person to confirm
     steps: list = field(default_factory=list)        # one per tool call: tool, input, error, refs, rows
     usage_rows: list = field(default_factory=list)
     model: str = ''
@@ -258,6 +259,8 @@ class AskLoop:
             if name == 'answer_panel':
                 out.panel = block.get('input') or {}
             result, meta = self.execute(block)
+            if name == 'offer_job' and not result.get('is_error'):
+                out.job_offer = block.get('input') or {}
             meta = meta or {}
             results.append(result)
             out.tool_texts += list(meta.get('check_texts') or [])

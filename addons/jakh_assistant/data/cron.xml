@@ -42,4 +42,34 @@
     <field name="interval_type">weeks</field>
     <field name="active" eval="True"/>
   </record>
+  <!-- Jobs (models/jobs.py): the runner is woken when a job is started or resumed, and also runs every
+       few minutes as a safety net; proposals expire after 14 days; saved job conversations are deleted
+       30 days after the job closes. -->
+  <record id="cron_job_runner" model="ir.cron">
+    <field name="name">JAKH Assistant: job runner</field>
+    <field name="model_id" ref="model_jakh_assistant_job"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_run_jobs()</field>
+    <field name="interval_number">5</field>
+    <field name="interval_type">minutes</field>
+    <field name="active" eval="True"/>
+  </record>
+  <record id="cron_proposal_expiry" model="ir.cron">
+    <field name="name">JAKH Assistant: approvals expiry</field>
+    <field name="model_id" ref="model_jakh_assistant_proposal"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_expire()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">hours</field>
+    <field name="active" eval="True"/>
+  </record>
+  <record id="cron_job_clean_up" model="ir.cron">
+    <field name="name">JAKH Assistant: job clean-up</field>
+    <field name="model_id" ref="model_jakh_assistant_job"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_clean_up()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="active" eval="True"/>
+  </record>
 </odoo>

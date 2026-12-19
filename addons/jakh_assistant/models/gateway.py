@@ -29,13 +29,19 @@ _logger = logging.getLogger(__name__)
 
 # Tools this release implements; the others are not sent to the model yet (phases 1 to 3).
 IMPLEMENTED = frozenset({'search_records', 'get_record', 'run_report', 'search_documents', 'read_document',
-                         'list_site_events', 'answer_panel'})
+                         'list_site_events', 'answer_panel', 'draft_record', 'notify', 'suggest_fact',
+                         'propose_action', 'fix_field', 'request_decision', 'report_step', 'offer_job'})
 SECRET_KEYS = re.compile(r'(?i)(password|secret|token|api[_-]?key|iban|card)')
 REFUSED = 'You can\'t open these records.'
 
 
 class ToolRefused(Exception):
-    """A plain reason for the model to pass on; no data."""
+    """A plain reason for the model to pass on; no data. ``after`` runs once the refused call has been
+    rolled back (the bank-detail fraud flag uses it to tell finance)."""
+
+    def __init__(self, message, after=None):
+        super().__init__(message)
+        self.after = after
 
 
 def scrub(value):
@@ -75,11 +81,16 @@ class AssistantGateway(models.AbstractModel):
         record_refs, rows, error = [], 0, ''
         try:
             with self.env.cr.savepoint():
-                result, record_refs = self._dispatch(surface, tool, tool_input, tool_use_id)
+                result, record_refs = self._dispatch(surface, tool, tool_input, tool_use_id, conversation, job)
             rows = len(record_refs)
         except ToolRefused as refusal:
             error = str(refusal)
             result = results_lib.error(tool_use_id, error)
+            if refusal.after:
+                try:
+                    refusal.after()
+                except Exception:
+                    _logger.exception('Assistant follow-up after a refused %s call failed', tool)
         except (AccessError, MissingError) as refusal:
             error = self._plain_access_reason(refusal)
             result = results_lib.error(tool_use_id, error)
@@ -91,7 +102,7 @@ class AssistantGateway(models.AbstractModel):
             error = self.env._('The tool failed. Try again, or ask a narrower question.')
             result = results_lib.error(tool_use_id, error)
         private = {key: result.pop(key) for key in [key for key in result if key.startswith('_jakh')]}
-        self._audit(surface, tool, tool_input, rows, record_refs, error, conversation, job, usage)
+        self._audit(surface, tool, tool_input, rows, record_refs, error, conversation, job, usage, private)
         if meta is not None:
             meta.update(self._meta(result, private, record_refs, rows, error))
         return result
@@ -114,7 +125,7 @@ class AssistantGateway(models.AbstractModel):
             texts.append(text)
             if document:
                 links.append((text, '%s#page=%d' % (document['url'], page)))
-        return {'refs': record_refs, 'rows': rows, 'error': error, 'check_texts': texts, 'links': links,
+        return {'fact': private.get('_jakh_fact'), 'refs': record_refs, 'rows': rows, 'error': error, 'check_texts': texts, 'links': links,
                 'documents': [document] if document else [], 'sources': sources[:5],
                 'url': (document or {}).get('url') or (sources[0]['url'] if len(sources) == 1 else '')}
 
@@ -124,7 +135,7 @@ class AssistantGateway(models.AbstractModel):
             return self.env._('You can\'t open payroll or HR records.')
         return self.env._(REFUSED)
 
-    def _dispatch(self, surface, tool, tool_input, tool_use_id):
+    def _dispatch(self, surface, tool, tool_input, tool_use_id, conversation=None, job=None):
         registry = tools_lib.registry()
         if tool not in registry:
             raise ToolRefused(self.env._('That tool does not exist.'))
@@ -136,14 +147,19 @@ class AssistantGateway(models.AbstractModel):
         if tool not in IMPLEMENTED:
             raise ToolRefused(self.env._('That tool is not available yet.'))
         settings, sources = self.env['jakh.assistant.settings']._load(self.env.company, self.env.user)
-        allowed, _needs_approval, reason = policy_lib.tool_allowed(tool, settings, sources)
+        allowed, needs_approval, reason = policy_lib.tool_allowed(tool, settings, sources)
         if not allowed:
             raise ToolRefused(self.env._(reason))
-        handler = getattr(self.env['jakh.assistant.tools'], '_tool_' + tool)
+        origin = ('jakh.assistant.job,%d' % job.id) if job else (
+            'jakh.assistant.conversation,%d' % conversation.id) if conversation else False
+        handler = getattr(self.env['jakh.assistant.tools'].with_context(
+            jakh_assistant_origin=origin, jakh_assistant_needs_approval=needs_approval, jakh_assistant_surface=surface,
+            jakh_assistant_conversation=conversation.id if conversation else False,
+            jakh_assistant_job=job.id if job else False), '_tool_' + tool)
         return handler(tool_input, tool_use_id, sources)
 
-    def _audit(self, surface, tool, tool_input, rows, record_refs, error, conversation, job, usage):
-        usage = usage or {}
+    def _audit(self, surface, tool, tool_input, rows, record_refs, error, conversation, job, usage, private=None):
+        usage, private = usage or {}, private or {}
         values = {
             'company_id': self.env.company.id, 'user_id': self.env.uid, 'surface': surface, 'tool': tool,
             'tool_input': scrub(tool_input), 'rows_returned': rows, 'record_refs': record_refs[:500],
@@ -151,5 +167,7 @@ class AssistantGateway(models.AbstractModel):
             'job_id': job.id if job else False, 'model': usage.get('model') or False,
             'effort': usage.get('effort') or False, 'tokens_in': usage.get('tokens_in', 0),
             'tokens_out': usage.get('tokens_out', 0), 'cost_usd': usage.get('cost_usd', 0.0),
+            'proposal_id': private.get('_jakh_proposal') or False, 'before_json': private.get('_jakh_before'),
+            'after_json': private.get('_jakh_after'),
         }
         self.env['jakh.assistant.audit'].sudo().create(values)

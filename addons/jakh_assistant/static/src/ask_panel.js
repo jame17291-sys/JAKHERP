@@ -47,6 +47,12 @@ export function activityText(activity) {
         read_document: _t("Reading a document…"),
         list_site_events: _t("Reading site events…"),
         answer_panel: _t("Finishing the answer…"),
+        draft_record: _t("Drafting…"),
+        propose_action: _t("Asking for approval…"),
+        fix_field: _t("Fixing a field…"),
+        notify: _t("Sending a note…"),
+        suggest_fact: _t("Finishing the answer…"),
+        offer_job: _t("Preparing a job…"),
         checking: _t("Checking the figures against JAKH…"),
     };
     return words[activity] || (activity ? _t("Working…") : _t("Thinking…"));
@@ -62,7 +68,7 @@ export class JakhAskPanel extends Component {
         this.isRtl = (user.context.lang || "").startsWith("ar");
         this.state = proxy({
             open: false, ui: null, turns: [], conversationId: false, question: "", busy: false, error: "",
-            openSteps: {},
+            openSteps: {}, facts: {},
         });
         this.timer = null;
         this.returnFocus = null;
@@ -189,6 +195,43 @@ export class JakhAskPanel extends Component {
             await this.action.doAction(target);
         } catch (error) {
             this.state.error = error?.data?.message || error?.message || _t("You can't open this record.");
+        }
+    }
+
+    jobInputs(offer) {
+        const labels = {
+            contract_id: _t("Contract"), period_end: _t("Period ends"), event: _t("What happened"),
+            event_date: _t("When"), notice_kind: _t("Kind"),
+        };
+        const kinds = { claim: _t("Claim"), delay: _t("Delay") };
+        return Object.entries(offer.inputs || {})
+            .filter(([name]) => name in labels)
+            .map(([name, value]) => ({ name, label: labels[name], value: name === "notice_kind" ? kinds[value] || value : String(value) }));
+    }
+
+    /** The person confirms the job Ask offered (JA-62); only then does it start. */
+    async startJob(turn) {
+        const offer = turn.job_offer;
+        turn.jobStarted = true;
+        try {
+            const inputs = { project_id: offer.inputs.project_id, ...offer.inputs };
+            const jobId = await this.orm.call("jakh.assistant.job", "start", [offer.job_type, inputs], {
+                conversation_id: this.state.conversationId || false,
+            });
+            await this.action.doAction({ type: "ir.actions.client", tag: "jakh_assistant.jobs", params: { job_id: jobId } });
+        } catch (error) {
+            turn.jobStarted = false;
+            this.state.error = error?.data?.message || error?.message || _t("The job could not start.");
+        }
+    }
+
+    /** "Remember this?" (JA-42): the fact is saved only after a yes. */
+    async remember(fact, yes) {
+        try {
+            await this.orm.call("jakh.assistant.fact", "remember", [fact.id, yes]);
+            this.state.facts[fact.id] = yes ? _t("Saved. Administrators see it in Trust settings.") : _t("Not saved.");
+        } catch (error) {
+            this.state.error = error?.data?.message || error?.message || _t("That could not be saved.");
         }
     }
 

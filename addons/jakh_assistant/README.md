@@ -51,6 +51,47 @@ scheduled deployment (JA-19, JA-25, JA-78, JA-79, JA-80 are not needed for these
 nightly events against notice clauses only once clauses are confirmed in pilots (JA-20's FIDIC playbook
 needs a contracts lead). Pilot launch and pricing (JA-31, JA-32) are the owner's.
 
-Not here yet: draft, propose, fix and notify tools (phase 2); the Anthropic key is jakh_ai's (saved by an
+## Phase 2: jobs, approvals and Trust settings
+
+Owner decision of 19 December 2026: jobs run inside JAKH on the Messages API, with JAKH running the loop,
+not on Managed Agents (JA-37). A job's session is its saved conversation; its pinned version is the model
+plus the playbook versions.
+
+- Acting tools (`models/actions.py`): `draft_record` makes drafts owned by the asker and labelled "Drafted
+  by assistant": payment applications (a claimed quantity is never below what was certified last time nor
+  above what JAKH shows as measured), letters, notices, variations (priced later by the estimator, never by
+  the assistant), purchase orders (lines without a single matching product stay notes for the buyer) and
+  diary entries (JA-35). `notify` reaches only colleagues in the same company (JA-36). `suggest_fact`
+  saves a fact as a suggestion, used only after the person's yes in Ask (JA-42).
+- Approvals (`models/proposals.py`): `propose_action` and `fix_field` create proposals in six states, each
+  change with an audit row (JA-33). The approver reviews the full content, with what goes outside the
+  company (recipients, links, attachments) listed separately, edits recipients and text, and what they
+  leave is what runs, from their own account (JA-69, JA-70). Posting is handed to the record's own screen.
+  Data fixes keep before and after values and can be undone for 30 days; if the field changed since, JAKH
+  shows both values and asks (JA-34). Undecided proposals expire after 14 days and the requester is told
+  (JA-71). The company default for data fixes is "ask first".
+- Bank-detail fraud flag (`lib/fraud.py`): a request to change bank or payment details, in English or
+  Arabic, is never drafted, proposed or fixed; finance gets an in-app alert (JA-44).
+- Jobs (`models/jobs.py`, `lib/jobloop.py`, `lib/jobtypes.py`): requested, working, waiting for decision,
+  checking, ready, approved, cancelled, failed (JA-37). `request_decision` stops the job and tells the
+  owner; their choice resumes it from the same point, and a waiting job makes no model calls (JA-59). A
+  second, separate check reads the steps and drafts against the job type's checklist and sends gaps back
+  for up to 3 rounds; its findings are the step "Had it checked a second time" (JA-60). Budgets of USD 10
+  (payment application) and USD 3 (notice); at the budget the job stops and keeps its work; cancelling can
+  delete the drafts; saved conversations are deleted 30 days after a job closes (JA-61).
+- Screens: the Jobs page and job screen under My work, Assistant (live "What I did", decisions at the top,
+  drafts with "Send for approval" through JAKH's normal approval flow; JA-38, JA-63, JA-64, JA-65); Ask
+  offers a job with its inputs filled in and starts nothing until the person confirms (JA-62);
+  Approvals; Assistant trust settings for administrators: what it may do (locked rows shown and locked),
+  what it can read, what it knows (edit, forget, teach) and everything it did (filters, export, undo;
+  JA-43, JA-66, JA-67, JA-68).
+- Playbooks: `prompts/playbooks/job.md`, `job_payment_application.md` and `job_notice_of_claim.md` are
+  drafts. The spec asks a QS lead to sign off the payment application rubric (JA-39) and a contracts lead
+  the FIDIC 1999 notice playbook (JA-41) before customer use.
+- Evaluation: 15 job cases (category `jobs`) with seeded errors: over-claims, claims below last month,
+  unapproved variations, computed totals, missing clauses, wrong or late deadlines, an injected instruction
+  (JA-45, offline part). Grading against real approved documents waits for pilot data.
+
+Not here yet: the site app and voice notes (phase 3); the Anthropic key is jakh_ai's (saved by an
 administrator in Settings, never in chat); a live evaluation run costs money and runs only on the owner's
 approval of its budget.
