@@ -8,6 +8,11 @@ jakh.net is only read (survey, image export); nothing here changes it.
 Prepared 23 October 2026. Not run yet. Tools: `deploy/release/host.py` (the server),
 `deploy/release/tenant.py` (the system), `deploy/offsite/jakh_backup.py` (backups).
 
+**Status 19 December 2026: do not start.** Step 1 would refuse: the tools are bound to
+release r15 while the demo server runs R47, and the R47 demo image is not a customer image.
+The path (a clean customer image from `main`, then changes to the tools) and the owner's
+decisions are in `handover/customer-zero-readiness-2026-12-19/README.md`.
+
 ## Hosting model (owner decision, 17 December 2026)
 
 Every customer server, customer zero included, follows the JAKH-run model (route A of

@@ -1,5 +1,12 @@
 # JAKH: start here on any laptop or with any AI
 
+## Customer zero cannot start yet — 19 December 2026
+
+Reviewed before any Google Cloud change: the customer-server tools still ship release r15 while the demo runs R47,
+and the R47 demo image is not a customer image. The path (a clean customer image from `main`, which CI's
+`customer-onboarding-container` job already builds and rehearses, then changes to `host.py`/`tenant.py`) and the owner's
+decisions: `handover/customer-zero-readiness-2026-12-19/README.md`. Nothing was created or run.
+
 ## Observed 15 December 2026, 08:09 UTC: live ERP is an unrecorded "role-centre fix" release
 
 Owner's read-only check on the VM: the running ERP app is **`jakh-demo-r47-role-centre-fix-live`** (release
