@@ -18,7 +18,6 @@ from odoo.tools.translate import LazyTranslate
 
 from .fleet_history import TOLLS
 from .payroll_calculation import ContractPay, Deduction, monthly_pay
-from .payroll_overtime import overtime_review
 
 _lt = LazyTranslate('jakh_resources')
 HALF = Decimal('0.5')
@@ -401,6 +400,8 @@ def payroll_review(env, company_id, start, end, *, include_leave=True, include_r
         issues += recharge_issues
     overtime = {}
     if include_overtime:
+        # Imported here: payroll_overtime extends the payslip, so it must load after payroll.py, which imports this.
+        from .payroll_overtime import overtime_review
         # HR-03: the month's approved overtime by band, paid as variable pay (payroll_overtime).
         overtime, overtime_issues = overtime_review(
             env, versions.employee_id, start, end, settings,
