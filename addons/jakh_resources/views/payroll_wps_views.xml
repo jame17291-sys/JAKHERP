@@ -5,7 +5,7 @@
  <button name="action_accept_test" type="object" string="Record provider test acceptance" groups="jakh_core.group_finance" confirm="Confirm that the provider accepted this exact company test file and the recorded mapping. Local tests do not qualify."/>
  <field name="status" widget="statusbar"/></header><sheet>
  <div class="alert alert-warning" role="status">Production WPS stays pending until your provider accepts a test file. This draft creates files only; it does not send payments.</div>
- <group string="Company and provider"><field name="company_id" readonly="id"/><field name="provider"/><field name="other_provider_name" invisible="provider != 'other'"/><field name="profile" invisible="provider != 'al_ansari'"/></group>
+ <group string="Company and provider"><field name="company_id" readonly="id"/><field name="provider"/><field name="other_provider_name" invisible="provider != 'other'"/><field name="profile" invisible="provider != 'al_ansari'" widget="radio"/></group>
  <group string="Provider mapping"><field name="employer_id"/><field name="employer_routing"/><field name="specification"/></group>
  <group string="Provider test acceptance"><field name="test_export_id" domain="[('company_id','=',company_id),('purpose','=','test')]" options="{'no_create': True}"/>
  <field name="acceptance_reference"/><field name="acceptance_evidence"/>

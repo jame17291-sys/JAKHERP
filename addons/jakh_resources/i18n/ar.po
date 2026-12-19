@@ -15229,7 +15229,6 @@ msgstr "معرّف صاحب العمل"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
 #: code:addons/jakh_resources/models/payroll_wps.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
-#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__profile
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__profile
 msgid "Profile"
 msgstr "التنسيق"
@@ -17746,3 +17745,27 @@ msgid ""
 "The payslip lines of %(name)s do not add up to its totals; payroll was not "
 "prepared."
 msgstr "بنود قسيمة راتب %(name)s لا تساوي مجاميعها؛ لم تُعدّ الرواتب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__profile
+msgid "File profile"
+msgstr "نموذج الملف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_company__profile
+msgid ""
+"Draft 2 puts approved overtime in the variable transfer and allows days paid"
+" in part. Each profile needs its own test file accepted by the provider."
+msgstr ""
+"يضع المسودة 2 العمل الإضافي المعتمد في التحويل المتغير ويسمح بالأيام "
+"المدفوعة جزئيًا. ويحتاج كل نموذج إلى ملف اختبار خاص به يقبله مزوّد الخدمة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_company__profile__al-ansari-uae-reference-1
+msgid "Reference draft 1: fixed pay only"
+msgstr "المسودة المرجعية 1: الأجر الثابت فقط"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_company__profile__al-ansari-uae-reference-2
+msgid "Reference draft 2: with variable pay and half-pay days"
+msgstr "المسودة المرجعية 2: مع الأجر المتغير وأيام نصف الأجر"

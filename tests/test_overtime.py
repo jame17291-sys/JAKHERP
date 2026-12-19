@@ -93,9 +93,19 @@ class Defaults(unittest.TestCase):
              'overtime_rest_day_rate': 1.5, 'overtime_public_holiday_rate': 1.5, 'overtime_days_per_month': 30.0,
              'overtime_hours_per_day': 8.0, 'overtime_daily_limit': 2.0, 'ramadan_reduction_hours': 2.0})
 
-    def test_the_current_wps_profile_still_refuses_variable_pay(self):
-        source = (ROOT / 'addons/jakh_resources/models/wps_export.py').read_text()
-        self.assertIn('basic+allowances != gross', source)
+    def test_wps_profile_1_still_refuses_variable_pay(self):
+        # Profile 1 refuses a payslip with overtime; profile 2 (HR-07) carries it, after its own provider test.
+        spec = importlib.util.spec_from_file_location('hr03_wps', ROOT / 'addons/jakh_resources/models/wps_export.py')
+        wps = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(wps)
+        employee = dict(person='00000000000047', routing='000000001', account='000000000047', start=date(2043, 11, 1),
+                        end=date(2043, 11, 30), unpaid=0, basic='6000.00', allowances='1200.00', gross='7556.25',
+                        deductions='0.00', net='7556.25', variable='356.25')
+        arguments = ('0000000000047', '000000002', date(2043, 11, 1), datetime(2043, 11, 23, 13, 7), 'SYNTHETIC',
+                     [employee])
+        with self.assertRaises(ValueError):
+            wps.render(*arguments)
+        self.assertIn(b',7200.00,356.25,0', wps.render(*arguments, profile=wps.PROFILE_2)[0])
 
 
 if __name__ == '__main__':

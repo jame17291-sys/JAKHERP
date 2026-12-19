@@ -64,7 +64,12 @@ class CompanyWPS(models.Model):
     employer_routing = fields.Char(string='Employer WPS bank routing code')
     specification = fields.Char(string='Provider specification reference',
         help='Record the provider document/version confirming identifiers, routing and net-pay mapping.')
-    profile = fields.Char(default=wps_export.PROFILE, readonly=True)
+    # HR-07: the company chooses the profile; a change, like any other, needs a new provider test acceptance.
+    profile = fields.Selection([(wps_export.PROFILE, 'Reference draft 1: fixed pay only'),
+                                (wps_export.PROFILE_2, 'Reference draft 2: with variable pay and half-pay days')],
+                               string='File profile', required=True, default=wps_export.PROFILE,
+                               help='Draft 2 puts approved overtime in the variable transfer and allows days paid in '
+                                    'part. Each profile needs its own test file accepted by the provider.')
     test_export_id = fields.Many2one('jakh.wps.export', string='Test file sent to provider',
                                    check_company=True, ondelete='restrict')
     acceptance_reference = fields.Char(string='Provider acceptance reference')
@@ -78,7 +83,7 @@ class CompanyWPS(models.Model):
                               ('accepted', 'Provider test acceptance recorded')], compute='_compute_status')
     _company_unique = models.Constraint('UNIQUE(company_id)', 'Choose one WPS provider configuration per company.')
     _editable = {'provider', 'other_provider_name', 'employer_id', 'employer_routing', 'specification',
-                 'test_export_id', 'acceptance_reference', 'acceptance_evidence'}
+                 'test_export_id', 'acceptance_reference', 'acceptance_evidence', 'profile'}
 
     def _fingerprint(self):
         self.ensure_one()
@@ -106,7 +111,7 @@ class CompanyWPS(models.Model):
             raise AccessError(self.env._(_lt('Use the provider acceptance action.')))
         # RPC/import contexts can contain default_* values even when the fields
         # are absent from vals. Never let those defaults forge acceptance.
-        return super().create([dict(v, profile=wps_export.PROFILE, accepted_fingerprint=False,
+        return super().create([dict(v, profile=v.get('profile') or wps_export.PROFILE, accepted_fingerprint=False,
             accepted_test_id=False, accepted_by_id=False, accepted_at=False) for v in values])
 
     def write(self, values):
@@ -124,7 +129,7 @@ class CompanyWPS(models.Model):
 
     def _validate_profile(self):
         self.ensure_one()
-        if (self.provider != 'al_ansari' or self.profile != wps_export.PROFILE
+        if (self.provider != 'al_ansari' or self.profile not in wps_export.PROFILES
                 or self.company_id.country_id.code != 'AE' or self.company_id.currency_id.name != 'AED'
                 or not (self.specification or '').strip()):
             raise UserError(self.env._(_lt('Choose the UAE Al Ansari draft profile and record the provider specification. Other providers require their own reviewed mapping.')))
@@ -264,10 +269,10 @@ class PayrollWPS(models.Model):
                     raise ValueError('Missing immutable WPS inputs')
                 employees.append(dict(snapshot, start=fields.Date.to_date(snapshot['start']),
                     end=fields.Date.to_date(snapshot['end']), basic=slip.basic, allowances=slip.allowances,
-                    gross=slip.gross, deductions=slip.deductions, net=slip.net))
+                    gross=slip.gross, deductions=slip.deductions, net=slip.net, variable=slip.overtime))
             created = datetime.now(ZoneInfo('Asia/Dubai')).replace(tzinfo=None)
             data, filename, total = wps_export.render(settings.employer_id, settings.employer_routing,
-                self.month, created, 'JAKH'+str(self.id)+uuid.uuid4().hex[:12], employees)
+                self.month, created, 'JAKH'+str(self.id)+uuid.uuid4().hex[:12], employees, settings.profile)
         except (ValueError, KeyError, TypeError):
             raise UserError(self.env._(_lt('Review the frozen WPS identifiers, account, dates and net-pay mapping. Missing legacy inputs and half-pay mappings require review before export.'))) from None
         record = super(WPSExport, exports).create({'company_id':self.company_id.id, 'payroll_id':self.id,
