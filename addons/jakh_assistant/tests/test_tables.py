@@ -22,7 +22,7 @@ class TestTables(AssistantCase):
         owner = self.admin
         conversation = env['jakh.assistant.conversation'].create({'company_id': other.id, 'user_id': owner.id})
         job = env['jakh.assistant.job'].create({'company_id': other.id, 'type': 'payment_application', 'owner_id': owner.id})
-        watch = env['jakh.assistant.watch'].create({'company_id': other.id, 'template': 'guarantees', 'owner_id': owner.id})
+        watch = env['jakh.assistant.watch'].create({'company_id': other.id, 'template': 'rule', 'owner_id': owner.id})
         other_manager = self.env['res.users'].create({
             'name': 'QA other manager', 'login': 'qa.assistant.other.manager', 'company_id': other.id,
             'company_ids': [(6, 0, other.ids)],

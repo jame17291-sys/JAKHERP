@@ -11,3 +11,5 @@ from . import actions
 from . import proposals
 from . import jobs
 from . import memory
+from . import site
+from . import watches

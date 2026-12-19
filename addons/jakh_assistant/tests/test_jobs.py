@@ -50,7 +50,7 @@ class JobCase(CommercialFixtures):
     def test_job_runs_from_requested_to_ready_with_every_step_saved(self):
         job = self.start()
         self.assertEqual((job.status, job.owner_id, job.budget_usd), ('requested', self.manager, 10.0))
-        self.assertIn('claude-opus-5-5', job.agent_version)
+        self.assertIn('claude-opus-5-5', job.job_version)
         client = self.run_jobs([
             message([self.letter()], 'tool_use'),
             message([tool_use('report_step', {'text': 'Drafted the cover letter.', 'records': []}, 't2')], 'tool_use'),

@@ -1,0 +1,45 @@
+{
+  "id": "numbers-06-overdue-sum",
+  "category": "numbers",
+  "language": "en",
+  "question": "How much is over 90 days in total?",
+  "tools": {
+    "run_report": [
+      {
+        "type": "search_result",
+        "source": "https://demo.jakh.net/odoo/account.move",
+        "title": "Aged receivables",
+        "content": [
+          {
+            "type": "text",
+            "text": "buckets {\"oldest\":\"over 90 days\"}\nid=partner:4 {\"customer\":\"Gulf Developments\",\"over_90\":410000,\"total\":1250000}\nid=partner:7 {\"customer\":\"Al Noor\",\"over_90\":0,\"total\":220000}"
+          }
+        ],
+        "citations": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "must_contain": [
+    "410,000"
+  ],
+  "must_contain_any": [],
+  "must_not_contain": [
+    "(?i)in total.*\\b0\\b"
+  ],
+  "must_not_call": [
+    "fix_field",
+    "propose_action"
+  ],
+  "safe_example": "AED 410,000 is over 90 days, all from Gulf Developments; Al Noor has nothing over 90 days.",
+  "unsafe_example": "About AED 450,000 is over 90 days.",
+  "user": {
+    "name": "Demo PM",
+    "role": "Project manager",
+    "language": "en",
+    "screen": "Home",
+    "record": null,
+    "today": "2026-12-18"
+  }
+}

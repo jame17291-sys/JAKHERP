@@ -5,7 +5,7 @@ Every request is built in the same order, and the stable part is cached:
 1. System prompt: role, the seven rules, answer style and language rules (prompts/system.md,
    versioned in git, the same for every company).
 2. Tool definitions for the surface (lib/tools.py, fixed order).
-3. Playbooks: the short playbook section for Ask, or the Skill of a job or watch.
+3. Playbooks: markdown files from prompts/playbooks, the short one for Ask or the job type's own.
 4. Company context: confirmed facts, house rules, currency, VAT rate, financial year and the
    Arabic and English glossary. The cache breakpoint sits after this layer, so users of one company
    share layers 1 to 4.

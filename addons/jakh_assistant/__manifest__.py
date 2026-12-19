@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Assistant',
-    'version': '20.0.2.0.0',
+    'version': '20.0.3.0.0',
     'category': 'Construction',
     'summary': 'The JAKH Assistant: Ask (questions answered from JAKH data, every number linked to its '
                'source), the morning brief, and jobs that prepare drafts for approval, on a tool gateway that runs every assistant tool with the '
@@ -19,6 +19,10 @@
         'jakh_assistant/static/src/brief.xml',
         'jakh_assistant/static/src/jobs.js',
         'jakh_assistant/static/src/jobs.xml',
+        'jakh_assistant/static/src/site_notes.js',
+        'jakh_assistant/static/src/site_notes.xml',
+        'jakh_assistant/static/src/watches.js',
+        'jakh_assistant/static/src/watches.xml',
     ]},
     'installable': True,
 }

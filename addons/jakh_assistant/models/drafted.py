@@ -6,7 +6,8 @@ the "Drafted by assistant" label on the record's screen.
 """
 from odoo import fields, models
 
-ORIGINS = [('jakh.assistant.conversation', 'Assistant conversation'), ('jakh.assistant.job', 'Assistant job')]
+ORIGINS = [('jakh.assistant.conversation', 'Assistant conversation'), ('jakh.assistant.job', 'Assistant job'),
+           ('jakh.assistant.voice.note', 'Site note')]
 # draft_record's draft types and the JAKH model each creates.
 DRAFTABLE = {
     'payment_application': 'jakh.payment.certificate',

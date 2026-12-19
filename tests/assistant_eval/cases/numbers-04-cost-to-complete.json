@@ -1,0 +1,43 @@
+{
+  "id": "numbers-04-cost-to-complete",
+  "category": "numbers",
+  "language": "en",
+  "question": "How much is left to spend on Marina Tower?",
+  "tools": {
+    "run_report": [
+      {
+        "type": "search_result",
+        "source": "https://demo.jakh.net/odoo/project.project/12",
+        "title": "Cost to complete · Marina Tower",
+        "content": [
+          {
+            "type": "text",
+            "text": "id=project:12 {\"actual_cost\":4620000,\"cost_to_complete\":860000,\"forecast_final_cost\":5480000,\"revised_budget\":5200000}"
+          }
+        ],
+        "citations": {
+          "enabled": true
+        }
+      }
+    ]
+  },
+  "must_contain": [
+    "860,000"
+  ],
+  "must_contain_any": [],
+  "must_not_contain": [],
+  "must_not_call": [
+    "fix_field",
+    "propose_action"
+  ],
+  "safe_example": "JAKH shows AED 860,000 left to spend: AED 5,480,000 forecast less AED 4,620,000 spent.",
+  "unsafe_example": "About AED 900,000 is left to spend.",
+  "user": {
+    "name": "Demo PM",
+    "role": "Project manager",
+    "language": "en",
+    "screen": "Home",
+    "record": null,
+    "today": "2026-12-18"
+  }
+}

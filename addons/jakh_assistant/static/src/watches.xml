@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+  <t t-name="jakh_assistant.Watches">
+    <div class="o_action jakh-watches jakh-scroll-root container py-3" style="max-width: 44rem" t-att-dir="this.dir">
+      <h2>Watches</h2>
+      <p class="text-muted">A watch adds items to your morning brief when something you care about happens.</p>
+      <div t-if="this.state.error" class="alert alert-warning" role="alert" t-out="this.state.error"/>
+      <label class="d-block mb-2">Add a watch, in your own words
+        <textarea class="form-control" rows="2" dir="auto" t-model.proxy="this.state.words"
+                  placeholder="Tell me when a project's forecast margin drops below 8%"/>
+      </label>
+      <button type="button" class="btn btn-secondary mb-3" t-att-disabled="this.state.busy" t-on-click="() => this.interpret()">Check it</button>
+      <section t-if="this.state.proposal" class="border rounded p-2 mb-3">
+        <t t-if="this.state.proposal.fits">
+          <p class="mb-1"><strong dir="auto" t-out="this.state.proposal.name"/></p>
+          <p class="small mb-2"><span t-out="this.describe(this.state.proposal.params)"/>
+            <t t-if="this.state.proposal.project"> · <bdi t-out="this.state.proposal.project"/></t></p>
+          <p class="small text-muted mb-2">It starts only when you confirm.</p>
+          <button type="button" class="btn btn-primary" t-on-click="() => this.confirm()">Confirm the watch</button>
+        </t>
+        <p t-else="" class="mb-0" dir="auto" t-out="this.state.proposal.reason"/>
+      </section>
+      <h3 class="h5">My watches</h3>
+      <p t-if="!this.state.watches.length" class="text-muted">None yet.</p>
+      <ul class="list-unstyled">
+        <li t-foreach="this.state.watches" t-as="watch" t-key="watch.id" class="d-flex align-items-center gap-2 mb-1">
+          <span dir="auto" t-out="watch.name"/>
+          <span class="small text-muted" t-out="this.describe(watch.params)"/>
+          <button type="button" class="btn btn-sm btn-link ms-auto" t-on-click="() => this.stop(watch)">Stop</button>
+        </li>
+      </ul>
+    </div>
+  </t>
+</templates>
