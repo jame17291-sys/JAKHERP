@@ -30,7 +30,8 @@ _logger = logging.getLogger(__name__)
 # Tools this release implements; the others are not sent to the model yet (phases 1 to 3).
 IMPLEMENTED = frozenset({'search_records', 'get_record', 'run_report', 'search_documents', 'read_document',
                          'list_site_events', 'answer_panel', 'draft_record', 'notify', 'suggest_fact',
-                         'propose_action', 'fix_field', 'request_decision', 'report_step', 'offer_job'})
+                         'propose_action', 'fix_field', 'request_decision', 'report_step', 'offer_job',
+                         'post_brief_item'})
 SECRET_KEYS = re.compile(r'(?i)(password|secret|token|api[_-]?key|iban|card)')
 REFUSED = 'You can\'t open these records.'
 
@@ -69,7 +70,8 @@ class AssistantGateway(models.AbstractModel):
         return sorted(disabled | (set(tools_lib.registry()) - IMPLEMENTED))
 
     @api.model
-    def _run(self, surface, tool, tool_input, tool_use_id, conversation=None, job=None, usage=None, meta=None):
+    def _run(self, surface, tool, tool_input, tool_use_id, conversation=None, job=None, usage=None, meta=None,
+             nightly_run=None):
         """Run one tool call for the session's user and return its tool_result block. Private: Ask,
         jobs and watches call it in-process; it is not reachable over RPC. When ``meta`` (a dict) is
         passed it receives what the caller needs besides the result: ``refs``, ``rows``, ``error``,
@@ -77,11 +79,17 @@ class AssistantGateway(models.AbstractModel):
         for page citations and ``url`` for "How I worked this out". None of it goes to the model."""
         if self.env.su:
             raise AccessError(self.env._('The assistant never runs tools as superuser.'))
-        user, company = self.env.user, self.env.company
         record_refs, rows, error = [], 0, ''
         try:
+            # JA-78: a job's calls run as the job's owner in the job's company, and the nightly run's as its
+            # service user in its company. Both come from the running record, never from tool input.
+            if job and (job.owner_id != self.env.user or job.company_id != self.env.company):
+                raise ToolRefused(self.env._('A job\'s tools run only as its owner, in its company.'))
+            if nightly_run and nightly_run.company_id != self.env.company:
+                raise ToolRefused(self.env._('The nightly run\'s tools run only in its company.'))
             with self.env.cr.savepoint():
-                result, record_refs = self._dispatch(surface, tool, tool_input, tool_use_id, conversation, job)
+                result, record_refs = self._dispatch(surface, tool, tool_input, tool_use_id, conversation, job,
+                                                     nightly_run)
             rows = len(record_refs)
         except ToolRefused as refusal:
             error = str(refusal)
@@ -102,7 +110,8 @@ class AssistantGateway(models.AbstractModel):
             error = self.env._('The tool failed. Try again, or ask a narrower question.')
             result = results_lib.error(tool_use_id, error)
         private = {key: result.pop(key) for key in [key for key in result if key.startswith('_jakh')]}
-        self._audit(surface, tool, tool_input, rows, record_refs, error, conversation, job, usage, private)
+        self._audit(surface, tool, tool_input, rows, record_refs, error, conversation, job, usage, private,
+                    nightly_run)
         if meta is not None:
             meta.update(self._meta(result, private, record_refs, rows, error))
         return result
@@ -135,7 +144,7 @@ class AssistantGateway(models.AbstractModel):
             return self.env._('You can\'t open payroll or HR records.')
         return self.env._(REFUSED)
 
-    def _dispatch(self, surface, tool, tool_input, tool_use_id, conversation=None, job=None):
+    def _dispatch(self, surface, tool, tool_input, tool_use_id, conversation=None, job=None, nightly_run=None):
         registry = tools_lib.registry()
         if tool not in registry:
             raise ToolRefused(self.env._('That tool does not exist.'))
@@ -155,10 +164,12 @@ class AssistantGateway(models.AbstractModel):
         handler = getattr(self.env['jakh.assistant.tools'].with_context(
             jakh_assistant_origin=origin, jakh_assistant_needs_approval=needs_approval, jakh_assistant_surface=surface,
             jakh_assistant_conversation=conversation.id if conversation else False,
-            jakh_assistant_job=job.id if job else False), '_tool_' + tool)
+            jakh_assistant_job=job.id if job else False,
+            jakh_assistant_nightly_run=nightly_run.id if nightly_run else False), '_tool_' + tool)
         return handler(tool_input, tool_use_id, sources)
 
-    def _audit(self, surface, tool, tool_input, rows, record_refs, error, conversation, job, usage, private=None):
+    def _audit(self, surface, tool, tool_input, rows, record_refs, error, conversation, job, usage, private=None,
+               nightly_run=None):
         usage, private = usage or {}, private or {}
         values = {
             'company_id': self.env.company.id, 'user_id': self.env.uid, 'surface': surface, 'tool': tool,
@@ -168,6 +179,6 @@ class AssistantGateway(models.AbstractModel):
             'effort': usage.get('effort') or False, 'tokens_in': usage.get('tokens_in', 0),
             'tokens_out': usage.get('tokens_out', 0), 'cost_usd': usage.get('cost_usd', 0.0),
             'proposal_id': private.get('_jakh_proposal') or False, 'before_json': private.get('_jakh_before'),
-            'after_json': private.get('_jakh_after'),
+            'after_json': private.get('_jakh_after'), 'nightly_run_id': nightly_run.id if nightly_run else False,
         }
         self.env['jakh.assistant.audit'].sudo().create(values)

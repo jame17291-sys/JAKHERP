@@ -1,5 +1,6 @@
-"""The job loop (spec: "Jobs"; tickets JA-37, JA-59, JA-60, JA-61). DB-free, like Ask's loop: the
-caller passes the client, the request and callbacks, so it is tested with a fake client.
+"""The job loop (spec: "Jobs"; tickets JA-37, JA-59, JA-60, JA-61, JA-79, JA-80). DB-free, like Ask's
+loop: the caller passes the client, the request and callbacks, so it is tested with a fake client.
+The nightly run uses the same loop.
 
 A job is a whole piece of delegated work, such as preparing a payment application. It runs inside
 JAKH on the Messages API, with JAKH running the loop, as the job's owner and with the owner's
@@ -11,6 +12,11 @@ rights, like Ask, but longer:
   the conversation is kept, so ``resume(messages, decision)`` carries on from the same point once the
   owner chooses. Nothing is guessed in the owner's place.
 - The summary goes through the number check, as Ask's answers do, with one correction.
+- Each turn is saved before its tools run, and each tool's result is saved as soon as the tool has run
+  (``save``). A worker that stops part way is picked up again by ``continue_pending``, which runs only
+  the tool calls of the saved turn that have no saved result, so no tool call runs twice (JA-79).
+- Cost comes from the usage the API reports for every call, the second check's included, and the
+  usage rows are kept so the cost can be matched to Anthropic's billing (JA-80).
 - When the work is done a second, separate check (the grader) reads the job's own steps and records
   against the playbook's checklist and reports issues. With issues, the job gets one round to fix
   them; the check result is shown on the job either way, so a person sees what was flagged.
@@ -61,6 +67,7 @@ class JobOutcome:
     tool_texts: list = field(default_factory=list)
     model: str = ''
     fallback_used: bool = False
+    done: dict = field(default_factory=dict)        # tool_use_id -> tool_result of the turn in progress
 
 
 class JobLoop:
@@ -68,7 +75,8 @@ class JobLoop:
     ``cost(rows)`` returns the US dollars of usage rows; ``emit(kind, value)`` reports progress."""
 
     def __init__(self, client, request, execute, cost, budget_usd, emit=None, language='en', sleep=time.sleep,
-                 clock=time.monotonic, deadline=DEADLINE_SECONDS, spent_usd=0.0, tool_calls=0):
+                 clock=time.monotonic, deadline=DEADLINE_SECONDS, spent_usd=0.0, tool_calls=0, save=None,
+                 done=None):
         self.client = client
         self.request = dict(request)
         self.messages = [dict(message) for message in request['messages']]
@@ -78,7 +86,13 @@ class JobLoop:
         self.emit = emit or (lambda kind, value=None: None)
         self.language = language
         self.sleep, self.clock, self.deadline = sleep, clock, deadline
-        self.outcome = JobOutcome(cost_usd=spent_usd, tool_calls=tool_calls)
+        self.outcome = JobOutcome(cost_usd=spent_usd, tool_calls=tool_calls, done=dict(done or {}))
+        self.outcome.messages = self.messages
+        # Figures from tool results of earlier runs (before a decision or a restart) still count for
+        # the number check.
+        self.outcome.tool_texts = result_texts(self.messages)
+        self.save = save or (lambda outcome: None)
+        self.started = clock()
 
     def _reply(self, tools_allowed):
         helper = ask_loop.AskLoop(self.client, dict(self.request, messages=self.messages), lambda block: ({}, {}),
@@ -103,6 +117,31 @@ class JobLoop:
             'Not run: the job paused for a decision.'}], 'is_error': block.get('id') != tool_use_id}
             for block in pending.get('content') or [] if isinstance(block, dict) and block.get('type') == 'tool_use']
         self.messages.append({'role': 'user', 'content': results})
+        return self.run()
+
+    def pending(self):
+        """The tool_use blocks of a saved assistant turn whose results were never added, or []."""
+        last = self.messages[-1] if self.messages else {}
+        if last.get('role') != 'assistant':
+            return []
+        return [block for block in last.get('content') or []
+                if isinstance(block, dict) and block.get('type') == 'tool_use']
+
+    def continue_pending(self):
+        """Carry on after a worker stopped part way: finish the saved turn's tool calls, then go on."""
+        self.started = self.clock()
+        tool_uses = self.pending()
+        if not tool_uses:
+            raise ValueError('the job has no saved turn to carry on from')
+        pause = next((block for block in tool_uses if block.get('name') == PAUSE_TOOL), None)
+        if pause:
+            inputs = pause.get('input') or {}
+            self.outcome.decision = {'tool_use_id': pause['id'], 'question': inputs.get('question') or '',
+                                     'options': list(inputs.get('options') or [])[:4]}
+            return self._stop('waiting', '')
+        self.messages.append({'role': 'user', 'content': self._run_tools(tool_uses)})
+        self.outcome.done = {}
+        self.save(self.outcome)
         return self.run()
 
     def run(self):
@@ -142,7 +181,11 @@ class JobLoop:
                     out.decision = {'tool_use_id': pause['id'], 'question': inputs.get('question') or '',
                                     'options': list(inputs.get('options') or [])[:4]}
                     return self._stop('waiting', '')
+                out.done = {}
+                self.save(out)                  # the turn is saved before its tools run
                 self.messages.append({'role': 'user', 'content': self._run_tools(tool_uses)})
+                out.done = {}
+                self.save(out)
                 tools_allowed = out.tool_calls < MAX_TOOL_CALLS
                 continue
             if stop not in ('end_turn', 'stop_sequence', 'tool_use'):
@@ -172,16 +215,41 @@ class JobLoop:
         out = self.outcome
         results = []
         for block in tool_uses:
+            saved = out.done.get(block['id'])
+            if saved is not None:           # it ran before the worker stopped: never run it twice
+                results.append(saved)
+                out.tool_texts += result_texts([{'role': 'user', 'content': [saved]}])
+                continue
             out.tool_calls += 1
             if out.tool_calls > MAX_TOOL_CALLS:
-                results.append({'type': 'tool_result', 'tool_use_id': block['id'], 'is_error': True,
-                                'content': [{'type': 'text', 'text': LIMIT_TEXT}]})
-                continue
-            self.emit('tool', block.get('name'))
-            result, meta = self.execute(block)
+                result = {'type': 'tool_result', 'tool_use_id': block['id'], 'is_error': True,
+                          'content': [{'type': 'text', 'text': LIMIT_TEXT}]}
+            else:
+                self.emit('tool', block.get('name'))
+                result, meta = self.execute(block)
+                out.tool_texts += list((meta or {}).get('check_texts') or [])
             results.append(result)
-            out.tool_texts += list((meta or {}).get('check_texts') or [])
+            out.done[block['id']] = result
+            self.save(out)
         return results
+
+
+def result_texts(messages):
+    """The text of every tool result in the conversation (search results included)."""
+    texts = []
+    for message in messages:
+        if message.get('role') != 'user' or not isinstance(message.get('content'), list):
+            continue
+        for block in message['content']:
+            if not isinstance(block, dict) or block.get('type') != 'tool_result' or block.get('is_error'):
+                continue
+            for part in block.get('content') or []:
+                if part.get('type') == 'text':
+                    texts += (part.get('text') or '').splitlines()
+                elif part.get('type') == 'search_result':
+                    for inner in part.get('content') or []:
+                        texts += (inner.get('text') or '').splitlines()
+    return texts
 
 
 def check_request(work_request, checklist, steps, records, summary):

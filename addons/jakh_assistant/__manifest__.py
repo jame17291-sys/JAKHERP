@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Assistant',
-    'version': '20.0.3.0.0',
+    'version': '20.0.4.0.0',
     'category': 'Construction',
     'summary': 'The JAKH Assistant: Ask (questions answered from JAKH data, every number linked to its '
                'source), the morning brief, and jobs that prepare drafts for approval, on a tool gateway that runs every assistant tool with the '
@@ -9,7 +9,7 @@
     # The Claude connection, key handling and inference region are jakh_ai's (owner decision JA-01,
     # 18 December 2026: Ask runs inside JAKH on the Messages API).
     'depends': ['jakh_ai', 'jakh_operations', 'jakh_portal', 'purchase'],
-    'data': ['security/ir.access.csv', 'data/cron.xml', 'views/notice_clause_views.xml', 'views/assistant_views.xml',
+    'data': ['security/ir.access.csv', 'data/cron.xml', 'data/nightly.xml', 'views/notice_clause_views.xml', 'views/assistant_views.xml',
              'views/jobs_views.xml'],
     'assets': {'web.assets_backend': [
         'jakh_assistant/static/src/ask_panel.js',

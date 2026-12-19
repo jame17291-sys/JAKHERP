@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- The brief service user (JA-25): the nightly run's identity, with no password, so nobody can sign in
+       as it. An administrator gives it the Read-only Auditor preset in Users & Access, for the companies
+       it should read; the nightly run does not start for a company until then. -->
+  <record id="user_nightly" model="res.users">
+    <field name="name">JAKH Assistant nightly run</field>
+    <field name="login">jakh_assistant_nightly</field>
+    <field name="company_id" ref="base.main_company"/>
+    <field name="company_ids" eval="[(4, ref('base.main_company'))]"/>
+    <field name="group_ids" eval="[(6, 0, [ref('base.group_user')])]"/>
+  </record>
+  <!-- The nightly run, one per company, at 02:00 Gulf time (22:00 UTC). Runs go on the job queue. -->
+  <record id="cron_nightly_run" model="ir.cron">
+    <field name="name">JAKH Assistant: nightly run</field>
+    <field name="model_id" ref="model_jakh_assistant_nightly_run"/>
+    <field name="state">code</field>
+    <field name="code">model._cron_start()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="nextcall" eval="DateTime.now().strftime('%Y-%m-%d 22:00:00')"/>
+    <field name="active" eval="True"/>
+  </record>
+</odoo>

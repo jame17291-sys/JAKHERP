@@ -2,8 +2,10 @@
 
 Tickets JA-37 and JA-59 (the job loop: pausing on a decision and resuming from the same point),
 JA-60 (the second check), JA-61 (budgets), JA-39/JA-41 (job types and their checklists), JA-44 (the
-bank-detail fraud flag) and JA-45 (the 15 job evaluation cases). The job model, screens and tools
-are covered by the addon's native tests (addons/jakh_assistant/tests).
+bank-detail fraud flag), JA-45 (the 15 job evaluation cases), and the platform tickets JA-19 (job
+type versions), JA-79 (saving each turn and resuming without running a tool twice) and JA-80 (usage
+kept for every call). The job model, screens and tools are covered by the addon's native tests
+(addons/jakh_assistant/tests).
 """
 import importlib
 from pathlib import Path
@@ -20,6 +22,7 @@ if 'jakh_assistant_core' not in sys.modules:
 jobloop = importlib.import_module('jakh_assistant_core.jobloop')
 jobtypes = importlib.import_module('jakh_assistant_core.jobtypes')
 fraud = importlib.import_module('jakh_assistant_core.fraud')
+request_lib = importlib.import_module('jakh_assistant_core.request')
 evaluation = importlib.import_module('jakh_assistant_core.evaluation')
 
 
@@ -149,6 +152,89 @@ class JobLoopTest(unittest.TestCase):
         out = loop.run()
         self.assertEqual(out.status, 'done')
         self.assertEqual(len(calls), jobloop.MAX_TOOL_CALLS)
+
+
+class ResumeTest(unittest.TestCase):
+    """JA-79: each turn is saved before its tools run, and a stopped worker carries on without repeats."""
+
+    def test_the_turn_is_saved_before_its_tools_and_each_result_after(self):
+        saved = []
+        client = Client([message([tool_use('get_record', {}, 't1'), tool_use('get_record', {}, 't2')], 'tool_use'),
+                         message([text('Done.')])])
+        execute, calls = execute_with()
+
+        def save(outcome):
+            saved.append((len(outcome.messages), sorted(outcome.done), outcome.tool_calls))
+        out = jobloop.JobLoop(client, request(), execute, lambda rows: 0.01, 10.0, sleep=lambda s: None,
+                              save=save).run()
+        self.assertEqual(out.status, 'done')
+        # The assistant turn first (no results yet), then each result, then the turn's results together.
+        self.assertEqual(saved, [(2, [], 0), (2, ['t1'], 1), (2, ['t1', 't2'], 2), (3, [], 2)])
+
+    def test_continue_pending_runs_only_the_calls_without_a_saved_result(self):
+        pending = {'role': 'assistant', 'content': [tool_use('get_record', {}, 't1'), tool_use('get_record', {}, 't2')]}
+        done = {'t1': {'type': 'tool_result', 'tool_use_id': 't1', 'content': [text('Measured 410 units.')]}}
+        stored = dict(request(), messages=request()['messages'] + [pending])
+        client = Client([message([text('Claimed 410 units.')])])
+        execute, calls = execute_with()
+        loop = jobloop.JobLoop(client, stored, execute, lambda rows: 0.01, 10.0, sleep=lambda s: None, done=done,
+                               tool_calls=1)
+        self.assertEqual([block['id'] for block in loop.pending()], ['t1', 't2'])
+        out = loop.continue_pending()
+        self.assertEqual((out.status, calls, out.tool_calls), ('done', ['get_record'], 2))
+        results = out.messages[2]['content']
+        self.assertEqual([block['tool_use_id'] for block in results], ['t1', 't2'])
+        self.assertFalse(out.unchecked)                    # 410 came from the saved result of t1
+
+    def test_a_saved_decision_turn_waits_again_and_nothing_pending_is_refused(self):
+        pending = {'role': 'assistant', 'content': [tool_use('request_decision', {
+            'question': 'Which contract?', 'options': ['A', 'B']}, 'd1')]}
+        loop = jobloop.JobLoop(Client([]), dict(request(), messages=request()['messages'] + [pending]),
+                               execute_with()[0], lambda rows: 0.0, 10.0)
+        out = loop.continue_pending()
+        self.assertEqual((out.status, out.decision['question']), ('waiting', 'Which contract?'))
+        with self.assertRaises(ValueError):
+            jobloop.JobLoop(Client([]), request(), execute_with()[0], lambda rows: 0.0, 10.0).continue_pending()
+
+    def test_usage_rows_cover_every_call(self):
+        out = jobloop.JobLoop(Client([message([tool_use('get_record', {}, 't1')], 'tool_use'), message([text('Done.')])]),
+                              request(), execute_with()[0], lambda rows: 0.01 * len(rows), 10.0,
+                              sleep=lambda s: None).run()
+        self.assertEqual(len(out.usage_rows), 2)
+        self.assertAlmostEqual(out.cost_usd, 0.02)
+
+
+class VersionTest(unittest.TestCase):
+    """JA-19: a job type's configuration lives in git, and any change to it is a new version."""
+
+    def test_config_covers_model_effort_prompt_tools_and_playbook(self):
+        config = jobtypes.config('payment_application')
+        self.assertEqual((config['model'], config['effort'], config['budget_usd']), ('claude-opus-5-5', 'high', 10.0))
+        self.assertEqual(config['tools'], sorted(jobtypes.JOB_TOOLS))
+        self.assertEqual([tool['name'] for tool in config['tool_definitions']], sorted(jobtypes.JOB_TOOLS))
+        self.assertIn('Payment application', config['playbook'])
+        self.assertIn('Job playbook', config['surface_playbook'])
+        self.assertTrue(config['system'])
+
+    def test_any_change_makes_a_new_digest(self):
+        config = jobtypes.config('payment_application')
+        digest = jobtypes.digest(config)
+        self.assertEqual(digest, jobtypes.digest(jobtypes.config('payment_application')))
+        for key, value in (('effort', 'medium'), ('playbook', 'x'), ('system', 'y'), ('tools', ['get_record'])):
+            self.assertNotEqual(jobtypes.digest(dict(config, **{key: value})), digest, key)
+        self.assertEqual(set(jobtypes.digests()), set(jobtypes.TYPES))
+
+    def test_a_pinned_version_rebuilds_the_request_from_its_own_copy(self):
+        version = dict(jobtypes.config('notice_of_claim'), playbook='QA pinned playbook\n', effort='medium',
+                       system='QA pinned system\n', tools=['get_record', 'report_step'])
+        built = request_lib.build('job', {}, [], {'language': 'en'}, [{'role': 'user', 'content': 'x'}],
+                                  job_playbook='current playbook', version=version)
+        system = [block['text'] for block in built['system']]
+        self.assertEqual(system[0], 'QA pinned system\n')
+        self.assertIn('QA pinned playbook\n', system)
+        self.assertNotIn('current playbook', system)
+        self.assertEqual(built['output_config']['effort'], 'medium')
+        self.assertEqual(sorted(tool['name'] for tool in built['tools']), ['get_record', 'report_step'])
 
 
 class SecondCheckTest(unittest.TestCase):

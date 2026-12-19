@@ -49,7 +49,7 @@ What is here:
 Decided while building (reversible): these three watches run inside JAKH as fixed rules, so no data leaves
 JAKH for them. Under the owner's spec of 19 December 2026 the nightly model run (JA-25) also runs inside
 JAKH on the Messages API, with versioned job types (JA-19), tool calls through the gateway (JA-78), the
-worker queue (JA-79) and budgets (JA-80); those tickets come later. The nightly run reads events against
+worker queue (JA-79) and budgets (JA-80); phase 4 below builds them. The nightly run reads events against
 notice clauses only once clauses are confirmed in pilots (JA-20's FIDIC playbook, loaded into the prompt,
 needs a contracts lead). Pilot launch and pricing (JA-31, JA-32) are the owner's.
 
@@ -123,3 +123,43 @@ Not here yet, and not mine to do: choosing the speech-to-text supplier with its 
 transcription test on 50 real site notes (part of JA-53), the external penetration test (JA-56) and turning the
 assistant on for customers (JA-58). The Anthropic key is jakh_ai's (saved by an administrator in Settings,
 never in chat); a live evaluation run costs money and runs only on the owner's approval of its budget.
+
+## Phase 4: the nightly run, job versions, the queue and cost
+
+Owner's spec of 19 December 2026: Ask, jobs and the nightly brief all run on the Messages API inside JAKH,
+and playbooks are markdown files loaded into prompt layer 3.
+
+- Job type versions (`lib/jobtypes.py`, `models/versions.py`; Assistant trust settings, Job versions): each
+  job type's model, effort, system prompt, tools and playbook are kept in git, and `jobtypes.config` gathers
+  them. Any change makes a new version the first time JAKH needs it. A version takes new jobs only after it
+  passed the evaluation cases: an administrator uploads the report of `scripts/assistant_eval.py --live --gate
+  baseline.json --save report.json`, which names the version digests it ran on and whether the release gate
+  passed. Until then new jobs go to the newest version that passed; an administrator may also allow a
+  version before its evaluation, which is kept with their name. A running job is rebuilt from its own
+  version's copy, so a merge never changes it (JA-19). The first version of each type needs one of the two
+  before any job can start.
+- Tool calls (`models/gateway.py`): a job's tool calls run only as the job's owner in the job's company, and
+  the nightly run's only in its company; tool input never chooses either, and every call writes an audit
+  row (JA-78).
+- Queue and resuming (`lib/jobloop.py`, `models/jobs.py`): jobs and nightly runs run on the job runner cron,
+  never in a web request. Each turn is saved before its tools run and each tool result as soon as it exists.
+  A job or run whose worker stopped (no save for 30 minutes, longer than a run's 20-minute limit) goes back on
+  the queue and carries on from the last saved turn without running a finished tool call again; after three
+  restarts it stops and keeps its work. A job waiting for a decision is off the queue (JA-79).
+- Cost (`models/jobs.py`, `models/nightly.py`): every API call's usage, the second check's included, is
+  priced and kept as a row on the job or run, so its cost can be matched to Anthropic's billing; the run
+  stops at its budget. Jobs and nightly runs now count towards the company's monthly cap (JA-80).
+- Nightly run (`models/nightly.py`, `data/nightly.xml`; Assistant trust settings, Nightly runs): at 02:00
+  Gulf time JAKH starts one run per company, at medium effort with a USD 5 budget, as the brief service user
+  "JAKH Assistant nightly run", which has no password. It reads the last two days' incoming letters,
+  variations and RFI answers on contracts with confirmed notice clauses and flags any event that starts a
+  confirmed clause's clock in a way the brief's own rule cannot see, such as a letter that is in fact an
+  instruction. JAKH, not the model, works out the deadline, and the flag becomes a morning brief item for the
+  people whose role fits and who can open every source. A night with no new events makes no API call. Its
+  playbook (`prompts/playbooks/nightly_notices.md`, FIDIC 1999 basis) is a draft for a contracts lead to
+  sign off (JA-20) (JA-25).
+
+One step is the owner's before the nightly run starts: JAKH's access rules say a read-only auditor is
+assigned only through Users & Access, so an administrator gives "JAKH Assistant nightly run" the Read-only
+Auditor preset there, for the companies it should read. Until then the run records "service_user_access"
+and makes no API call. A live evaluation run, which costs money and needs the key, is the owner's too.

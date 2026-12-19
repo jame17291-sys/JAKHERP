@@ -65,6 +65,12 @@ msgstr "، صفحة"
 
 #. module: jakh_assistant
 #. odoo-python
+#: code:addons/jakh_assistant/models/gateway.py:0
+msgid "A job's tools run only as its owner, in its company."
+msgstr "لا تعمل أدوات المهمة إلا باسم مالكها وفي شركته."
+
+#. module: jakh_assistant
+#. odoo-python
 #: code:addons/jakh_assistant/models/brief.py:0
 msgid "A line"
 msgstr "بند"
@@ -128,9 +134,19 @@ msgid "After"
 msgstr "بعد"
 
 #. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_form
+msgid "Allow before evaluation"
+msgstr "السماح قبل التقييم"
+
+#. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_policy__setting__allowed
 msgid "Allowed"
 msgstr "مسموح"
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job_version__state__allowed
+msgid "Allowed before evaluation"
+msgstr "مسموح قبل التقييم"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_brief_item__amount_aed
@@ -142,6 +158,11 @@ msgstr "المبلغ (درهم)"
 #: code:addons/jakh_assistant/models/brief.py:0
 msgid "An event"
 msgstr "حدث"
+
+#. module: jakh_assistant
+#: model:ir.model.constraint,message:jakh_assistant.constraint_jakh_assistant_nightly_finding_one_flag
+msgid "An event is flagged once per clause."
+msgstr "يُنبَّه على الحدث مرة واحدة لكل بند."
 
 #. module: jakh_assistant
 #: model_terms:ir.ui.view,arch_db:jakh_assistant.view_answer_audit_list
@@ -163,6 +184,12 @@ msgstr "الإجابة حتى الآن"
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_message__state__running
 msgid "Answering"
 msgstr "جارٍ الإجابة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__usage_json
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__usage_json
+msgid "API usage"
+msgstr "استخدام واجهة البرمجة"
 
 #. module: jakh_assistant
 #. odoo-javascript
@@ -497,6 +524,8 @@ msgstr "موجز يوم"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__budget_usd
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__budget_usd
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__budget_usd
 msgid "Budget (USD)"
 msgstr "الميزانية (دولار)"
 
@@ -560,6 +589,7 @@ msgstr "Claude مشغول أو لا يمكن الوصول إليه الآن. ح�
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_notice_clause__clause
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__clause_id
 msgid "Clause"
 msgstr "البند"
 
@@ -588,6 +618,8 @@ msgstr "إغلاق"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__company_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__company_id
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_fact__scope__company
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__company_id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -595,6 +627,13 @@ msgstr "الشركة"
 #: model:ir.model,name:jakh_assistant.model_jakh_assistant_fact
 msgid "Company fact the assistant knows"
 msgstr "معلومة عن الشركة يعرفها المساعد"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__config_json
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__version_json
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_form
+msgid "Configuration"
+msgstr "الإعدادات"
 
 #. module: jakh_assistant
 #: model_terms:ir.ui.view,arch_db:jakh_assistant.view_notice_clause_list
@@ -663,6 +702,7 @@ msgstr "صحيحة"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__cost_usd
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_message__cost_usd
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__cost_usd
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__cost_usd
 msgid "Cost (USD)"
 msgstr "التكلفة (دولار)"
 
@@ -687,6 +727,10 @@ msgstr "تاريخ الإنشاء"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_source__create_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__create_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__create_uid
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__create_uid
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version_evaluation__create_uid
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__create_uid
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -705,6 +749,10 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_source__create_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__create_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__create_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__create_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version_evaluation__create_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__create_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -805,6 +853,10 @@ msgstr "تم التجاهل."
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_site_diary__display_name
 #: model:ir.model.fields,field_description:jakh_assistant.field_purchase_order__display_name
 #: model:ir.model.fields,field_description:jakh_assistant.field_res_users__display_name
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__display_name
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version_evaluation__display_name
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__display_name
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__display_name
 msgid "Display Name"
 msgstr "الاسم المعروض"
 
@@ -816,6 +868,7 @@ msgstr "المستندات"
 #. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_message__state__done
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_proposal__status__done
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_nightly_run__status__done
 msgid "Done"
 msgstr "منجز"
 
@@ -849,8 +902,25 @@ msgstr "الاستحقاق"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_brief_item__due_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__due_date
 msgid "Due Date"
 msgstr "تاريخ الاستحقاق"
+
+#. module: jakh_assistant
+#: model:ir.model.constraint,message:jakh_assistant.constraint_jakh_assistant_job_version_digest_unique
+msgid "Each configuration is one version."
+msgstr "كل مجموعة إعدادات هي إصدار واحد."
+
+#. module: jakh_assistant
+#: model_terms:ir.actions.act_window,help:jakh_assistant.action_job_versions
+msgid ""
+"Each job type's model, effort, system prompt, tools and playbook are kept in git. Each new combination\n"
+"        becomes a version here the first time it is needed. New jobs go to the newest version that passed its\n"
+"        evaluation cases; a job already running stays on the version it started on."
+msgstr ""
+"تُحفظ في git إعدادات كل نوع مهمة: النموذج ومستوى الجهد وتعليمات النظام والأدوات ودليل العمل. وكل مجموعة جديدة منها\n"
+"        تصبح إصدارًا هنا في أول مرة تُستخدم فيها. تذهب المهام الجديدة إلى أحدث إصدار اجتاز\n"
+"        حالات التقييم، وتبقى المهمة الجارية على الإصدار الذي بدأت به."
 
 #. module: jakh_assistant
 #: model_terms:ir.actions.act_window,help:jakh_assistant.action_answer_audit
@@ -863,6 +933,7 @@ msgstr ""
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__effort
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__effort
 msgid "Effort"
 msgstr "الجهد"
 
@@ -886,14 +957,60 @@ msgid "Error"
 msgstr "الخطأ"
 
 #. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__evaluated_at
+msgid "Evaluated on"
+msgstr "تاريخ التقييم"
+
+#. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_message__eval_case_json
 msgid "Evaluation case"
 msgstr "حالة التقييم"
 
 #. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__evaluation_json
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_form
+msgid "Evaluation report"
+msgstr "تقرير التقييم"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version_evaluation__report_file
+msgid "Evaluation report (JSON)"
+msgstr "تقرير التقييم (JSON)"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__subject
+msgid "Event"
+msgstr "الحدث"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__event_date
+msgid "Event date"
+msgstr "تاريخ الحدث"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__event_id
+msgid "Event record"
+msgstr "سجل الحدث"
+
+#. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_notice_clause__trigger_event
 msgid "Event that starts the clock"
 msgstr "الحدث الذي يبدأ عنده احتساب المهلة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__event_model
+msgid "Event type"
+msgstr "نوع الحدث"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__events_json
+msgid "Events"
+msgstr "الأحداث"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__events_count
+msgid "Events read"
+msgstr "الأحداث المقروءة"
 
 #. module: jakh_assistant
 #: model:ir.model,name:jakh_assistant.model_jakh_assistant_audit
@@ -921,6 +1038,7 @@ msgstr "تنتهي في"
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__failed
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_message__state__failed
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_voice_note__state__failed
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_nightly_run__status__failed
 msgid "Failed"
 msgstr "فشل"
 
@@ -936,9 +1054,24 @@ msgid "Finishing the answer…"
 msgstr "جارٍ إنهاء الإجابة…"
 
 #. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_list
+msgid "First used"
+msgstr "أول استخدام"
+
+#. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_policy__action__fix_data
 msgid "Fix data"
 msgstr "تصحيح البيانات"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__finding_ids
+msgid "Flagged events"
+msgstr "الأحداث المنبَّه عليها"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__findings_count
+msgid "Flags"
+msgstr "التنبيهات"
 
 #. module: jakh_assistant
 #: model_terms:ir.actions.act_window,help:jakh_assistant.action_notice_clauses
@@ -1015,6 +1148,10 @@ msgstr "فهمت"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_site_diary__id
 #: model:ir.model.fields,field_description:jakh_assistant.field_purchase_order__id
 #: model:ir.model.fields,field_description:jakh_assistant.field_res_users__id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version_evaluation__id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -1065,6 +1202,11 @@ msgid "JAKH Assistant: morning brief"
 msgstr "مساعد JAKH: الموجز الصباحي"
 
 #. module: jakh_assistant
+#: model:ir.actions.server,name:jakh_assistant.cron_nightly_run_ir_actions_server
+msgid "JAKH Assistant: nightly run"
+msgstr "مساعد JAKH: التشغيل الليلي"
+
+#. module: jakh_assistant
 #: model:ir.actions.server,name:jakh_assistant.cron_weekly_audit_ir_actions_server
 msgid "JAKH Assistant: weekly answer audit sample"
 msgstr "مساعد JAKH: عينة التدقيق الأسبوعي للإجابات"
@@ -1088,8 +1230,21 @@ msgstr "المهمة"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__job_version
+#: model:ir.model,name:jakh_assistant.model_jakh_assistant_job_version
 msgid "Job type version"
 msgstr "إصدار نوع المهمة"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_form
+msgid "Job version"
+msgstr "إصدار المهمة"
+
+#. module: jakh_assistant
+#: model:ir.actions.act_window,name:jakh_assistant.action_job_versions
+#: model:ir.ui.menu,name:jakh_assistant.menu_job_versions
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_list
+msgid "Job versions"
+msgstr "إصدارات المهام"
 
 #. module: jakh_assistant
 #. odoo-python
@@ -1115,6 +1270,12 @@ msgid "Language"
 msgstr "اللغة"
 
 #. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__heartbeat_at
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__heartbeat_at
+msgid "Last saved"
+msgstr "آخر حفظ"
+
+#. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__write_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_brief_item__write_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_conversation__write_uid
@@ -1130,6 +1291,10 @@ msgstr "اللغة"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_source__write_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__write_uid
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__write_uid
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__write_uid
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version_evaluation__write_uid
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__write_uid
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -1149,6 +1314,10 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_source__write_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__write_date
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__write_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__write_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version_evaluation__write_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__write_date
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -1199,8 +1368,15 @@ msgstr "الأخطاء"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__model
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__model
 msgid "Model"
 msgstr "النموذج"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_job_version__config_json
+msgid "Model, effort, system prompt, tools and playbook, as they were in git."
+msgstr ""
+"النموذج ومستوى الجهد وتعليمات النظام والأدوات ودليل العمل، كما كانت في git."
 
 #. module: jakh_assistant
 #: model:ir.model,name:jakh_assistant.model_jakh_assistant_brief
@@ -1218,6 +1394,11 @@ msgstr ""
 "\"غير مفيد\" (التنبيه عند 25%%)."
 
 #. module: jakh_assistant
+#: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_job_version__digest
+msgid "Names this exact configuration; any change to it makes a new version."
+msgstr "يسمّي هذه الإعدادات بعينها؛ وأي تغيير فيها يُنشئ إصدارًا جديدًا."
+
+#. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_policy__setting__never
 msgid "Never"
 msgstr "أبداً"
@@ -1228,10 +1409,43 @@ msgid "New"
 msgstr "جديد"
 
 #. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_form
+msgid ""
+"New jobs of this type will run on this version before it has passed its "
+"evaluation cases. Continue?"
+msgstr ""
+"ستعمل المهام الجديدة من هذا النوع على هذا الإصدار قبل أن يجتاز حالات "
+"التقييم. هل تريد المتابعة؟"
+
+#. module: jakh_assistant
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/ask_panel.xml:0
 msgid "New question"
 msgstr "سؤال جديد"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__run_date
+msgid "Night of"
+msgstr "ليلة"
+
+#. module: jakh_assistant
+#: model:ir.model,name:jakh_assistant.model_jakh_assistant_nightly_run
+msgid "Nightly assistant run"
+msgstr "التشغيل الليلي للمساعد"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__nightly_run_id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__run_id
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_nightly_run_form
+msgid "Nightly run"
+msgstr "التشغيل الليلي"
+
+#. module: jakh_assistant
+#: model:ir.actions.act_window,name:jakh_assistant.action_nightly_runs
+#: model:ir.ui.menu,name:jakh_assistant.menu_nightly_runs
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_nightly_run_list
+msgid "Nightly runs"
+msgstr "التشغيلات الليلية"
 
 #. module: jakh_assistant
 #: model_terms:ir.actions.act_window,help:jakh_assistant.action_answer_audit
@@ -1250,6 +1464,11 @@ msgid "No partner"
 msgstr "بدون جهة"
 
 #. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job_version__state__new
+msgid "Not evaluated"
+msgstr "لم يُقيَّم"
+
+#. module: jakh_assistant
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/brief.xml:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_brief_item__status__not_useful
@@ -1261,6 +1480,11 @@ msgstr "غير مفيد"
 #: code:addons/jakh_assistant/models/brief.py:0
 msgid "Notice deadline"
 msgstr "موعد إشعار"
+
+#. module: jakh_assistant
+#: model:ir.model,name:jakh_assistant.model_jakh_assistant_nightly_finding
+msgid "Notice event flagged by the nightly run"
+msgstr "حدث إشعار نبّه عليه التشغيل الليلي"
 
 #. module: jakh_assistant
 #. odoo-python
@@ -1277,6 +1501,19 @@ msgstr "الجهة المطلوب إشعارها"
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_policy__setting__off
 msgid "Off"
 msgstr "متوقف"
+
+#. module: jakh_assistant
+#: model:ir.model.constraint,message:jakh_assistant.constraint_jakh_assistant_nightly_run_one_per_night
+msgid "One nightly run per company and night."
+msgstr "تشغيل ليلي واحد لكل شركة في كل ليلة."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_job__usage_json
+msgid ""
+"One row per API call (the second check included): model, tokens and cost."
+msgstr ""
+"صف لكل طلب إلى واجهة البرمجة (بما فيها المراجعة الثانية): النموذج والرموز "
+"والتكلفة."
 
 #. module: jakh_assistant
 #: model:ir.model.constraint,message:jakh_assistant.constraint_jakh_assistant_policy_role_action_unique
@@ -1305,6 +1542,12 @@ msgstr "يدقق المسؤولون وحدهم إجابات المساعد."
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_policy__setting__only_after_approval
 msgid "Only after approval"
 msgstr "بعد الموافقة فقط"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/versions.py:0
+msgid "Only an administrator can change which job versions take jobs."
+msgstr "لا يغيّر الإصدارات التي تستقبل المهام إلا المسؤول."
 
 #. module: jakh_assistant
 #. odoo-javascript
@@ -1377,6 +1620,11 @@ msgid "Partner"
 msgstr "الجهة"
 
 #. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job_version__state__passed
+msgid "Passed the evaluation"
+msgstr "اجتاز التقييم"
+
+#. module: jakh_assistant
 #. odoo-python
 #: code:addons/jakh_assistant/models/brief.py:0
 msgid "Performance bond"
@@ -1440,6 +1688,33 @@ msgid "Question"
 msgstr "السؤال"
 
 #. module: jakh_assistant
+#: model:ir.actions.act_window,name:jakh_assistant.action_job_version_evaluation
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_evaluation_form
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_form
+msgid "Record an evaluation run"
+msgstr "تسجيل تشغيل تقييم"
+
+#. module: jakh_assistant
+#: model:ir.model,name:jakh_assistant.model_jakh_assistant_job_version_evaluation
+msgid "Record an evaluation run for a job version"
+msgstr "تسجيل تشغيل تقييم لإصدار مهمة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__decided_by
+msgid "Recorded by"
+msgstr "سجّله"
+
+#. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_form
+msgid "Retire"
+msgstr "إيقاف الإصدار"
+
+#. module: jakh_assistant
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job_version__state__retired
+msgid "Retired"
+msgstr "متوقف"
+
+#. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_notice_clause__trigger_event__rfi_answer
 msgid "RFI answer with a cost or time impact"
 msgstr "إجابة على طلب معلومات لها أثر على التكلفة أو المدة"
@@ -1494,6 +1769,7 @@ msgstr "مفتاح التكرار"
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__requested
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_nightly_run__status__requested
 msgid "Requested"
 msgstr "مطلوب"
 
@@ -1599,6 +1875,8 @@ msgstr "المصدر"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_message__state
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__status
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__state
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__state
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__status
 msgid "Status"
 msgstr "الحالة"
 
@@ -1607,6 +1885,11 @@ msgstr "الحالة"
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_step__seq
 msgid "Step"
 msgstr "الخطوة"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__stop_code
+msgid "Stopped because"
+msgstr "سبب التوقف"
 
 #. module: jakh_assistant
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_fact__status__suggested
@@ -1666,6 +1949,32 @@ msgstr "لا يحتوي هذا المستند على نص مقروء."
 
 #. module: jakh_assistant
 #. odoo-python
+#: code:addons/jakh_assistant/models/versions.py:0
+msgid "That evaluation report was run on another version of this job type."
+msgstr "شُغّل تقرير التقييم هذا على إصدار آخر من نوع المهمة هذا."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/versions.py:0
+msgid ""
+"That evaluation run did not pass the release gate, so the version stays as "
+"it is."
+msgstr "لم يجتز تشغيل التقييم هذا بوابة الإصدار، لذا يبقى الإصدار على حاله."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/versions.py:0
+msgid "That file is not an evaluation report."
+msgstr "هذا الملف ليس تقرير تقييم."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/versions.py:0
+msgid "That is not an evaluation report."
+msgstr "هذا ليس تقرير تقييم."
+
+#. module: jakh_assistant
+#. odoo-python
 #: code:addons/jakh_assistant/models/actions.py:0
 #: code:addons/jakh_assistant/models/handlers.py:0
 #: code:addons/jakh_assistant/models/jobs.py:0
@@ -1711,6 +2020,11 @@ msgstr "هذه الأداة غير متاحة بعد."
 #: code:addons/jakh_assistant/models/ask.py:0
 msgid "The Ask notice has changed. Read the new notice."
 msgstr "تغيّر إشعار \"اسأل\". اقرأ الإشعار الجديد."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_nightly_run__run_date
+msgid "The Gulf date the run is for."
+msgstr "تاريخ الليلة بتوقيت الخليج."
 
 #. module: jakh_assistant
 #: model:ir.module.module,summary:base.module_jakh_assistant
@@ -1768,13 +2082,35 @@ msgstr "قيمة التصفية %s غير صالحة للحقل %s."
 
 #. module: jakh_assistant
 #: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_job__type
+#: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_job_version__type
 msgid "The job type, such as payment_application."
 msgstr "نوع المهمة، مثل payment_application."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid ""
+"The job's worker stopped three times, so the job stopped. Its work so far is"
+" kept."
+msgstr ""
+"توقّف منفّذ المهمة ثلاث مرات، فتوقفت المهمة. ويبقى ما أُنجز منها حتى الآن."
 
 #. module: jakh_assistant
 #: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_job__job_version
 msgid "The model and playbook versions the job started on; it keeps them until it ends."
 msgstr "إصدارا النموذج ودليل العمل اللذان بدأت بهما المهمة، وتبقى عليهما حتى تنتهي."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/nightly.py:0
+msgid "The nightly run runs only as its service user."
+msgstr "لا يعمل التشغيل الليلي إلا باسم مستخدم الخدمة الخاص به."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/gateway.py:0
+msgid "The nightly run's tools run only in its company."
+msgstr "لا تعمل أدوات التشغيل الليلي إلا في شركته."
 
 #. module: jakh_assistant
 #: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_fact__scope_id
@@ -1834,6 +2170,14 @@ msgstr "مدخلات الأداة غير صالحة: %s"
 
 #. module: jakh_assistant
 #. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid ""
+"The worker running this job stopped. The job carried on from its last saved "
+"step."
+msgstr "توقّف منفّذ هذه المهمة، فتابعت المهمة من آخر خطوة محفوظة."
+
+#. module: jakh_assistant
+#. odoo-python
 #: code:addons/jakh_assistant/models/actions.py:0
 #: code:addons/jakh_assistant/models/handlers.py:0
 msgid "These records are not available to the assistant."
@@ -1868,6 +2212,17 @@ msgstr "لم يعد بالإمكان التراجع عن هذا."
 
 #. module: jakh_assistant
 #. odoo-python
+#: code:addons/jakh_assistant/models/jobs.py:0
+msgid ""
+"This kind of job has not passed its evaluation cases yet, so it can't start."
+" An administrator can record an evaluation run under Assistant trust "
+"settings, Job versions."
+msgstr ""
+"لم يجتز هذا النوع من المهام حالات التقييم بعد، لذا لا يمكن أن يبدأ. يستطيع "
+"المسؤول تسجيل تشغيل تقييم من إعدادات الثقة بالمساعد، إصدارات المهام."
+
+#. module: jakh_assistant
+#. odoo-python
 #: code:addons/jakh_assistant/models/reports.py:0
 msgid "This report needs a project. Ask which project first."
 msgstr "يحتاج هذا التقرير إلى مشروع. اسأل عن المشروع أولاً."
@@ -1877,6 +2232,12 @@ msgstr "يحتاج هذا التقرير إلى مشروع. اسأل عن الم
 #: code:addons/jakh_assistant/models/tables.py:0
 msgid "This row is locked and cannot be changed."
 msgstr "هذا السطر مقفل ولا يمكن تغييره."
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/nightly.py:0
+msgid "This tool works only inside the nightly run."
+msgstr "لا تعمل هذه الأداة إلا داخل التشغيل الليلي."
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_message__duration_ms
@@ -1933,6 +2294,12 @@ msgid "Tool result"
 msgstr "نتيجة الأداة"
 
 #. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__done_json
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__done_json
+msgid "Tool results of the turn in progress"
+msgstr "نتائج أدوات الدور الجاري"
+
+#. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_voice_note__transcript
 msgid "Transcript"
 msgstr "النص المفرّغ"
@@ -1949,6 +2316,7 @@ msgstr "الحدث المسبّب"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__type
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__type
 msgid "Type"
 msgstr "النوع"
 
@@ -1977,6 +2345,15 @@ msgid "Undone"
 msgstr "تم التراجع"
 
 #. module: jakh_assistant
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_evaluation_form
+msgid ""
+"Upload the report that <code>scripts/assistant_eval.py --live --gate baseline.json --save report.json</code>\n"
+"          wrote for this release. The version passes only if the report names this version and its release gate passed."
+msgstr ""
+"ارفع التقرير الذي كتبه <code>scripts/assistant_eval.py --live --gate baseline.json --save report.json</code>\n"
+"          لهذا الإصدار. لا يجتاز الإصدار إلا إذا ذكر التقرير هذا الإصدار واجتاز بوابة الإصدار."
+
+#. module: jakh_assistant
 #: model:ir.model,name:jakh_assistant.model_res_users
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_audit__user_id
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_brief_item__user_id
@@ -1995,6 +2372,14 @@ msgstr "أمر تغيير"
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_notice_clause__trigger_event__delay
 msgid "Variation asking for more time"
 msgstr "أمر تغيير يطلب مدة إضافية"
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__version_id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__digest
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version_evaluation__version_id
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__version_digest
+msgid "Version"
+msgstr "الإصدار"
 
 #. module: jakh_assistant
 #: model:ir.model,name:jakh_assistant.model_jakh_assistant_voice_note
@@ -2096,15 +2481,32 @@ msgid "Why"
 msgstr "السبب"
 
 #. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_finding__why
+msgid "Why the assistant flagged it"
+msgstr "لماذا نبّه عليه المساعد"
+
+#. module: jakh_assistant
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/brief.xml:0
 msgid "Why this?"
 msgstr "لماذا هذا؟"
 
 #. module: jakh_assistant
+#: model:ir.model.fields,help:jakh_assistant.field_jakh_assistant_nightly_finding__due_date
+msgid "Worked out by JAKH from the clause, never by the model."
+msgstr "يحسبه JAKH من البند، ولا يحسبه النموذج أبدًا."
+
+#. module: jakh_assistant
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__restarts
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__restarts
+msgid "Worker restarts"
+msgstr "مرات إعادة تشغيل المنفّذ"
+
+#. module: jakh_assistant
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/jobs.js:0
 #: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_job__status__working
+#: model:ir.model.fields.selection,name:jakh_assistant.selection__jakh_assistant_nightly_run__status__working
 msgid "Working"
 msgstr "قيد العمل"
 
@@ -2473,6 +2875,7 @@ msgstr "يمكن التراجع"
 #. module: jakh_assistant
 #. odoo-javascript
 #: code:addons/jakh_assistant/static/src/jobs.xml:0
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_evaluation_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -2688,6 +3091,7 @@ msgstr "مساعد JAKH: تشغيل المهام"
 #: code:addons/jakh_assistant/static/src/jobs.xml:0
 #: model:ir.ui.menu,name:jakh_assistant.menu_jobs
 #: model_terms:ir.ui.view,arch_db:jakh_assistant.view_trust_audit_search
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__job_count
 msgid "Jobs"
 msgstr "المهام"
 
@@ -2882,6 +3286,7 @@ msgstr "المستلمون"
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__record_name
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__record_name
+#: model_terms:ir.ui.view,arch_db:jakh_assistant.view_job_version_evaluation_form
 msgid "Record"
 msgstr "السجل"
 
@@ -2921,6 +3326,7 @@ msgstr "مراجعة الاقتراح"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__messages_json
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__messages_json
 msgid "Saved conversation"
 msgstr "المحادثة المحفوظة"
 
@@ -3018,6 +3424,7 @@ msgstr "اقتُرحت ولم تُحفظ: يرى الشخص \"هل أتذكر ه
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__summary
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal__summary
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_proposal_review__summary
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__summary
 msgid "Summary"
 msgstr "الملخص"
 
@@ -3252,6 +3659,7 @@ msgstr "إلى: %s"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job__tool_calls
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_nightly_run__tool_calls
 msgid "Tool calls"
 msgstr "استدعاءات الأدوات"
 
@@ -3679,6 +4087,7 @@ msgstr "مراقباتي"
 
 #. module: jakh_assistant
 #: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_watch__name
+#: model:ir.model.fields,field_description:jakh_assistant.field_jakh_assistant_job_version__name
 msgid "Name"
 msgstr "الاسم"
 

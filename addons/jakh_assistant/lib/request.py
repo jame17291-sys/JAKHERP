@@ -109,13 +109,21 @@ def user_context(user):
 
 
 def build(surface, company, facts, user, messages, inference_geo='global', disabled_tools=(), question='',
-          job_playbook=''):
+          job_playbook='', version=None):
     """The keyword arguments of the streamed Messages API request. ``messages`` is the
-    conversation (layer 6); the first user turn gets the user context in front."""
+    conversation (layer 6); the first user turn gets the user context in front.
+
+    ``version`` pins a job or nightly run to the configuration it started on (JA-19): a dict with
+    ``model``, ``effort``, ``system``, ``surface_playbook``, ``playbook`` and ``tools`` (tool names), as
+    ``jobtypes.config`` makes it. Layers 1 to 3, the model, the effort and the tool list then come
+    from it instead of the files of the running release."""
     if surface not in tool_registry.SURFACES:
         raise ValueError('unknown surface %r' % surface)
-    system = [{'type': 'text', 'text': system_prompt()}]
-    section = playbook(surface)
+    version = version or {}
+    system = [{'type': 'text', 'text': version.get('system') or system_prompt()}]
+    if version:
+        job_playbook = version.get('playbook', job_playbook)
+    section = version['surface_playbook'] if 'surface_playbook' in version else playbook(surface)
     if section:
         system.append({'type': 'text', 'text': section})
     if job_playbook:
@@ -130,17 +138,20 @@ def build(surface, company, facts, user, messages, inference_geo='global', disab
     content = [{'type': 'text', 'text': content}] if isinstance(content, str) else list(content)
     conversation[first] = {'role': 'user', 'content': [{'type': 'text', 'text': user_context(user)}] + content}
     definitions = tool_registry.definitions(surface, disabled_tools)
+    if version.get('tools') is not None:
+        pinned = set(version['tools'])
+        definitions = [definition for definition in definitions if definition['name'] in pinned]
     for definition in definitions:
         definition['eager_input_streaming'] = True
     return {
-        'model': MODEL,
+        'model': version.get('model') or MODEL,
         'max_tokens': MAX_TOKENS[surface],
         'system': system,
         'tools': definitions,
         'tool_choice': {'type': 'auto'},
         'messages': conversation,
         'thinking': {'type': 'adaptive', 'display': 'omitted'},
-        'output_config': {'effort': effort_for(surface, question)},
+        'output_config': {'effort': version.get('effort') or effort_for(surface, question)},
         'inference_geo': inference_geo,
         'fallbacks': 'default',
         'betas': [FALLBACK_BETA],

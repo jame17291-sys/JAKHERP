@@ -90,9 +90,13 @@ class AssistantAsk(models.AbstractModel):
     @api.model
     def _month_cost(self, company):
         start = fields.Datetime.now().replace(day=1, hour=0, minute=0, second=0, microsecond=0)
-        rows = self.env['jakh.assistant.message'].sudo()._read_group(
-            [('company_id', '=', company.id), ('create_date', '>=', start)], [], ['cost_usd:sum'])
-        return rows[0][0] if rows else 0.0
+        total = 0.0
+        # Ask answers, jobs and nightly runs all count towards the company's monthly cap (JA-80, JA-92).
+        for model in ('jakh.assistant.message', 'jakh.assistant.job', 'jakh.assistant.nightly.run'):
+            rows = self.env[model].sudo()._read_group(
+                [('company_id', '=', company.id), ('create_date', '>=', start)], [], ['cost_usd:sum'])
+            total += (rows[0][0] or 0.0) if rows else 0.0
+        return total
 
     @api.model
     def _monthly_cap(self):

@@ -13,3 +13,5 @@ from . import jobs
 from . import memory
 from . import site
 from . import watches
+from . import versions
+from . import nightly

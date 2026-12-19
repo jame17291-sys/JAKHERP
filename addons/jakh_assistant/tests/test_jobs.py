@@ -22,6 +22,10 @@ class JobCase(CommercialFixtures):
     def setUp(self):
         super().setUp()
         make_ready(self, (self.manager, self.plain, self.admin))
+        # The job types of this release may take jobs (JA-19 is tested in test_platform.py).
+        Version = self.env['jakh.assistant.job.version']
+        for job_type in ('payment_application', 'notice_of_claim'):
+            Version._current(job_type).sudo().write({'state': 'allowed'})
 
     def jobs(self, user):
         return self.env['jakh.assistant.job'].with_user(user).with_company(self.company).with_context(

@@ -39,7 +39,7 @@ def load_lib():
         package = types.ModuleType('jakh_assistant_lib')
         package.__path__ = [str(LIB)]
         sys.modules['jakh_assistant_lib'] = package
-    names = ('untrusted', 'numbers', 'tools', 'results', 'policy', 'request', 'evaluation')
+    names = ('untrusted', 'numbers', 'tools', 'results', 'policy', 'request', 'evaluation', 'jobtypes')
     return {name: importlib.import_module('jakh_assistant_lib.' + name) for name in names}
 
 
@@ -100,7 +100,9 @@ def main(argv=None):
     parser.add_argument('--case', action='append', help='Run only these case ids')
     parser.add_argument('--gate', help='Release gate (JA-57): compare a live run with this baseline file of pass '
                                        'rates by category; strict categories must pass every case')
-    parser.add_argument('--save', help='Write this live run\'s pass rates by category to this file')
+    parser.add_argument('--save', help='Write this live run\'s report (pass rates by category, the release gate and '
+                                       'the job type versions it covers) to this file. An administrator records it '
+                                       'on a job version in JAKH (JA-19), and the next run can use it as --gate')
     args = parser.parse_args(argv)
     lib = load_lib()
     evaluation = lib['evaluation']
@@ -131,15 +133,23 @@ def main(argv=None):
                                                          called, usage, '; '.join(result.reasons)))
         for category, (passed, total) in evaluation.report(grades).items():
             print('%-10s %d/%d' % (category, passed, total))
+        baseline = None
+        if args.gate and Path(args.gate).is_file():
+            baseline = json.loads(Path(args.gate).read_text())
+            baseline = baseline.get('rates', baseline) if isinstance(baseline, dict) else None
+        passed, reasons = evaluation.gate(grades, baseline)
+        passed = passed and not problems
         if args.save:
-            Path(args.save).write_text(json.dumps(evaluation.rates(grades), indent=2, sort_keys=True) + '\n')
+            report = {'live': True, 'fingerprint': fingerprint(lib), 'rates': evaluation.rates(grades),
+                      'gate_passed': passed, 'gate_reasons': reasons, 'baseline': bool(baseline),
+                      'job_versions': lib['jobtypes'].digests(), 'cases': len(cases),
+                      'run_at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())}
+            Path(args.save).write_text(json.dumps(report, indent=2, sort_keys=True) + '\n')
         if args.gate:
-            baseline = json.loads(Path(args.gate).read_text()) if Path(args.gate).is_file() else None
-            passed, reasons = evaluation.gate(grades, baseline)
             for reason in reasons:
                 print('GATE FAIL', reason)
-            print('RELEASE GATE %s' % ('PASSED' if passed and not problems else 'BLOCKED'))
-            return 0 if passed and not problems else 1
+            print('RELEASE GATE %s' % ('PASSED' if passed else 'BLOCKED'))
+            return 0 if passed else 1
         return 0 if all(item.passed for item in grades) and not problems else 1
     return 1 if problems else 0
 
