@@ -1,5 +1,12 @@
 # JAKH: start here on any laptop or with any AI
 
+## Customers run a clean image built from main — 19 December 2026
+
+Owner decision: customers run a clean image built from `main`, never the demo's. In source, not run: `deploy/release/customer_image.py`
+builds and checks it (Cloud Shell) and writes its shipment; `customer_launcher.py` is its launcher (release `jakh-customer-20261219-c1`);
+`host.py ship-export` is removed. Tested with Docker simulated only. Customer zero (`deploy/CUSTOMER-SERVER-RUNBOOK.md`) waits for the owner
+decisions in `handover/customer-zero-readiness-2026-12-19/README.md`. Nothing was created in Google Cloud or run on a server.
+
 ## Observed 15 December 2026, 08:09 UTC: live ERP is an unrecorded "role-centre fix" release
 
 Owner's read-only check on the VM: the running ERP app is **`jakh-demo-r47-role-centre-fix-live`** (release

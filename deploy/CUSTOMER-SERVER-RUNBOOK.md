@@ -3,10 +3,18 @@
 Goal: a fictional customer, `zero` at `zero.jakh.net`, on its own server in a new
 Google Cloud project, set up with the reviewed tools exactly as a paying customer
 would be, so that every step has been run once before a real customer depends on it.
-jakh.net is only read (survey, image export); nothing here changes it.
+Nothing here reads or changes jakh.net.
 
 Prepared 23 October 2026. Not run yet. Tools: `deploy/release/host.py` (the server),
 `deploy/release/tenant.py` (the system), `deploy/offsite/jakh_backup.py` (backups).
+
+**Status 19 December 2026.** Owner decision: customers run a clean image built from `main`
+with `deploy/Dockerfile`, never the demo's image. The tools now take one: step 1 builds it
+(`deploy/release/customer_image.py`), `host.py ship-import` and `tenant.py` use its reviewed
+launcher (`deploy/release/customer_launcher.py`, release `jakh-customer-20261219-c1`). Tested
+with Docker simulated only; no real image has been built with the tool and nothing has run on
+a server. Start once the owner decisions below are made; see
+`handover/customer-zero-readiness-2026-12-19/README.md`.
 
 ## Hosting model (owner decision, 17 December 2026)
 
@@ -38,6 +46,7 @@ the Google Cloud project and granted JAKH admin access.
 
 | Item | Proposal |
 |---|---|
+| Release | `jakh-customer-20261219-c1`: a clean image built with `customer_image.py` from a commit of `main` the owner accepts for customers |
 | Project | new project `jakh-customer-zero` in JAKH's organization, linked to a billing account that stands in for the customer's (a real customer: JAKH's project, their billing account) |
 | Region | `us-central1-a`, like jakh.net (a real customer: the region agreed with them) |
 | Server | 2 vCPU / 8 GB like jakh.net, Ubuntu 24.04 LTS, 50 GB balanced disk, Shielded VM |
@@ -72,20 +81,29 @@ Meeting recording (`jakh_meeting`) stays off on a customer system until its owne
 mounted file, the internal upload listener, and two recording administrators approving the
 notice. None of this is part of the steps below.
 
-## 1. jakh.net's server: survey and export (read-only)
+## 1. Cloud Shell: build the customer image from main
 
-Ship the reviewed checkout as in `deploy/DEMO-SPLIT-RUNBOOK.md` step 1, then on the VM:
+From a clean clone at the commit accepted for customers (the repository is public, so no
+credentials are needed to clone it):
 
 ```bash
-sudo python3 deploy/release/host.py survey
-sudo python3 deploy/release/host.py --host-of demo ship-export
+git clone https://github.com/jame17291-sys/JAKHERP.git ~/jakh-customer-src
+cd ~/jakh-customer-src && git checkout <commit>
+docker system df
+python3 deploy/release/customer_image.py build
 ```
 
-Paste both outputs. The survey records how jakh.net is set up (Docker version and
-package, the Cloudflare Tunnel, AppArmor, the gateway's port) so the new server
-matches it; `ship-export` writes `~/jakh-ship/maintenance-20261023-r6.json` (the
-release's image-level facts and exact image identities; no database, owner or company
-facts) and prints the image size.
+`build` refuses unless the checkout is clean and its addons are exactly the release's
+(`customer_launcher.py`, the release identity block). It builds the tracked source at that
+commit with `deploy/Dockerfile` for linux/amd64, then runs the checks CI's
+customer-onboarding job runs and, inside the image as UID 101 with no network, reads what the
+launcher will check (a clean runtime manifest without overlays, the start script, the
+`jakh_erp`/`odoo` alias, the addon paths). It writes `~/jakh-ship/customer-20261219-c1.json`
+(the image identity and image-level facts; nothing secret) and prints the image ID, its size
+and the file's SHA-256. The build needs Docker space: `docker system df` shows it; free old
+build cache first if Cloud Shell is short (`--workdir` puts the unpacked source elsewhere). If
+the build succeeded but a later check stopped, fix the cause and rerun the checks only with
+`customer_image.py ship --image <image ID>`. Nothing is pushed to a registry.
 
 ## 2. Customer's billing account, then the project, identity, bucket and server
 
@@ -157,26 +175,22 @@ it works.
    public hostname `zero.jakh.net` → `HTTP` → `127.0.0.1:8911`. Until step 6 the gateway
    refuses the address, so Cloudflare shows an error page; that is expected.
 
-## 4. Cloud Shell: ship the checkout and the release image (streamed, nothing stored)
+## 4. Cloud Shell: stream the customer image and its shipment to the new server
 
-Load the SSH key once so the two connections below do not both ask for its passphrase:
+From the Cloud Shell session of step 1, with `$Z` the zone of step 2b:
 
 ```bash
-eval "$(ssh-agent -s)" && ssh-add ~/.ssh/google_compute_engine
-```
-```bash
-SRC="gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52"
-DST="gcloud compute ssh jame17291@jakh-zero-vm --zone us-central1-a --project jakh-customer-zero"
-$SRC --command 'cat ~/jakh-ship/maintenance-20261023-r6.json' > ~/zero-shipment.json && sha256sum ~/zero-shipment.json
-IMAGE=$(python3 -c "import json,os; print(json.load(open(os.path.expanduser('~/zero-shipment.json')))['image_id'])")
-$SRC --command "sudo docker save $IMAGE | gzip -1" | $DST --command 'gunzip | sudo docker load'
-$DST --command 'mkdir -p ~/jakh-ship && cat > ~/jakh-ship/maintenance-20261023-r6.json && sha256sum ~/jakh-ship/maintenance-20261023-r6.json' < ~/zero-shipment.json
+DST="gcloud compute ssh jakh-zero-vm --zone $Z --project jakh-customer-zero"
+SHIP=~/jakh-ship/customer-20261219-c1.json && sha256sum $SHIP
+IMAGE=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['image_id'])" $SHIP)
+docker save $IMAGE | gzip -1 | $DST --command 'gunzip | sudo docker load'
+$DST --command 'mkdir -p ~/jakh-ship && cat > ~/jakh-ship/customer-20261219-c1.json && sha256sum ~/jakh-ship/customer-20261219-c1.json' < $SHIP
 ```
 
-The image is about 2 GB before compression; the copy goes from server to server
-through Cloud Shell without being stored. Both `sha256sum` lines must match. Ship the
-reviewed checkout to the new server as in `deploy/DEMO-SPLIT-RUNBOOK.md` step 1 (with
-`$DST`), then connect and `cd ~/jakh-tools/<commit>/jakherp-r6`.
+The image streams from Cloud Shell's Docker to the server's without being stored. Both
+`sha256sum` lines must match. Ship the same commit's checkout to the new server as in
+`deploy/DEMO-SPLIT-RUNBOOK.md` step 1 (with `$DST`): the server's tools must be the ones the
+image was built with. Then connect and `cd ~/jakh-tools/<commit>/jakherp-r6`.
 
 ## 5. New server: prepare it
 
@@ -187,9 +201,9 @@ sudo python3 deploy/release/host.py --host-of zero pdf-sandbox
 sudo python3 deploy/release/host.py --host-of zero gateway
 ```
 
-`ship-import` refuses unless the streamed image is exactly the shipped release, pulls
-jakh.net's gateway image and the pinned PostgreSQL image by digest and checks them,
-and writes the release's image-level facts. `pdf-sandbox` installs the reviewed
+`ship-import` refuses unless the shipment is this checkout's customer release and the
+streamed image is exactly the shipped one, pulls the reviewed gateway image (nginx) and the
+pinned PostgreSQL image by digest and checks them, and writes the release's image-level facts. `pdf-sandbox` installs the reviewed
 `jakh-pdf` AppArmor profile (Ubuntu 24.04 restricts user namespaces). `gateway` creates
 the gateway network and starts the hardened gateway on `127.0.0.1:8911`.
 
@@ -252,7 +266,7 @@ every 5 minutes, response must contain `jakh-login-shell`; alert by email to the
 
 ## Rollback
 
-Nothing here touches jakh.net (only `survey` and `ship-export`, which read). The whole
+Nothing here touches jakh.net. The whole
 customer-zero server can be removed by deleting its project once its results are
 recorded; that deletion is the owner's decision. For a real customer the project is
 JAKH's: JAKH unlinks and deletes it only after the customer has confirmed in writing
