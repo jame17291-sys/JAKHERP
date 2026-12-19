@@ -10,10 +10,12 @@ from datetime import date
 import json
 
 from freezegun import freeze_time
+from psycopg2 import IntegrityError
 
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
+from odoo.tools import mute_logger
 
 from .test_payroll_inputs import YEAR, PayrollCase
 
@@ -57,12 +59,12 @@ class TestWageProtection(PayrollCase):
         self.assertEqual(self.state_on(payroll, december(8)), ('late', 7, 5, 11, december(11)))
         self.assertEqual(self.state_on(payroll, december(25))[:4], ('late', 24, 21, 0))
         # The due day is a setting: on the 10th, the cut-off follows it.
-        settings = self.env['jakh.payroll.settings']._for_company(self.company)
-        settings.with_user(self.preparer).wage_due_day = 10
+        settings = self.env['jakh.payroll.settings'].with_user(self.preparer).create({
+            'company_id': self.company.id, 'wage_due_day': 10})
         payroll.invalidate_recordset()
         self.assertEqual((payroll.wage_due_date, payroll.agent_cutoff_date), (december(10), december(8)))
-        with self.assertRaises(ValidationError), self.cr.savepoint():
-            settings.with_user(self.preparer).wage_due_day = 31
+        with mute_logger('odoo.sql_db'), self.assertRaises(IntegrityError), self.cr.savepoint():
+            settings.wage_due_day = 31
 
     def test_a_shortfall_needs_the_approvers_reason_and_never_blocks(self):
         self.employee('Paid through WPS')

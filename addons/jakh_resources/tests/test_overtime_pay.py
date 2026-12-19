@@ -104,8 +104,7 @@ class TestOvertimePay(PayrollCase):
         # Overtime of 30 November approved after November's payroll was prepared is paid with December, once;
         # November's paid overtime is never paid again.
         self.worked(worker, 30, 8, 19, overtime_from=17)
-        december = self.payroll()
-        december.month = date(YEAR, 12, 1)
+        december = self.payroll(date(YEAR, 12, 1))
         december.action_prepare()
         late = self.slip(december, worker)
         self.assertAlmostEqual(late.overtime, 2 * HOURLY * 1.25, places=2)

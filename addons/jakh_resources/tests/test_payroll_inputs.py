@@ -121,9 +121,9 @@ class PayrollCase(TransactionCase):
         recharge.action_submit()
         recharge.with_user(self.approver).action_approve()
 
-    def payroll(self):
+    def payroll(self, month=MONTH):
         return self.env['jakh.payroll'].with_user(self.preparer).create({
-            'company_id': self.company.id, 'month': MONTH, 'journal_id': self.journal.id,
+            'company_id': self.company.id, 'month': month, 'journal_id': self.journal.id,
             'expense_account_id': self.accounts[0].id, 'payable_account_id': self.accounts[1].id,
             'deduction_account_id': self.accounts[2].id})
 

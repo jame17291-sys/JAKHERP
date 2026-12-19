@@ -104,7 +104,7 @@ class TestFinalSettlement(PayrollCase):
             settlement.with_user(self.preparer).write({'notice_days_unworked': 30})
         settlement.with_user(self.finance).action_post()
         self.assertEqual(settlement.state, 'posted')
-        move = settlement.move_id
+        move = settlement.with_user(self.finance).move_id       # Finance reads the entry; HR does not see its lines
         self.assertEqual(move.state, 'posted')
         self.assertAlmostEqual(sum(move.line_ids.mapped('debit')), sum(move.line_ids.mapped('credit')), places=2)
         payable = move.line_ids.filtered(lambda line: line.account_id == self.settlement_payable)
@@ -172,7 +172,7 @@ class TestFinalSettlement(PayrollCase):
         with self.assertRaises(AccessError):
             november.with_user(self.preparer).action_post()
         november.with_user(self.finance).action_post()
-        self.assertAlmostEqual(sum(november.move_id.line_ids.mapped('debit')), 12600, places=2)
+        self.assertAlmostEqual(sum(november.with_user(self.finance).move_id.line_ids.mapped('debit')), 12600, places=2)
 
         stayer.version_id.wage = 7000                    # a rise re-measures every past year
         december = self.provision(date(YEAR, 12, 1))

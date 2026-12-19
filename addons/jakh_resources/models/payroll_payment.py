@@ -306,7 +306,7 @@ class PayrollPayment(models.Model):
             self.line_ids.filtered(lambda slip: exclusions.get(slip.id) == reason_code).sudo()._jakh_controlled_write(
                 {'wps_exclusion': reason_code})
         details = {'due': str(check.due), 'transfer': str(check.transfer), 'percent': str(check.percent),
-                   'minimum': str(check.minimum), 'left_out': left_out, 'workers_below': len(check.short_keys)}
+                   'minimum': '{:g}'.format(check.minimum), 'left_out': left_out, 'workers_below': len(check.short_keys)}
         if check.short:
             self._jakh_controlled_write({'shortfall_reason': reason})
             details['reason'] = reason
