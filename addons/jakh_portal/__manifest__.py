@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Client, Consultant and Supplier Portals',
-    'version': '20.0.3.3.6',
+    'version': '20.0.3.3.7',
     'summary': 'Owners follow their projects and answer certificates and variations; the Engineer answers RFIs, '
                'codes submittals and inspects receipts/installations; suppliers quote and invoice; subcontractors apply for payment',
     'author': 'JAKH', 'license': 'LGPL-3',
