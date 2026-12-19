@@ -280,6 +280,7 @@ msgstr "الإجازات"
 #. odoo-python
 #: code:addons/jakh_resources/models/role_centre.py:0
 #: code:addons/jakh_resources/models/my_team.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_settings_form
 msgid "Time off"
 msgstr "الإجازات"
 
@@ -568,6 +569,14 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__responsibility__company
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -599,6 +608,8 @@ msgstr "حجز المشروع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_disposal__reason
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_diary_cause_change__note
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_early_return__reason
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__reason
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__note
 msgid "Reason"
 msgstr "السبب"
 
@@ -889,6 +900,14 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__currency_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -910,6 +929,7 @@ msgstr "القطعة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__uom_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_custody__uom_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__uom_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__unit
 msgid "Unit"
 msgstr "الوحدة"
 
@@ -1033,6 +1053,8 @@ msgstr "قطع الإصلاح"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fuel_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_provision_form
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -1239,6 +1261,8 @@ msgstr "استبعاد أصل ثابت"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -1352,6 +1376,8 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -1369,6 +1395,8 @@ msgstr "الحالة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__recharge_state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__recharge_state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__state__draft
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__state__draft
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -1444,6 +1472,8 @@ msgstr "الأصل"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__month
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__month
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__month
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__month
 msgid "Month"
 msgstr "الشهر"
 
@@ -1481,6 +1511,8 @@ msgstr "القيمة الدفترية بعده"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fixed_asset_line__move_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__account_move_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__move_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__move_id
 msgid "Journal entry"
 msgstr "القيد اليومي"
 
@@ -1498,6 +1530,8 @@ msgstr "قيد مسودة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fixed_asset_line__state__posted
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_returnable_writedown__state__posted
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__state__posted
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__state__posted
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision__state__posted
 msgid "Posted"
 msgstr "مُرحّل"
 
@@ -1600,6 +1634,9 @@ msgstr "إعداد قيد الاستبعاد"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_shortfall_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_payment_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_payment_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -2209,6 +2246,8 @@ msgstr "الفئة أو النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_capability__sequence
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_transfer_line__sequence
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__sequence
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__sequence
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__sequence
 msgid "Sequence"
 msgstr "التسلسل"
 
@@ -3117,6 +3156,7 @@ msgstr "فئة نوع الآلية، مثل معدات الرفع والمناو
 #: model_terms:ir.ui.view,arch_db:jakh_resources.plant_utilisation_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__kind
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__kind
 msgid "Type"
 msgstr "النوع"
 
@@ -3523,6 +3563,7 @@ msgstr "قاعدة اعتماد"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
 msgid "Approve"
 msgstr "اعتماد"
 
@@ -3539,6 +3580,7 @@ msgstr "اعتمد بطاقة سعر مقدَّمة."
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer__state__approved
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request__state__approved
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__state__approved
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__state__approved
 msgid "Approved"
 msgstr "معتمد"
 
@@ -3546,6 +3588,7 @@ msgstr "معتمد"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__approved_by
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request__approved_by
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__approved_by_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__approved_by_id
 msgid "Approved by"
 msgstr "اعتمده"
 
@@ -3560,6 +3603,7 @@ msgstr "تاريخ الاعتماد"
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
 msgid "Back to draft"
 msgstr "إعادة إلى مسودة"
 
@@ -3699,6 +3743,8 @@ msgstr "لا توجد بطاقات أسعار داخلية بعد"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_rate__note
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__note_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__note
 msgid "Notes"
 msgstr "الملاحظات"
 
@@ -3988,6 +4034,8 @@ msgstr "المضاف لبلوغ الحد الأدنى"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__amount
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__amount
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__amount
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -3998,6 +4046,7 @@ msgstr "مبلغ حددته المالية"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.resource_charge_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
 msgid "Amounts"
 msgstr "المبالغ"
 
@@ -4200,6 +4249,7 @@ msgstr "للانتظار بسبب العميل: المطالبة التي تست
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__period_start
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__date_from
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__date_from
 msgid "From"
 msgstr "من"
 
@@ -4424,6 +4474,8 @@ msgstr "إعداد رسوم التأجير الداخلي"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__prepared_by
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__prepared_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__prepared_by_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__prepared_by_id
 msgid "Prepared by"
 msgstr "أعدّها"
 
@@ -4453,6 +4505,7 @@ msgstr "الكميات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__quantity
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__quantity
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_recharge_log__quantity
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__quantity
 msgid "Quantity"
 msgstr "الكمية"
 
@@ -5493,6 +5546,8 @@ msgstr "الحركة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
 
@@ -5632,6 +5687,8 @@ msgstr "ساحة الآليات"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.returnable_writedown_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_provision_form
 msgid "Post"
 msgstr "ترحيل"
 
@@ -5643,6 +5700,8 @@ msgstr "رحّل تخفيض قيمة مُعَدًّا."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_returnable_writedown__posted_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__posted_by_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__posted_by_id
 msgid "Posted by"
 msgstr "رحّله"
 
@@ -5827,6 +5886,7 @@ msgstr "أُعيد إلى المسودة؛ ومُسحت موافقاته."
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_transfer_line__tracking_class__service
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_equipment_request_line__tracking_class__service
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_plant_custody__tracking_class__service
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
 msgid "Service"
 msgstr "خدمة"
 
@@ -6677,6 +6737,10 @@ msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشار
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
@@ -6690,6 +6754,8 @@ msgstr "إجراء مطلوب"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_ids
 #: code:addons/jakh_resources/models/employee_360.py:0
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
@@ -6701,6 +6767,8 @@ msgstr "الأنشطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
@@ -6712,6 +6780,8 @@ msgstr "زخرفة استثناء النشاط"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_plans_ids
 msgid "Activity Plans"
 msgstr "خطط الأنشطة"
 
@@ -6723,6 +6793,8 @@ msgstr "خطط الأنشطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
@@ -6734,6 +6806,8 @@ msgstr "حالة النشاط"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
@@ -6794,6 +6868,10 @@ msgstr "على الأقل"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -6977,6 +7055,17 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement_payment__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -6994,6 +7083,17 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement_payment__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -7034,6 +7134,17 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement_payment__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -7100,6 +7211,10 @@ msgstr "التكلفة الخارجية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
 
@@ -7115,6 +7230,10 @@ msgstr "المتابعون"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
@@ -7207,6 +7326,10 @@ msgstr "التنفيذ"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
@@ -7242,6 +7365,17 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement_payment__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -7253,6 +7387,8 @@ msgstr "المعرّف"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
@@ -7262,6 +7398,8 @@ msgstr "الأيقونة"
 #: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_exception_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__activity_exception_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "أيقونة تدل على نشاط استثنائي."
 
@@ -7324,6 +7462,10 @@ msgstr "الاستئجار الداخلي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -7364,6 +7506,17 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement_payment__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -7381,6 +7534,17 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement_payment__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -7425,6 +7589,8 @@ msgstr "آلة أو مادة في طلب معدات وأدوات"
 #: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_type_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__activity_type_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة Material Symbols مثل checklist"
 
@@ -7440,6 +7606,10 @@ msgstr "أيقونة Material Symbols مثل checklist"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
@@ -7455,6 +7625,10 @@ msgstr "خطأ في تسليم الرسالة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -7494,6 +7668,8 @@ msgstr "يحتاج موافقة فريق الآليات والمعدات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "حدث التقويم للنشاط التالي"
 
@@ -7505,6 +7681,8 @@ msgstr "حدث التقويم للنشاط التالي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
@@ -7516,6 +7694,8 @@ msgstr "الموعد النهائي للنشاط التالي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
@@ -7527,6 +7707,8 @@ msgstr "ملخص النشاط التالي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_type_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_type_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
@@ -7595,6 +7777,10 @@ msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآلي�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
@@ -7610,6 +7796,10 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
@@ -7798,6 +7988,10 @@ msgstr "أُنشئ من يومية الموقع بتاريخ %s."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -7857,6 +8051,8 @@ msgstr "تُنشأ طلبات الشراء للطلب من إجراء التنف
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__activity_user_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__activity_user_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_user_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_user_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
@@ -7877,6 +8073,10 @@ msgstr "إعادة لإجراء تغييرات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_event_mixin__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية"
 
@@ -7929,6 +8129,8 @@ msgstr "المواصفات"
 #: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_state
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__activity_state
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__activity_state
 msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
 msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط هو اليوم\nمخطط: أنشطة مستقبلية."
 
@@ -8090,6 +8292,8 @@ msgstr "تُنشأ عمليات النقل للطلب من إجراء التنف
 #: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_accident__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط الاستثنائي في السجل."
 
@@ -8101,6 +8305,7 @@ msgstr "الوحدات"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__date_to
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__date_to
 msgid "Until"
 msgstr "حتى"
 
@@ -9152,12 +9357,14 @@ msgstr "مع مشغّل (استئجار بمشغّل)"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/hire_orders.py:0
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__unit__days
 msgid "days"
 msgstr "أيام"
 
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/hire_orders.py:0
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__unit__hours
 msgid "hours"
 msgstr "ساعات"
 
@@ -9654,6 +9861,7 @@ msgstr "لا توجد أدوات أو مواد قابلة للإرجاع معا�
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__note
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_check_line__kind__note
 msgid "Note"
 msgstr "ملاحظة"
 
@@ -10711,6 +10919,12 @@ msgstr "التعيين"
 #: code:addons/jakh_resources/static/src/employee_avatar.js:0
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__employee_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__employee_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__employee_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
 msgid "Employee"
 msgstr "الموظف"
 
@@ -12026,6 +12240,7 @@ msgstr "نظام الادخار البديل لمكافأة نهاية الخد�
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__legal_basis__paid_for_employee
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__legal_basis__paid_for_employee
 msgid "Amount paid for the employee"
 msgstr "مبلغ دُفع عن الموظف"
 
@@ -12125,6 +12340,8 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hr_contract_form_jakh_terms
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__basic
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__basic
 msgid "Basic wage"
 msgstr "الأجر الأساسي"
 
@@ -12234,6 +12451,7 @@ msgstr "التكاليف حتى اليوم"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_recharge__legal_basis__damage
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__legal_basis__damage
 msgid "Damage caused by the employee"
 msgstr "ضرر تسبب فيه الموظف"
 
@@ -12298,6 +12516,7 @@ msgstr "خصم من الراتب"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_form_jakh_360
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__deductions
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__deductions
 msgid "Deductions"
 msgstr "الخصومات"
 
@@ -12308,6 +12527,7 @@ msgstr "الخصومات"
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_recharge_count
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_employee_recharge_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_settings_form
 msgid "Deductions from salary"
 msgstr "الخصومات من الراتب"
 
@@ -12332,6 +12552,8 @@ msgstr "الخصومات: %(count)s"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__description
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__code
 msgid "Description"
 msgstr "الوصف"
 
@@ -12453,6 +12675,10 @@ msgstr "تاريخ الانتهاء"
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_end_of_service
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_end_of_service
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__basis
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__basis
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_settings_form
 msgid "End of service"
 msgstr "نهاية الخدمة"
 
@@ -12667,6 +12893,7 @@ msgstr "السكن"
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_housing_allowance
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_housing_allowance
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__housing
 msgid "Housing allowance"
 msgstr "بدل السكن"
 
@@ -13034,11 +13261,16 @@ msgstr "نظرة عامة"
 
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_fine__state__paid
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__state__paid
 msgid "Paid"
 msgstr "مدفوعة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__paid_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__paid_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__paid_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__paid_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement_payment__paid_date
 msgid "Paid on"
 msgstr "تاريخ الدفع"
 
@@ -13261,6 +13493,7 @@ msgstr "المسترد من التأمين"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__reference
 msgid "Reference"
 msgstr "المرجع"
 
@@ -13781,6 +14014,7 @@ msgstr "مخالفة مرورية أو رسوم طريق"
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_transport_allowance
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_transport_allowance
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__transport
 msgid "Transport allowance"
 msgstr "بدل المواصلات"
 
@@ -14091,12 +14325,14 @@ msgstr "البدلات"
 #. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
+#: code:addons/jakh_resources/models/payroll_payment.py:0
 msgid "Another HR Manager must approve the prepared payroll."
 msgstr "يجب أن يعتمد الرواتب المعدّة مدير آخر للموارد البشرية."
 
 #. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_shortfall_form
 msgid "Approve payroll"
 msgstr "اعتماد الرواتب"
 
@@ -14109,6 +14345,7 @@ msgstr "اعتمد بواسطة"
 #. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__state__review
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__state__review
 msgid "Awaiting approval"
 msgstr "بانتظار الاعتماد"
 
@@ -14179,14 +14416,6 @@ msgid "Employee Name"
 msgstr "اسم الموظف"
 
 #. module: jakh_resources
-#. odoo-python
-#. R47 payroll: shared product Arabic UI and validation.
-#: code:addons/jakh_resources/models/payroll.py:0
-msgid ""
-"Every active employee needs a dated contract before payroll preparation."
-msgstr "يجب أن يكون لكل موظف نشط عقد محدد التواريخ قبل إعداد الرواتب."
-
-#. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__expense_account_id
 msgid "Expense Account"
@@ -14215,6 +14444,7 @@ msgstr "الإجمالي"
 #. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__gross
 msgid "Gross pay"
 msgstr "إجمالي الراتب"
 
@@ -14222,6 +14452,10 @@ msgstr "إجمالي الراتب"
 #. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
+#: code:addons/jakh_resources/models/payroll_settings.py:0
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+#: code:addons/jakh_resources/models/final_settlement.py:0
+#: code:addons/jakh_resources/models/payroll_provision.py:0
 msgid "HR Manager access is required."
 msgstr "تلزم صلاحية مدير الموارد البشرية."
 
@@ -14253,6 +14487,8 @@ msgstr "الصافي"
 #. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__net
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__net
 msgid "Net pay"
 msgstr "صافي الراتب"
 
@@ -14274,15 +14510,11 @@ msgstr "حساب الرواتب المستحقة"
 #: model:ir.actions.act_window,name:jakh_resources.payroll_action
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__payroll_id
 #: model:ir.ui.menu,name:jakh_resources.menu_payroll
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__payroll_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__payroll_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__payroll_id
 msgid "Payroll"
 msgstr "الرواتب"
-
-#. module: jakh_resources
-#. odoo-python
-#. R47 payroll: shared product Arabic UI and validation.
-#: code:addons/jakh_resources/models/payroll.py:0
-msgid "Payroll amounts must be nonnegative."
-msgstr "يجب ألا تكون مبالغ الرواتب سالبة."
 
 #. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
@@ -14321,6 +14553,8 @@ msgstr "تتحكم تسوية الرواتب في مبالغ الرواتب ال
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.actions.report,name:jakh_resources.payslip_report
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__slip_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__slip_id
 msgid "Payslip"
 msgstr "كشف الراتب"
 
@@ -14406,25 +14640,8 @@ msgstr "معكوس"
 #. odoo-python
 #. R47 payroll: shared product Arabic UI and validation.
 #: code:addons/jakh_resources/models/payroll.py:0
-msgid "Review missing contract dates or basic wages."
-msgstr "راجع تواريخ العقود أو الرواتب الأساسية الناقصة."
-
-#. module: jakh_resources
-#. odoo-python
-#. R47 payroll: shared product Arabic UI and validation.
-#: code:addons/jakh_resources/models/payroll.py:0
 msgid "Review the dated salary inputs before preparing payroll."
 msgstr "راجع بيانات الرواتب المؤرخة قبل إعداد الرواتب."
-
-#. module: jakh_resources
-#. odoo-python
-#. R47 payroll: shared product Arabic UI and validation.
-#: code:addons/jakh_resources/models/payroll.py:0
-msgid ""
-"Review unsupported leave or salary recharge records before preparing "
-"payroll."
-msgstr ""
-"راجع سجلات الإجازات أو استردادات الرواتب غير المدعومة قبل إعداد الرواتب."
 
 #. module: jakh_resources
 #. odoo-python
@@ -14498,6 +14715,7 @@ msgstr "إجمالي الاستقطاعات"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
 msgid "Confidential - for the named employee."
 msgstr "سري - خاص بالموظف المسمى في هذا الكشف."
 
@@ -14508,6 +14726,7 @@ msgstr "يصدر تأكيد الدفع بشكل مستقل."
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
 msgid "Company logo"
 msgstr "شعار الشركة"
 
@@ -15010,7 +15229,6 @@ msgstr "معرّف صاحب العمل"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.wps_company_form
 #: code:addons/jakh_resources/models/payroll_wps.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
-#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__profile
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_export__profile
 msgid "Profile"
 msgstr "التنسيق"
@@ -15336,3 +15554,2218 @@ msgstr "لوحة الصيانة"
 #: model:ir.ui.menu,name:jakh_resources.menu_workforce_localization
 msgid "Workforce localization"
 msgstr "توطين الوظائف"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"The pay of %(name)s could not be worked out from the dated contract and time"
+" off (%(error)s)."
+msgstr "تعذّر حساب أجر %(name)s من العقد المؤرخ والإجازات (%(error)s)."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Check the contract dates and the reduced-pay time off of the month."
+msgstr "راجع تواريخ العقد وإجازات الشهر ذات الأجر المنقوص."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Part of the month has no contract for %(name)s."
+msgstr "جزء من الشهر لا يغطيه عقد لـ %(name)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Correct the contract dates so they cover the month without a gap."
+msgstr "صحّح تواريخ العقد لتغطي الشهر دون فجوة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Two contracts of %(name)s cover the same days."
+msgstr "عقدان لـ %(name)s يغطيان الأيام نفسها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Correct the contract dates so they do not overlap."
+msgstr "صحّح تواريخ العقود حتى لا تتداخل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "The time off of %(name)s has no valid dates."
+msgstr "إجازة %(name)s ليس لها تواريخ صحيحة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Open the time off and set its first and last day."
+msgstr "افتح الإجازة وحدّد يومها الأول والأخير."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"The time off of %(name)s counts %(days)s days, but its dates hold "
+"%(counted)s days of leave."
+msgstr ""
+"عدد أيام إجازة %(name)s: %(days)s، وعدد أيام الإجازة بين تاريخيها: "
+"%(counted)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"Check the employee's working schedule and public holidays, then record the "
+"time off again."
+msgstr "راجع جدول عمل الموظف والعطل الرسمية، ثم سجّل الإجازة من جديد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"The time off of %(name)s is of the type %(type)s, which pays %(rate)s of the"
+" wage. Payroll pays leave types at full pay, half pay or unpaid."
+msgstr ""
+"إجازة %(name)s من نوع %(type)s الذي يدفع %(rate)s من الأجر. تدفع الرواتب "
+"أنواع الإجازات بأجر كامل أو بنصف أجر أو بدون أجر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"Set the leave type's pay rate to 100, 50 or 0 percent (0 percent with \"Is "
+"Unpaid\"), or record the time off with another type."
+msgstr ""
+"اجعل نسبة أجر نوع الإجازة 100 أو 50 أو 0 بالمئة (0 بالمئة مع خيار «غير "
+"مدفوعة»)، أو سجّل الإجازة بنوع آخر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "%(reference)s for %(name)s was approved after the end of the month."
+msgstr "اعتُمد %(reference)s الخاص بـ %(name)s بعد نهاية الشهر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Nothing to do: it is deducted from a later month."
+msgstr "لا حاجة لأي إجراء: يُخصم من شهر لاحق."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"The approval of %(reference)s for %(name)s does not match its audit record."
+msgstr "اعتماد %(reference)s الخاص بـ %(name)s لا يطابق سجل التدقيق."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Cancel it and record it again, for approval by a second HR manager."
+msgstr "ألغه وسجّله من جديد ليعتمده مدير موارد بشرية آخر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "%(name)s was told about %(reference)s after the end of the month."
+msgstr "أُبلغ %(name)s بـ %(reference)s بعد نهاية الشهر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "No employee of %(company)s has a contract for this month."
+msgstr "لا يوجد موظف في %(company)s له عقد لهذا الشهر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Add the employees' contracts first."
+msgstr "أضف عقود الموظفين أولاً."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "The half day of time off of %(name)s does not count as half a day."
+msgstr "نصف يوم الإجازة لـ %(name)s لا يُحتسب نصف يوم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Record a half day on a single working day."
+msgstr "سجّل نصف اليوم في يوم عمل واحد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"The time off of %(name)s was split or shortened by an attendance time rule."
+msgstr "قُسّمت إجازة %(name)s أو قُصّرت بقاعدة وقت من قواعد الحضور."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"Record the reduced-pay time off as whole or half days without a time rule."
+msgstr ""
+"سجّل الإجازة ذات الأجر المنقوص بأيام كاملة أو أنصاف أيام دون قاعدة وقت."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"%(reference)s for %(name)s is an advance or a loan, but is deducted as "
+"damage."
+msgstr "%(reference)s الخاص بـ %(name)s سلفة أو قرض، لكنه يُخصم بصفته ضررًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Cancel it and record it again as an amount paid for the employee."
+msgstr "ألغه وسجّله من جديد بصفته مبلغًا دُفع عن الموظف."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"%(reference)s for %(name)s has no date on which the company paid the "
+"employee."
+msgstr ""
+"لا يوجد في %(reference)s الخاص بـ %(name)s تاريخ دفعت فيه الشركة المبلغ "
+"للموظف."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Record when the company paid the advance or loan."
+msgstr "سجّل تاريخ دفع الشركة للسلفة أو القرض."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "The company paid %(reference)s to %(name)s after the end of the month."
+msgstr "دفعت الشركة %(reference)s إلى %(name)s بعد نهاية الشهر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "%(name)s has no contract for this month."
+msgstr "ليس لـ %(name)s عقد لهذا الشهر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"Add a contract covering the month, or archive the employee if they have "
+"left."
+msgstr "أضف عقدًا يغطي الشهر، أو أرشف الموظف إن كان قد غادر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "A contract of %(name)s has no start date or basic wage."
+msgstr "أحد عقود %(name)s بلا تاريخ بدء أو أجر أساسي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Set the contract's start date and basic wage."
+msgstr "حدّد تاريخ بدء العقد والأجر الأساسي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "The pay of %(name)s comes to less than nothing."
+msgstr "أجر %(name)s أقل من صفر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Check the contract and the deductions of the month."
+msgstr "راجع العقد وخصومات الشهر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "The time off of %(name)s is recorded in hours."
+msgstr "إجازة %(name)s مسجلة بالساعات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Record reduced-pay time off in whole or half days."
+msgstr "سجّل الإجازة ذات الأجر المنقوص بأيام كاملة أو أنصاف أيام."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"%(reference)s for %(name)s is accident damage, but our driver is not "
+"recorded as the only one at fault."
+msgstr ""
+"%(reference)s الخاص بـ %(name)s أضرار حادث، لكن سائقنا غير مسجل بأنه المخطئ "
+"الوحيد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Record who was at fault on the accident, or cancel the recharge."
+msgstr "سجّل المخطئ في الحادث، أو ألغِ التحميل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"%(reference)s for %(name)s is an \"other\" deduction, which has no legal "
+"basis payroll can apply."
+msgstr ""
+"%(reference)s الخاص بـ %(name)s خصم من نوع «غير ذلك»، وليس له أساس قانوني "
+"تطبقه الرواتب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"Cancel it, or record it as an advance, a loan, a fine or accident damage."
+msgstr "ألغه، أو سجّله سلفةً أو قرضًا أو مخالفةً أو أضرار حادث."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"The time off of %(name)s overlaps another reduced-pay time off on %(day)s."
+msgstr "تتداخل إجازة %(name)s مع إجازة أخرى ذات أجر منقوص في %(day)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Refuse or correct one of the overlapping requests."
+msgstr "ارفض أحد الطلبين المتداخلين أو صحّحه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "%(reference)s for %(name)s is for a fine, but no fine is linked to it."
+msgstr ""
+"%(reference)s الخاص بـ %(name)s عن مخالفة، لكن لا توجد مخالفة مرتبطة به."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"Cancel it, record the fine in the vehicle's history and recharge it from "
+"there."
+msgstr "ألغه، وسجّل المخالفة في سجل المركبة وحمّلها على السائق من هناك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"%(reference)s for %(name)s is a road toll. Tolls are the company's, so "
+"payroll does not deduct it."
+msgstr ""
+"%(reference)s الخاص بـ %(name)s رسوم طرق. رسوم الطرق على الشركة، فلا تخصمها "
+"الرواتب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"Cancel the recharge, or change the payroll settings if tolls are to be "
+"deducted."
+msgstr "ألغِ التحميل، أو غيّر إعدادات الرواتب إن كانت رسوم الطرق تُخصم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "%(reference)s for %(name)s is a fine, but is deducted as damage."
+msgstr "%(reference)s الخاص بـ %(name)s مخالفة، لكنه يُخصم بصفته ضررًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"The company had not paid fine %(fine)s by the end of the month, so "
+"%(reference)s for %(name)s is not deducted yet."
+msgstr ""
+"لم تدفع الشركة المخالفة %(fine)s حتى نهاية الشهر، لذا لم يُخصم %(reference)s"
+" الخاص بـ %(name)s بعد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Mark the fine paid once the company pays it."
+msgstr "علّم المخالفة مدفوعة عندما تدفعها الشركة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid ""
+"%(reference)s for %(name)s has no written consent attached, so it is not "
+"deducted."
+msgstr ""
+"لا توجد موافقة كتابية مرفقة بـ %(reference)s الخاص بـ %(name)s، لذا لا "
+"يُخصم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_inputs.py:0
+msgid "Attach the employee's signed consent to the recharge."
+msgstr "أرفق موافقة الموظف الموقّعة بالتحميل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll.py:0
+msgid "Prepared with these notes:"
+msgstr "أُعدّت مع الملاحظات التالية:"
+
+#. module: jakh_resources
+#. odoo-python
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_settings
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: code:addons/jakh_resources/models/payroll.py:0
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__settings_id
+msgid "Payroll settings"
+msgstr "إعدادات الرواتب"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll.py:0
+msgid "Open the payroll check"
+msgstr "فتح فحص الرواتب"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll.py:0
+msgid "… and %(count)s more."
+msgstr "… و%(count)s أخرى."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll.py:0
+msgid "Payroll was not prepared. Fix these records first:"
+msgstr "لم تُعدّ الرواتب. أصلح هذه السجلات أولاً:"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_settings.py:0
+msgid "Use the payroll settings form."
+msgstr "استخدم نموذج إعدادات الرواتب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_settings.py:0
+msgid "Payroll settings are retained for audit."
+msgstr "تُحفظ إعدادات الرواتب لأغراض التدقيق."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_company_unique
+msgid "Choose one payroll settings record per company."
+msgstr "اختر سجل إعدادات رواتب واحدًا لكل شركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__rest_days_in_leave
+msgid "Rest days and public holidays inside a reduced-pay leave"
+msgstr "أيام الراحة والعطل الرسمية داخل إجازة بأجر منقوص"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__rest_days_in_leave
+msgid ""
+"A reduced-pay leave, such as unpaid leave by agreement or half-pay sick "
+"leave, counts its working days or its calendar days less public holidays, as"
+" its type says. Pay is worked out by calendar day, so by default the rest "
+"days and public holidays between its first and last counted day are reduced "
+"like the days around them. To be confirmed by the company's lawyer."
+msgstr ""
+"تحتسب الإجازة ذات الأجر المنقوص، مثل الإجازة بدون أجر بالاتفاق أو الإجازة "
+"المرضية بنصف أجر، أيام العمل فيها أو أيامها التقويمية ناقص العطل الرسمية، "
+"بحسب نوعها. يُحسب الأجر باليوم التقويمي، لذا تُنقص افتراضيًا أيام الراحة "
+"والعطل الرسمية الواقعة بين أول يوم محتسب وآخر يوم محتسب فيها مثل الأيام "
+"المحيطة بها. يؤكد ذلك محامي الشركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_settings__rest_days_in_leave__reduced
+msgid "Reduced like the days around them"
+msgstr "منقوصة الأجر مثل الأيام المحيطة بها"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_settings__rest_days_in_leave__paid
+msgid "Paid in full: only the days the leave counts are reduced"
+msgstr "مدفوعة بالكامل: لا يُنقص إلا أجر الأيام التي تحتسبها الإجازة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__deduct_road_tolls
+msgid "Deduct road tolls from salary"
+msgstr "خصم رسوم الطرق من الراتب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__deduct_road_tolls
+msgid ""
+"Salik and Darb tolls are the company's by default and are never deducted. "
+"When set, a toll recharged to the driver is deducted like a traffic fine: "
+"once the company has paid it and the employee's written consent is attached."
+msgstr ""
+"رسوم سالك ودرب على الشركة افتراضيًا ولا تُخصم أبدًا. عند تفعيل هذا الخيار، "
+"تُخصم رسوم الطرق المحمّلة على السائق مثل المخالفة المرورية: بعد أن تدفعها "
+"الشركة وتُرفق موافقة الموظف الكتابية."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_settings_form
+msgid ""
+"These rules change what payroll pays. Every change is recorded. Have the "
+"company's lawyer confirm them."
+msgstr ""
+"تغيّر هذه القواعد ما تدفعه الرواتب. يُسجَّل كل تغيير. اطلب من محامي الشركة "
+"تأكيدها."
+
+#. module: jakh_resources
+#. odoo-python
+#: model:ir.actions.server,name:jakh_resources.payroll_precheck_server_action
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_check
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__check_id
+#: code:addons/jakh_resources/models/payroll_check.py:0
+msgid "Payroll check"
+msgstr "فحص الرواتب"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_check_line
+msgid "Payroll check record"
+msgstr "سجل في فحص الرواتب"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_check.py:0
+msgid "This record cannot be opened from the payroll check."
+msgstr "لا يمكن فتح هذا السجل من فحص الرواتب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_check.py:0
+msgid "This record no longer exists. Run the payroll check again."
+msgstr "لم يعد هذا السجل موجودًا. شغّل فحص الرواتب من جديد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__stop_count
+msgid "Records that stop payroll"
+msgstr "سجلات توقف الرواتب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__employee_count
+msgid "Employees paid"
+msgstr "الموظفون المدفوع لهم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__line_ids
+msgid "Records to review"
+msgstr "سجلات للمراجعة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__kind
+msgid "Effect"
+msgstr "الأثر"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_check_line__kind__stop
+msgid "Stops payroll"
+msgstr "يوقف الرواتب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__res_model
+msgid "Record type"
+msgstr "نوع السجل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__res_id
+msgid "Record number"
+msgstr "رقم السجل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__record_name
+msgid "Record"
+msgstr "السجل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__problem
+msgid "Problem"
+msgstr "المشكلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__fix
+msgid "How to fix it"
+msgstr "طريقة الإصلاح"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Check before preparing"
+msgstr "فحص قبل الإعداد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_check_form
+msgid ""
+"Nothing stops this payroll. Preparing it now would pay the totals below."
+msgstr "لا شيء يوقف هذه الرواتب. إعدادها الآن يدفع الإجماليات أدناه."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_check_form
+msgid ""
+"Payroll cannot be prepared until the records that stop it are fixed. The "
+"totals below leave out the employees concerned."
+msgstr ""
+"لا يمكن إعداد الرواتب حتى تُصلَح السجلات التي توقفها. الإجماليات أدناه لا "
+"تشمل الموظفين المعنيين."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_check_form
+msgid "Open record"
+msgstr "فتح السجل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_leave__jakh_unpaid
+msgid "Unpaid leave type"
+msgstr "نوع إجازة بدون أجر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_leave__jakh_mohre_submitted_date
+msgid "Documents sent to MOHRE on"
+msgstr "تاريخ إرسال المستندات إلى وزارة الموارد البشرية والتوطين"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_leave__jakh_mohre_submitted_date
+msgid ""
+"For unpaid leave: when the leave documents were submitted to the Ministry of"
+" Human Resources and Emiratisation. A worker on unpaid leave with documents "
+"at MOHRE is left out of the WPS salary checks."
+msgstr ""
+"للإجازة بدون أجر: تاريخ تقديم مستندات الإجازة إلى وزارة الموارد البشرية "
+"والتوطين. يُستثنى العامل في إجازة بدون أجر قُدّمت مستنداتها إلى الوزارة من "
+"فحوص الرواتب في نظام حماية الأجور."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_leave__jakh_mohre_document_ids
+msgid "MOHRE documents"
+msgstr "مستندات وزارة الموارد البشرية والتوطين"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_leave__jakh_mohre_document_ids
+msgid ""
+"The unpaid leave documents as submitted to MOHRE, or its acknowledgement."
+msgstr "مستندات الإجازة بدون أجر كما قُدّمت إلى الوزارة، أو إشعار استلامها."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.hr_leave_view_form_uae_sick_stages
+msgid "MOHRE"
+msgstr "وزارة الموارد البشرية والتوطين"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_recharge__consent_attachment_ids
+msgid "Written consent"
+msgstr "الموافقة الكتابية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_recharge__consent_attachment_ids
+msgid ""
+"The employee's signed consent to the deduction. Payroll deducts a fine the "
+"company paid for the employee only when it is attached."
+msgstr ""
+"موافقة الموظف الموقّعة على الخصم. لا تخصم الرواتب مخالفة دفعتها الشركة عن "
+"الموظف إلا إذا أُرفقت."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip__wps_exclusion__unpaid_leave
+msgid "Unpaid leave with documents at MOHRE"
+msgstr "إجازة بدون أجر قُدّمت مستنداتها إلى وزارة الموارد البشرية والتوطين"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip__wps_exclusion__court_complaint
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_exclusion__reason__court_complaint
+msgid "Wage complaint referred to the courts"
+msgstr "شكوى أجور محالة إلى المحكمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip__wps_exclusion__abandonment
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_exclusion__reason__abandonment
+msgid "Work abandonment report"
+msgstr "بلاغ انقطاع عن العمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip__payment_state__due
+msgid "Not paid yet"
+msgstr "لم يُدفع بعد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip__payment_state__paid
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_payment_line__state__paid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__paid_amount
+msgid "Paid through WPS"
+msgstr "مدفوع عبر نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip__payment_state__partial
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_payment_line__state__partial
+msgid "Part paid through WPS"
+msgstr "مدفوع جزئيًا عبر نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip__payment_state__held
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_payment_line__state__held
+msgid "Held"
+msgstr "محجوز"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip__payment_state__outside
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_payment_line__state__outside
+msgid "Paid outside WPS"
+msgstr "مدفوع خارج نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__wage_due_state__scheduled
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__due_state__scheduled
+msgid "Scheduled"
+msgstr "مجدول"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__wage_due_state__due_soon
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__due_state__due_soon
+msgid "Due soon"
+msgstr "مستحق قريبًا"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__wage_due_state__cutoff_passed
+msgid "Past the agent's cut-off"
+msgstr "بعد الموعد النهائي لدى الوكيل"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__wage_due_state__late
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__due_state__late
+msgid "Late"
+msgstr "متأخر"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__wage_due_state__paid
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__due_state__paid
+msgid "Paid on time"
+msgstr "مدفوع في موعده"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__wage_due_state__paid_late
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__due_state__paid_late
+msgid "Paid late"
+msgstr "مدفوع متأخرًا"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__wage_due_state__none
+msgid "Nothing to pay"
+msgstr "لا شيء للدفع"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_wage_late_step
+msgid "Step after late wages"
+msgstr "إجراء بعد تأخر الأجور"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_wps_exclusion
+msgid "Worker left out of WPS"
+msgstr "عامل مستثنى من نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_shortfall
+msgid "Reason for a WPS shortfall"
+msgstr "سبب النقص في التحويل عبر نظام حماية الأجور"
+
+#. module: jakh_resources
+#. odoo-python
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_payment
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Record salary payment"
+msgstr "تسجيل دفع الرواتب"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_payment_line
+msgid "Salary payment of a worker"
+msgstr "دفع راتب عامل"
+
+#. module: jakh_resources
+#: model:jakh.wage.late.step,name:jakh_resources.wage_late_step_day_2
+msgid "Alerts to the employer"
+msgstr "تنبيهات إلى صاحب العمل"
+
+#. module: jakh_resources
+#: model:jakh.wage.late.step,name:jakh_resources.wage_late_step_day_5
+msgid "New work permits suspended"
+msgstr "وقف تصاريح العمل الجديدة"
+
+#. module: jakh_resources
+#: model:jakh.wage.late.step,name:jakh_resources.wage_late_step_day_11
+msgid ""
+"A fine; a repeat within 6 months moves the establishment to the third "
+"category"
+msgstr "غرامة؛ وتكرار المخالفة خلال 6 أشهر ينقل المنشأة إلى الفئة الثالثة"
+
+#. module: jakh_resources
+#: model:jakh.wage.late.step,name:jakh_resources.wage_late_step_day_16
+msgid ""
+"An automatic labour dispute; work permits suspended for establishments with "
+"25 or more workers"
+msgstr ""
+"نزاع عمالي تلقائي؛ ووقف تصاريح العمل للمنشآت التي لديها 25 عاملًا أو أكثر"
+
+#. module: jakh_resources
+#: model:jakh.wage.late.step,name:jakh_resources.wage_late_step_day_21
+msgid ""
+"An enforcement order (under 50 workers) or collective dispute procedures (50"
+" or more), attachment of assets, a travel ban on the person in charge, and "
+"referral to prosecution for repeats"
+msgstr ""
+"أمر تنفيذ (أقل من 50 عاملًا) أو إجراءات النزاع الجماعي (50 أو أكثر)، والحجز "
+"على الأصول، ومنع المسؤول من السفر، والإحالة إلى النيابة عند التكرار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__day
+msgid "From day"
+msgstr "من اليوم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wage_late_step__day
+msgid ""
+"The day of the month after the payroll month from which this step applies, "
+"as published."
+msgstr ""
+"اليوم من الشهر التالي لشهر الرواتب الذي يبدأ منه هذا الإجراء، كما هو منشور."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wage_late_step__name
+msgid "What happens"
+msgstr "ما يحدث"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_exclusion__date_from
+msgid ""
+"When the complaint was referred to the courts, or the report was filed."
+msgstr "تاريخ إحالة الشكوى إلى المحكمة أو تقديم البلاغ."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_exclusion__date_to
+msgid ""
+"When the case closed or the report was withdrawn. Leave empty while it "
+"stands."
+msgstr "تاريخ إغلاق القضية أو سحب البلاغ. اتركه فارغًا ما دام قائمًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__document_ids
+msgid "Evidence"
+msgstr "الإثبات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_exclusion__document_ids
+msgid "The court referral or the report, as filed."
+msgstr "قرار الإحالة إلى المحكمة أو البلاغ كما قُدّم."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_mohre_registered_wage
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_mohre_registered_wage
+msgid "Wage registered with MOHRE"
+msgstr "الأجر المسجل لدى وزارة الموارد البشرية والتوطين"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_mohre_registered_wage
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_mohre_registered_wage
+msgid ""
+"Optional: the monthly wage of the contract registered with MOHRE. The "
+"payroll's check of the share transferred through WPS also compares each "
+"worker's transfer with it."
+msgstr ""
+"اختياري: الأجر الشهري في العقد المسجل لدى وزارة الموارد البشرية والتوطين. "
+"يقارن فحص الرواتب للنسبة المحوَّلة عبر نظام حماية الأجور تحويلَ كل عامل به "
+"أيضًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__wps_exclusion
+msgid "Left out of WPS"
+msgstr "مستثنى من نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__payment_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__due_state
+msgid "Payment"
+msgstr "الدفع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__payment_reference
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__payment_reference
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__reference
+msgid "WPS agent reference"
+msgstr "مرجع وكيل نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__payment_note
+msgid "Payment note"
+msgstr "ملاحظة الدفع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__days_late
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__days_late
+msgid "Days late"
+msgstr "أيام التأخير"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wage_due_date
+msgid "Wages due on"
+msgstr "تاريخ استحقاق الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__agent_cutoff_date
+msgid "WPS agent's cut-off"
+msgstr "الموعد النهائي لدى وكيل نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wage_due_state
+msgid "Wage payment"
+msgstr "دفع الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__late_step_id
+msgid "Step reached"
+msgstr "الإجراء الذي تم بلوغه"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__next_late_step_id
+msgid "Next step"
+msgstr "الإجراء التالي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__next_late_step_date
+msgid "Next step on"
+msgstr "تاريخ الإجراء التالي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wps_due_total
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__due
+msgid "Wages due through WPS"
+msgstr "الأجور المستحقة عبر نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wps_transfer_total
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__transfer
+msgid "To transfer through WPS"
+msgstr "المبلغ المحوَّل عبر نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wps_transfer_percent
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__percent
+msgid "Share transferred (%)"
+msgstr "النسبة المحوَّلة (%)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wps_minimum_percent
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__minimum
+msgid "Minimum share (%)"
+msgstr "الحد الأدنى للنسبة (%)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wps_short
+msgid "Below the minimum share"
+msgstr "أقل من الحد الأدنى للنسبة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wps_short_worker_count
+msgid "Workers below the share"
+msgstr "عمال دون النسبة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wps_excluded_count
+#: model:ir.actions.act_window,name:jakh_resources.wps_exclusion_action
+#: model:ir.ui.menu,name:jakh_resources.menu_wps_exclusion
+msgid "Workers left out of WPS"
+msgstr "العمال المستثنون من نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__shortfall_reason
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_shortfall__reason
+msgid "Reason for the shortfall"
+msgstr "سبب النقص"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__payment_evidence_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__evidence_ids
+msgid "Payment evidence"
+msgstr "إثبات الدفع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__wage_alert_stage
+msgid "Last wage alert"
+msgstr "آخر تنبيه للأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment__line_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__line_ids
+msgid "Workers"
+msgstr "العمال"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__wizard_id
+msgid "Payment record"
+msgstr "سجل الدفع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__amount
+msgid "Amount paid"
+msgstr "المبلغ المدفوع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__wage_due_day
+msgid "Wages due on day"
+msgstr "يوم استحقاق الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__wage_due_day
+msgid ""
+"The day of the month after the payroll month on which the month's wages are "
+"due. The UAE Government portal gives the 1st, with no grace period."
+msgstr ""
+"اليوم من الشهر التالي لشهر الرواتب الذي تستحق فيه أجور الشهر. تذكر البوابة "
+"الرسمية لحكومة الإمارات اليوم الأول، دون مهلة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__agent_cutoff_days
+msgid "Days the WPS agent needs"
+msgstr "الأيام التي يحتاجها وكيل نظام حماية الأجور"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__agent_cutoff_days
+msgid ""
+"How many days before the due date the salary file and the funds must reach "
+"the WPS agent. Ask the agent for its cut-off times."
+msgstr ""
+"عدد الأيام قبل تاريخ الاستحقاق التي يجب أن يصل فيها ملف الرواتب والأموال إلى"
+" وكيل نظام حماية الأجور. اسأل الوكيل عن مواعيده النهائية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__warning_days
+msgid "Warn days before the cut-off"
+msgstr "التنبيه قبل الموعد النهائي بأيام"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__warning_days
+msgid ""
+"Payroll and the payroll preparer are warned from this many days before the "
+"agent's cut-off."
+msgstr ""
+"تُنبَّه الرواتب ومُعِدّها ابتداءً من هذا العدد من الأيام قبل الموعد النهائي "
+"لدى الوكيل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__minimum_paid_percent
+msgid "Share of wages due to transfer (%)"
+msgstr "نسبة الأجور المستحقة الواجب تحويلها (%)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__minimum_paid_percent
+msgid ""
+"The UAE Government portal: at least 85% of total wages due is transferred "
+"where lawful deductions apply. Below it, the approving HR manager records a "
+"reason; payroll is never blocked. Workers below it are listed as a warning. "
+"To be confirmed by the company's lawyer."
+msgstr ""
+"البوابة الرسمية لحكومة الإمارات: يُحوَّل 85% على الأقل من إجمالي الأجور "
+"المستحقة عند وجود خصومات مشروعة. إذا قلّ التحويل عنها يسجّل مدير الموارد "
+"البشرية المعتمِد سببًا، ولا تتوقف الرواتب أبدًا. ويُدرج العمال الأقل منها "
+"تحذيرًا. يؤكد ذلك محامي الشركة."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_wage_due_day_range
+msgid "Choose a due day from 1 to 28."
+msgstr "اختر يوم استحقاق من 1 إلى 28."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_wage_days_positive
+msgid "The cut-off and warning days cannot be negative."
+msgstr "لا يمكن أن تكون أيام الموعد النهائي والتنبيه سالبة."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_minimum_paid_range
+msgid "Choose a share above 0 and at most 100%."
+msgstr "اختر نسبة أكبر من 0 ولا تتجاوز 100%."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_settings.py:0
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_settings_form
+msgid "Steps after late wages"
+msgstr "الإجراءات بعد تأخر الأجور"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_settings_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid "Wage protection"
+msgstr "حماية الأجور"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "A step starts on a day of the month after the payroll month."
+msgstr "يبدأ الإجراء في يوم من الشهر التالي لشهر الرواتب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Steps after late wages are kept; change their text or day instead."
+msgstr "تُحفظ الإجراءات بعد تأخر الأجور؛ غيّر نصها أو يومها بدلًا من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "The end date cannot be before the start date."
+msgstr "لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Attach the evidence: the court referral or the report."
+msgstr "أرفق الإثبات: قرار الإحالة إلى المحكمة أو البلاغ."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid ""
+"Records of workers left out of WPS are retained for audit; set the end date "
+"instead."
+msgstr ""
+"تُحفظ سجلات العمال المستثنين من نظام حماية الأجور لأغراض التدقيق؛ حدّد تاريخ"
+" الانتهاء بدلًا من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid ""
+"These workers receive less than %(share)s of their wages due, or of the "
+"wage registered with MOHRE, through WPS:"
+msgstr ""
+"يتلقى هؤلاء العمال عبر نظام حماية الأجور أقل من %(share)s من أجورهم "
+"المستحقة أو من الأجر المسجل لدى وزارة الموارد البشرية والتوطين:"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Finance access is required to record salary payments."
+msgstr "تلزم صلاحية المالية لتسجيل دفع الرواتب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Record payment of approved payroll."
+msgstr "سجّل دفع الرواتب المعتمدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Whoever prepared or approved the payroll does not record its payment."
+msgstr "لا يسجّل دفعَ الرواتب من أعدّها أو اعتمدها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Wages due on %(date)s"
+msgstr "الأجور مستحقة في %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Past the WPS agent's cut-off: wages due on %(date)s"
+msgstr ""
+"انقضى الموعد النهائي لدى وكيل نظام حماية الأجور: الأجور مستحقة في %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Wages late since %(date)s"
+msgstr "الأجور متأخرة منذ %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Approve with a shortfall"
+msgstr "الاعتماد مع وجود نقص"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid ""
+"Give the reason the share transferred through WPS is below the minimum."
+msgstr ""
+"اذكر سبب انخفاض النسبة المحوَّلة عبر نظام حماية الأجور عن الحد الأدنى."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Every worker of this payroll is already recorded as paid."
+msgstr "جميع عمال هذه الرواتب مسجلون مدفوعين بالفعل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "Record the WPS agent's reference or attach the evidence of payment."
+msgstr "سجّل مرجع وكيل نظام حماية الأجور أو أرفق إثبات الدفع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid "The payroll changed while you recorded its payment. Start again."
+msgstr "تغيّرت الرواتب أثناء تسجيل دفعها. ابدأ من جديد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid ""
+"Give the reason for %(name)s: only a full payment through WPS needs none."
+msgstr ""
+"اذكر السبب لـ %(name)s: الدفع الكامل عبر نظام حماية الأجور وحده لا يحتاج "
+"سببًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_payment.py:0
+msgid ""
+"A part payment to %(name)s is more than nothing and less than what is due."
+msgstr "الدفع الجزئي إلى %(name)s أكبر من صفر وأقل من المستحق."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_payment_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_payment_form
+msgid "Record payment"
+msgstr "تسجيل الدفع"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"This month's wages are coming due. The salary file and the funds must reach "
+"the WPS agent by its cut-off, shown under Wage protection."
+msgstr ""
+"تقترب أجور هذا الشهر من الاستحقاق. يجب أن يصل ملف الرواتب والأموال إلى وكيل "
+"نظام حماية الأجور قبل موعده النهائي المبيّن تحت حماية الأجور."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"This month's wages are late. The days late and the steps after late wages "
+"are shown under Wage protection."
+msgstr ""
+"أجور هذا الشهر متأخرة. تظهر أيام التأخير والإجراءات بعد تأخر الأجور تحت "
+"حماية الأجور."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_form
+msgid ""
+"Less than the minimum share of the wages due is to be transferred through "
+"WPS."
+msgstr ""
+"المبلغ الذي سيُحوَّل عبر نظام حماية الأجور أقل من الحد الأدنى لنسبة الأجور "
+"المستحقة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.wps_exclusion_form
+msgid ""
+"A worker left out of WPS is left out of the payroll's check of the share "
+"transferred and of the salary file, for each month the record stands until "
+"the wages are due. Unpaid leave with documents sent to MOHRE is recorded on "
+"the time off."
+msgstr ""
+"يُستثنى العامل المستثنى من نظام حماية الأجور من فحص الرواتب للنسبة المحوَّلة"
+" ومن ملف الرواتب، في كل شهر يكون فيه السجل قائمًا حتى استحقاق الأجور. "
+"تُسجَّل الإجازة بدون أجر التي أُرسلت مستنداتها إلى الوزارة في الإجازة نفسها."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_shortfall_form
+msgid ""
+"Less than the minimum share of the wages due is to be transferred through "
+"WPS. Approving is allowed: give the reason, which is recorded in the audit "
+"trail."
+msgstr ""
+"المبلغ الذي سيُحوَّل عبر نظام حماية الأجور أقل من الحد الأدنى لنسبة الأجور "
+"المستحقة. يُسمح بالاعتماد: اذكر السبب، ويُسجَّل في سجل التدقيق."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_shortfall_form
+msgid "Why less is transferred through WPS this month"
+msgstr "لماذا يُحوَّل مبلغ أقل عبر نظام حماية الأجور هذا الشهر"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_payment_form
+msgid ""
+"Record what the WPS agent paid, with its reference or the evidence. A "
+"generated or downloaded salary file is not a payment. For a worker not paid "
+"in full through WPS, choose what happened and give the reason."
+msgstr ""
+"سجّل ما دفعه وكيل نظام حماية الأجور مع مرجعه أو الإثبات. ملف الرواتب المُنشأ"
+" أو المُنزَّل ليس دفعًا. للعامل الذي لم يُدفع له بالكامل عبر النظام، اختر ما"
+" حدث واذكر السبب."
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_ramadan
+msgid "Ramadan dates for overtime"
+msgstr "تواريخ رمضان للعمل الإضافي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__date_from
+msgid "First day"
+msgstr "اليوم الأول"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__date_to
+msgid "Last day"
+msgstr "اليوم الأخير"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "Ramadan runs from its first day to its last, 29 or 30 days."
+msgstr "يمتد رمضان من يومه الأول إلى يومه الأخير، 29 أو 30 يومًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_shift_worker
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_shift_worker
+msgid "Shift worker"
+msgstr "عامل بنظام المناوبات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_version__jakh_shift_worker
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_shift_worker
+msgid ""
+"The UAE rule on overtime does not apply to shift workers. Until a lawyer "
+"says which premium that removes, shift workers are paid overtime at the same"
+" rates as everyone else; the flag is kept on each payslip."
+msgstr ""
+"لا تسري قاعدة العمل الإضافي في الإمارات على العاملين بنظام المناوبات. وإلى "
+"أن يحدد المحامي أي علاوة يلغيها ذلك، يُدفع لهم العمل الإضافي بالمعدلات نفسها"
+" المطبقة على الجميع، ويُحفظ هذا المؤشر في كل قسيمة راتب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_attendance__jakh_rest_day_choice
+msgid "Rest day or holiday work"
+msgstr "العمل في يوم الراحة أو العطلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_attendance__jakh_rest_day_choice
+msgid ""
+"For overtime on a rest day or a public holiday: paid at the rest-day rate, "
+"or a substitute day off that HR grants as time off. A substitute day is not "
+"also paid."
+msgstr ""
+"للعمل الإضافي في يوم الراحة أو العطلة الرسمية: يُدفع بمعدل يوم الراحة، أو "
+"يُمنح يوم راحة بديل تمنحه الموارد البشرية إجازةً. ولا يُدفع يوم الراحة "
+"البديل أيضًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_attendance__jakh_rest_day_choice__pay
+msgid "Pay at the rest-day rate"
+msgstr "الدفع بمعدل يوم الراحة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_attendance__jakh_rest_day_choice__substitute
+msgid "A substitute day off"
+msgstr "يوم راحة بديل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_time_rule__jakh_overtime_use
+msgid "Excess hours are"
+msgstr "الساعات الزائدة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_time_rule__jakh_overtime_use
+msgid ""
+"JAKH payroll pays the excess hours of a rule unless the rule credits them as"
+" time off: never both."
+msgstr ""
+"تدفع رواتب JAKH الساعات الزائدة للقاعدة ما لم تحتسبها القاعدة إجازةً، ولا "
+"تجمع بين الاثنين أبدًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_time_rule__jakh_overtime_use__pay
+msgid "Paid in payroll"
+msgstr "تُدفع في الرواتب"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_time_rule__jakh_overtime_use__time_off
+msgid "Time off, not paid"
+msgstr "إجازة، دون دفع"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_time_rule__jakh_overtime_use__none
+msgid "Not overtime"
+msgstr "ليست عملًا إضافيًا"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__overtime
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_settings_form
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__overtime_normal
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+msgid "Overtime"
+msgstr "العمل الإضافي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__overtime_snapshot
+msgid "Overtime details"
+msgstr "تفاصيل العمل الإضافي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_days_per_month
+msgid "Hourly basis: days a month"
+msgstr "أساس الساعة: أيام الشهر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_days_per_month
+msgid ""
+"The hourly wage for overtime is the basic wage divided by these days and by "
+"the hours a day. To be confirmed by the company's lawyer."
+msgstr ""
+"أجر الساعة للعمل الإضافي هو الأجر الأساسي مقسومًا على هذه الأيام وعلى ساعات "
+"اليوم. يؤكد ذلك محامي الشركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_hours_per_day
+msgid "Hourly basis: hours a day"
+msgstr "أساس الساعة: ساعات اليوم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_hours_per_day
+msgid ""
+"The normal working day: 8 hours in UAE law. In Ramadan the normal day is "
+"shorter by the Ramadan reduction."
+msgstr ""
+"يوم العمل العادي: 8 ساعات في قانون الإمارات. وفي رمضان يقصر اليوم العادي "
+"بمقدار تخفيض رمضان."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_normal_rate
+msgid "Overtime rate"
+msgstr "معدل العمل الإضافي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_normal_rate
+msgid ""
+"Times the hourly wage on basic: 1.25 is the normal hourly wage plus 25%."
+msgstr ""
+"مضاعف أجر الساعة على الأساسي: 1.25 هو أجر الساعة العادي مضافًا إليه 25%."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_night_rate
+msgid "Night overtime rate"
+msgstr "معدل العمل الإضافي الليلي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_night_rate
+msgid ""
+"Times the hourly wage on basic for overtime in the night window: plus 50%."
+msgstr ""
+"مضاعف أجر الساعة على الأساسي للعمل الإضافي في الفترة الليلية: مضافًا إليه "
+"50%."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__night_start
+msgid "Night from"
+msgstr "الليل من"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__night_end
+msgid "Night until"
+msgstr "الليل حتى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_rest_day_rate
+msgid "Rest day rate"
+msgstr "معدل يوم الراحة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_rest_day_rate
+msgid ""
+"Times the hourly wage on basic for work on a rest day, unless HR gives a "
+"substitute day instead."
+msgstr ""
+"مضاعف أجر الساعة على الأساسي للعمل في يوم الراحة، ما لم تمنح الموارد البشرية"
+" يوم راحة بديلًا."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_public_holiday_rate
+msgid "Public holiday rate"
+msgstr "معدل العطلة الرسمية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_public_holiday_rate
+msgid ""
+"Treated like a rest day until the company's lawyer confirms the pay for "
+"public holiday work. Public holidays are the ones HR enters each year in the"
+" working schedules."
+msgstr ""
+"يُعامل معاملة يوم الراحة إلى أن يؤكد محامي الشركة أجر العمل في العطلات "
+"الرسمية. والعطلات الرسمية هي التي تدخلها الموارد البشرية كل عام في جداول "
+"العمل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__overtime_daily_limit
+msgid "Overtime hours a day before a warning"
+msgstr "ساعات العمل الإضافي اليومية قبل التنبيه"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__overtime_daily_limit
+msgid ""
+"UAE law allows at most 2 hours of overtime a day. More is paid as recorded "
+"and noted on the payroll."
+msgstr ""
+"يسمح قانون الإمارات بساعتين على الأكثر من العمل الإضافي يوميًا. وما زاد "
+"يُدفع كما سُجّل ويُنبَّه إليه في الرواتب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__ramadan_reduction_hours
+msgid "Ramadan: hours shorter each day"
+msgstr "رمضان: ساعات التخفيض اليومية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__ramadan_reduction_hours
+msgid ""
+"Hours worked past the shortened day are overtime, even when the schedule was"
+" not changed for Ramadan."
+msgstr ""
+"الساعات المعمولة بعد اليوم المخفَّض عمل إضافي، حتى إن لم يُغيَّر الجدول في "
+"رمضان."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__ramadan_ids
+msgid "Ramadan dates"
+msgstr "تواريخ رمضان"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__ramadan_ids
+msgid "The first and last day of Ramadan each year, entered by HR."
+msgstr "اليوم الأول والأخير من رمضان كل عام، تدخلهما الموارد البشرية."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_overtime_positive
+msgid ""
+"Overtime is paid at least at the hourly wage, on a positive hourly basis."
+msgstr "يُدفع العمل الإضافي بأجر الساعة على الأقل، وعلى أساس ساعة موجب."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_settings_night_hours
+msgid "The night window starts and ends at an hour of the day."
+msgstr "تبدأ الفترة الليلية وتنتهي في ساعة من اليوم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "The attendance of %(name)s on %(date)s is waiting for approval."
+msgstr "حضور %(name)s في %(date)s بانتظار الاعتماد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid ""
+"Approve or refuse it in Attendances, so that its overtime is paid or not."
+msgstr "اعتمده أو ارفضه في الحضور، ليُدفع عمله الإضافي أو لا يُدفع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "The overtime of %(name)s on %(date)s no longer matches its attendance."
+msgstr "لم يعد العمل الإضافي لـ %(name)s في %(date)s مطابقًا لحضوره."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "Review the attendance and mark the overtime reviewed, or correct it."
+msgstr "راجع الحضور وعلّم العمل الإضافي بأنه رُوجع، أو صحّحه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid ""
+"%(name)s worked %(hours)s hours of overtime on %(date)s, more than the daily"
+" limit."
+msgstr "عمل %(name)s %(hours)s ساعات إضافية في %(date)s، أكثر من الحد اليومي."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "Check the hours with the site; they are paid as recorded."
+msgstr "تحقق من الساعات مع الموقع؛ فهي تُدفع كما سُجّلت."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid ""
+"%(hours)s hours of overtime of %(name)s were credited as time off, so they "
+"are not paid."
+msgstr ""
+"احتُسبت %(hours)s ساعات من العمل الإضافي لـ %(name)s إجازةً، لذلك لا تُدفع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "A time rule credits either time off or pay, never both."
+msgstr "تحتسب قاعدة الوقت إما إجازة أو أجرًا، ولا تجمع بينهما أبدًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid ""
+"Overtime of %(name)s from %(dates)s was approved after its month's payroll; "
+"it is paid this month."
+msgstr ""
+"اعتُمد العمل الإضافي لـ %(name)s في %(dates)s بعد إعداد رواتب شهره؛ ويُدفع "
+"هذا الشهر."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_overtime.py:0
+msgid "Nothing to do: it is paid once, with this month."
+msgstr "لا إجراء مطلوب: يُدفع مرة واحدة مع هذا الشهر."
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_final_settlement
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Final settlement"
+msgstr "التسوية النهائية"
+
+#. module: jakh_resources
+#. odoo-python
+#: model:ir.model,name:jakh_resources.model_jakh_final_settlement_payment
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "Record settlement payment"
+msgstr "تسجيل دفع التسوية"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_provision
+msgid "Monthly provision"
+msgstr "المخصص الشهري"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_provision_line
+msgid "Monthly provision of a worker"
+msgstr "المخصص الشهري لعامل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__end_date
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Contract ends on"
+msgstr "ينتهي العقد في"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__end_date
+msgid ""
+"The last day of the contract. The monthly payroll pays the salary up to this"
+" day."
+msgstr "آخر يوم في العقد. تدفع الرواتب الشهرية الأجر حتى هذا اليوم."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__notice_days_unworked
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Notice days not worked"
+msgstr "أيام الإشعار غير المعمول بها"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__notice_days_unworked
+msgid "Days of the notice period that were not worked and are paid instead."
+msgstr "أيام فترة الإشعار التي لم يُعمل بها وتُدفع بدلًا منها."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision__state__review
+msgid "Awaiting posting"
+msgstr "بانتظار الترحيل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__start_date
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Service started"
+msgstr "بدأت الخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__last_basic
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Last basic wage"
+msgstr "آخر أجر أساسي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__monthly_wage
+msgid "Last monthly wage"
+msgstr "آخر أجر شهري"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__basis__gratuity
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision_line__basis__gratuity
+msgid "End-of-service gratuity"
+msgstr "مكافأة نهاية الخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__basis__savings
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision_line__basis__savings
+msgid "Savings scheme"
+msgstr "نظام الادخار"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__basis__pension
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision_line__basis__pension
+msgid "Pension"
+msgstr "المعاش التقاعدي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__work_fraction
+msgid "Share of a full-time day"
+msgstr "نسبة يوم العمل الكامل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__service_days
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Days of service"
+msgstr "أيام الخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__unpaid_days
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__unpaid_days
+msgid "Unpaid days"
+msgstr "الأيام غير المدفوعة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__eligible_days
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__service_days
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Days counted"
+msgstr "الأيام المحتسبة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__gratuity
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision__kind__gratuity
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Gratuity"
+msgstr "المكافأة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__leave_days
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__leave_days
+msgid "Unused annual leave (days)"
+msgstr "الإجازة السنوية غير المستخدمة (أيام)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__leave_pay
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Unused leave pay"
+msgstr "بدل الإجازة غير المستخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__notice_pay
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Notice pay"
+msgstr "بدل الإشعار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__deductions
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Recoveries"
+msgstr "الاستردادات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__total
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Total payable"
+msgstr "إجمالي المستحق"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__details
+msgid "Details"
+msgstr "التفاصيل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__due_date
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid "Due by"
+msgstr "مستحق بحلول"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__payment_reference
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement_payment__reference
+msgid "Payment reference"
+msgstr "مرجع الدفع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement_payment__settlement_id
+msgid "Settlement"
+msgstr "التسوية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_provision__month
+msgid "The first day of the month provided for."
+msgstr "اليوم الأول من الشهر المخصص له."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__kind
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__provision_id
+msgid "Provision"
+msgstr "المخصص"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__owed_total
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__owed
+msgid "Provision at month end"
+msgstr "المخصص في نهاية الشهر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__booked_total
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__booked_before
+msgid "Already booked"
+msgstr "المسجل سابقًا"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__movement_total
+msgid "To book this month"
+msgstr "المطلوب تسجيله هذا الشهر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__movement
+msgid "To book"
+msgstr "المطلوب تسجيله"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__savings_rate
+msgid "Savings scheme rate (%)"
+msgstr "نسبة نظام الادخار (%)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__savings_contribution
+msgid "Savings scheme contribution"
+msgstr "اشتراك نظام الادخار"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__savings_due
+msgid "Contribution due by"
+msgstr "الاشتراك مستحق بحلول"
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_payroll_provision_period_unique
+msgid "A provision of this kind already exists for this company and month."
+msgstr "يوجد مخصص من هذا النوع لهذه الشركة وهذا الشهر."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__gratuity_provision_start
+msgid "Gratuity provision starts"
+msgstr "يبدأ مخصص المكافأة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__gratuity_provision_start
+msgid ""
+"Gratuity is owed only after a year of service; the provision can still build"
+" up from the first day. To be agreed with the company's accountant."
+msgstr ""
+"لا تستحق المكافأة إلا بعد سنة من الخدمة؛ ومع ذلك يمكن أن يتراكم المخصص من "
+"اليوم الأول. يُتفق على ذلك مع محاسب الشركة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_settings__gratuity_provision_start__first_day
+msgid "From the first day of service"
+msgstr "من اليوم الأول للخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_settings__gratuity_provision_start__after_year
+msgid "After the first year of service"
+msgstr "بعد السنة الأولى من الخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__provision_journal_id
+msgid "Provisions and settlements journal"
+msgstr "يومية المخصصات والتسويات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__gratuity_expense_account_id
+msgid "Gratuity expense"
+msgstr "مصروف المكافأة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__gratuity_provision_account_id
+msgid "Gratuity provision"
+msgstr "مخصص المكافأة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__settlement_expense_account_id
+msgid "Final settlement expense"
+msgstr "مصروف التسويات النهائية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__settlement_payable_account_id
+msgid "Final settlements payable"
+msgstr "التسويات النهائية المستحقة الدفع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__settlement_deduction_account_id
+msgid "Recoveries from final settlements"
+msgstr "المستردات من التسويات النهائية"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.final_settlement_action
+#: model:ir.ui.menu,name:jakh_resources.menu_final_settlement
+msgid "Final settlements"
+msgstr "التسويات النهائية"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.payroll_provision_action
+#: model:ir.ui.menu,name:jakh_resources.menu_payroll_provision
+msgid "Monthly provisions"
+msgstr "المخصصات الشهرية"
+
+#. module: jakh_resources
+#: model:ir.actions.report,name:jakh_resources.final_settlement_report
+msgid "Final settlement statement"
+msgstr "كشف التسوية النهائية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
+msgid "Calculate and send for approval"
+msgstr "احسب وأرسل للاعتماد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
+msgid "Print statement"
+msgstr "طباعة الكشف"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
+msgid ""
+"The settlement is due within 14 days of the contract end, and that day has "
+"passed."
+msgstr "تستحق التسوية خلال 14 يومًا من انتهاء العقد، وقد مضى ذلك اليوم."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
+msgid ""
+"The monthly payroll pays the salary up to the contract end. The settlement "
+"pays the gratuity, unused annual leave and notice not worked, less approved "
+"recoveries within half of what it pays. Set the contract's end date first."
+msgstr ""
+"تدفع الرواتب الشهرية الأجر حتى نهاية العقد. وتدفع التسوية المكافأة والإجازة "
+"السنوية غير المستخدمة والإشعار غير المعمول به، مخصومًا منها الاستردادات "
+"المعتمدة في حدود نصف ما تدفعه. حدّد تاريخ انتهاء العقد أولًا."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_form
+msgid "Approvals"
+msgstr "الاعتمادات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_provision_form
+msgid "Calculate"
+msgstr "احسب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_provision_form
+msgid ""
+"Each month the provision is measured again on the current basic wage, as if "
+"every worker left at the month end; only the difference from what is already"
+" booked is posted."
+msgstr ""
+"يُعاد قياس المخصص كل شهر على الأجر الأساسي الحالي، كأن كل عامل غادر في نهاية"
+" الشهر؛ ولا يُرحَّل إلا الفرق عمّا سُجّل سابقًا."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
+msgid ""
+"The salary up to the contract end is paid by the monthly payroll and is not "
+"part of this statement."
+msgstr ""
+"يُدفع الأجر حتى نهاية العقد ضمن الرواتب الشهرية، وليس جزءًا من هذا الكشف."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "Use the settlement actions."
+msgstr "استخدم إجراءات التسوية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "A prepared settlement is frozen. Use the settlement actions."
+msgstr "التسوية المُعدّة مجمّدة. استخدم إجراءات التسوية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "Prepared settlements are retained for audit."
+msgstr "تُحفظ التسويات المُعدّة للتدقيق."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+#: code:addons/jakh_resources/models/payroll_provision.py:0
+msgid "Finance access is required."
+msgstr "يلزم صلاحية المالية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "%(name)s has no contract with a start date."
+msgstr "لا يوجد لـ %(name)s عقد بتاريخ بداية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid ""
+"Set the end date of the contract of %(name)s to %(date)s first: the monthly "
+"payroll pays the salary up to the contract end, and the settlement never "
+"pays salary days."
+msgstr ""
+"اضبط تاريخ انتهاء عقد %(name)s على %(date)s أولًا: تدفع الرواتب الشهرية "
+"الأجر حتى نهاية العقد، ولا تدفع التسوية أيام الأجر أبدًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "Prepare a draft settlement."
+msgstr "أعدّ تسوية في حالة المسودة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "Another HR Manager must approve the prepared settlement."
+msgstr "يجب أن يعتمد مدير موارد بشرية آخر التسوية المُعدّة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "Only a settlement not yet posted goes back to draft."
+msgstr "لا تعود إلى المسودة إلا التسوية التي لم تُرحَّل بعد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "A separate finance reviewer must post the approved settlement."
+msgstr "يجب أن يرحّل مراجع مالي مختلف التسوية المعتمدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid ""
+"Choose the provisions journal and the settlement accounts in the payroll "
+"settings first."
+msgstr "اختر يومية المخصصات وحسابات التسوية في إعدادات الرواتب أولًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid ""
+"A recovery changed after the settlement was prepared. Send it back to draft "
+"and prepare it again."
+msgstr "تغيّر استرداد بعد إعداد التسوية. أعدها إلى المسودة وأعدّها مرة أخرى."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "Finance records the payment of a posted settlement."
+msgstr "تسجّل المالية دفع التسوية المُرحّلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/final_settlement.py:0
+msgid "Prepare the settlement before printing its statement."
+msgstr "أعدّ التسوية قبل طباعة كشفها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_provision.py:0
+msgid "Use the provision actions."
+msgstr "استخدم إجراءات المخصص."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_provision.py:0
+msgid "A prepared provision is frozen. Use the provision actions."
+msgstr "المخصص المُعدّ مجمّد. استخدم إجراءات المخصص."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_provision.py:0
+msgid "Prepared provisions are retained for audit."
+msgstr "تُحفظ المخصصات المُعدّة للتدقيق."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_provision.py:0
+msgid "Prepare a draft provision."
+msgstr "أعدّ مخصصًا في حالة المسودة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_provision.py:0
+msgid "A separate finance reviewer must post the prepared provision."
+msgstr "يجب أن يرحّل مراجع مالي مختلف المخصص المُعدّ."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_provision.py:0
+msgid ""
+"Choose the provisions journal and this provision's accounts in the payroll "
+"settings first."
+msgstr "اختر يومية المخصصات وحسابات هذا المخصص في إعدادات الرواتب أولًا."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_provision.py:0
+msgid "Provision lines are calculated when the provision is prepared."
+msgstr "تُحسب بنود المخصص عند إعداده."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_provision.py:0
+msgid "Provision lines are frozen."
+msgstr "بنود المخصص مجمّدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_provision.py:0
+msgid ""
+"A posted final settlement or monthly provision is kept as it is; book any "
+"correction as a separate entry."
+msgstr ""
+"تبقى التسوية النهائية أو المخصص الشهري المُرحّل كما هو؛ سجّل أي تصحيح في قيد"
+" منفصل."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision__kind__leave
+msgid "Leave salary"
+msgstr "راتب الإجازة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__leave_expense_account_id
+msgid "Leave salary expense"
+msgstr "مصروف راتب الإجازة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_settings__leave_provision_account_id
+msgid "Leave salary provision"
+msgstr "مخصص راتب الإجازة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_payroll_settings__leave_provision_account_id
+msgid ""
+"Unused annual leave a leaver is paid comes out of this provision when it is "
+"set."
+msgstr ""
+"يُدفع بدل الإجازة السنوية غير المستخدمة للعامل المغادر من هذا المخصص عند "
+"تحديده."
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_payroll_slip_line
+msgid "Payslip line"
+msgstr "بند قسيمة الراتب"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__kind__earning
+msgid "Earning"
+msgstr "استحقاق"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__kind__deduction
+msgid "Deduction"
+msgstr "استقطاع"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__other_allowance
+msgid "Other allowance"
+msgstr "بدل آخر"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__reduced_pay_days
+msgid "Pay withheld for days paid in part"
+msgstr "الأجر المحجوز عن الأيام المدفوعة جزئيًا"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__overtime_night
+msgid "Night overtime"
+msgstr "العمل الإضافي الليلي"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__overtime_rest_day
+msgid "Rest day overtime"
+msgstr "العمل الإضافي في يوم الراحة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__overtime_public_holiday
+msgid "Public holiday overtime"
+msgstr "العمل الإضافي في العطلة الرسمية"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__overtime_ramadan
+msgid "Ramadan overtime"
+msgstr "العمل الإضافي في رمضان"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_slip_line__code__recovery
+msgid "Recovery"
+msgstr "استرداد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__legal_basis
+msgid "Legal basis"
+msgstr "الأساس القانوني"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__item_ids
+msgid "Lines"
+msgstr "البنود"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_lines.py:0
+msgid "Payslip lines are calculated when payroll is prepared."
+msgstr "تُحسب بنود قسيمة الراتب عند إعداد الرواتب."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_lines.py:0
+msgid "Payslip lines are frozen."
+msgstr "بنود قسيمة الراتب مجمّدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_lines.py:0
+msgid "Federal Decree-Law No. 33 of 2021, Article 25(1)(a)"
+msgstr "المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 25(1)(أ)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_lines.py:0
+msgid "Federal Decree-Law No. 33 of 2021, Article 25(1)(h)"
+msgstr "المرسوم بقانون اتحادي رقم 33 لسنة 2021، المادة 25(1)(ح)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/payroll_lines.py:0
+msgid ""
+"The payslip lines of %(name)s do not add up to its totals; payroll was not "
+"prepared."
+msgstr "بنود قسيمة راتب %(name)s لا تساوي مجاميعها؛ لم تُعدّ الرواتب."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_company__profile
+msgid "File profile"
+msgstr "نموذج الملف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_wps_company__profile
+msgid ""
+"Draft 2 puts approved overtime in the variable transfer and allows days paid"
+" in part. Each profile needs its own test file accepted by the provider."
+msgstr ""
+"يضع المسودة 2 العمل الإضافي المعتمد في التحويل المتغير ويسمح بالأيام "
+"المدفوعة جزئيًا. ويحتاج كل نموذج إلى ملف اختبار خاص به يقبله مزوّد الخدمة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_company__profile__al-ansari-uae-reference-1
+msgid "Reference draft 1: fixed pay only"
+msgstr "المسودة المرجعية 1: الأجر الثابت فقط"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_wps_company__profile__al-ansari-uae-reference-2
+msgid "Reference draft 2: with variable pay and half-pay days"
+msgstr "المسودة المرجعية 2: مع الأجر المتغير وأيام نصف الأجر"

@@ -77,6 +77,10 @@ claim that another bank's guide is an Al Ansari specification:
   half-pay cases, nonstandard IDs/accounts and unsupported mappings fail closed
   and require a separately reviewed profile revision. Do not invent wage components
   to make a file pass.
+- Profile `al-ansari-uae-reference-2` (December 2026) is a draft revision for
+  approved overtime (EDR variable transfer) and days paid in part. Each company
+  chooses its profile; choosing another clears its provider acceptance. See
+  [the profile 2 provider checklist](R47-WPS-PROFILE-2.md).
 - Canonical filename is employer ID + `YYMMDDHHMMSS.SIF`. The configured profile
   version participates in acceptance fingerprints; change it when layout semantics
   change, then retest with the provider.

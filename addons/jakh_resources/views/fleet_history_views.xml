@@ -288,6 +288,7 @@
                             <field name="date"/>
                             <field name="paid_date" invisible="source not in ('advance', 'loan')"/>
                             <field name="informed_date"/>
+                            <field name="consent_attachment_ids" widget="many2many_binary" invisible="legal_basis != 'paid_for_employee'"/>
                         </group>
                         <group>
                             <field name="currency_id" invisible="1"/>

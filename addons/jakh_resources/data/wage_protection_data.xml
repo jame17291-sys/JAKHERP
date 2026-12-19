@@ -1,0 +1,37 @@
+<odoo>
+  <!-- HR-02: the steps after late wages as the UAE Government portal publishes them for Ministerial Resolution 340 of
+       2026 (u.ae, payment of wages, updated 14 October 2026). Data, not code: HR edits a step's day or text when the
+       published rules change. A database's own changes are kept on update. -->
+  <data noupdate="1">
+    <record id="wage_late_step_day_2" model="jakh.wage.late.step">
+      <field name="day">2</field>
+      <field name="name">Alerts to the employer</field>
+    </record>
+    <record id="wage_late_step_day_5" model="jakh.wage.late.step">
+      <field name="day">5</field>
+      <field name="name">New work permits suspended</field>
+    </record>
+    <record id="wage_late_step_day_11" model="jakh.wage.late.step">
+      <field name="day">11</field>
+      <field name="name">A fine; a repeat within 6 months moves the establishment to the third category</field>
+    </record>
+    <record id="wage_late_step_day_16" model="jakh.wage.late.step">
+      <field name="day">16</field>
+      <field name="name">An automatic labour dispute; work permits suspended for establishments with 25 or more workers</field>
+    </record>
+    <record id="wage_late_step_day_21" model="jakh.wage.late.step">
+      <field name="day">21</field>
+      <field name="name">An enforcement order (under 50 workers) or collective dispute procedures (50 or more), attachment of assets, a travel ban on the person in charge, and referral to prosecution for repeats</field>
+    </record>
+    <!-- A to-do for the payroll's preparer as the wages come due, pass the agent's cut-off or are late. -->
+    <record id="cron_wage_due_alerts" model="ir.cron">
+      <field name="name">JAKH: wage payment alerts</field>
+      <field name="model_id" ref="model_jakh_payroll"/>
+      <field name="state">code</field>
+      <field name="code">model._cron_wage_due_alerts()</field>
+      <field name="interval_number">1</field>
+      <field name="interval_type">days</field>
+      <field name="active" eval="True"/>
+    </record>
+  </data>
+</odoo>

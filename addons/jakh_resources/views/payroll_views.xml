@@ -1,25 +1,63 @@
 <odoo>
- <record id="payroll_list" model="ir.ui.view"><field name="name">jakh.payroll.list</field><field name="model">jakh.payroll</field><field name="arch" type="xml"><list><field name="name"/><field name="company_id"/><field name="month"/><field name="state"/><field name="wps_status"/></list></field></record>
+ <record id="payroll_list" model="ir.ui.view"><field name="name">jakh.payroll.list</field><field name="model">jakh.payroll</field><field name="arch" type="xml"><list><field name="name"/><field name="company_id"/><field name="month"/><field name="state"/><field name="wage_due_date" optional="show"/><field name="wage_due_state" widget="badge" optional="show" decoration-success="wage_due_state == 'paid'" decoration-warning="wage_due_state in ('due_soon', 'paid_late')" decoration-danger="wage_due_state in ('cutoff_passed', 'late')"/><field name="wps_status"/></list></field></record>
  <record id="payroll_form" model="ir.ui.view"><field name="name">jakh.payroll.form</field><field name="model">jakh.payroll</field><field name="arch" type="xml"><form><header>
  <button name="action_prepare" type="object" string="Prepare payslips" invisible="state != 'draft'" groups="hr.group_hr_manager"/>
+ <button name="action_precheck" type="object" string="Check before preparing" invisible="state != 'draft'" groups="hr.group_hr_manager"/>
  <button name="action_approve" type="object" string="Approve payroll" invisible="state != 'review'" groups="hr.group_hr_manager"/>
  <button name="action_post" type="object" string="Post payroll accrual" invisible="state != 'approved'" groups="jakh_core.group_finance"/>
  <button name="action_reverse" type="object" string="Reverse accrual" invisible="state != 'posted'" groups="jakh_core.group_finance"/>
+ <button name="action_payroll_settings" type="object" string="Payroll settings" groups="hr.group_hr_manager"/>
+ <button name="action_record_payment" type="object" string="Record payment" invisible="state not in ('approved', 'posted') or wage_due_state in ('paid', 'paid_late', 'none')" groups="jakh_core.group_finance"/>
  <button name="action_wps_settings" type="object" string="WPS settings"/>
  <button name="action_wps_test" type="object" string="Generate test WPS file" invisible="state != 'posted'"/>
  <button name="action_wps_production" type="object" string="Generate production WPS file" invisible="state != 'posted'" groups="jakh_core.group_finance" confirm="Generate a salary file only. Submit it separately through the provider’s approved channel."/>
  <button name="action_wps_exports" type="object" string="WPS exports"/>
- <field name="state" widget="statusbar"/></header><sheet><group>
+ <field name="state" widget="statusbar"/></header><sheet>
+ <div class="alert alert-warning" role="status" invisible="wage_due_state not in ('due_soon', 'cutoff_passed')">This month's wages are coming due. The salary file and the funds must reach the WPS agent by its cut-off, shown under Wage protection.</div>
+ <div class="alert alert-danger" role="alert" invisible="wage_due_state != 'late'">This month's wages are late. The days late and the steps after late wages are shown under Wage protection.</div>
+ <div class="alert alert-danger" role="alert" invisible="state == 'draft' or not wps_short">Less than the minimum share of the wages due is to be transferred through WPS.</div>
+ <group>
  <field name="company_id" readonly="state != 'draft'"/><field name="month" readonly="state != 'draft'"/>
  <field name="journal_id" readonly="state != 'draft'"/><field name="expense_account_id" readonly="state != 'draft'"/>
  <field name="payable_account_id" readonly="state != 'draft'"/><field name="deduction_account_id" readonly="state != 'draft'"/>
  <field name="prepared_by_id"/><field name="approved_by_id"/><field name="move_id"/><field name="reversal_id"/><field name="wps_status"/>
- </group><field name="line_ids"><list><field name="employee_name"/><field name="currency_id" column_invisible="True"/><field name="basic"/><field name="allowances"/><field name="gross"/><field name="deductions"/><field name="net"/></list></field></sheet><chatter/></form></field></record>
+ </group>
+ <group string="Wage protection">
+ <group><field name="wage_due_date"/><field name="agent_cutoff_date"/><field name="wage_due_state" widget="badge" decoration-success="wage_due_state == 'paid'" decoration-warning="wage_due_state in ('due_soon', 'paid_late')" decoration-danger="wage_due_state in ('cutoff_passed', 'late')"/><field name="days_late" invisible="not days_late"/><field name="late_step_id" invisible="not late_step_id"/><field name="next_late_step_id" invisible="not next_late_step_id"/><field name="next_late_step_date" invisible="not next_late_step_id"/></group>
+ <group invisible="not line_ids"><field name="wps_due_total"/><field name="wps_transfer_total"/><field name="wps_transfer_percent"/><field name="wps_minimum_percent"/><field name="wps_short_worker_count"/><field name="wps_excluded_count"/><field name="shortfall_reason" invisible="not shortfall_reason"/><field name="payment_reference" invisible="not payment_reference"/><field name="payment_evidence_ids" widget="many2many_binary" invisible="not payment_evidence_ids"/></group>
+ </group>
+ <field name="line_ids"><list><field name="employee_name"/><field name="currency_id" column_invisible="True"/><field name="basic"/><field name="allowances"/><field name="overtime" optional="show"/><field name="gross"/><field name="deductions"/><field name="net"/><field name="wps_exclusion" optional="show"/><field name="payment_state" widget="badge" optional="show" decoration-success="payment_state == 'paid'" decoration-warning="payment_state in ('partial', 'outside')" decoration-danger="payment_state == 'held'"/><field name="paid_date" optional="show"/><field name="days_late" optional="hide"/><field name="payment_note" optional="hide"/></list></field></sheet><chatter/></form></field></record>
  <record id="payroll_action" model="ir.actions.act_window"><field name="name">Payroll</field><field name="res_model">jakh.payroll</field><field name="view_mode">list,form</field></record>
  <menuitem id="menu_payroll" name="Payroll" parent="jakh_core.menu_area_people" action="payroll_action" groups="hr.group_hr_manager,jakh_core.group_finance" sequence="45"/>
  <record id="payslip_list" model="ir.ui.view"><field name="name">jakh.payroll.slip.list</field><field name="model">jakh.payroll.slip</field><field name="arch" type="xml"><list create="false" edit="false" delete="false"><field name="employee_name"/><field name="month"/><field name="company_id"/><field name="currency_id" column_invisible="True"/><field name="gross"/><field name="deductions"/><field name="net"/><field name="state"/></list></field></record>
- <record id="payslip_form" model="ir.ui.view"><field name="name">jakh.payroll.slip.form</field><field name="model">jakh.payroll.slip</field><field name="arch" type="xml"><form create="false" edit="false" delete="false"><header><button name="action_print" type="object" string="Print payslip" class="btn-primary"/><button name="action_project_timesheets" type="object" string="Project timesheets" groups="hr_timesheet.group_hr_timesheet_user"/></header><sheet><group><field name="employee_name"/><field name="month"/><field name="company_id"/><field name="currency_id" invisible="True"/><field name="basic"/><field name="allowances"/><field name="gross"/><field name="deductions"/><field name="net"/><field name="state"/></group></sheet></form></field></record>
+ <record id="payslip_form" model="ir.ui.view"><field name="name">jakh.payroll.slip.form</field><field name="model">jakh.payroll.slip</field><field name="arch" type="xml"><form create="false" edit="false" delete="false"><header><button name="action_print" type="object" string="Print payslip" class="btn-primary"/><button name="action_project_timesheets" type="object" string="Project timesheets" groups="hr_timesheet.group_hr_timesheet_user"/></header><sheet><group><field name="employee_name"/><field name="month"/><field name="company_id"/><field name="currency_id" invisible="True"/><field name="basic"/><field name="allowances"/><field name="overtime"/><field name="gross"/><field name="deductions"/><field name="net"/><field name="state"/></group><field name="item_ids" invisible="not item_ids"><list><field name="currency_id" column_invisible="True"/><field name="kind"/><field name="code"/><field name="quantity"/><field name="unit"/><field name="reference" optional="show"/><field name="legal_basis" optional="show"/><field name="amount"/></list></field></sheet></form></field></record>
  <record id="payslip_action" model="ir.actions.act_window"><field name="name">My payslips</field><field name="res_model">jakh.payroll.slip</field><field name="view_mode">list,form</field></record>
  <menuitem id="menu_my_payslips" name="My payslips" parent="jakh_core.menu_area_people" action="payslip_action" sequence="46"/>
  <record id="payslip_report" model="ir.actions.report"><field name="name">Payslip</field><field name="model">jakh.payroll.slip</field><field name="report_type">qweb-pdf</field><field name="report_name">jakh_resources.payslip_document</field><field name="print_report_name">'JAKH-payslip-%s-%s' % (object.employee_name, str(object.month)[:7])</field><field name="paperformat_id" ref="paperformat_payslip"/><field name="binding_model_id" eval="False"/><field name="binding_type">report</field></record>
+ <!-- HR Phase 1: the company's payroll rules and the payroll check (payroll_settings.py, payroll_check.py). -->
+ <record id="payroll_settings_form" model="ir.ui.view"><field name="name">jakh.payroll.settings.form</field><field name="model">jakh.payroll.settings</field><field name="arch" type="xml"><form create="false" delete="false"><sheet>
+ <div class="alert alert-info" role="status">These rules change what payroll pays. Every change is recorded. Have the company's lawyer confirm them.</div>
+ <group><field name="company_id"/></group>
+ <group string="Time off"><field name="rest_days_in_leave" widget="radio"/></group>
+ <group string="Deductions from salary"><field name="deduct_road_tolls"/></group>
+ <group string="Wage protection"><field name="wage_due_day"/><field name="agent_cutoff_days"/><field name="warning_days"/><field name="minimum_paid_percent"/>
+ <button name="action_late_steps" type="object" string="Steps after late wages" class="btn-link" colspan="2"/></group>
+ <group string="Overtime">
+ <group><field name="overtime_normal_rate"/><field name="overtime_night_rate"/><field name="night_start" widget="float_time"/><field name="night_end" widget="float_time"/><field name="overtime_rest_day_rate"/><field name="overtime_public_holiday_rate"/></group>
+ <group><field name="overtime_days_per_month"/><field name="overtime_hours_per_day"/><field name="overtime_daily_limit"/><field name="ramadan_reduction_hours"/></group>
+ </group>
+ <field name="ramadan_ids"><list editable="bottom"><field name="date_from"/><field name="date_to"/></list></field>
+ <group string="End of service">
+ <group><field name="gratuity_provision_start"/><field name="provision_journal_id"/><field name="gratuity_expense_account_id"/><field name="gratuity_provision_account_id"/></group>
+ <group><field name="settlement_expense_account_id"/><field name="settlement_payable_account_id"/><field name="settlement_deduction_account_id"/><field name="leave_expense_account_id"/><field name="leave_provision_account_id"/></group>
+ </group>
+ </sheet><chatter/></form></field></record>
+ <record id="payroll_check_form" model="ir.ui.view"><field name="name">jakh.payroll.check.form</field><field name="model">jakh.payroll.check</field><field name="arch" type="xml"><form create="false" edit="false" delete="false"><sheet>
+ <div class="alert alert-success" role="status" invisible="stop_count">Nothing stops this payroll. Preparing it now would pay the totals below.</div>
+ <div class="alert alert-danger" role="alert" invisible="not stop_count">Payroll cannot be prepared until the records that stop it are fixed. The totals below leave out the employees concerned.</div>
+ <group><group><field name="payroll_id"/><field name="month"/><field name="company_id"/><field name="stop_count"/><field name="note_count"/></group>
+ <group><field name="currency_id" invisible="True"/><field name="employee_count"/><field name="gross"/><field name="deductions"/><field name="net"/></group></group>
+ <field name="line_ids"><list decoration-danger="kind == 'stop'"><field name="kind" widget="badge" decoration-danger="kind == 'stop'" decoration-info="kind == 'note'"/><field name="employee_id"/><field name="record_name"/><field name="problem"/><field name="fix"/><button name="action_open_record" type="object" string="Open record" icon="fa-external-link"/></list></field>
+ </sheet></form></field></record>
+ <record id="payroll_precheck_server_action" model="ir.actions.server"><field name="name">Payroll check</field><field name="model_id" ref="model_jakh_payroll"/><field name="state">code</field><field name="code">action = records.action_precheck()</field><field name="group_ids" eval="[(4, ref('hr.group_hr_manager'))]"/></record>
 </odoo>

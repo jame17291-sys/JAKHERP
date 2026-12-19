@@ -44,6 +44,17 @@ class HrLeave(models.Model):
     _inherit = 'hr.leave'
 
     jakh_sick_pay_stages = fields.Text(string='Sick leave pay stages', compute='_compute_jakh_sick_pay_stages')
+    # HR Phase 1: the Wage Protection System leaves out a worker on unpaid leave whose documents went to MOHRE
+    # (u.ae, payment of wages). Recorded here on the unpaid leave; the payroll checks read it.
+    jakh_unpaid = fields.Boolean(related='work_entry_type_id.unpaid', string='Unpaid leave type')
+    jakh_mohre_submitted_date = fields.Date(
+        string='Documents sent to MOHRE on', tracking=True, copy=False, groups='hr_holidays.group_hr_holidays_user,hr.group_hr_manager',
+        help='For unpaid leave: when the leave documents were submitted to the Ministry of Human Resources and '
+             'Emiratisation. A worker on unpaid leave with documents at MOHRE is left out of the WPS salary checks.')
+    jakh_mohre_document_ids = fields.Many2many(
+        'ir.attachment', 'jakh_hr_leave_mohre_document_rel', 'leave_id', 'attachment_id',
+        string='MOHRE documents', copy=False, groups='hr_holidays.group_hr_holidays_user,hr.group_hr_manager',
+        help='The unpaid leave documents as submitted to MOHRE, or its acknowledgement.')
 
     def _jakh_sick_types(self):
         """{UAE sick leave type: its pay stage}."""

@@ -65,8 +65,18 @@
                     <h3 style="font-size:14px;color:#176f67;margin:0 0 10px;">Earnings</h3>
                     <table style="width:100%;font-size:12px;">
                       <tr><th style="padding:9px;text-align:start;">Description</th><th style="padding:9px;text-align:end;">Amount</th></tr>
-                      <tr><td style="padding:11px 9px;">Basic pay</td><td style="padding:11px 9px;text-align:end;white-space:nowrap;"><span t-field="o.basic"/></td></tr>
-                      <tr><td style="padding:11px 9px;">Allowances</td><td style="padding:11px 9px;text-align:end;white-space:nowrap;"><span t-field="o.allowances"/></td></tr>
+                      <t t-if="o.item_ids">
+                        <!-- HR-06: the itemised lines, which add up to the totals. -->
+                        <tr t-foreach="o.item_ids.filtered(lambda line: line.kind == 'earning')" t-as="line">
+                          <td style="padding:9px;"><span t-field="line.code"/><div t-if="line.quantity" style="font-size:10px;color:#52646a;"><span t-out="line._quantity_text()"/> <span t-field="line.unit"/></div></td>
+                          <td style="padding:9px;text-align:end;white-space:nowrap;"><span t-field="line.amount"/></td>
+                        </tr>
+                      </t>
+                      <t t-else="">
+                        <tr><td style="padding:11px 9px;">Basic pay</td><td style="padding:11px 9px;text-align:end;white-space:nowrap;"><span t-field="o.basic"/></td></tr>
+                        <tr><td style="padding:11px 9px;">Allowances</td><td style="padding:11px 9px;text-align:end;white-space:nowrap;"><span t-field="o.allowances"/></td></tr>
+                        <tr t-if="o.overtime"><td style="padding:11px 9px;">Overtime</td><td style="padding:11px 9px;text-align:end;white-space:nowrap;"><span t-field="o.overtime"/></td></tr>
+                      </t>
                       <tr><td style="padding:12px 9px;font-weight:700;border-top:2px solid #b8ceca;">Total earnings</td><td style="padding:12px 9px;text-align:end;font-weight:700;border-top:2px solid #b8ceca;white-space:nowrap;"><span t-field="o.gross"/></td></tr>
                     </table>
                   </td>
@@ -75,7 +85,13 @@
                     <h3 style="font-size:14px;color:#176f67;margin:0 0 10px;">Deductions</h3>
                     <table style="width:100%;font-size:12px;">
                       <tr><th style="padding:9px;text-align:start;">Description</th><th style="padding:9px;text-align:end;">Amount</th></tr>
-                      <tr><td style="padding:11px 9px;">Payroll deductions</td><td style="padding:11px 9px;text-align:end;white-space:nowrap;"><span t-field="o.deductions"/></td></tr>
+                      <t t-if="o.item_ids">
+                        <tr t-foreach="o.item_ids.filtered(lambda line: line.kind == 'deduction')" t-as="line">
+                          <td style="padding:9px;"><span t-field="line.code"/> <bdi t-out="line.reference"/><div style="font-size:10px;color:#52646a;" t-field="line.legal_basis"/><div style="font-size:10px;color:#52646a;" t-out="line._article()"/></td>
+                          <td style="padding:9px;text-align:end;white-space:nowrap;"><span t-field="line.amount"/></td>
+                        </tr>
+                      </t>
+                      <tr t-else=""><td style="padding:11px 9px;">Payroll deductions</td><td style="padding:11px 9px;text-align:end;white-space:nowrap;"><span t-field="o.deductions"/></td></tr>
                       <tr><td style="padding:12px 9px;font-weight:700;border-top:2px solid #b8ceca;">Total deductions</td><td style="padding:12px 9px;text-align:end;font-weight:700;border-top:2px solid #b8ceca;white-space:nowrap;"><span t-field="o.deductions"/></td></tr>
                     </table>
                   </td>

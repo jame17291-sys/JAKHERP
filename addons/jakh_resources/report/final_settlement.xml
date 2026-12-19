@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- HR-04: the final settlement statement, printed in the reader's language (English or Arabic, D12). HR managers
+       and Finance only. -->
+  <record id="final_settlement_report" model="ir.actions.report">
+    <field name="name">Final settlement statement</field>
+    <field name="model">jakh.final.settlement</field>
+    <field name="report_type">qweb-pdf</field>
+    <field name="report_name">jakh_resources.final_settlement_document</field>
+    <field name="print_report_name">'JAKH-final-settlement-%s-%s' % (object.employee_id.name, object.end_date)</field>
+    <field name="paperformat_id" ref="paperformat_payslip"/>
+    <field name="binding_model_id" eval="False"/>
+    <field name="group_ids" eval="[(4, ref('hr.group_hr_manager')), (4, ref('jakh_core.group_finance'))]"/>
+  </record>
+  <template id="final_settlement_document">
+    <t t-call="web.html_container">
+      <t t-foreach="docs" t-as="o">
+        <t t-set="company" t-value="o.company_id"/>
+        <div class="article" t-att-data-oe-model="o._name" t-att-data-oe-id="o.id"
+             t-att-dir="'rtl' if env.lang and env.lang.startswith('ar') else 'ltr'">
+          <div class="page">
+            <div style="font-family:Arial,'Noto Sans Arabic',sans-serif;font-size:13px;line-height:1.45;color:#20333b;text-align:start;">
+              <div style="border-top:5px solid #176f67;padding-top:16px;">
+                <table style="width:100%;margin-bottom:18px;">
+                  <tr>
+                    <td style="width:60%;padding:0;border:0;vertical-align:top;">
+                      <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Company logo" style="max-width:36mm;max-height:14mm;object-fit:contain;margin-bottom:10px;"/>
+                      <div t-field="company.name" style="font-size:17px;font-weight:700;"/>
+                    </td>
+                    <td style="padding:0;border:0;text-align:end;vertical-align:top;">
+                      <div style="font-size:22px;font-weight:700;color:#176f67;">Final settlement</div>
+                      <div style="font-size:12px;color:#52646a;" t-field="o.state"/>
+                    </td>
+                  </tr>
+                </table>
+              </div>
+              <table style="width:100%;font-size:12px;border-top:1px solid #dbe5e3;border-bottom:1px solid #dbe5e3;margin-bottom:18px;">
+                <tr><th style="padding:7px;text-align:start;width:45%;">Employee</th><td style="padding:7px;"><span t-field="o.employee_id.name"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Service started</th><td style="padding:7px;"><span t-field="o.start_date"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Contract ends on</th><td style="padding:7px;"><span t-field="o.end_date"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Days of service</th><td style="padding:7px;"><span t-field="o.service_days"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Unpaid days</th><td style="padding:7px;"><span t-field="o.unpaid_days"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Days counted</th><td style="padding:7px;"><span t-field="o.eligible_days"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">End of service</th><td style="padding:7px;"><span t-field="o.basis"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Last basic wage</th><td style="padding:7px;"><span t-field="o.last_basic"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Unused annual leave (days)</th><td style="padding:7px;"><span t-field="o.leave_days"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Notice days not worked</th><td style="padding:7px;"><span t-field="o.notice_days_unworked"/></td></tr>
+                <tr><th style="padding:7px;text-align:start;">Due by</th><td style="padding:7px;"><span t-field="o.due_date"/></td></tr>
+              </table>
+              <table style="width:100%;font-size:12px;margin-bottom:18px;">
+                <tr><th style="padding:9px;text-align:start;">Description</th><th style="padding:9px;text-align:end;">Amount</th></tr>
+                <tr><td style="padding:9px;">Gratuity</td><td style="padding:9px;text-align:end;white-space:nowrap;"><span t-field="o.gratuity"/></td></tr>
+                <tr><td style="padding:9px;">Unused leave pay</td><td style="padding:9px;text-align:end;white-space:nowrap;"><span t-field="o.leave_pay"/></td></tr>
+                <tr><td style="padding:9px;">Notice pay</td><td style="padding:9px;text-align:end;white-space:nowrap;"><span t-field="o.notice_pay"/></td></tr>
+                <tr><td style="padding:9px;">Recoveries</td><td style="padding:9px;text-align:end;white-space:nowrap;"><span dir="ltr">-</span><span t-field="o.deductions"/></td></tr>
+              </table>
+              <table style="width:100%;margin-bottom:18px;background:#176f67;color:#ffffff;">
+                <tr>
+                  <td style="padding:16px;border:0;background:#176f67;color:#ffffff;font-size:15px;font-weight:700;">Total payable</td>
+                  <td style="padding:16px;border:0;background:#176f67;color:#ffffff;text-align:end;white-space:nowrap;font-size:24px;font-weight:700;"><span t-field="o.total"/></td>
+                </tr>
+              </table>
+              <div style="font-size:10px;color:#52646a;line-height:1.6;border-top:1px solid #dbe5e3;padding-top:12px;">
+                <div>The salary up to the contract end is paid by the monthly payroll and is not part of this statement.</div>
+                <div>Confidential - for the named employee.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </t>
+    </t>
+  </template>
+</odoo>

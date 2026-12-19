@@ -372,6 +372,13 @@ class EmployeeRecharge(models.Model):
     informed_date = fields.Date(string='Employee informed on', tracking=True, copy=False,
                                 help='When the employee was told about the recharge and its reason, and, for an amount paid for '
                                      'them, gave their written consent. Required before submitting.')
+    # HR Phase 1: payroll deducts a fine the company paid only with the employee's signed consent attached
+    # (Article 25(1)(a)), not on the date they were told alone.
+    consent_attachment_ids = fields.Many2many(
+        'ir.attachment', 'jakh_employee_recharge_consent_rel', 'recharge_id', 'attachment_id',
+        string='Written consent', copy=False,
+        help='The employee\'s signed consent to the deduction. Payroll deducts a fine the company paid for the employee '
+             'only when it is attached.')
     state = fields.Selection(RECHARGE_STATES, string='Status', default='draft', required=True, tracking=True, copy=False)
     submitted_by_id = fields.Many2one('res.users', string='Submitted by', readonly=True, copy=False)
     approved_by_id = fields.Many2one('res.users', string='Approved by', readonly=True, copy=False, tracking=True)

@@ -1,18 +1,21 @@
 """Controlled UAE payroll accrual and payslips for one company and month."""
 from calendar import monthrange
-from decimal import Decimal
 import json
 
+from markupsafe import Markup
+
 from odoo import api, fields, models
-from odoo.exceptions import AccessError, UserError
+from odoo.exceptions import AccessError, RedirectWarning, UserError
 from odoo.tools.translate import LazyTranslate
 
 # Protected modules use an import alias and synthetic filenames. Pin the native
 # translation catalog explicitly rather than inferring it from a Python frame.
 _lt = LazyTranslate('jakh_resources')
 
-from .payroll_calculation import ContractPay, monthly_pay
-from .payroll_inputs import matching_contracts, approved_reduced_pay_days, approved_recharge_inputs
+from .payroll_inputs import payroll_review
+
+# How many stops the refusal message lists; the pre-check lists them all.
+LISTED_STOPS = 12
 
 
 class Payroll(models.Model):
@@ -105,46 +108,82 @@ class Payroll(models.Model):
     def unlink(self):
         raise AccessError(self.env._(_lt('Payroll periods are retained for audit.')))
 
+    def _jakh_controlled_write(self, values):
+        """Write fields that only the controlled payroll actions set (wage protection, HR-02), past the guard on
+        write; tracking still applies."""
+        return super().write(values)
+
+    def _month_end(self):
+        return self.month.replace(day=monthrange(self.month.year, self.month.month)[1])
+
+    def _review(self):
+        """What this month's payroll pays and every record that stops or concerns it (payroll_inputs)."""
+        self.ensure_one()
+        try:
+            return payroll_review(self.env, self.company_id.id, self.month, self._month_end())
+        except ValueError as error:
+            raise UserError(self.env._(_lt('Review the dated salary inputs before preparing payroll.'))) from error
+
     def action_prepare(self):
         self._require_hr()
         self._lock()
         if self.state != 'draft':
             raise UserError(self.env._(_lt('Prepare a draft payroll period.')))
         self._validate_settings()
-        end = self.month.replace(day=monthrange(self.month.year,self.month.month)[1])
-        employees, versions, _ = matching_contracts(self.env,self.company_id.id,self.month,end)
-        grouped = versions.grouped('employee_id')
-        if not grouped or any(e.active and e not in grouped for e in employees):
-            raise UserError(self.env._(_lt('Every active employee needs a dated contract before payroll preparation.')))
-        days, leave_review = approved_reduced_pay_days(self.env,self.company_id.id,versions.employee_id,self.month,end)
-        deductions, deduction_review = approved_recharge_inputs(self.env,self.company_id.id,versions.employee_id,end)
-        if leave_review or deduction_review:
-            raise UserError(self.env._(_lt('Review unsupported leave or salary recharge records before preparing payroll.')))
-        for employee, contracts in grouped.items():
-            if any(not v.date_start or v.wage <= 0 for v in contracts):
-                raise UserError(self.env._(_lt('Review missing contract dates or basic wages.')))
-            segments = [ContractPay(v.date_start,v.date_end or end,Decimal(str(v.wage)),
-                sum((Decimal(str(a)) for a in (v.jakh_housing_allowance,v.jakh_transport_allowance,v.jakh_other_allowance)),Decimal(0))) for v in contracts]
-            rates = days.get(employee.id,{})
-            try:
-                pay = monthly_pay(self.month,min(v.start for v in segments),max(v.end for v in segments),segments,
-                    unpaid_days=[d for d,r in rates.items() if r==0],half_pay_days=[d for d,r in rates.items() if r==0.5],
-                    deductions=deductions.get(employee.id,()))
-            except ValueError as error:
-                raise UserError(self.env._(_lt('Review the dated salary inputs before preparing payroll.'))) from error
-            if pay.gross < 0 or pay.net < 0:
-                raise UserError(self.env._(_lt('Payroll amounts must be nonnegative.')))
-            super(Payslip,self.env['jakh.payroll.slip']).create({'payroll_id':self.id,'employee_id':employee.id,
+        review = self._review()
+        if review.stops:
+            lines = ['• %s %s' % (issue.problem, issue.fix) for issue in review.stops[:LISTED_STOPS]]
+            if len(review.stops) > LISTED_STOPS:
+                lines.append(self.env._(_lt('… and %(count)s more.', count=len(review.stops) - LISTED_STOPS)))
+            message = '\n'.join([self.env._(_lt('Payroll was not prepared. Fix these records first:'))] + lines)
+            raise RedirectWarning(message, self.env.ref('jakh_resources.payroll_precheck_server_action').id,
+                                  self.env._(_lt('Open the payroll check')),
+                                  {'active_id': self.id, 'active_ids': self.ids, 'active_model': self._name})
+        Recharge = self.env['jakh.employee.recharge']
+        for line in review.pays:
+            employee, pay, paid = line.employee, line.pay, line.paid_fractions.values()
+            slip = super(Payslip,self.env['jakh.payroll.slip']).create({'payroll_id':self.id,'employee_id':employee.id,
                 'employee_name':employee.name,'basic':float(pay.basic),'allowances':float(pay.allowances),
                 'gross':float(pay.gross),'deductions':float(pay.deducted),'net':float(pay.net),
+                # HR-03: overtime is the variable pay; its bands and attendance records are frozen with the slip.
+                'overtime':float(pay.variable),
+                'overtime_snapshot':json.dumps(dict(line.overtime.snapshot(),
+                    shift_worker=bool(employee.sudo().version_id.jakh_shift_worker))) if line.overtime else False,
+                # 'unpaid' counts whole unpaid days; 'half_pay' marks any day paid in part (half pay, half days),
+                # which the current WPS profile refuses until a provider accepts a mapping for it.
                 'wps_snapshot':json.dumps({'schema':1,'person':employee.jakh_wps_person_id or '',
                     'routing':employee.jakh_wps_routing or '', 'account':employee.jakh_wps_account or '',
-                    'start':max(self.month,min(v.start for v in segments)).isoformat(),
-                    'end':min(end,max(v.end for v in segments)).isoformat(),
-                    'unpaid':sum(r==0 for r in rates.values()), 'half_pay':any(r==0.5 for r in rates.values())}),
-                'deduction_snapshot':json.dumps([{'id':int(d.reference),'applied':str(d.applied),'before':self.env['jakh.employee.recharge'].browse(int(d.reference)).amount_deducted} for d in pay.deductions])})
+                    'start':line.start.isoformat(), 'end':line.end.isoformat(),
+                    'unpaid':sum(fraction == 0 for fraction in paid), 'half_pay':any(0 < fraction < 1 for fraction in paid)}),
+                'deduction_snapshot':json.dumps([{'id':int(d.reference),'applied':str(d.applied),'before':Recharge.browse(int(d.reference)).amount_deducted} for d in pay.deductions])})
+            # HR-06: the payslip's itemised lines, which add up to its totals (payroll_lines).
+            slip._jakh_record_lines(line)
         super().write({'state':'review','prepared_by_id':self.env.uid})
-        self.env['jakh.audit.event']._append(self.company_id,'payroll.prepared',self,{'slips':len(self.line_ids)})
+        if review.notes:
+            heading = self.env._(_lt('Prepared with these notes:'))
+            self.message_post(body=Markup('<p>%s</p><ul>%s</ul>') % (heading, Markup('').join(
+                Markup('<li>%s %s</li>') % (issue.problem, issue.fix) for issue in review.notes)))
+        self.env['jakh.audit.event']._append(self.company_id,'payroll.prepared',self,
+                                             {'slips':len(self.line_ids), 'notes':len(review.notes)})
+
+    def action_precheck(self):
+        """List every record that would stop or concern this month's payroll: HR runs it on any day of the month."""
+        self._require_hr()
+        self.ensure_one()
+        self.check_access('read')
+        return self.env['jakh.payroll.check']._open_for(self)
+
+    def action_payroll_settings(self):
+        self._require_hr()
+        self.ensure_one()
+        self.check_access('read')
+        Settings = self.env['jakh.payroll.settings']
+        settings = Settings.search([('company_id', '=', self.company_id.id)], limit=1)
+        if not settings:
+            settings = Settings.create({'company_id': self.company_id.id})
+        return {'type': 'ir.actions.act_window', 'res_model': Settings._name, 'res_id': settings.id,
+                'view_mode': 'form', 'views': [(False, 'form')], 'target': 'current',
+                'name': self.env._(_lt('Payroll settings'))}
 
     def action_approve(self):
         self._require_hr()
@@ -260,6 +299,15 @@ class Payslip(models.Model):
 
     def write(self, values):
         raise AccessError(self.env._(_lt('Prepared payslips are immutable.')))
+
+    def _jakh_controlled_write(self, values):
+        """Set the payment status fields that only the controlled payroll actions write (HR-02). The amounts of a
+        prepared payslip never change."""
+        frozen = {'payroll_id', 'employee_id', 'employee_name', 'basic', 'allowances', 'gross', 'deductions', 'net',
+                  'deduction_snapshot', 'wps_snapshot'}
+        if frozen & set(values):
+            raise AccessError(self.env._(_lt('Prepared payslips are immutable.')))
+        return super().write(values)
 
     def unlink(self):
         raise AccessError(self.env._(_lt('Prepared payslips are retained for audit.')))

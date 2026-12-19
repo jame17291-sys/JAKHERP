@@ -40,6 +40,13 @@ from . import time_off
 from . import delete_guard
 from . import fleet_makes
 
+from . import payroll_settings
 from . import payroll
+from . import payroll_check
 
 from . import payroll_wps
+from . import payroll_payment
+from . import payroll_overtime
+from . import final_settlement
+from . import payroll_provision
+from . import payroll_lines
