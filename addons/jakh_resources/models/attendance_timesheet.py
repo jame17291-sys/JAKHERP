@@ -45,14 +45,17 @@ class AttendanceTimesheet(models.Model):
 
     @api.model_create_multi
     def create(self, vals_list):
-        for vals in vals_list:
+        attendances = super().create(vals_list)
+        # The work package is for attendance officers; a worker checking in gets it as superuser: the package of the
+        # attendance a part was cut from, else the worker's site work package.
+        for attendance, vals in zip(attendances.sudo(), vals_list):
             if 'jakh_wbs_id' in vals:
                 continue
-            if vals.get('source_attendance_id'):
-                vals['jakh_wbs_id'] = self.sudo().browse(vals['source_attendance_id']).jakh_wbs_id.id
-            elif vals.get('employee_id'):
-                vals['jakh_wbs_id'] = self.env['hr.employee'].sudo().browse(vals['employee_id']).jakh_site_wbs_id.id
-        return super().create(vals_list)
+            wbs = (attendance.source_attendance_id.jakh_wbs_id if attendance.source_attendance_id
+                   else attendance.employee_id.jakh_site_wbs_id)
+            if wbs:
+                attendance.jakh_wbs_id = wbs
+        return attendances
 
     def write(self, vals):
         if 'jakh_timesheet_id' in vals and not self.env.su:

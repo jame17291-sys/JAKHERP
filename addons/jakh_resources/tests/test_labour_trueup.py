@@ -115,6 +115,11 @@ class TestLabourTrueUp(PayrollCase):
                                  company_id=self.company.id, company_ids=[Command.set(self.company.ids)])
         with self.assertRaises(AccessError):
             self.env['jakh.attendance.booking'].with_user(outsider).create({'date_to': day(10)}).action_book()
+        # The worker checks in without officer rights and still gets the site work package.
+        mason.user_id = outsider
+        own = self.env['hr.attendance'].with_user(outsider).with_context(skip_time_rules=True).create({
+            'employee_id': mason.id, 'check_in': datetime.combine(day(25), datetime.min.time()) + timedelta(hours=3)})
+        self.assertEqual(own.sudo().jakh_wbs_id, self.wbs[0])
 
     def test_posted_payroll_is_spread_over_the_work_packages(self):
         mason = self.employee('Spread')
