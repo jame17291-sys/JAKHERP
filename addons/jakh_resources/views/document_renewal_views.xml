@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- HR-10: renewals of a worker's visa, work permit, Emirates ID, passport and health insurance, their alert days
+       and checklists. -->
+  <record id="document_renewal_list" model="ir.ui.view">
+    <field name="name">jakh.document.renewal.list</field>
+    <field name="model">jakh.document.renewal</field>
+    <field name="arch" type="xml">
+      <list create="false" delete="false" decoration-danger="state == 'open' and days_left &lt; 0" decoration-warning="state == 'open' and days_left &gt;= 0 and days_left &lt;= 30" decoration-muted="state != 'open'">
+        <field name="employee_id"/>
+        <field name="document"/>
+        <field name="expiry_date"/>
+        <field name="days_left"/>
+        <field name="owner_id" widget="many2one_avatar_user"/>
+        <field name="activity_ids" widget="list_activity" optional="show"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+        <field name="state" widget="badge" decoration-success="state == 'done'" decoration-info="state == 'open'"/>
+      </list>
+    </field>
+  </record>
+  <record id="document_renewal_form" model="ir.ui.view">
+    <field name="name">jakh.document.renewal.form</field>
+    <field name="model">jakh.document.renewal</field>
+    <field name="arch" type="xml">
+      <form create="false" delete="false">
+        <header>
+          <button name="action_done" type="object" string="Renewed" class="btn-primary" invisible="state != 'open'"/>
+          <button name="action_cancel" type="object" string="Not renewed" invisible="state != 'open'"/>
+          <field name="state" widget="statusbar" statusbar_visible="open,done"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status" invisible="state != 'open'">The government and insurer steps are done outside JAKH. Tick each step here as it is done, then enter the new expiry date and mark the renewal as renewed: the date goes onto the employee.</div>
+          <group>
+            <group>
+              <field name="employee_id"/>
+              <field name="document"/>
+              <field name="expiry_date"/>
+              <field name="days_left" invisible="state != 'open'"/>
+            </group>
+            <group>
+              <field name="owner_id" widget="many2one_avatar_user" readonly="state != 'open'"/>
+              <field name="new_expiry_date" readonly="state != 'open'"/>
+              <field name="renewed_by_id" invisible="state == 'open'"/>
+              <field name="renewed_on" invisible="state == 'open'"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+            </group>
+          </group>
+          <field name="step_ids" readonly="state != 'open'">
+            <list editable="bottom">
+              <field name="sequence" widget="handle"/>
+              <field name="name"/>
+              <field name="done"/>
+              <field name="done_by_id"/>
+              <field name="done_on"/>
+            </list>
+          </field>
+          <field name="note" placeholder="Notes; say why if the document is not renewed." readonly="state != 'open'"/>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="document_renewal_search" model="ir.ui.view">
+    <field name="name">jakh.document.renewal.search</field>
+    <field name="model">jakh.document.renewal</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="employee_id"/>
+        <field name="owner_id"/>
+        <filter name="open" string="Open" domain="[('state', '=', 'open')]"/>
+        <filter name="mine" string="My renewals" domain="[('owner_id', '=', uid)]"/>
+        <separator/>
+        <filter name="expired" string="Expired" domain="[('expiry_date', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+        <filter name="within_30" string="Expiring within 30 days" domain="[('expiry_date', '&lt;=', (context_today() + relativedelta(days=30)).strftime('%Y-%m-%d'))]"/>
+        <group>
+          <filter name="by_document" string="Document" context="{'group_by': 'document'}"/>
+          <filter name="by_owner" string="Owner" context="{'group_by': 'owner_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="document_renewal_action" model="ir.actions.act_window">
+    <field name="name">Document renewals</field>
+    <field name="res_model">jakh.document.renewal</field>
+    <field name="view_mode">list,form</field>
+    <field name="context">{'search_default_open': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No document to renew</p><p>A renewal opens by itself when a visa, work permit, Emirates ID, passport or health insurance comes within the first alert day.</p></field>
+  </record>
+
+  <record id="document_alert_day_list" model="ir.ui.view">
+    <field name="name">jakh.document.alert.day.list</field>
+    <field name="model">jakh.document.alert.day</field>
+    <field name="arch" type="xml">
+      <list editable="bottom" delete="false">
+        <field name="days"/>
+        <field name="active" widget="boolean_toggle"/>
+      </list>
+    </field>
+  </record>
+  <record id="document_alert_day_action" model="ir.actions.act_window">
+    <field name="name">Renewal alert days</field>
+    <field name="res_model">jakh.document.alert.day</field>
+    <field name="view_mode">list</field>
+    <field name="context">{'active_test': False}</field>
+  </record>
+  <record id="document_checklist_item_list" model="ir.ui.view">
+    <field name="name">jakh.document.checklist.item.list</field>
+    <field name="model">jakh.document.checklist.item</field>
+    <field name="arch" type="xml">
+      <list editable="bottom">
+        <field name="document"/>
+        <field name="sequence" widget="handle"/>
+        <field name="name"/>
+      </list>
+    </field>
+  </record>
+  <record id="document_checklist_item_action" model="ir.actions.act_window">
+    <field name="name">Renewal checklists</field>
+    <field name="res_model">jakh.document.checklist.item</field>
+    <field name="view_mode">list</field>
+    <field name="context">{'group_by': 'document'}</field>
+  </record>
+
+  <menuitem id="menu_document_renewal_root" name="Document renewals" parent="jakh_core.menu_area_people"
+            groups="hr.group_hr_user" sequence="30"/>
+  <menuitem id="menu_document_renewal" name="Renewals" parent="menu_document_renewal_root"
+            action="document_renewal_action" sequence="1"/>
+  <menuitem id="menu_document_alert_day" name="Alert days" parent="menu_document_renewal_root"
+            action="document_alert_day_action" groups="hr.group_hr_manager" sequence="10"/>
+  <menuitem id="menu_document_checklist_item" name="Checklists" parent="menu_document_renewal_root"
+            action="document_checklist_item_action" groups="hr.group_hr_manager" sequence="11"/>
+</odoo>

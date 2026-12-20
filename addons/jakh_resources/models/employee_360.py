@@ -32,7 +32,8 @@ from .employment_contract import job_label
 
 # Documents whose expiry HR follows: (field on hr.employee or its current version, label key).
 DOCUMENT_FIELDS = (('visa_expire', 'visa'), ('work_permit_expiration_date', 'work_permit'),
-                   ('jakh_emirates_id_expiry', 'emirates_id'), ('passport_expiration_date', 'passport'))
+                   ('jakh_emirates_id_expiry', 'emirates_id'), ('passport_expiration_date', 'passport'),
+                   ('jakh_health_insurance_expiry', 'health_insurance'))
 DOCUMENT_WARNING_DAYS = 60
 HISTORY_LIMIT = 8
 PENDING_LEAVE = ('confirm', 'validate1')
@@ -274,12 +275,13 @@ class Employee360(models.AbstractModel):
     # ------------------------------------------------------------ parts of the overview only
 
     def _jakh_360_part_documents(self, employee, today):
-        """Visa, work permit, Emirates ID and passport expiry (HR: the engine keeps them to HR users)."""
+        """Visa, work permit, Emirates ID, passport and health insurance expiry (HR: the engine keeps them to HR users)."""
         _ = self.env._
         Employee = self.env['hr.employee']
         if not all(Employee._has_field_access(Employee._fields[name], 'read') for name, _key in DOCUMENT_FIELDS):
             return None
-        labels = {'visa': _('Visa'), 'work_permit': _('Work permit'), 'emirates_id': _('Emirates ID'), 'passport': _('Passport')}
+        labels = {'visa': _('Visa'), 'work_permit': _('Work permit'), 'emirates_id': _('Emirates ID'), 'passport': _('Passport'),
+                  'health_insurance': _('Health insurance')}
         parts, attention, events = [], 0, []
         employer_country = employee.company_id.root_id.country_id.code
         for name, key in DOCUMENT_FIELDS:

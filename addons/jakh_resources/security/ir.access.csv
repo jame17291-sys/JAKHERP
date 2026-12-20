@@ -279,3 +279,11 @@ wps_settings_company,WPS company isolation,jakh.wps.company,,crud,"[('company_id
 wps_export_hr,WPS payroll reviewer,jakh.wps.export,hr.group_hr_manager,cru,
 wps_export_finance,WPS payroll reviewer,jakh.wps.export,jakh_core.group_finance,cru,
 wps_export_company,WPS company isolation,jakh.wps.export,,crud,"[('company_id', 'in', company_ids)]"
+document_alert_day_user,HR reads the renewal alert days,jakh.document.alert.day,hr.group_hr_user,r,
+document_alert_day_manager,HR managers keep the renewal alert days,jakh.document.alert.day,hr.group_hr_manager,cru,
+document_checklist_item_user,HR reads the renewal checklists,jakh.document.checklist.item,hr.group_hr_user,r,
+document_checklist_item_manager,HR managers keep the renewal checklists,jakh.document.checklist.item,hr.group_hr_manager,crud,
+document_renewal_user,HR renews employees' documents,jakh.document.renewal,hr.group_hr_user,cru,
+document_renewal_company,Document renewal company scope,jakh.document.renewal,,crud,"[('company_id', 'in', company_ids)]"
+document_renewal_step_user,HR ticks the renewal checklist,jakh.document.renewal.step,hr.group_hr_user,crud,
+document_renewal_step_company,Document renewal step company scope,jakh.document.renewal.step,,crud,"[('company_id', 'in', company_ids)]"
