@@ -24,7 +24,7 @@ from lxml import html as lxml_html
 # has a chatter, a creation entry and its status tracked. tests/test_chatter_history and the R44 acceptance check it.
 # R45 adds deductions from salary, vehicle accidents and fines (jakh_resources); its release rewrites R44's list.
 # Payroll periods (live R47 code) joined on 2 December 2026, with their chatter and tracked status; final settlements
-# and payroll provisions (HR Phase 1) on 19 December 2026; document renewals (HR-10) on 20 December 2026.
+# and payroll provisions (HR Phase 1) on 19 December 2026; document renewals (HR-10) and midday break flags (HR-12) on 20 December 2026.
 HISTORY_MODELS = (
     'jakh.assurance.case', 'jakh.bank.guarantee', 'jakh.boq.import.batch', 'jakh.boq.location.budget',
     'jakh.cashflow.policy', 'jakh.change.event', 'jakh.claim', 'jakh.contract.boq.revision', 'jakh.contract.cash.document',
@@ -32,7 +32,7 @@ HISTORY_MODELS = (
     'jakh.equipment.request', 'jakh.equipment.transfer', 'jakh.estimate', 'jakh.final.settlement', 'jakh.fixed.asset', 'jakh.fleet.accident',
     'jakh.fleet.fine', 'jakh.hire.order', 'jakh.integration.binding',
     'jakh.landed.cost', 'jakh.material.batch.release', 'jakh.material.installation', 'jakh.material.plan',
-    'jakh.material.request', 'jakh.material.request.batch', 'jakh.material.return', 'jakh.mobilisation.plan',
+    'jakh.material.request', 'jakh.material.request.batch', 'jakh.material.return', 'jakh.midday.flag', 'jakh.mobilisation.plan',
     'jakh.payment.certificate', 'jakh.payroll', 'jakh.payroll.provision', 'jakh.plant.fuel.issue', 'jakh.production.readiness', 'jakh.project.actual.feed',
     'jakh.project.budget.revision', 'jakh.project.cash.forecast', 'jakh.project.contract', 'jakh.project.final.account',
     'jakh.project.forecast', 'jakh.project.party', 'jakh.project.schedule.progress', 'jakh.project.threshold.alert',

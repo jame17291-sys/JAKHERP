@@ -82,6 +82,10 @@ class PayrollSettings(models.Model):
     ramadan_reduction_hours = fields.Float(
         string='Ramadan: hours shorter each day', required=True, default=2.0, tracking=True,
         help='Hours worked past the shortened day are overtime, even when the schedule was not changed for Ramadan.')
+    # HR-12: the summer midday break of each year (jakh.midday.break, in midday_flags).
+    midday_break_ids = fields.One2many('jakh.midday.break', 'settings_id', string='Summer midday break',
+                                       help='Each year: the first and last day of the midday break and its hours, as '
+                                            'published. Outdoor workers clocked in during it are flagged.')
     ramadan_ids = fields.One2many('jakh.payroll.ramadan', 'settings_id', string='Ramadan dates',
                                   help='The first and last day of Ramadan each year, entered by HR.')
     # HR-04: end of service. The provision uses the true-up method (decision D3): each month the provision is
@@ -128,6 +132,7 @@ class PayrollSettings(models.Model):
                  'minimum_paid_percent', 'overtime_days_per_month', 'overtime_hours_per_day', 'overtime_normal_rate',
                  'overtime_night_rate', 'night_start', 'night_end', 'overtime_rest_day_rate',
                  'overtime_public_holiday_rate', 'overtime_daily_limit', 'ramadan_reduction_hours', 'ramadan_ids',
+                 'midday_break_ids',
                  'gratuity_provision_start', 'provision_journal_id', 'gratuity_expense_account_id',
                  'gratuity_provision_account_id', 'settlement_expense_account_id', 'settlement_payable_account_id',
                  'settlement_deduction_account_id', 'leave_expense_account_id', 'leave_provision_account_id'}
@@ -136,6 +141,8 @@ class PayrollSettings(models.Model):
     def _audit_value(record, name):
         value = record[name]
         if isinstance(value, models.BaseModel):
+            if name == 'midday_break_ids':
+                return [[str(line.date_from), str(line.date_to), line.hour_from, line.hour_to] for line in value]
             return [[str(line.date_from), str(line.date_to)] for line in value] if name == 'ramadan_ids' else value.ids
         return value
 

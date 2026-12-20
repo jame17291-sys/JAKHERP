@@ -52,3 +52,4 @@ from . import payroll_provision
 from . import payroll_lines
 from . import payroll_labour
 from . import document_renewal
+from . import midday_flags
