@@ -20,6 +20,26 @@ NOTES = [('no_payslip', 'Project time but no payslip this month'),
 COUNTED = ('review', 'approved', 'posted')
 
 
+def month_costs(env, company, first, payroll_states, provision_states):
+    """The company's payroll of the month in ``payroll_states``, its gratuity and leave salary provisions in
+    ``provision_states``, and per employee: {'gross', 'overtime'} from the payslip and {'end_of_service', 'leave'}
+    from the provisions (end-of-service: the gratuity movement and any savings-scheme contribution). Read as
+    superuser: callers check payroll reviewer access and show only these totals."""
+    payroll = env['jakh.payroll'].sudo().search(
+        [('company_id', '=', company.id), ('month', '=', first), ('state', 'in', payroll_states)], limit=1)
+    payslips = {slip.employee_id: {'gross': slip.gross, 'overtime': slip.overtime} for slip in payroll.line_ids}
+    provisions, found = {}, {}
+    for kind, key in (('gratuity', 'end_of_service'), ('leave', 'leave')):
+        provision = env['jakh.payroll.provision'].sudo().search(
+            [('company_id', '=', company.id), ('month', '=', first), ('kind', '=', kind),
+             ('state', 'in', provision_states)], limit=1)
+        found[kind] = provision
+        for line in provision.line_ids:
+            cost = line.movement + (line.savings_contribution if kind == 'gratuity' else 0)
+            provisions.setdefault(line.employee_id, {'end_of_service': 0, 'leave': 0})[key] += cost
+    return payroll, found, payslips, provisions
+
+
 class PayrollLabourReport(models.TransientModel):
     _name = 'jakh.payroll.labour.report'
     _description = 'Payroll against project labour'
@@ -53,19 +73,7 @@ class PayrollLabourReport(models.TransientModel):
         first = self.month.replace(day=1)
         last = first.replace(day=monthrange(first.year, first.month)[1])
         company = self.company_id
-        # sudo: a payroll reviewer reads the month's totals per employee; this report shows no other record content.
-        payroll = self.env['jakh.payroll'].sudo().search(
-            [('company_id', '=', company.id), ('month', '=', first), ('state', 'in', COUNTED)], limit=1)
-        payslips = {slip.employee_id: {'gross': slip.gross, 'overtime': slip.overtime} for slip in payroll.line_ids}
-        provisions, found = {}, {}
-        for kind, key in (('gratuity', 'end_of_service'), ('leave', 'leave')):
-            provision = self.env['jakh.payroll.provision'].sudo().search(
-                [('company_id', '=', company.id), ('month', '=', first), ('kind', '=', kind),
-                 ('state', 'in', ('review', 'posted'))], limit=1)
-            found[kind] = provision
-            for line in provision.line_ids:
-                cost = line.movement + (line.savings_contribution if kind == 'gratuity' else 0)
-                provisions.setdefault(line.employee_id, {'end_of_service': 0, 'leave': 0})[key] += cost
+        payroll, found, payslips, provisions = month_costs(self.env, company, first, COUNTED, ('review', 'posted'))
         time = {}
         for line in self.env['account.analytic.line'].sudo().search(
                 [('company_id', '=', company.id), ('project_id', '!=', False), ('employee_id', '!=', False),
@@ -75,6 +83,12 @@ class PayrollLabourReport(models.TransientModel):
             booked['cost'] -= line.amount            # timesheet cost is booked as a negative analytic amount
             if line.jakh_actual_feed_id and line.jakh_actual_feed_id.state != 'rejected':
                 booked['charged'] -= line.amount
+        # HR-13: the rest of payroll cost spread to the work packages is project labour too.
+        for line in self.env['jakh.labour.trueup.line'].sudo().search(
+                [('company_id', '=', company.id), ('month', '=', first), ('feed_id.state', '!=', 'rejected')]):
+            booked = time.setdefault(line.employee_id, {'hours': 0, 'cost': 0, 'charged': 0})
+            booked['cost'] += line.amount
+            booked['charged'] += line.amount
         rows = sorted(labour_gap.gap_rows(payslips, provisions, time), key=lambda row: (row.employee.name or '', row.employee.id))
         total = labour_gap.totals(rows)
         self.line_ids.unlink()
@@ -110,7 +124,8 @@ class PayrollLabourReportLine(models.TransientModel):
     payroll_cost = fields.Monetary(string='Payroll cost', readonly=True)
     hours = fields.Float(string='Project hours', digits=(10, 2), readonly=True)
     project_cost = fields.Monetary(string='Charged to projects', readonly=True,
-                                   help="Project timesheet hours times the employee's hourly cost.")
+                                   help="Project timesheet hours times the employee's hourly cost, and the payroll cost "
+                                        "spread to projects once payroll is posted.")
     charged_cost = fields.Monetary(string='In project cost', readonly=True,
                                    help='Of the project labour, what the labour charge has already put into project cost.')
     gap = fields.Monetary(string='Not carried by projects', readonly=True)

@@ -80,13 +80,19 @@ class TestMiddayFlags(TransactionCase):
         with self.assertRaises(AccessError):
             flag.unlink()
 
-    def test_overtime_output_is_not_flagged_again_and_the_break_is_audited(self):
+    def test_the_parts_of_an_attendance_count_together_and_the_break_is_audited(self):
+        # Odoo's time rules cut an attendance at its overtime: 6:00 to 14:00, then overtime 14:00 to 16:00 linked to
+        # it. Both parts are in the break; one flag, on the attendance, counts the 150 minutes.
         mason = self.worker('Overtime')
-        source = self.attend(mason, 8, 3, 7, 16)
-        self.env['hr.attendance'].with_context(skip_time_rules=True).create({
+        source = self.attend(mason, 8, 3, 6, 14)
+        overtime = self.env['hr.attendance'].with_context(skip_time_rules=True).create({
             'employee_id': mason.id, 'check_in': local(8, 3, 14), 'check_out': local(8, 3, 16),
             'source_attendance_id': source.id})
-        self.assertEqual(len(self.flags(mason)), 1)
+        flag = self.flags(mason)
+        self.assertEqual((len(flag), flag.attendance_id, flag.minutes), (1, source, 150))
+        self.assertEqual((flag.check_in, flag.check_out), (local(8, 3, 6), local(8, 3, 16)))
+        overtime.unlink()
+        self.assertEqual(flag.minutes, 90)
         self.settings.with_user(self.manager).write({'midday_break_ids': [Command.create({
             'date_from': date(YEAR + 1, 6, 15), 'date_to': date(YEAR + 1, 9, 15)})]})
         event = self.env['jakh.audit.event'].sudo().search([

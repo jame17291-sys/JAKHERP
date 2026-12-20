@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- HR-13: site attendance into timesheets, and the rest of payroll cost into project cost. -->
+  <record id="employee_form_site_wbs" model="ir.ui.view">
+    <field name="name">hr.employee.form.jakh.site.wbs</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+      <field name="work_location_id" position="after">
+        <field name="jakh_site_wbs_id" groups="hr_attendance.group_hr_attendance_officer,hr.group_hr_user" options="{'no_create': True}"/>
+      </field>
+    </field>
+  </record>
+  <record id="attendance_list_wbs" model="ir.ui.view">
+    <field name="name">hr.attendance.list.jakh.wbs</field>
+    <field name="model">hr.attendance</field>
+    <field name="inherit_id" ref="hr_attendance.view_attendance_tree"/>
+    <field name="arch" type="xml">
+      <field name="worked_hours" position="after">
+        <field name="jakh_wbs_id" optional="show" groups="hr_attendance.group_hr_attendance_officer,hr.group_hr_user" options="{'no_create': True}"/>
+        <field name="jakh_timesheet_id" optional="hide" groups="hr_attendance.group_hr_attendance_officer,hr.group_hr_user"/>
+      </field>
+    </field>
+  </record>
+  <record id="attendance_form_wbs" model="ir.ui.view">
+    <field name="name">hr.attendance.form.jakh.wbs</field>
+    <field name="model">hr.attendance</field>
+    <field name="inherit_id" ref="hr_attendance.hr_attendance_view_form"/>
+    <field name="arch" type="xml">
+      <field name="worked_hours" position="after">
+        <field name="jakh_wbs_id" groups="hr_attendance.group_hr_attendance_officer,hr.group_hr_user" options="{'no_create': True}"/>
+        <field name="jakh_timesheet_id" groups="hr_attendance.group_hr_attendance_officer,hr.group_hr_user" invisible="not jakh_timesheet_id"/>
+      </field>
+    </field>
+  </record>
+
+  <record id="attendance_booking_form" model="ir.ui.view">
+    <field name="name">jakh.attendance.booking.form</field>
+    <field name="model">jakh.attendance.booking</field>
+    <field name="arch" type="xml">
+      <form>
+        <p>Each validated attendance with a work package becomes one timesheet line on that project, with its hours, once. Charge timesheet labour then puts the hours into project cost at each employee's hourly cost. An attendance corrected later corrects its line until the line is charged.</p>
+        <group>
+          <group><field name="company_id" invisible="1"/><field name="date_to"/></group>
+        </group>
+        <field name="summary" nolabel="1" class="text-muted"/>
+        <footer>
+          <button name="action_book" string="Book to timesheets" type="object" class="btn-primary"/>
+          <button string="Cancel" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_attendance_booking" model="ir.actions.act_window">
+    <field name="name">Book attendance to timesheets</field>
+    <field name="res_model">jakh.attendance.booking</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+  <menuitem id="menu_attendance_booking" name="Book attendance to timesheets" parent="jakh_core.menu_area_people"
+            action="action_attendance_booking" groups="hr_attendance.group_hr_attendance_officer,hr.group_hr_user" sequence="32"/>
+
+  <record id="labour_trueup_form" model="ir.ui.view">
+    <field name="name">jakh.labour.trueup.form</field>
+    <field name="model">jakh.labour.trueup</field>
+    <field name="arch" type="xml">
+      <form>
+        <p>Once the month's payroll is posted, what its cost (gross pay with overtime, and the posted end-of-service and leave salary provisions) and the charged timesheet labour do not yet share is spread over each employee's work packages by hours. Each work package gets one labour cost, validated now; it posts when Finance or a Director accepts it. Running this again adds only what is still missing.</p>
+        <group>
+          <group><field name="company_id" invisible="1"/><field name="month"/></group>
+          <group groups="jakh_core.group_financial"><field name="journal_id" options="{'no_create': True}"/><field name="expense_account_id" options="{'no_create': True}"/><field name="clearing_account_id" options="{'no_create': True}"/></group>
+        </group>
+        <field name="summary" nolabel="1" class="text-muted"/>
+        <footer>
+          <button name="action_spread" string="Spread payroll cost" type="object" class="btn-primary" groups="jakh_core.group_finance"/>
+          <button string="Cancel" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_labour_trueup" model="ir.actions.act_window">
+    <field name="name">Spread payroll cost to projects</field>
+    <field name="res_model">jakh.labour.trueup</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+  <menuitem id="menu_labour_trueup" name="Spread payroll cost to projects" parent="jakh_core.menu_area_people"
+            action="action_labour_trueup" groups="hr.group_hr_manager,jakh_core.group_finance" sequence="52"/>
+
+  <record id="labour_trueup_line_list" model="ir.ui.view">
+    <field name="name">jakh.labour.trueup.line.list</field>
+    <field name="model">jakh.labour.trueup.line</field>
+    <field name="arch" type="xml">
+      <list create="false" edit="false" delete="false">
+        <field name="month"/>
+        <field name="employee_id"/>
+        <field name="project_id"/>
+        <field name="wbs_id"/>
+        <field name="hours" sum="Total"/>
+        <field name="currency_id" column_invisible="1"/>
+        <field name="amount" sum="Total"/>
+        <field name="feed_id"/>
+        <field name="feed_state" widget="badge"/>
+      </list>
+    </field>
+  </record>
+  <record id="labour_trueup_line_search" model="ir.ui.view">
+    <field name="name">jakh.labour.trueup.line.search</field>
+    <field name="model">jakh.labour.trueup.line</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="employee_id"/>
+        <field name="project_id"/>
+        <group>
+          <filter name="by_month" string="Month" context="{'group_by': 'month:month'}"/>
+          <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_labour_trueup_line" model="ir.actions.act_window">
+    <field name="name">Payroll cost spread</field>
+    <field name="res_model">jakh.labour.trueup.line</field>
+    <field name="view_mode">list</field>
+    <field name="context">{'search_default_by_month': 1}</field>
+  </record>
+  <menuitem id="menu_labour_trueup_line" name="Payroll cost spread" parent="jakh_core.menu_area_people"
+            action="action_labour_trueup_line" groups="hr.group_hr_manager,jakh_core.group_finance" sequence="53"/>
+</odoo>

@@ -29,3 +29,4 @@ from . import test_payroll_labour
 from . import test_payroll_year
 from . import test_document_renewal
 from . import test_midday_flags
+from . import test_labour_trueup
