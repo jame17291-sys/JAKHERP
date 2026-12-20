@@ -327,3 +327,8 @@ housing_recharge_company,Housing and transport recharge company scope,jakh.housi
 housing_recharge_line_hr,HR reads housing and transport recharged to projects,jakh.housing.recharge.line,hr.group_hr_manager,r,
 housing_recharge_line_finance,Finance reads housing and transport recharged to projects,jakh.housing.recharge.line,jakh_core.group_finance,r,
 housing_recharge_line_company,Housing and transport recharge lines company scope,jakh.housing.recharge.line,,crud,"[('company_id', 'in', company_ids)]"
+emiratisation_year_user,HR reads the Emiratisation figures,jakh.emiratisation.year,hr.group_hr_user,r,
+emiratisation_year_manager,HR managers enter the Emiratisation figures,jakh.emiratisation.year,hr.group_hr_manager,crud,
+emiratisation_year_company,Emiratisation figures company scope,jakh.emiratisation.year,,crud,"[('company_id', 'in', company_ids)]"
+emiratisation_check_manager,HR managers run the Emiratisation check,jakh.emiratisation.check,hr.group_hr_manager,crud,
+emiratisation_check_company,Emiratisation check company scope,jakh.emiratisation.check,,crud,"[('company_id', 'in', company_ids)]"

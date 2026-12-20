@@ -81,7 +81,7 @@ class DataCentre(models.AbstractModel):
         if key in ('account', 'cost', 'cashflow', 'landed', 'payment', 'bank', 'earned', 'contract'):
             return self.env._('Finance and cost control')
         if key in ('employee', 'training', 'labour', 'hr', 'fleet', 'maintenance', 'equipment', 'plant', 'fixed', 'returnable',
-                   'camp', 'housing', 'transport'):
+                   'camp', 'housing', 'transport', 'emiratisation'):
             return self.env._('People and equipment')
         if key in ('assurance', 'document', 'rfi', 'submittal'):
             return self.env._('Quality and documents')
