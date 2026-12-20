@@ -7,9 +7,11 @@ worker's own records, as superuser, and pass plain values to the templates. Givi
 events. Staff with an internal account keep using the ERP itself.
 """
 import base64
+import io
 import secrets
 from datetime import date, timedelta
 
+import qrcode
 from werkzeug.urls import url_encode
 
 from odoo import Command, api, fields, models
@@ -293,8 +295,11 @@ class WorkerAccess(models.TransientModel):
         """Show the set-password link as a QR code for the worker to scan in person; no message is sent."""
         hours = self._jakh_setup_hours()
         link = self._jakh_setup_link(user, hours)
-        image = self.env['ir.actions.report'].barcode('QR', link, width=360, height=360)
-        self.write({'state': 'code', 'qr_code': base64.b64encode(image),
+        # Drawn as Odoo's two-factor setup draws its code (jakh_core depends on it), not with the report barcode,
+        # whose PNG output needs a ReportLab add-on that a runtime may lack.
+        image = io.BytesIO()
+        qrcode.make(link.encode(), box_size=6).save(image, optimise=True, format='PNG')
+        self.write({'state': 'code', 'qr_code': base64.b64encode(image.getvalue()),
                     'setup_expiry': fields.Datetime.now() + timedelta(hours=hours)})
         employee = self.employee_id.sudo()
         self.env['jakh.audit.event']._append(employee.company_id, 'worker_access.setup_code', employee, {
