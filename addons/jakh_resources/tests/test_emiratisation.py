@@ -91,7 +91,7 @@ class TestEmiratisation(PayrollCase):
         self.assertEqual((check.rule, check.gap, check.monthly), (False, 0, 0))
         self.assertIn('No figure entered for %s applies at this size.' % YEAR, check.summary)
 
-        figures.write({'large_from': 1, 'target_percent': 10})
+        figures.write({'large_from': 1, 'target_percent': 10, 'small_from': 0, 'small_minimum': 0})
         self.assertIn("The count reaches the figures entered. Check it against the ministry's own assessment.",
                       self.check().summary)
 
