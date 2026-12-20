@@ -14,6 +14,9 @@
           <button name="action_jakh_phone_access" type="object" class="btn btn-secondary" string="Give phone access"
                   invisible="jakh_portal_user_active"
                   help="A portal sign-in for payslips, document dates and time off on the phone, without an ERP user."/>
+          <button name="action_jakh_phone_access" type="object" class="btn btn-secondary" string="New setup code"
+                  invisible="not jakh_portal_user_active"
+                  help="A new code for the worker to scan and choose a password, when they first sign in or forget it."/>
           <button name="action_jakh_end_phone_access" type="object" class="btn btn-secondary" string="End phone access"
                   invisible="not jakh_portal_user_active" confirm="The worker can no longer sign in on the phone. Continue?"/>
         </div>
@@ -26,20 +29,48 @@
     <field name="model">jakh.worker.access</field>
     <field name="arch" type="xml">
       <form string="Phone access">
-        <p class="text-muted">The worker signs in on the phone with this email address and sees only their own payslips, document dates and time off. They can ask for time off, which waits for approval. They get no ERP user.</p>
-        <group>
-          <field name="employee_id"/>
-          <field name="login" placeholder="e.g. worker@example.com"/>
-          <field name="lang"/>
-          <field name="send_invitation"/>
-        </group>
+        <field name="state" invisible="1"/>
+        <field name="existing_login" invisible="1"/>
+        <div invisible="state != 'form'">
+          <p class="text-muted">The worker signs in on the phone and sees only their own payslips, document dates and time off. They can ask for time off, which waits for approval. They get no ERP user.</p>
+          <group>
+            <field name="employee_id"/>
+            <field name="existing_login" invisible="not existing_login"/>
+            <field name="sign_in" widget="radio" invisible="existing_login"/>
+            <field name="mobile" placeholder="e.g. 050 123 4567" invisible="existing_login or sign_in != 'mobile'"
+                   required="not existing_login and sign_in == 'mobile'"/>
+            <field name="login" placeholder="e.g. worker@example.com" invisible="existing_login or sign_in != 'email'"
+                   required="not existing_login and sign_in == 'email'"/>
+            <field name="lang"/>
+            <field name="send_invitation" invisible="sign_in != 'email'"/>
+          </group>
+        </div>
+        <div invisible="state != 'code'" class="text-center">
+          <p>Ask the worker to scan this code with their phone camera and choose a password. The code works once, until the time below. It stops working once they have signed in or a new code is made.</p>
+          <field name="qr_code" widget="image" readonly="1" nolabel="1"/>
+          <group>
+            <field name="existing_login" string="They sign in with"/>
+            <field name="setup_expiry"/>
+          </group>
+          <p class="text-muted">Show the code only to the worker. If it is lost or seen by someone else, make a new code: the old one stops working.</p>
+        </div>
         <footer>
-          <button name="action_apply" type="object" class="btn-primary" string="Give phone access"/>
-          <button special="cancel" string="Cancel" class="btn-secondary"/>
+          <button name="action_apply" type="object" class="btn-primary" string="Give phone access" invisible="state != 'form'"/>
+          <button special="cancel" string="Cancel" class="btn-secondary" invisible="state != 'form'"/>
+          <button special="cancel" string="Done" class="btn-primary" invisible="state != 'code'"/>
         </footer>
       </form>
     </field>
   </record>
+
+  <template id="login_mobile" inherit_id="web.login" name="Sign in with an email or a mobile number">
+    <xpath expr="//div[hasclass('field-login')]/label" position="replace">
+      <label for="login" class="form-label d-flex justify-content-between">Email or mobile number</label>
+    </xpath>
+    <xpath expr="//input[@name='login']" position="attributes">
+      <attribute name="placeholder">Enter your email or mobile number</attribute>
+    </xpath>
+  </template>
 
   <!-- The worker's pages. They receive plain values only. -->
   <template id="self_service_home_link" inherit_id="portal.portal_my_home" name="My HR link">
@@ -55,6 +86,7 @@
       <t t-set="no_breadcrumbs" t-value="True"/>
       <div class="container py-3" style="max-width: 40rem;">
         <t t-out="0"/>
+        <a href="/web/session/logout?redirect=/web/login" class="btn btn-outline-secondary w-100 mt-4">Sign out</a>
       </div>
     </t>
   </template>
