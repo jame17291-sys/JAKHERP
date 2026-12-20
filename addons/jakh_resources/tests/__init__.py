@@ -31,3 +31,4 @@ from . import test_document_renewal
 from . import test_midday_flags
 from . import test_labour_trueup
 from . import test_self_service
+from . import test_housing

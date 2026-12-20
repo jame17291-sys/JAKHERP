@@ -366,6 +366,7 @@ msgstr "المركبات"
 #: model:ir.model.fields,field_description:jakh_resources.field_account_analytic_line__jakh_wbs_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_timesheet_search_wbs
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__wbs_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__wbs_id
 msgid "WBS"
 msgstr "هيكل تجزئة العمل"
 
@@ -590,6 +591,13 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_attendance_booking__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -924,6 +932,10 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report_line__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1074,6 +1086,7 @@ msgstr "قطع الإصلاح"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_labour_report_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.midday_flag_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.labour_trueup_line_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_recharge_line_list
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -1282,6 +1295,8 @@ msgstr "استبعاد أصل ثابت"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__name
 msgid "Name"
 msgstr "الاسم"
 
@@ -1364,6 +1379,7 @@ msgstr "حساب مصروف الإهلاك"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__journal_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__journal_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__journal_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__journal_id
 msgid "Journal"
 msgstr "اليومية"
 
@@ -1402,6 +1418,7 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__feed_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__feed_state
 msgid "Status"
 msgstr "الحالة"
 
@@ -1502,6 +1519,9 @@ msgstr "الأصل"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__month
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__month
 #: model_terms:ir.ui.view,arch_db:jakh_resources.labour_trueup_line_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__month
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__month
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_recharge_line_search
 msgid "Month"
 msgstr "الشهر"
 
@@ -1668,6 +1688,7 @@ msgstr "إعداد قيد الاستبعاد"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.attendance_booking_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.labour_trueup_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_recharge_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -2041,6 +2062,7 @@ msgstr "تتحول ساعات الجداول الزمنية غير المحمَ�
 #: model_terms:ir.ui.view,arch_db:jakh_resources.actual_feed_timesheets
 #: model_terms:ir.ui.view,arch_db:jakh_resources.labour_charged_list
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__hours
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__hours
 msgid "Hours"
 msgstr "الساعات"
 
@@ -2048,6 +2070,7 @@ msgstr "الساعات"
 #. odoo-python
 #: code:addons/jakh_resources/models/labour_costing.py:0
 #: code:addons/jakh_resources/models/payroll_trueup.py:0
+#: code:addons/jakh_resources/models/housing.py:0
 msgid "%s is not released."
 msgstr "%s غير معتمد للتنفيذ."
 
@@ -2078,6 +2101,7 @@ msgstr "المشاريع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_charge__summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_attendance_booking__summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__summary
 msgid "Summary"
 msgstr "الملخص"
 
@@ -2120,6 +2144,7 @@ msgstr "طريقة متابعة هذه الآليات في الموقع. إن ت
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_maintenance_equipment_category__jakh_cost_type
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_resource_charge__cost_type
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__cost_type
 msgid "Cost type"
 msgstr "نوع التكلفة"
 
@@ -2216,6 +2241,7 @@ msgstr "منشأة مؤقتة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fuel__vehicle_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_search
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__vehicle_id
 msgid "Vehicle"
 msgstr "مركبة"
 
@@ -2237,6 +2263,8 @@ msgstr "المواد"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__labour
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_source__labour
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_resources.selection__res_company__jakh_housing_cost_type__labour
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_housing_recharge__cost_type__labour
 msgid "Labour"
 msgstr "العمالة"
 
@@ -2250,6 +2278,8 @@ msgstr "مقاولة من الباطن"
 #. module: jakh_resources
 #: model:ir.model.fields.selection,name:jakh_resources.selection__maintenance_equipment_category__jakh_cost_type__preliminaries
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_resource_charge__cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_resources.selection__res_company__jakh_housing_cost_type__preliminaries
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_housing_recharge__cost_type__preliminaries
 msgid "Preliminaries & site overheads"
 msgstr "الأعمال التمهيدية ومصاريف الموقع"
 
@@ -2888,6 +2918,7 @@ msgstr "حافلات العمال"
 
 #. module: jakh_resources
 #: model:jakh.equipment.capability,name:jakh_resources.capability_labour_buses_seats
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__seats
 msgid "Seats"
 msgstr "عدد المقاعد"
 
@@ -3168,6 +3199,9 @@ msgstr "الموارد البشرية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__active
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__active
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_alert_day__active
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__active
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__active
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__active
 msgid "Active"
 msgstr "نشطة"
 
@@ -3198,6 +3232,8 @@ msgstr "فئة نوع الآلية، مثل معدات الرفع والمناو
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__kind
 #: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__kind
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__kind
 msgid "Type"
 msgstr "النوع"
 
@@ -3377,6 +3413,8 @@ msgstr "مُكهّنة"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.training_assignment_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__project_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.labour_trueup_line_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__project_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_recharge_line_search
 msgid "Project"
 msgstr "المشروع"
 
@@ -3467,6 +3505,8 @@ msgstr "تعود خلال 7 أيام"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_whereabouts_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.camp_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.route_form
 msgid "Archived"
 msgstr "مؤرشفة"
 
@@ -4083,6 +4123,7 @@ msgstr "المضاف لبلوغ الحد الأدنى"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__amount
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__amount
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__amount
 msgid "Amount"
 msgstr "المبلغ"
 
@@ -4298,6 +4339,8 @@ msgstr "للانتظار بسبب العميل: المطالبة التي تست
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__date_from
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__date_from
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_break__hour_from
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__date_from
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__date_from
 msgid "From"
 msgstr "من"
 
@@ -6794,6 +6837,8 @@ msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشار
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
@@ -6937,6 +6982,8 @@ msgstr "على الأقل"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -7143,6 +7190,13 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -7183,6 +7237,13 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -7246,6 +7307,13 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -7318,6 +7386,8 @@ msgstr "التكلفة الخارجية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
 
@@ -7339,6 +7409,8 @@ msgstr "المتابعون"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
@@ -7437,6 +7509,8 @@ msgstr "التنفيذ"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
@@ -7495,6 +7569,13 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -7591,6 +7672,8 @@ msgstr "الاستئجار الداخلي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -7654,6 +7737,13 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -7694,6 +7784,13 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -7763,6 +7860,8 @@ msgstr "أيقونة Material Symbols مثل checklist"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
@@ -7784,6 +7883,8 @@ msgstr "خطأ في تسليم الرسالة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -7947,6 +8048,8 @@ msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآلي�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
@@ -7968,6 +8071,8 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
@@ -8162,6 +8267,8 @@ msgstr "أُنشئ من يومية الموقع بتاريخ %s."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -8251,6 +8358,8 @@ msgstr "إعادة لإجراء تغييرات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية"
 
@@ -8484,6 +8593,7 @@ msgstr "الوحدات"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__date_to
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__date_to
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__date_to
 msgid "Until"
 msgstr "حتى"
 
@@ -10044,6 +10154,7 @@ msgstr "لا توجد أدوات أو مواد قابلة للإرجاع معا�
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__note
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_check_line__kind__note
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__note
 msgid "Note"
 msgstr "ملاحظة"
 
@@ -11114,6 +11225,8 @@ msgstr "التعيين"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.midday_flag_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__employee_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__employee_id
 msgid "Employee"
 msgstr "الموظف"
 
@@ -13199,6 +13312,7 @@ msgstr "جارٍ تحميل النظرة العامة…"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__location
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__location
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__location
 msgid "Location"
 msgstr "الموقع"
 
@@ -16826,6 +16940,7 @@ msgstr "تُحفظ الإجراءات بعد تأخر الأجور؛ غيّر ن
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/payroll_payment.py:0
+#: code:addons/jakh_resources/models/housing.py:0
 msgid "The end date cannot be before the start date."
 msgstr "لا يمكن أن يكون تاريخ الانتهاء قبل تاريخ البدء."
 
@@ -18122,6 +18237,7 @@ msgstr "لم يُعدّ كشف رواتب لهذا الشهر: يُعرض وقت
 #: code:addons/jakh_resources/models/payroll_labour.py:0
 #: code:addons/jakh_resources/models/attendance_timesheet.py:0
 #: code:addons/jakh_resources/models/payroll_trueup.py:0
+#: code:addons/jakh_resources/models/housing.py:0
 msgid "Choose one of your selected companies."
 msgstr "اختر إحدى الشركات المحددة لديك."
 
@@ -18662,6 +18778,7 @@ msgstr "أي يوم من الشهر؛ تُوزَّع رواتبه المرحّل
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__feed_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__feed_id
 msgid "Project cost"
 msgstr "تكلفة المشروع"
 
@@ -19202,4 +19319,486 @@ msgstr "تسجيل الخروج"
 msgid "Enter the worker's mobile number, for example 050 123 4567."
 msgstr "أدخل رقم الهاتف المحمول للعامل، مثلاً 050 123 4567."
 
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_camp
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__camp_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__camp_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__camp_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_assignment_search
+msgid "Camp"
+msgstr "سكن العمال"
 
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_camp_bed
+msgid "Camp bed"
+msgstr "سرير في سكن العمال"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_transport_route
+msgid "Worker bus"
+msgstr "حافلة العمال"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_housing_rate
+msgid "Camp or bus monthly cost"
+msgstr "التكلفة الشهرية للسكن أو الحافلة"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_housing_assignment
+msgid "Bed or bus seat of a worker"
+msgstr "سرير العامل أو مقعده في الحافلة"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_housing_recharge_line
+msgid "Housing and transport recharged to a work package"
+msgstr "السكن والنقل المحمّلان على حزمة عمل"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_housing_recharge
+msgid "Recharge housing and transport to projects"
+msgstr "تحميل السكن والنقل على المشاريع"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_camp
+#: model:ir.ui.menu,name:jakh_resources.menu_camp
+msgid "Camps"
+msgstr "مساكن العمال"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_route
+#: model:ir.ui.menu,name:jakh_resources.menu_route
+msgid "Worker buses"
+msgstr "حافلات العمال"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_housing_assignment
+#: model:ir.ui.menu,name:jakh_resources.menu_housing_assignment
+msgid "Beds and bus seats"
+msgstr "الأسرّة ومقاعد الحافلات"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_housing_recharge
+msgid "Recharge housing and transport"
+msgstr "تحميل السكن والنقل"
+
+#. module: jakh_resources
+#. odoo-python
+#: model:ir.actions.act_window,name:jakh_resources.action_housing_recharge_line
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "Housing and transport recharged"
+msgstr "السكن والنقل المحمّلان على المشاريع"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:jakh_resources.menu_housing_root
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_housing_ids
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_form_housing
+msgid "Housing and transport"
+msgstr "السكن والنقل"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:jakh_resources.menu_housing_recharge
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_recharge_form
+msgid "Recharge to projects"
+msgstr "التحميل على المشاريع"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:jakh_resources.menu_housing_recharge_line
+msgid "Recharged to projects"
+msgstr "المحمّل على المشاريع"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_housing_expense_account_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__expense_account_id
+msgid "Housing and transport cost account"
+msgstr "حساب تكلفة السكن والنقل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_housing_recovery_account_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__recovery_account_id
+msgid "Housing and transport recovered account"
+msgstr "حساب السكن والنقل المسترد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_res_company__jakh_housing_cost_type
+msgid "Housing and transport cost type"
+msgstr "نوع تكلفة السكن والنقل"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_project_actual_feed__source_system__housing
+msgid "Housing and transport recharge"
+msgstr "تحميل السكن والنقل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__bed_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__bed_count
+#: model_terms:ir.ui.view,arch_db:jakh_resources.camp_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_assignment_search
+msgid "Beds"
+msgstr "الأسرّة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__rate_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__rate_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__monthly_cost
+#: model_terms:ir.ui.view,arch_db:jakh_resources.camp_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.route_form
+msgid "Monthly cost"
+msgstr "التكلفة الشهرية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__monthly_cost
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__monthly_cost
+msgid "Monthly cost now"
+msgstr "التكلفة الشهرية الحالية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_camp__monthly_cost
+msgid ""
+"Rent, utilities, catering and upkeep of the whole camp, from the cost table."
+msgstr "إيجار السكن كاملاً ومرافقه وإعاشته وصيانته، من جدول التكاليف."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__occupied_count
+msgid "Occupied today"
+msgstr "المشغولة اليوم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__bed_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_housing_assignment__kind__bed
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_housing_recharge_line__kind__bed
+msgid "Bed"
+msgstr "السرير"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_camp_bed__name
+msgid "For example: Block A, room 4, bed 2."
+msgstr "مثال: المبنى A، الغرفة 4، السرير 2."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_transport_route__name
+msgid "For example: Camp 2 to the tower site."
+msgstr "مثال: من السكن 2 إلى موقع البرج."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_transport_route__vehicle_id
+msgid "Empty for a hired bus."
+msgstr "اتركه فارغاً للحافلة المستأجرة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_transport_route__monthly_cost
+msgid "Driver, fuel, upkeep or hire of the bus, from the cost table."
+msgstr "السائق والوقود والصيانة أو استئجار الحافلة، من جدول التكاليف."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__occupied_count
+msgid "Seats taken today"
+msgstr "المقاعد المشغولة اليوم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__route_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__route_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_assignment_search
+msgid "Bus"
+msgstr "الحافلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_housing_rate__date_from
+msgid "The cost counts for the whole month it starts in, and after."
+msgstr "تُحتسب التكلفة عن الشهر الذي تبدأ فيه كاملاً وما بعده."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_housing_assignment__kind__seat
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_housing_recharge_line__kind__seat
+msgid "Bus seat"
+msgstr "مقعد في الحافلة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_housing_assignment__date_to
+msgid "Empty while the worker still has it."
+msgstr "اتركه فارغاً ما دام العامل يشغله."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__assignment_ids
+msgid "Beds and seats"
+msgstr "الأسرّة والمقاعد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_housing_recharge__month
+msgid "Any day of the month; its beds and seats are recharged."
+msgstr "أي يوم من الشهر؛ تُحمَّل أسرّته ومقاعده."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_housing_recharge__expense_account_id
+msgid "Project cost: debited on the work packages."
+msgstr "تكلفة المشروع: يُقيَّد مديناً على حزم العمل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_housing_recharge__recovery_account_id
+msgid "Credited: takes the cost out of camp and bus overhead."
+msgstr "يُقيَّد دائناً: يُخرج التكلفة من التكاليف العامة للسكن والحافلات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_housing_recharge__cost_type
+msgid "Where the recharge is reported in project budgets."
+msgstr "موضع ظهور التحميل في موازنات المشاريع."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_camp_bed_name_in_camp
+msgid "This camp already has a bed with this name."
+msgstr "يوجد في هذا السكن سرير بهذا الاسم."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_housing_rate_camp_month_once
+msgid "This camp already has a cost from this date."
+msgstr "لهذا السكن تكلفة تبدأ من هذا التاريخ."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_housing_rate_route_month_once
+msgid "This bus already has a cost from this date."
+msgstr "لهذه الحافلة تكلفة تبدأ من هذا التاريخ."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.camp_form
+msgid "e.g. Camp 2, Mussafah"
+msgstr "مثال: السكن 2، مصفح"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.route_form
+msgid "e.g. Camp 2 to the tower site"
+msgstr "مثال: من السكن 2 إلى موقع البرج"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.camp_form
+msgid ""
+"Rent, utilities, catering and upkeep of the whole camp, from the month each "
+"cost starts. Its beds share it day by day; the cost of empty beds stays in "
+"overhead."
+msgstr ""
+"إيجار السكن كاملاً ومرافقه وإعاشته وصيانته، اعتباراً من الشهر الذي تبدأ فيه "
+"كل تكلفة. تتقاسمها أسرّته يوماً بيوم، وتبقى تكلفة الأسرّة الشاغرة ضمن "
+"التكاليف العامة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.route_form
+msgid ""
+"Driver, fuel and upkeep, or the hire of the bus, from the month each cost "
+"starts. Its seats share it day by day; the cost of empty seats stays in "
+"overhead."
+msgstr ""
+"السائق والوقود والصيانة أو استئجار الحافلة، اعتباراً من الشهر الذي تبدأ فيه "
+"كل تكلفة. تتقاسمها مقاعدها يوماً بيوم، وتبقى تكلفة المقاعد الشاغرة ضمن "
+"التكاليف العامة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_assignment_search
+msgid "Current"
+msgstr "الحالية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_assignment_search
+msgid "Bus seats"
+msgstr "مقاعد الحافلات"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.housing_recharge_form
+msgid ""
+"Each worker carries the cost of their bed and bus seat for the days they "
+"held it in the month, spread over their work packages by timesheet hours. "
+"Each work package gets one labour cost, validated now; it posts when Finance"
+" or a Director accepts it, against the recovered account, so the cost leaves"
+" camp and bus overhead. Empty beds and seats, and workers without project "
+"time, stay in overhead. Running this again adds only what is still missing."
+msgstr ""
+"يتحمّل كل عامل تكلفة سريره ومقعده في الحافلة عن الأيام التي شغلهما فيها خلال"
+" الشهر، موزّعة على حزم عمله حسب ساعات الجداول الزمنية. تحصل كل حزمة عمل على "
+"تكلفة عمالة واحدة تُعتمد الآن، وتُرحَّل عند قبول المالية أو المدير لها مقابل"
+" حساب المسترد، فتخرج التكلفة من التكاليف العامة للسكن والحافلات. تبقى "
+"الأسرّة والمقاعد الشاغرة، والعمال الذين ليس لهم وقت على المشاريع، ضمن "
+"التكاليف العامة. إعادة التشغيل تضيف ما تبقّى فقط."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "Its cost is already recharged to projects. Archive it instead."
+msgstr "تكلفته محمّلة على المشاريع بالفعل. أرشفه بدلاً من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "A bus needs at least one seat."
+msgstr "تحتاج الحافلة إلى مقعد واحد على الأقل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid ""
+"Its cost is already recharged to projects with these seats. Add a new bus "
+"instead."
+msgstr ""
+"تكلفتها محمّلة على المشاريع بهذا العدد من المقاعد. أضف حافلة جديدة بدلاً من "
+"ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "A monthly cost belongs to one camp or one bus."
+msgstr "تخص التكلفة الشهرية سكناً واحداً أو حافلة واحدة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "A monthly cost cannot be negative."
+msgstr "لا يمكن أن تكون التكلفة الشهرية سالبة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "An HR manager or Finance sets camp and bus costs."
+msgstr "يحدد مدير الموارد البشرية أو المالية تكاليف السكن والحافلات."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid ""
+"This cost is already recharged to projects up to %s. Set a new cost from a "
+"later month instead."
+msgstr ""
+"هذه التكلفة محمّلة على المشاريع حتى %s. حدّد تكلفة جديدة من شهر لاحق بدلاً "
+"من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "Choose a bed for a bed, or a bus for a bus seat."
+msgstr "اختر سريراً للسرير، أو حافلة لمقعد الحافلة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "The bed or seat belongs to the employee's company."
+msgstr "يتبع السرير أو المقعد شركة الموظف."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "%s already has a bed for some of these dates."
+msgstr "لدى %s سرير في بعض هذه التواريخ."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "%s already has a bus seat for some of these dates."
+msgstr "لدى %s مقعد في حافلة في بعض هذه التواريخ."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "%(bed)s is already given to %(employee)s for some of these dates."
+msgstr "%(bed)s مخصص لـ %(employee)s في بعض هذه التواريخ."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "%(bus)s has %(seats)s seats, all taken on %(day)s."
+msgstr "في %(bus)s عدد %(seats)s مقاعد، وكلها مشغولة في %(day)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid ""
+"Its cost is already recharged to projects. End it and give a new bed or seat"
+" instead."
+msgstr ""
+"تكلفته محمّلة على المشاريع بالفعل. أنهِه وخصّص سريراً أو مقعداً جديداً بدلاً"
+" من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid ""
+"Its cost is already recharged to projects up to %s. End it on or after that "
+"day."
+msgstr "تكلفته محمّلة على المشاريع حتى %s. أنهِه في ذلك اليوم أو بعده."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "Its cost is already recharged to projects. End it instead."
+msgstr "تكلفته محمّلة على المشاريع بالفعل. أنهِه بدلاً من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "Finance recharges housing and transport to projects."
+msgstr "تتولى المالية تحميل السكن والنقل على المشاريع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "No worker had a bed or bus seat in %s."
+msgstr "لم يكن لأي عامل سرير أو مقعد في حافلة في %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid ""
+"%(amount)s of housing and transport is ready to recharge for %(count)s "
+"employees."
+msgstr "%(amount)s من السكن والنقل جاهزة للتحميل عن %(count)s موظف."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid ""
+"No project time this month, so their housing and transport stay in overhead:"
+" %(names)s."
+msgstr ""
+"لا وقت لهم على المشاريع هذا الشهر، فيبقى سكنهم ونقلهم ضمن التكاليف العامة: "
+"%(names)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid ""
+"Already recharged more than their beds and seats now cost: %(names)s. Check "
+"the monthly costs."
+msgstr ""
+"حُمّل عنهم أكثر مما تكلفه أسرّتهم ومقاعدهم الآن: %(names)s. راجع التكاليف "
+"الشهرية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid ""
+"%(amount)s of camp and bus cost is for empty beds and seats and stays in "
+"overhead."
+msgstr ""
+"%(amount)s من تكلفة السكن والحافلات تخص أسرّة ومقاعد شاغرة وتبقى ضمن "
+"التكاليف العامة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid ""
+"Choose the journal, the housing and transport cost account and the recovered"
+" account first."
+msgstr "اختر اليومية وحساب تكلفة السكن والنقل وحساب المسترد أولاً."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "Nothing more of this month is waiting to be recharged to projects."
+msgstr "لم يتبقَّ من هذا الشهر ما ينتظر التحميل على المشاريع."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "Housing and transport %(month)s to %(wbs)s"
+msgstr "السكن والنقل %(month)s إلى %(wbs)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/housing.py:0
+msgid "Some housing and transport was not recharged"
+msgstr "لم يُحمَّل بعض السكن والنقل"

@@ -305,3 +305,25 @@ labour_trueup_line_finance,Finance reads payroll cost spread to projects,jakh.la
 labour_trueup_line_company,Payroll cost spread lines company scope,jakh.labour.trueup.line,,crud,"[('company_id', 'in', company_ids)]"
 worker_access_hr,HR gives workers phone access,jakh.worker.access,hr.group_hr_user,crud,
 worker_access_company,Phone access company scope,jakh.worker.access,,crud,"[('employee_id.company_id', 'in', company_ids)]"
+camp_hr,HR keeps the camps,jakh.camp,hr.group_hr_user,crud,
+camp_finance,Finance reads the camps,jakh.camp,jakh_core.group_finance,r,
+camp_company,Camp company scope,jakh.camp,,crud,"[('company_id', 'in', company_ids)]"
+camp_bed_hr,HR keeps the camp beds,jakh.camp.bed,hr.group_hr_user,crud,
+camp_bed_finance,Finance reads the camp beds,jakh.camp.bed,jakh_core.group_finance,r,
+camp_bed_company,Camp bed company scope,jakh.camp.bed,,crud,"[('company_id', 'in', company_ids)]"
+transport_route_hr,HR keeps the worker buses,jakh.transport.route,hr.group_hr_user,crud,
+transport_route_finance,Finance reads the worker buses,jakh.transport.route,jakh_core.group_finance,r,
+transport_route_company,Worker bus company scope,jakh.transport.route,,crud,"[('company_id', 'in', company_ids)]"
+housing_rate_hr,HR reads camp and bus costs,jakh.housing.rate,hr.group_hr_user,r,
+housing_rate_manager,HR managers set camp and bus costs,jakh.housing.rate,hr.group_hr_manager,crud,
+housing_rate_finance,Finance sets camp and bus costs,jakh.housing.rate,jakh_core.group_finance,crud,
+housing_rate_company,Camp and bus cost company scope,jakh.housing.rate,,crud,"[('company_id', 'in', company_ids)]"
+housing_assignment_hr,HR gives workers beds and bus seats,jakh.housing.assignment,hr.group_hr_user,crud,
+housing_assignment_finance,Finance reads workers' beds and bus seats,jakh.housing.assignment,jakh_core.group_finance,r,
+housing_assignment_company,Bed and bus seat company scope,jakh.housing.assignment,,crud,"[('company_id', 'in', company_ids)]"
+housing_recharge_hr,HR reviews housing and transport recharged to projects,jakh.housing.recharge,hr.group_hr_manager,crud,
+housing_recharge_finance,Finance recharges housing and transport to projects,jakh.housing.recharge,jakh_core.group_finance,crud,
+housing_recharge_company,Housing and transport recharge company scope,jakh.housing.recharge,,crud,"[('company_id', 'in', company_ids)]"
+housing_recharge_line_hr,HR reads housing and transport recharged to projects,jakh.housing.recharge.line,hr.group_hr_manager,r,
+housing_recharge_line_finance,Finance reads housing and transport recharged to projects,jakh.housing.recharge.line,jakh_core.group_finance,r,
+housing_recharge_line_company,Housing and transport recharge lines company scope,jakh.housing.recharge.line,,crud,"[('company_id', 'in', company_ids)]"
