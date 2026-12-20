@@ -18932,7 +18932,9 @@ msgid "My pay, documents and time off"
 msgstr "راتبي ووثائقي وإجازاتي"
 
 #. module: jakh_resources
-#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_layout
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_payslips
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_payslip
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
 msgid "Back"
 msgstr "رجوع"
 
@@ -19088,3 +19090,5 @@ msgstr "مُنح الدخول عبر الهاتف وأُرسلت دعوة بال
 #: code:addons/jakh_resources/models/self_service.py:0
 msgid "Phone access given, but the invitation email could not be sent: %s"
 msgstr "مُنح الدخول عبر الهاتف، لكن تعذّر إرسال بريد الدعوة: %s"
+
+
