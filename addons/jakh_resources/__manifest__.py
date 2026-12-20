@@ -1,12 +1,12 @@
 {
     'name': 'JAKH People, Plant and Time',
-    'version': '20.0.1.47.0',
+    'version': '20.0.1.48.0',
     'category': 'Construction',
     'summary': 'Employees, time off, attendance, WBS timesheets, plant, fleet and purchase agreements in JAKH navigation',
     'author': 'JAKH',
     'license': 'LGPL-3',
     'depends': [
-        'jakh_core', 'jakh_operations', 'hr', 'hr_holidays', 'hr_attendance', 'hr_timesheet',
+        'jakh_core', 'jakh_operations', 'hr', 'hr_holidays', 'portal', 'hr_attendance', 'hr_timesheet',
         'maintenance', 'fleet', 'purchase_requisition',
         # Used by plant categories, equipment locations and custody; auto-installed until 31 October 2026.
         'stock_maintenance', 'hr_skills', 'hr_maintenance', 'hr_expense', 'survey', 'board',
@@ -25,7 +25,7 @@
              'data/wage_protection_data.xml', 'views/payroll_payment_views.xml',
              'views/payroll_overtime_views.xml', 'report/final_settlement.xml', 'views/final_settlement_views.xml',
              'views/payroll_labour_views.xml', 'data/document_renewal_data.xml', 'views/document_renewal_views.xml',
-             'views/midday_break_views.xml', 'views/labour_trueup_views.xml'],
+             'views/midday_break_views.xml', 'views/labour_trueup_views.xml', 'views/self_service_views.xml'],
     'assets': {
         # The attendance kiosk device page (its own bundle): no vendor logo (R40).
         'hr_attendance.assets_public_attendance': ['jakh_resources/static/src/kiosk_identity.xml'],'web.assets_backend': ['jakh_resources/static/src/employee_avatar.js', 'jakh_resources/static/src/employee_avatar.xml',

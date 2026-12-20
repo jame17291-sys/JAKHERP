@@ -284,6 +284,7 @@ msgstr "الإجازات"
 #: code:addons/jakh_resources/models/role_centre.py:0
 #: code:addons/jakh_resources/models/my_team.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payroll_settings_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_home
 msgid "Time off"
 msgstr "الإجازات"
 
@@ -1665,6 +1666,7 @@ msgstr "إعداد قيد الاستبعاد"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_payment_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.attendance_booking_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.labour_trueup_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
 msgid "Cancel"
 msgstr "إلغاء"
 
@@ -3194,6 +3196,7 @@ msgstr "فئة نوع الآلية، مثل معدات الرفع والمناو
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__kind
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_fine_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__kind
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
 msgid "Type"
 msgstr "النوع"
 
@@ -7138,6 +7141,7 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_attendance_booking__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -7177,6 +7181,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_attendance_booking__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -7239,6 +7244,7 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_attendance_booking__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -7487,6 +7493,7 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_attendance_booking__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -7645,6 +7652,7 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_attendance_booking__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -7684,6 +7692,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_attendance_booking__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -7779,6 +7788,7 @@ msgstr "الرسائل"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_request_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
 msgid "My requests"
 msgstr "طلباتي"
 
@@ -11102,6 +11112,7 @@ msgstr "التعيين"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__employee_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.midday_flag_search
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__employee_id
 msgid "Employee"
 msgstr "الموظف"
 
@@ -12694,6 +12705,7 @@ msgstr "خصم من الراتب"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__deductions
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__deductions
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_payslip
 msgid "Deductions"
 msgstr "الخصومات"
 
@@ -14504,6 +14516,7 @@ msgstr "يجب أن يرحّل الرواتب المعتمدة مراجع مال
 #. R47 payroll: shared product Arabic UI and validation.
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__allowances
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_payslip
 msgid "Allowances"
 msgstr "البدلات"
 
@@ -14544,6 +14557,7 @@ msgstr "الأساسي"
 #. module: jakh_resources
 #. R47 payroll: shared product Arabic UI and validation.
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_payslip
 msgid "Basic pay"
 msgstr "الراتب الأساسي"
 
@@ -14632,6 +14646,7 @@ msgstr "الإجمالي"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__gross
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report_line__gross
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_payslip
 msgid "Gross pay"
 msgstr "إجمالي الراتب"
 
@@ -14676,6 +14691,7 @@ msgstr "الصافي"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.payslip_document
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__net
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_payment_line__net
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_payslip
 msgid "Net pay"
 msgstr "صافي الراتب"
 
@@ -17004,12 +17020,14 @@ msgstr "تواريخ رمضان للعمل الإضافي"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__date_from
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_break__date_from
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
 msgid "First day"
 msgstr "اليوم الأول"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_ramadan__date_to
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_break__date_to
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
 msgid "Last day"
 msgstr "اليوم الأخير"
 
@@ -18262,6 +18280,7 @@ msgstr "تجديداتي"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_search
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_home
 msgid "Expired"
 msgstr "منتهٍ"
 
@@ -18810,3 +18829,262 @@ msgstr "تكلفة رواتب %(month)s إلى %(wbs)s"
 #: code:addons/jakh_resources/models/payroll_trueup.py:0
 msgid "Some payroll cost was not spread"
 msgstr "لم تُوزَّع بعض تكلفة الرواتب"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_worker_access
+msgid "Give a worker phone access"
+msgstr "منح العامل الدخول عبر الهاتف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_portal_user_id
+msgid "Phone sign-in"
+msgstr "حساب الدخول عبر الهاتف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_portal_user_id
+msgid ""
+"The portal sign-in this worker uses on the phone for payslips, documents and"
+" time off."
+msgstr ""
+"حساب البوابة الذي يستخدمه هذا العامل على الهاتف لكشوف الرواتب والوثائق "
+"والإجازات."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_portal_user_active
+msgid "Phone access on"
+msgstr "الدخول عبر الهاتف مفعّل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__login
+msgid "Sign-in email"
+msgstr "بريد الدخول"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_worker_access__login
+msgid ""
+"The worker signs in with this email address; the invitation to choose a "
+"password is sent to it."
+msgstr ""
+"يسجّل العامل الدخول بهذا البريد الإلكتروني، وتُرسل إليه الدعوة لاختيار كلمة "
+"المرور."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__lang
+msgid "Language"
+msgstr "اللغة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__send_invitation
+msgid "Email the invitation"
+msgstr "إرسال الدعوة بالبريد الإلكتروني"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_form_phone_access
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
+msgid "Give phone access"
+msgstr "منح الدخول عبر الهاتف"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_form_phone_access
+msgid ""
+"A portal sign-in for payslips, document dates and time off on the phone, "
+"without an ERP user."
+msgstr ""
+"حساب بوابة لكشوف الرواتب وتواريخ الوثائق والإجازات على الهاتف، دون مستخدم في"
+" النظام."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_form_phone_access
+msgid "End phone access"
+msgstr "إنهاء الدخول عبر الهاتف"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_form_phone_access
+msgid "The worker can no longer sign in on the phone. Continue?"
+msgstr "لن يتمكن العامل بعد الآن من الدخول عبر الهاتف. هل تريد المتابعة؟"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
+msgid ""
+"The worker signs in on the phone with this email address and sees only their"
+" own payslips, document dates and time off. They can ask for time off, which"
+" waits for approval. They get no ERP user."
+msgstr ""
+"يسجّل العامل الدخول على الهاتف بهذا البريد الإلكتروني ولا يرى إلا كشوف "
+"رواتبه وتواريخ وثائقه وإجازاته. يمكنه طلب إجازة تنتظر الموافقة. لا يحصل على "
+"مستخدم في النظام."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
+msgid "e.g. worker@example.com"
+msgstr "مثال: worker@example.com"
+
+#. module: jakh_resources
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "Phone access"
+msgstr "الدخول عبر الهاتف"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_home_link
+msgid "My pay, documents and time off"
+msgstr "راتبي ووثائقي وإجازاتي"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_layout
+msgid "Back"
+msgstr "رجوع"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_home
+msgid "Documents"
+msgstr "الوثائق"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_home
+msgid "No document dates are recorded yet."
+msgstr "لم تُسجَّل تواريخ أي وثائق بعد."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_home
+msgid "Renewal under way"
+msgstr "التجديد جارٍ"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_home
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_payslips
+msgid "Payslips"
+msgstr "كشوف الرواتب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_home
+msgid "All payslips"
+msgstr "كل كشوف الرواتب"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_home
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_payslips
+msgid "No payslips yet."
+msgstr "لا توجد كشوف رواتب بعد."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_home
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
+msgid "Ask for time off"
+msgstr "طلب إجازة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave_list
+msgid "No time off requests yet."
+msgstr "لا توجد طلبات إجازة بعد."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_payslip
+msgid "Questions about this payslip go to HR."
+msgstr "للاستفسار عن كشف الراتب هذا، تواصل مع الموارد البشرية."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
+msgid "Your request is sent. It waits for approval."
+msgstr "أُرسل طلبك، وهو بانتظار الموافقة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
+msgid "Choose…"
+msgstr "اختر…"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
+msgid "Reason (optional)"
+msgstr "السبب (اختياري)"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_leave
+msgid "Send request"
+msgstr "إرسال الطلب"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "HR officer access is required."
+msgstr "يلزم صلاحية مسؤول الموارد البشرية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "%s days left"
+msgstr "متبقٍّ %s يوم"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "%(first)s to %(last)s, %(days)s days"
+msgstr "من %(first)s إلى %(last)s، %(days)s يوم"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "Choose a type of time off."
+msgstr "اختر نوع الإجازة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "Choose the first and last day."
+msgstr "اختر اليوم الأول واليوم الأخير."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "The last day cannot be before the first."
+msgstr "لا يمكن أن يسبق اليوم الأخير اليوم الأول."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "Requested from the phone by %s."
+msgstr "طلبه %s من الهاتف."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "Enter the email address the worker signs in with."
+msgstr "أدخل البريد الإلكتروني الذي يسجّل به العامل الدخول."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "%s has an ERP account and uses the ERP itself."
+msgstr "لدى %s حساب في النظام ويستخدم النظام نفسه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid ""
+"The sign-in %s already belongs to another account; it is never taken over."
+msgstr "حساب الدخول %s يخص حساباً آخر بالفعل، ولا يُستولى عليه أبداً."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "A phone sign-in must not carry internal access."
+msgstr "يجب ألا يحمل حساب الدخول عبر الهاتف صلاحيات داخلية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "Phone access given to %(name)s (%(login)s)."
+msgstr "مُنح %(name)s الدخول عبر الهاتف (%(login)s)."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "Phone access given and an invitation emailed to %s."
+msgstr "مُنح الدخول عبر الهاتف وأُرسلت دعوة بالبريد إلى %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "Phone access given, but the invitation email could not be sent: %s"
+msgstr "مُنح الدخول عبر الهاتف، لكن تعذّر إرسال بريد الدعوة: %s"
