@@ -101,7 +101,9 @@ class TestEmiratisation(PayrollCase):
         self.assertIn("The ministry's last assessment recorded: %s, QA-SYNTHETIC-HR20." % day(1).strftime('%d/%m/%Y'),
                       self.check().summary)
 
-        figures.with_user(self.preparer).unlink()
+        with self.assertRaises(AccessError):     # kept as history: only the administrator removes figures
+            figures.with_user(self.preparer).unlink()
+        figures.sudo().unlink()
         self.assertTrue(self.env['jakh.audit.event'].sudo().search_count([
             ('operation', '=', 'emiratisation.figures_removed'), ('resource_model', '=', 'jakh.emiratisation.year')]))
 
