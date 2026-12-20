@@ -56,3 +56,4 @@ from . import midday_flags
 from . import attendance_timesheet
 from . import payroll_trueup
 from . import self_service
+from . import housing

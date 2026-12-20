@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- HR-22: camps with their beds, worker buses with their seats, each worker's bed and seat, and the monthly
+       recharge of their cost to the projects. -->
+  <record id="employee_form_housing" model="ir.ui.view">
+    <field name="name">hr.employee.form.jakh.housing</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook/page[@name='personal_information']" position="after">
+        <page name="jakh_housing" string="Housing and transport" groups="hr.group_hr_user">
+          <field name="jakh_housing_ids" context="{'default_employee_id': id}">
+            <list editable="bottom">
+              <field name="kind"/>
+              <field name="bed_id" required="kind == 'bed'" readonly="kind != 'bed'" options="{'no_create': True}"/>
+              <field name="route_id" required="kind == 'seat'" readonly="kind != 'seat'" options="{'no_create': True}"/>
+              <field name="date_from"/>
+              <field name="date_to"/>
+              <field name="note" optional="show"/>
+              <field name="company_id" column_invisible="1"/>
+            </list>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="camp_list" model="ir.ui.view">
+    <field name="name">jakh.camp.list</field>
+    <field name="model">jakh.camp</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="location"/>
+        <field name="bed_count"/>
+        <field name="occupied_count"/>
+        <field name="currency_id" column_invisible="1"/>
+        <field name="monthly_cost"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="camp_form" model="ir.ui.view">
+    <field name="name">jakh.camp.form</field>
+    <field name="model">jakh.camp</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+          <div class="oe_title"><h1><field name="name" placeholder="e.g. Camp 2, Mussafah"/></h1></div>
+          <group>
+            <group>
+              <field name="location"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="active" invisible="1"/>
+            </group>
+            <group>
+              <field name="currency_id" invisible="1"/>
+              <field name="monthly_cost"/>
+              <field name="bed_count"/>
+              <field name="occupied_count"/>
+            </group>
+          </group>
+          <notebook>
+            <page name="beds" string="Beds">
+              <field name="bed_ids">
+                <list editable="bottom">
+                  <field name="name"/>
+                </list>
+              </field>
+            </page>
+            <page name="cost" string="Monthly cost" groups="hr.group_hr_manager,jakh_core.group_finance">
+              <p class="text-muted">Rent, utilities, catering and upkeep of the whole camp, from the month each cost starts. Its beds share it day by day; the cost of empty beds stays in overhead.</p>
+              <field name="rate_ids">
+                <list editable="bottom">
+                  <field name="date_from"/>
+                  <field name="currency_id" column_invisible="1"/>
+                  <field name="monthly_cost"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_camp" model="ir.actions.act_window">
+    <field name="name">Camps</field>
+    <field name="res_model">jakh.camp</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <record id="route_list" model="ir.ui.view">
+    <field name="name">jakh.transport.route.list</field>
+    <field name="model">jakh.transport.route</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="name"/>
+        <field name="vehicle_id"/>
+        <field name="seats"/>
+        <field name="occupied_count"/>
+        <field name="currency_id" column_invisible="1"/>
+        <field name="monthly_cost"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="route_form" model="ir.ui.view">
+    <field name="name">jakh.transport.route.form</field>
+    <field name="model">jakh.transport.route</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+          <div class="oe_title"><h1><field name="name" placeholder="e.g. Camp 2 to the tower site"/></h1></div>
+          <group>
+            <group>
+              <field name="vehicle_id" options="{'no_create': True}"/>
+              <field name="seats"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+              <field name="active" invisible="1"/>
+            </group>
+            <group>
+              <field name="currency_id" invisible="1"/>
+              <field name="monthly_cost"/>
+              <field name="occupied_count"/>
+            </group>
+          </group>
+          <notebook>
+            <page name="cost" string="Monthly cost" groups="hr.group_hr_manager,jakh_core.group_finance">
+              <p class="text-muted">Driver, fuel and upkeep, or the hire of the bus, from the month each cost starts. Its seats share it day by day; the cost of empty seats stays in overhead.</p>
+              <field name="rate_ids">
+                <list editable="bottom">
+                  <field name="date_from"/>
+                  <field name="currency_id" column_invisible="1"/>
+                  <field name="monthly_cost"/>
+                </list>
+              </field>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="action_route" model="ir.actions.act_window">
+    <field name="name">Worker buses</field>
+    <field name="res_model">jakh.transport.route</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <record id="housing_assignment_list" model="ir.ui.view">
+    <field name="name">jakh.housing.assignment.list</field>
+    <field name="model">jakh.housing.assignment</field>
+    <field name="arch" type="xml">
+      <list editable="bottom">
+        <field name="employee_id" options="{'no_create': True}"/>
+        <field name="kind"/>
+        <field name="bed_id" required="kind == 'bed'" readonly="kind != 'bed'" options="{'no_create': True}"/>
+        <field name="route_id" required="kind == 'seat'" readonly="kind != 'seat'" options="{'no_create': True}"/>
+        <field name="date_from"/>
+        <field name="date_to"/>
+        <field name="note" optional="show"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="housing_assignment_search" model="ir.ui.view">
+    <field name="name">jakh.housing.assignment.search</field>
+    <field name="model">jakh.housing.assignment</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="employee_id"/>
+        <field name="camp_id"/>
+        <field name="route_id"/>
+        <filter name="current" string="Current" domain="['|', ('date_to', '=', False), ('date_to', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+        <separator/>
+        <filter name="beds" string="Beds" domain="[('kind', '=', 'bed')]"/>
+        <filter name="seats" string="Bus seats" domain="[('kind', '=', 'seat')]"/>
+        <group>
+          <filter name="by_camp" string="Camp" context="{'group_by': 'camp_id'}"/>
+          <filter name="by_route" string="Bus" context="{'group_by': 'route_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_housing_assignment" model="ir.actions.act_window">
+    <field name="name">Beds and bus seats</field>
+    <field name="res_model">jakh.housing.assignment</field>
+    <field name="view_mode">list</field>
+    <field name="context">{'search_default_current': 1}</field>
+  </record>
+
+  <record id="housing_recharge_form" model="ir.ui.view">
+    <field name="name">jakh.housing.recharge.form</field>
+    <field name="model">jakh.housing.recharge</field>
+    <field name="arch" type="xml">
+      <form>
+        <p>Each worker carries the cost of their bed and bus seat for the days they held it in the month, spread over their work packages by timesheet hours. Each work package gets one labour cost, validated now; it posts when Finance or a Director accepts it, against the recovered account, so the cost leaves camp and bus overhead. Empty beds and seats, and workers without project time, stay in overhead. Running this again adds only what is still missing.</p>
+        <group>
+          <group><field name="company_id" invisible="1"/><field name="month"/><field name="cost_type"/></group>
+          <group groups="jakh_core.group_financial"><field name="journal_id" options="{'no_create': True}"/><field name="expense_account_id" options="{'no_create': True}"/><field name="recovery_account_id" options="{'no_create': True}"/></group>
+        </group>
+        <field name="summary" nolabel="1" class="text-muted"/>
+        <footer>
+          <button name="action_recharge" string="Recharge to projects" type="object" class="btn-primary" groups="jakh_core.group_finance"/>
+          <button string="Cancel" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_housing_recharge" model="ir.actions.act_window">
+    <field name="name">Recharge housing and transport</field>
+    <field name="res_model">jakh.housing.recharge</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+
+  <record id="housing_recharge_line_list" model="ir.ui.view">
+    <field name="name">jakh.housing.recharge.line.list</field>
+    <field name="model">jakh.housing.recharge.line</field>
+    <field name="arch" type="xml">
+      <list create="false" edit="false" delete="false">
+        <field name="month"/>
+        <field name="employee_id"/>
+        <field name="kind"/>
+        <field name="project_id"/>
+        <field name="wbs_id"/>
+        <field name="hours" sum="Total"/>
+        <field name="currency_id" column_invisible="1"/>
+        <field name="amount" sum="Total"/>
+        <field name="feed_id"/>
+        <field name="feed_state" widget="badge"/>
+      </list>
+    </field>
+  </record>
+  <record id="housing_recharge_line_search" model="ir.ui.view">
+    <field name="name">jakh.housing.recharge.line.search</field>
+    <field name="model">jakh.housing.recharge.line</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="employee_id"/>
+        <field name="project_id"/>
+        <group>
+          <filter name="by_month" string="Month" context="{'group_by': 'month:month'}"/>
+          <filter name="by_project" string="Project" context="{'group_by': 'project_id'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="action_housing_recharge_line" model="ir.actions.act_window">
+    <field name="name">Housing and transport recharged</field>
+    <field name="res_model">jakh.housing.recharge.line</field>
+    <field name="view_mode">list</field>
+    <field name="context">{'search_default_by_month': 1}</field>
+  </record>
+
+  <menuitem id="menu_housing_root" name="Housing and transport" parent="jakh_core.menu_area_people"
+            groups="hr.group_hr_user,jakh_core.group_finance" sequence="46"/>
+  <menuitem id="menu_housing_assignment" name="Beds and bus seats" parent="menu_housing_root"
+            action="action_housing_assignment" groups="hr.group_hr_user" sequence="1"/>
+  <menuitem id="menu_camp" name="Camps" parent="menu_housing_root" action="action_camp" sequence="2"/>
+  <menuitem id="menu_route" name="Worker buses" parent="menu_housing_root" action="action_route" sequence="3"/>
+  <menuitem id="menu_housing_recharge" name="Recharge to projects" parent="menu_housing_root"
+            action="action_housing_recharge" groups="hr.group_hr_manager,jakh_core.group_finance" sequence="4"/>
+  <menuitem id="menu_housing_recharge_line" name="Recharged to projects" parent="menu_housing_root"
+            action="action_housing_recharge_line" groups="hr.group_hr_manager,jakh_core.group_finance" sequence="5"/>
+</odoo>
