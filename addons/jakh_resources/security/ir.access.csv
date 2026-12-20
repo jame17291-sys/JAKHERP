@@ -303,3 +303,5 @@ labour_trueup_company,Payroll cost spread company scope,jakh.labour.trueup,,crud
 labour_trueup_line_hr,HR reads payroll cost spread to projects,jakh.labour.trueup.line,hr.group_hr_manager,r,
 labour_trueup_line_finance,Finance reads payroll cost spread to projects,jakh.labour.trueup.line,jakh_core.group_finance,r,
 labour_trueup_line_company,Payroll cost spread lines company scope,jakh.labour.trueup.line,,crud,"[('company_id', 'in', company_ids)]"
+worker_access_hr,HR gives workers phone access,jakh.worker.access,hr.group_hr_user,crud,
+worker_access_company,Phone access company scope,jakh.worker.access,,crud,"[('employee_id.company_id', 'in', company_ids)]"

@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- HR-14: worker self-service on the phone. HR gives a worker a portal sign-in from the employee form; the worker
+     sees their own payslips, document dates and time off under /my/hr. -->
+<odoo>
+  <record id="employee_form_phone_access" model="ir.ui.view">
+    <field name="name">hr.employee.form.jakh.phone.access</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//group[@name='user']" position="inside">
+        <field name="jakh_portal_user_active" invisible="1" groups="hr.group_hr_user"/>
+        <field name="jakh_portal_user_id" invisible="user_id or not jakh_portal_user_id" groups="hr.group_hr_user"/>
+        <div colspan="2" class="d-flex gap-2" invisible="user_id" groups="hr.group_hr_user">
+          <button name="action_jakh_phone_access" type="object" class="btn btn-secondary" string="Give phone access"
+                  invisible="jakh_portal_user_active"
+                  help="A portal sign-in for payslips, document dates and time off on the phone, without an ERP user."/>
+          <button name="action_jakh_end_phone_access" type="object" class="btn btn-secondary" string="End phone access"
+                  invisible="not jakh_portal_user_active" confirm="The worker can no longer sign in on the phone. Continue?"/>
+        </div>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="worker_access_form" model="ir.ui.view">
+    <field name="name">jakh.worker.access.form</field>
+    <field name="model">jakh.worker.access</field>
+    <field name="arch" type="xml">
+      <form string="Phone access">
+        <p class="text-muted">The worker signs in on the phone with this email address and sees only their own payslips, document dates and time off. They can ask for time off, which waits for approval. They get no ERP user.</p>
+        <group>
+          <field name="employee_id"/>
+          <field name="login" placeholder="e.g. worker@example.com"/>
+          <field name="lang"/>
+          <field name="send_invitation"/>
+        </group>
+        <footer>
+          <button name="action_apply" type="object" class="btn-primary" string="Give phone access"/>
+          <button special="cancel" string="Cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+
+  <!-- The worker's pages. They receive plain values only. -->
+  <template id="self_service_home_link" inherit_id="portal.portal_my_home" name="My HR link">
+    <xpath expr="//div[hasclass('o_portal_docs')]" position="inside">
+      <div t-if="request.env['hr.employee']._jakh_has_self()" class="my-3">
+        <a class="btn btn-primary btn-lg w-100" href="/my/hr">My pay, documents and time off</a>
+      </div>
+    </xpath>
+  </template>
+
+  <template id="self_service_layout" name="My HR page">
+    <t t-call="portal.portal_layout">
+      <t t-set="no_breadcrumbs" t-value="True"/>
+      <div class="container py-3" style="max-width: 40rem;">
+        <t t-out="0"/>
+      </div>
+    </t>
+  </template>
+
+  <template id="self_service_home" name="My HR">
+    <t t-call="jakh_resources.self_service_layout">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0" t-out="worker['name']"/>
+      </div>
+      <p class="text-muted" t-out="worker['company']"/>
+      <section class="mb-4">
+        <h2 class="h5">Documents</h2>
+        <p t-if="not documents" class="text-muted">No document dates are recorded yet.</p>
+        <ul class="list-group">
+          <li t-foreach="documents" t-as="document"
+              t-att-class="'list-group-item d-flex justify-content-between align-items-center' + (' list-group-item-danger' if document['expired'] else ' list-group-item-warning' if document['soon'] else '')">
+            <span><t t-out="document['name']"/><small t-if="document['renewing']" class="d-block text-muted">Renewal under way</small></span>
+            <span class="text-end"><t t-out="document['expiry']"/>
+              <small t-if="document['expired']" class="d-block">Expired</small>
+              <small t-elif="document['soon']" class="d-block" t-out="document['left']"/>
+            </span>
+          </li>
+        </ul>
+      </section>
+      <section class="mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2 class="h5">Payslips</h2>
+          <a t-if="payslips" href="/my/hr/payslips" class="btn btn-link">All payslips</a>
+        </div>
+        <p t-if="not payslips" class="text-muted">No payslips yet.</p>
+        <div class="list-group">
+          <a t-foreach="payslips" t-as="slip" t-att-href="'/my/hr/payslip/%s' % slip['id']"
+             class="list-group-item list-group-item-action d-flex justify-content-between">
+            <span t-out="slip['month']"/><strong t-out="slip['net']"/>
+          </a>
+        </div>
+      </section>
+      <section class="mb-4">
+        <div class="d-flex justify-content-between align-items-center">
+          <h2 class="h5">Time off</h2>
+          <a href="/my/hr/leave" class="btn btn-primary">Ask for time off</a>
+        </div>
+        <t t-call="jakh_resources.self_service_leave_list"/>
+      </section>
+    </t>
+  </template>
+
+  <template id="self_service_leave_list" name="My time off list">
+    <p t-if="not leaves" class="text-muted mt-2">No time off requests yet.</p>
+    <ul class="list-group mt-2">
+      <li t-foreach="leaves" t-as="leave" class="list-group-item">
+        <div class="d-flex justify-content-between">
+          <span t-out="leave['type']"/>
+          <span t-att-class="'badge ' + ('text-bg-success' if leave['approved'] else 'text-bg-secondary' if leave['refused'] else 'text-bg-warning')" t-out="leave['state']"/>
+        </div>
+        <small class="text-muted" t-out="leave['period']"/>
+      </li>
+    </ul>
+  </template>
+
+  <template id="self_service_payslips" name="My payslips">
+    <t t-call="jakh_resources.self_service_layout">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">Payslips</h1>
+        <a href="/my/hr" class="btn btn-link px-0">Back</a>
+      </div>
+      <p t-if="not payslips" class="text-muted">No payslips yet.</p>
+      <div class="list-group">
+        <a t-foreach="payslips" t-as="slip" t-att-href="'/my/hr/payslip/%s' % slip['id']"
+           class="list-group-item list-group-item-action d-flex justify-content-between">
+          <span t-out="slip['month']"/><strong t-out="slip['net']"/>
+        </a>
+      </div>
+    </t>
+  </template>
+
+  <template id="self_service_payslip" name="My payslip">
+    <t t-call="jakh_resources.self_service_layout">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0" t-out="slip['month']"/>
+        <a href="/my/hr/payslips" class="btn btn-link px-0">Back</a>
+      </div>
+      <p class="text-muted mb-0" t-out="worker['name']"/>
+      <p class="text-muted" t-out="slip['company']"/>
+      <table class="table">
+        <tbody>
+          <tr><th>Basic pay</th><td class="text-end" t-out="slip['basic']"/></tr>
+          <tr><th>Allowances</th><td class="text-end" t-out="slip['allowances']"/></tr>
+          <tr><th>Gross pay</th><td class="text-end" t-out="slip['gross']"/></tr>
+          <tr t-if="slip['has_deductions']"><th>Deductions</th><td class="text-end" t-out="slip['deductions']"/></tr>
+          <tr class="table-light"><th>Net pay</th><td class="text-end fw-bold" t-out="slip['net']"/></tr>
+        </tbody>
+      </table>
+      <p class="text-muted small">Questions about this payslip go to HR.</p>
+    </t>
+  </template>
+
+  <template id="self_service_leave" name="Ask for time off">
+    <t t-call="jakh_resources.self_service_layout">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h4 mb-0">Ask for time off</h1>
+        <a href="/my/hr" class="btn btn-link px-0">Back</a>
+      </div>
+      <div t-if="sent" class="alert alert-success" role="status">Your request is sent. It waits for approval.</div>
+      <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
+      <form method="post" action="/my/hr/leave" class="mb-4">
+        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+        <div class="mb-3">
+          <label for="jakh_leave_type" class="form-label">Type</label>
+          <select id="jakh_leave_type" name="type_id" class="form-select" required="required">
+            <option value="">Choose…</option>
+            <option t-foreach="types" t-as="kind" t-att-value="kind['id']"
+                    t-att-selected="str(kind['id']) == values.get('type_id')" t-out="kind['name']"/>
+          </select>
+        </div>
+        <div class="row g-2 mb-3">
+          <div class="col-6">
+            <label for="jakh_leave_from" class="form-label">First day</label>
+            <input id="jakh_leave_from" type="date" name="date_from" class="form-control" required="required" t-att-value="values.get('date_from')"/>
+          </div>
+          <div class="col-6">
+            <label for="jakh_leave_to" class="form-label">Last day</label>
+            <input id="jakh_leave_to" type="date" name="date_to" class="form-control" required="required" t-att-value="values.get('date_to')"/>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="jakh_leave_reason" class="form-label">Reason (optional)</label>
+          <input id="jakh_leave_reason" type="text" name="reason" maxlength="200" class="form-control" t-att-value="values.get('reason')"/>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg w-100">Send request</button>
+      </form>
+      <h2 class="h5">My requests</h2>
+      <t t-call="jakh_resources.self_service_leave_list"/>
+    </t>
+  </template>
+</odoo>
