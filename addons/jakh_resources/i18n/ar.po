@@ -1401,6 +1401,7 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__feed_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -18244,6 +18245,7 @@ msgstr "خطوة تجديد المستند"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__done
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
 msgid "Done"
 msgstr "تم"
 
@@ -18905,17 +18907,6 @@ msgstr "لن يتمكن العامل بعد الآن من الدخول عبر ا
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
-msgid ""
-"The worker signs in on the phone with this email address and sees only their"
-" own payslips, document dates and time off. They can ask for time off, which"
-" waits for approval. They get no ERP user."
-msgstr ""
-"يسجّل العامل الدخول على الهاتف بهذا البريد الإلكتروني ولا يرى إلا كشوف "
-"رواتبه وتواريخ وثائقه وإجازاته. يمكنه طلب إجازة تنتظر الموافقة. لا يحصل على "
-"مستخدم في النظام."
-
-#. module: jakh_resources
-#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
 msgid "e.g. worker@example.com"
 msgstr "مثال: worker@example.com"
 
@@ -19090,5 +19081,125 @@ msgstr "مُنح الدخول عبر الهاتف وأُرسلت دعوة بال
 #: code:addons/jakh_resources/models/self_service.py:0
 msgid "Phone access given, but the invitation email could not be sent: %s"
 msgstr "مُنح الدخول عبر الهاتف، لكن تعذّر إرسال بريد الدعوة: %s"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__sign_in
+msgid "Signs in with"
+msgstr "يسجّل الدخول عبر"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_worker_access__sign_in__mobile
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__mobile
+msgid "Mobile number"
+msgstr "رقم الهاتف المحمول"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_worker_access__sign_in__email
+msgid "Email"
+msgstr "البريد الإلكتروني"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_worker_access__mobile
+msgid ""
+"The worker signs in with this number. HR shows them a setup code to scan at "
+"the site office; no text message is sent."
+msgstr ""
+"يسجّل العامل الدخول بهذا الرقم. تعرض عليه الموارد البشرية رمز إعداد يمسحه في"
+" مكتب الموقع، ولا تُرسل أي رسالة نصية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__existing_login
+msgid "Signs in as"
+msgstr "يسجّل الدخول باسم"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_worker_access__state__form
+msgid "Form"
+msgstr "النموذج"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_worker_access__state__code
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__qr_code
+msgid "Setup code"
+msgstr "رمز الإعداد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__setup_expiry
+msgid "Works until"
+msgstr "صالح حتى"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_form_phone_access
+msgid "New setup code"
+msgstr "رمز إعداد جديد"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_form_phone_access
+msgid ""
+"A new code for the worker to scan and choose a password, when they first "
+"sign in or forget it."
+msgstr ""
+"رمز جديد يمسحه العامل ليختار كلمة المرور، عند أول تسجيل دخول أو إذا نسيها."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
+msgid ""
+"The worker signs in on the phone and sees only their own payslips, document "
+"dates and time off. They can ask for time off, which waits for approval. "
+"They get no ERP user."
+msgstr ""
+"يسجّل العامل الدخول على الهاتف ولا يرى إلا كشوف رواتبه وتواريخ وثائقه "
+"وإجازاته. يمكنه طلب إجازة تنتظر الموافقة. لا يحصل على مستخدم في النظام."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
+msgid "e.g. 050 123 4567"
+msgstr "مثال: 050 123 4567"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
+msgid ""
+"Ask the worker to scan this code with their phone camera and choose a "
+"password. The code works once, until the time below. It stops working once "
+"they have signed in or a new code is made."
+msgstr ""
+"اطلب من العامل مسح هذا الرمز بكاميرا هاتفه واختيار كلمة مرور. يعمل الرمز مرة"
+" واحدة حتى الوقت المبيّن أدناه، ويتوقف عن العمل بعد تسجيل دخوله أو إصدار رمز"
+" جديد."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
+msgid "They sign in with"
+msgstr "يسجّل الدخول بـ"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.worker_access_form
+msgid ""
+"Show the code only to the worker. If it is lost or seen by someone else, "
+"make a new code: the old one stops working."
+msgstr ""
+"اعرض الرمز على العامل وحده. إذا فُقد أو رآه شخص آخر، أصدر رمزاً جديداً "
+"فيتوقف الرمز القديم عن العمل."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.login_mobile
+msgid "Email or mobile number"
+msgstr "البريد الإلكتروني أو رقم الهاتف المحمول"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.login_mobile
+msgid "Enter your email or mobile number"
+msgstr "أدخل بريدك الإلكتروني أو رقم هاتفك المحمول"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.self_service_layout
+msgid "Sign out"
+msgstr "تسجيل الخروج"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/self_service.py:0
+msgid "Enter the worker's mobile number, for example 050 123 4567."
+msgstr "أدخل رقم الهاتف المحمول للعامل، مثلاً 050 123 4567."
 
 

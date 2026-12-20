@@ -1,10 +1,14 @@
 """HR-14 (HR Phase 2, December 2026): worker self-service on the phone, through the portal.
 
-A synthetic worker without an ERP user gets a portal sign-in from HR. Signed in, they see their own posted payslips
+A synthetic worker without an ERP user gets a portal sign-in from HR, by email or by mobile number (HR-14b). Signed in, they see their own posted payslips
 and document dates and ask for time off, which waits for approval; another worker's payslip, an unposted payslip and
 the pages for anyone without phone access answer 404. Giving and ending phone access are audit events.
 """
 from datetime import date, timedelta
+import json
+from urllib.parse import parse_qs, urlsplit
+
+from freezegun import freeze_time
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
@@ -25,7 +29,7 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
     def give_access(self, employee, login):
         action = employee.with_user(self.preparer).action_jakh_phone_access()
         wizard = self.env['jakh.worker.access'].with_user(self.preparer).with_context(action['context']).create({
-            'login': login, 'lang': 'en_US', 'send_invitation': False})
+            'sign_in': 'email', 'login': login, 'lang': 'en_US', 'send_invitation': False})
         wizard.action_apply()
         user = employee.jakh_portal_user_id
         user.sudo().password = login
@@ -113,3 +117,69 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
         self.give_access(mason, 'qa.hr14.mason@example.com')
         self.assertEqual(mason.jakh_portal_user_id, user)
         self.assertTrue(user.active)
+
+    def test_a_worker_signs_in_with_a_mobile_number_set_up_in_person(self):
+        """HR-14b: the sign-in is the mobile number; HR shows a one-time code to scan; no message is sent."""
+        mason = self.employee('Mobile mason')
+        mason.mobile_phone = '050 123 4567'
+        Access = self.env['jakh.worker.access'].with_user(self.preparer)
+        context = mason.with_user(self.preparer).action_jakh_phone_access()['context']
+        wizard = Access.with_context(context).create({'lang': 'en_US'})
+        self.assertEqual((wizard.sign_in, wizard.mobile), ('mobile', '050 123 4567'))
+        action = wizard.action_apply()
+        user = mason.jakh_portal_user_id
+        self.assertEqual(user.login, '+971501234567')
+        self.assertFalse(user.partner_id.email)
+        self.assertTrue(user.share)
+        # The window turns into the setup code; the audit names the number masked.
+        self.assertEqual((action['res_model'], action['res_id']), (wizard._name, wizard.id))
+        self.assertEqual(wizard.state, 'code')
+        self.assertTrue(wizard.qr_code and wizard.setup_expiry)
+        self.assertEqual(wizard.existing_login, '+971501234567')
+        for kind in ('worker_access.granted', 'worker_access.setup_code'):
+            details = json.loads(self.audits(kind, mason).details)
+            self.assertEqual(details['login'], '+97150•••••67')
+            self.assertNotIn('501234567', self.audits(kind, mason).details)
+
+        # The same number typed another way, or something that is not a number, is refused.
+        other = self.employee('Mobile carpenter')
+        for typed in ('+971 50 123 4567', 'not a number'):
+            with self.subTest(typed=typed), self.assertRaises(UserError):
+                Access.with_context(default_employee_id=other.id).create({
+                    'sign_in': 'mobile', 'mobile': typed, 'lang': 'en_US'}).action_apply()
+
+        # Each new code cancels the earlier ones; a code expires after the set hours.
+        Partner = self.env['res.partner'].sudo()
+
+        def token(link):
+            return parse_qs(urlsplit(link).query)['token'][0]
+
+        first, second = Access._jakh_setup_link(user, 24), Access._jakh_setup_link(user, 24)
+        self.assertFalse(Partner._get_partner_from_token(token(first)))
+        self.assertEqual(Partner._get_partner_from_token(token(second)), user.partner_id)
+        with freeze_time(fields.Datetime.now() + timedelta(hours=25)):
+            self.assertFalse(Partner._get_partner_from_token(token(second)))
+
+        # The worker scans the code and chooses a password; the code then stops working.
+        self.authenticate(None, None)
+        self.assertIn('Email or mobile number', self.url_open('/web/login').text)
+        self.assertEqual(self.url_open('/web/reset_password?' + urlsplit(second).query).status_code, 200)
+        done = self.url_open('/web/reset_password', data={
+            'token': token(second), 'password': 'Synthetic-phone-14b', 'confirm_password': 'Synthetic-phone-14b',
+            'csrf_token': self.csrf_token()})
+        self.assertIn('Your password has been reset successfully.', done.text)
+        self.assertFalse(Partner._get_partner_from_token(token(second)))
+        user.invalidate_recordset()
+        user.with_user(user)._check_credentials(
+            {'login': user.login, 'password': 'Synthetic-phone-14b', 'type': 'password'}, {'interactive': False})
+
+        # They sign in typing the number the local way, and every page offers Sign out.
+        self.authenticate('050 123 4567', 'Synthetic-phone-14b')
+        home = self.url_open('/my/hr')
+        self.assertEqual(home.status_code, 200)
+        self.assertIn('/web/session/logout', home.text)
+
+        # Ending phone access cancels any code still out.
+        third = Access._jakh_setup_link(user, 24)
+        mason.with_user(self.preparer).action_jakh_end_phone_access()
+        self.assertFalse(Partner._get_partner_from_token(token(third)))

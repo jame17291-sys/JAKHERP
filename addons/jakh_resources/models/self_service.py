@@ -6,13 +6,20 @@ time off, and takes a time off request, which waits for approval as any other. T
 worker's own records, as superuser, and pass plain values to the templates. Giving and ending phone access are audit
 events. Staff with an internal account keep using the ERP itself.
 """
-from datetime import date
+import base64
+import secrets
+from datetime import date, timedelta
+
+from werkzeug.urls import url_encode
 
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
+from odoo.fields import Domain
 from odoo.tools.float_utils import float_repr
 from odoo.tools.misc import format_amount, format_date
 from odoo.tools.translate import LazyTranslate
+
+from .mobile_sign_in import candidates, is_mobile_login, mask, normalise
 
 
 _lt = LazyTranslate('jakh_resources')
@@ -51,6 +58,7 @@ class EmployeeSelfService(models.Model):
             if not user.active:
                 continue
             user.active = False
+            user.partner_id.signup_cancel()
             self.env['jakh.audit.event']._append(employee.company_id, 'worker_access.ended', employee,
                                                  {'user_id': user.id})
         return True
@@ -159,43 +167,84 @@ class WorkerAccess(models.TransientModel):
     _description = 'Give a worker phone access'
 
     employee_id = fields.Many2one('hr.employee', string='Employee', required=True, readonly=True)
-    login = fields.Char(string='Sign-in email', required=True,
+    sign_in = fields.Selection([('mobile', 'Mobile number'), ('email', 'Email')], string='Signs in with',
+                               required=True, default='mobile')
+    mobile = fields.Char(string='Mobile number',
+                         help='The worker signs in with this number. HR shows them a setup code to scan at the site '
+                              'office; no text message is sent.')
+    login = fields.Char(string='Sign-in email',
                         help='The worker signs in with this email address; the invitation to choose a password is '
                              'sent to it.')
     lang = fields.Selection(selection='_lang_selection', string='Language', required=True,
                             default=lambda self: self.env.lang if self.env.lang in dict(self._lang_selection()) else 'en_US')
     send_invitation = fields.Boolean(string='Email the invitation', default=True)
+    existing_login = fields.Char(string='Signs in as', compute='_compute_existing_login')
+    state = fields.Selection([('form', 'Form'), ('code', 'Setup code')], string='Status', default='form', required=True)
+    qr_code = fields.Binary(string='Setup code', readonly=True, attachment=False)
+    setup_expiry = fields.Datetime(string='Works until', readonly=True)
 
     @api.model
     def _lang_selection(self):
         return self.env['res.lang'].get_installed()
 
+    @api.depends('employee_id')
+    def _compute_existing_login(self):
+        for wizard in self:
+            wizard.existing_login = wizard.employee_id.sudo().jakh_portal_user_id.login or False
+
     @api.model
     def default_get(self, fields_list):
         values = super().default_get(fields_list)
         employee = self.env['hr.employee'].browse(values.get('employee_id') or self.env.context.get('default_employee_id'))
-        if employee and 'login' in fields_list and not values.get('login'):
-            values['login'] = employee.sudo().private_email or employee.sudo().work_email or False
+        if not employee:
+            return values
+        employee = employee.sudo()
+        email = employee.private_email or employee.work_email or False
+        if 'login' in fields_list and not values.get('login'):
+            values['login'] = email
+        if 'mobile' in fields_list and not values.get('mobile'):
+            values['mobile'] = employee.mobile_phone or False
+        if 'sign_in' in fields_list and not self.env.context.get('default_sign_in'):
+            existing = employee.jakh_portal_user_id.login
+            if existing:
+                values['sign_in'] = 'mobile' if is_mobile_login(existing) else 'email'
+            elif email and not employee.mobile_phone:
+                values['sign_in'] = 'email'
         return values
+
+    def _jakh_new_login(self, company):
+        """The new sign-in, checked: a mobile number in its international form, or an email address."""
+        Users = self.env['res.users'].sudo().with_context(active_test=False)
+        if self.sign_in == 'mobile':
+            login = normalise(self.mobile, company.country_id.phone_code)
+            if not login:
+                raise UserError(self.env._(_lt("Enter the worker's mobile number, for example 050 123 4567.")))
+            taken = Users.search_count([('login', '=', login)])
+        else:
+            login = (self.login or '').strip().lower()
+            if '@' not in login:
+                raise UserError(self.env._(_lt('Enter the email address the worker signs in with.')))
+            taken = Users.search_count([('login', '=ilike', login)])
+        if taken:
+            raise UserError(self.env._(_lt('The sign-in %s already belongs to another account; it is never '
+                                           'taken over.', login)))
+        return login
 
     def action_apply(self):
         self.ensure_one()
         require_hr(self.env)
         employee = self.employee_id.sudo()
-        login = (self.login or '').strip().lower()
-        if '@' not in login:
-            raise UserError(self.env._(_lt('Enter the email address the worker signs in with.')))
         if employee.user_id:
             raise UserError(self.env._(_lt('%s has an ERP account and uses the ERP itself.', employee.name)))
         Users = self.env['res.users'].sudo().with_context(active_test=False)
         user = employee.jakh_portal_user_id
         company = employee.company_id
         if not user:
-            if Users.search_count([('login', '=ilike', login)]):
-                raise UserError(self.env._(_lt('The sign-in %s already belongs to another account; it is never '
-                                               'taken over.', login)))
-            partner = self.env['res.partner'].sudo().create({'name': employee.name, 'email': login, 'lang': self.lang,
-                                                             'company_id': company.id})
+            login = self._jakh_new_login(company)
+            mobile = is_mobile_login(login)
+            partner = self.env['res.partner'].sudo().create({
+                'name': employee.name, 'email': False if mobile else login, 'phone': login if mobile else False,
+                'lang': self.lang, 'company_id': company.id})
             user = Users.with_context(no_reset_password=True).create({
                 'name': employee.name, 'login': login, 'partner_id': partner.id, 'lang': self.lang,
                 'group_ids': [Command.set(self.env.ref('base.group_portal').ids)],
@@ -206,7 +255,9 @@ class WorkerAccess(models.TransientModel):
         else:
             user.write({'active': True, 'lang': self.lang})
         self.env['jakh.audit.event']._append(company, 'worker_access.granted', employee, {
-            'user_id': user.id, 'login': user.login})
+            'user_id': user.id, 'login': mask(user.login)})
+        if is_mobile_login(user.login):
+            return self._jakh_show_code(user)
         message, kind = self.env._(_lt('Phone access given to %(name)s (%(login)s).', name=employee.name,
                                        login=user.login)), 'success'
         if self.send_invitation and user.state == 'new':
@@ -221,3 +272,46 @@ class WorkerAccess(models.TransientModel):
         return {'type': 'ir.actions.client', 'tag': 'display_notification',
                 'params': {'message': message, 'type': kind, 'sticky': kind != 'success',
                            'next': {'type': 'ir.actions.act_window_close'}}}
+
+    @api.model
+    def _jakh_setup_hours(self):
+        """How long a setup code works, in hours: the jakh_resources.phone_setup_hours setting, 24 by default."""
+        return self.env['ir.config_parameter'].sudo().get_int('jakh_resources.phone_setup_hours') or 24
+
+    @api.model
+    def _jakh_setup_link(self, user, hours):
+        """Odoo's own set-password link for the worker. It is signed, works until it expires, and stops working once
+        it is used or the worker signs in. Odoo accepts a link only while its setup type is the partner's current one,
+        so each code gets a type of its own: a new code cancels the earlier ones, and ending phone access cancels all."""
+        partner = user.partner_id.sudo()
+        partner.signup_prepare(signup_type='jakh_phone_' + secrets.token_hex(8))
+        token = partner._generate_signup_token(expiration=hours)
+        return '%s/web/reset_password?%s' % (partner.get_base_url(), url_encode({'db': self.env.cr.dbname,
+                                                                                 'token': token}))
+
+    def _jakh_show_code(self, user):
+        """Show the set-password link as a QR code for the worker to scan in person; no message is sent."""
+        hours = self._jakh_setup_hours()
+        link = self._jakh_setup_link(user, hours)
+        image = self.env['ir.actions.report'].barcode('QR', link, width=360, height=360)
+        self.write({'state': 'code', 'qr_code': base64.b64encode(image),
+                    'setup_expiry': fields.Datetime.now() + timedelta(hours=hours)})
+        employee = self.employee_id.sudo()
+        self.env['jakh.audit.event']._append(employee.company_id, 'worker_access.setup_code', employee, {
+            'user_id': user.id, 'login': mask(user.login), 'hours': hours})
+        return {'type': 'ir.actions.act_window', 'res_model': self._name, 'res_id': self.id, 'view_mode': 'form',
+                'views': [(False, 'form')], 'target': 'new', 'name': self.env._(_lt('Phone access'))}
+
+
+class UsersMobileSignIn(models.Model):
+    _inherit = 'res.users'
+
+    def _get_login_domain(self, login):
+        """A worker types their mobile number the local way (050 123 4567) or the international way; both find
+        their phone sign-in. Only portal sign-ins kept as a mobile number are matched this way."""
+        domain = super()._get_login_domain(login)
+        codes = self.env['res.company'].sudo().search([]).country_id.mapped('phone_code')
+        numbers = [number for number in candidates(login, codes) if number != login]
+        if numbers:
+            domain |= Domain('login', 'in', numbers) & Domain('share', '=', True)
+        return domain
