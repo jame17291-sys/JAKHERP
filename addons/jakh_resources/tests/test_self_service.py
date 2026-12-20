@@ -14,6 +14,11 @@ from odoo.tests.common import new_test_user
 from .test_payroll_inputs import YEAR, PayrollCase
 
 
+def heading(html):
+    """The page heading, to name what was there when a check fails."""
+    return html[html.find('<h1'):][:300]
+
+
 @tagged('post_install', '-at_install', 'jakh')
 class TestWorkerSelfService(HttpCase, PayrollCase):
 
@@ -60,7 +65,7 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
         self.authenticate(user.login, user.login)
         home = self.url_open('/my/hr')
         self.assertEqual(home.status_code, 200)
-        self.assertIn('QA HR-01 Phone mason', home.text)
+        self.assertIn('<h1 class="h4 mb-0">QA HR-01 Phone mason</h1>', home.text, heading(home.text))
         self.assertIn('Visa', home.text)
         self.assertIn('Expired', home.text)
         self.assertNotIn('QA HR-01 Phone carpenter', home.text)
@@ -74,7 +79,7 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
         self.assertIn('/my/hr/payslip/%d' % slip.id, self.url_open('/my/hr').text)
         page = self.url_open('/my/hr/payslip/%d' % slip.id)
         self.assertEqual(page.status_code, 200)
-        self.assertIn('November %d' % YEAR, page.text)
+        self.assertIn('<h1 class="h4 mb-0">November %d</h1>' % YEAR, page.text, heading(page.text))
         self.assertIn('Net pay', page.text)
         self.assertEqual(self.url_open('/my/hr/payslip/%d' % other_slip.id).status_code, 404)
 

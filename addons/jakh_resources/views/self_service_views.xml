@@ -55,8 +55,8 @@
       <t t-set="no_breadcrumbs" t-value="True"/>
       <div class="container py-3" style="max-width: 40rem;">
         <div class="d-flex justify-content-between align-items-center mb-3">
-          <h1 class="h4 mb-0"><t t-out="title"/></h1>
-          <a t-if="back" t-att-href="back" class="btn btn-link px-0">Back</a>
+          <h1 class="h4 mb-0"><t t-out="jakh_hr_title"/></h1>
+          <a t-if="jakh_hr_back" t-att-href="jakh_hr_back" class="btn btn-link px-0">Back</a>
         </div>
         <t t-out="0"/>
       </div>
@@ -65,7 +65,7 @@
 
   <template id="self_service_home" name="My HR">
     <t t-call="jakh_resources.self_service_layout">
-      <t t-set="title" t-value="worker['name']"/>
+      <t t-set="jakh_hr_title" t-value="worker['name']"/>
       <p class="text-muted" t-out="worker['company']"/>
       <section class="mb-4">
         <h2 class="h5">Documents</h2>
@@ -119,8 +119,8 @@
 
   <template id="self_service_payslips" name="My payslips">
     <t t-call="jakh_resources.self_service_layout">
-      <t t-set="title">Payslips</t>
-      <t t-set="back" t-value="'/my/hr'"/>
+      <t t-set="jakh_hr_title">Payslips</t>
+      <t t-set="jakh_hr_back" t-value="'/my/hr'"/>
       <p t-if="not payslips" class="text-muted">No payslips yet.</p>
       <div class="list-group">
         <a t-foreach="payslips" t-as="slip" t-att-href="'/my/hr/payslip/%s' % slip['id']"
@@ -133,8 +133,8 @@
 
   <template id="self_service_payslip" name="My payslip">
     <t t-call="jakh_resources.self_service_layout">
-      <t t-set="title" t-value="slip['month']"/>
-      <t t-set="back" t-value="'/my/hr/payslips'"/>
+      <t t-set="jakh_hr_title" t-value="slip['month']"/>
+      <t t-set="jakh_hr_back" t-value="'/my/hr/payslips'"/>
       <p class="text-muted mb-0" t-out="worker['name']"/>
       <p class="text-muted" t-out="slip['company']"/>
       <table class="table">
@@ -152,8 +152,8 @@
 
   <template id="self_service_leave" name="Ask for time off">
     <t t-call="jakh_resources.self_service_layout">
-      <t t-set="title">Ask for time off</t>
-      <t t-set="back" t-value="'/my/hr'"/>
+      <t t-set="jakh_hr_title">Ask for time off</t>
+      <t t-set="jakh_hr_back" t-value="'/my/hr'"/>
       <div t-if="sent" class="alert alert-success" role="status">Your request is sent. It waits for approval.</div>
       <div t-if="error" class="alert alert-danger" role="alert" t-out="error"/>
       <form method="post" action="/my/hr/leave" class="mb-4">
