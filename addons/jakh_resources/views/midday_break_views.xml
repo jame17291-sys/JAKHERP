@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- HR-12: outdoor workers clocked in during the summer midday break. The break of each year is entered on the
+       payroll settings. -->
+  <record id="midday_flag_list" model="ir.ui.view">
+    <field name="name">jakh.midday.flag.list</field>
+    <field name="model">jakh.midday.flag</field>
+    <field name="arch" type="xml">
+      <list create="false" delete="false" decoration-warning="state == 'to_review'" decoration-muted="state != 'to_review'">
+        <field name="date"/>
+        <field name="employee_id"/>
+        <field name="check_in"/>
+        <field name="check_out"/>
+        <field name="minutes" sum="Total"/>
+        <field name="activity_ids" widget="list_activity" optional="show"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+        <field name="state" widget="badge" decoration-warning="state == 'to_review'" decoration-info="state == 'exception'" decoration-danger="state == 'not_allowed'"/>
+      </list>
+    </field>
+  </record>
+  <record id="midday_flag_form" model="ir.ui.view">
+    <field name="name">jakh.midday.flag.form</field>
+    <field name="model">jakh.midday.flag</field>
+    <field name="arch" type="xml">
+      <form create="false" delete="false">
+        <header>
+          <button name="action_exception" type="object" string="Allowed exception" class="btn-primary" invisible="state != 'to_review'"/>
+          <button name="action_not_allowed" type="object" string="Not allowed" invisible="state != 'to_review'"/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-warning" role="status" invisible="state != 'to_review'">This outdoor worker's attendance runs into the summer midday break set in the payroll settings. Record it as an allowed exception, with the reason the work could not stop, or as not allowed, with what was done.</div>
+          <group>
+            <group>
+              <field name="employee_id"/>
+              <field name="date"/>
+              <field name="minutes"/>
+              <field name="window_id" invisible="1"/>
+            </group>
+            <group>
+              <field name="check_in"/>
+              <field name="check_out"/>
+              <field name="attendance_id"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+            </group>
+          </group>
+          <group>
+            <field name="reason" readonly="state != 'to_review'"/>
+            <field name="reviewed_by_id" invisible="state == 'to_review'"/>
+            <field name="reviewed_on" invisible="state == 'to_review'"/>
+          </group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="midday_flag_search" model="ir.ui.view">
+    <field name="name">jakh.midday.flag.search</field>
+    <field name="model">jakh.midday.flag</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="employee_id"/>
+        <filter name="to_review" string="To review" domain="[('state', '=', 'to_review')]"/>
+        <filter name="exception" string="Allowed exceptions" domain="[('state', '=', 'exception')]"/>
+        <filter name="not_allowed" string="Not allowed" domain="[('state', '=', 'not_allowed')]"/>
+        <group>
+          <filter name="by_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+          <filter name="by_day" string="Day" context="{'group_by': 'date:day'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="midday_flag_action" model="ir.actions.act_window">
+    <field name="name">Midday break</field>
+    <field name="res_model">jakh.midday.flag</field>
+    <field name="view_mode">list,form</field>
+    <field name="context">{'search_default_to_review': 1}</field>
+    <field name="help" type="html"><p class="o_view_nocontent_smiling_face">No work during the midday break</p><p>Mark outdoor workers on their employee form and enter each year's midday break in the payroll settings. An outdoor worker's attendance that runs into the break is listed here.</p></field>
+  </record>
+  <menuitem id="menu_midday_flag" name="Midday break" parent="jakh_core.menu_area_people"
+            action="midday_flag_action" groups="hr.group_hr_user,hr_attendance.group_hr_attendance_officer" sequence="31"/>
+
+  <record id="employee_form_outdoor" model="ir.ui.view">
+    <field name="name">hr.employee.form.jakh.outdoor</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+      <field name="work_location_id" position="after">
+        <field name="jakh_outdoor_work" groups="hr.group_hr_user"/>
+      </field>
+    </field>
+  </record>
+</odoo>

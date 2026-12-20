@@ -287,3 +287,10 @@ document_renewal_user,HR renews employees' documents,jakh.document.renewal,hr.gr
 document_renewal_company,Document renewal company scope,jakh.document.renewal,,crud,"[('company_id', 'in', company_ids)]"
 document_renewal_step_user,HR ticks the renewal checklist,jakh.document.renewal.step,hr.group_hr_user,crud,
 document_renewal_step_company,Document renewal step company scope,jakh.document.renewal.step,,crud,"[('company_id', 'in', company_ids)]"
+midday_break_hr,HR sets the midday break,jakh.midday.break,hr.group_hr_manager,crud,
+midday_break_user,HR reads the midday break,jakh.midday.break,hr.group_hr_user,r,
+midday_break_finance,Finance reads the midday break,jakh.midday.break,jakh_core.group_finance,r,
+midday_break_company,Midday break company scope,jakh.midday.break,,crud,"[('company_id', 'in', company_ids)]"
+midday_flag_hr,HR reviews work in the midday break,jakh.midday.flag,hr.group_hr_user,ru,
+midday_flag_attendance,Attendance officers review work in the midday break,jakh.midday.flag,hr_attendance.group_hr_attendance_officer,ru,
+midday_flag_company,Midday flag company scope,jakh.midday.flag,,crud,"[('company_id', 'in', company_ids)]"
