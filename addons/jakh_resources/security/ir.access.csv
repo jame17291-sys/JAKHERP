@@ -294,3 +294,12 @@ midday_break_company,Midday break company scope,jakh.midday.break,,crud,"[('comp
 midday_flag_hr,HR reviews work in the midday break,jakh.midday.flag,hr.group_hr_user,ru,
 midday_flag_attendance,Attendance officers review work in the midday break,jakh.midday.flag,hr_attendance.group_hr_attendance_officer,ru,
 midday_flag_company,Midday flag company scope,jakh.midday.flag,,crud,"[('company_id', 'in', company_ids)]"
+attendance_booking_officer,Attendance officers book attendance to timesheets,jakh.attendance.booking,hr_attendance.group_hr_attendance_officer,crud,
+attendance_booking_hr,HR books attendance to timesheets,jakh.attendance.booking,hr.group_hr_user,crud,
+attendance_booking_company,Attendance booking company scope,jakh.attendance.booking,,crud,"[('company_id', 'in', company_ids)]"
+labour_trueup_hr,HR reviews payroll cost spread to projects,jakh.labour.trueup,hr.group_hr_manager,crud,
+labour_trueup_finance,Finance spreads payroll cost to projects,jakh.labour.trueup,jakh_core.group_finance,crud,
+labour_trueup_company,Payroll cost spread company scope,jakh.labour.trueup,,crud,"[('company_id', 'in', company_ids)]"
+labour_trueup_line_hr,HR reads payroll cost spread to projects,jakh.labour.trueup.line,hr.group_hr_manager,r,
+labour_trueup_line_finance,Finance reads payroll cost spread to projects,jakh.labour.trueup.line,jakh_core.group_finance,r,
+labour_trueup_line_company,Payroll cost spread lines company scope,jakh.labour.trueup.line,,crud,"[('company_id', 'in', company_ids)]"

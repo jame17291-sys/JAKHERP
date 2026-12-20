@@ -118,16 +118,32 @@ class AttendanceMidday(models.Model):
 
     def write(self, vals):
         result = super().write(vals)
-        if {'check_in', 'check_out', 'employee_id'} & set(vals):
+        if {'check_in', 'check_out', 'employee_id', 'time_rule_id', 'source_attendance_id'} & set(vals):
             self._jakh_midday_flag()
         return result
 
+    def unlink(self):
+        sources = self.sudo().source_attendance_id
+        result = super().unlink()
+        sources.exists()._jakh_midday_flag()
+        return result
+
+    def _jakh_worked(self):
+        """True for time worked: the attendance itself, a part the time rules cut from it or its overtime, not the
+        record a minimum-hours rule adds for the hours missing."""
+        self.ensure_one()
+        return not (self.time_rule_id and self.time_rule_id.threshold_operator != 'exceed')
+
     def _jakh_midday_flag(self):
         """Flag, or update the unreviewed flag of, each completed attendance of an outdoor worker that runs into the
-        midday break of its company. A time rule's output (overtime of the same span) is not flagged again."""
+        midday break of its company. Odoo's time rules cut an attendance into parts (the attendance up to its
+        overtime, then the overtime and any rest, each linked to it): the parts are counted together, on the first
+        attendance."""
         Flag = self.env['jakh.midday.flag'].sudo()
-        for attendance in self.sudo():
-            if not attendance.check_out or attendance.source_attendance_id:
+        for attendance in self.sudo().mapped(lambda record: record.source_attendance_id or record):
+            spans = (attendance | attendance.overtime_attendance_ids).filtered(
+                lambda part: part.check_out and part._jakh_worked())
+            if not attendance.check_out:
                 continue
             employee = attendance.employee_id
             existing = Flag.search([('attendance_id', '=', attendance.id)], limit=1)
@@ -139,7 +155,9 @@ class AttendanceMidday(models.Model):
                                                window.hour_to) for window in settings.midday_break_ids]
                 zone = ZoneInfo(employee._get_tz())
                 local = lambda moment: moment.replace(tzinfo=ZoneInfo('UTC')).astimezone(zone).replace(tzinfo=None)
-                found = midday_break.overlaps(local(attendance.check_in), local(attendance.check_out), windows)
+                for part in spans:
+                    found += midday_break.overlaps(local(part.check_in), local(part.check_out), windows)
+                found.sort(key=lambda overlap: overlap.day)
             if existing and existing.state != 'to_review':
                 continue                                   # a reviewed flag stays as it was reviewed
             if not found:
@@ -147,7 +165,8 @@ class AttendanceMidday(models.Model):
                     super(MiddayFlag, existing).unlink()   # the attendance was corrected before review
                 continue
             values = {'employee_id': employee.id, 'company_id': employee.company_id.id, 'window_id': found[0].key,
-                      'date': found[0].day, 'check_in': attendance.check_in, 'check_out': attendance.check_out,
+                      'date': found[0].day, 'check_in': min(spans.mapped('check_in')),
+                      'check_out': max(spans.mapped('check_out')),
                       'minutes': sum(overlap.minutes for overlap in found)}
             if existing:
                 existing.write(values)

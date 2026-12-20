@@ -371,6 +371,7 @@ EXCLUDED = {
     'jakh.document.renewal.step': 'Copied from the checklist when a renewal opens and ticked on its form',
     'jakh.midday.break': 'The summer midday break of each year, entered on the payroll settings screen',
     'jakh.midday.flag': 'Created from attendances during the midday break and reviewed on screen; never imported',
+    'jakh.labour.trueup.line': 'Created when Finance spreads a posted payroll to projects; never imported',
     'jakh.wps.company': 'Company WPS provider settings, configured on their screen',
     'jakh.wps.export': 'Immutable WPS salary files, generated from approved payroll',
     'jakh.workforce.localization': 'Workforce localization assessments, recorded from the authority portal on their screen',
