@@ -80,7 +80,8 @@ class DataCentre(models.AbstractModel):
             return self.env._('Procurement and materials')
         if key in ('account', 'cost', 'cashflow', 'landed', 'payment', 'bank', 'earned', 'contract'):
             return self.env._('Finance and cost control')
-        if key in ('employee', 'training', 'labour', 'hr', 'fleet', 'maintenance', 'equipment', 'plant', 'fixed', 'returnable'):
+        if key in ('employee', 'training', 'labour', 'hr', 'fleet', 'maintenance', 'equipment', 'plant', 'fixed', 'returnable',
+                   'camp', 'housing', 'transport'):
             return self.env._('People and equipment')
         if key in ('assurance', 'document', 'rfi', 'submittal'):
             return self.env._('Quality and documents')

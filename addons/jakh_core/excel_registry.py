@@ -372,6 +372,8 @@ EXCLUDED = {
     'jakh.midday.break': 'The summer midday break of each year, entered on the payroll settings screen',
     'jakh.midday.flag': 'Created from attendances during the midday break and reviewed on screen; never imported',
     'jakh.labour.trueup.line': 'Created when Finance spreads a posted payroll to projects; never imported',
+    'jakh.housing.rate': 'Monthly costs of camps and buses, set on their screen by an HR manager or Finance and audited',
+    'jakh.housing.recharge.line': 'Created when Finance recharges housing and transport to projects; never imported',
     'jakh.wps.company': 'Company WPS provider settings, configured on their screen',
     'jakh.wps.export': 'Immutable WPS salary files, generated from approved payroll',
     'jakh.workforce.localization': 'Workforce localization assessments, recorded from the authority portal on their screen',
@@ -450,6 +452,10 @@ PLANNED = {
     'jakh.assurance.case': 'Quality and HSE: cases',
     'jakh.document': 'Documents: controlled documents',
     'jakh.document.revision': 'Documents: document revisions',
+    'jakh.camp': 'HR: camps',
+    'jakh.camp.bed': 'HR: beds of each camp',
+    'jakh.transport.route': 'HR: worker buses',
+    'jakh.housing.assignment': "HR: workers' beds and bus seats",
 }
 
 # Native screens people enter construction data on. Each is classified above like a JAKH model;
