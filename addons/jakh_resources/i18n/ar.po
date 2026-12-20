@@ -579,6 +579,8 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -1383,6 +1385,7 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -2254,6 +2257,8 @@ msgstr "الفئة أو النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__sequence
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check_line__sequence
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__sequence
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_checklist_item__sequence
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__sequence
 msgid "Sequence"
 msgstr "التسلسل"
 
@@ -3134,6 +3139,7 @@ msgstr "الموارد البشرية"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__active
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_course__active
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_alert_day__active
 msgid "Active"
 msgstr "نشطة"
 
@@ -3260,6 +3266,8 @@ msgstr "غير مملوكة للشركة"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_whereabouts__owner_partner_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__owner_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_search
 msgid "Owner"
 msgstr "المالك"
 
@@ -3751,6 +3759,7 @@ msgstr "لا توجد بطاقات أسعار داخلية بعد"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.equipment_rate_form
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__note_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__note
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__note
 msgid "Notes"
 msgstr "الملاحظات"
 
@@ -5554,6 +5563,7 @@ msgstr "الحركة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__my_activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__my_activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__my_activity_date_deadline
 msgid "My Activity Deadline"
 msgstr "الموعد النهائي لنشاطاتي"
 
@@ -6747,6 +6757,7 @@ msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشار
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
@@ -6762,6 +6773,7 @@ msgstr "إجراء مطلوب"
 #: code:addons/jakh_resources/models/employee_360.py:0
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_ids
 msgid "Activities"
 msgstr "الأنشطة"
 
@@ -6775,6 +6787,7 @@ msgstr "الأنشطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_exception_decoration
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_exception_decoration
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_exception_decoration
 msgid "Activity Exception Decoration"
 msgstr "زخرفة استثناء النشاط"
 
@@ -6788,6 +6801,7 @@ msgstr "زخرفة استثناء النشاط"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_plans_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_plans_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_plans_ids
 msgid "Activity Plans"
 msgstr "خطط الأنشطة"
 
@@ -6801,6 +6815,7 @@ msgstr "خطط الأنشطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_state
 msgid "Activity State"
 msgstr "حالة النشاط"
 
@@ -6814,6 +6829,7 @@ msgstr "حالة النشاط"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_type_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_type_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_type_icon
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
@@ -6878,6 +6894,7 @@ msgstr "على الأقل"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -7074,6 +7091,10 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report_line__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_alert_day__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_checklist_item__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -7104,6 +7125,10 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report_line__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_alert_day__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_checklist_item__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -7157,6 +7182,10 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report_line__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_alert_day__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_checklist_item__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -7227,6 +7256,7 @@ msgstr "التكلفة الخارجية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
 
@@ -7246,6 +7276,7 @@ msgstr "المتابعون"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
@@ -7342,6 +7373,7 @@ msgstr "التنفيذ"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
@@ -7390,6 +7422,10 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report_line__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_alert_day__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_checklist_item__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -7403,6 +7439,7 @@ msgstr "المعرّف"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_exception_icon
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_exception_icon
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_exception_icon
 msgid "Icon"
 msgstr "الأيقونة"
 
@@ -7414,6 +7451,7 @@ msgstr "الأيقونة"
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_exception_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__activity_exception_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__activity_exception_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__activity_exception_icon
 msgid "Icon to indicate an exception activity."
 msgstr "أيقونة تدل على نشاط استثنائي."
 
@@ -7480,6 +7518,7 @@ msgstr "الاستئجار الداخلي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -7533,6 +7572,10 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report_line__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_alert_day__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_checklist_item__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -7563,6 +7606,10 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_slip_line__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report_line__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_alert_day__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_checklist_item__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -7609,6 +7656,7 @@ msgstr "آلة أو مادة في طلب معدات وأدوات"
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_type_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__activity_type_icon
 #: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__activity_type_icon
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__activity_type_icon
 msgid "Material Symbols icon e.g. checklist"
 msgstr "أيقونة Material Symbols مثل checklist"
 
@@ -7628,6 +7676,7 @@ msgstr "أيقونة Material Symbols مثل checklist"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
@@ -7647,6 +7696,7 @@ msgstr "خطأ في تسليم الرسالة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -7688,6 +7738,7 @@ msgstr "يحتاج موافقة فريق الآليات والمعدات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_calendar_event_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_calendar_event_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_calendar_event_id
 msgid "Next Activity Calendar Event"
 msgstr "حدث التقويم للنشاط التالي"
 
@@ -7701,6 +7752,7 @@ msgstr "حدث التقويم للنشاط التالي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_date_deadline
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_date_deadline
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_date_deadline
 msgid "Next Activity Deadline"
 msgstr "الموعد النهائي للنشاط التالي"
 
@@ -7714,6 +7766,7 @@ msgstr "الموعد النهائي للنشاط التالي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_summary
 msgid "Next Activity Summary"
 msgstr "ملخص النشاط التالي"
 
@@ -7727,6 +7780,7 @@ msgstr "ملخص النشاط التالي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_type_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_type_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_type_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_type_id
 msgid "Next Activity Type"
 msgstr "نوع النشاط التالي"
 
@@ -7799,6 +7853,7 @@ msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآلي�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
@@ -7818,6 +7873,7 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
@@ -8010,6 +8066,7 @@ msgstr "أُنشئ من يومية الموقع بتاريخ %s."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -8071,6 +8128,7 @@ msgstr "تُنشأ طلبات الشراء للطلب من إجراء التنف
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_fine__activity_user_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll__activity_user_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__activity_user_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__activity_user_id
 msgid "Responsible User"
 msgstr "المستخدم المسؤول"
 
@@ -8095,6 +8153,7 @@ msgstr "إعادة لإجراء تغييرات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_final_settlement__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية"
 
@@ -8149,6 +8208,7 @@ msgstr "المواصفات"
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_state
 #: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__activity_state
 #: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__activity_state
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__activity_state
 msgid "Status based on activities\nOverdue: Due date is already passed\nToday: Activity date is today\nPlanned: Future activities."
 msgstr "الحالة حسب الأنشطة\nمتأخر: تجاوز تاريخ الاستحقاق\nاليوم: تاريخ النشاط هو اليوم\nمخطط: أنشطة مستقبلية."
 
@@ -8312,6 +8372,7 @@ msgstr "تُنشأ عمليات النقل للطلب من إجراء التنف
 #: model:ir.model.fields,help:jakh_resources.field_jakh_fleet_fine__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_resources.field_jakh_payroll__activity_exception_decoration
 #: model:ir.model.fields,help:jakh_resources.field_jakh_final_settlement__activity_exception_decoration
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__activity_exception_decoration
 msgid "Type of the exception activity on record."
 msgstr "نوع النشاط الاستثنائي في السجل."
 
@@ -8762,6 +8823,7 @@ msgstr "مغلق"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__closed_by
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__renewed_by_id
 msgid "Closed by"
 msgstr "أغلقه"
 
@@ -8773,6 +8835,7 @@ msgstr "أغلقه %s."
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_hire_order__closed_at
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__renewed_on
 msgid "Closed on"
 msgstr "تاريخ الإغلاق"
 
@@ -9142,6 +9205,8 @@ msgstr "سجل الاستئجار: الآليات المستأجرة في الم
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_search
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_fleet_accident__state__open
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_search
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_renewal__state__open
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_search
 msgid "Open"
 msgstr "مفتوح"
 
@@ -10944,6 +11009,7 @@ msgstr "التعيين"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_provision_line__employee_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.final_settlement_document
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report_line__employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__employee_id
 msgid "Employee"
 msgstr "الموظف"
 
@@ -12644,6 +12710,8 @@ msgstr ""
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/employee_360.py:0
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_renewal__document__emirates_id
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_checklist_item__document__emirates_id
 msgid "Emirates ID"
 msgstr "الهوية الإماراتية"
 
@@ -13311,6 +13379,8 @@ msgstr "دوام جزئي"
 #. module: jakh_resources
 #. odoo-python
 #: code:addons/jakh_resources/models/employee_360.py:0
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_renewal__document__passport
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_checklist_item__document__passport
 msgid "Passport"
 msgstr "جواز السفر"
 
@@ -13531,6 +13601,7 @@ msgstr "العمل عن بُعد"
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_renewal
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_renewal
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__renewal_id
 msgid "Renewal"
 msgstr "التجديد"
 
@@ -14073,6 +14144,8 @@ msgstr "سجل المركبات · %(name)s"
 #. odoo-python
 #: code:addons/jakh_resources/models/employee_360.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_renewal__document__visa
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_checklist_item__document__visa
 msgid "Visa"
 msgstr "التأشيرة"
 
@@ -14177,6 +14250,8 @@ msgstr "نمط العمل"
 #. odoo-python
 #: code:addons/jakh_resources/models/employee_360.py:0
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employment_contract_document
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_renewal__document__work_permit
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_checklist_item__document__work_permit
 msgid "Work permit"
 msgstr "تصريح العمل"
 
@@ -17928,3 +18003,293 @@ msgstr "لم يُعدّ كشف رواتب لهذا الشهر: يُعرض وقت
 #: code:addons/jakh_resources/models/payroll_labour.py:0
 msgid "Choose one of your selected companies."
 msgstr "اختر إحدى الشركات المحددة لديك."
+
+#. module: jakh_resources
+#. odoo-python
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_renewal__document__health_insurance
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_checklist_item__document__health_insurance
+#: code:addons/jakh_resources/models/employee_360.py:0
+msgid "Health insurance"
+msgstr "التأمين الصحي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_health_insurance_expiry
+msgid "Health insurance expiry"
+msgstr "انتهاء التأمين الصحي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_health_insurance_expiry
+msgid ""
+"Expiry date of the employer-paid health insurance. Document renewals alert "
+"on it like the visa."
+msgstr ""
+"تاريخ انتهاء التأمين الصحي الذي يدفعه صاحب العمل. تنبّه تجديدات المستندات "
+"إليه كما تنبّه إلى التأشيرة."
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_document_alert_day
+msgid "Document renewal alert day"
+msgstr "يوم تنبيه تجديد المستند"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_alert_day__days
+msgid "Days before expiry"
+msgstr "الأيام قبل الانتهاء"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_alert_day__days
+msgid ""
+"The renewal owner gets a to-do this many days before a document expires."
+msgstr ""
+"يتلقى المسؤول عن التجديد مهمة قبل انتهاء المستند بهذا العدد من الأيام."
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_document_checklist_item
+msgid "Document renewal checklist step"
+msgstr "خطوة في قائمة تحقق تجديد المستند"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_checklist_item__document
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__document
+msgid "Document"
+msgstr "المستند"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_checklist_item__name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__name
+msgid "Step"
+msgstr "الخطوة"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_document_renewal
+msgid "Document renewal"
+msgstr "تجديد مستند"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__expiry_date
+msgid "Expires on"
+msgstr "ينتهي في"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__days_left
+msgid "Days left"
+msgstr "الأيام المتبقية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__owner_id
+msgid "Who sees the renewal through. The alerts go to them."
+msgstr "من يتابع التجديد حتى إتمامه. تصل التنبيهات إليه."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_renewal__state__done
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_form
+msgid "Renewed"
+msgstr "تم التجديد"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_renewal__state__cancelled
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_form
+msgid "Not renewed"
+msgstr "لم يُجدَّد"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__alerted
+msgid "Alerted"
+msgstr "تم التنبيه"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__alert_days
+msgid "Last alert (days before expiry)"
+msgstr "آخر تنبيه (أيام قبل الانتهاء)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__alert_days
+msgid "0 once the document has expired."
+msgstr "0 بعد انتهاء المستند."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__step_ids
+msgid "Checklist"
+msgstr "قائمة التحقق"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__new_expiry_date
+msgid "New expiry date"
+msgstr "تاريخ الانتهاء الجديد"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_document_renewal_step
+msgid "Document renewal step"
+msgstr "خطوة تجديد المستند"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__done
+msgid "Done"
+msgstr "تم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__done_by_id
+msgid "Done by"
+msgstr "نفّذه"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal_step__done_on
+msgid "Done on"
+msgstr "نُفّذ في"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_form
+msgid ""
+"The government and insurer steps are done outside JAKH. Tick each step here "
+"as it is done, then enter the new expiry date and mark the renewal as "
+"renewed: the date goes onto the employee."
+msgstr ""
+"تُنجز خطوات الجهات الحكومية وشركة التأمين خارج JAKH. ضع علامة على كل خطوة "
+"هنا عند إنجازها، ثم أدخل تاريخ الانتهاء الجديد وحدّد أن التجديد تم: ينتقل "
+"التاريخ إلى سجل الموظف."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_form
+msgid "Notes; say why if the document is not renewed."
+msgstr "ملاحظات؛ اذكر السبب إن لم يُجدَّد المستند."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_search
+msgid "My renewals"
+msgstr "تجديداتي"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_search
+msgid "Expired"
+msgstr "منتهٍ"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_search
+msgid "Expiring within 30 days"
+msgstr "ينتهي خلال 30 يومًا"
+
+#. module: jakh_resources
+#. odoo-python
+#: model:ir.actions.act_window,name:jakh_resources.document_renewal_action
+#: model:ir.ui.menu,name:jakh_resources.menu_document_renewal_root
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "Document renewals"
+msgstr "تجديد المستندات"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:jakh_resources.menu_document_renewal
+msgid "Renewals"
+msgstr "التجديدات"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:jakh_resources.menu_document_alert_day
+msgid "Alert days"
+msgstr "أيام التنبيه"
+
+#. module: jakh_resources
+#: model:ir.ui.menu,name:jakh_resources.menu_document_checklist_item
+msgid "Checklists"
+msgstr "قوائم التحقق"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.document_alert_day_action
+msgid "Renewal alert days"
+msgstr "أيام تنبيه التجديد"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.document_checklist_item_action
+msgid "Renewal checklists"
+msgstr "قوائم تحقق التجديد"
+
+#. module: jakh_resources
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_visa_1
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_work_permit_1
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_emirates_id_1
+msgid "Tell the employee and collect what the renewal needs"
+msgstr "أبلغ الموظف واجمع ما يحتاجه التجديد"
+
+#. module: jakh_resources
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_visa_2
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_work_permit_2
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_emirates_id_2
+msgid "Submit the renewal to the authority (outside JAKH)"
+msgstr "قدّم التجديد إلى الجهة المختصة (خارج JAKH)"
+
+#. module: jakh_resources
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_visa_3
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_work_permit_3
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_emirates_id_3
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_passport_2
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_health_insurance_2
+msgid "Attach the renewed document to the employee"
+msgstr "أرفق المستند المجدَّد بسجل الموظف"
+
+#. module: jakh_resources
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_passport_1
+msgid "Tell the employee that the passport needs renewing"
+msgstr "أبلغ الموظف بأن جواز السفر يحتاج إلى تجديد"
+
+#. module: jakh_resources
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_health_insurance_1
+msgid "Renew the policy with the insurer (outside JAKH)"
+msgstr "جدّد الوثيقة لدى شركة التأمين (خارج JAKH)"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "This document of this employee already has an open renewal."
+msgstr "لهذا المستند لدى هذا الموظف تجديد مفتوح بالفعل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "Renewals are kept: mark one as not renewed instead."
+msgstr "تُحفظ التجديدات: حدّد بدلًا من ذلك أنه لم يُجدَّد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "Only an open renewal can be closed."
+msgstr "لا يمكن إغلاق إلا تجديد مفتوح."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "Tick each step of the checklist first: %(steps)s."
+msgstr "ضع علامة على كل خطوة في قائمة التحقق أولًا: %(steps)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "Enter the new expiry date, later than the one being renewed."
+msgstr "أدخل تاريخ الانتهاء الجديد، بعد التاريخ الذي يُجدَّد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "Say in the notes why the document is not renewed."
+msgstr "اذكر في الملاحظات سبب عدم تجديد المستند."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "%(document)s of %(employee)s expired on %(date)s"
+msgstr "انتهت صلاحية %(document)s لـ %(employee)s في %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "%(document)s of %(employee)s expires on %(date)s"
+msgstr "تنتهي صلاحية %(document)s لـ %(employee)s في %(date)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "Documents to renew: %(count)s new alerts today."
+msgstr "مستندات للتجديد: %(count)s تنبيهات جديدة اليوم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/document_renewal.py:0
+msgid "The checklist of a closed renewal is kept as it was."
+msgstr "تُحفظ قائمة التحقق لتجديد مغلق كما هي."

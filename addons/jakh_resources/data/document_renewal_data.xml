@@ -1,0 +1,72 @@
+<odoo>
+  <!-- HR-10: the alert days and the renewal checklists. Data, not code: HR edits them on their screens, and a
+       database's own changes are kept on update. The government and insurer steps are done outside JAKH. -->
+  <data noupdate="1">
+    <record id="document_alert_day_90" model="jakh.document.alert.day"><field name="days">90</field></record>
+    <record id="document_alert_day_60" model="jakh.document.alert.day"><field name="days">60</field></record>
+    <record id="document_alert_day_30" model="jakh.document.alert.day"><field name="days">30</field></record>
+
+    <record id="document_step_visa_1" model="jakh.document.checklist.item">
+      <field name="document">visa</field><field name="sequence">1</field>
+      <field name="name">Tell the employee and collect what the renewal needs</field>
+    </record>
+    <record id="document_step_visa_2" model="jakh.document.checklist.item">
+      <field name="document">visa</field><field name="sequence">2</field>
+      <field name="name">Submit the renewal to the authority (outside JAKH)</field>
+    </record>
+    <record id="document_step_visa_3" model="jakh.document.checklist.item">
+      <field name="document">visa</field><field name="sequence">3</field>
+      <field name="name">Attach the renewed document to the employee</field>
+    </record>
+    <record id="document_step_work_permit_1" model="jakh.document.checklist.item">
+      <field name="document">work_permit</field><field name="sequence">1</field>
+      <field name="name">Tell the employee and collect what the renewal needs</field>
+    </record>
+    <record id="document_step_work_permit_2" model="jakh.document.checklist.item">
+      <field name="document">work_permit</field><field name="sequence">2</field>
+      <field name="name">Submit the renewal to the authority (outside JAKH)</field>
+    </record>
+    <record id="document_step_work_permit_3" model="jakh.document.checklist.item">
+      <field name="document">work_permit</field><field name="sequence">3</field>
+      <field name="name">Attach the renewed document to the employee</field>
+    </record>
+    <record id="document_step_emirates_id_1" model="jakh.document.checklist.item">
+      <field name="document">emirates_id</field><field name="sequence">1</field>
+      <field name="name">Tell the employee and collect what the renewal needs</field>
+    </record>
+    <record id="document_step_emirates_id_2" model="jakh.document.checklist.item">
+      <field name="document">emirates_id</field><field name="sequence">2</field>
+      <field name="name">Submit the renewal to the authority (outside JAKH)</field>
+    </record>
+    <record id="document_step_emirates_id_3" model="jakh.document.checklist.item">
+      <field name="document">emirates_id</field><field name="sequence">3</field>
+      <field name="name">Attach the renewed document to the employee</field>
+    </record>
+    <record id="document_step_passport_1" model="jakh.document.checklist.item">
+      <field name="document">passport</field><field name="sequence">1</field>
+      <field name="name">Tell the employee that the passport needs renewing</field>
+    </record>
+    <record id="document_step_passport_2" model="jakh.document.checklist.item">
+      <field name="document">passport</field><field name="sequence">2</field>
+      <field name="name">Attach the renewed document to the employee</field>
+    </record>
+    <record id="document_step_health_insurance_1" model="jakh.document.checklist.item">
+      <field name="document">health_insurance</field><field name="sequence">1</field>
+      <field name="name">Renew the policy with the insurer (outside JAKH)</field>
+    </record>
+    <record id="document_step_health_insurance_2" model="jakh.document.checklist.item">
+      <field name="document">health_insurance</field><field name="sequence">2</field>
+      <field name="name">Attach the renewed document to the employee</field>
+    </record>
+
+    <record id="cron_document_alerts" model="ir.cron">
+      <field name="name">JAKH: document renewal alerts</field>
+      <field name="model_id" ref="model_jakh_document_renewal"/>
+      <field name="state">code</field>
+      <field name="code">model._cron_document_alerts()</field>
+      <field name="interval_number">1</field>
+      <field name="interval_type">days</field>
+      <field name="active" eval="True"/>
+    </record>
+  </data>
+</odoo>

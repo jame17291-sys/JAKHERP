@@ -27,3 +27,4 @@ from . import test_payslip_lines
 from . import test_wps_profile
 from . import test_payroll_labour
 from . import test_payroll_year
+from . import test_document_renewal
