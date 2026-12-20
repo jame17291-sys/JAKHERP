@@ -7,7 +7,7 @@
     <field name="model">hr.employee</field>
     <field name="inherit_id" ref="hr.view_employee_form"/>
     <field name="arch" type="xml">
-      <xpath expr="//notebook/page[@name='information']" position="after">
+      <xpath expr="//notebook/page[@name='personal_information']" position="after">
         <page name="jakh_housing" string="Housing and transport" groups="hr.group_hr_user">
           <field name="jakh_housing_ids" context="{'default_employee_id': id}">
             <list editable="bottom">
