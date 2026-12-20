@@ -6,7 +6,6 @@ time off, and takes a time off request, which waits for approval as any other. T
 worker's own records, as superuser, and pass plain values to the templates. Giving and ending phone access are audit
 events. Staff with an internal account keep using the ERP itself.
 """
-import base64
 import io
 import secrets
 from datetime import date, timedelta
@@ -17,6 +16,7 @@ from werkzeug.urls import url_encode
 from odoo import Command, api, fields, models
 from odoo.exceptions import AccessError, UserError
 from odoo.fields import Domain
+from odoo.tools import BinaryBytes
 from odoo.tools.float_utils import float_repr
 from odoo.tools.misc import format_amount, format_date
 from odoo.tools.translate import LazyTranslate
@@ -299,7 +299,7 @@ class WorkerAccess(models.TransientModel):
         # whose PNG output needs a ReportLab add-on that a runtime may lack.
         image = io.BytesIO()
         qrcode.make(link.encode(), box_size=6).save(image, optimise=True, format='PNG')
-        self.write({'state': 'code', 'qr_code': base64.b64encode(image.getvalue()),
+        self.write({'state': 'code', 'qr_code': BinaryBytes(image.getvalue()),
                     'setup_expiry': fields.Datetime.now() + timedelta(hours=hours)})
         employee = self.employee_id.sudo()
         self.env['jakh.audit.event']._append(employee.company_id, 'worker_access.setup_code', employee, {

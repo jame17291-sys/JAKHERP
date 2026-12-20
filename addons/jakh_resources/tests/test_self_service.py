@@ -4,7 +4,6 @@ A synthetic worker without an ERP user gets a portal sign-in from HR, by email o
 and document dates and ask for time off, which waits for approval; another worker's payslip, an unposted payslip and
 the pages for anyone without phone access answer 404. Giving and ending phone access are audit events.
 """
-import base64
 from datetime import date, timedelta
 import json
 from urllib.parse import parse_qs, urlsplit
@@ -135,7 +134,7 @@ class TestWorkerSelfService(HttpCase, PayrollCase):
         # The window turns into the setup code; the audit names the number masked.
         self.assertEqual((action['res_model'], action['res_id']), (wizard._name, wizard.id))
         self.assertEqual(wizard.state, 'code')
-        self.assertTrue(base64.b64decode(wizard.qr_code).startswith(b'\x89PNG'))
+        self.assertTrue(wizard.qr_code.content.startswith(b'\x89PNG'))
         self.assertTrue(wizard.setup_expiry)
         self.assertEqual(wizard.existing_login, '+971501234567')
         for kind in ('worker_access.granted', 'worker_access.setup_code'):
