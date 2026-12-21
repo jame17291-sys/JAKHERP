@@ -114,13 +114,13 @@ and the stopped VM folder (`website-20261115-r14-stopped-1542`), ships `e108cfcb
 `facts` and `build` on the VM. Two passphrase prompts. Then step 4.
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && ( set -euo pipefail; JAKH_WEB_REF=e108cfcb704cefa946ad31ed10b1a6dbd38750b8; JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"; JAKH_WEB="$HOME/jakh-website-r14-checkout"; JAKH_SHIP="$HOME/jakh-website-r14-shipment"; git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14; git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_WEB_REF" FETCH_HEAD; test ! -e "$JAKH_WEB-4db34ff"; test ! -e "$JAKH_SHIP-4db34ff"; mv "$JAKH_WEB" "$JAKH_WEB-4db34ff"; mv "$JAKH_SHIP" "$JAKH_SHIP-4db34ff"; git clone --quiet "$JAKH_SOURCE" "$JAKH_WEB"; git -C "$JAKH_WEB" checkout --quiet --detach "$JAKH_WEB_REF"; git -C "$JAKH_WEB" log --oneline -1; python3 -B "$JAKH_WEB/deploy/release/website_release_r14.py" ship --checkout "$JAKH_WEB" --work "$JAKH_SHIP"; gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'set -eu; umask 077; cd ~/.jakh-releases; test -d website-20261115-r14; test ! -e website-20261115-r14-stopped-1542; mv website-20261115-r14 website-20261115-r14-stopped-1542; mkdir website-20261115-r14; tar -C website-20261115-r14 -xzf -; ls website-20261115-r14' < "$JAKH_SHIP/ship.tar.gz"; gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'set -eu; S="$HOME/.jakh-releases/website-20261115-r14/source"; R="$S/deploy/release/website_release_r14.py"; test -f "$R"; git -C "$S" log --oneline -1; sudo python3 -B "$R" facts; sudo python3 -B "$R" build' )
+[ "$(hostname)" != <vm> ] && ( set -euo pipefail; JAKH_WEB_REF=e108cfcb704cefa946ad31ed10b1a6dbd38750b8; JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"; JAKH_WEB="$HOME/jakh-website-r14-checkout"; JAKH_SHIP="$HOME/jakh-website-r14-shipment"; git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14; git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_WEB_REF" FETCH_HEAD; test ! -e "$JAKH_WEB-4db34ff"; test ! -e "$JAKH_SHIP-4db34ff"; mv "$JAKH_WEB" "$JAKH_WEB-4db34ff"; mv "$JAKH_SHIP" "$JAKH_SHIP-4db34ff"; git clone --quiet "$JAKH_SOURCE" "$JAKH_WEB"; git -C "$JAKH_WEB" checkout --quiet --detach "$JAKH_WEB_REF"; git -C "$JAKH_WEB" log --oneline -1; python3 -B "$JAKH_WEB/deploy/release/website_release_r14.py" ship --checkout "$JAKH_WEB" --work "$JAKH_SHIP"; gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'set -eu; umask 077; cd ~/.jakh-releases; test -d website-20261115-r14; test ! -e website-20261115-r14-stopped-1542; mv website-20261115-r14 website-20261115-r14-stopped-1542; mkdir website-20261115-r14; tar -C website-20261115-r14 -xzf -; ls website-20261115-r14' < "$JAKH_SHIP/ship.tar.gz"; gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'set -eu; S="$HOME/.jakh-releases/website-20261115-r14/source"; R="$S/deploy/release/website_release_r14.py"; test -f "$R"; git -C "$S" log --oneline -1; sudo python3 -B "$R" facts; sudo python3 -B "$R" build' )
 ```
 
 ### 1. Cloud Shell (prompt ends `@cloudshell`): build, compare and pack (first run; done)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_WEB_REF=4db34ff7c7cddf5e43b484b0b09662836eaeb393
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
@@ -141,15 +141,15 @@ manifest, and prints the send command. Paste its final lines.
 ### 2. Cloud Shell: send the package to a new VM release folder
 
 ```bash
-gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/website-20261115-r14 && tar -C ~/.jakh-releases/website-20261115-r14 -xzf - && ls ~/.jakh-releases/website-20261115-r14' < "$HOME/jakh-website-r14-shipment/ship.tar.gz"
+gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/website-20261115-r14 && tar -C ~/.jakh-releases/website-20261115-r14 -xzf - && ls ~/.jakh-releases/website-20261115-r14' < "$HOME/jakh-website-r14-shipment/ship.tar.gz"
 ```
 
 You enter the SSH passphrase yourself. If the folder already exists, stop and ask.
 
-### 3. VM (prompt ends `@instance-20261015-185136`): facts and isolated build
+### 3. VM (prompt ends `@<vm>`): facts and isolated build
 
 ```bash
-[ "$(hostname)" = instance-20261015-185136 ] && R="$HOME/.jakh-releases/website-20261115-r14/source/deploy/release/website_release_r14.py" && test -f "$R" && git -C "$HOME/.jakh-releases/website-20261115-r14/source" log --oneline -1 && sudo python3 -B "$R" facts && sudo python3 -B "$R" build
+[ "$(hostname)" = <vm> ] && R="$HOME/.jakh-releases/website-20261115-r14/source/deploy/release/website_release_r14.py" && test -f "$R" && git -C "$HOME/.jakh-releases/website-20261115-r14/source" log --oneline -1 && sudo python3 -B "$R" facts && sudo python3 -B "$R" build
 ```
 
 The first line printed must be the shipped commit (`e108cfc Website release: the rehearsal fetches every path the site checks read` for the retry). `build` makes the new image
@@ -159,7 +159,7 @@ assets and the headers. Paste the result.
 ### 4. VM: publish (only after step 3 passed)
 
 ```bash
-[ "$(hostname)" = instance-20261015-185136 ] && sudo python3 -B "$HOME/.jakh-releases/website-20261115-r14/source/deploy/release/website_release_r14.py" cutover
+[ "$(hostname)" = <vm> ] && sudo python3 -B "$HOME/.jakh-releases/website-20261115-r14/source/deploy/release/website_release_r14.py" cutover
 ```
 
 The cutover installs the reviewed route map (it may only add routes), restarts only the

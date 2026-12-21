@@ -60,7 +60,7 @@ When R35 has finished successfully, run in **Google Cloud Shell** (not on the VM
 the Claude app; never concurrently with another release or a storage cleanup):
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=283fb20d96e7ca2abe9f812ac0ea535e9bf03b20
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"

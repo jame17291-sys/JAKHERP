@@ -8,8 +8,8 @@
 |---|---|
 | ERP source | `jame17291-sys/JAKHERP`, commit `3d179d23e18ca1f662a9034e6f8c01e6d5df1bc3` |
 | Hosted CRM source | `jame17291-sys/JAKHERP`, `crm/` at the same commit. Its last CRM source change is `d8700541b06225de03e9e3928daaf9e5f0732f72`. |
-| ERP data | `gs://jakh-erp-backups-312916931539/daily/2026-11-26T023325Z/` |
-| CRM data | `gs://jakh-erp-backups-312916931539/crm/daily/2026-11-26T031534Z/` |
+| ERP data | `gs://<bucket>/daily/2026-11-26T023325Z/` |
+| CRM data | `gs://<bucket>/crm/daily/2026-11-26T031534Z/` |
 
 The separate `jame17291-sys/JAKHCRM` repository was also fetched at `adfac75960aa6a88ca6f30938b08cf85f9351b36`. It contains the desktop CRM project. The offsite SQLite and JSON package belongs to the hosted OPS CRM under `JAKHERP/crm/`.
 

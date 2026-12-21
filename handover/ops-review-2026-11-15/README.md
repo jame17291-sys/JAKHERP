@@ -101,7 +101,7 @@ left for the owner to update); `AGENTS.md` and `deploy/CRM-RUNBOOK.md` have no p
 
 ## Owner step: deploy the fixes (Google Cloud Shell only)
 
-Run in **Google Cloud Shell** (`jame17291@cloudshell`), not on the VM and not in the
+Run in **Google Cloud Shell** (`<user>@cloudshell`), not on the VM and not in the
 Claude app. If you are still connected to the VM from another release, `exit` first.
 Do not run it while another release or cleanup is running.
 

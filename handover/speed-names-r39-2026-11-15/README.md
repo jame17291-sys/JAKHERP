@@ -81,7 +81,7 @@ State, receipts and logs stay in each folder. It holds the nightly-reset lock, s
 the reset or a release.
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=94a834a484e89be2a631a2e75376aa22584666df
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
@@ -156,7 +156,7 @@ as they are (the gateway belongs to the website releases). `website/` was not to
 
 ## Owner steps (Google Cloud Shell only, one at a time)
 
-Every block runs in **Google Cloud Shell** (prompt `jame17291@cloudshell`), not on the VM and not on
+Every block runs in **Google Cloud Shell** (prompt `<user>@cloudshell`), not on the VM and not on
 the Mac. If you are still logged in to the VM from an earlier step, type `exit` first. Paste the last
 lines of each step back in the chat.
 
@@ -167,8 +167,8 @@ tabs were using the CPU.
 ### Step 1 â€” read-only check (changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo docker inspect -f "{{.Name}} {{.State.Status}} {{.Image}} init={{.HostConfig.Init}}" jakh-demo-r38-live jakh-pdf-r19
     DB=jakh-access-presets-r1-a4-working-db
     PGU=$(sudo docker inspect -f "{{range .Config.Env}}{{println .}}{{end}}" $DB | sed -n "s/^POSTGRES_USER=//p")
@@ -194,7 +194,7 @@ Contracting LLC"); no active JAKH job; at least **3.5G** in the "Avail" column.
 ### Step 2 â€” R39 (about 30 minutes)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=a4aac1d41b13a9d47ffaf6b283c3df2efd6513d0
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
@@ -230,7 +230,7 @@ replaces it again (tested); the current container is kept stopped as
 First the plan (changes nothing but a stopped probe it removes again):
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=a9fcf597e55e4aea500d97e4d56c0eaca4378aaf
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
@@ -245,7 +245,7 @@ Good plan: exit 0, `PDF_INIT_JSON:{"app":"jakh-demo-r39-live","app_release":39,â
 Then the change, the same block without `--plan`:
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=a9fcf597e55e4aea500d97e4d56c0eaca4378aaf
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
@@ -262,8 +262,8 @@ Good: exit 0, `"changed":true`, `"current":{"image":"<R39 image>","init":true,â€
 ### Step 4 â€” read-only checks (changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo docker inspect -f "{{.Name}} {{.State.Status}} {{.Image}} init={{.HostConfig.Init}}" jakh-demo-r39-live jakh-demo-r38-live jakh-pdf-r19
     DB=jakh-access-presets-r1-a4-working-db
     PGU=$(sudo docker inspect -f "{{range .Config.Env}}{{println .}}{{end}}" $DB | sed -n "s/^POSTGRES_USER=//p")

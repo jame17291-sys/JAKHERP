@@ -85,17 +85,17 @@ keeps running on the VM: check it with the status block at the end; do not start
 ### Step 1 — copy the corrected files to the VM and run the read-only check (about 2 minutes, changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   REF=50161defd701c9621d3abb8ce74923e8acebf47a
   SRC="$HOME/jakh-publish-dcwaWA/source"
   git -C "$SRC" fetch origin work/native-pdf-live-2026-12-01
   git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
   git -C "$SRC" archive --format=tar.gz -o "$HOME/native-pdf-20261201b.tgz" "$REF:handover/native-pdf-live-2026-12-01/release-controls"
-  gcloud compute scp "$HOME/native-pdf-20261201b.tgz" jame17291@instance-20261015-185136:/tmp/native-pdf-20261201b.tgz \
-    --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
-  gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+  gcloud compute scp "$HOME/native-pdf-20261201b.tgz" <user>@<vm>:/tmp/native-pdf-20261201b.tgz \
+    --zone <zone> --project <project>
+  gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     set -e
     D=/opt/jakh-native-pdf-20261201b
     sudo install -d -m 700 $D
@@ -124,8 +124,8 @@ checksum is anything else, stop and paste it: the live server runs yet another v
 ### Step 2 — fresh off-VM backup with a restore check (about 1–20 minutes, the demo keeps running)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo systemd-run --unit=jakh-native-pdf-b-backup --collect --wait --working-directory=/opt/jakh-native-pdf-20261201b \
       /usr/bin/python3 -B erp-rollout.py backup || true
     sudo journalctl -u jakh-native-pdf-b-backup --no-pager -n 25 -o cat; date -u
@@ -137,17 +137,17 @@ Good: `JAKH_NATIVE_PDF_BACKUP_VERIFIED {...}` and no `Traceback`.
 ### Step 3a — replace the rehearsal check with commit 9309c83 (about 1 minute, changes no service)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   REF=9309c83ee9e67b3dfd2c638911f5742b19ce0cc1
   SRC="$HOME/jakh-publish-dcwaWA/source"
   git -C "$SRC" fetch origin work/native-pdf-live-2026-12-01
   git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
   git -C "$SRC" show "$REF:handover/native-pdf-live-2026-12-01/release-controls/erp-rollout.py" > "$HOME/erp-rollout-20261202.py"
-  gcloud compute scp "$HOME/erp-rollout-20261202.py" jame17291@instance-20261015-185136:/tmp/erp-rollout-20261202.py \
-    --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
-  gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+  gcloud compute scp "$HOME/erp-rollout-20261202.py" <user>@<vm>:/tmp/erp-rollout-20261202.py \
+    --zone <zone> --project <project>
+  gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     set -e
     D=/opt/jakh-native-pdf-20261201b
     echo "ce6a57fb59833ca1b8091e61bcbbb8101ac986ec81eb5a94d1560581c92ccc94  /tmp/erp-rollout-20261202.py" | sha256sum -c
@@ -173,8 +173,8 @@ without `prepared.json`. Paste the end before running Step 3 again.
 ### Step 3 — build and rehearse on an isolated copy (about 15–30 minutes, the live demo is not changed)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo systemd-run --unit=jakh-native-pdf-b-prepare --collect --wait --working-directory=/opt/jakh-native-pdf-20261201b \
       /usr/bin/python3 -B erp-rollout.py prepare || true
     sudo journalctl -u jakh-native-pdf-b-prepare --no-pager -n 25 -o cat; date -u
@@ -186,8 +186,8 @@ Good: `JAKH_NATIVE_PDF_REHEARSAL {"quotation": "S…", "document_bytes": …, "c
 ### Step 4 — go live (about 3–5 minutes; the demo is unavailable for about 1–2 minutes)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo systemd-run --unit=jakh-native-pdf-b-promote --collect --wait --working-directory=/opt/jakh-native-pdf-20261201b \
       /usr/bin/python3 -B erp-rollout.py promote || true
     sudo journalctl -u jakh-native-pdf-b-promote --no-pager -n 25 -o cat; date -u
@@ -206,8 +206,8 @@ After a successful Step 4, if printing or anything else misbehaves: run the Step
 ### Status, if Cloud Shell disconnected (read-only)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     systemctl list-units --all --no-legend "jakh-native-pdf-b-*"
     sudo journalctl -u "jakh-native-pdf-b-*" --no-pager -n 20 -o cat; date -u
   '

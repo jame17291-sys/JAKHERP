@@ -4,7 +4,7 @@
   "ops_erp_removed": {
     "at_utc": "2026-11-16T10:28:50Z",
     "command": "tenant.py --tenant ops retire-remove --confirm ops (checkout 0d36dd1)",
-    "final_backup": "gs://jakh-erp-backups-312916931539/ops/daily/2026-10-23T163059Z/",
+    "final_backup": "gs://<bucket>/ops/daily/2026-10-23T163059Z/",
     "containers": [
       "jakh-ops-live",
       "jakh-pdf-ops",
@@ -34,7 +34,7 @@
     "unit": "jakh-server-cleanup-20261116T103554",
     "planned_mb": 10397,
     "archives_streamed_and_read_back": 37,
-    "bucket_prefix": "gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261116/",
+    "bucket_prefix": "gs://<bucket>/release-recovery/server-cleanup-20261116/",
     "containers_removed": 18,
     "paths_removed": 208,
     "images_removed": "14 of 14",
@@ -68,7 +68,7 @@
     },
     "fix_owner_decision": "Grant the permission",
     "granted_utc": "2026-11-16T11:32:31Z",
-    "account": "312916931539-compute@developer.gserviceaccount.com",
+    "account": "<project-number>-compute@developer.gserviceaccount.com",
     "roles_before": [],
     "roles_after": [
       "roles/logging.logWriter",

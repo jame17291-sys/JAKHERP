@@ -235,7 +235,7 @@ Real governed PDFs rendered in English (70,974 bytes) and Arabic (99,640 bytes).
 These are rendering checks, not owner sign-in or visual report acceptance.
 
 Active preview identity: token `11930ae619fb4154ae0a75420ac10bcd`, internal subnet
-`10.81.19.0/28`, private gateway `10.81.19.4:8080`; no published ports. PostgreSQL
+`<private-subnet>`, private gateway `<private-ip>:8080`; no published ports. PostgreSQL
 uses the copy's Unix socket and an unprivileged normalized role. Preview data is
 under operator-home `.jakh-releases/demo-20261109-r19-preparation/r19-rehearsal-lpm4wzn0`.
 Tools are `.jakh-releases/r19-rehearsal-tools-08H8XH/deploy/release/`.
@@ -244,7 +244,7 @@ or remove this copy during review. Review edits are disposable and are not
 merged into live ERP. Public ERP, website and OPS were unchanged by this run.
 
 **Browser connection is now open.** The owner created the Cloud Shell SSH
-forward on 8819 to `10.81.19.4:8080`. The in-app browser independently reached
+forward on 8819 to `<private-ip>:8080`. The in-app browser independently reached
 JAKH ERP login. The owner subsequently ran the pinned access driver from
 `8e3ef446637a424aa674125e38e48cb168e00e9e`: review account created, owner
 permissions/password verified, existing accounts unchanged, no mail or live
@@ -500,8 +500,10 @@ The CI workflow (`.github/workflows/quality.yml`) is the exact, tested recipe:
   No invented customers, testimonials, addresses, phone numbers or compliance
   claims. Never display the private enquiry recipient or SMTP credentials.
 - Production (re-observe before any remote change): GCP project
-  `project-ac4b53c4-ae4e-44ca-a52`, VM `instance-20261015-185136` (us-central1-a),
-  reached through Google Cloud Shell; the owner enters passphrases privately,
+  `<project>`, VM `<vm>` (`<zone>`), reached through Google Cloud Shell. Since the
+  repository went public, records use placeholders (`<project>`, `<vm>`, `<zone>`,
+  `<bucket>`, `<public-ip>`, `<private-ip>`, `<user>`); the owner keeps the real values
+  privately, and older commits still contain them; the owner enters passphrases privately,
   never in chat. Container/volume names and image pins are in
   `deploy/CURRENT-RELEASE.md` and `handover/docs/HANDOVER.md`. Never start a stopped
   old ERP against the live data, rerun historical controllers, or treat

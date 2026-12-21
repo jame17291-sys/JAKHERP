@@ -91,7 +91,7 @@ The design's main approach holds up: reuse the native SFU recording, and add an 
 
 22. **SFU sharing and disk.** One SFU key shared by demo and customers conflicts with "one runtime per customer". Use one SFU per customer unless the owner approves sharing. In S7, check that the SFU deletes its local copies after upload or failure.
 
-23. **The internal listener's IP allow-list will not work.** At the http level, nginx trusts `CF-Connecting-IP` from the Docker gateway IPs (`gateway/nginx.conf:61-64`, and 10.80.0.1 on customer hosts). Traffic through a published port arrives from those IPs, so `allow <SFU IP>` never matches, and allowing the gateway IP admits anyone who can reach the port.
+23. **The internal listener's IP allow-list will not work.** At the http level, nginx trusts `CF-Connecting-IP` from the Docker gateway IPs (`gateway/nginx.conf:61-64`, and `<private-ip>` on customer hosts). Traffic through a published port arrives from those IPs, so `allow <SFU IP>` never matches, and allowing the gateway IP admits anyone who can reach the port.
     - Treat the upload token as the real control and override the real-IP setting in that server.
     - Preferably run the SFU container on the private Docker network and use the existing 8081 pattern (`allow <container IP>`).
 

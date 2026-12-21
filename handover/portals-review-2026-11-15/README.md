@@ -179,7 +179,7 @@ consultant sample data needs its own reviewed step.
 Owner command (Google Cloud Shell only, after R36 has completed successfully):
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=4a2cea09d03ac756a34f158ae9caa7200692e77c
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"

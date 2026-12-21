@@ -72,7 +72,7 @@ Customers run a clean image built from `main` with `deploy/Dockerfile`, never th
    `jakh_assistant` and `jakh_meeting` changes the live demo does not run (R47). "One product"
    (`AGENTS.md`) then means updating the demo to the same build, or accepting that customers
    are ahead of the demo for now.
-2. **Region for customer zero.** The runbook proposes `us-central1-a`. A rehearsal in the
+2. **Region for customer zero.** The runbook proposes `<zone>`. A rehearsal in the
    region customers will use (Doha, `me-central1`) tests what they will get.
 3. **Owner mailbox.** The repository is public, so `deploy/tenants/zero.json` names a JAKH
    role address, not a person's.

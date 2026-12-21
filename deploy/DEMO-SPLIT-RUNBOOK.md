@@ -35,7 +35,7 @@ that sends the website's enquiries to `ops`. jakh.net's own part of the file is 
 git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q <commit> && git -C ~/jakherp-r6 log --oneline -1 && tar -C ~/jakherp-r6/.. -czf ~/jakh-ops.tar.gz jakherp-r6
 ```
 ```bash
-gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'T=~/jakh-tools/<commit>; test ! -e $T && mkdir -p $T && tar -C $T -xzf - && git -C $T/jakherp-r6 rev-parse HEAD' < ~/jakh-ops.tar.gz
+gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'T=~/jakh-tools/<commit>; test ! -e $T && mkdir -p $T && tar -C $T -xzf - && git -C $T/jakherp-r6 rev-parse HEAD' < ~/jakh-ops.tar.gz
 ```
 It must print the full `<commit>` hash. Then connect to the VM and `cd ~/jakh-tools/<commit>/jakherp-r6`.
 
@@ -85,12 +85,12 @@ enquiries land in `ops`; `export` then takes everything the demo database holds,
 ## 4. Backups for `ops`
 
 ```bash
-sudo python3 deploy/offsite/jakh_backup.py --tenant ops install --bucket gs://jakh-erp-backups-312916931539
+sudo python3 deploy/offsite/jakh_backup.py --tenant ops install --bucket gs://<bucket>
 sudo systemctl start jakh-backup@ops.service && sudo python3 /opt/jakh-backup/jakh_backup.py --tenant ops status
 sudo python3 /opt/jakh-backup/jakh_backup.py --tenant ops verify
 ```
 
-Backups go to `gs://jakh-erp-backups-312916931539/ops/daily/…` (same bucket and
+Backups go to `gs://<bucket>/ops/daily/…` (same bucket and
 35-day lifecycle as jakh.net's), alerts by email through Brevo.
 
 ## 5. Owner: Cloudflare and first sign-in

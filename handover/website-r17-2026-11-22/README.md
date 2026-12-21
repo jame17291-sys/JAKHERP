@@ -104,7 +104,7 @@ owner enters any SSH passphrase. Paste the output back; do not rerun after a pas
 Rollback (only if the controller reports a failure after cut-over; run on the VM):
 
 ```bash
-[ "$(hostname)" = instance-20261015-185136 ] && sudo python3 -B "$HOME/.jakh-releases/website-20261122-r17/source/deploy/release/website_release_r17.py" rollback
+[ "$(hostname)" = <vm> ] && sudo python3 -B "$HOME/.jakh-releases/website-20261122-r17/source/deploy/release/website_release_r17.py" rollback
 ```
 
 ## Note for the coordinating session

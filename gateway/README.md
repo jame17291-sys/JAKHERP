@@ -48,7 +48,7 @@ ERP's own address: jakh.net serves the website only (`WEBSITE_ONLY` in
   against production or recreate the ERP as part of a website update.
 
 Only the gateway joins both the marketing bridge and `deploy_private`. Website
-IP is `172.30.42.20`; gateway marketing IP is `172.30.42.10`. The website has no
+IP is `<private-ip>`; gateway marketing IP is `<private-ip>`. The website has no
 published host port and no database-network membership. The gateway listens on
 loopback behind the existing TLS ingress. SMTP settings remain outside source.
 

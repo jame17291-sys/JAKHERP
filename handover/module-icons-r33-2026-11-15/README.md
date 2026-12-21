@@ -105,13 +105,13 @@ only by a separate reviewed cleanup.
 
 ## Owner rollout as run (Cloud Shell)
 
-Run in **Google Cloud Shell** (`jame17291@cloudshell`), not on the VM and not in the
+Run in **Google Cloud Shell** (`<user>@cloudshell`), not on the VM and not in the
 Claude app. If a VM session is open in that tab, `exit` it first. Do not run it while
 the prepared failed-export retirement or any other deployment/backup job is running;
 the controller's reset lock also refuses overlapping releases.
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=efc050280f445bc0a6cac204b7aba50c58413d7f
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"

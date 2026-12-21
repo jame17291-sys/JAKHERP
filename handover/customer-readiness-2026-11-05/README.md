@@ -143,7 +143,7 @@ If the new release folder already exists, inspect status before repeating any
 shipment. From the owner's Cloud Shell:
 
 ```sh
-gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'sudo python3 -B .jakh-releases/customer-readiness-20261105-3ef8ddc/source/deploy/release/crm_release.py status'
+gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'sudo python3 -B .jakh-releases/customer-readiness-20261105-3ef8ddc/source/deploy/release/crm_release.py status'
 ```
 
 Those checks passed. Keep their private VM receipts. Do not rerun the shipment

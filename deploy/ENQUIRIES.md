@@ -6,9 +6,9 @@ at **https://jakh.net/enquiries** (administrators only, outside the ERP app).
 ## How it works
 
 1. The website server validates the form, then posts it to the gateway's
-   internal listener `http://172.30.42.10:8081/jakh-intake/enquiry` with a bearer
+   internal listener `http://<private-ip>:8081/jakh-intake/enquiry` with a bearer
    key. Docker does not publish port 8081 and only the website container
-   (172.30.42.20) may use it; the public path `/jakh-intake/` returns 404.
+   (`<private-ip>`) may use it; the public path `/jakh-intake/` returns 404.
 2. JAKH ERP re-validates, stores the enquiry once (a submission ID makes the
    website's single retry idempotent) and notifies every system administrator
    in the ERP inbox, which also drives browser/phone push. This does not depend

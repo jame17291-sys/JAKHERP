@@ -4,7 +4,7 @@ The drill downloaded fresh backup packages from the owner's private Google Cloud
 
 ## ERP demo
 
-Backup `2026-11-26T023325Z` (06:33:25 Dubai time) in `gs://jakh-erp-backups-312916931539/daily/`. The database dump and filestore archive matched both byte sizes and SHA-256 digests in the downloaded manifest. PostgreSQL accepted the complete dump with `pg_restore --exit-on-error`. The restored database contained 74 users, two companies, 166 installed modules, 13 projects, 827 posted journal entries, and 2,039 attachment records. Both Sandstone companies were present.
+Backup `2026-11-26T023325Z` (06:33:25 Dubai time) in `gs://<bucket>/daily/`. The database dump and filestore archive matched both byte sizes and SHA-256 digests in the downloaded manifest. PostgreSQL accepted the complete dump with `pg_restore --exit-on-error`. The restored database contained 74 users, two companies, 166 installed modules, 13 projects, 827 posted journal entries, and 2,039 attachment records. Both Sandstone companies were present.
 
 The drill extracted 922 content-addressed filestore objects; every one of the 921 distinct attachment file references in the restored database was present and matched its recorded content checksum. There were zero missing references and zero mismatches. The extra object was not referenced by an attachment record in this backup. Odoo housekeeping markers were outside the attachment content comparison.
 

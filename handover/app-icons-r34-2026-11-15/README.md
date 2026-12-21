@@ -80,7 +80,7 @@ failure the controller restores R33 itself.
 
 ## Owner rollout as run (Cloud Shell)
 
-Run in **Google Cloud Shell** (`jame17291@cloudshell`), not on the VM and not in the
+Run in **Google Cloud Shell** (`<user>@cloudshell`), not on the VM and not in the
 Claude app. Do not run it while any other release or the storage cleanup prepared in the
 cleanup handover is running. **Another prepared candidate, R35 (recording settings,
 `update_public_recording_settings.py`), was also built on R33**: only one of R34/R35 can
@@ -89,7 +89,7 @@ run on R33; whichever runs second must first be re-targeted to the new parent.
 afterwards.
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=1f44955818ba21a70afeee5123b52171a2691c46
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"

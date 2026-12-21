@@ -89,17 +89,17 @@ installed (both use the reset lock; the second to start simply stops). Paste eac
 ### Step 1 — copy the release files to the VM and run the read-only check (about 2 minutes, changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   REF=866c43adfe839346a067abbeb65245e219654dee
   SRC="$HOME/jakh-publish-dcwaWA/source"
   git -C "$SRC" fetch origin main
   git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
   git -C "$SRC" archive --format=tar.gz -o "$HOME/dashboard-order-20261209.tgz" "$REF:handover/dashboard-box-order-2026-12-09/release-controls"
-  gcloud compute scp "$HOME/dashboard-order-20261209.tgz" jame17291@instance-20261015-185136:/tmp/dashboard-order-20261209.tgz \
-    --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
-  gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+  gcloud compute scp "$HOME/dashboard-order-20261209.tgz" <user>@<vm>:/tmp/dashboard-order-20261209.tgz \
+    --zone <zone> --project <project>
+  gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     set -e
     D=/opt/jakh-dashboard-order-20261209
     sudo install -d -m 700 $D
@@ -130,8 +130,8 @@ stop and paste it; nothing has changed.
 ### Step 2 — fresh off-VM backup with a restore check (about 1–20 minutes, the demo keeps running)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo systemd-run --unit=jakh-dashboard-order-backup --collect --wait --working-directory=/opt/jakh-dashboard-order-20261209 \
       /usr/bin/python3 -B erp-rollout.py backup || true
     sudo journalctl -u jakh-dashboard-order-backup --no-pager -n 25 -o cat; date -u
@@ -143,8 +143,8 @@ Good: `JAKH_DASHBOARD_ORDER_BACKUP_VERIFIED {...}` and no `Traceback`.
 ### Step 3 — build and rehearse on an isolated copy (about 20–40 minutes, the live demo is not changed)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo systemd-run --unit=jakh-dashboard-order-prepare --collect --wait --working-directory=/opt/jakh-dashboard-order-20261209 \
       /usr/bin/python3 -B erp-rollout.py prepare || true
     sudo journalctl -u jakh-dashboard-order-prepare --no-pager -n 25 -o cat; date -u
@@ -160,8 +160,8 @@ the step carries on on the VM: use the status block below, and do not start it a
 ### Step 4 — go live (about 10–15 minutes; the demo is unavailable for about 5–10 minutes)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo systemd-run --unit=jakh-dashboard-order-promote --collect --wait --working-directory=/opt/jakh-dashboard-order-20261209 \
       /usr/bin/python3 -B erp-rollout.py promote || true
     sudo journalctl -u jakh-dashboard-order-promote --no-pager -n 25 -o cat; date -u
@@ -182,8 +182,8 @@ lost (the nightly reset would replace it anyway), including dragged layouts.
 ### Status, if Cloud Shell disconnected (read-only)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     systemctl list-units --all --no-legend "jakh-dashboard-order-*"
     sudo journalctl -u "jakh-dashboard-order-*" --no-pager -n 20 -o cat; date -u
   '
