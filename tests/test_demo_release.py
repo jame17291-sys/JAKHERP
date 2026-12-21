@@ -1,0 +1,237 @@
+"""The demo release tool: its rules, checked without a server (deploy/release/demo_release.py)."""
+import ast
+import datetime as dt
+import importlib.util
+from pathlib import Path
+import re
+import subprocess
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+RELEASE = ROOT / 'deploy/release'
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+tool = load('jakh_demo_release', RELEASE / 'demo_release.py')
+launcher = load('jakh_customer_launcher_for_demo', RELEASE / 'customer_launcher.py')
+UTC = dt.timezone.utc
+RUN = '261222-0123abc-r1'
+
+
+def source_addons():
+    found = {}
+    for folder in sorted((ROOT / 'addons').iterdir()):
+        if folder.name.startswith('jakh_') and (folder / '__manifest__.py').is_file():
+            values = ast.literal_eval((folder / '__manifest__.py').read_text())
+            found[folder.name] = {'version': values['version'], 'depends': sorted(values.get('depends') or [])}
+    return found
+
+
+# The live demo's launcher facts as the 17 December release wrote them (schema 3, older keys).
+LIVE_FACTS = {
+    'schema': 3, 'release': 'jakh-demo-main-amd64-20261217-c7d6f177', 'candidate_image_id': 'sha256:' + 'b' * 64,
+    'source_commit': 'c' * 40, 'installed_versions_sha256': 'd' * 64, 'runtime_root': '/opt/jakh-runtime',
+    'python_executable': '/usr/local/bin/python', 'import_aliases': [['jakh_erp', 'odoo']],
+    'data_destination': '/var/lib/jakh-odoo', 'marker_sha256': 'e' * 64, 'config_sha256': 'f' * 64,
+    'database': 'jakh_zero', 'db_role': 'jakh_zero_app', 'db_ip': '10.74.0.66', 'owner_uid': 2,
+    'owner_login': 'owner@example.test', 'company_id': 1, 'company_name': 'Zero Contracting Test', 'currency': 'AED',
+    'addons_paths': ['/opt/jakh-runtime/vendor/jakh_erp/addons', '/opt/jakh-runtime/addons'],
+    'launcher_sha256': '1' * 64, 'required_modules': ['base'], 'runtime_manifest_sha256': '3' * 64,
+    'module_versions': {'jakh_core': '20.0.2.36.3'},
+}
+
+
+class Names(unittest.TestCase):
+    def test_one_run_uses_its_own_names(self):
+        n = tool.names(RUN)
+        self.assertEqual(n['app'], 'jakh-demo-261222-0123abc-r1-live')
+        self.assertEqual((n['old_db'], n['new_db']), ('jakh_before_261222_0123abc_r1', 'jakh_next_261222_0123abc_r1'))
+        for key in ('old_db', 'new_db'):
+            self.assertRegex(n[key], r'^jakh_[a-z0-9_]+$')
+        self.assertEqual(n['work'], tool.ROOT / RUN)
+
+    def test_other_run_names_are_refused(self):
+        for bad in ('', 'r1', '261222-0123abc', '261222-0123ABC-r1', '261222-0123abc-r1; rm', '../x', None):
+            with self.assertRaises(tool.Hold):
+                tool.names(bad)
+
+
+class Window(unittest.TestCase):
+    def at(self, hour, minute=0):
+        return dt.datetime(2026, 12, 22, hour, minute, tzinfo=UTC)
+
+    def test_daytime_window_is_accepted(self):
+        tool.check_window(self.at(6), self.at(6, 55))
+        tool.check_window(self.at(23, 5), self.at(23, 50))
+
+    def test_dubai_midnight_to_three_and_odd_lengths_are_refused(self):
+        for start, end in ((self.at(19, 30), self.at(20, 20)), (self.at(22, 0), self.at(22, 40)),
+                           (self.at(20, 0), self.at(20, 45)), (self.at(6), self.at(6, 20)), (self.at(6), self.at(7, 5))):
+            with self.assertRaises(tool.Hold):
+                tool.check_window(start, end)
+
+
+class ModulePlan(unittest.TestCase):
+    def test_main_installs_the_assistant_and_recruitment_and_upgrades_the_rest(self):
+        addons = source_addons()
+        self.assertIn('jakh_assistant', addons)
+        dependencies = {dep for details in addons.values() for dep in details['depends']} - set(addons)
+        installed = {dep: '20.0.1.0' for dep in dependencies - {'hr_recruitment'}}
+        installed.update({name: '20.0.1.0.0' for name in addons if name != 'jakh_assistant'})
+        included = sorted(set(installed) | set(addons) | {'hr_recruitment'})
+        plan = tool.module_plan(installed, addons, included)
+        self.assertEqual(plan['installs'], ['jakh_assistant', 'hr_recruitment'])
+        self.assertEqual(set(plan['upgrades']), set(addons) - {'jakh_assistant'})
+        self.assertEqual(plan['upgrades']['jakh_core'], ['20.0.1.0.0', addons['jakh_core']['version']])
+
+    def test_missing_stale_and_empty_plans_are_refused(self):
+        addons = {'jakh_core': {'version': '20.0.2.36.12', 'depends': ['base', 'hr_recruitment']}}
+        with self.assertRaisesRegex(tool.Hold, 'lacks modules'):
+            tool.module_plan({'base': '1', 'jakh_core': '20.0.2.36.3'}, addons, ['base', 'jakh_core'])
+        with self.assertRaisesRegex(tool.Hold, 'missing from the candidate'):
+            tool.module_plan({'base': '1', 'hr_recruitment': '1', 'jakh_core': '20.0.2.36.3', 'jakh_old': '1'},
+                             addons, ['base', 'hr_recruitment', 'jakh_core'])
+        with self.assertRaisesRegex(tool.Hold, 'nothing to release'):
+            tool.module_plan({'base': '1', 'hr_recruitment': '1', 'jakh_core': '20.0.2.36.12'},
+                             addons, ['base', 'hr_recruitment', 'jakh_core'])
+
+
+class Upgraded(unittest.TestCase):
+    before = {'base': '20.0.1.3', 'jakh_core': '20.0.2.36.3'}
+    plan = {'upgrades': {'jakh_core': ['20.0.2.36.3', '20.0.2.36.12']}, 'installs': ['hr_recruitment']}
+    addons = {'jakh_core': {'version': '20.0.2.36.12', 'depends': []}}
+
+    def after(self, **changes):
+        states = {'base': ('20.0.1.3', 'installed'), 'jakh_core': ('20.0.2.36.12', 'installed'),
+                  'hr_recruitment': ('20.0.1.1', 'installed'), 'hr_recruitment_sms': ('20.0.1.0', 'installed')}
+        states.update(changes)
+        return {k: v for k, v in states.items() if v is not None}
+
+    def test_a_complete_upgrade_passes_with_automatic_bridges(self):
+        versions = tool.check_upgraded(self.before, self.after(), self.plan, self.addons)
+        self.assertEqual(versions['hr_recruitment_sms'], '20.0.1.0')
+
+    def test_half_done_lost_or_wrong_versions_are_refused(self):
+        for changes in ({'hr_recruitment': ('20.0.1.1', 'to install')}, {'base': None},
+                        {'base': ('20.0.1.4', 'installed')}, {'jakh_core': ('20.0.2.36.3', 'installed')},
+                        {'hr_recruitment': None, 'hr_recruitment_sms': None}):
+            with self.assertRaises(tool.Hold):
+                tool.check_upgraded(self.before, self.after(**changes), self.plan, self.addons)
+
+    def test_only_new_apps_may_add_users_and_memberships(self):
+        before = {'users': {2: 'a', 5: 'b'}, 'companies': [[2, 1], [5, 1]], 'groups': [[2, 10], [5, 11]]}
+
+        def after(**changes):
+            value = {'users': dict(before['users']), 'companies': list(before['companies']), 'groups': list(before['groups'])}
+            for key, extra in changes.items():
+                if key == 'users':
+                    value['users'].update(extra)
+                else:
+                    value[key] = value[key] + extra
+            return value
+
+        # The Assistant's nightly-run user (id 40), its company and base group; the admin gets a new app group.
+        assistant = after(users={40: 'n'}, companies=[[40, 1]], groups=[[40, 1], [2, 90]])
+        self.assertTrue(tool.accounts_ok(before, assistant, {40}, {90}))
+        self.assertTrue(tool.accounts_ok(before, after(), set(), set()))
+        refused = (after(users={2: 'changed password'}), after(users={41: 'x'}), after(companies=[[5, 2]]),
+                   after(groups=[[5, 12]]), {**after(), 'groups': [[2, 10]]}, {**after(), 'users': {2: 'a'}})
+        for value in refused:
+            self.assertFalse(tool.accounts_ok(before, value, {40}, {90}), value)
+
+
+class Facts(unittest.TestCase):
+    def test_new_facts_keep_the_live_identity_and_pass_the_customer_launcher(self):
+        versions = {name: '20.0.1.0.0' for name in launcher.JAKH_MODULES}
+        versions.update({name: '20.0.1.0' for name in launcher.STANDARD_MODULES | {'base', 'hr_recruitment'}})
+        facts = tool.facts_for(LIVE_FACTS, launcher, 'sha256:' + 'a' * 64, '9' * 40, '4' * 64, versions)
+        self.assertEqual(set(facts), launcher.KEYS)
+        self.assertEqual(facts['release'], launcher.EXPECTED_RELEASE)
+        for key in ('db_ip', 'db_role', 'database', 'marker_sha256', 'config_sha256', 'owner_login', 'company_id'):
+            self.assertEqual(facts[key], LIVE_FACTS[key])
+        self.assertEqual(facts['source_revision'], '9' * 40)
+        self.assertEqual(facts['required_modules'], sorted(versions))
+        self.assertEqual(set(facts['module_versions']), set(launcher.JAKH_MODULES))
+        self.assertEqual(facts['launcher_sha256'], tool.sha(tool.LAUNCHER))
+
+    def test_facts_without_every_jakh_addon_are_refused(self):
+        with self.assertRaises(tool.Hold):
+            tool.facts_for(LIVE_FACTS, launcher, 'sha256:' + 'a' * 64, '9' * 40, '4' * 64, {'base': '20.0.1.3'})
+        incomplete = {key: value for key, value in LIVE_FACTS.items() if key != 'marker_sha256'}
+        versions = {name: '20.0.1.0.0' for name in launcher.JAKH_MODULES | launcher.STANDARD_MODULES}
+        with self.assertRaises(launcher.Hold):
+            tool.facts_for(incomplete, launcher, 'sha256:' + 'a' * 64, '9' * 40, '4' * 64, versions)
+
+
+class Proof(unittest.TestCase):
+    endpoint = {'run': RUN, 'candidate': 'c' * 64, 'asset': '/web/assets/815df6b/web.assets_web.min.js',
+                'bytes': 8891591, 'sha256': 'd' * 64}
+
+    def proof(self, **changes):
+        value = {'run': RUN, 'candidate': 'c' * 64, 'origin': 'https://18069-cs-1234-default.cs-europe-west4-fhkl.cloudshell.dev',
+                 'asset': '/web/assets/815df6b/web.assets_web.min.js?preview_gzip=' + 'a' * 24, 'bytes': 8891591,
+                 'sha256': 'd' * 64, 'gzip': True, 'disk_cache': False, 'english_home': True, 'arabic_rtl': True,
+                 'syntax_errors': 0}
+        value.update(changes)
+        return value
+
+    def test_full_answers_for_this_candidate_pass(self):
+        tool.check_proof(self.proof(), self.endpoint)
+
+    def test_any_no_or_other_candidate_is_refused(self):
+        for changes in ({'english_home': False}, {'arabic_rtl': False}, {'syntax_errors': 1}, {'disk_cache': True},
+                        {'candidate': 'e' * 64}, {'bytes': 1}, {'origin': 'https://evil.example'},
+                        {'asset': '/web/assets/0000000/web.assets_web.min.js?preview_gzip=' + 'a' * 24}):
+            with self.assertRaises(tool.Hold):
+                tool.check_proof(self.proof(**changes), self.endpoint)
+        with self.assertRaises(tool.Hold):
+            tool.check_proof({**self.proof(), 'extra': 1}, self.endpoint)
+
+
+class Files(unittest.TestCase):
+    files = [RELEASE / 'demo_release.py', RELEASE / 'run_demo_release.sh', RELEASE / 'README-demo-release.md',
+             *sorted((RELEASE / 'demo_preview').glob('*.py'))]
+
+    def test_no_server_identity_is_written_in_the_tool(self):
+        """The repository is public: the server's name, project, bucket and addresses stay out."""
+        for path in self.files:
+            text = path.read_text()
+            for pattern in (r'instance-\d{8}', r'project-[0-9a-f]{8}', r'jakh-erp-backups-\d+', r'us-central1',
+                            r'\b(?:10|34|35|172\.(?:1[6-9]|2\d|3[01])|192\.168)(?:\.\d{1,3}){2,3}\b', r'jame17291@'):
+                self.assertIsNone(re.search(pattern, text), '%s names %s' % (path.name, pattern))
+
+    def test_preview_helpers_compile_and_pin_only_a_valid_script(self):
+        for path in sorted((RELEASE / 'demo_preview').glob('*.py')):
+            compile(path.read_text(), str(path), 'exec')
+        sys.path.insert(0, str(RELEASE / 'demo_preview'))
+        try:
+            relay = load('preview_asset_relay', RELEASE / 'demo_preview/preview_asset_relay.py')
+        finally:
+            sys.path.remove(str(RELEASE / 'demo_preview'))
+        relay.pin('/web/assets/815df6b/web.assets_web.min.js', 'd' * 64, 8891591)
+        self.assertEqual((relay.ASSET, relay.SIZE), ('/web/assets/815df6b/web.assets_web.min.js', 8891591))
+        for bad in (('/web/x.js', 'd' * 64, 1), ('/web/assets/815df6b/web.assets_web.min.js', 'x', 1),
+                    ('/web/assets/815df6b/web.assets_web.min.js', 'd' * 64, 0)):
+            with self.assertRaises(ValueError):
+                relay.pin(*bad)
+
+    def test_driver_script_parses_and_targets_the_shipped_tool(self):
+        script = RELEASE / 'run_demo_release.sh'
+        subprocess.run(['bash', '-n', str(script)], check=True)
+        text = script.read_text()
+        self.assertIn('tool="/opt/jakh-demo-release/$commit/deploy/release/demo_release.py"', text)
+        opener = (RELEASE / 'demo_preview/open_preview.py').read_text()
+        self.assertIn(r"/opt/jakh-demo-release/[0-9a-f]{40}/deploy/release/demo_release\.py", opener)
+        self.assertIn('I authorize demo release $run', text)
+        self.assertEqual(tool.APPROVAL % RUN, 'I authorize demo release ' + RUN)
+
+
+if __name__ == '__main__':
+    unittest.main()

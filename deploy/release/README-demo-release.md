@@ -1,0 +1,67 @@
+# Demo release from `main` — owner steps
+
+`deploy/release/demo_release.py` (on the server) and `deploy/release/run_demo_release.sh` (in Cloud
+Shell) release one commit of `main` to the demo ERP. They repeat the steps that took `c7d6f177`
+live on 18 December 2026 (eleventh attempt; the earlier ten rolled back by themselves). That
+release's controller was generated in Cloud Shell for that one commit and is not in Git; this
+tool reads the release's values from the candidate image and a rehearsal record instead.
+
+Nothing here has run on the server yet. Its first use is the first real test: check and rehearse
+change nothing live, so run them first and read what they say.
+
+## Once, in Cloud Shell
+
+Create `~/.jakh-demo-release/server.env` (it stays in Cloud Shell; never commit it):
+
+```bash
+mkdir -p ~/.jakh-demo-release && chmod 700 ~/.jakh-demo-release
+cat > ~/.jakh-demo-release/server.env <<'EOF'
+JAKH_DEMO_VM=<your account>@<instance name>
+JAKH_DEMO_ZONE=<zone>
+JAKH_DEMO_PROJECT=<project id>
+EOF
+```
+
+## Each release
+
+1. **Restore check (server, a few minutes).** The tool refuses to start unless a backup restore
+   check has run since the live release: `sudo systemctl start jakh-backup-verify.service`, then
+   `systemctl show jakh-backup-verify.service -p Result` must say `success`.
+2. **Build (Cloud Shell, no server change).** In a clean checkout of the commit:
+   `python3 deploy/release/customer_image.py build`. It prints the image ID.
+3. **Ship (no change to the demo).** `bash deploy/release/run_demo_release.sh ship <image ID>`:
+   the source to `/opt/jakh-demo-release/<commit>/` and the image into Docker on the server.
+4. **Check (read-only).** `bash deploy/release/run_demo_release.sh check 1` prints `READY` with
+   the module plan (upgrades and new installs), or `HOLD` and the reason.
+5. **Rehearse (no change to the demo).** `bash deploy/release/run_demo_release.sh rehearse 1`
+   upgrades the current golden copy on a copy with no network and keeps the result as the next
+   golden copy. It prints the run name, e.g. `261222-0123abc-r1`.
+6. **Switch over (a 55-minute window, never 00:00–03:00 Dubai).**
+   `bash deploy/release/run_demo_release.sh start <run>`; follow with `status <run>`. When it
+   prints `PRIVATE READY`, run `preview <run>` in a second Cloud Shell tab and keep it open; open
+   the address it prints, sign in, check English, switch to Arabic, look at DevTools. Then
+   `accept <run>` answers four questions; any `no` records nothing. `reject <run>` puts
+   everything back at once. No answer within 20 minutes also puts everything back.
+
+During the switch-over the demo shows a maintenance page. If any check fails before the route
+opens, the tool restores the old ERP, database, filestore and nightly-reset pointer by itself and
+prints `ROLLED BACK`. On success it prints `COMMITTED`; the old container, database
+(`jakh_before_<run>`) and filestore stay on the server until a clean-up you approve.
+
+## What it checks before changing anything
+
+The running ERP is the one the nightly-reset pointer records and the gateway routes to; no other
+JAKH job is running; the nightly reset is not; today's scheduled backup is intact here and
+offsite; a restore check has run since the live release; 12 GiB disk and 5 GiB memory are free;
+the image is the clean amd64 build of the commit, with exactly this checkout's JAKH addons; the
+new launcher facts pass `customer_launcher.py`; the rehearsal still matches the live demo.
+
+After the upgrade (on the copy, and again on the fresh live copy): every module installed, none
+half-done; every earlier module still there; JAKH addons at the new versions; accounts, company
+access, invoices and record counts unchanged; group memberships changed only by the new apps' own
+groups; every stored attachment unchanged. The live result must equal the rehearsal's.
+
+## Not covered
+
+Sample data for the new HR screens (they start empty), the website, CRM and the customer
+servers. Statements about compliance, payroll or WPS are unaffected by a demo release.
