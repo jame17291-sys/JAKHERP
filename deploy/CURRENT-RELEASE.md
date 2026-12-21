@@ -12,7 +12,9 @@ or change any recorded release/test result.
 **Owner's read-only check, 21 December 2026** (Cloud Shell; `docker ps` and a read-only database session that
 ended in a rollback; owner-pasted output): the running demo ERP app is
 **`jakh-demo-main-amd64-20261217-c7d6f177-pf11-live`** (image `850b714cea50`, up 11 hours at the check). It
-replaced the 10 December role-centre fix below; no other ERP app was running. The installed JAKH modules are
+replaced `jakh-demo-clean-amd64-20261217-live` (image `bcb5a2b81405`, the 10 December role-centre fix rebuilt from
+pinned source, see `handover/clean-image-2026-12-16/`), which was live from 17 December 06:58 UTC; no other ERP app
+was running. The installed JAKH modules are
 exactly the versions of `main` at `c7d6f177fdbea60238a6680f6853fc2988bde8c5` (17 December, PR #14), and no module
 is waiting to install, upgrade or be removed:
 
@@ -40,9 +42,30 @@ a `main` that includes them and upgrade these modules from the versions above.
 and Arabic sign-in pages return 200 (Arabic right-to-left with its RTL stylesheet); the server reports Odoo
 `20.0-20261012`, the pinned build. Signed-in screens, PDFs, backups and the nightly reset were not checked here.
 
-**Not recorded at the time:** how this release was built and cut over (its controller, receipt, backup and
-rollback checkpoint) is not in Git. Before the next demo release, confirm on the VM which checkpoint rolls back to
-it. Do not build from `main` on the assumption that the 19 December release is live: it is not.
+**How it was cut over (owner's read-only checks of 21 December 2026, owner-pasted output):** a one-off launcher
+generated in the owner's Cloud Shell, pinned to `c7d6f177`, ran from 17 December 16:28 UTC. Ten attempts
+(`c7-261217-1628` to `c7-261217-preview-v10`) stopped and rolled back by themselves; the eleventh
+(`c7-261217-preview-v11`) took a fresh copy of the live demo at 18:13 UTC on 18 December, upgraded the copy offline,
+opened a private preview, recorded the owner's decision at 18:43 and committed at 18:44 UTC. That launcher is not in
+Git: it names the server, project and backup bucket, which the public repository must not carry. Each attempt
+folder under `/var/lib/jakh-erp-cutover/` holds its own `rollback.json`.
+
+**Rollback point to the state before it:** the stopped app `jakh-demo-clean-amd64-20261217-live` (kept) and the
+fresh pre-upgrade copy in `/var/lib/jakh-erp-cutover/c7-261217-preview-v11/fresh-day-of/` (database dump 19.6 MB,
+filestore 109 MB, with its manifest). That copy is on the server only; the newest off-server rollback copies are
+from 23 November. `rollback.json` records the previous app and its module versions (`jakh_resources` 20.0.1.36.4).
+
+**Backups and nightly reset (same checks):** the nightly reset restores golden copy `2026-12-18T181731Z`, taken for
+this release (`golden.json` names the c7d6f177 app); its last run on 20 December succeeded. Daily off-server backups
+ran on 19, 20 and 21 December. The monthly backup-restore check last ran on 3 December and is next due on
+3 January 2027, so **no restore of a backup has been tested since this release went live**; run it before the next
+demo release. 16 GB of the server's disk was free.
+
+**Left on the server:** seven stopped attempt containers (`…-c7d6f177-live-private`, `-pf-`, `-pf8-` to
+`-pf11-live-private`) and the earlier stopped apps. They share one image, so they hold little disk. Removing them is a
+separate clean-up for the owner to approve; keep `jakh-demo-clean-amd64-20261217-live` while it is the rollback point.
+
+Do not build from `main` on the assumption that the 19 December release is live: it is not.
 
 # 17 December 2026 — Website R32 LIVE: hosting follows the JAKH-run server model
 
