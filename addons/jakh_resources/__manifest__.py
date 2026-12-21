@@ -1,6 +1,6 @@
 {
     'name': 'JAKH People, Plant and Time',
-    'version': '20.0.1.51.0',
+    'version': '20.0.1.52.0',
     'category': 'Construction',
     'summary': 'Employees, time off, attendance, WBS timesheets, plant, fleet and purchase agreements in JAKH navigation',
     'author': 'JAKH',
@@ -12,6 +12,8 @@
         'stock_maintenance', 'hr_skills', 'hr_maintenance', 'hr_expense', 'survey', 'board',
         # Driver history of vehicles (Cars History) for the Directory and the employee overview (R45).
         'hr_fleet',
+        # Odoo's recruitment app: applicants hired as employees start their onboarding plan (HR-23).
+        'hr_recruitment',
     ],
     # The phone setup code is drawn as a QR code (HR-14b), as Odoo's two-factor setup does.
     'external_dependencies': {'python': ['qrcode']},
@@ -31,7 +33,9 @@
              # Camps, beds and worker buses, recharged to the projects (HR-22).
              'views/housing_views.xml',
              # Emiratisation counted from live records against the year's figures entered by HR (HR-20).
-             'views/emiratisation_views.xml'],
+             'views/emiratisation_views.xml',
+             # Hiring through Odoo's recruitment app, onboarding plans started on hire, employee reviews (HR-23).
+             'data/onboarding_plan_data.xml', 'views/hiring_views.xml'],
     'assets': {
         # The attendance kiosk device page (its own bundle): no vendor logo (R40).
         'hr_attendance.assets_public_attendance': ['jakh_resources/static/src/kiosk_identity.xml'],'web.assets_backend': ['jakh_resources/static/src/employee_avatar.js', 'jakh_resources/static/src/employee_avatar.xml',

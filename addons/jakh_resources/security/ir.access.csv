@@ -332,3 +332,6 @@ emiratisation_year_manager,HR managers enter the Emiratisation figures,jakh.emir
 emiratisation_year_company,Emiratisation figures company scope,jakh.emiratisation.year,,crud,"[('company_id', 'in', company_ids)]"
 emiratisation_check_manager,HR managers run the Emiratisation check,jakh.emiratisation.check,hr.group_hr_manager,crud,
 emiratisation_check_company,Emiratisation check company scope,jakh.emiratisation.check,,crud,"[('company_id', 'in', company_ids)]"
+employee_review_user,HR officers write employee reviews,jakh.employee.review,hr.group_hr_user,cru,
+employee_review_manager,HR managers keep employee reviews,jakh.employee.review,hr.group_hr_manager,crud,
+employee_review_company,Employee reviews company scope,jakh.employee.review,,crud,"[('company_id', 'in', company_ids)]"

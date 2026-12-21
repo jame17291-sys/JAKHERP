@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- HR-23: onboarding plans that start when an applicant is hired, and the light employee review. -->
+  <record id="activity_plan_form_on_hire" model="ir.ui.view">
+    <field name="name">mail.activity.plan.form.jakh.on.hire</field>
+    <field name="model">mail.activity.plan</field>
+    <field name="inherit_id" ref="mail.mail_activity_plan_view_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//group[@name='group_plan_fields']/group[@name='company_id']" position="inside">
+        <field name="jakh_on_hire" invisible="res_model != 'hr.employee'"/>
+      </xpath>
+    </field>
+  </record>
+
+  <record id="employee_form_reviews" model="ir.ui.view">
+    <field name="name">hr.employee.form.jakh.reviews</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+      <div name="button_box" position="inside">
+        <button name="action_jakh_reviews" type="object" class="oe_stat_button" icon="assignment" groups="hr.group_hr_user">
+          <field name="jakh_review_count" widget="statinfo" string="Reviews"/>
+        </button>
+      </div>
+    </field>
+  </record>
+
+  <record id="employee_review_list" model="ir.ui.view">
+    <field name="name">jakh.employee.review.list</field>
+    <field name="model">jakh.employee.review</field>
+    <field name="arch" type="xml">
+      <list decoration-muted="state == 'done'">
+        <field name="employee_id"/>
+        <field name="kind"/>
+        <field name="date"/>
+        <field name="reviewer_id"/>
+        <field name="rating"/>
+        <field name="outcome" optional="show"/>
+        <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'done'"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="employee_review_form" model="ir.ui.view">
+    <field name="name">jakh.employee.review.form</field>
+    <field name="model">jakh.employee.review</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_complete" type="object" string="Complete" class="btn-primary" invisible="state != 'draft'"/>
+          <button name="action_reopen" type="object" string="Reopen" invisible="state != 'done'" groups="hr.group_hr_manager"
+                  confirm="Reopen this completed review? The reopening is recorded in the audit log."/>
+          <field name="state" widget="statusbar"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status" invisible="state != 'draft'">Write the review with the employee's manager, then complete it. Once completed it is kept as written; only an HR manager can reopen it.</div>
+          <group>
+            <group>
+              <field name="employee_id" readonly="state == 'done'"/>
+              <field name="kind" readonly="state == 'done'"/>
+              <field name="date" readonly="state == 'done'"/>
+              <field name="probation_end" invisible="kind != 'probation'"/>
+            </group>
+            <group>
+              <field name="reviewer_id" readonly="state == 'done'"/>
+              <field name="rating" readonly="state == 'done'"/>
+              <field name="outcome" invisible="kind != 'probation'" readonly="state == 'done'"/>
+              <field name="completed_by" invisible="state != 'done'"/>
+              <field name="completed_on" invisible="state != 'done'"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+            </group>
+          </group>
+          <group string="What went well"><field name="strengths" nolabel="1" colspan="2" readonly="state == 'done'"/></group>
+          <group string="To improve"><field name="improve" nolabel="1" colspan="2" readonly="state == 'done'"/></group>
+          <group string="Objectives until the next review"><field name="objectives" nolabel="1" colspan="2" readonly="state == 'done'"/></group>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="employee_review_search" model="ir.ui.view">
+    <field name="name">jakh.employee.review.search</field>
+    <field name="model">jakh.employee.review</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="employee_id"/>
+        <field name="reviewer_id"/>
+        <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+        <filter name="done" string="Completed" domain="[('state', '=', 'done')]"/>
+        <separator/>
+        <filter name="probation" string="Probation reviews" domain="[('kind', '=', 'probation')]"/>
+        <filter name="yearly" string="Yearly reviews" domain="[('kind', '=', 'yearly')]"/>
+        <group>
+          <filter name="by_employee" string="Employee" context="{'group_by': 'employee_id'}"/>
+          <filter name="by_kind" string="Review" context="{'group_by': 'kind'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="employee_review_action" model="ir.actions.act_window">
+    <field name="name">Employee reviews</field>
+    <field name="res_model">jakh.employee.review</field>
+    <field name="view_mode">list,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Record a probation or yearly review</p>
+      <p>Probation reviews due lists the employees whose probation ends within 30 days of today.</p>
+    </field>
+  </record>
+  <record id="probation_due_action" model="ir.actions.server">
+    <field name="name">Probation reviews due</field>
+    <field name="model_id" ref="model_jakh_employee_review"/>
+    <field name="state">code</field>
+    <field name="code">action = model.action_probation_due()</field>
+    <field name="group_ids" eval="[(4, ref('hr.group_hr_user'))]"/>
+  </record>
+
+  <menuitem id="menu_employee_review" name="Employee reviews" parent="jakh_core.menu_area_people"
+            action="employee_review_action" groups="hr.group_hr_user" sequence="16"/>
+  <menuitem id="menu_probation_due" name="Probation reviews due" parent="jakh_core.menu_area_people"
+            action="probation_due_action" groups="hr.group_hr_user" sequence="17"/>
+</odoo>

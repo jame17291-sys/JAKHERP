@@ -7,6 +7,7 @@ from odoo import Command, api, models
 # actions, menu group restrictions, access rules and existing record links remain intact.
 RESOURCE_MENUS = [
     ('hr.menu_hr_root', 'Employees', 10, 'jakh_core.menu_area_people'),
+    ('hr_recruitment.menu_hr_recruitment_root', 'Recruitment', 15, 'jakh_core.menu_area_people'),
     ('hr_holidays.menu_hr_holidays_root', 'Time Off', 20, 'jakh_core.menu_area_people'),
     ('hr_attendance.menu_hr_attendance_root', 'Attendance', 30, 'jakh_core.menu_area_people'),
     ('hr_expense.menu_hr_expense_root', 'Expenses & reimbursements', 40, 'jakh_core.menu_area_people'),

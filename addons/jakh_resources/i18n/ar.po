@@ -601,6 +601,7 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -1425,6 +1426,7 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup_line__feed_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__feed_state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__state
 msgid "Status"
 msgstr "الحالة"
 
@@ -1444,6 +1446,8 @@ msgstr "الحالة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll__state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_final_settlement__state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision__state__draft
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_review__state__draft
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_search
 msgid "Draft"
 msgstr "مسودة"
 
@@ -6846,6 +6850,7 @@ msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشار
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
@@ -6991,6 +6996,7 @@ msgstr "على الأقل"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -7206,6 +7212,7 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -7255,6 +7262,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -7327,6 +7335,7 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -7401,6 +7410,7 @@ msgstr "التكلفة الخارجية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
 
@@ -7424,6 +7434,7 @@ msgstr "المتابعون"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
@@ -7524,6 +7535,7 @@ msgstr "التنفيذ"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
@@ -7591,6 +7603,7 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -7689,6 +7702,7 @@ msgstr "الاستئجار الداخلي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -7761,6 +7775,7 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -7810,6 +7825,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -7881,6 +7897,7 @@ msgstr "أيقونة Material Symbols مثل checklist"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
@@ -7904,6 +7921,7 @@ msgstr "خطأ في تسليم الرسالة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -8069,6 +8087,7 @@ msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآلي�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
@@ -8092,6 +8111,7 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
@@ -8288,6 +8308,7 @@ msgstr "أُنشئ من يومية الموقع بتاريخ %s."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -8379,6 +8400,7 @@ msgstr "إعادة لإجراء تغييرات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية"
 
@@ -10842,6 +10864,7 @@ msgstr "يتطلب تقييماً"
 #: code:addons/jakh_resources/models/training.py:75
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_training_assignment__completed_by_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_midday_flag__reviewed_by_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__reviewer_id
 msgid "Reviewed by"
 msgstr "راجع بواسطة"
 
@@ -11248,6 +11271,8 @@ msgstr "التعيين"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__employee_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__employee_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__employee_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__employee_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_search
 msgid "Employee"
 msgstr "الموظف"
 
@@ -13722,6 +13747,7 @@ msgstr "فترة التجربة (أشهر)"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_probation_end
 #: model:ir.model.fields,field_description:jakh_resources.field_hr_version__jakh_probation_end
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__probation_end
 msgid "Probation ends"
 msgstr "نهاية فترة التجربة"
 
@@ -13852,6 +13878,7 @@ msgstr "يُجدَّد باتفاق مكتوب"
 
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_form
 msgid "Reopen"
 msgstr "إعادة فتح"
 
@@ -20191,3 +20218,263 @@ msgstr "آخر تقييم مسجّل من الوزارة: %(date)s، %(reference
 #: code:addons/jakh_resources/models/emiratisation_check.py:0
 msgid "Skill level for Emiratisation not set"
 msgstr "مستوى المهارة لأغراض التوطين غير محدد"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_employee_review
+msgid "Employee review"
+msgstr "تقييم الموظف"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.employee_review_action
+#: model:ir.ui.menu,name:jakh_resources.menu_employee_review
+msgid "Employee reviews"
+msgstr "تقييمات الموظفين"
+
+#. module: jakh_resources
+#. odoo-python
+#: model:ir.actions.server,name:jakh_resources.probation_due_action
+#: model:ir.ui.menu,name:jakh_resources.menu_probation_due
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "Probation reviews due"
+msgstr "تقييمات فترة التجربة المستحقة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_mail_activity_plan__jakh_on_hire
+msgid "Start when an applicant is hired"
+msgstr "تبدأ عند تعيين متقدّم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_mail_activity_plan__jakh_on_hire
+msgid ""
+"Starts this plan on the new employee when HR creates the employee from an "
+"application. Only plans for employees of the same company (or of every "
+"company) and the same department (or of every department) start."
+msgstr ""
+"تبدأ هذه الخطة للموظف الجديد عندما تنشئ الموارد البشرية الموظف من طلب "
+"التوظيف. ولا تبدأ إلا خطط الموظفين للشركة نفسها (أو لكل الشركات) وللقسم نفسه"
+" (أو لكل الأقسام)."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_review_count
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_form_reviews
+msgid "Reviews"
+msgstr "التقييمات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__kind
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_search
+msgid "Review"
+msgstr "التقييم"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_review__kind__probation
+msgid "Probation review"
+msgstr "تقييم فترة التجربة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_review__kind__yearly
+msgid "Yearly review"
+msgstr "التقييم السنوي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__date
+msgid "Review date"
+msgstr "تاريخ التقييم"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_review__probation_end
+msgid "From the employee's contract on the review date."
+msgstr "من عقد الموظف في تاريخ التقييم."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__rating
+msgid "Overall"
+msgstr "التقدير العام"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_review__rating__below
+msgid "Below expectations"
+msgstr "دون التوقعات"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_review__rating__meets
+msgid "Meets expectations"
+msgstr "يلبي التوقعات"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_review__rating__exceeds
+msgid "Exceeds expectations"
+msgstr "يفوق التوقعات"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__strengths
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_form
+msgid "What went well"
+msgstr "ما أُنجز جيداً"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__improve
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_form
+msgid "To improve"
+msgstr "ما يحتاج إلى تحسين"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__objectives
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_form
+msgid "Objectives until the next review"
+msgstr "الأهداف حتى التقييم التالي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__outcome
+msgid "Probation outcome"
+msgstr "نتيجة فترة التجربة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_employee_review__outcome
+msgid ""
+"Recorded here only. Ending employment follows the contract and the departure"
+" and final settlement steps; nothing happens by itself."
+msgstr ""
+"تُسجَّل هنا فقط. ويتبع إنهاء الخدمة العقد وخطوات المغادرة والتسوية النهائية؛"
+" ولا يحدث شيء تلقائياً."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_review__outcome__confirm
+msgid "Confirm employment"
+msgstr "تثبيت في الوظيفة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_review__outcome__end
+msgid "End employment"
+msgstr "إنهاء الخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_review__state__done
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_search
+msgid "Completed"
+msgstr "مكتمل"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__completed_by
+msgid "Completed by"
+msgstr "أكمله"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__completed_on
+msgid "Completed on"
+msgstr "تاريخ الإكمال"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_form
+msgid "Complete"
+msgstr "إكمال"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_form
+msgid ""
+"Reopen this completed review? The reopening is recorded in the audit log."
+msgstr ""
+"هل تريد إعادة فتح هذا التقييم المكتمل؟ تُسجَّل إعادة الفتح في سجل التدقيق."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_form
+msgid ""
+"Write the review with the employee's manager, then complete it. Once "
+"completed it is kept as written; only an HR manager can reopen it."
+msgstr ""
+"اكتب التقييم مع مدير الموظف، ثم أكمله. وبعد إكماله يُحفظ كما كُتب؛ ولا يعيد "
+"فتحه إلا مدير الموارد البشرية."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_search
+msgid "Probation reviews"
+msgstr "تقييمات فترة التجربة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_search
+msgid "Yearly reviews"
+msgstr "التقييمات السنوية"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.employee_review_action
+msgid "Record a probation or yearly review"
+msgstr "سجّل تقييم فترة تجربة أو تقييماً سنوياً"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.employee_review_action
+msgid ""
+"Probation reviews due lists the employees whose probation ends within 30 "
+"days of today."
+msgstr ""
+"تعرض تقييمات فترة التجربة المستحقة الموظفين الذين تنتهي فترة تجربتهم خلال 30"
+" يوماً من اليوم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "Only a plan for employees can start when an applicant is hired."
+msgstr "لا تبدأ عند تعيين متقدّم إلا خطة خاصة بالموظفين."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "Reviews of %(name)s"
+msgstr "تقييمات %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid ""
+"The onboarding plan \"%(plan)s\" did not start. Launch it from the employee "
+"with Launch plan."
+msgstr ""
+"لم تبدأ خطة التهيئة \"%(plan)s\". ابدأها من سجل الموظف باستخدام إطلاق الخطة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "Only a probation review has an outcome."
+msgstr "لا تكون النتيجة إلا لتقييم فترة التجربة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "A completed review is kept as written. An HR manager can reopen it."
+msgstr ""
+"يُحفظ التقييم المكتمل كما كُتب. ويمكن لمدير الموارد البشرية إعادة فتحه."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "This review is already completed."
+msgstr "هذا التقييم مكتمل بالفعل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "Choose the overall rating before completing the review."
+msgstr "اختر التقدير العام قبل إكمال التقييم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "Choose the probation outcome before completing the review."
+msgstr "اختر نتيجة فترة التجربة قبل إكمال التقييم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "An HR manager reopens a completed review."
+msgstr "يعيد مدير الموارد البشرية فتح التقييم المكتمل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "Only a completed review can be reopened."
+msgstr "لا يُعاد فتح إلا تقييم مكتمل."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/hiring.py:0
+msgid "HR officers see the probation reviews due."
+msgstr "يطّلع موظفو الموارد البشرية على تقييمات فترة التجربة المستحقة."
