@@ -376,6 +376,7 @@ EXCLUDED = {
     'jakh.housing.recharge.line': 'Created when Finance recharges housing and transport to projects; never imported',
     'jakh.emiratisation.year': 'The year\'s Emiratisation figures, entered on their screen from the ministry\'s notice and audited',
     'jakh.employee.review': 'Probation and yearly reviews, written on their screen by HR and kept as written once completed',
+    'jakh.health.insurance': 'Health insurance covers, recorded per worker on their screen and activated one by one with an audit event',
     'jakh.wps.company': 'Company WPS provider settings, configured on their screen',
     'jakh.wps.export': 'Immutable WPS salary files, generated from approved payroll',
     'jakh.workforce.localization': 'Workforce localization assessments, recorded from the authority portal on their screen',

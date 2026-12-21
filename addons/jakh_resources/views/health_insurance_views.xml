@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- HR-21: health insurance per worker, and the cover shown on a visa renewal. -->
+  <record id="health_insurance_list" model="ir.ui.view">
+    <field name="name">jakh.health.insurance.list</field>
+    <field name="model">jakh.health.insurance</field>
+    <field name="arch" type="xml">
+      <list decoration-muted="state == 'ended'" decoration-info="state == 'draft'">
+        <field name="employee_id"/>
+        <field name="insurer_id"/>
+        <field name="plan" optional="show"/>
+        <field name="member_number" optional="hide"/>
+        <field name="date_start"/>
+        <field name="date_end"/>
+        <field name="annual_premium" sum="Total" optional="show"/>
+        <field name="currency_id" column_invisible="1"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+        <field name="state" widget="badge" decoration-info="state == 'draft'" decoration-success="state == 'active'"/>
+      </list>
+    </field>
+  </record>
+
+  <record id="health_insurance_form" model="ir.ui.view">
+    <field name="name">jakh.health.insurance.form</field>
+    <field name="model">jakh.health.insurance</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_confirm" type="object" string="Activate" class="btn-primary" invisible="state != 'draft'"/>
+          <button name="action_end" type="object" string="End cover" invisible="state != 'active'"
+                  confirm="End this cover on the day entered? The ending is recorded in the audit log."/>
+          <field name="state" widget="statusbar" statusbar_visible="draft,active,ended"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status" invisible="state != 'draft'">The insurer and the broker stay outside JAKH: arrange the cover with them, then record it here and activate it. Its end date goes onto the employee, where the document renewals alert before it ends.</div>
+          <group>
+            <group>
+              <field name="employee_id" readonly="state != 'draft'"/>
+              <field name="insurer_id" readonly="state != 'draft'"/>
+              <field name="broker_id"/>
+              <field name="plan" readonly="state != 'draft'"/>
+              <field name="policy_number" readonly="state != 'draft'"/>
+              <field name="member_number" readonly="state != 'draft'"/>
+            </group>
+            <group>
+              <field name="date_start" readonly="state != 'draft'"/>
+              <field name="date_end" readonly="state != 'draft'"/>
+              <field name="annual_premium" readonly="state != 'draft'"/>
+              <field name="currency_id" invisible="1"/>
+              <field name="ended_on" invisible="state == 'draft'" readonly="state == 'ended'"/>
+              <field name="end_reason" invisible="state == 'draft'" readonly="state == 'ended'"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+            </group>
+          </group>
+          <field name="note" placeholder="Notes"/>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+
+  <record id="health_insurance_search" model="ir.ui.view">
+    <field name="name">jakh.health.insurance.search</field>
+    <field name="model">jakh.health.insurance</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="employee_id"/>
+        <field name="insurer_id"/>
+        <field name="policy_number"/>
+        <field name="member_number"/>
+        <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+        <filter name="active_cover" string="Active" domain="[('state', '=', 'active')]"/>
+        <filter name="ended" string="Ended" domain="[('state', '=', 'ended')]"/>
+        <separator/>
+        <filter name="ending_soon" string="Ending within 90 days"
+                domain="[('state', '=', 'active'), ('date_end', '&lt;=', (context_today() + relativedelta(days=90)).strftime('%Y-%m-%d'))]"/>
+        <group>
+          <filter name="by_insurer" string="Insurer" context="{'group_by': 'insurer_id'}"/>
+          <filter name="by_status" string="Status" context="{'group_by': 'state'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+
+  <record id="health_insurance_action" model="ir.actions.act_window">
+    <field name="name">Health insurance</field>
+    <field name="res_model">jakh.health.insurance</field>
+    <field name="view_mode">list,form</field>
+    <field name="context">{'search_default_active_cover': 1}</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">Record a worker's health insurance</p>
+      <p>Activating a cover puts its end date on the employee, where the document renewals alert before it ends.</p>
+    </field>
+  </record>
+
+  <record id="employee_form_insurance" model="ir.ui.view">
+    <field name="name">hr.employee.form.jakh.insurance</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+      <div name="button_box" position="inside">
+        <button name="action_jakh_insurance" type="object" class="oe_stat_button" icon="medical_services"
+                groups="hr.group_hr_user">
+          <field name="jakh_insurance_count" widget="statinfo" string="Health insurance"/>
+        </button>
+      </div>
+    </field>
+  </record>
+
+  <record id="document_renewal_form_insurance" model="ir.ui.view">
+    <field name="name">jakh.document.renewal.form.insurance</field>
+    <field name="model">jakh.document.renewal</field>
+    <field name="inherit_id" ref="document_renewal_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/div[hasclass('alert-info')]" position="after">
+        <div class="alert alert-warning" role="alert" invisible="not insurance_missing or state != 'open'">No health insurance in force is recorded for this worker. Record and activate the cover before renewing the visa.</div>
+      </xpath>
+      <field name="days_left" position="after">
+        <field name="insurance_missing" invisible="1"/>
+        <field name="insurance_id" invisible="document != 'visa' or not insurance_id"/>
+      </field>
+    </field>
+  </record>
+
+  <menuitem id="menu_health_insurance" name="Health insurance" parent="jakh_core.menu_area_people"
+            action="health_insurance_action" groups="hr.group_hr_user" sequence="18"/>
+</odoo>

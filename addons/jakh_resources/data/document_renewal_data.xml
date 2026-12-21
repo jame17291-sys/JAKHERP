@@ -10,6 +10,10 @@
       <field name="document">visa</field><field name="sequence">1</field>
       <field name="name">Tell the employee and collect what the renewal needs</field>
     </record>
+    <record id="document_step_visa_insurance" model="jakh.document.checklist.item">
+      <field name="document">visa</field><field name="sequence">1</field>
+      <field name="name">Check that the worker's health insurance is in force</field>
+    </record>
     <record id="document_step_visa_2" model="jakh.document.checklist.item">
       <field name="document">visa</field><field name="sequence">2</field>
       <field name="name">Submit the renewal to the authority (outside JAKH)</field>

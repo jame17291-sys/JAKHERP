@@ -59,3 +59,4 @@ from . import self_service
 from . import housing
 from . import emiratisation_check
 from . import hiring
+from . import health_insurance

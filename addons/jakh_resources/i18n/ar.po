@@ -602,6 +602,7 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -943,6 +944,7 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -1094,6 +1096,7 @@ msgstr "قطع الإصلاح"
 #: model_terms:ir.ui.view,arch_db:jakh_resources.midday_flag_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.labour_trueup_line_list
 #: model_terms:ir.ui.view,arch_db:jakh_resources.housing_recharge_line_list
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_list
 msgid "Total"
 msgstr "الإجمالي"
 
@@ -1427,6 +1430,8 @@ msgstr "اليومية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_worker_access__state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__feed_state
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__state
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__state
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_search
 msgid "Status"
 msgstr "الحالة"
 
@@ -1448,6 +1453,8 @@ msgstr "الحالة"
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_provision__state__draft
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_employee_review__state__draft
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_search
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_health_insurance__state__draft
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_search
 msgid "Draft"
 msgstr "مسودة"
 
@@ -3213,6 +3220,8 @@ msgstr "الموارد البشرية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__active
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp_bed__active
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__active
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_health_insurance__state__active
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_search
 msgid "Active"
 msgstr "نشطة"
 
@@ -3842,6 +3851,8 @@ msgstr "لا توجد بطاقات أسعار داخلية بعد"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_check__note_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_wps_exclusion__note
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__note
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__note
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_form
 msgid "Notes"
 msgstr "الملاحظات"
 
@@ -6851,6 +6862,7 @@ msgstr "مادة قابلة للإرجاع، أو عدة تُعار للمشار
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_needaction
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_needaction
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__message_needaction
 msgid "Action Needed"
 msgstr "إجراء مطلوب"
 
@@ -6997,6 +7009,7 @@ msgstr "على الأقل"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_attachment_count
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_attachment_count
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__message_attachment_count
 msgid "Attachment Count"
 msgstr "عدد المرفقات"
 
@@ -7213,6 +7226,7 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -7263,6 +7277,7 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -7336,6 +7351,7 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -7411,6 +7427,7 @@ msgstr "التكلفة الخارجية"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_follower_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_follower_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__message_follower_ids
 msgid "Followers"
 msgstr "المتابعون"
 
@@ -7435,6 +7452,7 @@ msgstr "المتابعون"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_partner_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_partner_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__message_partner_ids
 msgid "Followers (Partners)"
 msgstr "المتابعون (الشركاء)"
 
@@ -7536,6 +7554,7 @@ msgstr "التنفيذ"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__has_message
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__has_message
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__has_message
 msgid "Has Message"
 msgstr "يحتوي على رسالة"
 
@@ -7604,6 +7623,7 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -7703,6 +7723,7 @@ msgstr "الاستئجار الداخلي"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_is_follower
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_is_follower
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__message_is_follower
 msgid "Is Follower"
 msgstr "متابع"
 
@@ -7776,6 +7797,7 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -7826,6 +7848,7 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -7898,6 +7921,7 @@ msgstr "أيقونة Material Symbols مثل checklist"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_has_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_has_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__message_has_error
 msgid "Message Delivery error"
 msgstr "خطأ في تسليم الرسالة"
 
@@ -7922,6 +7946,7 @@ msgstr "خطأ في تسليم الرسالة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__message_ids
 msgid "Messages"
 msgstr "الرسائل"
 
@@ -8088,6 +8113,7 @@ msgstr "لم يبقَ في %s ما تنفّذه: ينفّذ فريق الآلي�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_needaction_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_needaction_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__message_needaction_counter
 msgid "Number of Actions"
 msgstr "عدد الإجراءات"
 
@@ -8112,6 +8138,7 @@ msgstr "عدد الإجراءات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_has_error_counter
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_has_error_counter
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__message_has_error_counter
 msgid "Number of errors"
 msgstr "عدد الأخطاء"
 
@@ -8309,6 +8336,7 @@ msgstr "أُنشئ من يومية الموقع بتاريخ %s."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__rating_ids
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__rating_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__rating_ids
 msgid "Ratings"
 msgstr "التقييمات"
 
@@ -8401,6 +8429,7 @@ msgstr "إعادة لإجراء تغييرات"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_camp__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__message_has_sms_error
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__message_has_sms_error
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__message_has_sms_error
 msgid "SMS Delivery error"
 msgstr "خطأ في تسليم الرسائل النصية"
 
@@ -11273,6 +11302,7 @@ msgstr "التعيين"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__employee_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_employee_review__employee_id
 #: model_terms:ir.ui.view,arch_db:jakh_resources.employee_review_search
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__employee_id
 msgid "Employee"
 msgstr "الموظف"
 
@@ -13291,6 +13321,8 @@ msgstr "مطالبة التأمين"
 
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_fleet_accident__insurer_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__insurer_id
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_search
 msgid "Insurer"
 msgstr "شركة التأمين"
 
@@ -18294,6 +18326,11 @@ msgstr "اختر إحدى الشركات المحددة لديك."
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_renewal__document__health_insurance
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_document_checklist_item__document__health_insurance
 #: code:addons/jakh_resources/models/employee_360.py:0
+#: model:ir.actions.act_window,name:jakh_resources.health_insurance_action
+#: model:ir.ui.menu,name:jakh_resources.menu_health_insurance
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_insurance_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_insurance_count
+#: model_terms:ir.ui.view,arch_db:jakh_resources.employee_form_insurance
 msgid "Health insurance"
 msgstr "التأمين الصحي"
 
@@ -20478,3 +20515,238 @@ msgstr "لا يُعاد فتح إلا تقييم مكتمل."
 #: code:addons/jakh_resources/models/hiring.py:0
 msgid "HR officers see the probation reviews due."
 msgstr "يطّلع موظفو الموارد البشرية على تقييمات فترة التجربة المستحقة."
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_health_insurance
+msgid "Health insurance cover"
+msgstr "تغطية التأمين الصحي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__broker_id
+msgid "Broker"
+msgstr "الوسيط"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_health_insurance__broker_id
+msgid "Recorded only: JAKH contacts no broker or insurer."
+msgstr "للتسجيل فقط: لا يتواصل JAKH مع أي وسيط أو شركة تأمين."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__policy_number
+msgid "Policy number"
+msgstr "رقم الوثيقة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__member_number
+msgid "Card number"
+msgstr "رقم البطاقة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_health_insurance__member_number
+msgid "The worker's card or member number."
+msgstr "رقم بطاقة العامل أو رقم العضوية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__plan
+msgid "Plan"
+msgstr "الخطة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_health_insurance__plan
+msgid "The plan or category as the insurer names it."
+msgstr "الخطة أو الفئة كما تسمّيها شركة التأمين."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__date_start
+msgid "Cover from"
+msgstr "التغطية من"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__date_end
+msgid "Cover until"
+msgstr "التغطية حتى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__annual_premium
+msgid "Yearly premium"
+msgstr "القسط السنوي"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_health_insurance__annual_premium
+msgid "What the company pays the insurer for this worker each year."
+msgstr "ما تدفعه الشركة لشركة التأمين عن هذا العامل كل سنة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_health_insurance__state__ended
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_search
+msgid "Ended"
+msgstr "منتهية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__ended_on
+msgid "Ended on"
+msgstr "انتهت في"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_health_insurance__ended_on
+msgid ""
+"Fill in to end an active cover before its end date, then press End cover."
+msgstr ""
+"املأ هذا الحقل لإنهاء تغطية سارية قبل تاريخ انتهائها، ثم اضغط إنهاء التغطية."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_health_insurance__end_reason
+msgid "Why it ended early"
+msgstr "سبب الإنهاء المبكر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__insurance_id
+msgid "Health insurance in force"
+msgstr "التأمين الصحي الساري"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_document_renewal__insurance_id
+msgid "The worker's active cover running today."
+msgstr "تغطية العامل السارية اليوم."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_document_renewal__insurance_missing
+msgid "No health insurance in force"
+msgstr "لا يوجد تأمين صحي ساري"
+
+#. module: jakh_resources
+#: model:jakh.document.checklist.item,name:jakh_resources.document_step_visa_insurance
+msgid "Check that the worker's health insurance is in force"
+msgstr "تحقّق من أن التأمين الصحي للعامل ساري"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_form
+msgid "Activate"
+msgstr "تفعيل"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_form
+msgid "End cover"
+msgstr "إنهاء التغطية"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_form
+msgid ""
+"End this cover on the day entered? The ending is recorded in the audit log."
+msgstr ""
+"هل تريد إنهاء هذه التغطية في اليوم المُدخل؟ يُسجَّل الإنهاء في سجل التدقيق."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_form
+msgid ""
+"The insurer and the broker stay outside JAKH: arrange the cover with them, "
+"then record it here and activate it. Its end date goes onto the employee, "
+"where the document renewals alert before it ends."
+msgstr ""
+"تبقى شركة التأمين والوسيط خارج JAKH: رتّب التغطية معهما، ثم سجّلها هنا "
+"وفعّلها. ويُنقل تاريخ انتهائها إلى سجل الموظف، حيث تنبّه تجديدات الوثائق قبل"
+" انتهائها."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.health_insurance_search
+msgid "Ending within 90 days"
+msgstr "تنتهي خلال 90 يوماً"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.health_insurance_action
+msgid "Record a worker's health insurance"
+msgstr "سجّل التأمين الصحي لعامل"
+
+#. module: jakh_resources
+#: model_terms:ir.actions.act_window,help:jakh_resources.health_insurance_action
+msgid ""
+"Activating a cover puts its end date on the employee, where the document "
+"renewals alert before it ends."
+msgstr ""
+"يضع تفعيل التغطية تاريخ انتهائها في سجل الموظف، حيث تنبّه تجديدات الوثائق "
+"قبل انتهائها."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.document_renewal_form_insurance
+msgid ""
+"No health insurance in force is recorded for this worker. Record and "
+"activate the cover before renewing the visa."
+msgstr ""
+"لا يوجد تأمين صحي ساري مسجّل لهذا العامل. سجّل التغطية وفعّلها قبل تجديد "
+"التأشيرة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid ""
+"An active or ended cover is kept as recorded. Record a new cover instead."
+msgstr ""
+"تُحفظ التغطية السارية أو المنتهية كما سُجّلت. سجّل تغطية جديدة بدلاً من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid "Covers are kept once active. End the cover instead."
+msgstr "تُحفظ التغطيات بعد تفعيلها. أنهِ التغطية بدلاً من ذلك."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid "Only a draft cover can be activated."
+msgstr "لا تُفعَّل إلا تغطية في حالة المسودة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid ""
+"%(employee)s already has a cover from %(insurer)s for these dates. End it "
+"first, or start this cover after it."
+msgstr ""
+"لدى %(employee)s تغطية من %(insurer)s لهذه التواريخ. أنهِها أولاً، أو ابدأ "
+"هذه التغطية بعدها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid "Only an active cover can be ended."
+msgstr "لا تُنهى إلا تغطية سارية."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid "Enter the day the cover ended, between its start and its end date."
+msgstr "أدخل يوم انتهاء التغطية، بين تاريخ بدايتها وتاريخ انتهائها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid "Say why the cover ended early."
+msgstr "اذكر سبب انتهاء التغطية مبكراً."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid ""
+"New cover recorded: %(insurer)s until %(date)s. Tick the checklist, then "
+"mark the renewal as renewed."
+msgstr ""
+"سُجّلت تغطية جديدة: %(insurer)s حتى %(date)s. أشّر على خطوات القائمة، ثم "
+"علّم التجديد بأنه مُجدَّد."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid "Health insurance of %(name)s"
+msgstr "التأمين الصحي لـ %(name)s"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid "The cover ends after it starts."
+msgstr "تنتهي التغطية بعد بدايتها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/health_insurance.py:0
+msgid "The premium cannot be negative."
+msgstr "لا يمكن أن يكون القسط سالباً."
