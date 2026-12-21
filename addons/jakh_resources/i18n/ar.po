@@ -78,6 +78,7 @@ msgstr "محمّلة على هيكل تجزئة العمل"
 #: code:addons/jakh_resources/models/role_centre.py:0
 #: model:ir.ui.menu,name:hr.menu_hr_root
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_payroll_labour_report__line_ids
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__headcount
 msgid "Employees"
 msgstr "الموظفون"
 
@@ -598,6 +599,8 @@ msgstr "قراءة عداد ساعات المعدة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__company_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__company_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__company_id
 msgid "Company"
 msgstr "الشركة"
 
@@ -615,6 +618,7 @@ msgstr "الساعات على العداد"
 #. module: jakh_resources
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_meter_reading__source
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_equipment_request_line__source
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__source
 msgid "Source"
 msgstr "المصدر"
 
@@ -936,6 +940,8 @@ msgstr "طلب الصيانة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_transport_route__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_rate__currency_id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__currency_id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__currency_id
 msgid "Currency"
 msgstr "العملة"
 
@@ -2102,6 +2108,7 @@ msgstr "المشاريع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_attendance_booking__summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_labour_trueup__summary
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__summary
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__summary
 msgid "Summary"
 msgstr "الملخص"
 
@@ -7197,6 +7204,8 @@ msgstr "مدير الإنشاءات: شراء أو إيجار"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__create_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__create_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__create_uid
 msgid "Created by"
 msgstr "أنشئ بواسطة"
 
@@ -7244,6 +7253,8 @@ msgstr "أنشئ بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__create_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__create_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__create_date
 msgid "Created on"
 msgstr "أنشئ في"
 
@@ -7314,6 +7325,8 @@ msgstr "سلّم إلى مبنى أو منطقة من مشروع الطلب."
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__display_name
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__display_name
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__display_name
 msgid "Display Name"
 msgstr "اسم العرض"
 
@@ -7576,6 +7589,8 @@ msgstr "الاستئجار والإيجارات ورسوم الاستعارة و
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__id
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__id
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__id
 msgid "ID"
 msgstr "المعرّف"
 
@@ -7744,6 +7759,8 @@ msgstr "النوع"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__write_uid
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__write_uid
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__write_uid
 msgid "Last Updated by"
 msgstr "آخر تحديث بواسطة"
 
@@ -7791,6 +7808,8 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge_line__write_date
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_recharge__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__write_date
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__write_date
 msgid "Last Updated on"
 msgstr "آخر تحديث في"
 
@@ -9010,6 +9029,7 @@ msgstr "اختر نوع آلية تابعًا لشركة الاستئجار ال
 #. module: jakh_resources
 #: model_terms:ir.ui.view,arch_db:jakh_resources.hire_order_form
 #: model_terms:ir.ui.view,arch_db:jakh_resources.view_fleet_accident_form
+#: model_terms:ir.ui.view,arch_db:jakh_resources.emiratisation_check_form
 msgid "Close"
 msgstr "إغلاق"
 
@@ -10155,6 +10175,7 @@ msgstr "لا توجد أدوات أو مواد قابلة للإرجاع معا�
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_plant_fuel_issue__note
 #: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_payroll_check_line__kind__note
 #: model:ir.model.fields,field_description:jakh_resources.field_jakh_housing_assignment__note
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__note
 msgid "Note"
 msgstr "ملاحظة"
 
@@ -19802,3 +19823,371 @@ msgstr "السكن والنقل %(month)s إلى %(wbs)s"
 #: code:addons/jakh_resources/models/housing.py:0
 msgid "Some housing and transport was not recharged"
 msgstr "لم يُحمَّل بعض السكن والنقل"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_emiratisation_year
+msgid "Emiratisation figures of a year"
+msgstr "أرقام التوطين لسنة"
+
+#. module: jakh_resources
+#: model:ir.model,name:jakh_resources.model_jakh_emiratisation_check
+#: model:ir.actions.act_window,name:jakh_resources.action_emiratisation_check
+#: model:ir.ui.menu,name:jakh_resources.menu_emiratisation_check
+msgid "Emiratisation check"
+msgstr "فحص التوطين"
+
+#. module: jakh_resources
+#: model:ir.actions.act_window,name:jakh_resources.action_emiratisation_year
+#: model:ir.ui.menu,name:jakh_resources.menu_emiratisation_year
+msgid "Emiratisation figures"
+msgstr "أرقام التوطين"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_hr_employee__jakh_emiratisation_skill
+msgid "Skill level for Emiratisation"
+msgstr "مستوى المهارة لأغراض التوطين"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_hr_employee__jakh_emiratisation_skill
+msgid ""
+"As classified on the work permit. Only skilled jobs count towards the "
+"percentage target."
+msgstr ""
+"حسب التصنيف في تصريح العمل. لا تُحتسب ضمن النسبة المستهدفة إلا الوظائف "
+"الماهرة."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_employee__jakh_emiratisation_skill__skilled
+msgid "Skilled"
+msgstr "ماهر"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__hr_employee__jakh_emiratisation_skill__not_skilled
+msgid "Not skilled"
+msgstr "غير ماهر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__year
+#: model_terms:ir.ui.view,arch_db:jakh_resources.emiratisation_year_form
+msgid "Year"
+msgstr "السنة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__large_from
+msgid "Percentage target from (employees)"
+msgstr "النسبة المستهدفة ابتداءً من (عدد الموظفين)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_emiratisation_year__large_from
+msgid ""
+"Establishments with at least this many employees have the percentage target."
+msgstr "تخضع للنسبة المستهدفة المنشآت التي لا يقل عدد موظفيها عن هذا العدد."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__target_percent
+msgid "Target (% of skilled workers)"
+msgstr "المستهدف (% من العمال المهرة)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_emiratisation_year__target_percent
+msgid ""
+"UAE nationals required in skilled jobs, as a percentage of all skilled "
+"workers."
+msgstr ""
+"المواطنون الإماراتيون المطلوبون في الوظائف الماهرة، كنسبة من جميع العمال "
+"المهرة."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__small_from
+msgid "Minimum from (employees)"
+msgstr "الحد الأدنى ابتداءً من (عدد الموظفين)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_emiratisation_year__small_from
+msgid ""
+"Smaller establishments with at least this many employees, in a listed "
+"activity, must employ the minimum below."
+msgstr ""
+"على المنشآت الأصغر التي لا يقل عدد موظفيها عن هذا العدد، في نشاط مدرج، أن "
+"توظف الحد الأدنى أدناه."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__small_minimum
+msgid "Minimum UAE nationals (smaller establishments)"
+msgstr "الحد الأدنى من المواطنين الإماراتيين (المنشآت الأصغر)"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__listed
+msgid "Our activity is on the list for smaller establishments"
+msgstr "نشاطنا مدرج في قائمة المنشآت الأصغر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_emiratisation_year__listed
+msgid ""
+"Tick when the company's licensed activity is among those the minimum applies"
+" to."
+msgstr ""
+"حدّد هذا الخيار إذا كان نشاط الشركة المرخّص من الأنشطة التي يسري عليها الحد "
+"الأدنى."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__monthly_contribution
+msgid "Contribution per missing position a month"
+msgstr "المساهمة الشهرية عن كل وظيفة ناقصة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_year__rounding
+msgid "Part positions are rounded"
+msgstr "تقريب كسور الوظائف"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_emiratisation_year__rounding
+msgid "How the percentage target is turned into whole positions."
+msgstr "طريقة تحويل النسبة المستهدفة إلى عدد صحيح من الوظائف."
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_emiratisation_year__rounding__down
+msgid "Down"
+msgstr "إلى الأدنى"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_emiratisation_year__rounding__nearest
+msgid "To the nearest"
+msgstr "إلى الأقرب"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_emiratisation_year__rounding__up
+msgid "Up"
+msgstr "إلى الأعلى"
+
+#. module: jakh_resources
+#: model:ir.model.fields,help:jakh_resources.field_jakh_emiratisation_year__source
+msgid "The ministry's notice or resolution these figures come from."
+msgstr "إشعار الوزارة أو القرار الذي أُخذت منه هذه الأرقام."
+
+#. module: jakh_resources
+#: model:ir.model.constraint,message:jakh_resources.constraint_jakh_emiratisation_year_year_once
+msgid "This company already has figures for this year."
+msgstr "لدى هذه الشركة أرقام لهذه السنة بالفعل."
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__date
+msgid "On"
+msgstr "في تاريخ"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__year_id
+msgid "Figures used"
+msgstr "الأرقام المستخدمة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__skilled
+msgid "In skilled jobs"
+msgstr "في وظائف ماهرة"
+
+#. module: jakh_resources
+#. odoo-python
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__nationals
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid "UAE nationals in skilled jobs"
+msgstr "المواطنون الإماراتيون في وظائف ماهرة"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__rule
+msgid "Figure that applies"
+msgstr "الرقم المطبّق"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_emiratisation_check__rule__percent
+msgid "Percentage of skilled workers"
+msgstr "نسبة من العمال المهرة"
+
+#. module: jakh_resources
+#: model:ir.model.fields.selection,name:jakh_resources.selection__jakh_emiratisation_check__rule__minimum
+msgid "Minimum for a smaller establishment"
+msgstr "الحد الأدنى لمنشأة أصغر"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__required
+msgid "Required"
+msgstr "المطلوب"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__gap
+msgid "Gap"
+msgstr "النقص"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__monthly
+msgid "Contribution a month"
+msgstr "المساهمة الشهرية"
+
+#. module: jakh_resources
+#: model:ir.model.fields,field_description:jakh_resources.field_jakh_emiratisation_check__yearly
+msgid "Contribution if the gap stays all year"
+msgstr "المساهمة إذا استمر النقص طوال السنة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.emiratisation_year_form
+msgid ""
+"Enter the year's figures from the ministry's own notice and name it under "
+"Source. JAKH ships no figures; leave a figure empty where it does not apply."
+msgstr ""
+"أدخل أرقام السنة من إشعار الوزارة نفسه واذكره في المصدر. لا يأتي JAKH بأي "
+"أرقام؛ اترك الرقم فارغاً حيث لا ينطبق."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.emiratisation_year_form
+msgid "Percentage target"
+msgstr "النسبة المستهدفة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.emiratisation_year_form
+msgid "Smaller establishments"
+msgstr "المنشآت الأصغر"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.emiratisation_year_form
+msgid "Contribution"
+msgstr "المساهمة"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.emiratisation_year_form
+msgid "Notes, for example the deadlines in the year when the ministry checks."
+msgstr "ملاحظات، مثل المواعيد التي تجري فيها الوزارة فحوصها خلال السنة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.emiratisation_check_form
+msgid ""
+"Counts the company's employees on the date from their records: everyone "
+"employed that day, those in skilled jobs by their skill level for "
+"Emiratisation, and the UAE nationals among them by nationality. It compares "
+"the count with the figures entered for the year. It does not say whether the"
+" company complies: the ministry decides that."
+msgstr ""
+"يحصي موظفي الشركة في التاريخ من سجلاتهم: كل من كان على رأس العمل في ذلك "
+"اليوم، ومن يشغلون وظائف ماهرة حسب مستوى المهارة لأغراض التوطين، والمواطنين "
+"الإماراتيين بينهم حسب الجنسية. ويقارن العدد بالأرقام المُدخلة للسنة. ولا "
+"يقرر ما إذا كانت الشركة ملتزمة: فذلك قرار الوزارة."
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.emiratisation_check_form
+msgid "UAE nationals counted"
+msgstr "المواطنون الإماراتيون المحتسبون"
+
+#. module: jakh_resources
+#: model_terms:ir.ui.view,arch_db:jakh_resources.emiratisation_check_form
+msgid "Skill level not set"
+msgstr "مستوى المهارة غير محدد"
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid "Enter the year in four digits."
+msgstr "أدخل السنة بأربعة أرقام."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid "The figures cannot be negative, and the target is at most 100%."
+msgstr "لا يمكن أن تكون الأرقام سالبة، ولا يتجاوز المستهدف 100%."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid ""
+"The minimum for smaller establishments starts below the size of the "
+"percentage target."
+msgstr "يبدأ الحد الأدنى للمنشآت الأصغر عند حجم أقل من حجم النسبة المستهدفة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid "An HR manager runs the Emiratisation check."
+msgstr "يُجري مدير الموارد البشرية فحص التوطين."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid ""
+"No Emiratisation figures are entered for %s. Enter them from the ministry's "
+"notice under Emiratisation figures."
+msgstr ""
+"لم تُدخل أرقام التوطين لسنة %s. أدخلها من إشعار الوزارة في أرقام التوطين."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid ""
+"UAE nationals required in skilled jobs: %(required)s, that is %(percent)s%% "
+"of %(skilled)s skilled workers, as entered for %(year)s."
+msgstr ""
+"المواطنون الإماراتيون المطلوبون في الوظائف الماهرة: %(required)s، أي "
+"%(percent)s%% من %(skilled)s من العمال المهرة، حسب ما أُدخل لسنة %(year)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid ""
+"UAE nationals required for an establishment of this size in a listed "
+"activity: %(required)s, as entered for %(year)s."
+msgstr ""
+"المواطنون الإماراتيون المطلوبون لمنشأة بهذا الحجم في نشاط مدرج: "
+"%(required)s، حسب ما أُدخل لسنة %(year)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid ""
+"Employees: %(count)s. No figure entered for %(year)s applies at this size."
+msgstr ""
+"الموظفون: %(count)s. لا ينطبق على هذا الحجم أي رقم مُدخل لسنة %(year)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid ""
+"Short by %(gap)s. At the contribution entered, that is %(monthly)s a month, "
+"%(yearly)s if the gap stays all year."
+msgstr ""
+"النقص: %(gap)s. وبالمساهمة المُدخلة يبلغ ذلك %(monthly)s شهرياً، و%(yearly)s"
+" إذا استمر النقص طوال السنة."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid ""
+"The count reaches the figures entered. Check it against the ministry's own "
+"assessment."
+msgstr "يبلغ العدد الأرقام المُدخلة. طابِقه مع تقييم الوزارة نفسها."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid ""
+"Employees without a skill level for Emiratisation, left out of the skilled "
+"count: %s."
+msgstr ""
+"موظفون بلا مستوى مهارة لأغراض التوطين، غير محتسبين ضمن العمال المهرة: %s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid ""
+"UAE nationals counted whose contract is not on pension: %s. Check how the "
+"ministry counts them."
+msgstr ""
+"مواطنون إماراتيون محتسبون وعقودهم ليست على نظام المعاش التقاعدي: %s. تحقّق "
+"من طريقة احتساب الوزارة لهم."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid "The ministry's last assessment recorded: %(date)s, %(reference)s."
+msgstr "آخر تقييم مسجّل من الوزارة: %(date)s، %(reference)s."
+
+#. module: jakh_resources
+#. odoo-python
+#: code:addons/jakh_resources/models/emiratisation_check.py:0
+msgid "Skill level for Emiratisation not set"
+msgstr "مستوى المهارة لأغراض التوطين غير محدد"

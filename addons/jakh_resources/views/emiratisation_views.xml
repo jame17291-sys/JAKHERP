@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- HR-20: each employee's skill level for Emiratisation, the year's figures entered by HR, and the check. -->
+  <record id="employee_form_emiratisation" model="ir.ui.view">
+    <field name="name">hr.employee.form.jakh.emiratisation</field>
+    <field name="model">hr.employee</field>
+    <field name="inherit_id" ref="hr.view_employee_form"/>
+    <field name="arch" type="xml">
+      <field name="permit_no" position="after">
+        <field name="jakh_emiratisation_skill" groups="hr.group_hr_user"/>
+      </field>
+    </field>
+  </record>
+
+  <record id="emiratisation_year_list" model="ir.ui.view">
+    <field name="name">jakh.emiratisation.year.list</field>
+    <field name="model">jakh.emiratisation.year</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="year"/>
+        <field name="target_percent"/>
+        <field name="large_from"/>
+        <field name="small_minimum"/>
+        <field name="currency_id" column_invisible="1"/>
+        <field name="monthly_contribution"/>
+        <field name="source"/>
+        <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+      </list>
+    </field>
+  </record>
+  <record id="emiratisation_year_form" model="ir.ui.view">
+    <field name="name">jakh.emiratisation.year.form</field>
+    <field name="model">jakh.emiratisation.year</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <div class="alert alert-info" role="status">Enter the year's figures from the ministry's own notice and name it under Source. JAKH ships no figures; leave a figure empty where it does not apply.</div>
+          <group>
+            <group string="Year">
+              <field name="year" options="{'format': false}"/>
+              <field name="source"/>
+              <field name="company_id" groups="base.group_multi_company"/>
+            </group>
+            <group string="Percentage target">
+              <field name="large_from"/>
+              <field name="target_percent"/>
+              <field name="rounding"/>
+            </group>
+            <group string="Smaller establishments">
+              <field name="small_from"/>
+              <field name="small_minimum"/>
+              <field name="listed"/>
+            </group>
+            <group string="Contribution">
+              <field name="currency_id" invisible="1"/>
+              <field name="monthly_contribution"/>
+            </group>
+          </group>
+          <field name="note" placeholder="Notes, for example the deadlines in the year when the ministry checks."/>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="action_emiratisation_year" model="ir.actions.act_window">
+    <field name="name">Emiratisation figures</field>
+    <field name="res_model">jakh.emiratisation.year</field>
+    <field name="view_mode">list,form</field>
+  </record>
+
+  <record id="emiratisation_check_form" model="ir.ui.view">
+    <field name="name">jakh.emiratisation.check.form</field>
+    <field name="model">jakh.emiratisation.check</field>
+    <field name="arch" type="xml">
+      <form>
+        <p>Counts the company's employees on the date from their records: everyone employed that day, those in skilled jobs by their skill level for Emiratisation, and the UAE nationals among them by nationality. It compares the count with the figures entered for the year. It does not say whether the company complies: the ministry decides that.</p>
+        <group>
+          <group>
+            <field name="company_id" invisible="1"/>
+            <field name="currency_id" invisible="1"/>
+            <field name="date"/>
+            <field name="year_id"/>
+            <field name="rule"/>
+          </group>
+          <group>
+            <field name="headcount"/>
+            <field name="skilled"/>
+            <field name="nationals"/>
+            <field name="required"/>
+            <field name="gap" decoration-danger="gap &gt; 0"/>
+            <field name="monthly"/>
+            <field name="yearly"/>
+          </group>
+        </group>
+        <field name="summary" nolabel="1" class="text-muted"/>
+        <footer>
+          <button name="action_open_nationals" string="UAE nationals counted" type="object" class="btn-primary"/>
+          <button name="action_open_unknown" string="Skill level not set" type="object"/>
+          <button string="Close" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+  <record id="action_emiratisation_check" model="ir.actions.act_window">
+    <field name="name">Emiratisation check</field>
+    <field name="res_model">jakh.emiratisation.check</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+
+  <menuitem id="menu_emiratisation_check" name="Emiratisation check" parent="jakh_core.menu_area_people"
+            action="action_emiratisation_check" sequence="47" groups="hr.group_hr_manager"/>
+  <menuitem id="menu_emiratisation_year" name="Emiratisation figures" parent="jakh_core.menu_area_people"
+            action="action_emiratisation_year" sequence="49" groups="hr.group_hr_manager"/>
+</odoo>

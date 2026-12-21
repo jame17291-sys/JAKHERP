@@ -32,3 +32,4 @@ from . import test_midday_flags
 from . import test_labour_trueup
 from . import test_self_service
 from . import test_housing
+from . import test_emiratisation
