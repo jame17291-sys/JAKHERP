@@ -51,7 +51,7 @@ class TestDocumentRenewal(TransactionCase):
                          ('visa', TODAY + timedelta(days=80), self.officer, 'open'))
         self.assertEqual((renewal.alert_days, len(renewal.activity_ids)), (90, 1))
         self.assertEqual(renewal.activity_ids.user_id, self.officer)
-        self.assertEqual(len(renewal.step_ids), 3)                        # copied from the visa checklist
+        self.assertEqual(len(renewal.step_ids), 4)                        # the visa checklist, with HR-21's insurance step
         self.assertEqual(self.digests(self.officer), 1)
         self.run_alerts(TODAY)                                            # the same day: nothing new
         self.run_alerts(TODAY + timedelta(days=5))                        # still inside 90 days: nothing new

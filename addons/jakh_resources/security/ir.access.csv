@@ -335,3 +335,5 @@ emiratisation_check_company,Emiratisation check company scope,jakh.emiratisation
 employee_review_user,HR officers write employee reviews,jakh.employee.review,hr.group_hr_user,cru,
 employee_review_manager,HR managers keep employee reviews,jakh.employee.review,hr.group_hr_manager,crud,
 employee_review_company,Employee reviews company scope,jakh.employee.review,,crud,"[('company_id', 'in', company_ids)]"
+health_insurance_user,HR officers record health insurance,jakh.health.insurance,hr.group_hr_user,crud,
+health_insurance_company,Health insurance company scope,jakh.health.insurance,,crud,"[('company_id', 'in', company_ids)]"

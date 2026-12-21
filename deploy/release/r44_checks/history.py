@@ -15,7 +15,7 @@ from jakh_erp.addons.jakh_core.models import approvals as r44hist_approvals
 r44hist_listed=('jakh.assurance.case','jakh.bank.guarantee','jakh.boq.import.batch','jakh.boq.location.budget','jakh.cashflow.policy',
     'jakh.change.event','jakh.claim','jakh.contract.boq.revision','jakh.contract.cash.document','jakh.cost.allocation','jakh.cost.snapshot',
     'jakh.document.renewal','jakh.document.revision','jakh.employee.recharge','jakh.employee.review','jakh.equipment.rate','jakh.equipment.request','jakh.equipment.transfer',
-    'jakh.estimate','jakh.final.settlement','jakh.fixed.asset','jakh.fleet.accident','jakh.fleet.fine','jakh.hire.order','jakh.integration.binding','jakh.landed.cost','jakh.material.batch.release','jakh.material.installation',
+    'jakh.estimate','jakh.final.settlement','jakh.fixed.asset','jakh.fleet.accident','jakh.fleet.fine','jakh.health.insurance','jakh.hire.order','jakh.integration.binding','jakh.landed.cost','jakh.material.batch.release','jakh.material.installation',
     'jakh.material.plan','jakh.material.request','jakh.material.request.batch','jakh.material.return','jakh.midday.flag','jakh.mobilisation.plan',
     'jakh.payment.certificate','jakh.payroll','jakh.payroll.provision','jakh.plant.fuel.issue','jakh.production.readiness','jakh.project.actual.feed','jakh.project.budget.revision',
     'jakh.project.cash.forecast','jakh.project.contract','jakh.project.final.account','jakh.project.forecast','jakh.project.party',

@@ -34,3 +34,4 @@ from . import test_self_service
 from . import test_housing
 from . import test_emiratisation
 from . import test_hiring
+from . import test_health_insurance
