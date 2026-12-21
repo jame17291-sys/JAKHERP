@@ -1,10 +1,48 @@
-**Repository navigation — 21 November 2026:** start from `main` in the private
-[`jame17291-sys/JAKHERP`](https://github.com/jame17291-sys/JAKHERP) repository and
+**Repository navigation — 21 November 2026:** start from `main` in the
+[`jame17291-sys/JAKHERP`](https://github.com/jame17291-sys/JAKHERP) repository (public since
+the owner's decision of 19 December 2026) and
 read [START-HERE](../START-HERE.md). Former feature branches, including
 `plant-reports`, have been deleted after their history was retained. Branch names
 in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
+
+# 17 December 2026 — Demo ERP from `main` at `c7d6f177` LIVE (recorded 21 December 2026)
+
+**Owner's read-only check, 21 December 2026** (Cloud Shell; `docker ps` and a read-only database session that
+ended in a rollback; owner-pasted output): the running demo ERP app is
+**`jakh-demo-main-amd64-20261217-c7d6f177-pf11-live`** (image `850b714cea50`, up 11 hours at the check). It
+replaced the 10 December role-centre fix below; no other ERP app was running. The installed JAKH modules are
+exactly the versions of `main` at `c7d6f177fdbea60238a6680f6853fc2988bde8c5` (17 December, PR #14), and no module
+is waiting to install, upgrade or be removed:
+
+| Module | Version | Module | Version |
+|---|---|---|---|
+| jakh_ai | 20.0.1.4.3 | jakh_mcp | 20.0.1.2.0 |
+| jakh_assurance | 20.0.2.5.1 | jakh_meeting | 20.0.1.1.0 |
+| jakh_branding | 20.0.1.22.4 | jakh_migration | 20.0.1.2.2 |
+| jakh_core | 20.0.2.36.3 | jakh_operations | 20.0.6.29.7 |
+| jakh_designer | 20.0.1.3.2 | jakh_portal | 20.0.3.3.6 |
+| jakh_estimate | 20.0.2.9.1 | jakh_resources | 20.0.1.36.5 |
+| | | jakh_workflow | 20.0.2.12.0 |
+
+So the demo runs everything merged up to PR #14: the 17 December release review (#12: company scoping, demo
+privacy, VAT reporting and purchasing examples) and the security and dependency patches (#13, #14).
+
+**Not on the demo** (all merged into `main` after `c7d6f177`; none of their records exist in the demo database):
+the 18 December demo test fixes (#15), the Group by and wording cleanup (#17), the JAKH Assistant phases 1–4
+(#18, #20, #22, #23; `jakh_assistant` is not installed), the 19 December demo release version raise (#19, never
+run), and all HR work: HR-01 to HR-07 (#24) and the synthetic year (#27), HR-08 (#26), HR-10 (#28), HR-12 (#29),
+HR-13 (#30), HR-14 (#31, #32), HR-22 (#33), HR-20 (#34) and HR-23 (#35). The next demo release must be built from
+a `main` that includes them and upgrade these modules from the versions above.
+
+**Outside check by the agent, 21 December 2026** (browser, signed out): `/web/health` reports `pass`; the English
+and Arabic sign-in pages return 200 (Arabic right-to-left with its RTL stylesheet); the server reports Odoo
+`20.0-20261012`, the pinned build. Signed-in screens, PDFs, backups and the nightly reset were not checked here.
+
+**Not recorded at the time:** how this release was built and cut over (its controller, receipt, backup and
+rollback checkpoint) is not in Git. Before the next demo release, confirm on the VM which checkpoint rolls back to
+it. Do not build from `main` on the assumption that the 19 December release is live: it is not.
 
 # 17 December 2026 — Website R32 LIVE: hosting follows the JAKH-run server model
 
