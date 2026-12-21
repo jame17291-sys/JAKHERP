@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+  <!-- HR-23: a starting onboarding checklist for a new hire in the UAE, written once at installation.
+       HR changes its steps, days, people and company like any other plan; later updates keep those changes.
+       It names usual steps only: it is not a legal checklist. Steps "Ask at launch" go to the person hiring. -->
+  <data noupdate="1">
+    <record id="onboarding_plan_uae" model="mail.activity.plan">
+      <field name="name">New hire (UAE)</field>
+      <field name="res_model">hr.employee</field>
+      <field name="company_id" ref="base.main_company"/>
+      <field name="jakh_on_hire" eval="True"/>
+    </record>
+    <record id="onboarding_uae_offer" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">10</field>
+      <field name="summary">Signed offer letter filed</field>
+      <field name="responsible_type">on_demand</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">0</field>
+    </record>
+    <record id="onboarding_uae_permit" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">20</field>
+      <field name="summary">Work permit and entry permit applied for</field>
+      <field name="responsible_type">on_demand</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">2</field>
+    </record>
+    <record id="onboarding_uae_medical" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">30</field>
+      <field name="summary">Medical fitness test done</field>
+      <field name="responsible_type">on_demand</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">10</field>
+    </record>
+    <record id="onboarding_uae_emirates_id" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">40</field>
+      <field name="summary">Emirates ID applied for</field>
+      <field name="responsible_type">on_demand</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">14</field>
+    </record>
+    <record id="onboarding_uae_insurance" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">50</field>
+      <field name="summary">Health insurance in place</field>
+      <field name="responsible_type">on_demand</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">14</field>
+    </record>
+    <record id="onboarding_uae_visa" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">60</field>
+      <field name="summary">Residence visa issued and documents recorded</field>
+      <field name="responsible_type">on_demand</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">30</field>
+    </record>
+    <record id="onboarding_uae_contract" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">70</field>
+      <field name="summary">Employment contract signed and its dates entered</field>
+      <field name="responsible_type">on_demand</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">30</field>
+    </record>
+    <record id="onboarding_uae_salary_account" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">80</field>
+      <field name="summary">Salary account recorded for WPS</field>
+      <field name="responsible_type">on_demand</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">30</field>
+    </record>
+    <record id="onboarding_uae_induction" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">90</field>
+      <field name="summary">Safety induction on the first day</field>
+      <field name="responsible_type">manager</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">1</field>
+    </record>
+    <record id="onboarding_uae_equipment" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">100</field>
+      <field name="summary">Tools, protective equipment and access issued</field>
+      <field name="responsible_type">manager</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">1</field>
+    </record>
+    <record id="onboarding_uae_probation" model="mail.activity.plan.template">
+      <field name="plan_id" ref="onboarding_plan_uae"/>
+      <field name="sequence">110</field>
+      <field name="summary">Probation review before the probation ends</field>
+      <field name="responsible_type">manager</field>
+      <field name="delay_from">after_plan_date</field>
+      <field name="delay_count">5</field>
+      <field name="delay_unit">months</field>
+    </record>
+  </data>
+  <!-- Runs once: the HR Manager designation also manages applicants (HR-23). -->
+  <function model="jakh.access.preset" name="_jakh_enable_recruitment_preset"/>
+</odoo>

@@ -375,6 +375,7 @@ EXCLUDED = {
     'jakh.housing.rate': 'Monthly costs of camps and buses, set on their screen by an HR manager or Finance and audited',
     'jakh.housing.recharge.line': 'Created when Finance recharges housing and transport to projects; never imported',
     'jakh.emiratisation.year': 'The year\'s Emiratisation figures, entered on their screen from the ministry\'s notice and audited',
+    'jakh.employee.review': 'Probation and yearly reviews, written on their screen by HR and kept as written once completed',
     'jakh.wps.company': 'Company WPS provider settings, configured on their screen',
     'jakh.wps.export': 'Immutable WPS salary files, generated from approved payroll',
     'jakh.workforce.localization': 'Workforce localization assessments, recorded from the authority portal on their screen',

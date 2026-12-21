@@ -58,3 +58,4 @@ from . import payroll_trueup
 from . import self_service
 from . import housing
 from . import emiratisation_check
+from . import hiring

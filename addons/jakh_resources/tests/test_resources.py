@@ -21,7 +21,8 @@ SELF_SERVICE = ('hr_holidays.group_hr_holidays_employee', 'hr_attendance.group_h
 PRESET_GROUPS = {
     'hr_manager': ('hr.group_hr_manager', 'hr_holidays.group_hr_holidays_manager',
                    'hr_attendance.group_hr_attendance_manager', 'hr_timesheet.group_hr_timesheet_approver',
-                   'jakh_resources.group_training_manager', 'hr_expense.group_hr_expense_team_approver') + SELF_SERVICE,
+                   'jakh_resources.group_training_manager', 'hr_expense.group_hr_expense_team_approver',
+                   'hr_recruitment.group_hr_recruitment_user') + SELF_SERVICE,
     'timekeeper': ('hr_attendance.group_hr_attendance_user', 'hr_timesheet.group_hr_timesheet_approver') + SELF_SERVICE,
     'plant_manager': ('maintenance.group_equipment_manager', 'fleet.fleet_group_manager', 'jakh_core.group_plant') + SELF_SERVICE,
     'workshop_supervisor': ('maintenance.group_equipment_manager',) + SELF_SERVICE,

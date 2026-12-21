@@ -26,6 +26,8 @@ RESOURCE_GROUPS = (
     'survey.group_survey_user', 'stock.group_production_lot', 'stock.group_stock_multi_locations',
     'stock.group_adv_location', 'stock.group_stock_picking_batch', 'stock.group_tracking_lot',
     'stock.group_tracking_owner', 'stock.group_stock_sign_delivery',
+    # Odoo's recruitment app (HR-23): interviewers see the applications they interview; officers manage them all.
+    'hr_recruitment.group_hr_recruitment_interviewer', 'hr_recruitment.group_hr_recruitment_user',
 ) + SELF_SERVICE_GROUPS
 
 
@@ -102,4 +104,22 @@ class AccessPreset(models.Model):
         Parameter.set_bool('jakh_resources.ecosystem_presets.v1', True)
         # Existing employees keep their reviewed grants until their designation
         # is explicitly previewed/applied again through Manage Employee Access.
+        return True
+
+    @api.model
+    def _jakh_enable_recruitment_preset(self):
+        """HR-23: the HR Manager designation also manages applicants in Odoo's recruitment app.
+
+        Runs once, like the ecosystem presets above. People already holding the designation keep
+        their reviewed grants until an administrator applies it again through Manage Employee Access."""
+        from odoo.exceptions import AccessError
+        if not self.env.is_system():
+            raise AccessError(self.env._('Designation configuration requires system administration.'))
+        Parameter = self.env['ir.config_parameter'].sudo()
+        if Parameter.get_bool('jakh_resources.recruitment_preset.v1'):
+            return True
+        preset = self.search([('code', '=', 'hr_manager')], limit=1)
+        if preset:
+            preset.write({'group_ids': [Command.link(self.env.ref('hr_recruitment.group_hr_recruitment_user').id)]})
+        Parameter.set_bool('jakh_resources.recruitment_preset.v1', True)
         return True
