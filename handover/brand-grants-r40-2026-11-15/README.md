@@ -106,7 +106,7 @@ JavaScript namespaces, `/odoo/...` link paths (JAKH redirects them to `/jakh`), 
   followed by " - " (Odoo names extra warehouses "<company> - warehouse # 2"). Old names: "My Company"
   for the first company; "JAKH Contracting LLC" and its first name "JAKH Demo Contracting LLC" for the
   sales company (expand_sales_demo cleaned the company's label in November, not its warehouse's).
-  Site stores ("<project> store") and the sales company's "Central store" are not named after a
+  Site stores ("`<project>` store") and the sales company's "Central store" are not named after a
   company and stay.
 - What changes, names only: the warehouse name, and the old name inside that warehouse's own routes
   ("My Company: Receive in 1 step (stock)" → "Sandstone Fit-Out LLC: Receive in 1 step (stock)"), rules
@@ -153,15 +153,15 @@ an old name. The record keeps R39's company entries (schema 2, with the warehous
 
 ## Owner steps (Google Cloud Shell only, one at a time, after R39 passed)
 
-Every block runs in **Google Cloud Shell** (prompt `jame17291@cloudshell`), not on the VM and not on
+Every block runs in **Google Cloud Shell** (prompt `<user>@cloudshell`), not on the VM and not on
 the Mac. Type `exit` first if still logged in to the VM. Not between 21:50 and 22:40 UTC; close every
 demo.jakh.net tab during step 2 (CPU contention stopped R38's first run). Paste the last lines back.
 
 ### Step 1 — read-only check (changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo docker inspect -f "{{.Name}} {{.State.Status}} {{.Image}}" jakh-demo-r39-live jakh-demo-r38-live
     DB=jakh-access-presets-r1-a4-working-db
     PGU=$(sudo docker inspect -f "{{range .Config.Env}}{{println .}}{{end}}" $DB | sed -n "s/^POSTGRES_USER=//p")
@@ -179,7 +179,7 @@ JAKH job; at least **3.5G** free. If a company shows any other name, do not run 
 ### Step 2 — R40 (about 30 minutes)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=f777eca5cdcb3076399e9e612b22463ed102044c
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
@@ -208,8 +208,8 @@ No PDF-service rerun is needed after R40 (R40 does not change the PDF service co
 ### Step 3 — read-only checks (changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo docker inspect -f "{{.Name}} {{.State.Status}} {{.Image}}" jakh-demo-r40-live jakh-demo-r39-live jakh-pdf-r19
     DB=jakh-access-presets-r1-a4-working-db
     PGU=$(sudo docker inspect -f "{{range .Config.Env}}{{println .}}{{end}}" $DB | sed -n "s/^POSTGRES_USER=//p")

@@ -21,15 +21,15 @@ eval "$(ssh-agent -s)" && ssh-add ~/.ssh/google_compute_engine
 ## Step 1 — send the release, check, back up and rehearse (about 25–45 minutes; the live demo is not changed)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   REF=a99567f99a0b7468564303d322249e7d68cdfa1b
   SRC="$HOME/jakh-publish-dcwaWA/source"
   git -C "$SRC" fetch origin main
   git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
   git -C "$SRC" archive --format=tar.gz "$REF:handover/dashboard-followups-2026-12-09/release-controls" > "$HOME/dashboard-followups-20261209.tgz"
-  gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+  gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     set -e
     cat > /tmp/dashboard-followups-20261209.tgz
     D=/opt/jakh-dashboard-followups-20261209
@@ -67,8 +67,8 @@ lines, with `"unchanged": {...}`, and no `Traceback`. Anything else: nothing liv
 ## Step 2 — go live (about 10–15 minutes; the demo is unavailable for about 5–10 of them)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     U=jakh-dashboard-followups-promote; T=$(date -u "+%F %T"); N=0
     sudo systemd-run --unit=$U --collect --working-directory=/opt/jakh-dashboard-followups-20261209 \
       /usr/bin/python3 -B erp-rollout.py promote
@@ -88,8 +88,8 @@ If a check fails it puts back the database and restarts `jakh-demo-r47-dashboard
 ## Only if needed — return to the previous version (about 5 minutes)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     U=jakh-dashboard-followups-rollback; T=$(date -u "+%F %T"); N=0
     sudo systemd-run --unit=$U --collect --working-directory=/opt/jakh-dashboard-followups-20261209 \
       /usr/bin/python3 -B erp-rollout.py rollback
@@ -109,8 +109,8 @@ demo after Step 2 is lost (the nightly reset would replace it anyway).
 ## Status, if Cloud Shell disconnected (read-only)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     systemctl list-units --all --no-legend "jakh-dashboard-followups-*"
     sudo journalctl -u "jakh-dashboard-followups-*" --no-pager -n 30 -o cat; date -u
   '

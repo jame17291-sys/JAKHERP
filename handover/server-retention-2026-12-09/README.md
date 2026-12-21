@@ -8,7 +8,7 @@ Owner: "do number 3, make sure to set a rule and delete what makes sense automat
 ## The rule
 
 Every Sunday at 05:30 UTC a systemd timer on the VM runs the script. It removes release leftovers once they can no
-longer be needed, archive-first (stream to `gs://jakh-erp-backups-312916931539/release-recovery/retention-<date>/`,
+longer be needed, archive-first (stream to `gs://<bucket>/release-recovery/retention-<date>/`,
 read back, SHA-256 match, then delete; the bucket keeps archives about 35 days):
 
 | What | Goes when |
@@ -31,7 +31,7 @@ free space below 5 GB.
 ## Step A — read-only: what the rule would remove today, and what fills Cloud Shell (changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   echo '== Cloud Shell'; df -h "$HOME" | tail -1
   du -xsh "$HOME"/* "$HOME"/.[!.]* 2>/dev/null | sort -h | tail -15
@@ -40,10 +40,10 @@ free space below 5 GB.
   git -C "$SRC" fetch origin main
   git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
   git -C "$SRC" show "$REF:deploy/cleanup/jakh_retention.py" > "$HOME/jakh_retention.py"
-  gcloud compute scp "$HOME/jakh_retention.py" jame17291@instance-20261015-185136:/tmp/jakh_retention.py \
-    --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
-  gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+  gcloud compute scp "$HOME/jakh_retention.py" <user>@<vm>:/tmp/jakh_retention.py \
+    --zone <zone> --project <project>
+  gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     set -e
     echo "abd7aa717c718a8a5c0788fd0b83d38a79f95b00f0fea2d328376943b49102e1  /tmp/jakh_retention.py" | sha256sum -c
     echo "== VM"; df -h / | tail -1
@@ -80,17 +80,17 @@ golden copy (7 days, not one of the newest two), and the build cache older than 
 the 2 December release's folders, the native-PDF app and the 30 November packages.
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   REF=e24f88b2553aa73ac83eb9471a7011e248c82419
   SRC="$HOME/jakh-publish-dcwaWA/source"
   git -C "$SRC" fetch origin main
   git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
   git -C "$SRC" show "$REF:deploy/cleanup/jakh_retention.py" > "$HOME/jakh_retention.py"
-  gcloud compute scp "$HOME/jakh_retention.py" jame17291@instance-20261015-185136:/tmp/jakh_retention.py \
-    --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
-  gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+  gcloud compute scp "$HOME/jakh_retention.py" <user>@<vm>:/tmp/jakh_retention.py \
+    --zone <zone> --project <project>
+  gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     set -e
     echo "2179868672a2df763ceadb39ac3add727faa1321c48cc88a5791aa27438c72d9  /tmp/jakh_retention.py" | sha256sum -c
     sudo systemd-run --unit=jakh-retention-first --collect --wait /usr/bin/python3 -B /tmp/jakh_retention.py run || true
@@ -109,15 +109,15 @@ changed. Paste everything. If Cloud Shell disconnects, the run carries on on the
 ## Step C — Cloud Shell: archive, then remove old work folders (optional, frees about 2.7 GB)
 
 These are your own files, so this runs only when you paste it. Each item is streamed to
-`gs://jakh-erp-backups-312916931539/release-recovery/cloud-shell-20261209/`, read back and SHA-256-matched before it is
+`gs://<bucket>/release-recovery/cloud-shell-20261209/`, read back and SHA-256-matched before it is
 removed (kept about 35 days, like the 27 November Cloud Shell tidy-up). Kept: `jakh-publish-dcwaWA` (the release source),
 the two R25 website work folders (newest; no release record yet), `jakherp-r6`, the hardware and serving folders,
 `.gemini`. `.cache` is removed without an archive (rebuildable, as on 27 November).
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -uo pipefail
-  D=gs://jakh-erp-backups-312916931539/release-recovery/cloud-shell-20261209
+  D=gs://<bucket>/release-recovery/cloud-shell-20261209
   cd "$HOME"
   for n in jakh-demo-r19-c95dc714 odoo_20.0.20261012.tar.gz jakh-website-r22-ylw4Sm jakh-website-r23-bO0ELR \
            jakh-website-r23-hoEVkp jakh-website-r24-OPBCC7 jakh-checked-training-59.tar; do
@@ -153,7 +153,7 @@ only after its archive's SHA-256 matched the read-back copy.
 The first try archived and removed the first four; the second skipped them and printed `archived and removed` for
 `jakh-website-r23-hoEVkp`, `jakh-website-r24-OPBCC7` and `jakh-checked-training-59.tar`, then the 41% line.
 
-| Archive in `gs://jakh-erp-backups-312916931539/release-recovery/cloud-shell-20261209/` | Bytes |
+| Archive in `gs://<bucket>/release-recovery/cloud-shell-20261209/` | Bytes |
 | --- | --- |
 | `jakh-demo-r19-c95dc714.tgz` | 485,837,844 |
 | `odoo_20.0.20261012.tar.gz.tgz` | 421,279,306 |
@@ -178,8 +178,8 @@ the owner's decision).
 Read-only check after Sunday's run (changes nothing; paste the output):
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     echo "== VM"; df -h / | tail -1
     sudo docker system df
     sudo docker ps -a --format "{{.Names}}  {{.Status}}"

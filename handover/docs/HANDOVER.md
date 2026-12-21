@@ -99,9 +99,9 @@ its current output matches the published map.
 
 | Item | Recorded value |
 |---|---|
-| GCP project | project-ac4b53c4-ae4e-44ca-a52 |
-| VM / zone | instance-20261015-185136 / us-central1-a |
-| IP / SSH user | 136.71.184.203 / jame17291 |
+| GCP project | `<project>` |
+| VM / zone | `<vm>` / `<zone>` |
+| IP / SSH user | `<public-ip>` / `<user>` |
 | ERP | jakh-login-option1-r4-live |
 | ERP image | sha256:fbbbd25b2c0680ece15224af83a5c52d76db000da557c47c5d3e340ecda19b88 |
 | Active DB | jakh-access-presets-r1-a4-working-db |
@@ -114,7 +114,7 @@ its current output matches the published map.
 Use Cloud Shell directly for SSH:
 
 ```sh
-gcloud compute ssh jame17291@instance-20261015-185136   --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+gcloud compute ssh <user>@<vm>   --zone <zone> --project <project>
 ```
 
 The owner handles the SSH passphrase. Do not paste commands into a hidden

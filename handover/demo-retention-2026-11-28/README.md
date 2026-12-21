@@ -1,7 +1,7 @@
 # Brief for whoever runs the demo (ERP) releases — keep the server from filling up (28 November 2026)
 
 **Audience:** Codex or any agent that prepares and runs JAKH demo releases (the R47 series) on the VM
-`instance-20261015-185136`. **Owner request (28 November 2026):** "Yes, write it", after asking why the disk was full
+`<vm>`. **Owner request (28 November 2026):** "Yes, write it", after asking why the disk was full
 again a day after space had been freed.
 
 ## What happened
@@ -26,7 +26,7 @@ Measured on 28 November (owner-run, read-only):
   - Docker build cache from building images on the VM: about 4.3 GB (only about 0.3 GB reclaimable).
 
 Everything removed on 27–28 November was archived first to
-`gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-2026112{7,8}/` with a read-back SHA-256 match
+`gs://<bucket>/release-recovery/server-cleanup-2026112{7,8}/` with a read-back SHA-256 match
 (the bucket lifecycle deletes archives after about 35 days). Scripts: `deploy/cleanup/server_cleanup_*_2026112*.sh`.
 
 ## What to change in the demo release tooling

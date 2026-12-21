@@ -11,14 +11,14 @@ pinned commit was already run, run this one too: it updates from there the same 
 **Publish website R14 only after this OPS update is live**, so the website and OPS quote the same packs.
 Schema unchanged (12). Live before this: `jakh-crm:7a651a90cca8` (5 Nov 2026).
 
-## Google Cloud Shell only (`jame17291@cloudshell`)
+## Google Cloud Shell only (`<user>@cloudshell`)
 
 Not on the VM and not in the Claude app. If a VM session from another release is still
 open in this Cloud Shell, type `exit` first. Do not run it while another release or a
 cleanup is running.
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_OPS_REF=d8700541b06225de03e9e3928daaf9e5f0732f72
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"

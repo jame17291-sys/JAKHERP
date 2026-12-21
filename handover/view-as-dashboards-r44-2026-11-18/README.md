@@ -180,7 +180,7 @@ send), each SHA-256 checked on the VM.
 
 ## Owner steps (Google Cloud Shell only, one at a time)
 
-Every block runs in **Google Cloud Shell** (prompt `jame17291@cloudshell`), not on the VM and not on the Mac (not in
+Every block runs in **Google Cloud Shell** (prompt `<user>@cloudshell`), not on the VM and not on the Mac (not in
 the Claude app's terminal either). Type `exit` first if still logged in to the VM. **Not between 21:00 and 22:40 UTC**
 (01:00–02:40 Dubai). Best right after the nightly reset (from 22:45 UTC) or in the UTC morning: R44 replays R40's portal
 demo check, which expects the consultant's two RFIs, one submittal and one NCR still waiting, as the nightly reset leaves
@@ -189,8 +189,8 @@ them. Close every demo.jakh.net tab during step 2. Paste the last lines back.
 ### Step 1 — read-only check (changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo docker inspect -f "{{.Name}} {{.State.Status}} {{.Image}}" jakh-demo-r43-live jakh-demo-r42-live jakh-demo-r41-live jakh-demo-r40-live jakh-demo-r39-live jakh-pdf-r19
     sudo docker image inspect -f "R43 image layers: {{len .RootFS.Layers}}" sha256:28b6ac06c6211f031709060f2b7d04fef41c9873c9923134a591ca417b7bca9c
     DB=jakh-access-presets-r1-a4-working-db
@@ -218,7 +218,7 @@ If anything differs (for example R42 running, or a company with another name), d
 ### Step 2 — R44 (about 30–45 minutes)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=9c4813c0c93a5bfebc0662dd0597fd3fa81dafd5
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
@@ -266,8 +266,8 @@ automatically (the inherited rollback). Paste the last lines; do not run it agai
 ### Step 3 — read-only checks (changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo docker inspect -f "{{.Name}} {{.State.Status}} {{.Image}}" jakh-demo-r44-live jakh-demo-r43-live jakh-demo-r42-live jakh-pdf-r19
     sudo docker image inspect -f "R44 image layers: {{len .RootFS.Layers}}" "$(sudo docker inspect -f "{{.Image}}" jakh-demo-r44-live)"
     systemctl is-active jakh-demo-reset.timer jakh-backup.timer jakh-backup-verify.timer

@@ -1,6 +1,6 @@
 {
   "evidence": "Owner Cloud Shell bucket describe output, 14 November 2026",
-  "bucket": "jakh-erp-backups-312916931539",
+  "bucket": "<bucket>",
   "metageneration": 4,
   "lifecycle_config": {
     "rule": [

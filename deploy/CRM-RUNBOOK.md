@@ -14,7 +14,7 @@ What changes on the VM:
 
 | Item | Now | After |
 |---|---|---|
-| `ops.jakh.net` | the ops ERP (`jakh-ops-live`, `jakh-pdf-ops`, `jakh-ops-db`) | JAKH CRM (`jakh-crm-live`, volume `jakh-crm-data`, network `jakh-crm-net` 10.79.0.0/28) |
+| `ops.jakh.net` | the ops ERP (`jakh-ops-live`, `jakh-pdf-ops`, `jakh-ops-db`) | JAKH CRM (`jakh-crm-live`, volume `jakh-crm-data`, network `jakh-crm-net` `<private-subnet>`) |
 | Website enquiries | gateway listener → ops ERP | gateway listener → CRM (same URL and key; the website is not changed) |
 | ops ERP | running, daily backups | stopped; final backup in `gs://…/ops/` restored as a test; then removed |
 | Backups | `jakh-backup@ops` daily | `jakh-crm-backup.timer` daily to `<bucket>/crm/daily/<stamp>/` |
@@ -25,7 +25,7 @@ What changes on the VM:
 `ops.jakh.net` is unavailable for a few minutes (from step 3 to step 4). Enquiries sent
 in that time go to jakh.net's ERP and step 4 copies them into the CRM; none are lost.
 
-## 1. Cloud Shell (`jame17291@cloudshell`): ship the reviewed checkout
+## 1. Cloud Shell (`<user>@cloudshell`): ship the reviewed checkout
 
 These two commands run in **Google Cloud Shell**, not in the Claude app and not on the VM.
 
@@ -33,13 +33,13 @@ These two commands run in **Google Cloud Shell**, not in the Claude app and not 
 git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q <commit> && git -C ~/jakherp-r6 log --oneline -1 && tar -C ~/jakherp-r6/.. -czf ~/jakh-crm.tar.gz jakherp-r6
 ```
 ```bash
-gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'T=~/jakh-tools/<commit>; test ! -e $T && mkdir -p $T && tar -C $T -xzf - && git -C $T/jakherp-r6 rev-parse HEAD' < ~/jakh-crm.tar.gz
+gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'T=~/jakh-tools/<commit>; test ! -e $T && mkdir -p $T && tar -C $T -xzf - && git -C $T/jakherp-r6 rev-parse HEAD' < ~/jakh-crm.tar.gz
 ```
 
 It must print the full `<commit>` hash. Then connect to the VM and
 `cd ~/jakh-tools/<commit>/jakherp-r6`.
 
-## 2. VM (`jame17291@instance-20261015-185136`): the CRM, not reachable yet
+## 2. VM (`<user>@<vm>`): the CRM, not reachable yet
 
 ```bash
 sudo python3 deploy/release/crm_release.py plan
@@ -53,7 +53,7 @@ sudo python3 deploy/release/crm_release.py install
 Builds the image from this checkout's `crm/` (base `node:24.22.0-bookworm-slim`, no
 npm packages), creates the network and volume, starts the CRM's own PDF renderer
 `jakh-pdf-crm` (the image of jakh.net's reviewed renderer `jakh-pdf-r6`, same hardening,
-seccomp and AppArmor profile, on the internal network `jakh-crm-pdf-net` 10.79.0.32/28
+seccomp and AppArmor profile, on the internal network `jakh-crm-pdf-net` `<private-subnet>`
 with no internet), starts `jakh-crm-live` (read-only, no capabilities, 512 MB, no
 published port), stores the SHA-256 of the website's intake key and turns on emails
 (new-enquiry alerts to you; quotations, invoices, receipts and statements to customers)
@@ -91,7 +91,7 @@ Nothing answers there until step 4.
 ```bash
 sudo python3 deploy/release/crm_release.py route
 ```
-Joins the gateway to `jakh-crm-net` (10.79.0.2, live, no restart), adds the reviewed
+Joins the gateway to `jakh-crm-net` (`<private-ip>`, live, no restart), adds the reviewed
 `gateway/crm.nginx.conf` entry, `nginx -t`, reload, then checks through the gateway:
 the CRM page with HSTS and its security policy at `ops.jakh.net`, its API refusing a
 request without a session, `/jakh-intake/` and `/healthz` hidden from the public, the

@@ -79,7 +79,7 @@ gateway switch itself was confirmed on the VM by the controller (served app iden
 
 ## Release (owner-run, Google Cloud Shell → VM)
 
-Run each block in **Google Cloud Shell** (prompt `jame17291@cloudshell`, not the VM). Type `exit` first if you are
+Run each block in **Google Cloud Shell** (prompt `<user>@cloudshell`, not the VM). Type `exit` first if you are
 still logged in to the VM. After each block, paste the last lines back and wait for them to be read before the next
 block. If Cloud Shell disconnects, the step keeps running on the VM: check it with the status block at the end; do
 not start it again.
@@ -99,17 +99,17 @@ against `payload.json`.
 ### Step 1 — copy the release files to the VM and run the read-only check (about 2 minutes, changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   REF=7741c7e8683df95ea5ed69f3d4d3e82eb36a25b5
   SRC="$HOME/jakh-publish-dcwaWA/source"
   git -C "$SRC" fetch origin work/erp-checked-fixes-2026-12-02
   git -C "$SRC" merge-base --is-ancestor "$REF" FETCH_HEAD
   git -C "$SRC" archive --format=tar.gz -o "$HOME/checked-fixes-20261202.tgz" "$REF:handover/erp-checked-fixes-2026-12-02/release-controls"
-  gcloud compute scp "$HOME/checked-fixes-20261202.tgz" jame17291@instance-20261015-185136:/tmp/checked-fixes-20261202.tgz \
-    --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
-  gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+  gcloud compute scp "$HOME/checked-fixes-20261202.tgz" <user>@<vm>:/tmp/checked-fixes-20261202.tgz \
+    --zone <zone> --project <project>
+  gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     set -e
     D=/opt/jakh-checked-fixes-20261202
     sudo install -d -m 700 $D
@@ -136,8 +136,8 @@ module versions (`jakh_assurance` 20.0.2.5.0 … `jakh_resources` 20.0.1.36.3), 
 ### Step 2 — fresh off-VM backup with a restore check (about 1–20 minutes, the demo keeps running)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo systemd-run --unit=jakh-checked-fixes-backup --collect --wait --working-directory=/opt/jakh-checked-fixes-20261202 \
       /usr/bin/python3 -B erp-rollout.py backup || true
     sudo journalctl -u jakh-checked-fixes-backup --no-pager -n 25 -o cat; date -u
@@ -149,8 +149,8 @@ Good: `JAKH_CHECKED_FIXES_BACKUP_VERIFIED {...}` and no `Traceback`.
 ### Step 3 — build and rehearse on an isolated copy (about 15–30 minutes, the live demo is not changed)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo systemd-run --unit=jakh-checked-fixes-prepare --collect --wait --working-directory=/opt/jakh-checked-fixes-20261202 \
       /usr/bin/python3 -B erp-rollout.py prepare || true
     sudo journalctl -u jakh-checked-fixes-prepare --no-pager -n 25 -o cat; date -u
@@ -164,8 +164,8 @@ are in `/var/lib/jakh-checked-fixes-20261202/rehearsal-differences.json` on the 
 ### Step 4 — go live (about 10 minutes; the demo is unavailable for about 5–10 minutes)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo systemd-run --unit=jakh-checked-fixes-promote --collect --wait --working-directory=/opt/jakh-checked-fixes-20261202 \
       /usr/bin/python3 -B erp-rollout.py promote || true
     sudo journalctl -u jakh-checked-fixes-promote --no-pager -n 25 -o cat; date -u
@@ -186,8 +186,8 @@ before the upgrade and restarts `jakh-demo-r47-native-pdf-live`. Anything entere
 ### Status, if Cloud Shell disconnected (read-only)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     systemctl list-units --all --no-legend "jakh-checked-fixes-*"
     sudo journalctl -u "jakh-checked-fixes-*" --no-pager -n 20 -o cat; date -u
   '

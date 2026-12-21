@@ -21,7 +21,7 @@ governed reports rendered (70,974 and 99,640 bytes). Original SQL ACLs, actual
 owner-password/browser workflows and visual PDFs are not accepted by these checks.
 
 Active preview token `11930ae619fb4154ae0a75420ac10bcd`; private gateway
-`10.81.19.4:8080`, internal subnet `10.81.19.0/28`, no published ports. Snapshot
+`<private-ip>:8080`, internal subnet `<private-subnet>`, no published ports. Snapshot
 is the fixed 06:22 UTC matched backup, not a fresh final cutover backup. Data is
 operator-home-relative `.jakh-releases/demo-20261109-r19-preparation/r19-rehearsal-lpm4wzn0`;
 tools are `.jakh-releases/r19-rehearsal-tools-08H8XH/deploy/release/`.
@@ -512,7 +512,7 @@ Owner returned the exact Docker error: automatic address pools are fully
 subnetted. Its network inventory covers the default allocation ranges. This
 failure is separate from disk capacity. No network has been pruned.
 
-The new preview network explicitly uses `10.81.19.0/28`, which is absent from the
+The new preview network explicitly uses `<private-subnet>`, which is absent from the
 reported Docker subnet inventory. Before restoring/upgrading a copy, the helper
 reads all current Docker subnets AND non-default IPv4 host routes and refuses
 any overlap, including a wider VPC/VPN route. It checks again immediately before
@@ -533,7 +533,7 @@ only disposable CI daemon settings. Matrix acceptance is pending here.
 [Run 42597430882](https://github.com/JameelKhab/JAKH/actions/runs/42597430882) on
 `769a82fbe5a6dba347357a963e5640718db606ac` passed classic and containerd. Each
 ran 36 release-guard tests, consumed the disposable automatic pool and reproduced
-the exact VM pool-exhaustion error, then created the explicit `10.81.19.0/28`
+the exact VM pool-exhaustion error, then created the explicit `<private-subnet>`
 internal network and passed actual private gateway 200/403/101, UID101/read-only
 and zero published ports. Local demo-tool suite: 141 passed. The old image-ID
 negative control remains covered on both stores.

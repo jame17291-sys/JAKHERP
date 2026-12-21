@@ -25,7 +25,7 @@
       "tag": "jakh-crm:5796928e1428",
       "image": "sha256:67e23293d0d17b454c1a72493b3e65c6bf66040188cc5b8a48fdb79ac90229d3",
       "from_image": "sha256:3b95c144cefdc832db1ef112745b6e476658df81b47f864a7daaf1b66eeb3dd7 (jakh-crm:7a651a90cca8)",
-      "backup_first": "gs://jakh-erp-backups-312916931539/crm/daily/2026-11-15T150849Z/",
+      "backup_first": "gs://<bucket>/crm/daily/2026-11-15T150849Z/",
       "candidate_preflight": {
         "scope": "offline candidate on a private copy of that backup; no live volume mounted",
         "live_schema": 12,
@@ -65,7 +65,7 @@
     },
     "backup": {
       "at_utc": "2026-11-15T15:09:35Z",
-      "destination": "gs://jakh-erp-backups-312916931539/crm/daily/2026-11-15T150925Z/",
+      "destination": "gs://<bucket>/crm/daily/2026-11-15T150925Z/",
       "bytes": {
         "sqlite": 397312,
         "json": 20135

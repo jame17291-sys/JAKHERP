@@ -48,28 +48,28 @@ the Google Cloud project and granted JAKH admin access.
 |---|---|
 | Release | `jakh-customer-20261219-c1`: a clean image built with `customer_image.py` from a commit of `main` the owner accepts for customers |
 | Project | new project `jakh-customer-zero` in JAKH's organization, linked to a billing account that stands in for the customer's (a real customer: JAKH's project, their billing account) |
-| Region | `us-central1-a`, like jakh.net (a real customer: the region agreed with them) |
+| Region | `<zone>`, like jakh.net (a real customer: the region agreed with them) |
 | Server | 2 vCPU / 8 GB like jakh.net, Ubuntu 24.04 LTS, 50 GB balanced disk, Shielded VM |
 | Identity | a dedicated service account `jakh-vm` with only log/metric writing and the backup bucket roles |
 | Public access | Cloudflare Tunnel from the server (no inbound web port), `zero.jakh.net` |
 | Data | fictional company "Customer Zero Contracting LLC (test)", UAE / AED, owner login a mailbox the owner controls |
 
 Draft record `deploy/tenants/zero.json` (validated against the record rules; the
-gateway network `10.80.0.0/24` on a customer server is fixed by `host.py`):
+gateway network `<private-subnet>` on a customer server is fixed by `host.py`):
 
 ```json
 {
  "schema": 1, "name": "zero", "adopted": false,
- "host": "jakh-zero-vm (project jakh-customer-zero, us-central1-a)",
+ "host": "jakh-zero-vm (project jakh-customer-zero, <zone>)",
  "purpose": "Customer zero: a fictional customer that rehearses the whole customer life cycle.",
  "hostname": "zero.jakh.net", "database": "jakh_zero", "owner_login": "<owner test mailbox>",
  "db_role": "jakh_zero_app", "company_name": "Customer Zero Contracting LLC (test)", "country": "AE", "currency": "AED",
  "localization": "l10n_ae", "support_login": null,
- "db_container": "jakh-zero-db", "db_network": "jakh-zero-db-net", "db_subnet": "10.84.0.64/28", "db_ip": "10.84.0.66",
+ "db_container": "jakh-zero-db", "db_network": "jakh-zero-db-net", "db_subnet": "<private-subnet>", "db_ip": "<private-ip>",
  "pg_volume": "jakh-zero-pg", "data_volume": "jakh-zero-data", "app_network": "jakh-private", "app_alias": "app-zero",
  "gateway_container": "jakh-gateway", "website_container": null, "website_enquiries": false,
- "serving_config_folder": "jakh-zero-serving", "pdf_network": "jakh-zero-pdf-net", "pdf_subnet": "10.87.0.0/24",
- "rehearsal": {"subnet": "10.85.0.0/24", "db_ip": "10.85.0.66", "port_subnet": "10.86.0.0/24", "pdf_subnet": "10.88.0.0/24"}
+ "serving_config_folder": "jakh-zero-serving", "pdf_network": "jakh-zero-pdf-net", "pdf_subnet": "<private-subnet>",
+ "rehearsal": {"subnet": "<private-subnet>", "db_ip": "<private-ip>", "port_subnet": "<private-subnet>", "pdf_subnet": "<private-subnet>"}
 }
 ```
 
@@ -122,7 +122,7 @@ Account User exactly as a customer would, so the rehearsal covers that step.
 ### 2b. Owner, Cloud Shell, signed in as JAKH's operations account
 
 ```bash
-P=jakh-customer-zero; Z=us-central1-a; SA=jakh-vm@$P.iam.gserviceaccount.com; B=gs://jakh-zero-backups-$P
+P=jakh-customer-zero; Z=<zone>; SA=jakh-vm@$P.iam.gserviceaccount.com; B=gs://jakh-zero-backups-$P
 ORG=<JAKH Enterprises organization id>; BILLING=<customer billing account id>
 gcloud projects create $P --name "JAKH customer zero" --organization $ORG
 gcloud billing projects link $P --billing-account $BILLING

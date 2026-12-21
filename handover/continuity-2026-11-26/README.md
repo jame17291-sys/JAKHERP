@@ -25,7 +25,7 @@ The private [handover asset release](https://github.com/jame17291-sys/JAKHERP/re
 | Item | Verified checkpoint |
 |---|---|
 | Demo | https://demo.jakh.net |
-| Google Cloud VM | `instance-20261015-185136`, `us-central1-a`, project `project-ac4b53c4-ae4e-44ca-a52` |
+| Google Cloud VM | `<vm>`, `<zone>`, project `<project>` |
 | App | `jakh-demo-r47-project-company-live` |
 | Release | `jakh-demo-20261126-project-company` |
 | Image | `sha256:7082bb4d5702883795db19fbac00306938b53488a819037ec621c8d7fb416adf` |

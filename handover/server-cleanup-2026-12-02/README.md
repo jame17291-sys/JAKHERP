@@ -1,7 +1,7 @@
 # Server clean-up after the checked-fixes release — 2 December 2026
 
 Owner: "make sure to remove any extra storage on the cloud, I have 40 GB, usually about 17 GB is empty".
-VM `instance-20261015-185136`, root disk 38 GB usable. Owner-run through Cloud Shell; every script is in
+VM `<vm>`, root disk 38 GB usable. Owner-run through Cloud Shell; every script is in
 `deploy/cleanup/` on branch `work/server-cleanup-2026-12-02` (now in `main`).
 
 | Step (UTC) | Script | Free after |
@@ -13,7 +13,7 @@ VM `instance-20261015-185136`, root disk 38 GB usable. Owner-run through Cloud S
 
 ## Removed
 
-Every folder and volume was streamed to `gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261202/`,
+Every folder and volume was streamed to `gs://<bucket>/release-recovery/server-cleanup-20261202/`,
 read back and hash-matched before removal (the bucket lifecycle deletes archives after about 35 days).
 
 - Stopped containers of retired releases: the R47 onboarding, document-control, Arabic-training and learning-library

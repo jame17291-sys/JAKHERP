@@ -159,7 +159,7 @@ changes no app, database, gateway, network, token file, image or timer.
 First the read-only plan (every check and the stopped probe; the PDF service is not touched):
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=a9fcf597e55e4aea500d97e4d56c0eaca4378aaf
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
@@ -175,7 +175,7 @@ A good plan ends with exit 0 and a line like:
 Then the change, the same block without `--plan` (last line):
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=a9fcf597e55e4aea500d97e4d56c0eaca4378aaf
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"

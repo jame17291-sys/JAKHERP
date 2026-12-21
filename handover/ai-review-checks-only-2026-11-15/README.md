@@ -77,7 +77,7 @@ the AI part is set up later, the notice (after legal review) is still required f
 2. **R38, in Google Cloud Shell only** (not on the VM, not on the Mac), after R37 completed:
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=37d2e7b520b16fbd819258d19304c846a02e683b
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"

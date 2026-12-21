@@ -88,7 +88,7 @@ If the controller reports a post-cutover failure, retain the output and use its 
 stage on the VM (not a database restore):
 
 ```bash
-[ "$(hostname)" = instance-20261015-185136 ] && sudo python3 -B "$HOME/.jakh-releases/website-20261118-r16/source/deploy/release/website_release_r16.py" rollback
+[ "$(hostname)" = <vm> ] && sudo python3 -B "$HOME/.jakh-releases/website-20261118-r16/source/deploy/release/website_release_r16.py" rollback
 ```
 
 After successful publication, verify the 68 external pages and new navigation HTML, then update

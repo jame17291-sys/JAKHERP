@@ -88,7 +88,7 @@ to R40's release commit; only `flatten_image.py` and `update_public_flat_base.py
 
 ## Owner steps (Google Cloud Shell only, one at a time)
 
-Every block runs in **Google Cloud Shell** (prompt `jame17291@cloudshell`), not on the VM and not on the
+Every block runs in **Google Cloud Shell** (prompt `<user>@cloudshell`), not on the VM and not on the
 Mac. Type `exit` first if still logged in to the VM. **Not between 21:00 and 22:40 UTC** (01:00–02:40
 Dubai). Best right after the nightly reset (from 22:45 UTC) or in the UTC morning: R41 replays R40's portal
 demo check, which expects the consultant's two RFIs, one submittal and one NCR still waiting, as the nightly
@@ -97,8 +97,8 @@ reset leaves them. Close every demo.jakh.net tab during step 2. Paste the last l
 ### Step 1 — read-only check (changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo docker inspect -f "{{.Name}} {{.State.Status}} {{.Image}}" jakh-demo-r40-live jakh-demo-r39-live jakh-pdf-r19
     sudo docker image inspect -f "R40 image layers: {{len .RootFS.Layers}}" sha256:0b0533b9f3a5e706f1ee1cdea59e2feef254702d7112d73b3b2d6f80a8f218fd
     DB=jakh-access-presets-r1-a4-working-db
@@ -124,7 +124,7 @@ If anything differs, do not run step 2: paste it and ask first.
 ### Step 2 — R41 (about 45–60 minutes)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=907f5b8721954d150a52fd616da1e6acc309a8be
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
@@ -170,8 +170,8 @@ run it again before they are read.
 ### Step 3 — read-only checks (changes nothing)
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 \
-  --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command '
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> \
+  --zone <zone> --project <project> --command '
     sudo docker inspect -f "{{.Name}} {{.State.Status}} {{.Image}}" jakh-demo-r41-live jakh-demo-r40-live jakh-demo-r39-live jakh-pdf-r19
     sudo docker image inspect -f "R41 image layers: {{len .RootFS.Layers}}" "$(sudo docker inspect -f "{{.Image}}" jakh-demo-r41-live)"
     systemctl is-active jakh-demo-reset.timer jakh-backup.timer jakh-backup-verify.timer

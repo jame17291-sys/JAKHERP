@@ -78,7 +78,7 @@ exists, builds and compares with the reviewed manifest, sends the package to a n
 runs `facts` and `build` there. Two passphrase prompts.
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && ( set -euo pipefail; df -h "$HOME" | tail -1; JAKH_WEB_REF=b1074fe28fa1c07d3f982d40cadd4534c2008d83; JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"; JAKH_WEB="$HOME/jakh-website-r15-checkout"; JAKH_SHIP="$HOME/jakh-website-r15-shipment"; git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14; git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_WEB_REF" FETCH_HEAD; test ! -e "$JAKH_WEB"; test ! -e "$JAKH_SHIP"; git clone --quiet "$JAKH_SOURCE" "$JAKH_WEB"; git -C "$JAKH_WEB" checkout --quiet --detach "$JAKH_WEB_REF"; git -C "$JAKH_WEB" log --oneline -1; python3 -B "$JAKH_WEB/deploy/release/website_release_r15.py" ship --checkout "$JAKH_WEB" --work "$JAKH_SHIP"; gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'set -eu; umask 077; cd ~/.jakh-releases; test ! -e website-20261115-r15; mkdir website-20261115-r15; tar -C website-20261115-r15 -xzf -; ls website-20261115-r15; df -h / | tail -1' < "$JAKH_SHIP/ship.tar.gz"; gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'set -eu; S="$HOME/.jakh-releases/website-20261115-r15/source"; R="$S/deploy/release/website_release_r15.py"; test -f "$R"; git -C "$S" log --oneline -1; sudo python3 -B "$R" facts; sudo python3 -B "$R" build' )
+[ "$(hostname)" != <vm> ] && ( set -euo pipefail; df -h "$HOME" | tail -1; JAKH_WEB_REF=b1074fe28fa1c07d3f982d40cadd4534c2008d83; JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"; JAKH_WEB="$HOME/jakh-website-r15-checkout"; JAKH_SHIP="$HOME/jakh-website-r15-shipment"; git -C "$JAKH_SOURCE" fetch origin work/demo-readiness-2026-11-14; git -C "$JAKH_SOURCE" merge-base --is-ancestor "$JAKH_WEB_REF" FETCH_HEAD; test ! -e "$JAKH_WEB"; test ! -e "$JAKH_SHIP"; git clone --quiet "$JAKH_SOURCE" "$JAKH_WEB"; git -C "$JAKH_WEB" checkout --quiet --detach "$JAKH_WEB_REF"; git -C "$JAKH_WEB" log --oneline -1; python3 -B "$JAKH_WEB/deploy/release/website_release_r15.py" ship --checkout "$JAKH_WEB" --work "$JAKH_SHIP"; gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'set -eu; umask 077; cd ~/.jakh-releases; test ! -e website-20261115-r15; mkdir website-20261115-r15; tar -C website-20261115-r15 -xzf -; ls website-20261115-r15; df -h / | tail -1' < "$JAKH_SHIP/ship.tar.gz"; gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'set -eu; S="$HOME/.jakh-releases/website-20261115-r15/source"; R="$S/deploy/release/website_release_r15.py"; test -f "$R"; git -C "$S" log --oneline -1; sudo python3 -B "$R" facts; sudo python3 -B "$R" build' )
 ```
 
 The commit line printed (twice) must be
@@ -87,10 +87,10 @@ If Cloud Shell has less than about 300 MB free on `$HOME`, stop and ask before d
 `build` makes the new image FROM the live website image, runs it without a network and requests
 every page, the retained assets and the headers. Paste the result.
 
-### 2. VM (prompt ends `@instance-20261015-185136`): publish, only after step 1 passed
+### 2. VM (prompt ends `@<vm>`): publish, only after step 1 passed
 
 ```bash
-[ "$(hostname)" = instance-20261015-185136 ] && sudo python3 -B "$HOME/.jakh-releases/website-20261115-r15/source/deploy/release/website_release_r15.py" cutover
+[ "$(hostname)" = <vm> ] && sudo python3 -B "$HOME/.jakh-releases/website-20261115-r15/source/deploy/release/website_release_r15.py" cutover
 ```
 
 The cutover installs the reviewed route map (it may only add routes), restarts only the website,

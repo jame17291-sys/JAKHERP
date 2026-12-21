@@ -122,11 +122,11 @@ R34 plus R35, not the later unreleased R36/R37 source on `work/demo-readiness-20
 
 ### Owner command (Google Cloud Shell only)
 
-Run in **Google Cloud Shell** (`jame17291@cloudshell`), not on the VM and not in the
+Run in **Google Cloud Shell** (`<user>@cloudshell`), not on the VM and not in the
 Claude app, and not while a cleanup or another release is running.
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=b3e8bd03e3bfa35414591414588dafa4b0d7f56b
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"
@@ -185,7 +185,7 @@ while a cleanup or any other release is running; the controller's reset lock als
 refuses overlapping releases.
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && (
+[ "$(hostname)" != <vm> ] && (
   set -euo pipefail
   JAKH_FIX_REF=3ec454ba934d1cb8889095a22eba11ec0f92fbf4
   JAKH_SOURCE="$HOME/jakh-publish-dcwaWA/source"

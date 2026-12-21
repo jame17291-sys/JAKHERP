@@ -7,52 +7,52 @@
   "already_absent": 0,
   "removed_live_generations": [
     {
-      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-09a6c4d3c6d5/retired-after-r31/public-r28-live-09a6c4d3c6d5-sandbox-6a6a6fa4.tar.gz",
+      "uri": "gs://<bucket>/release-recovery/public-r28-live-09a6c4d3c6d5/retired-after-r31/public-r28-live-09a6c4d3c6d5-sandbox-6a6a6fa4.tar.gz",
       "generation": "1794683707727267",
       "bytes": 86127276
     },
     {
-      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r28-live-09a6c4d3c6d5/retired-after-r31/public-r28-live-09a6c4d3c6d5-preflight-before-d7492acc.tar.gz",
+      "uri": "gs://<bucket>/release-recovery/public-r28-live-09a6c4d3c6d5/retired-after-r31/public-r28-live-09a6c4d3c6d5-preflight-before-d7492acc.tar.gz",
       "generation": "1794683737419515",
       "bytes": 86244159
     },
     {
-      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-75e7f1a2bc31/retired-after-r31/public-r30-live-75e7f1a2bc31-sandbox-18480ffa.tar.gz",
+      "uri": "gs://<bucket>/release-recovery/public-r30-live-75e7f1a2bc31/retired-after-r31/public-r30-live-75e7f1a2bc31-sandbox-18480ffa.tar.gz",
       "generation": "1794683757572898",
       "bytes": 91782917
     },
     {
-      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-75e7f1a2bc31/retired-after-r31/public-r30-live-75e7f1a2bc31-preflight-before-6e473ca5.tar.gz",
+      "uri": "gs://<bucket>/release-recovery/public-r30-live-75e7f1a2bc31/retired-after-r31/public-r30-live-75e7f1a2bc31-preflight-before-6e473ca5.tar.gz",
       "generation": "1794683771715348",
       "bytes": 87996133
     },
     {
-      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-05deb0c32637/retired-after-r31/public-r30-live-05deb0c32637-sandbox-07cc8338.tar.gz",
+      "uri": "gs://<bucket>/release-recovery/public-r30-live-05deb0c32637/retired-after-r31/public-r30-live-05deb0c32637-sandbox-07cc8338.tar.gz",
       "generation": "1794683806594081",
       "bytes": 154856474
     },
     {
-      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-05deb0c32637/retired-after-r31/public-r30-live-05deb0c32637-preflight-before-9b49196c.tar.gz",
+      "uri": "gs://<bucket>/release-recovery/public-r30-live-05deb0c32637/retired-after-r31/public-r30-live-05deb0c32637-preflight-before-9b49196c.tar.gz",
       "generation": "1794683820769813",
       "bytes": 88194247
     },
     {
-      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-5caaab3d37a2/retired-after-r31/public-r30-live-5caaab3d37a2-sandbox-9cd301ee.tar.gz",
+      "uri": "gs://<bucket>/release-recovery/public-r30-live-5caaab3d37a2/retired-after-r31/public-r30-live-5caaab3d37a2-sandbox-9cd301ee.tar.gz",
       "generation": "1794683853544213",
       "bytes": 148862087
     },
     {
-      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-5caaab3d37a2/retired-after-r31/public-r30-live-5caaab3d37a2-preflight-before-9ad108fa.tar.gz",
+      "uri": "gs://<bucket>/release-recovery/public-r30-live-5caaab3d37a2/retired-after-r31/public-r30-live-5caaab3d37a2-preflight-before-9ad108fa.tar.gz",
       "generation": "1794683869372695",
       "bytes": 88103378
     },
     {
-      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-9da1539df6ce/retired-after-r31/public-r30-live-9da1539df6ce-sandbox-c5602513.tar.gz",
+      "uri": "gs://<bucket>/release-recovery/public-r30-live-9da1539df6ce/retired-after-r31/public-r30-live-9da1539df6ce-sandbox-c5602513.tar.gz",
       "generation": "1794683908111174",
       "bytes": 152686772
     },
     {
-      "uri": "gs://jakh-erp-backups-312916931539/release-recovery/public-r30-live-9da1539df6ce/retired-after-r31/public-r30-live-9da1539df6ce-preflight-before-90cd8dff.tar.gz",
+      "uri": "gs://<bucket>/release-recovery/public-r30-live-9da1539df6ce/retired-after-r31/public-r30-live-9da1539df6ce-preflight-before-90cd8dff.tar.gz",
       "generation": "1794683924191809",
       "bytes": 88049689
     }

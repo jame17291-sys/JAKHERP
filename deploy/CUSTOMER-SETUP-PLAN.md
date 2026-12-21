@@ -91,7 +91,7 @@ agreement.
   `deploy/release/host.py` prepares a customer's own server: `survey` (read-only, any
   server), the customer image streamed from Cloud Shell, `ship-import` (the image is the
   shipped customer release; gateway and PostgreSQL images pulled by digest), `pdf-sandbox` and
-  `gateway` (fixed network `10.80.0.0/24`, hardened gateway on `127.0.0.1:8911`, base
+  `gateway` (fixed network `<private-subnet>`, hardened gateway on `127.0.0.1:8911`, base
   `gateway/customer-host.nginx.conf`). `tenant.py plan` and `route` now work on such a
   server (no jakh.net there; route checks every other system on the server). Runbook:
   `deploy/CUSTOMER-SERVER-RUNBOOK.md`.

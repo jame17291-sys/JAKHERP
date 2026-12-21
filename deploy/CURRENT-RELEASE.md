@@ -7,6 +7,13 @@ in the dated release records below identify historical work; they are not
 checkout instructions. This navigation correction does not approve a deployment
 or change any recorded release/test result.
 
+**Host identities — 21 December 2026:** the GCP project, VM, zone, backup bucket, project
+number, public and private addresses and SSH logins in these records are now placeholders
+(`<project>`, `<vm>`, `<zone>`, `<bucket>`, `<project-number>`, `<public-ip>`,
+`<private-ip>`, `<private-subnet>`, `<user>`). The owner keeps the real values privately;
+substitute them before running a command. Earlier commits still contain the old values.
+Release scripts, tests and two hash-checked evidence files keep them unchanged.
+
 # 17 December 2026 — Demo ERP from `main` at `c7d6f177` LIVE (recorded 21 December 2026)
 
 **Owner's read-only check, 21 December 2026** (Cloud Shell; `docker ps` and a read-only database session that
@@ -270,9 +277,9 @@ Recorded by Claude from Codex's handover: deployed patches, scripts, media manif
 
 # 28 November 2026 — Demo-data clean-up done: 2.3 GB → 8.8 GB free (77%)
 
-Second run (unit `jakh-clean-demo2-20261128`, success, 11 min 23 s). Archived to `gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261128/` with read-back hash, then removed: old golden copies back to 26 October (the newest two kept; 17 Nov 13:36 and 30 Oct 15:04 kept because reset files name them) and 15 replaced R47 release folders. Kept because containers still mount them: `jakh-r47-existing-demo-20261123`, `jakh-r47-live-20261123`. Active timers seen: `jakh-demo-reset.timer` (02:00 UAE) and `jakh-sandstone-onboarding-20261127.timer` (runs from the kept post-reset folder). Demo sign-in, jakh.net, portal and OPS answered afterwards. Archives expire with the bucket lifecycle (about 35 days). The first run stopped safely on a check that mistook the always-active reset timer for a running reset.
+Second run (unit `jakh-clean-demo2-20261128`, success, 11 min 23 s). Archived to `gs://<bucket>/release-recovery/server-cleanup-20261128/` with read-back hash, then removed: old golden copies back to 26 October (the newest two kept; 17 Nov 13:36 and 30 Oct 15:04 kept because reset files name them) and 15 replaced R47 release folders. Kept because containers still mount them: `jakh-r47-existing-demo-20261123`, `jakh-r47-live-20261123`. Active timers seen: `jakh-demo-reset.timer` (02:00 UAE) and `jakh-sandstone-onboarding-20261127.timer` (runs from the kept post-reset folder). Demo sign-in, jakh.net, portal and OPS answered afterwards. Archives expire with the bucket lifecycle (about 35 days). The first run stopped safely on a check that mistook the always-active reset timer for a running reset.
 
-Owner asked why the disk filled again after the 16 November clean-up. Measured: ERP images share almost all layers (each adds KB to 10 MB); the growth is demo data the R47 release process never prunes: `/var/lib/jakh-demo-reset` 5.5 GB (golden copies, one per demo release) and /var/lib folders of replaced R47 releases about 4.3 GB. `deploy/cleanup/server_cleanup_demo_data_20261128.sh` (SHA-256 `50d11b4b73a2519648c8c2a42a6f77a99d24d9af3328c96490a9fc236badf77b`; first attempt stopped: the reset check also matched the always-active reset timer, now services only) archives to `gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261128/` with read-back hash before removal: all but the two newest golden copies (keeping any a unit, timer, cron, link or reset file names) and 17 replaced release folders (keeping any a container mounts). Keeps document-control, onboarding, post-reset, doc-baseline, crm and caches. Refuses unless the live demo is document-control on e91d4725ef6a, or while a reset runs. **Recurring fix for the R47 release tooling:** keep only the last two golden copies and rollback folders.
+Owner asked why the disk filled again after the 16 November clean-up. Measured: ERP images share almost all layers (each adds KB to 10 MB); the growth is demo data the R47 release process never prunes: `/var/lib/jakh-demo-reset` 5.5 GB (golden copies, one per demo release) and /var/lib folders of replaced R47 releases about 4.3 GB. `deploy/cleanup/server_cleanup_demo_data_20261128.sh` (SHA-256 `50d11b4b73a2519648c8c2a42a6f77a99d24d9af3328c96490a9fc236badf77b`; first attempt stopped: the reset check also matched the always-active reset timer, now services only) archives to `gs://<bucket>/release-recovery/server-cleanup-20261128/` with read-back hash before removal: all but the two newest golden copies (keeping any a unit, timer, cron, link or reset file names) and 17 replaced release folders (keeping any a container mounts). Keeps document-control, onboarding, post-reset, doc-baseline, crm and caches. Refuses unless the live demo is document-control on e91d4725ef6a, or while a reset runs. **Recurring fix for the R47 release tooling:** keep only the last two golden copies and rollback folders.
 
 # 27 November 2026 — Older R47 rollback point retired: freed nothing (2.3 GB free)
 
@@ -290,7 +297,7 @@ Owner: "Yes, prepare it". `deploy/cleanup/server_cleanup_erp_20261127.sh` (SHA-2
 
 Run by the owner at about 19:50 UTC (systemd unit `jakh-clean-20261127`, success): website release folders R14–R18 archived to the bucket, read back and removed; eight unused website image tags removed; journal vacuum freed 0 B (the 1.1 GB in /var/log is not archived journal files). jakh.net and the demo sign-in answered afterwards. The ERP images (about 10 GB, R47 chain) remain the main use of space and need the R47 release owner's agreement.
 
-VM disk 934 MB free (38 GB, 98%). Owner: "Yes, clean the server". `deploy/cleanup/server_cleanup_20261127.sh` (SHA-256 `ec5104f9…093b45`, run through systemd-run): streams website release folders R14–R18 to `gs://jakh-erp-backups-312916931539/release-recovery/server-cleanup-20261127/`, reads each back and hash-matches before removal (bucket lifecycle about 35 days); removes website image tags R15–R18 that no container uses; trims the journal to 200 MB. Refuses unless the live website is R20; keeps any folder a container, service or timer uses. Not touched: ERP images (about 10 GB in all, mostly R47 work), stopped ERP containers, volumes, ERP release folders (public-r39…r43, maintenance-20261030-r14 named by the reset tool), website R19, the DMS release (R20's rollback) and R20.
+VM disk 934 MB free (38 GB, 98%). Owner: "Yes, clean the server". `deploy/cleanup/server_cleanup_20261127.sh` (SHA-256 `ec5104f9…093b45`, run through systemd-run): streams website release folders R14–R18 to `gs://<bucket>/release-recovery/server-cleanup-20261127/`, reads each back and hash-matches before removal (bucket lifecycle about 35 days); removes website image tags R15–R18 that no container uses; trims the journal to 200 MB. Refuses unless the live website is R20; keeps any folder a container, service or timer uses. Not touched: ERP images (about 10 GB in all, mostly R47 work), stopped ERP containers, volumes, ERP release folders (public-r39…r43, maintenance-20261030-r14 named by the reset tool), website R19, the DMS release (R20's rollback) and R20.
 
 # 27 November 2026 — Website R20 LIVE: review fixes on the live document-management build
 
@@ -300,7 +307,7 @@ The live site was changed outside the release tooling (Cloudflare build, documen
 
 # 27 November 2026 — Cloud Shell tidied: 373 MB → 2.1 GB free
 
-Owner request "help me tidy the cloud shell disk". Ten items from earlier ERP work (21 Nov build folder `jakh-quarterly-q261121a`, two evidence bundles, `jakh-r47-live-copy-261121`, 20 Nov test folders and packages) were streamed to `gs://jakh-erp-backups-312916931539/release-recovery/cloud-shell-20261127/<name>.tgz`, read back and SHA-256-matched before removal (`sudo tar`; one socket in the live-copy folder skipped by tar). `~/.cache` and `~/gopath` removed (rebuildable caches). Kept: `jakh-publish-dcwaWA`, `odoo_20.0.20261012.tar.gz`, `jakh-demo-r19-c95dc714`, `jakherp-r6`, R47 hardware/protection/serving folders and the three R47 final packages, `.gemini`. Cloud Shell's active gcloud configuration had a blank account; fixed with `gcloud config set account` (the owner's account).
+Owner request "help me tidy the cloud shell disk". Ten items from earlier ERP work (21 Nov build folder `jakh-quarterly-q261121a`, two evidence bundles, `jakh-r47-live-copy-261121`, 20 Nov test folders and packages) were streamed to `gs://<bucket>/release-recovery/cloud-shell-20261127/<name>.tgz`, read back and SHA-256-matched before removal (`sudo tar`; one socket in the live-copy folder skipped by tar). `~/.cache` and `~/gopath` removed (rebuildable caches). Kept: `jakh-publish-dcwaWA`, `odoo_20.0.20261012.tar.gz`, `jakh-demo-r19-c95dc714`, `jakherp-r6`, R47 hardware/protection/serving folders and the three R47 final packages, `.gemini`. Cloud Shell's active gcloud configuration had a blank account; fixed with `gcloud config set account` (the owner's account).
 
 # 27 November 2026 — Website R19 LIVE: clearer menu, plain headings, Why JAKH
 
@@ -435,7 +442,7 @@ VM free 5.9 GB → 17 GB. Kept: R40 and its R39 checkpoint, stopped R39, the liv
 and R14, gateway, CRM and its previous version, both PDF services and `jakh-pdf-r19-before-init-960430233c3a`,
 golden copy, reset runs, backups, `maintenance-20261030-r14` (named in the reset tool). All public sites 200 at
 10:56 UTC. Log noise fixed at 11:32 UTC (owner: "Grant the permission"): the Ops Agent could not write to Cloud
-Logging because the VM account `312916931539-compute@developer.gserviceaccount.com` had no project roles; every
+Logging because the VM account `<project-number>-compute@developer.gserviceaccount.com` had no project roles; every
 refusal was logged with a stack trace (81% of syslog, about 150 MB a day, plus 0.6 GB of agent logs). Granted
 `roles/logging.logWriter` and `roles/monitoring.metricWriter` (project only; undo with `remove-iam-policy-binding`).
 At 11:43 UTC server logs reached Cloud Logging and the collector had 0 export failures.
@@ -551,7 +558,7 @@ folder and saved route map). [Website R14 live result](../handover/website-r14-2
 # 15 November 2026 — OPS user packs live; PDF service on --init
 
 Owner-run OPS update from `d8700541b06225de03e9e3928daaf9e5f0732f72` passed at 15:09 UTC: plan, update
-(backup `gs://jakh-erp-backups-312916931539/crm/daily/2026-11-15T150849Z/` first, offline candidate on a copy
+(backup `gs://<bucket>/crm/daily/2026-11-15T150849Z/` first, offline candidate on a copy
 of it healthy, then `jakh-crm:5796928e1428` / `sha256:67e23293…` in place of `jakh-crm:7a651a90cca8` on the same
 volume; previous kept stopped as `jakh-crm-previous`), status healthy (schema 12, integrity ok, same records),
 backup `2026-11-15T150925Z` and its restore test (integrity ok, 0 foreign-key problems, JSON same records).
@@ -1016,7 +1023,7 @@ The owner returned a successful retained-copy preview receipt: all 160 modules,
 20 protected tables reconciled, unchanged credentials/marker/archive, retained
 owner permissions/five forms, login HTTP 200, notification listener ready and
 real governed English/Arabic PDF bytes. Unauthenticated PDF access returned 403.
-Private gateway is `10.81.19.4:8080` on an internal Docker network with no published
+Private gateway is `<private-ip>:8080` on an internal Docker network with no published
 ports. The review copy remains running. Connect using an owner-operated Cloud
 Shell SSH forward/Web Preview port 8819; do not rerun preview creation.
 
@@ -1155,32 +1162,32 @@ Owner steps:
 - ERP downtime: about a minute at `backup`, a few minutes at `cutover` (r15's upgrade is larger
   than r14's), and a minute or two at `golden`.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+1. **Cloud Shell (`<user>@cloudshell`):** pack the release commit:
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 5dff807 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r15-ship
    ```
    Then send it to the VM (still in Cloud Shell; it must print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261030-r15 && tar -C ~/.jakh-releases/maintenance-20261030-r15 -xzf - && ls ~/.jakh-releases/maintenance-20261030-r15' < /home/jame17291/jakh-r15-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261030-r15 && tar -C ~/.jakh-releases/maintenance-20261030-r15 -xzf - && ls ~/.jakh-releases/maintenance-20261030-r15' < /home/jame17291/jakh-r15-ship/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived. This must
+3. **VM (`<user>@<vm>`):** name the tools and check they arrived. This must
    print `5dff807 Release r15: the demo reset compiles both languages' bundles first`. Then pause the nightly reset; this must print
    `inactive`:
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/demo_reset.py && T=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/tenant.py && test -f "$R" && test -f "$D" && test -f "$T" && git -C ~/.jakh-releases/maintenance-20261030-r15/source log --oneline -1
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
+   [ "$(hostname)" = <vm> ] && R=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/demo_reset.py && T=~/.jakh-releases/maintenance-20261030-r15/source/deploy/release/tenant.py && test -f "$R" && test -f "$D" && test -f "$T" && git -C ~/.jakh-releases/maintenance-20261030-r15/source log --oneline -1
+   [ "$(hostname)" = <vm> ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
    ```
 4. **VM:** run `facts` (it must show `jakh-maintenance-r14-live` running r14's image
    `sha256:c27f8cbb…1452`), then `build` (no downtime), `backup`, and `rehearse` (on a copy):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo facts
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r15-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r15-build.out; }
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo backup
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r15-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r15-rehearse.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo facts
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r15-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r15-build.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo backup
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r15-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r15-rehearse.out; }
    ```
    - `build` must show `"changed": 88, "new": 59, "ok": true`.
    - The rehearsal's top lines must show `"blocking": []`,
@@ -1188,8 +1195,8 @@ Owner steps:
 5. **VM:** `cutover`. The waiter prints a summary of the receipt: every check, the number of new
    empty tables, and any other count change. Then `restart-check`:
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r15-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; grep STOPPED ~/r15-cutover.out; sudo python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));r=d["results"];c=r.pop("business_counts_changed",{});print(json.dumps({k:d.get(k) for k in ("at","old_app_kept_stopped","parent_pdf_kept_stopped")},sort_keys=True));print(json.dumps(r,indent=1,sort_keys=True));print("new and empty tables:",sum(v==[None,0] for v in c.values()));print(json.dumps({t:v for t,v in c.items() if v!=[None,0]},indent=1,sort_keys=True))' ~/.jakh-releases/maintenance-20261030-r15/cutover.receipt.json; }
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo restart-check
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r15-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; grep STOPPED ~/r15-cutover.out; sudo python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));r=d["results"];c=r.pop("business_counts_changed",{});print(json.dumps({k:d.get(k) for k in ("at","old_app_kept_stopped","parent_pdf_kept_stopped")},sort_keys=True));print(json.dumps(r,indent=1,sort_keys=True));print("new and empty tables:",sum(v==[None,0] for v in c.values()));print(json.dumps({t:v for t,v in c.items() if v!=[None,0]},indent=1,sort_keys=True))' ~/.jakh-releases/maintenance-20261030-r15/cutover.receipt.json; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo restart-check
    ```
    Expected:
    - Every check is true except `intake_rejects_without_key`, which is false through the
@@ -1214,9 +1221,9 @@ Owner steps:
      - In Arabic: the layout is right-to-left and there is no red "css error" bar.
 7. **VM:** retake the golden copy and start the nightly reset again:
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D plan
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D golden --confirm demo
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
+   [ "$(hostname)" = <vm> ] && sudo python3 $D plan
+   [ "$(hostname)" = <vm> ] && sudo python3 $D golden --confirm demo
+   [ "$(hostname)" = <vm> ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
    ```
    - `plan` must name `jakh-maintenance-r15-live`.
    - `golden` must show 28 of 28 designations, and `"assets"` with about 9 bundles and
@@ -1274,28 +1281,28 @@ anything starting with `STOPPED`). Cloud Shell lines refuse on the VM and VM lin
 the prompt shows the VM, type `exit` first. A first attempt on 30 October ran the Cloud Shell lines
 on the VM: they failed, nothing changed, and the VM's gcloud left an unused SSH key there:
 
-1. **Cloud Shell (`jame17291@cloudshell`):** check out the release commit and ship it (Docker
+1. **Cloud Shell (`<user>@cloudshell`):** check out the release commit and ship it (Docker
    builds the site with the pinned Node image and compares it with the manifest; it must print
    `"build_matches_manifest": true` and 129 files):
    ```bash
-   [ "$(hostname)" != instance-20261015-185136 ] && git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q ae66074 && python3 ~/jakherp-r6/deploy/release/website_release.py ship --checkout ~/jakherp-r6 --work ~/jakh-website-r12
+   [ "$(hostname)" != <vm> ] && git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q ae66074 && python3 ~/jakherp-r6/deploy/release/website_release.py ship --checkout ~/jakherp-r6 --work ~/jakh-website-r12
    ```
    then, still in Cloud Shell, send it (it creates `~/.jakh-releases/website-20261030-r12/` on the VM
    and must print `source`):
    ```bash
-   [ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/website-20261030-r12 && tar -C ~/.jakh-releases/website-20261030-r12 -xzf - && ls ~/.jakh-releases/website-20261030-r12' < /home/jame17291/jakh-website-r12/ship.tar.gz
+   [ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/website-20261030-r12 && tar -C ~/.jakh-releases/website-20261030-r12 -xzf - && ls ~/.jakh-releases/website-20261030-r12' < /home/jame17291/jakh-website-r12/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   [ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   [ "$(hostname)" != <vm> ] && gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** `facts`, `build` (no downtime; it must show
+3. **VM (`<user>@<vm>`):** `facts`, `build` (no downtime; it must show
    `"routes_added": 2` and no failures), then `cutover`:
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && W=~/.jakh-releases/website-20261030-r12/source/deploy/release/website_release.py && test -f "$W" && git -C ~/.jakh-releases/website-20261030-r12/source log --oneline -1
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $W facts
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $W build
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $W cutover
+   [ "$(hostname)" = <vm> ] && W=~/.jakh-releases/website-20261030-r12/source/deploy/release/website_release.py && test -f "$W" && git -C ~/.jakh-releases/website-20261030-r12/source log --oneline -1
+   [ "$(hostname)" = <vm> ] && sudo python3 $W facts
+   [ "$(hostname)" = <vm> ] && sudo python3 $W build
+   [ "$(hostname)" = <vm> ] && sudo python3 $W cutover
    ```
 
 Only if `cutover` stops, ask before doing anything: the tool's `rollback` stage puts back R11's
@@ -1376,32 +1383,32 @@ prints nothing where a line is expected). Every VM line starts with a check that
 VM, so pasted into Cloud Shell it does nothing. ERP downtime: about a minute at `backup`, a few
 minutes at `cutover`, a minute or two at `golden`.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+1. **Cloud Shell (`<user>@cloudshell`):** pack the release commit:
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q f671a4e && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r14-ship
    ```
    then send it to the VM (still in Cloud Shell; it must print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261030-r14 && tar -C ~/.jakh-releases/maintenance-20261030-r14 -xzf - && ls ~/.jakh-releases/maintenance-20261030-r14' < /home/jame17291/jakh-r14-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261030-r14 && tar -C ~/.jakh-releases/maintenance-20261030-r14 -xzf - && ls ~/.jakh-releases/maintenance-20261030-r14' < /home/jame17291/jakh-r14-ship/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+3. **VM (`<user>@<vm>`):** name the tools and check they arrived (must
    print `f671a4e Release r14 for demo.jakh.net: …`), then pause the nightly reset (must print
    `inactive`):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261030-r14/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261030-r14/source/deploy/release/demo_reset.py && T=~/.jakh-releases/maintenance-20261030-r14/source/deploy/release/tenant.py && test -f "$R" && test -f "$D" && test -f "$T" && git -C ~/.jakh-releases/maintenance-20261030-r14/source log --oneline -1
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
+   [ "$(hostname)" = <vm> ] && R=~/.jakh-releases/maintenance-20261030-r14/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261030-r14/source/deploy/release/demo_reset.py && T=~/.jakh-releases/maintenance-20261030-r14/source/deploy/release/tenant.py && test -f "$R" && test -f "$D" && test -f "$T" && git -C ~/.jakh-releases/maintenance-20261030-r14/source log --oneline -1
+   [ "$(hostname)" = <vm> ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
    ```
 4. **VM:** `facts` (`jakh-maintenance-r13-live` running r13's image), `build` (no downtime),
    `backup`, `rehearse` (on a copy):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo facts
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r14-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r14-build.out; }
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo backup
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r14-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r14-rehearse.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo facts
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r14-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r14-build.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo backup
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r14-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r14-rehearse.out; }
    ```
    `build` must show `"changed": 45, "new": 14, "ok": true`; the rehearsal's top lines
    `"blocking": []`, `"business_counts_changed_after_review": {}` and `"passed": true`. Its raw
@@ -1410,22 +1417,22 @@ minutes at `cutover`, a minute or two at `golden`.
 5. **VM:** `cutover` (every check true except `intake_rejects_without_key`, false through the
    gateway as since r1), then `restart-check`:
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r14-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r14-cutover.out; }
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo restart-check
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r14-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r14-cutover.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo restart-check
    ```
 6. **VM, right after:** a new demo-access key for the ERP and JAKH CRM together, which also
    prepares View as users for every designation (no downtime; the key is never shown). Its
    receipt must show `"designations_prepared": 28`, then the CRM confirms the key:
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && { K=$(openssl rand -hex 32); printf %s "$K" | sudo python3 $T --tenant demo demo-access-key && printf %s "$K" | sudo docker exec -i jakh-crm-live node bin/crm.mjs set-demo-key; unset K; }
+   [ "$(hostname)" = <vm> ] && { K=$(openssl rand -hex 32); printf %s "$K" | sudo python3 $T --tenant demo demo-access-key && printf %s "$K" | sudo docker exec -i jakh-crm-live node bin/crm.mjs set-demo-key; unset K; }
    ```
 7. **VM:** retake the golden copy and start the nightly reset again (`plan` names
    `jakh-maintenance-r14-live`; `golden` shows 28 of 28 designations; `install` shows
    `"golden_matches_running_erp": true` and ends with `active`):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D plan
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D golden --confirm demo
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
+   [ "$(hostname)" = <vm> ] && sudo python3 $D plan
+   [ "$(hostname)" = <vm> ] && sudo python3 $D golden --confirm demo
+   [ "$(hostname)" = <vm> ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
    ```
 
 That is the whole release. If `golden` stops with "Prepare every designation for View as
@@ -1496,48 +1503,48 @@ prints nothing where a line is expected). Every VM line starts with a check that
 VM, so pasted into Cloud Shell it does nothing. ERP downtime: about a minute at `backup`, a few
 minutes at `cutover`, a minute or two at `golden`.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+1. **Cloud Shell (`<user>@cloudshell`):** pack the release commit:
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 2180c94 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r13-ship
    ```
    then send it to the VM (still in Cloud Shell; it must print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r13 && tar -C ~/.jakh-releases/maintenance-20261026-r13 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r13' < /home/jame17291/jakh-r13-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r13 && tar -C ~/.jakh-releases/maintenance-20261026-r13 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r13' < /home/jame17291/jakh-r13-ship/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+3. **VM (`<user>@<vm>`):** name the tools and check they arrived (must
    print `2180c94 Release r13 for demo.jakh.net: …`), then pause the nightly reset (must print
    `inactive`):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261026-r13/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261026-r13/source/deploy/release/demo_reset.py && test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r13/source log --oneline -1
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
+   [ "$(hostname)" = <vm> ] && R=~/.jakh-releases/maintenance-20261026-r13/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261026-r13/source/deploy/release/demo_reset.py && test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r13/source log --oneline -1
+   [ "$(hostname)" = <vm> ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
    ```
 4. **VM:** `facts` (`jakh-maintenance-r12-live` running r12's image), `build` (no downtime),
    `backup`, `rehearse` (on a copy):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo facts
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r13-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r13-build.out; }
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo backup
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r13-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r13-rehearse.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo facts
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r13-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r13-build.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo backup
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r13-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r13-rehearse.out; }
    ```
    `build` must show `"changed": 14, "new": 4, "ok": true`; the rehearsal's top lines
    `"blocking": []`, `"business_counts_changed_after_review": {}` and `"passed": true`.
 5. **VM:** `cutover` (every check true except `intake_rejects_without_key`, false through the
    gateway as since r1), then `restart-check`:
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r13-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r13-cutover.out; }
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo restart-check
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r13-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r13-cutover.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo restart-check
    ```
 6. **VM, right after:** retake the golden copy and start the nightly reset again (`plan` names
    `jakh-maintenance-r13-live`; `install` shows `"golden_matches_running_erp": true` and ends
    with `active`):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D plan
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D golden --confirm demo
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
+   [ "$(hostname)" = <vm> ] && sudo python3 $D plan
+   [ "$(hostname)" = <vm> ] && sudo python3 $D golden --confirm demo
+   [ "$(hostname)" = <vm> ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
    ```
 
 That is the whole release. Only if a stage fails after the cut-over and before new live writes,
@@ -1598,48 +1605,48 @@ prints nothing where a line is expected). Every VM line starts with a check that
 VM, so pasted into Cloud Shell it does nothing. ERP downtime: about a minute at `backup`, a few
 minutes at `cutover`, a minute or two at `golden`.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+1. **Cloud Shell (`<user>@cloudshell`):** pack the release commit:
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 66ff89c && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r12-ship
    ```
    then send it to the VM (still in Cloud Shell; it must print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r12 && tar -C ~/.jakh-releases/maintenance-20261026-r12 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r12' < /home/jame17291/jakh-r12-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r12 && tar -C ~/.jakh-releases/maintenance-20261026-r12 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r12' < /home/jame17291/jakh-r12-ship/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+3. **VM (`<user>@<vm>`):** name the tools and check they arrived (must
    print `66ff89c Release r12 for demo.jakh.net: …`), then pause the nightly reset (must print
    `inactive`):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261026-r12/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261026-r12/source/deploy/release/demo_reset.py && test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r12/source log --oneline -1
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
+   [ "$(hostname)" = <vm> ] && R=~/.jakh-releases/maintenance-20261026-r12/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261026-r12/source/deploy/release/demo_reset.py && test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r12/source log --oneline -1
+   [ "$(hostname)" = <vm> ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
    ```
 4. **VM:** `facts` (`jakh-maintenance-r11-live` running r11's image), `build` (no downtime),
    `backup`, `rehearse` (on a copy):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo facts
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r12-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r12-build.out; }
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo backup
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r12-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r12-rehearse.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo facts
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r12-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r12-build.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo backup
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r12-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r12-rehearse.out; }
    ```
    `build` must show `"changed": 8, "new": 0, "ok": true`; the rehearsal's top lines
    `"blocking": []`, `"business_counts_changed_after_review": {}` and `"passed": true`.
 5. **VM:** `cutover` (every check true except `intake_rejects_without_key`, false through the
    gateway as since r1), then `restart-check`:
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r12-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r12-cutover.out; }
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo restart-check
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r12-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r12-cutover.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo restart-check
    ```
 6. **VM, right after:** retake the golden copy and start the nightly reset again (`plan` names
    `jakh-maintenance-r12-live`; `install` shows `"golden_matches_running_erp": true` and ends
    with `active`):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D plan
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D golden --confirm demo
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
+   [ "$(hostname)" = <vm> ] && sudo python3 $D plan
+   [ "$(hostname)" = <vm> ] && sudo python3 $D golden --confirm demo
+   [ "$(hostname)" = <vm> ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
    ```
 
 That is the whole release. Only if a stage fails after the cut-over and before new live writes,
@@ -1709,48 +1716,48 @@ starts with `STOPPED` or prints nothing where a line is expected). Every VM line
 check that it is on the VM, so pasted into Cloud Shell it does nothing. ERP downtime: about a
 minute at `backup`, a few minutes at `cutover`, a minute or two at `golden`.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+1. **Cloud Shell (`<user>@cloudshell`):** pack the release commit:
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q cd9fd63 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r11-ship
    ```
    then send it to the VM (it must print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r11 && tar -C ~/.jakh-releases/maintenance-20261026-r11 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r11' < /home/jame17291/jakh-r11-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r11 && tar -C ~/.jakh-releases/maintenance-20261026-r11 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r11' < /home/jame17291/jakh-r11-ship/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+3. **VM (`<user>@<vm>`):** name the tools and check they arrived (must
    print `cd9fd63 Release r11 ships Designer drafts too …`), then pause the nightly reset (must
    print `inactive`):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && R=~/.jakh-releases/maintenance-20261026-r11/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261026-r11/source/deploy/release/demo_reset.py && test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r11/source log --oneline -1
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
+   [ "$(hostname)" = <vm> ] && R=~/.jakh-releases/maintenance-20261026-r11/source/deploy/release/release.py && D=~/.jakh-releases/maintenance-20261026-r11/source/deploy/release/demo_reset.py && test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r11/source log --oneline -1
+   [ "$(hostname)" = <vm> ] && sudo systemctl stop jakh-demo-reset.timer && systemctl is-active jakh-demo-reset.timer
    ```
 4. **VM:** `facts` (`jakh-maintenance-r10-live` running r10's image), `build` (no downtime),
    `backup`, `rehearse` (on a copy):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo facts
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r11-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r11-build.out; }
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo backup
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r11-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r11-rehearse.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo facts
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo build > ~/r11-build.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo build" > /dev/null; do sleep 20; done; tail -40 ~/r11-build.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo backup
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo rehearse > ~/r11-rehearse.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo rehearse" > /dev/null; do sleep 20; done; head -16 ~/r11-rehearse.out; }
    ```
    `build` must show `"changed": 12, "new": 1, "ok": true`; the rehearsal's top lines
    `"blocking": []`, `"business_counts_changed_after_review": {}` and `"passed": true`.
 5. **VM:** `cutover` (every check true except `intake_rejects_without_key`, false through the
    gateway as since r1), then `restart-check`:
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r11-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r11-cutover.out; }
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $R --tenant demo restart-check
+   [ "$(hostname)" = <vm> ] && { sudo nohup setsid python3 $R --tenant demo cutover > ~/r11-cutover.out 2>&1 & sleep 5; while pgrep -f "release.py --tenant demo cutover" > /dev/null; do sleep 20; done; head -40 ~/r11-cutover.out; }
+   [ "$(hostname)" = <vm> ] && sudo python3 $R --tenant demo restart-check
    ```
 6. **VM, right after:** retake the golden copy and start the nightly reset again (`plan` names
    `jakh-maintenance-r11-live`; `install` shows `"golden_matches_running_erp": true` and ends
    with `active`):
    ```bash
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D plan
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D golden --confirm demo
-   [ "$(hostname)" = instance-20261015-185136 ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
+   [ "$(hostname)" = <vm> ] && sudo python3 $D plan
+   [ "$(hostname)" = <vm> ] && sudo python3 $D golden --confirm demo
+   [ "$(hostname)" = <vm> ] && sudo python3 $D install && systemctl is-active jakh-demo-reset.timer
    ```
 
 That is the whole release. Only if a stage fails after the cut-over and before new live writes,
@@ -1828,19 +1835,19 @@ app's terminal; paste each output as text; stop at any output that starts with `
 prints nothing where a line is expected). ERP downtime: about a minute at `backup`, a few
 minutes at `cutover`, a minute or two at `golden`.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack the release commit:
+1. **Cloud Shell (`<user>@cloudshell`):** pack the release commit:
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 29ca986 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r10-ship
    ```
    then send it to the VM (still in Cloud Shell; it must print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r10 && tar -C ~/.jakh-releases/maintenance-20261026-r10 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r10' < /home/jame17291/jakh-r10-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261026-r10 && tar -C ~/.jakh-releases/maintenance-20261026-r10 -xzf - && ls ~/.jakh-releases/maintenance-20261026-r10' < /home/jame17291/jakh-r10-ship/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+3. **VM (`<user>@<vm>`):** name the tools and check they arrived (must
    print `29ca986 Release r10 …`), then pause the nightly reset (must print `inactive`):
    ```bash
    R=~/.jakh-releases/maintenance-20261026-r10/source/deploy/release/release.py; D=~/.jakh-releases/maintenance-20261026-r10/source/deploy/release/demo_reset.py; test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261026-r10/source log --oneline -1
@@ -1947,20 +1954,20 @@ rehearsal (no new measurements; it also removes the kept stack), then cut over a
 golden copy from r9. Stop at any output that starts with `STOPPED` or prints nothing where a
 line is expected, and paste it.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack `535c8b7`:
+1. **Cloud Shell (`<user>@cloudshell`):** pack `535c8b7`:
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 535c8b7 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r9-fix-ship
    ```
    then send it to a new folder beside the release (not the line it prints, which would make
    the existing r9 folder again; this one must print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/r9-fix && tar -C ~/.jakh-releases/r9-fix -xzf - && ls ~/.jakh-releases/r9-fix' < /home/jame17291/jakh-r9-fix-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/r9-fix && tar -C ~/.jakh-releases/r9-fix -xzf - && ls ~/.jakh-releases/r9-fix' < /home/jame17291/jakh-r9-fix-ship/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** move the r9 checkout to `535c8b7` (must print
+3. **VM (`<user>@<vm>`):** move the r9 checkout to `535c8b7` (must print
    `535c8b7 Release review: …`) and name the tools:
    ```bash
    S=~/.jakh-releases/maintenance-20261025-r9/source; git -C $S fetch -q ~/.jakh-releases/r9-fix/source HEAD && git -C $S checkout -q FETCH_HEAD && test -z "$(git -C $S status --porcelain)" && git -C $S log --oneline -1
@@ -1980,19 +1987,19 @@ it; in Cloud Shell or on the VM, never in the Claude app's terminal; paste each 
 text). ERP downtime: about a minute at `backup`, a few minutes at `cutover`, a minute or two at
 `golden`.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack the reviewed commit:
+1. **Cloud Shell (`<user>@cloudshell`):** pack the reviewed commit:
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 0e4252c && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r9-ship
    ```
    then send it to the VM (still in Cloud Shell; it must print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261025-r9 && tar -C ~/.jakh-releases/maintenance-20261025-r9 -xzf - && ls ~/.jakh-releases/maintenance-20261025-r9' < /home/jame17291/jakh-r9-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261025-r9 && tar -C ~/.jakh-releases/maintenance-20261025-r9 -xzf - && ls ~/.jakh-releases/maintenance-20261025-r9' < /home/jame17291/jakh-r9-ship/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** name the tools and check they arrived (must
+3. **VM (`<user>@<vm>`):** name the tools and check they arrived (must
    print `0e4252c Release r9 …`), then pause the nightly reset (must print `inactive`):
    ```bash
    R=~/.jakh-releases/maintenance-20261025-r9/source/deploy/release/release.py; D=~/.jakh-releases/maintenance-20261025-r9/source/deploy/release/demo_reset.py; test -f "$R" && test -f "$D" && git -C ~/.jakh-releases/maintenance-20261025-r9/source log --oneline -1
@@ -2077,19 +2084,19 @@ read-only container (no Docker on the Mac); on the VM, the 24 October run alread
 runs one reset at once so you can see it work (demo.jakh.net down for a minute or two). Paste
 each output as text; stop at any line starting with `STOPPED`.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack `7bcfced`:
+1. **Cloud Shell (`<user>@cloudshell`):** pack `7bcfced`:
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 7bcfced && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-reset-fix-ship
    ```
    then send it to a new folder (not the line it prints; this one must print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/demo-reset-fix && tar -C ~/.jakh-releases/demo-reset-fix -xzf - && ls ~/.jakh-releases/demo-reset-fix' < /home/jame17291/jakh-reset-fix-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/demo-reset-fix && tar -C ~/.jakh-releases/demo-reset-fix -xzf - && ls ~/.jakh-releases/demo-reset-fix' < /home/jame17291/jakh-reset-fix-ship/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** name the tool and check it arrived (must print
+3. **VM (`<user>@<vm>`):** name the tool and check it arrived (must print
    `7bcfced Demo reset: give the accounts …`), then install it (must show `"sha256":
    "b9612704…1d80"` and `"golden_matches_running_erp": true`, then `active`):
    ```bash
@@ -2158,20 +2165,20 @@ reset tool and its timer are replaced; the golden copy stays. Not between 22:00 
 end of that night's reset (02:00 UAE). Paste each output as text; stop at any line starting
 with `STOPPED`.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack `d1b5718`:
+1. **Cloud Shell (`<user>@cloudshell`):** pack `d1b5718`:
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q d1b5718 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-reset-check-ship
    ```
    then send it to a new folder (not the line it prints, which names r9's folder; this one must
    print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/demo-reset-check && tar -C ~/.jakh-releases/demo-reset-check -xzf - && ls ~/.jakh-releases/demo-reset-check' < /home/jame17291/jakh-reset-check-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/demo-reset-check && tar -C ~/.jakh-releases/demo-reset-check -xzf - && ls ~/.jakh-releases/demo-reset-check' < /home/jame17291/jakh-reset-check-ship/ship.tar.gz
    ```
 2. **Cloud Shell:** connect to the VM:
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project>
    ```
-3. **VM (`jame17291@instance-20261015-185136`):** name the tool and check it arrived (must print
+3. **VM (`<user>@<vm>`):** name the tool and check it arrived (must print
    `d1b5718 CURRENT-RELEASE: ERP r9 live …`), and that no reset is running (must print
    `inactive`, or `failed` after a failed night; `activating` means one is running, so wait):
    ```bash
@@ -2248,20 +2255,20 @@ Owner steps (nothing runs until you run it; these run in Cloud Shell or on the V
 the Claude app's terminal; paste each output as text). ERP downtime: about a minute at
 `backup`, a few minutes at `cutover`, a minute or two at `golden`.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** pack the reviewed commit (source only, nothing
+1. **Cloud Shell (`<user>@cloudshell`):** pack the reviewed commit (source only, nothing
    downloaded):
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 47953e9 && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r8-ship
    ```
    then send it to the VM (still in Cloud Shell; it must print `source`):
    ```bash
-   gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261024-r8 && tar -C ~/.jakh-releases/maintenance-20261024-r8 -xzf - && ls ~/.jakh-releases/maintenance-20261024-r8' < /home/jame17291/jakh-r8-ship/ship.tar.gz
+   gcloud compute ssh <user>@<vm> --zone <zone> --project <project> --command 'umask 077 && mkdir ~/.jakh-releases/maintenance-20261024-r8 && tar -C ~/.jakh-releases/maintenance-20261024-r8 -xzf - && ls ~/.jakh-releases/maintenance-20261024-r8' < /home/jame17291/jakh-r8-ship/ship.tar.gz
    ```
    It creates `~/.jakh-releases/maintenance-20261024-r8/` on the VM. (24 October: a first attempt
    skipped this send, so every VM command answered "No such file"; nothing changed but the
    paused timer.)
-2. **VM (`jame17291@instance-20261015-185136`),** after
-   `gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52`
+2. **VM (`<user>@<vm>`),** after
+   `gcloud compute ssh <user>@<vm> --zone <zone> --project <project>`
    from Cloud Shell. Name the tools and check they arrived (must print `47953e9 Release r8…`;
    anything else: stop), then pause the nightly reset (must print `inactive`):
    ```bash
@@ -2357,14 +2364,14 @@ database passed on 24 October (above).
 Owner steps (nothing runs until the owner runs it; ERP downtime: about a minute at `backup`,
 a few minutes at `cutover`):
 
-1. **Cloud Shell (`jame17291@cloudshell`):** in the clean clone, check out the reviewed
+1. **Cloud Shell (`<user>@cloudshell`):** in the clean clone, check out the reviewed
    commit and pack it (source only, nothing downloaded):
    ```bash
    git -C ~/jakherp-r6 fetch -q && git -C ~/jakherp-r6 checkout -q 368b98e && python3 ~/jakherp-r6/deploy/release/fetch_upstream.py fetch --checkout ~/jakherp-r6 --work ~/jakh-r7-ship
    ```
    then run the `gcloud compute ssh … < ~/jakh-r7-ship/ship.tar.gz` line it prints. It
    creates `~/.jakh-releases/maintenance-20261023-r7/` on the VM.
-2. **VM (`jame17291@instance-20261015-185136`):** each stage in turn, pasting each output;
+2. **VM (`<user>@<vm>`):** each stage in turn, pasting each output;
    `R=~/.jakh-releases/maintenance-20261023-r7/source/deploy/release/release.py`, then
    `sudo python3 $R --tenant demo` with `facts`, `build`, `backup`, `rehearse`, `cutover`,
    `restart-check` (the long ones with `sudo nohup setsid … &` and a `pgrep` waiter).
@@ -2440,9 +2447,9 @@ Owner steps (no downtime; nothing runs until the owner runs it):
 
 1. **Order:** only after r7's `cutover` and `restart-check` have passed. r7's cut-over requires
    the live gateway to be its checkout's file (`ebe35bca…`), so this goes after it.
-2. **Cloud Shell (`jame17291@cloudshell`):** ship this commit's tools as in
+2. **Cloud Shell (`<user>@cloudshell`):** ship this commit's tools as in
    `deploy/CRM-RUNBOOK.md` step 1 (the `~/jakh-tools/<commit>` folder).
-3. **VM (`jame17291@instance-20261015-185136`):** from `~/jakh-tools/<commit>/jakherp-r6`, run
+3. **VM (`<user>@<vm>`):** from `~/jakh-tools/<commit>/jakherp-r6`, run
    `sudo python3 deploy/release/tenant.py --tenant demo route` and paste the output.
 4. **Undo:** `sudo python3 deploy/release/tenant.py --tenant demo route-rollback` puts back
    exactly the previous file. `demo.jakh.net` stays served, with the API reachable again.
@@ -2521,16 +2528,16 @@ shows JAKH CRM 3 (`crm/`), fed by the website's forms. Run by the owner on the V
 | Item | State |
 |---|---|
 | Shipped | GitHub `c7e52df` (plan, install, owner, route); `0d36dd1` (import, backup-install: `c7e52df`'s import stopped on a path bug before reading anything) |
-| CRM (16:27 UTC) | `jakh-crm-live`, image `sha256:829491842aa8…` (`jakh-crm:8b187be57077`), `jakh-crm-net` 10.79.0.10, volume `jakh-crm-data`, schema 10, integrity ok; its PDF renderer `jakh-pdf-crm` runs jakh.net's reviewed renderer image `sha256:90d92f9e…`; intake key hash copied (prefix `a3784dc6`); Brevo with the website's key and sender (not printed) |
+| CRM (16:27 UTC) | `jakh-crm-live`, image `sha256:829491842aa8…` (`jakh-crm:8b187be57077`), `jakh-crm-net` `<private-ip>`, volume `jakh-crm-data`, schema 10, integrity ok; its PDF renderer `jakh-pdf-crm` runs jakh.net's reviewed renderer image `sha256:90d92f9e…`; intake key hash copied (prefix `a3784dc6`); Brevo with the website's key and sender (not printed) |
 | Owner (16:28 UTC) | one account, signing in with the website's private enquiry address; display name set to the owner's name afterwards |
-| ops ERP retired (16:31 UTC) | `tenant.py --tenant ops retire-export`: final backup `gs://jakh-erp-backups-312916931539/ops/daily/2026-10-23T163059Z/` restored as a test (4 users, 1 company, 170 attachments, 595 filestore entries, 141 modules), app and PDF stopped, daily backups off, database container kept. The owner decides by about 6 November whether to remove it (the bucket keeps the backup until about 27 November) |
+| ops ERP retired (16:31 UTC) | `tenant.py --tenant ops retire-export`: final backup `gs://<bucket>/ops/daily/2026-10-23T163059Z/` restored as a test (4 users, 1 company, 170 attachments, 595 filestore entries, 141 modules), app and PDF stopped, daily backups off, database container kept. The owner decides by about 6 November whether to remove it (the bucket keeps the backup until about 27 November) |
 | Route (16:32 UTC) | live gateway `nginx.conf` `72cfff7e37f919c0a5602ec9affa4483695a07b675365f1860d7eda5c2882d9c` (the reviewed file without ops plus `gateway/crm.nginx.conf`; reproduced from the checkout); all 14 checks true, including the portal at my.jakh.net, the website's enquiry listener answered by the CRM, jakh.net and demo.jakh.net |
 | Import (16:40 UTC) | ops ERP: 2 exported, 2 created; demo ERP: 2 exported (the kept copies), already here, 0 left out; none missing |
 | Backups (16:41 UTC) | `jakh-crm-backup.timer` (daily 03:10 UTC) and `jakh-crm-restore-test.timer` (Sundays 04:20 UTC); first backup `gs://…/crm/daily/2026-10-23T164044Z/` restored as a test (integrity ok, no foreign-key problems, JSON restore with the same records) |
 | Outside checks (about 16:45 UTC, through Cloudflare) | `ops.jakh.net` 200 "JAKH CRM", HSTS, CSP, `X-Frame-Options: DENY`, public `/jakh-intake/enquiry` 404, `/portal/` 404; jakh.net 200; demo.jakh.net login 200. `my.jakh.net` has no DNS record yet (Cloudflare step 3b) |
 | Cloudflare `my.jakh.net` (16:49 UTC) | route 4 on the tunnel `jakh-erp`: `my.jakh.net` → `http://localhost:8810` (the same service and defaults as the other three routes), added by the agent in the owner's signed-in dashboard at the owner's request. From outside: the portal's sign-in page loads with its security headers, the bare address forwards to `/portal/`, the staff API is refused there |
 | Test customer (17:00 UTC) | "Jameel Test Customer" (marked as not a real customer) with the owner's own test address as contact; portal invitation accepted by Brevo (the CRM shows "Portal invited, not signed in yet"). The owner confirmed after R9 went live (23 October) that the email arrived and the sign-in at `my.jakh.net` worked |
-| Update (18:27 UTC) | `crm_release.py update` from GitHub `31ef683` (tools `~/jakh-tools/31ef683…`), run by the owner: backup `gs://jakh-erp-backups-312916931539/crm/daily/2026-10-23T182715Z/` first, then image `sha256:25f1537e749f…` (`jakh-crm:e6ca82ed6a9f`) in place of `sha256:829491842aa8…` on the same volume; the stage's health and gateway checks passed (it puts the previous CRM back otherwise); previous container kept stopped as `jakh-crm-previous`; PDF renderer unchanged (`sha256:90d92f9e…`). Adds the contact-role fix (`8ef1bb2`) and the CRM side of demo accounts (schema 11, off until the demo key is set). `update-rollback` is only for an unchanged schema, so going back from this one means restoring the backup above |
+| Update (18:27 UTC) | `crm_release.py update` from GitHub `31ef683` (tools `~/jakh-tools/31ef683…`), run by the owner: backup `gs://<bucket>/crm/daily/2026-10-23T182715Z/` first, then image `sha256:25f1537e749f…` (`jakh-crm:e6ca82ed6a9f`) in place of `sha256:829491842aa8…` on the same volume; the stage's health and gateway checks passed (it puts the previous CRM back otherwise); previous container kept stopped as `jakh-crm-previous`; PDF renderer unchanged (`sha256:90d92f9e…`). Adds the contact-role fix (`8ef1bb2`) and the CRM side of demo accounts (schema 11, off until the demo key is set). `update-rollback` is only for an unchanged schema, so going back from this one means restoring the backup above |
 | Outside checks (about 18:35 UTC) | `ops.jakh.net` 200 serving the new app (`app.js?v=CQAn3bmjhU`, with the demo-account card), `/api/session` "Please sign in."; `my.jakh.net/portal/` 200 |
 | Owner's checks (step 5) | signed in at `ops.jakh.net` (16:57 UTC); a labelled test from the website's contact form (R9) appeared under Enquiries, received 18:49:55 UTC, and the owner found it there; marked Spam at the owner's request (18:55 UTC) |
 | Demo key (24 Oct, 04:47 UTC) | runbook 4f, run by the owner from r7's checkout after ERP r7 went live at demo.jakh.net: the CRM printed `demo_access_key set` and its check from inside `jakh-crm-live` answered `200 {"ok": true, "users": []}` (details in the r7 section above). "Give demo access" on a deal is now connected; no lead has been given an account yet |
@@ -2593,7 +2600,7 @@ unchanged; only the gateway file changed (below).
 | Gateway `nginx.conf` | `e3ef705b65e1f777164f9f810d218a33d0214e29f811a876645d19710d393870` = committed file: r6's `66abeb24…` plus the generated `ops` block and enquiry-listener copy (previous saved as `~/.jakh-tenants/ops/previous-nginx.conf`) |
 | `route` (10:41:52 UTC) | `ops.jakh.net` through the gateway: login, Secure SameSite cookies, HSTS, database manager hidden, websocket, enquiry listener answered by `ops`, jakh.net still answers: all true. A first attempt stopped on a wrong check (gateway address on the ERP network) and put the previous file back |
 | Enquiries | key check copied (hash only); 2 exported from the demo database, 2 created in `ops`, `missing` 0; the demo database keeps its copy; new website enquiries go to `ops` |
-| Backups | `jakh-backup@ops` daily (~02:56 UTC) and monthly restore test to `gs://jakh-erp-backups-312916931539/ops/`; first backup `2026-10-23T104333Z` restored as a test (4 users, 1 company, 141 modules, 159 attachments); jakh.net's backups still listed |
+| Backups | `jakh-backup@ops` daily (~02:56 UTC) and monthly restore test to `gs://<bucket>/ops/`; first backup `2026-10-23T104333Z` restored as a test (4 users, 1 company, 141 modules, 159 attachments); jakh.net's backups still listed |
 | Cloudflare | route 2 on the dashboard-managed tunnel `jakh-erp` (`dff91275-…`): `ops.jakh.net` → `http://localhost:8810` (the same service as jakh.net's route 1, defaults), DNS CNAME created by Cloudflare; added by the agent in the owner's signed-in dashboard at the owner's request |
 | Outside checks (10:53 UTC, through Cloudflare) | `ops.jakh.net`: login 200 (EN/AR RTL, no sign-up link), HSTS `max-age=31536000`, session cookie `HttpOnly; Path=/; Secure; SameSite=Lax`, `/web/database/manager` and `/selector` 404, public `/jakh-intake/enquiry` 404, `/websocket` 101. jakh.net unchanged: the same results |
 | Mail (11:11 UTC) | `tenant.py --tenant ops mail` (GitHub `b847bad`): Brevo server "Brevo (jakh.net)" with the website's own key, read on the VM (never printed or stored elsewhere), sender `notifications@jakh.net`, key accepted, test email to the owner `sent`, no other active mail server |
@@ -2807,12 +2814,12 @@ stages.
 Owner steps (website down for a few seconds at `cutover`; the ERP, CRM and `nginx.conf` are not
 touched). Do not run them while an r7 stage is running.
 
-1. **Cloud Shell (`jame17291@cloudshell`):** check out the commit that added
+1. **Cloud Shell (`<user>@cloudshell`):** check out the commit that added
    `deploy/release/website-r10.json`, then run
    `python3 ~/jakherp-r6/deploy/release/website_release.py ship --checkout ~/jakherp-r6 --work ~/jakh-website-r10`
    and the `gcloud compute ssh … < ~/jakh-website-r10/ship.tar.gz` line it prints. That line
    creates `~/.jakh-releases/website-20261024-r10/` on the VM.
-2. **VM (`jame17291@instance-20261015-185136`):**
+2. **VM (`<user>@<vm>`):**
    `R=~/.jakh-releases/website-20261024-r10/source/deploy/release/website_release.py; sudo python3 $R facts && sudo python3 $R build && sudo python3 $R cutover`
 3. **Rollback:** `sudo python3 $R rollback` puts back R9's container (`website-20261023-r9/web/`)
    and the previous route map.
@@ -2917,7 +2924,7 @@ private on the VM under `~/.jakh-releases/maintenance-20261022-r5/`.
 | Component | Identity |
 |---|---|
 | ERP container | `jakh-maintenance-r5-live` (r4 and older ERP containers kept stopped) |
-| PDF service | `jakh-pdf-r5` on the internal network `jakh-pdf-net` (`10.67.0.0/24`), shared only with the ERP; token `pdf-token` in the release folder, never printed |
+| PDF service | `jakh-pdf-r5` on the internal network `jakh-pdf-net` (`<private-subnet>`), shared only with the ERP; token `pdf-token` in the release folder, never printed |
 | ERP image | `sha256:3ca0d65146b203e8ee190a0d918735044c3db9b9082a9c6a5ade018252660532` |
 | Source/runtime manifests | `83b9ea21850895655b40c71dd795bf0795004da305e17d9293df75500d90bf77` / `87e73944157b43b9fd2d3a5f19046efdcaab0da20804a560265bb572abf95576` |
 | Overlay | 58 changed + 36 new JAKH files, none removed; no upstream changes |
@@ -2931,8 +2938,8 @@ Installed: `jakh_portal` (20.0.1.0.0).
 **How it went.** A first attempt on 22 October from `f2c5282` completed
 `build` (19:26 UTC), `restore-demo-base` (the ERP was unavailable from about
 19:46 to 19:51 UTC) and `backup`; its `rehearse` stopped creating the rehearsal
-network because the finished r4 rehearsal's networks still held `10.65.0.0/24`
-and `10.66.0.0/24`. Facts also showed the VM is Ubuntu 24.04 with
+network because the finished r4 rehearsal's networks still held `<private-subnet>`
+and `<private-subnet>`. Facts also showed the VM is Ubuntu 24.04 with
 `apparmor_restrict_unprivileged_userns=1`, which the PDF service could not run
 under. The owner chose to remove the two empty r4 rehearsal networks, to set that
 build aside (`superseded-f2c5282/` in the release folder) and to rebuild from
@@ -3022,7 +3029,7 @@ people on Dubai time.
 `jakh-control-fixes-r2-a5-working-db` and the connected-designer working DB),
 68 volumes and 48 images, plus the build cache. Every removed volume was first
 archived as `.tar.gz` (68 files, 1.22 GB) to
-`gs://jakh-erp-backups-312916931539/historical-20261022/`; the bucket's
+`gs://<bucket>/historical-20261022/`; the bucket's
 lifecycle deletes them after 35 days. Disk went from 3.8 GB to 14.1 GB free (53%
 used). Kept: the live ERP, database, website and gateway, the stopped r1-r3 ERP
 containers for rollback, 2 volumes (live database and data) and 10 images.
@@ -3117,7 +3124,7 @@ should be received. Mail rollback: `release.py mail-rollback`.
   at `/opt/jakh-backup/` with systemd timers `jakh-backup.timer` (daily ~02:30
   UTC) and `jakh-backup-verify.timer` (3rd of each month). Online `pg_dump`
   then filestore archive, uploaded to a new dated folder in the private bucket
-  `gs://jakh-erp-backups-312916931539` (us-east1, uniform access, public access
+  `gs://<bucket>` (us-east1, uniform access, public access
   prevented, objects deleted after 35 days by lifecycle). The VM's service
   account has object create/view on the bucket; its scopes now include
   `storage-rw`. Two newest copies are also kept in `/var/backups/jakh/`.
@@ -3130,7 +3137,7 @@ should be received. Mail rollback: `release.py mail-rollback`.
   `https://jakh.net/web/login` every 5 minutes and expects the JAKH login;
   alert policy "jakh.net is down" emails the owner. Since 23 October 2026 (jakh.net
   website-only) it loads `https://demo.jakh.net/web/login` instead.
-- **VM**: external address `136.71.184.203` is now reserved (`jakh-erp-ip`,
+- **VM**: external address `<public-ip>` is now reserved (`jakh-erp-ip`,
   it was ephemeral); the VM was restarted once to change its scopes. All live
   containers restart automatically (`unless-stopped`).
 - **Disk**: build cache cleared (2.2 GB); 5.1 GB free (83%). Historical
@@ -3179,8 +3186,8 @@ the final redesign checks did not include a new successful administrator sign-in
 
 | Component | Recorded active identity |
 |---|---|
-| GCP project | `project-ac4b53c4-ae4e-44ca-a52` |
-| VM / zone | `instance-20261015-185136` / `us-central1-a` |
+| GCP project | `<project>` |
+| VM / zone | `<vm>` / `<zone>` |
 | ERP container | `jakh-login-option1-r4-live` |
 | ERP image | `sha256:fbbbd25b2c0680ece15224af83a5c52d76db000da557c47c5d3e340ecda19b88` |
 | Active database container | `jakh-access-presets-r1-a4-working-db` |

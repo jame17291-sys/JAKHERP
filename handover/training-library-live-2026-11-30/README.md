@@ -40,7 +40,7 @@ compared byte for byte with the files above; every file matched. Archive SHA-256
 | `jakh-handover-rule-fix-v2.tgz` | `af5c6fbee8c9d9a32d91960b0f32984f3cb18a1c6c018483eed32e7e4673b3d2` (matches the handover) | `handover.py` |
 | `jakh-training-ops-served.tgz` | `a9db11d05e990949334f5ee21ac92fafa87aacae4fc59c4fce78d8c0dc5978d1` | `ops-rollout.py` |
 
-Not in Git: the media (on the attached disk; transfer shards under `gs://jakh-erp-backups-312916931539/training-stage-20261130/`,
+Not in Git: the media (on the attached disk; transfer shards under `gs://<bucket>/training-stage-20261130/`,
 subject to the bucket lifecycle), the Downloads library, and the larger review logs. They stay under
 `/Users/jameelkhabaze/Documents/Codex/2026-11-24/in/work/jakh-training/` on the laptop.
 
@@ -74,7 +74,7 @@ Not checked here: signed-in playback, the VM, the golden pointer, or the nightly
 
 The nightly reset runs at 02:00 Dubai (22:00 UTC). In the morning:
 
-1. **Server side, read-only.** In Google Cloud Shell (prompt `jame17291@cloudshell`, not the VM and not this
+1. **Server side, read-only.** In Google Cloud Shell (prompt `<user>@cloudshell`, not the VM and not this
    app's terminal), paste the block below. Enter the SSH passphrase if asked. Copy every line that starts with
    `CHECK` back into the chat. It reads the reset receipts and golden pointer, the running ERP and OPS, rule 2's
    schedule, run time, error state and access group, its receipts, the other scheduled rules, and the ERP log. It
@@ -88,7 +88,7 @@ The nightly reset runs at 02:00 Dubai (22:00 UTC). In the morning:
    record that time and look again after it.
 
 ```bash
-[ "$(hostname)" != instance-20261015-185136 ] && gcloud compute ssh instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52 --command 'sudo python3 -' <<'JAKH_CHECK'
+[ "$(hostname)" != <vm> ] && gcloud compute ssh <vm> --zone <zone> --project <project> --command 'sudo python3 -' <<'JAKH_CHECK'
 """Read-only check after the nightly demo reset (training library release, 30 Nov 2026).
 
 Runs on the JAKH VM as root (sent from Cloud Shell; see README). It only reads: reset receipts and the
@@ -102,7 +102,7 @@ import runpy
 import socket
 import subprocess
 
-assert socket.gethostname() == 'instance-20261015-185136', 'Run this on the JAKH VM only'
+assert socket.gethostname() == '<vm>', 'Run this on the JAKH VM only'
 TOOL = '/opt/jakh-demo-reset/demo_reset.py'
 R = runpy.run_path(TOOL)  # the installed reset tool; only its read functions are used below
 STATE = R['STATE']

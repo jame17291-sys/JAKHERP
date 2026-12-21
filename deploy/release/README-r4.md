@@ -138,8 +138,8 @@ data with the r5 records.
 - `release.py`: r4's values as parent, `NEW_MODULES = ('jakh_portal',)`,
   `INSTALL_MAY_CHANGE = ('portal_entry',)` (the portal's two home entries),
   `RESTORE_PARENT_DEMO_BACKUP = True` (r4's pre-seed backup), and the PDF
-  service values: `PDF_APP`, `PDF_NET`/`PDF_SUBNET` (`10.67.0.0/24`),
-  `REHEARSAL_PDF_SUBNET` (`10.68.0.0/24`) and `PDF_SECCOMP_SHA256`.
+  service values: `PDF_APP`, `PDF_NET`/`PDF_SUBNET` (`<private-subnet>`),
+  `REHEARSAL_PDF_SUBNET` (`<private-subnet>`) and `PDF_SECCOMP_SHA256`.
   `KNOWN_LIMITATIONS` is empty: the PDF checks block.
 - `promoted_launcher.py`: r4 appended to `PARENTS`, r4's runtime manifest as
   `EXPECTED_PARENT_RUNTIME`, `jakh_portal` added to `ADDED_REQUIRED_MODULES`.
@@ -167,7 +167,7 @@ data with the r5 records.
   restriction stays on.
 - First attempt (22 October 2026, from `f2c5282`): `build`, `restore-demo-base`
   and `backup` completed; `rehearse` stopped creating its network because the
-  finished r4 rehearsal's networks still held `10.65.0.0/24` and `10.66.0.0/24`.
+  finished r4 rehearsal's networks still held `<private-subnet>` and `<private-subnet>`.
   Nothing live changed after the backup. The owner chose to remove those two
   networks, set that build aside in the release folder (`superseded-f2c5282/`)
   and rebuild from the commit that adds the review fixes and the profile.

@@ -80,8 +80,8 @@ Generator writes marketing-routes.candidate.conf and preserves the published map
 
 PRODUCTION CHECKPOINT — REOBSERVE BEFORE REMOTE CHANGES
 
-GCP project project-ac4b53c4-ae4e-44ca-a52
-VM instance-20261015-185136 ; zone us-central1-a ; IP 136.71.184.203 ; SSH user jame17291
+GCP project `<project>`
+VM `<vm>` ; zone `<zone>` ; IP `<public-ip>` ; SSH user `<user>`
 ERP container jakh-login-option1-r4-live
 Active DB container jakh-access-presets-r1-a4-working-db
 PG volume jakh-access-presets-r1-a4-working-pg
@@ -92,7 +92,7 @@ Website runtime /home/jame17291/.jakh-releases/website-20261018-subscription-r6-
 Exact image/source pins: erp/deploy/CURRENT-RELEASE.md and docs/HANDOVER.md.
 
 SSH directly through Google Cloud Shell:
-gcloud compute ssh jame17291@instance-20261015-185136 --zone us-central1-a --project project-ac4b53c4-ae4e-44ca-a52
+gcloud compute ssh `<user>@<vm>` --zone `<zone>` --project `<project>`
 I handle credential/passphrase entry privately. Reobserve running identities and private configuration before planning deployment. No local cleanup changed cloud data.
 
 The active ERP uses the same existing database/filestore and one cron thread. Never start the stopped previous ERP against that same data or run historical Compose/controller scripts as a deployment shortcut. erp/deploy/compose.yaml and gateway/compose.reference.yaml are reference/fresh-install material. Code rollback does not revert a database; the latest presentation change has bounded view recovery, not a reason to restore a stale whole database.
