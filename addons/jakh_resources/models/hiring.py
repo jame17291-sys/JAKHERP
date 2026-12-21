@@ -5,8 +5,9 @@ creating the employee from the applicant. JAKH adds three things around it:
 
 - an onboarding checklist that starts by itself when an applicant is hired. It is an ordinary Odoo
   activity plan for employees, ticked "Start when an applicant is hired"; HR edits its steps, its
-  company and its department like any other plan. JAKH ships one starting checklist for the main
-  company, which HR changes to its own process;
+  company and its department like any other plan. Steps no one is assigned to (a step for the manager
+  of a new employee who has no manager yet) go to the person hiring. JAKH ships one starting checklist
+  for the main company, which HR changes to its own process;
 - a light employee review: a probation review (with its outcome) or a yearly review, written by HR,
   kept as written once completed, with every completion and reopening in the audit log;
 - the list of employees whose probation ends within 30 days either side of today without a completed
@@ -88,7 +89,9 @@ class Employee(models.Model):
     def _jakh_start_onboarding(self):
         """Start each onboarding plan marked to start on hire, from today, with Odoo's own plan launcher.
 
-        Steps assigned "Ask at launch" go to the person hiring. A plan that cannot start (for example a
+        Steps assigned "Ask at launch" go to the person hiring. Odoo leaves a step for the manager unassigned when
+        the employee has no manager, as one hired from an application has not yet; its own launcher says such steps
+        go to the person launching, so they go to the person hiring. A plan that cannot start (for example a
         reporting loop with no user in it) is named on the employee instead, so HR can launch it by hand.
         """
         for employee in self:
@@ -103,6 +106,9 @@ class Employee(models.Model):
                         plan=plan.name)))
                     continue
                 launcher.action_schedule_plan()
+                employee.activity_ids.filtered(
+                    lambda activity: activity.activity_plan_id == plan and not activity.user_id and not activity.role_id
+                ).write({'user_id': self.env.user.id})
         return True
 
 

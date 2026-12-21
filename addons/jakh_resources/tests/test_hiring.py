@@ -22,10 +22,7 @@ class TestHiring(PayrollCase):
         cls.recruiter = new_test_user(cls.env, login='qa.hr23.recruiter', **user,
                                       groups='base.group_user,hr.group_hr_user,hr_recruitment.group_hr_recruitment_user')
         cls.officer = new_test_user(cls.env, login='qa.hr23.officer', groups='base.group_user,hr.group_hr_user', **user)
-        cls.lead = cls.env['hr.employee'].create({'name': 'QA HR-23 Site lead', 'company_id': cls.company.id,
-                                                  'user_id': cls.officer.id})
-        cls.site = cls.env['hr.department'].create({'name': 'QA HR-23 Site', 'company_id': cls.company.id,
-                                                    'manager_id': cls.lead.id})
+        cls.site = cls.env['hr.department'].create({'name': 'QA HR-23 Site', 'company_id': cls.company.id})
         cls.office = cls.env['hr.department'].create({'name': 'QA HR-23 Office', 'company_id': cls.company.id})
         cls.job = cls.env['hr.job'].create({'name': 'QA HR-23 Foreman', 'company_id': cls.company.id,
                                             'department_id': cls.site.id})
@@ -60,7 +57,7 @@ class TestHiring(PayrollCase):
         employee = applicant.employee_id
         self.assertTrue(employee)
         self.assertEqual(employee.department_id, self.site)
-        self.assertEqual(employee.parent_id, self.lead)
+        self.assertFalse(employee.parent_id, 'Odoo does not take the manager from the department')
         activities = employee.activity_ids
         self.assertEqual(set(activities.mapped('summary')),
                          {'QA permit applied for', 'QA safety induction', 'QA site kit issued'})
@@ -69,9 +66,10 @@ class TestHiring(PayrollCase):
         permit = activities.filtered(lambda activity: activity.summary == 'QA permit applied for')
         self.assertEqual(permit.user_id, self.recruiter, '"Ask at launch" steps go to the person hiring')
         self.assertEqual(permit.date_deadline, today + timedelta(days=2))
-        # The manager's step goes to the site department's manager, the new employee's manager.
+        # With no manager yet, Odoo leaves the manager's step unassigned: it goes to the person hiring.
         self.assertEqual(activities.filtered(lambda activity: activity.summary == 'QA safety induction').user_id,
-                         self.officer)
+                         self.recruiter)
+        self.assertTrue(all(activities.mapped('user_id')))
 
     def test_only_an_employee_plan_starts_on_hire(self):
         with self.assertRaises(ValidationError):
