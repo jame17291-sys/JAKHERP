@@ -266,5 +266,33 @@ class SharedFolders(unittest.TestCase):
         self.assertNotIn('.mkdir(mode=0o755)', text)
 
 
+class Restores(unittest.TestCase):
+    def test_no_restore_holds_every_table_lock_in_one_transaction(self):
+        text = (RELEASE / 'demo_release.py').read_text()
+        self.assertNotIn('--single-transaction', text)
+        self.assertEqual(text.count("'pg_restore', '--exit-on-error', '--no-owner'"), 1)
+
+    def test_the_rehearsal_restores_the_upgraded_dump_as_the_switch_over_will(self):
+        text = (RELEASE / 'demo_release.py').read_text()
+        upgrade = text[text.index('def upgrade_copy('):text.index('def rehearse(')]
+        self.assertLess(upgrade.index("'pg_dump', '-Fc'"), upgrade.index("restore(scratch, 'postgres', reload, owner, dump)"))
+        cutover = text[text.index('def cutover('):]
+        self.assertIn("restore(db, administrator, n['new_db'], owner, dump)", cutover)
+
+    def test_the_lock_table_error_is_named(self):
+        def fake(*args, **kwargs):
+            return subprocess.CompletedProcess(args, 1, b'', b'ERROR:  out of shared memory\nHINT:  You might '
+                                               b'need to increase max_locks_per_transaction.')
+        original = tool.subprocess.run
+        tool.subprocess.run = fake
+        try:
+            with self.assertRaises(tool.Hold) as caught:
+                tool.run('docker', 'exec', 'x')
+        finally:
+            tool.subprocess.run = original
+        self.assertIn('out of shared memory', str(caught.exception))
+        self.assertNotIn('ERROR', str(caught.exception))
+
+
 if __name__ == '__main__':
     unittest.main()

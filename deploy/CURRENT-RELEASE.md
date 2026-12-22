@@ -42,7 +42,7 @@ the copy under `tests/fixtures/r29/`, and the evidence files
 `handover/server-cleanup-2026-11-14/release-recovery-inventory.json` and `live-result.json`.
 Rewriting Git history is not allowed, so earlier commits keep the values too.
 
-# 22 December 2026 — Demo ERP from `main` at `6d3fb631`: first release-tool attempt ROLLED BACK (live demo unchanged)
+# 22 December 2026 — Demo ERP from `main`: two release-tool attempts ROLLED BACK by the tool (live demo unchanged)
 
 The first run of the new release tool (`deploy/release/run_demo_release.sh`, PRs #40 and #41), owner-run
 from Cloud Shell with the owner's go-ahead. The live demo is still `main` at `c7d6f177` (17 December).
@@ -61,6 +61,17 @@ from Cloud Shell with the owner's go-ahead. The live demo is still `main` at `c7
 - Cause: the switch-over sets a 077 file-creation mask, the rehearsal did not, so the socket folder was created
   root-only and the upgrade (UID 101) was refused. Fixed by setting those folders' modes explicitly and running
   check and rehearse under the same mask. The attempt's stopped containers and folder stay on the server.
+- Second attempt from `94bbc440` (PR #42), image `sha256:f438dddfc70e8007ac0a43c1bdcb55e0a0d608bfc7b4a8a67c288b201665e7a5`:
+  check READY, `rehearse 1` passed under the release mask, `start` at about 10:25 UTC. The live copy upgraded
+  (12 upgraded, 5 installed, accounts and attachments unchanged); restoring the upgraded dump into the live
+  PostgreSQL then failed and the tool rolled back by itself at 10:30 UTC (sign-in page 200 afterwards).
+  A restore of that dump into a throwaway networkless PostgreSQL with default settings reproduced it:
+  `out of shared memory`, hint `max_locks_per_transaction`. The restore ran in one transaction, which holds
+  a lock per table and index; the new apps took the upgraded database past the default lock table.
+  The rehearsal never did that restore. Fixed by restoring without one transaction (as the nightly reset
+  and backup check already do) and by restoring the upgraded dump in the rehearsal too, on default limits.
+  An empty `jakh_next_261222_94bbc44_r1` database is left on the live PostgreSQL by this attempt, beside
+  `jakh_next_c7_*` and `jakh_before_c7_pf11` from the 17 December attempts; none is in use.
 
 # 17 December 2026 — Demo ERP from `main` at `c7d6f177` LIVE (recorded 21 December 2026)
 
