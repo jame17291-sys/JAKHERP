@@ -204,7 +204,7 @@ class Files(unittest.TestCase):
         for path in self.files:
             text = path.read_text()
             for pattern in (r'instance-\d{8}', r'project-[0-9a-f]{8}', r'jakh-erp-backups-\d+', r'us-central1',
-                            r'\b(?:10|34|35|172\.(?:1[6-9]|2\d|3[01])|192\.168)(?:\.\d{1,3}){2,3}\b', r'jame17291@'):
+                            r'\b(?:10|34|35|172\.(?:1[6-9]|2\d|3[01])|192\.168)(?:\.\d{1,3}){2,3}\b', r'compute ssh [A-Za-z0-9._-]+@'):
                 self.assertIsNone(re.search(pattern, text), '%s names %s' % (path.name, pattern))
 
     def test_preview_helpers_compile_and_pin_only_a_valid_script(self):

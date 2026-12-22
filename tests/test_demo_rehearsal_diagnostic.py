@@ -1,4 +1,5 @@
 """Diagnostics must identify source failures without disclosing log contents."""
+from pinned_server import checked_hostname
 import importlib.util
 import json
 from pathlib import Path
@@ -20,7 +21,7 @@ class Diagnostic(unittest.TestCase):
 
     def test_arbitrary_log_kind_is_rejected_before_path_or_docker_access(self):
         with patch.object(M.os, 'getuid', return_value=0), \
-             patch.object(M.socket, 'gethostname', return_value='instance-20261015-185136'), patch.object(M.subprocess, 'run') as run:
+             patch.object(M.socket, 'gethostname', return_value=checked_hostname(M)), patch.object(M.subprocess, 'run') as run:
             with self.assertRaisesRegex(RuntimeError, 'log kind'):
                 M.inspect('a' * 32, '../private')
             run.assert_not_called()
@@ -79,7 +80,7 @@ ValueError: private_argument=private-argument-do-not-disclose
                 M.inspect('a' * 32)
             run.assert_not_called()
         with patch.object(M.os, 'getuid', return_value=0), \
-             patch.object(M.socket, 'gethostname', return_value='instance-20261015-185136'), patch.object(M.subprocess, 'run') as run:
+             patch.object(M.socket, 'gethostname', return_value=checked_hostname(M)), patch.object(M.subprocess, 'run') as run:
             with self.assertRaisesRegex(RuntimeError, 'rehearsal token'):
                 M.inspect('../private')
             run.assert_not_called()

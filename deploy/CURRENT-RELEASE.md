@@ -14,6 +14,34 @@ number, public and private addresses and SSH logins in these records are now pla
 substitute them before running a command. Earlier commits still contain the old values.
 Release scripts, tests and two hash-checked evidence files keep them unchanged.
 
+**Server configuration — 22 December 2026:** the current release tooling no longer names the
+server. The owner keeps it in one private file in Cloud Shell, `~/.jakh-demo-release/server.env`
+(`chmod 600`, never committed; the tracked example is `deploy/release/server.env.example.sh`):
+
+```
+JAKH_DEMO_VM=<account>@<instance>
+JAKH_DEMO_ZONE=<zone>
+JAKH_DEMO_PROJECT=<project>
+```
+
+- `deploy/release/run_demo_release.sh` already read it (PRs #40 and #41).
+- Every `RUNBOOK.md` that `scripts/make_release_package.py` writes now reads it first and stops
+  with a message if it is missing, empty or malformed. It passes the instance name to the
+  controller as `JAKH_DEMO_INSTANCE` (`systemd-run --setenv`). The generated `erp-rollout.py`
+  (from `scripts/release_templates/erp-rollout.py.txt`) runs only as root on a machine of that
+  name, so no generated or committed release file names the server.
+- `deploy/tenants/demo.json` names its host by the label `jakh-demo-server`. The tenant tools only
+  compare that label between records.
+- Tests use synthetic names. Tests of historical scripts read the name from the script under
+  test (`tests/pinned_server.py`).
+
+Intentionally retained with the real values, because they already ran and their SHA-256 is pinned
+in READMEs, manifests or other scripts: `deploy/cleanup/*`, the earlier `deploy/release/run_*.sh`
+and the Python helpers they ship, `handover/**/release-controls/*` and other handover scripts,
+the copy under `tests/fixtures/r29/`, and the evidence files
+`handover/server-cleanup-2026-11-14/release-recovery-inventory.json` and `live-result.json`.
+Rewriting Git history is not allowed, so earlier commits keep the values too.
+
 # 22 December 2026 — Demo ERP from `main` at `6d3fb631`: first release-tool attempt ROLLED BACK (live demo unchanged)
 
 The first run of the new release tool (`deploy/release/run_demo_release.sh`, PRs #40 and #41), owner-run
