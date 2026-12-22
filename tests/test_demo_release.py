@@ -233,5 +233,27 @@ class Files(unittest.TestCase):
         self.assertEqual(tool.APPROVAL % RUN, 'I authorize demo release ' + RUN)
 
 
+class SharedFolders(unittest.TestCase):
+    def test_container_folders_keep_their_mode_under_the_release_umask(self):
+        import os, tempfile
+        previous = os.umask(0o077)
+        try:
+            with tempfile.TemporaryDirectory() as root:
+                made = tool.shared_dir(Path(root) / 'socket', 0o755, os.getuid(), os.getgid())
+                self.assertEqual(made.stat().st_mode & 0o777, 0o755)
+                plain = Path(root) / 'plain'
+                plain.mkdir(mode=0o755)
+                self.assertEqual(plain.stat().st_mode & 0o777, 0o700)
+        finally:
+            os.umask(previous)
+
+    def test_release_commands_share_the_cutover_umask(self):
+        text = (RELEASE / 'demo_release.py').read_text()
+        main = text[text.index('def main('):]
+        self.assertIn("if args.command in ('check', 'rehearse', 'cutover'):\n", main)
+        self.assertLess(main.index("('check', 'rehearse', 'cutover')"), main.index('os.umask(0o077)'))
+        self.assertNotIn('.mkdir(mode=0o755)', text)
+
+
 if __name__ == '__main__':
     unittest.main()

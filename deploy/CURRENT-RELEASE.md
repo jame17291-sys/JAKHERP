@@ -14,6 +14,26 @@ number, public and private addresses and SSH logins in these records are now pla
 substitute them before running a command. Earlier commits still contain the old values.
 Release scripts, tests and two hash-checked evidence files keep them unchanged.
 
+# 22 December 2026 — Demo ERP from `main` at `6d3fb631`: first release-tool attempt ROLLED BACK (live demo unchanged)
+
+The first run of the new release tool (`deploy/release/run_demo_release.sh`, PRs #40 and #41), owner-run
+from Cloud Shell with the owner's go-ahead. The live demo is still `main` at `c7d6f177` (17 December).
+
+- Restore check `jakh-backup-verify` passed at 08:02 UTC (first since the 17 December release).
+- Image built from `6d3fb631`, ID `sha256:45d8e914bef3fc8c6d1452fe8a3677b817d366a8268e14ad5ab690a05cfa2bd4`,
+  shipped through the backup bucket's `release-images/` folder (454 MB; the bucket object was removed).
+  Streaming it over SSH earlier ran at about 160 KB/s and was stopped.
+- `check 1`: READY. `rehearse 1` (run `261222-6d3fb63-r1`) passed on a networkless copy of the
+  18 December golden copy: 12 JAKH apps upgraded, the Assistant and recruitment installed (5 modules with
+  their dependencies), accounts and attachments unchanged.
+- `start` at about 09:05 UTC: fresh copy of the live database and filestore taken and checksummed, restored
+  and checked; the offline upgrade then could not open the copy's database socket (`Permission denied`).
+  The tool rolled back by itself (original ERP, database, filestore and reset pointer live again by 09:08 UTC);
+  the public sign-in page answered 200 afterwards.
+- Cause: the switch-over sets a 077 file-creation mask, the rehearsal did not, so the socket folder was created
+  root-only and the upgrade (UID 101) was refused. Fixed by setting those folders' modes explicitly and running
+  check and rehearse under the same mask. The attempt's stopped containers and folder stay on the server.
+
 # 17 December 2026 — Demo ERP from `main` at `c7d6f177` LIVE (recorded 21 December 2026)
 
 **Owner's read-only check, 21 December 2026** (Cloud Shell; `docker ps` and a read-only database session that
