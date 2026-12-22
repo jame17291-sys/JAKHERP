@@ -232,6 +232,17 @@ class Files(unittest.TestCase):
         self.assertIn('I authorize demo release $run', text)
         self.assertEqual(tool.APPROVAL % RUN, 'I authorize demo release ' + RUN)
 
+    def test_ship_moves_the_image_through_the_bucket_and_can_run_again(self):
+        text = (RELEASE / 'run_demo_release.sh').read_text()
+        ship = text[text.index('  ship)\n'):text.index('  check|rehearse)\n')]
+        self.assertNotIn('| remote', ship.split('Sending the source')[1].split('server_image=')[1])
+        self.assertIn('gcloud storage cp --quiet "$tarball" "$object"', ship)
+        self.assertIn('/release-images/$commit.tar', ship)
+        self.assertIn('sha256sum -c --quiet', ship)
+        self.assertIn('diff -r -q', ship)
+        self.assertIn('{{json .RootFS.Layers}}', ship)
+        self.assertIn('printf \'%s\\n\' "$server_image" > "$state/$commit.image"', ship)
+
 
 if __name__ == '__main__':
     unittest.main()

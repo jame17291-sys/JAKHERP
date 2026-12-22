@@ -58,15 +58,62 @@ case "$mode" in
     [[ "$image" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo 'Give the image ID customer_image.py build printed.' >&2; exit 2; }
     [[ "$(docker image inspect --format '{{.Id}} {{index .Config.Labels "org.opencontainers.image.revision"}} {{.Architecture}}' "$image")" == "$image $commit amd64" ]] \
       || { echo 'That image is not the amd64 build of this commit.' >&2; exit 2; }
+    # What makes it the same build in any Docker image store: its layers and its configuration.
+    same_build='{{json .RootFS.Layers}} {{json .Config.Labels}} {{json .Config.Entrypoint}} {{json .Config.Cmd}} {{json .Config.Env}} {{.Config.User}} {{.Architecture}} {{.Os}}'
+    want=$(docker image inspect --format "$same_build" "$image")
     connect
+    src=/opt/jakh-demo-release/$commit
     echo "Sending the source of $commit ..."
-    git -C "$checkout" archive --format=tar "$commit" | remote sh -c \
-      "sudo -n install -d -m 0755 -o root -g root /opt/jakh-demo-release && sudo -n mkdir -m 0755 /opt/jakh-demo-release/$commit && sudo -n tar -x --no-same-owner -C /opt/jakh-demo-release/$commit"
-    echo "Sending the image (a few minutes) ..."
-    docker save "$image" | gzip -1 | remote sh -c 'gunzip | sudo -n docker load >/dev/null'
-    [[ "$(remote sudo -n docker image inspect --format '{{.Id}}' "$image")" == "$image" ]] || { echo 'The image did not arrive intact.' >&2; exit 1; }
-    printf '%s\n' "$image" > "$state/$commit.image"
-    echo "SHIPPED $commit and $image. Next: check 1"
+    # Unpacked beside the target first: a folder already there must be byte-identical, so ship can be run again.
+    git -C "$checkout" archive --format=tar "$commit" | remote sudo -n sh -c "set -e
+      install -d -m 0755 -o root -g root /opt/jakh-demo-release
+      t=\$(mktemp -d /opt/jakh-demo-release/.incoming.XXXXXX)
+      tar -x --no-same-owner -C \"\$t\"
+      chmod 0755 \"\$t\"
+      if test -d $src; then
+        if diff -r -q \"\$t\" $src >/dev/null; then rm -rf \"\$t\"; else rm -rf \"\$t\"; echo 'A different source is already at $src' >&2; exit 1; fi
+      else
+        mv \"\$t\" $src
+      fi"
+    server_image=''
+    if [[ -f "$state/$commit.image" ]]; then
+      server_image=$(cat "$state/$commit.image")
+      [[ "$(remote sudo -n docker image inspect --format "$same_build" "$server_image" 2>/dev/null)" == "$want" ]] || server_image=''
+    fi
+    if [[ -z "$server_image" ]]; then
+      # The image goes through the backup bucket's release-images/ folder (backups use only daily/):
+      # SSH from Cloud Shell carried about 160 KB/s, Cloud Storage is far faster on both sides.
+      bucket=$(remote sudo -n python3 -IBc 'import json; print(json.load(open("/etc/jakh-backup/config.json"))["bucket"])')
+      [[ "$bucket" =~ ^gs://[a-z0-9][a-z0-9._-]{1,220}$ ]] || { echo 'No backup bucket in the server settings.' >&2; exit 1; }
+      object="$bucket/release-images/$commit.tar"
+      tarball=$(mktemp -p "${TMPDIR:-/tmp}" jakh-image.XXXXXXXX)
+      trap 'rm -f "$tarball"' EXIT
+      echo "Saving the image ..."
+      docker save "$image" -o "$tarball"
+      sum=$(sha256sum "$tarball" | cut -d' ' -f1)
+      echo "Uploading $(du -h "$tarball" | cut -f1) to the bucket ..."
+      gcloud storage cp --quiet "$tarball" "$object" --project "$JAKH_DEMO_PROJECT"
+      rm -f "$tarball"
+      echo "Loading it on the server ..."
+      loaded=$(remote sudo -n sh -c "set -e
+        f=\$(mktemp /var/tmp/jakh-image.XXXXXXXX)
+        trap 'rm -f \"\$f\"' EXIT
+        gcloud storage cp --quiet $object \"\$f\" >&2
+        echo '$sum  '\"\$f\" | sha256sum -c --quiet >&2
+        docker load -i \"\$f\"")
+      gcloud storage rm --quiet "$object" --project "$JAKH_DEMO_PROJECT" || echo "Could not remove $object: remove it later." >&2
+      if remote sudo -n docker image inspect "$image" >/dev/null 2>&1; then
+        server_image=$image
+      else
+        server_image=$(grep -oE 'sha256:[0-9a-f]{64}' <<<"$loaded" | tail -1 || true)
+      fi
+      [[ "$server_image" =~ ^sha256:[0-9a-f]{64}$ ]] || { echo "The server did not report the loaded image: $loaded" >&2; exit 1; }
+      [[ "$(remote sudo -n docker image inspect --format "$same_build" "$server_image")" == "$want" ]] \
+        || { echo 'The image on the server is not the same build.' >&2; exit 1; }
+      printf '%s\n' "$server_image" > "$state/$commit.image"
+    fi
+    [[ "$server_image" == "$image" ]] || echo "The server's Docker names this build $server_image; the next steps use that name."
+    echo "SHIPPED $commit and $server_image. Next: check 1"
     ;;
   check|rehearse)
     run=$(run_for "${2:-}")
