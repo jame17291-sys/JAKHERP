@@ -340,6 +340,16 @@ def files_at(path):
     return {str(p.relative_to(path)): sha(p) for p in sorted(path.rglob('*')) if p.is_file() and not p.is_symlink()}
 
 
+def shared_dir(path, mode, uid, gid=None):
+    """A folder a container user reads: its mode is set explicitly, so the process umask (077 during
+    a release) cannot make it root-only. On 22 December the upgrader was refused the database socket
+    folder that way, though the rehearsal, run without that umask, had passed."""
+    path.mkdir(mode=0o700)
+    os.chmod(path, mode)
+    os.chown(path, uid, uid if gid is None else gid)
+    return path
+
+
 def checked_extract(path, destination, database):
     with tarfile.open(path, 'r:') as tar:
         seen = set()
@@ -717,14 +727,9 @@ def upgrade_copy(ctx, pair, work, image, plan, addons, run_name, suffix='', befo
     scratch_name, upgrader_name = n['scratch_pg'] + suffix, n['upgrader'] + suffix
     lab = work / 'clone'
     lab.mkdir(mode=0o700)
-    socket_dir, data = lab / 'socket', lab / 'data'
-    socket_dir.mkdir(mode=0o755)
-    os.chown(socket_dir, 999, 999)
-    data.mkdir(mode=0o755)
-    os.chown(data, 101, 101)
-    files = data / 'filestore'
-    files.mkdir(mode=0o700)
-    os.chown(files, 101, 101)
+    socket_dir = shared_dir(lab / 'socket', 0o755, 999)
+    data = shared_dir(lab / 'data', 0o755, 101)
+    files = shared_dir(data / 'filestore', 0o700, 101)
     store = checked_extract(pair / 'filestore.tar', files, database)
     scratch = dc('create', '--pull=never', '--name', scratch_name, '--label', 'jakh.release=' + run_name,
                  '--network', 'none', '--read-only', '--user', '999:999', '--cap-drop', 'ALL',
@@ -1374,6 +1379,9 @@ def main(argv=None):
     lock = None
     try:
         if args.command in ('check', 'rehearse', 'cutover'):
+            # The same file-creation mask for rehearse as for cutover, so a rehearsal tests what the
+            # switch-over will meet (cutover also sets it itself).
+            os.umask(0o077)
             require(RESET_CONFIG.is_file() and BACKUP_CONFIG.is_file(), 'Run this on the demo server')
             lock = (STATE / 'reset.lock').open('rb')
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
