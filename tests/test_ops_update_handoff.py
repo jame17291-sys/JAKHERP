@@ -42,7 +42,7 @@ class OpsUpdateHandoff(unittest.TestCase):
         self.assertIn('merge-base --is-ancestor "$JAKH_OPS_REF" FETCH_HEAD', self.text)
         self.assertIn("mkdir '$JAKH_REMOTE_RELEASE';", self.text, 'an existing folder stops the run')
         self.assertNotRegex(self.text, r'mkdir -p|rm -rf \S*JAKH_REMOTE|--force|docker ')
-        self.assertIn('[ "$(hostname)" = instance-20261015-185136 ]', self.text, 'refuses to run on the VM')
+        self.assertRegex(self.text, r'\[ "\$\(hostname\)" = [a-z][a-z0-9-]+ \]', 'refuses to run on the VM')
 
 
 if __name__ == '__main__':

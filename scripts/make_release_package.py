@@ -25,6 +25,10 @@ What it does, refusing at the first doubt:
   from scripts/release_templates/, which are the controller and overlay that ran the 9 December dashboard-order
   release with its release-specific values replaced (tests/test_release_package.py rebuilds that package from Git
   with this script and compares it), and RUNBOOK.md with the owner's commands and the files' SHA-256.
+The server is not named here or in anything this writes (the repository is public). RUNBOOK.md reads it in Cloud
+Shell from ~/.jakh-demo-release/server.env (deploy/release/server.env.example.sh shows the three lines, also used by
+run_demo_release.sh), refuses when a value is missing or malformed, and passes the instance name to erp-rollout.py,
+which runs only on the machine of that name.
 Names follow the slug and date: release jakh-demo-<date>-<slug>, app jakh-demo-r47-<slug>-live, package folder
 /opt/jakh-<slug>-<date>, state /var/lib/jakh-<slug>-<date>.
 """
@@ -48,8 +52,13 @@ from build_framework_fork import transform_python  # noqa: E402
 
 ROOTS = ['api', 'exceptions', 'fields', 'http', 'models', 'tools']
 WORDS = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 6: 'six', 7: 'seven', 8: 'eight', 9: 'nine'}
-VM = 'instance-20261015-185136'
-ZONE, PROJECT, LOGIN = 'us-central1-a', 'project-ac4b53c4-ae4e-44ca-a52', 'jame17291'
+# The server, read in Cloud Shell from a private file that is never in Git (deploy/release/server.env.example.sh).
+SERVER_ENV = '~/.jakh-demo-release/server.env'
+SERVER = ('. ' + SERVER_ENV + ' && : "${JAKH_DEMO_VM:?}" "${JAKH_DEMO_ZONE:?}" "${JAKH_DEMO_PROJECT:?}" &&\n'
+          '{ [[ "$JAKH_DEMO_VM" =~ ^[a-z_][a-z0-9_.-]*@[a-z][a-z0-9-]{0,62}$ ]] ||\n'
+          '  { echo "JAKH_DEMO_VM in ' + SERVER_ENV + ' must be <account>@<instance>" >&2; false; }; } &&\n'
+          '[ "$(hostname)" != "${JAKH_DEMO_VM#*@}" ] &&')
+GCLOUD_SSH = 'gcloud compute ssh "$JAKH_DEMO_VM" --zone "$JAKH_DEMO_ZONE" --project "$JAKH_DEMO_PROJECT"'
 MEDIA_LIST_SHA256 = 'aa84c515ec5af1f6ff163e57e114e0aafb3e6d98b7ad9cb579af65169d42f6d2'
 MEDIA_LIST_HOME = '/var/lib/jakh-workspace-order-20261208/media-manifest-20261209.json'
 
@@ -297,13 +306,14 @@ def runbook(result, ref):
     folder = controls.parent.relative_to(ROOT).as_posix()
     hashes = '\n'.join(f'      "{sha256((controls / name).read_bytes()).hexdigest()}  {name}" \\'
                        for name in ('.dockerignore', 'Dockerfile', 'erp-overlay.py', 'erp-rollout.py', 'payload.json'))
-    ssh = (f'[ "$(hostname)" != {VM} ] && gcloud compute ssh {LOGIN}@{VM} \\\n'
-           f'  --zone {ZONE} --project {PROJECT} --command')
+    ssh = f'{SERVER}\n{GCLOUD_SSH} --command'
     def follow(command, unit):
         # Starts the step as its own service (it carries on if Cloud Shell disconnects) and prints its new log lines
-        # every 5 seconds until it ends; nothing is left running.
+        # every 5 seconds until it ends; nothing is left running. The instance name comes from Cloud Shell (the remote
+        # command is in single quotes, closed around it); erp-rollout.py refuses any other machine.
         return (f"    U={unit}; T=$(date -u \"+%F %T\"); N=0\n"
                 f"    sudo systemd-run --unit=$U --collect --working-directory={n['PACKAGE']} \\\n"
+                "      --setenv=JAKH_DEMO_INSTANCE='\"${JAKH_DEMO_VM#*@}\"' \\\n"
                 f"      /usr/bin/python3 -B erp-rollout.py {command}\n"
                 "    while :; do\n"
                 "      sleep 5; S=$(systemctl is-active $U)\n"
@@ -325,7 +335,9 @@ Upgrades {upgrade}. {len(result['shipped'])} files ({len(result['added'])} added
 and says so; do not run Step 1 on a red or unfinished run.
 
 Run in Cloud Shell, outside 20:30–22:45 UTC (nightly reset) and not on Sunday 05:30–06:30 UTC (weekly clean-up).
-Each command shows its progress live (`{n['PREFIX']}_STEP` lines with the UTC time). If Cloud Shell disconnects, the
+Each command first reads the server from `{SERVER_ENV}`, which stays in Cloud Shell and never in Git
+(`JAKH_DEMO_VM=<account>@<instance>`, `JAKH_DEMO_ZONE=<zone>`, `JAKH_DEMO_PROJECT=<project>`; see
+`deploy/release/server.env.example.sh`), and stops if it is missing. Each command shows its progress live (`{n['PREFIX']}_STEP` lines with the UTC time). If Cloud Shell disconnects, the
 step carries on on the server: use the status command, never start it again.
 
 **Once per Cloud Shell session (optional):** unlock your SSH key, so the commands below do not ask for its passphrase.
@@ -337,7 +349,7 @@ eval "$(ssh-agent -s)" && ssh-add ~/.ssh/google_compute_engine
 ## Step 1 — send the release, check, back up and rehearse (about 25–45 minutes; the live demo is not changed)
 
 ```bash
-[ "$(hostname)" != {VM} ] && (
+{SERVER} (
   set -euo pipefail
   REF={ref}
   SOURCE={spec['source_commit']}
@@ -356,8 +368,7 @@ eval "$(ssh-agent -s)" && ssh-add ~/.ssh/google_compute_engine
     }}
   done
   git -C "$SRC" archive --format=tar.gz "$REF:{folder}/release-controls" > "$HOME/{n['SLUG']}-{spec['date']}.tgz"
-  gcloud compute ssh {LOGIN}@{VM} \\
-  --zone {ZONE} --project {PROJECT} --command '
+  {GCLOUD_SSH} --command '
     set -e
     cat > /tmp/{n['SLUG']}-{spec['date']}.tgz
     D={n['PACKAGE']}

@@ -1,3 +1,4 @@
+from pinned_server import checked_hostname
 import hashlib
 from historical_transport import source_bytes
 import importlib.util
@@ -39,7 +40,7 @@ class MenuReview(unittest.TestCase):
             stack.enter_context(patch.object(M.M,'cli',return_value=('MENU_REVIEW_JSON:'+json.dumps(snapshot)).encode()))
             stack.enter_context(patch.object(M.os,'getuid',return_value=0))
             stack.enter_context(patch.object(M.os,'umask'))
-            stack.enter_context(patch.object(M.socket,'gethostname',return_value='instance-20261015-185136'))
+            stack.enter_context(patch.object(M.socket,'gethostname',return_value=checked_hostname(M)))
             stack.enter_context(patch.object(M.pwd,'getpwnam',return_value=SimpleNamespace(pw_dir=str(home))))
             stack.enter_context(patch.object(M,'open',return_value=lock,create=True))
             stack.enter_context(patch.object(M.fcntl,'flock'))

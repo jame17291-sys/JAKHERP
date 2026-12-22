@@ -1,8 +1,9 @@
 """scripts/make_release_package.py rebuilds the 9 December dashboard-order release (which ran on the VM) from Git.
 
 The payload, overlay, Dockerfile and .dockerignore must be byte for byte the ones that ran; the controller may differ
-only by the reviewed additions since (progress lines, the combined `rehearse` command). Anything else that changes a
-line of the proven controller fails here and needs its own review.
+only by the reviewed additions since (progress lines, the combined `rehearse` command, the server's name read at run
+time instead of written in the file). Anything else that changes a line of the proven controller fails here and needs
+its own review.
 """
 import json
 from pathlib import Path
@@ -26,10 +27,16 @@ ADDED_LINE = re.compile(
     r"|outside_reset_window\(\)|offsite_backup\(\)|prepare\(\)"
     r"|assert len\(sys\.argv\) == 2 and sys\.argv\[1\] in \('inspect','backup','prepare','rehearse','promote','rollback'\)"
     r"|\{'backup':offsite_backup,'prepare':prepare,'rehearse':rehearse,'promote':promote,'rollback':rollback\}\[sys\.argv\[1\]\]\(\)"
+    r"|assert os\.getuid\(\) == 0 and socket\.gethostname\(\) == os\.environ\.get\('JAKH_DEMO_INSTANCE'\), "
+    r"'Run as root on the server RUNBOOK\.md names'"
     r"|)\s*$")
 REMOVED_LINE = re.compile(
     r"^\s*(assert len\(sys\.argv\) == 2 and sys\.argv\[1\] in \('inspect','backup','prepare','promote','rollback'\)"
-    r"|\{'backup':offsite_backup,'prepare':prepare,'promote':promote,'rollback':rollback\}\[sys\.argv\[1\]\]\(\))\s*$")
+    r"|\{'backup':offsite_backup,'prepare':prepare,'promote':promote,'rollback':rollback\}\[sys\.argv\[1\]\]\(\)"
+    r"|assert os\.getuid\(\) == 0 and socket\.gethostname\(\) == '[a-z][a-z0-9-]*')\s*$")
+# The server's name, project, zone, bucket, login and addresses stay out of the tool and of what it writes.
+SERVER_IDENTITY = (r'instance-\d{8}', r'project-[0-9a-f]{8}', r'jakh-erp-backups-\d+', r'us-central1',
+                   r'compute ssh [A-Za-z0-9._-]+@')
 
 
 def body(text):
@@ -77,7 +84,7 @@ class ReleasePackageTest(unittest.TestCase):
         built = body((self.built / 'erp-rollout.py').read_text()).splitlines()
         removed = [line for line in difflib.ndiff(proven, built) if line.startswith('- ')]
         added = [line for line in difflib.ndiff(proven, built) if line.startswith('+ ')]
-        self.assertEqual(len(removed), 2)
+        self.assertEqual(len(removed), 3)
         for line in removed:
             self.assertRegex(line[2:], REMOVED_LINE)
         for line in added:
@@ -108,6 +115,42 @@ class ReleasePackageTest(unittest.TestCase):
         self.assertIn('/commit/' + 'f' * 40 + '/checks', text)  # green checks, native tests included, before Step 1
         self.assertIn('SOURCE=' + self.result['spec']['source_commit'], text)
         self.assertLess(text.index('for COMMIT in "$REF" "$SOURCE"'), text.index('archive --format=tar.gz'))
+        # Every command reads the server from Cloud Shell's private file first and passes the instance to the controller.
+        self.assertEqual(text.count('. ~/.jakh-demo-release/server.env && : "${JAKH_DEMO_VM:?}"'), 4)
+        self.assertEqual(text.count('gcloud compute ssh "$JAKH_DEMO_VM" --zone "$JAKH_DEMO_ZONE" --project "$JAKH_DEMO_PROJECT"'), 4)
+        self.assertEqual(text.count("--setenv=JAKH_DEMO_INSTANCE='\"${JAKH_DEMO_VM#*@}\"'"), 3)
+        for pattern in SERVER_IDENTITY:
+            self.assertIsNone(re.search(pattern, text), pattern)
+
+    def test_no_server_identity_is_written_in_the_tool_or_what_it_makes(self):
+        """The repository is public: the server is named only in Cloud Shell (deploy/release/server.env.example.sh)."""
+        files = [ROOT / 'scripts/make_release_package.py', *sorted((ROOT / 'scripts/release_templates').iterdir()),
+                 ROOT / 'deploy/tenants/demo.json', ROOT / 'deploy/release/server.env.example.sh',
+                 self.built / 'erp-rollout.py', self.built / 'erp-overlay.py', self.built / 'Dockerfile']
+        for path in files:
+            text = path.read_text()
+            for pattern in SERVER_IDENTITY:
+                self.assertIsNone(re.search(pattern, text), '%s names %s' % (path.name, pattern))
+
+    def test_the_controller_runs_only_on_the_server_the_runbook_names(self):
+        """The guard of the built controller, run with synthetic names: only root on the named machine passes."""
+        from types import SimpleNamespace
+        rollout = (self.built / 'erp-rollout.py').read_text()
+        start = rollout.index('assert ', rollout.index('def preflight('))
+        guard = compile(rollout[start:rollout.index('\n', start)].strip(), 'guard', 'exec')
+        for uid, host, env, allowed in ((0, 'jakh-sample-vm', 'jakh-sample-vm', True),
+                                        (0, 'jakh-sample-vm', None, False),
+                                        (0, 'jakh-other-vm', 'jakh-sample-vm', False),
+                                        (1000, 'jakh-sample-vm', 'jakh-sample-vm', False)):
+            environ = {} if env is None else {'JAKH_DEMO_INSTANCE': env}
+            names = {'os': SimpleNamespace(getuid=lambda uid=uid: uid, environ=environ),
+                     'socket': SimpleNamespace(gethostname=lambda host=host: host)}
+            with self.subTest(uid=uid, host=host, env=env):
+                if allowed:
+                    exec(guard, names)
+                else:
+                    with self.assertRaises(AssertionError):
+                        exec(guard, names)
 
     def test_source_must_be_reachable_from_the_fetched_github_main(self):
         source = self.result['spec']['source_commit']
