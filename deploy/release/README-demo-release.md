@@ -30,7 +30,12 @@ EOF
 2. **Build (Cloud Shell, no server change).** In a clean checkout of the commit:
    `python3 deploy/release/customer_image.py build`. It prints the image ID.
 3. **Ship (no change to the demo).** `bash deploy/release/run_demo_release.sh ship <image ID>`:
-   the source to `/opt/jakh-demo-release/<commit>/` and the image into Docker on the server.
+   the source to `/opt/jakh-demo-release/<commit>/` and the image into Docker on the server. The
+   image (about 2 GB) goes through the backup bucket's `release-images/` folder, checked by
+   SHA-256 and removed afterwards; straight over SSH it ran at about 160 KB/s. If the server's
+   Docker gives the image another ID, ship checks that its layers and configuration are the
+   build's and the next steps use the server's ID. Ship can be run again: an identical source
+   folder or an image already loaded is kept.
 4. **Check (read-only).** `bash deploy/release/run_demo_release.sh check 1` prints `READY` with
    the module plan (upgrades and new installs), or `HOLD` and the reason.
 5. **Rehearse (no change to the demo).** `bash deploy/release/run_demo_release.sh rehearse 1`
