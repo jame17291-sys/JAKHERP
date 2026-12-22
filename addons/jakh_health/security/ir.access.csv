@@ -1,0 +1,17 @@
+id,name,model_id,group_id/id,operation,domain
+run_company,Health check run company rule,jakh.health.run,,crud,"[('company_id', 'in', company_ids)]"
+run_manager,Health check run for Construction Directors,jakh.health.run,jakh_core.group_manager,r,
+run_auditor,Health check run for auditors,jakh.health.run,jakh_core.group_auditor,r,
+run_admin,Health check run for administrators,jakh.health.run,base.group_system,r,
+result_company,Health check result company rule,jakh.health.result,,crud,"[('company_id', 'in', company_ids)]"
+result_manager,Health check result for Construction Directors,jakh.health.result,jakh_core.group_manager,r,
+result_auditor,Health check result for auditors,jakh.health.result,jakh_core.group_auditor,r,
+result_admin,Health check result for administrators,jakh.health.result,base.group_system,r,"[('area', 'in', ('access', 'approvals'))]"
+item_company,Health check flagged record company rule,jakh.health.item,,crud,"[('company_id', 'in', company_ids)]"
+item_manager,Health check flagged record for Construction Directors,jakh.health.item,jakh_core.group_manager,r,
+item_auditor,Health check flagged record for auditors,jakh.health.item,jakh_core.group_auditor,r,
+item_admin,Health check flagged record for administrators,jakh.health.item,base.group_system,r,"[('area', 'in', ('access', 'approvals'))]"
+acceptance_company,Health check accepted risk company rule,jakh.health.acceptance,,crud,"[('company_id', 'in', company_ids)]"
+acceptance_manager,Health check accepted risk for Construction Directors,jakh.health.acceptance,jakh_core.group_manager,r,
+acceptance_auditor,Health check accepted risk for auditors,jakh.health.acceptance,jakh_core.group_auditor,r,
+acceptance_admin,Health check accepted risk for administrators,jakh.health.acceptance,base.group_system,r,"[('area', 'in', ('access', 'approvals'))]"

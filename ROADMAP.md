@@ -18,6 +18,17 @@ on main, tested and browser-checked on synthetic data; release r15 is prepared (
 owner steps in `deploy/CURRENT-RELEASE.md`);
 "Delivered" in `docs/PRODUCT-REVIEW.md` maps each step to the code and lists its limits.
 
+## Health Check (22 December 2026; engine only)
+
+A read-only check of how a company is set up: access, approvals, accounting, master data and projects.
+Addon `jakh_health` (`addons/jakh_health/README.md`):
+
+- **Built (HC-01, HC-02):** the four tables with their access rules, the check registry, the queue, the
+  20-second limit, read-only execution, recovery after a stopped worker, the monthly schedule.
+- **Not built:** the checks themselves (HC-03 to HC-06), comparison and accepted risks (HC-07), the screen,
+  PDF, Excel and catalogue entry (HC-08), demo samples (HC-09), an optional AI summary (HC-10).
+- Not on the demo and not in any built image. The first customer image, not built yet, will include it.
+
 ## AI review on every screen (asked 31 October 2026; historical `ai-review` work)
 
 The owner asked for an AI button on every screen that summarises the page and highlights the
