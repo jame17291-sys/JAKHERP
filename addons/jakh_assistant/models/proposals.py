@@ -268,6 +268,9 @@ class AssistantProposal(models.Model):
         # data_change
         name = payload['field']
         field = self._fixable_field(record, name)
+        # The reviewer may switch languages between proposal, approval and undo.
+        if field.translate and payload.get('field_lang'):
+            record = record.with_context(lang=payload['field_lang'])
         current = self._field_value(record, name)
         if current != payload.get('before'):
             raise UserError(self.env._('%(label)s has changed since this was proposed. Nothing was changed.',
@@ -291,6 +294,9 @@ class AssistantProposal(models.Model):
         record = self._target(payload)
         name = payload['field']
         field = self._fixable_field(record, name)
+        # The reviewer may switch languages between proposal, approval and undo.
+        if field.translate and payload.get('field_lang'):
+            record = record.with_context(lang=payload['field_lang'])
         current = self._field_value(record, name)
         if current != payload.get('after') and not force:
             raise UserError(self.env._(
