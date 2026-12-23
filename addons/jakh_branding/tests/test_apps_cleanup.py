@@ -7,7 +7,7 @@ from odoo.tests import TransactionCase, tagged
 class AppsPageCleanupTests(TransactionCase):
     """The Apps page is read-only module information without vendor promotion."""
 
-    MODULE_ACTIONS = ('button_immediate_install', 'button_immediate_upgrade', 'button_uninstall_wizard')
+    MODULE_ACTIONS = ('button_immediate_install', 'button_immediate_install_app', 'button_immediate_upgrade', 'button_uninstall_wizard')
 
     def arch(self, view_type):
         return self.env['ir.module.module'].get_views([(False, view_type)])['views'][view_type]['arch']
@@ -31,6 +31,15 @@ class AppsPageCleanupTests(TransactionCase):
                 self.assertNotIn('odoo.com', arch)
                 self.assertNotIn('record.website.raw_value', arch)
                 self.assertNotIn('name="website" widget', arch)
+
+    def test_delivery_can_inherit_hidden_module_view_elements(self):
+        for xmlid, path, attribute in (
+            ('base.module_tree', "//field[@name='website']", 'column_invisible'),
+            ('base.module_view_kanban', "//footer/button[@name='button_immediate_install']", 'invisible'),
+        ):
+            arch = self.env.ref(xmlid)._get_combined_arch()
+            self.assertEqual(arch.xpath(path + '/@' + attribute), ['1'])
+        self.assertNotIn('button_immediate_install', self.arch('kanban'))
 
     def test_every_card_keeps_module_info(self):
         kanban = etree.fromstring(self.arch('kanban'))

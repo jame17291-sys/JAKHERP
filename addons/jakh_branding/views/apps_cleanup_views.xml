@@ -17,7 +17,11 @@
       <xpath expr="//t[@t-name='menu']/a[@t-att-href='record.website.raw_value']" position="replace"/>
       <xpath expr="//t[@t-name='menu']/a[@name='button_immediate_upgrade']" position="replace"/>
       <xpath expr="//t[@t-name='menu']/a[@name='button_uninstall_wizard']" position="replace"/>
-      <xpath expr="//footer/button[@name='button_immediate_install']" position="replace"/>
+      <!-- Delivery inherits this button as an insertion point. Keep it hidden until
+           the module model removes it from the final view sent to the client. -->
+      <xpath expr="//footer/button[@name='button_immediate_install']" position="attributes">
+        <attribute name="invisible">1</attribute>
+      </xpath>
       <xpath expr="//footer/a[@t-att-href='record.website.raw_value']" position="replace"/>
       <xpath expr="//footer/a[contains(@href, 'odoo.com')]" position="replace"/>
       <xpath expr="//footer/a[@id='module_info']" position="attributes">
@@ -32,7 +36,9 @@
     <field name="inherit_id" ref="base.module_tree"/>
     <field name="arch" type="xml">
       <xpath expr="//header" position="replace"/>
-      <field name="website" position="replace"/>
+      <field name="website" position="attributes">
+        <attribute name="column_invisible">1</attribute>
+      </field>
     </field>
   </record>
 
