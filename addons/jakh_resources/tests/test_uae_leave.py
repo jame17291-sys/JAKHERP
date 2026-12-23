@@ -70,6 +70,19 @@ class TestUaeLeave(TransactionCase):
                                                       'user_id': cls.worker.id, 'tz': 'Asia/Dubai',
                                                       'date_version': date(2023, 3, 1), 'contract_date_start': date(2023, 3, 1)})
 
+    def test_leave_cards_check_attachment_visibility_and_count(self):
+        for actor in (self.hr, self.worker):
+            for view in ('hr_leave_view_kanban', 'hr_leave_view_kanban_my'):
+                view_id = self.env.ref('hr_holidays.' + view).id
+                result = self.env['hr.leave'].with_user(actor).get_view(view_id, 'kanban')
+                arch = ElementTree.fromstring(result['arch'])
+                self.assertIsNotNone(arch.find("./field[@name='attachment_is_visible']"))
+                buttons = arch.findall(".//button[@name='action_documents']")
+                self.assertEqual(len(buttons), 2)
+                for button in buttons:
+                    self.assertEqual(button.get('t-if'),
+                                     'record.attachment_is_visible.raw_value and record.supported_attachment_ids_count.raw_value > 0')
+
     def test_types_rules_and_arabic(self):
         po = {}
         with open(get_module_path('jakh_resources') + '/i18n/ar.po', 'rb') as stream:
