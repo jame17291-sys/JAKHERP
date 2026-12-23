@@ -26,6 +26,7 @@ from odoo.tools import LazyTranslate
 from odoo.addons.jakh_ai import access as ai_access
 from odoo.addons.jakh_ai.models.review import estimate_cost
 
+from ..lib import demo_gemini as demo
 from ..lib import answer as answer_lib
 from ..lib import loop as loop_lib
 from ..lib import request as request_lib
@@ -107,6 +108,12 @@ class AssistantAsk(models.AbstractModel):
             return DEFAULT_MONTHLY_CAP
 
     @api.model
+    def _demo_key(self):
+        if ai_access.entitlement(self.env, self.env.user) == (True, 'demo'):
+            return demo.key(self.env.cr.dbname)
+        return None
+
+    @api.model
     def _state(self):
         """(mode, reason): mode is off, setup, consent, limit, budget or ready."""
         user, company = self.env.user, self.env.company
@@ -115,6 +122,12 @@ class AssistantAsk(models.AbstractModel):
         mode, reason = ai_access.ai_state(self.env, user, company)
         if mode == 'off':
             return 'off', reason
+        if reason == 'provider_off' and self._demo_key():
+            if user.sudo().jakh_assistant_consent_version != demo.VERSION:
+                return 'consent', 'guided'
+            if self._questions_today(user) >= demo.LIMIT:
+                return 'limit', 'guided'
+            return 'ready', 'guided'
         if reason == 'provider_off':
             return 'setup', reason
         if user.sudo().jakh_assistant_consent_version != DISCLOSURE_VERSION:
@@ -139,6 +152,13 @@ class AssistantAsk(models.AbstractModel):
     @api.model
     def ui_state(self):
         mode, reason = self._state()
+        if reason == 'guided':
+            lang = 'ar' if (self.env.lang or '').startswith('ar') else 'en'
+            limit = ('بلغت الحد اليومي للأسئلة. حاول غداً.' if lang == 'ar' else
+                     'You have used all five demo questions. Try again tomorrow.')
+            return {'mode': mode, 'reason': reason, 'text': limit if mode == 'limit' else '',
+                    'samples': demo.QUESTIONS[lang], 'hint': demo.NOTICE[lang],
+                    'disclosure': {'version': demo.VERSION, 'text': demo.NOTICE[lang]} if mode == 'consent' else None}
         texts = {
             'setup': self.env._('Ask is not set up yet: an administrator saves the Claude key in Settings.'),
             'limit': self.env._('You have asked %(count)s questions today, the daily limit. Ask again tomorrow.',
@@ -151,7 +171,8 @@ class AssistantAsk(models.AbstractModel):
 
     @api.model
     def accept_disclosure(self, version):
-        if version != DISCLOSURE_VERSION:
+        expected = demo.VERSION if self._state()[1] == 'guided' else DISCLOSURE_VERSION
+        if version != expected:
             raise UserError(self.env._('The Ask notice has changed. Read the new notice.'))
         user = self.env.user
         if not user._is_internal():
@@ -194,7 +215,17 @@ class AssistantAsk(models.AbstractModel):
             raise UserError(state['text'] or self.env._('Ask is not available to you.'))
         Conversation = self.env['jakh.assistant.conversation'].sudo()
         language = 'ar' if (self.env.lang or '').startswith('ar') or _looks_arabic(question) else 'en'
-        context = self._screen_context(screen)
+        guided = _reason == 'guided'
+        if guided:
+            if question not in demo.QUESTIONS[language]:
+                raise UserError(self.env._('Choose a demo question.'))
+            # A concurrent submission under repeatable read must retry with a fresh count.
+            self.env.cr.execute('UPDATE res_users SET write_date = write_date WHERE id = %s', [self.env.uid])
+            if self._questions_today(self.env.user) >= demo.LIMIT:
+                raise UserError(self.ui_state()['text'])
+            context = {'screen': 'Guided demo'}
+        else:
+            context = self._screen_context(screen)
         conversation = Conversation.browse(conversation_id).exists() if conversation_id else Conversation
         if conversation and (conversation.user_id != self.env.user or conversation.company_id != self.env.company):
             raise AccessError(self.env._('You can\'t continue that conversation.'))
@@ -207,8 +238,8 @@ class AssistantAsk(models.AbstractModel):
         Message.create({'conversation_id': conversation.id, 'role': 'user',
                         'content_json': {'text': question, 'context': context, 'language': language}})
         reply = Message.create({'conversation_id': conversation.id, 'role': 'assistant', 'state': 'running',
-                                'partial_text': '', 'question_text': question, 'content_json': {'language': language}})
-        if self.env.context.get('jakh_assistant_sync'):
+                                'partial_text': '', 'question_text': question, 'content_json': {'language': language, 'guided': guided}})
+        if self.env.context.get('jakh_assistant_sync') and not guided:
             self._answer(reply.id)
         else:
             self._start(reply.id)
@@ -289,6 +320,14 @@ class AssistantAsk(models.AbstractModel):
             order='id desc', limit=1)
         language = (question_row.content_json or {}).get('language') or 'en'
         sync = bool(self.env.context.get('jakh_assistant_sync'))
+        if reply.content_json.get('guided'):
+            mode, reason = self._state()
+            secret = self._demo_key() if reason == 'guided' and mode in ('ready', 'limit') else None
+            text, error = demo.generate(secret, language, reply.question_text)
+            outcome = loop_lib.Outcome(model=demo.MODEL, status='failed' if error else 'done',
+                                       error_code=error, blocks=[{'type': 'text', 'text': text}] if text else [])
+            self._finish(reply, outcome, {'model': demo.MODEL}, language)
+            return
         buffer = {'text': '', 'flushed': 0.0, 'activity': '', 'started': time.monotonic(), 'first': 0}
 
         def flush(force=False):
@@ -363,6 +402,8 @@ class AssistantAsk(models.AbstractModel):
             code = outcome.error_code
             notice = OUTCOME_TEXTS['setup' if code in SETUP_CODES else 'busy' if code in BUSY_CODES
                                    else 'timeout' if code == 'timeout' else 'failed']
+        if outcome.model == demo.MODEL and notice:
+            notice = OUTCOME_TEXTS['failed']
         content = {
             'language': language, 'segments': segments if outcome.status in ('done', 'cut_off') else [],
             'sources': sources, 'panel': answer_lib.panel(outcome.panel, allowed) if outcome.status == 'done' else None,

@@ -147,7 +147,7 @@ case "$mode" in
     test -f "$note" || { echo 'Run preview first.' >&2; exit 1; }
     proof=$(mktemp "$state/proof.XXXXXXXX")
     trap 'rm -f "$proof"' EXIT
-    python3 -I - "$note" "$proof" "$run" <<'PYACCEPT'
+    python3 -I /dev/fd/3 "$note" "$proof" "$run" 3<<'PYACCEPT'
 import datetime, json, sys
 n = json.load(open(sys.argv[1]))
 assert n['run'] == sys.argv[3], 'The open preview is for another run'

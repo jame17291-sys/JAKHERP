@@ -4443,3 +4443,9 @@ msgstr "ملاحظات تنتظر على هذا الهاتف وتُرفع عند
 #: code:addons/jakh_assistant/static/src/site_notes.xml:0
 msgid "photos added"
 msgstr "صور مضافة"
+
+#. module: jakh_assistant
+#. odoo-python
+#: code:addons/jakh_assistant/models/ask.py:0
+msgid "Choose a demo question."
+msgstr "اختر سؤالاً من أمثلة العرض التجريبي."

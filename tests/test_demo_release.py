@@ -266,6 +266,18 @@ class SharedFolders(unittest.TestCase):
         self.assertNotIn('.mkdir(mode=0o755)', text)
 
 
+class GuidedMount(unittest.TestCase):
+    def test_only_read_only_fixed_source_is_allowed(self):
+        mounts = dict.fromkeys(tool.LIVE_MOUNTS)
+        tool.validate_mounts(mounts)
+        for bad in ({'Type': 'bind', 'Source': '/other', 'RW': False},
+                    {'Type': 'bind', 'Source': str(tool.GUIDED_HOST), 'RW': True}):
+            with self.assertRaises(tool.Hold):
+                tool.validate_mounts({**mounts, tool.GUIDED_TARGET: bad})
+        with self.assertRaises(tool.Hold):
+            tool.validate_mounts({**mounts, '/unexpected': {}})
+
+
 class Restores(unittest.TestCase):
     def test_no_restore_holds_every_table_lock_in_one_transaction(self):
         text = (RELEASE / 'demo_release.py').read_text()

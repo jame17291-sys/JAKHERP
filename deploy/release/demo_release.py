@@ -487,6 +487,23 @@ def attachments(query, folder):
     return result
 
 
+GUIDED_HOST = Path('/etc/jakh-assistant-demo/runtime')
+GUIDED_TARGET = '/run/control/guided-demo'
+
+
+def validate_mounts(mounts):
+    base = set(mounts) - {GUIDED_TARGET}
+    require(base == LIVE_MOUNTS, 'Unexpected mount layout')
+    if GUIDED_TARGET in mounts:
+        item = mounts[GUIDED_TARGET]
+        require(item['Type'] == 'bind' and not item['RW'] and item['Source'] == str(GUIDED_HOST),
+                'Unexpected guided demo mount')
+    if GUIDED_HOST.exists() or GUIDED_TARGET in mounts:
+        info = GUIDED_HOST.lstat()
+        require(stat.S_ISREG(info.st_mode) and info.st_uid == 0 and info.st_gid == 101
+                and stat.S_IMODE(info.st_mode) == 0o440, 'Check guided demo file permissions')
+
+
 def copy_mount(mount, replacement=None):
     destination, kind = mount['Destination'], mount['Type']
     require(kind in ('bind', 'volume'), 'Unsupported mount type')
@@ -626,7 +643,7 @@ def observe(own_unit=None):
     require(pg['State']['Running'], 'PostgreSQL not running')
     administrator = next(v.split('=', 1)[1] for v in pg['Config']['Env'] if v.startswith('POSTGRES_USER='))
     mounts = {m['Destination']: m for m in live['Mounts']}
-    require(set(mounts) == LIVE_MOUNTS, 'The live ERP has an unexpected mount layout')
+    validate_mounts(mounts)
     volume = mounts['/var/lib/jakh-odoo']
     require(volume['Type'] == 'volume' and volume['RW'] and volume['Name'] == rc['data_volume'], 'Data volume differs')
     facts_path = Path(mounts['/run/control/facts.json']['Source'])
@@ -935,7 +952,9 @@ def prepare_candidate(app, image, network, replacements, facts_sha, name, run_na
         if isinstance(value, int) and value > 0:
             args += [option, str(value / 1_000_000_000) if field == 'NanoCpus' else str(value)]
     mounts = {m['Destination']: m for m in app['Mounts']}
-    require(set(mounts) == LIVE_MOUNTS, 'Unexpected mount layout')
+    validate_mounts(mounts)
+    if GUIDED_HOST.exists() and GUIDED_TARGET not in mounts:
+        args += ['--mount', 'type=bind,src=%s,dst=%s,readonly' % (GUIDED_HOST, GUIDED_TARGET)]
     for destination, mount in mounts.items():
         require(mount['RW'] == (destination == '/var/lib/jakh-odoo'), 'Unexpected writable mount')
         args += copy_mount(mount, replacements.get(destination))
