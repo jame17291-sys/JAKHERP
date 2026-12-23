@@ -1,5 +1,6 @@
 """Regression tests for the demo test of 18 December 2026 (release c7d6f177)."""
 from datetime import timedelta
+from unittest.mock import patch
 
 from odoo import Command, fields
 from odoo.exceptions import UserError
@@ -52,6 +53,31 @@ class TestCertificateTaxInvoice(TransactionCase):
         certificate.action_approve()
         certificate.action_create_invoice()
         return certificate, certificate.invoice_id
+
+    def test_failed_reload_retains_draft(self):
+        move = self.env['account.move'].create({
+            'move_type': 'out_invoice', 'journal_id': self.journal.id, 'partner_id': self.customer.id,
+            'invoice_date': fields.Date.today(),
+            'invoice_line_ids': [Command.create({'name': 'Original', 'price_unit': 10, 'account_id': self.income.id})],
+        })
+        move.import_source_attachment_id = self.env['ir.attachment'].create({
+            'name': 'test.xml', 'raw': b'<test/>', 'res_id': move.id, 'res_model': move._name,
+        })
+        lines = move.invoice_line_ids
+        attempted = []
+
+        def reject(record, data, new):
+            attempted.append(not record.invoice_line_ids)
+            return 'Rejected test file'
+
+        with patch.object(type(move), '_get_edi_decoder', return_value={'decoder': reject, 'priority': 100}):
+            with self.assertRaises(UserError):
+                move.action_reload_imported_data()
+        self.assertEqual(attempted, [True])
+        self.assertEqual(move.partner_id, self.customer)
+        self.assertEqual(move.invoice_date, fields.Date.today())
+        self.assertEqual(move.invoice_line_ids, lines)
+        self.assertEqual(lines.price_unit, 10)
 
     def test_invoice_from_old_certificate_is_dated_today(self):
         """Finding 10: an invoice raised today for an October certificate is not overdue on day one."""

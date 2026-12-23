@@ -27869,3 +27869,9 @@ msgstr "طلبات فحص المواد (MIR)"
 #: model:ir.ui.menu,name:jakh_operations.menu_wir
 msgid "Work inspection requests (WIR)"
 msgstr "طلبات فحص الأعمال (WIR)"
+
+#. module: jakh_operations
+#. odoo-python
+#: code:addons/jakh_operations/models/tax_invoice.py:0
+msgid "Couldn't reload data."
+msgstr "تعذّر إعادة تحميل البيانات."
