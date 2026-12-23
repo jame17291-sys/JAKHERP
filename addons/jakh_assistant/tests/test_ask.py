@@ -155,6 +155,28 @@ class AskCase(AssistantCase):
         self.assertEqual(payload['state'], 'cut_off')
         self.assertIn('cut off', payload['notice'])
 
+    def test_guided_demo_requires_own_notice_and_stops_after_five(self):
+        ask = self.ask_model(self.manager)
+        self.env['ir.config_parameter'].sudo().set_str(ai_access.PROVIDER, 'off')
+        with patch.object(ask_module.demo, 'key', return_value='fixture'), patch.object(
+                ask_module.demo, 'generate', return_value=('15%', '')) as generate:
+            self.assertEqual(ask.ui_state()['mode'], 'setup')  # subscriber
+            with patch.object(ai_access, 'entitlement', return_value=(True, 'demo')), patch.object(
+                    type(ask), '_start', side_effect=ask._answer):
+                state = ask.ui_state()
+                self.assertEqual(state['mode'], 'consent')
+                ask.accept_disclosure(state['disclosure']['version'])
+                with self.assertRaises(UserError):
+                    ask.ask('private text')
+                generate.assert_not_called()
+                for sample in state['samples']:
+                    result = ask.ask(sample, screen={'name': 'private'})
+                    self.assertEqual(ask.poll(result['message_id'])['text'], '15%')
+                self.assertEqual(ask.ui_state()['mode'], 'limit')
+                with self.assertRaises(UserError):
+                    ask.ask(state['samples'][0])
+                self.assertEqual(generate.call_count, 5)
+
     def test_question_201_is_refused(self):
         with patch.object(ask_module, 'DAILY_QUESTIONS', 1):
             self.run_ask(self.manager, [message([{'type': 'text', 'text': 'Fine.'}])])
