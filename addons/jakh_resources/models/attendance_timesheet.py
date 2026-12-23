@@ -193,5 +193,10 @@ class AttendanceBooking(models.TransientModel):
         self.env['jakh.audit.event']._append(self.company_id, 'attendance.booked', self.company_id, {
             'date_to': fields.Date.to_string(self.date_to), 'attendances': len(ready),
             'hours': round(sum(ready.mapped('worked_hours')), 2)})
+        # Booking creates lines with elevated rights. Only open them if the caller can read the whole batch.
+        if not lines.with_env(self.env).has_access('read'):
+            return {'type': 'ir.actions.client', 'tag': 'display_notification',
+                    'params': {'type': 'success', 'message': self.env._(_lt('Attendance booked successfully.')),
+                               'next': {'type': 'ir.actions.act_window_close'}}}
         return {'type': 'ir.actions.act_window', 'res_model': 'account.analytic.line', 'name': self.env._(_lt('Booked attendance')),
                 'view_mode': 'list', 'views': [(False, 'list')], 'domain': [('id', 'in', lines.ids)], 'target': 'current'}
