@@ -1,0 +1,76 @@
+# jakh_portal native tests
+
+[Regression checklist](README.md) · 23 December 2026 · `470d3769`
+
+Native test method results on the isolated packaged runtime. These are not separate English and Arabic browser runs. The module and class identify the automated case to repeat.
+
+| Suite | Test | Result |
+| --- | --- | --- |
+| test_count_phrases | TestCountPhrases.test_my_court_summary | PASS |
+| test_count_phrases | TestCountPhrases.test_phrases_follow_each_language_number_rules | PASS |
+| test_count_phrases | TestCountPhrases.test_project_overview_and_item_heading | PASS |
+| test_external_inspections | TestExternalInspections.test_external_installation_rejection_retains_item_and_history | PASS |
+| test_external_inspections | TestExternalInspections.test_external_receipt_conditional_resubmission_final_release | PASS |
+| test_external_inspections | TestExternalInspections.test_mir_pdf_groups_distinct_receipts_without_releasing_stock | PASS |
+| test_external_inspections | TestExternalInspections.test_view_as_inspection_decision_is_marked_in_the_audit | PASS |
+| test_external_inspections | TestExternalInspections.test_wir_pdf_uses_general_work_checklist_and_engineer_decision | PASS |
+| test_external_workflows | TestExternalWorkflows.test_arabic_supplier_workspace_with_real_portal_signin | PASS |
+| test_external_workflows | TestExternalWorkflows.test_conditional_submittal_needs_comments_and_recorded_action | PASS |
+| test_external_workflows | TestExternalWorkflows.test_invoice_submission_drafts_only_and_unpaid_proof_refused | PASS |
+| test_external_workflows | TestExternalWorkflows.test_mar_pdf_uses_controlled_revision_and_recorded_decision | PASS |
+| test_external_workflows | TestExternalWorkflows.test_native_binding_actions_require_project_signatory | PASS |
+| test_external_workflows | TestExternalWorkflows.test_native_invoice_and_token_download_revoked_immediately | PASS |
+| test_external_workflows | TestExternalWorkflows.test_portal_tables_keep_whole_words_on_a_phone_in_both_directions | PASS |
+| test_external_workflows | TestExternalWorkflows.test_same_firm_unappointed_contact_cannot_inherit_project_access | PASS |
+| test_external_workflows | TestExternalWorkflows.test_supplier_bad_upload_and_numeric_rows_roll_back | PASS |
+| test_external_workflows | TestExternalWorkflows.test_supplier_footer_language_switch_keeps_scope_and_changes_language | PASS |
+| test_external_workflows | TestExternalWorkflows.test_supplier_quote_availability_review_correction_and_message | PASS |
+| test_external_workflows | TestExternalWorkflows.test_supplier_revocation_native_order_and_files | PASS |
+| test_parties | TestProjectParties.test_a_party_appointed_from_a_later_date_is_not_live_yet | PASS |
+| test_parties | TestProjectParties.test_external_access_creates_a_portal_only_account | PASS |
+| test_parties | TestProjectParties.test_member_values_are_server_controlled | PASS |
+| test_parties | TestProjectParties.test_migration_keeps_every_client_contact | PASS |
+| test_parties | TestProjectParties.test_party_rules | PASS |
+| test_parties | TestProjectParties.test_portal_users_have_no_access_rule_on_any_jakh_model | PASS |
+| test_parties | TestProjectParties.test_reactivating_an_archived_sign_in_brings_back_only_the_new_access | PASS |
+| test_parties | TestProjectParties.test_revoke_and_expiry | PASS |
+| test_parties | TestProjectParties.test_signatory_needs_the_letter_and_a_second_person | PASS |
+| test_portal | TestJakhPortals.test_client_pdf_states_the_contractors_approval | PASS |
+| test_portal | TestJakhPortals.test_client_sees_approved_figures_and_responds_once | PASS |
+| test_portal | TestJakhPortals.test_contacts_without_amounts_never_answer_on_figures | PASS |
+| test_portal | TestJakhPortals.test_disputes_and_rejections_reach_the_project_manager | PASS |
+| test_portal | TestJakhPortals.test_other_partners_get_404_and_unshared_photos_stay_private | PASS |
+| test_portal | TestJakhPortals.test_shared_diary_serves_raster_photos_only | PASS |
+| test_portal | TestJakhPortals.test_subcontractor_applies_and_the_project_manager_creates_service_entries | PASS |
+| test_portal | TestJakhPortals.test_viewer_subcontractor_reads_but_cannot_apply_and_file_errors_are_explained | PASS |
+| test_portal | TestJakhPortals.test_viewers_and_other_firms_read_without_answering | PASS |
+| test_portal_home | TestPortalHome.test_cards_follow_live_memberships | PASS |
+| test_portal_home | TestPortalHome.test_home_shows_the_cards | PASS |
+| test_portal_leaks | TestPortalLeaks.test_amounts_follow_the_membership | PASS |
+| test_portal_leaks | TestPortalLeaks.test_comments_reach_consultants_only_and_portal_text_is_escaped | PASS |
+| test_portal_leaks | TestPortalLeaks.test_no_sentinel_on_any_page_for_any_persona | PASS |
+| test_portal_scoping | TestPortalScoping.test_answers_need_the_right_role_and_level | PASS |
+| test_portal_scoping | TestPortalScoping.test_every_persona_against_every_route | PASS |
+| test_portal_scoping | TestPortalScoping.test_internal_users_reach_what_they_act_on | PASS |
+| test_portal_scoping | TestPortalScoping.test_odoo_own_pages_do_not_open_the_project | PASS |
+| test_portal_views | TestPortalReadModels.test_a_reversed_invoice_is_neither_invoiced_nor_paid | PASS |
+| test_portal_views | TestPortalReadModels.test_actual_progress_counts_every_contract_line | PASS |
+| test_portal_views | TestPortalReadModels.test_certificate_status_follows_the_invoice | PASS |
+| test_portal_views | TestPortalReadModels.test_change_events_follow_the_members_contracts | PASS |
+| test_portal_views | TestPortalReadModels.test_every_builder_returns_primitives | PASS |
+| test_portal_views | TestPortalReadModels.test_figures_come_from_this_project_only | PASS |
+| test_portal_views | TestPortalReadModels.test_retention_is_released_once_its_invoice_is_posted | PASS |
+| test_registers | TestContractRegisters.test_a_d_coded_submittal_can_be_closed_without_resubmission | PASS |
+| test_registers | TestContractRegisters.test_ball_in_court_and_my_court | PASS |
+| test_registers | TestContractRegisters.test_code_r_takes_the_document_for_record_without_approving_it | PASS |
+| test_registers | TestContractRegisters.test_document_controller_records_a_response_received_by_letter | PASS |
+| test_registers | TestContractRegisters.test_engineer_answers_an_rfi_and_the_contractor_raises_a_change_event | PASS |
+| test_registers | TestContractRegisters.test_internal_follow_ups_use_the_readers_language | PASS |
+| test_registers | TestContractRegisters.test_ncr_verification_and_independent_close | PASS |
+| test_registers | TestContractRegisters.test_possible_impact_needs_a_change_event_or_a_reason_to_close | PASS |
+| test_registers | TestContractRegisters.test_rfi_files_are_locked_once_sent | PASS |
+| test_registers | TestContractRegisters.test_rfis_are_numbered_on_submission_with_a_due_date | PASS |
+| test_registers | TestContractRegisters.test_submittal_codes_reach_the_document_revision_through_document_control | PASS |
+| test_registers | TestContractRegisters.test_the_register_cannot_decide_a_revision_the_engineer_holds | PASS |
+| test_registers | TestContractRegisters.test_uploads_are_typed_by_content_and_limited | PASS |
+| test_registers | TestContractRegisters.test_view_as_opening_is_not_the_party_opening | PASS |

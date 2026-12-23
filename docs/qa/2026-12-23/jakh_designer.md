@@ -1,0 +1,73 @@
+# jakh_designer native tests
+
+[Regression checklist](README.md) · 23 December 2026 · `470d3769`
+
+Native test method results on the isolated packaged runtime. These are not separate English and Arabic browser runs. The module and class identify the automated case to repeat.
+
+| Suite | Test | Result |
+| --- | --- | --- |
+| test_automation | TestAutomationR44.test_approval_engine_decisions_raise_events | PASS |
+| test_automation | TestAutomationR44.test_changed_rule_does_not_fire_on_a_new_record_with_the_field_empty | PASS |
+| test_automation | TestAutomationR44.test_conditions_on_linked_fields_and_assignees_from_the_record | PASS |
+| test_automation | TestAutomationR44.test_date_rule_baselines_records_already_due_when_it_goes_live | PASS |
+| test_automation | TestAutomationR44.test_demo_phase_helpers_on_synthetic_records | PASS |
+| test_automation | TestAutomationR44.test_designation_assignee_note_task_and_set_field | PASS |
+| test_automation | TestAutomationR44.test_dry_run_on_one_record_changes_nothing | PASS |
+| test_automation | TestAutomationR44.test_email_never_queued_on_the_demonstration_database | PASS |
+| test_automation | TestAutomationR44.test_failures_pause_with_translated_reasons_and_stop_the_schedule | PASS |
+| test_automation | TestAutomationR44.test_history_on_the_record_and_run_log_per_rule | PASS |
+| test_automation | TestAutomationR44.test_lifecycle_testing_runs_only_for_the_owner | PASS |
+| test_automation | TestAutomationR44.test_owner_without_the_company_or_archived_pauses_the_rule | PASS |
+| test_automation | TestAutomationR44.test_record_cap_counts_the_rules_filtered_population | PASS |
+| test_automation | TestAutomationR44.test_records_without_a_company_are_included | PASS |
+| test_automation | TestAutomationR44.test_rule_saved_before_r44_is_read_compatibly_without_rewriting_it | PASS |
+| test_automation | TestAutomationR44.test_scheduled_run_reads_earlier_deliveries_once_not_per_record | PASS |
+| test_automation | TestAutomationR44.test_set_field_refuses_status_approval_amount_and_accounting | PASS |
+| test_automation | TestAutomationR44.test_status_approval_and_submit_into_the_approval_route | PASS |
+| test_automation | TestAutomationR44.test_upgrade_step_stops_schedules_of_rules_that_are_not_running | PASS |
+| test_automation | TestAutomationR44.test_warning_and_refusal_for_the_person_saving | PASS |
+| test_designer | TestDesigner.test_admin_scope_and_metadata_tampering | PASS |
+| test_designer | TestDesigner.test_all_twelve_forms_compile_with_ordinary_owner_and_preserve_controls | PASS |
+| test_designer | TestDesigner.test_changed_rule_reenable_and_idempotent_activity | PASS |
+| test_designer | TestDesigner.test_created_rule_does_not_retroactively_process_existing_records | PASS |
+| test_designer | TestDesigner.test_dropdown_link_and_amount_fields_publish_as_native_fields | PASS |
+| test_designer | TestDesigner.test_native_order_form_keeps_header_and_workflow_controls | PASS |
+| test_designer | TestDesigner.test_native_owner_read_rules | PASS |
+| test_designer | TestDesigner.test_native_schema_is_unchanged_until_publish | PASS |
+| test_designer | TestDesigner.test_publish_revert_preserves_fields_and_original_controls | PASS |
+| test_designer | TestDesigner.test_report_live_rows_csv_and_direct_pdf_gate | PASS |
+| test_designer | TestDesigner.test_report_monetary_uses_each_native_currency_field_and_keeps_zero_false | PASS |
+| test_designer | TestDesigner.test_show_and_require_conditions_publish_as_view_expressions | PASS |
+| test_designer | TestDesigner.test_studio_shortcuts_list_exactly_the_catalog_models | PASS |
+| test_reporting | TestReportBuilderR44.test_curated_columns_hide_technical_fields_and_offer_linked_records | PASS |
+| test_reporting | TestReportBuilderR44.test_every_company_of_the_person_is_offered | PASS |
+| test_reporting | TestReportBuilderR44.test_linked_columns_filters_sorting_totals_per_currency_and_preview | PASS |
+| test_reporting | TestReportBuilderR44.test_linked_record_the_reader_may_not_open_reads_restricted | PASS |
+| test_reporting | TestReportBuilderR44.test_records_without_a_company_are_included | PASS |
+| test_reporting | TestReportBuilderR44.test_sharing_with_a_designation_runs_with_the_readers_own_rights | PASS |
+| test_reporting | TestReportBuilderR44.test_three_decimal_currency_csv_labels_local_times_and_audited_print | PASS |
+| test_screens | TestScreens.test_form_fields_come_from_form_designer_and_become_list_columns | PASS |
+| test_screens | TestScreens.test_only_settings_administrators_and_bounded_definitions | PASS |
+| test_screens | TestScreens.test_plant_coordination_can_keep_a_screen | PASS |
+| test_screens | TestScreens.test_publish_creates_a_record_type_with_list_form_menu_and_access | PASS |
+| test_screens | TestScreens.test_reports_and_automations_cover_custom_screens | PASS |
+| test_screens | TestScreens.test_republish_changes_access_menu_and_labels_and_hide_keeps_records | PASS |
+| test_studio_r44 | TestStudioR44.test_amount_follows_a_financial_only_currency | PASS |
+| test_studio_r44 | TestStudioR44.test_bug1_rename_reaches_every_list_filter_picker_and_export | PASS |
+| test_studio_r44 | TestStudioR44.test_bug1_screen_columns_follow_a_rename | PASS |
+| test_studio_r44 | TestStudioR44.test_bug3_restoring_a_version_asks_before_replacing_a_saved_draft | PASS |
+| test_studio_r44 | TestStudioR44.test_bug4_open_records_sets_the_company_so_a_new_record_saves | PASS |
+| test_studio_r44 | TestStudioR44.test_bug5_arabic_text_conditions_keep_their_marks_in_the_view | PASS |
+| test_studio_r44 | TestStudioR44.test_bug6_fields_hiding_each_other_are_refused | PASS |
+| test_studio_r44 | TestStudioR44.test_bug7_fixed_labels_and_history_in_arabic | PASS |
+| test_studio_r44 | TestStudioR44.test_catalog_compiles_each_form_once | PASS |
+| test_studio_r44 | TestStudioR44.test_landing_page_counts_and_action | PASS |
+| test_studio_r44 | TestStudioR44.test_links_are_limited_to_the_record_company | PASS |
+| test_studio_r44 | TestStudioR44.test_lists_search_help_defaults_and_files | PASS |
+| test_studio_r44 | TestStudioR44.test_preview_with_a_real_record_is_read_only_and_changes_nothing | PASS |
+| test_studio_r44 | TestStudioR44.test_records_of_a_screen_keep_their_access | PASS |
+| test_studio_r44 | TestStudioR44.test_rename_hide_and_roles_keep_business_controls | PASS |
+| test_studio_r44 | TestStudioR44.test_required_always_on_existing_records_needs_confirmation | PASS |
+| test_studio_r44 | TestStudioR44.test_screen_statuses_numbers_cards_calendar_and_search | PASS |
+| test_studio_r44 | TestStudioR44.test_sections_inside_original_tabs_and_after_original_fields | PASS |
+| test_studio_r44 | TestStudioR44.test_studio_shortcuts_never_compile_forms_on_page_load | PASS |
