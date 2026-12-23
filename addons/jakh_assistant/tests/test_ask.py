@@ -190,13 +190,20 @@ class AskCase(AssistantCase):
                 with self.assertRaises(UserError):
                     ask.ask('private text')
                 generate.assert_not_called()
+                for error in ('timeout', 'transport', 'rate_limited', 'temporary', 'incomplete', 'connection'):
+                    generate.return_value = ('', error)
+                    result = ask.ask(state['samples'][0])
+                    self.assertEqual(ask.poll(result['message_id'])['state'], 'failed')
+                    self.assertEqual(ask._guided_used_today(self.manager), 0)
+                    self.assertEqual(ask.ui_state()['mode'], 'ready')
+                generate.return_value = ('15%', '')
                 for sample in state['samples']:
                     result = ask.ask(sample, screen={'name': 'private'})
                     self.assertEqual(ask.poll(result['message_id'])['text'], '15%')
                 self.assertEqual(ask.ui_state()['mode'], 'limit')
                 with self.assertRaises(UserError):
                     ask.ask(state['samples'][0])
-                self.assertEqual(generate.call_count, 5)
+                self.assertEqual(generate.call_count, 11)
 
     def test_question_201_is_refused(self):
         with patch.object(ask_module, 'DAILY_QUESTIONS', 1):
