@@ -1,6 +1,6 @@
 # Bilingual regression retest
 
-**Deployment held** · 23 December 2026 · [PR #53](https://github.com/jame17291-sys/JAKHERP/pull/53) · [Baseline](../README.md)
+**Deployment held** · 24 December 2026 · [PR #53](https://github.com/jame17291-sys/JAKHERP/pull/53) · [Baseline](../README.md)
 
 The original run is preserved. Focused fixes were tested on `b4b7a56e` and search translations on `2b1e3927`. The follow-up revision adds Arabic validation and maintenance labels. Local browser runs used two isolated synthetic databases with cron disabled. No live company, live demo records, customer credentials or external delivery were used.
 
@@ -13,9 +13,21 @@ The original run is preserved. Focused fixes were tested on `b4b7a56e` and searc
 | [All restricted forms and dialogs](forms.md) | 24 forms and 11 dialogs PASS | 24 forms and 11 dialogs PASS |
 | Filter and grouping execution | 2,764 PASS | 2,764 PASS |
 | Button handler or action-view checks | 337/955 PASS | 338/955 PASS |
-| Browser button outcomes | 363/955 PASS | 362/955 PASS |
+| Browser button outcomes | 950/955 PASS | 950/955 PASS |
 
-**362 of 955 unique controls passed browser checks in both languages. 593 still need at least one language checked.** The server and click counts overlap. OPEN means no completed check, including cases without a matching record. HIDDEN means the sampled record did not expose the control. REVIEW identifies a response that still needs a business-specific check. A successful click verifies the indicated outcome only. Roles, validation, audit entries and reversals need separate evidence before release.
+**950 of 955 controls passed in both languages. Five remain unavailable.** The [original snapshot](https://github.com/jame17291-sys/JAKHERP/tree/8384fb8b/docs/qa/2026-12-23/retest) had 362 bilingual passes. The 588 distinct updates in PR #53 through `e42e9af6` change click columns only. These are cumulative results. Optional integrations used expanded fixtures, offline substitutes and, for Hungarian EDI, a QA-only Arabic catalog.
+
+| Unavailable in EN and AR | Supported path or boundary |
+| --- | --- |
+| CRM enrichment | Maintain lead details manually. External enrichment stays disabled. |
+| Purchase Receive | Use the linked stock transfer. |
+| Settings 584 | Use delivery methods where installed. The marketplace stays hidden. |
+| Settings IAP account | Credits and portal shortcuts stay suppressed. No purchase tested. |
+| Work calendar 96 | HR provides Employees and Materials instead. |
+
+Visibility evidence earns no click credit. Owner acceptance is pending. See the [handover](https://github.com/jame17291-sys/JAKHERP/pull/53#issuecomment-8009931177) for outstanding diagnostics and release gates.
+
+The server and click counts overlap. OPEN means no completed check, including cases without a matching record. HIDDEN means the sampled record did not expose the control. REVIEW identifies a response that still needs a business-specific check. A successful click verifies the indicated outcome only. Roles, validation, audit entries and reversals need separate evidence before release.
 
 - Filter results by model and action — [1](filters-1.md) · [2](filters-2.md) · [3](filters-3.md) · [4](filters-4.md) · [5](filters-5.md) · [6](filters-6.md) · [7](filters-7.md)
 - Button results by model, control and language — [1](buttons-1.md) · [2](buttons-2.md) · [3](buttons-3.md)
