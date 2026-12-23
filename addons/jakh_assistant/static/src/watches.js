@@ -1,16 +1,17 @@
 /** @odoo-module **/
 
-import { Component, onWillStart, proxy } from "@odoo/owl";
+import { Component, onWillStart, proxy, useProps } from "@odoo/owl";
 import { _t } from "@web/core/l10n/translation";
 import { registry } from "@web/core/registry";
 import { user } from "@web/core/user";
 import { useService } from "@web/core/utils/hooks";
+import { standardActionServiceProps } from "@web/webclient/actions/action_plugin";
 
 /** "Add a watch" (JA-99): plain words become a watch from a template, shown for confirmation first.
  * Nothing is watched until the person confirms; a request no template fits gets a plain answer. */
 export class JakhWatches extends Component {
     static template = "jakh_assistant.Watches";
-    static props = ["*"];
+    props = useProps(standardActionServiceProps);
 
     setup() {
         this.orm = useService("orm");

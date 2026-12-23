@@ -1,6 +1,6 @@
 {
     'name': 'JAKH Assistant',
-    'version': '20.0.4.0.1',
+    'version': '20.0.4.0.2',
     'category': 'Construction',
     'summary': 'The JAKH Assistant: Ask (questions answered from JAKH data, every number linked to its '
                'source), the morning brief, and jobs that prepare drafts for approval, on a tool gateway that runs every assistant tool with the '
