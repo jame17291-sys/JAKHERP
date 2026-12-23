@@ -672,7 +672,7 @@ class ReturnableWriteDown(models.Model):
             'period_start': period_start, 'period_end': period_end, 'line_ids': lines, 'note': '\n'.join(skipped) or False,
             'prepared_by': self.env.uid})
 
-    @api.model
+    # List header buttons pass a recordset even when no rows are selected.
     def action_jakh_prepare(self):
         """Finance prepares the write-down of the month that ended last, for its current company."""
         require_role(self.env, ['group_finance'])
