@@ -3424,3 +3424,7 @@ This supersedes the pending rollout status below. The output explicitly leaves
 browser acceptance and business-button execution incomplete. No demo enrichment
 was applied. The next demo-readiness work uses a separate new synthetic rehearsal
 and must preserve existing owner practice and financial history. Do not rerun R29.
+
+## 23 December 2026 — Guided Assistant reliability
+
+Demo release `cfd351fd` (PR #50) upgraded `jakh_assistant` to `20.0.4.0.3`. The public login responded successfully. Both live provider checks returned the expected retention and payable amounts. Failed attempts left counted usage unchanged in the private preview. See the [Assistant checklist](../.github/pull_request_template.md).
