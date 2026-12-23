@@ -36,6 +36,9 @@ class TestPlantReports(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # Keep company-wide totals and routing independent of pre-existing demo records.
+        company = cls.env['res.company'].create({'name': 'QA ' + cls.__name__, 'currency_id': cls.env.company.currency_id.id})
+        cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=company.ids))
         cls.company = cls.env.company
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         companies = {'company_id': cls.company.id, 'company_ids': [Command.set(cls.company.ids)]}
@@ -395,7 +398,8 @@ class TestPlantReports(TransactionCase):
             with self.subTest(machine=machine.name), self.assertRaisesRegex(UserError, 'material request'), self.cr.savepoint():
                 refused.with_user(self.stores).action_jakh_issue()
         # Repair parts issued to the crane's maintenance request.
-        request = self.env['maintenance.request'].create({'name': 'QA crane hydraulics', 'equipment_id': self.crane.id,
+        team = self.env['maintenance.team'].create({'name': 'QA Repairs', 'company_id': self.company.id})
+        request = self.env['maintenance.request'].create({'maintenance_team_id': team.id, 'name': 'QA crane hydraulics', 'equipment_id': self.crane.id,
                                                           'maintenance_type': 'corrective'})
         self.env['jakh.maintenance.part'].create({'request_id': request.id, 'product_id': filter_.id, 'quantity': 4})
         request.with_user(self.stores).action_jakh_issue_parts()

@@ -36,6 +36,9 @@ class TestEquipmentRequests(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # Keep company-wide totals and routing independent of pre-existing demo records.
+        company = cls.env['res.company'].create({'name': 'QA ' + cls.__name__, 'currency_id': cls.env.company.currency_id.id})
+        cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=company.ids))
         cls.company = cls.env.company
         context = {'no_reset_password': True, 'mail_create_nolog': True, 'tracking_disable': True}
         companies = {'company_id': cls.company.id, 'company_ids': [Command.set(cls.company.ids)]}
@@ -204,10 +207,10 @@ class TestEquipmentRequests(TransactionCase):
     def test_routes_follow_step_conditions_and_the_submitter_never_approves(self):
         # No rule yet: the company gets the recommended one with its first request (critique 14).
         Rule = self.env['jakh.approval.rule'].sudo()
-        self.assertFalse(Rule.search([('document_model', '=', 'jakh.equipment.request')]))
+        self.assertFalse(Rule.search([('company_id', '=', self.company.id), ('document_model', '=', 'jakh.equipment.request')]))
         own = self.request([{'equipment_category_id': self.cranes.id}], user=self.pm_a)
         own.with_user(self.pm_a).action_submit()
-        rule = Rule.search([('document_model', '=', 'jakh.equipment.request')])
+        rule = Rule.search([('company_id', '=', self.company.id), ('document_model', '=', 'jakh.equipment.request')])
         self.assertEqual(rule.step_ids.mapped('condition_code'), ['equipment_need', 'equipment_machines', 'equipment_items', 'equipment_capex'])
         route = self.route(own)
         # The project manager raised it, so the need review has nobody else: a Director decides it (critique 7).
@@ -306,14 +309,14 @@ class TestEquipmentRequests(TransactionCase):
                                                    company_id=company.id, company_ids=[Command.set(company.ids)])
         director, pm, plant = user('director', 'jakh_core.group_manager'), user('pm', 'jakh_core.group_project_manager'), user(
             'plant', 'jakh_core.group_plant')
-        project = self.env['project.project'].with_user(director).with_company(company).create({
+        project = self.env['project.project'].with_user(director).with_context(allowed_company_ids=company.ids).create({
             'name': 'QA one-Director site', 'company_id': company.id, 'privacy_visibility': 'employees', 'user_id': pm.id})
-        wbs = self.env['jakh.wbs'].with_user(director).with_company(company).create({
+        wbs = self.env['jakh.wbs'].with_user(director).with_context(allowed_company_ids=company.ids).create({
             'name': 'QA one-Director frame', 'code': 'QA-EQR-ONE', 'project_id': project.id, 'budget_amount': 900000})
         wbs.with_user(director).action_release()
 
         def capital(raiser):
-            request = self.env['jakh.equipment.request'].with_user(raiser).with_company(company).create({
+            request = self.env['jakh.equipment.request'].with_user(raiser).with_context(allowed_company_ids=company.ids).create({
                 'project_id': project.id, 'wbs_id': wbs.id, 'required_date': date(2026, 11, 5), 'reason': 'QA a crane of our own',
                 'line_ids': [Command.create({'equipment_category_id': self.cranes.id, 'wbs_id': wbs.id, 'date_from': date(2026, 11, 5),
                                              'date_to': date(2026, 11, 20)})]})
@@ -659,7 +662,7 @@ class TestEquipmentRequests(TransactionCase):
         self.assertEqual((split.state, self.route(split).step_id.name), ('submitted', 'Construction Director: purchase or lease'))
         # Rules for requests take no amount band: their value is known only once they are sourced.
         with self.assertRaises(ValidationError), self.cr.savepoint():
-            self.env['jakh.approval.rule'].search([('document_model', '=', 'jakh.equipment.request')]).with_user(self.director).amount_min = 1000
+            self.env['jakh.approval.rule'].search([('company_id', '=', self.company.id), ('document_model', '=', 'jakh.equipment.request')]).with_user(self.director).amount_min = 1000
 
     def test_requests_reach_engineers_the_plant_team_and_stores(self):
         menu = 'jakh_resources.menu_equipment_requests'

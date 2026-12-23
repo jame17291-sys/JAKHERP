@@ -20,6 +20,9 @@ class TestDemoWalkthroughR43(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
+        # Keep company-wide totals and routing independent of pre-existing demo records.
+        company = cls.env['res.company'].create({'name': 'QA ' + cls.__name__, 'currency_id': cls.env.company.currency_id.id})
+        cls.env = cls.env(context=dict(cls.env.context, allowed_company_ids=company.ids))
         cls.manager = new_test_user(cls.env, login='jakh.r43.manager', groups='jakh_core.group_manager', tz='Asia/Dubai')
         company = cls.env.company
 

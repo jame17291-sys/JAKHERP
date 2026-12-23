@@ -100,14 +100,14 @@ class TestExcelTransfer(TransactionCase):
         self.assertEqual((parent.code, parent.state, parent.cost_code_id, parent.budget_amount), ('X1', 'draft', self.cost_code, 1000))
         self.assertEqual((child.parent_id, child.budget_amount), (parent, 400))
         # The exported workbook carries each record's JAKH ID and imports again unchanged.
-        again = self.transfer(self.director, 'wbs')
+        again = self.transfer(self.director, 'wbs', record_ids=[parent.id, child.id])
         book = download(again)
         exported = rows(book['WBS'])
         self.assertEqual(sorted(row[0] for row in exported if row[1] == 'QA Excel Tower'), sorted([parent.id, child.id]))
         upload(again, book)
         self.assertIn('0 new, 0 updated, 2 unchanged', preview_and_import(again))
         # By ID: a new name. By code (no ID): a new budget, not a duplicate.
-        third = self.transfer(self.director, 'wbs')
+        third = self.transfer(self.director, 'wbs', record_ids=[parent.id, child.id])
         book = download(third)
         sheet = book['WBS']
         for row in sheet.iter_rows(min_row=3):
@@ -165,7 +165,7 @@ class TestExcelTransfer(TransactionCase):
     def test_only_drafts_change(self):
         released = self.env['jakh.wbs'].create({'code': 'Z1', 'name': 'Released', 'project_id': self.project.id, 'budget_amount': 5})
         released.with_user(self.director).action_release()
-        transfer = self.transfer(self.director, 'wbs')
+        transfer = self.transfer(self.director, 'wbs', record_ids=released.ids)
         book = download(transfer)
         upload(transfer, book)
         transfer.action_preview()
