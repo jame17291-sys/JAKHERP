@@ -3,8 +3,8 @@ websocket-client==1.9.0 --hash=sha256:af248a825037ef591efbf6ed20cc5faa03d3b47b9e
 
 # The pinned engine metadata declares pypdf even where its Python 3.12 source
 # requirements select PyPDF2. Keep that native backend and satisfy metadata too.
-# Official PyPI universal wheel; verified 4 November 2026.
-pypdf==6.21.4 --hash=sha256:33e4fb41ca352810eb4e9838aa0d82d6888a5f8bf682f43e99cce5faa666255c
+# Official PyPI universal wheel; verified 23 December 2026.
+pypdf==7.2.0 --hash=sha256:5edb9b033dd55cecead9303370e6854c1a3b979669bde1c46024cde0228405b1
 
 # Claude page review (31 October 2026): the official Anthropic Python SDK and its dependencies,
 # each released at least two weeks before it was pinned. Official PyPI wheel checksums for

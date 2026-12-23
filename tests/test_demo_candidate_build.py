@@ -33,7 +33,14 @@ class CandidateBuild(unittest.TestCase):
             self.assertEqual(args[args.index('--user')+1],'101:101')
             self.assertIn('sha256:'+'a'*64,args)
         self.assertIn('verify_runtime(root)',M.CHECK)
-        self.assertIn("assert pypdf.__version__ == '6.21.4'",M.CHECK)
+        self.assertIn("assert pypdf.__version__ == '7.2.0'",M.CHECK)
+
+    def test_current_pdf_pin_matches_container_and_ci(self):
+        lock = (ROOT / 'deploy/requirements-jakh.lock.txt').read_text()
+        pin = next(line.split()[0] for line in lock.splitlines() if line.startswith('pypdf=='))
+        self.assertEqual(pin, 'pypdf==7.2.0')
+        self.assertIn(pin, (ROOT / '.github/workflows/quality.yml').read_text().split())
+        self.assertIn("else:\n    assert pypdf.__version__ == '7.2.0'", M.CHECK)
 
     def test_failed_docker_save_never_publishes_final_archive(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(M.subprocess,'Popen') as popen:

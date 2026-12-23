@@ -39,7 +39,10 @@ from odoo import api, models
 from jakh_erp import release
 import pypdf
 assert release.version == '20.0-20261012'
-assert pypdf.__version__ == '6.21.4'
+if len(sys.argv) == 2:  # Archived R17 only, built from its historical lock.
+    assert pypdf.__version__ == '6.21.4'
+else:
+    assert pypdf.__version__ == '7.2.0'
 print('Candidate runtime, addon versions, engine and PDF imports verified')
 """
 
