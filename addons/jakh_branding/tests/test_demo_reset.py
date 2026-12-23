@@ -66,6 +66,24 @@ class TestDemoReset(TransactionCase):
         self.assertEqual((again['created'], again['unmatched']), (0, []), 'applying twice changes nothing more')
         self.assertEqual(len(self.lead()), 1)
 
+    def test_optional_user_timezone_preserves_required_employee_timezone(self):
+        if 'hr.employee' not in self.env:
+            self.skipTest('Requires HR user synchronization')
+        staff = new_test_user(self.env, login='qa.reset.timezone', groups='base.group_user', tz='Asia/Dubai')
+        employee = self.env['hr.employee'].create({
+            'name': 'Reset timezone fixture', 'user_id': staff.id, 'tz': 'Asia/Dubai',
+        })
+        state = self.Reset._export_state()
+        entry = next(row for row in state['users'] if row['login'] == staff.login)
+        entry['tz'] = False
+        self.assertEqual(self.Reset._apply_state(state)['unmatched'], [])
+        self.assertFalse(staff.tz)
+        self.assertEqual(employee.resource_id.tz, 'Asia/Dubai')
+        entry['tz'] = 'Europe/Paris'
+        self.assertEqual(self.Reset._apply_state(state)['unmatched'], [])
+        self.assertEqual(staff.tz, 'Europe/Paris')
+        self.assertEqual(employee.resource_id.tz, 'Europe/Paris')
+
     def test_an_export_from_another_database_is_refused(self):
         state = self.Reset._export_state()
         for wrong in ({**state, 'database': 'another'}, {**state, 'schema': 2}, None):

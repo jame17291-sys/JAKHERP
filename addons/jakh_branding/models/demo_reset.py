@@ -136,13 +136,17 @@ class DemoReset(models.AbstractModel):
                 name for name in entry['unnamed_groups'] if Groups.search_count([('name', '=', name)]) != 1]
             company_ids = [company for company in entry['company_ids'] if company in companies]
             values = {
-                'name': entry['name'], 'active': entry['active'], 'tz': entry['tz'],
+                'name': entry['name'], 'active': entry['active'],
                 'company_ids': [Command.set(company_ids)],
                 'company_id': entry['company_id'] if entry['company_id'] in company_ids else (company_ids or [False])[0],
                 'jakh_demo_lead': entry['demo']['lead'], 'jakh_demo_email_sha256': entry['demo']['email_sha256'],
                 'jakh_demo_expires_at': entry['demo']['expires_at'],
                 'jakh_view_as_demo': entry['view_as']['demo'],
             }
+            # HR mirrors user writes to employees, whose resource must have a time zone.
+            # An unset account preference belongs only on the partner.
+            if entry['tz']:
+                values['tz'] = entry['tz']
             if entry['lang'] in installed:
                 values['lang'] = entry['lang']
             if not missing:
@@ -154,7 +158,10 @@ class DemoReset(models.AbstractModel):
                         user.write(values)
                     else:
                         user = Users.create({**values, 'login': entry['login'], 'group_ids': [Command.set(groups)]})
-                    user.partner_id.write({'name': entry['partner']['name'], 'email': entry['partner']['email']})
+                    partner_values = {'name': entry['partner']['name'], 'email': entry['partner']['email']}
+                    if not entry['tz'] and user.partner_id.tz:
+                        partner_values['tz'] = False
+                    user.partner_id.write(partner_values)
                     self._apply_secrets(user, entry, secret_columns, tables)
             except Exception as error:  # noqa: BLE001 - reported per account; the tool fails the reset on any
                 unmatched.append({'login': entry['login'], 'error': type(error).__name__})
